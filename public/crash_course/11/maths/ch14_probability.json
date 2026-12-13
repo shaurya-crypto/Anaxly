@@ -119,7 +119,8 @@
               "1/5040"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Probability Chapter 14\"] --> B[\"Session 1: Algebra of Events\"]\nA --> C[\"Session 2: Combinatorial Probability\"]\nB --> B1[\"Mutually Exclusive & Exhaustive\"]\nB --> B2[\"Kolmogorov Axioms\"]\nB --> B3[\"Addition Theorem & De Morgan's\"]\nC --> C1[\"Unordered Selection nCr\"]\nC --> C2[\"Complement Shortcut\"]\nC --> C3[\"Ordered Counting nPr\"]"
       },
       "modules": [
         {
@@ -181,14 +182,69 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Mutually Exclusive vs Exhaustive Set-Theoretic Tests",
+              "diagram_title": "Venn Diagram of Mutually Exclusive vs Exhaustive Events",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nS[\"Sample Space S\"] --> A[\"Event E₁: A ∩ B = ∅\"]\nS --> B[\"Event E₂: E₁ ∪ E₂ ∪ ... ∪ Eₙ = S\"]\nA --> C[\"Mutually Exclusive: No common outcomes\"]\nB --> D[\"Exhaustive: Covers entire sample space S\"]",
+              "what_to_explain": "Notice how mutually exclusive events never overlap, while exhaustive events completely fill up the sample space S.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Switching on either a ceiling fan or a light bulb independently versus covering all rooms in your house.",
+              "search_image_query": "mutually exclusive events venn diagram",
+              "search_video_query": "animated short video mutually exclusive exhaustive events"
+            },
+            {
+              "concept_title": "Kolmogorov Axioms & Probability Consistency Conditions",
+              "diagram_title": "Kolmogorov Axioms Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot showing probability bounded between 0 and 1 with cumulative sum equal to 1.",
+              "what_to_explain": "Here we see that any valid probability must lie securely between 0 and 1, and the total sum must equal 1.",
+              "timing_and_cue": "Step 1: Plot bounds after stating axioms",
+              "easy_analogy": "Dividing a single UPI transaction amount into fractional shares that must sum up to 100 percent.",
+              "search_image_query": "kolmogorov axioms probability graph",
+              "search_video_query": "animated short video kolmogorov axioms probability",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  1.2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      5,
+                      1001
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "concept_title": "Addition Theorem, De Morgan's Laws & 'Exactly One' Formulae",
               "preferred_tool": "draw_shape",
               "search_image_query": "Venn diagram probability addition theorem A-B A intersect B B-A NCERT fig 14.1",
               "search_video_query": "axiomatic probability addition theorem De Morgan class 11",
               "diagram_type": "shape",
-              "what_to_make": "Venn diagram (Fig. 14.1) inside S partitioning A ∪ B into 3 disjoint regions (A − B, A ∩ B, B − A) plus outside region (A′ ∩ B′), labeled with their exact probability formulas."
+              "what_to_make": "Venn diagram (Fig. 14.1) inside S partitioning A ∪ B into 3 disjoint regions (A − B, A ∩ B, B − A) plus outside region (A′ ∩ B′), labeled with their exact probability formulas.",
+              "diagram_title": "Venn Partition of Addition Theorem",
+              "what_to_explain": "We subtract the intersection once to avoid double-counting the overlap region in the middle.",
+              "timing_and_cue": "Step 1: Draw Venn regions before expanding formula",
+              "easy_analogy": "Calculating total attendees at a wedding where some guests are invited by both the bride and the groom sides."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a local kirana store ledger where all daily transactions must add up to total revenue without any overlapping entries. Just like checking whether different delivery orders cover all households in your society without double counting!",
+            "simple_rule_of_thumb": "Total probability of all mutually exclusive outcomes in sample space S always equals exactly 1.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -248,14 +304,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Unordered Selection Probability via ⁿCᵣ ÷ ᴺCᵣ",
+              "diagram_title": "Combinations Selection Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nS[\"Total Ways ᴺCᵣ\"] --> E[\"Favorable Ways ⁿCᵣ\"]\nE --> P[\"Probability = nCr ÷ NCr\"]",
+              "what_to_explain": "We divide the favorable combinations by total possible combinations to find the exact probability.",
+              "timing_and_cue": "Step 1: Flowchart selection process before calculating nCr",
+              "easy_analogy": "Drawing 3 winning raffle tickets blindly from a box containing 50 tickets.",
+              "search_image_query": "combinations probability formula nCr",
+              "search_video_query": "animated short video combinatorial probability nCr"
+            },
+            {
+              "concept_title": "Complement Shortcut 1 − P(None) for 'At Least One'",
+              "diagram_title": "Complement Rule Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nStart[\"Find At Least One\"] --> FindNone[\"Calculate P(\"None\")\"]\nFindNone --> Subtract[\"Compute 1 - P(\"None\")\"]\nSubtract --> Done[\"Result Obtained\"]",
+              "what_to_explain": "Instead of calculating for 1, 2, 3 items separately, simply subtract the probability of zero occurrences from 1.",
+              "timing_and_cue": "Step 1: Outline shortcut before solving long word problems",
+              "easy_analogy": "Checking if at least one train on your daily metro commute is running on time.",
+              "search_image_query": "complementary probability at least one",
+              "search_video_query": "animated short video at least one probability"
+            },
+            {
               "concept_title": "Ordered Counting Probability & Strict Boundary Traps (> 5000)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "combinatorial probability slot counting case split flowchart",
               "search_video_query": "miscellaneous exercise probability class 11 NCERT",
               "diagram_type": "flowchart",
-              "what_to_make": "2-branch Case-Split Diagram for Misc. Ex. Q9: Left (Repetition Allowed → Subtract 5000 from both 250 and 100 → 99/249 = 33/83); Right (No Repetition → Split Thousands = 5 [units = 0 only → 6] + Thousands = 7 [units = 0,5 → 12] → 18/48 = 3/8)."
+              "what_to_make": "2-branch Case-Split Diagram for Misc. Ex. Q9: Left (Repetition Allowed → Subtract 5000 from both 250 and 100 → 99/249 = 33/83); Right (No Repetition → Split Thousands = 5 [units = 0 only → 6] + Thousands = 7 [units = 0,5 → 12] → 18/48 = 3/8).",
+              "diagram_title": "Boundary Cases Decision Tree",
+              "what_to_explain": "Watch out for strict boundary conditions like numbers greater than 5000 where the thousands place dictates available choices.",
+              "timing_and_cue": "Step 1: Branch cases clearly on the board before counting permutations",
+              "easy_analogy": "Entering a 4-digit PIN on an ATM lock where the first digit must be fixed."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine picking a cricket playing XI out of a squad of 15 players using combinations where batting order doesn't matter yet. It is just like selecting 4 ingredients from a menu of 10 items for your evening snack!",
+            "simple_rule_of_thumb": "For 'at least one' problems, always calculate 1 minus the probability of zero favorable outcomes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -66,6 +66,12 @@ export function TestUnlockClient({
       >
         Open Dashboard
       </Link>
+      <Link
+        href="/test/acceptance"
+        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-ink-primary hover:bg-canvas-soft"
+      >
+        Acceptance &amp; Parent Tests
+      </Link>
       <button
         type="button"
         disabled={busy}

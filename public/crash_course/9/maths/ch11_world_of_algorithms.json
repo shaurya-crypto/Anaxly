@@ -129,7 +129,8 @@
               "Factors m − n = (a − b)d (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"The World of Algorithms\"] --> B[\"Session 1: Precision, GCD & Lists\"]\n  A --> C[\"Session 2: Euclid, Āryabhaṭa & Proofs\"]\n  B --> B1[\"Digit-by-Digit Addition\"]\n  B --> B2[\"List-Based GCD\"]\n  B --> B3[\"Data Structures & Traces\"]\n  B --> B4[\"Iterative Optimizations\"]\n  C --> C1[\"Euclid's Subtraction\"]\n  C --> C2[\"Āryabhaṭa's Division\"]\n  C --> C3[\"Remainder Invariance Proof\"]\n  C --> C4[\"Prime & Prime Divisors Algorithms\"]"
       },
       "modules": [
         {
@@ -185,11 +186,23 @@
                 "purpose": "Compare time required by naive dot-counting (~101 min) versus place-value digit algorithm (1 min) as bar heights.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Dot Counting (min)", "value": 101, "color": "#ef4444" },
-                    { "label": "Digit Algorithm (min)", "value": 1, "color": "#22c55e" }
+                    {
+                      "label": "Dot Counting (min)",
+                      "value": 101,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "Digit Algorithm (min)",
+                      "value": 1,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 110, "text": "101× speedup using place-value algorithm" }
+                    {
+                      "x": 1.5,
+                      "y": 110,
+                      "text": "101× speedup using place-value algorithm"
+                    }
                   ]
                 }
               }
@@ -286,7 +299,11 @@
               "search_image_query": "digit by digit addition carry flowchart",
               "search_video_query": "place value addition algorithm explained class 9",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Flowchart of 5-step addition algorithm: Align Right → Add rightmost digits → Decision (Sum < 10? Yes: write sum, carry = 0; No: write units digit, carry = 1) → Loop left columns → Final decision (carry = 1? Write 1 on left) → End."
+              "what_to_make": "Flowchart of 5-step addition algorithm: Align Right → Add rightmost digits → Decision (Sum < 10? Yes: write sum, carry = 0; No: write units digit, carry = 1) → Loop left columns → Final decision (carry = 1? Write 1 on left) → End.",
+              "diagram_title": "Digit Addition Flowchart",
+              "what_to_explain": "Notice how the addition algorithm scales with the number of digits rather than the magnitude of the numbers, keeping our work manageable.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Adding two long numbers column by column like tallying cash notes in a wallet."
             },
             {
               "concept_title": "Problem Decomposition & List-Based GCD Algorithm",
@@ -294,7 +311,11 @@
               "search_image_query": "gcd algorithm divisor list decomposition flowchart",
               "search_video_query": "finding gcd using divisor lists algorithm",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Top-down decomposition diagram: Box 1 'Compute divisors(m)' + Box 2 'Compute divisors(n)' → Box 3 'Filter x in divisors(m) present in divisors(n)' → Box 4 'Output rightmost element of common-divisors'."
+              "what_to_make": "Top-down decomposition diagram: Box 1 'Compute divisors(m)' + Box 2 'Compute divisors(n)' → Box 3 'Filter x in divisors(m) present in divisors(n)' → Box 4 'Output rightmost element of common-divisors'.",
+              "diagram_title": "Top-Down List GCD Decomposition",
+              "what_to_explain": "Here we break a complex task into independent sub-problems: finding divisors first, then filtering intersections.",
+              "timing_and_cue": "Step 2: Connect decomposition boxes",
+              "easy_analogy": "Preparing a thali by cooking rice and dal separately before combining them on one plate."
             },
             {
               "concept_title": "Data Structures & Step-by-Step Execution Tracing",
@@ -302,7 +323,11 @@
               "search_image_query": "algorithm execution trace table divisors 18",
               "search_video_query": "tracing loop variables algorithm table class 9",
               "diagram_type": "trace_table",
-              "what_to_make": "Execution trace table for divisors(18) showing columns: j (1, 2, 3, 4, 5, 6, 7..8, 9, 10..17, 18), Divides 18? (Yes/No), Updated list-of-divisors ([1] → [1, 2] → ... → [1, 2, 3, 6, 9, 18])."
+              "what_to_make": "Execution trace table for divisors(18) showing columns: j (1, 2, 3, 4, 5, 6, 7..8, 9, 10..17, 18), Divides 18? (Yes/No), Updated list-of-divisors ([1] → [1, 2] → ... → [1, 2, 3, 6, 9, 18]).",
+              "diagram_title": "Execution Trace Table for Divisors(18)",
+              "what_to_explain": "We trace state changes row by row just like inspecting transactions in a bank passbook.",
+              "timing_and_cue": "Step 3: Walk through table columns actively",
+              "easy_analogy": "A cricket scorecard tracking runs ball-by-ball."
             },
             {
               "concept_title": "Iterative Refinements to Eliminate Lists (most-recent-common-divisor)",
@@ -310,9 +335,18 @@
               "search_image_query": "gcd algorithm optimization steps comparison diagram",
               "search_video_query": "optimizing gcd algorithm scan min class 9",
               "diagram_type": "progression_flowchart",
-              "what_to_make": "4-stage optimization pipeline: Stage 1 (Scan m + n, 3 lists) → Stage 2 (Scan max(m, n), 2 lists) → Stage 3 (Scan min(m, n), 1 list) → Stage 4 (Scan min(m, n), 0 lists using 1 variable most-recent-common-divisor)."
+              "what_to_make": "4-stage optimization pipeline: Stage 1 (Scan m + n, 3 lists) → Stage 2 (Scan max(m, n), 2 lists) → Stage 3 (Scan min(m, n), 1 list) → Stage 4 (Scan min(m, n), 0 lists using 1 variable most-recent-common-divisor).",
+              "diagram_title": "GCD Optimization Pipeline",
+              "what_to_explain": "By refining our approach, we drop unnecessary lists entirely and store only the latest winning divisor in a single variable.",
+              "timing_and_cue": "Step 4: Highlight elimination of memory overhead",
+              "easy_analogy": "Upgrading from keeping every old grocery bill in a box to just remembering the running grand total on a calculator display."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine totaling a massive bill at your local kirana store by adding column by column with carries, just like calculating your monthly UPI wallet expenses. If you tried counting loose coins individually instead, your workload would explode 10x with every extra digits place!",
+            "simple_rule_of_thumb": "An algorithm is just a foolproof recipe: use step-by-step loops, track named variables clearly, and always look to eliminate heavy redundant lists.",
+            "board_flow": "Step 1 Visual (Draw column-addition grid and list transformations) -> Step 2 Core Rule (Identify inputs, conditional carry/remainder checks, and loop termination) -> Step 3 Example Check (Trace divisors(18) or gcd computation step by step)"
+          }
         },
         {
           "order_index": 2,
@@ -362,11 +396,23 @@
                 "purpose": "Plot the 7 iterative subtraction reductions decreasing to GCD = 75.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Subtraction Method (steps)", "value": 7, "color": "#f59e0b" },
-                    { "label": "GCD Output", "value": 75, "color": "#38bdf8" }
+                    {
+                      "label": "Subtraction Method (steps)",
+                      "value": 7,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "GCD Output",
+                      "value": 75,
+                      "color": "#38bdf8"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 82, "text": "Repeated subtraction terminates in 7 steps → GCD = 75" }
+                    {
+                      "x": 1.5,
+                      "y": 82,
+                      "text": "Repeated subtraction terminates in 7 steps → GCD = 75"
+                    }
                   ]
                 }
               }
@@ -387,11 +433,23 @@
                 "purpose": "Contrast Euclidean remainder algorithm (2 steps) against repeated subtraction (7 steps) reaching GCD = 75.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Subtraction (7 steps)", "value": 7, "color": "#ef4444" },
-                    { "label": "Euclid Mod (2 steps)", "value": 2, "color": "#22c55e" }
+                    {
+                      "label": "Subtraction (7 steps)",
+                      "value": 7,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "Euclid Mod (2 steps)",
+                      "value": 2,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 8, "text": "Division remainder reaches GCD = 75 in just 2 steps" }
+                    {
+                      "x": 1.5,
+                      "y": 8,
+                      "text": "Division remainder reaches GCD = 75 in just 2 steps"
+                    }
                   ]
                 }
               }
@@ -471,7 +529,11 @@
               "search_image_query": "euclid gcd tiling blocks bar diagram",
               "search_video_query": "visual proof euclid subtraction gcd algorithm",
               "diagram_type": "tiling_bar_diagram",
-              "what_to_make": "Draw Fig. 11.1: Top bar of total length m tiled neatly by equal blocks of width d; bottom bar split by dashed vertical line into n (tiled by blocks d) and remaining segment m − n (necessarily tiled by exact same blocks d)."
+              "what_to_make": "Draw Fig. 11.1: Top bar of total length m tiled neatly by equal blocks of width d; bottom bar split by dashed vertical line into n (tiled by blocks d) and remaining segment m − n (necessarily tiled by exact same blocks d).",
+              "diagram_title": "Euclid Tiling Bar Diagram",
+              "what_to_explain": "Notice how any common tile d dividing both m and n must also neatly tile the remaining difference m minus n.",
+              "timing_and_cue": "Step 1: Sketch geometric bars on chalkboard",
+              "easy_analogy": "Cutting equal lengths of rope from a longer piece until exact fit is achieved."
             },
             {
               "concept_title": "Āryabhaṭa's Division Algorithm (m mod n) & Long-Division Execution",
@@ -479,7 +541,11 @@
               "search_image_query": "euclidean division algorithm gcd mod flowchart",
               "search_video_query": "aryabhata long division gcd algorithm class 9",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Looping flowchart: Start(m, n) → If m < n swap(m, n) → Decision (n = 0? Yes → Output m & Stop; No → Set (m, n) = (n, m mod n) and loop back), annotated with side trace gcd(60, 16) → (16, 12) → (12, 4) → (4, 0) → 4."
+              "what_to_make": "Looping flowchart: Start(m, n) → If m < n swap(m, n) → Decision (n = 0? Yes → Output m & Stop; No → Set (m, n) = (n, m mod n) and loop back), annotated with side trace gcd(60, 16) → (16, 12) → (12, 4) → (4, 0) → 4.",
+              "diagram_title": "Āryabhaṭa Remainder Division Flowchart",
+              "what_to_explain": "Āryabhaṭa's division replaces tedious repeated subtractions with a single modulo operation, racing straight to the finish line.",
+              "timing_and_cue": "Step 2: Trace gcd(60, 16) through loop boxes",
+              "easy_analogy": "Using big currency notes (mod division) instead of counting single rupee coins repeatedly."
             },
             {
               "concept_title": "Proof of Remainder Invariance (d | m, n ↔ d | n, m mod n)",
@@ -487,7 +553,11 @@
               "search_image_query": "division algorithm remainder block tiling diagram",
               "search_video_query": "why gcd m n equals gcd n remainder",
               "diagram_type": "bar_decomposition_diagram",
-              "what_to_make": "Bar diagram showing m = q × n + r with q copies of block n laid end-to-end plus remainder r, illustrating that any tile d dividing m and n tiles q × n and therefore must tile r = m − qn (and conversely)."
+              "what_to_make": "Bar diagram showing m = q × n + r with q copies of block n laid end-to-end plus remainder r, illustrating that any tile d dividing m and n tiles q × n and therefore must tile r = m − qn (and conversely).",
+              "diagram_title": "Remainder Invariance Bar Schematic",
+              "what_to_explain": "Since q copies of n are fully divisible by d, whatever divides m and n must equally divide the remainder r.",
+              "timing_and_cue": "Step 3: Point out remainder segment r on bar",
+              "easy_analogy": "Dividing sweet boxes among friends: full boxes plus remaining loose sweets."
             },
             {
               "concept_title": "Designing Algorithms: prime(n), primedivisors(n) & Large GCDs",
@@ -495,9 +565,18 @@
               "search_image_query": "prime check algorithm flowchart divisors list",
               "search_video_query": "algorithm to check prime number flowchart",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Two connected subroutine flowcharts: prime(n) calls divisors(n) and checks length == 2; primedivisors(n) loops over each x in divisors(n), calls prime(x), and appends x to result list if True."
+              "what_to_make": "Two connected subroutine flowcharts: prime(n) calls divisors(n) and checks length == 2; primedivisors(n) loops over each x in divisors(n), calls prime(x), and appends x to result list if True.",
+              "diagram_title": "Prime and Prime Divisors Subroutine Flowchart",
+              "what_to_explain": "Building complex algorithms by nesting modular subroutines like prime checks inside divisor loops.",
+              "timing_and_cue": "Step 4: Connect subroutine boxes clearly",
+              "easy_analogy": "Filtering a batch of mangoes by checking each one for ripeness using a quality-control test."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of trimming a long rectangular courtyard plot by repeatedly cutting away the largest possible square tiles until nothing is left over, exactly like dividing lengths in a traditional Indian courtyard courtyard design.",
+            "simple_rule_of_thumb": "Euclid's subtraction works, but Āryabhaṭa's division leaps ahead using remainders to skip repetitive subtraction bottlenecks.",
+            "board_flow": "Step 1 Visual (Draw block tiling diagrams) -> Step 2 Core Rule (State gcd(m, n) = gcd(n, m mod n)) -> Step 3 Example Check (Execute gcd(60, 16) division trace)"
+          }
         }
       ]
     }

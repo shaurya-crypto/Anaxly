@@ -1,0 +1,1178 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Structure of Atom",
+      "session_count": 4,
+      "ncert_pdf_filename": "kech102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Photoelectric Effect & Planck's Quantum Theory",
+          "Bohr's Model & Hydrogen Line Spectrum",
+          "de Broglie Wavelength & Heisenberg Uncertainty Principle",
+          "Quantum Numbers (n, l, mₗ, mₛ) & Nodal Surfaces",
+          "Aufbau Principle, Pauli & Hund's Rules",
+          "Anomalous Configurations of Cr (Z = 24) & Cu (Z = 29)"
+        ],
+        "summary_60s": [
+          "Atoms consist of electrons (−1.602 × 10⁻¹⁹ C, 9.1094 × 10⁻³¹ kg), protons (+1.602 × 10⁻¹⁹ C, 1.6726 × 10⁻²⁷ kg), and neutrons (0 C, 1.6749 × 10⁻²⁷ kg); Rutherford's nuclear model established a tiny dense nucleus (radius ~10⁻¹⁵ m) inside an atom (radius ~10⁻¹⁰ m).",
+          "Electromagnetic radiation has dual wave-particle nature: c = νλ (c = 3.0 × 10⁸ m s⁻¹) and photon energy E = hν = hc/λ (h = 6.626 × 10⁻³⁴ J s), explaining black-body radiation and the photoelectric effect (hν = hν₀ + ½mₑv²).",
+          "Bohr's model explains the hydrogen line spectrum (Lyman, Balmer, Paschen, Brackett, Pfund series) with quantised angular momentum mₑvr = nh/2π, orbit radius rₙ = 52.9n²/Z pm, and energy Eₙ = −2.18 × 10⁻¹⁸ (Z²/n²) J.",
+          "Matter exhibits wave-particle duality (λ = h/mv) and obeys Heisenberg's uncertainty principle (Δx · Δpₓ ≥ h/4π), ruling out fixed Bohr orbits and leading to Schrödinger's quantum mechanical model where |ψ|² gives electron probability density.",
+          "Each electron is uniquely identified by four quantum numbers (n, l, mₗ, mₛ); orbitals have (n − l − 1) radial nodes and l angular nodes, totalling (n − 1) nodes.",
+          "Multi-electron orbital energies follow the (n + l) rule, and filling obeys Aufbau principle, Pauli exclusion principle, and Hund's rule, with Cr ([Ar] 3d⁵ 4s¹) and Cu ([Ar] 3d¹⁰ 4s¹) gaining extra stability from symmetrical distribution and exchange energy."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Calculate the kinetic energy of an electron emitted when radiation of frequency 1.0 × 10¹⁵ s⁻¹ strikes a metal with threshold frequency 7.0 × 10¹⁴ s⁻¹.",
+            "answer": "K.E. = h(ν − ν₀) = 6.626 × 10⁻³⁴ J s × (1.0 × 10¹⁵ − 7.0 × 10¹⁴) s⁻¹ = 6.626 × 10⁻³⁴ × 3.0 × 10¹⁴ = 1.988 × 10⁻¹⁹ J.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for formula K.E. = h(ν − ν₀); 0.5 mark for substitution; 1 mark for 1.988 × 10⁻¹⁹ J with unit."
+          },
+          {
+            "question": "State Heisenberg's uncertainty principle and write its mathematical expression. Why does it rule out Bohr's fixed orbits?",
+            "answer": "It is impossible to determine simultaneously the exact position and exact momentum (or velocity) of a microscopic particle like an electron: Δx · Δpₓ ≥ h/4π. A fixed circular orbit requires both position and velocity to be known simultaneously, which contradicts this principle.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for statement + inequality Δx · Δpₓ ≥ h/4π; 1 mark for explaining why fixed trajectories/orbits cannot exist."
+          },
+          {
+            "question": "Write the electronic configurations of Cr (Z = 24) and Cu (Z = 29) and state two reasons for their stability.",
+            "answer": "Cr (Z = 24): [Ar] 3d⁵ 4s¹ (1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹); Cu (Z = 29): [Ar] 3d¹⁰ 4s¹ (1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹). Stability is due to (1) symmetrical distribution of electrons in half-filled/completely filled d-subshells and (2) maximum exchange energy.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark each for Cr and Cu configurations; 1 mark for symmetrical distribution and exchange energy."
+          },
+          {
+            "question": "Which of the following sets of quantum numbers is NOT possible and why? (i) n = 1, l = 1, mₗ = 0, mₛ = +½  (ii) n = 3, l = 2, mₗ = −2, mₛ = −½",
+            "answer": "Set (i) is not possible because for n = 1, l can only be 0 (since l = 0 to n − 1). Set (ii) is possible and represents a 3d orbital electron.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying set (i) as invalid with rule l ≤ n − 1; 1 mark for confirming set (ii) is valid."
+          },
+          {
+            "question": "Calculate the number of radial nodes, angular nodes, and total nodes in a 4p orbital.",
+            "answer": "For 4p: n = 4, l = 1. Radial nodes = n − l − 1 = 4 − 1 − 1 = 2. Angular nodes = l = 1. Total nodes = n − 1 = 3.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for identifying n = 4, l = 1; 0.5 mark each for radial nodes (2), angular nodes (1), and total nodes (3)."
+          },
+          {
+            "question": "What is the maximum number of emission lines obtained when an excited electron of a H atom in n = 6 drops to the ground state (n = 1)?",
+            "answer": "Maximum number of emission lines = n(n − 1) ÷ 2 = 6 × 5 ÷ 2 = 15 lines.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for formula n(n − 1) ÷ 2 or listing transitions; 1 mark for 15 lines."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Structure of Atom\"] --> B[\"Sub-Atomic Particles\"]\nA --> C[\"EM Radiation & Photoelectric\"]\nA --> D[\"Bohr's Model & Wave Duality\"]\nA --> E[\"Quantum Mechanical Model\"]\nB --> B1[\"Thomson & Rutherford Models\"]\nB --> B2[\"Isotopes & Isobars\"]\nC --> C1[\"Planck's E = hν\"]\nC --> C2[\"Photoelectric Effect\"]\nD --> D1[\"Hydrogen Spectrum\"]\nD --> D2[\"de Broglie & Uncertainty\"]\nE --> E1[\"Schrödinger Equation & Orbitals\"]\nE --> E2[\"Quantum Numbers & Aufbau\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Sub-Atomic Particles & Early Atomic Models",
+          "description": "Covers the discovery and properties of electrons, protons, and neutrons alongside Thomson's and Rutherford's atomic models. Builds mastery of atomic number, mass number, isotopes, isobars, and the stability drawback of Rutherford's nuclear model.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Cathode rays, J.J. Thomson's e/mₑ ratio (1.758820 × 10¹¹ C kg⁻¹), and Millikan's oil drop charge (−1.602176 × 10⁻¹⁹ C)",
+            "Discovery of protons (canal rays) and neutrons (Chadwick, 1932)",
+            "Thomson's plum pudding model vs. Rutherford's α-particle scattering nuclear model",
+            "Atomic number (Z), mass number (A = Z + n), isotopes, and isobars",
+            "Drawbacks of Rutherford's model based on Maxwell's electromagnetic theory"
+          ],
+          "subtopics": [
+            {
+              "section": "2.1",
+              "title": "Discovery of Sub-atomic Particles",
+              "pdf_page": 2,
+              "summary": "Cathode ray discharge tube experiments established electrons as universal constituents of all atoms; Thomson measured e/mₑ and Millikan determined electronic charge e, yielding electron mass mₑ = 9.1094 × 10⁻³¹ kg. Canal rays led to protons, and Chadwick discovered neutrons by bombarding beryllium with α-particles."
+            },
+            {
+              "section": "2.2.1",
+              "title": "Thomson Model of Atom",
+              "pdf_page": 5,
+              "summary": "Thomson proposed a spherical atom (radius ~10⁻¹⁰ m) with uniformly distributed positive charge and embedded electrons (plum pudding/watermelon model), explaining electrical neutrality but failing to match scattering results."
+            },
+            {
+              "section": "2.2.2",
+              "title": "Rutherford's Nuclear Model of Atom",
+              "pdf_page": 6,
+              "summary": "Bombarding thin gold foil (~100 nm) with α-particles showed most passed undeflected, a few deflected at small angles, and ~1 in 20,000 bounced back (~180°), proving positive charge and mass are concentrated in a tiny nucleus (radius ~10⁻¹⁵ m)."
+            },
+            {
+              "section": "2.2.3 & 2.2.4",
+              "title": "Atomic Number, Mass Number, Isobars and Isotopes",
+              "pdf_page": 7,
+              "summary": "Atomic number Z equals number of protons (and electrons in a neutral atom); mass number A = Z + n (nucleons). Isotopes have identical Z but different A (e.g., ¹H, ²D, ³T; ³⁵Cl, ³⁷Cl), whereas isobars have identical A but different Z (e.g., ¹⁴₆C, ¹⁴₇N)."
+            },
+            {
+              "section": "2.2.5",
+              "title": "Drawbacks of Rutherford Model",
+              "pdf_page": 8,
+              "summary": "According to Maxwell's electromagnetic theory, an accelerating charged electron in a circular orbit should radiate energy continuously and spiral into the nucleus in ~10⁻⁸ s; it also cannot explain electronic distribution or energies."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Atomic Number (Z)",
+              "definition": "The number of protons present in the nucleus of an atom, which is equal to the number of electrons in a neutral atom.",
+              "si_units": "Dimensionless count"
+            },
+            {
+              "concept": "Mass Number (A)",
+              "definition": "The total number of nucleons (protons and neutrons) present in the nucleus of an atom: A = Z + n.",
+              "si_units": "Dimensionless count"
+            },
+            {
+              "concept": "Isotopes",
+              "definition": "Atoms with identical atomic number (Z) but different atomic mass numbers (A) due to different numbers of neutrons in the nucleus (e.g., ¹²₆C, ¹³₆C, ¹⁴₆C).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Isobars",
+              "definition": "Atoms with the same mass number (A) but different atomic numbers (Z) (e.g., ¹⁴₆C and ¹⁴₇N).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming cathode rays depend on the gas or electrode material—cathode ray properties (e/mₑ) are independent of both gas nature and electrode material, unlike canal rays (positive ions).",
+            "Thinking isotopes have different chemical properties—chemical properties depend on the number of electrons (determined by Z), so isotopes of an element show identical chemical behaviour.",
+            "Confusing A and Z in ᴬ_Z X notation—mass number A is always the top-left superscript and atomic number Z is the bottom-left subscript."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 2.1",
+              "pdf_page": 8,
+              "exact_heading": "Problem 2.1",
+              "problem": "Calculate the number of protons, neutrons and electrons in ⁸⁰₃₅Br.",
+              "given": "Species = ⁸⁰₃₅Br (neutral atom), Z = 35, A = 80.",
+              "formula": "Number of protons = Number of electrons = Z; Number of neutrons = A − Z",
+              "substitution": "Protons = 35; Electrons = 35; Neutrons = 80 − 35",
+              "calculation": "80 − 35 = 45",
+              "finalAnswer": "Protons = 35, Electrons = 35, Neutrons = 45",
+              "unit": "particles",
+              "visual_cue": "Top-left number (80) is A; bottom-left number (35) is Z."
+            },
+            {
+              "source": "NCERT In-text Problem 2.2",
+              "pdf_page": 8,
+              "exact_heading": "Problem 2.2",
+              "problem": "The number of electrons, protons and neutrons in a species are equal to 18, 16 and 16 respectively. Assign the proper symbol to the species.",
+              "given": "Electrons = 18, Protons = 16, Neutrons = 16.",
+              "formula": "Z = number of protons; A = protons + neutrons; Charge = protons − electrons",
+              "substitution": "Z = 16 (Sulphur, S); A = 16 + 16; Charge = 16 − 18",
+              "calculation": "A = 32; excess electrons = 18 − 16 = 2 (charge = 2−)",
+              "finalAnswer": "³²₁₆S²⁻",
+              "unit": "atomic symbol",
+              "visual_cue": "More electrons than protons indicates a negatively charged anion (2−)."
+            },
+            {
+              "source": "NCERT Back Exercise 2.1",
+              "pdf_page": 41,
+              "exact_heading": "Exercises 2.1",
+              "problem": "(i) Calculate the number of electrons which will together weigh one gram. (ii) Calculate the mass and charge of one mole of electrons.",
+              "given": "Mass of one electron mₑ = 9.1094 × 10⁻³¹ kg = 9.1094 × 10⁻²⁸ g; Charge of one electron e = −1.602176 × 10⁻¹⁹ C; Nₐ = 6.022 × 10²³ mol⁻¹.",
+              "formula": "(i) Number of electrons = Total mass ÷ mₑ; (ii) Mass of 1 mol = mₑ × Nₐ; Charge of 1 mol = e × Nₐ",
+              "substitution": "(i) 1 g ÷ (9.1094 × 10⁻²⁸ g); (ii) 9.1094 × 10⁻³¹ kg × 6.022 × 10²³ mol⁻¹; −1.602176 × 10⁻¹⁹ C × 6.022 × 10²³ mol⁻¹",
+              "calculation": "(i) 1 ÷ 9.1094 × 10²⁸ = 1.098 × 10²⁷ electrons; (ii) Mass = 5.486 × 10⁻⁷ kg mol⁻¹; Charge = −9.648 × 10⁴ C mol⁻¹ (magnitude 96,487 C)",
+              "finalAnswer": "(i) 1.098 × 10²⁷ electrons; (ii) Mass = 5.486 × 10⁻⁷ kg mol⁻¹, Charge = −9.648 × 10⁴ C mol⁻¹",
+              "unit": "electrons; kg mol⁻¹, C mol⁻¹",
+              "visual_cue": "Convert electron mass from kg to g (10⁻³¹ kg = 10⁻²⁸ g) before dividing into 1 g."
+            },
+            {
+              "source": "NCERT Back Exercise 2.42",
+              "pdf_page": 43,
+              "exact_heading": "Exercises 2.42",
+              "problem": "An element with mass number 81 contains 31.7% more neutrons as compared to protons. Assign the atomic symbol.",
+              "given": "Mass number A = 81; neutrons n = p + 0.317p = 1.317p.",
+              "formula": "A = p + n",
+              "substitution": "81 = p + 1.317p = 2.317p",
+              "calculation": "p = 81 ÷ 2.317 = 34.96 ≈ 35; n = 81 − 35 = 46; Z = 35 corresponds to Bromine (Br)",
+              "finalAnswer": "⁸¹₃₅Br",
+              "unit": "atomic symbol",
+              "visual_cue": "Express neutrons in terms of protons first, then solve A = p + n for p = Z."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why does the charge-to-mass ratio (e/m) of canal rays depend on the gas inside the discharge tube while that of cathode rays does not?",
+              "answer": "Canal rays are positively charged gaseous ions formed by ionisation of the gas, so their mass depends on the gas used. Cathode rays consist of electrons, which are identical fundamental constituents of all atoms.",
+              "marks": 2
+            },
+            {
+              "question": "State two major observations from Rutherford's α-particle scattering experiment and the conclusion drawn from each.",
+              "answer": "(1) Most α-particles passed through the gold foil undeflected, showing most space in the atom is empty. (2) A very small fraction (~1 in 20,000) bounced back by nearly 180°, proving the positive charge and most of the mass are concentrated in an extremely small, dense nucleus.",
+              "marks": 2
+            },
+            {
+              "question": "Why did Rutherford's nuclear model fail to explain the stability of an atom?",
+              "answer": "According to Maxwell's electromagnetic theory, an electron revolving in a circular orbit undergoes acceleration and must emit electromagnetic radiation, losing energy and spiralling into the nucleus in ~10⁻⁸ s, which does not happen.",
+              "marks": 2
+            },
+            {
+              "question": "Write the complete symbol for the atom with (i) Z = 17, A = 35 and (ii) Z = 4, A = 9.",
+              "answer": "(i) ³⁵₁₇Cl (Chlorine); (ii) ⁹₄Be (Beryllium).",
+              "marks": 1
+            },
+            {
+              "question": "What difference would be observed in Rutherford's scattering experiment if a thin foil of light atoms like aluminium is used instead of gold?",
+              "answer": "Light nuclei like aluminium have much smaller positive charge and mass, so the repulsive force on α-particles is weaker; far fewer α-particles would be deflected at large angles or bounce back.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Recall charges and masses of electron, proton, and neutron from Table 2.1.",
+            "Determine protons, neutrons, electrons, and ᴬ_Z X symbols for neutral atoms and ions.",
+            "Explain Rutherford's observations, conclusions, and Maxwell-based stability drawback."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of an atom like a massive Indian cricket stadium where the nucleus is a tiny cricket ball sitting dead center on the pitch, and the electrons are fans scattered all the way up in the topmost gallery. Just as J.J. Thomson weighed charge-to-mass ratios using a CRT television tube, early scientists mapped these sub-atomic building blocks piece by piece.",
+            "simple_rule_of_thumb": "Protons and neutrons form a dense core (nucleus), while electrons swarm outside; A = Z + n.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Cathode rays, J.J. Thomson's e/mₑ ratio (1.758820 × 10¹¹ C kg⁻¹), and Millikan's oil drop charge (−1.602176 × 10⁻¹⁹ C)",
+              "diagram_title": "Cathode Ray & Oil Drop Experiment Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"High Voltage Discharge Tube\"] --> B[\"Cathode Rays Deflected by Electric/Magnetic Fields\"]\nB --> C[\"Thomson Measures e/mₑ = 1.7588 × 10¹¹ C kg⁻¹\"]\nC --> D[\"Millikan Oil Drop Experiment Finds e = −1.602 × 10⁻¹⁹ C\"]\nD --> E[\"Calculate mₑ = 9.109 × 10⁻³¹ kg\"]",
+              "what_to_explain": "Notice how balancing electric and gravitational forces on tiny oil droplets allowed Millikan to find the exact electronic charge.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like weighing a single grain of rice by filtering and measuring total bags first.",
+              "search_image_query": "millikan oil drop apparatus",
+              "search_video_query": "animated short video millikan oil drop experiment"
+            },
+            {
+              "concept_title": "Discovery of protons (canal rays) and neutrons (Chadwick, 1932)",
+              "diagram_title": "Discovery of Nucleons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Particle | Discoverer | Charge (C) | Mass (kg)\nProton | Goldstein/Rutherford | +1.602 × 10⁻¹⁹ | 1.6726 × 10⁻²⁷\nNeutron | James Chadwick | 0 | 1.6749 × 10⁻²⁷\nElectron | J.J. Thomson | −1.602 × 10⁻¹⁹ | 9.1094 × 10⁻³¹",
+              "what_to_explain": "Compare the masses: protons and neutrons are nearly 1836 times heavier than the electron.",
+              "timing_and_cue": "Present table during subatomic particle comparison",
+              "easy_analogy": "Protons and neutrons are like heavy heavyweights in the boxing ring, electrons are the lightweight referee.",
+              "search_image_query": "discovery of neutron chadwick experiment",
+              "search_video_query": "animated short video discovery of proton and neutron"
+            },
+            {
+              "concept_title": "Thomson's plum pudding model vs. Rutherford's α-particle scattering nuclear model",
+              "diagram_title": "Thomson vs Rutherford Models",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Thomson Model: Uniform positive sphere with embedded electrons\"] --> B[\"Gold Foil Test Fails Thomson Model\"]\nB --> C[\"Rutherford Nuclear Model: Tiny dense positive nucleus with orbiting electrons\"]",
+              "what_to_explain": "Alpha particles bounce straight back only when they hit a massive concentrated centre, proving Thomson wrong.",
+              "timing_and_cue": "Step 1: Contrast plum pudding with alpha scattering",
+              "easy_analogy": "Thomson's model is like a boondi laddu, Rutherford's is like a single badam embedded in ice cream.",
+              "search_image_query": "rutherford gold foil experiment scattering",
+              "search_video_query": "animated short video rutherford alpha scattering model"
+            },
+            {
+              "concept_title": "Atomic number (Z), mass number (A = Z + n), isotopes, and isobars",
+              "diagram_title": "Isotopes and Isobars Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Term | Definition | Example 1 | Example 2\nAtomic Number (Z) | Number of protons | ¹H (Z=1) | ⁶C (Z=6)\nMass Number (A) | Protons + Neutrons | ¹²C (A=12) | ¹⁴C (A=14)\nIsotopes | Same Z, Different A | ³⁵Cl | ³⁷Cl\nIsobars | Same A, Different Z | ¹⁴C | ¹⁴N",
+              "what_to_explain": "Isotopes share chemical properties because they have the same number of protons and electrons.",
+              "timing_and_cue": "Use table to contrast isotopes vs isobars instantly",
+              "easy_analogy": "Isotopes are like siblings with the same family name but different weights.",
+              "search_image_query": "isotopes of chlorine carbon",
+              "search_video_query": "animated short video isotopes and isobars cbse"
+            },
+            {
+              "concept_title": "Drawbacks of Rutherford's model based on Maxwell's electromagnetic theory",
+              "diagram_title": "Rutherford Spiral Collapse Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "spiral_graph",
+              "what_to_make": "Graph showing spiraling electron trajectory",
+              "what_to_explain": "According to classical electrodynamics, accelerating charges radiate energy, causing the electron to spiral into the nucleus within 10⁻⁸ seconds.",
+              "timing_and_cue": "Show graph right after discussing nuclear stability",
+              "easy_analogy": "Like a coin spinning down a funnel, losing energy until it drops flat.",
+              "search_image_query": "rutherford model instability maxwell theory",
+              "search_video_query": "animated short video rutherford model drawbacks",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Electromagnetic Radiation, Planck's Theory & Photoelectric Effect",
+          "description": "Examines wave characteristics of electromagnetic radiation alongside Planck's quantum theory of discrete energy packets. Explains Einstein's photoelectric equation, threshold frequency, work function, and the dual wave-particle nature of light.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Wave parameters: speed c = νλ, frequency (ν), wavelength (λ), and wavenumber (ν̄ = 1/λ)",
+            "Black-body radiation and Planck's quantum theory (E = hν, h = 6.626 × 10⁻³⁴ J s)",
+            "Photoelectric effect: threshold frequency (ν₀), work function (W₀ = hν₀), and intensity vs. frequency dependence",
+            "Einstein's photoelectric equation: hν = hν₀ + ½mₑv²",
+            "Dual behaviour of electromagnetic radiation (wave during propagation, particle during interaction)"
+          ],
+          "subtopics": [
+            {
+              "section": "2.3.1",
+              "title": "Wave Nature of Electromagnetic Radiation",
+              "pdf_page": 9,
+              "summary": "Oscillating electric and magnetic fields travel perpendicular to each other and to wave propagation in vacuum at c = 3.0 × 10⁸ m s⁻¹. All radiations obey c = νλ, and wavenumber ν̄ = 1/λ is commonly expressed in cm⁻¹."
+            },
+            {
+              "section": "2.3.2",
+              "title": "Particle Nature: Planck's Quantum Theory",
+              "pdf_page": 11,
+              "summary": "Classical physics failed to explain black-body radiation, photoelectric effect, heat capacity of solids, and line spectra. Planck proposed that energy is emitted or absorbed in discrete packets called quanta with E = hν (E = 0, hν, 2hν, ... nhν)."
+            },
+            {
+              "section": "2.3.2",
+              "title": "Photoelectric Effect & Dual Nature of Light",
+              "pdf_page": 13,
+              "summary": "Hertz observed instant electron ejection when light with ν ≥ ν₀ strikes metals like K, Rb, Cs. Number of photoelectrons depends on intensity, while kinetic energy depends on frequency: hν = hν₀ + ½mₑv². Light exhibits both wave (diffraction, interference) and particle (photoelectric effect) properties."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Frequency (ν)",
+              "definition": "The number of waves that pass a given point in one second.",
+              "si_units": "hertz (Hz, s⁻¹)"
+            },
+            {
+              "concept": "Wavenumber (ν̄)",
+              "definition": "The number of wavelengths per unit length, equal to the reciprocal of wavelength (1/λ).",
+              "si_units": "m⁻¹ (commonly used unit: cm⁻¹)"
+            },
+            {
+              "concept": "Black Body",
+              "definition": "An ideal body that emits and absorbs radiations of all frequencies uniformly.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Quantum",
+              "definition": "The smallest discrete quantity of energy that can be emitted or absorbed in the form of electromagnetic radiation (E = hν).",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Threshold Frequency (ν₀) & Work Function (W₀)",
+              "definition": "The characteristic minimum frequency (ν₀) below which photoelectric effect is not observed for a metal; the minimum energy hν₀ required to eject an electron is the work function W₀.",
+              "si_units": "ν₀ in Hz (s⁻¹); W₀ in J (or eV)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking brighter light (higher intensity) increases the kinetic energy of photoelectrons—intensity only increases the number of photons and thus the number of ejected electrons; kinetic energy depends solely on frequency (ν > ν₀).",
+            "Forgetting to convert wavelength from nm or Å to metres before using c = νλ or E = hc/λ (1 nm = 10⁻⁹ m, 1 Å = 10⁻¹⁰ m).",
+            "Confusing energy of one photon (J) with energy of one mole of photons (J mol⁻¹ or kJ mol⁻¹)—multiply single-photon energy by Avogadro's constant Nₐ = 6.022 × 10²³ mol⁻¹."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 2.3",
+              "pdf_page": 11,
+              "exact_heading": "Problem 2.3",
+              "problem": "The Vividh Bharati station of All India Radio, Delhi, broadcasts on a frequency of 1,368 kHz (kilo hertz). Calculate the wavelength of the electromagnetic radiation emitted by transmitter. Which part of the electromagnetic spectrum does it belong to?",
+              "given": "ν = 1,368 kHz = 1,368 × 10³ s⁻¹; c = 3.0 × 10⁸ m s⁻¹.",
+              "formula": "λ = c ÷ ν",
+              "substitution": "λ = (3.0 × 10⁸ m s⁻¹) ÷ (1,368 × 10³ s⁻¹)",
+              "calculation": "λ = 300,000 ÷ 1,368 = 219.3 m",
+              "finalAnswer": "219.3 m (radiowave region)",
+              "unit": "m",
+              "visual_cue": "Convert kHz to Hz (× 10³) before dividing into c."
+            },
+            {
+              "source": "NCERT In-text Problem 2.4",
+              "pdf_page": 11,
+              "exact_heading": "Problem 2.4",
+              "problem": "The wavelength range of the visible spectrum extends from violet (400 nm) to red (750 nm). Express these wavelengths in frequencies (Hz). (1 nm = 10⁻⁹ m)",
+              "given": "λ_violet = 400 nm = 400 × 10⁻⁹ m; λ_red = 750 nm = 750 × 10⁻⁹ m; c = 3.0 × 10⁸ m s⁻¹.",
+              "formula": "ν = c ÷ λ",
+              "substitution": "ν_violet = (3.0 × 10⁸) ÷ (400 × 10⁻⁹); ν_red = (3.0 × 10⁸) ÷ (750 × 10⁻⁹)",
+              "calculation": "ν_violet = 7.50 × 10¹⁴ Hz; ν_red = 4.00 × 10¹⁴ Hz",
+              "finalAnswer": "4.00 × 10¹⁴ Hz to 7.50 × 10¹⁴ Hz",
+              "unit": "Hz",
+              "visual_cue": "Shorter wavelength (violet) corresponds to higher frequency."
+            },
+            {
+              "source": "NCERT In-text Problem 2.5",
+              "pdf_page": 11,
+              "exact_heading": "Problem 2.5",
+              "problem": "Calculate (a) wavenumber and (b) frequency of yellow radiation having wavelength 5800 Å.",
+              "given": "λ = 5800 Å = 5800 × 10⁻⁸ cm = 5800 × 10⁻¹⁰ m; c = 3.0 × 10⁸ m s⁻¹.",
+              "formula": "(a) ν̄ = 1 ÷ λ; (b) ν = c ÷ λ",
+              "substitution": "(a) ν̄ = 1 ÷ (5800 × 10⁻¹⁰ m); (b) ν = (3.0 × 10⁸ m s⁻¹) ÷ (5800 × 10⁻¹⁰ m)",
+              "calculation": "(a) ν̄ = 1.724 × 10⁶ m⁻¹ = 1.724 × 10⁴ cm⁻¹; (b) ν = 5.172 × 10¹⁴ s⁻¹",
+              "finalAnswer": "(a) 1.724 × 10⁶ m⁻¹ (or 1.724 × 10⁴ cm⁻¹); (b) 5.172 × 10¹⁴ s⁻¹",
+              "unit": "m⁻¹ (cm⁻¹); s⁻¹",
+              "visual_cue": "1 Å = 10⁻¹⁰ m = 10⁻⁸ cm."
+            },
+            {
+              "source": "NCERT In-text Problem 2.6",
+              "pdf_page": 15,
+              "exact_heading": "Problem 2.6",
+              "problem": "Calculate energy of one mole of photons of radiation whose frequency is 5 × 10¹⁴ Hz.",
+              "given": "ν = 5 × 10¹⁴ s⁻¹; h = 6.626 × 10⁻³⁴ J s; Nₐ = 6.022 × 10²³ mol⁻¹.",
+              "formula": "E_photon = hν; E_mole = E_photon × Nₐ",
+              "substitution": "E_photon = (6.626 × 10⁻³⁴ J s) × (5 × 10¹⁴ s⁻¹); E_mole = 3.313 × 10⁻¹⁹ J × 6.022 × 10²³ mol⁻¹",
+              "calculation": "E_photon = 3.313 × 10⁻¹⁹ J; E_mole = 199,508.86 J mol⁻¹ = 199.51 kJ mol⁻¹",
+              "finalAnswer": "199.51 kJ mol⁻¹",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Divide J mol⁻¹ by 1000 to report in kJ mol⁻¹."
+            },
+            {
+              "source": "NCERT In-text Problem 2.7",
+              "pdf_page": 15,
+              "exact_heading": "Problem 2.7",
+              "problem": "A 100 watt bulb emits monochromatic light of wavelength 400 nm. Calculate the number of photons emitted per second by the bulb.",
+              "given": "Power = 100 W = 100 J s⁻¹; λ = 400 nm = 400 × 10⁻⁹ m.",
+              "formula": "E = hc ÷ λ; Number of photons per second = Power ÷ E",
+              "substitution": "E = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) ÷ (400 × 10⁻⁹); N = 100 ÷ (4.969 × 10⁻¹⁹)",
+              "calculation": "E = 4.969 × 10⁻¹⁹ J; N = 2.012 × 10²⁰ s⁻¹",
+              "finalAnswer": "2.012 × 10²⁰ photons per second",
+              "unit": "s⁻¹",
+              "visual_cue": "1 watt = 1 J s⁻¹."
+            },
+            {
+              "source": "NCERT In-text Problem 2.8",
+              "pdf_page": 15,
+              "exact_heading": "Problem 2.8",
+              "problem": "When electromagnetic radiation of wavelength 300 nm falls on the surface of sodium, electrons are emitted with a kinetic energy of 1.68 × 10⁵ J mol⁻¹. What is the minimum energy needed to remove an electron from sodium? What is the maximum wavelength that will cause a photoelectron to be emitted?",
+              "given": "λ = 300 nm = 300 × 10⁻⁹ m; K.E. = 1.68 × 10⁵ J mol⁻¹.",
+              "formula": "E = hc ÷ λ; W₀ = E_mole − K.E.; λ₀ = hc ÷ E₀",
+              "substitution": "E = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) ÷ (300 × 10⁻⁹) = 6.626 × 10⁻¹⁹ J; E_mole = 6.626 × 10⁻¹⁹ × 6.022 × 10²³ = 3.99 × 10⁵ J mol⁻¹",
+              "calculation": "W₀(mole) = (3.99 − 1.68) × 10⁵ = 2.31 × 10⁵ J mol⁻¹; E₀(1 electron) = (2.31 × 10⁵) ÷ (6.022 × 10²³) = 3.84 × 10⁻¹⁹ J; λ₀ = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) ÷ (3.84 × 10⁻¹⁹) = 5.17 × 10⁻⁷ m = 517 nm",
+              "finalAnswer": "Minimum energy per electron = 3.84 × 10⁻¹⁹ J (2.31 × 10⁵ J mol⁻¹); Maximum wavelength = 517 nm",
+              "unit": "J; nm",
+              "visual_cue": "Ensure both photon energy and kinetic energy are in J mol⁻¹ before subtracting."
+            },
+            {
+              "source": "NCERT In-text Problem 2.9",
+              "pdf_page": 15,
+              "exact_heading": "Problem 2.9",
+              "problem": "The threshold frequency ν₀ for a metal is 7.0 × 10¹⁴ s⁻¹. Calculate the kinetic energy of an electron emitted when radiation of frequency ν = 1.0 × 10¹⁵ s⁻¹ hits the metal.",
+              "given": "ν₀ = 7.0 × 10¹⁴ s⁻¹; ν = 1.0 × 10¹⁵ s⁻¹ = 10.0 × 10¹⁴ s⁻¹.",
+              "formula": "K.E. = ½mₑv² = h(ν − ν₀)",
+              "substitution": "K.E. = (6.626 × 10⁻³⁴ J s) × (10.0 × 10¹⁴ − 7.0 × 10¹⁴) s⁻¹",
+              "calculation": "K.E. = 6.626 × 10⁻³⁴ × 3.0 × 10¹⁴ = 1.988 × 10⁻¹⁹ J",
+              "finalAnswer": "1.988 × 10⁻¹⁹ J",
+              "unit": "J",
+              "visual_cue": "Match powers of 10 (1.0 × 10¹⁵ = 10.0 × 10¹⁴) before subtracting."
+            },
+            {
+              "source": "NCERT Back Exercise 2.9",
+              "pdf_page": 41,
+              "exact_heading": "Exercises 2.9",
+              "problem": "A photon of wavelength 4 × 10⁻⁷ m strikes on metal surface, the work function of the metal being 2.13 eV. Calculate (i) the energy of the photon (eV), (ii) the kinetic energy of the emission, and (iii) the velocity of the photoelectron (1 eV = 1.6020 × 10⁻¹⁹ J).",
+              "given": "λ = 4 × 10⁻⁷ m; W₀ = 2.13 eV; mₑ = 9.1094 × 10⁻³¹ kg.",
+              "formula": "E = hc ÷ λ; K.E. = E − W₀; ½mₑv² = K.E.",
+              "substitution": "E = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) ÷ (4 × 10⁻⁷) = 4.9695 × 10⁻¹⁹ J = 3.10 eV; K.E. = 3.10 − 2.13 = 0.97 eV = 1.554 × 10⁻¹⁹ J",
+              "calculation": "v = √(2 × 1.554 × 10⁻¹⁹ ÷ 9.1094 × 10⁻³¹) = √(3.412 × 10¹¹) = 5.84 × 10⁵ m s⁻¹",
+              "finalAnswer": "(i) 3.10 eV; (ii) 0.97 eV (or 1.55 × 10⁻¹⁹ J); (iii) 5.84 × 10⁵ m s⁻¹",
+              "unit": "eV; J; m s⁻¹",
+              "visual_cue": "Convert K.E. from eV back to Joules before solving ½mₑv² for velocity."
+            },
+            {
+              "source": "NCERT Back Exercise 2.12",
+              "pdf_page": 41,
+              "exact_heading": "Exercises 2.12",
+              "problem": "Electrons are emitted with zero velocity from a metal surface when it is exposed to radiation of wavelength 6800 Å. Calculate threshold frequency (ν₀) and work function (W₀) of the metal.",
+              "given": "λ₀ = 6800 Å = 6800 × 10⁻¹⁰ m = 6.8 × 10⁻⁷ m (since velocity = 0, λ = λ₀).",
+              "formula": "ν₀ = c ÷ λ₀; W₀ = hν₀",
+              "substitution": "ν₀ = (3.0 × 10⁸) ÷ (6.8 × 10⁻⁷); W₀ = 6.626 × 10⁻³⁴ × ν₀",
+              "calculation": "ν₀ = 4.41 × 10¹⁴ s⁻¹; W₀ = 6.626 × 10⁻³⁴ × 4.41 × 10¹⁴ = 2.92 × 10⁻¹⁹ J",
+              "finalAnswer": "ν₀ = 4.41 × 10¹⁴ s⁻¹; W₀ = 2.92 × 10⁻¹⁹ J",
+              "unit": "s⁻¹; J",
+              "visual_cue": "Zero velocity means K.E. = 0, so incident radiation is at the threshold wavelength λ₀."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "List four experimental phenomena that could not be explained by 19th-century classical physics.",
+              "answer": "(1) Black-body radiation, (2) Photoelectric effect, (3) Variation of heat capacity of solids with temperature, and (4) Line spectra of atoms with special reference to hydrogen.",
+              "marks": 2
+            },
+            {
+              "question": "Red light of any brightness cannot eject electrons from potassium metal, whereas even weak yellow light does. Explain why.",
+              "answer": "Potassium has a threshold frequency ν₀ = 5.0 × 10¹⁴ Hz. Red light has a lower frequency (4.3–4.6 × 10¹⁴ Hz < ν₀), so photons lack sufficient energy regardless of intensity; yellow light (5.1–5.2 × 10¹⁴ Hz > ν₀) exceeds the threshold.",
+              "marks": 2
+            },
+            {
+              "question": "How does the intensity of incident light affect (a) the number of photoelectrons ejected and (b) their kinetic energy?",
+              "answer": "(a) The number of ejected photoelectrons is directly proportional to the intensity of light. (b) Kinetic energy is independent of intensity and depends only on the frequency of incident light (above ν₀).",
+              "marks": 2
+            },
+            {
+              "question": "Arrange the following in increasing order of frequency: radiation from microwave oven, amber light from traffic signal, FM radio, cosmic rays, X-rays.",
+              "answer": "FM radio < microwave oven < amber light < X-rays < cosmic rays.",
+              "marks": 1
+            },
+            {
+              "question": "What is meant by dual behaviour of electromagnetic radiation?",
+              "answer": "Electromagnetic radiation behaves as a wave during propagation (showing interference and diffraction) and as a stream of particles called photons when interacting with matter (showing black-body radiation and photoelectric effect).",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Convert seamlessly between wavelength (nm, Å, m), frequency (Hz), and wavenumber (cm⁻¹, m⁻¹).",
+            "Calculate photon energy for single photons and one mole of photons using E = hν.",
+            "Solve photoelectric effect numericals involving work function, threshold frequency/wavelength, and electron velocity."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of tuning into an FM radio station in India: different stations broadcast at different frequencies and wavelengths. When sunlight hits a solar cooker or solar panel, it acts not as a smooth continuous stream of water, but like discrete bullets of energy firing from a cricket bowling machine.",
+            "simple_rule_of_thumb": "c = νλ and E = hν; light travels as a wave but interacts as particle packets (photons).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Wave parameters: speed c = νλ, frequency (ν), wavelength (λ), and wavenumber (ν̄ = 1/λ)",
+              "diagram_title": "Electromagnetic Wave Parameters",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot sine wave representing wavelength and amplitude",
+              "what_to_explain": "Distance between two consecutive crests is wavelength λ, and the number of waves passing a point per second is frequency ν.",
+              "timing_and_cue": "Plot wave graph before introducing formula c = νλ",
+              "easy_analogy": "Like ocean waves hitting a pier at regular intervals.",
+              "search_image_query": "electromagnetic wave spectrum wavelength frequency",
+              "search_video_query": "animated short video electromagnetic radiation wave nature",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6.28
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": []
+              }
+            },
+            {
+              "concept_title": "Black-body radiation and Planck's quantum theory (E = hν, h = 6.626 × 10⁻³⁴ J s)",
+              "diagram_title": "Planck Energy Quantization",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Classical Physics: Continuous Energy Emission\"] --> B[\"Fails at High Frequencies (Ultraviolet Catastrophe)\"]\nB --> C[\"Planck's Hypothesis: Energy is Quantized E = nhν\"]\nC --> C1[\"Explains Black-Body Radiation Curves perfectly\"]",
+              "what_to_explain": "Energy isn't poured like water; it is dispensed like exact currency notes (quanta).",
+              "timing_and_cue": "Draw flowchart to show transition from classical to quantum theory",
+              "easy_analogy": "Buying loose sugar vs buying pre-packed 1kg sugar packets.",
+              "search_image_query": "black body radiation curve planck",
+              "search_video_query": "animated short video planck quantum theory"
+            },
+            {
+              "concept_title": "Photoelectric effect: threshold frequency (ν₀), work function (W₀ = hν₀), and intensity vs. frequency dependence",
+              "diagram_title": "Photoelectric Setup Diagram",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Vacuum tube setup with metal plate and ejected electrons hitting anode",
+              "what_to_explain": "Increasing light intensity increases the number of emitted electrons, but only increasing frequency increases their speed.",
+              "timing_and_cue": "Explain setup components before showing Einstein's equation",
+              "easy_analogy": "Like throwing cricket balls at stumps: bigger balls (frequency) knock them down, throwing more soft tennis balls (intensity) does nothing if they are too light.",
+              "search_image_query": "photoelectric effect experimental setup",
+              "search_video_query": "animated short video photoelectric effect"
+            },
+            {
+              "concept_title": "Einstein's photoelectric equation: hν = hν₀ + ½mₑv²",
+              "diagram_title": "Photoelectric Energy Conservation Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "linear_graph",
+              "what_to_make": "Kinetic Energy vs Frequency straight line graph",
+              "what_to_explain": "The intercept on the frequency axis is the threshold frequency ν₀, below which no electrons emerge regardless of brightness.",
+              "timing_and_cue": "Plot linear graph of KE vs frequency",
+              "easy_analogy": "Like an entry ticket fee: you need a minimum amount (work function) to enter the amusement park ride.",
+              "search_image_query": "einstein photoelectric equation graph",
+              "search_video_query": "animated short video einstein photoelectric equation",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      9,
+                      7
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Dual behaviour of electromagnetic radiation (wave during propagation, particle during interaction)",
+              "diagram_title": "Wave-Particle Duality Summary",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Light Beam\"] --> B[\"Propagation: Exhibits Interference & Diffraction (Wave)\"]\nA --> C[\"Interaction: Exhibits Photoelectric Effect & Compton Scattering (Particle)\"]",
+              "what_to_explain": "Light travels like spreading water ripples, but hits metal targets like microscopic billiard balls.",
+              "timing_and_cue": "Conclude module with dual nature summary",
+              "easy_analogy": "Like an actor who plays a villain on screen but is a gentle parent at home.",
+              "search_image_query": "wave particle duality light photon",
+              "search_video_query": "animated short video dual nature of radiation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Atomic Spectra, Bohr's Model & Wave-Particle Duality",
+          "description": "Connects hydrogen line spectra (Lyman to Pfund series) to Bohr's quantised stationary states, orbit radii, and energy levels. Transitions from Bohr's limitations to de Broglie matter waves and Heisenberg's uncertainty principle.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Emission vs. absorption line spectra and hydrogen spectral series (Lyman, Balmer, Paschen, Brackett, Pfund)",
+            "Bohr's postulates: quantised angular momentum mₑvr = nh/2π, rₙ = 52.9n²/Z pm, Eₙ = −2.18 × 10⁻¹⁸ (Z²/n²) J",
+            "Bohr's frequency rule and ΔE = 2.18 × 10⁻¹⁸ (1/nᵢ² − 1/n_f²) J; limitations of Bohr's model",
+            "de Broglie matter wave relation: λ = h/mv = h/p",
+            "Heisenberg's uncertainty principle: Δx · Δpₓ ≥ h/4π and why fixed trajectories fail for electrons"
+          ],
+          "subtopics": [
+            {
+              "section": "2.3.3",
+              "title": "Atomic Spectra & Line Spectrum of Hydrogen",
+              "pdf_page": 16,
+              "summary": "Gaseous atoms emit discrete bright lines (unique chemical fingerprints). Hydrogen's spectrum follows Rydberg's formula ν̄ = 109,677 (1/n₁² − 1/n₂²) cm⁻¹ across five named series: Lyman (UV, n₁ = 1), Balmer (Visible, n₁ = 2), Paschen, Brackett, and Pfund (IR, n₁ = 3, 4, 5)."
+            },
+            {
+              "section": "2.4 & 2.4.1",
+              "title": "Bohr's Model for Hydrogen Atom & Hydrogen-Like Ions",
+              "pdf_page": 18,
+              "summary": "Electrons revolve in fixed stationary orbits with angular momentum mₑvr = nh/2π. Radii are rₙ = n²a₀ (a₀ = 52.9 pm) and energies are Eₙ = −R_H/n² (R_H = 2.18 × 10⁻¹⁸ J), extendable to one-electron ions (He⁺, Li²⁺) via Z² in energy and Z⁻¹ in radius."
+            },
+            {
+              "section": "2.4.2",
+              "title": "Limitations of Bohr's Model",
+              "pdf_page": 21,
+              "summary": "Bohr's model fails to explain fine spectral doublets, spectra of multi-electron atoms (even He), splitting of spectral lines in magnetic (Zeeman effect) and electric (Stark effect) fields, and chemical bond formation."
+            },
+            {
+              "section": "2.5.1 & 2.5.2",
+              "title": "Dual Behaviour of Matter & Heisenberg's Uncertainty Principle",
+              "pdf_page": 21,
+              "summary": "de Broglie proposed λ = h/mv for material particles (confirmed by electron diffraction, enabling electron microscopes). Heisenberg proved Δx · Δpₓ ≥ h/4π, making simultaneous exact position and velocity impossible for microscopic particles and invalidating fixed Bohr orbits."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Emission & Absorption Spectra",
+              "definition": "An emission spectrum is the radiation emitted by an excited substance returning to lower energy states; an absorption spectrum is its photographic negative, showing dark spaces where specific wavelengths were absorbed from a continuum.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Stationary States (Bohr Orbits)",
+              "definition": "Circular paths of fixed radius and energy around the nucleus in which an electron's energy does not change with time and its angular momentum is an integral multiple of h/2π.",
+              "si_units": "Radius in m (or pm); Energy in J"
+            },
+            {
+              "concept": "de Broglie Relation",
+              "definition": "Every moving material particle has an associated wavelength inversely proportional to its momentum: λ = h/p = h/mv.",
+              "si_units": "metre (m)"
+            },
+            {
+              "concept": "Heisenberg's Uncertainty Principle",
+              "definition": "It is impossible to determine simultaneously the exact position and exact momentum (or velocity) of an electron: Δx · Δpₓ ≥ h/4π.",
+              "si_units": "Δx in m; Δpₓ in kg m s⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying Bohr's energy and radius formulas to multi-electron atoms like He or Li—Bohr's model works ONLY for one-electron systems (H, He⁺, Li²⁺, Be³⁺).",
+            "Thinking the negative sign in Eₙ = −2.18 × 10⁻¹⁸ / n² J means the electron has negative kinetic energy—it means the bound electron has lower energy than a free electron at rest infinitely far away (E_∞ = 0).",
+            "Using Δx · m · Δv = h/2π instead of h/4π—the NCERT standard inequality is Δx · Δpₓ ≥ h/4π."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 2.10",
+              "pdf_page": 21,
+              "exact_heading": "Problem 2.10",
+              "problem": "What are the frequency and wavelength of a photon emitted during a transition from n = 5 state to the n = 2 state in the hydrogen atom?",
+              "given": "nᵢ = 5, n_f = 2, R_H = 2.18 × 10⁻¹⁸ J.",
+              "formula": "ΔE = 2.18 × 10⁻¹⁸ (1/nᵢ² − 1/n_f²) J; ν = |ΔE| ÷ h; λ = c ÷ ν",
+              "substitution": "ΔE = 2.18 × 10⁻¹⁸ (1/25 − 1/4) = 2.18 × 10⁻¹⁸ × (−21/100)",
+              "calculation": "ΔE = −4.58 × 10⁻¹⁹ J (emission); ν = (4.58 × 10⁻¹⁹) ÷ (6.626 × 10⁻³⁴) = 6.91 × 10¹⁴ Hz; λ = (3.0 × 10⁸) ÷ (6.91 × 10¹⁴) = 4.34 × 10⁻⁷ m = 434 nm",
+              "finalAnswer": "ν = 6.91 × 10¹⁴ Hz, λ = 434 nm",
+              "unit": "Hz; nm",
+              "visual_cue": "n = 5 to n = 2 ends at n_f = 2, so it lies in the visible Balmer series."
+            },
+            {
+              "source": "NCERT In-text Problem 2.11",
+              "pdf_page": 21,
+              "exact_heading": "Problem 2.11",
+              "problem": "Calculate the energy associated with the first orbit of He⁺. What is the radius of this orbit?",
+              "given": "For He⁺: Z = 2, n = 1.",
+              "formula": "Eₙ = −2.18 × 10⁻¹⁸ (Z²/n²) J; rₙ = 0.0529 (n²/Z) nm",
+              "substitution": "E₁ = −2.18 × 10⁻¹⁸ × (2²/1²); r₁ = 0.0529 × (1²/2)",
+              "calculation": "E₁ = −2.18 × 10⁻¹⁸ × 4 = −8.72 × 10⁻¹⁸ J; r₁ = 0.0529 ÷ 2 = 0.02645 nm",
+              "finalAnswer": "E₁ = −8.72 × 10⁻¹⁸ J, r₁ = 0.02645 nm (26.45 pm)",
+              "unit": "J; nm (pm)",
+              "visual_cue": "Energy scales as Z² while radius scales as 1/Z."
+            },
+            {
+              "source": "NCERT In-text Problem 2.12",
+              "pdf_page": 22,
+              "exact_heading": "Problem 2.12",
+              "problem": "What will be the wavelength of a ball of mass 0.1 kg moving with a velocity of 10 m s⁻¹?",
+              "given": "m = 0.1 kg, v = 10 m s⁻¹, h = 6.626 × 10⁻³⁴ J s.",
+              "formula": "λ = h ÷ (mv)",
+              "substitution": "λ = (6.626 × 10⁻³⁴ J s) ÷ (0.1 kg × 10 m s⁻¹)",
+              "calculation": "λ = 6.626 × 10⁻³⁴ ÷ 1 = 6.626 × 10⁻³⁴ m",
+              "finalAnswer": "6.626 × 10⁻³⁴ m",
+              "unit": "m",
+              "visual_cue": "Macroscopic objects have undetectably small de Broglie wavelengths."
+            },
+            {
+              "source": "NCERT In-text Problem 2.13",
+              "pdf_page": 22,
+              "exact_heading": "Problem 2.13",
+              "problem": "The mass of an electron is 9.1 × 10⁻³¹ kg. If its K.E. is 3.0 × 10⁻²⁵ J, calculate its wavelength.",
+              "given": "m = 9.1 × 10⁻³¹ kg, K.E. = 3.0 × 10⁻²⁵ J.",
+              "formula": "v = √(2 × K.E. ÷ m); λ = h ÷ (mv)",
+              "substitution": "v = √(2 × 3.0 × 10⁻²⁵ ÷ 9.1 × 10⁻³¹) = 812 m s⁻¹; λ = (6.626 × 10⁻³⁴) ÷ (9.1 × 10⁻³¹ × 812)",
+              "calculation": "λ = 8.967 × 10⁻⁷ m = 8967 × 10⁻¹⁰ m = 896.7 nm",
+              "finalAnswer": "8.967 × 10⁻⁷ m (896.7 nm)",
+              "unit": "m (nm)",
+              "visual_cue": "First extract velocity from K.E. = ½mv², then apply λ = h/mv."
+            },
+            {
+              "source": "NCERT In-text Problem 2.14",
+              "pdf_page": 22,
+              "exact_heading": "Problem 2.14",
+              "problem": "Calculate the mass of a photon with wavelength 3.6 Å.",
+              "given": "λ = 3.6 Å = 3.6 × 10⁻¹⁰ m; velocity of photon v = c = 3.0 × 10⁸ m s⁻¹.",
+              "formula": "m = h ÷ (λc)",
+              "substitution": "m = (6.626 × 10⁻³⁴ J s) ÷ (3.6 × 10⁻¹⁰ m × 3.0 × 10⁸ m s⁻¹)",
+              "calculation": "m = 6.626 × 10⁻³⁴ ÷ (1.08 × 10⁻¹) = 6.135 × 10⁻³³ kg",
+              "finalAnswer": "6.135 × 10⁻³³ kg",
+              "unit": "kg",
+              "visual_cue": "Use c = 3.0 × 10⁸ m s⁻¹ for a photon's velocity in λ = h/mv."
+            },
+            {
+              "source": "NCERT In-text Problem 2.15",
+              "pdf_page": 24,
+              "exact_heading": "Problem 2.15",
+              "problem": "A microscope using suitable photons is employed to locate an electron in an atom within a distance of 0.1 Å. What is the uncertainty involved in the measurement of its velocity?",
+              "given": "Δx = 0.1 Å = 0.1 × 10⁻¹⁰ m = 10⁻¹¹ m; m = 9.11 × 10⁻³¹ kg.",
+              "formula": "Δx · m · Δv = h ÷ 4π",
+              "substitution": "Δv = (6.626 × 10⁻³⁴) ÷ (4 × 3.14 × 10⁻¹¹ × 9.11 × 10⁻³¹)",
+              "calculation": "Δv = 0.579 × 10⁷ m s⁻¹ = 5.79 × 10⁶ m s⁻¹",
+              "finalAnswer": "5.79 × 10⁶ m s⁻¹",
+              "unit": "m s⁻¹",
+              "visual_cue": "Convert 0.1 Å to 10⁻¹¹ m before substituting into Heisenberg's equation."
+            },
+            {
+              "source": "NCERT In-text Problem 2.16",
+              "pdf_page": 24,
+              "exact_heading": "Problem 2.16",
+              "problem": "A golf ball has a mass of 40 g, and a speed of 45 m/s. If the speed can be measured within accuracy of 2%, calculate the uncertainty in the position.",
+              "given": "m = 40 g = 40 × 10⁻³ kg; v = 45 m s⁻¹; Δv = 2% of 45 = (2 ÷ 100) × 45 = 0.9 m s⁻¹.",
+              "formula": "Δx = h ÷ (4π · m · Δv)",
+              "substitution": "Δx = (6.626 × 10⁻³⁴) ÷ (4 × 3.14 × 40 × 10⁻³ × 0.9)",
+              "calculation": "Δx = 1.46 × 10⁻³³ m",
+              "finalAnswer": "1.46 × 10⁻³³ m",
+              "unit": "m",
+              "visual_cue": "Convert 40 g to 0.040 kg and take 2% of 45 m s⁻¹ as Δv."
+            },
+            {
+              "source": "NCERT Back Exercise 2.19",
+              "pdf_page": 42,
+              "exact_heading": "Exercises 2.19",
+              "problem": "The electron energy in hydrogen atom is given by Eₙ = (−2.18 × 10⁻¹⁸)/n² J. Calculate the energy required to remove an electron completely from the n = 2 orbit. What is the longest wavelength of light in cm that can be used to cause this transition?",
+              "given": "nᵢ = 2, n_f = ∞.",
+              "formula": "ΔE = E_∞ − E₂ = 0 − (−2.18 × 10⁻¹⁸ ÷ 2²); λ = hc ÷ ΔE",
+              "substitution": "ΔE = 2.18 × 10⁻¹⁸ ÷ 4 = 5.45 × 10⁻¹⁹ J; λ = (6.626 × 10⁻³⁴ × 3.0 × 10⁸) ÷ (5.45 × 10⁻¹⁹)",
+              "calculation": "λ = 3.647 × 10⁻⁷ m = 3.647 × 10⁻⁵ cm",
+              "finalAnswer": "ΔE = 5.45 × 10⁻¹⁹ J; λ = 3.647 × 10⁻⁵ cm",
+              "unit": "J; cm",
+              "visual_cue": "Complete removal means n_f = ∞ where E_∞ = 0."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Name the five spectral series of atomic hydrogen along with the spectral region in which each appears.",
+              "answer": "Lyman (n₁ = 1, Ultraviolet), Balmer (n₁ = 2, Visible), Paschen (n₁ = 3, Infrared), Brackett (n₁ = 4, Infrared), and Pfund (n₁ = 5, Infrared).",
+              "marks": 2
+            },
+            {
+              "question": "What does the negative electronic energy (Eₙ) for a hydrogen atom signify?",
+              "answer": "It means the energy of the bound electron in the atom is lower than that of a free electron at rest infinitely far from the nucleus (assigned E_∞ = 0); more negative values indicate greater stability.",
+              "marks": 2
+            },
+            {
+              "question": "State two limitations of Bohr's model of the hydrogen atom.",
+              "answer": "(1) It fails to explain fine structure (doublets) in the H spectrum, spectra of multi-electron atoms, and Zeeman/Stark splitting. (2) It cannot explain the ability of atoms to form molecules by chemical bonds.",
+              "marks": 2
+            },
+            {
+              "question": "Show how the circumference of a Bohr orbit is related to the de Broglie wavelength of the revolving electron.",
+              "answer": "From Bohr's postulate, mₑvr = nh/2π, which rearranges to 2πr = n(h/mₑv) = nλ. Thus, the circumference of a Bohr orbit is an integral multiple of the electron's de Broglie wavelength.",
+              "marks": 2
+            },
+            {
+              "question": "Why is the effect of Heisenberg's uncertainty principle significant for electrons but negligible for macroscopic objects?",
+              "answer": "Because Δx · Δv ≥ h/(4πm) and h is very small (6.626 × 10⁻³⁴ J s), a large mass m makes Δx · Δv negligibly small (~10⁻²⁸ m² s⁻¹ for 1 mg), whereas for an electron (m ≈ 10⁻³¹ kg) the uncertainty is huge.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Calculate ΔE, ν, λ, and ν̄ for electronic transitions in H and He⁺ using Bohr's equations.",
+            "Compute de Broglie wavelength from velocity or kinetic energy.",
+            "Apply Heisenberg's uncertainty principle to find Δx or Δv and explain why Bohr orbits are ruled out."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a multi-storey Indian railway station platform where trains stop only at specific marked coach positions (quantised orbits), never in between. When passengers jump between platforms, they emit or absorb specific flashlights of color (spectral lines).",
+            "simple_rule_of_thumb": "Bohr orbits have quantised angular momentum mₑvr = nh/2π; de Broglie linked matter to wavelength λ = h/mv.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Emission vs. absorption line spectra and hydrogen spectral series (Lyman, Balmer, Paschen, Brackett, Pfund)",
+              "diagram_title": "Hydrogen Spectral Series Transitions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Hydrogen Energy Levels n = 1, 2, 3, 4, 5, 6\"] --> B[\"Lyman Series (n₁ = 1, UV Region)\"]\nA --> C[\"Balmer Series (n₁ = 2, Visible Region)\"]\nA --> D[\"Paschen Series (n₁ = 3, IR Region)\"]\nA --> E[\"Brackett & Pfund Series (n₁ = 4, 5, IR Region)\"]",
+              "what_to_explain": "Every transition down to n=1 emits ultraviolet rays, while drops to n=2 produce the famous visible lines of hydrogen.",
+              "timing_and_cue": "Draw energy level transition arrows for spectral series",
+              "easy_analogy": "Like rungs on a ladder where you can step only on specific bars, never hovering in mid-air.",
+              "search_image_query": "hydrogen emission spectrum series lyman balmer",
+              "search_video_query": "animated short video hydrogen line spectrum"
+            },
+            {
+              "concept_title": "Bohr's postulates: quantised angular momentum mₑvr = nh/2π, rₙ = 52.9n²/Z pm, Eₙ = −2.18 × 10⁻¹⁸ (Z²/n²) J",
+              "diagram_title": "Bohr Circular Orbits Schematic",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Concentric circular orbits n=1, 2, 3 around central nucleus with radius formula annotations",
+              "what_to_explain": "As n increases, orbit radius expands quadratically (n²) and energy becomes less negative.",
+              "timing_and_cue": "Write Bohr radius and energy formulas next to concentric circles",
+              "easy_analogy": "Planets orbiting the sun in fixed tracks without spiraling inward.",
+              "search_image_query": "bohr model hydrogen atom orbits radius",
+              "search_video_query": "animated short video bohr atomic model"
+            },
+            {
+              "concept_title": "Bohr's frequency rule and ΔE = 2.18 × 10⁻¹⁸ (1/nᵢ² − 1/n_f²) J; limitations of Bohr's model",
+              "diagram_title": "Bohr Model Limitations Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bohr Model Success: Explains Hydrogen & He⁺ Spectra\"] --> B[\"Fails for Multi-Electron Atoms (e.g. Helium)\"]\nB --> C[\"Fails to explain Zeeman Effect (magnetic field splitting)\"]\nB --> D[\"Fails to explain Stark Effect (electric field splitting)\"]",
+              "what_to_explain": "Bohr's model couldn't handle atoms with two or more electrons because inter-electron repulsions complicate orbits.",
+              "timing_and_cue": "Highlight Zeeman and Stark effects as key model failures",
+              "easy_analogy": "Like a simple bicycle gear system failing to handle complex multi-terrain racing.",
+              "search_image_query": "zeeman effect stark effect spectral splitting",
+              "search_video_query": "animated short video limitations of bohr model"
+            },
+            {
+              "concept_title": "de Broglie matter wave relation: λ = h/mv = h/p",
+              "diagram_title": "de Broglie Wavelength Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "inverse_graph",
+              "what_to_make": "Wavelength vs Momentum inverse variation curve",
+              "what_to_explain": "Macroscopic objects like cricket balls have negligible wavelengths due to large mass, but electrons show observable wave diffraction.",
+              "timing_and_cue": "Plot inverse graph of wavelength vs momentum",
+              "easy_analogy": "Like heavy trucks showing no noticeable vibration wave compared to ripples from a light feather.",
+              "search_image_query": "de broglie wavelength equation graph",
+              "search_video_query": "animated short video de broglie matter waves",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      9
+                    ],
+                    "to": [
+                      9,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Heisenberg's uncertainty principle: Δx · Δpₓ ≥ h/4π and why fixed trajectories fail for electrons",
+              "diagram_title": "Heisenberg Uncertainty Box",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Simultaneous measurement of position (Δx) and momentum (Δpₓ)\"] --> B[\"Product is always ≥ h/4π\"]\nB --> C[\"Invalidates exact circular Bohr orbits in favor of probability clouds\"]",
+              "what_to_explain": "If you measure where an electron is very accurately, you lose all track of how fast and where it is heading.",
+              "timing_and_cue": "Emphasize why uncertainty principle destroyed Bohr's orbit concept",
+              "easy_analogy": "Like trying to photograph a speeding bullet in total darkness using a camera flash: you either get its exact location blurry or its motion trace.",
+              "search_image_query": "heisenberg uncertainty principle formula graph",
+              "search_video_query": "animated short video heisenberg uncertainty principle"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Quantum Mechanical Model, Quantum Numbers & Electronic Configuration",
+          "description": "Introduces Schrödinger's wave equation, atomic orbitals, probability density |ψ|², and the four quantum numbers (n, l, mₗ, mₛ) with orbital shapes and nodal counts. Covers the (n + l) energy rule, Aufbau, Pauli, and Hund's rules, and anomalous configurations of Cr and Cu.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Schrödinger equation (Ĥψ = Eψ), wave function (ψ), probability density (|ψ|²), and orbit vs. orbital",
+            "Four quantum numbers: principal (n), azimuthal (l = 0 to n − 1), magnetic (mₗ = −l to +l), spin (mₛ = ±½)",
+            "Shapes of s, p, and d orbitals; radial nodes (n − l − 1), angular nodes (l), and total nodes (n − 1)",
+            "Orbital energies: H atom (n only) vs. multi-electron atoms ((n + l) rule and shielding/Z_eff)",
+            "Aufbau principle, Pauli exclusion principle, Hund's rule, and extra stability of half-filled/fully filled subshells (Cr, Cu)"
+          ],
+          "subtopics": [
+            {
+              "section": "2.6",
+              "title": "Quantum Mechanical Model of Atom",
+              "pdf_page": 25,
+              "summary": "Schrödinger's equation Ĥψ = Eψ incorporates wave-particle duality and yields quantised energy levels and atomic orbitals (ψ). While ψ has no physical meaning, |ψ|² represents probability density of finding an electron at a point."
+            },
+            {
+              "section": "2.6.1 & 2.6.2",
+              "title": "Orbitals, Quantum Numbers & Shapes of Orbitals",
+              "pdf_page": 26,
+              "summary": "n gives shell/size (n² orbitals, 2n² max electrons); l gives subshell/shape (s, p, d, f); mₗ gives orientation (2l + 1 orbitals); mₛ (±½) gives electron spin. s orbitals are spherical, p orbitals are dumbbell-shaped along x, y, z, and d orbitals have cloverleaf (and d_z²) shapes, with (n − l − 1) radial nodes and l angular nodes."
+            },
+            {
+              "section": "2.6.3",
+              "title": "Energies of Orbitals",
+              "pdf_page": 31,
+              "summary": "In H atom, orbitals with the same n are degenerate (2s = 2p). In multi-electron atoms, inner-shell shielding lowers effective nuclear charge (Z_eff) in the order s > p > d > f shielding, splitting subshell energies according to the (n + l) rule."
+            },
+            {
+              "section": "2.6.4 – 2.6.6",
+              "title": "Filling of Orbitals & Electronic Configuration",
+              "pdf_page": 33,
+              "summary": "Electrons fill orbitals by increasing energy (Aufbau principle), with at most two opposite-spin electrons per orbital (Pauli exclusion principle) and singly occupying degenerate orbitals with parallel spins before pairing (Hund's rule). Cr (3d⁵ 4s¹) and Cu (3d¹⁰ 4s¹) gain stability from symmetry and exchange energy."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Atomic Orbital",
+              "definition": "The one-electron wave function ψ in an atom, characterized by three quantum numbers (n, l, mₗ), where |ψ|² gives the probability density of finding the electron.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Nodal Surface (Node)",
+              "definition": "A region or surface around the nucleus where the probability density function |ψ|² reduces to zero (radial nodes = n − l − 1; angular nodes = l; total nodes = n − 1).",
+              "si_units": "Dimensionless count"
+            },
+            {
+              "concept": "Aufbau Principle",
+              "definition": "In the ground state of atoms, orbitals are filled in order of their increasing energies (governed by the (n + l) rule).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pauli Exclusion Principle",
+              "definition": "No two electrons in an atom can have the same set of four quantum numbers; equivalently, only two electrons may exist in the same orbital and they must have opposite spins.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Hund's Rule of Maximum Multiplicity",
+              "definition": "Pairing of electrons in orbitals belonging to the same subshell (degenerate orbitals) does not take place until each orbital belonging to that subshell has got one electron each (singly occupied with parallel spins).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating orbit and orbital as synonyms—an orbit is a hypothetical circular 2D path (ruled out by Heisenberg), whereas an orbital is a 3D quantum mechanical wave function ψ describing a probability region.",
+            "Writing Cr (Z = 24) as [Ar] 3d⁴ 4s² and Cu (Z = 29) as [Ar] 3d⁹ 4s²—because 3d⁵ 4s¹ and 3d¹⁰ 4s¹ achieve half-filled and fully filled 3d subshells, they have lower energy due to symmetry and exchange energy.",
+            "Confusing radial nodes (n − l − 1) with total nodes (n − 1)—for a 3p orbital (n = 3, l = 1), radial nodes = 1, angular nodes = 1, and total nodes = 2."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 2.17",
+              "pdf_page": 29,
+              "exact_heading": "Problem 2.17",
+              "problem": "What is the total number of orbitals associated with the principal quantum number n = 3?",
+              "given": "n = 3.",
+              "formula": "Number of orbitals = n² (or sum of 2l + 1 for l = 0, 1, ..., n − 1)",
+              "substitution": "l = 0 (3s, 1 orbital) + l = 1 (3p, 3 orbitals) + l = 2 (3d, 5 orbitals); or 3²",
+              "calculation": "1 + 3 + 5 = 9 (and 3² = 9)",
+              "finalAnswer": "9 orbitals",
+              "unit": "orbitals",
+              "visual_cue": "For any shell n, total orbitals = n² and maximum electrons = 2n²."
+            },
+            {
+              "source": "NCERT In-text Problem 2.18",
+              "pdf_page": 29,
+              "exact_heading": "Problem 2.18",
+              "problem": "Using s, p, d, f notations, describe the orbital with the following quantum numbers: (a) n = 2, l = 1, (b) n = 4, l = 0, (c) n = 5, l = 3, (d) n = 3, l = 2.",
+              "given": "l = 0 → s, l = 1 → p, l = 2 → d, l = 3 → f.",
+              "formula": "Orbital notation = n followed by subshell letter for l",
+              "substitution": "(a) n = 2, l = 1 → 2p; (b) n = 4, l = 0 → 4s; (c) n = 5, l = 3 → 5f; (d) n = 3, l = 2 → 3d",
+              "calculation": "Direct mapping from l values to s, p, d, f.",
+              "finalAnswer": "(a) 2p, (b) 4s, (c) 5f, (d) 3d",
+              "unit": "orbital notation",
+              "visual_cue": "Memorise l = 0, 1, 2, 3 ↔ s, p, d, f."
+            },
+            {
+              "source": "NCERT Back Exercise 2.30",
+              "pdf_page": 42,
+              "exact_heading": "Exercises 2.30",
+              "problem": "Explain, giving reasons, which of the following sets of quantum numbers are not possible: (a) n = 0, l = 0, mₗ = 0, mₛ = +½; (b) n = 1, l = 0, mₗ = 0, mₛ = −½; (c) n = 1, l = 1, mₗ = 0, mₛ = +½; (d) n = 2, l = 1, mₗ = 0, mₛ = −½; (e) n = 3, l = 3, mₗ = −3, mₛ = +½; (f) n = 3, l = 1, mₗ = 0, mₛ = +½.",
+              "given": "Allowed ranges: n ≥ 1; 0 ≤ l ≤ n − 1; −l ≤ mₗ ≤ +l; mₛ = ±½.",
+              "formula": "Check each set against quantum number constraints.",
+              "substitution": "(a) n = 0 invalid; (b) valid (1s); (c) l = 1 ≥ n = 1 invalid; (d) valid (2p); (e) l = 3 ≥ n = 3 invalid; (f) valid (3p)",
+              "calculation": "Sets (a), (c), and (e) violate n ≥ 1 or l ≤ n − 1.",
+              "finalAnswer": "Not possible: (a) n cannot be 0; (c) for n = 1, l cannot be 1; (e) for n = 3, l cannot be 3. Possible: (b), (d), (f).",
+              "unit": "quantum number sets",
+              "visual_cue": "Always check l < n first, then |mₗ| ≤ l."
+            },
+            {
+              "source": "NCERT Back Exercise 2.31",
+              "pdf_page": 43,
+              "exact_heading": "Exercises 2.31",
+              "problem": "How many electrons in an atom may have the following quantum numbers? (a) n = 4, mₛ = −½  (b) n = 3, l = 0.",
+              "given": "(a) n = 4, mₛ = −½; (b) n = 3, l = 0.",
+              "formula": "(a) Total electrons in shell n = 2n², half have mₛ = −½; (b) s-subshell (l = 0) has 1 orbital holding max 2 electrons.",
+              "substitution": "(a) Total in n = 4 is 2(4²) = 32, so mₛ = −½ electrons = 32 ÷ 2; (b) n = 3, l = 0 is 3s orbital.",
+              "calculation": "(a) 32 ÷ 2 = 16 electrons; (b) 2 electrons",
+              "finalAnswer": "(a) 16 electrons; (b) 2 electrons",
+              "unit": "electrons",
+              "visual_cue": "Half of the 2n² electrons in any shell have mₛ = −½ (and half have +½)."
+            },
+            {
+              "source": "NCERT Back Exercise 2.62",
+              "pdf_page": 44,
+              "exact_heading": "Exercises 2.62",
+              "problem": "The quantum numbers of six electrons are given below. Arrange them in order of increasing energies: 1. n=4, l=2, mₗ=−2, mₛ=−½; 2. n=3, l=2, mₗ=1, mₛ=+½; 3. n=4, l=1, mₗ=0, mₛ=+½; 4. n=3, l=2, mₗ=−2, mₛ=−½; 5. n=3, l=1, mₗ=−1, mₛ=+½; 6. n=4, l=1, mₗ=0, mₛ=+½.",
+              "given": "Six sets of (n, l) values.",
+              "formula": "(n + l) rule: lower (n + l) has lower energy; if tied, lower n has lower energy.",
+              "substitution": "1: 4d (n+l = 6); 2: 3d (n+l = 5); 3: 4p (n+l = 5); 4: 3d (n+l = 5); 5: 3p (n+l = 4); 6: 4p (n+l = 5)",
+              "calculation": "Order: 5 (n+l=4) < 2 = 4 (n+l=5, n=3) < 3 = 6 (n+l=5, n=4) < 1 (n+l=6)",
+              "finalAnswer": "5 < 2 = 4 < 3 = 6 < 1",
+              "unit": "energy order",
+              "visual_cue": "3d and 4p both have n + l = 5, so 3d (lower n) is lower in energy than 4p."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between an orbit and an orbital (give two points).",
+              "answer": "(1) An orbit is a well-defined circular path around the nucleus (Bohr concept), whereas an orbital is a three-dimensional region around the nucleus where the probability of finding an electron is maximum (quantum mechanical wave function ψ). (2) An orbit can accommodate 2n² electrons, whereas an orbital can hold at most 2 electrons with opposite spins.",
+              "marks": 2
+            },
+            {
+              "question": "Why is the energy of a 2s orbital equal to 2p in a hydrogen atom, but lower than 2p in a multi-electron atom?",
+              "answer": "In hydrogen, only nucleus-electron attraction exists, so energy depends solely on n. In multi-electron atoms, inner-shell shielding and electron-electron repulsion cause s electrons (closer to nucleus) to experience greater effective nuclear charge (Z_eff) than p electrons, lowering 2s energy below 2p.",
+              "marks": 2
+            },
+            {
+              "question": "State Pauli's exclusion principle and Hund's rule of maximum multiplicity.",
+              "answer": "Pauli's exclusion principle: No two electrons in an atom can have the same set of all four quantum numbers (maximum 2 electrons with opposite spins per orbital). Hund's rule: Pairing of electrons in degenerate orbitals of the same subshell does not occur until each orbital is singly occupied with parallel spins.",
+              "marks": 2
+            },
+            {
+              "question": "Indicate the number of unpaired electrons in (a) P (Z = 15), (b) Si (Z = 14), (c) Cr (Z = 24), (d) Fe (Z = 26), and (e) Kr (Z = 36).",
+              "answer": "(a) P ([Ne] 3s² 3p³): 3; (b) Si ([Ne] 3s² 3p²): 2; (c) Cr ([Ar] 3d⁵ 4s¹): 6; (d) Fe ([Ar] 3d⁶ 4s²): 4; (e) Kr ([Ar] 3d¹⁰ 4s² 4p⁶): 0.",
+              "marks": 3
+            },
+            {
+              "question": "Explain why 4s orbital is filled before 3d orbital in potassium (Z = 19).",
+              "answer": "According to the (n + l) rule, for 4s: n + l = 4 + 0 = 4, and for 3d: n + l = 3 + 2 = 5. Since 4s has a lower (n + l) value, it has lower energy and is filled first.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Identify valid and invalid sets of quantum numbers (n, l, mₗ, mₛ) and count electrons or orbitals.",
+            "Calculate radial nodes (n − l − 1), angular nodes (l), and total nodes (n − 1) for any orbital.",
+            "Write ground-state electronic configurations and unpaired electron counts for elements Z = 1 to 36, including Cr and Cu."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of searching for a friend in a massive multi-storey Delhi Metro interchange station. You can never say your friend is at exact seat 42; instead, you use probability zones like 'near Gate 3 platform' (atomic orbital |ψ|²). Four quantum numbers act like building number, floor, flat, and bedroom assignment.",
+            "simple_rule_of_thumb": "n gives shell, l gives subshell shape (s, p, d, f), mₗ gives orientation, mₛ gives spin.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Schrödinger equation (Ĥψ = Eψ), wave function (ψ), probability density (|ψ|²), and orbit vs. orbital",
+              "diagram_title": "Orbit vs Orbital Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Feature | Orbit (Bohr Model) | Orbital (Quantum Model)\nPath | Exact circular fixed path | 3D probability space (|ψ|²)\nDirection | Planar circular motion | Directional shapes (s, p, d, f)\nUncertainty | Violates Heisenberg principle | Satisfies Heisenberg principle",
+              "what_to_explain": "An orbit is a flat racetrack, while an orbital is a cloudy 3D balloon showing where the electron spends 90% of its time.",
+              "timing_and_cue": "Use comparison table to contrast Bohr orbit with quantum orbital",
+              "easy_analogy": "Orbit is a train track; orbital is the buzzing swarm of bees around a beehive.",
+              "search_image_query": "schrodinger wave equation psi squared probability density",
+              "search_video_query": "animated short video quantum mechanical model of atom"
+            },
+            {
+              "concept_title": "Four quantum numbers: principal (n), azimuthal (l = 0 to n − 1), magnetic (mₗ = −l to +l), spin (mₛ = ±½)",
+              "diagram_title": "Quantum Numbers Hierarchy Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Principal n (Shell: 1, 2, 3...)\"] --> B[\"Azimuthal l (Subshell: s=0, p=1, d=2, f=3)\"]\nB --> C[\"Magnetic mₗ (Orbitals: −l to +l)\"]\nC --> D[\"Spin mₛ (Electron Spin: +½, −½)\"]",
+              "what_to_explain": "Like a postal address: State (n), City (l), Colony (mₗ), House number (mₛ).",
+              "timing_and_cue": "Draw hierarchy tree connecting all four quantum numbers",
+              "easy_analogy": "Postal address guiding mail right to an apartment door.",
+              "search_image_query": "four quantum numbers n l ml ms table",
+              "search_video_query": "animated short video four quantum numbers explained"
+            },
+            {
+              "concept_title": "Shapes of s, p, and d orbitals; radial nodes (n − l − 1), angular nodes (l), and total nodes (n − 1)",
+              "diagram_title": "Orbital Shapes Schematic",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Sketches of spherical s orbital, dumbbell pₓ, py, pz orbitals, and cloverleaf d orbitals",
+              "what_to_explain": "s is spherical, p orbitals look like dumbbells aligned along axes, and d orbitals form cloverleaf patterns.",
+              "timing_and_cue": "Sketch s, p, and d shapes clearly on the chalkboard",
+              "easy_analogy": "s is a football, p is a dumbbell weight, d is a four-petal flower.",
+              "search_image_query": "shapes of s p d orbitals nodes",
+              "search_video_query": "animated short video shapes of atomic orbitals s p d f"
+            },
+            {
+              "concept_title": "Orbital energies: H atom (n only) vs. multi-electron atoms ((n + l) rule and shielding/Z_eff)",
+              "diagram_title": "Aufbau Energy Level Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Hydrogen Atom: Energy depends ONLY on n (2s = 2p)\"] --> B[\"Multi-Electron Atoms: Energy depends on (n + l) rule\"]\nB --> C[\"Lower (n + l) fills first; if equal, lower n fills first\"]",
+              "what_to_explain": "Inner electrons shield outer electrons from nuclear pull, splitting subshell energies in multi-electron atoms.",
+              "timing_and_cue": "Explain (n+l) rule with diagonal arrow filling chart",
+              "easy_analogy": "Like VIP queue priority in a bank based on ticket numbers.",
+              "search_image_query": "aufbau principle energy level diagram n plus l rule",
+              "search_video_query": "animated short video aufbau principle multi electron atoms"
+            },
+            {
+              "concept_title": "Aufbau principle, Pauli exclusion principle, Hund's rule, and extra stability of half-filled/fully filled subshells (Cr, Cu)",
+              "diagram_title": "Electronic Configuration Rules Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Rule | Statement | Example\nAufbau Principle | Fill lowest energy orbitals first | 1s before 2s\nPauli Exclusion | No two electrons can have same 4 quantum numbers | Max 2 per orbital with opposite spin\nHund's Rule | Pair only after singly filling degenerate orbitals | Carbon 2p² has 2 unpaired electrons",
+              "what_to_explain": "Chromium (3d⁵ 4s¹) and Copper (3d¹⁰ 4s¹) bypass standard rules because symmetrical half-filled and fully-filled shells offer extra exchange energy stability.",
+              "timing_and_cue": "Summarize filling rules using comparison table",
+              "easy_analogy": "Bus passengers prefer sitting alone on empty dual seats before sharing with strangers (Hund's rule).",
+              "search_image_query": "hunds rule pauli exclusion aufbau configuration chromium copper",
+              "search_video_query": "animated short video electronic configuration chromium copper exception"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

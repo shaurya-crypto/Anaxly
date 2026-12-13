@@ -120,7 +120,8 @@
               "Ar: 2, 8, 8 (valency 0) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Journey Inside the Atom\"]\n  A --> B[\"Session 1: Evolution of Atomic Models\"]\n  A --> C[\"Session 2: Configuration, Valency & Isotopes\"]\n  B --> B1[\"Acharya Kanada & Dalton\"]\n  B --> B2[\"Thomson & Rutherford\"]\n  B --> B3[\"Bohr & Chadwick\"]\n  C --> C1[\"Atomic & Mass Numbers (Z, A)\"]\n  C --> C2[\"Bohr-Bury Rules (1-18)\"]\n  C --> C3[\"Isotopes & Isobars\"]"
       },
       "modules": [
         {
@@ -216,7 +217,11 @@
               "search_image_query": "rutherford gold foil alpha scattering diagram",
               "search_video_query": "animated short video rutherford gold foil experiment",
               "diagram_type": "image",
-              "what_to_make": "Draw Fig. 8.4: Parallel α-particle rays hitting thin gold atom array — majority pass straight through empty space, small fraction deflects near positive nucleus, 1-in-thousands bounces back."
+              "what_to_make": "Draw Fig. 8.4: Parallel α-particle rays hitting thin gold atom array — majority pass straight through empty space, small fraction deflects near positive nucleus, 1-in-thousands bounces back.",
+              "diagram_title": "Rutherford Gold Foil Alpha Scattering",
+              "what_to_explain": "Notice how most alpha particles cruise right through the thin gold foil because the atom is mostly empty space!",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Throwing cricket balls through a wire fence—most go through, but a few hit the thick iron pillars."
             },
             {
               "concept_title": "Bohr's Fixed Energy Levels (K, L, M, N) & Atomic Stability",
@@ -224,7 +229,11 @@
               "search_image_query": "bohr atomic model k l m",
               "search_video_query": "animated short video bohr model energy shells",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 8.7 & 8.16: Concentric K (n=1), L (n=2), M (n=3), N (n=4) shells around central nucleus showing energy increasing outward, contrasted with Rutherford's inward spiral (Fig. 8.6)."
+              "what_to_make": "Draw Fig. 8.7 & 8.16: Concentric K (n=1), L (n=2), M (n=3), N (n=4) shells around central nucleus showing energy increasing outward, contrasted with Rutherford's inward spiral (Fig. 8.6).",
+              "diagram_title": "Bohr Concentric Shells",
+              "what_to_explain": "Unlike planets crashing into the sun, electrons stay in fixed stationary orbits called K, L, M, and N shells without losing energy.",
+              "timing_and_cue": "Step 2: Compare stable shells with Rutherford's collapsing spiral.",
+              "easy_analogy": "Planets orbiting the sun in fixed tracks without falling inward."
             },
             {
               "concept_title": "Subatomic Particles (e⁻, p⁺, n⁰) & IUPAC Element Symbols",
@@ -232,9 +241,18 @@
               "search_image_query": "electron proton neutron charge mass discoverer",
               "search_video_query": "animated short video discovery electron proton neutron",
               "diagram_type": "table",
-              "what_to_make": "Master table of e⁻ (−1, Thomson 1897, shells), p⁺ (+1, Rutherford, nucleus), n⁰ (0, Chadwick 1932, nucleus) plus chronological evolution timeline Dalton → Thomson → Rutherford → Bohr → Quantum."
+              "what_to_make": "Master table of e⁻ (−1, Thomson 1897, shells), p⁺ (+1, Rutherford, nucleus), n⁰ (0, Chadwick 1932, nucleus) plus chronological evolution timeline Dalton → Thomson → Rutherford → Bohr → Quantum.",
+              "diagram_title": "Subatomic Particles Summary Table",
+              "what_to_explain": "Here is our family of three subatomic heroes making up every element in the periodic table.",
+              "timing_and_cue": "Step 3: Review table values for quick numerical problem solving.",
+              "easy_analogy": "A cricket team consisting of batsmen, bowlers, and all-rounders working together."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like how we cracked open a coconut to discover layers of husk, shell, and sweet kernel inside, scientists spent centuries peeling back the layers of the atom to find electrons, protons, and neutrons!",
+            "simple_rule_of_thumb": "An atom is mostly empty space with a heavy positive nucleus and buzzing negative electrons.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -288,11 +306,23 @@
                 "purpose": "Plot natural isotopic abundance weights of ⁷⁹Br (49.7%) and ⁸¹Br (50.3%) yielding average atomic mass 80.006 u.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "⁷⁹Br (49.7%)", "value": 49.7, "color": "#38bdf8" },
-                    { "label": "⁸¹Br (50.3%)", "value": 50.3, "color": "#f59e0b" }
+                    {
+                      "label": "⁷⁹Br (49.7%)",
+                      "value": 49.7,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "⁸¹Br (50.3%)",
+                      "value": 50.3,
+                      "color": "#f59e0b"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 56, "text": "Weighted Mass = 80.006 u (≈ 80.0 u)" }
+                    {
+                      "x": 1.5,
+                      "y": 56,
+                      "text": "Weighted Mass = 80.006 u (≈ 80.0 u)"
+                    }
                   ]
                 }
               }
@@ -313,12 +343,40 @@
                 "purpose": "Plot Bohr shell rings of Chlorine-35 (Z = 17, shells K=2, L=8, M=7) using concentric circles centered at the nucleus.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [0, 0], "radius": 1, "color": "#ef4444", "label": "K = 2 e⁻" },
-                    { "center": [0, 0], "radius": 2.2, "color": "#38bdf8", "label": "L = 8 e⁻" },
-                    { "center": [0, 0], "radius": 3.4, "color": "#22c55e", "label": "M = 7 valence e⁻" }
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 1,
+                      "color": "#ef4444",
+                      "label": "K = 2 e⁻"
+                    },
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 2.2,
+                      "color": "#38bdf8",
+                      "label": "L = 8 e⁻"
+                    },
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 3.4,
+                      "color": "#22c55e",
+                      "label": "M = 7 valence e⁻"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "17p⁺, 18n⁰ (³⁵Cl)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "17p⁺, 18n⁰ (³⁵Cl)"
+                    }
                   ]
                 }
               }
@@ -369,7 +427,11 @@
               "search_image_query": "atomic number mass number notation diagram",
               "search_video_query": "animated short video atomic number mass number protons",
               "diagram_type": "shape",
-              "what_to_make": "Large annotated ¹²₆C symbol card pointing top-left 12 → Mass Number A (p⁺ + n⁰), bottom-left 6 → Atomic Number Z (p⁺ = e⁻), and subtraction callout 12 − 6 = 6 neutrons."
+              "what_to_make": "Large annotated ¹²₆C symbol card pointing top-left 12 → Mass Number A (p⁺ + n⁰), bottom-left 6 → Atomic Number Z (p⁺ = e⁻), and subtraction callout 12 − 6 = 6 neutrons.",
+              "diagram_title": "Carbon Notation ᴬ_Z C",
+              "what_to_explain": "The top-left number is A (mass), the bottom-left is Z (atomic number). Subtracting them gives the neutron count!",
+              "timing_and_cue": "Step 1: Point to top-left and bottom-left numbers clearly.",
+              "easy_analogy": "A grocery item packet showing net weight and item code."
             },
             {
               "concept_title": "Bohr-Bury Electronic Configuration (Elements 1–18) & Valency",
@@ -377,7 +439,11 @@
               "search_image_query": "first 18 elements electronic configuration valency",
               "search_video_query": "animated short video electronic configuration valency class 9",
               "diagram_type": "table",
-              "what_to_make": "Compact Table 8.4 for Z = 1 to 18 (H to Ar) with columns: Element, Z, K-L-M distribution, Valence e⁻, and Valency (highlighting noble gases He 2, Ne 2,8, Ar 2,8,8 with valency 0)."
+              "what_to_make": "Compact Table 8.4 for Z = 1 to 18 (H to Ar) with columns: Element, Z, K-L-M distribution, Valence e⁻, and Valency (highlighting noble gases He 2, Ne 2,8, Ar 2,8,8 with valency 0).",
+              "diagram_title": "Electronic Configuration Table Z 1 to 18",
+              "what_to_explain": "We fill electrons using the 2n² rule, making sure the outermost shell never exceeds 8 electrons.",
+              "timing_and_cue": "Step 2: Fill shells stepwise from K to M.",
+              "easy_analogy": "Filling seats in a bus row-by-row before moving to the next row."
             },
             {
               "concept_title": "Isotopes, Weighted Average Atomic Mass & Isobars",
@@ -385,9 +451,18 @@
               "search_image_query": "isotopes of hydrogen protium deuterium tritium",
               "search_video_query": "animated short video isotopes isobars average atomic mass",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 8.12: Protium (1 p⁺, 0 n⁰, 1 e⁻), Deuterium (1 p⁺, 1 n⁰, 1 e⁻), Tritium (1 p⁺, 2 n⁰, 1 e⁻) beside Chlorine 3:1 abundance bar (75% ³⁵Cl + 25% ³⁷Cl → 35.5 u) and Isobars ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca."
+              "what_to_make": "Draw Fig. 8.12: Protium (1 p⁺, 0 n⁰, 1 e⁻), Deuterium (1 p⁺, 1 n⁰, 1 e⁻), Tritium (1 p⁺, 2 n⁰, 1 e⁻) beside Chlorine 3:1 abundance bar (75% ³⁵Cl + 25% ³⁷Cl → 35.5 u) and Isobars ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca.",
+              "diagram_title": "Chlorine Isotopes and Average Mass",
+              "what_to_explain": "Nature mixes chlorine isotopes in a 3:1 ratio, giving us that fractional atomic mass of 35.5 u!",
+              "timing_and_cue": "Step 3: Calculate weighted average step-by-step.",
+              "easy_analogy": "Blending sweet milk and strong tea to get a balanced evening beverage."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of atomic numbers and mass numbers like a student's Roll Number (unique identity) and Total Marks (weight). Even identical twins (isotopes) have the same roll number but different total weights!",
+            "simple_rule_of_thumb": "Mass Number A = Protons + Neutrons, and Atomic Number Z = Number of Protons.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

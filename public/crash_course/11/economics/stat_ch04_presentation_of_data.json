@@ -5,8 +5,8 @@
       "board": "CBSE",
       "class_level": "Class 11",
       "subject": "Economics",
-      "term": "Mid-Term",
-      "chapter_number": 4,
+      "term": "Final-Term",
+      "chapter_number": 10,
       "chapter_title": "Presentation of Data",
       "session_count": 3,
       "ncert_pdf_filename": "kest104.pdf",
@@ -79,7 +79,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for 'Less than' → upper limits & never decreasing; 1 mark for 'More than' → lower limits & never increasing."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nRoot[\"Class 11 Economics: Presentation of Data\"]\nRoot --> M1[\"Module 1: Textual, Tabular & Classification\"]\nRoot --> M2[\"Module 2: Diagrammatic - Bar & Pie\"]\nRoot --> M3[\"Module 3: Frequency Diagrams & Line Graphs\"]\nM1 --> M1C1[\"Three Forms of Presentation\"]\nM1 --> M1C2[\"Textual vs Tabular\"]\nM1 --> M1C3[\"Four Kinds of Classification\"]\nM1 --> M1C4[\"Eight Parts of a Table\"]\nM2 --> M2C1[\"Diagrammatic Overview\"]\nM2 --> M2C2[\"Simple & Multiple Bar Diagrams\"]\nM2 --> M2C3[\"Component Bar Diagram\"]\nM2 --> M2C4[\"Pie Diagram & 3.6° Calculation\"]\nM3 --> M3C1[\"Histogram & Mode\"]\nM3 --> M3C2[\"Frequency Polygon & Curve\"]\nM3 --> M3C3[\"Ogives & Median\"]\nM3 --> M3C4[\"Arithmetic Line Graph\"]"
       },
       "modules": [
         {
@@ -238,6 +239,73 @@
             "Identify and label all 8 essential parts of a good statistical table.",
             "Classify any given dataset as Qualitative, Quantitative, Temporal, or Spatial.",
             "Compute missing frequencies and percentages in a quantitative classification table."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking into a chaotic kirana store where items are strewn everywhere versus a neatly organized shelf with price tags. Tabular and textual presentation do the exact same thing for raw statistical data so we can spot trends instantly.",
+            "simple_rule_of_thumb": "Text tells a story for small datasets; tables organize numbers in rows and columns for serious analysis.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three Forms of Data Presentation: Textual, Tabular, and Diagrammatic",
+              "diagram_title": "Three Pillars of Data Presentation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nData[\"Raw Statistical Data\"]\nData --> Text[\"Textual Presentation (Paragraphs & Sentences)\"]\nData --> Tab[\"Tabular Presentation (Rows & Columns)\"]\nData --> Diag[\"Diagrammatic Presentation (Visual Charts)\"]",
+              "what_to_explain": "Notice how the exact same dataset can branch out into three different formats depending on how quickly you want your reader to understand it.",
+              "timing_and_cue": "Step 1: Draw the 3-branch tree before diving into text vs table merits.",
+              "easy_analogy": "Explaining a cricket match via radio commentary (Textual), scorecard table (Tabular), or TV highlights graph (Diagrammatic).",
+              "search_image_query": "data presentation forms table chart",
+              "search_video_query": "animated short video data presentation forms economics"
+            },
+            {
+              "concept_title": "Textual Presentation: suitable for small datasets; enables emphasis on specific points but requires reading the entire text",
+              "diagram_title": "Textual Presentation Pros and Cons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Merits | Limitations\nDataset Size | Ideal for small quantities | Becomes clumsy for large data\nReading Effort | Allows specific emphasis | Requires reading full text line-by-line\nComparison | Difficult to compare side-by-side | No quick visual contrast",
+              "what_to_explain": "Here we weigh why paragraph-based data works for a quick news snippet but fails when comparing years of economic growth.",
+              "timing_and_cue": "Step 1: Present table to show limitations of pure text.",
+              "easy_analogy": "Reading a whole paragraph about your monthly expenses instead of looking at a bank statement list.",
+              "search_image_query": "textual data presentation article",
+              "search_video_query": "animated short video textual presentation limitations"
+            },
+            {
+              "concept_title": "Tabular Presentation: rows (horizontal) and columns (vertical) forming cells; organises data for further statistical treatment and decision-making",
+              "diagram_title": "Anatomy of a Data Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Cell Component | Horizontal/Vertical | Purpose in Table\nRow | Horizontal | Represents individual subjects or time periods\nColumn | Vertical | Represents specific variables or attributes\nCell Intersection | Both | Stores the exact numerical value or statistic",
+              "what_to_explain": "Rows and columns intersect to form tidy little cells, exactly like spreadsheet cells in Excel or rows in a ledger.",
+              "timing_and_cue": "Step 1: Draw grid representing rows and columns.",
+              "easy_analogy": "A seating arrangement in a classroom where every student has a fixed row and column coordinate.",
+              "search_image_query": "statistical table rows columns",
+              "search_video_query": "animated short video tabular presentation economics"
+            },
+            {
+              "concept_title": "Four Kinds of Classification: Qualitative (attributes), Quantitative (numerical limits), Temporal (time), and Spatial (geographical place)",
+              "diagram_title": "Four Pillars of Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nClass[\"Statistical Classification\"]\nClass --> Qual[\"Qualitative (Attributes like Gender, Literacy)\"]\nClass --> Quant[\"Quantitative (Numerical like Height, Income)\"]\nClass --> Temp[\"Temporal (Time like Years, Months)\"]\nClass --> Spat[\"Spatial (Geography like State, Country)\"]",
+              "what_to_explain": "Whenever we sort data, we sort by quality, quantity, time, or location. Keep these four categories locked in your head!",
+              "timing_and_cue": "Step 1: Map out the 4 classification branches on the board.",
+              "easy_analogy": "Sorting your wardrobe by clothing type (Qualitative), price tag (Quantitative), season (Temporal), or drawer location (Spatial).",
+              "search_image_query": "classification of data types economics",
+              "search_video_query": "animated short video classification of data"
+            },
+            {
+              "concept_title": "Parts of a Good Table: Table Number, Title, Captions, Stubs, Body, Unit of Measurement, Source, and Note",
+              "diagram_title": "The 8 Essential Parts of a Statistical Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Part Name | Location in Table | Function\nTable Number | Top Left | Identification for reference\nTitle | Top Center | Brief description of contents\nCaptions | Column Header | Heading for vertical columns\nStubs | Row Header | Heading for horizontal rows\nBody | Center Cells | Main numerical data\nUnit of Measurement | Top Right or below Title | Scale used (e.g., in Crores ₹)\nSource | Bottom | Origin of secondary data\nNote | Bottom-most | Clarifications or footnotes",
+              "what_to_explain": "A table without these 8 parts is like a legal document without signatures or dates. Every single part has a specific job.",
+              "timing_and_cue": "Step 1: Build the table skeleton highlighting header and footer sections.",
+              "easy_analogy": "A well-formatted bill or invoice that must show invoice number, store name, item names, totals, and tax notes.",
+              "search_image_query": "parts of statistical table format",
+              "search_video_query": "animated short video parts of a good table"
+            }
           ]
         },
         {
@@ -367,6 +435,95 @@
             "Calculate percentages and central angles (Percentage × 3.6°) accurately so angles sum to 360°.",
             "Construct a Component Bar Diagram using proportional heights (or 100-unit scale for percentage data).",
             "Interpret trends and comparisons from Multiple Bar Diagrams such as Table 4.6 / Fig. 4.2."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "A picture is worth a thousand words, and a bar graph of your exam scores lets you see your highest and lowest subjects instantly without reading numbers.",
+            "simple_rule_of_thumb": "Geometric diagrams translate abstract rows into heights and circle slices for lightning-fast comparisons.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Diagrammatic Presentation translates abstract numbers into concrete, easily comprehensible visual forms",
+              "diagram_title": "Why Diagrams Beat Tables",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nData[\"Raw Data\"]\nData --> Tab[\"Table Format (Good for analysis)\"]\nData --> Diag[\"Diagrammatic Format (Instant universal appeal)\"]\nDiag --> Advantage[\"Universal appeal, saves time, highlights trends instantly\"]",
+              "what_to_explain": "Diagrams bridge the gap between complex statistical tables and common human intuition.",
+              "timing_and_cue": "Step 1: Contrast textual vs tabular vs diagrammatic speed.",
+              "easy_analogy": "Looking at a GPS route map versus reading turn-by-turn text instructions.",
+              "search_image_query": "diagrammatic presentation of data charts",
+              "search_video_query": "animated short video diagrammatic presentation"
+            },
+            {
+              "concept_title": "Simple Bar Diagram: equispaced, equiwidth rectangular bars starting from zero baseline; one-dimensional (height represents magnitude)",
+              "diagram_title": "Simple Bar Diagram Structure",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Simple bar chart showing single categorical magnitudes.",
+              "what_to_explain": "Notice how all bars share equal width and equal spacing, and every bar starts strictly from the zero baseline on the Y-axis.",
+              "timing_and_cue": "Step 1: Plot axes and draw 3 vertical bars.",
+              "easy_analogy": "Measuring the heights of four friends standing next to each other on a flat floor.",
+              "search_image_query": "simple bar diagram graph",
+              "search_video_query": "animated short video simple bar diagram",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Multiple Bar Diagram: compares two or more sets of related data side-by-side (e.g., 2001 vs 2011 literacy, imports vs exports)",
+              "diagram_title": "Multiple Bar Diagram Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nCategory[\"Category (e.g. State)\"] --> Bar1[\"Year 2001 Bar\"]\nCategory --> Bar2[\"Year 2011 Bar (Adjacent)\"]\nNote[\"Side-by-side grouped bars with distinct shading\"]",
+              "what_to_explain": "When you want to compare imports and exports or 2001 vs 2011 censuses side by side, we clutch multiple bars together per category.",
+              "timing_and_cue": "Step 1: Draw paired bars sharing the same category base.",
+              "easy_analogy": "Comparing two siblings' heights measured year after year side by side.",
+              "search_image_query": "multiple bar diagram economics",
+              "search_video_query": "animated short video multiple bar diagram"
+            },
+            {
+              "concept_title": "Component Bar Diagram (Sub-diagram): divides a single bar into component parts (for percentages, total bar height = 100 units; smaller components given priority in parting)",
+              "diagram_title": "Component Bar Stack",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Component Layer | Value / Percentage | Cumulative Height on Bar\nBottom Layer A | 30% | 0% to 30%\nMiddle Layer B | 50% | 30% to 80%\nTop Layer C | 20% | 80% to 100%",
+              "what_to_explain": "We stack components on top of each other like building blocks inside a single bar, keeping total height capped at 100% or total magnitude.",
+              "timing_and_cue": "Step 1: Draw a single tall bar divided into 3 stacked colorful segments.",
+              "easy_analogy": "A multi-layered burger where each layer represents a different food group contributing to total weight.",
+              "search_image_query": "component bar diagram sub diagram",
+              "search_video_query": "animated short video component bar diagram"
+            },
+            {
+              "concept_title": "Pie Diagram (Pie Chart): circular component diagram where 100% = 360°, so each 1% = 3.6°; Central Angle = Percentage × 3.6°",
+              "diagram_title": "Pie Chart Angle Calculation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nTotal[\"Total Circle = 360° = 100%\"]\nTotal --> Rule[\"1% = 3.6°\"]\nRule --> Formula[\"Central Angle = Percentage × 3.6°\"]\nFormula --> Sector[\"Draw respective sectors using protractor\"]",
+              "what_to_explain": "A pie chart slices a full 360-degree circle proportional to percentage shares. Just multiply any percentage by 3.6 degrees!",
+              "timing_and_cue": "Step 1: Draw circle, mark center, and show sector angle computation.",
+              "easy_analogy": "Cutting a birthday pizza into slices where each friend's slice depends on their share of contribution.",
+              "search_image_query": "pie diagram central angle formula",
+              "search_video_query": "animated short video pie chart calculation"
+            }
           ]
         },
         {
@@ -507,6 +664,255 @@
             "Plot a Frequency Polygon (properly closed to the baseline) and smooth it into a Frequency Curve.",
             "Construct 'Less than' and 'More than' cumulative frequency tables and locate the Median from their Ogives.",
             "Plot and interpret an Arithmetic Line Graph (including negative values such as −0.9% and −1.9%)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a heart-rate ECG monitor running across a screen; frequency diagrams and line graphs trace how economic variables pulse and change over time or frequency bins.",
+            "simple_rule_of_thumb": "Histograms show grouped frequencies, ogives find medians, and line graphs track time trends.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Histogram: two-dimensional diagram of adjacent rectangles for continuous variables; area is proportional to frequency; locates Mode graphically",
+              "diagram_title": "Histogram & Mode Location",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "histogram",
+              "what_to_make": "Adjacent rectangular bars representing class intervals with continuous boundaries.",
+              "what_to_explain": "Unlike bar diagrams, histograms have zero gaps between bars because the variable is continuous. The tallest rectangle peak helps locate the Mode graphically.",
+              "timing_and_cue": "Step 1: Draw touching vertical rectangles for continuous data.",
+              "easy_analogy": "Building blocks of equal or unequal widths standing flush against one another.",
+              "search_image_query": "histogram frequency graph mode",
+              "search_video_query": "animated short video histogram economics",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Unequal Class Intervals in Histogram: plot Frequency Density = Class Frequency ÷ Class Width on the Y-axis",
+              "diagram_title": "Adjusting for Unequal Class Widths",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nIssue[\"Unequal Class Widths in Data\"]\nIssue --> Calc[\"Calculate Frequency Density = Frequency ÷ Class Width\"]\nCalc --> Plot[\"Plot Frequency Density on Y-axis instead of raw frequency\"]\nPlot --> Correct[\"Ensures correct proportional rectangular areas\"]",
+              "what_to_explain": "If class intervals are unequal (e.g., width 5 vs width 10), plotting raw frequency distorts area. We must divide frequency by class width first!",
+              "timing_and_cue": "Step 1: Show adjustment formula before drawing the corrected bars.",
+              "easy_analogy": "Adjusting map scales when different regions are mapped with different zoom factors.",
+              "search_image_query": "unequal class intervals histogram",
+              "search_video_query": "animated short video unequal class width histogram"
+            },
+            {
+              "concept_title": "Frequency Polygon: joins midpoints of consecutive rectangle tops (or plots frequencies against class marks) and closes to baseline at midpoints of adjacent zero-frequency classes",
+              "diagram_title": "Frequency Polygon Construction",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "polygon",
+              "what_to_make": "Polygon connecting class marks over a histogram.",
+              "what_to_explain": "By joining the midpoints of rectangle tops with straight lines and anchoring both ends to the baseline, we get a clean frequency polygon.",
+              "timing_and_cue": "Step 1: Plot midpoints over histogram and connect with straight line segments.",
+              "easy_analogy": "Connecting dot-to-dot points on a children's puzzle book.",
+              "search_image_query": "frequency polygon graph",
+              "search_video_query": "animated short video frequency polygon",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      3,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      7
+                    ],
+                    "to": [
+                      5,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      5
+                    ],
+                    "to": [
+                      7,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Frequency Curve: smooth freehand curve drawn as closely as possible through frequency polygon points",
+              "diagram_title": "Smooth Frequency Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve",
+              "what_to_make": "Smooth bell-shaped or skewed freehand curve passing through polygon vertices.",
+              "what_to_explain": "We smooth out the sharp zig-zag corners of the frequency polygon into a graceful freehand curve to show overall distribution trends.",
+              "timing_and_cue": "Step 1: Smooth the polygon jagged lines into a flowing curve.",
+              "easy_analogy": "Drawing a smooth roller coaster track over jagged scaffolding poles.",
+              "search_image_query": "frequency curve graph economics",
+              "search_video_query": "animated short video frequency curve",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      10,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Ogive (Cumulative Frequency Curve): 'Less than' (plotted against upper limits, never decreasing) and 'More than' (plotted against lower limits, never increasing); intersection gives Median",
+              "diagram_title": "Less Than & More Than Ogives (Median)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "ogive",
+              "what_to_make": "Intersecting cumulative frequency curves for median determination.",
+              "what_to_explain": "The 'Less than' ogive slopes upwards, the 'More than' ogive slopes downwards, and their exact crossing point gives us the graphical Median!",
+              "timing_and_cue": "Step 1: Plot upper and lower cumulative limits and find their intersection.",
+              "easy_analogy": "Two hikers walking up and down opposite sides of a hill until they cross paths at the midpoint pass.",
+              "search_image_query": "ogive curve cumulative frequency median",
+              "search_video_query": "animated short video ogives cumulative frequency curve",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      10
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Arithmetic Line Graph (Time Series Graph): time on X-axis and variable on Y-axis to study long-term trend, periodicity, and cyclicity",
+              "diagram_title": "Arithmetic Line (Time Series) Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Time series line graph showing variable values over years.",
+              "what_to_explain": "Time (years or months) is always plotted on the horizontal X-axis, while economic variables like GDP or inflation are on the vertical Y-axis.",
+              "timing_and_cue": "Step 1: Plot time on X-axis and connect data points chronologically.",
+              "easy_analogy": "Tracking stock market share prices day by day on a trading app chart.",
+              "search_image_query": "arithmetic line graph time series",
+              "search_video_query": "animated short video arithmetic line graph",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      5,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      3
+                    ],
+                    "to": [
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      7,
+                      8
+                    ],
+                    "to": [
+                      9,
+                      7
+                    ]
+                  }
+                ]
+              }
+            }
           ]
         }
       ]

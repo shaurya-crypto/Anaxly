@@ -1,0 +1,662 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Analysis of Financial Statements",
+      "session_count": 3,
+      "ncert_pdf_filename": "leac204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-08",
+          "2027-01-09",
+          "2027-01-10"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Comparative Statement of Profit & Loss",
+          "Comparative Balance Sheet",
+          "Common Size Statement of Profit & Loss",
+          "Common Size Balance Sheet",
+          "Horizontal vs Vertical Analysis",
+          "Limitations of Financial Analysis"
+        ],
+        "summary_60s": [
+          "Financial Statement Analysis is the critical evaluation of financial data (Balance Sheet and Statement of Profit & Loss) through methodical classification (Analysis) and explaining its meaning and significance (Interpretation).",
+          "Comparative Statements (Horizontal Analysis) compare two or more periods of the same firm by computing Absolute Change (Current Year − Previous Year) and Percentage Change ((Absolute Change ÷ Previous Year) × 100).",
+          "Common Size Statements (Vertical Analysis) express every item as a percentage of a common base (100): Revenue from Operations = 100 for Statement of Profit & Loss, and Total Assets or Total Equity & Liabilities = 100 for Balance Sheet.",
+          "Key stakeholders use financial analysis differently: Trade payables check short-term liquidity; Long-term lenders check solvency and interest/principal repayment capacity; Investors check profitability and capital structure; Labour unions check wage-increase capacity.",
+          "Trend Analysis expresses multi-year figures as percentages of a base year to track long-run direction; Ratio Analysis measures relationships between items; Cash Flow Analysis tracks actual cash inflows and outflows.",
+          "Major limitations: ignores price-level changes (inflation), ignores non-monetary qualitative factors, affected by window dressing and changes in accounting policies, and relies on historical cost concepts."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Horizontal Analysis and Vertical Analysis of financial statements.",
+            "answer": "Horizontal Analysis (Comparative Statements) compares financial data of two or more accounting periods side by side to show absolute and percentage changes over time (time-series). Vertical Analysis (Common Size Statements and Financial Ratios) expresses each item of a single period's statement as a percentage of a common base (Revenue from Operations or Total Assets = 100) to study structural composition and enable inter-firm comparison.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Horizontal Analysis (multi-period/comparative); 1 mark for Vertical Analysis (single-period/common base = 100/common size)."
+          },
+          {
+            "question": "If Revenue from Operations increases from ₹16,00,000 in 2015-16 to ₹20,00,000 in 2016-17, calculate the Absolute Change and Percentage Change.",
+            "answer": "Absolute Change = ₹20,00,000 − ₹16,00,000 = ₹4,00,000. Percentage Change = (₹4,00,000 ÷ ₹16,00,000) × 100 = 25%.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Absolute Change (₹4,00,000); 0.5 mark for formula; 1 mark for Percentage Change (25%)."
+          },
+          {
+            "question": "What is taken as the common base (100) in: (a) Common Size Statement of Profit and Loss, and (b) Common Size Balance Sheet?",
+            "answer": "(a) In a Common Size Statement of Profit and Loss, Revenue from Operations (Net Sales) is taken as 100. (b) In a Common Size Balance Sheet, Total Assets (or Total Equity and Liabilities) is taken as 100.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Revenue from Operations; 1 mark for Total Assets / Total Equity and Liabilities."
+          },
+          {
+            "question": "State the specific interest of Trade Payables and Long-term Lenders in analysing financial statements.",
+            "answer": "Trade payables evaluate the firm's short-term liquidity position to judge its ability to meet short-term claims and continued obligations. Long-term lenders assess long-term solvency, profitability over time, cash generation ability to pay interest and repay principal, and capital structure.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Trade payables (short-term liquidity); 1 mark for Long-term lenders (long-term solvency, interest & principal repayment)."
+          },
+          {
+            "question": "State any four limitations of Financial Statement Analysis.",
+            "answer": "1. Does not consider price-level changes (inflation). 2. May be misleading without knowledge of changes in accounting procedures/policies. 3. Considers monetary information alone while ignoring non-monetary aspects (e.g., management quality). 4. Based on historical accounting concepts, so it does not reflect the current position (and is vulnerable to window dressing).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each valid limitation from NCERT Section 4.7 (4 × 0.5 = 2 marks)."
+          },
+          {
+            "question": "In a Common Size Statement of Profit and Loss, Revenue from Operations is ₹25,00,000 and Employee Benefit Expenses are ₹8,25,000. What percentage will be shown against Employee Benefit Expenses?",
+            "answer": "Percentage = (₹8,25,000 ÷ ₹25,00,000) × 100 = 33%.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for formula (Item ÷ Revenue from Operations × 100); 1 mark for correct answer (33%)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 8: Analysis of Financial Statements\"] --> B[\"Module 1: Meaning & Tools\"]\nA --> C[\"Module 2: Comparative Statements\"]\nA --> D[\"Module 3: Common Size & Limitations\"]\nB --> B1[\"Analysis vs Interpretation\"]\nB --> B2[\"Stakeholder Users\"]\nB --> B3[\"Five Tools\"]\nC --> C1[\"Horizontal Analysis\"]\nC --> C2[\"Balance Sheet & P&L\"]\nD --> D1[\"Vertical Analysis\"]\nD --> D2[\"Limitations of Analysis\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Meaning, Significance, Objectives & Tools of Financial Analysis",
+          "description": "Master the conceptual foundation of Financial Statement Analysis (Section 4.1–4.4): distinguishing analysis from interpretation, stakeholder-specific significance, core objectives, and the five tools of financial analysis.",
+          "estimated_minutes": 40,
+          "key_concepts": [
+            "Financial Statement Analysis is the critical evaluation of financial information in the Balance Sheet and Statement of Profit & Loss to understand operations, profitability, financial health, and future prospects.",
+            "Analysis means simplification of financial data by methodical classification; Interpretation means explaining the meaning and significance of the data. Both are complementary.",
+            "Cross-sectional analysis compares a firm with other firms; Time-series analysis compares a firm's own performance over a period of time.",
+            "Different users analyse statements for different purposes: Finance managers (efficiency & control), Top management (overall resource efficiency & internal control), Trade payables (short-term liquidity), Lenders (long-term solvency & debt servicing), Investors (earnings, capital structure & buy/sell/hold decisions), Labour unions (wage increase capacity), and Economists/Government (economic conditions, taxation, price regulation).",
+            "Five Tools of Financial Analysis: (1) Comparative Statements (Horizontal Analysis), (2) Common Size Statements (Vertical Analysis), (3) Trend Analysis, (4) Ratio Analysis, and (5) Cash Flow Analysis."
+          ],
+          "subtopics": [
+            "4.1 Meaning of Analysis of Financial Statements (Analysis vs Interpretation; Cross-sectional vs Time-series)",
+            "4.2 Significance of Analysis of Financial Statements (Internal & External Users)",
+            "4.3 Objectives of Analysis of Financial Statements",
+            "4.4 Tools of Analysis of Financial Statements (Comparative, Common Size, Trend, Ratio, Cash Flow)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Financial Statement Analysis",
+              "definition": "The process of critical evaluation of the financial information contained in the financial statements in order to understand and make decisions regarding the operations of the firm. It is a study of relationship among various financial facts and figures and the interpretation thereof to assess financial health and future prospects.",
+              "si_units": "Qualitative & Quantitative (₹ / % / Ratios)"
+            },
+            {
+              "concept": "Analysis vs Interpretation",
+              "definition": "Analysis means simplification of financial data by methodical classification given in the financial statements. Interpretation means explaining the meaning and significance of the data. Analysis is useless without interpretation, and interpretation without analysis is difficult or impossible.",
+              "si_units": "Conceptual"
+            },
+            {
+              "concept": "Comparative Statements (Horizontal Analysis)",
+              "definition": "Statements showing the profitability and financial position of a firm for different periods of time in a comparative form to give an idea about the position of two or more periods, indicating trend and direction.",
+              "si_units": "₹ and %"
+            },
+            {
+              "concept": "Common Size Statements (Vertical Analysis)",
+              "definition": "Statements which indicate the relationship of different items of a financial statement with a common item by expressing each item as a percentage of that common item (base = 100), useful for both intra-firm and inter-firm comparisons.",
+              "si_units": "%"
+            },
+            {
+              "concept": "Trend Analysis",
+              "definition": "A technique of studying operational results and financial position over a series of years where the trend percentage is the percentage relationship that each item of different years bears to the same item in the base year.",
+              "si_units": "%"
+            },
+            {
+              "concept": "Ratio Analysis & Cash Flow Analysis",
+              "definition": "Ratio Analysis measures the significant relationship between various items of a Balance Sheet and Statement of Profit & Loss to assess profitability, solvency, and efficiency. Cash Flow Analysis refers to the analysis of actual movement of cash into (inflow) and out of (outflow) an organisation between two balance sheet dates.",
+              "si_units": "Ratios / Times / % / ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating 'Analysis' and 'Interpretation' as identical: Analysis is methodical classification/simplification of data, whereas Interpretation explains its meaning and impact.",
+            "Confusing Horizontal Analysis with Vertical Analysis: Comparative statements are Horizontal Analysis (across years), while Common Size statements are Vertical Analysis (within a single statement against a common base = 100).",
+            "Thinking financial analysis is only for external investors or creditors: Management and finance managers rely heavily on it for financial control, appraising performance, and evaluating internal control.",
+            "Assuming comparative figures are always valid: Comparative data is valid only when the same accounting principles are used across periods; any deviation must be disclosed as a footnote."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Textbook Section 4.4 & Test your Understanding – I & II",
+              "pdf_page": 5,
+              "exact_heading": "4.4 Tools of Analysis of Financial Statements & Test your Understanding – I",
+              "problem": "Identify the appropriate tool of financial analysis for each scenario and complete the NCERT Test your Understanding – I & II concepts: (a) Comparing a firm's Balance Sheet of 2015-16 and 2016-17 side by side; (b) Comparing two companies of different sizes in the same industry; (c) Studying Revenue from Operations over 5 consecutive years relative to Year 1; (d) Summarising causes for change in cash position between two Balance Sheet dates.",
+              "given": "Four analytical requirements corresponding to NCERT Section 4.4 tools (PDF pages 4–5) and Test your Understanding – I & II (PDF pages 5 & 16).",
+              "formula": "Tool Mapping: Multi-period side-by-side → Comparative Statements (Horizontal); Common base = 100 → Common Size Statements (Vertical); Multi-year base-year % → Trend Analysis; Cash inflows & outflows → Cash Flow Analysis.",
+              "substitution": "(a) 2015-16 vs 2016-17 side-by-side → Horizontal Analysis; (b) Different-sized firms → Vertical Analysis (Common Size); (c) 5-year series vs base year → Trend Percentage = (Current Year ÷ Base Year) × 100; (d) Cash movement → Cash Flow Statement.",
+              "calculation": "Test your Understanding – I Answers (PDF page 23): 1. Simplifying data; 2. Explaining the impact of data; 3. Horizontal analysis; 4. Vertical analysis; 5. Cash flow analysis.",
+              "finalAnswer": "(a) Comparative Statements (Horizontal Analysis); (b) Common Size Statements (Vertical Analysis); (c) Trend Analysis; (d) Cash Flow Analysis.",
+              "unit": "Conceptual Classification",
+              "visual_cue": "Horizontal = across columns (years); Vertical = down a column (common base 100)."
+            },
+            {
+              "source": "NCERT Textbook Section 4.2",
+              "pdf_page": 3,
+              "exact_heading": "4.2 Significance of Analysis of Financial Statements",
+              "problem": "A supplier of raw materials on 30-day credit, a bank considering a 10-year term loan, and a labour union negotiating annual wages all request the company's financial statements. Explain what each party specifically evaluates.",
+              "given": "Three external stakeholders from NCERT Section 4.2 (PDF pages 2–3): Trade payables (supplier), Long-term lenders (bank), and Labour unions.",
+              "formula": "Stakeholder Purpose Matching: Trade Payables → Short-term Liquidity; Long-term Lenders → Long-term Solvency & Cash Generation; Labour Unions → Wage Affordability & Productivity.",
+              "substitution": "1. Supplier (Trade Payable) checks ability to meet short-term obligations over a very short period. 2. Bank (Long-term Lender) checks profitability over time, cash generation to pay interest and repay principal, and capital structure. 3. Labour Union checks whether the firm can afford a wage increase now and absorb it via productivity or price rise.",
+              "calculation": "Each analyst uses different tools because their financial interests differ (liquidity vs solvency vs wage-paying capacity).",
+              "finalAnswer": "Trade Payables → Short-term liquidity; Long-term Lenders → Long-term solvency, interest/principal repayment & capital structure; Labour Unions → Capacity to afford and absorb wage increases.",
+              "unit": "Qualitative Analysis",
+              "visual_cue": "Short-term credit = Liquidity; Long-term debt = Solvency; Wages = Profitability & Productivity."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between 'Analysis' and 'Interpretation' of financial statements.",
+              "answer": "Analysis means simplification of financial data by methodical classification given in the financial statements. Interpretation means explaining the meaning and significance of the classified data. Both are complementary to each other.",
+              "marking_key": "1 mark for meaning of Analysis; 1 mark for meaning of Interpretation."
+            },
+            {
+              "question": "What is the difference between Cross-sectional Analysis and Time-series Analysis?",
+              "answer": "Cross-sectional analysis involves comparing a firm's financial performance with other firms in the same industry, whereas Time-series analysis involves comparing a firm's own performance over a period of time.",
+              "marking_key": "1 mark for Cross-sectional (inter-firm); 1 mark for Time-series (intra-firm over time)."
+            },
+            {
+              "question": "An Annual Report is issued by a company to whom, and what are its major parts?",
+              "answer": "An Annual Report is issued by a company to its Shareholders. Its major parts are the basic financial statements (Balance Sheet, Statement of Profit and Loss, and Cash Flow Statement) along with management's discussion of corporate performance and future prospects.",
+              "marking_key": "1 mark for Shareholders; 1 mark for basic financial statements + management discussion."
+            },
+            "Explain the NCERT accounting rule and board-exam application for: Financial Statement Analysis is the critical evaluation of financial information in the Balance Sheet and Statement of Profit & Loss to understand operations, profitability, financial health, and future prospects.",
+            "Explain the NCERT accounting rule and board-exam application for: Analysis means simplification of financial data by methodical classification; Interpretation means explaining the meaning and significance of the data. Both are complementary."
+          ],
+          "success_criteria": [
+            "Define Financial Statement Analysis and distinguish between Analysis and Interpretation.",
+            "Identify the specific analytical focus of all 7 stakeholder groups (Finance Manager, Top Management, Trade Payables, Lenders, Investors, Labour Unions, Economists/Govt).",
+            "State the 4 core objectives of financial statement analysis.",
+            "List and differentiate the 5 tools of financial analysis (Comparative, Common Size, Trend, Ratio, Cash Flow)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like running a kirana store requires you to look beyond total cash to see whether your grains or biscuits are making the real profit, financial analysis unpacks the balance sheet so stakeholders do not get fooled by mere turnover.",
+            "simple_rule_of_thumb": "Analysis simplifies the records, Interpretation gives meaning to the numbers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Financial Statement Analysis is the critical evaluation of financial information in the Balance Sheet and Statement of Profit & Loss to understand operations, profitability, financial health, and future prospects.",
+              "diagram_title": "Financial Statement Evaluation Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Raw Financial Statements\"] --> B[\"Critical Evaluation\"]\nB --> C[\"Operational Efficiency\"]\nD[\"Profitability Check\"] --> E[\"Future Prospects\"]",
+              "what_to_explain": "Notice how raw financial statements are processed through critical evaluation to reveal underlying operational efficiency and future prospects.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Medical health checkup report for a company.",
+              "search_image_query": "financial statement analysis flowchart",
+              "search_video_query": "animated short video financial statement analysis meaning"
+            },
+            {
+              "concept_title": "Analysis means simplification of financial data by methodical classification; Interpretation means explaining the meaning and significance of the data. Both are complementary.",
+              "diagram_title": "Analysis vs Interpretation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Basis, Analysis, Interpretation | Row 1: Meaning, Simplification of data, Explaining significance | Row 2: Nature, Technical and mechanical, Highly subjective and analytical | Row 3: Sequence, Done first, Follows analysis",
+              "what_to_explain": "We break down numbers mechanically in analysis, then decode their real-world story during interpretation.",
+              "timing_and_cue": "Step 2: Contrast both sides on the board",
+              "easy_analogy": "Extracting raw data points vs writing the final report.",
+              "search_image_query": "analysis versus interpretation table",
+              "search_video_query": "animated short video analysis vs interpretation accounting"
+            },
+            {
+              "concept_title": "Cross-sectional analysis compares a firm with other firms; Time-series analysis compares a firm's own performance over a period of time.",
+              "diagram_title": "Cross-Sectional vs Time-Series Analysis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Financial Comparison\"] --> B[\"Cross-sectional (Inter-firm)\"]\nA --> C[\"Time-series (Intra-firm)\"]\nB --> D[\"Compare with Competitor\"]\nC --> E[\"Compare with Past Years\"]",
+              "what_to_explain": "See how we either look sideways at rival firms or look backward across our own past years.",
+              "timing_and_cue": "Step 3: Connect comparative types",
+              "easy_analogy": "Comparing your exam marks with your benchmate versus comparing your own Class 11 and Class 12 marks.",
+              "search_image_query": "time series vs cross sectional analysis",
+              "search_video_query": "animated short video inter firm intra firm comparison"
+            },
+            {
+              "concept_title": "Different users analyse statements for different purposes: Finance managers (efficiency & control), Top management (overall resource efficiency & internal control), Trade payables (short-term liquidity), Lenders (long-term solvency & debt servicing), Investors (earnings, capital structure & buy/sell/hold decisions), Labour unions (wage increase capacity), and Economists/Government (economic conditions, taxation, price regulation).",
+              "diagram_title": "Stakeholder Information Needs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Stakeholders))\n  Trade_Payables\n    Short_Term_Liquidity\n  Lenders\n    Long_Term_Solvency\n  Investors\n    Profitability\n  Management\n    Internal_Control\n  Government\n    Tax_Regulation",
+              "what_to_explain": "Every stakeholder wears a different lens; lenders look at solvency while trade payables check immediate liquidity.",
+              "timing_and_cue": "Step 1: Map out stakeholder user groups",
+              "easy_analogy": "Different customers inspecting a house before buying or renting.",
+              "search_image_query": "users of financial statements mindmap",
+              "search_video_query": "animated short video stakeholders of financial statements"
+            },
+            {
+              "concept_title": "Five Tools of Financial Analysis: (1) Comparative Statements (Horizontal Analysis), (2) Common Size Statements (Vertical Analysis), (3) Trend Analysis, (4) Ratio Analysis, and (5) Cash Flow Analysis.",
+              "diagram_title": "Five Tools of Financial Analysis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Tools of Financial Analysis\"] --> B[\"Comparative Statements\"]\nA --> C[\"Common Size Statements\"]\nA --> D[\"Trend Analysis\"]\nA --> E[\"Ratio Analysis\"]\nA --> F[\"Cash Flow Analysis\"]",
+              "what_to_explain": "These five pillars constitute our complete toolkit for inspecting corporate health.",
+              "timing_and_cue": "Step 2: List the core analytical tools",
+              "easy_analogy": "Mechanic's toolset for checking car performance.",
+              "search_image_query": "tools of financial analysis flowchart",
+              "search_video_query": "animated short video five tools of financial analysis"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Comparative Statements — Balance Sheet & Statement of Profit and Loss",
+          "description": "Prepare and interpret Comparative Statements of Profit & Loss and Comparative Balance Sheets (NCERT Section 4.5) with exact 4-column computations: Previous Year, Current Year, Absolute Change, and Percentage Change.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Comparative Statements show financial data for two or more periods side by side along with Absolute Increase/Decrease and Percentage Increase/Decrease.",
+            "Column structure (Exhibit 4.1): Col 1: Particulars; Col 2: First/Previous Year (₹); Col 3: Second/Current Year (₹); Col 4: Absolute Increase (+) or Decrease (−) = Col 3 − Col 2; Col 5: Percentage Increase (+) or Decrease (−) = (Col 4 ÷ Col 2) × 100.",
+            "Always list the Previous Year first (Col 2) and Current Year second (Col 3), even if the question prints the Current Year column first!",
+            "Decreases are shown in brackets, e.g., (1,00,000) and (50%) or with a minus sign.",
+            "In a Comparative Statement of Profit & Loss, compute Profit Before Tax (Total Revenue − Total Expenses), then deduct Tax (at the respective year's tax rate) to arrive at Profit After Tax."
+          ],
+          "subtopics": [
+            "4.5 Meaning & 3-Step Procedure for Comparative Statements (Exhibit 4.1)",
+            "Comparative Statement of Profit & Loss (Illustrations 1 & 2; Exercise Q3 & Q4)",
+            "Comparative Balance Sheet (Illustrations 3 & 4; Exercise Q1 & Q2)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Absolute Change (Column 4)",
+              "definition": "The rupee difference obtained by subtracting the first/previous year figure (Col. 2) from the second/current year figure (Col. 3), indicated as increase (+) or decrease (−).",
+              "si_units": "₹ (or ₹ in Lakhs)"
+            },
+            {
+              "concept": "Percentage Change (Column 5)",
+              "definition": "The relative change calculated by dividing Absolute Increase or Decrease (Col. 4) by the First Year absolute figure (Col. 2) and multiplying by 100.",
+              "si_units": "%"
+            }
+          ],
+          "common_misconceptions": [
+            "Dividing Absolute Change by the Current Year (Col. 3) instead of the Previous Year (Col. 2): Percentage change is ALWAYS (Col. 4 ÷ Col. 2) × 100.",
+            "Copying columns in the exact order given in the question when the question lists 2017 before 2016: Always rearrange so Previous Year (2016) is Col. 2 and Current Year (2017) is Col. 3.",
+            "Applying the same tax percentage to both years without checking: In Illustration 1, tax is 35% in 2015-16 and 40% in 2016-17; always apply each year's respective tax rate to that year's Profit Before Tax.",
+            "Including personal/non-business losses in Company P&L (Exercise Q4): 'Loss on sale of personal car' is not a business expense of the company and must be excluded."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 1",
+              "pdf_page": 7,
+              "exact_heading": "Illustration 1",
+              "problem": "Convert the Statement of Profit and Loss of BCR Co. Ltd. into a Comparative Statement of Profit and Loss for 2015-16 and 2016-17. Given: Revenue from operations ₹60,00,000 (2015-16) and ₹75,00,000 (2016-17); Other incomes ₹1,50,000 and ₹1,20,000; Expenses ₹44,00,000 and ₹50,60,000; Income tax 35% and 40%.",
+              "given": "2015-16: Revenue = ₹60,00,000, Other Income = ₹1,50,000, Expenses = ₹44,00,000, Tax = 35%. 2016-17: Revenue = ₹75,00,000, Other Income = ₹1,20,000, Expenses = ₹50,60,000, Tax = 40%.",
+              "formula": "Absolute Change = Current Year (2016-17) − Previous Year (2015-16); Percentage Change = (Absolute Change ÷ Previous Year) × 100; Total Revenue = Revenue from Operations + Other Income; PBT = Total Revenue − Expenses; PAT = PBT − Tax.",
+              "substitution": "1. Revenue from operations: Change = 75,00,000 − 60,00,000 = 15,00,000; % = (15,00,000 ÷ 60,00,000) × 100 = 25.00%.\n2. Other incomes: Change = 1,20,000 − 1,50,000 = (30,000); % = (−30,000 ÷ 1,50,000) × 100 = (20.00%).\n3. Total Revenue: 2015-16 = 61,50,000; 2016-17 = 76,20,000; Change = 14,70,000; % = (14,70,000 ÷ 61,50,000) × 100 = 23.90%.\n4. Less Expenses: Change = 50,60,000 − 44,00,000 = 6,60,000; % = (6,60,000 ÷ 44,00,000) × 100 = 15.00%.\n5. Profit before tax (PBT): 2015-16 = 17,50,000; 2016-17 = 25,60,000; Change = 8,10,000; % = (8,10,000 ÷ 17,50,000) × 100 = 46.29%.\n6. Less Tax: 2015-16 = 35% of 17,50,000 = 6,12,500; 2016-17 = 40% of 25,60,000 = 10,24,000; Change = 4,11,500; % = (4,11,500 ÷ 6,12,500) × 100 = 67.18%.\n7. Profit after tax (PAT): 2015-16 = 11,37,500; 2016-17 = 15,36,000; Change = 3,98,500; % = (3,98,500 ÷ 11,37,500) × 100 = 35.03%.",
+              "calculation": "Note: In the NCERT printed table, Other incomes change is shown without brackets as 30,000 and 20.00%, though 1,20,000 − 1,50,000 = −30,000 (−20.00%), which is why Total Revenue increases by 14,70,000 (15,00,000 − 30,000). PAT rises from ₹11,37,500 to ₹15,36,000 (+₹3,98,500 or +35.03%).",
+              "finalAnswer": "Profit After Tax increased from ₹11,37,500 (2015-16) to ₹15,36,000 (2016-17), an Absolute Increase of ₹3,98,500 and Percentage Increase of 35.03%.",
+              "unit": "₹ and %",
+              "visual_cue": "5-column table: Particulars | 2015-16 (₹) | 2016-17 (₹) | Absolute Change (₹) | % Change."
+            },
+            {
+              "source": "NCERT Illustration 2",
+              "pdf_page": 8,
+              "exact_heading": "Illustration 2",
+              "problem": "From the Statement of Profit and Loss of Madhu Co. Ltd., prepare a Comparative Statement of Profit and Loss for the years ended March 31, 2016 and 2017. Given: Revenue from operations ₹16,00,000 and ₹20,00,000; Employee benefit expenses ₹8,00,000 and ₹10,00,000; Other expenses ₹2,00,000 and ₹1,00,000; Tax rate 40%.",
+              "given": "2015-16: Revenue = ₹16,00,000, Employee benefit = ₹8,00,000, Other expenses = ₹2,00,000. 2016-17: Revenue = ₹20,00,000, Employee benefit = ₹10,00,000, Other expenses = ₹1,00,000. Tax rate = 40% for both years.",
+              "formula": "Absolute Change = 2016-17 − 2015-16; % Change = (Absolute Change ÷ 2015-16) × 100; PBT = Revenue − Total Expenses; PAT = PBT − 40% Tax.",
+              "substitution": "1. Revenue from operations: 16,00,000 → 20,00,000 | +4,00,000 | +25%\n2. Employee benefit expenses: 8,00,000 → 10,00,000 | +2,00,000 | +25%\n3. Other expenses: 2,00,000 → 1,00,000 | (1,00,000) | (50%)\n4. Profit before tax: (16,00,000 − 10,00,000) = 6,00,000 → (20,00,000 − 11,00,000) = 9,00,000 | +3,00,000 | +50%\n5. Less Tax @ 40%: 2,40,000 → 3,60,000 | +1,20,000 | +50%\n6. Profit after tax: 3,60,000 → 5,40,000 | +1,80,000 | +50%.",
+              "calculation": "Because Other expenses fell by 50% while Revenue grew by 25%, PBT, Tax, and PAT all grew by 50%.",
+              "finalAnswer": "Profit After Tax increased from ₹3,60,000 to ₹5,40,000, an Absolute Increase of ₹1,80,000 (+50%).",
+              "unit": "₹ and %",
+              "visual_cue": "Show negative changes in brackets: (1,00,000) and (50%)."
+            },
+            {
+              "source": "NCERT Illustration 3",
+              "pdf_page": 9,
+              "exact_heading": "Illustration 3",
+              "problem": "Prepare a Comparative Balance Sheet of J. Ltd. as at March 31, 2016 and 2017 (figures in ₹ Lakhs). Given (2016 → 2017): Share capital ₹15L → ₹20L; Reserve & surplus ₹4L → ₹3L; Long-term borrowings ₹6L → ₹9L; Trade payables ₹2L → ₹3L. Assets: Tangible assets ₹15L → ₹20L; Intangible assets ₹6L → ₹9L; Inventories ₹4L → ₹3L; Cash & cash equivalents ₹2L → ₹3L.",
+              "given": "Balance Sheet figures as at March 31, 2016 (Previous Year) and March 31, 2017 (Current Year), Total = ₹27 Lakhs (2016) and ₹35 Lakhs (2017). Note: Question prints 2017 before 2016; rearrange 2016 first.",
+              "formula": "Absolute Change = March 31, 2017 − March 31, 2016; Percentage Change = (Absolute Change ÷ March 31, 2016) × 100.",
+              "substitution": "Equity & Liabilities (₹ in Lakhs):\n• Share capital: 15 → 20 | +5 | +33.33%\n• Reserve & surplus: 4 → 3 | (1) | (25%)\n• Long-term borrowings: 6 → 9 | +3 | +50%\n• Trade payables: 2 → 3 | +1 | +50%\n• Total Equity & Liabilities: 27 → 35 | +8 | +29.63%\nAssets (₹ in Lakhs):\n• Tangible assets: 15 → 20 | +5 | +33.33%\n• Intangible assets: 6 → 9 | +3 | +50%\n• Inventories: 4 → 3 | (1) | (25%)\n• Cash & cash equivalents: 2 → 3 | +1 | +50%\n• Total Assets: 27 → 35 | +8 | +29.63%.",
+              "calculation": "(8 ÷ 27) × 100 = 29.6296% → 29.63%. Total Equity & Liabilities matches Total Assets in all four numerical columns (27, 35, +8, +29.63%).",
+              "finalAnswer": "Total Balance Sheet size increased from ₹27 Lakhs to ₹35 Lakhs, an Absolute Increase of ₹8 Lakhs (+29.63%).",
+              "unit": "₹ in Lakhs and %",
+              "visual_cue": "Always put 2016 in Col 2 and 2017 in Col 3; verify Total Assets = Total Equity & Liabilities."
+            },
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 4",
+              "problem": "From the Balance Sheets of Amrit Limited as at March 31, 2016 and 2017, prepare a Comparative Balance Sheet. Given (2016 → 2017): Share capital ₹15L → ₹20L; Reserves & surplus ₹14L → ₹13L; Long-term borrowings ₹16L → ₹19L; Trade payables ₹2L → ₹3L. Assets: Tangible assets ₹15L → ₹20L; Intangible assets ₹16L → ₹19L; Inventories ₹14L → ₹13L; Cash & cash equivalents ₹2L → ₹3L.",
+              "given": "Balance Sheet figures as at March 31, 2016 (Total ₹47 Lakhs) and March 31, 2017 (Total ₹55 Lakhs).",
+              "formula": "Absolute Change = 2017 − 2016; Percentage Change = (Absolute Change ÷ 2016) × 100.",
+              "substitution": "Equity & Liabilities (₹ in Lakhs):\n• Share capital: 15 → 20 | +5 | +33.33%\n• Reserves & surplus: 14 → 13 | (1) | (7.14%)\n• Long-term borrowings: 16 → 19 | +3 | +18.75%\n• Trade payables: 2 → 3 | +1 | +50%\n• Total: 47 → 55 | +8 | +17.02%\nAssets (₹ in Lakhs):\n• Tangible assets: 15 → 20 | +5 | +33.33%\n• Intangible assets: 16 → 19 | +3 | +18.75%\n• Inventories: 14 → 13 | (1) | (7.14%)\n• Cash & Cash Equivalents: 2 → 3 | +1 | +50%\n• Total: 47 → 55 | +8 | +17.02%.",
+              "calculation": "Reserves & surplus & Inventories: (−1 ÷ 14) × 100 = −7.14%. Long-term borrowings & Intangible assets: (3 ÷ 16) × 100 = 18.75%. Total: (8 ÷ 47) × 100 = 17.02%.",
+              "finalAnswer": "Total Balance Sheet size increased from ₹47 Lakhs to ₹55 Lakhs, an Absolute Increase of ₹8 Lakhs (+17.02%).",
+              "unit": "₹ in Lakhs and %",
+              "visual_cue": "Express in ₹ Lakhs for clean presentation when all figures are exact multiples of 1,00,000."
+            },
+            {
+              "source": "NCERT Back Exercise Numerical Question 1",
+              "pdf_page": 19,
+              "exact_heading": "Numerical Questions — Q1 (Alpha Ltd.)",
+              "problem": "Prepare a Comparative Balance Sheet of Alpha Ltd. as at March 31, 2016 and 2017. Equity & Liabilities (2016 → 2017): Share Capital ₹2,00,000 → ₹4,00,000; Reserve & Surplus ₹1,00,000 → ₹1,50,000; Long Term Borrowings ₹2,00,000 → ₹3,00,000; Short Term Borrowings ₹50,000 → ₹70,000; Trade Payables ₹30,000 → ₹60,000; Other Current Liabilities ₹20,000 → ₹10,000; Short Term Provisions ₹20,000 → ₹20,000. Assets: Fixed Assets ₹2,00,000 → ₹5,00,000; Non-Current Investments ₹1,00,000 → ₹1,25,000; Current Investments ₹60,000 → ₹80,000; Inventories ₹1,35,000 → ₹1,55,000; Trade Receivables ₹60,000 → ₹90,000; Cash & Cash Equivalents ₹25,000 → ₹10,000; Short Term Loans & Advances ₹40,000 → ₹60,000.",
+              "given": "2016 Total = ₹6,20,000; 2017 Total = ₹10,20,000 (Note: Equity & Liabilities items sum to 4,00,000 + 1,50,000 + 3,00,000 + 70,000 + 60,000 + 10,000 + 20,000 = ₹10,10,000 in NCERT print, while Total is printed as ₹10,20,000 matching Assets sum of ₹10,20,000).",
+              "formula": "Absolute Change = 2017 − 2016; Percentage Change = (Absolute Change ÷ 2016) × 100.",
+              "substitution": "Equity & Liabilities:\n• Share Capital: 2,00,000 → 4,00,000 | +2,00,000 | +100%\n• Reserve & Surplus: 1,00,000 → 1,50,000 | +50,000 | +50%\n• Long Term Borrowings: 2,00,000 → 3,00,000 | +1,00,000 | +50%\n• Short Term Borrowings: 50,000 → 70,000 | +20,000 | +40%\n• Trade Payables: 30,000 → 60,000 | +30,000 | +100%\n• Other Current Liabilities: 20,000 → 10,000 | (10,000) | (50%)\n• Short Term Provisions: 20,000 → 20,000 | Nil | Nil\n• Total: 6,20,000 → 10,20,000 (as per printed total; sum of lines = 10,10,000) | +4,00,000 | +64.52%\nAssets:\n• Fixed Assets: 2,00,000 → 5,00,000 | +3,00,000 | +150%\n• Non-Current Investments: 1,00,000 → 1,25,000 | +25,000 | +25%\n• Current Investments: 60,000 → 80,000 | +20,000 | +33.33%\n• Inventories: 1,35,000 → 1,55,000 | +20,000 | +14.81%\n• Trade Receivables: 60,000 → 90,000 | +30,000 | +50%\n• Cash & Cash Equivalents: 25,000 → 10,000 | (15,000) | (60%)\n• Short Term Loans & Advances: 40,000 → 60,000 | +20,000 | +50%\n• Total Assets: 6,20,000 → 10,20,000 | +4,00,000 | +64.52%.",
+              "calculation": "Assets Total Change: (4,00,000 ÷ 6,20,000) × 100 = 64.52%. Cash & Cash Equivalents decreased by (15,000 ÷ 25,000) × 100 = (60%).",
+              "finalAnswer": "Total Assets increased from ₹6,20,000 to ₹10,20,000, an Absolute Increase of ₹4,00,000 (+64.52%).",
+              "unit": "₹ and %",
+              "visual_cue": "When an item has zero change (Short Term Provisions: 20,000 → 20,000), write '—' or 'Nil' in both change columns."
+            },
+            {
+              "source": "NCERT Back Exercise Numerical Question 2",
+              "pdf_page": 20,
+              "exact_heading": "Numerical Questions — Q2 (Beta Ltd.)",
+              "problem": "Prepare a Comparative Balance Sheet of Beta Ltd. as at March 31, 2016 and 2017. Equity & Liabilities (2016 → 2017): Share Capital ₹4,00,000 → ₹3,00,000; Reserves & Surplus ₹1,50,000 → ₹1,00,000; Long term IDBI ₹3,00,000 → ₹1,00,000; Short term borrowings ₹70,000 → ₹50,000; Trade payables ₹60,000 → ₹30,000; Other current liabilities ₹1,10,000 → ₹1,00,000; Short term provisions ₹10,000 → ₹20,000. Assets: Fixed Assets ₹4,00,000 → ₹2,20,000; Non-current Investments ₹2,25,000 → ₹1,00,000; Current Investments ₹80,000 → ₹60,000; Inventories ₹1,05,000 → ₹90,000; Trade Receivables ₹90,000 → ₹60,000; Cash & Cash Equivalents ₹1,00,000 → ₹85,000; Short term loans & Advances ₹1,00,000 → ₹85,000.",
+              "given": "2016 Total = ₹11,00,000 (NCERT prints '1,10,000' under Equity & Liabilities as a typo for 11,00,000); 2017 Total = ₹7,00,000.",
+              "formula": "Absolute Change = 2017 − 2016; Percentage Change = (Absolute Change ÷ 2016) × 100.",
+              "substitution": "Equity & Liabilities:\n• Share Capital: 4,00,000 → 3,00,000 | (1,00,000) | (25%)\n• Reserves & surplus: 1,50,000 → 1,00,000 | (50,000) | (33.33%)\n• Long term IDBI: 3,00,000 → 1,00,000 | (2,00,000) | (66.67%)\n• Short term borrowings: 70,000 → 50,000 | (20,000) | (28.57%)\n• Trade payables: 60,000 → 30,000 | (30,000) | (50%)\n• Other current liabilities: 1,10,000 → 1,00,000 | (10,000) | (9.09%)\n• Short term provisions: 10,000 → 20,000 | +10,000 | +100%\n• Total: 11,00,000 → 7,00,000 | (4,00,000) | (36.36%)\nAssets:\n• Fixed Assets: 4,00,000 → 2,20,000 | (1,80,000) | (45%)\n• Non-current Investments: 2,25,000 → 1,00,000 | (1,25,000) | (55.56%)\n• Current Investments: 80,000 → 60,000 | (20,000) | (25%)\n• Inventories: 1,05,000 → 90,000 | (15,000) | (14.29%)\n• Trade Receivables: 90,000 → 60,000 | (30,000) | (33.33%)\n• Cash & Cash Equivalents: 1,00,000 → 85,000 | (15,000) | (15%)\n• Short term loans & Advances: 1,00,000 → 85,000 | (15,000) | (15%)\n• Total Assets: 11,00,000 → 7,00,000 | (4,00,000) | (36.36%).",
+              "calculation": "Total Change = (7,00,000 − 11,00,000) = −₹4,00,000; % Change = (−4,00,000 ÷ 11,00,000) × 100 = −36.36%.",
+              "finalAnswer": "Total Balance Sheet size decreased from ₹11,00,000 to ₹7,00,000, an Absolute Decrease of ₹4,00,000 (−36.36%).",
+              "unit": "₹ and %",
+              "visual_cue": "Most items show decreases; use parentheses consistently for all negative absolute and percentage changes."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "In a Comparative Statement, if Previous Year's Trade Payables were ₹2,00,000 and Current Year's Trade Payables are ₹3,00,000, what is the Absolute Change and Percentage Change?",
+              "answer": "Absolute Change = ₹3,00,000 − ₹2,00,000 = ₹1,00,000. Percentage Change = (₹1,00,000 ÷ ₹2,00,000) × 100 = 50%.",
+              "marking_key": "0.5 mark for Absolute Change; 0.5 mark for Percentage Change."
+            },
+            {
+              "question": "Why must the same accounting principles be followed across the years being compared in Comparative Statements?",
+              "answer": "Financial data is comparable only when the same accounting principles are used across periods; otherwise, changes may reflect policy differences rather than real performance. Any deviation must be disclosed as a footnote.",
+              "marking_key": "1 mark for comparability condition; 1 mark for footnote disclosure."
+            },
+            {
+              "question": "How is a decrease in an item represented in a Comparative Statement?",
+              "answer": "A decrease in an item is shown with a minus sign or enclosed in brackets in both the Absolute Increase/Decrease column and the Percentage Increase/Decrease column.",
+              "marking_key": "1 mark for minus sign or brackets in both change columns."
+            },
+            "Explain the NCERT accounting rule and board-exam application for: Comparative Statements show financial data for two or more periods side by side along with Absolute Increase/Decrease and Percentage Increase/Decrease.",
+            "Explain the NCERT accounting rule and board-exam application for: Column structure (Exhibit 4.1): Col 1: Particulars; Col 2: First/Previous Year (₹); Col 3: Second/Current Year (₹); Col 4: Absolute Increase (+) or Decrease (−) = Col 3 − Col 2; Col 5: Percentage Increase (+) or Decrease (−) = (Col 4 ÷ Col 2) × 100."
+          ],
+          "success_criteria": [
+            "Arrange Comparative Statements with Previous Year in Column 2 and Current Year in Column 3.",
+            "Calculate Absolute Change (Col 3 − Col 2) and Percentage Change ((Col 4 ÷ Col 2) × 100) accurately to two decimal places.",
+            "Prepare a complete Comparative Statement of Profit and Loss including PBT, Tax, and PAT.",
+            "Prepare a complete Comparative Balance Sheet verifying that Total Equity & Liabilities equals Total Assets in every column."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Comparing your monthly expenses this year with last year using a UPI ledger instantly reveals whether your party budget shot up or your savings improved.",
+            "simple_rule_of_thumb": "Percentage Change equals Absolute Change divided by Previous Year multiplied by 100.",
+            "board_flow": "Step 1 4-Column Layout -> Step 2 Formula Application -> Step 3 Tax Adjustment Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Comparative Statements show financial data for two or more periods side by side along with Absolute Increase/Decrease and Percentage Increase/Decrease.",
+              "diagram_title": "Comparative Statement Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Particulars, Previous Year (A), Current Year (B), Absolute Change (B - A), Percentage Change ((B - A) / A * 100) | Row 1: Revenue from Ops, 10,00,000, 15,00,000, +5,00,000, +50.00% | Row 2: Expenses, 6,00,000, 9,00,000, +3,00,000, +50.00%",
+              "what_to_explain": "Note how we line up the past year and current year side by side before calculating absolute and percentage variances.",
+              "timing_and_cue": "Step 1: Set up the 5-column ledger layout",
+              "easy_analogy": "Comparing last year's cricket scorecard with this year's tournament scorecard.",
+              "search_image_query": "comparative balance sheet format",
+              "search_video_query": "animated short video comparative financial statements"
+            },
+            {
+              "concept_title": "Column structure (Exhibit 4.1): Col 1: Particulars; Col 2: First/Previous Year (₹); Col 3: Second/Current Year (₹); Col 4: Absolute Increase (+) or Decrease (−) = Col 3 − Col 2; Col 5: Percentage Increase (+) or Decrease (−) = (Col 4 ÷ Col 2) × 100.",
+              "diagram_title": "Horizontal Analysis Calculation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Col 2 (Prev Year) & Col 3 (Curr Year)\"] --> B[\"Col 4 = Col 3 minus Col 2\"]\nB --> C[\"Col 5 = (Col 4 divided by Col 2) times 100\"]",
+              "what_to_explain": "Always subtract the previous year from the current year to get absolute change, then divide by the previous year base.",
+              "timing_and_cue": "Step 2: Demonstrate the step-by-step formula",
+              "easy_analogy": "Calculating percentage hike in pocket money.",
+              "search_image_query": "horizontal analysis formula calculation",
+              "search_video_query": "animated short video comparative statement calculation steps"
+            },
+            {
+              "concept_title": "Always list the Previous Year first (Col 2) and Current Year second (Col 3), even if the question prints the Current Year column first!",
+              "diagram_title": "Column Ordering Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Exam Question gives Curr Year first\"] --> B[\"Rearrange in Answer Table\"]\nB --> C[\"Col 2: Previous Year\"]\nB --> D[\"Col 3: Current Year\"]",
+              "what_to_explain": "Never fall for exam traps where columns are swapped; always put the previous year first.",
+              "timing_and_cue": "Step 3: Highlight common student error",
+              "easy_analogy": "Sorting a timeline chronologically from past to present.",
+              "search_image_query": "comparative statement previous year current year sequence",
+              "search_video_query": "animated short video common mistakes in comparative statements"
+            },
+            {
+              "concept_title": "Decreases are shown in brackets, e.g., (1,00,000) and (50%) or with a minus sign.",
+              "diagram_title": "Negative Variance Notation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Item, Prev Year, Curr Year, Absolute Change, Percentage Change | Row 1: Net Profit, 2,00,000, 1,50,000, (50,000), (25.00%)",
+              "what_to_explain": "Reductions in figures or negative answers must always be enclosed in brackets.",
+              "timing_and_cue": "Step 1: Emphasize accounting bracket notation",
+              "easy_analogy": "Showing a bank account deficit in red brackets.",
+              "search_image_query": "accounting negative bracket notation",
+              "search_video_query": "animated short video negative figures in comparative statements"
+            },
+            {
+              "concept_title": "In a Comparative Statement of Profit & Loss, compute Profit Before Tax (Total Revenue − Total Expenses), then deduct Tax (at the respective year's tax rate) to arrive at Profit After Tax.",
+              "diagram_title": "P&L Statement Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Revenue\"] --> B[\"Less: Total Expenses\"]\nB --> C[\"Profit Before Tax\"]\nC --> D[\"Less: Tax at Rate\"]\nD --> E[\"Profit After Tax\"]",
+              "what_to_explain": "Follow the exact hierarchy: find profit before tax first, subtract tax, and land at profit after tax.",
+              "timing_and_cue": "Step 2: Trace profit and tax workflow",
+              "easy_analogy": "Calculating net salary after taxes from gross salary.",
+              "search_image_query": "comparative statement of profit and loss format",
+              "search_video_query": "animated short video comparative profit and loss statement"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Common Size Statements & Limitations of Financial Analysis",
+          "description": "Master Common Size Statements (Vertical Analysis) for both Statement of Profit & Loss and Balance Sheet (Section 4.6), inter-firm vs intra-firm comparison, and Limitations of Financial Analysis (Section 4.7).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Common Size Statement (Component Percentage Statement / Vertical Analysis) expresses every item as a percentage of a common base (100).",
+            "In a Common Size Statement of Profit and Loss, Revenue from Operations (Net Sales) = 100. Every income and expense item is expressed as: (Item ÷ Revenue from Operations) × 100.",
+            "In a Common Size Balance Sheet, Total Assets (or Total Equity and Liabilities) = 100. Every asset and liability item is expressed as: (Item ÷ Total Assets) × 100.",
+            "Common Size Statements allow comparison of companies of different sizes in the same industry (inter-firm comparison) as well as structural changes over time within the same company (intra-firm comparison).",
+            "Limitations of Financial Analysis (Section 4.7): (1) Ignores price-level changes, (2) Misleading without knowledge of changes in accounting procedures, (3) Just a study of company reports, (4) Considers monetary information alone and ignores non-monetary aspects, (5) Based on historical accounting concepts so does not reflect current position, and (6) Affected by window dressing and personal judgement."
+          ],
+          "subtopics": [
+            "4.6 Meaning & Procedure of Common Size Statements (Exhibit 4.2)",
+            "Common Size Statement of Profit & Loss (Illustrations 5 & 6; Exercise Q5)",
+            "Common Size Balance Sheet (Illustration 7; Exercise Q6 — Inter-firm Comparison)",
+            "4.7 Limitations of Financial Analysis"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Common Size Statement (Component Percentage Statement)",
+              "definition": "A financial tool for studying key changes and trends in financial position and operational results where each item in the statement is stated as a percentage of the aggregate or revenue from operations of which that item is a part (base = 100).",
+              "si_units": "%"
+            },
+            {
+              "concept": "Window Dressing",
+              "definition": "Manipulation or presentation of financial statements in a way that shows a better financial position than the actual position, which is a key limitation analysts must guard against.",
+              "si_units": "Qualitative"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Total Revenue (Revenue from Operations + Other Income) as the base 100 in a Common Size Statement of Profit & Loss: The base is ALWAYS Revenue from Operations (Net Sales) = 100, so Total Revenue is > 100% when Other Income is present (e.g., 113% in Illustration 6).",
+            "Treating Wages or Depreciation separately when they are already included in Cost of Goods Sold or Operating Expenses (Illustration 5): Read footnotes carefully — if Wages is part of COGS and Depreciation is part of Operating Expenses, do not deduct them a second time.",
+            "Assuming Common Size Statements only compare two years of the same firm: They are especially powerful for Inter-Firm Comparison of companies of very different sizes (e.g., Exercise Q6: Aditya Ltd. ₹10,00,000 vs Anjali Ltd. ₹12,00,000)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 5",
+              "problem": "Prepare a Common Size Income Statement for the years ended March 31, 2016 and March 31, 2017. Given (2015-16 → 2016-17): Revenue from operations ₹25,00,000 → ₹18,00,000; Cost of goods sold ₹12,00,000 → ₹10,00,000; Operating expenses ₹1,20,000 → ₹80,000; Non-operating expenses ₹15,000 → ₹12,000; Depreciation ₹40,000 → ₹20,000 (part of operating expenses); Wages ₹20,000 → ₹10,000 (part of COGS).",
+              "given": "2015-16 Revenue = ₹25,00,000; 2016-17 Revenue = ₹18,00,000. Wages is already included in COGS; Depreciation is already included in Operating Expenses.",
+              "formula": "Common Size % = (Item Amount ÷ Revenue from Operations) × 100.",
+              "substitution": "2015-16 (% of ₹25,00,000):\n• Revenue from operations: 25,00,000 → 100.00%\n• Less COGS: 12,00,000 → (12,00,000 ÷ 25,00,000) × 100 = 48.00%\n• Gross Profit: 13,00,000 → 52.00%\n• Less Operating Expenses: 1,20,000 → (1,20,000 ÷ 25,00,000) × 100 = 4.80%\n• Operating Income: 11,80,000 → 47.20%\n• Less Non-Operating Expenses: 15,000 → (15,000 ÷ 25,00,000) × 100 = 0.60%\n• Profit: 11,65,000 → 46.60%\n\n2016-17 (% of ₹18,00,000):\n• Revenue from operations: 18,00,000 → 100.00%\n• Less COGS: 10,00,000 → (10,00,000 ÷ 18,00,000) × 100 = 55.56%\n• Gross Profit: 8,00,000 → 44.44%\n• Less Operating Expenses: 80,000 → (80,000 ÷ 18,00,000) × 100 = 4.44%\n• Operating Income: 7,20,000 → 40.00%\n• Less Non-Operating Expenses: 12,000 → (12,000 ÷ 18,00,000) × 100 = 0.67%\n• Profit: 7,08,000 → 39.33%.",
+              "calculation": "Rearrange 2015-16 before 2016-17. Do not double-count Wages or Depreciation.",
+              "finalAnswer": "Profit as a % of Net Sales fell from 46.60% (₹11,65,000) in 2015-16 to 39.33% (₹7,08,000) in 2016-17, mainly because COGS rose from 48% to 55.56%.",
+              "unit": "₹ and %",
+              "visual_cue": "Base = Revenue from Operations (100%); check that Profit % = Operating Income % − Non-Operating Expenses %."
+            },
+            {
+              "source": "NCERT Illustration 6",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 6",
+              "problem": "Prepare a Common Size Statement of Profit and Loss for 2015-16 and 2016-17. Given (2015-16 → 2016-17): Revenue from operations ₹25,00,000 → ₹20,00,000; Other income ₹3,25,000 → ₹2,50,000; Employee benefit expenses ₹8,25,000 → ₹4,50,000; Other expenses ₹2,00,000 → ₹1,00,000; Income tax (% of PBT) 30% → 20%.",
+              "given": "2015-16 Revenue = ₹25,00,000, Tax = 30%; 2016-17 Revenue = ₹20,00,000, Tax = 20%.",
+              "formula": "Common Size % = (Item Amount ÷ Revenue from Operations) × 100. Note: Tax is calculated on Profit Before Tax, then expressed as a % of Revenue from Operations.",
+              "substitution": "2015-16 (% of ₹25,00,000):\n• Revenue from Operations: 25,00,000 → 100%\n• Add Other Income: 3,25,000 → 13%\n• Total Revenue: 28,25,000 → 113%\n• Less Employee benefit expenses: 8,25,000 → 33%\n• Less Other expenses: 2,00,000 → 8%\n• Profit before tax: 18,00,000 → 72%\n• Less Tax (30% of 18,00,000): 5,40,000 → (5,40,000 ÷ 25,00,000) × 100 = 21.6%\n• Profit after tax: 12,60,000 → 50.4%\n\n2016-17 (% of ₹20,00,000):\n• Revenue from Operations: 20,00,000 → 100%\n• Add Other Income: 2,50,000 → 12.5%\n• Total Revenue: 22,50,000 → 112.5%\n• Less Employee benefit expenses: 4,50,000 → 22.5%\n• Less Other expenses: 1,00,000 → 5%\n• Profit before tax: 17,00,000 → 85%\n• Less Tax (20% of 17,00,000): 3,40,000 → (3,40,000 ÷ 20,00,000) × 100 = 17%\n• Profit after tax: 13,60,000 → 68%.",
+              "calculation": "Notice Total Revenue is 113% and 112.5% because Revenue from Operations (not Total Revenue) is the 100% base.",
+              "finalAnswer": "Profit After Tax improved from 50.4% (₹12,60,000) in 2015-16 to 68% (₹13,60,000) in 2016-17.",
+              "unit": "₹ and %",
+              "visual_cue": "Tax is computed on PBT, but its Common Size % is still divided by Revenue from Operations!"
+            },
+            {
+              "source": "NCERT Illustration 7",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 7",
+              "problem": "Prepare a Common Size Balance Sheet of XRI Ltd. as at March 31, 2016 and March 31, 2017. Equity & Liabilities (2016 → 2017): Share capital ₹15,00,000 → ₹12,00,000; Reserves & surplus ₹5,00,000 → ₹5,00,000; Long-term borrowings ₹6,00,000 → ₹5,00,000; Trade payables ₹15,50,000 → ₹10,50,000. Assets: Plant & machinery ₹14,00,000 → ₹8,00,000; Goodwill ₹16,00,000 → ₹12,00,000; Non-current investments ₹10,00,000 → ₹10,00,000; Inventories ₹1,50,000 → ₹2,50,000.",
+              "given": "Total Assets / Total Equity & Liabilities: 31.03.2016 = ₹41,50,000; 31.03.2017 = ₹32,50,000.",
+              "formula": "Common Size % = (Item Amount ÷ Total Assets or Total Equity & Liabilities) × 100.",
+              "substitution": "Equity & Liabilities (2016 % of 41,50,000 | 2017 % of 32,50,000):\n• Share capital: 36.14% | 36.93%\n• Reserves & surplus: 12.05% | 15.38%\n• Long-term borrowings: 14.46% | 15.38%\n• Trade payables: 37.35% | 32.31%\n• Total: 100.00% | 100.00%\n\nAssets (2016 % of 41,50,000 | 2017 % of 32,50,000):\n• Plant & machinery: 33.73% | 24.62%\n• Goodwill: 38.55% | 36.92%\n• Non-current investments: 24.10% | 30.77%\n• Inventories: 3.62% | 7.69%\n• Total: 100.00% | 100.00%.",
+              "calculation": "Check sum of percentages on both sides: 36.14 + 12.05 + 14.46 + 37.35 = 100.00%; 33.73 + 38.55 + 24.10 + 3.62 = 100.00%.",
+              "finalAnswer": "Common Size Balance Sheet completed with Total = 100% for both 2016 (₹41,50,000) and 2017 (₹32,50,000).",
+              "unit": "₹ and %",
+              "visual_cue": "Verify that Equity & Liabilities percentages sum to 100% and Assets percentages sum to 100%."
+            },
+            {
+              "source": "NCERT Back Exercise Numerical Question 5",
+              "pdf_page": 22,
+              "exact_heading": "Numerical Questions — Q5 (Shefali Ltd.)",
+              "problem": "Prepare a Common Size Statement of Profit and Loss of Shefali Ltd. for 2015-16 and 2016-17. Given: Revenue from operations ₹6,00,000 (2015-16) and ₹8,00,000 (2016-17, printed as 8,00,00); Cost of revenue from operations ₹4,28,000 and ₹7,28,000; Indirect expense 25% of gross profit (both years); Other incomes ₹10,000 and ₹12,000; Income tax 30% (both years).",
+              "given": "2015-16 Revenue = ₹6,00,000, COGS = ₹4,28,000, Other income = ₹10,000. 2016-17 Revenue = ₹8,00,000, COGS = ₹7,28,000, Other income = ₹12,000. Indirect expense = 25% of Gross Profit; Tax = 30%.",
+              "formula": "Gross Profit = Revenue from Operations − Cost of Revenue from Operations; Indirect Expense = 25% of Gross Profit; PBT = Gross Profit + Other Income − Indirect Expense; PAT = PBT − 30% Tax; Common Size % = (Item ÷ Revenue from Operations) × 100.",
+              "substitution": "2015-16 (% of ₹6,00,000):\n• Revenue from operations: 6,00,000 → 100.00%\n• Less Cost of revenue from operations: 4,28,000 → 71.33%\n• Gross Profit: 1,72,000 → 28.67%\n• Add Other income: 10,000 → 1.67%\n• Less Indirect expense (25% of 1,72,000): 43,000 → 7.17%\n• Profit before tax: 1,72,000 + 10,000 − 43,000 = 1,39,000 → 23.17%\n• Less Tax @ 30%: 41,700 → 6.95%\n• Profit after tax: 97,300 → 16.22%\n\n2016-17 (% of ₹8,00,000):\n• Revenue from operations: 8,00,000 → 100.00%\n• Less Cost of revenue from operations: 7,28,000 → 91.00%\n• Gross Profit: 72,000 → 9.00%\n• Add Other income: 12,000 → 1.50%\n• Less Indirect expense (25% of 72,000): 18,000 → 2.25%\n• Profit before tax: 72,000 + 12,000 − 18,000 = 66,000 → 8.25%\n• Less Tax @ 30%: 19,800 → 2.48%\n• Profit after tax: 46,200 → 5.78%.",
+              "calculation": "2015-16 PAT = ₹97,300 (16.22%); 2016-17 PAT = ₹46,200 (5.78%). Cost of revenue jumped from 71.33% to 91.00%, squeezing profitability.",
+              "finalAnswer": "Profit After Tax declined from ₹97,300 (16.22% of Revenue) in 2015-16 to ₹46,200 (5.78% of Revenue) in 2016-17.",
+              "unit": "₹ and %",
+              "visual_cue": "Compute Gross Profit first so Indirect Expense (25% of GP) can be derived."
+            },
+            {
+              "source": "NCERT Back Exercise Numerical Question 6",
+              "pdf_page": 22,
+              "exact_heading": "Numerical Questions — Q6 (Aditya Ltd. & Anjali Ltd.)",
+              "problem": "Prepare a Common Size Balance Sheet from the Balance Sheets of Aditya Ltd. and Anjali Ltd. Equity & Liabilities (Aditya → Anjali): Equity share capital ₹6,00,000 → ₹8,00,000; Reserves & surplus ₹3,00,000 → ₹2,50,000; Current liabilities ₹1,00,000 → ₹1,50,000. Assets: Fixed assets ₹4,00,000 → ₹7,00,000; Current assets ₹6,00,000 → ₹5,00,000.",
+              "given": "Inter-firm comparison: Aditya Ltd. Total = ₹10,00,000; Anjali Ltd. Total = ₹12,00,000.",
+              "formula": "Common Size % = (Item Amount ÷ Respective Company's Total Assets) × 100.",
+              "substitution": "Aditya Ltd. (% of ₹10,00,000) | Anjali Ltd. (% of ₹12,00,000):\nEquity & Liabilities:\n• Equity share capital: 60.00% | 66.67%\n• Reserves & surplus: 30.00% | 20.83%\n• Current liabilities: 10.00% | 12.50%\n• Total: 100.00% | 100.00%\n\nAssets:\n• Fixed assets: 40.00% | 58.33%\n• Current assets: 60.00% | 41.67%\n• Total: 100.00% | 100.00%.",
+              "calculation": "Aditya Ltd. holds 60% in Current Assets and 40% in Fixed Assets, whereas Anjali Ltd. is more fixed-asset intensive (58.33% Fixed Assets, 41.67% Current Assets).",
+              "finalAnswer": "Common Size Balance Sheet shows Aditya Ltd. has stronger liquidity structure (60% current assets, 10% current liabilities) while Anjali Ltd. has higher fixed-asset intensity (58.33%).",
+              "unit": "₹ and %",
+              "visual_cue": "Inter-firm Common Size Balance Sheet puts Company A and Company B side by side on a 100% scale."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are Common Size Statements also called Component Percentage Statements?",
+              "answer": "Because each individual item in the statement is expressed as a percentage of a common aggregate component (100)—Revenue from Operations in the Statement of Profit and Loss, and Total Assets/Total Equity & Liabilities in the Balance Sheet.",
+              "marking_key": "1 mark for percentage of common aggregate/base (100)."
+            },
+            {
+              "question": "How do Common Size Statements help in comparing two companies of different sizes?",
+              "answer": "By converting absolute rupee figures into percentages of a common base (100), Common Size Statements eliminate size differences and highlight differences in cost structure, asset mix, and financing structure.",
+              "marking_key": "1 mark for eliminating size differences via common base 100; 1 mark for structural comparison."
+            },
+            {
+              "question": "Explain any three limitations of Financial Statement Analysis.",
+              "answer": "1. Does not consider price-level changes (inflation). 2. May be misleading without knowledge of changes in accounting procedures followed by a firm. 3. Considers monetary information alone while ignoring non-monetary qualitative aspects.",
+              "marking_key": "1 mark for each valid limitation (3 × 1 = 3 marks)."
+            },
+            "Explain the NCERT accounting rule and board-exam application for: Common Size Statement (Component Percentage Statement / Vertical Analysis) expresses every item as a percentage of a common base (100).",
+            "Explain the NCERT accounting rule and board-exam application for: In a Common Size Statement of Profit and Loss, Revenue from Operations (Net Sales) = 100. Every income and expense item is expressed as: (Item ÷ Revenue from Operations) × 100."
+          ],
+          "success_criteria": [
+            "Prepare a Common Size Statement of Profit and Loss using Revenue from Operations = 100.",
+            "Prepare a Common Size Balance Sheet using Total Assets / Total Equity & Liabilities = 100 for both intra-firm and inter-firm comparisons.",
+            "State and explain the 5+ NCERT limitations of Financial Statement Analysis."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When checking recipe ingredients, converting everything into percentage share of total flour ensures the cake recipe remains perfect whether you bake a small or giant cake.",
+            "simple_rule_of_thumb": "Common size base is 100 for Revenue (in P&L) and Total Assets (in Balance Sheet).",
+            "board_flow": "Step 1 Vertical Base 100 -> Step 2 Formula Check -> Step 3 Limitation Review"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Common Size Statement (Component Percentage Statement / Vertical Analysis) expresses every item as a percentage of a common base (100).",
+              "diagram_title": "Common Size Base Concept",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Common Size Statement\"] --> B[\"Assign Base 100\"]\nB --> C[\"Statement of P&L Base: Revenue from Operations = 100\"]\nB --> D[\"Balance Sheet Base: Total Assets = 100\"]",
+              "what_to_explain": "Every single line item is expressed as a direct percentage slice of the chosen base of 100.",
+              "timing_and_cue": "Step 1: Establish base 100 principle",
+              "easy_analogy": "Pie chart slices adding up to 100 percent.",
+              "search_image_query": "common size statement structure",
+              "search_video_query": "animated short video common size statement meaning"
+            },
+            {
+              "concept_title": "In a Common Size Statement of Profit and Loss, Revenue from Operations (Net Sales) = 100. Every income and expense item is expressed as: (Item ÷ Revenue from Operations) × 100.",
+              "diagram_title": "Common Size P&L Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Particulars, Absolute Amount (₹), Percentage of Revenue (Base 100) | Row 1: Revenue from Ops, 10,00,000, 100.00% | Row 2: Cost of Materials Consumed, 6,00,000, 60.00% | Row 3: Other Expenses, 1,00,000, 10.00%",
+              "what_to_explain": "Notice how sales is fixed at 100 and every cost item is divided by sales and multiplied by 100.",
+              "timing_and_cue": "Step 2: Solve P&L percentage breakdown",
+              "easy_analogy": "Calculating expense breakdown of a monthly salary budget.",
+              "search_image_query": "common size profit and loss statement format",
+              "search_video_query": "animated short video common size profit and loss"
+            },
+            {
+              "concept_title": "In a Common Size Balance Sheet, Total Assets (or Total Equity and Liabilities) = 100. Every asset and liability item is expressed as: (Item ÷ Total Assets) × 100.",
+              "diagram_title": "Common Size Balance Sheet Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Particulars, Absolute Amount (₹), Percentage of Total Assets | Row 1: Non-Current Assets, 5,00,000, 50.00% | Row 2: Current Assets, 5,00,000, 50.00% | Row 3: Total Assets, 10,00,000, 100.00%",
+              "what_to_explain": "Total assets equal 100 percent, showing the exact asset mix proportions of the firm.",
+              "timing_and_cue": "Step 1: Balance sheet total asset base 100",
+              "easy_analogy": "Asset allocation in a mutual fund portfolio.",
+              "search_image_query": "common size balance sheet format",
+              "search_video_query": "animated short video common size balance sheet"
+            },
+            {
+              "concept_title": "Common Size Statements allow comparison of companies of different sizes in the same industry (inter-firm comparison) as well as structural changes over time within the same company (intra-firm comparison).",
+              "diagram_title": "Inter-Firm vs Intra-Firm Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Common Size Application\"] --> B[\"Inter-firm Comparison\"]\nA --> C[\"Intra-firm Comparison\"]\nB --> D[\"Compare Tata vs Reliance as %\"]\nC --> E[\"Compare Same Firm over 3 Years as %\"]",
+              "what_to_explain": "Percentages allow us to fairly compare a small startup with a giant multinational corporation.",
+              "timing_and_cue": "Step 2: Explain comparison benefits",
+              "easy_analogy": "Comparing batting strike rates of players who have played different numbers of matches.",
+              "search_image_query": "inter firm and intra firm comparison",
+              "search_video_query": "animated short video inter firm comparison common size"
+            },
+            {
+              "concept_title": "Limitations of Financial Analysis (Section 4.7): (1) Ignores price-level changes, (2) Misleading without knowledge of changes in accounting procedures, (3) Just a study of company reports, (4) Considers monetary information alone and ignores non-monetary aspects, (5) Based on historical accounting concepts so does not reflect current position, and (6) Affected by window dressing and personal judgement.",
+              "diagram_title": "Limitations of Financial Analysis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Limitations))\n  Historical_Costs\n  Ignores_Price_Changes\n  Monetary_Only\n  Window_Dressing\n  Subjective_Judgement\n  Qualitative_Ignored",
+              "what_to_explain": "Always remember financial statements have blind spots like ignoring inflation and brand value.",
+              "timing_and_cue": "Step 3: Conclude with analytical limitations",
+              "easy_analogy": "Looking at a vintage car photograph without knowing engine wear and tear.",
+              "search_image_query": "limitations of financial analysis mindmap",
+              "search_video_query": "animated short video limitations of financial analysis"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -87,7 +87,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Type of Stress | Force Application | Stress Formula | Strain Formula | Change in Shape / Volume |\n|---|---|---|---|---|\n| Longitudinal (Tensile / Compressive) | Equal & opposite normal to cross-section | σ = F ÷ A | ε = ΔL ÷ L | Length changes; shape fixed |\n| Shearing (Tangential) | Equal & opposite parallel to opposite faces | σ_s = F ÷ A | tan θ = Δx ÷ L ≈ θ | Shape changes; volume fixed |\n| Hydraulic (Volume) | Normal & uniform on all faces in fluid | p = F ÷ A | ΔV ÷ V | Volume changes; shape fixed |",
               "what_to_explain": "Contrast which deformation changes length, shape, or volume, and note that only hydraulic stress applies to fluids.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like pulling a rubber band (longitudinal), sliding a book cover sideways with your palm (shearing), or squeezing a sponge underwater (hydraulic).",
+              "search_image_query": "three types of stress and strain",
+              "search_video_query": "animated short video longitudinal shearing hydraulic stress"
             },
             {
               "concept_title": "Hooke's Law & Metallic Stress-Strain Curve Landmarks (O-A-B-C-D-E)",
@@ -97,7 +101,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> ProportionalOA: O to A (Linear): Hooke's Law obeyed (σ ∝ ε)\n  ProportionalOA --> ElasticAB: A to B (Non-linear elastic): Returns to original length on unloading\n  ElasticAB --> YieldB: Point B (Yield Strength σ_y): Elastic limit reached\n  YieldB --> PlasticBD: B to D (Plastic flow): Unloading at C leaves Permanent Set\n  PlasticBD --> UTS_D: Point D (Ultimate Tensile Strength σ_u): Max stress sustained\n  UTS_D --> FractureE: Point E (Fracture Point): Necking and rupture",
               "what_to_explain": "Walk sequentially through points O, A, B, C, D, and E so students can label and explain every region on a 3-mark board question.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Trace landmarks O-A-B-D-E step by step on the graph.",
+              "easy_analogy": "Like stretching a metal wire: initially it snaps right back like a spring, but pull too hard and it stays permanently stretched before breaking.",
+              "search_image_query": "metallic stress strain curve landmarks",
+              "search_video_query": "animated short video stress strain curve explanation"
             },
             {
               "concept_title": "Classification of Materials: Ductile, Brittle & Elastomers",
@@ -107,7 +115,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Material Classification))\n    Ductile Materials\n      Large plastic region between D (UTS) and E (Fracture)\n      Can be drawn into thin wires (Copper, Steel, Aluminium)\n    Brittle Materials\n      Points D and E are very close together\n      Fracture soon after elastic limit (Glass, Cast iron, Ceramic)\n    Elastomers\n      Large elastic strain without obeying Hooke's law\n      No well-defined plastic region (Rubber, Aorta tissue)",
               "what_to_explain": "Connect the spacing between points D and E directly to ductility vs brittleness, and contrast with non-linear elastomers.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Compare behavior categories side by side.",
+              "easy_analogy": "Copper wire is like chewing gum, glass is like a dry biscuit, and rubber is like a balloon band.",
+              "search_image_query": "ductile brittle elastomer stress strain",
+              "search_video_query": "animated short video ductile and brittle materials"
             }
           ],
           "textbook_definitions": [
@@ -228,7 +240,12 @@
             "Why does the elastic tissue of the aorta not obey Hooke's law?",
             "How does the stress-strain curve of a brittle material differ from that of a ductile material?"
           ],
-          "success_criteria": "Student sketches and interprets the metallic stress-strain curve and distinguishes ductile, brittle, and elastomeric behaviour."
+          "success_criteria": "Student sketches and interprets the metallic stress-strain curve and distinguishes ductile, brittle, and elastomeric behaviour.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine pulling a rubber band or stretching a spring in your pen; it fights back and returns to its shape. Just like a tight cricket rubber ball, materials respond differently when you squeeze or stretch them until they snap.",
+            "simple_rule_of_thumb": "Stress is what you apply, strain is how it changes shape, and Hooke's Law says they are directly proportional until the elastic limit.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -258,7 +275,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Elastic Moduli & Ratios))\n    Young's Modulus Y\n      Y = (F × L) ÷ (A × ΔL) (Pa)\n      Applicable to Solids Only\n    Shear Modulus G\n      G = (F × L) ÷ (A × Δx) = F ÷ (Aθ) (Pa)\n      Applicable to Solids Only (G ≈ Y ÷ 3)\n    Bulk Modulus B\n      B = -p ÷ (ΔV ÷ V) (Pa)\n      Solids, Liquids & Gases (B_solid > B_liquid ≫ B_gas)\n      Compressibility k = 1 ÷ B\n    Poisson's Ratio σ_p\n      Lateral Strain (Δd ÷ d) ÷ Longitudinal Strain (ΔL ÷ L)\n      Dimensionless (0.28–0.30 for steel)",
               "what_to_explain": "Emphasize that Y and G exist only for solids, whereas B applies to all three states of matter.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Write down the three moduli and their domains.",
+              "easy_analogy": "Like choosing the right wrench size for different bolts—each modulus targets a specific type of physical stress.",
+              "search_image_query": "youngs shear bulk modulus formulas",
+              "search_video_query": "animated short video elastic moduli physics"
             },
             {
               "concept_title": "Elastic Potential Energy in a Stretched Wire (u = ½ × stress × strain)",
@@ -268,7 +289,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  F[\"Restoring Force F = (YA ÷ L) l\"] -->|\"Integrate ∫(0 to l) F dl\"| W[\"Work W = ½ (YA ÷ L) l² = ½ F l\"]\n  W -->|\"Divide by Volume A × L\"| U[\"Energy Density u = ½ × (F÷A) × (l÷L) = ½ σε = ½ Y ε²\"]",
               "what_to_explain": "Walk through integrating F dl from 0 to l and dividing by wire volume AL to get u = ½σε.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Show the integration step leading to energy density.",
+              "easy_analogy": "Like winding up a mechanical clock spring; the energy you spend pushing in is stored inside ready to spring back out.",
+              "search_image_query": "elastic potential energy stretched wire",
+              "search_video_query": "animated short video elastic energy in wire"
             },
             {
               "concept_title": "Engineering Applications: Crane Ropes, I-Beams & Mountain Height",
@@ -278,7 +303,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Structural Elasticity Applications))\n    Crane Lifting Ropes\n      Cross-section A ≥ Mg ÷ σ_y\n      Braided thin steel wires + 10x safety factor\n    Bridge & Building Beams\n      Central Sagging δ = Wl³ ÷ (4bd³Y)\n      I-Section maximizes depth d & prevents buckling\n    Columns & Mountains\n      Flared pillar ends distribute load\n      Max mountain height h ≈ σ_shear ÷ (ρg) ≈ 10 km",
               "what_to_explain": "Show how each civil/mechanical design rule directly flows from Y, σ_y, or shear limit.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Connect formulas to real architectural structures.",
+              "easy_analogy": "Like folding a paper sheet into an 'I' shape so it doesn't bend under a heavy book.",
+              "search_image_query": "engineering applications elasticity i beams",
+              "search_video_query": "animated short video elasticity applications in engineering"
             }
           ],
           "textbook_definitions": [
@@ -417,7 +446,12 @@
             "How is the maximum possible height of a mountain on Earth (~10 km) estimated from the elastic properties of rocks?",
             "Why are crane lifting cables made by braiding many thin steel wires rather than using a single thick solid rod?"
           ],
-          "success_criteria": "Student computes Y, G, B, elastic energy density, and solves series/parallel wire and hydraulic compression problems."
+          "success_criteria": "Student computes Y, G, B, elastic energy density, and solves series/parallel wire and hydraulic compression problems.",
+          "easy_intuition": {
+            "everyday_hook": "Why are building pillars broad at the base like mountains, and why do crane ropes have braided steel strands? Engineers use elastic moduli formulas to prevent bridges from sagging under heavy traffic.",
+            "simple_rule_of_thumb": "Stiffness moduli tell us how stubborn a material is against changing length, shape, or volume.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

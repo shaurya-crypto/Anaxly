@@ -1,0 +1,933 @@
+{
+  "course_mode": "crash_course",
+  "board": "CBSE",
+  "class_level": "Class 12",
+  "subject": "Business Studies",
+  "term": "Mid-Term",
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Business Studies",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Organising",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebs105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Organising Process (4 Steps)",
+          "Importance of Organising",
+          "Span of Management and Organisation Structure",
+          "Functional vs Divisional Structure",
+          "Formal vs Informal Organisation",
+          "Delegation: Authority, Responsibility, Accountability",
+          "Parity of Authority and Responsibility",
+          "Centralisation and Decentralisation",
+          "Delegation vs Decentralisation"
+        ],
+        "summary_60s": [
+          "Organising is the management function that initiates implementation of plans by clarifying jobs and working relationships and effectively deploying resources to achieve desired goals.",
+          "It follows a four-step process: (1) Identification and division of work, (2) Departmentalisation, (3) Assignment of duties, and (4) Establishing authority and reporting relationships.",
+          "Effective organising delivers specialisation, clarity in working relationships, optimum resource utilisation, adaptation to change, effective administration, personnel development, and expansion.",
+          "The outcome is an organisation structure shaped by the span of management, taking either a Functional Structure (grouping by functions; economical, promotes occupational specialisation, suitable for large single-product or specialised operations) or a Divisional Structure (grouping by product lines as self-contained profit centres; facilitates product specialisation, accountability, and diversification, though costlier).",
+          "Within enterprises, Formal Organisation (deliberately designed by management with defined authority and scalar chain) coexists with Informal Organisation (spontaneous social network offering speed and social satisfaction, though prone to rumours and resistance to change).",
+          "Finally, Delegation is the compulsory downward transfer of authority involving three elements—Authority (flows downward), Responsibility (flows upward), and Accountability (cannot be delegated, flows upward)—while Decentralisation is an optional top-management policy extending delegation systematically to the lowest levels to balance control with autonomy."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Explain the four steps in the process of organising.",
+            "marks": 4,
+            "pdf_page": 3,
+            "answer_points": [
+              "Identification and division of work: Dividing total planned work into manageable activities to avoid duplication and share workload.",
+              "Departmentalisation: Grouping similar activities together into departments (for example, by territory or products) to facilitate specialisation.",
+              "Assignment of duties: Allocating defined jobs to members of each department according to their skills and competencies.",
+              "Establishing authority and reporting relationships: Clarifying who takes orders from whom and to whom each individual is accountable, creating hierarchy and coordination."
+            ]
+          },
+          {
+            "question": "Distinguish between Functional Structure and Divisional Structure on the basis of Formation, Specialisation, Responsibility, Managerial Development, Cost, and Coordination.",
+            "marks": 6,
+            "pdf_page": 11,
+            "answer_points": [
+              "Formation: Functional is based on functions; Divisional is based on product lines supported by functions.",
+              "Specialisation: Functional leads to functional specialisation; Divisional leads to product specialisation.",
+              "Responsibility: Difficult to fix on a department in Functional; easy to fix responsibility for performance in Divisional.",
+              "Managerial Development: Difficult in Functional as managers report to top management; easier in Divisional due to autonomy and performing multiple functions.",
+              "Cost: Functional is economical (functions not duplicated); Divisional is costly (duplication of resources across departments).",
+              "Coordination: Difficult for a multi-product company in Functional; easy in Divisional as all functions for a product are integrated in one department."
+            ]
+          },
+          {
+            "question": "Distinguish between Formal Organisation and Informal Organisation on the basis of Meaning, Origin, Authority, Flow of Communication, and Nature.",
+            "marks": 5,
+            "pdf_page": 16,
+            "answer_points": [
+              "Meaning: Formal is a structure of authority relationships created by management; Informal is a network of social relationships arising from employee interaction.",
+              "Origin: Formal arises from company rules and policies; Informal arises from social interaction.",
+              "Authority: Formal authority arises by virtue of position in management; Informal authority arises out of personal qualities.",
+              "Flow of Communication: Formal takes place through the scalar chain; Informal has no planned route and can flow in any direction.",
+              "Nature: Formal is rigid; Informal is flexible."
+            ]
+          },
+          {
+            "question": "The production manager asked the foreman to achieve a target production of 200 units per day, but did not give him the authority to requisition tools and materials from the stores department. Can the production manager blame the foreman if he is not able to achieve the desired target? Give reasons.",
+            "marks": 3,
+            "pdf_page": 20,
+            "answer_points": [
+              "No, the production manager cannot blame the foreman.",
+              "For effective delegation, the authority granted must be commensurate with the assigned responsibility.",
+              "Since responsibility assigned (200 units per day) is greater than authority granted (no power to requisition tools and materials), the foreman is rendered ineffective."
+            ]
+          },
+          {
+            "question": "Distinguish between Delegation and Decentralisation on the basis of Nature, Freedom of action, Status, Scope, and Purpose.",
+            "marks": 5,
+            "pdf_page": 26,
+            "answer_points": [
+              "Nature: Delegation is a compulsory act; Decentralisation is an optional policy decision of top management.",
+              "Freedom of action: More control by superiors and less freedom in Delegation; less control and greater freedom of action in Decentralisation.",
+              "Status: Delegation is a process followed to share tasks; Decentralisation is the result of a policy decision of top management.",
+              "Scope: Delegation has narrow scope (limited to superior and immediate subordinate); Decentralisation has wide scope (extension of delegation to the lowest level).",
+              "Purpose: Delegation lessens the burden of the manager; Decentralisation increases the role of subordinates by giving them more autonomy."
+            ]
+          },
+          {
+            "question": "Explain any four points highlighting the importance of Decentralisation.",
+            "marks": 4,
+            "pdf_page": 23,
+            "answer_points": [
+              "Develops initiative among subordinates by promoting self-reliance and confidence.",
+              "Develops managerial talent for the future by giving subordinates independent experience.",
+              "Quick decision making as decisions are taken nearest to the points of action without multi-level approvals.",
+              "Relief to top management, leaving them more time for important policy decisions."
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 5: Organising\"] --> B[\"Organising Process & Structure\"]\nA --> C[\"Formal & Informal Organisation\"]\nA --> D[\"Delegation & Decentralisation\"]\nB --> B1[\"Meaning & 4 Steps\"]\nB --> B2[\"Importance (7 Points)\"]\nB --> B3[\"Functional vs Divisional\"]\nC --> C1[\"Formal Organisation\"]\nC --> C2[\"Informal Organisation\"]\nC --> C3[\"Comparative Analysis\"]\nD --> D1[\"Delegation & 3 Elements\"]\nD --> D2[\"Centralisation vs Decentralisation\"]\nD --> D3[\"Decentralisation Importance\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Concept, Process and Importance of Organising, and Organisation Structure (Functional and Divisional)",
+          "description": "Covers the meaning and 4-step process of organising, its 7-point importance, organisation structure and span of management, and a detailed comparison of Functional and Divisional structures with NCERT case applications.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning of Organising: Translating plans into action by clarifying jobs, working relationships, and deploying resources",
+            "4-Step Organising Process: Identification and division of work → Departmentalisation → Assignment of duties → Establishing authority and reporting relationships",
+            "7 Points of Importance of Organising: Specialisation, Clarity in working relationships, Optimum utilisation of resources, Adaptation to change, Effective administration, Development of personnel, Expansion and growth",
+            "Organisation Structure and Span of Management: Framework of managerial/operating tasks shaped by number of subordinates a superior can effectively manage",
+            "Functional Structure: Grouping similar or related jobs by functions; advantages, disadvantages, and suitability",
+            "Divisional Structure: Separate multifunctional business units or profit centres grouped by product lines; advantages, disadvantages, and suitability",
+            "Functional vs Divisional Structure: 6-point NCERT comparative framework"
+          ],
+          "subtopics": [
+            "Meaning and Definitions of Organising (Louis Allen, Theo Haimman)",
+            "Steps in the Process of Organising",
+            "Importance of Organising",
+            "Organisation Structure and Span of Management",
+            "Functional Structure vs Divisional Structure"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Organising",
+              "definition": "A process that initiates implementation of plans by clarifying jobs and working relationships and effectively deploying resources for attainment of identified and desired results (goals). (Also defined by Louis Allen as the process of identifying and grouping the work to be performed, defining and delegating responsibility and authority, and establishing relationships for enabling people to work most effectively together; and by Theo Haimman as defining and grouping activities and establishing authority relationships among them.)",
+              "si_units": "Not applicable (management function)"
+            },
+            {
+              "concept": "Departmentalisation",
+              "definition": "The grouping process in organising where activities which are similar in nature are grouped together into departments (for example, on the basis of territory or products) to facilitate specialisation.",
+              "si_units": "Not applicable (organising step)"
+            },
+            {
+              "concept": "Organisation Structure",
+              "definition": "The framework within which managerial and operating tasks are performed, specifying the relationships between people, work, and resources, and shown in an organisation chart.",
+              "si_units": "Not applicable (structural framework)"
+            },
+            {
+              "concept": "Span of Management",
+              "definition": "The number of subordinates that can be effectively managed by a superior, which determines the levels of management in the organisation structure.",
+              "si_units": "Count of subordinates per superior"
+            },
+            {
+              "concept": "Functional Structure",
+              "definition": "An organisational design that groups similar or related jobs together under major functions as separate departments (such as production, purchase, marketing, accounts, and personnel) reporting to a coordinating head.",
+              "si_units": "Not applicable (organisational structure)"
+            },
+            {
+              "concept": "Divisional Structure",
+              "definition": "An organisation structure comprising separate multifunctional business units or divisions grouped on the basis of different products manufactured, where each division works as a profit centre under a divisional manager.",
+              "si_units": "Not applicable (organisational structure)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Functional structure is suitable only for small companies, while large companies always use a divisional structure.",
+              "correction": "Functional structure is most suitable when the size of the organisation is large, has diversified activities, and operations require a high degree of specialisation; Divisional structure is specifically suited when an enterprise manufactures a large variety of products using different productive resources (PDF pages 9, 11)."
+            },
+            {
+              "misconception": "Divisional structure eliminates functional departments completely.",
+              "correction": "Within each product division, the functional structure tends to be adopted—functions like production, marketing, finance, and purchase are performed together inside each self-contained division (PDF page 9)."
+            },
+            {
+              "misconception": "A narrow span of management creates fewer levels of management.",
+              "correction": "Span of management is the number of subordinates a superior can effectively manage; a smaller (narrower) span means more superiors and more hierarchical levels, whereas a wider span reduces levels of management (PDF pages 6–7)."
+            },
+            {
+              "misconception": "Departmentalisation can only be done on the basis of functions.",
+              "correction": "Departments can be created using several criteria, such as territory (north, south, west) or products (appliances, clothes, cosmetics), as well as functions (PDF pages 3–4)."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Steps in the Process of Organising",
+              "problem": "Twelve students work for a school library during summer vacations and must unload a shipment of new releases, stock bookshelves, and dispose of waste. Apply the four-step NCERT organising process to organise their work without confusion.",
+              "given": "12 students; 3 major tasks (unloading shipment, stocking bookshelves, disposing of packaging/paper waste); 1 supervising student.",
+              "formula": "Organising Process = Step 1 (Identification and division of work) → Step 2 (Departmentalisation) → Step 3 (Assignment of duties) → Step 4 (Establishing authority and reporting relationships)",
+              "substitution": "Step 1 → Break total library job into unloading, shelving, and waste disposal; Step 2 → Group students into 3 task teams by similar activity; Step 3 → Allocate specific quotas to each student based on capability; Step 4 → Define that all teams report to the supervising student.",
+              "calculation": "12 students ÷ 3 task groups = 4 students per group (illustrative equal quota), with 1 clear reporting chain to the supervisor → Zero duplication and zero mass confusion.",
+              "finalAnswer": "Work is executed in 4 sequential steps: Identification and division of work, Departmentalisation, Assignment of duties, and Establishing authority and reporting relationships.",
+              "unit": "4 sequential steps",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "process_flow",
+                  "title": "4-Step Process of Organising",
+                  "steps": [
+                    "1. Identification and Division of Work",
+                    "2. Departmentalisation",
+                    "3. Assignment of Duties",
+                    "4. Establishing Authority and Reporting Relationships"
+                  ]
+                }
+              }
+            },
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 28,
+              "exact_heading": "Exercises — Short Answer Type Q6 (Neha's Footwear Diversification)",
+              "problem": "Neha runs a factory manufacturing shoes. She intends to expand by diversifying into leather bags as well as western formal wear to position her unit as a one-stop provider of corporate wear for working women. Which type of organisation structure should she adopt for her expanded organisation and why?",
+              "given": "Existing product = Shoes; New products = Leather bags, Western formal wear; Total product lines = 3 distinct categories.",
+              "formula": "Multi-product diversification (different productive resources) → Divisional Structure",
+              "substitution": "3 product lines (Shoes, Leather bags, Western formal wear) → Create 3 separate self-contained divisions, each with its own production, marketing, and finance functions.",
+              "calculation": "3 product lines → 3 Divisional Heads (each accountable as a profit centre) → Product specialisation + easy performance measurement + faster decision making.",
+              "finalAnswer": "Divisional Structure, because she is diversifying into multiple product categories (shoes, leather bags, western formal wear); each division will act as a self-contained profit centre ensuring product specialisation, clear accountability for profits, flexibility, and easy expansion.",
+              "unit": "Divisional Structure (3 product divisions)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "hierarchy_chart",
+                  "title": "Recommended Divisional Structure for Neha's Enterprise",
+                  "root": "Managing Director (Neha)",
+                  "children": [
+                    "Shoes Division",
+                    "Leather Bags Division",
+                    "Western Formal Wear Division"
+                  ]
+                }
+              }
+            },
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 29,
+              "exact_heading": "Exercises — Long Answer Type Q6 (Toy Manufacturer Diversification)",
+              "problem": "A company manufacturing a popular brand of toys currently has a functional organisational structure (Production, Marketing, Finance, HR, R and D). It now plans to diversify into manufacturing electronic toys for an emerging market. Which organisation structure should it adopt, and what benefits will it derive?",
+              "given": "Current structure = Functional (5 departments); Planned expansion = New product line (Electronic toys) alongside existing traditional toys.",
+              "formula": "Shift from single-category Functional Structure → Multi-product Divisional Structure",
+              "substitution": "2 distinct product lines (Traditional Toys Division + Electronic Toys Division) → Separate divisional heads with multifunctional teams under each division.",
+              "calculation": "Adding Electronic Toys as a new division avoids disrupting existing toy operations → Product specialisation + clear profit accountability + autonomous faster decisions + managerial development.",
+              "finalAnswer": "Adopt a Divisional Structure. Benefits derived: (1) Product specialisation preparing divisional heads for higher positions, (2) Accountability for profits of each toy line, (3) Flexibility and initiative for faster decisions in the emerging electronic toys market, and (4) Facilitation of growth without interrupting existing operations.",
+              "unit": "Divisional Structure (2 product divisions)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "comparison_diagram",
+                  "title": "Transition from Functional to Divisional Structure",
+                  "before": "Functional (Production, Marketing, Finance, HR, R and D)",
+                  "after": "Divisional (Traditional Toys Division, Electronic Toys Division)"
+                }
+              }
+            },
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 28,
+              "exact_heading": "Exercises — Very Short Answer Type Q5 (Multi-Location Consumer Products Company)",
+              "problem": "A company has its registered office in Delhi, manufacturing unit at Gurgaon, and marketing and sales department at Faridabad, and manufactures consumer products. Which type of organisational structure should it adopt to achieve its target?",
+              "given": "Single product category (consumer products); activities split by specialised functions across locations (Registered Office, Manufacturing, Marketing and Sales).",
+              "formula": "Single product line + specialised functional operations → Functional Structure",
+              "substitution": "Activities grouped by functions (Production at Gurgaon, Marketing and Sales at Faridabad, Administration/Registered Office at Delhi) reporting to a coordinating head.",
+              "calculation": "1 product category → No duplication of functional departments needed → Economical operations + occupational specialisation.",
+              "finalAnswer": "Functional Structure, because the company deals in a single broad category of consumer products and divides work by specialised functions across its units.",
+              "unit": "Functional Structure",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "hierarchy_chart",
+                  "title": "Functional Structure for Single-Category Operations",
+                  "root": "Head Office (Delhi)",
+                  "children": [
+                    "Manufacturing (Gurgaon)",
+                    "Marketing and Sales (Faridabad)"
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What does the term 'Span of management' refer to?",
+              "type": "very_short_answer",
+              "marks": 1,
+              "pdf_page": 7,
+              "answer": "Span of management refers to the number of subordinates that can be effectively managed by a superior. It determines the levels of management in the organisation structure."
+            },
+            {
+              "question": "State any two circumstances under which the functional structure will prove to be an appropriate choice.",
+              "type": "very_short_answer",
+              "marks": 2,
+              "pdf_page": 9,
+              "answer": "Functional structure is most suitable when: (1) the size of the organisation is large and has diversified activities, and (2) operations require a high degree of specialisation."
+            },
+            {
+              "question": "Explain any four points of importance of organising.",
+              "type": "short_answer",
+              "marks": 4,
+              "pdf_page": 4,
+              "answer": "(1) Benefits of specialisation: Systematic job allocation and repetitive performance increase productivity. (2) Clarity in working relationships: Clarifies lines of communication and reporting, removing ambiguity. (3) Optimum utilisation of resources: Avoids overlapping and duplication of work, minimising wastage. (4) Adaptation to change: Allows structural modification for smooth transition in a dynamic business environment."
+            }
+          ],
+          "success_criteria": [
+            "Recite and apply all 4 steps of the organising process in exact sequence",
+            "Explain all 7 points of importance of organising with concrete business reasoning",
+            "Differentiate Functional and Divisional structures across all 6 NCERT comparative criteria",
+            "Recommend the correct structure (Functional vs Divisional) in board-style case studies with justification"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine planning a grand wedding feast where the caterer brings raw ingredients, but nobody knows who cuts the vegetables, who cooks, and who serves. Organising is like assigning specific kitchen stations so chaos turns into a smooth-running banquet.",
+            "simple_rule_of_thumb": "Structure follows strategy: first divide the work, then group departments, and finally assign the right person with matching authority.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning of Organising: Translating plans into action by clarifying jobs, working relationships, and deploying resources",
+              "diagram_title": "Meaning of Organising",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Plans Formulated\"] --> B[\"Organising Function\"] --> C[\"Clear Jobs & Roles\"] --> D[\"Resources Deployed\"] --> E[\"Goals Achieved\"]",
+              "what_to_explain": "Notice how organising acts as the bridge between raw plans and actual goal achievement.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like drawing a blueprint before constructing a building.",
+              "search_image_query": "management organising function bridge",
+              "search_video_query": "animated short video meaning of organising business studies"
+            },
+            {
+              "concept_title": "4-Step Organising Process: Identification and division of work → Departmentalisation → Assignment of duties → Establishing authority and reporting relationships",
+              "diagram_title": "4-Step Organising Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nS1[\"1. Identification & Division of Work\"] --> S2[\"2. Departmentalisation\"] --> S3[\"3. Assignment of Duties\"] --> S4[\"4. Establishing Reporting Relationships\"]",
+              "what_to_explain": "Follow these four sequential steps from splitting tasks to fixing who reports to whom.",
+              "timing_and_cue": "Step 2: Core rule explanation during process breakdown",
+              "easy_analogy": "Like setting up a cricket team: divide roles, group batters/bowlers, assign players, and name the captain.",
+              "search_image_query": "organising process flowchart steps",
+              "search_video_query": "animated short video organising process steps"
+            },
+            {
+              "concept_title": "7 Points of Importance of Organising: Specialisation, Clarity in working relationships, Optimum utilisation of resources, Adaptation to change, Effective administration, Development of personnel, Expansion and growth",
+              "diagram_title": "Importance of Organising",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Importance of Organising))\n  Specialisation\n  Clarity in Relationships\n  Optimum Utilisation\n  Adaptation to Change\n  Effective Administration\n  Personnel Development\n  Expansion & Growth",
+              "what_to_explain": "See how every benefit radiates from having a clean organisational framework.",
+              "timing_and_cue": "Step 3: Example check for business importance",
+              "easy_analogy": "Like an efficient manufacturing assembly line reducing waste and speeding up production.",
+              "search_image_query": "importance of organising business studies mindmap",
+              "search_video_query": "animated short video importance of organising class 12"
+            },
+            {
+              "concept_title": "Organisation Structure and Span of Management: Framework of managerial/operating tasks shaped by number of subordinates a superior can effectively manage",
+              "diagram_title": "Span of Management",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nSup[\"Superior Manager\"] --> Sub1[\"Subordinate 1\"]\nSup --> Sub2[\"Subordinate 2\"]\nSup --> Sub3[\"Subordinate 3\"]\nsubgraph Span[\"Span of Control\"] \nSub1\nSub2\nSub3\nend",
+              "what_to_explain": "Observe how the span of management determines the tall or flat shape of the enterprise structure.",
+              "timing_and_cue": "Step 1: Visual layout of span of control",
+              "easy_analogy": "Like a teacher managing students in a classroom; too many students make individual monitoring impossible.",
+              "search_image_query": "span of management organisational structure",
+              "search_video_query": "animated short video span of control management"
+            },
+            {
+              "concept_title": "Functional Structure: Grouping similar or related jobs by functions; advantages, disadvantages, and suitability",
+              "diagram_title": "Functional Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nMD[\"Managing Director\"] --> Prod[\"Production\"]\nMD --> Mktg[\"Marketing\"]\nMD --> Fin[\"Finance\"]\nMD --> HR[\"Human Resources\"]",
+              "what_to_explain": "Notice how jobs are grouped by major functions like production, marketing, and finance.",
+              "timing_and_cue": "Step 2: Core rule for functional departments",
+              "easy_analogy": "Like a hospital having separate departments for cardiology, orthopedics, and pediatrics.",
+              "search_image_query": "functional organisation structure chart",
+              "search_video_query": "animated short video functional structure business studies"
+            },
+            {
+              "concept_title": "Divisional Structure: Separate multifunctional business units or profit centres grouped by product lines; advantages, disadvantages, and suitability",
+              "diagram_title": "Divisional Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nCEO[\"Managing Director\"] --> DivA[\"Cosmetics Division\"]\nCEO --> DivB[\"Garments Division\"]\nCEO --> DivC[\"Footwear Division\"]\nDivA --> AP[\"Prod\"]\nDivA --> AM[\"Mktg\"]\nDivB --> BP[\"Prod\"]\nDivB --> BM[\"Mktg\"]",
+              "what_to_explain": "See how each division operates as a semi-autonomous profit centre based on product lines.",
+              "timing_and_cue": "Step 3: Example check for multi-product enterprises",
+              "easy_analogy": "Like a large retail mall housing distinct apparel, electronics, and grocery stores under one parent company.",
+              "search_image_query": "divisional organisation structure chart",
+              "search_video_query": "animated short video divisional structure business studies"
+            },
+            {
+              "concept_title": "Functional vs Divisional Structure: 6-point NCERT comparative framework",
+              "diagram_title": "Functional vs Divisional Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Functional Structure | Divisional Structure\nFormation | Based on functions | Based on product lines\nSpecialisation | Functional specialisation | Product specialisation\nResponsibility | Difficult to fix on a department | Easy to fix accountability per division\nCost | Economical | Costly due to duplication of resources\nManagerial Development | Difficult for multi-product firms | Autonomous experience develops general managers\nSuitability | Small firms or single-product lines | Multi-product, diversified enterprises",
+              "what_to_explain": "Compare how cost, accountability, and specialisation differ between these two structures.",
+              "timing_and_cue": "Step 1: Table overview of structural differences",
+              "easy_analogy": "Like comparing a specialized eye clinic vs a multi-specialty general hospital.",
+              "search_image_query": "functional vs divisional structure comparison table",
+              "search_video_query": "animated short video functional and divisional difference"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Formal and Informal Organisation",
+          "description": "Covers the meaning, features, advantages, and limitations of Formal and Informal Organisation, their 7-point NCERT comparison, how informal organisation supports formal organisation, and management of informal groups.",
+          "estimated_minutes": 40,
+          "key_concepts": [
+            "Formal Organisation: Deliberately designed structure of well-defined jobs, authority, responsibility, and rules",
+            "Features, 5 Advantages, and 3 Limitations of Formal Organisation",
+            "Informal Organisation: Spontaneous network of personal and social relationships arising from interaction at work",
+            "Features, 3 Advantages, and 3 Disadvantages of Informal Organisation",
+            "Formal vs Informal Organisation: 7-point NCERT comparison (Meaning, Origin, Authority, Behavior, Flow of Communication, Nature, Leadership)",
+            "Skillful Managerial Use of Informal Organisation: Cannot be eliminated; use as a feedback and communication channel"
+          ],
+          "subtopics": [
+            "Formal Organisation: Concept, Definitions (Louis Allen, Chester Barnard), Features, Advantages, Limitations",
+            "Informal Organisation: Concept, Definitions (Chester Barnard, Keith Davis), Features, Advantages, Disadvantages",
+            "Comparative View: Formal vs Informal Organisation",
+            "Managing Informal Organisation alongside Formal Structure"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Formal Organisation",
+              "definition": "The organisation structure which is designed by the management to accomplish a particular task, specifying clearly the boundaries of authority and responsibility with systematic coordination among various activities. (Louis Allen: a system of well-defined jobs, each bearing a definite measure of authority, responsibility and accountability. Chester Barnard: a system of consciously coordinated activities of two or more persons toward a common objective.)",
+              "si_units": "Not applicable (organisational structure)"
+            },
+            {
+              "concept": "Informal Organisation",
+              "definition": "A network of social relationships among employees arising spontaneously out of interaction among people at work beyond their officially defined roles. (Keith Davis: a network of personal and social relations not established or required by the formal organisation but arising spontaneously as people associate with one another.)",
+              "si_units": "Not applicable (social network)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Informal organisation can and should be eliminated by strict rules.",
+              "correction": "Informal organisation cannot be altogether eliminated because people in frequent contact naturally form social groups; instead, management should recognise these groups and skillfully take advantage of them for faster communication and employee support (PDF page 17)."
+            },
+            {
+              "misconception": "In an informal organisation, only managers can be leaders.",
+              "correction": "In a formal organisation, managers are leaders by virtue of position; in an informal organisation, leaders may or may not be managers and are chosen by the group based on personal qualities (PDF page 16)."
+            },
+            {
+              "misconception": "Formal organisation and functional/divisional structure are unrelated concepts.",
+              "correction": "The structure in a formal organisation can be either functional or divisional (PDF page 14)."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 29,
+              "exact_heading": "Exercises — Long Answer Type Q7 (1945 Sewing Machine Company Case)",
+              "problem": "A company manufacturing sewing machines set up in 1945 follows formal organisation culture in totality. It faces procedural delays in decision making, inability to adapt to a changing business environment, low workforce motivation because grievances cannot be vented except through formal red-tape channels, high employee turnover, and declining market share. Advise the company on the changes it should bring about and state the benefits it will derive.",
+              "given": "Rigid 100 percent formal organisation culture → Delays in decision making + red tape + no informal grievance outlet + high turnover + declining market share.",
+              "formula": "Rigid Formal Organisation + Recognition of Informal Organisation + Delegation/Flexibility → Faster communication + higher motivation + adaptability",
+              "substitution": "Recognise and integrate Informal Organisation channels alongside Formal Organisation; reduce excessive red tape through delegation and open communication.",
+              "calculation": "Formal Organisation (structure and stability) + Informal Organisation (speed of communication + social satisfaction + quick feedback) → Lower turnover + faster decisions + better market adaptation.",
+              "finalAnswer": "The company should recognise and encourage the Informal Organisation alongside its Formal structure instead of relying rigidly on formal channels alone. Benefits: (1) Faster spread of information and quick feedback without red tape, (2) Fulfillment of employees' social needs and higher job satisfaction reducing turnover, and (3) Compensation for inadequacies of the formal structure by testing employee reactions and adapting faster to environmental changes.",
+              "unit": "Balanced Formal + Informal system",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "cause_effect_flow",
+                  "title": "Overcoming Rigid Formal Culture",
+                  "problems": [
+                    "Procedural delays",
+                    "Red tape in grievances",
+                    "High employee turnover"
+                  ],
+                  "solution": "Recognise Informal Organisation + Empower Communication",
+                  "outcomes": [
+                    "Faster feedback",
+                    "Higher job satisfaction",
+                    "Adaptability to change"
+                  ]
+                }
+              }
+            },
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 28,
+              "exact_heading": "Exercises — Short Answer Type Q3 (Support of Informal to Formal Organisation)",
+              "problem": "How does informal organisation support the formal organisation? Explain using the three advantages identified in NCERT.",
+              "given": "Formal organisation has fixed scalar chains and rigid rules; employees form spontaneous social groups (cricket teams, cafeteria groups, dramatics).",
+              "formula": "Informal Support = Faster Communication + Social Satisfaction + Compensating for Formal Inadequacies",
+              "substitution": "1. Bypassing rigid scalar chain → Quick feedback; 2. Group belongingness → Job satisfaction; 3. Informal network → Testing employee reactions to new plans and policies.",
+              "calculation": "3 complementary benefits → Improved coordination and higher morale in the formal enterprise.",
+              "finalAnswer": "Informal organisation supports the formal organisation in three ways: (1) Faster spread of information and quick feedback since prescribed lines of communication are not strictly followed, (2) Fulfillment of social needs and a sense of belongingness that enhances job satisfaction, and (3) Compensating for inadequacies in the formal organisation, such as testing employee reactions to proposed plans and policies.",
+              "unit": "3 supporting benefits",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "radial_diagram",
+                  "center": "Formal Organisation Goals",
+                  "spokes": [
+                    "Faster information and quick feedback",
+                    "Social needs and job satisfaction",
+                    "Compensates formal inadequacies"
+                  ]
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Formal and Informal Organisation: A Comparative View",
+              "problem": "Compare Formal and Informal Organisation across all seven NCERT bases in a structured diagnostic check.",
+              "given": "7 NCERT comparison bases: Meaning, Origin, Authority, Behavior, Flow of Communication, Nature, Leadership.",
+              "formula": "Formal (Planned, Positional, Scalar Chain, Rigid) vs Informal (Spontaneous, Personal, Multidirectional, Flexible)",
+              "substitution": "Origin: Company rules vs Social interaction; Authority: Position vs Personal qualities; Behavior: Directed by rules vs No set pattern; Communication: Scalar chain vs Any direction; Nature: Rigid vs Flexible; Leadership: Managers vs Group-chosen.",
+              "calculation": "7 matched pairs → Complete 1-to-1 distinction between Formal and Informal Organisation.",
+              "finalAnswer": "Formal arises from rules, uses positional authority, follows the scalar chain, is rigid, and has manager-leaders; Informal arises from social interaction, uses personal authority, communicates in any direction, is flexible, and has group-chosen leaders.",
+              "unit": "7 comparison bases",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "two_column_table",
+                  "title": "Formal vs Informal Organisation",
+                  "columns": [
+                    "Formal Organisation",
+                    "Informal Organisation"
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Identify the network of social relationships which arises spontaneously due to interaction at work.",
+              "type": "very_short_answer",
+              "marks": 1,
+              "pdf_page": 15,
+              "answer": "Informal organisation."
+            },
+            {
+              "question": "State any three disadvantages of informal organisation.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 16,
+              "answer": "(1) Spreads rumours, becoming a destructive force against formal organisational interests. (2) Resistance to change may prevent management from implementing changes, delaying growth. (3) Pressurises members to conform to group expectations, which can be harmful if group norms go against organisational interests."
+            },
+            {
+              "question": "State any three limitations of formal organisation.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 14,
+              "answer": "(1) Procedural delays due to following the established scalar chain. (2) Inadequate recognition of creative talent as rigid policies do not allow deviations. (3) Does not provide a complete picture of how an organisation works because it ignores human relationships."
+            }
+          ],
+          "success_criteria": [
+            "Define Formal and Informal Organisation using exact NCERT keywords",
+            "Compare Formal and Informal Organisation across all 7 NCERT bases",
+            "Explain advantages and limitations of both Formal and Informal Organisation",
+            "Solve case studies showing how management should harness Informal Organisation constructively"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of office rules as the official metro train timetable (Formal), while the weekend cricket chat among colleagues is the friendly group chat (Informal). You need both to survive corporate life!",
+            "simple_rule_of_thumb": "Formal organisation gives official order and stability, while informal organisation provides human warmth and rapid feedback channels.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Formal Organisation: Deliberately designed structure of well-defined jobs, authority, responsibility, and rules",
+              "diagram_title": "Formal Organisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Top Management\"] --> B[\"Middle Management\"]\nB --> C[\"Operational Staff\"]\nstyle A fill:#f9f,stroke:#333,stroke-width:2px\nstyle B fill:#bbf,stroke:#333,stroke-width:2px\nstyle C fill:#bfb,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Observe the deliberate, rule-bound hierarchy established by top management.",
+              "timing_and_cue": "Step 1: Draw official hierarchy chart",
+              "easy_analogy": "Like an army regiment following strict command channels and uniform regulations.",
+              "search_image_query": "formal organisation chart hierarchy",
+              "search_video_query": "animated short video formal organisation features"
+            },
+            {
+              "concept_title": "Features, 5 Advantages, and 3 Limitations of Formal Organisation",
+              "diagram_title": "Formal Organisation Pros & Cons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Aspect | Details\nKey Features | Deliberately planned, achieves goals, scalar chain, impersonal\nAdvantages | Systematic functioning, clarity of roles, avoids duplication, unity of command, goal attainment\nLimitations | Delay in action, ignores social needs, rigid structure hampers creativity",
+              "what_to_explain": "Weigh the systematic efficiency against the procedural delays inherent in formal setups.",
+              "timing_and_cue": "Step 2: Core rule pros and cons balance",
+              "easy_analogy": "Like traffic lights ensuring order but causing a brief wait at empty junctions.",
+              "search_image_query": "formal organisation advantages limitations table",
+              "search_video_query": "animated short video formal organisation advantages"
+            },
+            {
+              "concept_title": "Informal Organisation: Spontaneous network of personal and social relationships arising from interaction at work",
+              "diagram_title": "Informal Organisation Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nP1((\"Emp A\")) --- P2((\"Emp B\"))\nP1 --- P3((\"Emp C\"))\nP2 --- P4((\"Emp D\"))\nP3 --- P4\nP3 --- P5((\"Emp E\"))",
+              "what_to_explain": "Notice how personal bonds and grapevine networks form naturally outside the official chart.",
+              "timing_and_cue": "Step 1: Visualise spontaneous social web",
+              "easy_analogy": "Like students forming a cafeteria study group across different classes based on shared hobbies.",
+              "search_image_query": "informal organisation grapevine network",
+              "search_video_query": "animated short video informal organisation concept"
+            },
+            {
+              "concept_title": "Features, 3 Advantages, and 3 Disadvantages of Informal Organisation",
+              "diagram_title": "Informal Organisation Pros & Cons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Aspect | Details\nKey Features | Spontaneous, no fixed rules, social satisfaction, grapevine communication\nAdvantages | Fast communication, satisfies social needs, fills gaps in formal system\nLimitations | Spreads rumors, resists change, pressure to conform to group norms",
+              "what_to_explain": "See how informal groups offer fast communication but risk spreading disruptive rumors.",
+              "timing_and_cue": "Step 2: Core rule evaluation of informal groups",
+              "easy_analogy": "Like neighborhood gossip transmitting news faster than the local newspaper.",
+              "search_image_query": "informal organisation advantages disadvantages",
+              "search_video_query": "animated short video informal organisation features"
+            },
+            {
+              "concept_title": "Formal vs Informal Organisation: 7-point NCERT comparison (Meaning, Origin, Authority, Behavior, Flow of Communication, Nature, Leadership)",
+              "diagram_title": "Formal vs Informal Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Formal Organisation | Informal Organisation\nMeaning | Deliberate structure of authority | Spontaneous social relations\nOrigin | Arises from company rules | Arises from personal interaction\nAuthority | Arises from delegated position | Arises from personal qualities\nBehavior | Directed by rules | Directed by group norms\nCommunication | Through scalar chain (official) | Through grapevine (unofficial)\nNature | Rigid and stable | Flexible and unstable\nLeadership | Managers are leaders | Informal leaders chosen by group",
+              "what_to_explain": "Review the classic NCERT differences covering origin, authority, and communication flow.",
+              "timing_and_cue": "Step 3: Example check comparing both types",
+              "easy_analogy": "Like comparing a court trial procedure (formal) with a family dinner conversation (informal).",
+              "search_image_query": "formal vs informal organisation difference table",
+              "search_video_query": "animated short video difference between formal and informal organisation"
+            },
+            {
+              "concept_title": "Skillful Managerial Use of Informal Organisation: Cannot be eliminated; use as a feedback and communication channel",
+              "diagram_title": "Managing Informal Groups",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nMG[\"Smart Manager\"] --> G1[\"Acknowledge Informal Group\"]\nMG --> G2[\"Use Grapevine for Fast Feedback\"]\nMG --> G3[\"Blend Formal & Informal Objectives\"]",
+              "what_to_explain": "Learn how wise managers harness informal networks instead of fighting them.",
+              "timing_and_cue": "Step 3: Example check for managerial wisdom",
+              "easy_analogy": "Like a river navigator who uses the natural currents rather than rowing against the tide.",
+              "search_image_query": "managerial use of informal organisation",
+              "search_video_query": "animated short video managing informal organisation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Delegation and Decentralisation",
+          "description": "Covers the concept of Delegation and its 3 elements (Authority, Responsibility, Accountability), Parity of Authority and Responsibility, 6-point Importance of Delegation, Centralisation vs Decentralisation, 6-point Importance of Decentralisation, and the 5-point comparison between Delegation and Decentralisation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Delegation: Downward transfer of authority from superior to subordinate (not abdication)",
+            "3 Elements of Delegation: Authority (flows downward), Responsibility (flows upward), Accountability (cannot be delegated, flows upward)",
+            "Parity of Authority and Responsibility: Authority must be commensurate with assigned responsibility",
+            "6 Points of Importance of Delegation: Effective management, Employee development, Motivation, Facilitation of growth, Basis of management hierarchy, Better coordination",
+            "Centralisation vs Decentralisation: Relative terms; complete centralisation or complete decentralisation is unrealistic",
+            "6 Points of Importance of Decentralisation: Develops initiative, Develops managerial talent, Quick decision making, Relief to top management, Facilitates growth, Better control",
+            "Delegation vs Decentralisation: 5-point NCERT comparison (Nature, Freedom of action, Status, Scope, Purpose)"
+          ],
+          "subtopics": [
+            "Concept and Definitions of Delegation (Louis Allen, Theo Haimman)",
+            "Elements of Delegation: Authority, Responsibility, Accountability",
+            "Importance of Delegation",
+            "Centralisation and Decentralisation (Louis Allen, Henri Fayol)",
+            "Importance of Decentralisation and Balance with Centralisation",
+            "Comparative View: Delegation vs Decentralisation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Delegation",
+              "definition": "The downward transfer of authority from a superior to a subordinate. According to Louis Allen, delegation is the entrustment of responsibility and authority to another and the creation of accountability for performance. (Delegation does not mean abdication; the manager remains accountable for the assigned task.)",
+              "si_units": "Not applicable (management process)"
+            },
+            {
+              "concept": "Authority",
+              "definition": "The right of an individual to command his subordinates and to take action within the scope of his position; it arises from formal position and flows downward from superior to subordinate.",
+              "si_units": "Not applicable (positional right)"
+            },
+            {
+              "concept": "Responsibility",
+              "definition": "The obligation of a subordinate to properly perform the assigned duty; it arises from delegated authority and flows upward from subordinate to superior.",
+              "si_units": "Not applicable (obligation)"
+            },
+            {
+              "concept": "Accountability",
+              "definition": "Answerability for the final outcome of the assigned task; it arises from responsibility, cannot be delegated at all, and flows upward from subordinate to superior.",
+              "si_units": "Not applicable (answerability)"
+            },
+            {
+              "concept": "Decentralisation",
+              "definition": "Systematic effort to delegate to the lowest level all authority except that which can be exercised at central points (Louis Allen), pushing decision-making authority down the chain of command nearest to the points of action.",
+              "si_units": "Not applicable (management philosophy/policy)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Once a manager delegates a task to a subordinate, the manager is no longer accountable for it.",
+              "correction": "Delegation does not mean abdication. Accountability cannot be delegated at all; irrespective of the extent of delegated authority, the manager shall still be accountable to the same extent as before delegation (PDF pages 17, 20)."
+            },
+            {
+              "misconception": "Responsibility and Accountability flow downward just like Authority.",
+              "correction": "Authority flows downward from superior to subordinate, whereas both Responsibility and Accountability flow upward from subordinate to superior (PDF page 20)."
+            },
+            {
+              "misconception": "A large organisation can be 100 percent centralised or 100 percent decentralised.",
+              "correction": "Complete centralisation would eliminate the need for a management hierarchy, and complete decentralisation would eliminate the need for higher managerial positions; both are unrealistic, so every organisation balances both forces (PDF pages 22–23)."
+            },
+            {
+              "misconception": "Delegation and Decentralisation are identical terms.",
+              "correction": "Delegation is a compulsory act limited to a superior and immediate subordinate to lessen the manager's burden, whereas Decentralisation is an optional top-management policy extending delegation to the lowest levels to increase subordinates' autonomy (PDF page 26)."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 29,
+              "exact_heading": "Exercises — Short Answer Type Q7 (Foreman 200 Units Target Case)",
+              "problem": "The production manager asked the foreman to achieve a target production of 200 units per day, but did not give him the authority to requisition tools and materials from the stores department. Can the production manager blame the foreman if he is not able to achieve the desired target? Give reasons.",
+              "given": "Assigned Responsibility = 200 units per day; Granted Authority = 0 (cannot requisition tools and materials from stores).",
+              "formula": "Effective Delegation → Authority = Responsibility (Authority must be commensurate with Responsibility)",
+              "substitution": "Responsibility (200 units per day) > Authority (no stores requisition power) → Mismatch in parity.",
+              "calculation": "Authority < Responsibility → Foreman lacks the operational power needed to obtain inputs → Target failure cannot be blamed on the foreman.",
+              "finalAnswer": "No, the production manager cannot blame the foreman. For effective delegation, authority granted must be commensurate with assigned responsibility; assigning responsibility without adequate authority makes a person ineffective.",
+              "unit": "Parity of Authority and Responsibility",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "balance_scale",
+                  "title": "Imbalance of Authority and Responsibility",
+                  "left": "Responsibility: 200 units/day (High)",
+                  "right": "Authority: No stores requisition (Zero)"
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Overview of the Elements of Delegation",
+              "problem": "Compare Authority, Responsibility, and Accountability across Meaning, Delegation, Origin, and Flow as given in the NCERT overview table.",
+              "given": "3 elements of delegation: Authority, Responsibility, Accountability.",
+              "formula": "Authority (delegated) → Responsibility (assumed) → Accountability (imposed)",
+              "substitution": "Authority: Right to command, can be delegated, arises from formal position, flows downward. Responsibility: Obligation to perform, cannot be entirely delegated, arises from delegated authority, flows upward. Accountability: Answerability for outcome, cannot be delegated at all, arises from responsibility, flows upward.",
+              "calculation": "1 downward flow (Authority) + 2 upward flows (Responsibility, Accountability) → Complete delegation cycle.",
+              "finalAnswer": "Authority is the right to command (can be delegated, positional origin, downward flow); Responsibility is the obligation to perform (cannot be entirely delegated, arises from authority, upward flow); Accountability is answerability for outcome (cannot be delegated at all, arises from responsibility, upward flow).",
+              "unit": "3 elements of delegation",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "flow_cycle",
+                  "title": "Direction of Flow in Delegation",
+                  "downward": "Authority (Superior → Subordinate)",
+                  "upward": "Responsibility and Accountability (Subordinate → Superior)"
+                }
+              }
+            },
+            {
+              "source": "ncert_exercise",
+              "pdf_page": 30,
+              "exact_heading": "Exercises — Long Answer Type Q8 (Company X Limited FMCG Case)",
+              "problem": "Company X Limited, an FMCG cosmetics manufacturer, grew in size and enjoyed market dominance before 1991 under a highly centralised model where Directors and divisional heads made even minor decisions. Post-1991 liberalisation and MNC entry, its market share declined. What organisational changes should it bring about, and how will those changes help in the FMCG sector?",
+              "given": "Sector = FMCG (fast-moving consumer goods, dynamic competition); Current model = Highly centralised (even minor decisions at top); Problem = Slow response and declining market share post-1991.",
+              "formula": "Excessive Centralisation → Selective Decentralisation (pushing operational decisions down to points of action)",
+              "substitution": "Retain major policy decisions at top management + Delegate routine and local market decisions to lower/divisional levels.",
+              "calculation": "Decentralisation → Quick decision making (no multi-level delays) + Initiative among subordinates + Relief to top management for strategic MNC competition + Better control and growth.",
+              "finalAnswer": "Company X Limited should shift from a centralised model to Decentralisation (balanced with centralisation in major policy areas). In the fast-moving FMCG sector, decentralisation enables quick decision making nearest to customers, develops initiative and managerial talent, relieves top management to focus on competitive strategy, facilitates growth, and enables better performance control.",
+              "unit": "Decentralised structure",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "comparison_diagram",
+                  "title": "Strategic Shift for Company X Limited (FMCG)",
+                  "before": "Centralised (Minor decisions delayed at top)",
+                  "after": "Decentralised (Quick decisions near points of action)"
+                }
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Delegation and Decentralisation: A Comparative View",
+              "problem": "Distinguish between Delegation and Decentralisation across all five NCERT bases: Nature, Freedom of action, Status, Scope, and Purpose.",
+              "given": "5 NCERT bases comparing Delegation and Decentralisation.",
+              "formula": "Decentralisation = Systematic extension of Delegation to the lowest level of management",
+              "substitution": "Nature: Compulsory act vs Optional policy; Freedom: Less freedom vs Greater freedom; Status: Process to share tasks vs Result of top policy decision; Scope: Narrow (superior-subordinate) vs Wide (all levels); Purpose: Lessen manager's burden vs Increase subordinates' autonomy.",
+              "calculation": "5 bases matched 1-to-1 → Complete board-ready distinction.",
+              "finalAnswer": "Delegation is a compulsory task-sharing process with narrow scope, less freedom, and the purpose of lessening a manager's burden; Decentralisation is an optional policy decision with wide scope (to the lowest level), greater freedom, and the purpose of increasing subordinates' role and autonomy.",
+              "unit": "5 comparison bases",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": null,
+                "svg_spec": {
+                  "type": "two_column_table",
+                  "title": "Delegation vs Decentralisation",
+                  "columns": [
+                    "Delegation",
+                    "Decentralisation"
+                  ]
+                }
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Can a large sized organisation be totally centralised or decentralised? Give your opinion.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 23,
+              "answer": "No, a large-sized organisation can never be completely centralised or completely decentralised. Complete centralisation would eliminate the need for a management hierarchy, while complete decentralisation would eliminate the need for higher managerial positions. Therefore, every large organisation must maintain a balance between centralisation (for major policy decisions) and decentralisation (for operational decisions)."
+            },
+            {
+              "question": "Decentralisation is extending delegation to the lowest level. Comment.",
+              "type": "short_answer",
+              "marks": 3,
+              "pdf_page": 22,
+              "answer": "The statement is true. Delegation is limited to a superior and an immediate subordinate, whereas decentralisation pushes decision-making authority systematically down the chain of command throughout all levels of the organisation, placing authority nearest to the points of action."
+            },
+            {
+              "question": "Why is delegation considered essential for effective organising?",
+              "type": "long_answer",
+              "marks": 6,
+              "pdf_page": 21,
+              "answer": "Delegation is essential because it enables: (1) Effective management by freeing managers from routine tasks, (2) Employee development by letting subordinates use latent talent, (3) Motivation of employees through trust and self-esteem, (4) Facilitation of growth by creating a ready workforce for new ventures, (5) Basis of management hierarchy by defining superior-subordinate relationships, and (6) Better coordination by clarifying powers, duties, and answerability."
+            }
+          ],
+          "success_criteria": [
+            "Explain the 3 elements of delegation (Authority, Responsibility, Accountability) with their origin, delegability, and flow direction",
+            "Apply the Parity of Authority and Responsibility rule to board case studies",
+            "Explain all 6 points of importance of both Delegation and Decentralisation",
+            "Distinguish between Delegation and Decentralisation across all 5 NCERT criteria"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a restaurant owner who cannot cook every meal herself, so she delegates cooking to the chef (Delegation). If she opens 5 city branches and lets each manager run their own menu, that is Decentralisation!",
+            "simple_rule_of_thumb": "Delegation is a master-subordinate transfer of work, while decentralisation spreads authority across all organisational levels.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Delegation: Downward transfer of authority from superior to subordinate (not abdication)",
+              "diagram_title": "Concept of Delegation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nSup[\"Superior\"] -- \"Delegates Authority & Task\" --> Sub[\"Subordinate\"]\nSub -- \"Reports Back / Accountable\" --> Sup",
+              "what_to_explain": "Notice how delegation passes tasks downward while the boss remains ultimately responsible.",
+              "timing_and_cue": "Step 1: Visual flow of delegation",
+              "easy_analogy": "Like a store manager asking an assistant to handle billing while still overseeing the shop.",
+              "search_image_query": "delegation of authority management",
+              "search_video_query": "animated short video delegation concept business studies"
+            },
+            {
+              "concept_title": "3 Elements of Delegation: Authority (flows downward), Responsibility (flows upward), Accountability (cannot be delegated, flows upward)",
+              "diagram_title": "3 Elements of Delegation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Element | Meaning | Flow Direction\nAuthority | Right to command & take decisions | Downward\nResponsibility | Obligation to perform assigned task | Upward\nAccountability | Answerability for final outcome | Upward (cannot be passed)",
+              "what_to_explain": "Master these three pillars: authority flows down, responsibility and accountability flow up.",
+              "timing_and_cue": "Step 2: Core rule breakdown of delegation elements",
+              "easy_analogy": "Like lending car keys (authority), agreeing to drive safely (responsibility), and facing traffic fines as the owner (accountability).",
+              "search_image_query": "elements of delegation authority responsibility accountability",
+              "search_video_query": "animated short video elements of delegation class 12"
+            },
+            {
+              "concept_title": "Parity of Authority and Responsibility: Authority must be commensurate with assigned responsibility",
+              "diagram_title": "Parity Principle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nAuth[\"Authority\"] <--> Resp[\"Responsibility\"]\nsubgraph Equal[\"Must Always Be Balanced\"]\nAuth\nResp\nend",
+              "what_to_explain": "See why giving responsibility without matching authority leads to frustration and failure.",
+              "timing_and_cue": "Step 2: Core rule on authority-responsibility balance",
+              "easy_analogy": "Like telling someone to manage a restaurant kitchen without giving them power to buy ingredients.",
+              "search_image_query": "parity of authority and responsibility",
+              "search_video_query": "animated short video parity principle delegation"
+            },
+            {
+              "concept_title": "6 Points of Importance of Delegation: Effective management, Employee development, Motivation, Facilitation of growth, Basis of management hierarchy, Better coordination",
+              "diagram_title": "Importance of Delegation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Importance of Delegation))\n  Effective Management\n  Employee Development\n  Motivation\n  Facilitation of Growth\n  Basis of Hierarchy\n  Better Coordination",
+              "what_to_explain": "Discover how delegation relieves overburdened managers and builds employee confidence.",
+              "timing_and_cue": "Step 3: Example check on delegation benefits",
+              "easy_analogy": "Like a head chef delegating pastry prep so they can focus on new menu creation.",
+              "search_image_query": "importance of delegation mindmap",
+              "search_video_query": "animated short video importance of delegation"
+            },
+            {
+              "concept_title": "Centralisation vs Decentralisation: Relative terms; complete centralisation or complete decentralisation is unrealistic",
+              "diagram_title": "Centralisation vs Decentralisation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dimension | Centralisation | Decentralisation\nDecision Power | Concentrated at top management | Dispersed down to lower levels\nControl | Maximum control with top leaders | Greater autonomy at lower levels\nBalance | Necessary for core policy control | Necessary for operational speed",
+              "what_to_explain": "Compare how decision-making authority is either kept at the apex or spread downwards.",
+              "timing_and_cue": "Step 1: Visual comparison table of centralisation",
+              "easy_analogy": "Like a dictator deciding every village tax vs a federal democracy giving states local tax powers.",
+              "search_image_query": "centralisation vs decentralisation comparison",
+              "search_video_query": "animated short video centralisation and decentralisation"
+            },
+            {
+              "concept_title": "6 Points of Importance of Decentralisation: Develops initiative, Develops managerial talent, Quick decision making, Relief to top management, Facilitates growth, Better control",
+              "diagram_title": "Importance of Decentralisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Importance of Decentralisation))\n  Develops Initiative\n  Managerial Talent\n  Quick Decision Making\n  Relief to Top Management\n  Facilitates Growth\n  Better Control",
+              "what_to_explain": "Observe how pushing decisions down empowers middle managers and accelerates enterprise growth.",
+              "timing_and_cue": "Step 2: Core rule on decentralisation benefits",
+              "easy_analogy": "Like a retail chain empowering store managers to offer local discounts immediately.",
+              "search_image_query": "importance of decentralisation mindmap",
+              "search_video_query": "animated short video importance of decentralisation class 12"
+            },
+            {
+              "concept_title": "Delegation vs Decentralisation: 5-point NCERT comparison (Nature, Freedom of action, Status, Scope, Purpose)",
+              "diagram_title": "Delegation vs Decentralisation Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Delegation | Decentralisation\nNature | Compulsory routine task sharing | Optional policy extension downward\nFreedom of action | Less freedom (closer superior control) | Greater freedom of action\nStatus | Extension of superior-subordinate relationship | Results from policy decision creating lower units\nScope | Narrow (restricted to two individuals) | Wide (extends to all departments)\nPurpose | To lessen burden of manager | To increase role and autonomy of lower levels",
+              "what_to_explain": "Review the final NCERT comparison distinguishing delegation's narrow scope from decentralisation's broad policy reach.",
+              "timing_and_cue": "Step 3: Example check comparing delegation and decentralisation",
+              "easy_analogy": "Like a parent lending pocket money to a child (delegation) versus giving them a separate bank account to manage college expenses (decentralisation).",
+              "search_image_query": "delegation vs decentralisation difference table",
+              "search_video_query": "animated short video difference between delegation and decentralisation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

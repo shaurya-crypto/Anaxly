@@ -1,5 +1,6 @@
 'use server'
 
+import crypto from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
@@ -13,8 +14,18 @@ import {
   invalidateStudyPlanCache,
 } from '@/lib/cache/dataCache'
 import { isSchemaError } from '@/lib/utils'
-import { isValidEmail, notifyParentOfScore, type ParentAlertMode } from '@/lib/parent/parentNotifications'
+import {
+  isValidEmail,
+  notifyParentOfScore,
+  sendMockParentReportEmail,
+  type ParentAlertMode,
+} from '@/lib/parent/parentNotifications'
+import { sendEmail } from '@/lib/email/sendEmail'
+import { generateOtpEmailHtml } from '@/lib/email/otpEmailTemplate'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
+import { createAdminClient } from '@/utils/supabase/admin'
+import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
+import { getCrashCourseDayByDate } from '@/lib/schedule/crashCourseSchedule'
 
 export async function signOutAction() {
   const supabase = await createClient()
@@ -153,7 +164,7 @@ export async function completeCapsuleAction(payload: {
   // 3. Update student stats (minutes, lessons, streak) & track completed chapters
   const { data: profile } = await supabase
     .from('profiles')
-    .select('total_learning_minutes, total_classes_taken, current_streak, last_active_date, completed_chapters_count')
+    .select('total_learning_minutes, total_classes_taken, current_streak, last_active_date, completed_chapters_count, class_level')
     .eq('id', user.id)
     .single()
 
@@ -266,6 +277,120 @@ export async function completeCapsuleAction(payload: {
   } catch (e: any) {
     // Columns missing (migration not applied) or mail failure must never block progress.
     console.warn('[Actions] Parent notification skipped:', e?.message || e)
+  }
+
+  // 4b. Focus Points: module completion (+25), same-day Crash Course bonus (+10), streak bonus (+10),
+  // Recovery Quest (+10 if catching up a missed lecture within 48h with >= 75%), or -5 schedule drift.
+  try {
+    const istDate = toISTDateString()
+    const cleanScore = Math.round(score)
+    const modTitle = currentMod?.title || 'Crash Course module'
+
+    await recordFocusEvent({
+      userId: user.id,
+      delta: 25,
+      category: 'study',
+      reasonCode: 'module_completed',
+      title: `Completed ${modTitle} (${cleanScore}% mastery quiz)`,
+      moduleId,
+      metadata: { score: cleanScore },
+      idempotencyKey: `mod_complete:${user.id}:${moduleId}:${istDate}`,
+      istDate,
+    })
+
+    await recordFocusEvent({
+      userId: user.id,
+      delta: cleanScore >= 80 ? 15 : 8,
+      category: 'practice',
+      reasonCode: 'mastery_quiz',
+      title: `Mastery quiz on ${modTitle}: ${cleanScore}%${cleanScore >= 80 ? ' (80%+ bonus)' : ''}`,
+      moduleId,
+      metadata: { score: cleanScore },
+      idempotencyKey: `mastery_quiz:${user.id}:${moduleId}:${istDate}`,
+      istDate,
+    })
+
+    const effectiveStreak = currentStreak
+    if (effectiveStreak >= 3) {
+      await recordFocusEvent({
+        userId: user.id,
+        delta: 10,
+        category: 'streak',
+        reasonCode: 'daily_streak_bonus',
+        title: `${effectiveStreak}-day active study streak bonus`,
+        moduleId,
+        metadata: { streak: effectiveStreak },
+        idempotencyKey: `streak_bonus:${user.id}:${istDate}`,
+        istDate,
+      })
+    }
+
+    const daySpec = getCrashCourseDayByDate(istDate, profile?.class_level || 'Class 9')
+    if (daySpec && daySpec.type === 'class' && daySpec.sessions.length > 0) {
+      const modLower = `${modTitle} ${currentMod?.chapter_title || ''}`.toLowerCase()
+      const matchesToday = daySpec.sessions.some((s) => {
+        const subj = s.subject.toLowerCase().slice(0, 4)
+        const ch = s.chapterLabel.replace(/^ch\s*\d+\s*:\s*/i, '').trim().toLowerCase().slice(0, 12)
+        return (ch && modLower.includes(ch)) || (subj && modLower.includes(subj))
+      })
+
+      if (matchesToday) {
+        await recordFocusEvent({
+          userId: user.id,
+          delta: 10,
+          category: 'schedule',
+          reasonCode: 'same_day_schedule_match',
+          title: `Completed today's scheduled ${modTitle} on time (+10 FP)`,
+          moduleId,
+          metadata: { dayNumber: daySpec.dayNumber },
+          idempotencyKey: `schedule_match:${user.id}:${istDate}`,
+          istDate,
+        })
+      } else {
+        await recordFocusEvent({
+          userId: user.id,
+          delta: -5,
+          category: 'schedule',
+          reasonCode: 'schedule_drift',
+          title: `Studied off-schedule before finishing today's planned session (-5 FP)`,
+          moduleId,
+          metadata: { dayNumber: daySpec.dayNumber },
+          idempotencyKey: `schedule_drift:${user.id}:${istDate}`,
+          istDate,
+        })
+      }
+    }
+
+    // Check Recovery Quest: missed_scheduled_lecture within last 48h IST & >= 75% quiz score
+    if (cleanScore >= 75) {
+      const admin = createAdminClient()
+      const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString()
+      const { data: recentMissed } = await admin
+        .from('focus_point_events')
+        .select('id, ist_date, title')
+        .eq('user_id', user.id)
+        .eq('reason_code', 'missed_scheduled_lecture')
+        .gte('created_at', twoDaysAgo)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (recentMissed) {
+        await recordFocusEvent({
+          userId: user.id,
+          delta: 10,
+          category: 'recovery',
+          reasonCode: 'recovery_quest_bonus',
+          title: `Recovery Quest cleared on ${modTitle} (${cleanScore}%)`,
+          moduleId,
+          metadata: { recoveredFromDate: recentMissed.ist_date },
+          idempotencyKey: `recovery:${user.id}:${recentMissed.ist_date}`,
+          istDate,
+        })
+      }
+    }
+  } catch (fpErr) {
+    console.warn('[Actions] Focus Points award skipped:', fpErr)
   }
 
   invalidateUserProgressCache(user.id)
@@ -628,11 +753,196 @@ export async function exportMyDataAction() {
   }
 }
 
+function hashParentOtp(userId: string, parentEmail: string, code: string): string {
+  const secret =
+    process.env.PARENT_UNSUBSCRIBE_SECRET ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    'anaxly-parent-otp-fallback'
+  return crypto
+    .createHmac('sha256', secret)
+    .update(`parent-otp:${userId}:${parentEmail}:${code}`)
+    .digest('hex')
+}
+
+export async function sendParentOtpAction(payload: {
+  parentName: string
+  parentEmail: string
+}) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const parentEmail = (payload.parentEmail || '').trim().toLowerCase()
+  if (!parentEmail || !isValidEmail(parentEmail)) {
+    return { error: 'Enter a valid parent email address' }
+  }
+  if (user.email && parentEmail === user.email.toLowerCase()) {
+    return { error: "Use your parent's email, not your own student email" }
+  }
+
+  const admin = createAdminClient()
+  const otpKey = `parent:${user.id}:${parentEmail}`
+
+  const { data: latestOtp } = await admin
+    .from('waitlist_otps')
+    .select('created_at')
+    .eq('email', otpKey)
+    .is('verified_at', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  if (latestOtp?.created_at) {
+    const elapsedSec = (Date.now() - new Date(latestOtp.created_at).getTime()) / 1000
+    if (elapsedSec < 45) {
+      return { error: `Wait ${Math.ceil(45 - elapsedSec)}s before requesting another code.` }
+    }
+  }
+
+  const code = String(crypto.randomInt(100000, 1000000))
+  const otpHash = hashParentOtp(user.id, parentEmail, code)
+  const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString()
+
+  const { error: insertErr } = await admin.from('waitlist_otps').insert({
+    email: otpKey,
+    otp_hash: otpHash,
+    attempts: 0,
+    expires_at: expiresAt,
+  })
+  if (insertErr) {
+    return { error: 'Could not prepare verification code. Please try again.' }
+  }
+
+  const html = generateOtpEmailHtml({
+    code,
+    email: parentEmail,
+    expiresMinutes: 10,
+    confirmationUrl: '',
+  })
+
+  const sent = await sendEmail({
+    to: parentEmail,
+    toName: (payload.parentName || '').trim() || undefined,
+    subject: `Verify parent email for Anaxly (${code})`,
+    html,
+  })
+
+  if (!sent) {
+    return { error: 'Could not send OTP email. Check mail provider settings on the server.' }
+  }
+
+  return { success: true, email: parentEmail }
+}
+
+export async function verifyParentOtpAction(payload: {
+  parentName: string
+  parentEmail: string
+  otpCode: string
+}) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const parentEmail = (payload.parentEmail || '').trim().toLowerCase()
+  const cleanCode = (payload.otpCode || '').replace(/\D/g, '').trim()
+  if (!parentEmail || !isValidEmail(parentEmail)) {
+    return { error: 'Enter a valid parent email address' }
+  }
+  if (!/^\d{6}$/.test(cleanCode)) {
+    return { error: 'Enter the 6-digit verification code sent to your parent email' }
+  }
+
+  const admin = createAdminClient()
+  const otpKey = `parent:${user.id}:${parentEmail}`
+  const { data: otpRow } = await admin
+    .from('waitlist_otps')
+    .select('id, otp_hash, attempts, expires_at')
+    .eq('email', otpKey)
+    .is('verified_at', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  if (!otpRow) {
+    return { error: 'No active OTP found for this email. Request a new code.' }
+  }
+  if (new Date(otpRow.expires_at).getTime() < Date.now()) {
+    return { error: 'This code expired. Request a new 6-digit code.' }
+  }
+  if (Number(otpRow.attempts || 0) >= 5) {
+    return { error: 'Too many wrong attempts. Request a new 6-digit code.' }
+  }
+
+  const expectedHash = hashParentOtp(user.id, parentEmail, cleanCode)
+  const a = Buffer.from(String(otpRow.otp_hash))
+  const b = Buffer.from(expectedHash)
+  const matches = a.length === b.length && crypto.timingSafeEqual(a, b)
+
+  if (!matches) {
+    await admin
+      .from('waitlist_otps')
+      .update({ attempts: Number(otpRow.attempts || 0) + 1 })
+      .eq('id', otpRow.id)
+    return { error: 'Incorrect verification code. Please check your parent inbox.' }
+  }
+
+  const nowIso = new Date().toISOString()
+  await admin
+    .from('waitlist_otps')
+    .update({ verified_at: nowIso })
+    .eq('id', otpRow.id)
+
+  const { error } = await admin
+    .from('profiles')
+    .update({
+      parent_name: (payload.parentName || '').trim().slice(0, 80) || null,
+      parent_email: parentEmail,
+      parent_alert_mode: 'every',
+      daily_digest_enabled: true,
+      updated_at: nowIso,
+    })
+    .eq('id', user.id)
+
+  if (error) {
+    return { error: isSchemaError(error) ? 'Parent updates are not set up on the database yet (migration pending)' : error.message }
+  }
+
+  invalidateUserProfileCache(user.id)
+  revalidatePath(`/dashboard/${user.id}/settings`)
+  return { success: true, parentEmail }
+}
+
+export async function updateVerifiedParentNameAction(payload: { parentName: string }) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      parent_name: (payload.parentName || '').trim().slice(0, 80) || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', user.id)
+
+  if (error) return { error: error.message }
+  invalidateUserProfileCache(user.id)
+  revalidatePath(`/dashboard/${user.id}/settings`)
+  return { success: true }
+}
+
 export async function updateParentSettingsAction(payload: {
   parentName: string
   parentEmail: string
   alertMode: ParentAlertMode
   lowScoreThreshold: number
+  dailyDigestEnabled?: boolean
 }) {
   const supabase = await createClient()
   const {
@@ -656,6 +966,9 @@ export async function updateParentSettingsAction(payload: {
       parent_email: parentEmail || null,
       parent_alert_mode: alertMode,
       parent_low_score_threshold: threshold,
+      ...(typeof payload.dailyDigestEnabled === 'boolean'
+        ? { daily_digest_enabled: payload.dailyDigestEnabled }
+        : {}),
       updated_at: new Date().toISOString(),
     })
     .eq('id', user.id)
@@ -690,6 +1003,57 @@ export async function sendParentTestEmailAction() {
     isTest: true,
   })
   if (status !== 'sent') return { error: 'Email could not be sent. Check the mail provider settings on the server.' }
+  return { success: true }
+}
+
+export async function sendParentMockEmailAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { data: p, error } = await supabase
+    .from('profiles')
+    .select('full_name, parent_name, parent_email, class_level, target_board')
+    .eq('id', user.id)
+    .single()
+  if (error || !p?.parent_email) {
+    return { error: "Verify and save a parent's email first" }
+  }
+
+  const status = await sendMockParentReportEmail({
+    userId: user.id,
+    studentName: p.full_name?.trim()?.split(' ')[0] || 'Your child',
+    parentName: p.parent_name,
+    parentEmail: p.parent_email,
+    classLevel: p.class_level,
+    board: p.target_board,
+  })
+  if (status !== 'sent') {
+    return { error: 'Mock email could not be sent. Check the mail provider settings on the server.' }
+  }
+  return { success: true, email: p.parent_email }
+}
+
+export async function sendDailyParentReportPreviewAction() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return { error: 'Unauthorized' }
+
+  const { buildAndSendDailyParentReport } = await import('@/lib/parent/dailyParentReport')
+  const res = await buildAndSendDailyParentReport({
+    userId: user.id,
+    isPreview: true,
+  })
+  if (res.status === 'skipped') {
+    return { error: "Save a parent's email first" }
+  }
+  if (res.status !== 'sent') {
+    return { error: 'Could not send daily report preview. Check mail provider settings on the server.' }
+  }
   return { success: true }
 }
 

@@ -120,7 +120,8 @@
               "Kyoto/Paris: CO₂ cuts less successful so far (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Earth as a System: Energy, Matter, and Life\"]\nB[\"Session 1: Spheres, Solar Energy, Albedo & Atmosphere\"]\nC[\"Session 2: Biogeochemical Cycles & Human Impact\"]\nA --> B\nA --> C\nB --> B1[\"5 Spheres, Insolation, Albedo\"]\nB --> B2[\"Troposphere vs Stratosphere, Ozone\"]\nB --> B3[\"Winds, Pressure Belts, Ocean Gyres\"]\nC --> C1[\"Water & Carbon Cycle, Keeling Curve\"]\nC --> C2[\"Nitrogen & Oxygen Cycle\"]\nC --> C3[\"Human Disruptions & Mission LiFE\"]"
       },
       "modules": [
         {
@@ -171,9 +172,21 @@
                 "mafs_graph_config": {
                   "formula": "60 * x",
                   "points": [
-                    { "x": 0, "y": 0, "label": "0 min (0 kJ)" },
-                    { "x": 30, "y": 1800, "label": "30 min (1800 kJ)" },
-                    { "x": 60, "y": 3600, "label": "60 min (3600 kJ = 1 kWh)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "0 min (0 kJ)"
+                    },
+                    {
+                      "x": 30,
+                      "y": 1800,
+                      "label": "30 min (1800 kJ)"
+                    },
+                    {
+                      "x": 60,
+                      "y": 3600,
+                      "label": "60 min (3600 kJ = 1 kWh)"
+                    }
                   ]
                 }
               }
@@ -224,7 +237,11 @@
               "search_image_query": "electromagnetic spectrum solar radiation albedo table",
               "search_video_query": "animated short video solar radiation albedo earth spheres",
               "diagram_type": "table",
-              "what_to_make": "Two-tier reference card: Top displays EM Spectrum (Fig. 13.2: Gamma → X-ray → UV [ozone] → Visible [photosynthesis] → IR [heat] → Microwave → Radio); Bottom lists Table 13.1 Albedos (Snow 0.85, Ice 0.60, Rock 0.28, Black soil/Ocean low)."
+              "what_to_make": "Two-tier reference card: Top displays EM Spectrum (Fig. 13.2: Gamma → X-ray → UV [ozone] → Visible [photosynthesis] → IR [heat] → Microwave → Radio); Bottom lists Table 13.1 Albedos (Snow 0.85, Ice 0.60, Rock 0.28, Black soil/Ocean low).",
+              "diagram_title": "Electromagnetic Spectrum & Albedo Reference",
+              "what_to_explain": "Notice how fresh Himalayan snow reflects almost all sunlight, whereas dark ocean water absorbs it, driving regional heating differences.",
+              "timing_and_cue": "Step 1: Draw table before calculations to anchor albedo values.",
+              "easy_analogy": "Albedo is like wearing a white cotton shirt in summer versus a black shirt in the sun."
             },
             {
               "concept_title": "Atmospheric Layers (Troposphere vs Stratosphere), Ozone & Greenhouse Effect",
@@ -232,7 +249,11 @@
               "search_image_query": "layers of earth atmosphere troposphere stratosphere",
               "search_video_query": "animated short video layers atmosphere greenhouse effect",
               "diagram_type": "image",
-              "what_to_make": "Vertical atmospheric profile (Fig. 13.7): Troposphere (0–12 km, Everest, clouds, −6.5°C/km) → Stratosphere (12–50 km, ozone UV shield, temperature rises) → Mesosphere → Thermosphere → Exosphere (100 km space boundary)."
+              "what_to_make": "Vertical atmospheric profile (Fig. 13.7): Troposphere (0–12 km, Everest, clouds, −6.5°C/km) → Stratosphere (12–50 km, ozone UV shield, temperature rises) → Mesosphere → Thermosphere → Exosphere (100 km space boundary).",
+              "diagram_title": "Vertical Atmospheric Temperature Profile",
+              "what_to_explain": "Here we see weather happening in the lower Troposphere, while the Stratosphere above holds the protective ozone shield mapped by K.R. Ramanathan.",
+              "timing_and_cue": "Step 1: Point to the temperature drop in troposphere and rise in stratosphere.",
+              "easy_analogy": "The troposphere is our boiling kitchen where weather cooks, while the stratosphere is the shaded balcony above."
             },
             {
               "concept_title": "Uneven Heating Driving Local Winds, Planetary Belts & Ocean Gyres",
@@ -240,9 +261,18 @@
               "search_image_query": "planetary wind belts ocean gyres gulf",
               "search_video_query": "animated short video global winds ocean currents gyres",
               "diagram_type": "image",
-              "what_to_make": "Globe diagram (Figs. 13.9–13.10): 0° Equatorial Low (rising warm air) → 30° Sub-Tropical High (sinking) → 60° Sub-Polar Low → 90° Polar High, paired with clockwise Northern & counter-clockwise Southern Ocean Gyres + Gulf Stream."
+              "what_to_make": "Globe diagram (Figs. 13.9–13.10): 0° Equatorial Low (rising warm air) → 30° Sub-Tropical High (sinking) → 60° Sub-Polar Low → 90° Polar High, paired with clockwise Northern & counter-clockwise Southern Ocean Gyres + Gulf Stream.",
+              "diagram_title": "Global Pressure Belts & Ocean Currents",
+              "what_to_explain": "Watch how equatorial heating creates low pressure, driving giant planetary winds and rotating ocean gyres across the globe.",
+              "timing_and_cue": "Step 1: Trace wind movement from high to low pressure zones.",
+              "easy_analogy": "It works just like hot air rising above a stove and drawing cooler air in from the room."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a joint family where if one person gets sick, the routine of the entire household gets disturbed, Earth operates as five connected spheres. A warmer Arabian Sea immediately messes up our southwest monsoon rains, causing floods in one region and drought in another.",
+            "simple_rule_of_thumb": "Everything is connected: energy drives the spheres, and matter is endlessly recycled.",
+            "board_flow": "Step 1 Visual: Draw the 5 spheres and solar rays -> Step 2 Core Rule: Solar energy drives atmospheric and ocean currents -> Step 3 Example Check: Trace how an Arabian Sea temperature spike alters Indian monsoons."
+          }
         },
         {
           "order_index": 2,
@@ -295,12 +325,28 @@
                 "purpose": "Plot Keeling Curve upward atmospheric CO₂ rise from (1960, 315 ppm) to (2025, 420 ppm) illustrating the ~33–35% multi-decade climb.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "1960 CO₂ (315 ppm)", "value": 315, "color": "#38bdf8" },
-                    { "label": "1990 CO₂ (~354 ppm)", "value": 354, "color": "#f59e0b" },
-                    { "label": "2025 CO₂ (420 ppm)", "value": 420, "color": "#ef4444" }
+                    {
+                      "label": "1960 CO₂ (315 ppm)",
+                      "value": 315,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "1990 CO₂ (~354 ppm)",
+                      "value": 354,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "2025 CO₂ (420 ppm)",
+                      "value": 420,
+                      "color": "#ef4444"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 445, "text": "+105 ppm (+33.3% rise) from fossil fuels + annual plant sawtooth" }
+                    {
+                      "x": 2,
+                      "y": 445,
+                      "text": "+105 ppm (+33.3% rise) from fossil fuels + annual plant sawtooth"
+                    }
                   ]
                 }
               }
@@ -351,7 +397,33 @@
               "search_image_query": "keeling curve atmospheric co2 carbon cycle",
               "search_video_query": "animated short video water cycle and carbon cycle",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 13.14 Keeling Curve rising from (1960, 315 ppm) to (2025, 420 ppm) with annual sawtooth oscillations, paired with Fig. 13.13 fast (photosynthesis/respiration) vs slow (fossil fuels/ocean 71%) carbon arrows."
+              "what_to_make": "Reproduce Fig. 13.14 Keeling Curve rising from (1960, 315 ppm) to (2025, 420 ppm) with annual sawtooth oscillations, paired with Fig. 13.13 fast (photosynthesis/respiration) vs slow (fossil fuels/ocean 71%) carbon arrows.",
+              "diagram_title": "Keeling Curve & Carbon Cycle",
+              "what_to_explain": "This graph shows atmospheric CO₂ climbing steadily year after year, with yearly breathing cycles of forests causing the zig-zags.",
+              "timing_and_cue": "Step 1: Plot baseline axes before drawing the upward trending curve.",
+              "easy_analogy": "The Keeling curve is like a bank loan statement where your debt creeps up every single month.",
+              "mafs_graph_config": {
+                "domain": [
+                  1960,
+                  2025
+                ],
+                "range": [
+                  300,
+                  440
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1960,
+                      315
+                    ],
+                    "to": [
+                      2025,
+                      420
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Nitrogen Cycle (Microbial Steps & Haber-Bosch) & Oxygen Cycle",
@@ -359,7 +431,11 @@
               "search_image_query": "nitrogen cycle fixation nitrification denitrification flowchart",
               "search_video_query": "animated short video nitrogen cycle bacteria class 9",
               "diagram_type": "flowchart",
-              "what_to_make": "Cycle diagram (Fig. 13.15): Atmospheric N₂ → Fixation (Rhizobium/Azotobacter/Lightning/Haber-Bosch) → Ammonia (NH₃) → Nitrification (Nitrosomonas → NO₂⁻; Nitrobacter → NO₃⁻) → Plant Assimilation → Consumers → Decomposers (Ammonification) & Pseudomonas (Denitrification → N₂)."
+              "what_to_make": "Cycle diagram (Fig. 13.15): Atmospheric N₂ → Fixation (Rhizobium/Azotobacter/Lightning/Haber-Bosch) → Ammonia (NH₃) → Nitrification (Nitrosomonas → NO₂⁻; Nitrobacter → NO₃⁻) → Plant Assimilation → Consumers → Decomposers (Ammonification) & Pseudomonas (Denitrification → N₂).",
+              "diagram_title": "Microbial Nitrogen Cycle Steps",
+              "what_to_explain": "Special bacteria act as chemical translators, converting inert nitrogen gas into usable nitrates for plants and back again.",
+              "timing_and_cue": "Step 1: Draw fixation and nitrification steps on the left, denitrification on the right.",
+              "easy_analogy": "Bacteria act like local bank ATMs, converting raw unusable cash into spendable currency for plants."
             },
             {
               "concept_title": "Human Disruptions Across Spheres & Sustainable Mitigation (Mission LiFE)",
@@ -367,9 +443,18 @@
               "search_image_query": "human impact ocean acidification eutrophication smog",
               "search_video_query": "animated short video eutrophication ocean acidification mission life",
               "diagram_type": "table",
-              "what_to_make": "Cause → Sphere Disrupted → Consequence → Mitigation table covering Fossil Fuels (CO₂ warming + ocean acidification), Excess Fertilisers (eutrophication/algal bloom), Deforestation (erosion/rainfall drop), CFCs (ozone hole → Montreal Protocol), and Vehicle Exhaust (ground ozone/smog → solar/Mission LiFE)."
+              "what_to_make": "Cause → Sphere Disrupted → Consequence → Mitigation table covering Fossil Fuels (CO₂ warming + ocean acidification), Excess Fertilisers (eutrophication/algal bloom), Deforestation (erosion/rainfall drop), CFCs (ozone hole → Montreal Protocol), and Vehicle Exhaust (ground ozone/smog → solar/Mission LiFE).",
+              "diagram_title": "Sphere Disruptions & Mitigations",
+              "what_to_explain": "This reference table maps how everyday industrial actions trigger cascading failures across Earth's spheres, and how global pacts fix them.",
+              "timing_and_cue": "Step 1: Build table column by column linking cause directly to consequence.",
+              "easy_analogy": "It is like a domino effect in a game of carrom where one wrong flick knocks down all remaining coins."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of Earth's matter like a household kitchen budget: water, carbon, and nitrogen are constantly spent, recycled, and reused without ever truly disappearing. When we add too much waste, like extra CO₂ or fertilisers, the system chokes.",
+            "simple_rule_of_thumb": "Matter loops in cycles, but human disruptions break the balance.",
+            "board_flow": "Step 1 Visual: Sketch cycle flowchart -> Step 2 Core Rule: Identify biological and chemical conversion steps -> Step 3 Example Check: Trace how excess fertilisers cause pond eutrophication."
+          }
         }
       ]
     }

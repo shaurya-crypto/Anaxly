@@ -129,7 +129,8 @@
               "Both concave"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 10 Science: Light Reflection and Refraction\"] --> B[\"Session 1: Spherical Mirrors\"]\nB --> B1[\"Concave & Convex Ray Diagrams\"]\nB --> B2[\"Sign Convention & Mirror Formula\"]\nB --> B3[\"Magnification\"]\nA --> C[\"Session 2: Refraction\"]\nC --> C1[\"Glass Slab Lateral Shift\"]\nC --> C2[\"Snell's Law\"]\nC --> C3[\"Refractive Index n = c/v\"]\nA --> D[\"Session 3: Spherical Lenses\"]\nD --> D1[\"Convex & Concave Lens Ray Diagrams\"]\nD --> D2[\"Lens Formula 1/v - 1/u = 1/f\"]\nD --> D3[\"Lens Power in Dioptres\"]"
       },
       "modules": [
         {
@@ -221,7 +222,11 @@
               "search_image_query": "concave and convex mirror image formation table 9.1 9.2",
               "search_video_query": "ray diagrams spherical mirrors class 10 trick",
               "diagram_type": "table",
-              "what_to_make": "Complete 8-row reference table combining Tables 9.1 & 9.2 (6 concave + 2 convex positions) mapping Object Position → Image Position → Size → Nature → Sign of v & m → Real-World Use."
+              "what_to_make": "Complete 8-row reference table combining Tables 9.1 & 9.2 (6 concave + 2 convex positions) mapping Object Position → Image Position → Size → Nature → Sign of v & m → Real-World Use.",
+              "diagram_title": "Spherical Mirror Master Table",
+              "what_to_explain": "Notice how all concave cases except one give real and inverted images, while convex mirrors always give virtual and diminished images.",
+              "timing_and_cue": "Step 1: Draw the reference table before solving numericals to prevent sign confusion.",
+              "easy_analogy": "Like a dressing room mirror vs a security dome camera at a kirana store."
             },
             {
               "concept_title": "New Cartesian Sign Convention & Mirror Formula (1/v + 1/u = 1/f)",
@@ -229,9 +234,30 @@
               "search_image_query": "new cartesian sign convention spherical mirrors NCERT figure 9.9",
               "search_video_query": "mirror formula sign convention numericals class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 9.9 Cartesian axes centred at pole P: object arrow on left (u < 0), left distances −ve, right distances +ve, upward heights +ve, downward heights −ve."
+              "what_to_make": "Draw Fig. 9.9 Cartesian axes centred at pole P: object arrow on left (u < 0), left distances −ve, right distances +ve, upward heights +ve, downward heights −ve.",
+              "diagram_title": "New Cartesian Sign Convention Setup",
+              "what_to_explain": "Treat the pole as the origin (0,0) of a standard math graph where everything measured to the left is negative.",
+              "timing_and_cue": "Step 2: Highlight the negative sign for u and concave f on the chalkboard.",
+              "easy_analogy": "Like a number line starting from your house at zero, walking left is negative and right is positive."
+            },
+            {
+              "concept_title": "Magnification Sign Interpretation (m = h'/h = −v/u)",
+              "diagram_title": "Magnification Sign Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot magnification curves showing negative m for real inverted images and positive m for virtual erect images.",
+              "what_to_explain": "If magnification has a minus sign, your image is hanging upside down relative to the principal axis.",
+              "timing_and_cue": "Step 3: Connect magnification to image height checks in numericals.",
+              "easy_analogy": "Like zooming in on a digital photo where positive is upright and negative is upside down.",
+              "search_image_query": "linear magnification mirror formula graph",
+              "search_video_query": "animated short video magnification formula physics"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a concave mirror like a shining steel soup spoon where your face looks upside down when you move it far away, just like a camera capturing an inverted image. Convex mirrors are like the passenger-side rear-view mirror of your car that shrinks everything to give you a wide view so you do not miss overtaking bikes.",
+            "simple_rule_of_thumb": "Object distance u is always negative, concave mirror f is negative, and convex mirror f is positive.",
+            "board_flow": "Step 1 Visual: Sketch coordinate axes at pole P -> Step 2 Core Rule: Apply 1/v + 1/u = 1/f -> Step 3 Example Check: Solve numeric with correct signs."
+          }
         },
         {
           "order_index": 2,
@@ -316,9 +342,42 @@
               "search_image_query": "refraction rectangular glass slab lateral displacement NCERT figure 9.10",
               "search_video_query": "refraction through rectangular glass slab activity 9.10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 9.10 glass slab ABCD: incident ray EO bending toward normal NN' at O (∠i₁ > ∠r₁), internal refracted ray OO', emergent ray O'H bending away from normal MM' at O' (∠i₂ < ∠r₂, ∠r₂ = ∠i₁) parallel to dotted original path EOP with perpendicular lateral shift O'L."
+              "what_to_make": "Draw Fig. 9.10 glass slab ABCD: incident ray EO bending toward normal NN' at O (∠i₁ > ∠r₁), internal refracted ray OO', emergent ray O'H bending away from normal MM' at O' (∠i₂ < ∠r₂, ∠r₂ = ∠i₁) parallel to dotted original path EOP with perpendicular lateral shift O'L.",
+              "diagram_title": "Glass Slab Refraction Ray Trace",
+              "what_to_explain": "Observe how the emergent ray never loses its parallel alignment with the incident ray, only suffering a sideways push called lateral shift.",
+              "timing_and_cue": "Step 1: Trace the bending at both boundaries clearly with normals.",
+              "easy_analogy": "Like a marching band entering a sandy patch at an angle, twisting direction temporarily before straightening out."
+            },
+            {
+              "concept_title": "Snell's Law & Bending Rules (Rarer ↔ Denser)",
+              "diagram_title": "Snell's Law Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Light travels from Medium 1 to Medium 2\"] --> B{\"Compare Optical Densities\"}\nB -->|Air to Water| C[\"Bends Toward Normal: sin i > sin r\"]\nB -->|Water to Air| D[\"Bends Away From Normal: sin i < sin r\"]",
+              "what_to_explain": "Snell's Law locks the ratio of sines to a constant value which we call the relative refractive index.",
+              "timing_and_cue": "Step 2: Write Snell's law equation right next to the bending rules.",
+              "easy_analogy": "Like running faster on a smooth road and slower in knee-deep water.",
+              "search_image_query": "snells law refraction diagram",
+              "search_video_query": "animated short video snells law explanation"
+            },
+            {
+              "concept_title": "Absolute & Relative Refractive Index Calculations (n = c/v)",
+              "diagram_title": "Refractive Index Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Substance | Absolute Refractive Index (n) | Speed of Light in Medium. Rows: Air (1.0003, 3 × 10⁸ m/s), Water (1.33, 2.26 × 10⁸ m/s), Glass (1.5, 2 × 10⁸ m/s), Diamond (2.42, 1.24 × 10⁸ m/s).",
+              "what_to_explain": "A higher refractive index means light crawls slower through that material, making diamond sparkle intensely.",
+              "timing_and_cue": "Step 3: Practice speed calculations using n = c ÷ v.",
+              "easy_analogy": "Refractive index is like traffic congestion level: higher index means heavier traffic slowing light down.",
+              "search_image_query": "refractive index table of materials",
+              "search_video_query": "animated short video absolute refractive index"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Have you noticed how a swimming pool looks much shallower than it actually is? That is because light slows down as it enters water from air, bending away from its straight path like a car wheel hitting mud and swerving.",
+            "simple_rule_of_thumb": "Rarer to denser bends toward normal; denser to rarer bends away from normal.",
+            "board_flow": "Step 1 Visual: Draw ray entering glass slab -> Step 2 Core Rule: Apply Snell's law sin i ÷ sin r = constant -> Step 3 Example Check: Verify parallel emergent ray."
+          }
         },
         {
           "order_index": 3,
@@ -415,9 +474,42 @@
               "search_image_query": "convex and concave lens image formation table 9.4 9.5",
               "search_video_query": "ray diagrams convex concave lenses class 10",
               "diagram_type": "table",
-              "what_to_make": "8-row Lens Master Table combining Tables 9.4 & 9.5 showing Object Position, Image Position, Size, Nature, Sign of v & m, and Direct Mirror Analogy."
+              "what_to_make": "8-row Lens Master Table combining Tables 9.4 & 9.5 showing Object Position, Image Position, Size, Nature, Sign of v & m, and Direct Mirror Analogy.",
+              "diagram_title": "Lens Ray Diagram Master Table",
+              "what_to_explain": "Notice the striking symmetry between lens ray diagrams and spherical mirror tables, just with swapped converging and diverging roles.",
+              "timing_and_cue": "Step 1: Reference this table before attempting lens ray tracing.",
+              "easy_analogy": "Like looking through reading glasses vs security door viewfinders."
+            },
+            {
+              "concept_title": "Lens Formula (1/v − 1/u = 1/f) & Magnification (m = +v/u)",
+              "diagram_title": "Lens Formula Sign Logic Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Start Lens Calculation\"] --> B{\"Check Lens Type\"}\nB -->|Convex Lens| C[\"f is Positive\"]\nB -->|Concave Lens| D[\"f is Negative\"]\nC & D --> E[\"Use Formula: (1/v) - (1/u) = (1/f)\"]",
+              "what_to_explain": "Never mix up the minus sign in the lens formula with the plus sign of the mirror formula!",
+              "timing_and_cue": "Step 2: Emphasize the minus sign in the lens formula box.",
+              "easy_analogy": "Like balancing a ledger where income and expenses have strict opposite arithmetic signs.",
+              "search_image_query": "lens formula and magnification sign convention",
+              "search_video_query": "animated short video lens formula numericals"
+            },
+            {
+              "concept_title": "Lens Power in Dioptres (P = 1/f in m) & Additive Power Rule",
+              "diagram_title": "Lens Power and Combination Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot focal length in meters on x-axis versus power in Dioptres on y-axis for values from -5D to +5D using formula expr '1/x'.",
+              "what_to_explain": "Power is simply how aggressively a lens bends light; shorter focal length means greater bending power.",
+              "timing_and_cue": "Step 3: Show how ophthalmologists add prescription powers like P = P₁ + P₂.",
+              "easy_analogy": "Like stacking two pairs of spectacles together to get a stronger combined prescription.",
+              "search_image_query": "power of lens dioptre graph",
+              "search_video_query": "animated short video power of lens combination"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a convex lens like a magnifying glass burning a leaf under sunlight by gathering all rays to a hot focal point, while a concave lens spreads light out like the wide peephole lens on your apartment front door.",
+            "simple_rule_of_thumb": "Lens formula has minus (1/v - 1/u = 1/f) while mirror formula has plus.",
+            "board_flow": "Step 1 Visual: Draw optical centre and dual foci -> Step 2 Core Rule: Apply Lens formula & Power P = 1/f -> Step 3 Example Check: Add powers P = P₁ + P₂."
+          }
         }
       ]
     }

@@ -89,7 +89,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  AC[\"System A in Equilibrium with C (Diathermic Wall)\"] --> T1[\"T_A = T_C\"]\n  BC[\"System B in Equilibrium with C (Diathermic Wall)\"] --> T2[\"T_B = T_C\"]\n  T1 --> AB[\"Zeroth Law: A and B are in Thermal Equilibrium (T_A = T_B)\"]\n  T2 --> AB",
               "what_to_explain": "Show how the Zeroth Law defines temperature T as the shared macroscopic property governing heat flow direction.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like checking if two bowls of dal have the same temperature by dipping the same kitchen thermometer into each.",
+              "search_image_query": "thermal equilibrium diathermic wall",
+              "search_video_query": "animated short video zeroth law of thermodynamics"
             },
             {
               "concept_title": "Internal Energy, Heat, Work & First Law (ΔQ = ΔU + PΔV)",
@@ -99,7 +103,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Quantity | Symbol & Meaning | Positive (+) Sign | Negative (−) Sign | Path or State Function? |\n|---|---|---|---|---|\n| Heat | ΔQ (energy transfer due to ΔT) | Heat absorbed BY the system | Heat released BY the system | Path-dependent (NOT a state variable) |\n| Work | ΔW = PΔV (mechanical transfer) | Work done BY the system (expansion) | Work done ON the system (compression) | Path-dependent (NOT a state variable) |\n| Internal Energy | ΔU = ΔQ − ΔW (molecular KE + PE) | Temperature / internal energy rises | Temperature / internal energy drops | State variable (path-independent) |",
               "what_to_explain": "Drill the IUPAC/NCERT sign convention: ΔQ > 0 when heat enters the gas, and ΔW > 0 when the gas expands against surroundings.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect table rows directly to the conservation of energy principle.",
+              "easy_analogy": "Your UPI wallet balance: money in vs money out equals your net savings change.",
+              "search_image_query": "first law of thermodynamics sign convention table",
+              "search_video_query": "animated short video first law thermodynamics"
             },
             {
               "concept_title": "Mayer's Relation (C_p − C_v = R) & Extensive vs Intensive Variables",
@@ -107,9 +115,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  F[\"First Law for 1 mol Ideal Gas: ΔQ = ΔU + PΔV\"] --> V[\"Constant Volume (ΔV = 0): C_v = (ΔQ ÷ ΔT)_v = ΔU ÷ ΔT\"]\n  F --> P[\"Constant Pressure: C_p = (ΔU ÷ ΔT)_p + P(ΔV ÷ ΔT)_p\"]\n  P --> I[\"Ideal Gas PV = RT -> P(ΔV ÷ ΔT)_p = R\"]\n  V --> M[\"Subtract: C_p - C_v = R\"]\n  I --> M",
+              "what_to_make": "flowchart TD\n  F[\"First Law for 1 mol Ideal Gas: ΔQ = ΔU + PΔV\"] --> V[\"Constant Volume (ΔV = 0): C_v = (ΔQ ÷ ΔT)_v = ΔU ÷ ΔT\"]\n  F --> P[\"Constant Pressure: C_p = (ΔU ÷ ΔT)_p + P(\"ΔV ÷ ΔT\")_p\"]\n  P --> I[\"Ideal Gas PV = RT -> P(\"ΔV ÷ ΔT\")_p = R\"]\n  V --> M[\"Subtract: C_p - C_v = R\"]\n  I --> M",
               "what_to_explain": "Walk through the three-step board derivation of C_p − C_v = R, emphasizing that U of an ideal gas depends ONLY on temperature T.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Walk through the algebraic subtraction step by step on the board.",
+              "easy_analogy": "Like paying extra tax when inflating a balloon under constant atmospheric pressure.",
+              "search_image_query": "mayers relation derivation cp cv equals r",
+              "search_video_query": "animated short video mayers relation physics"
             }
           ],
           "textbook_definitions": [
@@ -243,7 +255,12 @@
             "Classify the following as extensive or intensive variables: pressure, volume, temperature, internal energy, density.",
             "Why does air pressure inside a car tyre increase after driving for some distance?"
           ],
-          "success_criteria": "Student applies the First Law with proper sign conventions, derives C_p − C_v = R, and uses path-independence of ΔU."
+          "success_criteria": "Student applies the First Law with proper sign conventions, derives C_p − C_v = R, and uses path-independence of ΔU.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking your family's body temperature using a single clinical thermometer one after another. If person A and person B both show the exact same reading as the thermometer C, you instantly know A and B are at the same temperature without needing to touch them together!",
+            "simple_rule_of_thumb": "Energy is never lost; heat added goes into internal energy and mechanical work.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -271,7 +288,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Thermodynamic Processes))\n    Isothermal (T = const)\n      PV = const; ΔU = 0 -> Q = W = μRT ln(V₂ ÷ V₁)\n    Adiabatic (ΔQ = 0)\n      PVᵞ = const; ΔU = -W; W = μR(T₁ - T₂) ÷ (γ - 1)\n    Isochoric (V = const)\n      W = 0; Q = ΔU = μC_v ΔT\n    Isobaric (P = const)\n      W = P(V₂ - V₁) = μRΔT; Q = μC_p ΔT\n    Cyclic (Closed Loop)\n      ΔU = 0 -> Q_net = W_net (Area of loop)",
               "what_to_explain": "Use this master comparison table to contrast all five thermodynamic processes at a glance.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Outline all 5 standard processes as branches of a mind map.",
+              "easy_analogy": "Like different gears in a metro train journey maintaining constant speed or accelerating smoothly.",
+              "search_image_query": "thermodynamic processes pv diagram summary",
+              "search_video_query": "animated short video pv indicator diagrams"
             },
             {
               "concept_title": "Isothermal vs Adiabatic Processes (Equations, Curves & Work Formulas)",
@@ -310,7 +331,11 @@
                 "segments": [],
                 "vectors": [],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 2: Plot both curves on the same axes to compare steepness.",
+              "easy_analogy": "Like letting air out of a tyre slowly versus opening the valve fully and feeling the instant chill.",
+              "search_image_query": "isothermal vs adiabatic pv curves",
+              "search_video_query": "animated short video isothermal and adiabatic processes"
             },
             {
               "concept_title": "Isochoric, Isobaric & Cyclic Processes",
@@ -320,7 +345,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  L[\"Closed Cycle on P-V Diagram (ΔU = 0)\"] --> C{\"Loop Orientation\"}\n  C -->|\"Clockwise Cycle\"| CW[\"Net Work W > 0 (Heat Engine: Q_net > 0)\"]\n  C -->|\"Anticlockwise Cycle\"| ACW[\"Net Work W < 0 (Refrigerator / Heat Pump: Q_net < 0)\"]",
               "what_to_explain": "Teach students the instant visual check: clockwise P-V loops produce positive work, while anticlockwise loops absorb net work.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Emphasize clockwise versus anticlockwise loop rotation.",
+              "easy_analogy": "Like pedalling a bicycle forward to move ahead versus pedalling backward to brake.",
+              "search_image_query": "cyclic process pv diagram work direction",
+              "search_video_query": "animated short video cyclic thermodynamic processes"
             }
           ],
           "textbook_definitions": [
@@ -470,7 +499,12 @@
             "How can an isothermal process be realised in practice despite requiring heat exchange at constant temperature?",
             "What is the work done by a gas during an isochoric heating process?"
           ],
-          "success_criteria": "Student derives isothermal/adiabatic work equations and evaluates work from P-V diagrams."
+          "success_criteria": "Student derives isothermal/adiabatic work equations and evaluates work from P-V diagrams.",
+          "easy_intuition": {
+            "everyday_hook": "Think of inflating a bicycle pump slowly versus pushing the piston down with lightning speed. Doing it fast makes the pump feel scorching hot because no heat escapes!",
+            "simple_rule_of_thumb": "Adiabatic curves drop steeper on a P-V graph than isothermal curves because compression heats up the gas.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -497,7 +531,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Second Law of Thermodynamics))\n    Kelvin-Planck Statement\n      Forbids 100% conversion of heat into work in a cycle\n      Heat engine efficiency η = W ÷ Q₁ = 1 - Q₂ ÷ Q₁ < 1\n    Clausius Statement\n      Forbids spontaneous heat flow from cold to hot without external work\n      Refrigerator COP α = Q₂ ÷ W < ∞\n    Equivalence\n      Both statements are completely logically equivalent",
               "what_to_explain": "Contrast the heat-engine restriction (Kelvin-Planck) with the refrigerator restriction (Clausius).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Present Kelvin-Planck and Clausius as twin pillars of the Second Law.",
+              "easy_analogy": "Like water flowing downhill naturally; you need a pump (work) to push it back uphill.",
+              "search_image_query": "second law thermodynamics kelvin planck clausius",
+              "search_video_query": "animated short video second law of thermodynamics"
             },
             {
               "concept_title": "Reversible vs Irreversible Processes (Non-Equilibrium & Dissipation)",
@@ -507,7 +545,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Property | Reversible Process | Irreversible Process |\n|---|---|---|\n| Reversibility | Both system & surroundings return to exact initial states with zero net change elsewhere | Cannot be reversed without leaving permanent changes in surroundings |\n| Conditions | Must be quasi-static AND completely free of dissipative forces | Caused by rapid non-equilibrium states OR friction/viscosity/diffusion |\n| Engine Efficiency | Achieves maximum theoretical efficiency (Carnot engine) | Always has efficiency strictly lower than Carnot engine |\n| Examples | Infinitely slow frictionless isothermal/adiabatic steps | Free gas expansion, combustion, heat conduction across finite ΔT |",
               "what_to_explain": "Highlight the two root causes of irreversibility: non-equilibrium transitions and dissipative forces.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Contrast ideal reversible steps with friction-laden real processes.",
+              "easy_analogy": "Like a frictionless pendulum swinging forever versus a real pendulum stopping due to air drag.",
+              "search_image_query": "reversible vs irreversible thermodynamic processes table",
+              "search_video_query": "animated short video reversible and irreversible processes"
             },
             {
               "concept_title": "Carnot Cycle, Carnot Efficiency (η = 1 − T₂ ÷ T₁) & Carnot's Theorem",
@@ -517,7 +559,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> State1: State 1 (P₁, V₁, T₁)\n  State1 --> State2: Step 1->2 Isothermal Expansion at T₁ (Absorbs Q₁ = W₁₂)\n  State2 --> State3: Step 2->3 Adiabatic Expansion (T₁ -> T₂, Q = 0)\n  State3 --> State4: Step 3->4 Isothermal Compression at T₂ (Releases Q₂ = W₃₄)\n  State4 --> State1: Step 4->1 Adiabatic Compression (T₂ -> T₁, Q = 0)\n  State1 --> [*]: Net Work W = Q₁ - Q₂; Efficiency η = 1 - T₂ ÷ T₁",
               "what_to_explain": "Walk through the four alternating isothermal and adiabatic strokes and show how V₂ ÷ V₁ = V₃ ÷ V₄ reduces η = 1 − Q₂ ÷ Q₁ to 1 − T₂ ÷ T₁.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Trace the four cyclic legs on the state diagram.",
+              "easy_analogy": "Like a gold-standard benchmark test that no student can ever score higher than.",
+              "search_image_query": "carnot cycle pv diagram states",
+              "search_video_query": "animated short video carnot engine efficiency"
             }
           ],
           "textbook_definitions": [
@@ -588,7 +634,12 @@
             "List two causes of irreversibility in natural thermodynamic processes.",
             "If the temperature of the cold sink is lowered while keeping the source temperature fixed, how does the Carnot efficiency change?"
           ],
-          "success_criteria": "Student states the Second Law, explains reversibility, and derives and applies Carnot engine efficiency."
+          "success_criteria": "Student states the Second Law, explains reversibility, and derives and applies Carnot engine efficiency.",
+          "easy_intuition": {
+            "everyday_hook": "You can scramble an egg easily, but no matter how long you stir it, the scrambled egg will never unscramble itself back into a raw egg. That unidirectional arrow of nature is the Second Law!",
+            "simple_rule_of_thumb": "No engine can convert 100% of absorbed heat into useful work.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

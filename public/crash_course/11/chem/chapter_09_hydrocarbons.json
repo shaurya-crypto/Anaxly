@@ -1,0 +1,1174 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Hydrocarbons",
+      "session_count": 4,
+      "ncert_pdf_filename": "kech203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15",
+          "2027-01-16"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "IUPAC Nomenclature & Structural Isomerism",
+          "Conformations of Ethane (Sawhorse & Newman)",
+          "Markovnikov & Anti-Markovnikov (Peroxide) Addition",
+          "Ozonolysis of Alkenes",
+          "Aromaticity (Hückel's 4n + 2 π Rule)",
+          "Electrophilic Substitution & Directive Influence in Benzene"
+        ],
+        "summary_60s": [
+          "Hydrocarbons are compounds of carbon and hydrogen only, classified into saturated (alkanes, CₙH₂ₙ₊₂), unsaturated (alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂), and aromatic hydrocarbons (arenes).",
+          "Alkanes show chain isomerism and conformational isomerism; staggered ethane is more stable than eclipsed ethane by 12.5 kJ mol⁻¹ due to minimum torsional strain.",
+          "Alkenes exhibit geometrical (cis-trans) isomerism due to restricted rotation around C=C and undergo electrophilic addition reactions following Markovnikov's rule (reversed to anti-Markovnikov with HBr in peroxide).",
+          "Ozonolysis (O₃ followed by Zn–H₂O) cleaves C=C bonds to form aldehydes and/or ketones, helping locate the position of double bonds.",
+          "Terminal alkynes (sp-hybridised C, 50% s-character) are acidic and react with Na or NaNH₂ to evolve H₂ or NH₃, distinguishing them from alkenes and alkanes.",
+          "Benzene is extraordinarily stable due to resonance and complete delocalisation of (4n + 2) π electrons (Hückel's rule), and undergoes electrophilic substitution directed by o/p-activating or m-deactivating groups."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the staggered conformation of ethane more stable than the eclipsed conformation?",
+            "answer": "In the staggered conformation, the electron clouds of C–H bonds on adjacent carbons are as far apart as possible, resulting in minimum repulsive forces (minimum torsional strain) and minimum energy (12.5 kJ mol⁻¹ lower than eclipsed).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Mention maximum distance between C–H bond electron clouds and minimum torsional strain/repulsion."
+          },
+          {
+            "question": "State Markovnikov's rule and write the major product of HBr addition to propene in the absence of peroxide.",
+            "answer": "Markovnikov's rule states that the negative part of the addendum gets attached to the doubly bonded carbon atom possessing fewer hydrogen atoms. Propene + HBr gives 2-bromopropane (CH₃–CH(Br)–CH₃) as the major product.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Correct statement of Markovnikov's rule; 1 mark: 2-bromopropane as major product."
+          },
+          {
+            "question": "Why does peroxide effect (Kharash effect) occur only with HBr and not with HCl or HI?",
+            "answer": "The H–Cl bond (430.5 kJ mol⁻¹) is too strong to be cleaved by free radicals, whereas the H–I bond (296.8 kJ mol⁻¹) is weak and iodine free radicals combine to form I₂ molecules instead of adding to the double bond.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: High bond strength of H–Cl prevents cleavage; 1 mark: Iodine radicals combine to form I₂."
+          },
+          {
+            "question": "An alkene 'A' on ozonolysis gives two moles of ethanal (CH₃CHO). Identify 'A' and write its IUPAC name.",
+            "answer": "Joining the two CH₃CH=O fragments at the carbonyl carbons gives CH₃–CH=CH–CH₃, which is But-2-ene.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Correct structure CH₃–CH=CH–CH₃; 1 mark: IUPAC name But-2-ene."
+          },
+          {
+            "question": "Arrange ethyne, ethene, and ethane in decreasing order of acidic character and give the reason.",
+            "answer": "Decreasing order: CH≡CH > CH₂=CH₂ > CH₃–CH₃. Carbon in ethyne is sp-hybridised (50% s-character), making it most electronegative, so it pulls the C–H bond electron pair strongly and releases H⁺ most easily.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Correct order; 1 mark: sp hybridisation (50% s-character) and higher electronegativity of carbon in ethyne."
+          },
+          {
+            "question": "State Hückel's rule of aromaticity. Why is cyclopenta-1,3-diene not aromatic?",
+            "answer": "Hückel's rule states that a planar, cyclic, conjugated system is aromatic if it has (4n + 2) π electrons (n = 0, 1, 2, ...). Cyclopenta-1,3-diene has 4 π electrons (not 4n + 2) and contains an sp³-hybridised CH₂ carbon that breaks complete delocalisation.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: (4n + 2) π electron rule with planarity and delocalisation; 1 mark: 4 π electrons and sp³ carbon."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Hydrocarbons Chapter\"] --> B[\"Alkanes\"]\n  A --> C[\"Alkenes & Alkynes\"]\n  A --> D[\"Aromatic Hydrocarbons\"]\n  B --> B1[\"Classification & Nomenclature\"]\n  B --> B2[\"Preparation Methods\"]\n  B --> B3[\"Conformations of Ethane\"]\n  C --> C1[\"Structure & Isomerism\"]\n  C --> C2[\"Electrophilic Addition & Markovnikov\"]\n  C --> C3[\"Ozonolysis\"]\n  D --> D1[\"Benzene Structure & Aromaticity\"]\n  D --> D2[\"Electrophilic Substitution\"]\n  D --> D3[\"Directive Influence\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Alkanes: Classification, Nomenclature, Isomerism, Preparation & Properties",
+          "description": "This session covers the classification of hydrocarbons and the IUPAC nomenclature, chain isomerism, and 1°/2°/3°/4° carbon classification of alkanes. It also builds mastery over alkane preparation methods (hydrogenation, Wurtz reaction, decarboxylation, Kolbe's electrolysis) and key chemical reactions including free-radical halogenation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification of hydrocarbons (saturated, unsaturated, aromatic) and homologous series CₙH₂ₙ₊₂",
+            "IUPAC nomenclature, alkyl groups (CₙH₂ₙ₊₁), chain isomerism, and 1°, 2°, 3°, 4° carbon atoms",
+            "Preparation of alkanes: Hydrogenation, Wurtz reaction, Soda-lime decarboxylation, Kolbe's electrolysis",
+            "Physical trends (boiling point vs molecular mass and branching) and chemical reactions (free-radical halogenation, combustion, controlled oxidation, aromatization, pyrolysis)"
+          ],
+          "subtopics": [
+            {
+              "title": "9.1 Classification & 9.2 Alkanes Structure",
+              "pdf_page": 1,
+              "points": [
+                "Hydrocarbons contain only carbon and hydrogen; classified as saturated (alkanes, cycloalkanes), unsaturated (alkenes, alkynes), and aromatic (arenes).",
+                "Alkanes (paraffins) have general formula CₙH₂ₙ₊₂ with sp³-hybridised tetrahedral carbon (H–C–H bond angle 109.5°, C–C bond length 154 pm, C–H bond length 112 pm)."
+              ]
+            },
+            {
+              "title": "9.2.1 Nomenclature and Chain Isomerism",
+              "pdf_page": 2,
+              "points": [
+                "Butane (C₄H₁₀) has 2 chain isomers; pentane (C₅H₁₂) has 3; hexane (C₆H₁₄) has 5.",
+                "Carbons are classified as primary (1°), secondary (2°), tertiary (3°), or quaternary (4°) based on attached carbon atoms."
+              ]
+            },
+            {
+              "title": "9.2.2 Preparation of Alkanes",
+              "pdf_page": 6,
+              "points": [
+                "Hydrogenation of alkenes/alkynes using Pt, Pd (room temp) or Ni (higher temp/pressure).",
+                "Reduction of alkyl halides (except fluorides) with Zn and dilute HCl; Wurtz reaction (2R–Br + 2Na → R–R + 2NaBr in dry ether) for even-carbon alkanes.",
+                "Decarboxylation of sodium carboxylates with soda lime (NaOH + CaO, Δ) gives alkane with one carbon less; Kolbe's electrolysis of RCOONa gives R–R at anode (methane cannot be prepared)."
+              ]
+            },
+            {
+              "title": "9.2.3 Physical & Chemical Properties of Alkanes",
+              "pdf_page": 7,
+              "points": [
+                "C₁–C₄ are gases, C₅–C₁₇ liquids, C₁₈+ solids at 298 K; non-polar and hydrophobic. Boiling point increases with molecular mass and decreases with branching (spherical shape reduces surface area).",
+                "Free-radical halogenation (F₂ > Cl₂ > Br₂ > I₂; H replacement 3° > 2° > 1°) proceeds via Initiation, Propagation, and Termination; iodination is reversible and needs HIO₃ or HNO₃.",
+                "Combustion (CₙH₂ₙ₊₂ + ((3n+1)÷2)O₂ → nCO₂ + (n+1)H₂O), controlled oxidation (Cu/523 K/100 atm → CH₃OH; Mo₂O₃/Δ → HCHO; (CH₃COO)₂Mn/Δ → CH₃COOH; KMnO₄ on 3° H → 3° alcohol), isomerisation (anhy. AlCl₃/HCl), aromatization (Cr₂O₃/V₂O₅/Mo₂O₃ on Al₂O₃, 773 K, 10–20 atm), steam reaction (CH₄ + H₂O → CO + 3H₂ at 1273 K/Ni), and pyrolysis."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Hydrocarbons",
+              "definition": "Compounds composed of carbon and hydrogen only.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Chain Isomers",
+              "definition": "Structural isomers which have the same molecular formula but differ in the chain of carbon atoms (continuous vs branched chain).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Wurtz Reaction",
+              "definition": "Reaction of alkyl halides with sodium metal in dry ethereal solution to give higher alkanes containing an even number of carbon atoms.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Decarboxylation",
+              "definition": "Process of elimination of carbon dioxide from a carboxylic acid (by heating its sodium salt with soda lime, a mixture of NaOH and CaO) to form an alkane with one carbon atom less.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pyrolysis (Cracking)",
+              "definition": "Decomposition of higher alkanes into smaller fragments (lower alkanes, alkenes, etc.) by the application of heat.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Methane can be prepared by Kolbe's electrolytic method or Wurtz reaction.",
+              "correction": "Neither method can prepare methane because both couple two alkyl radicals (R· + R· → R–R), producing alkanes with at least two carbon atoms."
+            },
+            {
+              "misconception": "Branched alkanes have higher boiling points than straight-chain isomers.",
+              "correction": "Branching makes the molecule more spherical, reducing surface area of contact and weakening van der Waals forces, which lowers the boiling point (e.g., n-pentane 309.1 K > 2,2-dimethylpropane 282.5 K)."
+            },
+            {
+              "misconception": "In Wurtz reaction, taking two different alkyl halides gives only one cross-coupled alkane.",
+              "correction": "A mixture of three alkanes (R–R, R'–R', and R–R') is formed, making separation difficult; hence Wurtz reaction is not preferred for odd-carbon alkanes."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 9.1",
+              "pdf_page": 3,
+              "exact_heading": "Problem 9.1",
+              "problem": "Write structures of different chain isomers of alkanes corresponding to the molecular formula C₆H₁₄. Also write their IUPAC names.",
+              "given": "Molecular formula: C₆H₁₄ (saturated alkane, CₙH₂ₙ₊₂ with n = 6).",
+              "formula": "Arrange 6 carbon atoms in continuous and branched chains, satisfying tetravalency of carbon with 14 H atoms.",
+              "substitution": "Start with 6-C straight chain, then 5-C chain with 1 methyl branch, then 4-C chain with 2 methyl branches.",
+              "calculation": "(i) CH₃–CH₂–CH₂–CH₂–CH₂–CH₃; (ii) CH₃–CH(CH₃)–CH₂–CH₂–CH₃; (iii) CH₃–CH₂–CH(CH₃)–CH₂–CH₃; (iv) CH₃–CH(CH₃)–CH(CH₃)–CH₃; (v) CH₃–C(CH₃)₂–CH₂–CH₃.",
+              "finalAnswer": "(i) Hexane (n-hexane), (ii) 2-Methylpentane, (iii) 3-Methylpentane, (iv) 2,3-Dimethylbutane, (v) 2,2-Dimethylbutane (5 isomers total).",
+              "unit": "5 structural isomers",
+              "visual_cue": "Draw carbon skeletons systematically from longest chain (6 C) down to shortest main chain (4 C) to avoid missing any isomer."
+            },
+            {
+              "source": "NCERT In-text Problem 9.2",
+              "pdf_page": 4,
+              "exact_heading": "Problem 9.2",
+              "problem": "Write structures of different isomeric alkyl groups corresponding to the molecular formula C₅H₁₁. Write IUPAC names of alcohols obtained by attachment of –OH groups at different carbons of the chain.",
+              "given": "Alkyl group formula: –C₅H₁₁ (derived from three pentane isomers: pentane, 2-methylbutane, 2,2-dimethylpropane).",
+              "formula": "Replace one H atom from each distinct carbon position of C₅H₁₂ isomers with –OH; number chain to give –OH the lowest locant.",
+              "substitution": "From n-pentane (3 unique positions) → 3 alcohols; from 2-methylbutane (4 unique positions) → 4 alcohols; from 2,2-dimethylpropane (1 unique position) → 1 alcohol.",
+              "calculation": "(i) CH₃–CH₂–CH₂–CH₂–CH₂–OH; (ii) CH₃–CH(OH)–CH₂–CH₂–CH₃; (iii) CH₃–CH₂–CH(OH)–CH₂–CH₃; (iv) CH₃–CH(CH₃)–CH₂–CH₂–OH; (v) CH₃–CH₂–CH(CH₃)–CH₂–OH; (vi) CH₃–C(OH)(CH₃)–CH₂–CH₃; (vii) (CH₃)₃C–CH₂–OH; (viii) CH₃–CH(CH₃)–CH(OH)–CH₃.",
+              "finalAnswer": "(i) Pentan-1-ol, (ii) Pentan-2-ol, (iii) Pentan-3-ol, (iv) 3-Methylbutan-1-ol, (v) 2-Methylbutan-1-ol, (vi) 2-Methylbutan-2-ol, (vii) 2,2-Dimethylpropan-1-ol, (viii) 3-Methylbutan-2-ol.",
+              "unit": "8 isomeric alkyl groups / alcohols",
+              "visual_cue": "Check symmetry of each C₅H₁₂ isomer first so equivalent hydrogens are not double-counted."
+            },
+            {
+              "source": "NCERT In-text Problem 9.3",
+              "pdf_page": 5,
+              "exact_heading": "Problem 9.3",
+              "problem": "Write IUPAC names of the following compounds: (i) (CH₃)₃CCH₂C(CH₃)₃ (ii) (CH₃)₂C(C₂H₅)₂ (iii) tetra-tert-butylmethane.",
+              "given": "Condensed structural formulas (i), (ii) and common name (iii).",
+              "formula": "Select the longest continuous carbon chain, number for lowest locant set, and list substituents alphabetically (ignoring di/tri/tetra/tert prefixes).",
+              "substitution": "(i) Longest chain has 5 C (pentane) with two CH₃ at C2 and two CH₃ at C4. (ii) Expand C₂H₅ to CH₂CH₃: longest chain has 5 C with two CH₃ at C3. (iii) Central C bonded to four –C(CH₃)₃ groups gives a 5-C longest chain with two tert-butyl at C3 and four methyls at C2, C2, C4, C4.",
+              "calculation": "(i) 2,2,4,4-Tetramethylpentane; (ii) 3,3-Dimethylpentane; (iii) 3,3-Di-tert-butyl-2,2,4,4-tetramethylpentane.",
+              "finalAnswer": "(i) 2,2,4,4-Tetramethylpentane, (ii) 3,3-Dimethylpentane, (iii) 3,3-Di-tert-butyl-2,2,4,4-tetramethylpentane.",
+              "unit": "IUPAC names",
+              "visual_cue": "Always expand ethyl (–C₂H₅) and tert-butyl (–C(CH₃)₃) groups completely before identifying the longest carbon chain."
+            },
+            {
+              "source": "NCERT In-text Problem 9.4",
+              "pdf_page": 6,
+              "exact_heading": "Problem 9.4",
+              "problem": "Write structural formulas of the following compounds: (i) 3,4,4,5-Tetramethylheptane (ii) 2,5-Dimethylhexane.",
+              "given": "IUPAC names: (i) 3,4,4,5-Tetramethylheptane, (ii) 2,5-Dimethylhexane.",
+              "formula": "Step 1: Draw parent chain. Step 2: Number carbons. Step 3: Attach substituents at specified locants. Step 4: Satisfy carbon tetravalency with H atoms.",
+              "substitution": "(i) Heptane = 7 carbons; attach –CH₃ at C3, two –CH₃ at C4, and one –CH₃ at C5. (ii) Hexane = 6 carbons; attach –CH₃ at C2 and C5.",
+              "calculation": "(i) CH₃–CH₂–CH(CH₃)–C(CH₃)₂–CH(CH₃)–CH₂–CH₃; (ii) CH₃–CH(CH₃)–CH₂–CH₂–CH(CH₃)–CH₃.",
+              "finalAnswer": "(i) CH₃–CH₂–CH(CH₃)–C(CH₃)₂–CH(CH₃)–CH₂–CH₃, (ii) CH₃–CH(CH₃)–CH₂–CH₂–CH(CH₃)–CH₃.",
+              "unit": "Structural formulas",
+              "visual_cue": "Verify that every carbon atom forms exactly 4 bonds after adding hydrogen atoms."
+            },
+            {
+              "source": "NCERT In-text Problem 9.5",
+              "pdf_page": 6,
+              "exact_heading": "Problem 9.5",
+              "problem": "Write structures for each of the following compounds. Why are the given names incorrect? Write correct IUPAC names: (i) 2-Ethylpentane (ii) 5-Ethyl-3-methylheptane.",
+              "given": "Incorrect IUPAC names: (i) 2-Ethylpentane, (ii) 5-Ethyl-3-methylheptane.",
+              "formula": "Draw the structure implied by the given name, then re-apply longest-chain rule and lowest-locant / alphabetical tie-breaker rules.",
+              "substitution": "(i) CH₃–CH(C₂H₅)–CH₂–CH₂–CH₃ has a 6-carbon longest chain (hexane), not 5-carbon pentane, with a methyl at C3. (ii) CH₃–CH₂–CH(CH₃)–CH₂–CH(C₂H₅)–CH₂–CH₃ gives locants (3,5) from either end; alphabetically, ethyl precedes methyl so ethyl gets locant 3.",
+              "calculation": "(i) Longest chain = 6 C, substituent = 3-methyl → 3-Methylhexane. (ii) Number from right end so ethyl is at C3 and methyl is at C5 → 3-Ethyl-5-methylheptane.",
+              "finalAnswer": "(i) 3-Methylhexane (given name used a 5-C chain instead of the 6-C longest chain); (ii) 3-Ethyl-5-methylheptane (when locants are identical from both ends, alphabetical priority gives lower number to ethyl).",
+              "unit": "Corrected IUPAC names",
+              "visual_cue": "Highlight the true longest carbon chain in a zig-zag path to spot hidden ethyl extensions."
+            },
+            {
+              "source": "NCERT In-text Problem 9.6",
+              "pdf_page": 7,
+              "exact_heading": "Problem 9.6",
+              "problem": "Sodium salt of which acid will be needed for the preparation of propane? Write chemical equation for the reaction.",
+              "given": "Target alkane: Propane (C₃H₈, 3 carbon atoms). Method: Soda-lime decarboxylation.",
+              "formula": "R–COO⁻Na⁺ + NaOH → R–H + Na₂CO₃ (in presence of CaO and Δ). Product alkane has 1 carbon less than the carboxylic acid.",
+              "substitution": "Since propane has 3 carbons, the carboxylic acid must have 3 + 1 = 4 carbons, i.e., butanoic acid (sodium butanoate, CH₃CH₂CH₂COO⁻Na⁺).",
+              "calculation": "CH₃CH₂CH₂COO⁻Na⁺ + NaOH →(CaO, Δ)→ CH₃CH₂CH₃ + Na₂CO₃.",
+              "finalAnswer": "Sodium salt of butanoic acid (sodium butanoate); CH₃CH₂CH₂COO⁻Na⁺ + NaOH →(CaO, Δ)→ CH₃CH₂CH₃ + Na₂CO₃.",
+              "unit": "Balanced chemical equation",
+              "visual_cue": "Count carbons carefully: decarboxylation removes 1 carbon as Na₂CO₃."
+            },
+            {
+              "source": "NCERT Back Exercise 9.1",
+              "pdf_page": 32,
+              "exact_heading": "Exercise 9.1",
+              "problem": "How do you account for the formation of ethane during chlorination of methane?",
+              "given": "Reaction: Chlorination of methane (CH₄ + Cl₂ → CH₃Cl + HCl in presence of hν).",
+              "formula": "Free-radical chain mechanism: Initiation → Propagation → Termination.",
+              "substitution": "In propagation step, methyl free radical (·CH₃) is generated: CH₄ + ·Cl → ·CH₃ + HCl. In the chain-termination step, two methyl free radicals combine.",
+              "calculation": "·CH₃ + ·CH₃ → CH₃–CH₃ (ethane).",
+              "finalAnswer": "Ethane is formed as a byproduct in the termination step of the free-radical chain mechanism when two methyl free radicals (·CH₃) combine with each other.",
+              "unit": "Mechanism explanation",
+              "visual_cue": "Show the three steps (Initiation, Propagation, Termination) and highlight ·CH₃ + ·CH₃ → C₂H₆."
+            },
+            {
+              "source": "NCERT Back Exercise 9.14",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.14",
+              "problem": "In the alkane H₃C–CH₂–C(CH₃)₂–CH₂–CH(CH₃)₂, identify 1°, 2°, 3° carbon atoms and give the number of H atoms bonded to each one of these.",
+              "given": "Structure: H₃C–CH₂–C(CH₃)₂–CH₂–CH(CH₃)₂ (2,2,4-trimethylhexane).",
+              "formula": "1° C is bonded to 1 C; 2° C to 2 C; 3° C to 3 C; 4° C to 4 C.",
+              "substitution": "1° carbons: five terminal –CH₃ groups (each has 3 H). 2° carbons: two –CH₂– groups (each has 2 H). 3° carbon: one –CH– group (has 1 H). 4° carbon: one –C– quaternary carbon (has 0 H).",
+              "calculation": "Total 1° C = 5 (5 × 3 = 15 H); Total 2° C = 2 (2 × 2 = 4 H); Total 3° C = 1 (1 × 1 = 1 H); Total 4° C = 1 (0 H). Check: 15 + 4 + 1 = 20 H (C₉H₂₀).",
+              "finalAnswer": "Five 1° carbons (15 H), two 2° carbons (4 H), one 3° carbon (1 H), and one 4° carbon (0 H).",
+              "unit": "Carbon & H atom counts",
+              "visual_cue": "Label each carbon in the expanded structural formula with 1°, 2°, 3°, or 4° and verify total H = 2n + 2 = 20."
+            },
+            {
+              "source": "NCERT Back Exercise 9.25",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.25",
+              "problem": "Why is Wurtz reaction not preferred for the preparation of alkanes containing odd number of carbon atoms? Illustrate your answer by taking one example.",
+              "given": "Target: Odd-carbon alkane (e.g., propane, C₃H₈) via Wurtz reaction.",
+              "formula": "R–X + 2Na + R'–X →(dry ether)→ R–R' + R–R + R'–R' + 2NaX.",
+              "substitution": "To prepare propane (C₃H₈), we must take bromomethane (CH₃Br) and bromoethane (C₂H₅Br) with Na in dry ether.",
+              "calculation": "CH₃Br + C₂H₅Br + 2Na →(dry ether)→ CH₃–CH₂–CH₃ (propane) + CH₃–CH₃ (ethane) + CH₃–CH₂–CH₂–CH₃ (butane) + 2NaBr.",
+              "finalAnswer": "Using two different alkyl halides produces a mixture of three alkanes (ethane, propane, and butane) with close boiling points, making separation difficult and lowering the yield of the desired odd-carbon alkane.",
+              "unit": "Reaction & explanation",
+              "visual_cue": "Show all three possible radical couplings: CH₃·+CH₃·, CH₃·+C₂H₅·, and C₂H₅·+C₂H₅·."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are alkanes called paraffins?",
+              "answer": "Alkanes are inert under normal conditions and do not react with acids, bases, or other reagents; hence they were called paraffins (Latin: parum = little, affinis = affinity).",
+              "marking_key": "1 mark: Mention chemical inertness towards acids/bases and Latin meaning (little affinity).",
+              "pdf_page": 2
+            },
+            {
+              "question": "Arrange n-pentane, isopentane (2-methylbutane), and neopentane (2,2-dimethylpropane) in increasing order of boiling point and justify.",
+              "answer": "2,2-Dimethylpropane (282.5 K) < 2-Methylbutane (300.9 K) < Pentane (309.1 K). With increased branching, the molecule attains a spherical shape, reducing surface area of contact and intermolecular van der Waals forces.",
+              "marking_key": "1 mark: Correct order; 1 mark: Spherical shape reduces surface area and van der Waals forces.",
+              "pdf_page": 8
+            },
+            {
+              "question": "Why is iodination of methane carried out in the presence of HIO₃ or HNO₃?",
+              "answer": "Iodination of methane (CH₄ + I₂ ⇌ CH₃I + HI) is very slow and reversible. Oxidising agents like HIO₃ or HNO₃ oxidise HI back to I₂ (HIO₃ + 5HI → 3I₂ + 3H₂O), shifting the equilibrium forward.",
+              "marking_key": "1 mark: Reversibility of iodination; 1 mark: HIO₃/HNO₃ oxidises HI to I₂.",
+              "pdf_page": 9
+            },
+            {
+              "question": "Write the chemical equation for aromatization of n-hexane and state the reaction conditions.",
+              "answer": "C₆H₁₄ → C₆H₆ (benzene) + 4H₂ in the presence of Cr₂O₃ or V₂O₅ or Mo₂O₃ supported over alumina at 773 K and 10–20 atm pressure.",
+              "marking_key": "1 mark: Balanced equation; 1 mark: Catalyst (Cr₂O₃/V₂O₅/Mo₂O₃ on Al₂O₃), 773 K, 10–20 atm.",
+              "pdf_page": 10
+            },
+            {
+              "question": "Which alkane is formed when methane reacts with steam at 1273 K in the presence of Ni catalyst?",
+              "answer": "No alkane is formed; methane reacts with steam at 1273 K over Ni to give carbon monoxide and dihydrogen (CH₄ + H₂O → CO + 3H₂), used for industrial preparation of H₂.",
+              "marking_key": "1 mark: Balanced equation producing CO + 3H₂.",
+              "pdf_page": 10
+            }
+          ],
+          "success_criteria": [
+            "Can write IUPAC names and draw all chain isomers for alkanes up to C₆H₁₄ and identify 1°, 2°, 3°, 4° carbons.",
+            "Can write balanced equations for Wurtz reaction, soda-lime decarboxylation, and Kolbe's electrolysis with their limitations.",
+            "Can explain boiling point trends of isomeric alkanes and write the three-step free-radical chlorination mechanism of methane."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of saturated alkanes like a rigid train coach where every seat is fully occupied by single passengers. Just like a saturated local train, there is no space to add anyone without removing someone first!",
+            "simple_rule_of_thumb": "Alkanes are saturated CₙH₂ₙ₊₂ single-bonded hydrocarbons obeying free-radical substitution.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classification of hydrocarbons (saturated, unsaturated, aromatic) and homologous series CₙH₂ₙ₊₂",
+              "diagram_title": "Hydrocarbon Family Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Hydrocarbons\"] --> B[\"Aliphatic\"]\n  A --> C[\"Aromatic\"]\n  B --> D[\"Saturated (Alkanes)\"]\n  B --> E[\"Unsaturated\"]\n  E --> F[\"Alkenes (C=C)\"]\n  E --> G[\"Alkynes (C≡C)\"]",
+              "what_to_explain": "Notice how aliphatic splits into single-bonded alkanes and multiple-bonded alkenes/alkynes.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like different tiers of a housing society: independent villas (saturated) vs apartment towers with shared balconies (unsaturated).",
+              "search_image_query": "hydrocarbon classification chart",
+              "search_video_query": "animated short video classification of hydrocarbons"
+            },
+            {
+              "concept_title": "IUPAC nomenclature, alkyl groups (CₙH₂ₙ₊₁), chain isomerism, and 1°, 2°, 3°, 4° carbon atoms",
+              "diagram_title": "Carbon Degrees & Isomers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Carbon Type | Attached Carbons | Example Group\n1° Primary | 1 | CH₃–CH₂–\n2° Secondary | 2 | –CH₂–\n3° Tertiary | 3 | CH–\n4° Quaternary | 4 | Central C in Neo-pentane",
+              "what_to_explain": "We classify carbon atoms by how many neighbour carbon atoms they are directly bonded to.",
+              "timing_and_cue": "Step 2: Compare carbon degrees using the table structure",
+              "easy_analogy": "Like network connections on a phone: primary has 1 friend, quaternary is connected to 4 friends at the center.",
+              "search_image_query": "primary secondary tertiary quaternary carbon",
+              "search_video_query": "animated short video 1 2 3 degree carbons"
+            },
+            {
+              "concept_title": "Preparation of alkanes: Hydrogenation, Wurtz reaction, Soda-lime decarboxylation, Kolbe's electrolysis",
+              "diagram_title": "Alkane Synthesis Routes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Alkenes + H₂\"] -->|Hydrogenation| D[\"Alkanes\"]\n  B[\"R–Br + 2Na\"] -->|Wurtz Reaction| D[\"Alkanes\"]\n  C[\"R–COONa + NaOH\"] -->|Decarboxylation| D[\"Alkanes\"]",
+              "what_to_explain": "Each pathway stitches or trims carbon chains to yield our desired saturated alkane.",
+              "timing_and_cue": "Step 3: Map out preparation reagents clearly",
+              "easy_analogy": "Like assembling Lego blocks: joining two small pieces via Wurtz to make a longer chain.",
+              "search_image_query": "preparation of alkanes wurtz reaction",
+              "search_video_query": "animated short video alkane preparation methods"
+            },
+            {
+              "concept_title": "Physical trends (boiling point vs molecular mass and branching) and chemical reactions (free-radical halogenation, combustion, controlled oxidation, aromatization, pyrolysis)",
+              "diagram_title": "Boiling Point vs Branching Trend",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Boiling point decreases as branching increases due to spherical compact shape lowering surface area.",
+              "what_to_explain": "Straight chains have higher boiling points because molecules touch more surface area.",
+              "timing_and_cue": "Step 4: Plot boiling point trends against molecular structure",
+              "easy_analogy": "Like flat papers stacking easily vs crumpled paper balls rolling past each other.",
+              "search_image_query": "alkane boiling point branching graph",
+              "search_video_query": "animated short video alkane physical properties boiling point",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      4,
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Conformations of Ethane & Alkenes: Structure, Isomerism & Preparation",
+          "description": "This session examines conformational isomerism in ethane using Sawhorse and Newman projections alongside torsional strain and relative stability. It then transitions to alkenes, covering C=C orbital structure, IUPAC naming, structural and geometrical (cis-trans) isomerism, and all four NCERT preparation methods.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Conformations of ethane: eclipsed, staggered, skew, Sawhorse & Newman projections, torsional strain (12.5 kJ mol⁻¹)",
+            "Structure of double bond in alkenes: sp² hybridisation, σ bond (397 kJ mol⁻¹), π bond (284 kJ mol⁻¹), bond length 134 pm",
+            "Structural isomerism and geometrical (cis-trans) isomerism due to restricted rotation around C=C",
+            "Preparation of alkenes: partial reduction of alkynes (Lindlar's catalyst vs Na/liq. NH₃), dehydrohalogenation (β-elimination), dehalogenation of vicinal dihalides, acidic dehydration of alcohols"
+          ],
+          "subtopics": [
+            {
+              "title": "9.2.4 Conformations of Ethane",
+              "pdf_page": 11,
+              "points": [
+                "Rotation about C–C σ bond produces infinite spatial arrangements called conformers/rotamers, hindered by a small energy barrier of 1–20 kJ mol⁻¹ (12.5 kJ mol⁻¹ in ethane).",
+                "Staggered conformation has minimum torsional strain and maximum stability; eclipsed conformation has maximum torsional strain.",
+                "Represented by Sawhorse projections (tilted C–C axis) and Newman projections (front C as dot, rear C as circle, bonds at 120°)."
+              ]
+            },
+            {
+              "title": "9.3.1 Structure of Double Bond & 9.3.2 Nomenclature",
+              "pdf_page": 12,
+              "points": [
+                "C=C consists of 1 strong σ bond (sp²–sp², 397 kJ mol⁻¹) and 1 weak π bond (2p–2p sideways overlap, 284 kJ mol⁻¹); total C=C enthalpy = 681 kJ mol⁻¹, bond length = 134 pm.",
+                "IUPAC naming selects the longest chain containing C=C, numbered from the end nearer to the double bond, using suffix '-ene'."
+              ]
+            },
+            {
+              "title": "9.3.3 Isomerism in Alkenes",
+              "pdf_page": 13,
+              "points": [
+                "Alkenes show chain isomerism, position isomerism, and geometrical (cis-trans) isomerism.",
+                "Cis isomer (identical groups on same side) is more polar (e.g., cis-but-2-ene μ = 0.33 D) than trans isomer (trans-but-2-ene μ = 0 D); in solids, trans isomer has higher melting point."
+              ]
+            },
+            {
+              "title": "9.3.4 Preparation of Alkenes",
+              "pdf_page": 15,
+              "points": [
+                "From alkynes: H₂ / Pd–C partially deactivated with S/quinoline (Lindlar's catalyst) gives cis-alkene; Na / liquid NH₃ gives trans-alkene.",
+                "From alkyl halides: Heating with alcoholic KOH causes β-elimination (dehydrohalogenation); rate: I > Br > Cl and 3° > 2° > 1°.",
+                "From vicinal dihalides: Treatment with Zn metal removes ZnX₂ (dehalogenation).",
+                "From alcohols: Heating with conc. H₂SO₄ causes acidic dehydration (β-elimination of H₂O)."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Conformations (Conformers / Rotamers)",
+              "definition": "Different spatial arrangements of atoms in space which can be converted into one another by rotation around a C–C single bond.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Torsional Strain",
+              "definition": "The weak repulsive interaction between the electron clouds of adjacent C–H bonds that hinders free rotation about a C–C single bond and affects the stability of a conformation.",
+              "si_units": "kJ mol⁻¹ (12.5 kJ mol⁻¹ barrier in ethane)"
+            },
+            {
+              "concept": "Geometrical Isomers (cis-trans)",
+              "definition": "Stereoisomers having the same structural formula but different spatial arrangement of atoms or groups around a carbon–carbon double bond due to restricted rotation.",
+              "si_units": "Dipole moment in Debye (D); e.g., cis-but-2-ene = 0.33 D, trans-but-2-ene = 0 D"
+            },
+            {
+              "concept": "Lindlar's Catalyst",
+              "definition": "Palladised charcoal partially deactivated with poisons like sulphur compounds or quinoline, used for partial reduction of alkynes to cis-alkenes.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Vicinal Dihalides",
+              "definition": "Dihalides in which two halogen atoms are attached to two adjacent carbon atoms.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Conformational isomers of ethane can be separated and isolated at room temperature.",
+              "correction": "The energy barrier between staggered and eclipsed ethane is only 12.5 kJ mol⁻¹, which is easily overcome by thermal kinetic energy at ordinary temperatures, so conformers cannot be isolated."
+            },
+            {
+              "misconception": "Any alkene with a C=C double bond shows geometrical (cis-trans) isomerism.",
+              "correction": "Geometrical isomerism occurs only when EACH doubly bonded carbon atom is attached to two DIFFERENT atoms or groups (e.g., CH₂=CBr₂ and (CH₃)₂C=CH–C₂H₅ do NOT show cis-trans isomerism)."
+            },
+            {
+              "misconception": "Reduction of an alkyne with Lindlar's catalyst and with Na in liquid NH₃ gives the same stereoisomer.",
+              "correction": "Lindlar's catalyst gives the cis-alkene, whereas Na in liquid NH₃ gives the trans-alkene."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 9.7",
+              "pdf_page": 13,
+              "exact_heading": "Problem 9.7",
+              "problem": "Write IUPAC names of the following compounds: (i) (CH₃)₂CH–CH=CH–CH₂–CH=CH–CH(CH₃)–C₂H₅ (ii) CH₂=CH–CH=CH–CH=CH–CH=CH₂ (iii) CH₂=C(CH₂CH₂CH₃)₂ (iv) CH₃–CH(C₄H₉)–CH=C(C₂H₅)–CH₂–CH(CH₃)₂.",
+              "given": "Four alkene / polyene structures (i–iv).",
+              "formula": "Select the longest carbon chain containing the maximum number of double bonds; number from the end nearest to a double bond.",
+              "substitution": "(i) 10-C chain with C=C at C3 and C6, methyls at C2 and C8. (ii) 8-C chain with 4 double bonds at C1, C3, C5, C7. (iii) Longest chain containing C=C has 5 C with n-propyl at C2. (iv) Longest chain containing C=C has 10 C (dec-4-ene) with ethyl at C4 and methyls at C2, C6.",
+              "calculation": "(i) 2,8-Dimethyl-3,6-decadiene; (ii) 1,3,5,7-Octatetraene; (iii) 2-n-Propylpent-1-ene; (iv) 4-Ethyl-2,6-dimethyldec-4-ene.",
+              "finalAnswer": "(i) 2,8-Dimethyl-3,6-decadiene, (ii) 1,3,5,7-Octatetraene, (iii) 2-n-Propylpent-1-ene, (iv) 4-Ethyl-2,6-dimethyldec-4-ene.",
+              "unit": "IUPAC names",
+              "visual_cue": "In (iii) and (iv), always include the C=C bond inside the parent chain even if a longer saturated chain exists."
+            },
+            {
+              "source": "NCERT In-text Problem 9.8",
+              "pdf_page": 13,
+              "exact_heading": "Problem 9.8",
+              "problem": "Calculate number of sigma (σ) and pi (π) bonds in the structures (i–iv) of Problem 9.7.",
+              "given": "Structures (i) C₁₂H₂₂, (ii) C₈H₁₀, (iii) C₈H₁₆, (iv) C₁₄H₂₈.",
+              "formula": "Every single bond = 1 σ; every double bond = 1 σ + 1 π. For acyclic hydrocarbons: σ bonds = (Total atoms − 1).",
+              "substitution": "(i) 12 C + 22 H = 34 atoms, 2 C=C; (ii) 8 C + 10 H = 18 atoms, 4 C=C; (iii) 8 C + 16 H = 24 atoms, 1 C=C; (iv) 14 C + 28 H = 42 atoms, 1 C=C.",
+              "calculation": "(i) σ = 34 − 1 = 33, π = 2; (ii) σ = 18 − 1 = 17, π = 4; (iii) σ = 24 − 1 = 23, π = 1; (iv) σ = 42 − 1 = 41, π = 1.",
+              "finalAnswer": "(i) σ: 33, π: 2; (ii) σ: 17, π: 4; (iii) σ: 23, π: 1; (iv) σ: 41, π: 1.",
+              "unit": "Bond counts",
+              "visual_cue": "Quick check for open-chain molecules: total σ bonds = total number of atoms − 1."
+            },
+            {
+              "source": "NCERT In-text Problem 9.9",
+              "pdf_page": 14,
+              "exact_heading": "Problem 9.9",
+              "problem": "Write structures and IUPAC names of different structural isomers of alkenes corresponding to C₅H₁₀.",
+              "given": "Molecular formula: C₅H₁₀ (one double bond).",
+              "formula": "Vary position of C=C on a 5-C chain, then on a 4-C chain with a methyl substituent.",
+              "substitution": "5-C chain: C=C at C1 or C2 (2 isomers). 4-C chain with methyl: C=C at C1 (methyl at C2 or C3) and C=C at C2 (methyl at C2).",
+              "calculation": "(a) CH₂=CH–CH₂–CH₂–CH₃; (b) CH₃–CH=CH–CH₂–CH₃; (c) CH₃–C(CH₃)=CH–CH₃; (d) CH₃–CH(CH₃)–CH=CH₂; (e) CH₂=C(CH₃)–CH₂–CH₃.",
+              "finalAnswer": "(a) Pent-1-ene, (b) Pent-2-ene, (c) 2-Methylbut-2-ene, (d) 3-Methylbut-1-ene, (e) 2-Methylbut-1-ene.",
+              "unit": "5 structural isomers",
+              "visual_cue": "Count only structural isomers here (chain and position); pent-2-ene also has cis/trans stereoisomers."
+            },
+            {
+              "source": "NCERT In-text Problem 9.10",
+              "pdf_page": 15,
+              "exact_heading": "Problem 9.10",
+              "problem": "Draw cis and trans isomers of the following compounds. Also write their IUPAC names: (i) CHCl=CHCl (ii) C₂H₅C(CH₃)=C(CH₃)C₂H₅.",
+              "given": "Alkene formulas: (i) CHCl=CHCl, (ii) C₂H₅C(CH₃)=C(CH₃)C₂H₅.",
+              "formula": "Place identical groups on the same side of C=C for cis, and on opposite sides for trans.",
+              "substitution": "(i) Two Cl atoms on same side → cis-1,2-dichloroethene; on opposite sides → trans-1,2-dichloroethene. (ii) Longest chain = 6 C (hex-3-ene) with methyls at C3 and C4; identical groups (CH₃ or C₂H₅) on same side → cis, opposite sides → trans.",
+              "calculation": "(i) cis-1,2-Dichloroethene and trans-1,2-Dichloroethene; (ii) cis-3,4-Dimethylhex-3-ene and trans-3,4-Dimethylhex-3-ene.",
+              "finalAnswer": "(i) cis- and trans-1,2-Dichloroethene; (ii) cis- and trans-3,4-Dimethylhex-3-ene.",
+              "unit": "Geometrical isomers & IUPAC names",
+              "visual_cue": "Draw C=C horizontally with 120° bond angles to clearly show same-side (cis) vs diagonal/opposite-side (trans) groups."
+            },
+            {
+              "source": "NCERT In-text Problem 9.11",
+              "pdf_page": 15,
+              "exact_heading": "Problem 9.11",
+              "problem": "Which of the following compounds will show cis-trans isomerism? (i) (CH₃)₂C=CH–C₂H₅ (ii) CH₂=CBr₂ (iii) C₆H₅CH=CH–CH₃ (iv) CH₃CH=CClCH₃.",
+              "given": "Four substituted alkenes (i–iv).",
+              "formula": "Condition for geometrical isomerism: Each doubly bonded carbon must carry two different groups (abC=Ccd, where a ≠ b and c ≠ d).",
+              "substitution": "(i) C1 has two identical –CH₃ groups → No. (ii) C1 has two identical –H atoms and C2 has two –Br atoms → No. (iii) C1 has H and C₆H₅; C2 has H and CH₃ → Yes. (iv) C2 has H and CH₃; C3 has Cl and CH₃ → Yes.",
+              "calculation": "Compounds (iii) and (iv) satisfy a ≠ b and c ≠ d at both sp² carbons.",
+              "finalAnswer": "(iii) C₆H₅CH=CH–CH₃ and (iv) CH₃CH=CClCH₃ will show cis-trans isomerism.",
+              "unit": "Qualitative identification",
+              "visual_cue": "Inspect each C=C carbon independently: if either carbon has two identical groups, cis-trans isomerism is impossible."
+            },
+            {
+              "source": "NCERT Back Exercise 9.9",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.9",
+              "problem": "Draw the cis and trans structures of hex-2-ene. Which isomer will have higher boiling point and why?",
+              "given": "Alkene: Hex-2-ene (CH₃–CH=CH–CH₂–CH₂–CH₃).",
+              "formula": "Dipole moment (μ) determines dipole-dipole attractions and boiling point in cis/trans isomers.",
+              "substitution": "In cis-hex-2-ene, both alkyl groups (–CH₃ and –C₃H₇) lie on the same side of C=C, giving a net dipole moment (μ > 0). In trans-hex-2-ene, the alkyl groups lie on opposite sides, so their bond dipoles largely cancel.",
+              "calculation": "Higher dipole moment in cis-hex-2-ene → stronger dipole-dipole intermolecular interactions → higher boiling point.",
+              "finalAnswer": "cis-Hex-2-ene has a higher boiling point than trans-hex-2-ene because the cis isomer is more polar (higher net dipole moment), leading to stronger intermolecular dipole-dipole attractions.",
+              "unit": "Structure & physical property explanation",
+              "visual_cue": "Show dipole vectors pointing towards the same side in cis (additive) vs opposite sides in trans (cancelling)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Sawhorse and Newman projections of ethane.",
+              "answer": "In Sawhorse projection, the molecule is viewed along the C–C axis drawn as a tilted line (front C at lower end, rear C at upper end). In Newman projection, the molecule is viewed head-on along the C–C bond (front C as a point, rear C as a circle).",
+              "marking_key": "1 mark: Sawhorse representation; 1 mark: Newman representation.",
+              "pdf_page": 11
+            },
+            {
+              "question": "Why is an alkene more reactive than an alkane?",
+              "answer": "An alkene contains a weak π bond (bond enthalpy 284 kJ mol⁻¹) formed by sideways overlap of 2p orbitals, providing loosely held mobile π electrons that are easily attacked by electrophiles.",
+              "marking_key": "1 mark: Weak π bond (poor sideways overlap) and loosely held mobile electrons.",
+              "pdf_page": 12
+            },
+            {
+              "question": "How is trans-but-2-ene prepared from but-2-yne?",
+              "answer": "By partial reduction of but-2-yne with sodium in liquid ammonia (CH₃–C≡C–CH₃ + H₂ →(Na/liq. NH₃)→ trans-CH₃–CH=CH–CH₃).",
+              "marking_key": "1 mark: Reagent Na/liq. NH₃; 1 mark: Balanced equation.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Why does trans-but-2-ene have zero dipole moment while cis-but-2-ene has 0.33 D?",
+              "answer": "In trans-but-2-ene, the two C–CH₃ bond dipoles point in opposite directions and cancel each other completely, whereas in cis-but-2-ene they add up.",
+              "marking_key": "1 mark: Cancellation of opposite C–CH₃ bond dipoles in trans form.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Arrange alkyl halides R–I, R–Br, R–Cl in decreasing order of rate of dehydrohalogenation with alcoholic KOH.",
+              "answer": "R–I > R–Br > R–Cl (for alkyl groups, the rate order is 3° > 2° > 1°).",
+              "marking_key": "1 mark: Correct order I > Br > Cl.",
+              "pdf_page": 16
+            }
+          ],
+          "success_criteria": [
+            "Can draw Sawhorse and Newman projections of eclipsed and staggered ethane and explain torsional strain.",
+            "Can test any alkene for cis-trans isomerism and explain dipole moment and boiling point differences.",
+            "Can write reactions for converting alkynes, alkyl halides, vicinal dihalides, and alcohols into alkenes."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine two people sitting on opposite sides of a revolving restaurant table; rotating the table changes who they face without breaking their seats. That is exactly how ethane conformers rotate around a single bond!",
+            "simple_rule_of_thumb": "Staggered ethane is more stable than eclipsed by 12.5 kJ mol⁻¹ due to minimal torsional strain.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Conformations of ethane: eclipsed, staggered, skew, Sawhorse & Newman projections, torsional strain (12.5 kJ mol⁻¹)",
+              "diagram_title": "Ethane Newman Projections",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Newman projections showing front carbon dot and back carbon circle with staggered and eclipsed dihedral angles.",
+              "what_to_explain": "In staggered conformation, hydrogen atoms are as far apart as possible, reducing repulsion.",
+              "timing_and_cue": "Step 1: Sketch Newman projections side by side",
+              "easy_analogy": "Like teeth of a gear locking together (eclipsed, high strain) versus sliding smoothly past each other (staggered).",
+              "search_image_query": "ethane newman projection staggered eclipsed",
+              "search_video_query": "animated short video conformations of ethane"
+            },
+            {
+              "concept_title": "Structure of double bond in alkenes: sp² hybridisation, σ bond (397 kJ mol⁻¹), π bond (284 kJ mol⁻¹), bond length 134 pm",
+              "diagram_title": "Alkene C=C Orbital Overlap",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Sideways overlap of unhybridized 2p orbitals forming a pi bond above and below the sigma bond axis.",
+              "what_to_explain": "The sigma bond provides strong axial backbone while the pi bond creates a reactive electron cloud.",
+              "timing_and_cue": "Step 2: Draw orbital lobe overlaps for sigma and pi bonds",
+              "easy_analogy": "Like a strong handshake (sigma bond) reinforced by a protective hug overhead (pi bond).",
+              "search_image_query": "alkene double bond orbital overlap",
+              "search_video_query": "animated short video alkene sp2 hybridization"
+            },
+            {
+              "concept_title": "Structural isomerism and geometrical (cis-trans) isomerism due to restricted rotation around C=C",
+              "diagram_title": "Cis-Trans Isomerism",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Property | Cis-But-2-ene | Trans-But-2-ene\nPolarity | Higher dipole moment (0.33 D) | Zero dipole moment (0 D)\nPacking | Less symmetrical | Highly symmetrical packing\nMelting Point | Lower | Higher",
+              "what_to_explain": "Restricted rotation locks groups on the same side (cis) or opposite sides (trans).",
+              "timing_and_cue": "Step 3: Compare cis and trans properties in table format",
+              "easy_analogy": "Like sitting on the same side of a canoe (cis, tipping it) vs opposite sides balancing it (trans).",
+              "search_image_query": "cis trans isomerism alkenes",
+              "search_video_query": "animated short video geometrical isomerism"
+            },
+            {
+              "concept_title": "Preparation of alkenes: partial reduction of alkynes (Lindlar's catalyst vs Na/liq. NH₃), dehydrohalogenation (β-elimination), dehalogenation of vicinal dihalides, acidic dehydration of alcohols",
+              "diagram_title": "Alkene Preparation Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Alkynes\"] -->|Lindlar Catalyst| B[\"Cis-Alkene\"]\n  A -->|Na / Liq. NH₃| C[\"Trans-Alkene\"]\n  D[\"Alkyl Halide + alc. KOH\"] -->|β-Elimination| E[\"Alkene\"]\n  F[\"Alcohol + conc. H₂SO₄\"] -->|Dehydration| E[\"Alkene\"]",
+              "what_to_explain": "Choosing the right catalyst dictates whether we form cis or trans alkenes from alkynes.",
+              "timing_and_cue": "Step 4: Trace the four synthetic pathways to alkenes",
+              "easy_analogy": "Like baking different breads by controlling oven temperature and yeast additions.",
+              "search_image_query": "preparation of alkenes lindlar catalyst",
+              "search_video_query": "animated short video alkene preparation methods"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Chemical Reactions of Alkenes & Alkynes",
+          "description": "This session focuses on the electrophilic and free-radical addition reactions of alkenes, including Markovnikov's rule, the peroxide (Kharash) effect, Baeyer's test, and ozonolysis. It also covers the nomenclature, sp-hybridised structure, preparation, acidic character, and addition/polymerisation reactions of alkynes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Electrophilic addition to alkenes: Br₂/CCl₄ unsaturation test, Markovnikov's rule (carbocation stability 2° > 1°), H₂SO₄ and H₂O addition",
+            "Anti-Markovnikov addition (Peroxide / Kharash effect) with HBr via free-radical mechanism",
+            "Oxidation (cold dil. KMnO₄ / Baeyer's reagent vs acidic KMnO₄) and Ozonolysis (O₃, Zn–H₂O)",
+            "Alkynes: sp-hybridised linear structure (180°, 120 pm), preparation from CaC₂ and vicinal dihalides, acidic character (Na, NaNH₂), hydration to carbonyls, and cyclic polymerisation to benzene"
+          ],
+          "subtopics": [
+            {
+              "title": "9.3.5 Chemical Properties of Alkenes",
+              "pdf_page": 16,
+              "points": [
+                "Halogenation (Br₂ in CCl₄) discharges reddish-orange colour → test for unsaturation.",
+                "Addition of HX (HI > HBr > HCl) follows Markovnikov's rule via more stable carbocation intermediate (2° > 1°). In presence of benzoyl peroxide, HBr adds anti-Markovnikov via free-radical mechanism.",
+                "Cold dil. KMnO₄ (Baeyer's reagent) gives vicinal glycols (decolourisation test for unsaturation); acidic KMnO₄/K₂Cr₂O₇ oxidises alkenes to ketones/acids.",
+                "Ozonolysis (O₃ followed by Zn–H₂O) cleaves C=C to aldehydes/ketones; polymerisation gives polythene and polypropene."
+              ]
+            },
+            {
+              "title": "9.4 Alkynes: Nomenclature, Isomerism & Structure",
+              "pdf_page": 20,
+              "points": [
+                "General formula CₙH₂ₙ₋₂; first stable member ethyne (acetylene). Butyne and higher alkynes show position and chain isomerism.",
+                "Ethyne carbons are sp-hybridised (linear, H–C–C = 180°, C≡C = 120 pm, 1 σ + 2 π bonds, bond enthalpy 823 kJ mol⁻¹)."
+              ]
+            },
+            {
+              "title": "9.4.3 Preparation & 9.4.4 Properties of Alkynes",
+              "pdf_page": 21,
+              "points": [
+                "Prepared industrially from calcium carbide (CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂) and from vicinal dihalides (alc. KOH followed by NaNH₂).",
+                "Acidic character: sp carbon (50% s-character) holds C–H electrons tightly; terminal alkynes (HC≡CH, CH₃C≡CH) react with Na or NaNH₂, unlike ethene, ethane, or internal alkynes (but-2-yne).",
+                "Addition of H₂, Br₂/CCl₄, HX (forms gem-dihalides), and H₂O (HgSO₄/dil. H₂SO₄ at 333 K → ethanal from ethyne, propanone from propyne).",
+                "Cyclic polymerisation: 3 CH≡CH passed through red-hot iron tube at 873 K → benzene."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Markovnikov's Rule",
+              "definition": "When an unsymmetrical reagent adds to an unsymmetrical alkene, the negative part of the addendum gets attached to that doubly bonded carbon atom which possesses lesser number of hydrogen atoms.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Peroxide Effect (Kharash Effect)",
+              "definition": "In the presence of organic peroxide, addition of HBr to unsymmetrical alkenes takes place contrary to Markovnikov's rule via a free-radical chain mechanism.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Baeyer's Reagent",
+              "definition": "Cold, dilute, aqueous solution of potassium permanganate (KMnO₄) which oxidises alkenes to vicinal glycols and gets decolourised, serving as a test for unsaturation.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Ozonolysis",
+              "definition": "Addition of ozone (O₃) to an alkene to form an ozonide, followed by reductive cleavage with Zn–H₂O to yield smaller carbonyl compounds (aldehydes and/or ketones).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Gem-dihalides",
+              "definition": "Dihalogen derivatives in which two halogen atoms are attached to the same carbon atom (formed by addition of two molecules of HX to alkynes).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Peroxide effect works for HCl and HI just like HBr.",
+              "correction": "Peroxide effect is observed ONLY with HBr. H–Cl (430.5 kJ mol⁻¹) is too strong to cleave homolytically, and H–I (296.8 kJ mol⁻¹) yields iodine radicals that combine to form I₂."
+            },
+            {
+              "misconception": "All alkynes are acidic and react with NaNH₂.",
+              "correction": "Only terminal alkynes (having ≡C–H, like ethyne or but-1-yne) are acidic; internal alkynes like but-2-yne (CH₃–C≡C–CH₃) have no acidic hydrogen on the triply bonded carbon."
+            },
+            {
+              "misconception": "Hydration of propyne with Hg²⁺/H⁺ gives propanal.",
+              "correction": "Addition of H₂O to propyne follows Markovnikov's rule to form prop-1-en-2-ol, which tautomerises to propanone (a ketone), not propanal."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 9.12",
+              "pdf_page": 18,
+              "exact_heading": "Problem 9.12",
+              "problem": "Write IUPAC names of the products obtained by addition reactions of HBr to hex-1-ene (i) in the absence of peroxide and (ii) in the presence of peroxide.",
+              "given": "Reactant: Hex-1-ene (CH₃–CH₂–CH₂–CH₂–CH=CH₂) + HBr.",
+              "formula": "(i) Absence of peroxide: Markovnikov addition (Br⁻ attaches to C2 with fewer H). (ii) Presence of peroxide: Anti-Markovnikov addition (Br· attaches to C1 with more H).",
+              "substitution": "(i) CH₃–CH₂–CH₂–CH₂–CH=CH₂ + HBr → CH₃–CH₂–CH₂–CH₂–CH(Br)–CH₃. (ii) CH₃–CH₂–CH₂–CH₂–CH=CH₂ + HBr →(peroxide)→ CH₃–CH₂–CH₂–CH₂–CH₂–CH₂Br.",
+              "calculation": "(i) Major product has Br at C2 → 2-Bromohexane. (ii) Major product has Br at C1 → 1-Bromohexane.",
+              "finalAnswer": "(i) 2-Bromohexane (absence of peroxide); (ii) 1-Bromohexane (presence of peroxide).",
+              "unit": "IUPAC names of products",
+              "visual_cue": "In hex-1-ene, C1 has 2 H and C2 has 1 H; Markovnikov puts Br on C2, peroxide puts Br on C1."
+            },
+            {
+              "source": "NCERT In-text Problem 9.13",
+              "pdf_page": 20,
+              "exact_heading": "Problem 9.13",
+              "problem": "Write structures of different isomers corresponding to the 5th member of alkyne series. Also write IUPAC names of all the isomers. What type of isomerism is exhibited by different pairs of isomers?",
+              "given": "Alkyne series starts at n = 2 (ethyne, C₂H₂). Therefore, 5th member has n = 6 → C₆H₁₀.",
+              "formula": "General formula CₙH₂ₙ₋₂. Vary triple bond position on 6-C, 5-C, and 4-C chains.",
+              "substitution": "6-C chain: Hex-1-yne, Hex-2-yne, Hex-3-yne. 5-C chain with 1 methyl: 3-Methylpent-1-yne, 4-Methylpent-1-yne, 4-Methylpent-2-yne. 4-C chain with 2 methyls: 3,3-Dimethylbut-1-yne.",
+              "calculation": "(a) HC≡C–CH₂–CH₂–CH₂–CH₃; (b) CH₃–C≡C–CH₂–CH₂–CH₃; (c) CH₃–CH₂–C≡C–CH₂–CH₃; (d) HC≡C–CH(CH₃)–CH₂–CH₃; (e) HC≡C–CH₂–CH(CH₃)–CH₃; (f) CH₃–C≡C–CH(CH₃)–CH₃; (g) HC≡C–C(CH₃)₃.",
+              "finalAnswer": "7 isomers: Hex-1-yne, Hex-2-yne, Hex-3-yne, 3-Methylpent-1-yne, 4-Methylpent-1-yne, 4-Methylpent-2-yne, 3,3-Dimethylbut-1-yne. Pairs exhibit position isomerism (e.g., hex-1-yne & hex-2-yne) and chain isomerism (e.g., hex-1-yne & 3-methylpent-1-yne).",
+              "unit": "7 structural isomers",
+              "visual_cue": "Remember the 1st member is C₂H₂ (n=2), so the 5th member is C₆H₁₀ (n=6)."
+            },
+            {
+              "source": "NCERT In-text Problem 9.14",
+              "pdf_page": 24,
+              "exact_heading": "Problem 9.14",
+              "problem": "How will you convert ethanoic acid into benzene?",
+              "given": "Starting material: Ethanoic acid (CH₃COOH). Target: Benzene (C₆H₆).",
+              "formula": "Ethanoic acid → Methane → Chloromethane → Ethane (Wurtz) → Chloroethane → Ethene → 1,2-Dibromoethane → Bromoethene → Ethyne → Benzene (cyclic polymerisation at 873 K).",
+              "substitution": "Step 1–2: CH₃COOH →(NaOH(aq))→ CH₃COONa →(Soda lime, Δ)→ CH₄. Step 3–4: CH₄ →(Cl₂, hν)→ CH₃Cl →(Na/dry ether)→ C₂H₆. Step 5–6: C₂H₆ →(Cl₂)→ C₂H₅Cl →(alc. KOH)→ CH₂=CH₂.",
+              "calculation": "Step 7–9: CH₂=CH₂ →(Br₂)→ CH₂Br–CH₂Br →(alc. KOH)→ CH₂=CHBr →(NaNH₂)→ CH≡CH. Step 10: 3 CH≡CH →(Red hot iron tube, 873 K)→ C₆H₆ (benzene).",
+              "finalAnswer": "CH₃COOH → CH₃COONa → CH₄ → CH₃Cl → C₂H₆ → C₂H₅Cl → CH₂=CH₂ → CH₂Br–CH₂Br → CH₂=CHBr → CH≡CH → Benzene.",
+              "unit": "Multi-step organic synthesis",
+              "visual_cue": "Follow the 10-step NCERT aliphatic-to-aromatic conversion flowchart via ethyne cyclic trimerisation."
+            },
+            {
+              "source": "NCERT Back Exercise 9.5",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.5",
+              "problem": "An alkene 'A' on ozonolysis gives a mixture of ethanal and pentan-3-one. Write structure and IUPAC name of 'A'.",
+              "given": "Ozonolysis products: Ethanal (CH₃–CH=O) and Pentan-3-one (CH₃–CH₂–C(=O)–CH₂–CH₃).",
+              "formula": "Remove both carbonyl oxygen atoms (=O) and join the two doubly bonded carbons directly with a C=C bond.",
+              "substitution": "CH₃–CH=O + O=C(C₂H₅)₂ → remove O's → CH₃–CH=C(CH₂CH₃)–CH₂–CH₃.",
+              "calculation": "Number longest chain containing C=C from the end nearer to double bond: C1(CH₃)–C2(H)=C3(C₂H₅)–C4(H₂)–C5(H₃) → 5-carbon chain with ethyl at C3 and double bond at C2.",
+              "finalAnswer": "Structure: CH₃–CH=C(C₂H₅)–CH₂–CH₃; IUPAC name: 3-Ethylpent-2-ene.",
+              "unit": "Structure & IUPAC name",
+              "visual_cue": "Align the two C=O bonds facing each other, erase the O atoms, and connect the carbons with C=C."
+            },
+            {
+              "source": "NCERT Back Exercise 9.16",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.16",
+              "problem": "Addition of HBr to propene yields 2-bromopropane, while in the presence of benzoyl peroxide, the same reaction yields 1-bromopropane. Explain and give mechanism.",
+              "given": "Propene (CH₃–CH=CH₂) + HBr (with and without (C₆H₅CO)₂O₂).",
+              "formula": "Without peroxide: Ionic electrophilic addition via carbocation. With peroxide: Free-radical chain mechanism.",
+              "substitution": "Absence of peroxide: H⁺ adds to CH₂ giving more stable 2° carbocation CH₃–C⁺H–CH₃ (over 1° CH₃–CH₂–C⁺H₂), which is attacked by Br⁻ to give 2-bromopropane. Presence of peroxide: (i) (C₆H₅CO)₂O₂ → 2 C₆H₅· + 2CO₂; (ii) C₆H₅· + HBr → C₆H₆ + Br·.",
+              "calculation": "(iii) Br· adds to CH₂ of propene forming more stable 2° free radical CH₃–C·H–CH₂Br (over 1° radical); (iv) CH₃–C·H–CH₂Br + HBr → CH₃–CH₂–CH₂Br (1-bromopropane) + Br·.",
+              "finalAnswer": "2-Bromopropane forms via the more stable 2° carbocation (Markovnikov), whereas in peroxide, 1-bromopropane forms via the more stable 2° free radical (anti-Markovnikov).",
+              "unit": "Reaction mechanisms",
+              "visual_cue": "Contrast the two intermediates side by side: 2° carbocation (ionic) vs 2° carbon free radical (peroxide)."
+            },
+            {
+              "source": "NCERT Back Exercise 9.18",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.18",
+              "problem": "Arrange benzene, n-hexane and ethyne in decreasing order of acidic behaviour. Also give reason for this behaviour.",
+              "given": "Compounds: Benzene (C₆H₆), n-hexane (C₆H₁₄), ethyne (C₂H₂).",
+              "formula": "Acidic strength increases with % s-character of the carbon atom bonded to hydrogen (sp > sp² > sp³).",
+              "substitution": "Ethyne has sp carbon (50% s-character); benzene has sp² carbon (33.3% s-character); n-hexane has sp³ carbon (25% s-character).",
+              "calculation": "Higher s-character → greater electronegativity of carbon → stronger pull on C–H bonding electrons → easier release of H⁺.",
+              "finalAnswer": "Decreasing order of acidic behaviour: Ethyne > Benzene > n-Hexane.",
+              "unit": "Acidity order & explanation",
+              "visual_cue": "Link hybridisation directly to % s-character: sp (50%) > sp² (33.3%) > sp³ (25%)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "How will you distinguish chemically between propene and propane?",
+              "answer": "Pass both gases through bromine water (Br₂ in CCl₄) or Baeyer's reagent (cold dil. KMnO₄). Propene decolourises the reddish-orange bromine solution (or purple KMnO₄), whereas propane does not.",
+              "marking_key": "1 mark: Reagent (Br₂/CCl₄ or dil. KMnO₄); 1 mark: Observation for propene vs propane.",
+              "pdf_page": 17
+            },
+            {
+              "question": "What happens when ethyne is warmed with mercuric sulphate and dilute sulphuric acid at 333 K?",
+              "answer": "Ethyne adds one molecule of water to form vinyl alcohol (ethenol), which isomerises (tautomerises) to ethanal (CH₃CHO).",
+              "marking_key": "1 mark: Balanced equation forming ethanal (CH₃CHO).",
+              "pdf_page": 23
+            },
+            {
+              "question": "How can you distinguish between but-1-yne and but-2-yne?",
+              "answer": "Treat both with NaNH₂ (sodamide) or Na metal. But-1-yne (terminal alkyne with acidic H) reacts to liberate NH₃ (or H₂), whereas but-2-yne (internal alkyne) does not react.",
+              "marking_key": "1 mark: Reagent NaNH₂/Na; 1 mark: Positive test for but-1-yne vs no reaction for but-2-yne.",
+              "pdf_page": 22
+            },
+            {
+              "question": "Write the IUPAC name of the products obtained by ozonolysis of pent-2-ene.",
+              "answer": "CH₃–CH=CH–CH₂–CH₃ on ozonolysis (O₃, Zn–H₂O) gives ethanal (CH₃CHO) and propanal (CH₃CH₂CHO).",
+              "marking_key": "1 mark: Ethanal; 1 mark: Propanal.",
+              "pdf_page": 32
+            },
+            {
+              "question": "Mention one industrial use of polyacetylene (polyethyne).",
+              "answer": "Under special conditions, polyacetylene conducts electricity; thin films of polyacetylene are used as electrodes in batteries because they are lighter and cheaper than metal conductors.",
+              "marking_key": "1 mark: Conducting polymer used as electrodes in batteries.",
+              "pdf_page": 24
+            }
+          ],
+          "success_criteria": [
+            "Can predict major products of HX addition to alkenes with and without peroxide and write both mechanisms.",
+            "Can determine alkene structure from ozonolysis products and vice versa.",
+            "Can explain the acidic nature of terminal alkynes and write equations for alkyne preparation, hydration, and trimerisation to benzene."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Markovnikov's rule is like the golden business principle 'the rich get richer'—the carbon with more hydrogens gets even more hydrogens during addition reactions!",
+            "simple_rule_of_thumb": "Electrophilic addition follows Markovnikov's rule via stable 2° carbocations.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Electrophilic addition to alkenes: Br₂/CCl₄ unsaturation test, Markovnikov's rule (carbocation stability 2° > 1°), H₂SO₄ and H₂O addition",
+              "diagram_title": "Markovnikov Addition Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Alkene C=C\"] -->|H⁺ Attack| B[\"Carbocation Intermediate (2° > 1°)\"]\n  B -->|Br⁻ Attack| C[\"Major Alkyl Halide Product\"]",
+              "what_to_explain": "The electrophilic H⁺ attaches first to create the most stable secondary carbocation intermediate.",
+              "timing_and_cue": "Step 1: Flowchart the carbocation stability intermediate",
+              "easy_analogy": "Like water flowing down the path of least resistance into the deepest pool.",
+              "search_image_query": "markovnikov rule mechanism carbocation",
+              "search_video_query": "animated short video markovnikov addition"
+            },
+            {
+              "concept_title": "Anti-Markovnikov addition (Peroxide / Kharash effect) with HBr via free-radical mechanism",
+              "diagram_title": "Peroxide Effect Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Peroxide Initiator\"] --> B[\"Free Radical Br• Generated\"]\n  B --> C[\"Attack on C=C via 2° Free Radical\"]\n  C --> D[\"Anti-Markovnikov Product (HBr + Peroxide)\"]",
+              "what_to_explain": "In the presence of peroxides, free-radical intermediates reverse the addition outcome for HBr.",
+              "timing_and_cue": "Step 2: Flowchart the peroxide free-radical steps",
+              "easy_analogy": "Like a twist in a movie plot where the underdog suddenly reverses the expected outcome.",
+              "search_image_query": "anti markovnikov peroxide effect mechanism",
+              "search_video_query": "animated short video kharash effect peroxide"
+            },
+            {
+              "concept_title": "Oxidation (cold dil. KMnO₄ / Baeyer's reagent vs acidic KMnO₄) and Ozonolysis (O₃, Zn–H₂O)",
+              "diagram_title": "Ozonolysis Cleavage",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Diagram showing O₃ adding across C=C to form ozonide, followed by Zn–H₂O cleavage into carbonyl fragments.",
+              "what_to_explain": "Ozonolysis snaps the double bond completely in half, acting like molecular scissors.",
+              "timing_and_cue": "Step 3: Sketch ozonide ring cleavage into aldehydes/ketones",
+              "easy_analogy": "Like cutting a double-linked chain with bolt cutters to inspect the exact segments.",
+              "search_image_query": "ozonolysis of alkenes mechanism",
+              "search_video_query": "animated short video ozonolysis reaction"
+            },
+            {
+              "concept_title": "Alkynes: sp-hybridised linear structure (180°, 120 pm), preparation from CaC₂ and vicinal dihalides, acidic character (Na, NaNH₂), hydration to carbonyls, and cyclic polymerisation to benzene",
+              "diagram_title": "Alkyne Linear sp Geometry",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Linear alkyne geometry showing 180° bond angle, 1 sigma bond, and 2 orthogonal pi bonds.",
+              "what_to_explain": "The sp hybridization forces a completely linear geometry with 50 percent s-character.",
+              "timing_and_cue": "Step 4: Draw linear sp orbital overlap for triple bonds",
+              "easy_analogy": "Like a straight arrow piercing right through the center of atomic targets.",
+              "search_image_query": "alkyne sp hybridization linear structure",
+              "search_video_query": "animated short video alkyne structure and reactions"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Aromatic Hydrocarbons: Benzene Structure, Aromaticity, Electrophilic Substitution & Directive Influence",
+          "description": "This session explores the structure and resonance stability of benzene, Hückel's (4n + 2) π electron rule of aromaticity, and laboratory preparations of benzene. It also masters the three-step mechanism of electrophilic aromatic substitution, directive influence of substituents (o/p vs meta), and carcinogenicity of polynuclear hydrocarbons.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Structure of benzene: Kekulé structures, resonance hybrid, sp² carbons, equal C–C bond length (139 pm), delocalised π-electron cloud",
+            "Aromaticity (Hückel's rule): planarity, complete π-electron delocalisation, (4n + 2) π electrons",
+            "Electrophilic substitution reactions of benzene (nitration, halogenation, sulphonation, Friedel-Crafts alkylation/acylation) and 3-step mechanism",
+            "Directive influence of substituents: o/p-directing activating groups (–OH, –NH₂, –CH₃), o/p-directing deactivating halogens (–Cl), and m-directing deactivating groups (–NO₂, –CHO, –COOH)"
+          ],
+          "subtopics": [
+            {
+              "title": "9.5.1 Nomenclature & 9.5.2 Structure of Benzene",
+              "pdf_page": 24,
+              "points": [
+                "Arenes include benzenoids (with benzene ring) and non-benzenoids. Disubstituted benzenes exist as 1,2/1,6 (ortho), 1,3/1,5 (meta), and 1,4 (para) isomers.",
+                "All 6 carbons in benzene are sp² hybridised (planar hexagon); 6 delocalised π electrons form two continuous electron-cloud rings above and below the plane.",
+                "X-ray diffraction shows all six C–C bond lengths are equal (139 pm), intermediate between C–C (154 pm) and C=C (133 pm), explaining benzene's unusual stability."
+              ]
+            },
+            {
+              "title": "9.5.3 Aromaticity & 9.5.4 Preparation of Benzene",
+              "pdf_page": 27,
+              "points": [
+                "Hückel's rule criteria: (i) planarity, (ii) complete delocalisation of π electrons in the ring, (iii) (4n + 2) π electrons where n = 0, 1, 2, ...",
+                "Preparations: (i) cyclic polymerisation of ethyne (873 K, red-hot Fe), (ii) decarboxylation of sodium benzoate with soda lime, (iii) reduction of phenol vapours over heated zinc dust."
+              ]
+            },
+            {
+              "title": "9.5.5 Electrophilic Substitution Reactions & Mechanism",
+              "pdf_page": 28,
+              "points": [
+                "Nitration (conc. HNO₃ + conc. H₂SO₄ → nitrobenzene), Halogenation (Cl₂ / anhy. AlCl₃ or FeCl₃ → chlorobenzene), Sulphonation (oleum → benzenesulphonic acid), Friedel-Crafts alkylation (R–Cl / anhy. AlCl₃) and acylation (RCOCl / anhy. AlCl₃).",
+                "3-step mechanism: (a) Generation of electrophile (e.g., NO₂⁺, Cl⁺, R⁺, R–C⁺=O), (b) Formation of resonance-stabilised carbocation (σ-complex / arenium ion with one sp³ carbon), (c) Removal of proton to restore aromaticity.",
+                "Special addition reactions: H₂/Ni at high T/P → cyclohexane; 3Cl₂/UV → benzene hexachloride (BHC / gammaxane, C₆H₆Cl₆)."
+              ]
+            },
+            {
+              "title": "9.5.6 Directive Influence & 9.6 Carcinogenicity",
+              "pdf_page": 30,
+              "points": [
+                "Ortho/para-directing activating groups (–OH, –NH₂, –NHR, –OCH₃, –CH₃) increase electron density at o- and p-positions via resonance.",
+                "Halogens (–Cl, –Br) are moderately deactivating (strong −I effect) yet o/p-directing (resonance increases electron density at o/p relative to m).",
+                "Meta-directing deactivating groups (–NO₂, –CN, –CHO, –COR, –COOH, –SO₃H) withdraw electrons, leaving meta position comparatively less electron-deficient.",
+                "Polynuclear hydrocarbons with >2 fused benzene rings (formed in incomplete combustion of tobacco, coal, petroleum) are toxic and carcinogenic (damage DNA)."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Aromaticity (Hückel's Rule)",
+              "definition": "Property of a cyclic system possessing planarity, complete delocalisation of π electrons in the ring, and presence of (4n + 2) π electrons in the ring where n is an integer (n = 0, 1, 2, ...).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Arenium Ion (Sigma Complex)",
+              "definition": "Resonance-stabilised carbocation intermediate formed when an electrophile attacks a benzene ring, in which one ring carbon becomes sp³-hybridised and aromaticity is temporarily lost.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Ortho and Para Directing Groups",
+              "definition": "Substituents already present on a benzene ring that direct an incoming electrophile predominantly to the ortho (1,2) and para (1,4) positions.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Meta Directing Groups",
+              "definition": "Substituents on a benzene ring that deactivate the ring and direct an incoming electrophile predominantly to the meta (1,3) position.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Carcinogenicity of Polynuclear Hydrocarbons",
+              "definition": "Cancer-producing property of benzene and polynuclear hydrocarbons having more than two fused benzene rings, which enter the body, undergo biochemical reactions, and damage DNA.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Halogens (like –Cl in chlorobenzene) are meta-directing because they are deactivating.",
+              "correction": "Halogens are moderately deactivating due to their strong −I effect, but they are ortho/para-directing because resonance places higher electron density at o- and p-positions than at the m-position."
+            },
+            {
+              "misconception": "Treating benzene with 1-chloropropane and anhydrous AlCl₃ gives n-propylbenzene as the major product.",
+              "correction": "It gives isopropylbenzene (cumene) as the major product because the primary carbocation rearranges to the more stable secondary carbocation before attacking benzene."
+            },
+            {
+              "misconception": "In nitration of benzene, HNO₃ acts as an acid and H₂SO₄ acts as a base.",
+              "correction": "H₂SO₄ is the stronger acid and protonates HNO₃ (acting as a base) to generate the nitronium ion (NO₂⁺) electrophile."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Back Exercise 9.10",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.10",
+              "problem": "Why is benzene extraordinarily stable though it contains three double bonds?",
+              "given": "Benzene (C₆H₆) has 6 sp²-hybridised carbons and 6 π electrons.",
+              "formula": "Resonance and complete delocalisation of π electrons lower the energy of the molecule.",
+              "substitution": "The 6 unhybridised 2p orbitals overlap laterally all around the ring equally, forming two continuous delocalised π-electron clouds above and below the planar hexagon. All C–C bond lengths are equal (139 pm).",
+              "calculation": "Delocalised π electrons are attracted more strongly by all six carbon nuclei than localised π electrons between two carbons, making benzene much more stable than hypothetical cyclohexatriene.",
+              "finalAnswer": "Benzene is extraordinarily stable due to resonance and complete delocalisation of its six π electrons over all six carbon nuclei, eliminating pure localised double bonds.",
+              "unit": "Stability explanation",
+              "visual_cue": "Contrast localised double bonds (154 pm & 133 pm) with delocalised benzene ring (all bonds 139 pm)."
+            },
+            {
+              "source": "NCERT Back Exercise 9.11 & 9.12",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.11 & 9.12",
+              "problem": "What are the necessary conditions for any system to be aromatic? Explain why (i) 5-methylenecyclohexa-1,3-diene-like ring with exocyclic =CH₂ and one sp³ CH₂, (ii) cyclopenta-1,3-diene, and (iii) cyclooctatetraene are not aromatic.",
+              "given": "Three cyclic unsaturated systems (i), (ii), (iii).",
+              "formula": "Hückel's criteria: (1) Planarity, (2) Complete delocalisation of π electrons in the ring, (3) (4n + 2) π electrons in the ring (n = 0, 1, 2, ...).",
+              "substitution": "(i) Contains an sp³-hybridised CH₂ carbon in the ring → breaks conjugation/planarity. (ii) Cyclopenta-1,3-diene has an sp³ CH₂ carbon and only 4 π electrons (4n, not 4n + 2). (iii) Cyclooctatetraene has 8 π electrons (4n with n = 2, not 4n + 2) and is non-planar (tub-shaped).",
+              "calculation": "4n + 2 = 2, 6, 10, 14... (for n = 0, 1, 2, 3). Neither 4 π nor 8 π satisfies (4n + 2).",
+              "finalAnswer": "Aromatic systems require planarity, complete π-delocalisation, and (4n + 2) π electrons. Systems (i) and (ii) fail due to an sp³ carbon breaking delocalisation (and 4 π electrons in ii); system (iii) fails due to 8 π electrons and non-planarity.",
+              "unit": "Aromaticity evaluation",
+              "visual_cue": "Check all three Hückel conditions in order: Planar? Fully conjugated ring? (4n + 2) π electrons?"
+            },
+            {
+              "source": "NCERT Back Exercise 9.13",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.13",
+              "problem": "How will you convert benzene into (i) p-nitrobromobenzene (ii) m-nitrochlorobenzene (iii) p-nitrotoluene (iv) acetophenone?",
+              "given": "Starting material: Benzene (C₆H₆).",
+              "formula": "Order of introduction depends on directive influence: o/p-directors (–Br, –CH₃) must be introduced before –NO₂ for p-isomers; m-director (–NO₂) must be introduced before –Cl for m-isomer.",
+              "substitution": "(i) Benzene + Br₂/anhy. FeBr₃ → Bromobenzene (o/p-director) → conc. HNO₃ + conc. H₂SO₄ → p-nitrobromobenzene (major). (ii) Benzene + conc. HNO₃/H₂SO₄ → Nitrobenzene (m-director) → Cl₂/anhy. AlCl₃ → m-nitrochlorobenzene.",
+              "calculation": "(iii) Benzene + CH₃Cl/anhy. AlCl₃ → Toluene (o/p-director) → conc. HNO₃/H₂SO₄ → p-nitrotoluene (major). (iv) Benzene + CH₃COCl/anhy. AlCl₃ (Friedel-Crafts acylation) → Acetophenone (C₆H₅COCH₃).",
+              "finalAnswer": "(i) Bromination then nitration; (ii) Nitration then chlorination; (iii) Friedel-Crafts methylation then nitration; (iv) Friedel-Crafts acylation with CH₃COCl / anhy. AlCl₃.",
+              "unit": "Synthetic conversions",
+              "visual_cue": "Always decide which substituent goes on first by checking whether the target is o/p or meta!"
+            },
+            {
+              "source": "NCERT Back Exercise 9.17",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.17",
+              "problem": "Write down the products of ozonolysis of 1,2-dimethylbenzene (o-xylene). How does the result support Kekulé structure for benzene?",
+              "given": "1,2-Dimethylbenzene (o-xylene) undergoing ozonolysis (O₃, Zn–H₂O).",
+              "formula": "Cleavage of three double bonds in two Kekulé resonating structures of o-xylene.",
+              "substitution": "Kekulé structure I (double bond between C1 and C2) gives 1 mole of butane-2,3-dione (dimethylglyoxal) and 2 moles of ethanedial (glyoxal). Kekulé structure II (single bond between C1 and C2) gives 2 moles of 2-oxopropanal (methylglyoxal) and 1 mole of ethanedial (glyoxal).",
+              "calculation": "Actual ozonolysis yields a mixture of all three products: glyoxal, methylglyoxal, and dimethylglyoxal.",
+              "finalAnswer": "Products: Glyoxal, methylglyoxal, and dimethylglyoxal. Obtaining all three products proves that o-xylene is a resonance hybrid of two Kekulé structures with oscillating/delocalised double bonds.",
+              "unit": "Ozonolysis products & structural proof",
+              "visual_cue": "Draw both Kekulé rings of o-xylene and cleave across the three double bonds in each."
+            },
+            {
+              "source": "NCERT Back Exercise 9.22 & 9.23",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 9.22 & 9.23",
+              "problem": "Arrange in order of decreasing relative reactivity with an electrophile E⁺: (a) Chlorobenzene, 2,4-dinitrochlorobenzene, p-nitrochlorobenzene; (b) Toluene, p-H₃C–C₆H₄–NO₂, p-O₂N–C₆H₄–NO₂. Also state which of benzene, m-dinitrobenzene, and toluene undergoes nitration most easily.",
+              "given": "Substituted benzene derivatives with activating (–CH₃) and deactivating (–Cl, –NO₂) groups.",
+              "formula": "Electron-releasing groups (+I / resonance) activate the ring towards E⁺; electron-withdrawing groups (−I / −R) deactivate the ring.",
+              "substitution": "(a) More –NO₂ groups = greater deactivation → Chlorobenzene > p-nitrochlorobenzene > 2,4-dinitrochlorobenzene. (b) –CH₃ activates, –NO₂ deactivates → Toluene > p-H₃C–C₆H₄–NO₂ > p-O₂N–C₆H₄–NO₂.",
+              "calculation": "Among benzene, m-dinitrobenzene, and toluene: –CH₃ in toluene increases electron density at o/p positions, whereas two –NO₂ groups strongly deactivate m-dinitrobenzene.",
+              "finalAnswer": "(a) Chlorobenzene > p-nitrochlorobenzene > 2,4-dinitrochlorobenzene; (b) Toluene > p-nitrotoluene > p-dinitrobenzene. Toluene undergoes nitration most easily.",
+              "unit": "Reactivity order",
+              "visual_cue": "Count activating (+electron density) vs deactivating (−electron density) groups on each ring."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Write the chemical equation for the preparation of benzene from phenol.",
+              "answer": "C₆H₅OH + Zn →(Δ)→ C₆H₆ + ZnO (phenol vapours passed over heated zinc dust).",
+              "marking_key": "1 mark: Balanced equation with Zn dust and heat.",
+              "pdf_page": 28
+            },
+            {
+              "question": "Name the electrophile generated during nitration of benzene and show how it is formed.",
+              "answer": "Nitronium ion (NO₂⁺). Formed by acid-base reaction: HNO₃ + 2H₂SO₄ ⇌ NO₂⁺ + 2HSO₄⁻ + H₃O⁺.",
+              "marking_key": "1 mark: NO₂⁺ (nitronium ion); 1 mark: Equation showing H₂SO₄ protonating HNO₃.",
+              "pdf_page": 29
+            },
+            {
+              "question": "Why does benzene undergo electrophilic substitution reactions easily and nucleophilic substitutions with difficulty?",
+              "answer": "Benzene has a rich, delocalised π-electron cloud above and below the ring plane, which strongly attracts electron-deficient electrophiles (E⁺) and repels electron-rich nucleophiles (Nu⁻).",
+              "marking_key": "1 mark: Electron-rich π cloud attracts electrophiles and repels nucleophiles.",
+              "pdf_page": 33
+            },
+            {
+              "question": "Suggest a Lewis acid other than anhydrous AlCl₃ that can be used during ethylation of benzene.",
+              "answer": "Anhydrous FeCl₃ (or FeBr₃, SnCl₄, BF₃).",
+              "marking_key": "1 mark: Any valid Lewis acid catalyst such as anhydrous FeCl₃.",
+              "pdf_page": 33
+            },
+            {
+              "question": "What is gammaxane (BHC) and how is it prepared from benzene?",
+              "answer": "Benzene hexachloride (C₆H₆Cl₆), prepared by adding three Cl₂ molecules to benzene in the presence of ultraviolet light (C₆H₆ + 3Cl₂ →(UV)→ C₆H₆Cl₆).",
+              "marking_key": "1 mark: Formula C₆H₆Cl₆ and reaction conditions (UV light).",
+              "pdf_page": 30
+            }
+          ],
+          "success_criteria": [
+            "Can explain benzene's resonance stability, equal 139 pm C–C bond length, and Hückel's (4n + 2) π rule.",
+            "Can write the 3-step mechanism for electrophilic aromatic substitution (nitration, halogenation, Friedel-Crafts).",
+            "Can predict orientation (o/p vs meta) and relative reactivity of substituted benzenes in multi-step conversions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Benzene is like a magical ring of dancers holding hands so firmly that nobody can pull them apart; their shared electron clothes swirl continuously in a ring above and below!",
+            "simple_rule_of_thumb": "Aromatic compounds obey Hückel's (4n + 2) π electron rule for exceptional stability.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Structure of benzene: Kekulé structures, resonance hybrid, sp² carbons, equal C–C bond length (139 pm), delocalised π-electron cloud",
+              "diagram_title": "Benzene Delocalised Cloud",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Hexagonal ring with alternating double bonds converting to a resonance hybrid circle inside.",
+              "what_to_explain": "All six carbon-carbon bond lengths are equal at 139 pm due to complete electron delocalisation.",
+              "timing_and_cue": "Step 1: Draw Kekulé resonance structures and hybrid ring",
+              "easy_analogy": "Like ceiling fans spinning so fast that individual blades blur into a continuous disc.",
+              "search_image_query": "benzene structure resonance hybrid",
+              "search_video_query": "animated short video benzene structure and delocalisation"
+            },
+            {
+              "concept_title": "Aromaticity (Hückel's rule): planarity, complete π-electron delocalisation, (4n + 2) π electrons",
+              "diagram_title": "Hückel Rule Criteria",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Criterion | Requirement | Example (Benzene)\nShape | Planar ring | Yes (Hexagon)\nDelocalisation | Cyclic overlap of p-orbitals | Yes\nElectron Count | (4n + 2) π electrons | n = 1 -> 6 π electrons",
+              "what_to_explain": "To be truly aromatic, a molecule must be planar, cyclic, and contain exactly 4n + 2 pi electrons.",
+              "timing_and_cue": "Step 2: Review Hückel checklist using the table",
+              "easy_analogy": "Like meeting all club membership criteria: flat ground, closed circle, exact guest count.",
+              "search_image_query": "huckel rule aromaticity criteria",
+              "search_video_query": "animated short video huckel rule 4n plus 2"
+            },
+            {
+              "concept_title": "Electrophilic substitution reactions of benzene (nitration, halogenation, sulphonation, Friedel-Crafts alkylation/acylation) and 3-step mechanism",
+              "diagram_title": "Electrophilic Substitution 3-Step Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Step 1: Electrophile Generation (NO₂⁺, R⁺)\"] --> B[\"Step 2: Attack & Arenium Ion (σ-Complex)\"]\n  B --> C[\"Step 3: Proton Loss & Aromaticity Restoration\"]",
+              "what_to_explain": "Benzene preserves its stable ring by substituting an H rather than breaking open via addition.",
+              "timing_and_cue": "Step 3: Flowchart the three aromatic substitution steps",
+              "easy_analogy": "Like a friendly handshake exchange at a party guest door without disrupting the dance circle.",
+              "search_image_query": "electrophilic aromatic substitution mechanism",
+              "search_video_query": "animated short video benzene substitution mechanism"
+            },
+            {
+              "concept_title": "Directive influence of substituents: o/p-directing activating groups (–OH, –NH₂, –CH₃), o/p-directing deactivating halogens (–Cl), and m-directing deactivating groups (–NO₂, –CHO, –COOH)",
+              "diagram_title": "Directive Influence Groups",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Group Type | Effect on Ring | Directing Nature | Examples\nActivating | Increases electron density | Ortho / Para | –OH, –CH₃, –NH₂\nDeactivating Halogens | Withdraws electron via -I | Ortho / Para | –Cl, –Br\nDeactivating Strong | Withdraws via resonance | Meta | –NO₂, –COOH, –CHO",
+              "what_to_explain": "Existing groups on benzene act like traffic police, directing incoming groups to ortho/para or meta spots.",
+              "timing_and_cue": "Step 4: Classify directing groups using comparison table",
+              "easy_analogy": "Like seating hosts pointing new guests toward specific vacant tables at a banquet.",
+              "search_image_query": "directive influence benzene ortho para meta",
+              "search_video_query": "animated short video activating deactivating groups benzene"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

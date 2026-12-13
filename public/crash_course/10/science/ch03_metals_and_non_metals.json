@@ -129,7 +129,8 @@
               "Fe in steel reacts with steam"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Metals and Non-metals\"] --> B[\"Session 1: Physical Exceptions, Chemical Properties & Reactivity Series\"]\nA --> C[\"Session 2: Ionic Bonding & Properties\"]\nA --> D[\"Session 3: Metallurgy, Corrosion & Alloys\"]\nB --> B1[\"Physical Property Exceptions\"]\nB --> B2[\"Amphoteric Oxides & Water Reactivity\"]\nB --> B3[\"Displacement & Reactivity Series\"]\nC --> C1[\"Octet Completion\"]\nC --> C2[\"Electron-Dot Structures\"]\nC --> C3[\"Structure-Property Links\"]\nD --> D1[\"Reactivity-Based Metallurgy\"]\nD --> D2[\"Electrolytic Refining\"]\nD --> D3[\"Corrosion & Alloys\"]"
       },
       "modules": [
         {
@@ -227,14 +228,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Physical Property Exceptions vs Reliable Chemical Classification",
+              "diagram_title": "Metals & Non-metals Physical Exceptions Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Element, Normal Category, Exceptional Property. Rows: Mercury (Metal, Liquid at room temp), Gallium (Metal, Melts on palm), Iodine (Non-metal, Lustrous), Diamond (Non-metal, Hardest known natural substance).",
+              "what_to_explain": "Notice how mercury and bromine break the solid rule by being liquid, while iodine shines like a metal despite being a non-metal.",
+              "timing_and_cue": "Step 1: Draw table before listing properties to emphasize the fascinating rule-breakers.",
+              "easy_analogy": "Like finding a liquid chocolate inside a solid chocolate bar.",
+              "search_image_query": "mercury liquid metal physical property",
+              "search_video_query": "animated short video physical properties of metals and non metals"
+            },
+            {
+              "concept_title": "Amphoteric Oxides & Tiered Water/Steam Reactivity",
+              "diagram_title": "Reactivity of Metals with Water and Acids Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Metal + Water/Steam\"] --> B[\"K, Na: React with Cold Water Vigorously\"]\nB --> C[\"Mg, Ca: React with Hot or Warm Water\"]\nC --> D[\"Al, Fe, Zn: React ONLY with Steam\"]\nD --> E[\"Cu, Ag, Au: NO Reaction with Water or Steam\"]",
+              "what_to_explain": "See how reactivity steps down smoothly from explosive potassium to completely unreactive gold.",
+              "timing_and_cue": "Step 1: Build flowchart tiers upward from bottom to top to show increasing violence of reaction.",
+              "easy_analogy": "Like different people reacting to cold swimming pool water.",
+              "search_image_query": "metal reaction with water steam experiment",
+              "search_video_query": "animated short video metals reaction with water and steam"
+            },
+            {
               "concept_title": "Displacement Evidence & The Reactivity Series (K to Au)",
               "preferred_tool": "draw_table",
               "search_image_query": "reactivity series metals water acid extraction table",
               "search_video_query": "reactivity series of metals class 10 trick",
               "diagram_type": "table",
-              "what_to_make": "Vertical Reactivity Series Table (Table 3.2: K, Na, Ca, Mg, Al, Zn, Fe, Pb, [H], Cu, Hg, Ag, Au) with side columns showing Reaction with Water, Reaction with Dilute HCl, and Metallurgical Extraction Method."
+              "what_to_make": "Vertical Reactivity Series Table (Table 3.2: K, Na, Ca, Mg, Al, Zn, Fe, Pb, [H], Cu, Hg, Ag, Au) with side columns showing Reaction with Water, Reaction with Dilute HCl, and Metallurgical Extraction Method.",
+              "diagram_title": "Vertical Reactivity Series Table",
+              "what_to_explain": "This table is your master cheat sheet for board exams; higher metals easily displace lower ones from their salt solutions.",
+              "timing_and_cue": "Step 1: Point to hydrogen as the dividing line between reactive metals and noble metals.",
+              "easy_analogy": "Like a school playground wrestling hierarchy where seniors push juniors."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like how most students wear school uniforms except for special sports team jerseys, most metals are solid and hard except for rebel elements like mercury and sodium. Think of the reactivity series as a strict VIP club line where potassium and sodium crash the party instantly with water, while copper and gold are politely turned away at the door!",
+            "simple_rule_of_thumb": "Top of the series fights everyone instantly; bottom metals sit quietly and refuse to react.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -302,12 +336,60 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Octet Completion via Electron Transfer (Metal → Non-metal)",
+              "diagram_title": "Electron Transfer Energy Concept",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Plot representing stability energy levels during electron transfer.",
+              "what_to_explain": "Energy drops as stable noble-gas configuration is achieved through electron transfer.",
+              "timing_and_cue": "Step 1: Plot curve to show how stability peaks when octet is complete.",
+              "easy_analogy": "Like two puzzle pieces clicking together to form a stable picture.",
+              "search_image_query": "octet rule electron transfer graph",
+              "search_video_query": "animated short video octet rule ionic bonding",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "concept_title": "Electron-Dot Structures of NaCl, MgCl₂, Na₂O, and MgO",
               "preferred_tool": "search_and_show_image",
               "search_image_query": "formation of NaCl and MgCl2 electron transfer NCERT",
               "search_video_query": "formation of ionic compounds class 10",
               "diagram_type": "image",
-              "what_to_make": "Side-by-side electron-dot transfer diagrams (Figs. 3.5 & 3.6) showing curved arrows transferring valence electrons from Na → Cl (giving Na⁺[Cl]⁻) and Mg → two Cl atoms (giving Mg²⁺[Cl]⁻₂)."
+              "what_to_make": "Side-by-side electron-dot transfer diagrams (Figs. 3.5 & 3.6) showing curved arrows transferring valence electrons from Na → Cl (giving Na⁺[Cl]⁻) and Mg → two Cl atoms (giving Mg²⁺[Cl]⁻₂).",
+              "diagram_title": "Lewis Dot Transfer Diagrams",
+              "what_to_explain": "Watch how sodium hands its single valence dot to chlorine, creating charged ions held together by strong electrostatic attraction.",
+              "timing_and_cue": "Step 1: Draw dots clearly around symbols before showing the transfer arrows.",
+              "easy_analogy": "Like a game of musical chairs where extra chairs are instantly filled."
             },
             {
               "concept_title": "Structure–Property Links of Ionic Solids (MP/BP, Brittleness, Conductivity)",
@@ -315,9 +397,18 @@
               "search_image_query": "ionic vs covalent compounds properties comparison table",
               "search_video_query": "properties of ionic compounds class 10",
               "diagram_type": "table",
-              "what_to_make": "4-property summary table for Ionic Compounds (Physical state, MP/BP with Table 3.4 CaO 2850 K / NaCl 1074 K, Solubility in water vs kerosene, Electrical conductivity in solid/molten/aqueous) paired with electrostatic-force explanations."
+              "what_to_make": "4-property summary table for Ionic Compounds (Physical state, MP/BP with Table 3.4 CaO 2850 K / NaCl 1074 K, Solubility in water vs kerosene, Electrical conductivity in solid/molten/aqueous) paired with electrostatic-force explanations.",
+              "diagram_title": "Ionic Compound Properties Summary Table",
+              "what_to_explain": "Because ionic bonds are super strong like industrial magnets, it takes massive heat to melt them.",
+              "timing_and_cue": "Step 1: Highlight why solid ionic compounds don't conduct electricity until melted.",
+              "easy_analogy": "Like a brick wall that is very rigid until you break it into loose bricks."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a rich friend who has an extra rupee coin and gladly donates it to a friend who is short by one rupee so both can buy a ticket. That exact electronic generosity and greed is how sodium and chlorine form unbreakable ionic bonds like table salt!",
+            "simple_rule_of_thumb": "Gives to complete the octet; opposites attract forever in an electrostatic hug.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -425,7 +516,11 @@
               "search_image_query": "extraction of metals from ores flowchart NCERT figure 3.10",
               "search_video_query": "metallurgy extraction of metals class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Complete 3-branch NCERT Fig. 3.10 flowchart from Ore → Concentration → [High: Molten electrolysis → Pure metal] | [Medium: Carbonate→Calcination & Sulphide→Roasting → Metal oxide → Carbon/Al reduction → Refining] | [Low: Sulphide→Roasting → Metal → Refining]."
+              "what_to_make": "Complete 3-branch NCERT Fig. 3.10 flowchart from Ore → Concentration → [High: Molten electrolysis → Pure metal] | [Medium: Carbonate→Calcination & Sulphide→Roasting → Metal oxide → Carbon/Al reduction → Refining] | [Low: Sulphide→Roasting → Metal → Refining].",
+              "diagram_title": "NCERT Metallurgy Master Flowchart",
+              "what_to_explain": "This 3-branch flowchart is the roadmap for all metallurgy extraction questions in your board exam.",
+              "timing_and_cue": "Step 1: Draw the three reactivity branches clearly from top to bottom.",
+              "easy_analogy": "Like sorting recycling into paper, plastic, and metal bins."
             },
             {
               "concept_title": "Electrolytic Reduction vs Electrolytic Refining of Copper",
@@ -433,9 +528,18 @@
               "search_image_query": "electrolytic refining of copper diagram NCERT figure 3.12",
               "search_video_query": "electrolytic refining of copper class 10",
               "diagram_type": "image",
-              "what_to_make": "Labeled diagram of Fig. 3.12 showing battery, key, thick impure Cu anode (+), thin pure Cu cathode (−), acidified CuSO₄ tank, Cu²⁺ migration arrows, and brown anode mud at bottom beneath anode."
+              "what_to_make": "Labeled diagram of Fig. 3.12 showing battery, key, thick impure Cu anode (+), thin pure Cu cathode (−), acidified CuSO₄ tank, Cu²⁺ migration arrows, and brown anode mud at bottom beneath anode.",
+              "diagram_title": "Electrolytic Refining of Copper Setup",
+              "what_to_explain": "Impure copper dissolves from the positive anode and plates onto the negative cathode as pure shiny copper!",
+              "timing_and_cue": "Step 1: Point out how anode loses mass while cathode gains pure copper layers.",
+              "easy_analogy": "Like transferring pure gold plating from a dirty coin to a clean ring."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Extracting metal from ore is like panning for gold in muddy river water and then refining the dirty nuggets in a high-tech kitchen. We roast, calcine, and use electricity to wash away impurities until we get 99.9% pure copper for our electrical wires!",
+            "simple_rule_of_thumb": "Low ores get roasted; medium ores get reduced with carbon; high reactive ores need electricity.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

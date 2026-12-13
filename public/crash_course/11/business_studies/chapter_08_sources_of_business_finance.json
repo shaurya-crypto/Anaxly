@@ -29,7 +29,13 @@
           "International Financing: GDR, ADR, IDR & FCCB",
           "Factors Affecting Choice of Source of Business Finance"
         ],
-        "summary_60s": "Business finance is the life blood of any business, needed for fixed capital (long-term fixed assets like land, building, machinery) and working capital (day-to-day operations like stock, bills receivables, salaries, rent). Sources are classified on three bases: (1) Period: long-term (> 5 years), medium-term (> 1 year to < 5 years), short-term (≤ 1 year); (2) Ownership: owner's funds (equity shares, retained earnings; permanent, control-giving, no fixed interest burden) vs borrowed funds (debentures, bank/FI loans, public deposits, trade credit; fixed interest, repayable, often secured); and (3) Generation: internal (retained earnings, accelerating receivables, disposing surplus inventory) vs external. Key domestic instruments include retained earnings, trade credit, factoring, lease financing, public deposits (up to 3 years), commercial paper (7 days to 1 year, ₹5 lakh multiples), equity and preference shares, debentures (interest is tax-deductible), commercial bank loans, development banks, and Inter Corporate Deposits (ICDs: 7 days to 1 year). Internationally, companies raise funds via foreign commercial banks, international agencies (IFC, EXIM Bank, ADB), GDRs (USD-denominated, listed abroad), ADRs (USA only), IDRs (INR-denominated in India by foreign companies, first by Standard Chartered PLC in June 2010), and FCCBs. Choice of source depends on cost, financial strength, legal form, time period, risk, control, creditworthiness, flexibility, and tax benefits.",
+        "summary_60s": [
+          "Business finance is the life blood of any business, needed for fixed capital (long-term fixed assets like land, building, machinery) and working capital (day-to-day operations like stock, bills receivables, salaries, rent).",
+          "Sources are classified on three bases: (1) Period: long-term (> 5 years), medium-term (> 1 year to < 5 years), short-term (≤ 1 year); (2) Ownership: owner's funds (equity shares, retained earnings; permanent, control-giving, no fixed interest burden) vs borrowed funds (debentures, bank/FI loans, public deposits, trade credit; fixed interest, repayable, often secured); and (3) Generation: internal (retained earnings, accelerating receivables, disposing surplus inventory) vs external.",
+          "Key domestic instruments include retained earnings, trade credit, factoring, lease financing, public deposits (up to 3 years), commercial paper (7 days to 1 year, ₹5 lakh multiples), equity and preference shares, debentures (interest is tax-deductible), commercial bank loans, development banks, and Inter Corporate Deposits (ICDs: 7 days to 1 year).",
+          "Internationally, companies raise funds via foreign commercial banks, international agencies (IFC, EXIM Bank, ADB), GDRs (USD-denominated, listed abroad), ADRs (USA only), IDRs (INR-denominated in India by foreign companies, first by Standard Chartered PLC in June 2010), and FCCBs.",
+          "Choice of source depends on cost, financial strength, legal form, time period, risk, control, creditworthiness, flexibility, and tax benefits."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between Owner's Funds and Borrowed Funds on any three bases.",
@@ -67,7 +73,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for 'No' with reason (only joint stock company); 1 mark for naming the factor."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Sources of Business Finance\"] --> B[\"Module 1: Needs, Classification & Short-Term\"]\n  A --> C[\"Module 2: Long-Term Capital & Institutional\"]\n  A --> D[\"Module 3: International & Choice Factors\"]\n  B --> B1[\"Fixed & Working Capital\"]\n  B --> B2[\"Retained Earnings & Trade Credit\"]\n  B --> B3[\"Factoring & Lease Financing\"]\n  C --> C1[\"Equity & Preference Shares\"]\n  C --> C2[\"Debentures & Commercial Banks\"]\n  C --> C3[\"Financial Institutions & ICDs\"]\n  D --> D1[\"Global & Foreign Banks\"]\n  D --> D2[\"GDR, ADR, IDR & FCCB\"]\n  D --> D3[\"9 Factors of Choice\"]"
       },
       "modules": [
         {
@@ -217,6 +224,181 @@
             "Distinguish clearly between fixed capital and working capital requirements with textbook examples.",
             "Classify any given source of finance by period, ownership (owner's vs borrowed), and source of generation (internal vs external).",
             "Explain merits and limitations of retained earnings, trade credit, factoring (recourse vs non-recourse), lease financing, public deposits, and commercial paper."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a kitchen needs working capital for daily groceries and fixed capital for the heavy mixer-grinder, a business needs funds to survive. Think of business finance as the UPI wallet of a shopkeeper that pays for daily stock and long-term shop renovation.",
+            "simple_rule_of_thumb": "Fixed capital buys permanent assets; working capital runs daily life!",
+            "board_flow": "Step 1 Visual of Fixed vs Working Capital -> Step 2 Core Rule of Ownership vs Period -> Step 3 Example Check on Retained Earnings"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Business finance is the requirement of funds by a business to carry out its activities and is called the life blood of any business.",
+              "diagram_title": "Business Finance as Life Blood",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Business Enterprise\"] --> B[\"Business Finance (Life Blood)\"]\n  B --> C[\"Fixed Capital (Machinery/Land)\"]\n  B --> D[\"Working Capital (Salaries/Stock)\"]",
+              "what_to_explain": "Notice how funds flow into both long-term assets and daily operational needs just like blood in the human body.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Blood circulation in the human body keeping all organs alive.",
+              "search_image_query": "business finance life blood",
+              "search_video_query": "animated short video business finance needs"
+            },
+            {
+              "concept_title": "Fixed capital requirements cover long-term fixed assets (land, building, plant and machinery, furniture and fixtures) and are higher in manufacturing and large enterprises than in trading or small concerns.",
+              "diagram_title": "Fixed Capital Allocation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Asset Type | Example | Enterprise Scale\nLand & Building | Factory Shed | Large Manufacturing\nPlant & Machinery | Heavy Lathe Machine | Industrial Unit\nFurniture & Fixtures | Office Desks | Commercial Office",
+              "what_to_explain": "We see heavy manufacturing units requiring huge capital for immovable machinery compared to trading shops.",
+              "timing_and_cue": "Step 2: Present table to contrast enterprise types",
+              "easy_analogy": "Buying a permanent brick-and-mortar house vs renting a tent.",
+              "search_image_query": "factory machinery fixed capital",
+              "search_video_query": "animated short video fixed capital assets"
+            },
+            {
+              "concept_title": "Working capital requirements cover day-to-day operations (stock of material, bills receivables, salaries, wages, taxes, rent) and increase with credit sales or slow sales turnover.",
+              "diagram_title": "Working Capital Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Cash\"] --> B[\"Raw Material Stock\"]\n  B --> C[\"Production\"]\n  C --> D[\"Credit Sales\"]\n  D --> E[\"Bills Receivable\"]\n  E --> A",
+              "what_to_explain": "Follow the cash as it transforms into raw materials, sales, and returns back to cash in the working capital cycle.",
+              "timing_and_cue": "Step 3: Trace the circular flow on board",
+              "easy_analogy": "Rolling the daily cash register in a kirana store to buy fresh milk tomorrow.",
+              "search_image_query": "working capital cycle business",
+              "search_video_query": "animated short video working capital cycle"
+            },
+            {
+              "concept_title": "Period basis classification: Long-term (> 5 years), Medium-term (> 1 year and < 5 years), and Short-term (not exceeding 1 year).",
+              "diagram_title": "Time Horizon Classification",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing time periods",
+              "what_to_explain": "Compare durations from under 1 year up to over 5 years visually.",
+              "timing_and_cue": "Step 1: Draw time bars",
+              "easy_analogy": "Short-term is a school term, medium is graduation, long-term is a 30-year home mortgage.",
+              "search_image_query": "time horizon financial planning",
+              "search_video_query": "animated short video financial time periods",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Short-Term",
+                    "value": 1
+                  },
+                  {
+                    "label": "Medium-Term",
+                    "value": 3
+                  },
+                  {
+                    "label": "Long-Term",
+                    "value": 7
+                  }
+                ],
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  8
+                ]
+              }
+            },
+            {
+              "concept_title": "Ownership basis classification: Owner's funds (equity shares, retained earnings) vs Borrowed funds (loans from banks/financial institutions, debentures, public deposits, trade credit).",
+              "diagram_title": "Ownership vs Borrowed Funds",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Owner's Funds | Borrowed Funds\nSource | Equity, Retained Earnings | Banks, Debentures, Trade Credit\nPermanence | Permanent Capital | Repayable after fixed time\nControl | Gives voting rights | No voting rights",
+              "what_to_explain": "Owners take the ultimate risk and hold voting rights, whereas lenders receive fixed interest without control.",
+              "timing_and_cue": "Step 2: Contrast ownership rights in table",
+              "easy_analogy": "Driving your own car vs driving a rented taxi.",
+              "search_image_query": "owners funds vs borrowed funds",
+              "search_video_query": "animated short video owners and borrowed funds"
+            },
+            {
+              "concept_title": "Source of generation basis: Internal sources (accelerating collection of receivables, disposing surplus inventories, ploughing back profits) vs External sources (suppliers, lenders, investors).",
+              "diagram_title": "Generation Sources Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Sources of Generation\"] --> B[\"Internal Sources\"]\n  A --> C[\"External Sources\"]\n  B --> B1[\"Retained Earnings\"]\n  B --> B2[\"Selling Surplus Inventory\"]\n  C --> C1[\"Trade Credit\"]\n  C --> C2[\"Bank Loans & Debentures\"]",
+              "what_to_explain": "Internal sources are generated from within operations, while external sources come from outside parties.",
+              "timing_and_cue": "Step 1: Map internal vs external roots",
+              "easy_analogy": "Using savings from your own piggy bank vs taking a loan from a friend.",
+              "search_image_query": "internal external business finance",
+              "search_video_query": "animated short video internal and external sources of finance"
+            },
+            {
+              "concept_title": "Retained earnings ('ploughing back of profits') is a permanent, internal source with no explicit interest, dividend, or floatation cost, though excessive retention causes shareholder dissatisfaction.",
+              "diagram_title": "Retained Earnings Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Net Profit Earned\"] --> B[\"Dividend Distributed\"]\n  A --> C[\"Retained Earnings (Ploughed Back)\"]\n  C --> D[\"Reinvestment in Expansion\"]",
+              "what_to_explain": "Profits are split between dividends and ploughed-back earnings for future expansion.",
+              "timing_and_cue": "Step 2: Show profit splitting flow",
+              "easy_analogy": "Re-investing festival bonus savings into buying new shop inventory instead of buying sweets.",
+              "search_image_query": "retained earnings ploughing back profits",
+              "search_video_query": "animated short video retained earnings"
+            },
+            {
+              "concept_title": "Trade credit is short-term credit extended by one trader to another for purchasing supplies, recorded by the buyer as 'sundry creditors' or 'accounts payable'.",
+              "diagram_title": "Trade Credit Ledger Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Supplier\"] -->|Goods on 30-Day Credit| B[\"Buyer (Customer)\"]\n  B -->|Recorded as Sundry Creditor| C[\"Balance Sheet\"]\n  B -->|Payment after 30 Days| A",
+              "what_to_explain": "Goods are delivered instantly on trust, creating a sundry creditor entry that is settled later.",
+              "timing_and_cue": "Step 1: Draw the credit trade link",
+              "easy_analogy": "Buying monthly groceries from the local kirana store on a 'khata' ledger payable month-end.",
+              "search_image_query": "trade credit accounts payable",
+              "search_video_query": "animated short video trade credit"
+            },
+            {
+              "concept_title": "Factoring is a financial service where a factor discounts bills/receivables (recourse or non-recourse) and handles credit control, debt collection, and creditworthiness consultancy.",
+              "diagram_title": "Factoring Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Client (Seller)\"] -->|Sells Goods on Credit| B[\"Customer\"]\n  A -->|Assigns Receivables| C[\"Factor (Financial Institution)\"]\n  C -->|Advance Cash to Client| A\n  C -->|Collects Payment| B",
+              "what_to_explain": "The factor advances cash against trade bills and takes over collection responsibility.",
+              "timing_and_cue": "Step 2: Show triangular factoring relationship",
+              "easy_analogy": "Selling your future salary bills to a cash agent immediately for a small discount.",
+              "search_image_query": "factoring financial service flow",
+              "search_video_query": "animated short video factoring finance"
+            },
+            {
+              "concept_title": "Lease financing is a contractual agreement where the lessor (owner) grants the lessee the right to use an asset for periodic lease rentals; lease rentals are tax-deductible and prevent obsolescence risk.",
+              "diagram_title": "Lease Financing Contract",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Party | Role in Lease | Key Benefit\nLessor | Legal Owner of Asset | Earns periodic lease rental\nLessee | User of Asset | Avoids heavy upfront purchase cost\nLease Agreement | Contract terms | Tax deductible rental expense",
+              "what_to_explain": "The lessor retains ownership while the lessee enjoys full operational use by paying rent.",
+              "timing_and_cue": "Step 3: Compare lessor and lessee roles",
+              "easy_analogy": "Renting a furnished apartment instead of buying it outright.",
+              "search_image_query": "lease financing lessor lessee",
+              "search_video_query": "animated short video lease financing"
+            },
+            {
+              "concept_title": "Public deposits are raised directly from the public (usually up to 3 years, regulated by RBI), offering higher interest to depositors than banks at a lower cost to the company than bank loans.",
+              "diagram_title": "Public Deposits Scheme",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"General Public\"] -->|Deposits Savings| B[\"Business Enterprise\"]\n  B -->|Pays Fixed Interest| A\n  B -->|Regulated by RBI Rules| C[\"Regulatory Framework\"]",
+              "what_to_explain": "Companies bypass traditional bank channels to take direct deposits from public savers.",
+              "timing_and_cue": "Step 1: Illustrate direct public deposit flow",
+              "easy_analogy": "Lending money directly to a trusted local cooperative or company for high interest.",
+              "search_image_query": "public deposits company finance",
+              "search_video_query": "animated short video public deposits"
+            },
+            {
+              "concept_title": "Commercial Paper (CP), introduced in India in 1990, is an unsecured promissory note issued by highly rated firms for 7 days to 1 year in denominations of ₹5 lakh or multiples thereof.",
+              "diagram_title": "Commercial Paper Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Specification\nInstrument Type | Unsecured Promissory Note\nIssuer | Highly Rated Corporates\nMaturity Period | 7 Days to 1 Year\nDenomination | ₹5 Lakh multiples",
+              "what_to_explain": "Commercial paper acts as an elite short-term promissory note traded among blue-chip firms.",
+              "timing_and_cue": "Step 2: Review CP parameters in table",
+              "easy_analogy": "An IOU note signed by a corporate giant traded in financial markets.",
+              "search_image_query": "commercial paper promissory note",
+              "search_video_query": "animated short video commercial paper finance"
+            }
           ]
         },
         {
@@ -339,6 +521,177 @@
             "Compare equity shares, preference shares, and debentures on voting rights, return, tax deductibility, risk, and liquidation priority.",
             "Classify types of preference shares (Box B) and types of debentures (Box C).",
             "Explain commercial bank credit modes, development bank functions, and RBI rules/types of Inter Corporate Deposits (ICDs)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a housing society where equity owners are like flat owners holding permanent voting rights, while debenture holders are like banks giving mortgage loans for fixed interest.",
+            "simple_rule_of_thumb": "Shares give ownership and votes; debentures give fixed interest and safety!",
+            "board_flow": "Step 1 Equity vs Preference Structure -> Step 2 Debenture & Bank Credit Flow -> Step 3 Institutional Support Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Share capital is divided into small units called shares, each having a nominal value; companies normally issue equity shares and preference shares.",
+              "diagram_title": "Share Capital Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Total Share Capital\"] --> B[\"Equity Shares\"]\n  A --> C[\"Preference Shares\"]\n  B --> B1[\"Residual Risk & Voting\"]\n  C --> C1[\"Fixed Dividend & Preference\"]",
+              "what_to_explain": "Total share capital is neatly split into equity shares for risk-takers and preference shares for fixed returns.",
+              "timing_and_cue": "Step 1: Draw share capital split",
+              "easy_analogy": "Slicing a birthday cake into regular slices and special cherry-topped slices.",
+              "search_image_query": "share capital equity preference",
+              "search_video_query": "animated short video share capital"
+            },
+            {
+              "concept_title": "Equity shareholders are 'residual owners' who bear ownership risk, have limited liability, receive fluctuating dividends based on earnings, and exercise voting rights for democratic control.",
+              "diagram_title": "Equity Shareholder Rights",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Equity Shareholder\nOwnership Role | Residual Owner\nDividend | Fluctuating based on profits\nVoting Right | Yes, democratic control\nLiability | Limited to face value",
+              "what_to_explain": "Equity holders enjoy complete voting power but take the ultimate risk of fluctuating profits.",
+              "timing_and_cue": "Step 2: Table of equity rights",
+              "easy_analogy": "Being the startup founder who gets whatever profit is left after everyone else is paid.",
+              "search_image_query": "equity shareholders voting rights",
+              "search_video_query": "animated short video equity shares"
+            },
+            {
+              "concept_title": "Equity share capital is permanent (repaid only at liquidation), creates no charge on assets, provides a cushion for creditors, and enhances creditworthiness.",
+              "diagram_title": "Permanent Equity Cushion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Permanent Equity Capital\"] --> B[\"No Charge on Assets\"]\n  A --> C[\"Safety Cushion for Creditors\"]\n  C --> D[\"Higher Creditworthiness\"]",
+              "what_to_explain": "Because equity is never forcibly repaid during normal times, lenders feel safe lending to the firm.",
+              "timing_and_cue": "Step 3: Flow from equity permanence to creditworthiness",
+              "easy_analogy": "A permanent foundation block in a skyscraper giving confidence to building lenders.",
+              "search_image_query": "equity permanent capital cushion",
+              "search_video_query": "animated short video equity share capital advantages"
+            },
+            {
+              "concept_title": "Preference shareholders enjoy two preferential rights over equity shareholders: (i) fixed rate of dividend before equity dividend, and (ii) capital repayment after creditors at liquidation.",
+              "diagram_title": "Preference Rights Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Liquidation Payout Order\"] --> B[\"1. Creditors & Debenture Holders\"]\n  B --> C[\"2. Preference Shareholders\"]\n  C --> D[\"3. Equity Shareholders (Residual)\"]",
+              "what_to_explain": "Watch how preference shareholders stand ahead of equity holders in dividend and capital repayment priority.",
+              "timing_and_cue": "Step 1: Draw payout waterfall hierarchy",
+              "easy_analogy": "Senior citizens getting priority boarding in a metro train queue.",
+              "search_image_query": "preference shares priority rights",
+              "search_video_query": "animated short video preference shares"
+            },
+            {
+              "concept_title": "Preference shares combine features of debentures (fixed rate of return) and equity shares (dividend paid only out of profit after tax at directors' discretion, not tax-deductible), without voting rights.",
+              "diagram_title": "Hybrid Nature of Preference Shares",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Source Feature | Debenture Trait | Equity Trait\nDividend/Interest | Fixed Rate Return | Paid out of profits only\nVoting Rights | No Voting Right | No Voting Right\nTax Deductibility | Interest is tax deductible | Dividend not tax deductible",
+              "what_to_explain": "Preference shares act as a hybrid instrument borrowing features from both equity and debt.",
+              "timing_and_cue": "Step 2: Compare hybrid characteristics",
+              "easy_analogy": "A hybrid vehicle running partly on battery and partly on petrol.",
+              "search_image_query": "hybrid preference shares debentures equity",
+              "search_video_query": "animated short video preference share hybrid nature"
+            },
+            {
+              "concept_title": "Box B types of preference shares: Cumulative vs Non-Cumulative, Participating vs Non-Participating, and Convertible vs Non-Convertible.",
+              "diagram_title": "Types of Preference Shares",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Preference Shares (Box B)\"] --> B[\"Cumulative / Non-Cumulative\"]\n  A --> C[\"Participating / Non-Participating\"]\n  A --> D[\"Convertible / Non-Convertible\"]",
+              "what_to_explain": "Classify preference shares into cumulative, participating, and convertible variants.",
+              "timing_and_cue": "Step 3: Branch out preference share categories",
+              "easy_analogy": "Different ticket classes in a train with add-on features like meal or cancellation refund.",
+              "search_image_query": "types of preference shares cumulative convertible",
+              "search_video_query": "animated short video types of preference shares"
+            },
+            {
+              "concept_title": "Debentures represent long-term debt capital; debenture holders are creditors paid a fixed rate of interest (tax-deductible) at specified intervals (e.g., 6 months or 1 year).",
+              "diagram_title": "Debenture Interest Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Debenture Holder\"] -->|Lends Capital| B[\"Company\"]\n  B -->|Pays Fixed Interest (Tax Deductible)| A\n  B -->|Repays Principal at Maturity| A",
+              "what_to_explain": "Debenture holders provide debt capital and receive periodic interest payments which save company tax.",
+              "timing_and_cue": "Step 1: Draw debenture loan and interest cycle",
+              "easy_analogy": "Fixed deposit certificate issued by a company to an external lender.",
+              "search_image_query": "debentures fixed interest debt capital",
+              "search_video_query": "animated short video debentures"
+            },
+            {
+              "concept_title": "Public issue of debentures requires credit rating by an agency like CRISIL; Zero Interest Debentures (ZID) carry no explicit interest, with return equal to face value minus purchase price.",
+              "diagram_title": "Zero Interest Debenture Pricing",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing purchase price and face value",
+              "what_to_explain": "Notice how ZID earns return through discount on purchase price rather than periodic interest.",
+              "timing_and_cue": "Step 2: Plot discount value graph",
+              "easy_analogy": "Buying a zero-coupon gift voucher at a discount and redeeming it at full value.",
+              "search_image_query": "zero interest debentures crisil rating",
+              "search_video_query": "animated short video zero interest debentures",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Purchase Price",
+                    "value": 70
+                  },
+                  {
+                    "label": "Face Value",
+                    "value": 100
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  120
+                ]
+              }
+            },
+            {
+              "concept_title": "Box C types of debentures: Secured vs Unsecured, Registered vs Bearer, Convertible vs Non-Convertible, and First vs Second debentures.",
+              "diagram_title": "Classification of Debentures",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Debentures (Box C)\"] --> B[\"Secured / Unsecured\"]\n  A --> C[\"Registered / Bearer\"]\n  A --> D[\"Convertible / Non-Convertible\"]\n  A --> E[\"First / Second Debentures\"]",
+              "what_to_explain": "Explore the diverse categories of debentures based on security, registration, and convertibility.",
+              "timing_and_cue": "Step 3: Display debenture taxonomy tree",
+              "easy_analogy": "Different types of bank loans backed by collateral, registration papers, or conversion options.",
+              "search_image_query": "secured unsecured debentures registered bearer",
+              "search_video_query": "animated short video types of debentures"
+            },
+            {
+              "concept_title": "Commercial banks provide short and medium-term funds via cash credits, overdrafts, term loans, purchase/discounting of bills, and letter of credit, maintaining borrower secrecy.",
+              "diagram_title": "Commercial Bank Credit Modes",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Credit Mode | Description | Duration\nCash Credit | Advance against collateral security | Short to Medium\nOverdraft | Temporary withdrawal limit on current account | Short term\nTerm Loan | Lump sum loan repaid in installments | Medium to Long\nBill Discounting | Immediate cash against trade bills | Short term",
+              "what_to_explain": "Commercial banks offer multiple credit channels like cash credit, overdraft, and bill discounting.",
+              "timing_and_cue": "Step 1: Table of bank credit modes",
+              "easy_analogy": "A multi-facility credit card and loan account tailored for business needs.",
+              "search_image_query": "commercial bank modes of credit cash credit overdraft",
+              "search_video_query": "animated short video commercial bank financing"
+            },
+            {
+              "concept_title": "Financial institutions ('development banks') established by central and state governments provide long and medium-term finance, market surveys, and technical/managerial consultancy.",
+              "diagram_title": "Development Bank Services",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Financial Institutions (Development Banks)\"] --> B[\"Long-Term Term Loans\"]\n  A --> C[\"Underwriting Shares\"]\n  A --> D[\"Technical & Managerial Consultancy\"]\n  A --> E[\"Market Survey & Guidance\"]",
+              "what_to_explain": "Development banks do more than lend money; they provide expert technical and managerial consultancy.",
+              "timing_and_cue": "Step 2: Map institutional support services",
+              "easy_analogy": "An all-in-one government business mentor providing both capital and expert advice.",
+              "search_image_query": "development banks financial institutions",
+              "search_video_query": "animated short video development banks in India"
+            },
+            {
+              "concept_title": "Inter Corporate Deposits (ICDs) are unsecured short-term deposits (7 days to 1 year under RBI guidelines) made by one company with another in three forms: 3-month, 6-month, and call deposits.",
+              "diagram_title": "Inter Corporate Deposits (ICD)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "ICD Type | Duration / Feature | Purpose\nCall Deposit | Repayable on call within 24 hours | Urgent short-term cash need\n3-Month Deposit | Standard 90-day placement | Surplus cash parking\n6-Month Deposit | 180-day corporate lending | Working capital support",
+              "what_to_explain": "Corporates with surplus cash lend to sister or peer companies through short-term ICDs.",
+              "timing_and_cue": "Step 3: Review ICD tenure table",
+              "easy_analogy": "Lending spare cash to a friendly neighborhood business for a quick return.",
+              "search_image_query": "inter corporate deposits icd",
+              "search_video_query": "animated short video inter corporate deposits"
+            }
           ]
         },
         {
@@ -446,6 +799,121 @@
             "Distinguish accurately between GDRs, ADRs, IDRs (including Standard Chartered PLC June 2010), and FCCBs.",
             "Identify international banks and development agencies (IFC, EXIM Bank, Asian Development Bank).",
             "Evaluate any business financing scenario using all nine factors in Section 8.6 and recommend an appropriate mix of sources."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When buying a smartphone from an international brand, you pay in dollars or rupees through global depositories. Similarly, Indian companies tap foreign stock markets using GDRs and ADRs like global shopping windows.",
+            "simple_rule_of_thumb": "GDRs trade worldwide in USD; ADRs trade exclusively in USA!",
+            "board_flow": "Step 1 International Funding Sources -> Step 2 GDR vs ADR vs IDR Mapping -> Step 3 Nine Factors Decision Matrix"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "International commercial banks (e.g., Standard Chartered) extend foreign currency loans for non-trade international operations.",
+              "diagram_title": "Foreign Commercial Bank Loan Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"International Bank (e.g., Standard Chartered)\"] -->|Foreign Currency Loan| B[\"Indian Multinational Company\"]\n  B -->|Global Project Execution| C[\"Foreign Expansion\"]",
+              "what_to_explain": "Global commercial banks provide foreign currency funding for multinational business operations.",
+              "timing_and_cue": "Step 1: Draw cross-border bank loan",
+              "easy_analogy": "Taking a foreign currency loan from HSBC in London to set up a Dubai branch.",
+              "search_image_query": "international commercial banks foreign loan",
+              "search_video_query": "animated short video international commercial banking"
+            },
+            {
+              "concept_title": "International agencies and development banks (IFC, EXIM Bank, Asian Development Bank) set up by developed-country governments provide long/medium-term loans and grants to promote economically backward areas.",
+              "diagram_title": "International Development Agencies",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Agency Name | Focus / Role | Region Served\nIFC (World Bank Group) | Private sector development | Global emerging markets\nEXIM Bank | Export-import financing | Cross-border trade promotion\nAsian Development Bank (ADB) | Infrastructure & economic growth | Asia-Pacific region",
+              "what_to_explain": "Global institutions like IFC and ADB fund critical infrastructure and backward area development.",
+              "timing_and_cue": "Step 2: Table of international agencies",
+              "easy_analogy": "World Bank grants given to build national highways and power grids.",
+              "search_image_query": "world bank ifc adb development agency",
+              "search_video_query": "animated short video international development banks"
+            },
+            {
+              "concept_title": "Global Depository Receipts (GDRs) are USD-denominated negotiable instruments issued abroad by an Indian company against local currency shares held by a depository bank, listed and traded on foreign stock exchanges; holders get dividend and capital appreciation rights and can convert GDRs into shares.",
+              "diagram_title": "GDR Issuance Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Indian Company\"] -->|Issues Shares to Depository| B[\"Domestic Depository Bank\"]\n  B -->|Issues USD Denominated GDRs| C[\"Foreign Stock Exchange\"]\n  C -->|Traded by Global Investors| D[\"International Capital\"]",
+              "what_to_explain": "Local shares are locked with a depository bank while dollar-denominated GDRs trade on foreign bourses.",
+              "timing_and_cue": "Step 1: Trace GDR depository chain",
+              "easy_analogy": "Depositing gold jewelry in an Indian locker and trading gold receipts in London.",
+              "search_image_query": "global depository receipts gdr mechanism",
+              "search_video_query": "animated short video global depository receipts"
+            },
+            {
+              "concept_title": "Indian companies such as Infosys, Reliance, Wipro, and ICICI have raised funds through GDRs.",
+              "diagram_title": "Indian Giants Raising GDRs",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Company | Sector | Capital Route\nInfosys | Information Technology | GDR / ADR Listing\nReliance Industries | Energy & Petrochemicals | Global Depository Receipts\nWipro | IT & Consulting | International Markets\nICICI Bank | Financial Services | Global Capital Raising",
+              "what_to_explain": "Top Indian corporate giants successfully tap global markets using GDR listings.",
+              "timing_and_cue": "Step 2: Case table of Indian firms",
+              "easy_analogy": "Famous Indian athletes playing in international global leagues.",
+              "search_image_query": "indian companies gdr adr list",
+              "search_video_query": "animated short video Indian companies global finance"
+            },
+            {
+              "concept_title": "American Depository Receipts (ADRs) are depository receipts issued in the USA, bought and sold in American markets like regular stocks, issued only to American citizens and listed/traded on US stock exchanges.",
+              "diagram_title": "ADR US Market Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Indian Company\"] -->|Issues Shares via Custodian| B[\"US Depository Bank\"]\n  B -->|Issues ADRs in USD| C[\"US Stock Exchanges (NYSE/NASDAQ)\"]\n  C -->|Bought by US Citizens Only| D[\"American Investors\"]",
+              "what_to_explain": "ADRs follow strict US regulations and are exclusively traded by American citizens on US stock exchanges.",
+              "timing_and_cue": "Step 3: Map ADR flow to US exchanges",
+              "easy_analogy": "Selling a specialized local snack exclusively inside a US supermarket chain.",
+              "search_image_query": "american depository receipts adr nyse",
+              "search_video_query": "animated short video American depository receipts"
+            },
+            {
+              "concept_title": "Indian Depository Receipts (IDRs) are INR-denominated receipts created by an Indian Depository (SEBI-registered custodian) enabling a foreign company to raise funds from Indian residents; Standard Chartered PLC was the first company to issue an IDR in June 2010.",
+              "diagram_title": "IDR Inbound Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Foreign Company (e.g., Standard Chartered)\"] -->|Issues Shares to Indian Depository| B[\"SEBI Registered Custodian\"]\n  B -->|Issues INR IDRs| C[\"Indian Stock Exchanges (NSE/BSE)\"]\n  C -->|Bought by Indian Residents| D[\"Domestic Investors\"]",
+              "what_to_explain": "IDRs work in reverse: foreign companies raise rupee funds from Indian investors through SEBI custodians.",
+              "timing_and_cue": "Step 1: Draw reverse IDR flow",
+              "easy_analogy": "A foreign pop star coming to Mumbai to sell concert tickets in Indian rupees.",
+              "search_image_query": "indian depository receipts idr standard chartered",
+              "search_video_query": "animated short video Indian depository receipts"
+            },
+            {
+              "concept_title": "Foreign Currency Convertible Bonds (FCCBs) are equity-linked debt securities in foreign currency carrying a fixed interest rate (lower than non-convertible debt), convertible into equity/depository receipts at a predetermined price or exchange rate; they resemble convertible debentures in India.",
+              "diagram_title": "FCCB Convertible Bond Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Foreign Currency Convertible Bond (FCCB)\"] -->|Carries Low Fixed Interest| B[\"Debt Instrument Phase\"]\n  A -->|Convertible at Predetermined Price| C[\"Equity Shares / GDR Phase\"]",
+              "what_to_explain": "FCCBs start as low-interest foreign currency debt and later convert into equity shares.",
+              "timing_and_cue": "Step 2: Trace FCCB conversion path",
+              "easy_analogy": "A convertible debenture ticket bought in dollars that turns into company shares later.",
+              "search_image_query": "foreign currency convertible bonds fccb",
+              "search_video_query": "animated short video foreign currency convertible bonds"
+            },
+            {
+              "concept_title": "No single source of finance is devoid of limitations; businesses use a combination of sources based on nine key factors.",
+              "diagram_title": "Combination of Sources Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Source | Major Strength | Major Limitation\nEquity | Permanent capital, no fixed burden | Dilutes control, high cost\nDebentures | Fixed low cost, tax deductible | Creates fixed charge on assets\nRetained Earnings | Internal, no floatation cost | Causes shareholder dissatisfaction if excessive\nTrade Credit | Easy short-term liquidity | Limited amount, high default cost",
+              "what_to_explain": "Every source has trade-offs, requiring businesses to mix and match financial instruments.",
+              "timing_and_cue": "Step 3: Comparative summary table of sources",
+              "easy_analogy": "Balancing a diet with proteins, carbohydrates, and vitamins instead of eating only one food item.",
+              "search_image_query": "combination of sources finance trade off",
+              "search_video_query": "animated short video choice of source of finance"
+            },
+            {
+              "concept_title": "The nine factors affecting choice of source of funds are: (i) Cost (procurement + utilisation), (ii) Financial strength and stability of operations, (iii) Form of organisation and legal status, (iv) Purpose and time period, (v) Risk profile, (vi) Control, (vii) Effect on creditworthiness, (viii) Flexibility and ease, and (ix) Tax benefits.",
+              "diagram_title": "Nine Factors of Financial Choice",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"9 Factors Affecting Source Choice\"] --> B[\"(i) Cost & (ii) Financial Strength\"]\n  A --> C[\"(iii) Form & (iv) Purpose/Time\"]\n  A --> D[\"(v) Risk & (vi) Control\"]\n  A --> E[\"(vii) Creditworthiness, (viii) Flexibility & (ix) Tax Benefits\"]",
+              "what_to_explain": "Evaluate all nine critical business criteria before selecting any source of finance.",
+              "timing_and_cue": "Step 1: Map the nine factors of source selection",
+              "easy_analogy": "Checking budget, distance, comfort, and safety before booking a cab, train, or flight.",
+              "search_image_query": "factors affecting choice of source of funds",
+              "search_video_query": "animated short video nine factors business finance choice"
+            }
           ]
         }
       ]

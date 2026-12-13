@@ -70,7 +70,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for explaining statement of open balances on a date; 1 mark for Opening Entry."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 8: Financial Statements - I\"] --> B[\"Module 1: Stakeholders & Capital vs Revenue\"]\nA --> C[\"Module 2: Trading & P&L Account\"]\nA --> D[\"Module 3: Balance Sheet & Marshalling\"]\nB --> B1[\"Internal & External Users\"]\nB --> B2[\"Capital vs Revenue Expenditure\"]\nB --> B3[\"Misclassification Impact\"]\nC --> C1[\"Direct vs Indirect Expenses\"]\nC --> C2[\"Cost of Goods Sold (COGS)\"]\nC --> C3[\"Gross & Net Profit\"]\nD --> D1[\"Balance Sheet Equation\"]\nD --> D2[\"Order of Liquidity & Permanence\"]\nD --> D3[\"Opening Entry\"]"
       },
       "modules": [
         {
@@ -219,6 +220,73 @@
             "Distinguish accurately between capital expenditure, revenue expenditure, and deferred revenue expenditure, as well as capital and revenue receipts.",
             "Explain the effect of capital-revenue misclassification on Net Profit and Balance Sheet totals.",
             "Classify Trial Balance items into Assets, Liabilities, Capital, Revenues, and Expenses."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of running a local kirana store where buying a heavy electronic billing machine is an investment for the future, while buying sugar packets to sell daily is regular running cost. Separating these two correctly ensures you do not eat up your shop's capital by mistake!",
+            "simple_rule_of_thumb": "If it gives benefit beyond one year, it is Capital; if it exhausts within the year, it is Revenue.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Internal vs External Stakeholders and their Information Needs",
+              "diagram_title": "Stakeholders Information Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Financial Statements\"] --> B[\"Internal Users\"]\nA --> C[\"External Users\"]\nB --> D[\"Owners & Managers\"]\nC --> E[\"Banks & Government\"]",
+              "what_to_explain": "Notice how owners look at profits for growth, while tax authorities and banks look at statements for safety and compliance.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a family budget report shared differently with family members versus the bank loan officer.",
+              "search_image_query": "accounting stakeholders map",
+              "search_video_query": "animated short video stakeholders in accounting"
+            },
+            {
+              "concept_title": "Capital Expenditure vs Revenue Expenditure vs Deferred Revenue Expenditure",
+              "diagram_title": "Expenditure Classification Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Expenditure Type | Benefit Period | Example | Treatment\nCapital Expenditure | Over 1 Year | Buying Machinery | Balance Sheet (Asset)\nRevenue Expenditure | Under 1 Year | Paying Electricity Bill | Trading & P&L (Expense)\nDeferred Revenue | 3 to 5 Years | Heavy Advertising | Written off over years",
+              "what_to_explain": "We split expenses based on how long their economic benefit stays in our business.",
+              "timing_and_cue": "Step 1: Draw table during discussion on asset creation vs expense.",
+              "easy_analogy": "Buying a delivery truck (Capital) versus buying petrol for daily delivery (Revenue).",
+              "search_image_query": "capital vs revenue expenditure table",
+              "search_video_query": "animated short video capital and revenue expenditure"
+            },
+            {
+              "concept_title": "Capital Receipts vs Revenue Receipts",
+              "diagram_title": "Receipts Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Receipts\"] --> B[\"Capital Receipts\"]\nA --> C[\"Revenue Receipts\"]\nB --> D[\"Creates liability or reduces asset e.g. Loan, Sale of Plant\"]\nC --> E[\"Operating income e.g. Sales, Commission Received\"]",
+              "what_to_explain": "Capital receipts create obligations or decrease assets, whereas revenue receipts come from daily business operations.",
+              "timing_and_cue": "Step 1: Flowchart comparison after table.",
+              "easy_analogy": "Taking a bank loan (Capital Receipt) versus getting salary from your job (Revenue Receipt).",
+              "search_image_query": "capital vs revenue receipts chart",
+              "search_video_query": "animated short video capital vs revenue receipts"
+            },
+            {
+              "concept_title": "Impact of Misclassifying Capital and Revenue Items on Profit and Balance Sheet",
+              "diagram_title": "Misclassification Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Treating Capital Exp as Revenue Exp\"] --> B[\"Net Profit Decreased\"]\nA --> C[\"Asset Value Understated\"]",
+              "what_to_explain": "If you treat a machine purchase as a normal repair expense, your net profit drops and your balance sheet asset looks smaller than reality.",
+              "timing_and_cue": "Step 1: Highlight effect on bottom line.",
+              "easy_analogy": "Like recording your house purchase price as monthly grocery bill by mistake.",
+              "search_image_query": "misclassification of capital and revenue expenditures",
+              "search_video_query": "animated short video impact of misclassification accounting"
+            },
+            {
+              "concept_title": "Trial Balance Elements: Assets/Expenses (Debit) vs Equity/Liabilities/Revenue (Credit)",
+              "diagram_title": "Trial Balance Balances",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Account Type | Normal Balance | Financial Statement Destination\nAssets | Debit (+) | Balance Sheet\nExpenses | Debit (+) | Trading & P&L Account\nLiabilities | Credit (+) | Balance Sheet\nRevenues | Credit (+) | Trading & P&L Account",
+              "what_to_explain": "Every debit in Trial Balance finds a home either as an expense in P&L or an asset in Balance Sheet.",
+              "timing_and_cue": "Step 1: Reference trial balance before opening income statements.",
+              "easy_analogy": "Like sorting items into debit and credit baskets before packing final suitcases.",
+              "search_image_query": "trial balance elements debit credit",
+              "search_video_query": "animated short video trial balance accounts classification"
+            }
           ]
         },
         {
@@ -408,6 +476,125 @@
             "Compute Cost of Goods Available for Sale, Cost of Goods Sold, Gross Profit, Operating Profit (EBIT), and Net Profit.",
             "Pass complete closing journal entries for nominal accounts, returns, closing stock, and net profit/loss.",
             "Prepare Trading and Profit & Loss Accounts in proper T-format with 'for the year ended ...' heading."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a bakery: Trading Account is your kitchen where flour and baking cost give you raw bread profit (Gross Profit), while shop rent and electricity bills paid outside make up your final net profit (Net Profit).",
+            "simple_rule_of_thumb": "Direct expenses shape the goods; Indirect expenses run the business.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Direct Expenses vs Indirect Expenses (Trading A/c vs P&L A/c)",
+              "diagram_title": "Expenses Split",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Expense Type | Where it Appears | Examples\nDirect Expense | Trading Account (Debit) | Wages, Carriage Inwards, Factory Power\nIndirect Expense | P&L Account (Debit) | Office Rent, Salary, Advertising",
+              "what_to_explain": "Direct expenses are tied to manufacturing or purchasing goods, while indirect expenses are general administration and selling costs.",
+              "timing_and_cue": "Step 1: Use table to contrast factory vs office costs.",
+              "easy_analogy": "Factory worker wages (Direct) versus office accountant salary (Indirect).",
+              "search_image_query": "direct and indirect expenses accounting",
+              "search_video_query": "animated short video direct vs indirect expenses"
+            },
+            {
+              "concept_title": "Cost of Goods Sold (COGS) and Closing Stock Adjustment Entry",
+              "diagram_title": "COGS Formula Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing Opening Stock, Net Purchases, Direct Expenses, and Closing Stock deduction leading to COGS.",
+              "what_to_explain": "COGS represents the direct manufacturing or purchase cost of the goods actually sold during the period.",
+              "timing_and_cue": "Step 1: Plot bar values to show addition and subtraction steps.",
+              "easy_analogy": "Stock at start + new groceries bought + delivery charges minus leftovers at night = groceries actually consumed.",
+              "search_image_query": "cost of goods sold formula chart",
+              "search_video_query": "animated short video cost of goods sold cogs",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Opening Stock",
+                    "value": 10000
+                  },
+                  {
+                    "label": "Purchases",
+                    "value": 50000
+                  },
+                  {
+                    "label": "Direct Exp",
+                    "value": 5000
+                  },
+                  {
+                    "label": "Closing Stock",
+                    "value": 15000
+                  }
+                ],
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  60000
+                ]
+              }
+            },
+            {
+              "concept_title": "Gross Profit and Net Profit Equations",
+              "diagram_title": "Profit Step-up",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Net Sales - COGS\"] --> B[\"Gross Profit\"]\nB + C[\"Other Operating Incomes\"] --> D[\"Gross Total\"]\nD - E[\"Indirect Expenses\"] --> F[\"Net Profit\"]",
+              "what_to_explain": "Gross Profit measures trading efficiency, while Net Profit reflects overall business profitability after all overheads.",
+              "timing_and_cue": "Step 1: Step-by-step downward flow from sales to net profit.",
+              "easy_analogy": "Selling price minus wholesale cost is your item profit, minus your shop rent leaves your take-home profit.",
+              "search_image_query": "gross profit and net profit flow chart",
+              "search_video_query": "animated short video gross profit vs net profit"
+            },
+            {
+              "concept_title": "Closing Entries for Expenses, Revenues, Returns, and Net Profit/Loss",
+              "diagram_title": "Closing Entries Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Nominal Accounts Balances\"] --> B[\"Transfer to Trading & P&L A/c\"]\nB --> C[\"Accounts closed with zero balance for next year\"]",
+              "what_to_explain": "At year-end, all temporary revenue and expense accounts are closed into Trading and P&L accounts.",
+              "timing_and_cue": "Step 1: Show transfer arrows on board.",
+              "easy_analogy": "Clearing your monthly expense whiteboard before starting a fresh month.",
+              "search_image_query": "closing entries in accounting flow chart",
+              "search_video_query": "animated short video closing entries accounting"
+            },
+            {
+              "concept_title": "Operating Profit (EBIT) vs Net Profit",
+              "diagram_title": "Operating vs Net Profit",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar graph comparing Gross Profit, Operating Profit, and Net Profit stages.",
+              "what_to_explain": "Operating profit excludes non-operating incomes and interests, focusing purely on core business operations.",
+              "timing_and_cue": "Step 1: Point out how interest and taxes separate operating profit from net profit.",
+              "easy_analogy": "Your core stall earnings versus earnings including lottery wins or bank interest.",
+              "search_image_query": "operating profit vs net profit bar chart",
+              "search_video_query": "animated short video operating profit ebit vs net profit",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Gross Profit",
+                    "value": 40000
+                  },
+                  {
+                    "label": "Operating Profit",
+                    "value": 25000
+                  },
+                  {
+                    "label": "Net Profit",
+                    "value": 20000
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  50000
+                ]
+              }
+            }
           ]
         },
         {
@@ -581,6 +768,93 @@
             "Arrange a Balance Sheet in both Order of Permanence and Order of Liquidity, and apply logical grouping.",
             "Prepare complete Trading Account, Profit & Loss Account, and Balance Sheet from a Trial Balance with Closing Stock.",
             "Pass the Opening Entry to carry forward Balance Sheet balances into the next accounting period."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a Balance Sheet like a photograph of your financial house on March 31st: what you own (Assets) must exactly balance what you owe outsiders plus yourself (Liabilities + Capital).",
+            "simple_rule_of_thumb": "Assets = Capital + Liabilities. Always in balance!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Balance Sheet as a Position Statement (Assets = Capital + Liabilities)",
+              "diagram_title": "Accounting Equation Balance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "balance_equation",
+              "what_to_make": "Visual scale showing Assets on left and Capital + Liabilities on right.",
+              "what_to_explain": "The Balance Sheet is not an account with debit/credit sides in the ledger sense; it is a statement showing financial position where both sides match.",
+              "timing_and_cue": "Step 1: Draw weighing scale balance.",
+              "easy_analogy": "Your personal net worth statement showing bank balance and bike value equal to loan taken plus personal savings.",
+              "search_image_query": "balance sheet accounting equation scale",
+              "search_video_query": "animated short video balance sheet accounting equation",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Total Assets",
+                    "value": 100000
+                  },
+                  {
+                    "label": "Capital + Liab",
+                    "value": 100000
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  120000
+                ]
+              }
+            },
+            {
+              "concept_title": "Classification of Balance Sheet Items (Current vs Fixed, Intangible, Investments, Drawings)",
+              "diagram_title": "Asset and Liability Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Balance Sheet Items\"] --> B[\"Assets\"]\nA --> C[\"Liabilities & Capital\"]\nB --> D[\"Fixed Assets & Current Assets\"]\nC --> E[\"Long-term & Current Liabilities\"]",
+              "what_to_explain": "Assets are grouped by permanence and liquidity, while liabilities are grouped by urgency of payment.",
+              "timing_and_cue": "Step 1: Outline asset categories.",
+              "easy_analogy": "Cash in wallet (Current Asset) versus building owned (Fixed Asset).",
+              "search_image_query": "classification of assets and liabilities balance sheet",
+              "search_video_query": "animated short video classification of balance sheet items"
+            },
+            {
+              "concept_title": "Marshalling of Assets and Liabilities: Order of Permanence vs Order of Liquidity",
+              "diagram_title": "Marshalling Order Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Marshalling Basis | Asset Order | Liability Order\nOrder of Liquidity | Cash first, Fixed assets last | Current liabilities first, Capital last\nOrder of Permanence | Fixed assets first, Cash last | Capital first, Current liabilities last",
+              "what_to_explain": "Marshalling means arranging assets and liabilities in a specific logical order on the Balance Sheet.",
+              "timing_and_cue": "Step 1: Compare liquidity vs permanence orders.",
+              "easy_analogy": "Packing items from most accessible to deepest in the suitcase.",
+              "search_image_query": "marshalling of assets and liabilities table",
+              "search_video_query": "animated short video marshalling order of permanence and liquidity"
+            },
+            {
+              "concept_title": "Grouping of Assets and Liabilities under Logical Heads",
+              "diagram_title": "Grouping Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Balance Sheet Groups))\n  Current Assets\n    Cash in hand\n    Debtors\n    Stock\n  Fixed Assets\n    Land\n    Machinery\n  Current Liabilities\n    Creditors\n    Bills Payable",
+              "what_to_explain": "Similar individual accounts are clubbed under common logical heads like 'Current Assets' or 'Sundry Creditors'.",
+              "timing_and_cue": "Step 1: Build mindmap branches.",
+              "easy_analogy": "Sorting clothes into separate drawers for shirts, trousers, and socks.",
+              "search_image_query": "grouping of assets and liabilities mindmap",
+              "search_video_query": "animated short video grouping in balance sheet"
+            },
+            {
+              "concept_title": "Opening Entry for Carrying Forward Balances to the Next Year",
+              "diagram_title": "Opening Entry Journal",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Date | Particulars | L.F. | Debit (Rs.) | Credit (Rs.)\nApril 1 | All Assets A/c ... Dr. | | 100000 |\n| To All Liabilities A/c | | | 40000 |\n| To Capital A/c | | | 60000 |\n| (Being opening balances brought forward) | | | |",
+              "what_to_explain": "The opening entry brings forward all closing asset, liability, and capital balances from the previous accounting year.",
+              "timing_and_cue": "Step 1: Show journal format for opening entry.",
+              "easy_analogy": "Carrying forward your wallet balance and remaining debts into the new financial year diary.",
+              "search_image_query": "opening entry journal format accounting",
+              "search_video_query": "animated short video opening entry accounting"
+            }
           ]
         }
       ]

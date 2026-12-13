@@ -115,7 +115,8 @@
               "sin(π ÷ 2) = 1 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Inverse Trigonometric Functions\"]\nB[\"Session 1: Principal Value Branches & Graphs\"]\nC[\"Session 2: Substitutions & Identities\"]\nA --> B\nA --> C\nB --> B1[\"Domains & Open vs Closed Endpoints\"]\nB --> B2[\"Graphs: Mirror Reflection in y = x\"]\nB --> B3[\"Evaluating Principal Values & Folding\"]\nC --> C1[\"Algebraic-to-Trig Substitutions\"]\nC --> C2[\"Half-Angle Simplifications\"]\nC --> C3[\"Inverse Trig Equations & Extraneous Roots\"]"
       },
       "modules": [
         {
@@ -219,15 +220,23 @@
               "search_image_query": "inverse trigonometric functions domain range table",
               "search_video_query": "animated short video principal value branch inverse trig",
               "diagram_type": "table",
-              "what_to_make": "Master 6-row NCERT summary table (p. 32) colour-grouped into Group 1 ([−π÷2, π÷2] family: sin⁻¹, tan⁻¹, cosec⁻¹) and Group 2 ([0, π] family: cos⁻¹, cot⁻¹, sec⁻¹) with negative-argument rules."
+              "what_to_make": "Master 6-row NCERT summary table (p. 32) colour-grouped into Group 1 ([−π÷2, π÷2] family: sin⁻¹, tan⁻¹, cosec⁻¹) and Group 2 ([0, π] family: cos⁻¹, cot⁻¹, sec⁻¹) with negative-argument rules.",
+              "diagram_title": "NCERT Summary Table of Inverse Trig Branches",
+              "what_to_explain": "Notice how Group 1 branches use square brackets including endpoints while tan and sec exclude asymptotes.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like VIP sections in a cricket stadium where only specific ticket holders are allowed."
             },
             {
               "concept_title": "Graphs of Inverse Trigonometric Functions (Mirror Reflection in y = x)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "arcsin arccos arctan graphs reflection line",
               "search_video_query": "animated short video graphs of inverse trig functions",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 2.1(iii): y = sin x on [−π ÷ 2, π ÷ 2], mirror line y = x (dashed), and reflected y = sin⁻¹x on [−1, 1], plus y = tan⁻¹x bounded between horizontal asymptotes y = ±π ÷ 2."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot sine graph, mirror line y = x, and reflected inverse sine graph.",
+              "diagram_title": "Graph of y = sin⁻¹(x) and y = sin(x) mirrored",
+              "what_to_explain": "Fold your page along the diagonal line y equals x and watch the sine curve perfectly transform into the inverse sine curve.",
+              "timing_and_cue": "Step 2: Show symmetry across y equals x",
+              "easy_analogy": "Like looking at your hand in a mirror where left and right switch places."
             },
             {
               "concept_title": "Evaluating Principal Values & Folding f⁻¹(f(x)) into Principal Range",
@@ -235,9 +244,18 @@
               "search_image_query": "unit circle quadrants principal value branches",
               "search_video_query": "animated short video unit circle inverse trig quadrants",
               "diagram_type": "shape",
-              "what_to_make": "Unit circle showing Q-I (all 6 positive), Q-IV (negative branch for sin⁻¹, tan⁻¹, cosec⁻¹), and Q-II (negative branch π − θ for cos⁻¹, cot⁻¹, sec⁻¹), leaving Q-III completely unused!"
+              "what_to_make": "Unit circle showing Q-I (all 6 positive), Q-IV (negative branch for sin⁻¹, tan⁻¹, cosec⁻¹), and Q-II (negative branch π − θ for cos⁻¹, cot⁻¹, sec⁻¹), leaving Q-III completely unused!",
+              "diagram_title": "Unit Circle Quadrant Map for Inverse Trig",
+              "what_to_explain": "If your angle lands outside the principal house, use the unit circle to walk it back home.",
+              "timing_and_cue": "Step 3: Practice angle folding with an out-of-bounds example",
+              "easy_analogy": "Like bringing a stray kite back inside the boundary ropes of a cricket ground."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a movie ticket booking app that only shows morning shows because evening shows repeat the same seats. Restricting the domain of a trigonometric function is like keeping only one unique showtime so every ticket maps to one exact seat.",
+            "simple_rule_of_thumb": "Inverse trig outputs an angle, and negative angles behave differently for Group 1 (pull minus out) versus Group 2 (subtract from π).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -351,7 +369,11 @@
               "search_image_query": "trigonometric substitution patterns radicals inverse trig",
               "search_video_query": "animated short video trig substitution inverse trigonometry",
               "diagram_type": "table",
-              "what_to_make": "Substitution lookup table: Expression Pattern (√(a²−x²), √(a²+x²), √(x²−a²), √((a−x)÷(a+x)), 3x−4x³, 4x³−3x) → Exact Substitution → Resulting Identity."
+              "what_to_make": "Substitution lookup table: Expression Pattern (√(a²−x²), √(a²+x²), √(x²−a²), √((a−x)÷(a+x)), 3x−4x³, 4x³−3x) → Exact Substitution → Resulting Identity.",
+              "diagram_title": "Substitution Lookup Flowchart",
+              "what_to_explain": "Match your square root pattern in the problem to this cheat sheet to pick the right substitution instantly.",
+              "timing_and_cue": "Step 1: Introduce substitution patterns",
+              "easy_analogy": "Like using the correct master key for a specific lock."
             },
             {
               "concept_title": "Half-Angle Simplifications & Composite Inverse Identities (Example 4, Misc Q8–Q10)",
@@ -359,7 +381,11 @@
               "search_image_query": "simplifying inverse trigonometric expressions step flowchart",
               "search_video_query": "simplifying inverse trig expressions class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Simplification flowchart: Inspect inside expression → (1 ± cos x) use 2 sin²/cos²(x ÷ 2) | (1 ± sin x) use (cos x÷2 ± sin x÷2)² | (cos x ± sin x) divide by cos x → Check domain bounds → Cancel f⁻¹(f(·))."
+              "what_to_make": "Simplification flowchart: Inspect inside expression → (1 ± cos x) use 2 sin²/cos²(x ÷ 2) | (1 ± sin x) use (cos x÷2 ± sin x÷2)² | (cos x ± sin x) divide by cos x → Check domain bounds → Cancel f⁻¹(f(·)).",
+              "diagram_title": "Half-Angle Reduction Flowchart",
+              "what_to_explain": "Follow this decision tree when you see annoying fractions with sums and differences of sines and cosines.",
+              "timing_and_cue": "Step 2: Walk through the simplification flowchart",
+              "easy_analogy": "Like filtering muddy water through clean layers to get pure drinking water."
             },
             {
               "concept_title": "Inverse Trig Equations & Extraneous Root Filtering (Misc Ex Q11–Q14)",
@@ -367,9 +393,18 @@
               "search_image_query": "right triangle conversion sin inverse tan",
               "search_video_query": "solving inverse trig equations extraneous roots",
               "diagram_type": "shape",
-              "what_to_make": "Right-triangle conversion visual for sin⁻¹(3 ÷ 5) ↔ tan⁻¹(3 ÷ 4) (3–4–5 triangle) and tan⁻¹x → sin θ = x ÷ √(1 + x²) with red 'Always Back-Substitute Roots!' warning box."
+              "what_to_make": "Right-triangle conversion visual for sin⁻¹(3 ÷ 5) ↔ tan⁻¹(3 ÷ 4) (3–4–5 triangle) and tan⁻¹x → sin θ = x ÷ √(1 + x²) with red 'Always Back-Substitute Roots!' warning box.",
+              "diagram_title": "Right Triangle Conversion and Extraneous Check",
+              "what_to_explain": "Always plug your final solved x values back into the original equation because squaring or shifting domains can invite fake ghost roots.",
+              "timing_and_cue": "Step 3: Emphasize checking answers in the original equation",
+              "easy_analogy": "Like double-checking your bill total after the cashier punches in the items."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Simplifying a messy inverse trig expression is like opening a tangled pair of earphones by finding the exact knot to pull. A smart trigonometric substitution untangles the square root instantly.",
+            "simple_rule_of_thumb": "See a square root of difference of squares? Substitute a sine or cosine and watch the radical disappear.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

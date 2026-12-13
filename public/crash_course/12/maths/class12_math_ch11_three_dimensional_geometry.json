@@ -110,7 +110,8 @@
               "(−9 ÷ 11, 6 ÷ 11, −2 ÷ 11) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Three Dimensional Geometry\"] --> B[\"Session 1: Direction Cosines and Line Equations\"]\nA --> C[\"Session 2: Skew Lines and Shortest Distance\"]\nB --> B1[\"Direction Cosines l² + m² + n² = 1\"]\nB --> B2[\"Vector & Cartesian Forms\"]\nB --> B3[\"Angles and Perpendicularity\"]\nC --> C1[\"Skew Lines Room Model\"]\nC --> C2[\"Shortest Distance Formula\"]\nC --> C3[\"Parallel Lines & Board Drills\"]"
       },
       "modules": [
         {
@@ -200,7 +201,11 @@
               "search_image_query": "3d line direction cosines two points",
               "search_video_query": "animated short video direction cosines of line 3d",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Fig. 11.2: 3D segment PQ between (x₁, y₁, z₁) and (x₂, y₂, z₂) with right triangle △PNQ illustrating cos γ = (z₂ − z₁) ÷ PQ."
+              "what_to_make": "Reproduce Fig. 11.2: 3D segment PQ between (x₁, y₁, z₁) and (x₂, y₂, z₂) with right triangle △PNQ illustrating cos γ = (z₂ − z₁) ÷ PQ.",
+              "diagram_title": "3D Segment Projections and Angles",
+              "what_to_explain": "Notice how the direction cosines are simply the cosines of the angles the line makes with the positive X, Y, and Z axes.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Like a ladder resting against a corner wall, making fixed angles with the floor and both walls."
             },
             {
               "concept_title": "Vector & Cartesian Equations of 3D Lines (Standardisation Rule)",
@@ -208,7 +213,11 @@
               "search_image_query": "3d line through point parallel to",
               "search_video_query": "vector and cartesian equation of line 3d geometry",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Fig. 11.3: Origin O, fixed point A(a⃗), moving point P(r⃗) along line l parallel to b⃗ showing AP⃗ = λb⃗ ⇒ r⃗ = a⃗ + λb⃗ + standardisation alert for (1 − x) ÷ 3."
+              "what_to_make": "Reproduce Fig. 11.3: Origin O, fixed point A(a⃗), moving point P(r⃗) along line l parallel to b⃗ showing AP⃗ = λb⃗ ⇒ r⃗ = a⃗ + λb⃗ + standardisation alert for (1 − x) ÷ 3.",
+              "diagram_title": "Vector Line Generation from Position Vector",
+              "what_to_explain": "We start at the base camp vector a⃗ and walk along the parallel tracking vector b⃗ scaled by scalar parameter lambda.",
+              "timing_and_cue": "Step 2: Emphasise why negative signs in front of x must be factored out immediately.",
+              "easy_analogy": "Like setting a starting milestone on a highway and driving at a fixed velocity vector."
             },
             {
               "concept_title": "Angle Between Two Lines, Parallelism & Perpendicularity Conditions",
@@ -216,9 +225,18 @@
               "search_image_query": "angle parallel perpendicular 3d lines formulas",
               "search_video_query": "angle between two lines in 3d class 12",
               "diagram_type": "table",
-              "what_to_make": "Compact comparison table of Angle (cos θ = |b⃗₁·b⃗₂| ÷ |b⃗₁||b⃗₂|), Perpendicularity (a₁a₂ + b₁b₂ + c₁c₂ = 0), and Parallelism (a₁÷a₂ = b₁÷b₂ = c₁÷c₂) in both Vector and Cartesian forms."
+              "what_to_make": "Compact comparison table of Angle (cos θ = |b⃗₁·b⃗₂| ÷ |b⃗₁||b⃗₂|), Perpendicularity (a₁a₂ + b₁b₂ + c₁c₂ = 0), and Parallelism (a₁÷a₂ = b₁÷b₂ = c₁÷c₂) in both Vector and Cartesian forms.",
+              "diagram_title": "Angle and Orthogonality Comparison",
+              "what_to_explain": "Observe how the dot product numerator governs both vector and Cartesian angle formulas.",
+              "timing_and_cue": "Step 3: Compare vector dot products with Cartesian products side by side.",
+              "easy_analogy": "Like checking if two cricket bat edges are perpendicular using perpendicular vectors."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a ceiling fan blade pointing diagonally across your room; its tip has a specific GPS latitude, longitude, and height from the floor, just like 3D direction ratios. When checking if two wires in a ceiling junction box cross at right angles, we test their direction ratios just like checking plumb lines on a brick wall.",
+            "simple_rule_of_thumb": "Always standardise Cartesian equations so the coefficients of x, y, and z are strictly +1 before reading direction ratios.",
+            "board_flow": "Step 1 Visual: Draw the 3D coordinate axes and projecting right triangle. -> Step 2 Core Rule: State l² + m² + n² = 1 and the parallel condition. -> Step 3 Example Check: Solve a standardisation trap like (1 - x) ÷ 3."
+          }
         },
         {
           "order_index": 2,
@@ -320,7 +338,11 @@
               "search_image_query": "skew lines shortest distance common perpendicular",
               "search_video_query": "animated short video shortest distance between skew lines",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Figs. 11.5–11.6: 3D room cuboid with ceiling diagonal GE and wall diagonal DB (skew!), plus common perpendicular PQ = projection of ST = a⃗₂ − a⃗₁ onto n̂ = (b⃗₁ × b⃗₂) ÷ |b⃗₁ × b⃗₂|."
+              "what_to_make": "Reproduce Figs. 11.5–11.6: 3D room cuboid with ceiling diagonal GE and wall diagonal DB (skew!), plus common perpendicular PQ = projection of ST = a⃗₂ − a⃗₁ onto n̂ = (b⃗₁ × b⃗₂) ÷ |b⃗₁ × b⃗₂|.",
+              "diagram_title": "Skew Lines in Room Cuboid Model",
+              "what_to_explain": "These lines live in parallel planes and never touch, separated by a unique line segment that is perpendicular to both.",
+              "timing_and_cue": "Step 1: Point out the room edges to physically visualise skew lines.",
+              "easy_analogy": "Two flyovers crossing each other at different levels without any connecting ramp."
             },
             {
               "concept_title": "Parallel Lines Distance Formula & Avoiding the 0 ÷ 0 Trap",
@@ -328,7 +350,11 @@
               "search_image_query": "3d pair of lines classification distance",
               "search_video_query": "shortest distance skew versus parallel lines class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision tree: Compute b⃗₁ × b⃗₂ → If = 0⃗ (PARALLEL): use d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| | If ≠ 0⃗ (NON-PARALLEL): compute |(b⃗₁ × b⃗₂)·(a⃗₂ − a⃗₁)| ÷ |b⃗₁ × b⃗₂| (if 0 ⇒ INTERSECTING; if > 0 ⇒ SKEW!)."
+              "what_to_make": "Decision tree: Compute b⃗₁ × b⃗₂ → If = 0⃗ (PARALLEL): use d = |b⃗ × (a⃗₂ − a⃗₁)| ÷ |b⃗| | If ≠ 0⃗ (NON-PARALLEL): compute |(b⃗₁ × b⃗₂)·(a⃗₂ − a⃗₁)| ÷ |b⃗₁ × b⃗₂| (if 0 ⇒ INTERSECTING; if > 0 ⇒ SKEW!).",
+              "diagram_title": "Decision Flowchart for 3D Line Relations",
+              "what_to_explain": "Always compute the cross product first to branch into parallel or skew protocols without confusion.",
+              "timing_and_cue": "Step 2: Trace the decision tree branches carefully to avoid 0 ÷ 0 errors.",
+              "easy_analogy": "Like a traffic signal routing cars into parallel lanes or overpass bypasses."
             },
             {
               "concept_title": "Standardising Parameter-Mixed Lines & 5-Mark Shortest-Distance Drills",
@@ -336,9 +362,18 @@
               "search_image_query": "shortest distance formula vector cartesian comparison",
               "search_video_query": "shortest distance between two lines 3d geometry",
               "diagram_type": "table",
-              "what_to_make": "Board-exam formula sheet listing Skew Vector, Skew Cartesian 3×3 Determinant, Parallel Vector, and Parameter-Extraction Template for Ex 11.2 Q15."
+              "what_to_make": "Board-exam formula sheet listing Skew Vector, Skew Cartesian 3×3 Determinant, Parallel Vector, and Parameter-Extraction Template for Ex 11.2 Q15.",
+              "diagram_title": "Board Exam 5-Mark Master Formula Sheet",
+              "what_to_explain": "Keep this master template memorised for all 5-mark board questions on distance and intersection.",
+              "timing_and_cue": "Step 3: Summarise all key formulas in a single high-yield table.",
+              "easy_analogy": "Like a master cheat-sheet checklist before entering an aircraft cockpit."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine two airplanes flying at different heights in completely separate air corridors; they never collide and never meet, which is the exact definition of skew lines. The shortest distance between them is the length of the shortest vertical elevator drop connecting their flight paths.",
+            "simple_rule_of_thumb": "If cross product b⃗₁ × b⃗₂ is zero, the lines are parallel; if non-zero, compute the scalar triple product to find skew distance or intersection.",
+            "board_flow": "Step 1 Visual: Sketch the room cuboid model with skew diagonals. -> Step 2 Core Rule: Write out the 3x3 determinant formula for skew distance. -> Step 3 Example Check: Run a 5-mark board problem verifying intersection when distance equals zero."
+          }
         }
       ]
     }

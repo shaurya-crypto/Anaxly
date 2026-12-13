@@ -89,7 +89,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  A[\"Aristotle's Fallacy: External force needed to sustain uniform motion\"] -->|\"Refuted by Galileo\"| G[\"Double Inclined Plane: Zero slope -> frictionless body moves forever\"]\n  G --> N1[\"Newton's 1st Law: F_ext = 0 <-> a = 0\"]\n  N1 --> R[\"State of Rest = State of Uniform Linear Motion\"]",
               "what_to_explain": "Trace how Galileo accounted for hidden friction to show that net external force is required only to change velocity, not sustain it.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Sliding a tea cup across a smooth glass table versus a rough jute mat.",
+              "search_image_query": "galileo inclined plane inertia",
+              "search_video_query": "animated short video newton first law inertia"
             },
             {
               "concept_title": "Newton's Second Law (F = dp ÷ dt = ma) & Impulse",
@@ -99,7 +103,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  P[\"Linear Momentum p = m × v (kg m s⁻¹)\"] --> N2[\"Newton's 2nd Law: F = dp ÷ dt\"]\n  N2 -->|\"Constant mass m\"| MA[\"F = m × a (1 N = 1 kg m s⁻²)\"]\n  N2 -->|\"Large F for short Δt\"| IMP[\"Impulse J = F × Δt = Δp = p_f - p_i\"]\n  IMP --> EX[\"Catching Ball: Larger Δt -> Smaller F on hands\"]",
               "what_to_explain": "Link momentum rate dp ÷ dt both to F = ma and to impulse J = Δp for short-duration collisions.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect momentum derivative directly to everyday catching technique",
+              "easy_analogy": "Pulling your hands back while catching a fast cricket ball like a wicketkeeper.",
+              "search_image_query": "newton second law impulse momentum",
+              "search_video_query": "animated short video impulse momentum"
             },
             {
               "concept_title": "Newton's Third Law & Conservation of Linear Momentum",
@@ -109,7 +117,11 @@
               "mermaid_kind": "sequenceDiagram",
               "what_to_make": "sequenceDiagram\n  participant A as Body A (p_A)\n  participant B as Body B (p_B)\n  Note over A,B: Isolated System (F_ext = 0)\n  A->>B: Exerts force F_BA for contact time Δt\n  B->>A: Exerts simultaneous force F_AB = -F_BA for Δt\n  Note over A: Δp_A = F_AB × Δt\n  Note over B: Δp_B = F_BA × Δt = -Δp_A\n  Note over A,B: Total Momentum Conserved: p'_A + p'_B = p_A + p_B",
               "what_to_explain": "Show how equal and opposite impulses on A and B cancel out when summed over the isolated system.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Emphasize that action-reaction pairs never cancel each other out because they act on separate objects",
+              "easy_analogy": "Recoil of a gun when a bullet is fired forward.",
+              "search_image_query": "newton third law recoil momentum conservation",
+              "search_video_query": "animated short video conservation of momentum"
             }
           ],
           "textbook_definitions": [
@@ -254,7 +266,12 @@
             "How does the Law of Conservation of Linear Momentum follow from Newton's Second and Third Laws?",
             "A shell of mass 0.020 kg is fired from a 100 kg gun at 80 m s⁻¹. Calculate the recoil speed of the gun."
           ],
-          "success_criteria": "Student applies Newton's three laws, calculates vector impulse, and solves momentum conservation problems cleanly."
+          "success_criteria": "Student applies Newton's three laws, calculates vector impulse, and solves momentum conservation problems cleanly.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine sitting in a local bus that suddenly brakes; your body lurches forward because your upper half wants to keep moving at the bus's original speed. Similarly, kicking a football requires a sudden push that changes its momentum instantly.",
+            "simple_rule_of_thumb": "Force is the rate of change of momentum, and every action has an equal and opposite reaction.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -281,7 +298,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  E[\"Particle in Equilibrium: a = 0\"] --> V[\"Vector Condition: F₁ + F₂ + F₃ = 0\"]\n  V --> G[\"Geometric Check: Forces form a closed triangle/polygon in same sense\"]\n  V --> C[\"Component Check: ∑Fₓ = 0, ∑Fᵧ = 0, ∑F_z = 0\"]",
               "what_to_explain": "Show that equilibrium under three concurrent forces means either closing a vector triangle or vanishing x, y, z force sums.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw closed triangle vector rule on the board",
+              "easy_analogy": "A ceiling fan hanging perfectly still supported by multiple suspension rods.",
+              "search_image_query": "concurrent forces equilibrium vector triangle",
+              "search_video_query": "animated short video equilibrium of concurrent forces"
             },
             {
               "concept_title": "Static Friction (Self-Adjusting), Limiting Friction & Kinetic Friction",
@@ -350,7 +371,11 @@
                 ],
                 "vectors": [],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 2: Plot the peak and the drop-off clearly on axes",
+              "easy_analogy": "Pushing a heavy crate on a dusty warehouse floor.",
+              "search_image_query": "friction vs applied force graph physics",
+              "search_video_query": "animated short video static and kinetic friction"
             },
             {
               "concept_title": "Angle of Repose & Rolling Friction",
@@ -360,7 +385,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Friction Type | When It Acts | Governing Formula | Key Physical Property |\n|---|---|---|---|\n| Static Friction (f_s) | Impending relative motion (body at rest) | f_s ≤ (f_s)_max = μ_s N | Self-adjusting in magnitude and direction |\n| Kinetic Friction (f_k) | Actual sliding relative motion | f_k = μ_k N (μ_k < μ_s) | Independent of contact area and sliding speed |\n| Rolling Friction | Wheel/sphere rolling without slipping | f_r ≪ f_k (100× to 1000× smaller) | Arises from slight momentary surface deformation |",
               "what_to_explain": "Highlight why μ_k < μ_s and why ball bearings exploit rolling friction to cut power dissipation.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Contrast table entries to highlight rolling advantage",
+              "easy_analogy": "Rolling a heavy suitcase with wheels versus dragging it flat on the carpet.",
+              "search_image_query": "rolling friction vs sliding friction table",
+              "search_video_query": "animated short video rolling friction physics"
             }
           ],
           "textbook_definitions": [
@@ -494,7 +523,12 @@
             "Why does static friction have no fixed formula like f_k = μ_k N?",
             "How do ball bearings and compressed air cushions reduce friction in machinery?"
           ],
-          "success_criteria": "Student draws clean free-body diagrams for concurrent forces and coupled block-pulley systems with friction."
+          "success_criteria": "Student draws clean free-body diagrams for concurrent forces and coupled block-pulley systems with friction.",
+          "easy_intuition": {
+            "everyday_hook": "Try pushing a heavy almirah across a room; initially it resists strongly until it starts moving, after which it becomes easier to slide. Friction is that stubborn invisible hand resisting your push.",
+            "simple_rule_of_thumb": "Static friction adjusts up to a peak limit, after which kinetic friction takes over at a slightly lower value.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -519,9 +553,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  R[\"Circular Turn of Radius R\"] --> T{\"Road Geometry\"}\n  T -->|\"Level Road (θ = 0°)\"| L[\"Friction Alone Provides mv² ÷ R -> v_max = √(μ_s Rg)\"]\n  T -->|\"Banked Road (Angle θ)\"| B[\"N sin θ + f cos θ = mv² ÷ R & N cos θ = mg + f sin θ\"]\n  B --> O[\"Optimum Zero-Wear Speed (f = 0): v_o = √(Rg tan θ)\"]\n  B --> M[\"Max Safe Speed (f = μ_s N): v_max = √[Rg(μ_s + tan θ) ÷ (1 - μ_s tan θ)]\"]",
+              "what_to_make": "flowchart TD\n  R[\"Circular Turn of Radius R\"] --> T{\"Road Geometry\"}\n  T -->|\"Level Road (θ = 0°)\"| L[\"Friction Alone Provides mv² ÷ R -> v_max = √(μ_s Rg)\"]\n  T -->|\"Banked Road (Angle θ)\"| B[\"N sin θ + f cos θ = mv² ÷ R & N cos θ = mg + f sin θ\"]\n  B --> O[\"Optimum Zero-Wear Speed (f = 0): v_o = √(Rg tan θ)\"]\n  B --> M[\"Max Safe Speed (f = μ_s N): v_max = √[Rg(\"μ_s + tan θ\") ÷ (1 - μ_s tan θ)]\"]",
               "what_to_explain": "Compare level vs banked road equations side by side so students see how banking recruits normal reaction N sin θ to assist friction.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Outline the level vs banked road bifurcation",
+              "easy_analogy": "A motorcycle stunt rider circling inside a vertical death well (maaut ka kuwan).",
+              "search_image_query": "centripetal force banked road physics diagram",
+              "search_video_query": "animated short video circular motion banked road"
             },
             {
               "concept_title": "Car on a Banked Road: Maximum Speed v_max & Optimum Speed v_o",
@@ -531,7 +569,11 @@
               "mermaid_kind": null,
               "what_to_make": "Cross-section of a car on a road inclined at angle θ to the horizontal: vertical downward weight mg; normal reaction N perpendicular to incline resolved into upward N cos θ and inward horizontal N sin θ; static friction f down the incline resolved into downward f sin θ and inward horizontal f cos θ; net inward radial force = mv² ÷ R.",
               "what_to_explain": "Walk through the horizontal centripetal sum (N sin θ + f cos θ = mv² ÷ R) and vertical balance (N cos θ = mg + f sin θ).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Resolve normal reaction and friction vectors along horizontal and vertical axes",
+              "easy_analogy": "High-speed curving tracks on Indian expressways and race tracks.",
+              "search_image_query": "banked track force resolution diagram",
+              "search_video_query": "animated short video car on banked road derivation"
             },
             {
               "concept_title": "5-Step Free-Body Diagram Protocol & Apparent Weight in Lifts",
@@ -541,7 +583,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> LiftMotion\n  LiftMotion --> UniformVel: a = 0 -> R = mg (True Weight)\n  LiftMotion --> AccelUp: a Upward -> R = m(g + a) (Heavier)\n  LiftMotion --> AccelDown: a Downward -> R = m(g - a) (Lighter)\n  LiftMotion --> FreeFall: Cable Breaks (a = g Down) -> R = 0 (Weightlessness)",
               "what_to_explain": "Use this state diagram to show how normal reaction R on a weighing scale varies with lift acceleration.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Walk through the elevator lift states from rest to free fall",
+              "easy_analogy": "Feeling a momentary drop in your stomach when a lift descends rapidly from the top floor.",
+              "search_image_query": "apparent weight in lift elevator physics",
+              "search_video_query": "animated short video apparent weight in elevator"
             }
           ],
           "textbook_definitions": [
@@ -670,7 +716,12 @@
             "What happens to the reading of a weighing scale under a passenger if a lift cable snaps?",
             "In Example 4.12(b), why are internal contact forces between the iron cylinder and wooden block excluded from the system FBD?"
           ],
-          "success_criteria": "Student derives level and banked road speed limits and solves multi-body FBD problems using Newton's laws."
+          "success_criteria": "Student derives level and banked road speed limits and solves multi-body FBD problems using Newton's laws.",
+          "easy_intuition": {
+            "everyday_hook": "Feel how your body leans inward when riding a bicycle around a sharp turn at high speed, or how a train tilts on banked railway tracks to prevent derailment.",
+            "simple_rule_of_thumb": "Centripetal force is not a new force; it is provided by friction, normal component, or tension pointing towards the center.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

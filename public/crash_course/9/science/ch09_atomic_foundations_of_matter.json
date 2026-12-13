@@ -121,7 +121,8 @@
               "Valencies 3 & 1 → AB₃ (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Atomic Foundations of Matter\"] --> B[\"Session 1: Laws of Chemical Combination\"]\n  A --> C[\"Session 2: Covalent & Ionic Bonding\"]\n  A --> D[\"Session 3: Formulae & Molecular Mass\"]\n  B --> B1[\"Law of Conservation of Mass\"]\n  B --> B2[\"Law of Constant Proportions\"]\n  B --> B3[\"Dalton's Atomic Theory\"]\n  C --> C1[\"Covalent Bonding\"]\n  C --> C2[\"Ionic Bonding\"]\n  C --> C3[\"Properties & Activity 9.4\"]\n  D --> D1[\"Criss-Cross Formulae\"]\n  D --> D2[\"Molecular Mass\"]\n  D --> D3[\"Formula Unit Mass\"]"
       },
       "modules": [
         {
@@ -175,8 +176,16 @@
                 "purpose": "Compare closed-vessel reactant masses (CaCO₃ 4.0 g + HCl 2.92 g = 6.92 g) against total product masses (CO₂ 1.76 + H₂O 0.72 + CaCl₂ 4.44 = 6.92 g).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Total Reactants (6.92 g)", "value": 6.92, "color": "#38bdf8" },
-                    { "label": "Total Products (6.92 g)", "value": 6.92, "color": "#22c55e" }
+                    {
+                      "label": "Total Reactants (6.92 g)",
+                      "value": 6.92,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Total Products (6.92 g)",
+                      "value": 6.92,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -198,8 +207,16 @@
                 "mafs_graph_config": {
                   "formula": "(35.5 / 23) * x",
                   "points": [
-                    { "x": 23, "y": 35.5, "label": "(23 g Na, 35.5 g Cl)" },
-                    { "x": 46, "y": 71, "label": "(46 g Na, 71 g Cl)" }
+                    {
+                      "x": 23,
+                      "y": 35.5,
+                      "label": "(23 g Na, 35.5 g Cl)"
+                    },
+                    {
+                      "x": 46,
+                      "y": 71,
+                      "label": "(46 g Na, 71 g Cl)"
+                    }
                   ]
                 }
               }
@@ -250,7 +267,11 @@
               "search_image_query": "conservation of mass conical flask balloon",
               "search_video_query": "animated short video law of conservation of mass",
               "diagram_type": "image",
-              "what_to_make": "Side-by-side digital balance diagrams (Figs. 9.2–9.4): Open vinegar+baking soda dropping 22.140 g → 21.238 g (CO₂ escapes) vs Balloon-sealed flask holding steady 22.512 g → 22.510 g (CO₂ trapped) and BaCl₂ + Na₂SO₄ white precipitate holding 20.218 g."
+              "what_to_make": "Side-by-side digital balance diagrams (Figs. 9.2–9.4): Open vinegar+baking soda dropping 22.140 g → 21.238 g (CO₂ escapes) vs Balloon-sealed flask holding steady 22.512 g → 22.510 g (CO₂ trapped) and BaCl₂ + Na₂SO₄ white precipitate holding 20.218 g.",
+              "diagram_title": "Open vs Closed System Mass Conservation",
+              "what_to_explain": "Notice how sealing the flask traps the carbon dioxide gas so our digital balance reading stays completely unchanged.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like keeping a lid on a pressure cooker so steam doesn't escape and alter the total weight."
             },
             {
               "concept_title": "Law of Constant Proportions & Fixed Mass-Ratio Numericals",
@@ -258,7 +279,11 @@
               "search_image_query": "law of constant proportions mass ratio",
               "search_video_query": "animated short video law of constant proportions proust",
               "diagram_type": "table",
-              "what_to_make": "Table of fixed mass ratios: Water H:O = 1:8 (9 g → 1 g + 8 g), Carbon dioxide C:O = 3:8 (12:32), Carbon monoxide C:O = 3:4, NaCl Na:Cl = 23:35.5, Cinnabar Hg:S = 86.22:13.78."
+              "what_to_make": "Table of fixed mass ratios: Water H:O = 1:8 (9 g → 1 g + 8 g), Carbon dioxide C:O = 3:8 (12:32), Carbon monoxide C:O = 3:4, NaCl Na:Cl = 23:35.5, Cinnabar Hg:S = 86.22:13.78.",
+              "diagram_title": "Fixed Mass Ratio Table for Compounds",
+              "what_to_explain": "No matter if your drinking water comes from a well, a river, or melted glaciers, the ratio of hydrogen to oxygen mass is always 1 is to 8.",
+              "timing_and_cue": "Step 2: Reference table values during numerical solving",
+              "easy_analogy": "Like making a standard cup of Indian masala chai where the milk to water ratio remains fixed regardless of vessel size."
             },
             {
               "concept_title": "Dalton's Atomic Theory Postulates & Link to Chemical Laws",
@@ -266,9 +291,18 @@
               "search_image_query": "dalton atomic theory postulates chemical laws",
               "search_video_query": "animated short video daltons atomic theory class 9",
               "diagram_type": "flowchart",
-              "what_to_make": "Mapping flowchart connecting Postulate 2 (atoms neither created nor destroyed → Conservation of Mass) and Postulates 5–6 (constant whole-number atom combinations → Constant Proportions)."
+              "what_to_make": "Mapping flowchart connecting Postulate 2 (atoms neither created nor destroyed → Conservation of Mass) and Postulates 5–6 (constant whole-number atom combinations → Constant Proportions).",
+              "diagram_title": "Dalton's Atomic Theory Mapping",
+              "what_to_explain": "Dalton used tiny indestructible building blocks to logically explain why chemical laws hold true every single time.",
+              "timing_and_cue": "Step 3: Connect theory back to historical experiments",
+              "easy_analogy": "Like Lego bricks that can be rearranged into different models without destroying the individual bricks."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine balancing your monthly kirana store ledger where every single rupee spent must match the items bought; chemical reactions work the exact same way with mass. No matter how much you mix and stir, atoms neither magically appear nor vanish into thin air!",
+            "simple_rule_of_thumb": "Total mass of reactants equals total mass of products in a closed system.",
+            "board_flow": "Step 1 Visual (Draw closed flask vs open beaker) -> Step 2 Core Rule (Lavoisier & Proust laws) -> Step 3 Example Check (Solving mass balance numericals)"
+          }
         },
         {
           "order_index": 2,
@@ -363,7 +397,11 @@
               "search_image_query": "covalent bonding electron sharing h2 o2",
               "search_video_query": "animated short video covalent bonding electron sharing",
               "diagram_type": "shape",
-              "what_to_make": "Overlapping shell diagrams (Figs. 9.6–9.10): H–H (1 shared pair), Cl–Cl (1 shared pair), O=O (2 shared pairs), and H–O–H (2 single bonds), plus IUPAC prefix chart mono- through hexa-."
+              "what_to_make": "Overlapping shell diagrams (Figs. 9.6–9.10): H–H (1 shared pair), Cl–Cl (1 shared pair), O=O (2 shared pairs), and H–O–H (2 single bonds), plus IUPAC prefix chart mono- through hexa-.",
+              "diagram_title": "Covalent Shell Overlaps",
+              "what_to_explain": "Notice how both hydrogen atoms overlap their outermost shells so they can both happily count two electrons in their shared space.",
+              "timing_and_cue": "Step 1: Draw overlapping circles clearly showing shared electron pairs",
+              "easy_analogy": "Like sharing headphones on a crowded Delhi Metro ride."
             },
             {
               "concept_title": "Ionic Bonding (Electron Transfer), Ions & 3D Crystal Lattice",
@@ -371,7 +409,11 @@
               "search_image_query": "ionic bond sodium chloride crystal lattice",
               "search_video_query": "animated short video ionic bond sodium chloride lattice",
               "diagram_type": "shape",
-              "what_to_make": "Draw Figs. 9.11–9.14: Na (2,8,1) transfers 1 e⁻ arrow → Cl (2,8,7) yielding [Na]⁺ (2,8) and [Cl]⁻ (2,8,8), assembled into an alternating 3D cubic crystal lattice."
+              "what_to_make": "Draw Figs. 9.11–9.14: Na (2,8,1) transfers 1 e⁻ arrow → Cl (2,8,7) yielding [Na]⁺ (2,8) and [Cl]⁻ (2,8,8), assembled into an alternating 3D cubic crystal lattice.",
+              "diagram_title": "Ionic Transfer & Crystal Lattice",
+              "what_to_explain": "Sodium completely gives away its lone outer electron to chlorine, creating opposite charges that lock together like strong magnets in a 3D grid.",
+              "timing_and_cue": "Step 2: Show electron transfer arrow followed by electrostatic attraction lattice",
+              "easy_analogy": "Like a magnet snapping firmly onto a refrigerator door."
             },
             {
               "concept_title": "Comparing Ionic vs Covalent Properties (Activity 9.4: Solubility, MP/BP & Conductivity)",
@@ -379,9 +421,18 @@
               "search_image_query": "ionic versus covalent compounds properties comparison",
               "search_video_query": "animated short video ionic vs covalent conductivity",
               "diagram_type": "table",
-              "what_to_make": "Master comparison table (Activity 9.4 & Fig. 9.15 9V bulb circuit): Water solubility, Petrol/Kerosene solubility, Melting/Boiling Point, Solid conductivity, Aqueous/Molten conductivity (with mobile ions vs neutral molecules)."
+              "what_to_make": "Master comparison table (Activity 9.4 & Fig. 9.15 9V bulb circuit): Water solubility, Petrol/Kerosene solubility, Melting/Boiling Point, Solid conductivity, Aqueous/Molten conductivity (with mobile ions vs neutral molecules).",
+              "diagram_title": "Properties Comparison Table",
+              "what_to_explain": "Ionic compounds dissolve easily in water and conduct electricity when melted because they are made of free ions, unlike covalent sugar molecules.",
+              "timing_and_cue": "Step 3: Contrast melting points and electrical conductivity side-by-side",
+              "easy_analogy": "Like salt dissolving instantly in water to let electric current pass through, whereas sugar water remains a non-conductor."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of covalent bonding like two friends pooling their pocket money to share a video game subscription, while ionic bonding is like a wealthy uncle completely gifting a brand-new cricket bat to his nephew because he already has too many.",
+            "simple_rule_of_thumb": "Non-metals share electrons to feel complete, while metals donate electrons to non-metals to form powerful ionic attractions.",
+            "board_flow": "Step 1 Visual (Electron Shell Sharing & Transfer) -> Step 2 Core Rule (Share for Covalent, Transfer for Ionic) -> Step 3 Example Check (Water vs Salt solubility)"
+          }
         },
         {
           "order_index": 3,
@@ -447,9 +498,21 @@
                 "purpose": "Compare total formula-unit / molecular masses of NH₄NO₃ (80 u), H₃PO₄ (98 u), and NaHCO₃ (84 u).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "NH₄NO₃ (80 u)", "value": 80, "color": "#38bdf8" },
-                    { "label": "NaHCO₃ (84 u)", "value": 84, "color": "#22c55e" },
-                    { "label": "H₃PO₄ (98 u)", "value": 98, "color": "#f59e0b" }
+                    {
+                      "label": "NH₄NO₃ (80 u)",
+                      "value": 80,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "NaHCO₃ (84 u)",
+                      "value": 84,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "H₃PO₄ (98 u)",
+                      "value": 98,
+                      "color": "#f59e0b"
+                    }
                   ]
                 }
               }
@@ -470,12 +533,36 @@
                 "purpose": "Compare proton vs electron counts across neutral ²⁷Al (13 vs 13), anion ⁸⁰Br⁻ (35 vs 36), and cation ²⁰¹Hg²⁺ (80 vs 78).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Al p⁺", "value": 13, "color": "#38bdf8" },
-                    { "label": "Al e⁻", "value": 13, "color": "#22c55e" },
-                    { "label": "Br⁻ p⁺", "value": 35, "color": "#38bdf8" },
-                    { "label": "Br⁻ e⁻ (+1)", "value": 36, "color": "#f59e0b" },
-                    { "label": "Hg²⁺ p⁺", "value": 80, "color": "#38bdf8" },
-                    { "label": "Hg²⁺ e⁻ (−2)", "value": 78, "color": "#ef4444" }
+                    {
+                      "label": "Al p⁺",
+                      "value": 13,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Al e⁻",
+                      "value": 13,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Br⁻ p⁺",
+                      "value": 35,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Br⁻ e⁻ (+1)",
+                      "value": 36,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Hg²⁺ p⁺",
+                      "value": 80,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Hg²⁺ e⁻ (−2)",
+                      "value": 78,
+                      "color": "#ef4444"
+                    }
                   ]
                 }
               }
@@ -526,7 +613,11 @@
               "search_image_query": "criss cross method chemical formula flowchart",
               "search_video_query": "animated short video criss cross chemical formulae",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step criss-cross visual: Write Symbols (Al, SO₄) → Write Charge Magnitudes Below (3, 2) → Cross Arrows to Subscripts (Al₂(SO₄)₃) → Check Simplification & Polyatomic Brackets."
+              "what_to_make": "4-step criss-cross visual: Write Symbols (Al, SO₄) → Write Charge Magnitudes Below (3, 2) → Cross Arrows to Subscripts (Al₂(SO₄)₃) → Check Simplification & Polyatomic Brackets.",
+              "diagram_title": "Criss-Cross Method Flowchart",
+              "what_to_explain": "We bring the valency of aluminum down to the sulfate group and sulfate's valency to aluminum, using brackets whenever a polyatomic ion gets a subscript greater than one.",
+              "timing_and_cue": "Step 1: Walk through the 4-step arrow sequence step-by-step",
+              "easy_analogy": "Like swapping jersey numbers between two team captains."
             },
             {
               "concept_title": "Calculating Molecular Mass (Covalent) vs Formula Unit Mass (Ionic)",
@@ -534,7 +625,11 @@
               "search_image_query": "molecular mass formula unit mass examples",
               "search_video_query": "animated short video molecular formula unit mass",
               "diagram_type": "table",
-              "what_to_make": "Worked mass-calculation table contrasting Covalent Molecular Mass (H₂O = 18 u, CO₂ = 44 u, HNO₃ = 63 u) vs Ionic Formula Unit Mass (Na₂O = 62 u, Ca(NO₃)₂ = 164 u, NH₄NO₃ = 80 u)."
+              "what_to_make": "Worked mass-calculation table contrasting Covalent Molecular Mass (H₂O = 18 u, CO₂ = 44 u, HNO₃ = 63 u) vs Ionic Formula Unit Mass (Na₂O = 62 u, Ca(NO₃)₂ = 164 u, NH₄NO₃ = 80 u).",
+              "diagram_title": "Mass Calculation Table",
+              "what_to_explain": "To find the total mass, we simply add up the atomic masses of each individual atom present in the chemical formula.",
+              "timing_and_cue": "Step 2: List atomic masses and sum them up row by row",
+              "easy_analogy": "Like calculating the total weight of grocery items listed on a receipt."
             },
             {
               "concept_title": "Integrated Ion-Charge, Formula & Subatomic Species Drills (Ex Q1–Q15)",
@@ -542,9 +637,18 @@
               "search_image_query": "common cations anions polyatomic ions table",
               "search_video_query": "animated short video polyatomic ions valency chart",
               "diagram_type": "table",
-              "what_to_make": "Quick-reference Table 9.1 cheat sheet grouping Valency 1 (Na⁺, K⁺, Ag⁺, NH₄⁺, Cl⁻, OH⁻, NO₃⁻, HCO₃⁻), Valency 2 (Ca²⁺, Mg²⁺, Zn²⁺, Fe²⁺, Cu²⁺, O²⁻, S²⁻, CO₃²⁻, SO₄²⁻), and Valency 3 (Al³⁺, Fe³⁺, PO₄³⁻)."
+              "what_to_make": "Quick-reference Table 9.1 cheat sheet grouping Valency 1 (Na⁺, K⁺, Ag⁺, NH₄⁺, Cl⁻, OH⁻, NO₃⁻, HCO₃⁻), Valency 2 (Ca²⁺, Mg²⁺, Zn²⁺, Fe²⁺, Cu²⁺, O²⁻, S²⁻, CO₃²⁻, SO₄²⁻), and Valency 3 (Al³⁺, Fe³⁺, PO₄³⁻).",
+              "diagram_title": "Valency Cheat Sheet Table",
+              "what_to_explain": "Keep this valency cheat sheet handy; knowing these common ion charges lets you write any CBSE chemical formula instantly.",
+              "timing_and_cue": "Step 3: Review standard ion charges for quick problem solving",
+              "easy_analogy": "Like having a phone contacts speed-dial list for quick access."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Writing chemical formulae with the criss-cross method is just like balancing a UPI transaction where sender and receiver amounts must match perfectly before the payment goes through.",
+            "simple_rule_of_thumb": "Write symbols with valencies below, cross the numbers diagonally as subscripts, and simplify if possible.",
+            "board_flow": "Step 1 Visual (4-Step Criss-Cross Flow) -> Step 2 Core Rule (Cross Valencies to Form Subscripts) -> Step 3 Example Check (Aluminum Sulfate Formula Calculation)"
+          }
         }
       ]
     }

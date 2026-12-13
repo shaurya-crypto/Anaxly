@@ -131,7 +131,8 @@
               "Dissolved form in plasma for CO₂"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Life Processes\"] --> B[\"Nutrition\"]\n    A --> C[\"Respiration\"]\n    A --> D[\"Transportation\"]\n    A --> E[\"Excretion\"]\n    B --> B1[\"Photosynthesis\"]\n    B --> B2[\"Human Digestion\"]\n    C --> C1[\"Pyruvate Pathways\"]\n    C --> C2[\"Breathing & Alveoli\"]\n    D --> D1[\"Double Circulation\"]\n    D --> D2[\"Xylem & Phloem\"]\n    E --> E1[\"Nephron Function\"]\n    E --> E2[\"Plant Excretion\"]"
       },
       "modules": [
         {
@@ -234,7 +235,23 @@
               "search_image_query": "open and closed stomatal pore guard cells NCERT figure 5.3",
               "search_video_query": "opening and closing of stomata guard cells animation",
               "diagram_type": "image",
-              "what_to_make": "Labeled diagram of Fig. 5.3 showing (a) turgid swollen kidney-shaped guard cells with open stomatal pore & chloroplasts and (b) flaccid shrunken guard cells closing the pore."
+              "what_to_make": "Labeled diagram of Fig. 5.3 showing (a) turgid swollen kidney-shaped guard cells with open stomatal pore & chloroplasts and (b) flaccid shrunken guard cells closing the pore.",
+              "diagram_title": "Stomatal Guard-Cell Open and Closed States",
+              "what_to_explain": "Notice how water entry makes guard cells swell and curve open, letting carbon dioxide in.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like an automatic sliding door operated by water pressure."
+            },
+            {
+              "concept_title": "NCERT Starch-Iodine Proof Activities (Chlorophyll & CO₂)",
+              "diagram_title": "Variegated Leaf Test Setup",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "image",
+              "what_to_make": "Experimental setup of leaf starch test with iodine.",
+              "what_to_explain": "We drop iodine on the destarch leaf to prove chlorophyll is needed for photosynthesis.",
+              "timing_and_cue": "Step 2: Connect activity with starch turning blue-black.",
+              "easy_analogy": "Like testing fabric with chemical dye to see where color sticks.",
+              "search_image_query": "starch test leaf iodine experiment",
+              "search_video_query": "animated short video starch test for photosynthesis"
             },
             {
               "concept_title": "Human Digestive Tract: Organ → Secretion → Enzyme → Substrate → Product",
@@ -242,9 +259,18 @@
               "search_image_query": "human digestive enzymes summary table class 10",
               "search_video_query": "human digestive system digestion process animation class 10",
               "diagram_type": "table",
-              "what_to_make": "5-row digestion matrix (Mouth, Stomach, Liver/Gall bladder, Pancreas, Small Intestine) listing Secretion, Medium pH, Enzyme/Agent, Substrate, and End Product."
+              "what_to_make": "5-row digestion matrix (Mouth, Stomach, Liver/Gall bladder, Pancreas, Small Intestine) listing Secretion, Medium pH, Enzyme/Agent, Substrate, and End Product.",
+              "diagram_title": "Digestion Matrix Table",
+              "what_to_explain": "Look at how every organ releases specific enzymes to target specific food components.",
+              "timing_and_cue": "Step 3: Review enzyme actions one by one.",
+              "easy_analogy": "Like different specialized workers in a recycling plant breaking down various materials."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of photosynthesis like a solar-powered kitchen in a leaf where sunlight cooks glucose from water and carbon dioxide, just like a solar cooker. Human digestion is like a factory assembly line where food is broken down step by step from big chunks into tiny usable building blocks.",
+            "simple_rule_of_thumb": "Big molecules cannot enter cells; digestion and chloroplasts chop and cook them into simple fuel.",
+            "board_flow": "Step 1 Visual (Draw Leaf & Stomach) -> Step 2 Core Rule (Enzymes break bonds, Sunlight fixes carbon) -> Step 3 Example Check (Salivary amylase on roti)"
+          }
         },
         {
           "order_index": 2,
@@ -329,7 +355,43 @@
               "search_image_query": "breakdown of glucose various pathways NCERT figure 5.8",
               "search_video_query": "aerobic anaerobic respiration pyruvate pathways animation",
               "diagram_type": "flowchart",
-              "what_to_make": "3-branch NCERT Fig. 5.8 flowchart: [Glucose (6C)] → (In cytoplasm) → [Pyruvate (3C) + Energy] branching to: (1) Absence of O₂ (Yeast) → Ethanol (2C) + CO₂ + Energy; (2) Lack of O₂ (Muscle cells) → Lactic acid (3C) + Energy; (3) Presence of O₂ (Mitochondria) → CO₂ + H₂O + Energy."
+              "what_to_make": "3-branch NCERT Fig. 5.8 flowchart: [Glucose (6C)] → (In cytoplasm) → [Pyruvate (3C) + Energy] branching to: (1) Absence of O₂ (Yeast) → Ethanol (2C) + CO₂ + Energy; (2) Lack of O₂ (Muscle cells) → Lactic acid (3C) + Energy; (3) Presence of O₂ (Mitochondria) → CO₂ + H₂O + Energy.",
+              "diagram_title": "Pyruvate Breakdown Pathways",
+              "what_to_explain": "Pyruvate splits in three different directions depending on whether oxygen is available.",
+              "timing_and_cue": "Step 1: Trace the 3 branches from glucose.",
+              "easy_analogy": "Like three different vehicles taking fuel from a single petrol pump."
+            },
+            {
+              "concept_title": "Aerobic vs Anaerobic Respiration & ATP Energy Currency",
+              "diagram_title": "ATP Energy Currency Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar",
+              "what_to_make": "Bar chart comparing ATP yield",
+              "what_to_explain": "Aerobic respiration yields massive ATP compared to anaerobic pathways.",
+              "timing_and_cue": "Step 2: Compare energy output levels.",
+              "easy_analogy": "Like high-yield solar panels versus a small burning candle.",
+              "search_image_query": "atp energy currency diagram",
+              "search_video_query": "animated short video atp synthesis respiration",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Anaerobic",
+                    "value": 2
+                  },
+                  {
+                    "label": "Aerobic",
+                    "value": 38
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  45
+                ]
+              }
             },
             {
               "concept_title": "Human Breathing Mechanism, Alveoli Design & Gas Transport",
@@ -337,9 +399,18 @@
               "search_image_query": "human respiratory system alveoli diagram NCERT figure 5.9",
               "search_video_query": "human respiratory system alveoli gas exchange animation",
               "diagram_type": "image",
-              "what_to_make": "Labeled anatomy of Fig. 5.9 showing nasal passage, pharynx, larynx, trachea with rings of cartilage, bronchi, bronchioles, zoomed alveolar sacs, lungs, ribs, and diaphragm."
+              "what_to_make": "Labeled anatomy of Fig. 5.9 showing nasal passage, pharynx, larynx, trachea with rings of cartilage, bronchi, bronchioles, zoomed alveolar sacs, lungs, ribs, and diaphragm.",
+              "diagram_title": "Alveoli Gas Exchange Schematic",
+              "what_to_explain": "Tiny grape-like alveoli provide massive surface area for fast oxygen-carbon dioxide exchange.",
+              "timing_and_cue": "Step 3: Show diffusion across thin membrane walls.",
+              "easy_analogy": "Like a busy market square where goods are exchanged instantly across thin counters."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Cellular respiration is like a thermal power station inside your cells burning glucose fuel with oxygen to generate electricity, which is ATP. When you sprint without enough oxygen, your muscles switch to a backup emergency generator that leaves behind acid cramps.",
+            "simple_rule_of_thumb": "Oxygen present gives maximum ATP energy; no oxygen gives alcohol or lactic acid.",
+            "board_flow": "Step 1 Visual (Draw Pyruvate tree) -> Step 2 Core Rule (Mitochondria vs Cytoplasm) -> Step 3 Example Check (Lactic acid muscle cramp)"
+          }
         },
         {
           "order_index": 3,
@@ -453,7 +524,23 @@
               "search_image_query": "double circulation human heart diagram NCERT figure 5.10 5.11",
               "search_video_query": "double circulation of blood in human heart animation",
               "diagram_type": "flowchart",
-              "what_to_make": "cycle: Lungs (O₂ added) → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body Capillaries (O₂ used, CO₂ added) → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs, color-coded red (oxygenated) and blue (deoxygenated)."
+              "what_to_make": "cycle: Lungs (O₂ added) → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body Capillaries (O₂ used, CO₂ added) → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs, color-coded red (oxygenated) and blue (deoxygenated).",
+              "diagram_title": "Double Circulation Flowchart",
+              "what_to_explain": "Blood passes through the heart twice in one complete circuit of the body.",
+              "timing_and_cue": "Step 1: Trace the red and blue pathways.",
+              "easy_analogy": "Like a figure-eight train track passing twice through the main station."
+            },
+            {
+              "concept_title": "Xylem Transpiration Pull vs Phloem Active Translocation",
+              "diagram_title": "Plant Transport Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Feature | Xylem | Phloem. Row 1: Materials transported | Water and minerals | Food (Sucrose) and amino acids. Row 2: Direction of transport | Upward only (root to leaves) | Both upward and downward. Row 3: Driving force | Transpiration pull & root pressure | Energy from ATP active transport.",
+              "what_to_explain": "Xylem acts as a water straw driven by evaporation, while phloem acts as a food pipeline driven by cellular energy.",
+              "timing_and_cue": "Step 2: Contrast upward water flow vs bidirectional food flow.",
+              "easy_analogy": "Xylem is like a suction straw; phloem is like a delivery truck burning fuel.",
+              "search_image_query": "xylem and phloem transport comparison",
+              "search_video_query": "animated short video xylem and phloem transport"
             },
             {
               "concept_title": "Nephron Structure, Urine Formation & Plant Excretion",
@@ -461,9 +548,18 @@
               "search_image_query": "structure of nephron labeled diagram NCERT figure 5.14",
               "search_video_query": "structure and functioning of nephron urine formation animation",
               "diagram_type": "image",
-              "what_to_make": "Clean labeled diagram of Fig. 5.14 showing Branch of renal artery, Glomerulus, Bowman's capsule, Tubular part of nephron, Capillaries, Branch of renal vein, and Collecting duct."
+              "what_to_make": "Clean labeled diagram of Fig. 5.14 showing Branch of renal artery, Glomerulus, Bowman's capsule, Tubular part of nephron, Capillaries, Branch of renal vein, and Collecting duct.",
+              "diagram_title": "Nephron Filtration & Reabsorption",
+              "what_to_explain": "Blood gets filtered under high pressure in the glomerulus, and useful water and glucose are reabsorbed along the tubule.",
+              "timing_and_cue": "Step 3: Zoom into kidney filtration units.",
+              "easy_analogy": "Like a coffee filter that traps large grounds while letting pure liquid pass."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Double circulation in the heart is like a two-lane highway system where clean oxygenated blood travels on one side and dirty deoxygenated blood travels on the other without ever crashing or mixing. The nephron is like a smart water purification plant filtering waste while saving useful minerals.",
+            "simple_rule_of_thumb": "Deoxygenated blood goes to lungs first; oxygenated blood goes to body organs next.",
+            "board_flow": "Step 1 Visual (Draw Heart loop) -> Step 2 Core Rule (Separation of chambers) -> Step 3 Example Check (Nephron selective reabsorption)"
+          }
         }
       ]
     }

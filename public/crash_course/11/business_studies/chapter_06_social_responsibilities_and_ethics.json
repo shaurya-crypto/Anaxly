@@ -31,7 +31,14 @@
           "Role of Business in Environmental Protection",
           "Elements of Business Ethics"
         ],
-        "summary_60s": "Social responsibility is a business enterprise's obligation to take decisions and perform actions desirable in terms of society's objectives and values—it is broader than legal responsibility because it involves voluntary action beyond mere compliance with law. While arguments against social responsibility cite profit maximisation, consumer burden, lack of social skills, and lack of broad public support, reality forces businesses to act responsibly due to threat of public regulation, labour pressure, consumer consciousness ('customer is king' replacing caveat emptor), social standards, business education, complementary long-term interests, and professional managers. Social responsibility has four kinds—Economic, Legal, Ethical, and Discretionary—and targets four key interest groups: shareholders/owners, workers, consumers, and government and community. Under Clause 135 of the Companies Act 2013, qualifying companies (turnover ≥ ₹1,000 crore, net worth ≥ ₹500 crore, or net profit ≥ ₹5 crore) must spend 2% of average net profits of the preceding three years on CSR in India. Business also plays a lead role in controlling air, water, land, and noise pollution for health, reduced liability, cost savings, and public image. Finally, business ethics—socially determined moral principles governing business—are fostered through five elements: top management commitment, publication of a 'Code', compliance mechanisms, involving employees at all levels, and measuring results.",
+        "summary_60s": [
+          "Social responsibility is a business enterprise's obligation to take decisions and perform actions desirable in terms of society's objectives and values—it is broader than legal responsibility because it involves voluntary action beyond mere compliance with law.",
+          "While arguments against social responsibility cite profit maximisation, consumer burden, lack of social skills, and lack of broad public support, reality forces businesses to act responsibly due to threat of public regulation, labour pressure, consumer consciousness ('customer is king' replacing caveat emptor), social standards, business education, complementary long-term interests, and professional managers.",
+          "Social responsibility has four kinds—Economic, Legal, Ethical, and Discretionary—and targets four key interest groups: shareholders/owners, workers, consumers, and government and community.",
+          "Under Clause 135 of the Companies Act 2013, qualifying companies (turnover ≥ ₹1,000 crore, net worth ≥ ₹500 crore, or net profit ≥ ₹5 crore) must spend 2% of average net profits of the preceding three years on CSR in India.",
+          "Business also plays a lead role in controlling air, water, land, and noise pollution for health, reduced liability, cost savings, and public image.",
+          "Finally, business ethics—socially determined moral principles governing business—are fostered through five elements: top management commitment, publication of a 'Code', compliance mechanisms, involving employees at all levels, and measuring results."
+        ],
         "exam_blitz_questions": [
           {
             "q_no": 1,
@@ -94,7 +101,8 @@
             ],
             "pdf_page": 15
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Social Responsibilities & Business Ethics\"] --> B[\"Module 1: Concept, Need, Kinds & Interest Groups\"]\nA --> C[\"Module 2: Environmental Protection & Business Ethics\"]\nB --> B1[\"Definition & Legal vs Social\"]\nB --> B2[\"Clause 135 & CSR\"]\nB --> B3[\"Arguments For & Against\"]\nB --> B4[\"Four Kinds & Interest Groups\"]\nC --> C1[\"Causes & Types of Pollution\"]\nC --> C2[\"Need for Pollution Control\"]\nC --> C3[\"Role of Business & Government\"]\nC --> C4[\"Concept & 5 Elements of Business Ethics\"]"
       },
       "modules": [
         {
@@ -284,6 +292,109 @@
             "Can recall all three financial thresholds (₹1,000 crore turnover, ₹500 crore net worth, ₹5 crore net profit) and the 2% spend rule under Clause 135 of the Companies Act 2013.",
             "Can write at least 4 arguments for and 4 arguments against social responsibility, plus 5 forces explaining the reality of social responsibility.",
             "Can classify business actions into Economic, Legal, Ethical, and Discretionary responsibilities and state obligations towards all 4 interest groups."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of running a local kirana shop where you not only sell groceries cleanly to your neighbours but also regularly clean the street outside and sponsor local cricket kits. That voluntary care beyond just taking money is exactly what social responsibility looks like in business!",
+            "simple_rule_of_thumb": "Legal compliance is the bare minimum floor, while social responsibility is the soaring ceiling of voluntary goodness.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Social responsibility is the obligation of business to take decisions and perform actions desirable in terms of society's objectives and values.",
+              "diagram_title": "Social Responsibility Definition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Decisions\"] --> B[\"Society's Objectives & Values\"]\nB --> C[\"Desirable Actions & Welfare\"]",
+              "what_to_explain": "Notice how business operations directly intersect with societal expectations and core human values.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a guest keeping the host family's living room clean while enjoying tea.",
+              "search_image_query": "business social responsibility concept",
+              "search_video_query": "animated short video social responsibility business"
+            },
+            {
+              "concept_title": "Social responsibility is broader than legal responsibility because it includes voluntary actions beyond mere compliance with law.",
+              "diagram_title": "Legal vs Social Responsibility",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dimension | Legal Responsibility | Social Responsibility\nScope | Narrow (Only Law) | Broad (Voluntary + Law)\nAction | Mandatory compliance | Voluntary societal welfare\nPenalty | Legal punishment/Fine | Social boycott/Loss of goodwill",
+              "what_to_explain": "Observe how legal compliance is just the foundation, whereas social responsibility extends far beyond into voluntary welfare.",
+              "timing_and_cue": "Step 2: Use comparison table to contrast boundaries",
+              "easy_analogy": "Paying your statutory taxes is legal responsibility; sponsoring an orphanage dinner is social responsibility.",
+              "search_image_query": "legal vs social responsibility table",
+              "search_video_query": "animated short video legal and social responsibility"
+            },
+            {
+              "concept_title": "Under Clause 135 of the Companies Act 2013, companies meeting turnover (≥ ₹1,000 crore), net worth (≥ ₹500 crore), or net profit (≥ ₹5 crore) thresholds must spend 2% of 3-year average net profits on Schedule VII CSR activities in India.",
+              "diagram_title": "Clause 135 CSR Thresholds",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Qualifying Company Criteria\"] --> B[\"Turnover ≥ ₹1,000 Cr\"]\nA --> C[\"Net Worth ≥ ₹500 Cr\"]\nA --> D[\"Net Profit ≥ ₹5 Cr\"]\nB & C & D --> E[\"Mandatory 2% CSR Spend on Schedule VII\"]",
+              "what_to_explain": "Check the specific financial triggers under the Companies Act that mandate corporate social spending.",
+              "timing_and_cue": "Step 3: Highlight the 2 percent rule on the board",
+              "easy_analogy": "Like a progressive tax bracket where crossing income limits triggers mandatory community development contributions.",
+              "search_image_query": "csr clause 135 companies act",
+              "search_video_query": "animated short video corporate social responsibility india"
+            },
+            {
+              "concept_title": "Arguments for social responsibility include justification for existence and growth, long-term interest of the firm, avoidance of government regulation, maintenance of society, resource availability, converting problems into opportunities, better business environment, and moral obligation for business-created problems.",
+              "diagram_title": "Arguments For Social Responsibility",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Arguments For\"] --> B[\"Long-term Interest\"]\nA --> C[\"Avoid Regulation\"]\nA --> D[\"Resource Availability\"]\nA --> E[\"Moral Obligation\"]",
+              "what_to_explain": "See how acting responsibly actually safeguards a firm's long-term survival and profitability.",
+              "timing_and_cue": "Step 1: Map out rational justifications",
+              "easy_analogy": "Like a farmer nurturing the very soil that feeds his crops year after year.",
+              "search_image_query": "arguments for social responsibility",
+              "search_video_query": "animated short video benefits of social responsibility"
+            },
+            {
+              "concept_title": "Arguments against social responsibility include violation of profit maximisation, burden on consumers via higher prices, lack of social skills, and lack of broad public support.",
+              "diagram_title": "Arguments Against Social Responsibility",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Arguments Against\"] --> B[\"Profit Maximisation Focus\"]\nA --> C[\"Consumer Price Burden\"]\nA --> D[\"Lack of Social Skills\"]\nA --> E[\"Lack of Public Support\"]",
+              "what_to_explain": "Note the classic economic argument that a business's sole legitimate focus is efficient wealth creation.",
+              "timing_and_cue": "Step 2: Contrast opposing economic views",
+              "easy_analogy": "Like arguing that a hospital doctor should focus strictly on surgeries rather than hospital building architecture.",
+              "search_image_query": "arguments against social responsibility",
+              "search_video_query": "animated short video critique of corporate social responsibility"
+            },
+            {
+              "concept_title": "Seven real-world forces push business towards social responsibility: threat of public regulation, labour movement pressure, consumer consciousness ('customer is king'), new social standards, business education, complementary social and business interests, and professional managerial class.",
+              "diagram_title": "Forces Shaping Social Responsibility Reality",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"External Real-world Forces\"] --> B[\"Threat of Regulation\"]\nA --> C[\"Consumer Consciousness\"]\nA --> D[\"Labour Movement Pressure\"]\nA --> E[\"Professional Managers\"]",
+              "what_to_explain": "Observe how mounting pressure from conscious consumers and unions forces companies to behave ethically.",
+              "timing_and_cue": "Step 3: List the external pressures driving corporate change",
+              "easy_analogy": "Like traffic signals and speed cameras forcing motorists to drive safely on city roads.",
+              "search_image_query": "forces driving social responsibility",
+              "search_video_query": "animated short video external forces in business"
+            },
+            {
+              "concept_title": "Four kinds of social responsibility: Economic, Legal, Ethical, and Discretionary.",
+              "diagram_title": "Four Kinds of Social Responsibility Pyramid",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Discretionary: Voluntary Charity\"] --> B[\"Ethical: Society Expectations\"]\nB --> C[\"Legal: Obeying Laws\"]\nC --> D[\"Economic: Earning Profits\"]",
+              "what_to_explain": "Walk up the pyramid from baseline profit-making all the way to purely voluntary charitable discretion.",
+              "timing_and_cue": "Step 1: Draw the four-tier pyramid structure",
+              "easy_analogy": "Like building a temple: economic is foundation, legal is pillars, ethical is carvings, discretionary is golden spire.",
+              "search_image_query": "four kinds of social responsibility pyramid",
+              "search_video_query": "animated short video types of social responsibility"
+            },
+            {
+              "concept_title": "Four major interest groups: Shareholders/Owners, Workers, Consumers, and Government & Community.",
+              "diagram_title": "Key Interest Stakeholder Groups",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Enterprise\"] --> B[\"Shareholders / Owners\"]\nA --> C[\"Workers / Employees\"]\nA --> D[\"Consumers / Customers\"]\nA --> E[\"Government & Community\"]",
+              "what_to_explain": "Identify the primary human pillars who sustain and are impacted by corporate actions daily.",
+              "timing_and_cue": "Step 2: Connect business hub to its four key stakeholder spokes",
+              "easy_analogy": "Like the four legs of a dining table keeping the table steady and upright.",
+              "search_image_query": "business stakeholders interest groups",
+              "search_video_query": "animated short video stakeholders in business"
+            }
           ]
         },
         {
@@ -458,6 +569,109 @@
             "Can explain all 5 reasons for pollution control and at least 5 steps business can take to protect the environment.",
             "Can define business ethics with 4 concrete examples and explain why ethics and profits go together in the long run.",
             "Can list and explain all 5 elements of business ethics in proper sequence."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine cooking in a cramped kitchen without an exhaust fan—soon the smoke chokes everyone and ruins the walls. That is exactly how industrial pollution chokes our planetary home if businesses don't install proper filters!",
+            "simple_rule_of_thumb": "Treating pollutants at source saves Mother Earth and saves heavy legal penalties later.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Environment is the totality of man's surroundings—both natural (land, water, air, flora, fauna, raw materials) and man-made (cultural heritage, socio-economic institutions, people).",
+              "diagram_title": "Components of Environment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Environment\"] --> B[\"Natural Environment\"]\nA --> C[\"Man-Made Environment\"]\nB --> B1[\"Land, Water, Air, Fauna\"]\nC --> C1[\"Institutions, Culture, People\"]",
+              "what_to_explain": "Observe how our surroundings encompass both physical nature and human-created social structures.",
+              "timing_and_cue": "Step 1: Categorize natural versus man-made environment",
+              "easy_analogy": "Like a complete home containing both natural sunlight and built-in furniture.",
+              "search_image_query": "natural and man made environment",
+              "search_video_query": "animated short video components of environment"
+            },
+            {
+              "concept_title": "Pollution is the injection of harmful substances into the environment, largely due to industrial production, beyond the environment's assimilation capacity.",
+              "diagram_title": "Pollution Generation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Industrial Production\"] --> B[\"Harmful Waste Injection\"]\nB --> C[\"Exceeding Assimilation Capacity\"]\nC --> D[\"Environmental Pollution\"]",
+              "what_to_explain": "See how toxic factory waste overwhelms nature's natural ability to absorb and clean itself.",
+              "timing_and_cue": "Step 2: Show the tipping point of waste absorption",
+              "easy_analogy": "Like pouring too much tea into a small saucer until it overflows onto the table.",
+              "search_image_query": "industrial pollution mechanism",
+              "search_video_query": "animated short video industrial pollution causes"
+            },
+            {
+              "concept_title": "Four major types of industrial pollution: Air pollution (CO, factory smoke, ozone depletion, global warming), Water pollution (chemical/waste dumping), Land pollution (toxic waste dumping making land unfit for agriculture), and Noise pollution (factory/vehicle noise causing hearing loss, heart malfunction, mental disorder).",
+              "diagram_title": "Four Major Types of Industrial Pollution",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Pollution Type | Primary Source | Major Harmful Effect\nAir Pollution | Factory smoke & CO | Global warming & ozone depletion\nWater Pollution | Chemical dumping | Poisoned aquatic life & unsafe water\nLand Pollution | Toxic industrial waste | Unfertile agricultural soil\nNoise Pollution | Heavy machinery & sirens | Hearing loss & cardiac issues",
+              "what_to_explain": "Review the four distinct ecological domains damaged by unchecked industrial waste.",
+              "timing_and_cue": "Step 3: Tabulate pollution sources and effects clearly",
+              "easy_analogy": "Like damaging four different rooms in your house with smoke, floods, garbage, and loud speakers.",
+              "search_image_query": "four types of environmental pollution",
+              "search_video_query": "animated short video types of pollution"
+            },
+            {
+              "concept_title": "Five reasons for pollution control: Reduction of health hazards, reduced risk of liability, cost savings, improved public image, and other social benefits (clearer visibility, cleaner buildings, purer natural products).",
+              "diagram_title": "Need for Pollution Control",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Pollution Control\"] --> B[\"Health Hazards Reduction\"]\nA --> C[\"Legal Liability Safety\"]\nA --> D[\"Cost Savings\"]\nA --> E[\"Public Image Boost\"]",
+              "what_to_explain": "Notice how controlling pollution protects human health while saving companies massive legal fines.",
+              "timing_and_cue": "Step 1: Map the five benefits of pollution control",
+              "easy_analogy": "Like regular dental checkups preventing root canals and expensive hospital bills later.",
+              "search_image_query": "need for pollution control",
+              "search_video_query": "animated short video benefits of pollution control"
+            },
+            {
+              "concept_title": "Business takes a preventive approach by controlling pollutants at source through 7 specific steps including top management commitment, enterprise-wide sharing, superior technology/waste treatment, legal compliance, participation in government programmes, periodical cost-benefit assessment, and educational workshops.",
+              "diagram_title": "Preventive Approach Steps at Source",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"7 Steps at Source\"] --> B[\"Top Management Commitment\"]\nA --> C[\"Superior Waste Tech\"]\nA --> D[\"Government Program Participation\"]\nA --> E[\"Educational Workshops\"]",
+              "what_to_explain": "Observe how businesses tackle waste right where it is generated rather than cleaning up afterwards.",
+              "timing_and_cue": "Step 2: Outline the seven source-control strategies",
+              "easy_analogy": "Like wearing a mask and fixing air filters at home rather than treating lung infections later.",
+              "search_image_query": "business preventive approach pollution control",
+              "search_video_query": "animated short video green business practices"
+            },
+            {
+              "concept_title": "Business ethics refers to socially determined moral principles that should govern business activities, going beyond mere legal compliance.",
+              "diagram_title": "Concept of Business Ethics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Moral Principles\"] --> B[\"Socially Determined Norms\"]\nB --> C[\"Beyond Legal Compliance\"]\nC --> D[\"Fair Business Conduct\"]",
+              "what_to_explain": "See how ethics guides right and wrong in business even when no police officer is watching.",
+              "timing_and_cue": "Step 3: Differentiate legal rules from moral principles",
+              "easy_analogy": "Like returning a lost wallet loaded with cash because your conscience tells you to, not just because cameras are watching.",
+              "search_image_query": "business ethics concept",
+              "search_video_query": "animated short video business ethics intro"
+            },
+            {
+              "concept_title": "Ethical business is good business: ethics and profits go together in the long run.",
+              "diagram_title": "Ethics and Profits Synergy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Ethical Practices\"] --> B[\"Customer Trust & Loyalty\"]\nB --> C[\"Brand Goodwill\"]\nD[\"Long-term Profits\"] --> C",
+              "what_to_explain": "Discover how long-lasting commercial success naturally relies on unwavering ethical integrity.",
+              "timing_and_cue": "Step 1: Link ethics directly to sustainable long-term profits",
+              "easy_analogy": "Like honesty in a grocery shop creating loyal lifelong customers who bring friends.",
+              "search_image_query": "ethics and profits business",
+              "search_video_query": "animated short video ethics is good business"
+            },
+            {
+              "concept_title": "Five elements of business ethics: Top management commitment, Publication of a 'Code', Establishment of compliance mechanisms, Involving employees at all levels, and Measuring results.",
+              "diagram_title": "Five Elements of Workplace Ethics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"5 Elements of Ethics\"] --> B[\"Top Management Commitment\"]\nA --> C[\"Publication of Code\"]\nA --> D[\"Compliance Mechanisms\"]\nA --> E[\"Employee Involvement & Audit\"]",
+              "what_to_explain": "Review the five practical building blocks needed to cultivate an ethical culture inside an organization.",
+              "timing_and_cue": "Step 2: List the five pillars of corporate ethical governance",
+              "easy_analogy": "Like the rules, referee, coach, and captain working together to maintain fair play in a cricket tournament.",
+              "search_image_query": "elements of business ethics",
+              "search_video_query": "animated short video elements of business ethics"
+            }
           ]
         }
       ]

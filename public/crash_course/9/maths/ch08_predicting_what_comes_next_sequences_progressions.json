@@ -122,7 +122,8 @@
               "T₅ = 2⁵ − 1 = 32 − 1 = 31 moves (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Sequences & Progressions\"] --> B[\"Session 1: Sequences, Explicit & Recursive Rules\"]\nA --> C[\"Session 2: Arithmetic Progressions & Sums\"]\nA --> D[\"Session 3: Geometric Progressions, Fractals & Decay\"]\nB --> B1[\"Triangular & Square Dot Patterns\"]\nB --> B2[\"Explicit Rules tₙ\"]\nB --> B3[\"Recursive Rules & Fibonacci\"]\nC --> C1[\"AP Explicit tₙ = a + (n - 1)d\"]\nC --> C2[\"Linear Graphs of AP\"]\nC --> C3[\"Āryabhaṭa Sum Sₙ = n(\"n + 1\") ÷ 2\"]\nD --> D1[\"GP Explicit tₙ = arⁿ⁻¹\"]\nD --> D2[\"Sierpiński Fractals\"]\nD --> D3[\"Curved Growth & Decay\"]\nD --> D4[\"Bouncing Ball & Tower of Hanoi\"]"
       },
       "modules": [
         {
@@ -177,13 +178,33 @@
                 "mafs_graph_config": {
                   "formula": "5*x - 2",
                   "points": [
-                    { "x": 1, "y": 3, "label": "s₁ = 3" },
-                    { "x": 2, "y": 8, "label": "s₂ = 8" },
-                    { "x": 3, "y": 13, "label": "s₃ = 13" },
-                    { "x": 4, "y": 18, "label": "s₄ = 18" }
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "s₁ = 3"
+                    },
+                    {
+                      "x": 2,
+                      "y": 8,
+                      "label": "s₂ = 8"
+                    },
+                    {
+                      "x": 3,
+                      "y": 13,
+                      "label": "s₃ = 13"
+                    },
+                    {
+                      "x": 4,
+                      "y": 18,
+                      "label": "s₄ = 18"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.5, "y": 23, "text": "sₙ = 5n − 2 → n = 62 gives 308" }
+                    {
+                      "x": 2.5,
+                      "y": 23,
+                      "text": "sₙ = 5n − 2 → n = 62 gives 308"
+                    }
                   ]
                 }
               }
@@ -204,22 +225,100 @@
                 "purpose": "Plot recursive sequence u₁ = 1, uₙ = 2uₙ₋₁ + 3 for n = 1..6 (1, 5, 13, 29, 61, 125) showing it jumps past 133 straight to 253.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 1, "label": "u₁=1" },
-                    { "x": 2, "y": 5, "label": "u₂=5" },
-                    { "x": 3, "y": 13, "label": "u₃=13" },
-                    { "x": 4, "y": 29, "label": "u₄=29" },
-                    { "x": 5, "y": 61, "label": "u₅=61" },
-                    { "x": 6, "y": 125, "label": "u₆=125" }
+                    {
+                      "x": 1,
+                      "y": 1,
+                      "label": "u₁=1"
+                    },
+                    {
+                      "x": 2,
+                      "y": 5,
+                      "label": "u₂=5"
+                    },
+                    {
+                      "x": 3,
+                      "y": 13,
+                      "label": "u₃=13"
+                    },
+                    {
+                      "x": 4,
+                      "y": 29,
+                      "label": "u₄=29"
+                    },
+                    {
+                      "x": 5,
+                      "y": 61,
+                      "label": "u₅=61"
+                    },
+                    {
+                      "x": 6,
+                      "y": 125,
+                      "label": "u₆=125"
+                    }
                   ],
                   "segments": [
-                    { "from": [1, 1], "to": [2, 5], "color": "#38bdf8" },
-                    { "from": [2, 5], "to": [3, 13], "color": "#38bdf8" },
-                    { "from": [3, 13], "to": [4, 29], "color": "#38bdf8" },
-                    { "from": [4, 29], "to": [5, 61], "color": "#38bdf8" },
-                    { "from": [5, 61], "to": [6, 125], "color": "#38bdf8" }
+                    {
+                      "from": [
+                        1,
+                        1
+                      ],
+                      "to": [
+                        2,
+                        5
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        2,
+                        5
+                      ],
+                      "to": [
+                        3,
+                        13
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        3,
+                        13
+                      ],
+                      "to": [
+                        4,
+                        29
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        4,
+                        29
+                      ],
+                      "to": [
+                        5,
+                        61
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        5,
+                        61
+                      ],
+                      "to": [
+                        6,
+                        125
+                      ],
+                      "color": "#38bdf8"
+                    }
                   ],
                   "texts": [
-                    { "x": 4, "y": 133, "text": "133 falls between u₆=125 and u₇=253" }
+                    {
+                      "x": 4,
+                      "y": 133,
+                      "text": "133 falls between u₆=125 and u₇=253"
+                    }
                   ]
                 }
               }
@@ -270,7 +369,11 @@
               "search_image_query": "triangular numbers and square numbers odd sums dots",
               "search_video_query": "triangular and square number patterns class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 8.1 triangular dot arrays for 1, 3, 6, 10, 15 next to Fig. 8.2 nested L-shaped odd layers (1 + 3 + 5 + 7 = 16) building a 4 × 4 square."
+              "what_to_make": "Draw Fig. 8.1 triangular dot arrays for 1, 3, 6, 10, 15 next to Fig. 8.2 nested L-shaped odd layers (1 + 3 + 5 + 7 = 16) building a 4 × 4 square.",
+              "diagram_title": "Triangular & Square Dot Arrays",
+              "what_to_explain": "We point out how adding successive odd L-shapes neatly builds a complete square grid, perfectly matching our square number sequence.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Arranging laddoos in triangular boxes or rangoli dot grids."
             },
             {
               "concept_title": "Explicit Rules & Natural-Number Position Verification",
@@ -278,7 +381,11 @@
               "search_image_query": "explicit rule nth term sequence table",
               "search_video_query": "explicit formula for nth term of sequence class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw comparison table [Sequence, First 5 Terms, Explicit Rule tₙ, Recursive Rule] for Odd numbers (2n − 1), Square numbers (n²), Triangular numbers (n(n+1)÷2), and 5n − 2."
+              "what_to_make": "Draw comparison table [Sequence, First 5 Terms, Explicit Rule tₙ, Recursive Rule] for Odd numbers (2n − 1), Square numbers (n²), Triangular numbers (n(n+1)÷2), and 5n − 2.",
+              "diagram_title": "Sequence Comparison Table",
+              "what_to_explain": "Notice how the explicit rule lets us find the 100th term without calculating the previous 99 terms.",
+              "timing_and_cue": "Step 2: Compare explicit vs recursive methods side by side",
+              "easy_analogy": "Direct flight ticket booking vs making stops at every single railway station."
             },
             {
               "concept_title": "Recursive Rules & Virahāṅka-Fibonacci Sequence",
@@ -286,9 +393,18 @@
               "search_image_query": "virahanka fibonacci sequence addition arrows diagram",
               "search_video_query": "virahanka fibonacci sequence history and recursive rule",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw chain of boxes 1, 2, 3, 5, 8, 13, 21, 34 with curved '+' arrows combining each adjacent pair to produce the next term, labeled Vₙ = Vₙ₋₁ + Vₙ₋₂ (Virahāṅka, 7th c. CE)."
+              "what_to_make": "Draw chain of boxes 1, 2, 3, 5, 8, 13, 21, 34 with curved '+' arrows combining each adjacent pair to produce the next term, labeled Vₙ = Vₙ₋₁ + Vₙ₋₂ (Virahāṅka, 7th c. CE).",
+              "diagram_title": "Fibonacci Addition Flowchart",
+              "what_to_explain": "Look at how each box takes the sum of the previous two adjacent numbers to generate the next step in nature's sequence.",
+              "timing_and_cue": "Step 3: Trace the arrows from left to right showing term addition",
+              "easy_analogy": "Rabbit population growth or petal counts in sunflowers."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of keeping track of daily auto-rickshaw fares or matching your monthly UPI transaction IDs in order. Just like counting seats in a stadium row by row, subscript notation helps us instantly pinpoint the exact position of any number in a pattern.",
+            "simple_rule_of_thumb": "Position n dictates value tₙ; explicit jumps to n directly, recursive steps from n-1!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -341,13 +457,33 @@
                 "purpose": "Plot arithmetic progression term points highlighting the solved target term 64.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 4, "label": "t₁" },
-                    { "x": 2, "y": 16, "label": "t₂" },
-                    { "x": 3, "y": 28, "label": "t₃" },
-                    { "x": 6, "y": 64, "label": "Target = 64" }
+                    {
+                      "x": 1,
+                      "y": 4,
+                      "label": "t₁"
+                    },
+                    {
+                      "x": 2,
+                      "y": 16,
+                      "label": "t₂"
+                    },
+                    {
+                      "x": 3,
+                      "y": 28,
+                      "label": "t₃"
+                    },
+                    {
+                      "x": 6,
+                      "y": 64,
+                      "label": "Target = 64"
+                    }
                   ],
                   "texts": [
-                    { "x": 3.5, "y": 70, "text": "Term progression reaching 64" }
+                    {
+                      "x": 3.5,
+                      "y": 70,
+                      "text": "Term progression reaching 64"
+                    }
                   ]
                 }
               }
@@ -368,13 +504,33 @@
                 "purpose": "Illustrate AP sum S₃₀ = (30 ÷ 2)(a + l) = 1665 using sample staircase bars.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "First (a₁)", "value": 12, "color": "#38bdf8" },
-                    { "label": "10th", "value": 39, "color": "#38bdf8" },
-                    { "label": "20th", "value": 69, "color": "#38bdf8" },
-                    { "label": "30th (l)", "value": 99, "color": "#22c55e" }
+                    {
+                      "label": "First (a₁)",
+                      "value": 12,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "10th",
+                      "value": 39,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "20th",
+                      "value": 69,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "30th (l)",
+                      "value": 99,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.5, "y": 110, "text": "n = 30, S₃₀ = 15 × (a₁ + a₃₀) = 1665" }
+                    {
+                      "x": 2.5,
+                      "y": 110,
+                      "text": "n = 30, S₃₀ = 15 × (a₁ + a₃₀) = 1665"
+                    }
                   ]
                 }
               }
@@ -396,12 +552,28 @@
                 "mafs_graph_config": {
                   "formula": "5*x - 18",
                   "points": [
-                    { "x": 1, "y": -13, "label": "a₁ = −13" },
-                    { "x": 2, "y": -8, "label": "a₂ = −8" },
-                    { "x": 3, "y": -3, "label": "a₃ = −3" }
+                    {
+                      "x": 1,
+                      "y": -13,
+                      "label": "a₁ = −13"
+                    },
+                    {
+                      "x": 2,
+                      "y": -8,
+                      "label": "a₂ = −8"
+                    },
+                    {
+                      "x": 3,
+                      "y": -3,
+                      "label": "a₃ = −3"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 2, "text": "Common difference d = +5" }
+                    {
+                      "x": 2,
+                      "y": 2,
+                      "text": "Common difference d = +5"
+                    }
                   ]
                 }
               }
@@ -452,15 +624,23 @@
               "search_image_query": "growing X square pattern arithmetic progression stages",
               "search_video_query": "arithmetic progression nth term formula class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 8.3 growing square cross pattern: Stage 1 (1 red square), Stage 2 (1 + 4 = 5), Stage 3 (9), Stage 4 (13), showing +4 green corner squares added at each stage → tₙ = 4n − 3."
+              "what_to_make": "Draw Fig. 8.3 growing square cross pattern: Stage 1 (1 red square), Stage 2 (1 + 4 = 5), Stage 3 (9), Stage 4 (13), showing +4 green corner squares added at each stage → tₙ = 4n − 3.",
+              "diagram_title": "Growing Square Cross Pattern",
+              "what_to_explain": "Observe how exactly 4 new squares are added at each stage, giving us our constant common difference d = 4.",
+              "timing_and_cue": "Step 1: Highlight the added corner pieces in green",
+              "easy_analogy": "Adding identical chairs around a growing banquet table setup."
             },
             {
               "concept_title": "Graphical Visualisation of an AP as a Linear Pattern",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "arithmetic progression points on straight line graph",
               "search_video_query": "visualising arithmetic progression on graph class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 8.4 points (1, 1), (2, 5), (3, 9), (4, 13), (5, 17) lying cleanly along the straight line y = 4x − 3 (x: 0 to 6, y: 0 to 20)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Fig. 8.4 points (1, 1), (2, 5), (3, 9), (4, 13), (5, 17) lying cleanly along the straight line y = 4x − 3 (x: 0 to 6, y: 0 to 20).",
+              "diagram_title": "AP Straight Line Graph",
+              "what_to_explain": "See how the discrete sequence dots fall perfectly on a straight line because our common difference acts like a constant slope!",
+              "timing_and_cue": "Step 2: Trace the straight line passing through all plotted points",
+              "easy_analogy": "Uniform stair steps rising at a fixed angle."
             },
             {
               "concept_title": "Derivation & Applications of Sₙ = n(n + 1) ÷ 2 (Āryabhaṭīya)",
@@ -468,9 +648,18 @@
               "search_image_query": "sum of first n natural numbers dot rectangle proof",
               "search_video_query": "sum of first n natural numbers visual proof",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 8.5 7 × 6 dot rectangle split by a zigzag staircase into pink (1 + 2 + 3 + 4 + 5 + 6) and green (6 + 5 + 4 + 3 + 2 + 1) halves showing 2S₆ = 6 × 7 → S₆ = 21."
+              "what_to_make": "Draw Fig. 8.5 7 × 6 dot rectangle split by a zigzag staircase into pink (1 + 2 + 3 + 4 + 5 + 6) and green (6 + 5 + 4 + 3 + 2 + 1) halves showing 2S₆ = 6 × 7 → S₆ = 21.",
+              "diagram_title": "Rectangular Dot Partition for Sums",
+              "what_to_explain": "Āryabhaṭa doubled the stair triangle and flipped it to form a neat rectangle, making area calculation effortless.",
+              "timing_and_cue": "Step 3: Show how two identical stair steps form a full rectangle",
+              "easy_analogy": "Stacking two identical triangular wood blocks to form a rectangular brick."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine booking a cab where the meter starts with a fixed base charge, then adds an equal amount for every kilometer traveled. That steady, uniform addition is the heartbeat of an Arithmetic Progression.",
+            "simple_rule_of_thumb": "AP means constant common difference d; add d every step!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -525,13 +714,33 @@
                 "mafs_graph_config": {
                   "formula": "5 * (0.75)^(x - 1)",
                   "points": [
-                    { "x": 1, "y": 5, "label": "t₁ = 5" },
-                    { "x": 2, "y": 3.75, "label": "t₂ = 3.75" },
-                    { "x": 3, "y": 2.8125, "label": "t₃ = 2.81" },
-                    { "x": 4, "y": 2.11, "label": "t₄ = 2.11" }
+                    {
+                      "x": 1,
+                      "y": 5,
+                      "label": "t₁ = 5"
+                    },
+                    {
+                      "x": 2,
+                      "y": 3.75,
+                      "label": "t₂ = 3.75"
+                    },
+                    {
+                      "x": 3,
+                      "y": 2.8125,
+                      "label": "t₃ = 2.81"
+                    },
+                    {
+                      "x": 4,
+                      "y": 2.11,
+                      "label": "t₄ = 2.11"
+                    }
                   ],
                   "texts": [
-                    { "x": 3, "y": 5.5, "text": "Geometric Decay r = 3 ÷ 4" }
+                    {
+                      "x": 3,
+                      "y": 5.5,
+                      "text": "Geometric Decay r = 3 ÷ 4"
+                    }
                   ]
                 }
               }
@@ -552,15 +761,62 @@
                 "purpose": "Plot rapidly growing GP tₙ = 2 × 3ⁿ⁻¹ over n = 1..4 to highlight exponential tripling.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 2, "label": "t₁ = 2" },
-                    { "x": 2, "y": 6, "label": "t₂ = 6" },
-                    { "x": 3, "y": 18, "label": "t₃ = 18" },
-                    { "x": 4, "y": 54, "label": "t₄ = 54" }
+                    {
+                      "x": 1,
+                      "y": 2,
+                      "label": "t₁ = 2"
+                    },
+                    {
+                      "x": 2,
+                      "y": 6,
+                      "label": "t₂ = 6"
+                    },
+                    {
+                      "x": 3,
+                      "y": 18,
+                      "label": "t₃ = 18"
+                    },
+                    {
+                      "x": 4,
+                      "y": 54,
+                      "label": "t₄ = 54"
+                    }
                   ],
                   "segments": [
-                    { "from": [1, 2], "to": [2, 6], "color": "#38bdf8" },
-                    { "from": [2, 6], "to": [3, 18], "color": "#38bdf8" },
-                    { "from": [3, 18], "to": [4, 54], "color": "#22c55e", "label": "× 3 each step" }
+                    {
+                      "from": [
+                        1,
+                        2
+                      ],
+                      "to": [
+                        2,
+                        6
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        2,
+                        6
+                      ],
+                      "to": [
+                        3,
+                        18
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        3,
+                        18
+                      ],
+                      "to": [
+                        4,
+                        54
+                      ],
+                      "color": "#22c55e",
+                      "label": "× 3 each step"
+                    }
                   ]
                 }
               }
@@ -581,19 +837,94 @@
                 "purpose": "Plot Tower of Hanoi recurrence Tₙ = 2ⁿ − 1 for n = 1..6 reaching T₆ = 63 moves.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 1, "label": "T₁ = 1" },
-                    { "x": 2, "y": 3, "label": "T₂ = 3" },
-                    { "x": 3, "y": 7, "label": "T₃ = 7" },
-                    { "x": 4, "y": 15, "label": "T₄ = 15" },
-                    { "x": 5, "y": 31, "label": "T₅ = 31" },
-                    { "x": 6, "y": 63, "label": "T₆ = 63" }
+                    {
+                      "x": 1,
+                      "y": 1,
+                      "label": "T₁ = 1"
+                    },
+                    {
+                      "x": 2,
+                      "y": 3,
+                      "label": "T₂ = 3"
+                    },
+                    {
+                      "x": 3,
+                      "y": 7,
+                      "label": "T₃ = 7"
+                    },
+                    {
+                      "x": 4,
+                      "y": 15,
+                      "label": "T₄ = 15"
+                    },
+                    {
+                      "x": 5,
+                      "y": 31,
+                      "label": "T₅ = 31"
+                    },
+                    {
+                      "x": 6,
+                      "y": 63,
+                      "label": "T₆ = 63"
+                    }
                   ],
                   "segments": [
-                    { "from": [1, 1], "to": [2, 3], "color": "#38bdf8" },
-                    { "from": [2, 3], "to": [3, 7], "color": "#38bdf8" },
-                    { "from": [3, 7], "to": [4, 15], "color": "#38bdf8" },
-                    { "from": [4, 15], "to": [5, 31], "color": "#38bdf8" },
-                    { "from": [5, 31], "to": [6, 63], "color": "#f59e0b", "label": "Tₙ = 2ⁿ − 1" }
+                    {
+                      "from": [
+                        1,
+                        1
+                      ],
+                      "to": [
+                        2,
+                        3
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        2,
+                        3
+                      ],
+                      "to": [
+                        3,
+                        7
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        3,
+                        7
+                      ],
+                      "to": [
+                        4,
+                        15
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        4,
+                        15
+                      ],
+                      "to": [
+                        5,
+                        31
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        5,
+                        31
+                      ],
+                      "to": [
+                        6,
+                        63
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Tₙ = 2ⁿ − 1"
+                    }
                   ]
                 }
               }
@@ -656,7 +987,11 @@
               "search_image_query": "doubling square tile pattern geometric progression",
               "search_video_query": "geometric progression nth term formula class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 8.6 growing green square grid: Stage 1 (3 squares), Stage 2 (6), Stage 3 (12), Stage 4 (24) with ×2 arrows between stages → tₙ = 3 × 2ⁿ⁻¹."
+              "what_to_make": "Draw Fig. 8.6 growing green square grid: Stage 1 (3 squares), Stage 2 (6), Stage 3 (12), Stage 4 (24) with ×2 arrows between stages → tₙ = 3 × 2ⁿ⁻¹.",
+              "diagram_title": "Growing Square Grid with Multipliers",
+              "what_to_explain": "Instead of adding squares, we double the entire collection at each stage, scaling up exponentially.",
+              "timing_and_cue": "Step 1: Point out the multiplication arrows between stages",
+              "easy_analogy": "Cell division in biological bacteria doubling every hour."
             },
             {
               "concept_title": "Fractals & GPs: Sierpiński Triangle & Sierpiński Square Carpet",
@@ -664,25 +999,42 @@
               "search_image_query": "sierpinski triangle fractal stages 0 to 3",
               "search_video_query": "sierpinski triangle geometric progression fractal",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 8.7 Stages 0, 1, 2, 3 of Sierpiński Triangle with annotations: Count = 1, 3, 9, 27 (3ⁿ) and Shaded Area = 1, 3÷4, 9÷16, 27÷64 ((3÷4)ⁿ)."
+              "what_to_make": "Draw Fig. 8.7 Stages 0, 1, 2, 3 of Sierpiński Triangle with annotations: Count = 1, 3, 9, 27 (3ⁿ) and Shaded Area = 1, 3÷4, 9÷16, 27÷64 ((3÷4)ⁿ).",
+              "diagram_title": "Sierpiński Triangle Fractal Stages",
+              "what_to_explain": "As we punch out holes repeatedly, the remaining shaded area shrinks by a constant fractional ratio, forming a fractal.",
+              "timing_and_cue": "Step 2: Highlight the fractional area reduction at each stage",
+              "easy_analogy": "Folding and cutting a paper kolam or rangoli pattern."
             },
             {
               "concept_title": "Graphical Visualisation of GP Growth (r > 1) vs Decay (0 < r < 1)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "geometric progression exponential growth decay curve graph",
               "search_video_query": "graph of geometric progression vs arithmetic progression",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot two curves matching Fig. 8.10: (A) GP Growth points (0, 1), (1, 3), (2, 9), (3, 27), (4, 81) along y = 3ˣ, and (B) GP Decay points (0, 1), (1, 0.75), (2, 0.56), (3, 0.42), (4, 0.32) along y = (0.75)ˣ approaching 0."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot two curves matching Fig. 8.10: (A) GP Growth points (0, 1), (1, 3), (2, 9), (3, 27), (4, 81) along y = 3ˣ, and (B) GP Decay points (0, 1), (1, 0.75), (2, 0.56), (3, 0.42), (4, 0.32) along y = (0.75)ˣ approaching 0.",
+              "diagram_title": "GP Growth and Decay Curves",
+              "what_to_explain": "Notice how curve A shoots up sky-high while curve B flattens out smoothly toward zero as x increases.",
+              "timing_and_cue": "Step 3: Contrast the upward skyrocketing curve with the downward settling decay curve",
+              "easy_analogy": "Compound interest savings growth vs radioactive medicine decay in the bloodstream."
             },
             {
               "concept_title": "Real-World GP Models (Bouncing Ball, Bacteria) & Tower of Hanoi Puzzle",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "bouncing ball heights geometric decay graph",
               "search_video_query": "tower of hanoi recursive formula 2 power n minus 1",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 8.11 bouncing ball stem graph: (0, 24), (1, 18), (2, 13.5), (3, 10.125), (4, 7.59), (5, 5.70), (6, 4.27), (7, 3.20) with dashed horizontal threshold line at y = 4 ft (1 ÷ 6 of 24 ft)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Fig. 8.11 bouncing ball stem graph: (0, 24), (1, 18), (2, 13.5), (3, 10.125), (4, 7.59), (5, 5.70), (6, 4.27), (7, 3.20) with dashed horizontal threshold line at y = 4 ft (1 ÷ 6 of 24 ft).",
+              "diagram_title": "Bouncing Ball Stem Graph",
+              "what_to_explain": "Each bounce height drops by a fixed fraction, forming a decreasing geometric sequence that eventually dips below our threshold line.",
+              "timing_and_cue": "Step 4: Trace the bouncing peaks descending toward the threshold line",
+              "easy_analogy": "A tennis ball bouncing on a hard concrete courtyard floor."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a viral video message shared on WhatsApp: one person sends it to three friends, who each send it to three more. That explosive multiplication is the magic of Geometric Progressions.",
+            "simple_rule_of_thumb": "GP means constant common ratio r; multiply by r every step!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

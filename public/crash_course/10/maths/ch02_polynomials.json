@@ -123,7 +123,8 @@
               "Conclude 0 zeroes"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Polynomials Ch 2\"] --> B[\"Session 1: Degrees and Zeroes\"]\nA --> C[\"Session 2: Coefficients and Relationships\"]\nB --> B1[\"Algebraic Zero vs x-Intercept\"]\nB --> B2[\"Parabola Orientation\"]\nB --> B3[\"Max Zero Bound (Degree n)\"]\nC --> C1[\"Factorisation Techniques\"]\nC --> C2[\"Sum & Product Identities\"]\nC --> C3[\"Reconstructing Quadratics\"]\nC --> C4[\"Symmetric Root Expressions\"]"
       },
       "modules": [
         {
@@ -233,7 +234,33 @@
               "search_image_query": "graph y = x² - 3x - 4 parabola",
               "search_video_query": "geometrical meaning of zeroes of polynomial",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x² − 3x − 4 on x ∈ [−3, 6], y ∈ [−7, 7]; highlight x-intercepts (−1, 0) and (4, 0) as zeroes, y-intercept (0, −4) as non-zero, and vertex (1.5, −6.25)."
+              "what_to_make": "Plot y = x² − 3x − 4 on x ∈ [−3, 6], y ∈ [−7, 7]; highlight x-intercepts (−1, 0) and (4, 0) as zeroes, y-intercept (0, −4) as non-zero, and vertex (1.5, −6.25).",
+              "diagram_title": "Plot of y = x² - 3x - 4",
+              "what_to_explain": "Notice how the curve cuts the x-axis at x = -1 and x = 4; these are our exact zeroes, whereas the y-intercept at (0, -4) does not count as a zero.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a swing reaching the ground level at two exact moments during its arc.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  6
+                ],
+                "range": [
+                  -7,
+                  7
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      0
+                    ],
+                    "to": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Parabola Orientation & Three Zero Cases (2, 1, or 0 Zeroes)",
@@ -241,9 +268,52 @@
               "search_image_query": "quadratic parabola three cases zeroes graph",
               "search_video_query": "parabola zeroes cases class 10 maths",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x² − 4 (2 zeroes), y = (x − 2)² (1 tangent zero), y = x² + 2 (0 zeroes), and y = −x² + 4 (downward opening)."
+              "what_to_make": "Plot y = x² − 4 (2 zeroes), y = (x − 2)² (1 tangent zero), y = x² + 2 (0 zeroes), and y = −x² + 4 (downward opening).",
+              "diagram_title": "Three Parabola Scenarios",
+              "what_to_explain": "Depending on whether the discriminant is positive, zero, or negative, the parabola either crosses twice, touches once as a tangent, or floats entirely above/below the x-axis.",
+              "timing_and_cue": "Step 2: Compare the three visual cases side by side",
+              "easy_analogy": "Like a cricket ball bouncing twice, touching the turf once, or flying clean over the stumps.",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  4
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Maximum Zero Bound for Degree-n Polynomials",
+              "diagram_title": "Degree n Polynomial Bound",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Polynomial Degree n\"] --> B[\"Linear (Degree 1)\"]\nA --> C[\"Quadratic (Degree 2)\"]\nA --> D[\"Cubic (Degree 3)\"]\nB --> B1[\"At most 1 Zero\"]\nC --> C1[\"At most 2 Zeroes\"]\nD --> D1[\"At most 3 Zeroes\"]",
+              "what_to_explain": "The degree of the polynomial sets the maximum number of times the wiggle can turn around and cross the x-axis.",
+              "timing_and_cue": "Step 3: Summarise the degree rule",
+              "easy_analogy": "A car with gear n can take at most n hairpin turns on a mountain road.",
+              "search_image_query": "polynomial degree and zeroes rule",
+              "search_video_query": "animated short video polynomial degree n zeroes"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a metro train stopping at platforms along a track; the stations where the train touches the ground level represent the zeroes where y becomes zero! Just like checking your wallet balance at specific milestones, finding zeroes tells you exactly where the graph crosses the x-axis.",
+            "simple_rule_of_thumb": "Zeroes of a polynomial are simply the x-coordinates where the curve crosses or kisses the x-axis!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -366,7 +436,11 @@
               "search_image_query": "factorising quadratic polynomials decision tree",
               "search_video_query": "zeroes and coefficients quadratic polynomial class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "3-branch flowchart: Standardise ax² + bx + c → c = 0 (factor out x, one zero is 0) | b = 0 (use a² − b², zeroes ±√(c/a)) | all terms present (middle-term split p + q = b, pq = ac)."
+              "what_to_make": "3-branch flowchart: Standardise ax² + bx + c → c = 0 (factor out x, one zero is 0) | b = 0 (use a² − b², zeroes ±√(c/a)) | all terms present (middle-term split p + q = b, pq = ac).",
+              "diagram_title": "Quadratic Factorisation Flow",
+              "what_to_explain": "Choose your factorisation weapon based on whether the constant term or middle term is missing.",
+              "timing_and_cue": "Step 1: Outline the roadmap for factorising",
+              "easy_analogy": "Different locks require different keys: master keys for standard forms and simple tricks for incomplete forms."
             },
             {
               "concept_title": "Sum & Product Identities (α + β = −b/a, αβ = c/a)",
@@ -374,9 +448,42 @@
               "search_image_query": "quadratic zeroes coefficients verification table",
               "search_video_query": "relationship between zeroes and coefficients",
               "diagram_type": "table",
-              "what_to_make": "Verification table for x² + 7x + 10, x² − 3, 4u² + 8u, and 6x² − 7x − 3 showing Standard Form, (a, b, c), Zeroes, α + β vs −b/a, and αβ vs c/a."
+              "what_to_make": "Verification table for x² + 7x + 10, x² − 3, 4u² + 8u, and 6x² − 7x − 3 showing Standard Form, (a, b, c), Zeroes, α + β vs −b/a, and αβ vs c/a.",
+              "diagram_title": "Verification Table",
+              "what_to_explain": "This table proves that algebraic coefficients always predict the sum and product of zeroes without even finding the zeroes first.",
+              "timing_and_cue": "Step 2: Fill out the verification table row by row",
+              "easy_analogy": "Like checking wholesale price vs retail receipt totals to verify the ledger balances."
+            },
+            {
+              "concept_title": "Reconstructing a Quadratic Polynomial from Sum & Product",
+              "diagram_title": "Polynomial Reconstruction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given Sum S and Product P\"] --> B[\"Write Formula p(\"x\") = k(\"x² - Sx + P\")\"]\nB --> C[\"Substitute values of S and P\"]\nC --> D[\"Simplify fraction coefficients if needed\"]",
+              "what_to_explain": "When you are given the sum and product directly, just plug them into our template formula.",
+              "timing_and_cue": "Step 3: Formulate the equation from given totals",
+              "easy_analogy": "Rebuilding a recipe given only the total flour weight and sugar-to-flour ratio.",
+              "search_image_query": "find quadratic polynomial sum product",
+              "search_video_query": "animated short video construct quadratic polynomial"
+            },
+            {
+              "concept_title": "Symmetric Root Expressions & Parameter Problems",
+              "diagram_title": "Symmetric Roots Strategy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Target Expression e.g. α² + β²\"]\nB[\"Convert using identities: (α + β)² - 2αβ\"]\nC[\"Substitute -b/a and c/a directly\"]\nD[\"Compute final numerical value\"]",
+              "what_to_explain": "We manipulate complex root expressions so they only contain the sum and product terms we already know.",
+              "timing_and_cue": "Step 4: Solve tricky symmetric identities",
+              "easy_analogy": "Rewriting a complex currency exchange problem into simple base denominations.",
+              "search_image_query": "symmetric expressions of roots quadratic",
+              "search_video_query": "animated short video symmetric roots polynomial"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Splitting the middle term is like splitting a bill among friends at a restaurant so everyone's share multiplies to the total product and adds up to the total sum!",
+            "simple_rule_of_thumb": "Sum of zeroes = -b/a, Product of zeroes = c/a.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

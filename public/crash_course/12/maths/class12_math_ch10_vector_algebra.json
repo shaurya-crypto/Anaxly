@@ -116,7 +116,8 @@
               "θ = π ÷ 4 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Vector Algebra Class 12\"] --> B[\"Session 1: Fundamentals & Section Formula\"]\nA --> C[\"Session 2: Dot Product & Projections\"]\nD[\"Session 3: Cross Product & Areas\"] --> A\nB --> B1[\"Direction Cosines & Unit Vectors\"]\nB --> B2[\"Component Algebra & Collinearity\"]\nB --> B3[\"Internal & External Section Formulas\"]\nC --> C1[\"Dot Product & Orthogonality\"]\nC --> C2[\"Scalar Projection & Decomposition\"]\nC --> C3[\"Magnitude Identities\"]\nD --> D1[\"Cross Product & Determinants\"]\nD --> D2[\"Perpendicular Unit Vectors\"]\nD --> D3[\"Areas of Triangles & Parallelograms\"]"
       },
       "modules": [
         {
@@ -207,7 +208,11 @@
               "search_image_query": "3d position vector direction angles alpha",
               "search_video_query": "animated short video direction cosines ratios vector 3d",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Fig. 10.3: 3D cuboid from O to P(x, y, z) showing right triangle △OAP (∠OAP = 90°) where cos α = x ÷ r, cos β = y ÷ r, cos γ = z ÷ r and l² + m² + n² = 1."
+              "what_to_make": "Reproduce Fig. 10.3: 3D cuboid from O to P(x, y, z) showing right triangle △OAP (∠OAP = 90°) where cos α = x ÷ r, cos β = y ÷ r, cos γ = z ÷ r and l² + m² + n² = 1.",
+              "diagram_title": "3D Cuboid and Direction Angles",
+              "what_to_explain": "Notice how the three angles alpha, beta, and gamma anchor our vector to the axes, and their squared cosines always sum up to exactly 1.",
+              "timing_and_cue": "Step 1: Draw the 3D axis and cuboid before writing coordinate equations.",
+              "easy_analogy": "Like three guy-ropes holding up a circus tent, each pulling along one coordinate axis."
             },
             {
               "concept_title": "Component Algebra, Two-Point Vectors & Collinearity Check",
@@ -215,7 +220,11 @@
               "search_image_query": "triangle law parallelogram law vector addition",
               "search_video_query": "animated short video triangle parallelogram law vectors",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Figs. 10.8–10.9: Head-to-tail triangle sum a⃗ + b⃗, reversed −b⃗ giving a⃗ − b⃗, and parallelogram diagonal equivalence OA⃗ + OB⃗ = OC⃗."
+              "what_to_make": "Reproduce Figs. 10.8–10.9: Head-to-tail triangle sum a⃗ + b⃗, reversed −b⃗ giving a⃗ − b⃗, and parallelogram diagonal equivalence OA⃗ + OB⃗ = OC⃗.",
+              "diagram_title": "Head-to-Tail Triangle Addition and Parallelogram Law",
+              "what_to_explain": "We stack vectors head-to-tail like a relay race to find their net displacement.",
+              "timing_and_cue": "Step 2: Show triangle rule transition to parallelogram addition.",
+              "easy_analogy": "Walking two blocks east and three blocks north is the same net displacement as the diagonal shortcut."
             },
             {
               "concept_title": "Internal & External Section Formula (Ex 10.2 Q15–Q16 & Misc Q8–Q9)",
@@ -223,9 +232,18 @@
               "search_image_query": "vector section formula internal external division",
               "search_video_query": "section formula in vectors internal external class 12",
               "diagram_type": "shape",
-              "what_to_make": "Paired diagrams (Figs. 10.16–10.17): Origin O radiating a⃗, b⃗, r⃗ to P, Q, R with internal ratio m : n (r⃗ = (mb⃗ + na⃗) ÷ (m + n)) vs external ratio m : n (r⃗ = (mb⃗ − na⃗) ÷ (m − n))."
+              "what_to_make": "Paired diagrams (Figs. 10.16–10.17): Origin O radiating a⃗, b⃗, r⃗ to P, Q, R with internal ratio m : n (r⃗ = (mb⃗ + na⃗) ÷ (m + n)) vs external ratio m : n (r⃗ = (mb⃗ − na⃗) ÷ (m − n)).",
+              "diagram_title": "Internal vs External Division of Vectors",
+              "what_to_explain": "Internal division balances weights inside the segment like a seesaw, while external division balances them outside.",
+              "timing_and_cue": "Step 3: Contrast internal plus signs with external minus signs side by side.",
+              "easy_analogy": "A seesaw with weights at the ends (internal) versus a fishing rod hanging over a pulley (external)."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of finding your delivery location on a metro map using coordinates, where your distance from the origin is calculated just like a 3D position vector magnitude. Just as the total percentage of split expenses must balance out, direction cosines balance out in three dimensions so that l² + m² + n² = 1.",
+            "simple_rule_of_thumb": "A unit vector is just the original vector shrunk down to a pure direction of length 1 by dividing by its magnitude.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -327,7 +345,11 @@
               "search_image_query": "angle between vectors tail to tail",
               "search_video_query": "animated short video dot product angle perpendicular vectors",
               "diagram_type": "shape",
-              "what_to_make": "Three angle regimes for a⃗ · b⃗: Acute (0 ≤ θ < π÷2 ⇒ a⃗·b⃗ > 0), Right (θ = π÷2 ⇒ a⃗·b⃗ = 0), Obtuse (π÷2 < θ ≤ π ⇒ a⃗·b⃗ < 0), highlighting tail-to-tail alignment at vertex B."
+              "what_to_make": "Three angle regimes for a⃗ · b⃗: Acute (0 ≤ θ < π÷2 ⇒ a⃗·b⃗ > 0), Right (θ = π÷2 ⇒ a⃗·b⃗ = 0), Obtuse (π÷2 < θ ≤ π ⇒ a⃗·b⃗ < 0), highlighting tail-to-tail alignment at vertex B.",
+              "diagram_title": "Angle Regimes for Dot Product",
+              "what_to_explain": "The sign of the dot product tells us instantly if the angle between two vectors is acute, right, or obtuse.",
+              "timing_and_cue": "Step 1: Draw the three angle cases clearly highlighting the zero product at 90 degrees.",
+              "easy_analogy": "Like checking if two walls meet at a clean 90-degree right angle using a carpenter's square."
             },
             {
               "concept_title": "Scalar Projection & Orthogonal Decomposition (β⃗ = β⃗₁ + β⃗₂)",
@@ -335,7 +357,11 @@
               "search_image_query": "vector projection on line right triangle",
               "search_video_query": "animated short video projection of vector on line",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 10.20 + Example 30: Right triangle decomposing β⃗ into horizontal shadow β⃗₁ = λα⃗ along α⃗ and vertical drop β⃗₂ = β⃗ − β⃗₁ perpendicular to α⃗."
+              "what_to_make": "Draw Fig. 10.20 + Example 30: Right triangle decomposing β⃗ into horizontal shadow β⃗₁ = λα⃗ along α⃗ and vertical drop β⃗₂ = β⃗ − β⃗₁ perpendicular to α⃗.",
+              "diagram_title": "Shadow Projection and Perpendicular Component",
+              "what_to_explain": "We drop a shadow of the vector onto another and split it into parallel and perpendicular highway lanes.",
+              "timing_and_cue": "Step 2: Show the flashlight casting a shadow to explain scalar projection.",
+              "easy_analogy": "Sunlight casting a shadow of a tree branch directly onto the pavement below."
             },
             {
               "concept_title": "Dot-Product Magnitude Identities (|a⃗ + b⃗ + c⃗|² & |a⃗ ± b⃗|²)",
@@ -343,9 +369,18 @@
               "search_image_query": "vector magnitude dot product identities cheat",
               "search_video_query": "vector dot product identities class 12 maths",
               "diagram_type": "table",
-              "what_to_make": "Identity sheet: |a⃗ ± b⃗|² = |a⃗|² + |b⃗|² ± 2a⃗·b⃗; (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|²; |a⃗ + b⃗ + c⃗|² = ∑|a⃗|² + 2∑a⃗·b⃗; |a⃗ · b⃗| ≤ |a⃗||b⃗|."
+              "what_to_make": "Identity sheet: |a⃗ ± b⃗|² = |a⃗|² + |b⃗|² ± 2a⃗·b⃗; (a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|²; |a⃗ + b⃗ + c⃗|² = ∑|a⃗|² + 2∑a⃗·b⃗; |a⃗ · b⃗| ≤ |a⃗||b⃗|.",
+              "diagram_title": "Summary Identity Sheet",
+              "what_to_explain": "These algebraic identities expand vector magnitudes just like standard binomial squares in basic algebra.",
+              "timing_and_cue": "Step 3: Present these identities in a clean tabular cheat-sheet format.",
+              "easy_analogy": "Algebraic expansion formulas like (a + b)² = a² + b² + 2ab, but upgraded for directions in space."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine pushing a heavy shopping cart; only the component of your push force directed along the aisle actually moves the cart forward, which is exactly what a scalar projection calculates.",
+            "simple_rule_of_thumb": "If the dot product is zero, the vectors are perpendicular—like the corner of a square room.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -447,7 +482,11 @@
               "search_image_query": "right hand rule cyclic cross product",
               "search_video_query": "animated short video cross product right hand rule",
               "diagram_type": "shape",
-              "what_to_make": "Cyclic circle î → ĵ → k̂ → î (clockwise = +, counterclockwise = −) beside Fig. 10.23 showing a⃗ × b⃗ pointing up along +n̂ and b⃗ × a⃗ pointing down along −n̂."
+              "what_to_make": "Cyclic circle î → ĵ → k̂ → î (clockwise = +, counterclockwise = −) beside Fig. 10.23 showing a⃗ × b⃗ pointing up along +n̂ and b⃗ × a⃗ pointing down along −n̂.",
+              "diagram_title": "Cyclic Order and Right-Hand Screw Rule",
+              "what_to_explain": "Swapping the order in a cross product reverses the direction of the resulting perpendicular vector.",
+              "timing_and_cue": "Step 1: Demonstrate the right-hand rule with a clear circular cycle diagram.",
+              "easy_analogy": "Rotating a water tap clockwise versus counterclockwise to push water up or down."
             },
             {
               "concept_title": "Finding Perpendicular Vectors & Scaling via Dot-Product Constraint (Misc Q12)",
@@ -455,7 +494,11 @@
               "search_image_query": "perpendicular vector cross product scalar constraint",
               "search_video_query": "unit vector perpendicular to two vectors class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "3-step workflow: Compute n⃗ = a⃗ × b⃗ → If unit vector needed: ±n⃗ ÷ |n⃗| | If c⃗ · d⃗ = k given: set d⃗ = λn⃗, solve λ(c⃗ · n⃗) = k, multiply back!"
+              "what_to_make": "3-step workflow: Compute n⃗ = a⃗ × b⃗ → If unit vector needed: ±n⃗ ÷ |n⃗| | If c⃗ · d⃗ = k given: set d⃗ = λn⃗, solve λ(c⃗ · n⃗) = k, multiply back!",
+              "diagram_title": "Three-Step Perpendicular Scaling Workflow",
+              "what_to_explain": "We first find the perpendicular direction using cross product, then scale it precisely to satisfy any given dot-product constraint.",
+              "timing_and_cue": "Step 2: Walk through this modular 3-step calculation workflow step by step.",
+              "easy_analogy": "First finding the correct pipe direction, then adjusting the valve opening to match exact water pressure requirements."
             },
             {
               "concept_title": "Areas of Triangles, Parallelograms & Rectangles Using Cross Product",
@@ -463,9 +506,18 @@
               "search_image_query": "parallelogram triangle area cross product base",
               "search_video_query": "area of triangle parallelogram cross product class 12",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Figs. 10.26–10.27: Triangle ABC (height |a⃗| sin θ → Area = ½|a⃗ × b⃗|) beside Parallelogram ABCD (Area = |a⃗ × b⃗|)."
+              "what_to_make": "Reproduce Figs. 10.26–10.27: Triangle ABC (height |a⃗| sin θ → Area = ½|a⃗ × b⃗|) beside Parallelogram ABCD (Area = |a⃗ × b⃗|).",
+              "diagram_title": "Geometric Areas via Cross Product Magnitudes",
+              "what_to_explain": "The magnitude of the cross product of two side vectors gives the exact surface area of the parallelogram they span.",
+              "timing_and_cue": "Step 3: Connect the cross product magnitude directly to geometric area formulas.",
+              "easy_analogy": "Calculating the floor area of a tilted parking lot by multiplying adjacent side vectors."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of turning a screw with a screwdriver: your twisting motion (cross product) generates a forward thrust pointing straight out along the axis perpendicular to your hand.",
+            "simple_rule_of_thumb": "The cross product of two vectors gives a brand new vector pointing strictly perpendicular to both of them.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

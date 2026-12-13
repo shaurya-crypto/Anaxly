@@ -33,7 +33,15 @@
           "Business Risks: Nature and Causes",
           "Starting a Business: Basic Factors"
         ],
-        "summary_60s": "Business encompasses all economic activities connected with production, procurement, and sale of goods and services on a regular basis with the motive of earning profit by satisfying human needs. Historically, India was called Swaran Bhoomi and Swaran Dweep due to prosperous Silk Route and maritime trade, supported by indigenous banking instruments like Hundi and Chitties and major trade centres such as Pataliputra, Taxila, Surat, and Tamralipti. Economic activities are divided into Business, Profession, and Employment. Business activities fall into two broad categories: Industry (Primary: Extractive and Genetic; Secondary: Manufacturing and Construction; Tertiary: support services) and Commerce (Trade plus Auxiliaries to Trade such as Transport, Banking, Insurance, Warehousing, and Advertising and Public Relations, which remove hindrances of persons, place, time, risk, finance, and information). While profit is essential for survival, expansion, and reputation, a business must balance multiple objectives including market standing, innovation, productivity, physical and financial resources, and social responsibility. Every business faces speculative and pure risks arising from natural, human, economic, and other causes, where profit is the reward for risk taking. Starting a business requires careful planning across eight basic factors from selecting the line of business to tax planning and launching the enterprise.",
+        "summary_60s": [
+          "Business encompasses all economic activities connected with production, procurement, and sale of goods and services on a regular basis with the motive of earning profit by satisfying human needs.",
+          "Historically, India was called Swaran Bhoomi and Swaran Dweep due to prosperous Silk Route and maritime trade, supported by indigenous banking instruments like Hundi and Chitties and major trade centres such as Pataliputra, Taxila, Surat, and Tamralipti.",
+          "Economic activities are divided into Business, Profession, and Employment.",
+          "Business activities fall into two broad categories: Industry (Primary: Extractive and Genetic; Secondary: Manufacturing and Construction; Tertiary: support services) and Commerce (Trade plus Auxiliaries to Trade such as Transport, Banking, Insurance, Warehousing, and Advertising and Public Relations, which remove hindrances of persons, place, time, risk, finance, and information).",
+          "While profit is essential for survival, expansion, and reputation, a business must balance multiple objectives including market standing, innovation, productivity, physical and financial resources, and social responsibility.",
+          "Every business faces speculative and pure risks arising from natural, human, economic, and other causes, where profit is the reward for risk taking.",
+          "Starting a business requires careful planning across eight basic factors from selecting the line of business to tax planning and launching the enterprise."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between Dhani-jog Darshani Hundi and Jokhmi Muddati Hundi.",
@@ -96,7 +104,8 @@
               "Other causes: Political disturbances, mechanical failures such as bursting of boiler, and fluctuations in exchange rates."
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Class 11 Business Studies: Chapter 1 - Business, Trade & Commerce)):::root\n    Business Activities\n      Economic vs Non-Economic\n      Characteristics of Business\n      Comparison: Business, Profession, Employment\n    History of Trade & Commerce\n      Silk Route & Maritime Trade\n      Indigenous Banking\n        Hundi\n          Darshani\n          Muddati\n        Chitties\n      Ancient Trade Centres\n      Economic Liberalisation (1991)\n      Make in India\n    Classification of Business Activities\n      Industry\n        Primary (Extractive, Genetic)\n        Secondary (Manufacturing, Construction)\n        Tertiary (Support Services)\n      Commerce\n        Trade\n          Physical\n          Virtual\n        Auxiliaries to Trade\n          Transport\n          Banking\n          Insurance\n          Warehousing\n          Advertising & PR\n    Objectives of Business\n      Profit\n      Non-Profit Objectives\n    Business Risks\n      Nature of Risks\n      Causes of Risks (Natural, Human, Economic, Other)\n    Starting a Business\n      Entrepreneurship\n      Basic Factors"
       },
       "modules": [
         {
@@ -300,6 +309,109 @@
             "Recall at least 6 major ancient Indian trade centres and their primary exports or roles.",
             "Classify any given human activity into economic or non-economic with valid NCERT reasoning.",
             "Compare Business, Profession, and Employment across all 9 bases from the NCERT table."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think about your family's monthly grocery list – that's business! And how your uncle sends money home using a simple chit or a quick UPI transfer? That's the ancient 'Hundi' and modern banking, both helping trade flow smoothly.",
+            "simple_rule_of_thumb": "Business is about regular buying/selling for profit, while profession is expert advice, and employment is working for someone else.",
+            "board_flow": "Step 1 Visual: Draw a timeline from ancient India (Silk Route) to today's Make in India. -> Step 2 Core Rule: Business is selling goods/services regularly for profit; Profession is expert service; Employment is salary for work. -> Step 3 Example Check: Is a shopkeeper running a business, a doctor a professional, or a teacher employed?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Silk Route and Maritime Trade",
+              "diagram_title": "Ancient Trade Routes of India",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Map showing Silk Route and Maritime sea lanes",
+              "what_to_make": "An SVG map highlighting the Silk Road passing through India and major sea routes connecting India to East Asia, Middle East, and Europe.",
+              "what_to_explain": "See here? This ancient Silk Route and these sea lanes show how India traded spices and textiles globally, making us rich!",
+              "timing_and_cue": "Step 1: Show map before discussing ancient trade centres.",
+              "easy_analogy": "Like today's Amazon or Flipkart delivering goods across India, these routes were ancient India's delivery network to the world.",
+              "search_image_query": "Ancient Silk Road map India",
+              "search_video_query": "animated short video ancient Silk Road"
+            },
+            {
+              "concept_title": "Indigenous Banking System: Hundi and Chitties",
+              "diagram_title": "How Hundis Worked (Simple Flow)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Merchant A wants to pay Merchant B in another city\"] --> B[\"Merchant A gives money & Hundi to Banker/Shroff\"];\nB --> C[\"Banker issues Hundi (Bill of Exchange)\"];\nC --> D[\"Hundi sent to Banker's agent in B's city\"];\nD --> E[\"Agent pays Merchant B (after maturity for Muddati)\"];",
+              "what_to_explain": "This Hundi was like a cheque, allowing safe money transfer without carrying cash, a very early banking system!",
+              "timing_and_cue": "Step 1: Draw this flow after discussing trade routes.",
+              "easy_analogy": "It's like giving your friend money to give to another friend in a different town, with a note saying who gets what and when.",
+              "search_image_query": "Indian Hundi bill of exchange",
+              "search_video_query": "animated short video Indian Hundi"
+            },
+            {
+              "concept_title": "Seven Types of Hundi (Darshani and Muddati)",
+              "diagram_title": "Hundi Types: On-Demand vs. Time-Based",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Darshani and Muddati Hundis",
+              "what_to_make": "Hundi Type | Payment Timing | Analogy\n---|---|---\nDarshani Hundi | Payable on Sight (immediately) | UPI payment instantly\nMuddati Hundi | Payable after a specific period (e.g., 30 days) | A post-dated cheque or a loan repayment schedule",
+              "what_to_explain": "Darshani Hundis were paid instantly, like a UPI payment, while Muddati Hundis were like loans, paid after some time.",
+              "timing_and_cue": "Step 1: Present table after explaining basic Hundi flow.",
+              "easy_analogy": "Darshani is like paying cash at the counter; Muddati is like paying EMI for a phone.",
+              "search_image_query": "Darshani Hundi Muddati Hundi",
+              "search_video_query": "animated short video Hundi types"
+            },
+            {
+              "concept_title": "Major Ancient Indian Trade Centres",
+              "diagram_title": "Map of Ancient Indian Trade Hubs",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "Map",
+              "what_to_make": "Map ancient Indian trade centres",
+              "what_to_explain": "Look at these dots – Pataliputra, Taxila, Surat! These were bustling ancient cities, like India's old Wall Streets and global ports.",
+              "timing_and_cue": "Step 1: Show map after discussing trade routes.",
+              "easy_analogy": "These were like the major railway stations or airports of ancient India, connecting everyone.",
+              "search_image_query": "Ancient Indian trade centres map",
+              "search_video_query": "animated short video ancient Indian cities"
+            },
+            {
+              "concept_title": "Economic Liberalisation (1991) and Make in India",
+              "diagram_title": "India's Economic Journey: Pre- and Post-1991",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pre-1991: Controlled Economy (License Raj)\"] --> B[\"1991 Liberalisation: Opening Up (FDI, Privatisation, Globalisation)\"];\nB --> C[\"Post-1991: Market Reforms & Growth\"];\nC --> D[\"Make in India Initiative: Boost Domestic Manufacturing\"];",
+              "what_to_explain": "Before 1991, it was tough to start businesses. Liberalisation opened India to the world, and 'Make in India' encourages us to build more here!",
+              "timing_and_cue": "Step 1: Draw this timeline after discussing ancient trade.",
+              "easy_analogy": "It's like India finally opened its doors to let new ideas and businesses come in and grow.",
+              "search_image_query": "India economic liberalisation 1991",
+              "search_video_query": "animated short video India economic reforms"
+            },
+            {
+              "concept_title": "Economic vs Non-Economic Activities",
+              "diagram_title": "Activities: Earning Money vs. Not",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Economic and Non-Economic Activities",
+              "what_to_make": "Activity Type | Motive | Example\n---|---|---\nEconomic | To earn income/livelihood | A shopkeeper selling clothes\nNon-Economic | To satisfy emotional/social needs | A mother cooking for her family",
+              "what_to_explain": "Economic activities are done for money, like your father's job. Non-economic are for love or duty, like helping a neighbour.",
+              "timing_and_cue": "Step 1: Introduce this distinction early in the module.",
+              "easy_analogy": "Economic is like earning pocket money; Non-economic is like playing with friends for fun.",
+              "search_image_query": "Economic non-economic activities",
+              "search_video_query": "animated short video economic non-economic activities"
+            },
+            {
+              "concept_title": "Seven Characteristics of Business Activities",
+              "diagram_title": "What Makes Something a 'Business'?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Activity\"] --> B(\"Regularity of Transactions\");\nB --> C(\"Profit Earning Motive\");\nC --> D(\"Risk of Loss\");\nD --> E(\"Uncertainty of Returns\");\nE --> F(\"Production/Procurement of Goods/Services\");\nF --> G(\"Sale/Exchange of Goods/Services\");\nG --> H(\"Satisfying Human Needs\");",
+              "what_to_explain": "A business must regularly sell things, aim for profit, face risks, and satisfy customer needs – like a chaiwala serving tea daily.",
+              "timing_and_cue": "Step 1: Draw this after defining business.",
+              "easy_analogy": "It's like the recipe for a business: you need all these ingredients like regular sales, profit goal, and risk!",
+              "search_image_query": "characteristics of business",
+              "search_video_query": "animated short video characteristics of business"
+            },
+            {
+              "concept_title": "Comparison of Business, Profession, and Employment",
+              "diagram_title": "Business vs. Profession vs. Employment",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Business, Profession, and Employment",
+              "what_to_make": "Feature | Business | Profession | Employment\n---|---|---|---\nBasis of Entry | Investment | Expertise & Qualification | Contractual Relationship\nReward | Profit | Fees | Salary\nRisk | High | Moderate | Low/None\nCapital Required | Varies (often high) | Moderate | None/Minimal\nExample | Kirana Store Owner | Doctor | Bank Clerk",
+              "what_to_explain": "Business earns profit with risk, profession earns fees with expertise, and employment earns salary for working for others.",
+              "timing_and_cue": "Step 1: Present this table after discussing characteristics.",
+              "easy_analogy": "Business is like starting your own food stall; Profession is like being a hired chef; Employment is like working in a restaurant's kitchen.",
+              "search_image_query": "Business profession employment comparison",
+              "search_video_query": "animated short video business profession employment"
+            }
           ]
         },
         {
@@ -480,6 +592,97 @@
             "Classify any business unit into Primary (Extractive or Genetic), Secondary (Analytical, Synthetical, Processing, Assembling, or Construction), or Tertiary.",
             "Match all six hindrances in exchange to the exact component of Commerce that removes each hindrance.",
             "Distinguish clearly between Trade and Commerce, and between Advertising and Public Relations."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a factory making biscuits – that's industry. Then, selling those biscuits to shops and finally to you – that's commerce! Commerce is the bridge connecting the factory to your plate.",
+            "simple_rule_of_thumb": "Industry makes goods, Commerce sells them, Trade is the actual buying/selling, and Auxiliaries help the process run smoothly.",
+            "board_flow": "Step 1 Visual: Draw a factory (Industry) -> Shop (Trade) -> Customer (Commerce). -> Step 2 Core Rule: Industry produces, Commerce facilitates exchange. -> Step 3 Example Check: Is making a phone 'Industry' or 'Commerce'?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Industry: Primary, Secondary, and Tertiary",
+              "diagram_title": "The Three Levels of Industry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Industry\"] --> B(\"Primary: Raw Materials\");\nB --> C{\"Extractive (Mining)\nGenetic (Farming)\"};\nB --> D(\"Secondary: Finished Goods\");\nD --> E{\"Manufacturing (Cars, Clothes)\nConstruction (Buildings)\"};\nD --> F(\"Tertiary: Services\");\nF --> G{\"Transport, Banking, etc.\"};",
+              "what_to_explain": "Primary industry gets raw materials like coal, Secondary makes products like cars from steel, and Tertiary provides services like banking.",
+              "timing_and_cue": "Step 1: Draw this hierarchy after introducing classification.",
+              "easy_analogy": "Primary is like farming vegetables, Secondary is like cooking them into a meal, Tertiary is like delivering the meal to your home.",
+              "search_image_query": "Types of industry primary secondary tertiary",
+              "search_video_query": "animated short video types of industry"
+            },
+            {
+              "concept_title": "Primary Industries: Extractive and Genetic",
+              "diagram_title": "Getting Nature's Gifts: Primary Industries",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Extractive and Genetic Industries",
+              "what_to_make": "Industry Type | Description | Example\n---|---|---\nExtractive | Obtaining resources from nature | Mining coal, Fishing in the sea\nGenetic | Reproduction/breeding of plants & animals | Poultry farming, Horticulture",
+              "what_to_explain": "Extractive industries take from nature (like mining), while Genetic industries involve breeding and growing (like farming).",
+              "timing_and_cue": "Step 1: Show this table after the main Industry chart.",
+              "easy_analogy": "Extractive is like digging for treasure; Genetic is like planting seeds and raising puppies.",
+              "search_image_query": "Extractive genetic primary industries",
+              "search_video_query": "animated short video primary industries"
+            },
+            {
+              "concept_title": "Secondary Industries: Manufacturing (4 types) and Construction",
+              "diagram_title": "Making Things Happen: Secondary Industries",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Secondary Industry\"] --> B(\"Manufacturing\");\nB --> C{\"Assembly (Cars)\nAnalytical (Oil Refining)\nProcessing (Sugar)\nSynthetic (Cement)\"};\nA --> D(\"Construction\");\nD --> E(\"Building Roads, Bridges, Houses\");",
+              "what_to_explain": "Manufacturing turns raw materials into goods, like refining oil or assembling cars. Construction builds things like roads and buildings.",
+              "timing_and_cue": "Step 1: Show after Primary Industries.",
+              "easy_analogy": "Manufacturing is like a chef making a dish from ingredients; Construction is like an architect building a house.",
+              "search_image_query": "Manufacturing construction secondary industries",
+              "search_video_query": "animated short video secondary industries"
+            },
+            {
+              "concept_title": "Commerce as Link between Producers and Consumers",
+              "diagram_title": "Commerce: The Great Connector",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG diagram showing flow",
+              "what_to_make": "An SVG showing Producer -> (Transport, Banking, etc.) -> Wholesaler -> (Advertising) -> Retailer -> (Transport) -> Consumer, with Commerce encompassing all arrows.",
+              "what_to_explain": "Commerce is the bridge! It uses transport, banking, and advertising to connect the factory (producer) to you (consumer).",
+              "timing_and_cue": "Step 1: Draw this central diagram after Industry.",
+              "easy_analogy": "It's like the delivery person and the online app connecting you to your favourite restaurant's food.",
+              "search_image_query": "Commerce producer consumer link",
+              "search_video_query": "animated short video role of commerce"
+            },
+            {
+              "concept_title": "Six Hindrances Removed by Commerce",
+              "diagram_title": "Commerce: Solving Trade Problems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Hindrance: Person\"] --> B(\"Trade: Exchange\");\nA[\"Hindrance: Place\"] --> C(\"Transport\");\nA[\"Hindrance: Time\"] --> D(\"Warehousing\");\nA[\"Hindrance: Risk\"] --> E(\"Insurance\");\nA[\"Hindrance: Finance\"] --> F(\"Banking\");\nA[\"Hindrance: Information\"] --> G(\"Advertising\");",
+              "what_to_explain": "Commerce removes problems: Trade connects people, Transport moves goods, Warehousing stores them, Insurance covers risk, Banking provides money, and Advertising informs.",
+              "timing_and_cue": "Step 1: Draw this after the Commerce connector diagram.",
+              "easy_analogy": "Think of it as a 'problem solver' toolkit for business: Transport is the bike, Banking is the wallet, Insurance is the safety net.",
+              "search_image_query": "hindrances removed by commerce",
+              "search_video_query": "animated short video commerce hindrances"
+            },
+            {
+              "concept_title": "Trade: Physical and Virtual Exchange",
+              "diagram_title": "Trade: Buying & Selling",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Physical and Virtual Trade",
+              "what_to_make": "Trade Type | Description | Example\n---|---|---\nPhysical Trade | Direct exchange of goods | Buying vegetables at a local market\nVirtual Trade (E-commerce) | Exchange via electronic networks | Ordering a book online via Amazon",
+              "what_to_explain": "Physical trade is like buying from a shop; Virtual trade is like online shopping on Flipkart or Amazon.",
+              "timing_and_cue": "Step 1: Show this after the hindrances.",
+              "easy_analogy": "Physical is like a face-to-face swap meet; Virtual is like a digital marketplace.",
+              "search_image_query": "Physical trade virtual trade",
+              "search_video_query": "animated short video types of trade"
+            },
+            {
+              "concept_title": "Auxiliaries to Trade: Transport, Banking, Insurance, Warehousing, Advertising and PR",
+              "diagram_title": "The Support System of Trade (Auxiliaries)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Auxiliaries to Trade\"] --> B(\"Transport: Moves Goods\");\nB --> C(\"Banking: Provides Finance\");\nC --> D(\"Insurance: Covers Risk\");\nD --> E(\"Warehousing: Stores Goods\");\nE --> F(\"Advertising/PR: Promotes Sales\");",
+              "what_to_explain": "These are the helpers: Transport moves things, Banking gives money, Insurance protects, Warehousing stores, and Advertising tells people about it.",
+              "timing_and_cue": "Step 1: Draw this after explaining the hindrances they solve.",
+              "easy_analogy": "Think of a cricket team: Industry is the batsman, Trade is scoring runs, and Auxiliaries are the fielders, coach, and physio helping the team win!",
+              "search_image_query": "Auxiliaries to trade",
+              "search_video_query": "animated short video auxiliaries to trade"
+            }
           ]
         },
         {
@@ -689,6 +892,124 @@
             "Distinguish Speculative Risks from Pure Risks and classify real-world events into Natural, Human, Economic, and Other causes.",
             "Analyse the Dipak Bharali 'Chaneki' case study in terms of Innovation, Productivity, and Multiple Objectives.",
             "List and explain all 8 basic factors for starting a business enterprise."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Why does a shopkeeper sell things? For profit! But is profit the *only* reason? No, they also care about customers and society. Business risks are like expecting rain during a cricket match – you prepare!",
+            "simple_rule_of_thumb": "Businesses aim for profit but also serve society, employees, and customers, while managing risks that are uncertain and unavoidable.",
+            "board_flow": "Step 1 Visual: Draw a 'Profit' symbol ($) with other goals like 'Customer Satisfaction' around it. -> Step 2 Core Rule: Businesses need profit but also have social & other objectives; risks are natural and must be managed. -> Step 3 Example Check: Is a company donating to charity a profit motive or a social objective?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Profit as Excess of Revenue over Cost",
+              "diagram_title": "Profit = Selling Price - Cost Price",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Graph showing Revenue and Cost lines",
+              "what_to_make": "A graph with Quantity on X-axis and Amount on Y-axis. Plot Revenue line (starts at 0, slopes up) and Cost line (starts above 0, slopes up). The gap between them is Profit.",
+              "what_to_explain": "Profit is simply how much extra money you make after covering all your costs. See this gap? That's the profit!",
+              "timing_and_cue": "Step 1: Draw this graph before listing objectives.",
+              "easy_analogy": "If you sell lemonade for ₹10 (revenue) and it cost ₹4 to make (cost), your profit is ₹6.",
+              "search_image_query": "Profit revenue cost graph",
+              "search_video_query": "animated short video profit calculation",
+              "interactive_math_formula": "Profit = Revenue - Cost",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "label": "Cost",
+                    "to": [
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "label": "Revenue",
+                    "to": [
+                      10,
+                      120
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Why Profit Cannot Be the Sole Objective",
+              "diagram_title": "Beyond Profit: Other Business Goals",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Profit is Essential\"] --> B(\"But Not the Only Goal\");\nB --> C(\"Survival\");\nB --> D(\"Growth\");\nB --> E(\"Customer Satisfaction\");\nB --> F(\"Innovation\");\nB --> G(\"Social Responsibility\");",
+              "what_to_explain": "While profit is key, businesses also need to survive, grow, keep customers happy, innovate, and be good to society.",
+              "timing_and_cue": "Step 1: Show this after defining profit.",
+              "easy_analogy": "You need food to live (profit), but you also want friends, hobbies, and to help others (other objectives).",
+              "search_image_query": "business objectives beyond profit",
+              "search_video_query": "animated short video multiple business objectives"
+            },
+            {
+              "concept_title": "Six Multiple Objectives of Business",
+              "diagram_title": "The Six Pillars of Business Objectives",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Business Objectives))\n    Economic\n      Profit Earning\n      Market Standing\n      Innovation\n      Productivity\n    Social\n      Quality Goods\n      Fair Practices\n      Environmental Protection\n    Human\n      Fair Wages\n      Good Working Conditions\n      Employee Welfare",
+              "what_to_explain": "Businesses have economic goals (profit, growth), social goals (good products, environment), and human goals (employee welfare).",
+              "timing_and_cue": "Step 1: Present this mindmap after discussing 'Why not only profit'.",
+              "easy_analogy": "Like a student aiming for good marks (economic), being a good friend (social), and staying healthy (human).",
+              "search_image_query": "Six objectives of business",
+              "search_video_query": "animated short video six business objectives"
+            },
+            {
+              "concept_title": "Speculative Risks vs Pure Risks",
+              "diagram_title": "Risk Types: Chance of Gain vs. Only Loss",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table comparing Speculative and Pure Risks",
+              "what_to_make": "Risk Type | Possibility of Outcome | Example\n---|---|---\nSpeculative Risk | Gain OR Loss | Investing in stock market, starting a new venture\nPure Risk | Only Loss OR No Loss | Fire damage to a factory, accident",
+              "what_to_explain": "Speculative risk means you might win big or lose big (like betting). Pure risk means you either lose or nothing happens (like a fire).",
+              "timing_and_cue": "Step 1: Introduce after defining business risk.",
+              "easy_analogy": "Speculative is like gambling on a cricket match outcome; Pure is like your phone getting stolen (you either lose it or you don't).",
+              "search_image_query": "Speculative risk pure risk",
+              "search_video_query": "animated short video types of business risk"
+            },
+            {
+              "concept_title": "Four Characteristics of Business Risks",
+              "diagram_title": "The Nature of Business Risk",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Risk\"] --> B(\"Involves Loss\");\nB --> C(\"Uncertainty is Key\");\nC --> D(\"Different Degree of Risk\");\nD --> E(\"Profit is Reward for Risk\");",
+              "what_to_explain": "Business risk always involves potential loss, stems from uncertainty, varies in degree, and profit is the reward for taking it.",
+              "timing_and_cue": "Step 1: Draw this after explaining risk types.",
+              "easy_analogy": "Risk is like riding a bike: you might fall (loss), you're never 100% sure you won't (uncertainty), some roads are riskier (degree), but it gets you places (profit).",
+              "search_image_query": "characteristics of business risk",
+              "search_video_query": "animated short video nature of business risk"
+            },
+            {
+              "concept_title": "Four Causes of Business Risks (Natural, Human, Economic, Other)",
+              "diagram_title": "Where Do Business Risks Come From?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Causes of Business Risk\"] --> B(\"Natural Causes: Floods, Earthquakes\");\nB --> C(\"Human Causes: Strikes, Management Errors\");\nC --> D(\"Economic Causes: Competition, Price Changes\");\nD --> E(\"Other Causes: Mechanical Defects, Political Instability\");",
+              "what_to_explain": "Risks come from nature (floods), people (strikes), the economy (competition), and other factors (machine failure).",
+              "timing_and_cue": "Step 1: Show this after characteristics.",
+              "easy_analogy": "Like different types of 'bad luck' or challenges: Natural is a storm, Human is a player arguing, Economic is a rival team playing well.",
+              "search_image_query": "causes of business risk",
+              "search_video_query": "animated short video causes of business risk"
+            },
+            {
+              "concept_title": "Entrepreneurship and Eight Basic Factors for Starting a Business",
+              "diagram_title": "Starting a Business: Key Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Entrepreneurship: The Idea\"] --> B(\"1. Clear Business Idea\");\nB --> C(\"2. Legal Formalities\");\nC --> D(\"3. Location\");\nD --> E(\"4. Capital Arrangement\");\nE --> F(\"5. Skilled Workforce\");\nF --> G(\"6. Marketing Plan\");\nG --> H(\"7. Production Plan\");\nH --> I(\"8. Business Plan\");",
+              "what_to_explain": "Starting a business needs a clear idea, legal steps, a good location, money, skilled people, and solid plans for production and marketing.",
+              "timing_and_cue": "Step 1: Present this as a checklist at the end of the module.",
+              "easy_analogy": "It's like planning a big event: you need an idea, permissions, a venue, budget, helpers, and a schedule!",
+              "search_image_query": "factors for starting a business",
+              "search_video_query": "animated short video starting a business factors"
+            }
           ]
         }
       ]

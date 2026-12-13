@@ -32,7 +32,14 @@
           "Patents, Copyrights & Trademarks",
           "Geographical Indication & Trade Secrets"
         ],
-        "summary_60s": "Micro, Small and Medium Enterprises (MSMEs) form the backbone of India's industrial economy, contributing ~29.7% of GDP, 49.66% of exports, and employing nearly 60 million people across 28.5 million units (second only to agriculture). Under the revised criteria, MSMEs are classified by investment in plant and machinery and annual turnover: Micro (≤ ₹1 crore investment, ≤ ₹5 crore turnover; 99.4% of MSMEs), Small (≤ ₹10 crore, ≤ ₹50 crore; 0.52%), and Medium (≤ ₹50 crore, ≤ ₹250 crore; 0.1%), governed by the MSMED Act, 2006 (effective October 2006). MSMEs drive balanced regional development, rural employment, low-cost production, and quick decision-making, though they face hurdles in finance, raw materials, managerial skills, marketing, quality, capacity utilisation, and global competition. Entrepreneurship—a systematic, lawful, innovative, resource-organising, and calculated risk-taking process—links closely with MSMEs. The Startup India Scheme nurtures entrepreneurial culture and underrepresented groups across India's 20,000+ startups. Finally, Intellectual Property Rights (IPRs)—covering Copyrights, Trademarks (Trademark Act 1999), Geographical Indications (GI), Patents (20 years; Patents Act 1970), Industrial Designs (10 + 5 years), Plant Varieties, Semiconductor IC Layout Designs, Traditional Knowledge (TKDL), and Trade Secrets (Indian Contract Act, 1872)—protect intangible creations and help startups monetise innovation.",
+        "summary_60s": [
+          "Micro, Small and Medium Enterprises (MSMEs) form the backbone of India's industrial economy, contributing ~29.7% of GDP, 49.66% of exports, and employing nearly 60 million people across 28.5 million units (second only to agriculture).",
+          "Under the revised criteria, MSMEs are classified by investment in plant and machinery and annual turnover: Micro (≤ ₹1 crore investment, ≤ ₹5 crore turnover; 99.4% of MSMEs), Small (≤ ₹10 crore, ≤ ₹50 crore; 0.52%), and Medium (≤ ₹50 crore, ≤ ₹250 crore; 0.1%), governed by the MSMED Act, 2006 (effective October 2006).",
+          "MSMEs drive balanced regional development, rural employment, low-cost production, and quick decision-making, though they face hurdles in finance, raw materials, managerial skills, marketing, quality, capacity utilisation, and global competition.",
+          "Entrepreneurship—a systematic, lawful, innovative, resource-organising, and calculated risk-taking process—links closely with MSMEs.",
+          "The Startup India Scheme nurtures entrepreneurial culture and underrepresented groups across India's 20,000+ startups.",
+          "Finally, Intellectual Property Rights (IPRs)—covering Copyrights, Trademarks (Trademark Act 1999), Geographical Indications (GI), Patents (20 years; Patents Act 1970), Industrial Designs (10 + 5 years), Plant Varieties, Semiconductor IC Layout Designs, Traditional Knowledge (TKDL), and Trade Secrets (Indian Contract Act, 1872)—protect intangible creations and help startups monetise innovation."
+        ],
         "exam_blitz_questions": [
           {
             "question_id": "EBQ-9.1",
@@ -74,7 +81,8 @@
             "question": "Distinguish between Patent, Copyright, and Trademark as types of Intellectual Property Rights in India.",
             "answer": "1. Patent (Patents Act, 1970): Protects scientific inventions (products or processes) that are new, non-obvious (inventive step), and capable of industrial application. Grants an exclusive 'right to exclude' others for 20 years; licensing allows commercial use for a fee.\n2. Copyright: The 'right to not copy' granted automatically upon creation to original literary, artistic, dramatic, musical, sound recording, and cinematographic works. Registration is not mandatory but essential to enforce exclusive rights against infringement.\n3. Trademark (Trademark Act, 1999): Any word, name, symbol, logo, colour combination, or sound/dynamic mark that distinguishes one company's goods from competitors and prevents deceptive similarity. Registration is optional but establishes exclusive legal rights."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"MSME and Business Entrepreneurship\"]\nB[\"MSMEs in India\"]\nC[\"Entrepreneurship & Startups\"]\n\nA --> B\nA --> C\n\nB --> B1[\"Meaning & MSMED Act 2006\"]\nB --> B2[\"Revised Classification\"]\nB --> B3[\"Role & Rural Development\"]\nB --> B4[\"Seven Major Problems\"]\n\nC --> C1[\"Entrepreneurship Basics\"]\nC --> C2[\"Startup India Scheme\"]\nC --> C3[\"Intellectual Property Rights\"]\nC --> C4[\"Seven Types of IPR\"]"
       },
       "modules": [
         {
@@ -261,6 +269,113 @@
             "Explain the significance and effective date (October 2006) of the MSMED Act, 2006.",
             "Write a structured 4-to-6 mark answer on the role of MSMEs in India and rural development.",
             "Identify and explain all seven major problems faced by MSMEs with concrete cause-and-effect reasoning."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a local kirana shop or a neighbourhood mobile repair stall that keeps the local supply chain alive just like MSMEs fuel the Indian economy. Without these small local units, big supermarkets would not have the dense grassroots support network they rely on daily.",
+            "simple_rule_of_thumb": "Small footprint, giant backbone: MSMEs drive local jobs and exports.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": {
+                "term": "MSME Contribution to Indian Economy",
+                "explanation": "MSMEs contribute approximately 29.7% of India's GDP and 49.66% of exports, offering employment to nearly 60 million people through 28.5 million enterprises (second largest employer after agriculture). Traditional and modern small industries comprise eight subgroups: handlooms, handicrafts, coir, sericulture, khadi and village industries, small scale industries, and powerlooms.",
+                "pdf_page": 2
+              },
+              "diagram_title": "MSME Share in GDP and Exports",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing contribution metrics",
+              "what_to_explain": "Notice how MSMEs contribute nearly 30% of our GDP and nearly half of our exports, acting as the second largest employer.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like the mortar holding heavy bricks together in a building wall.",
+              "search_image_query": "MSME contribution India GDP",
+              "search_video_query": "animated short video MSME economy India",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "GDP Share %",
+                    "value": 29.7
+                  },
+                  {
+                    "label": "Exports Share %",
+                    "value": 49.66
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  60
+                ]
+              }
+            },
+            {
+              "concept_title": {
+                "term": "Revised MSME Classification (Investment & Turnover)",
+                "explanation": "The Government of India defines MSMEs based on two twin criteria—investment in plant and machinery and annual turnover: Micro (investment ₹1 crore, turnover ≤ ₹5 crore; 99.4% share), Small (investment ₹10 crore, turnover ≤ ₹50 crore; 0.52% share), and Medium (investment ₹50 crore, turnover ≤ ₹250 crore; 0.1% share).",
+                "pdf_page": 4
+              },
+              "diagram_title": "MSME Tiers: Micro, Small, Medium",
+              "preferred_tool": "draw_table",
+              "diagram_type": "classification_table",
+              "what_to_make": "Category | Investment Limit | Turnover Limit | Share Percentage\nMicro | ≤ ₹1 Crore | ≤ ₹5 Crore | 99.4%\nSmall | ≤ ₹10 Crore | ≤ ₹50 Crore | 0.52%\nMedium | ≤ ₹50 Crore | ≤ ₹250 Crore | 0.1%",
+              "what_to_explain": "We classify businesses using twin criteria of investment in plant and machinery and annual turnover.",
+              "timing_and_cue": "Step 2: Present classification parameters clearly on board",
+              "easy_analogy": "Graduating from a bicycle shop to a scooter showroom to a car dealership based on capital size.",
+              "search_image_query": "MSME classification investment turnover",
+              "search_video_query": "animated short video MSME definition India"
+            },
+            {
+              "concept_title": {
+                "term": "MSMED Act, 2006",
+                "explanation": "The Micro, Small and Medium Enterprises Development (MSMED) Act, 2006 came into force w.e.f. October 2006. It brought both Small Scale Industries (SSI) and service-related enterprises along with medium enterprises under a single legal framework, addressing definition, credit, marketing, and technology upgradation.",
+                "pdf_page": 4
+              },
+              "diagram_title": "Unified Legal Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"MSMED Act 2006\"] --> B[\"Small Scale Industries\"]\nA --> C[\"Service Enterprises\"]\nA --> D[\"Medium Enterprises\"]",
+              "what_to_explain": "The 2006 Act brought manufacturing, services, and medium units under one single law for smoother credit and support.",
+              "timing_and_cue": "Step 3: Show consolidation under one legal umbrella",
+              "easy_analogy": "An umbrella protecting different family members under a single roof during rainfall.",
+              "search_image_query": "legal acts India business",
+              "search_video_query": "animated short video MSMED Act 2006"
+            },
+            {
+              "concept_title": {
+                "term": "Role of MSMEs in India & Rural Development",
+                "explanation": "MSMEs account for 95% of industrial units and advance twin government objectives: accelerated industrial growth and productive employment in rural and backward areas. Key contributions: (i) balanced regional development, (ii) labour-intensive employment, (iii) wide variety of mass consumption & sophisticated goods, (iv) use of local resources without locational constraints, (v) entrepreneurial opportunities with low capital, (vi) low cost of production and low overheads, and (vii) quick, timely decision-making. In rural India, they prevent rural-to-urban migration and reduce income inequalities.",
+                "pdf_page": 5
+              },
+              "diagram_title": "Socio-Economic Benefits",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((MSME Role))\n  Balanced Regional Development\n  Labour Intensive Employment\n  Low Cost of Production\n  Utilisation of Local Resources\n  Quick Decision Making",
+              "what_to_explain": "Notice how MSMEs prevent migration to cities by providing sustainable rural livelihoods using local raw materials.",
+              "timing_and_cue": "Step 4: Map out socio-economic impacts",
+              "easy_analogy": "Local water wells quenching thirst in every village rather than relying on one distant municipal pipe.",
+              "search_image_query": "rural artisans India handloom",
+              "search_video_query": "animated short video role of MSME in rural development"
+            },
+            {
+              "concept_title": {
+                "term": "Seven Major Problems of MSMEs",
+                "explanation": "MSMEs struggle against large-scale units due to: (i) Finance (low creditworthiness, lack of collateral, delayed payments, moneylender exploitation), (ii) Raw materials (low bargaining power, scarcity, no bulk storage), (iii) Managerial skills (single-owner operation, inability to hire specialists), (iv) Marketing (dependence on middlemen, lack of direct marketing infrastructure), (v) Quality (focus on cost-cutting over standards), (vi) Capacity utilisation (operating below capacity raises unit cost → sickness/closure), and (vii) Global competition (from large domestic firms and MNCs).",
+                "pdf_page": 6
+              },
+              "diagram_title": "Operational Hurdles Faced by MSMEs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"MSME Hurdles\"] --> B[\"Finance\"]\nA --> C[\"Raw Materials\"]\nA --> D[\"Managerial Skills\"]\nA --> E[\"Marketing & Dues\"]\nA --> F[\"Quality & Standards\"]\nA --> G[\"Capacity Utilisation\"]\nA --> H[\"Global Competition\"]",
+              "what_to_explain": "Small enterprises face severe bottlenecks in collateral credit, raw material bargaining power, and delayed dues.",
+              "timing_and_cue": "Step 5: List the 7 operational roadblocks clearly",
+              "easy_analogy": "A runner trying to sprint with heavy ankle weights while competing against professional sprinters.",
+              "search_image_query": "small business challenges India",
+              "search_video_query": "animated short video problems faced by MSMEs"
+            }
           ]
         },
         {
@@ -463,6 +578,93 @@
             "State the four specific aims of the Startup India Scheme and India's global startup ecosystem standing (20,000+ startups, 3rd largest).",
             "Distinguish clearly between all seven types of IPRs in India along with Traditional Knowledge (TKDL) and Trade Secrets.",
             "Apply Patentability criteria, Copyright automatic protection, Trademark deceptive similarity, and Design renewal periods to exam case studies."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a chef guarding a secret family recipe or an inventor patenting a unique smartphone design so no one else copies it, entrepreneurs build protected enterprise assets through innovation and IPR.",
+            "simple_rule_of_thumb": "Innovation creates value; IPR locks and protects that value.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": {
+                "term": "Entrepreneur, Entrepreneurship & Enterprise",
+                "explanation": "Entrepreneurship is the process of setting up one's own business (distinct from employment or profession). Using the English sentence analogy: Entrepreneur is the person (subject), Entrepreneurship is the process (verb), and Enterprise is the output/business unit created (object).",
+                "pdf_page": 16
+              },
+              "diagram_title": "The Grammar of Business",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Term Role Analogy\nEntrepreneur | Person (Subject) | The Chef\nEntrepreneurship | Process (Verb) | Cooking\nEnterprise | Output (Object) | The Restaurant",
+              "what_to_explain": "Think of the entrepreneur as the person, entrepreneurship as the action, and enterprise as the resulting shop.",
+              "timing_and_cue": "Step 1: Use grammar analogy for instant clarity",
+              "easy_analogy": "Subject, verb, and object in a sentence.",
+              "search_image_query": "entrepreneur startup innovation",
+              "search_video_query": "animated short video difference between entrepreneur and enterprise"
+            },
+            {
+              "concept_title": {
+                "term": "Five Characteristics of Entrepreneurship",
+                "explanation": "(i) Systematic Activity (step-by-step, learnable via training/experience—dispels 'born, not made' myth), (ii) Lawful and Purposeful Activity (lawful business creating personal profit and social gain), (iii) Innovation (cost-saving or revenue-enhancing; new products, markets, inputs, technology, eco-friendly), (iv) Organisation of Production (mobilising land, labour, capital, technology via negotiation), and (v) Risk-taking (calculated risk with personal stake, avoiding reckless high risk and dull low risk).",
+                "pdf_page": 8
+              },
+              "diagram_title": "Core Traits of Entrepreneurship",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Entrepreneurship Traits\"] --> B[\"Systematic Activity\"]\nA --> C[\"Lawful & Purposeful\"]\nA --> D[\"Innovation\"]\nA --> E[\"Organisation of Production\"]\nA --> F[\"Calculated Risk Taking\"]",
+              "what_to_explain": "Entrepreneurship is a learnable, systematic process involving innovation and calculated risk-taking, not reckless gambling.",
+              "timing_and_cue": "Step 2: Break down the 5 pillars of entrepreneurship",
+              "easy_analogy": "Driving a car: you need systematic gear shifts, legal adherence, engine power, steering coordination, and watchful braking.",
+              "search_image_query": "business risk innovation graph",
+              "search_video_query": "animated short video characteristics of entrepreneurship"
+            },
+            {
+              "concept_title": {
+                "term": "Startup India Scheme",
+                "explanation": "A flagship initiative to build a strong ecosystem for nurturing innovation and startups across India (which has 20,000+ startups, the 3rd largest ecosystem in the world). Aims to create 'job-creators, not job-seekers' by fostering entrepreneurial culture, motivating educated youth/scientists/technologists, and supporting underrepresented groups (women, backward communities, underrepresented regions).",
+                "pdf_page": 10
+              },
+              "diagram_title": "Startup India Ecosystem",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Startup India Scheme\"] --> B[\"Job Creators Not Seekers\"]\nA --> C[\"Innovation & Technology\"]\nA --> D[\"Inclusive Growth\"]\nA --> E[\"Funding & Mentorship\"]",
+              "what_to_explain": "The scheme aims to shift our youth from job seekers to job creators by nurturing innovative tech and non-tech ventures.",
+              "timing_and_cue": "Step 3: Highlight national startup goals",
+              "easy_analogy": "Nursery beds providing sunlight and manure for saplings to grow into sturdy fruit trees.",
+              "search_image_query": "Startup India ecosystem hub",
+              "search_video_query": "animated short video Startup India scheme objectives"
+            },
+            {
+              "concept_title": {
+                "term": "Intellectual Property Rights (IPR) & Two Broad Categories",
+                "explanation": "IPR refers to legal rights conferred on intangible creations of the human mind. Broadly divided into: (1) Industrial Property (patents/inventions, trademarks, industrial designs, geographical indications) and (2) Copyrights (literary and artistic works). India also protects Plant Varieties, Semiconductor IC Layout Designs, Traditional Knowledge (via TKDL), and Trade Secrets (under the Indian Contract Act, 1872).",
+                "pdf_page": 10
+              },
+              "diagram_title": "IPR Classification Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Intellectual Property Rights\"] --> B[\"Industrial Property\"]\nA --> C[\"Copyrights\"]\nB --> D[\"Patents\"]\nB --> E[\"Trademarks\"]\nB --> F[\"Industrial Designs\"]\nB --> G[\"Geographical Indications\"]\nC --> H[\"Literary & Artistic Works\"]",
+              "what_to_explain": "Intangible creations of the mind are protected under Industrial Property and Copyrights.",
+              "timing_and_cue": "Step 4: Tree diagram of intangible legal assets",
+              "easy_analogy": "Title deeds for digital and artistic land plots.",
+              "search_image_query": "intellectual property rights symbols",
+              "search_video_query": "animated short video categories of IPR"
+            },
+            {
+              "concept_title": {
+                "term": "Patents, Copyrights & Trademarks",
+                "explanation": "Patent (Patents Act, 1970): Protects new, non-obvious, industrially applicable scientific inventions for 20 years (grants 'right to exclude'; licensing for a fee). Copyright: Automatic 'right to not copy' for original literary, artistic, dramatic, musical, sound, and film works (registration optional, needed for infringement suits). Trademark (Trademark Act, 1999): Distinguishing word, logo, packaging, or sound/dynamic mark preventing deceptive similarity (smell/taste not recognised in India).",
+                "pdf_page": 12
+              },
+              "diagram_title": "Comparison of Major IPR Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "IP Type | Governed By | Protects What | Duration\nPatent | Patents Act 1970 | New Inventions | 20 Years\nCopyright | Copyright Law | Artistic & Literary Works | Life + 60 Years\nTrademark | Trademark Act 1999 | Logos, Names, Symbols | Renewable 10 Years",
+              "what_to_explain": "Patents protect inventions for 20 years, copyrights protect creative works automatically, and trademarks protect brand identity.",
+              "timing_and_cue": "Step 5: Contrast patent, copyright, and trademark rules",
+              "easy_analogy": "Patent is for a machine design, copyright is for the song book, trademark is for the golden arches logo.",
+              "search_image_query": "patent trademark copyright icons",
+              "search_video_query": "animated short video patent vs trademark vs copyright"
+            }
           ]
         }
       ]

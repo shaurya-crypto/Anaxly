@@ -89,7 +89,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Feature | Transverse Wave | Longitudinal Wave |\n|---|---|---|\n| Particle Oscillation | Perpendicular to wave propagation | Parallel to wave propagation |\n| Propagation Pattern | Alternating crests and troughs | Alternating compressions and rarefactions |\n| Elastic Modulus Needed | Shear modulus (rigidity) | Bulk modulus (volume elasticity) |\n| Media Supported | Solids & stretched strings (surface ripples) | All elastic media: solids, liquids & gases |\n| Displacement Equation | y(x, t) = a sin(kx ∓ ωt + φ) | s(x, t) = a sin(kx ∓ ωt + φ) |",
               "what_to_explain": "Compare particle motion direction, elastic modulus requirement, and media supported for both wave types.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Stadium wave vs pushing a line of shopping carts.",
+              "search_image_query": "transverse longitudinal wave comparison",
+              "search_video_query": "animated short video transverse and longitudinal waves"
             },
             {
               "concept_title": "Speed of Transverse Wave on a Stretched String (v = √(T ÷ μ))",
@@ -99,7 +103,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Speed of Mechanical Waves))\n    Universal Kinematical Relation\n      v = ω ÷ k = λ ÷ T = νλ\n    Transverse on Stretched String\n      v = √(T ÷ μ) (μ = mass ÷ length)\n    Longitudinal in Fluid\n      v = √(B ÷ ρ) (B = Bulk modulus)\n    Longitudinal in Solid Rod\n      v = √(Y ÷ ρ) (Y = Young's modulus)\n    Sound in Ideal Gas (Laplace)\n      v = √(γP ÷ ρ) = √(γRT ÷ M₀)",
               "what_to_explain": "Emphasize that wave speed v is fixed strictly by the medium's elastic and inertial properties, while source frequency ν then sets λ = v ÷ ν.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect formula variables directly to physical string tightness and weight.",
+              "easy_analogy": "Sitar string tension and thickness.",
+              "search_image_query": "wave speed on stretched string formula",
+              "search_video_query": "animated short video wave speed on string"
             },
             {
               "concept_title": "Speed of Sound & Laplace's Adiabatic Correction (v = √(γP ÷ ρ))",
@@ -109,7 +117,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  N[\"Newton (Isothermal PV = const): B_iso = P -> v = √(P ÷ ρ) = 280 m s⁻¹ (15% too low)\"] -->|\"Corrected by Laplace\"| L[\"Laplace (Rapid Adiabatic PVᵞ = const): B_ad = γP -> v = √(γP ÷ ρ) = 331.3 m s⁻¹ (Exact!)\"]",
               "what_to_explain": "Explain why rapid pressure oscillations in sound waves allow no time for heat conduction, requiring adiabatic bulk modulus γP.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Contrast isothermal slow compression with rapid adiabatic sound pulses.",
+              "easy_analogy": "Quickly pumping a bicycle tire makes the pump warm, showing rapid compression is adiabatic.",
+              "search_image_query": "laplace correction sound speed formula",
+              "search_video_query": "animated short video laplace correction sound speed"
             }
           ],
           "textbook_definitions": [
@@ -214,7 +226,12 @@
             "Why do sound waves travel faster in solids and liquids than in gases despite solids and liquids having higher density?",
             "What is the phase difference between two points on a progressive wave separated by a distance of λ ÷ 2?"
           ],
-          "success_criteria": "Student decodes progressive wave parameters and computes wave speeds in strings, solids, liquids, and gases."
+          "success_criteria": "Student decodes progressive wave parameters and computes wave speeds in strings, solids, liquids, and gases.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine passengers in a Mumbai local train shifting shoulders in a wave during a rush, or a ripple moving down a stretched skipping rope. Energy travels forward like a message in a relay race, but the individual particles only wiggle back and forth in place.",
+            "simple_rule_of_thumb": "Particles oscillate locally while the wave energy travels globally.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -239,9 +256,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  S[\"Two Equal-Amplitude Waves Differing by Phase φ: y = [2a cos(φ ÷ 2)] sin(kx - ωt + φ ÷ 2)\"] --> C{\"Phase Difference φ\"}\n  C -->|\"φ = 0, 2π, 4π... (In Phase)\"| CI[\"Constructive Interference: Amplitude = 2a (Maximum)\"]\n  C -->|\"φ = π, 3π, 5π... (Out of Phase)\"| DI[\"Destructive Interference: Amplitude = 0 (Cancellation)\"]",
+              "what_to_make": "flowchart TD\n  S[\"Two Equal-Amplitude Waves Differing by Phase φ: y = [2a cos(\"φ ÷ 2\")] sin(\"kx - ωt + φ ÷ 2\")\"] --> C{\"Phase Difference φ\"}\n  C -->|\"φ = 0, 2π, 4π... (In Phase)\"| CI[\"Constructive Interference: Amplitude = 2a (Maximum)\"]\n  C -->|\"φ = π, 3π, 5π... (Out of Phase)\"| DI[\"Destructive Interference: Amplitude = 0 (Cancellation)\"]",
               "what_to_explain": "Show how the factor 2a cos(φ ÷ 2) controls amplitude from 2a down to 0.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw phase angle conditions clearly on the board.",
+              "easy_analogy": "Two microphone speakers reinforcing sound in an auditorium or creating dead zones.",
+              "search_image_query": "constructive destructive interference waves",
+              "search_video_query": "animated short video wave interference superposition"
             },
             {
               "concept_title": "Reflection of Waves at Rigid vs Open Boundaries",
@@ -251,7 +272,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> Incident: Incident Wave y_i = a sin(kx - ωt)\n  Incident --> RigidWall: Hits Rigid / Closed End (y = 0)\n  Incident --> OpenEnd: Hits Open / Free End (Max displacement)\n  RigidWall --> ReflectedRigid: Phase Shift = π -> y_r = -a sin(kx + ωt) (Forms a NODE)\n  OpenEnd --> ReflectedOpen: Phase Shift = 0 -> y_r = +a sin(kx + ωt) (Forms an ANTINODE)",
               "what_to_explain": "Contrast the π phase reversal at a rigid wall / water surface with zero phase shift at an open pipe end.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Contrast fixed boundary reflection with free end reflection.",
+              "easy_analogy": "Bouncing a basketball off a concrete wall versus tossing a loose rope loop upward.",
+              "search_image_query": "wave reflection fixed free boundary",
+              "search_video_query": "animated short video wave reflection boundary conditions"
             },
             {
               "concept_title": "Standing Waves & Normal Modes in Stretched Strings and Organ Pipes",
@@ -261,7 +286,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Resonating System | Boundary Conditions | Allowed Wavelengths | Fundamental Frequency (ν₁) | Harmonics Present |\n|---|---|---|---|---|\n| Stretched String (length L) | Nodes at both ends (x = 0, L) | λ_n = 2L ÷ n (n = 1, 2, 3...) | v ÷ (2L) | All harmonics (1st, 2nd, 3rd...) |\n| Open Organ Pipe (both ends open) | Antinodes at both ends (x = 0, L) | λ_n = 2L ÷ n (n = 1, 2, 3...) | v ÷ (2L) | All harmonics (1st, 2nd, 3rd...) |\n| Closed Organ Pipe (one end closed) | Node at x = 0, Antinode at x = L | λ_n = 4L ÷ (2n + 1) (n = 0, 1, 2...) | v ÷ (4L) | ONLY Odd harmonics (1st, 3rd, 5th...) |",
               "what_to_explain": "Drill this comparison table—especially why a pipe closed at one end forbids all even harmonics.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Show how closed pipes miss even harmonics due to boundary constraints.",
+              "easy_analogy": "Guitar string vibrating in different harmonic loops.",
+              "search_image_query": "standing waves normal modes organ pipe string",
+              "search_video_query": "animated short video standing waves normal modes"
             }
           ],
           "textbook_definitions": [
@@ -361,7 +390,12 @@
             "Why is a displacement node in a longitudinal sound wave a pressure antinode?",
             "What phase change occurs when a transverse pulse on a string reflects from (a) a rigid wall and (b) a free ring?"
           ],
-          "success_criteria": "Student derives standing wave equations and solves open/closed pipe and stretched-string harmonic problems."
+          "success_criteria": "Student derives standing wave equations and solves open/closed pipe and stretched-string harmonic problems.",
+          "easy_intuition": {
+            "everyday_hook": "When two ripples cross each other in a pond, they temporarily merge into a bigger splash or completely flatten each other out before continuing untouched.",
+            "simple_rule_of_thumb": "Overlapping waves simply add their displacements algebraically.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -385,9 +419,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  W[\"s₁ = a cos ω₁t and s₂ = a cos ω₂t\"] -->|\"cos A + cos B\"| S[\"s = [2a cos(ω_b t)] cos(ω_a t)\"]\n  S --> F1[\"Carrier Frequency: ω_a = (ω₁ + ω₂) ÷ 2 (Average pitch heard)\"]\n  S --> F2[\"Envelope Modulator: ω_b = (ω₁ - ω₂) ÷ 2 -> Amplitude peaks TWICE per cycle -> ν_beat = |ν₁ - ν₂|\"]",
+              "what_to_make": "flowchart LR\n  W[\"s₁ = a cos ω₁t and s₂ = a cos ω₂t\"] -->|\"cos A + cos B\"| S[\"s = [2a cos(\"ω_b t\")] cos(\"ω_a t\")\"]\n  S --> F1[\"Carrier Frequency: ω_a = (ω₁ + ω₂) ÷ 2 (Average pitch heard)\"]\n  S --> F2[\"Envelope Modulator: ω_b = (ω₁ - ω₂) ÷ 2 -> Amplitude peaks TWICE per cycle -> ν_beat = |ν₁ - ν₂|\"]",
               "what_to_explain": "Highlight why intensity peaks when cos(ω_b t) = ±1, making the beat frequency 2 × (ω_b ÷ 2π) = |ν₁ − ν₂|.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Point out how the amplitude envelope governs loudness fluctuations.",
+              "easy_analogy": "Two approaching bicycle bells ringing together out of sync.",
+              "search_image_query": "mathematical theory of beats waveform",
+              "search_video_query": "animated short video sound beats interference"
             },
             {
               "concept_title": "Beat Frequency Formula (ν_beat = |ν₁ − ν₂|) & Conditions for Audible Beats",
@@ -397,7 +435,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  B[\"Initial Beat Frequency Δν = |ν_A - ν_B| -> Two Candidates: ν_B = ν_A + Δν or ν_A - Δν\"] --> M{\"Modify Frequency of One Source\"}\n  M -->|\"Increase Tension in B (ν_B ↑)\"| T{\"What happens to Beat Frequency?\"}\n  T -->|\"Beats DECREASE\"| L[\"ν_B was LOWER than ν_A -> ν_B = ν_A - Δν\"]\n  T -->|\"Beats INCREASE\"| H[\"ν_B was HIGHER than ν_A -> ν_B = ν_A + Δν\"]",
               "what_to_explain": "Walk through this exact tuning logic to resolve the ±Δν ambiguity in Example 14.6 and Exercise 14.18.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Walk through the tension modification logic step by step.",
+              "easy_analogy": "Musician tuning a guitar string by ear against a standard tuning fork.",
+              "search_image_query": "beat frequency tuning fork decision tree",
+              "search_video_query": "animated short video tuning with beats physics"
             },
             {
               "concept_title": "Application of Beats to Tuning Musical Strings & Tuning Forks",
@@ -407,7 +449,11 @@
               "mermaid_kind": "quadrantChart",
               "what_to_make": "quadrantChart\n  title Tuning Modifications & Natural Frequency Shifts\n  x-axis \"Inertia Increases / Tension Decreases\" --> \"Inertia Decreases / Tension Increases\"\n  y-axis \"Tuning Fork Prongs\" --> \"Stretched Sonometer / Sitar String\"\n  quadrant-1 \"Increase String Tension T -> Frequency ν INCREASES (ν ∝ √T)\"\n  quadrant-2 \"Decrease String Tension T -> Frequency ν DECREASES\"\n  quadrant-3 \"Load Prongs with Wax -> Mass ↑ -> Frequency ν DECREASES\"\n  quadrant-4 \"File Prongs Lightly -> Mass ↓ -> Frequency ν INCREASES\"",
               "what_to_explain": "Equip students with these four standard exam rules for determining which way frequency shifts during tuning.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Summarize mass and tension effects on musical pitch adjustments.",
+              "easy_analogy": "Adding water to a tabla drum changes its pitch.",
+              "search_image_query": "tuning fork mass tension frequency changes",
+              "search_video_query": "animated short video tuning fork and string frequency"
             }
           ],
           "textbook_definitions": [
@@ -502,7 +548,12 @@
             "A tuning fork of frequency 256 Hz produces 4 beats per second with a sonometer wire. When the prongs of the tuning fork are slightly loaded with wax, the beat frequency becomes 2 Hz. Find the frequency of the wire.",
             "Why are beats not heard when the frequency difference between two sound sources is 50 Hz?"
           ],
-          "success_criteria": "Student derives the beat formula and solves frequency-identification problems involving tension and wax modifications."
+          "success_criteria": "Student derives the beat formula and solves frequency-identification problems involving tension and wax modifications.",
+          "easy_intuition": {
+            "everyday_hook": "When two ceiling fans rotate at slightly different speeds, their blades periodically blur and align, producing a throbbing rhythmic hum—'wah-wah-wah'.",
+            "simple_rule_of_thumb": "Beat frequency equals the exact difference between two interfering sound frequencies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

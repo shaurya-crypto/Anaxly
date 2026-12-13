@@ -124,7 +124,8 @@
               "Sum 13 impossible → 0"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 14: Probability\"] --> B[\"Session 1: Classical Probability\"]\nB --> B1[\"Classical Formula & Bounds\"]\nB --> B2[\"Complementary Events\"]\nB --> B3[\"Counting & Single Draws\"]\nA --> C[\"Session 2: Cards, Coins & Dice\"]\nC --> C1[\"52-Card Deck Hierarchy\"]\nC --> C2[\"Multi-Coin Tosses\"]\nC --> C3[\"Two-Dice 6x6 Grid\"]"
       },
       "modules": [
         {
@@ -216,9 +217,43 @@
               "search_image_query": "probability scale 0 to 1 impossible certain",
               "search_video_query": "probability class 10 introduction NCERT",
               "diagram_type": "shape",
-              "what_to_make": "Horizontal probability number line from 0 to 1 marking 0 (Impossible: rolling 8 on die), 0.5 (Equally likely: coin head), 1 (Sure: rolling < 7 on die), and complementary pair P(E) + P(Ē) = 1."
+              "what_to_make": "Horizontal probability number line from 0 to 1 marking 0 (Impossible: rolling 8 on die), 0.5 (Equally likely: coin head), 1 (Sure: rolling < 7 on die), and complementary pair P(E) + P(Ē) = 1.",
+              "diagram_title": "Probability Number Line 0 to 1",
+              "what_to_explain": "Notice how every probability sits snugly between 0 and 1. Zero means impossible, like rolling an 8 on a normal die, and 1 means absolute certainty.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a thermometer where 0 is freezing and 1 is boiling, probability measures certainty."
+            },
+            {
+              "concept_title": "Complementary Event Shortcut (P(not E) = 1 − P(E))",
+              "diagram_title": "Complementary Events Partition",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "pie_chart",
+              "what_to_make": "A full circle split into two parts: Event E and Complementary Event not E, showing their sum is 1.",
+              "what_to_explain": "If the chance of rain is 0.3, the chance of no rain is simply 1 minus 0.3, which gives 0.7.",
+              "timing_and_cue": "Step 2: Use when direct counting is too lengthy",
+              "easy_analogy": "Like splitting a pizza into two halves: what you eat plus what is left equals the whole pizza.",
+              "search_image_query": "complementary events Venn diagram",
+              "search_video_query": "animated short video complementary probability"
+            },
+            {
+              "concept_title": "Counting Without Off-by-One Errors & Without-Replacement Draws",
+              "diagram_title": "Without Replacement Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Items N\"] --> B[\"First Draw N-1\"]",
+              "what_to_explain": "When drawing items without replacement, remember that the total denominator drops by 1 for the second draw.",
+              "timing_and_cue": "Step 3: Highlight denominator change carefully",
+              "easy_analogy": "Like taking sweets out of a jar without putting them back: fewer sweets remain for your friend.",
+              "search_image_query": "without replacement probability tree",
+              "search_video_query": "animated short video without replacement probability",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking your UPI wallet after splitting a chai bill with friends: your chances of getting a cashback scratch card are favorable outcomes divided by total available offers. Just like checking whether it will rain today, probability is simply measuring uncertainty on a clear scale from 0% to 100%.",
+            "simple_rule_of_thumb": "Probability is always between 0 and 1, and the chance of something happening plus it not happening always equals exactly 1.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -315,7 +350,23 @@
               "search_image_query": "52 playing cards classification tree diagram",
               "search_video_query": "playing cards probability class 10 trick",
               "diagram_type": "flowchart",
-              "what_to_make": "Hierarchy tree: 52 Cards → [26 Red: 13 Hearts, 13 Diamonds] + [26 Black: 13 Spades, 13 Clubs]; under each suit show 13 cards = 1 Ace + 9 Number Cards (2–10) + 3 Face Cards (J, Q, K), totaling 12 face cards."
+              "what_to_make": "Hierarchy tree: 52 Cards → [26 Red: 13 Hearts, 13 Diamonds] + [26 Black: 13 Spades, 13 Clubs]; under each suit show 13 cards = 1 Ace + 9 Number Cards (2–10) + 3 Face Cards (J, Q, K), totaling 12 face cards.",
+              "diagram_title": "52-Card Deck Hierarchy",
+              "what_to_explain": "Notice how the 52 cards neatly divide into two colors, four suits, and exactly 12 face cards.",
+              "timing_and_cue": "Step 1: Reference this tree for every card question in the exam",
+              "easy_analogy": "Like a corporate office hierarchy with departments, teams, and individual employees."
+            },
+            {
+              "concept_title": "Ordered Sample Spaces for 2 & 3 Coins (At Least / At Most)",
+              "diagram_title": "Multi-Coin Outcomes Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Coin 1, Coin 2, Coin 3, Total Heads. Rows list all 8 outcomes from HHH to TTT.",
+              "what_to_explain": "Listing all 8 outcomes systematically ensures you never miss 'at least' or 'at most' conditions.",
+              "timing_and_cue": "Step 2: Build the table row by row methodically",
+              "easy_analogy": "Like binary code combinations of 0 and 1 for computer switches.",
+              "search_image_query": "three coin toss sample space tree",
+              "search_video_query": "animated short video coin toss probability class 10"
             },
             {
               "concept_title": "Two-Dice 6×6 Grid & Complement Counting",
@@ -323,9 +374,18 @@
               "search_image_query": "two dice 36 outcomes sample space table",
               "search_video_query": "two dice probability class 10 NCERT",
               "diagram_type": "table",
-              "what_to_make": "6×6 ordered-pair table (Fig. 14.3) from (1,1) to (6,6) with diagonal highlighting for Sum = 8 (5 cells) and row-5 + column-5 highlighting showing 11 cells containing at least one 5 (with (5,5) counted once)."
+              "what_to_make": "6×6 ordered-pair table (Fig. 14.3) from (1,1) to (6,6) with diagonal highlighting for Sum = 8 (5 cells) and row-5 + column-5 highlighting showing 11 cells containing at least one 5 (with (5,5) counted once).",
+              "diagram_title": "6x6 Two Dice Grid",
+              "what_to_explain": "This 36-cell grid is your master map for solving all two-dice questions without confusion.",
+              "timing_and_cue": "Step 3: Highlight diagonal sums and repeated elements",
+              "easy_analogy": "Like seating arrangements in a classroom with 6 rows and 6 columns."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Sorting a standard 52-card deck is like sorting your cricket kit into colored jerseys, batting pads, and accessories before a match. Once you know the fixed categories, solving complex card problems becomes as easy as scoring singles!",
+            "simple_rule_of_thumb": "Break complex card, coin, and dice problems into their basic uniform sample space components first.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -117,7 +117,8 @@
               "Cancel (2x + 1) → (2x + 1) ÷ (2x − 1) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 4: Exploring Algebraic Identities\"] --> B[\"Session 1: Geometric Models\"]\nA --> C[\"Session 2: Quadratic Factorisation\"]\nA --> D[\"Session 3: Cubic & Rational Expr\"]\nB --> B1[\"Geometric Area Proofs\"]\nB --> B2[\"Factorising Trinomials\"]\nB --> B3[\"Trinomial Square & Method\"]\nC --> C1[\"Algebra Tiles\"]\nC --> C2[\"Binomial Product Array\"]\nC --> C3[\"Splitting Middle Term\"]\nD --> D1[\"Cube Dissection\"]\nD --> D2[\"Sum/Difference of Cubes\"]\nD --> D3[\"Rational Expressions\"]\nD --> D4[\"Word Problems\"]"
       },
       "modules": [
         {
@@ -235,7 +236,11 @@
               "search_image_query": "geometric proof square identity area partition",
               "search_video_query": "visual proof of a plus b whole square class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw partitioned square of side (a + b) (Fig. 4.2) with regions a², ab, ab, b² and beside it square of side a partitioned into (a − b)², b(a − b), and ab (Fig. 4.3)."
+              "what_to_make": "Draw partitioned square of side (a + b) (Fig. 4.2) with regions a², ab, ab, b² and beside it square of side a partitioned into (a − b)², b(a − b), and ab (Fig. 4.3).",
+              "diagram_title": "Area of Square (a + b)²",
+              "what_to_explain": "Notice how the total area of the big square is simply the sum of four smaller geometric regions: a², b², and two identical ab rectangles.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Dividing a floor room into tiles of different sizes."
             },
             {
               "concept_title": "Factorising Perfect-Square Trinomials (with Common Factors)",
@@ -243,7 +248,11 @@
               "search_image_query": "factoring perfect square trinomial steps flowchart",
               "search_video_query": "factorisation using algebraic identities class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw 4-step flowchart: [Check & Pull Out Common Factor] → [Identify Square Terms A² and B²] → [Verify Middle Term = ±2AB] → [Write k(A ± B)²] with 50p² + 60pq + 18q² → 2(5p + 3q)²."
+              "what_to_make": "Draw 4-step flowchart: [Check & Pull Out Common Factor] → [Identify Square Terms A² and B²] → [Verify Middle Term = ±2AB] → [Write k(A ± B)²] with 50p² + 60pq + 18q² → 2(5p + 3q)².",
+              "diagram_title": "Trinomial Factorisation Pipeline",
+              "what_to_explain": "Follow this step-by-step route to unpack messy trinomials into neat square brackets.",
+              "timing_and_cue": "Step 2: Display during practice problem walkthrough",
+              "easy_analogy": "Sorting loose spices into clean labelled jars before cooking."
             },
             {
               "concept_title": "Trinomial Square (a + b + c)² & Śhrīdharāchārya's Method",
@@ -251,9 +260,18 @@
               "search_image_query": "3 by 3 grid geometric model a plus b plus c squared",
               "search_video_query": "geometric proof of a plus b plus c whole square",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw 3 × 3 partitioned square of side (a + b + c) matching Fig. 4.4 with labeled cells: diagonal squares a², b², c² and symmetric rectangles ab, ac, bc."
+              "what_to_make": "Draw 3 × 3 partitioned square of side (a + b + c) matching Fig. 4.4 with labeled cells: diagonal squares a², b², c² and symmetric rectangles ab, ac, bc.",
+              "diagram_title": "3x3 Partitioned Square for Three Variables",
+              "what_to_explain": "Observe how three variables expand into three square regions and six rectangular cross-products.",
+              "timing_and_cue": "Step 3: Point out diagonal squares vs cross-rectangles",
+              "easy_analogy": "A housing layout divided into plots for three family members."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a monthly grocery bill in a kirana shop works for any item price, an algebraic identity is a universal formula that holds true no matter what numbers you put in! An equation is like your daily pocket money target—it is only true for one specific amount.",
+            "simple_rule_of_thumb": "Identities work for all values, equations work only for some solutions.",
+            "board_flow": "Step 1 Visual (Area grid) -> Step 2 Core Rule (a + b)² = a² + 2ab + b² -> Step 3 Example Check (Finding 55² instantly)."
+          }
         },
         {
           "order_index": 2,
@@ -320,7 +338,7 @@
               "visual_cue": {
                 "tool": "plot_mathematical_graph",
                 "title": "Parabola Roots Equal Linear Factors (y = x² − 5x + 6)",
-                "formula": "x^2 - 5*x + 6",
+                "formula": "x² - 5*x + 6",
                 "points": "(2, 0), (3, 0), (0, 6)",
                 "domain": "[-1, 6]",
                 "range": "[-2, 8]",
@@ -379,7 +397,11 @@
               "search_image_query": "algebra tiles rectangle x squared 7x 12",
               "search_video_query": "factoring quadratics using algebra tiles class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 4.7 rectangle of width (x + 3) and height (x + 4): one yellow x²-square, 3 blue vertical x-strips on right, 4 blue horizontal x-strips below, and a 3 × 4 block of 12 red unit squares."
+              "what_to_make": "Draw Fig. 4.7 rectangle of width (x + 3) and height (x + 4): one yellow x²-square, 3 blue vertical x-strips on right, 4 blue horizontal x-strips below, and a 3 × 4 block of 12 red unit squares.",
+              "diagram_title": "Rectangle Tile Array for (x + 3)(x + 4)",
+              "what_to_explain": "Count the tile types: one x² tile, seven x strips, and twelve unit squares, giving x² + 7x + 12.",
+              "timing_and_cue": "Step 1: Use physical tile analogy to show multiplication",
+              "easy_analogy": "Building a mosaic wall with square tiles and strip tiles."
             },
             {
               "concept_title": "General Binomial Product (px + a)(qx + b) & Tile Array",
@@ -387,7 +409,11 @@
               "search_image_query": "algebra tiles 2x plus 3 times 3x plus 1",
               "search_video_query": "multiplying binomials using algebra tiles model",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 4.8 tile rectangle of width (2x + 3) and height (3x + 1): 2 × 3 grid of six x²-tiles, nine vertical x-strips on right, two horizontal x-strips on bottom, and three unit squares at bottom-right."
+              "what_to_make": "Draw Fig. 4.8 tile rectangle of width (2x + 3) and height (3x + 1): 2 × 3 grid of six x²-tiles, nine vertical x-strips on right, two horizontal x-strips on bottom, and three unit squares at bottom-right.",
+              "diagram_title": "Generalized Tile Array for (2x + 3)(3x + 1)",
+              "what_to_explain": "When coefficients are introduced, the x² block multiplies up, creating larger grouped sections.",
+              "timing_and_cue": "Step 2: Compare with single variable tile arrays",
+              "easy_analogy": "Packing different sized gift boxes inside a larger container."
             },
             {
               "concept_title": "Splitting the Middle Term for Positive & Negative Coefficients",
@@ -395,9 +421,18 @@
               "search_image_query": "splitting middle term sign rules table",
               "search_video_query": "splitting the middle term factorisation class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw 4-column sign-guide table [Sign of ab (c), Sign of a + b (b), Signs of Factors a & b, Example] covering (+, + → both +: x²+11x+30), (+, − → both −: x²−5x+6), (−, + → larger +), (−, − → larger −: r²−r−42)."
+              "what_to_make": "Draw 4-column sign-guide table [Sign of ab (c), Sign of a + b (b), Signs of Factors a & b, Example] covering (+, + → both +: x²+11x+30), (+, − → both −: x²−5x+6), (−, + → larger +), (−, − → larger −: r²−r−42).",
+              "diagram_title": "Sign-Guide Table for Quadratic Splitting",
+              "what_to_explain": "Use this sign cheat-sheet to instantly determine whether your split factors should be positive or negative.",
+              "timing_and_cue": "Step 3: Keep table on board during problem solving",
+              "easy_analogy": "Debit and credit ledger tracking in a shop account."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine arranging chairs in a school auditorium where rows and columns represent factors like (x + 3) and (x + 4). The total number of chairs is simply the expanded quadratic product!",
+            "simple_rule_of_thumb": "Splitting the middle term is like splitting a bill between two friends such that their product matches the store total.",
+            "board_flow": "Step 1 Visual (Algebra tiles grid) -> Step 2 Core Rule (Splitting middle term rules) -> Step 3 Example Check (Factoring x² + 11x + 30)."
+          }
         },
         {
           "order_index": 3,
@@ -501,7 +536,7 @@
               "visual_cue": {
                 "tool": "plot_mathematical_graph",
                 "title": "Rectangular Pool (12 m × 8 m) & Area Parabola x(x−4) = 96",
-                "formula": "x^2 - 4*x - 96",
+                "formula": "x² - 4*x - 96",
                 "points": "(12, 0), (-8, 0)",
                 "polygons": [
                   "{\"points\":[[0,0],[12,0],[12,8],[0,8]],\"label\":\"Pool 12m × 8m (96 m²)\",\"fillColor\":\"#3B82F6\",\"fillOpacity\":0.2}"
@@ -573,7 +608,11 @@
               "search_image_query": "cube dissection volume a plus b cubed",
               "search_video_query": "3d visual proof of a plus b whole cube",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw 3-D exploded cube of side (a + b) matching Fig. 4.10 showing 8 pieces: one a³ cube, one b³ cube, three a × a × b cuboids (3a²b), and three a × b × b cuboids (3ab²)."
+              "what_to_make": "Draw 3-D exploded cube of side (a + b) matching Fig. 4.10 showing 8 pieces: one a³ cube, one b³ cube, three a × a × b cuboids (3a²b), and three a × b × b cuboids (3ab²).",
+              "diagram_title": "Exploded 3-D Cube Dissection for (a + b)³",
+              "what_to_explain": "See how a large cube of side (a + b) breaks apart perfectly into 8 distinct volume pieces.",
+              "timing_and_cue": "Step 1: Visualise 3-D volume decomposition",
+              "easy_analogy": "Rubik's cube disassembled into its individual component blocks."
             },
             {
               "concept_title": "Sum/Difference of Cubes (x³ ± y³) & Three-Variable Identity",
@@ -581,7 +620,11 @@
               "search_image_query": "cubic algebraic identities master summary table",
               "search_video_query": "cubic algebraic identities class 9 ncert",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create 3-column Master Cubic Identity table [Identity Name, Formula, Key Sign / Condition Note] listing (x ± y)³, x³ − y³, x³ + y³, and x³ + y³ + z³ − 3xyz (highlighting x + y + z = 0 → x³ + y³ + z³ = 3xyz)."
+              "what_to_make": "Create 3-column Master Cubic Identity table [Identity Name, Formula, Key Sign / Condition Note] listing (x ± y)³, x³ − y³, x³ + y³, and x³ + y³ + z³ − 3xyz (highlighting x + y + z = 0 → x³ + y³ + z³ = 3xyz).",
+              "diagram_title": "Master Cubic Identity Reference Table",
+              "what_to_explain": "Memorise this master reference table for quick application in competitive exams.",
+              "timing_and_cue": "Step 2: Highlight special condition when x + y + z equals zero",
+              "easy_analogy": "A cheat sheet of shortcuts for quick mental math calculations."
             },
             {
               "concept_title": "Simplifying Rational Algebraic Expressions",
@@ -589,7 +632,11 @@
               "search_image_query": "simplifying rational algebraic expressions flowchart",
               "search_video_query": "simplifying rational expressions by factorisation class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw 4-step pipeline: [1. Pull Out Common Factors] → [2. Factor Numerator & Denominator via Identities/Splitting] → [3. State Denominator ≠ 0] → [4. Cancel Common Factors] using Example 16."
+              "what_to_make": "Draw 4-step pipeline: [1. Pull Out Common Factors] → [2. Factor Numerator & Denominator via Identities/Splitting] → [3. State Denominator ≠ 0] → [4. Cancel Common Factors] using Example 16.",
+              "diagram_title": "Rational Expression Simplification Pipeline",
+              "what_to_explain": "Treat rational algebraic expressions like fractions—factor completely before cancelling common terms.",
+              "timing_and_cue": "Step 3: Emphasize domain restriction where denominator equals zero",
+              "easy_analogy": "Simplifying a fraction like 12/18 down to 2/3 by cancelling common factors."
             },
             {
               "concept_title": "Geometry & Quadratic Word Problems via Factorisation",
@@ -597,9 +644,18 @@
               "search_image_query": "rectangular pool area quadratic factorisation diagram",
               "search_video_query": "quadratic area word problems factorisation class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw rectangular pool labeled length = x m, breadth = (x − 4) m, interior area = 96 m², with side equation box x(x − 4) = 96 → (x − 12)(x + 8) = 0 → 12 m × 8 m."
+              "what_to_make": "Draw rectangular pool labeled length = x m, breadth = (x − 4) m, interior area = 96 m², with side equation box x(x − 4) = 96 → (x − 12)(x + 8) = 0 → 12 m × 8 m.",
+              "diagram_title": "Rectangular Pool Area Model",
+              "what_to_explain": "Translate word statements into algebraic equations to find unknown dimensions easily.",
+              "timing_and_cue": "Step 4: Connect word problem text to algebraic equation setup",
+              "easy_analogy": "Calculating carpet size required for a room layout."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like stacking building blocks into a massive 3-D cube reveals smaller sub-cubes and slabs, cubic algebraic identities break down complex 3-D volumes into neat algebraic pieces!",
+            "simple_rule_of_thumb": "Cubes have three dimensions, so their formulas always unpack into three-factor products or 3-D volume chunks.",
+            "board_flow": "Step 1 Visual (Exploded cube) -> Step 2 Core Rule (Master cubic identities) -> Step 3 Example Check (Simplifying rational expressions)."
+          }
         }
       ]
     }

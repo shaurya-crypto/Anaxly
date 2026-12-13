@@ -122,7 +122,8 @@
               "Quadrant area = (1 ÷ 4) × (22 ÷ 7) × 7 × 7 = 77 ÷ 2 = 38.5 cm² (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 9 Maths: Measuring Space: Perimeter and Area\"] --> B[\"Session 1: Perimeter, C ÷ D Ratio (π), Arc Length & Track Stagger\"]\nA --> C[\"Session 2: Polygon Areas, Heron's, Brahmagupta & Baudhāyana\"]\nA --> D[\"Session 3: Circle Area, Sectors, Segments & Composite Proofs\"]\nB --> B1[\"Constant C ÷ D & Mādhava's Series\"]\nB --> B2[\"Irrationality of π\"]\nB --> B3[\"Arc Length & Sector Perimeter\"]\nB --> B4[\"400m Athletics Track Stagger\"]\nC --> C1[\"Parallelogram & Triangle Areas\"]\nC --> C2[\"Heron's Formula\"]\nC --> C3[\"Brahmagupta's Cyclic 4-gon\"]\nC --> C4[\"Baudhāyana's Squaring Rectangle\"]\nD --> D1[\"Archimedes & Nīlakaṇṭha πr²\"]\nD --> D2[\"Sectors & Segments\"]\nD --> D3[\"Composite Shaded Regions\"]"
       },
       "modules": [
         {
@@ -177,19 +178,95 @@
                 "purpose": "Scale concentric inner/outer track semicircles and parallel 84.39 m straights to show why each 1.22 m outer lane adds 2π × 1.22 ≈ 7.67 m stagger.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [-4, 0], "radius": 3.68, "color": "#38bdf8", "label": "Lane 1 curve (r₁ = 36.8 m)" },
-                    { "center": [-4, 0], "radius": 4.9, "color": "#f59e0b", "label": "Lane 2 (+1.22 m)" },
-                    { "center": [4, 0], "radius": 3.68, "color": "#38bdf8" },
-                    { "center": [4, 0], "radius": 4.9, "color": "#f59e0b" }
+                    {
+                      "center": [
+                        -4,
+                        0
+                      ],
+                      "radius": 3.68,
+                      "color": "#38bdf8",
+                      "label": "Lane 1 curve (r₁ = 36.8 m)"
+                    },
+                    {
+                      "center": [
+                        -4,
+                        0
+                      ],
+                      "radius": 4.9,
+                      "color": "#f59e0b",
+                      "label": "Lane 2 (+1.22 m)"
+                    },
+                    {
+                      "center": [
+                        4,
+                        0
+                      ],
+                      "radius": 3.68,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "center": [
+                        4,
+                        0
+                      ],
+                      "radius": 4.9,
+                      "color": "#f59e0b"
+                    }
                   ],
                   "segments": [
-                    { "from": [-4, 3.68], "to": [4, 3.68], "color": "#38bdf8", "label": "Straight = 84.39 m" },
-                    { "from": [-4, -3.68], "to": [4, -3.68], "color": "#38bdf8" },
-                    { "from": [-4, 4.9], "to": [4, 4.9], "color": "#f59e0b", "label": "Stagger = 2πw ≈ 7.67 m" },
-                    { "from": [-4, -4.9], "to": [4, -4.9], "color": "#f59e0b" }
+                    {
+                      "from": [
+                        -4,
+                        3.68
+                      ],
+                      "to": [
+                        4,
+                        3.68
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Straight = 84.39 m"
+                    },
+                    {
+                      "from": [
+                        -4,
+                        -3.68
+                      ],
+                      "to": [
+                        4,
+                        -3.68
+                      ],
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "from": [
+                        -4,
+                        4.9
+                      ],
+                      "to": [
+                        4,
+                        4.9
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Stagger = 2πw ≈ 7.67 m"
+                    },
+                    {
+                      "from": [
+                        -4,
+                        -4.9
+                      ],
+                      "to": [
+                        4,
+                        -4.9
+                      ],
+                      "color": "#f59e0b"
+                    }
                   ],
                   "texts": [
-                    { "x": 0, "y": 0, "text": "Equal straights; stagger = 2π(r₂ − r₁)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "text": "Equal straights; stagger = 2π(r₂ − r₁)"
+                    }
                   ]
                 }
               }
@@ -210,18 +287,83 @@
                 "purpose": "Plot two congruent intersecting circles centred at A(-1, 0) and B(1, 0) with radius r = 2 intersecting at C(0, √3) and D(0, −√3) so each outer reflex arc subtends 240°.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [-1, 0], "radius": 2, "color": "#38bdf8", "label": "Circle A" },
-                    { "center": [1, 0], "radius": 2, "color": "#22c55e", "label": "Circle B" }
+                    {
+                      "center": [
+                        -1,
+                        0
+                      ],
+                      "radius": 2,
+                      "color": "#38bdf8",
+                      "label": "Circle A"
+                    },
+                    {
+                      "center": [
+                        1,
+                        0
+                      ],
+                      "radius": 2,
+                      "color": "#22c55e",
+                      "label": "Circle B"
+                    }
                   ],
                   "polygons": [
-                    { "points": [[-1, 0], [1, 0], [0, 1.732]], "color": "#f59e0b", "label": "Equilateral △ABC (60°)" },
-                    { "points": [[-1, 0], [1, 0], [0, -1.732]], "color": "#f59e0b" }
+                    {
+                      "points": [
+                        [
+                          -1,
+                          0
+                        ],
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          0,
+                          1.732
+                        ]
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Equilateral △ABC (60°)"
+                    },
+                    {
+                      "points": [
+                        [
+                          -1,
+                          0
+                        ],
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          0,
+                          -1.732
+                        ]
+                      ],
+                      "color": "#f59e0b"
+                    }
                   ],
                   "points": [
-                    { "x": -1, "y": 0, "label": "A" },
-                    { "x": 1, "y": 0, "label": "B" },
-                    { "x": 0, "y": 1.732, "label": "C" },
-                    { "x": 0, "y": -1.732, "label": "D" }
+                    {
+                      "x": -1,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 1,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 0,
+                      "y": 1.732,
+                      "label": "C"
+                    },
+                    {
+                      "x": 0,
+                      "y": -1.732,
+                      "label": "D"
+                    }
                   ]
                 }
               }
@@ -242,14 +384,48 @@
                 "purpose": "Visualize composite curved and straight boundary segments contributing to the 139 ÷ 3 cm perimeter.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [0, 0], "radius": 3.5, "color": "#22c55e", "label": "Circular arc part" }
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 3.5,
+                      "color": "#22c55e",
+                      "label": "Circular arc part"
+                    }
                   ],
                   "segments": [
-                    { "from": [-3.5, 0], "to": [3.5, 0], "color": "#38bdf8", "label": "Chord / Base" },
-                    { "from": [0, 0], "to": [3.5, 0], "color": "#f59e0b", "label": "Radius r" }
+                    {
+                      "from": [
+                        -3.5,
+                        0
+                      ],
+                      "to": [
+                        3.5,
+                        0
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Chord / Base"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        3.5,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Radius r"
+                    }
                   ],
                   "texts": [
-                    { "x": 0, "y": 4.2, "text": "Total Boundary = 139 ÷ 3 cm" }
+                    {
+                      "x": 0,
+                      "y": 4.2,
+                      "text": "Total Boundary = 139 ÷ 3 cm"
+                    }
                   ]
                 }
               }
@@ -312,7 +488,11 @@
               "search_image_query": "archimedes inscribed circumscribed hexagon circle pi",
               "search_video_query": "archimedes polygon method approximating pi class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw unit circle (r = 1) trapped between an inscribed regular hexagon (perimeter 6 → π > 3) and a circumscribed regular hexagon (perimeter 4√3 → π < 2√3), matching Fig. 6.7."
+              "what_to_make": "Draw unit circle (r = 1) trapped between an inscribed regular hexagon (perimeter 6 → π > 3) and a circumscribed regular hexagon (perimeter 4√3 → π < 2√3), matching Fig. 6.7.",
+              "diagram_title": "Archimedes Polygon Trapping",
+              "what_to_explain": "Notice how trapping a circle between inner and outer polygons forces the value of π into a narrow range.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like tightening a belt around a cylindrical water bottle to measure its boundary."
             },
             {
               "concept_title": "Irrationality of π (π ≈ 22 ÷ 7 but π ≠ 22 ÷ 7)",
@@ -320,7 +500,11 @@
               "search_image_query": "historical approximations of pi timeline table",
               "search_video_query": "history of pi aryabhata madhava archimedes",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw 4-column timeline table [Mathematician / Culture, Era, Value / Formula, Decimal / Note] covering Mesopotamia (3.125), Archimedes (3 10÷71 < π < 3 1÷7), Zu Chongzhi (355 ÷ 113), Āryabhaṭa (3.1416), Brahmagupta (√10), and Mādhava (infinite series)."
+              "what_to_make": "Draw 4-column timeline table [Mathematician / Culture, Era, Value / Formula, Decimal / Note] covering Mesopotamia (3.125), Archimedes (3 10÷71 < π < 3 1÷7), Zu Chongzhi (355 ÷ 113), Āryabhaṭa (3.1416), Brahmagupta (√10), and Mādhava (infinite series).",
+              "diagram_title": "Historical Approximations Table",
+              "what_to_explain": "Observe how ancient Indian and Greek mathematicians narrowed down π without calculators.",
+              "timing_and_cue": "Step 2: Show progression of mathematical precision across centuries",
+              "easy_analogy": "Like upgrading a mobile camera from 2 megapixels to 108 megapixels for better clarity."
             },
             {
               "concept_title": "Arc Length Formula l = 2πr × (θ° ÷ 360°) & Sector Perimeter",
@@ -328,7 +512,11 @@
               "search_image_query": "circle arc length central angle theta sector",
               "search_video_query": "length of arc of a circle formula class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw sector OAB with radii OA = OB = r, central angle θ° (Fig. 6.10), highlighted red arc AB labeled l = 2πr × (θ° ÷ 360°), and perimeter note P = 2r + l."
+              "what_to_make": "Draw sector OAB with radii OA = OB = r, central angle θ° (Fig. 6.10), highlighted red arc AB labeled l = 2πr × (θ° ÷ 360°), and perimeter note P = 2r + l.",
+              "diagram_title": "Sector Arc Length Diagram",
+              "what_to_explain": "An arc is just a fractional slice of the entire circular track determined by angle θ°.",
+              "timing_and_cue": "Step 1: Draw circle sector with angle θ before writing formula",
+              "easy_analogy": "Cutting a slice of pizza gives you both crust length (arc) and two straight edges (radii)."
             },
             {
               "concept_title": "Real-World Staggers (400 m Track) & Composite Curved Perimeters",
@@ -336,9 +524,18 @@
               "search_image_query": "400 meter athletics track stadium geometry dimensions",
               "search_video_query": "why athletics track lanes are staggered math",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw schematic 400 m oval track (Fig. 6.11) with two parallel 84.39 m straights, concentric semicircles at centres A and B with inner r = 36.5 m and lane width 1.22 m, marking the 7.67 m stagger offset."
+              "what_to_make": "Draw schematic 400 m oval track (Fig. 6.11) with two parallel 84.39 m straights, concentric semicircles at centres A and B with inner r = 36.5 m and lane width 1.22 m, marking the 7.67 m stagger offset.",
+              "diagram_title": "400m Athletics Track Stagger",
+              "what_to_explain": "Outer lanes have larger radii, so runners must start ahead by a stagger offset to run equal distances.",
+              "timing_and_cue": "Step 3: Solve a track stagger calculation problem",
+              "easy_analogy": "Running on the outer edge of a running track requires covering more ground unless you start ahead."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like running around a circular village playground or measuring the exact lace needed for a round dining table, circumference and the constant ratio π govern all circular paths. Even athletes on a 400m running track must stagger their starting positions because outer lanes require larger perimeters!",
+            "simple_rule_of_thumb": "Circumference is always slightly more than triple the diameter: C = πd.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -393,17 +590,58 @@
                 "purpose": "Plot the 3:5:7 triangular field (scaled 1 unit = 10 m; sides 60 m, 100 m, 140 m) for Heron's formula semiperimeter s = 150 m.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [14, 0], [4.71, 3.71]], "color": "#38bdf8", "label": "△ABC (Area = 1500√3 m²)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          14,
+                          0
+                        ],
+                        [
+                          4.71,
+                          3.71
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "△ABC (Area = 1500√3 m²)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 14, "y": 0, "label": "B" },
-                    { "x": 4.71, "y": 3.71, "label": "C" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 14,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 4.71,
+                      "y": 3.71,
+                      "label": "C"
+                    }
                   ],
                   "texts": [
-                    { "x": 7, "y": -0.7, "text": "c = 140 m" },
-                    { "x": 1.8, "y": 2.2, "text": "b = 60 m" },
-                    { "x": 9.8, "y": 2.2, "text": "a = 100 m" }
+                    {
+                      "x": 7,
+                      "y": -0.7,
+                      "text": "c = 140 m"
+                    },
+                    {
+                      "x": 1.8,
+                      "y": 2.2,
+                      "text": "b = 60 m"
+                    },
+                    {
+                      "x": 9.8,
+                      "y": 2.2,
+                      "text": "a = 100 m"
+                    }
                   ]
                 }
               }
@@ -424,15 +662,66 @@
                 "purpose": "Plot trapezium split into a rectangle and triangle with dropped perpendicular altitude h.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [8, 0], [6, 3], [2, 3]], "color": "#22c55e", "label": "Trapezium (parallel bases a, b)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          8,
+                          0
+                        ],
+                        [
+                          6,
+                          3
+                        ],
+                        [
+                          2,
+                          3
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Trapezium (parallel bases a, b)"
+                    }
                   ],
                   "segments": [
-                    { "from": [2, 3], "to": [2, 0], "color": "#f59e0b", "label": "h" },
-                    { "from": [6, 3], "to": [6, 0], "color": "#f59e0b", "label": "h" }
+                    {
+                      "from": [
+                        2,
+                        3
+                      ],
+                      "to": [
+                        2,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "h"
+                    },
+                    {
+                      "from": [
+                        6,
+                        3
+                      ],
+                      "to": [
+                        6,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "h"
+                    }
                   ],
                   "texts": [
-                    { "x": 4, "y": 3.5, "text": "Top base a" },
-                    { "x": 4, "y": -0.7, "text": "Bottom base b" }
+                    {
+                      "x": 4,
+                      "y": 3.5,
+                      "text": "Top base a"
+                    },
+                    {
+                      "x": 4,
+                      "y": -0.7,
+                      "text": "Bottom base b"
+                    }
                   ]
                 }
               }
@@ -453,19 +742,89 @@
                 "purpose": "Illustrate mean proportional geometry HP² = a × b using a semicircle of diameter (a + b) over segment lengths a = 4 and b = 1.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [2.5, 0], "radius": 2.5, "color": "#94a3b8", "label": "Circle on diameter (a + b)" }
+                    {
+                      "center": [
+                        2.5,
+                        0
+                      ],
+                      "radius": 2.5,
+                      "color": "#94a3b8",
+                      "label": "Circle on diameter (a + b)"
+                    }
                   ],
                   "polygons": [
-                    { "points": [[4, 0], [6, 0], [6, 2], [4, 2]], "color": "#38bdf8", "label": "Square HP² = 4" }
+                    {
+                      "points": [
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ],
+                        [
+                          6,
+                          2
+                        ],
+                        [
+                          4,
+                          2
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Square HP² = 4"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 0], "to": [4, 0], "color": "#22c55e", "label": "a" },
-                    { "from": [4, 0], "to": [5, 0], "color": "#f59e0b", "label": "b" },
-                    { "from": [4, 0], "to": [4, 2], "color": "#ef4444", "label": "HP = √(ab)" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        4,
+                        0
+                      ],
+                      "color": "#22c55e",
+                      "label": "a"
+                    },
+                    {
+                      "from": [
+                        4,
+                        0
+                      ],
+                      "to": [
+                        5,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "b"
+                    },
+                    {
+                      "from": [
+                        4,
+                        0
+                      ],
+                      "to": [
+                        4,
+                        2
+                      ],
+                      "color": "#ef4444",
+                      "label": "HP = √(ab)"
+                    }
                   ],
                   "points": [
-                    { "x": 4, "y": 2, "label": "P" },
-                    { "x": 4, "y": 0, "label": "H" }
+                    {
+                      "x": 4,
+                      "y": 2,
+                      "label": "P"
+                    },
+                    {
+                      "x": 4,
+                      "y": 0,
+                      "label": "H"
+                    }
                   ]
                 }
               }
@@ -528,7 +887,11 @@
               "search_image_query": "triangle median divides into two equal areas",
               "search_video_query": "median of triangle divides it into two equal areas",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw △ABC with base BC = 2a bisected at midpoint D (BD = DC = a), dashed median AD, and external perpendicular height h (Fig. 6.22), labeling Area(△ABD) = Area(△ACD) = ah ÷ 2."
+              "what_to_make": "Draw △ABC with base BC = 2a bisected at midpoint D (BD = DC = a), dashed median AD, and external perpendicular height h (Fig. 6.22), labeling Area(△ABD) = Area(△ACD) = ah ÷ 2.",
+              "diagram_title": "Circle Unwrapped to Parallelogram",
+              "what_to_explain": "Slicing a circle into sectors and rearranging them forms a rectangle with base πr and height r.",
+              "timing_and_cue": "Step 1: Slice circle sectors and reassemble into rectangle shape",
+              "easy_analogy": "Unrolling a coiled spring or pleated fan into a straight rectangular strip."
             },
             {
               "concept_title": "Heron's Formula √[s(s − a)(s − b)(s − c)] & Applications",
@@ -536,7 +899,11 @@
               "search_image_query": "triangle circumcircle incircle sides a b c",
               "search_video_query": "heron formula area of triangle class 9 ncert",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw △ABC with sides a, b, c showing both circumcircle (radius R) and incircle (radius r) (Fig. 6.26), alongside the three area formulas: √[s(s−a)(s−b)(s−c)], abc ÷ (4R), and rs."
+              "what_to_make": "Draw △ABC with sides a, b, c showing both circumcircle (radius R) and incircle (radius r) (Fig. 6.26), alongside the three area formulas: √[s(s−a)(s−b)(s−c)], abc ÷ (4R), and rs.",
+              "diagram_title": "Minor and Major Sectors",
+              "what_to_explain": "A sector area is simply a proportional slice of the total disk area based on its central angle.",
+              "timing_and_cue": "Step 2: Calculate minor sector area using angle proportion",
+              "easy_analogy": "Dividing a round pizza into 4 equal quarters or 8 equal slices."
             },
             {
               "concept_title": "Brahmagupta's Cyclic 4-gon Formula & Heron as Special Case (d = 0)",
@@ -544,7 +911,11 @@
               "search_image_query": "cyclic quadrilateral brahmagupta formula sides a b c d",
               "search_video_query": "brahmagupta formula cyclic quadrilateral class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw cyclic 4-gon ABCD inscribed in a circle with sides a, b, c, d (Fig. 6.28), next to a collapsed triangle arrow labeled 'd → 0 (A and D coincide) ⇒ Heron's Formula'."
+              "what_to_make": "Draw cyclic 4-gon ABCD inscribed in a circle with sides a, b, c, d (Fig. 6.28), next to a collapsed triangle arrow labeled 'd → 0 (A and D coincide) ⇒ Heron's Formula'.",
+              "diagram_title": "Segment Subtraction Method",
+              "what_to_explain": "To find a curved segment area, subtract the inner triangle from the total sector slice.",
+              "timing_and_cue": "Step 2: Subtract equilateral triangle area from sector area",
+              "easy_analogy": "Trimming off the chord bowstring from a slice of melon to get the curved piece."
             },
             {
               "concept_title": "Baudhāyana's Squaring a Rectangle Construction & Proof",
@@ -552,9 +923,18 @@
               "search_image_query": "baudhayana sulbasutra squaring a rectangle diagram",
               "search_video_query": "squaring a rectangle baudhayana sulbasutra proof",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 6.30 construction of rectangle ABCD (a × b), midpoint F of ED, square AFGH of side (a+b)÷2, circular arc AG (centre H) cutting BC at K, right triangle △HKP, and equal-area square HPQS."
+              "what_to_make": "Draw Fig. 6.30 construction of rectangle ABCD (a × b), midpoint F of ED, square AFGH of side (a+b)÷2, circular arc AG (centre H) cutting BC at K, right triangle △HKP, and equal-area square HPQS.",
+              "diagram_title": "Concentric Annulus and Chord Proof",
+              "what_to_explain": "Applying Pythagoras theorem to the inner tangent chord connects inner and outer circle radii.",
+              "timing_and_cue": "Step 3: Solve complex shaded ring and chord problem",
+              "easy_analogy": "Finding the area of a circular running track ring between inner field and outer wall."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When slicing a round birthday cake or calculating the green grass area inside a circular stadium park, circle areas and sectors come to life. By unwrapping circular rings into tiny triangles, masters like Archimedes proved A = πr² with stunning elegance.",
+            "simple_rule_of_thumb": "Circle area equals π times radius squared: A = πr².",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -603,22 +983,78 @@
                 "purpose": "Plot circle of radius 15 cm with 60° central chord triangle OAB separating minor segment from major segment.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [0, 0], "radius": 15, "color": "#38bdf8", "label": "Circle (r = 15 cm)" }
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 15,
+                      "color": "#38bdf8",
+                      "label": "Circle (r = 15 cm)"
+                    }
                   ],
                   "polygons": [
-                    { "points": [[0, 0], [15, 0], [7.5, 12.99]], "color": "#f59e0b", "label": "Equilateral △OAB (θ = 60°)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          15,
+                          0
+                        ],
+                        [
+                          7.5,
+                          12.99
+                        ]
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Equilateral △OAB (θ = 60°)"
+                    }
                   ],
                   "segments": [
-                    { "from": [15, 0], "to": [7.5, 12.99], "color": "#ef4444", "label": "Chord AB" }
+                    {
+                      "from": [
+                        15,
+                        0
+                      ],
+                      "to": [
+                        7.5,
+                        12.99
+                      ],
+                      "color": "#ef4444",
+                      "label": "Chord AB"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "O" },
-                    { "x": 15, "y": 0, "label": "A" },
-                    { "x": 7.5, "y": 12.99, "label": "B" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "O"
+                    },
+                    {
+                      "x": 15,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 7.5,
+                      "y": 12.99,
+                      "label": "B"
+                    }
                   ],
                   "texts": [
-                    { "x": 12.6, "y": 7.4, "text": "Minor Segment" },
-                    { "x": -6, "y": -5, "text": "Major Segment" }
+                    {
+                      "x": 12.6,
+                      "y": 7.4,
+                      "text": "Minor Segment"
+                    },
+                    {
+                      "x": -6,
+                      "y": -5,
+                      "text": "Major Segment"
+                    }
                   ]
                 }
               }
@@ -639,18 +1075,79 @@
                 "purpose": "Plot concentric circles with chord of length l tangent to inner circle, showing R² − r² = (l ÷ 2)² by Pythagoras.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [0, 0], "radius": 5, "color": "#38bdf8", "label": "Outer radius R" },
-                    { "center": [0, 0], "radius": 3, "color": "#22c55e", "label": "Inner radius r" }
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 5,
+                      "color": "#38bdf8",
+                      "label": "Outer radius R"
+                    },
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 3,
+                      "color": "#22c55e",
+                      "label": "Inner radius r"
+                    }
                   ],
                   "segments": [
-                    { "from": [-4, 3], "to": [4, 3], "color": "#ef4444", "label": "Tangent chord l = 8" },
-                    { "from": [0, 0], "to": [0, 3], "color": "#f59e0b", "label": "r = 3" },
-                    { "from": [0, 0], "to": [4, 3], "color": "#38bdf8", "label": "R = 5" }
+                    {
+                      "from": [
+                        -4,
+                        3
+                      ],
+                      "to": [
+                        4,
+                        3
+                      ],
+                      "color": "#ef4444",
+                      "label": "Tangent chord l = 8"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        0,
+                        3
+                      ],
+                      "color": "#f59e0b",
+                      "label": "r = 3"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        4,
+                        3
+                      ],
+                      "color": "#38bdf8",
+                      "label": "R = 5"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "O" },
-                    { "x": 0, "y": 3, "label": "M" },
-                    { "x": 4, "y": 3, "label": "A" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "O"
+                    },
+                    {
+                      "x": 0,
+                      "y": 3,
+                      "label": "M"
+                    },
+                    {
+                      "x": 4,
+                      "y": 3,
+                      "label": "A"
+                    }
                   ]
                 }
               }
@@ -713,7 +1210,11 @@
               "search_image_query": "circle sectors rearranged into parallelogram area proof",
               "search_video_query": "area of circle visual proof slicing sectors",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 6.37: circle sliced into 16 alternating yellow/orange sectors on left, rearranged into a parallelogram-like strip on right with labeled base = πr and height = r → Area = πr²."
+              "what_to_make": "Draw Fig. 6.37: circle sliced into 16 alternating yellow/orange sectors on left, rearranged into a parallelogram-like strip on right with labeled base = πr and height = r → Area = πr².",
+              "diagram_title": "Circle Area Slices",
+              "what_to_explain": "Look at how slicing a circle into sectors turns it into a rectangle where width is pi times r and height is r.",
+              "timing_and_cue": "Step 1: Slice and rearrange circle sectors",
+              "easy_analogy": "Rearranging orange wedges into a neat rectangular row."
             },
             {
               "concept_title": "Area of Minor/Major Sectors: πr² × (θ° ÷ 360°)",
@@ -721,7 +1222,11 @@
               "search_image_query": "minor sector major sector circle central angle",
               "search_video_query": "area of sector of a circle class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle of radius 10 cm with 90° shaded minor sector (25π) and 270° unshaded major sector (75π), matching Figs. 6.38–6.40."
+              "what_to_make": "Draw circle of radius 10 cm with 90° shaded minor sector (25π) and 270° unshaded major sector (75π), matching Figs. 6.38–6.40.",
+              "diagram_title": "Minor and Major Sectors",
+              "what_to_explain": "Observe how splitting the full circle area by the angle ratio gives us the exact sector area.",
+              "timing_and_cue": "Step 2: Calculate sector area proportions",
+              "easy_analogy": "Sharing a circular birthday cake proportionally among friends."
             },
             {
               "concept_title": "Area of Minor/Major Segments & Inscribed Regular Polygon Ratios",
@@ -729,7 +1234,11 @@
               "search_image_query": "minor segment major segment chord sector triangle",
               "search_video_query": "area of segment of a circle class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle of radius 15 cm with chord AB subtending 60° at O, shading minor segment between chord AB and arc AB, with visual subtraction equation: [Minor Segment] = [Sector OAB] − [Equilateral △OAB]."
+              "what_to_make": "Draw circle of radius 15 cm with chord AB subtending 60° at O, shading minor segment between chord AB and arc AB, with visual subtraction equation: [Minor Segment] = [Sector OAB] − [Equilateral △OAB].",
+              "diagram_title": "Segment Subtraction",
+              "what_to_explain": "See how subtracting the inner triangle from the whole sector leaves behind the curved segment area.",
+              "timing_and_cue": "Step 3: Subtract triangle from sector",
+              "easy_analogy": "Biting off the crust segment from a triangular slice of toast."
             },
             {
               "concept_title": "High-Yield Composite Area & Concentric Ring Proofs",
@@ -737,9 +1246,18 @@
               "search_image_query": "concentric circles chord tangent inner circle ring area",
               "search_video_query": "area of concentric circle ring chord problem",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 6.51 concentric circles centred at O with shaded green annulus, outer chord BC = l touching inner circle at A, right angle at A showing OA = r, OB = R, BA = l ÷ 2."
+              "what_to_make": "Draw Fig. 6.51 concentric circles centred at O with shaded green annulus, outer chord BC = l touching inner circle at A, right angle at A showing OA = r, OB = R, BA = l ÷ 2.",
+              "diagram_title": "Concentric Annulus",
+              "what_to_explain": "Notice how the area of the ring annulus is found simply by subtracting the inner circle area from the outer circle area.",
+              "timing_and_cue": "Step 4: Subtract inner circle from outer circle",
+              "easy_analogy": "Finding the metal area of a flat circular washer with a hole in the middle."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "If you slice a round pie into many thin wedge pieces and interlock them head-to-tail, they form a neat rectangular strip whose area is pi times radius squared.",
+            "simple_rule_of_thumb": "Circle area equals pi r squared.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -6,7 +6,7 @@
       "class_level": "Class 11",
       "subject": "Economics",
       "term": "Final-Term",
-      "chapter_number": 7,
+      "chapter_number": 13,
       "chapter_title": "Index Numbers",
       "session_count": 2,
       "ncert_pdf_filename": "kest107.pdf",
@@ -69,7 +69,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for identifying it as a quantity/production volume index across industrial sectors; 1 mark for base year 2011–12 = 100."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Index Numbers\"] --> B[\"Meaning & Construction\"]\nA --> C[\"Important Indices & Uses\"]\nB --> B1[\"Meaning & Base Period\"]\nB --> B2[\"Unweighted Aggregative\"]\nB --> B3[\"Weighted Aggregative Laspeyre & Paasche\"]\nB --> B4[\"Price Relatives & Weighted Average\"]\nC --> C1[\"CPI (Retail / RBI Inflation Target)\"]\nC --> C2[\"WPI (Wholesale Goods)\"]\nC --> C3[\"IIP (Industrial Output)\"]\nC --> C4[\"Sensex (Stock Market)\"]\nC --> C5[\"Issues & Economic Uses\"]"
       },
       "modules": [
         {
@@ -223,6 +224,73 @@
             "Compute Simple Aggregative and Simple Average of Price Relatives indices accurately.",
             "Distinguish and compute Laspeyre's (q₀-weighted) and Paasche's (q₁-weighted) aggregative price indices.",
             "Compute Weighted Price Relatives Index using P₀₁ = ΣWR ÷ ΣW and explain why weighting changes the result."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like your monthly kirana bill compares how much more you pay today for a basket of dal, rice, and oil compared to last year, an index number summarizes price changes for a whole economy. It sets the baseline year at 100 so you can instantly tell that 120 means a 20% price hike.",
+            "simple_rule_of_thumb": "Base period is always 100, and formulas are just weighted averages of price changes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Index number as a statistical summary measure of relative change across related variables",
+              "diagram_title": "Concept of Index Number",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Base Period P₀ (Index = 100)\"] -->| \"Price & Quantity Changes\" | B[\"Current Period P₁\"]\nB --> C[\"Index Number P₀₁ = (ΣP₁ ÷ ΣP₀) × 100\"]",
+              "what_to_explain": "Notice how we bundle multiple goods into a single percentage barometer, setting the base year value strictly equal to 100.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a medical thermometer combining pulse, temperature, and blood pressure into one health reading.",
+              "search_image_query": "statistical index number concept",
+              "search_video_query": "animated short video index numbers economics"
+            },
+            {
+              "concept_title": "Base period convention (index = 100) and interpretation of percentage change",
+              "diagram_title": "Base Period 100 Barometer",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Year | Price Index | Interpretation\nBase Year | 100 | Baseline Reference\nYear 2 | 115 | 15% Inflation / Price Increase\nYear 3 | 90 | 10% Deflation / Price Decrease",
+              "what_to_explain": "See how any number above 100 instantly tells us the exact percentage inflation since the base year.",
+              "timing_and_cue": "Step 1: Show table to interpret base value",
+              "easy_analogy": "Scoring 100 marks out of 100 as the benchmark for a test.",
+              "search_image_query": "base year index number table",
+              "search_video_query": "animated short video base period index numbers"
+            },
+            {
+              "concept_title": "Simple vs Weighted Aggregative Price Index (Laspeyre's q₀ weights vs Paasche's q₁ weights)",
+              "diagram_title": "Laspeyre vs Paasche Formulas",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Formula | Weight Used\nSimple Aggregative | (ΣP₁ ÷ ΣP₀) × 100 | None\nLaspeyre's Index | (ΣP₁q₀ ÷ ΣP₀q₀) × 100 | Base Quantities (q₀)\nPaasche's Index | (ΣP₁q₁ ÷ ΣP₀q₁) × 100 | Current Quantities (q₁)",
+              "what_to_explain": "Laspeyre uses old shopping habits (q₀), while Paasche checks today's actual shopping cart (q₁).",
+              "timing_and_cue": "Step 2: Contrast formulas side-by-side",
+              "easy_analogy": "Checking grocery costs using last year's shopping list versus what you bought this week.",
+              "search_image_query": "laspeyres and paasche index formulas",
+              "search_video_query": "animated short video laspeyres paasche index"
+            },
+            {
+              "concept_title": "Price Relative R = (P₁ ÷ P₀) × 100 and Simple Average of Price Relatives",
+              "diagram_title": "Price Relatives Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Individual Prices P₀ and P₁\"] --> B[\"Price Relative R = (P₁ ÷ P₀) × 100\"]\nB --> C[\"Average P₀₁ = (1 ÷ n) × ΣR\"]",
+              "what_to_explain": "We first find individual percentage price changes for each item, then average them out equally.",
+              "timing_and_cue": "Step 3: Solve a quick numerical sample",
+              "easy_analogy": "Calculating your average marks percentage across five different subjects.",
+              "search_image_query": "price relative formula economics",
+              "search_video_query": "animated short video price relatives index"
+            },
+            {
+              "concept_title": "Weighted Price Relatives Index P₀₁ = ΣWR ÷ ΣW using base-period expenditure shares",
+              "diagram_title": "Weighted Price Relatives",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Expenditure Weights W = P₀q₀\"] --> C[\"Weighted Sum ΣWR\"]\nB[\"Price Relatives R = (P₁ ÷ P₀) × 100\"] --> C\nC --> D[\"Final Index P₀₁ = ΣWR ÷ ΣW\"]",
+              "what_to_explain": "Here, items you spend more money on get higher weightage in the final calculation.",
+              "timing_and_cue": "Step 3: Final aggregation using budget shares",
+              "easy_analogy": "Your monthly household budget where rent carries more weight than pen purchases.",
+              "search_image_query": "weighted price relatives formula",
+              "search_video_query": "animated short video weighted price relatives"
+            }
           ]
         },
         {
@@ -415,6 +483,85 @@
             "Distinguish CPI, WPI (Headline, Food, Core Inflation), IIP (sector and use-based weights), and Sensex.",
             "Compute purchasing power of money, real wage, and inflation-adjusted salary from a given CPI.",
             "Explain the five key issues in constructing an index number and why base years are periodically revised."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When the Reserve Bank of India adjusts interest rates to control inflation, it checks the Consumer Price Index (CPI)—the ultimate report card of how expensive your daily chai, milk, and rent have become.",
+            "simple_rule_of_thumb": "CPI covers retail consumer goods; WPI tracks wholesale factory goods; Sensex measures stock market giants.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Consumer Price Index (CPI / Cost of Living Index), CFPI, and RBI's All-India Combined CPI (2012 = 100)",
+              "diagram_title": "Consumer Price Index Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"RBI CPI (Base 2012 = 100)\"] --> B[\"Food & Beverages\"]\nA --> C[\"Housing & Fuel\"]\nA --> D[\"Clothing & Miscellaneous\"]\nB --> E[\"CFPI (Consumer Food Price Index)\"]",
+              "what_to_explain": "CPI reflects retail price changes felt directly by households, serving as India's key inflation anchor.",
+              "timing_and_cue": "Step 1: Outline CPI components on board",
+              "easy_analogy": "Your family monthly grocery and utility ledger.",
+              "search_image_query": "consumer price index inflation india",
+              "search_video_query": "animated short video consumer price index cpi"
+            },
+            {
+              "concept_title": "Wholesale Price Index (WPI, 2011–12 = 100): goods-only coverage, Headline, Food, and Core Inflation",
+              "diagram_title": "WPI Categories",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "WPI Category | Weight Share | Covers\nPrimary Articles | ~22.6% | Food & Non-Food raw materials\nFuel & Power | ~13.2% | Petrol, Diesel, Coal\nManufactured Products | ~64.2% | Finished factory goods",
+              "what_to_explain": "WPI tracks goods at the wholesale gate, excluding services completely.",
+              "timing_and_cue": "Step 2: Compare WPI vs CPI coverage",
+              "easy_analogy": "Bulk factory godown pricing before goods reach retail shops.",
+              "search_image_query": "wholesale price index wpi india",
+              "search_video_query": "animated short video wholesale price index"
+            },
+            {
+              "concept_title": "Index of Industrial Production (IIP, 2011–12 = 100): Laspeyre's quantity-relative formula, sector & use-based weights, Eight Core Industries",
+              "diagram_title": "IIP & Core Industries",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"IIP (Base 2011-12 = 100)\"] --> B[\"Mining (14.4%)\"]\nA --> C[\"Manufacturing (77.9%)\"]\nA --> D[\"Electricity (8.0%)\"]\nB --> E[\"Eight Core Industries (40.2% weight)\"]",
+              "what_to_explain": "IIP measures physical volume growth across Indian factories, mining, and electricity.",
+              "timing_and_cue": "Step 2: Highlight manufacturing and core sector dominance",
+              "easy_analogy": "An industrial factory production log tracking truckloads of steel and cement.",
+              "search_image_query": "index of industrial production iip india",
+              "search_video_query": "animated short video iip index industrial production"
+            },
+            {
+              "concept_title": "Sensex (base 1978–79): 30 leading stocks across 13 sectors as stock market benchmark",
+              "diagram_title": "BSE Sensex Structure",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "image",
+              "what_to_make": "",
+              "what_to_explain": "Sensex tracks 30 financial heavyweights on the Bombay Stock Exchange to gauge corporate health.",
+              "timing_and_cue": "Step 1: Show stock market ticker visual",
+              "easy_analogy": "A report card of the 30 best performing cricket players in the national league.",
+              "search_image_query": "bse sensex stock market index",
+              "search_video_query": "animated short video bse sensex explained"
+            },
+            {
+              "concept_title": "Five issues in construction: purpose, representative items, normal/recent base year, formula choice, data reliability",
+              "diagram_title": "Issues in Construction of Index Numbers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Issues in Index Construction\"] --> B[\"1. Purpose & Scope\"]\nA --> C[\"2. Representative Items\"]\nA --> D[\"3. Base Year Selection\"]\nA --> E[\"4. Formula & Data Reliability\"]",
+              "what_to_explain": "Building an accurate index requires careful selection of items, base years, and reliable price quotes.",
+              "timing_and_cue": "Step 2: List the 5 technical hurdles",
+              "easy_analogy": "Baking a perfect cake where wrong ingredients or faulty weighing scales ruin the recipe.",
+              "search_image_query": "challenges in index number construction",
+              "search_video_query": "animated short video index number limitations"
+            },
+            {
+              "concept_title": "Economic uses: wage negotiation, deflating aggregates, inflation rate, purchasing power of money, and real wage",
+              "diagram_title": "Economic Uses of Index Numbers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Economic Use | Formula / Concept | Purpose\nInflation Rate | ((CPI₁ - CPI₀) ÷ CPI₀) × 100 | Measuring price rise speed\nReal Wage | (Nominal Wage ÷ CPI) × 100 | Finding actual purchasing power\nDeflating | Nominal Value ÷ Price Index | Removing inflation effect",
+              "what_to_explain": "Index numbers help government and businesses adjust wages and calculate true purchasing power.",
+              "timing_and_cue": "Step 3: Practical policy application check",
+              "easy_analogy": "Adjusting pocket money for inflation so you can still buy the same number of burgers.",
+              "search_image_query": "economic uses of index numbers real wage",
+              "search_video_query": "animated short video real wage and inflation"
+            }
           ]
         }
       ]

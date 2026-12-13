@@ -6,7 +6,7 @@
       "class_level": "Class 11",
       "subject": "Economics",
       "term": "Final-Term",
-      "chapter_number": 5,
+      "chapter_number": 11,
       "chapter_title": "Measures of Central Tendency",
       "session_count": 3,
       "ncert_pdf_filename": "kest105.pdf",
@@ -25,7 +25,15 @@
           "Quartiles (Q₁, Q₂, Q₃) & Percentiles (P₅₀ = Median)",
           "Mode in Continuous Series (Mo = L + (D₁ ÷ (D₁ + D₂)) × h) & Relative Position (Me, Mi, Mo)"
         ],
-        "summary_60s": "Measures of central tendency summarise an entire dataset into a single representative average. Arithmetic Mean (x̄) uses every observation via Direct (ΣX ÷ N or Σfm ÷ Σf), Assumed Mean (A + Σfd ÷ Σf), and Step-Deviation (A + (Σfd' ÷ Σf) × c) methods, has Σ(X − x̄) = 0, and is pulled by extreme values. Weighted Mean (ΣWX ÷ ΣW) weights items by importance. Median (Mi) is the middle positional value unaffected by extremes: (N + 1) ÷ 2th item in ungrouped/discrete series, and L + ((N ÷ 2 − c.f.) ÷ f) × h in continuous series. Quartiles (Q₁, Q₂, Q₃) split ordered data into four equal parts. Mode (Mo) is the most frequent value, computed in equal-width exclusive continuous series as L + (D₁ ÷ (D₁ + D₂)) × h. Median always lies between Mean and Mode (Me > Mi > Mo or Me < Mi < Mo).",
+        "summary_60s": [
+          "Measures of central tendency summarise an entire dataset into a single representative average.",
+          "Arithmetic Mean (x̄) uses every observation via Direct (ΣX ÷ N or Σfm ÷ Σf), Assumed Mean (A + Σfd ÷ Σf), and Step-Deviation (A + (Σfd' ÷ Σf) × c) methods, has Σ(X − x̄) = 0, and is pulled by extreme values.",
+          "Weighted Mean (ΣWX ÷ ΣW) weights items by importance.",
+          "Median (Mi) is the middle positional value unaffected by extremes: (N + 1) ÷ 2th item in ungrouped/discrete series, and L + ((N ÷ 2 − c.f.) ÷ f) × h in continuous series.",
+          "Quartiles (Q₁, Q₂, Q₃) split ordered data into four equal parts.",
+          "Mode (Mo) is the most frequent value, computed in equal-width exclusive continuous series as L + (D₁ ÷ (D₁ + D₂)) × h.",
+          "Median always lies between Mean and Mode (Me > Mi > Mo or Me < Mi < Mo)."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Write the Step-Deviation formula for Arithmetic Mean in a continuous series and state the meaning of each symbol.",
@@ -75,7 +83,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for inequalities Me > Mi > Mo or Me < Mi < Mo; 1 mark for Median lying between Mean and Mode."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Measures of Central Tendency\"] --> B[\"Arithmetic Mean\"]\nA --> C[\"Median & Positional Averages\"]\nA --> D[\"Mode & Choice of Average\"]\nB --> B1[\"Direct, Assumed & Step-Deviation\"]\nB --> B2[\"Weighted Mean\"]\nC --> C1[\"Ungrouped, Discrete & Continuous\"]\nC --> C2[\"Quartiles & Percentiles\"]\nD --> D1[\"Modal Class & Formula\"]\nD --> D2[\"Relative Position & Graphs\"]"
       },
       "modules": [
         {
@@ -234,6 +243,107 @@
             "Convert 'More than' cumulative distributions into ordinary exclusive class intervals before calculating the mean.",
             "Solve missing frequency problems using x̄ = Σfm ÷ Σf.",
             "Explain and verify Σ(X − x̄) = 0, extreme-value sensitivity, and Weighted Arithmetic Mean."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine calculating your monthly kirana store expenses by finding one single representative daily spend that summarizes the entire month. Just like finding your average batting run-rate in cricket instead of remembering every single ball.",
+            "simple_rule_of_thumb": "Mean balances all deviations to zero, but beware of extreme outliers pulling the average!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "A measure of central tendency summarises an entire dataset into a single typical or representative value; the three most commonly used averages in NCERT are Arithmetic Mean, Median, and Mode.",
+              "diagram_title": "Concept of Central Tendency",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nData[\"Raw Dataset\"] --> Central[\"Central Tendency\"]\nCentral --> Mean[\"Arithmetic Mean\"]\nCentral --> Median[\"Median\"]\nCentral --> Mode[\"Mode\"]",
+              "what_to_explain": "Notice how a messy dataset gets distilled into one single representative value in the center.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Distilling a basket of mixed fruits into a single average price tag.",
+              "search_image_query": "central tendency statistical average",
+              "search_video_query": "animated short video central tendency meaning"
+            },
+            {
+              "concept_title": "Arithmetic Mean (x̄) for ungrouped data: Direct Method x̄ = ΣX ÷ N; Assumed Mean Method x̄ = A + Σd ÷ N where d = X − A; Step-Deviation Method x̄ = A + (Σd' ÷ N) × c where d' = (X − A) ÷ c.",
+              "diagram_title": "Methods of Arithmetic Mean",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Formula | When to Use\nDirect | x̄ = ΣX ÷ N | Small dataset\nAssumed Mean | x̄ = A + Σd ÷ N | Large numbers\nStep-Deviation | x̄ = A + (Σd' ÷ N) × c | Common factor present",
+              "what_to_explain": "We use shortcuts like Assumed Mean and Step-Deviation to avoid large cumbersome calculations.",
+              "timing_and_cue": "Step 2: Compare formulas side-by-side on the board.",
+              "easy_analogy": "Taking shortcuts in a crowded Delhi metro instead of walking the long road.",
+              "search_image_query": "arithmetic mean formulas table",
+              "search_video_query": "animated short video arithmetic mean shortcuts"
+            },
+            {
+              "concept_title": "For discrete series: Direct x̄ = ΣfX ÷ Σf; Assumed Mean x̄ = A + Σfd ÷ Σf; Step-Deviation x̄ = A + (Σfd' ÷ Σf) × c.",
+              "diagram_title": "Discrete Series Mean Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Variable (X) | Frequency (f) | f × X\n10 | 2 | 20\n20 | 3 | 60\nTotal | Σf = 5 | ΣfX = 80",
+              "what_to_explain": "When frequencies appear, we multiply each value by its frequency before summing up.",
+              "timing_and_cue": "Step 3: Walk through the table columns clearly.",
+              "easy_analogy": "Calculating total weight of family members grouped by age brackets.",
+              "search_image_query": "discrete series frequency table",
+              "search_video_query": "animated short video discrete series mean"
+            },
+            {
+              "concept_title": "For continuous series (exclusive, inclusive, or unequal intervals): take mid-point m = (Lower limit + Upper limit) ÷ 2 for each class and apply the discrete formulas using m in place of X.",
+              "diagram_title": "Continuous Series Mid-points",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nClass[\"Class Interval L-U\"] --> Mid[\"Mid-point m = (L+U)/2\"]\nMid --> Apply[\"Treat m like Discrete X\"]",
+              "what_to_explain": "We bridge continuous class intervals into single representative mid-points.",
+              "timing_and_cue": "Step 1: Highlight mid-point conversion rule.",
+              "easy_analogy": "Using the middle berth of a train compartment to represent the whole tier.",
+              "search_image_query": "continuous series midpoint formula",
+              "search_video_query": "animated short video continuous series mean"
+            },
+            {
+              "concept_title": "Two key properties of Arithmetic Mean: (i) Σ(X − x̄) = 0, and (ii) Arithmetic Mean is affected by extreme values (outliers).",
+              "diagram_title": "Properties of Mean Balance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot showing deviations summing to zero around the mean.",
+              "what_to_explain": "The positive deviations above the mean exactly balance the negative deviations below it.",
+              "timing_and_cue": "Step 2: Show the seesaw balance analogy.",
+              "easy_analogy": "A seesaw perfectly balanced with kids sitting at different distances.",
+              "search_image_query": "properties of arithmetic mean balance",
+              "search_video_query": "animated short video properties of mean",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Weighted Arithmetic Mean assigns weights W to items by importance: x̄w = Σ(W × X) ÷ ΣW.",
+              "diagram_title": "Weighted Mean Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Subject | Marks (X) | Weight (W) | W × X\nMaths | 90 | 5 | 450\nEnglish | 80 | 2 | 160\nTotal | - | ΣW = 7 | ΣWX = 610",
+              "what_to_explain": "Not all items carry equal weight; core subjects matter more in your final board percentage.",
+              "timing_and_cue": "Step 3: Emphasize weight multipliers.",
+              "easy_analogy": "Calculating semester grade point average where core papers carry higher credits.",
+              "search_image_query": "weighted arithmetic mean table",
+              "search_video_query": "animated short video weighted mean"
+            }
           ]
         },
         {
@@ -380,6 +490,85 @@
             "Compute Median for ungrouped (odd/even N), discrete, and continuous series.",
             "Adjust inclusive class intervals to continuous boundaries and handle descending or open-ended tables.",
             "Calculate Q₁, Q₂, and Q₃ and interpret Percentiles such as P₅₀ and P₈₂."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of standing in a queue arranged strictly by height; the person standing exactly in the middle is your Median, completely ignoring how unusually tall the tallest person is.",
+            "simple_rule_of_thumb": "Median stands stubbornly in the middle, untouched by extreme outliers.",
+            "board_flow": "Step 1 Position Rule -> Step 2 Formula Setup -> Step 3 Quartile Split"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Median (Mi) is the positional value that divides an ordered distribution into two equal parts: 50% of values are less than or equal to it and 50% are greater than or equal to it.",
+              "diagram_title": "Median Positional Split",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nData[\"Ordered Data\"] --> Lower[\"50% Lower Values\"]\nData --> Median[\"Median (Exact Center)\"]\nData --> Upper[\"50% Higher Values\"]",
+              "what_to_explain": "Median cuts the sorted dataset precisely down the 50-50 percentage mark.",
+              "timing_and_cue": "Step 1: Draw the dividing line on sorted data.",
+              "easy_analogy": "The middle coach of a 10-coach Rajdhani Express train.",
+              "search_image_query": "median positional average statistics",
+              "search_video_query": "animated short video median statistics"
+            },
+            {
+              "concept_title": "Because Median depends on position rather than magnitude of extremes, it remains unaffected by outliers and can be computed in open-ended distributions.",
+              "diagram_title": "Median vs Outliers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dataset | Mean | Median\nNormal: [2, 4, 6, 8, 10] | 6 | 6\nOutlier: [2, 4, 6, 8, 100] | 24 | 6",
+              "what_to_explain": "Notice how a massive outlier changes the Mean drastically while the Median stays firmly at 6.",
+              "timing_and_cue": "Step 2: Compare mean and median stability.",
+              "easy_analogy": "A billionaire moving into your colony shifts the average wealth sky-high, but your median neighbor remains the exact same person.",
+              "search_image_query": "median unaffected by outliers",
+              "search_video_query": "animated short video median vs mean outliers"
+            },
+            {
+              "concept_title": "For ungrouped and discrete series, arrange data in ascending (or descending) order and locate the size of (N + 1) ÷ 2th item; for even N in ungrouped data, take the arithmetic mean of the two middle items.",
+              "diagram_title": "Ungrouped Median Location",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nSort[\"Arrange in Ascending Order\"] --> Check[\"Check N\"] \nCheck -->|Odd N| Formula1[\"(N + 1) / 2 th item\"]\nCheck -->|Even N| Formula2[\"Mean of N/2 and (N/2 + 1) th items\"]",
+              "what_to_explain": "Always sort your data first before applying the position formula.",
+              "timing_and_cue": "Step 1: Emphasize sorting as the mandatory first step.",
+              "easy_analogy": "lining up students in assembly by height before finding the middle student.",
+              "search_image_query": "ungrouped median formula steps",
+              "search_video_query": "animated short video ungrouped series median"
+            },
+            {
+              "concept_title": "For continuous series, locate the median class using N ÷ 2th item and apply M = L + ((N ÷ 2 − c.f.) ÷ f) × h; no adjustment is needed for unequal class intervals, though inclusive intervals must be converted to continuous boundaries.",
+              "diagram_title": "Continuous Median Formula",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Term in Formula | Meaning\nL | Lower limit of median class\nN ÷ 2 | Half of total frequency\nc.f. | Cumulative frequency preceding median class\nf | Frequency of median class\nh | Class width/interval size",
+              "what_to_explain": "We use proportional interpolation inside the median class interval.",
+              "timing_and_cue": "Step 2: Break down each letter in the interpolation formula.",
+              "easy_analogy": "Locating your exact seat inside a numbered cinema hall row.",
+              "search_image_query": "continuous series median formula table",
+              "search_video_query": "animated short video continuous series median"
+            },
+            {
+              "concept_title": "Quartiles divide ordered data into four equal parts: Q₁ = size of (N + 1) ÷ 4th item (25% below), Q₂ = Median (50% below), Q₃ = size of 3(N + 1) ÷ 4th item (75% below); in continuous series, use N ÷ 4 and 3N ÷ 4 with the interpolation formula.",
+              "diagram_title": "Quartiles Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nStart[\"0%\"] --> Q1[\"Q₁ (25%)\"]\nQ1 --> Q2[\"Q₂ / Median (50%)\"]\nQ2 --> Q3[\"Q₃ (75%)\"]\nQ3 --> End[\"100%\"]",
+              "what_to_explain": "Quartiles slice the dataset into four equal quarters like cutting a pizza.",
+              "timing_and_cue": "Step 1: Draw the four quadrants on the board.",
+              "easy_analogy": "Dividing a cricket match innings into four equal 10-over blocks.",
+              "search_image_query": "quartiles box plot division",
+              "search_video_query": "animated short video quartiles statistics"
+            },
+            {
+              "concept_title": "Percentiles (P₁, P₂, ..., P₉₉) divide the distribution into 100 equal parts, with P₅₀ equal to the Median.",
+              "diagram_title": "Percentiles Scale",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nMin[\"0%\"] --> P25[\"P₂₅\"]\nP25 --> P50[\"P₅₀ (Median)\"]\nP50 --> P75[\"P₇₅\"]\nP75 --> Max[\"P₉₉ (100%)\"]",
+              "what_to_explain": "Percentiles give you granular positional ranking like your entrance exam percentile scores.",
+              "timing_and_cue": "Step 2: Relate to competitive exam percentile results.",
+              "easy_analogy": "Your JEE or NEET percentile score showing what percentage of aspirants scored below you.",
+              "search_image_query": "percentiles distribution scale",
+              "search_video_query": "animated short video percentiles statistics"
+            }
           ]
         },
         {
@@ -487,6 +676,127 @@
             "Determine Mode for discrete series and continuous series (including 'Less than' cumulative conversions).",
             "Apply the relative position rule (Me > Mi > Mo or Me < Mi < Mo) to verify calculations.",
             "Select the most appropriate average (Mean, Median, or Mode) based on data type, open-endedness, and extreme values."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the most popular shoe size sold in a Bata store or the trending clothing style on Instagram; that peak point of maximum crowd choice is your Mode.",
+            "simple_rule_of_thumb": "Mode is the fashion leader—whatever appears most frequently wins!",
+            "board_flow": "Step 1 Peak Identification -> Step 2 Formula Application -> Step 3 Positional Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Mode (Mo), derived from the French 'la Mode', is the most frequently observed value (point of maximum concentration) in a series.",
+              "diagram_title": "Concept of Mode",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nDataset[\"Dataset Observations\"] --> Peak[\"Highest Concentration\"]\nPeak --> Mode[\"Mode (Most Frequent Item)\"]",
+              "what_to_explain": "Mode spots where the crowd gathers most densely.",
+              "timing_and_cue": "Step 1: Point out the peak frequency in a dataset.",
+              "easy_analogy": "The most ordered dish on a Zomato restaurant menu.",
+              "search_image_query": "mode statistical peak frequency",
+              "search_video_query": "animated short video mode statistics meaning"
+            },
+            {
+              "concept_title": "Unlike Mean and Median, Mode is not necessarily unique: a distribution can be unimodal, bimodal, multi-modal, or have no mode (if all values occur equally often).",
+              "diagram_title": "Types of Modal Distributions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Type | Description | Example\nUnimodal | One peak | [1, 2, 2, 3]\nBimodal | Two peaks | [1, 2, 2, 3, 3, 4]\nMultimodal | Multiple peaks | [1, 1, 2, 2, 3, 3]\nNo Mode | All equal frequencies | [1, 2, 3, 4]",
+              "what_to_explain": "Unlike mean or median which are always singular, a distribution can have zero, two, or many modes.",
+              "timing_and_cue": "Step 2: List the multi-modal possibilities.",
+              "easy_analogy": "A clothing store having two top-selling shirt colors instead of just one.",
+              "search_image_query": "bimodal multimodal distributions",
+              "search_video_query": "animated short video bimodal and multimodal"
+            },
+            {
+              "concept_title": "In a continuous series with equal class intervals and exclusive boundaries, locate the modal class (highest frequency) and compute Mo = L + (D₁ ÷ (D₁ + D₂)) × h, where D₁ = |f₁ − f₀| and D₂ = |f₁ − f₂|.",
+              "diagram_title": "Continuous Mode Formula",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Meaning\nf₁ | Frequency of modal class\nf₀ | Frequency of preceding class\nf₂ | Frequency of succeeding class\nD₁, D₂ | Absolute differences |f₁-f₀| and |f₁-f₂|",
+              "what_to_explain": "We balance the pull between preceding and succeeding class frequencies.",
+              "timing_and_cue": "Step 3: Walk through D1 and D2 calculation steps.",
+              "easy_analogy": "A political candidate winning by measuring vote margins over closest rivals.",
+              "search_image_query": "continuous series mode formula table",
+              "search_video_query": "animated short video continuous series mode"
+            },
+            {
+              "concept_title": "If data is given as a 'Less than' cumulative frequency distribution or mid-points, convert it into an ordinary exclusive frequency table before finding Mode.",
+              "diagram_title": "Cumulative to Exclusive Conversion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nLessThen[\"Less Than c.f. Table\"] --> Convert[\"Convert to Exclusive Intervals\"]\nConvert --> Compute[\"Compute Mode Formula\"]",
+              "what_to_explain": "Always unpack cumulative frequencies back into regular class intervals before calculating mode.",
+              "timing_and_cue": "Step 1: Show conversion trap in exam questions.",
+              "easy_analogy": "Unwrapping a gift box before checking what is inside.",
+              "search_image_query": "cumulative frequency table conversion",
+              "search_video_query": "animated short video less than cumulative frequency mode"
+            },
+            {
+              "concept_title": "Median and Mode can be located graphically (Median via ogives; Mode via histogram), and both can be computed in open-ended distributions.",
+              "diagram_title": "Graphical Location of Averages",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Histogram bars with cross-lines indicating mode location.",
+              "what_to_explain": "We can visually pinpoint the mode using intersecting diagonal lines inside the highest histogram bar.",
+              "timing_and_cue": "Step 2: Draw histogram peak intersection on board.",
+              "easy_analogy": "Reading topographic contour lines on a geographical map to find the peak.",
+              "search_image_query": "graphical location of mode histogram",
+              "search_video_query": "animated short video graphic location of mode and median",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      6
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      6
+                    ],
+                    "to": [
+                      4,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      8
+                    ],
+                    "to": [
+                      4,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Relative position of the three averages: Me > Mi > Mo or Me < Mi < Mo (alphabetical suffixes), meaning Median always lies between Arithmetic Mean and Mode.",
+              "diagram_title": "Relative Position of Averages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nSkew1[\"Positively Skewed: Mo < Mi < Me\"] --> Center[\"Median Always in Middle\"]\nSkew2[\"Negatively Skewed: Me < Mi < Mo\"] --> Center",
+              "what_to_explain": "Notice how the Median always acts as the sandwich filling between Mean and Mode.",
+              "timing_and_cue": "Step 3: Highlight the alphabetical sandwich rule (Mean, Median, Mode).",
+              "easy_analogy": "A club sandwich where Median is always the juicy patty right in the center.",
+              "search_image_query": "relationship between mean median mode skewness",
+              "search_video_query": "animated short video relation between mean median and mode"
+            }
           ]
         }
       ]

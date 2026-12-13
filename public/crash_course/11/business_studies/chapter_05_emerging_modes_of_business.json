@@ -27,7 +27,15 @@
           "IT Act 2000",
           "Outsourcing (BPO & KPO)"
         ],
-        "summary_60s": "Emerging modes of business refer to new ways of conducting business driven by digitisation (e-business) and outsourcing (BPO). e-Business is the conduct of industry, trade, and commerce using computer networks; it is broader than e-commerce (which covers only buying, selling, and interactions with customers and suppliers over the internet) because e-business also includes internal functions such as production, inventory, finance, and HR via intranets. Its scope spans B2B (firm-to-firm), B2C (firm-to-customer, plus C2B), Intra-B (within the firm, enabling flexible manufacturing and VPN remote work), and C2C (consumer-to-consumer, e.g., eBay with seller ratings and PayPal). Key benefits include ease of formation, 24 × 7 × 365 convenience, speed (reduced cycle time), global reach, and movement towards a paperless society (supported by the IT Act 2000). Limitations include low personal touch, incongruence between order taking and physical delivery speed, digital divide, anonymity risks, people resistance, and ethical fallouts. Online trading follows three stages — pre-purchase/sale, purchase/sale, and delivery — and uses payment modes such as CoD, cheque, net-banking (IMPS, NEFT, RTGS), credit/debit cards (plastic money), and digital cash. Security concerns cover transaction risks (default on order, delivery, or payment), data storage/transmission risks (VIRUS Levels 1 to 4, hacking — mitigated by anti-virus and cryptography/SSL), and threats to intellectual property and privacy. Alongside digitisation, firms adopt outsourcing (BPO/KPO) to focus on core competencies, reduce costs, and gain efficiency.",
+        "summary_60s": [
+          "Emerging modes of business refer to new ways of conducting business driven by digitisation (e-business) and outsourcing (BPO). e-Business is the conduct of industry, trade, and commerce using computer networks; it is broader than e-commerce (which covers only buying, selling, and interactions with customers and suppliers over the internet) because e-business also includes internal functions such as production, inventory, finance, and HR via intranets.",
+          "Its scope spans B2B (firm-to-firm), B2C (firm-to-customer, plus C2B), Intra-B (within the firm, enabling flexible manufacturing and VPN remote work), and C2C (consumer-to-consumer, e.g., eBay with seller ratings and PayPal).",
+          "Key benefits include ease of formation, 24 × 7 × 365 convenience, speed (reduced cycle time), global reach, and movement towards a paperless society (supported by the IT Act 2000).",
+          "Limitations include low personal touch, incongruence between order taking and physical delivery speed, digital divide, anonymity risks, people resistance, and ethical fallouts.",
+          "Online trading follows three stages — pre-purchase/sale, purchase/sale, and delivery — and uses payment modes such as CoD, cheque, net-banking (IMPS, NEFT, RTGS), credit/debit cards (plastic money), and digital cash.",
+          "Security concerns cover transaction risks (default on order, delivery, or payment), data storage/transmission risks (VIRUS Levels 1 to 4, hacking — mitigated by anti-virus and cryptography/SSL), and threats to intellectual property and privacy.",
+          "Alongside digitisation, firms adopt outsourcing (BPO/KPO) to focus on core competencies, reduce costs, and gain efficiency."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between e-business and e-commerce with an example.",
@@ -65,7 +73,8 @@
             "pdf_page": 19,
             "answer": "Need for outsourcing (BPO): (1) Focusing attention on core competencies while contracting out routine/non-core processes; (2) Quest for efficiency and cost reduction by leveraging specialist vendors; (3) Meeting competitive pressures and customer expectations for better quality and speed.\nLimitations: (1) Confidentiality and data security risks when sharing sensitive business information with external vendors; (2) Ethical concerns such as sweat-shopping (exploiting low-cost labour) and resentment in home countries over job losses."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Emerging Modes of Business\"] --> B[\"e-Business Foundations & Scope\"]\nA --> C[\"Online Transactions & Security\"]\nB --> B1[\"e-Business vs e-Commerce\"]\nB --> B2[\"Scope: B2B, B2C, Intra-B, C2C\"]\nB --> B3[\"Benefits & Limitations\"]\nC --> C1[\"Online Trading Steps\"]\nC --> C2[\"Payment Mechanisms & IT Act\"]\nC --> C3[\"Security Risks & Cryptography\"]\nC --> C4[\"Outsourcing: BPO & KPO\"]"
       },
       "modules": [
         {
@@ -238,6 +247,133 @@
             "Classify any given scenario into B2B, B2C, Intra-B, or C2C commerce.",
             "Recall at least 6 bases of distinction between traditional business and e-business from Table 5.1.",
             "Explain 5 benefits and 6 limitations of e-business and justify why e-commerce continues to grow."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of shifting from your local corner kirana store to Swiggy or Amazon; you are not just buying groceries anymore, you are plugging into a 24 × 7 global warehouse network right from your sofa.",
+            "simple_rule_of_thumb": "e-Business is broader than e-commerce; it wraps digital transactions and internal processes together.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Emerging modes of business: digitisation, outsourcing, internationalisation",
+              "diagram_title": "Drivers of Modern Business",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Traditional Business\"] --> B[\"Digitisation\"] --> C[\"e-Business\"]\nA --> D[\"Outsourcing\"]\nB --> E[\"Global Reach\"]",
+              "what_to_explain": "Notice how technology transforms physical shops into borderless digital enterprises.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like upgrading from a bicycle delivery boy to a drone delivery fleet.",
+              "search_image_query": "digital business transformation",
+              "search_video_query": "animated short video emerging modes of business"
+            },
+            {
+              "concept_title": "e-Business vs e-Commerce",
+              "diagram_title": "Venn Diagram of Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"e-Business (Broader)\"] --> B[\"e-Commerce (Buying & Selling)\"]\nA --> C[\"Internal HR, Production & Finance\"]",
+              "what_to_explain": "e-Commerce is a subset inside the larger umbrella of e-business.",
+              "timing_and_cue": "Step 2: Contrast outer circle with inner circle",
+              "easy_analogy": "e-Commerce is the retail storefront, while e-Business includes the factory and accounts office too.",
+              "search_image_query": "ecommerce vs ebusiness difference",
+              "search_video_query": "animated short video difference between ecommerce and ebusiness"
+            },
+            {
+              "concept_title": "B2B Commerce (Electronic Data Interchange, multi-vendor networks)",
+              "diagram_title": "Business-to-Business Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Manufacturer\"] -->|EDI / Orders| B[\"Component Supplier\"]\nB -->|Invoicing| A",
+              "what_to_explain": "Firms interact with other firms electronically using automated data interchange.",
+              "timing_and_cue": "Step 1: Map the firm-to-firm pipeline",
+              "easy_analogy": "Like an automobile assembler placing automated steel sheet orders directly with Tata Steel.",
+              "search_image_query": "b2b ecommerce model",
+              "search_video_query": "animated short video b2b commerce"
+            },
+            {
+              "concept_title": "B2C Commerce (24 × 7 customer contact, ATMs, C2B corollary)",
+              "diagram_title": "Business-to-Consumer Model",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"E-Retail Portal (Amazon)\"] -->|24 × 7 Catalog| B[\"Individual Customer\"]\nB -->|Online Payment| A",
+              "what_to_explain": "Direct connectivity between business enterprises and end consumers anytime.",
+              "timing_and_cue": "Step 1: Show customer browsing at midnight",
+              "easy_analogy": "Ordering food on Zomato at 2 AM while studying for exams.",
+              "search_image_query": "b2c ecommerce transaction",
+              "search_video_query": "animated short video b2c commerce"
+            },
+            {
+              "concept_title": "Intra-B Commerce (Intranet, B2E, e-learning, VPN, flexible manufacturing)",
+              "diagram_title": "Intra-Business Operations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Head Office\"] -->|Intranet / VPN| B[\"Factory Floor\"]\nA -->|B2E Portal| C[\"Employees & HR\"]\nB -->|Inventory Data| A",
+              "what_to_explain": "Communication and coordination within departments of the same firm.",
+              "timing_and_cue": "Step 1: Draw firewall and internal network loops",
+              "easy_analogy": "Like a hospital staff communicating securely via intercom and internal software.",
+              "search_image_query": "intrabusiness intranet network",
+              "search_video_query": "animated short video intra b commerce"
+            },
+            {
+              "concept_title": "C2C Commerce (eBay ratings, PayPal intermediary, consumer forums)",
+              "diagram_title": "Consumer-to-Consumer Exchange",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Seller Consumer\"] -->|Platform: OLX / eBay| B[\"Escrow / PayPal\"]\nB -->|Payment Release| A\nC[\"Buyer Consumer\"] -->|Payment| B",
+              "what_to_explain": "Transactions between consumers facilitated by a neutral digital intermediary.",
+              "timing_and_cue": "Step 1: Highlight peer-to-peer selling on OLX",
+              "easy_analogy": "Selling your old bicycle on OLX to a college junior.",
+              "search_image_query": "c2c marketplace ebay olx",
+              "search_video_query": "animated short video c2c commerce"
+            },
+            {
+              "concept_title": "Benefits: ease of formation (networked vs networthed), 24 × 7 × 365 convenience, speed (cycle time), global reach, paperless society",
+              "diagram_title": "Advantages of e-Business",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"e-Business Benefits\"] --> B[\"Global Reach\"]\nA --> C[\"24 x 7 x 365 Convenience\"]\nA --> D[\"Paperless Society\"]\nA --> E[\"Speed & Low Cost\"]",
+              "what_to_explain": "Listing the core structural advantages of digital commerce over brick-and-mortar.",
+              "timing_and_cue": "Step 1: Draw radiating benefit nodes",
+              "easy_analogy": "Like banking via UPI instead of standing in bank queues on Saturday mornings.",
+              "search_image_query": "benefits of ebusiness",
+              "search_video_query": "animated short video benefits of ebusiness"
+            },
+            {
+              "concept_title": "e-Business applications: e-Procurement, e-Bidding/e-Auction, e-Communication, e-Delivery, e-Trading",
+              "diagram_title": "Applications Spectrum",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Applications\"] --> B[\"e-Procurement\"]\nA --> C[\"e-Bidding / e-Auction\"]\nA --> D[\"e-Communication\"]\nA --> E[\"e-Delivery & e-Trading\"]",
+              "what_to_explain": "Different commercial functions successfully digitized.",
+              "timing_and_cue": "Step 1: Detail practical business applications",
+              "easy_analogy": "Participating in an online government tender auction.",
+              "search_image_query": "ebusiness applications procurement auction",
+              "search_video_query": "animated short video ebusiness applications"
+            },
+            {
+              "concept_title": "Limitations: low personal touch, order-fulfilment incongruence, digital divide, anonymity risk, people resistance, ethical fallouts",
+              "diagram_title": "Challenges & Limitations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Limitations\"] --> B[\"Low Personal Touch\"]\nA --> C[\"Digital Divide\"]\nA --> D[\"Anonymity & Fraud Risk\"]\nA --> E[\"Fulfillment Incongruence\"]",
+              "what_to_explain": "The practical bottlenecks and risks faced by digital traders.",
+              "timing_and_cue": "Step 1: Point out warning roadblocks",
+              "easy_analogy": "Ordering a dress online that looks great in photos but feels entirely different in reality.",
+              "search_image_query": "limitations of ebusiness",
+              "search_video_query": "animated short video limitations of ebusiness"
+            },
+            {
+              "concept_title": "Traditional Business vs e-Business (Table 5.1)",
+              "diagram_title": "Comparative Summary Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Traditional Business | e-Business\nFormation | Difficult, requires physical setup | Simple, networked setup\nPhysical Presence | Required | Not strictly necessary\nOperating Cost | High (rent, physical staff) | Low (digital automation)\nGlobal Reach | Limited by geography | High, global access",
+              "what_to_explain": "Comparing traditional physical shops against digital storefronts.",
+              "timing_and_cue": "Step 3: Quick side-by-side verification",
+              "easy_analogy": "Comparing a local handwritten ledger to a cloud-based ERP dashboard.",
+              "search_image_query": "traditional business vs ebusiness table",
+              "search_video_query": "animated short video traditional vs electronic business"
+            }
           ]
         },
         {
@@ -395,6 +531,145 @@
             "Differentiate all five NCERT payment mechanisms including Credit vs Debit cards and Digital Cash.",
             "Classify e-business security risks and match each to its technical or procedural safeguard.",
             "Evaluate the need, scope, and limitations of Business Process Outsourcing (BPO/KPO)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you buy movie tickets on BookMyShow, you register, pick seats, pay via UPI, and receive a QR code confirmation; that is a secure online transaction lifecycle.",
+            "simple_rule_of_thumb": "Trust online transactions only when cryptography, SSL certificates, and secure gateways protect your data.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three stages of online transactions: Pre-purchase/sale, Purchase/sale, Delivery",
+              "diagram_title": "Lifecycle of Online Transactions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"1. Pre-Purchase / Sale (Advertising & Inquiry)\"] --> B[\"2. Purchase / Sale (Ordering & Payment)\"]\nB --> C[\"3. Delivery (Physical / Digital Handover)\"]",
+              "what_to_explain": "The chronological journey of every e-commerce trade.",
+              "timing_and_cue": "Step 1: Trace the 3-phase progression",
+              "easy_analogy": "Like window shopping, paying at the cash counter, and carrying your shopping bag home.",
+              "search_image_query": "online transaction stages flowchart",
+              "search_video_query": "animated short video stages of online transactions"
+            },
+            {
+              "concept_title": "Online shopping steps: Registration (password-protected account), Placing an order (shopping cart), Payment mechanism",
+              "diagram_title": "Customer Shopping Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Registration (Sign Up / Password)\"] --> B[\"Shopping Cart (Add Items)\"]\nB --> C[\"Checkout & Payment Gateway\"]\nC --> D[\"Order Confirmation\"]",
+              "what_to_explain": "Exact clicks a customer makes from login to checkout.",
+              "timing_and_cue": "Step 1: Walk through customer portal steps",
+              "easy_analogy": "Logging into Amazon, filling your virtual cart, and clicking Buy Now.",
+              "search_image_query": "online shopping checkout steps",
+              "search_video_query": "animated short video online shopping steps"
+            },
+            {
+              "concept_title": "Payment mechanisms: Cash-on Delivery (CoD), Cheque, Net-banking (IMPS, NEFT, RTGS), Credit/Debit Cards (plastic money), Digital Cash",
+              "diagram_title": "Digital & Traditional Payment Modes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Payment Mechanisms\"] --> B[\"Cash on Delivery (CoD)\"]\nA --> C[\"Plastic Money (Credit / Debit Cards)\"]\nA --> D[\"Net-Banking (NEFT / RTGS / IMPS)\"]\nA --> E[\"Digital Wallets & Cash\"]",
+              "what_to_explain": "Various ways buyers settle dues over electronic networks.",
+              "timing_and_cue": "Step 2: Compare instant UPI vs CoD",
+              "easy_analogy": "Choosing between paying cash to the delivery agent or scanning a QR code.",
+              "search_image_query": "payment gateways ecommerce methods",
+              "search_video_query": "animated short video online payment mechanisms"
+            },
+            {
+              "concept_title": "Transaction risks: Default on order taking/giving, Default on delivery, Default on payment",
+              "diagram_title": "Types of Transaction Risks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Transaction Risks\"] --> B[\"Default on Order (Denial of placing/taking)\"]\nA --> C[\"Default on Delivery (Wrong address / goods)\"]\nA --> D[\"Default on Payment (Credit card fraud / non-payment)\"]",
+              "what_to_explain": "Risks where parties fail to honor their commitments online.",
+              "timing_and_cue": "Step 1: Identify vulnerable transaction points",
+              "easy_analogy": "Ordering a branded watch online and receiving a plastic toy instead.",
+              "search_image_query": "ebusiness transaction risks",
+              "search_video_query": "animated short video transaction risks in ecommerce"
+            },
+            {
+              "concept_title": "Cookies and established shopping sites (eBay ratings) as safeguards",
+              "diagram_title": "Trust and Safeguard Tools",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Safeguards\"] --> B[\"Buyer Ratings & Feedback (eBay/Amazon)\"]\nA --> C[\"Browser Cookies (Tracking sessions)\"]\nA --> D[\"Escrow Services (Secure holding)\"]",
+              "what_to_explain": "Mechanisms that build trust and verify parties in digital trading.",
+              "timing_and_cue": "Step 1: Highlight seller rating stars",
+              "easy_analogy": "Checking seller reviews and star ratings before booking an Airbnb.",
+              "search_image_query": "ecommerce trust ratings cookies",
+              "search_video_query": "animated short video ecommerce safeguards"
+            },
+            {
+              "concept_title": "Data storage & transmission risks: VIRUS (Vital Information Under Siege, Levels 1 to 4) and Hacking",
+              "diagram_title": "Cyber Threats & Malware",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Data Security Threats\"] --> B[\"VIRUS (Vital Information Under Siege)\"]\nA --> C[\"Hacking (Unauthorized system access)\"]\nB --> D[\"Infects files, disrupts network & corrupts data\"]",
+              "what_to_explain": "How malicious code and hackers compromise business servers.",
+              "timing_and_cue": "Step 1: Draw firewall breach vector",
+              "easy_analogy": "Like a pickpocket infiltrating a crowded train compartment.",
+              "search_image_query": "cyber security virus hacking",
+              "search_video_query": "animated short video computer virus and hacking"
+            },
+            {
+              "concept_title": "Cryptography (plaintext → encryption → cyphertext → decryption) and Secure Sockets Layer (SSL)",
+              "diagram_title": "Encryption and SSL Security",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Plaintext (Original Data)\"] -->|Encryption Key| B[\"Cyphertext (Scrambled Code)\"]\nB -->|Transmission over Internet via SSL| C[\"Decryption Key\"]\nC --> D[\"Plaintext (Recovered Data)\"]",
+              "what_to_explain": "How secret keys scramble messages so hackers cannot read intercepted data.",
+              "timing_and_cue": "Step 2: Trace data scrambling and unscrambling",
+              "easy_analogy": "Sending a secret love letter written in a private family code only your partner understands.",
+              "search_image_query": "cryptography encryption ssl process",
+              "search_video_query": "animated short video cryptography and ssl"
+            },
+            {
+              "concept_title": "Threat to Intellectual Property and Privacy (junk mail/spam)",
+              "diagram_title": "IP and Privacy Vulnerabilities",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Privacy & IP Threats\"] --> B[\"Unauthorized Copying of Digital Content\"]\nA --> C[\"Spam & Junk Mail (Data harvesting)\"]\nA --> D[\"Identity Theft & Phishing\"]",
+              "what_to_explain": "Dangers of digital content theft and invasive promotional spam.",
+              "timing_and_cue": "Step 1: Show data leak channels",
+              "easy_analogy": "Receiving 50 unwanted promotional SMS messages on your phone every single day.",
+              "search_image_query": "intellectual property privacy cyber threat",
+              "search_video_query": "animated short video privacy and intellectual property online"
+            },
+            {
+              "concept_title": "Information Technology Act 2000 (Sections 4, 5, 6-1, 7-1)",
+              "diagram_title": "Legal Framework: IT Act 2000",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"IT Act 2000\"] --> B[\"Sec 4: Legal recognition of electronic records\"]\nA --> C[\"Sec 5: Legal recognition of digital signatures\"]\nA --> D[\"Sec 6-1: E-governance & filing with govt\"]\nA --> E[\"Sec 7-1: Retention of electronic documents\"]",
+              "what_to_explain": "Key legal provisions giving electronic documents and signatures statutory validity.",
+              "timing_and_cue": "Step 1: List legal sections clearly",
+              "easy_analogy": "Like government recognition of Aadhaar e-Sign on legal documents.",
+              "search_image_query": "information technology act 2000 provisions",
+              "search_video_query": "animated short video it act 2000 india"
+            },
+            {
+              "concept_title": "Resources required for e-business (hardware, software, website)",
+              "diagram_title": "Infrastructure Setup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"e-Business Resources\"] --> B[\"Adequate Computing Hardware\"]\nA --> C[\"Application & System Software\"]\nA --> D[\"Effective Website Design\"]\nA --> E[\"High-Speed Telecommunication Network\"]",
+              "what_to_explain": "Physical and digital infrastructure needed to launch an e-business venture.",
+              "timing_and_cue": "Step 1: Outline hardware and software pillars",
+              "easy_analogy": "Setting up a commercial kitchen with ovens, mixers, and a storefront sign.",
+              "search_image_query": "ebusiness infrastructure resources",
+              "search_video_query": "animated short video resources required for ebusiness"
+            },
+            {
+              "concept_title": "Outsourcing (BPO & KPO): need, scope (verticals, horizontals, captive BPO units, call centres), and limitations (sweat-shopping, confidentiality)",
+              "diagram_title": "BPO and KPO Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Outsourcing\"] --> B[\"BPO (Business Process Outsourcing)\"]\nA --> C[\"KPO (Knowledge Process Outsourcing)\"]\nB --> D[\"Call Centres & Customer Support\"]\nC --> E[\"Research, Legal & Financial Analytics\"]",
+              "what_to_explain": "Delegating non-core and knowledge-intensive business operations to outside experts.",
+              "timing_and_cue": "Step 1: Differentiate operational BPO from knowledge KPO",
+              "easy_analogy": "Hiring an external chartered accountant firm to handle your tax filing instead of hiring a full-time accountant.",
+              "search_image_query": "bpo kpo outsourcing business",
+              "search_video_query": "animated short video bpo and kpo outsourcing"
+            }
           ]
         }
       ]

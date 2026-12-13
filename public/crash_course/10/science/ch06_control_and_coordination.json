@@ -131,7 +131,8 @@
               "(c) Fore-brain"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nCC[\"Chapter 6: Control and Coordination\"]\nCC --> ANS[\"Animal Nervous System\"]\nCC --> CP[\"Coordination in Plants\"]\nANS --> N[\"Neuron & Synapse\"]\nANS --> RA[\"Reflex Arc\"]\nANS --> HB[\"Human Brain\"]\nCP --> GM[\"Turgor Movements\"]\nCP --> TR[\"Tropisms\"]\nCP --> PH[\"Phytohormones\"]\nANS --> HG[\"Human Endocrine System\"]"
       },
       "modules": [
         {
@@ -216,7 +217,11 @@
               "search_image_query": "structure of neuron and neuromuscular junction NCERT figure 6.1",
               "search_video_query": "neuron structure and synapse transmission animation class 10",
               "diagram_type": "image",
-              "what_to_make": "Clean labeled diagram of Fig. 6.1(a) showing Dendrite, Cell body, Nucleus, Axon, and Nerve ending with directional arrow of impulse flow."
+              "what_to_make": "Clean labeled diagram of Fig. 6.1(a) showing Dendrite, Cell body, Nucleus, Axon, and Nerve ending with directional arrow of impulse flow.",
+              "diagram_title": "Neuron Structure and Synapse Gap",
+              "what_to_explain": "Notice how electrical signals travel down the axon until they must jump a chemical gap called the synapse using neurotransmitters.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a relay race where runners pass a baton across a small gap to the next teammate."
             },
             {
               "concept_title": "Reflex Arc Pathway vs Voluntary & Involuntary Actions",
@@ -224,9 +229,30 @@
               "search_image_query": "reflex arc spinal cord diagram NCERT figure 6.2",
               "search_video_query": "reflex action and reflex arc animation class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Linear reflex arc flowchart: [Hot Pan (Stimulus)] → [Skin Heat Receptors] → [Sensory Neuron] → [Spinal Cord Relay Neuron (+ side branch: Message to Brain)] → [Motor Neuron] → [Arm Muscle (Effector)] → [Hand Withdrawn]."
+              "what_to_make": "Linear reflex arc flowchart: [Hot Pan (Stimulus)] → [Skin Heat Receptors] → [Sensory Neuron] → [Spinal Cord Relay Neuron (+ side branch: Message to Brain)] → [Motor Neuron] → [Arm Muscle (Effector)] → [Hand Withdrawn].",
+              "diagram_title": "Reflex Arc Flowchart",
+              "what_to_explain": "The spinal cord makes the emergency withdrawal decision instantly before the brain even registers the pain.",
+              "timing_and_cue": "Step 1: Trace the loop from hot pan to hand withdrawal.",
+              "easy_analogy": "Like a built-in automatic circuit breaker in your house that trips instantly during a short circuit."
+            },
+            {
+              "concept_title": "Human Brain Functional Map & Protection",
+              "diagram_title": "Human Brain Divisions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Human Brain))\n  Forebrain\n    Cerebrum\n    Thinking and Memory\n    Voluntary Actions\n  Midbrain\n    Sensory Relays\n  Hindbrain\n    Cerebellum\n    Medulla\n    Pons",
+              "what_to_explain": "The cerebrum handles thinking, the cerebellum keeps your balance, and the medulla controls breathing and heartbeat involuntarily.",
+              "timing_and_cue": "Step 2: Compare voluntary and involuntary brain centers.",
+              "easy_analogy": "Like the CEO (Forebrain), security guards (Midbrain), and life-support generator operators (Hindbrain) inside a massive factory.",
+              "search_image_query": "human brain lobes functions diagram",
+              "search_video_query": "animated short video human brain structure functions"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine tapping a friend's shoulder in a crowded bus; they instantly turn around because telephone-wire electrical impulses and chemical text messages flashed through their body. Similarly, your nervous system acts like a lightning-fast fiber-optic broadband network connecting every corner of your body to your brain.",
+            "simple_rule_of_thumb": "Receptors catch the news, sensory wires carry it inward, the spinal cord decides emergencies, and motor wires tell muscles to move.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -305,12 +331,16 @@
           ],
           "concept_visuals": [
             {
-              "concept_title": "Human Endocrine Glands, Adrenaline Response & Feedback Regulation",
-              "preferred_tool": "draw_table",
-              "search_image_query": "human endocrine glands hormones functions table 6.1 NCERT",
-              "search_video_query": "human endocrine system hormones and feedback class 10",
-              "diagram_type": "table",
-              "what_to_make": "Completed 7-row NCERT Table 6.1 (Pituitary/GH, Thyroid/Thyroxin, Pancreas/Insulin, Testes/Testosterone, Ovaries/Oestrogen, Adrenal/Adrenaline, Hypothalamus/Releasing hormones) plus Deficiency/Disorder column (dwarfism, goitre, diabetes)."
+              "concept_title": "Growth-Independent (Turgor) vs Growth-Dependent (Tropic) Plant Movements",
+              "diagram_title": "Mimosa Touch Response vs Tropisms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Plant Movement\"] --> B[\"Growth-Independent\"]\nB --> C[\"Electrical-Chemical Turgor Change\"]\nC --> D[\"Mimosa Leaf Drooping\"]\nA --> E[\"Growth-Dependent\"]\nE --> F[\"Directional Tropism\"]\nF --> G[\"Phototropism or Geotropism\"]",
+              "what_to_explain": "Touch response uses water pressure changes instantly, whereas tropisms involve actual cell growth over several days.",
+              "timing_and_cue": "Step 1: Contrast fast water-pressure shifts with slow directional growth.",
+              "easy_analogy": "Like a water balloon instantly squishing when squeezed versus a tree slowly bending around a brick wall over years.",
+              "search_image_query": "mimosa pudica turgor movement diagram",
+              "search_video_query": "animated short video plant movement tropism turgor"
             },
             {
               "concept_title": "Plant Hormones (Auxin Phototropism & Growth Regulators)",
@@ -318,9 +348,30 @@
               "search_image_query": "phototropism and geotropism plant NCERT figure 6.5 6.6",
               "search_video_query": "plant hormones auxin phototropism animation class 10",
               "diagram_type": "image",
-              "what_to_make": "Side-by-side diagrams of Fig. 6.5 (bean seedling in open box bending toward window light with auxin dots concentrated on shady side) and Fig. 6.6 (tilted pot showing negatively geotropic shoot and positively geotropic root)."
+              "what_to_make": "Side-by-side diagrams of Fig. 6.5 (bean seedling in open box bending toward window light with auxin dots concentrated on shady side) and Fig. 6.6 (tilted pot showing negatively geotropic shoot and positively geotropic root).",
+              "diagram_title": "Auxin Distribution in Phototropism",
+              "what_to_explain": "Auxin hormone moves away from light, causing cells on the shady side to grow faster so the stem bends toward the sun.",
+              "timing_and_cue": "Step 2: Observe auxin concentration on the dark side.",
+              "easy_analogy": "Like runners on the shady side taking longer strides, causing the whole marching line to curve."
+            },
+            {
+              "concept_title": "Human Endocrine Glands, Adrenaline Response & Feedback Regulation",
+              "preferred_tool": "draw_table",
+              "search_image_query": "human endocrine glands hormones functions table 6.1 NCERT",
+              "search_video_query": "human endocrine system hormones and feedback class 10",
+              "diagram_type": "table",
+              "what_to_make": "Completed 7-row NCERT Table 6.1 (Pituitary/GH, Thyroid/Thyroxin, Pancreas/Insulin, Testes/Testosterone, Ovaries/Oestrogen, Adrenal/Adrenaline, Hypothalamus/Releasing hormones) plus Deficiency/Disorder column (dwarfism, goitre, diabetes).",
+              "diagram_title": "Endocrine Glands Table",
+              "what_to_explain": "Each endocrine gland releases specific chemical hormones directly into the blood to regulate metabolism, growth, and sugar levels.",
+              "timing_and_cue": "Step 3: Review gland-hormone-disorder pairs for board exams.",
+              "easy_analogy": "Like different department managers in a corporate office releasing memos to keep company operations balanced."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a sunflower constantly turning its face to follow the sunlight across the sky, or how a diabetic person must take insulin injections because their internal chemical factory slowed down. Plants and animals rely heavily on chemical messenger hormones when electrical wires are too slow or absent.",
+            "simple_rule_of_thumb": "Auxin grows toward the shade to bend the plant toward the light; hormones are slow chemical letters sent across the bloodstream.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -1,0 +1,735 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Current Electricity",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Drift Velocity, Relaxation Time & Mobility",
+          "Vector Form of Ohm's Law (j = σE) & Conductivity",
+          "Temperature Dependence of Resistivity (Metals vs Alloys vs Semiconductors)",
+          "Cell EMF, Terminal Potential Difference & Internal Resistance",
+          "Series & Parallel Combination of Cells",
+          "Kirchhoff's Junction & Loop Rules",
+          "Wheatstone Bridge Balance Condition"
+        ],
+        "summary_60s": [
+          "Electric current I = lim(Δt → 0) ΔQ/Δt is a scalar quantity (SI unit: ampere, A); current density j = I/A is a vector along E.",
+          "Drift velocity v_d = −(eE/m)τ gives I = neAv_d, conductivity σ = ne²τ/m, resistivity ρ = m/(ne²τ), and mobility μ = |v_d|/E = eτ/m.",
+          "Ohm's law (V = IR or j = σE) fails for non-linear conductors, diodes (sign-dependent V-I), and GaAs (non-unique V for a given I).",
+          "Resistivity ρ_T = ρ₀[1 + α(T − T₀)] increases with T in metals (τ decreases), barely changes in alloys (nichrome, manganin, constantan), and decreases with T in semiconductors (n increases rapidly).",
+          "Power dissipated in a resistor is P = IV = I²R = V²/R; high-voltage transmission minimises cable loss P_c = P²R_c/V².",
+          "For a cell of emf ε and internal resistance r, terminal voltage V = ε − Ir during discharge (V = ε + Ir during charging), and I = ε/(R + r). Kirchhoff's junction rule (charge conservation) and loop rule (energy conservation) solve general networks, yielding the balanced Wheatstone bridge condition R₂/R₁ = R₄/R₃."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Define drift velocity and relaxation time. Derive the relation between electric current I and drift velocity v_d.",
+            "answer": "Drift velocity (v_d) is the average velocity acquired by free electrons in a conductor opposite to the applied electric field. Relaxation time (τ) is the average time interval between successive collisions of an electron with fixed positive ions. In time Δt, electrons within distance |v_d|Δt cross area A; number of electrons = nA|v_d|Δt, charge ΔQ = neA|v_d|Δt, hence I = ΔQ/Δt = neAv_d.",
+            "time_limit_sec": 90,
+            "marking_key": "1 mark for definitions of v_d and τ; 2 marks for cylindrical volume derivation giving I = neAv_d."
+          },
+          {
+            "question": "Why are alloys like manganin, constantan, and nichrome used for making standard wire-bound resistors?",
+            "answer": "Alloys such as manganin, constantan, and nichrome have high resistivity and a very small (weak) temperature coefficient of resistivity α, so their resistance changes negligibly with temperature variations.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating very weak temperature dependence of resistivity (low α)."
+          },
+          {
+            "question": "How does the resistivity of (a) a metallic conductor and (b) a semiconductor vary with increase in temperature? Explain using ρ = m/(ne²τ).",
+            "answer": "(a) In metals, free electron density n is nearly independent of temperature, while increased thermal speed causes more frequent collisions, reducing relaxation time τ; hence ρ increases with T. (b) In semiconductors, n increases rapidly with temperature, which more than compensates the decrease in τ; hence ρ decreases with T.",
+            "time_limit_sec": 75,
+            "marking_key": "1 mark for metal (τ decreases, n constant → ρ increases); 1 mark for semiconductor (n increases rapidly → ρ decreases)."
+          },
+          {
+            "question": "Distinguish between electromotive force (emf) ε and terminal potential difference V of a cell. When is V > ε?",
+            "answer": "Emf ε is the potential difference between the positive and negative electrodes of a cell in an open circuit (I = 0). Terminal potential difference V is the potential difference across the terminals when current flows through a closed circuit (V = ε − Ir during discharging). V > ε when the cell is being charged by an external source (V = ε + Ir).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for open vs closed circuit distinction; 1 mark for V = ε + Ir during charging."
+          },
+          {
+            "question": "State Kirchhoff's junction rule and loop rule, naming the fundamental conservation law behind each.",
+            "answer": "Junction rule: At any junction, the sum of currents entering equals the sum of currents leaving (based on conservation of electric charge). Loop rule: The algebraic sum of changes in potential around any closed loop is zero (based on conservation of energy / conservative electrostatic field).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for accurate statement and conservation law of junction rule and loop rule."
+          },
+          {
+            "question": "Using Kirchhoff's rules, obtain the balance condition for a Wheatstone bridge.",
+            "answer": "For balanced bridge, galvanometer current I_g = 0, so by junction rule I₁ = I₃ and I₂ = I₄. Applying loop rule to loops ADBA and CBDC gives −I₁R₁ + I₂R₂ = 0 (I₁/I₂ = R₂/R₁) and I₂R₄ − I₁R₃ = 0 (I₁/I₂ = R₄/R₃). Equating gives R₂/R₁ = R₄/R₃.",
+            "time_limit_sec": 90,
+            "marking_key": "1 mark for I_g = 0 and junction rule relations; 1 mark for two loop equations; 1 mark for deriving R₂/R₁ = R₄/R₃."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 3: Current Electricity\"]\nB[\"Module 1: Current, Ohm's Law & Drift\"]\nC[\"Module 2: Limitations, Temperature & Power\"]\nD[\"Module 3: Cells, Kirchhoff's & Wheatstone\"]\nA --> B\nA --> C\nA --> D\nB1[\"I = dQ/dt, j = σE\"]\nB2[\"v_d = -(eE/m)τ\"]\nB --> B1\nB --> B2\nC1[\"Non-Ohmic Devices\"]\nC2[\"ρ_T = ρ₀[1 + α(T - T₀)]\"]\nC --> C1\nC --> C2\nD1[\"V = ε - Ir\"]\nD2[\"Kirchhoff's Rules\"]\nD3[\"Wheatstone Bridge\"]\nD --> D1\nD --> D2\nD --> D3"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Electric Current, Ohm's Law, Drift Velocity & Mobility",
+          "description": "Build the microscopic picture of steady electric currents in conductors, derive Ohm's law in scalar and vector forms, and master drift velocity, relaxation time, and carrier mobility.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Steady & Instantaneous Electric Current as a Scalar Quantity",
+            "Macroscopic (V = IR) and Microscopic/Vector (j = σE) Forms of Ohm's Law",
+            "Electron Drift Velocity (v_d = −eEτ/m), Relaxation Time (τ) & Current Relation (I = neAv_d)",
+            "Microscopic Origin of Conductivity (σ = ne²τ/m) and Carrier Mobility (μ = |v_d|/E = eτ/m)"
+          ],
+          "subtopics": [
+            "3.1 Introduction",
+            "3.2 Electric Current (I = q/t and I = lim ΔQ/Δt)",
+            "3.3 Electric Currents in Conductors (Thermal Motion vs Applied Electric Field)",
+            "3.4 Ohm's Law (R = ρl/A, Current Density j, E = jρ, j = σE)",
+            "3.5 Drift of Electrons and the Origin of Resistivity",
+            "3.5.1 Mobility (μ = |v_d|/E = eτ/m)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electric Current (I)",
+              "definition": "The net charge flowing across a cross-section of a conductor per unit time: I = lim(Δt → 0) ΔQ/Δt (for steady current, I = q/t).",
+              "si_units": "ampere (A)"
+            },
+            {
+              "concept": "Ohm's Law",
+              "definition": "At constant physical conditions, the potential difference V across the ends of a conductor is directly proportional to the current I flowing through it: V = RI, or in vector form j = σE.",
+              "si_units": "Resistance R in ohm (Ω = V A⁻¹)"
+            },
+            {
+              "concept": "Resistivity (ρ) and Conductivity (σ)",
+              "definition": "Resistivity ρ is the material proportionality constant in R = ρl/A, independent of dimensions. Conductivity σ = 1/ρ = ne²τ/m is the reciprocal of resistivity.",
+              "si_units": "ρ in Ω m; σ in S m⁻¹ (or Ω⁻¹ m⁻¹)"
+            },
+            {
+              "concept": "Current Density (j)",
+              "definition": "The electric current per unit cross-sectional area taken normal to the direction of current flow: j = I/A, directed along the electric field E.",
+              "si_units": "A m⁻²"
+            },
+            {
+              "concept": "Relaxation Time (τ)",
+              "definition": "The average time interval between successive collisions of a conduction electron with the fixed positive ions of the metal.",
+              "si_units": "second (s)"
+            },
+            {
+              "concept": "Drift Velocity (v_d)",
+              "definition": "The constant average velocity with which free electrons drift opposite to the applied electric field inside a conductor: v_d = −(eE/m)τ.",
+              "si_units": "m s⁻¹"
+            },
+            {
+              "concept": "Mobility (μ)",
+              "definition": "The magnitude of the drift velocity per unit electric field: μ = |v_d|/E = eτ/m (always positive).",
+              "si_units": "m² V⁻¹ s⁻¹ (1 m² V⁻¹ s⁻¹ = 10⁴ cm² V⁻¹ s⁻¹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming electric current is a vector because it is drawn with an arrow: current is a scalar (I = j · ΔS) and adds algebraically at junctions, not by vector addition.",
+            "Thinking electrons accelerate continuously without limit in a conductor: repeated collisions with fixed positive ions reset their drift component, producing a steady average drift speed v_d.",
+            "Confusing electron drift speed (~1 mm s⁻¹) with the speed at which a circuit turns on: the electric field propagates along the conductor at ~3 × 10⁸ m s⁻¹, establishing local drift almost instantaneously everywhere.",
+            "Treating V = IR as Ohm's law itself: V = IR merely defines resistance R for any device; Ohm's law holds only when R is independent of V (linear V-I graph)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 3.1",
+              "pdf_page": 7,
+              "exact_heading": "Example 3.1",
+              "problem": "(a) Estimate the average drift speed of conduction electrons in a copper wire of cross-sectional area 1.0 × 10⁻⁷ m² carrying a current of 1.5 A. Assume that each copper atom contributes roughly one conduction electron. The density of copper is 9.0 × 10³ kg/m³, and its atomic mass is 63.5 u. (b) Compare the drift speed obtained above with (i) thermal speeds of copper atoms at ordinary temperatures, (ii) speed of propagation of electric field along the conductor which causes the drift motion.",
+              "given": "A = 1.0 × 10⁻⁷ m², I = 1.5 A, density of Cu = 9.0 × 10³ kg m⁻³, atomic mass M = 63.5 g mol⁻¹, N_A = 6.0 × 10²³ mol⁻¹, e = 1.6 × 10⁻¹⁹ C, T = 300 K",
+              "formula": "n = (N_A × density) / M_molar; v_d = I / (n e A); thermal speed ≈ √(k_B T / M)",
+              "substitution": "n = (6.0 × 10²³ × 9.0 × 10⁶ g m⁻³) / 63.5 g = 8.5 × 10²⁸ m⁻³; v_d = 1.5 / (8.5 × 10²⁸ × 1.6 × 10⁻¹⁹ × 1.0 × 10⁻⁷)",
+              "calculation": "v_d = 1.5 / (1.36 × 10³) = 1.1 × 10⁻³ m s⁻¹ = 1.1 mm s⁻¹. (b)(i) Thermal speed of Cu atoms at 300 K ≈ 2 × 10² m s⁻¹, so v_d is ~10⁻⁵ times thermal speed. (ii) Speed of electric field propagation = 3.0 × 10⁸ m s⁻¹, so v_d is smaller by a factor of ~10⁻¹¹.",
+              "finalAnswer": "(a) 1.1 × 10⁻³ m s⁻¹ (1.1 mm s⁻¹); (b)(i) ~10⁻⁵ times thermal speed of Cu atoms; (ii) ~10⁻¹¹ times speed of electric field propagation",
+              "unit": "m s⁻¹",
+              "visual_cue": "Contrast the tiny drift speed (~1 mm s⁻¹) with random thermal speed (~200 m s⁻¹) and electromagnetic field speed (3 × 10⁸ m s⁻¹)."
+            },
+            {
+              "source": "NCERT Example 3.2",
+              "pdf_page": 8,
+              "exact_heading": "Example 3.2",
+              "problem": "(a) Why is current established almost the instant a circuit is closed despite tiny drift speed? (b) Why do electrons acquire a steady average drift speed instead of accelerating continuously? (c) How can we obtain large currents if drift speed and electron charge are small? (d) When electrons drift from lower to higher potential, are all free electrons moving in the same direction? (e) Are electron paths straight lines between collisions in the absence and presence of an electric field?",
+              "given": "Conceptual analysis of free-electron model in a metallic conductor under an applied electric field E",
+              "formula": "v_d = −(eE/m)τ and I = n e A v_d",
+              "substitution": "Apply free-electron collision model: n ≈ 10²⁹ m⁻³, speed of E-field propagation ≈ 3 × 10⁸ m s⁻¹",
+              "calculation": "(a) Electric field is established throughout the circuit almost instantly at the speed of light, causing local electron drift everywhere simultaneously. (b) Each free electron accelerates between collisions and loses its drift speed upon colliding with a positive ion, yielding a steady average drift velocity. (c) Electron number density n is enormous (~10²⁹ m⁻³), making I = neAv_d large. (d) No; the small drift velocity is superposed on large random thermal velocities in all directions. (e) Without electric field, paths between collisions are straight lines; with electric field, paths are generally curved (parabolic).",
+              "finalAnswer": "(a) E-field sets up instantly everywhere; (b) Repeated collisions reset drift speed; (c) Enormous n (~10²⁹ m⁻³); (d) No, drift is superposed on random thermal motion; (e) Straight lines without E, curved with E",
+              "unit": "conceptual",
+              "visual_cue": "Fig. 3.3: solid straight-line zigzag path (E = 0) vs dotted slightly shifted curved path opposite to E."
+            },
+            {
+              "source": "NCERT Exercise 3.4",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.4",
+              "problem": "A negligibly small current is passed through a wire of length 15 m and uniform cross-section 6.0 × 10⁻⁷ m², and its resistance is measured to be 5.0 Ω. What is the resistivity of the material at the temperature of the experiment?",
+              "given": "l = 15 m, A = 6.0 × 10⁻⁷ m², R = 5.0 Ω",
+              "formula": "R = ρ l / A  ⇒  ρ = (R × A) / l",
+              "substitution": "ρ = (5.0 × 6.0 × 10⁻⁷) / 15",
+              "calculation": "ρ = (30.0 × 10⁻⁷) / 15 = 2.0 × 10⁻⁷ Ω m",
+              "finalAnswer": "2.0 × 10⁻⁷",
+              "unit": "Ω m",
+              "visual_cue": "Fig. 3.2: Resistance scales directly with length l and inversely with cross-sectional area A."
+            },
+            {
+              "source": "NCERT Exercise 3.9",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.9",
+              "problem": "The number density of free electrons in a copper conductor estimated in Example 3.1 is 8.5 × 10²⁸ m⁻³. How long does an electron take to drift from one end of a wire 3.0 m long to its other end? The area of cross-section of the wire is 2.0 × 10⁻⁶ m² and it is carrying a current of 3.0 A.",
+              "given": "n = 8.5 × 10²⁸ m⁻³, l = 3.0 m, A = 2.0 × 10⁻⁶ m², I = 3.0 A, e = 1.6 × 10⁻¹⁹ C",
+              "formula": "v_d = I / (n e A) and t = l / v_d = (n e A l) / I",
+              "substitution": "t = (8.5 × 10²⁸ × 1.6 × 10⁻¹⁹ × 2.0 × 10⁻⁶ × 3.0) / 3.0",
+              "calculation": "t = 8.5 × 1.6 × 2.0 × 10³ = 27.2 × 10³ s = 2.72 × 10⁴ s (≈ 7 h 33 min)",
+              "finalAnswer": "2.72 × 10⁴",
+              "unit": "s",
+              "visual_cue": "Note how 3.0 A cancels l = 3.0 m cleanly in t = neAl/I."
+            }
+          ],
+          "concept_questions": [
+            "If the length of a metallic wire is doubled while keeping its volume constant (by stretching), by what factor does its resistance change?",
+            "Write the vector form of Ohm's law and define each symbol with its SI unit.",
+            "Two conducting wires of the same material and same length have radii in the ratio 1 : 2. Compare their resistivities and resistances.",
+            "How does the drift velocity of electrons in a metallic conductor change if the potential difference across its ends is doubled at constant temperature?",
+            "Show that the mobility of charge carriers is related to conductivity by σ = n e μ."
+          ],
+          "success_criteria": [
+            "Derive I = neAv_d and σ = ne²τ/m cleanly from first principles.",
+            "Compute drift speed, electron transit time, and resistivity using R = ρl/A with correct SI units.",
+            "Explain qualitatively why circuits respond instantaneously even though drift speed is ~1 mm s⁻¹."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of water flowing through a garden pipe: when you turn on the tap, water molecules drift forward steadily, just like free electrons in a copper wire pushed by an electric field. Even though individual electrons zigzag randomly, their net drift creates the steady current powering your household fan.",
+            "simple_rule_of_thumb": "Current is the rate of charge flow, and drift velocity links microscopic electron collisions directly to macroscopic current.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Steady & Instantaneous Electric Current as a Scalar Quantity",
+              "diagram_title": "Instantaneous Current Slope Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Graph",
+              "what_to_make": "Plot charge Q versus time t and show how the tangent at any point gives instantaneous current.",
+              "what_to_explain": "Notice how the steepness of the charge curve at any instant gives us the exact instantaneous current.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like reading your UPI wallet transaction graph at a specific second.",
+              "search_image_query": "electric current time graph calculus",
+              "search_video_query": "animated short video electric current scalar quantity",
+              "interactive_math_formula": "2*x*x + 3*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  30
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      25
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Macroscopic (V = IR) and Microscopic/Vector (j = σE) Forms of Ohm's Law",
+              "diagram_title": "Ohm's Law V-I Characteristic",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Graph",
+              "what_to_make": "Linear V-I curve showing constant resistance as the slope.",
+              "what_to_explain": "A straight-line V-I graph confirms that resistance remains constant for ohmic conductors.",
+              "timing_and_cue": "Step 2: Connect macroscopic resistance to microscopic field",
+              "easy_analogy": "Like a kirana shop ledger where total bill is directly proportional to item quantity.",
+              "search_image_query": "ohms law graph linear resistor",
+              "search_video_query": "animated short video ohms law microscopic vector form",
+              "interactive_math_formula": "4*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      20
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Electron Drift Velocity (v_d = −eEτ/m), Relaxation Time (τ) & Current Relation (I = neAv_d)",
+              "diagram_title": "Electron Drift in Electric Field",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Electric Field E applied\"]\nB[\"Random thermal motion\"]\nC[\"Net acceleration between collisions\"]\nD[\"Drift Velocity v_d achieved\"]\nA --> B\nB --> C\nC --> D",
+              "what_to_explain": "Electrons experience random thermal chaos, but the electric field gives them a tiny directional drift.",
+              "timing_and_cue": "Step 3: Analyze microscopic collision process",
+              "easy_analogy": "Crowd exiting a metro station during rush hour: random bumping with a net forward drift.",
+              "search_image_query": "electron drift velocity conductor",
+              "search_video_query": "animated short video drift velocity relaxation time"
+            },
+            {
+              "concept_title": "Microscopic Origin of Conductivity (σ = ne²τ/m) and Carrier Mobility (μ = |v_d|/E = eτ/m)",
+              "diagram_title": "Conductivity and Mobility Parameters",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Table comparing conductivity and mobility parameters with SI units and dependency.",
+              "what_to_explain": "Conductivity depends on electron density and relaxation time, determining how easily charge moves.",
+              "timing_and_cue": "Step 4: Summarize material transport properties",
+              "easy_analogy": "Like measuring how smoothly a shopping cart rolls through different floor surfaces.",
+              "search_image_query": "electrical conductivity mobility table",
+              "search_video_query": "animated short video microscopic origin of conductivity"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Limitations of Ohm's Law, Temperature Dependence of Resistivity & Electrical Power",
+          "description": "Identify non-ohmic devices, analyse how temperature affects resistivity in metals, alloys, and semiconductors, and apply electrical energy and power-loss equations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Deviations from Ohm's Law (Non-linear V-I, Diode Sign-Dependence, GaAs Non-Uniqueness)",
+            "Classification of Conductors, Semiconductors & Insulators by Resistivity",
+            "Temperature Dependence of Resistivity: ρ_T = ρ₀[1 + α(T − T₀)] and Microscopic Interpretation",
+            "Joule Heating, Electrical Power (P = IV = I²R = V²/R) & High-Voltage Power Transmission"
+          ],
+          "subtopics": [
+            "3.6 Limitations of Ohm's Law",
+            "3.7 Resistivity of Various Materials",
+            "3.8 Temperature Dependence of Resistivity (Metals, Alloys & Semiconductors)",
+            "3.9 Electrical Energy, Power & Transmission Losses"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Non-Ohmic Conductor",
+              "definition": "A material or device that violates Ohm's law because V is non-linear in I, depends on the sign of V (e.g., diode), or is non-unique for a given I (e.g., GaAs).",
+              "si_units": "N/A (characterised by V-I curve)"
+            },
+            {
+              "concept": "Temperature Coefficient of Resistivity (α)",
+              "definition": "The fractional increase in resistivity per unit increase in temperature over a limited linear range: α = (ρ_T − ρ₀) / [ρ₀(T − T₀)].",
+              "si_units": "K⁻¹ or °C⁻¹"
+            },
+            {
+              "concept": "Ohmic Power Loss (P)",
+              "definition": "The electrical energy dissipated as heat per unit time in a conductor of resistance R carrying current I under potential difference V: P = IV = I²R = V²/R.",
+              "si_units": "watt (W = J s⁻¹)"
+            },
+            {
+              "concept": "Transmission Cable Power Loss (P_c)",
+              "definition": "Power wasted as heat in transmission wires of resistance R_c delivering power P at voltage V: P_c = I²R_c = P²R_c / V².",
+              "si_units": "watt (W)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming ρ_T = ρ₀[1 + α(T − T₀)] holds at all temperatures down to 0 K: for metals like copper, the graph deviates considerably from a straight line at temperatures much lower than 0 °C.",
+            "Thinking α is always positive: α is positive for metals, very small for alloys like nichrome/manganin/constantan, and negative for semiconductors (where ρ decreases with rising temperature).",
+            "Believing power loss in transmission cables is reduced by increasing current: P_c = P²R_c/V², so power loss is minimised by transmitting at very high voltage V (lowering current I)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 3.3",
+              "pdf_page": 11,
+              "exact_heading": "Example 3.3",
+              "problem": "An electric toaster uses nichrome for its heating element. When a negligibly small current passes through it, its resistance at room temperature (27.0 °C) is found to be 75.3 Ω. When the toaster is connected to a 230 V supply, the current settles, after a few seconds, to a steady value of 2.68 A. What is the steady temperature of the nichrome element? The temperature coefficient of resistance of nichrome averaged over the temperature range involved is 1.70 × 10⁻⁴ °C⁻¹.",
+              "given": "T₁ = 27.0 °C, R₁ = 75.3 Ω, V = 230 V, I = 2.68 A, α = 1.70 × 10⁻⁴ °C⁻¹",
+              "formula": "R₂ = V / I; R₂ = R₁[1 + α(T₂ − T₁)]  ⇒  T₂ − T₁ = (R₂ − R₁) / (R₁ α)",
+              "substitution": "R₂ = 230 / 2.68 = 85.8 Ω; T₂ − T₁ = (85.8 − 75.3) / (75.3 × 1.70 × 10⁻⁴)",
+              "calculation": "T₂ − T₁ = 10.5 / (1.2801 × 10⁻²) = 820 °C; T₂ = 820 + 27.0 = 847 °C",
+              "finalAnswer": "847",
+              "unit": "°C",
+              "visual_cue": "Current settles to a lower steady value after heating raises the nichrome resistance from 75.3 Ω to 85.8 Ω."
+            },
+            {
+              "source": "NCERT Example 3.4",
+              "pdf_page": 12,
+              "exact_heading": "Example 3.4",
+              "problem": "The resistance of the platinum wire of a platinum resistance thermometer at the ice point is 5 Ω and at steam point is 5.23 Ω. When the thermometer is inserted in a hot bath, the resistance of the platinum wire is 5.795 Ω. Calculate the temperature of the bath.",
+              "given": "R₀ = 5 Ω (at 0 °C), R₁₀₀ = 5.23 Ω (at 100 °C), R_t = 5.795 Ω",
+              "formula": "t = [(R_t − R₀) / (R₁₀₀ − R₀)] × 100",
+              "substitution": "t = [(5.795 − 5) / (5.23 − 5)] × 100",
+              "calculation": "t = (0.795 / 0.23) × 100 = 345.65 °C",
+              "finalAnswer": "345.65",
+              "unit": "°C",
+              "visual_cue": "Derived directly by eliminating α between R_t = R₀(1 + αt) and R₁₀₀ = R₀(1 + 100α)."
+            },
+            {
+              "source": "NCERT Exercise 3.3",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 3.3",
+              "problem": "At room temperature (27.0 °C) the resistance of a heating element is 100 Ω. What is the temperature of the element if the resistance is found to be 117 Ω, given that the temperature coefficient of the material of the resistor is 1.70 × 10⁻⁴ °C⁻¹.",
+              "given": "T₁ = 27.0 °C, R₁ = 100 Ω, R₂ = 117 Ω, α = 1.70 × 10⁻⁴ °C⁻¹",
+              "formula": "R₂ = R₁[1 + α(T₂ − T₁)]  ⇒  T₂ − T₁ = (R₂ − R₁) / (R₁ α)",
+              "substitution": "T₂ − 27.0 = (117 − 100) / (100 × 1.70 × 10⁻⁴)",
+              "calculation": "T₂ − 27.0 = 17 / (1.70 × 10⁻²) = 1000 °C; T₂ = 1000 + 27.0 = 1027 °C",
+              "finalAnswer": "1027",
+              "unit": "°C",
+              "visual_cue": "Direct linear temperature-resistance calculation."
+            },
+            {
+              "source": "NCERT Exercise 3.5",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.5",
+              "problem": "A silver wire has a resistance of 2.1 Ω at 27.5 °C, and a resistance of 2.7 Ω at 100 °C. Determine the temperature coefficient of resistivity of silver.",
+              "given": "T₁ = 27.5 °C, R₁ = 2.1 Ω, T₂ = 100 °C, R₂ = 2.7 Ω",
+              "formula": "α = (R₂ − R₁) / [R₁(T₂ − T₁)]",
+              "substitution": "α = (2.7 − 2.1) / [2.1 × (100 − 27.5)]",
+              "calculation": "α = 0.6 / (2.1 × 72.5) = 0.6 / 152.25 = 0.00394 °C⁻¹ ≈ 3.9 × 10⁻³ °C⁻¹",
+              "finalAnswer": "0.0039",
+              "unit": "°C⁻¹",
+              "visual_cue": "Note positive α characteristic of metallic conductors."
+            },
+            {
+              "source": "NCERT Exercise 3.6",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.6",
+              "problem": "A heating element using nichrome connected to a 230 V supply draws an initial current of 3.2 A which settles after a few seconds to a steady value of 2.8 A. What is the steady temperature of the heating element if the room temperature is 27.0 °C? Temperature coefficient of resistance of nichrome averaged over the temperature range involved is 1.70 × 10⁻⁴ °C⁻¹.",
+              "given": "V = 230 V, I₁ = 3.2 A (at T₁ = 27.0 °C), I₂ = 2.8 A, α = 1.70 × 10⁻⁴ °C⁻¹",
+              "formula": "R₁ = V / I₁, R₂ = V / I₂, T₂ − T₁ = (R₂ − R₁) / (R₁ α) = (I₁ − I₂) / (I₂ α)",
+              "substitution": "T₂ − 27.0 = (3.2 − 2.8) / (2.8 × 1.70 × 10⁻⁴)",
+              "calculation": "T₂ − 27.0 = 0.4 / (4.76 × 10⁻⁴) = 840.3 °C; T₂ = 840.3 + 27.0 = 867.3 °C ≈ 867 °C",
+              "finalAnswer": "867.3",
+              "unit": "°C",
+              "visual_cue": "Notice V cancels in (R₂ − R₁)/R₁ = (I₁ − I₂)/I₂, simplifying arithmetic."
+            }
+          ],
+          "concept_questions": [
+            "Sketch the I-V characteristic curve for GaAs and mark the region of negative differential resistance.",
+            "Why does the resistance of a metallic conductor increase when it heats up, whereas that of a semiconductor decreases?",
+            "Explain why electrical power is transmitted over long distances at very high voltage.",
+            "Two wires of equal resistance R₁ and R₂ are connected across a battery of voltage V first in series and then in parallel. In which case is more power dissipated?"
+          ],
+          "success_criteria": [
+            "Identify all three types of non-ohmic V-I behaviour with NCERT examples (diode, GaAs).",
+            "Solve resistance-temperature numericals using R₂ = R₁[1 + α(T₂ − T₁)] and platinum thermometer ratios.",
+            "Derive P_c = P²R_c/V² and justify high-voltage transmission."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a pressure cooker valve behaves differently than a simple straight pipe under high heat, semiconductor diodes stop conducting current backward when voltage reverses.",
+            "simple_rule_of_thumb": "Not all materials obey Ohm's law, and heat makes metal atoms vibrate wildly, blocking electron flow.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three Deviations from Ohm's Law (Non-linear V-I, Diode Sign-Dependence, GaAs Non-Uniqueness)",
+              "diagram_title": "Non-Ohmic Diode Characteristic",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Graph",
+              "what_to_make": "Non-linear exponential curve representing a semiconductor diode V-I graph.",
+              "what_to_explain": "Notice how current shoots up exponentially only after a threshold voltage, defying straight-line Ohm's law.",
+              "timing_and_cue": "Step 1: Plot non-linear curves",
+              "easy_analogy": "Like a one-way turnstile gate at a metro station that allows entry only in one direction.",
+              "search_image_query": "diode vi characteristic curve",
+              "search_video_query": "animated short video limitations of ohms law",
+              "interactive_math_formula": "exp(x) - 1",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  3
+                ],
+                "range": [
+                  -1,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      12
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Classification of Conductors, Semiconductors & Insulators by Resistivity",
+              "diagram_title": "Resistivity Spectrum Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Table categorizing conductors, semiconductors, and insulators with typical resistivity ranges.",
+              "what_to_explain": "Materials span over 25 orders of magnitude in resistivity from copper to glass.",
+              "timing_and_cue": "Step 2: Classify material categories",
+              "easy_analogy": "Like comparing highway speed limits for sports cars, bicycles, and brick walls.",
+              "search_image_query": "resistivity table conductors insulators",
+              "search_video_query": "animated short video classification of conductors and semiconductors"
+            },
+            {
+              "concept_title": "Temperature Dependence of Resistivity: ρ_T = ρ₀[1 + α(T − T₀)] and Microscopic Interpretation",
+              "diagram_title": "Resistivity vs Temperature Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Graph",
+              "what_to_make": "Plot showing linear increase of resistivity with temperature for metals.",
+              "what_to_explain": "As temperature increases, metal ions vibrate faster, reducing relaxation time and raising resistivity.",
+              "timing_and_cue": "Step 3: Analyze temperature coefficient",
+              "easy_analogy": "Like a crowded corridor where running faster makes it harder to dodge vibrating obstacles.",
+              "search_image_query": "resistivity temperature graph metal",
+              "search_video_query": "animated short video temperature dependence of resistivity",
+              "interactive_math_formula": "2*x + 5",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      5,
+                      15
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Joule Heating, Electrical Power (P = IV = I²R = V²/R) & High-Voltage Power Transmission",
+              "diagram_title": "Power Loss Reduction Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"High Power Generation\"]\nB[\"Step-up Transformer (High Voltage V, Low Current I)\"]\nC[\"Low I²R Line Losses in Transmission Cables\"]\nD[\"Step-down Transformer for Consumer Use\"]\nA --> B\nB --> C\nC --> D",
+              "what_to_explain": "Transmitting power at high voltage drastically reduces current, saving massive energy lost as heat.",
+              "timing_and_cue": "Step 4: Explain grid power transmission",
+              "easy_analogy": "Like sending water through a thin pipe under high pressure instead of heavy flooding.",
+              "search_image_query": "power transmission high voltage step up",
+              "search_video_query": "animated short video joule heating and power transmission"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Cells, EMF, Internal Resistance, Kirchhoff's Rules & Wheatstone Bridge",
+          "description": "Analyse real cells with internal resistance, derive series and parallel cell combinations, and solve multi-loop resistor networks and Wheatstone bridges using Kirchhoff's rules.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Electromotive Force (ε), Internal Resistance (r) & Terminal Voltage (V = ε − Ir)",
+            "Equivalent EMF and Internal Resistance of Cells in Series and in Parallel",
+            "Kirchhoff's Junction Rule (Charge Conservation) and Loop Rule (Energy Conservation)",
+            "Balanced Wheatstone Bridge Condition (R₂/R₁ = R₄/R₃) & Unbalanced Bridge Analysis"
+          ],
+          "subtopics": [
+            "3.10 Cells, Emf, Internal Resistance (V = ε − Ir, I = ε/(R + r), I_max = ε/r)",
+            "3.11 Cells in Series and in Parallel",
+            "3.12 Kirchhoff's Rules (Junction Rule & Loop Rule)",
+            "3.13 Wheatstone Bridge (Balance Condition & Meter Bridge Principle)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electromotive Force (emf, ε)",
+              "definition": "The potential difference between the positive and negative electrodes of a cell in an open circuit (when no current is flowing through the cell): ε = V₊ + V₋.",
+              "si_units": "volt (V)"
+            },
+            {
+              "concept": "Internal Resistance (r)",
+              "definition": "The finite resistance offered by the electrolyte of a cell to the flow of current inside it, causing a terminal voltage drop V = ε − Ir.",
+              "si_units": "ohm (Ω)"
+            },
+            {
+              "concept": "Kirchhoff's Junction Rule",
+              "definition": "At any junction in a circuit, the sum of the currents entering the junction equals the sum of the currents leaving the junction (based on conservation of charge).",
+              "si_units": "N/A (circuit law)"
+            },
+            {
+              "concept": "Kirchhoff's Loop Rule",
+              "definition": "The algebraic sum of changes in potential around any closed loop involving resistors and cells is zero (based on conservation of energy).",
+              "si_units": "N/A (circuit law)"
+            },
+            {
+              "concept": "Balanced Wheatstone Bridge",
+              "definition": "A four-resistor bridge (R₁, R₂, R₃, R₄) with battery across one diagonal and galvanometer across the other where galvanometer current I_g = 0, satisfying R₂/R₁ = R₄/R₃.",
+              "si_units": "N/A (null-deflection condition)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking emf is a mechanical force: emf is a potential difference (work done per unit charge by the source) measured in volts, not newtons.",
+            "Using V = ε − Ir during charging: when current is forced into the positive terminal (charging), potential difference across the terminals is V = ε + Ir.",
+            "Applying the wrong sign when traversing a cell or resistor in Kirchhoff's loop rule: going from − to + across a cell gives +ε, and going along the assumed current through a resistor R gives −IR.",
+            "Forgetting that if the negative terminal of the second cell is connected to the positive terminal of the first in parallel, ε₂ enters with a negative sign in ε_eq/r_eq = ε₁/r₁ − ε₂/r₂."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 3.5",
+              "pdf_page": 18,
+              "exact_heading": "Example 3.5",
+              "problem": "A battery of 10 V and negligible internal resistance is connected across the diagonally opposite corners of a cubical network consisting of 12 resistors each of resistance 1 Ω (Fig. 3.16). Determine the equivalent resistance of the network and the current along each edge of the cube.",
+              "given": "ε = 10 V, R = 1 Ω on each of 12 edges",
+              "formula": "By symmetry, current 3I enters corner A and splits into I along AA', AD, AB; each splits into I/2 at A', D, B; loop rule on ABCC'EA: −IR − (1/2)IR − IR + ε = 0",
+              "substitution": "ε = (5/2)IR; R_eq = ε / (3I) = (5/6)R",
+              "calculation": "For R = 1 Ω, R_eq = 5/6 Ω. Total current 3I = 10 / (5/6) = 12 A, so I = 4 A. Edge currents: 4 A along the 3 edges meeting at A and 3 edges meeting at C'; 2 A along the 6 remaining middle edges.",
+              "finalAnswer": "R_eq = 5/6 Ω; total current = 12 A (4 A in edges at entry/exit corners, 2 A in middle 6 edges)",
+              "unit": "Ω, A",
+              "visual_cue": "Fig. 3.16: 3-fold symmetry around the body diagonal AC' splits 3I → I → I/2 → I."
+            },
+            {
+              "source": "NCERT Example 3.6",
+              "pdf_page": 19,
+              "exact_heading": "Example 3.6",
+              "problem": "Determine the current in each branch of the network shown in Fig. 3.17 (with 10 V cell in branch CA with 1 Ω, 4 Ω in AB, 2 Ω in BC, 4 Ω in AD, 2 Ω in DC, and 5 V cell with 2 Ω in DEB).",
+              "given": "Unknown branch currents I₁ (in CA), I₂ (in AB), I₃ (in DEB) assigned using Kirchhoff's junction rule",
+              "formula": "Kirchhoff's loop rule for closed loops ADCA, ABCA, and BCDEB",
+              "substitution": "ADCA: 10 − 4(I₁ − I₂) + 2(I₂ + I₃ − I₁) − I₁ = 0 ⇒ 7I₁ − 6I₂ − 2I₃ = 10; ABCA: 10 − 4I₂ − 2(I₂ + I₃) − I₁ = 0 ⇒ I₁ + 6I₂ + 2I₃ = 10; BCDEB: 5 − 2(I₂ + I₃) − 2(I₂ + I₃ − I₁) = 0 ⇒ 2I₁ − 4I₂ − 4I₃ = −5",
+              "calculation": "Adding first two equations: 8I₁ = 20 ⇒ I₁ = 2.5 A. Substituting into second and third gives 6I₂ + 2I₃ = 7.5 and 4I₂ + 4I₃ = 10 ⇒ I₂ = 5/8 A, I₃ = 15/8 A (1⅞ A). Branch currents: AB = 5/8 A, CA = 2.5 A, DEB = 15/8 A, AD = I₁ − I₂ = 15/8 A, CD = 0 A, BC = I₂ + I₃ = 2.5 A.",
+              "finalAnswer": "I_AB = 5/8 A, I_CA = 2.5 A, I_DEB = 15/8 A, I_AD = 15/8 A, I_CD = 0 A, I_BC = 2.5 A",
+              "unit": "A",
+              "visual_cue": "Fig. 3.17: Three independent closed loops yield 3 linear equations in I₁, I₂, I₃."
+            },
+            {
+              "source": "NCERT Example 3.7",
+              "pdf_page": 21,
+              "exact_heading": "Example 3.7",
+              "problem": "The four arms of a Wheatstone bridge (Fig. 3.19) have the following resistances: AB = 100 Ω, BC = 10 Ω, CD = 5 Ω, and DA = 60 Ω. A galvanometer of 15 Ω resistance is connected across BD. Calculate the current through the galvanometer when a potential difference of 10 V is maintained across AC.",
+              "given": "R_AB = 100 Ω, R_BC = 10 Ω, R_CD = 5 Ω, R_DA = 60 Ω, R_G = 15 Ω, V_AC = 10 V",
+              "formula": "Apply Kirchhoff's loop rule to meshes BADB, BCDB, and ADCEA",
+              "substitution": "BADB: 100I₁ + 15I_g − 60I₂ = 0 ⇒ 20I₁ + 3I_g − 12I₂ = 0; BCDB: 10(I₁ − I_g) − 15I_g − 5(I₂ + I_g) = 0 ⇒ 2I₁ − 6I_g − I₂ = 0; ADCEA: 60I₂ + 5(I₂ + I_g) = 10 ⇒ 13I₂ + I_g = 2",
+              "calculation": "Multiply second equation by 10: 20I₁ − 60I_g − 10I₂ = 0. Subtract from first: 63I_g − 2I₂ = 0 ⇒ I₂ = 31.5 I_g. Substitute into third: 13(31.5 I_g) + I_g = 2 ⇒ 410.5 I_g = 2 ⇒ I_g = 2 / 410.5 = 4.87 × 10⁻³ A = 4.87 mA.",
+              "finalAnswer": "4.87",
+              "unit": "mA",
+              "visual_cue": "Fig. 3.19: Unbalanced bridge (100/60 ≠ 10/5), so non-zero current I_g flows from B to D."
+            },
+            {
+              "source": "NCERT Exercise 3.1",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 3.1",
+              "problem": "The storage battery of a car has an emf of 12 V. If the internal resistance of the battery is 0.4 Ω, what is the maximum current that can be drawn from the battery?",
+              "given": "ε = 12 V, r = 0.4 Ω",
+              "formula": "I = ε / (R + r); maximum current occurs when external resistance R = 0, so I_max = ε / r",
+              "substitution": "I_max = 12 / 0.4",
+              "calculation": "I_max = 30 A",
+              "finalAnswer": "30",
+              "unit": "A",
+              "visual_cue": "Short-circuit limit (R = 0) gives theoretical maximum current ε/r."
+            },
+            {
+              "source": "NCERT Exercise 3.2",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 3.2",
+              "problem": "A battery of emf 10 V and internal resistance 3 Ω is connected to a resistor. If the current in the circuit is 0.5 A, what is the resistance of the resistor? What is the terminal voltage of the battery when the circuit is closed?",
+              "given": "ε = 10 V, r = 3 Ω, I = 0.5 A",
+              "formula": "I = ε / (R + r)  ⇒  R = (ε / I) − r; V = ε − I r (or V = I R)",
+              "substitution": "R = (10 / 0.5) − 3; V = 10 − (0.5 × 3)",
+              "calculation": "R = 20 − 3 = 17 Ω; V = 10 − 1.5 = 8.5 V",
+              "finalAnswer": "R = 17 Ω, V = 8.5 V",
+              "unit": "Ω, V",
+              "visual_cue": "Check: V = I R = 0.5 × 17 = 8.5 V."
+            },
+            {
+              "source": "NCERT Exercise 3.8",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.8",
+              "problem": "A storage battery of emf 8.0 V and internal resistance 0.5 Ω is being charged by a 120 V dc supply using a series resistor of 15.5 Ω. What is the terminal voltage of the battery during charging? What is the purpose of having a series resistor in the charging circuit?",
+              "given": "ε = 8.0 V, r = 0.5 Ω, V_supply = 120 V, R = 15.5 Ω",
+              "formula": "I = (V_supply − ε) / (R + r); V_terminal = ε + I r",
+              "substitution": "I = (120 − 8.0) / (15.5 + 0.5); V_terminal = 8.0 + (I × 0.5)",
+              "calculation": "I = 112 / 16.0 = 7.0 A; V_terminal = 8.0 + (7.0 × 0.5) = 8.0 + 3.5 = 11.5 V. Purpose of series resistor: limits the charging current from the external 120 V dc supply to a safe value so the battery is not damaged.",
+              "finalAnswer": "11.5 V; series resistor limits the charging current to a safe value",
+              "unit": "V",
+              "visual_cue": "During charging, current enters the positive terminal of the battery, so V = ε + Ir."
+            }
+          ],
+          "concept_questions": [
+            "Derive expressions for equivalent emf ε_eq and equivalent internal resistance r_eq of two cells of emfs ε₁, ε₂ and internal resistances r₁, r₂ connected in parallel.",
+            "Why does the terminal potential difference of a cell decrease when more current is drawn from it?",
+            "In a Wheatstone bridge, if the battery and galvanometer are interchanged, does the balance condition change? Justify.",
+            "Two identical cells of emf 1.5 V and internal resistance 0.5 Ω each are connected in series across a 2 Ω resistor, and then in parallel across the same 2 Ω resistor. In which case is the current through the 2 Ω resistor larger?"
+          ],
+          "success_criteria": [
+            "Distinguish open-circuit emf ε from terminal voltage V = ε ∓ Ir for discharging and charging.",
+            "Compute ε_eq and r_eq for series and parallel combinations of cells, including opposing polarities.",
+            "Set up independent Kirchhoff loop equations cleanly and solve balanced or unbalanced Wheatstone bridges."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a rechargeable mobile phone battery: when charging, its internal resistance opposes the incoming charger voltage, so your actual terminal voltage changes depending on how fast you drain power.",
+            "simple_rule_of_thumb": "Kirchhoff's rules are conservation laws for charge and energy in complex multi-path circuits.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Electromotive Force (ε), Internal Resistance (r) & Terminal Voltage (V = ε − Ir)",
+              "diagram_title": "Real Cell Equivalent Circuit",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic Diagram",
+              "what_to_make": "Circuit schematic showing an ideal emf source in series with an internal resistance.",
+              "what_to_explain": "The terminal voltage drops below emf due to internal voltage loss across resistor r.",
+              "timing_and_cue": "Step 1: Draw real cell schematic",
+              "easy_analogy": "Like a water pump whose actual output pressure drops if its internal pipes are clogged.",
+              "search_image_query": "internal resistance cell terminal voltage",
+              "search_video_query": "animated short video emf and internal resistance"
+            },
+            {
+              "concept_title": "Equivalent EMF and Internal Resistance of Cells in Series and in Parallel",
+              "diagram_title": "Cell Combination Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Table comparing series versus parallel cell combinations for equivalent emf and internal resistance.",
+              "what_to_explain": "Series grouping adds up both voltages and internal resistances, boosting total potential.",
+              "timing_and_cue": "Step 2: Compare series and parallel formulas",
+              "easy_analogy": "Like stacking torch batteries end-to-end versus side-by-side in a flashlight.",
+              "search_image_query": "cells in series and parallel table",
+              "search_video_query": "animated short video equivalent emf cells series parallel"
+            },
+            {
+              "concept_title": "Kirchhoff's Junction Rule (Charge Conservation) and Loop Rule (Energy Conservation)",
+              "diagram_title": "Kirchhoff's Rules Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Kirchhoff's Circuit Laws\"]\nB[\"Junction Rule (ΣI = 0)\"]\nC[\"Loop Rule (ΣΔV = 0)\"]\nD[\"Charge Conservation Principle\"]\nE[\"Energy Conservation Principle\"]\nB --> D\nC --> E",
+              "what_to_explain": "Junction rule conserves charge at any node, while loop rule balances potential gains and drops around any closed loop.",
+              "timing_and_cue": "Step 3: State circuit conservation laws",
+              "easy_analogy": "Like people entering and leaving a crowded room equally, and walking around a multi-floor building returning to ground zero elevation.",
+              "search_image_query": "kirchhoffs rules junction and loop",
+              "search_video_query": "animated short video kirchhoffs circuit laws"
+            },
+            {
+              "concept_title": "Balanced Wheatstone Bridge Condition (R₂/R₁ = R₄/R₃) & Unbalanced Bridge Analysis",
+              "diagram_title": "Wheatstone Bridge Schematic",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic Diagram",
+              "what_to_make": "Diamond-shaped Wheatstone bridge circuit showing four resistors and a central galvanometer.",
+              "what_to_explain": "When the bridge is balanced, zero current flows through the galvanometer, giving exact resistance ratios.",
+              "timing_and_cue": "Step 4: Solve bridge balance condition",
+              "easy_analogy": "Like a weighing balance beam where equal counterweights bring the pointer dead center.",
+              "search_image_query": "wheatstone bridge circuit diagram",
+              "search_video_query": "animated short video balanced wheatstone bridge"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

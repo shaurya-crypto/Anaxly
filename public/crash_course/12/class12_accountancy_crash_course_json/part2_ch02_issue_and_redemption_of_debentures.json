@@ -1,0 +1,770 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Issue and Redemption of Debentures",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Issue at Par, Premium & Discount",
+          "Consideration Other than Cash & Goodwill/Capital Reserve",
+          "Collateral Security (Two Methods)",
+          "Six Terms of Issue & Loss on Issue Write-Off",
+          "Interest on Debentures (TDS Excluded)",
+          "Redemption: DRR (10%), DRI (15%), Lump Sum, Lots & Open Market"
+        ],
+        "summary_60s": [
+          "Debenture (Latin 'debere', Sec 2(30) Companies Act 2013) is borrowed capital carrying fixed interest (a charge against profit, payable even in loss), unlike shares (owned capital with dividend as appropriation).",
+          "Companies Act 2013 imposes no restriction on issuing debentures at a discount; Securities Premium Reserve is credited for issue premium and shown under Reserves & Surplus.",
+          "For Consideration Other than Cash: Number of Debentures = Purchase Consideration ÷ Issue Price per Debenture; Purchase Consideration > Net Assets → Goodwill (Dr.), whereas Purchase Consideration < Net Assets → Capital Reserve (Cr.).",
+          "Collateral Security has two methods: (1) No entry, only Balance Sheet note under Long-term Borrowings; (2) Debenture Suspense A/c Dr. To Debentures A/c, shown as a deduction from Debentures in Notes to Accounts.",
+          "When debentures are redeemable at a premium, 'Loss on Issue of Debentures A/c' is debited with (Discount on Issue + Premium on Redemption) and written off in the year of issue: first from Securities Premium Reserve (Sec 52(2)), then from Statement of Profit and Loss.",
+          "For Redemption (CBSE scope): Listed/Banking/NBFC/HFC/AIFI companies have 0% DRR; 'Other unlisted companies' create DRR = 10% of outstanding debentures. Applicable companies invest DRI = 15% of maturing debentures on or before April 30."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "X Ltd. purchased machinery worth ₹3,60,000 from Y Ltd. and issued 10% debentures of ₹100 each at a discount of 10% in full satisfaction. Calculate the number of debentures issued and state the discount amount.",
+            "answer": "Issue Price = ₹100 − ₹10 = ₹90. Number of debentures = ₹3,60,000 ÷ ₹90 = 4,000 debentures. Discount on Issue of Debentures = 4,000 × ₹10 = ₹40,000.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Issue Price (₹90); 1 mark for Number of Debentures (4,000); 0.5 mark for Discount (₹40,000)."
+          },
+          {
+            "question": "A company issued 5,000, 9% debentures of ₹100 each at a discount of 5%, redeemable at a premium of 10%. What amount will be debited to 'Loss on Issue of Debentures A/c' and credited to 'Premium on Redemption of Debentures A/c'?",
+            "answer": "Face Value = 5,000 × ₹100 = ₹5,00,000. Discount on Issue = 5% of ₹5,00,000 = ₹25,000. Premium on Redemption = 10% of ₹5,00,000 = ₹50,000. Loss on Issue of Debentures A/c (Dr.) = ₹25,000 + ₹50,000 = ₹75,000; Premium on Redemption of Debentures A/c (Cr.) = ₹50,000.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Loss on Issue (₹75,000); 1 mark for Premium on Redemption (₹50,000)."
+          },
+          {
+            "question": "State the journal entry and Balance Sheet disclosure under the Second Method when 10,000, 9% debentures of ₹100 each are issued as collateral security for a bank loan of ₹8,00,000.",
+            "answer": "Journal Entry: Debenture Suspense A/c Dr. ₹10,00,000 To 9% Debentures A/c ₹10,00,000. In Notes to Accounts under Long-term Borrowings: Bank Loan ₹8,00,000; 9% Debentures ₹10,00,000 Less: Debenture Suspense ₹10,00,000 (Net ₹0) → Total ₹8,00,000.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct journal entry (₹10,00,000); 1 mark for Notes to Accounts presentation."
+          },
+          {
+            "question": "An 'other unlisted company' has ₹40,00,000, 10% debentures due for redemption in lump sum on March 31, 2027. Calculate the minimum DRR and DRI amounts and state the due date for DRI.",
+            "answer": "DRR (10% of ₹40,00,000) = ₹4,00,000. DRI (15% of ₹40,00,000) = ₹6,00,000. Due date for investing in DRI = on or before April 30, 2026.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for DRR (₹4,00,000); 1 mark for DRI (₹6,00,000) and due date (April 30, 2026)."
+          },
+          {
+            "question": "Z Ltd. purchased 500 of its own 12% debentures of ₹100 each from the open market at ₹94 each for immediate cancellation. Pass the journal entries.",
+            "answer": "Entry 1: 12% Debentures A/c Dr. ₹50,000 To Bank A/c ₹47,000 To Profit on Redemption of Debentures A/c ₹3,000. Entry 2: Profit on Redemption of Debentures A/c Dr. ₹3,000 To Capital Reserve A/c ₹3,000.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for purchase & cancellation entry; 1 mark for transfer of ₹3,000 profit to Capital Reserve."
+          },
+          {
+            "question": "A company issued 2,000, 10% debentures of ₹100 each on April 1, 2025. Interest is payable half-yearly on September 30 and March 31 (TDS excluded). Calculate annual debenture interest and state how it is closed at year-end.",
+            "answer": "Half-yearly interest = ₹2,00,000 × 10% × (6 ÷ 12) = ₹10,000 each on Sept 30 and March 31. Total annual interest = ₹20,000, closed by transferring to Statement of Profit and Loss: Statement of Profit and Loss Dr. ₹20,000 To Debenture Interest A/c ₹20,000.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for ₹10,000 half-yearly / ₹20,000 annual calculation; 1 mark for closing entry to Statement of P&L."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 12 Accountancy: Issue & Redemption of Debentures\"]\nB[\"Module 1: Basics, Types & Issue for Cash\"]\nC[\"Module 2: Other than Cash & Collateral Security\"]\nD[\"Module 3: Terms of Issue & Writing Off\"]\nE[\"Module 4: Interest & Redemption Methods\"]\nA --> B\nA --> C\nA --> D\nA --> E"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Debentures Basics, Types & Issue for Cash (Par, Discount, Premium & Oversubscription)",
+          "description": "Covers Debentures Basics, Types & Issue for Cash (Par, Discount, Premium & Oversubscription) from the CBSE Class 12 NCERT Accountancy textbook. Students master Define a debenture under Section 2(30) of the Companies Act, 2013 and distinguish debentures from shares across 6 parameters.; Classify debentures by security, tenure, convertibility, coupon rate, and registration. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning of Debenture & Bond (Sec 2(30), Companies Act 2013): Derived from Latin 'debere' (to borrow), a debenture is a written instrument acknowledging a debt under the company's common seal, specifying principal repayment and fixed interest (half-yearly or yearly). Under Section 2(30) of the Companies Act, 2013, 'Debenture' includes Debenture Inventory, Bonds, and any other securities of a company whether constituting a charge on assets or not.",
+            "Distinction Between Shares and Debentures: Six core differences tested in CBSE theory and assertion-reason questions: Ownership, Return, Repayment, Voting Rights, Security, and Convertibility.",
+            "Classification / Types of Debentures: Debentures are classified from 5 perspectives: Security (Secured vs. Unsecured), Tenure (Redeemable vs. Irredeemable/Perpetual), Convertibility (Convertible vs. Non-Convertible), Coupon Rate (Specific Coupon Rate vs. Zero Coupon Rate/Deep Discount), and Registration (Registered vs. Bearer).",
+            "Issue of Debentures for Cash (Par, Discount, Premium & Oversubscription): Journal entries mirror share capital accounting, using 'Debenture Application A/c', 'Debenture Allotment A/c', and 'Debentures A/c' (prefixed with coupon rate, e.g., 12% Debentures A/c). The Companies Act, 2013 imposes no restriction on issuing debentures at a discount. Premium is credited to 'Securities Premium Reserve A/c' under Reserves and Surplus."
+          ],
+          "subtopics": [
+            "Define a debenture under Section 2(30) of the Companies Act, 2013 and distinguish debentures from shares across 6 parameters.",
+            "Classify debentures by security, tenure, convertibility, coupon rate, and registration.",
+            "Record journal entries and Balance Sheet extracts for debentures issued for cash at par, at a discount, and at a premium (lump sum and instalments).",
+            "Handle oversubscription of debentures using pro-rata allotment and refund of rejected applications."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Meaning of Debenture & Bond (Sec 2(30), Companies Act 2013)",
+              "definition": "Derived from Latin 'debere' (to borrow), a debenture is a written instrument acknowledging a debt under the company's common seal, specifying principal repayment and fixed interest (half-yearly or yearly). Under Section 2(30) of the Companies Act, 2013, 'Debenture' includes Debenture Inventory, Bonds, and any other securities of a company whether constituting a charge on assets or not.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Distinction Between Shares and Debentures",
+              "definition": "Six core differences tested in CBSE theory and assertion-reason questions: Ownership, Return, Repayment, Voting Rights, Security, and Convertibility.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Classification / Types of Debentures",
+              "definition": "Debentures are classified from 5 perspectives: Security (Secured vs. Unsecured), Tenure (Redeemable vs. Irredeemable/Perpetual), Convertibility (Convertible vs. Non-Convertible), Coupon Rate (Specific Coupon Rate vs. Zero Coupon Rate/Deep Discount), and Registration (Registered vs. Bearer).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Issue of Debentures for Cash (Par, Discount, Premium & Oversubscription)",
+              "definition": "Journal entries mirror share capital accounting, using 'Debenture Application A/c', 'Debenture Allotment A/c', and 'Debentures A/c' (prefixed with coupon rate, e.g., 12% Debentures A/c). The Companies Act, 2013 imposes no restriction on issuing debentures at a discount. Premium is credited to 'Securities Premium Reserve A/c' under Reserves and Surplus.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Passing entries for offered debentures (10,000) instead of applied debentures (9,000) in undersubscription.",
+            "Forgetting to deduct pro-rata excess application money when recording Bank A/c receipt on allotment.",
+            "Crediting Securities Premium Reserve to Debentures A/c instead of a separate Securities Premium Reserve A/c."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 1",
+              "pdf_page": 5,
+              "exact_heading": "Illustration 1",
+              "problem": "ABC Limited issued 10,000, 12% debentures of ₹100 each payable ₹30 on application and remaining amount on allotment. The public applied for 9,000 debentures which were fully allotted, and all the relevant allotment money was duly received. Give journal entries in the books of ABC Ltd., and exhibit the relevant information in the balance sheet.",
+              "given": "Debentures offered = 10,000; Applications received & allotted = 9,000 (undersubscription); Face value = ₹100; Application = ₹30; Allotment = ₹100 − ₹30 = ₹70; Coupon rate = 12%.",
+              "formula": "Application Money = Allotted Debentures × Application Rate; Allotment Money = Allotted Debentures × Allotment Rate",
+              "substitution": "Application = 9,000 × ₹30; Allotment = 9,000 × ₹70; Total Long-term Borrowings = 9,000 × ₹100",
+              "calculation": "1. Bank A/c Dr. ₹2,70,000 To 12% Debenture Application A/c ₹2,70,000 (9,000 × ₹30)\n2. 12% Debenture Application A/c Dr. ₹2,70,000 To 12% Debentures A/c ₹2,70,000\n3. 12% Debenture Allotment A/c Dr. ₹6,30,000 To 12% Debentures A/c ₹6,30,000 (9,000 × ₹70)\n4. Bank A/c Dr. ₹6,30,000 To 12% Debenture Allotment A/c ₹6,30,000\nBalance Sheet Extract: I. Equity and Liabilities → Non-current liabilities → Long-term borrowings (Note 1): ₹9,00,000; II. Assets → Current assets → Cash and cash equivalents (Note 2): ₹9,00,000.",
+              "finalAnswer": "Total 12% Debentures credited = ₹9,00,000; Cash at Bank = ₹9,00,000",
+              "unit": "₹",
+              "visual_cue": "Undersubscription: All entries are passed for 9,000 applied debentures, NOT 10,000 offered debentures."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 2",
+              "pdf_page": 7,
+              "exact_heading": "Illustration 2",
+              "problem": "TV Components Ltd., issued 10,000, 12% debentures of ₹100 each at a discount of 5% payable as follows: On application ₹40; On allotment ₹55. Show the journal entries including those for cash, assuming that all the instalments were duly collected. Also show the relevant portion of the balance sheet.",
+              "given": "Debentures = 10,000; Face Value = ₹100; Discount = 5% of ₹100 = ₹5; Issue Price = ₹95 (₹40 Application + ₹55 Allotment).",
+              "formula": "Application = 10,000 × ₹40; Allotment Due = 10,000 × ₹55; Discount = 10,000 × ₹5",
+              "substitution": "Application = ₹4,00,000; Allotment = ₹5,50,000; Discount = ₹50,000; Face Value = 10,000 × ₹100 = ₹10,00,000",
+              "calculation": "1. Bank A/c Dr. ₹4,00,000 To 12% Debenture Application A/c ₹4,00,000\n2. 12% Debenture Application A/c Dr. ₹4,00,000 To 12% Debentures A/c ₹4,00,000\n3. 12% Debenture Allotment A/c Dr. ₹5,50,000; Discount on Issue of Debentures A/c Dr. ₹50,000 To 12% Debentures A/c ₹6,00,000\n4. Bank A/c Dr. ₹5,50,000 To 12% Debenture Allotment A/c ₹5,50,000\n5. Statement of Profit and Loss Dr. ₹50,000 To Discount on Issue of Debentures A/c ₹50,000 (Discount written off)\nBalance Sheet Extract: Shareholders' Funds → Reserves and Surplus (Statement of P&L): ₹(50,000); Non-Current Liabilities → Long-term borrowings: ₹10,00,000; Net Total = ₹9,50,000; Assets → Cash and Cash Equivalents: ₹9,50,000.",
+              "finalAnswer": "Discount written off = ₹50,000; Cash at Bank = ₹9,50,000; Long-term Borrowings = ₹10,00,000",
+              "unit": "₹",
+              "visual_cue": "Discount on Issue (₹50,000) is debited at the allotment stage and written off to Statement of P&L (or SPR) in the year of issue."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 4",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 4",
+              "problem": "A Limited issued 5,000, 10% debentures of ₹100 each, at a premium of ₹10 per debenture payable as follows: On application ₹25; On allotment ₹45 (including premium); On first and final call ₹40. The debentures were fully subscribed and all money was duly received. Record the necessary entries in the books of the company. Show how the amounts will appear in the balance sheet.",
+              "given": "Debentures = 5,000; Face Value = ₹100; Premium = ₹10; Issue Price = ₹110; Application = ₹25; Allotment = ₹45 (₹35 face value + ₹10 premium); First & Final Call = ₹40.",
+              "formula": "Allotment Face Value = 5,000 × (₹45 − ₹10); Securities Premium Reserve = 5,000 × ₹10",
+              "substitution": "Application = 5,000 × ₹25 = ₹1,25,000; Allotment = 5,000 × ₹45 = ₹2,25,000 (₹1,75,000 + ₹50,000); Call = 5,000 × ₹40 = ₹2,00,000",
+              "calculation": "1. Bank A/c Dr. ₹1,25,000 To 10% Debenture Application A/c ₹1,25,000\n2. 10% Debenture Application A/c Dr. ₹1,25,000 To 10% Debentures A/c ₹1,25,000\n3. 10% Debenture Allotment A/c Dr. ₹2,25,000 To 10% Debentures A/c ₹1,75,000 To Securities Premium Reserve A/c ₹50,000\n4. Bank A/c Dr. ₹2,25,000 To 10% Debenture Allotment A/c ₹2,25,000\n5. 10% Debenture First & Final Call A/c Dr. ₹2,00,000 To 10% Debentures A/c ₹2,00,000\n6. Bank A/c Dr. ₹2,00,000 To 10% Debenture First & Final Call A/c ₹2,00,000\nBalance Sheet: Reserves and Surplus (SPR) = ₹50,000; Long-term borrowings = ₹5,00,000; Cash and cash equivalents = ₹5,50,000.",
+              "finalAnswer": "Total Cash Raised = ₹5,50,000 (10% Debentures ₹5,00,000 + Securities Premium Reserve ₹50,000)",
+              "unit": "₹",
+              "visual_cue": "Split allotment ₹45 into ₹35 toward 10% Debentures A/c and ₹10 toward Securities Premium Reserve A/c."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 5",
+              "pdf_page": 12,
+              "exact_heading": "Illustration 5",
+              "problem": "X Limited issued 10,000, 12% debentures of ₹100 each payable ₹40 on application and ₹60 on allotment. The public applied for 14,000 debentures. Applications for 9,000 debentures were accepted in full; applications for 2,000 debentures were allotted 1,000 debentures and the remaining applications were rejected. All money was duly received. Journalise the transactions.",
+              "given": "Offered = 10,000; Applied = 14,000; Application = ₹40; Allotment = ₹60. Category I: Applied 9,000 → Allotted 9,000; Category II: Applied 2,000 → Allotted 1,000; Category III: Applied 3,000 → Rejected (Nil).",
+              "formula": "Excess Adjusted to Allotment = (Applied − Allotted in Cat II) × Application Rate; Refund = Rejected × Application Rate",
+              "substitution": "Total App Received = 14,000 × ₹40 = ₹5,60,000; Transfer to Debentures = 10,000 × ₹40 = ₹4,00,000; Adjusted to Allotment = 1,000 × ₹40 = ₹40,000; Refund = 3,000 × ₹40 = ₹1,20,000",
+              "calculation": "1. Bank A/c Dr. ₹5,60,000 To 12% Debenture Application A/c ₹5,60,000\n2. 12% Debenture Application A/c Dr. ₹5,60,000 To 12% Debentures A/c ₹4,00,000 To Debenture Allotment A/c ₹40,000 To Bank A/c ₹1,20,000\n3. 12% Debenture Allotment A/c Dr. ₹6,00,000 To 12% Debentures A/c ₹6,00,000 (10,000 × ₹60)\n4. Bank A/c Dr. ₹5,60,000 To 12% Debenture Allotment A/c ₹5,60,000 (₹6,00,000 − ₹40,000)",
+              "finalAnswer": "Refund = ₹1,20,000; Excess adjusted on Allotment = ₹40,000; Net Cash received on Allotment = ₹5,60,000",
+              "unit": "₹",
+              "visual_cue": "Pro-rata table check: 9,000 + 2,000 + 3,000 = 14,000 applied; 9,000 + 1,000 + 0 = 10,000 allotted."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 5",
+              "pdf_page": 66,
+              "exact_heading": "Numerical Questions — Q. 5",
+              "problem": "A. Ltd. issued 4,000, 9% debentures of ₹100 each on the following terms: ₹20 on Application; ₹20 on Allotment; ₹30 on First call; and ₹30 on Final call. The public applied for 4,800 debentures. Applications for 3,600 debentures were accepted in full. Applications for 800 Debentures were allotted 400 debentures and applications for 400 Debentures were rejected. All money called and duly received. Record necessary journal entries.",
+              "given": "Offered = 4,000; Applied = 4,800; Rates: App ₹20, Allot ₹20, First Call ₹30, Final Call ₹30. Cat I: 3,600 → 3,600; Cat II: 800 → 400; Cat III: 400 → 0.",
+              "formula": "App Received = 4,800 × ₹20; Excess on Cat II = (800 − 400) × ₹20; Refund = 400 × ₹20",
+              "substitution": "App Received = ₹96,000; Debentures = 4,000 × ₹20 = ₹80,000; Excess to Allotment = 400 × ₹20 = ₹8,000; Refund = 400 × ₹20 = ₹8,000",
+              "calculation": "1. Bank A/c Dr. ₹96,000 To 9% Debenture Application A/c ₹96,000\n2. 9% Debenture Application A/c Dr. ₹96,000 To 9% Debentures A/c ₹80,000 To 9% Debenture Allotment A/c ₹8,000 To Bank A/c ₹8,000\n3. 9% Debenture Allotment A/c Dr. ₹80,000 To 9% Debentures A/c ₹80,000\n4. Bank A/c Dr. ₹72,000 To 9% Debenture Allotment A/c ₹72,000 (₹80,000 − ₹8,000)\n5. 9% Debenture First Call A/c Dr. ₹1,20,000 To 9% Debentures A/c ₹1,20,000\n6. Bank A/c Dr. ₹1,20,000 To 9% Debenture First Call A/c ₹1,20,000\n7. 9% Debenture Final Call A/c Dr. ₹1,20,000 To 9% Debentures A/c ₹1,20,000\n8. Bank A/c Dr. ₹1,20,000 To 9% Debenture Final Call A/c ₹1,20,000",
+              "finalAnswer": "Allotment Cash Received = ₹72,000; Total Debenture Capital = ₹4,00,000",
+              "unit": "₹",
+              "visual_cue": "Cat II allotment due is 400 × ₹20 = ₹8,000, which equals the entire ₹8,000 excess application money."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 7",
+              "pdf_page": 66,
+              "exact_heading": "Numerical Questions — Q. 7",
+              "problem": "X. Ltd. invited applications for the issue of 10,000, 14% debentures of ₹100 each payable as to ₹20 on application, ₹60 on allotment and the balance on call. The company receives applications for 13,500 debentures, out of which applications for 8,000 debentures are allotted in full, applications for 5,000 debentures were allotted 40% of received application, and the remaining applications were rejected. The surplus money on partially allotted applications is utilised towards allotment. All the sums due are duly received. Record necessary journal entries regarding issue of debentures.",
+              "given": "Offered = 10,000; Applied = 13,500; App = ₹20, Allot = ₹60, Call = ₹100 − (₹20 + ₹60) = ₹20. Cat I: 8,000 → 8,000; Cat II: 5,000 → 40% of 5,000 = 2,000; Cat III: 13,500 − 13,000 = 500 → 0.",
+              "formula": "Surplus Cat II = (5,000 − 2,000) × ₹20; Refund = 500 × ₹20; Net Allotment = (10,000 × ₹60) − Surplus",
+              "substitution": "App Received = 13,500 × ₹20 = ₹2,70,000; Debentures = 10,000 × ₹20 = ₹2,00,000; Surplus = 3,000 × ₹20 = ₹60,000; Refund = 500 × ₹20 = ₹10,000",
+              "calculation": "1. Bank A/c Dr. ₹2,70,000 To 14% Debenture Application A/c ₹2,70,000\n2. 14% Debenture Application A/c Dr. ₹2,70,000 To 14% Debentures A/c ₹2,00,000 To 14% Debenture Allotment A/c ₹60,000 To Bank A/c ₹10,000\n3. 14% Debenture Allotment A/c Dr. ₹6,00,000 To 14% Debentures A/c ₹6,00,000\n4. Bank A/c Dr. ₹5,40,000 To 14% Debenture Allotment A/c ₹5,40,000 (₹6,00,000 − ₹60,000)\n5. 14% Debenture First & Final Call A/c Dr. ₹2,00,000 To 14% Debentures A/c ₹2,00,000\n6. Bank A/c Dr. ₹2,00,000 To 14% Debenture First & Final Call A/c ₹2,00,000",
+              "finalAnswer": "Surplus adjusted on Allotment = ₹60,000; Refund = ₹10,000; Net Allotment Received = ₹5,40,000",
+              "unit": "₹",
+              "visual_cue": "Check Cat II allotment due: 2,000 × ₹60 = ₹1,20,000, so ₹60,000 surplus fits completely in allotment."
+            }
+          ],
+          "concept_questions": [
+            "Under which head and sub-head are 12% Debentures shown in a company's Balance Sheet? (Answer: Main Head: Non-Current Liabilities; Sub-head: Long-term Borrowings.)",
+            "What is the maximum discount limit under the Companies Act, 2013 for issuing debentures? (Answer: There is no statutory limit; the Companies Act, 2013 imposes no restriction on the issue of debentures at a discount.)",
+            "Explain the NCERT accounting rule and board-exam application for: Meaning of Debenture & Bond (Sec 2(30), Companies Act 2013): Derived from Latin 'debere' (to borrow), a debenture is a written instrument acknowledging a debt under the company's common seal, specifying principal repayment and fixed interest (half-yearly or yearly). Under Section 2(30) of the Companies Act, 2013, 'Debenture' includes Debenture Inventory, Bonds, and any other securities of a company whether constituting a charge on assets or not.",
+            "Explain the NCERT accounting rule and board-exam application for: Distinction Between Shares and Debentures: Six core differences tested in CBSE theory and assertion-reason questions: Ownership, Return, Repayment, Voting Rights, Security, and Convertibility.",
+            "Explain the NCERT accounting rule and board-exam application for: Classification / Types of Debentures: Debentures are classified from 5 perspectives: Security (Secured vs. Unsecured), Tenure (Redeemable vs. Irredeemable/Perpetual), Convertibility (Convertible vs. Non-Convertible), Coupon Rate (Specific Coupon Rate vs. Zero Coupon Rate/Deep Discount), and Registration (Registered vs. Bearer)."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Debentures Basics, Types & Issue for Cash (Par, Discount, Premium & Oversubscription) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of debenture interest like regular monthly rent you must pay your landlord regardless of whether your shop made a profit this month. Furthermore, before paying back investors, the law requires setting aside a safety fund (DRR and DRI) so nobody gets shortchanged.",
+            "simple_rule_of_thumb": "Interest is calculated on nominal face value; DRR and DRI rules protect unlisted debenture holders.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning of Debenture & Bond (Sec 2(30), Companies Act 2013): Derived from Latin 'debere' (to borrow), a debenture is a written instrument acknowledging a debt under the company's common seal, specifying principal repayment and fixed interest (half-yearly or yearly). Under Section 2(30) of the Companies Act, 2013, 'Debenture' includes Debenture Inventory, Bonds, and any other securities of a company whether constituting a charge on assets or not.",
+              "diagram_title": "Interest Calculation & Charge Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Interest graph representation showing constant nominal interest against varying profits",
+              "what_to_explain": "Notice how interest remains a fixed charge against profits regardless of business fluctuations.",
+              "timing_and_cue": "Step 1: Interest graphing and formula inspection",
+              "easy_analogy": "Fixed electricity bill payable every month even if your shop stays closed.",
+              "search_image_query": "interest on debentures accounting entry formula",
+              "search_video_query": "animated short video interest on debentures class 12"
+            },
+            {
+              "concept_title": "Distinction Between Shares and Debentures: Six core differences tested in CBSE theory and assertion-reason questions: Ownership, Return, Repayment, Voting Rights, Security, and Convertibility.",
+              "diagram_title": "DRR (10%) and DRI (15%) Compliance Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRoot[\"Statutory Redemption Rules\"]\nDRR[\"Debenture Redemption Reserve: 10% of Nominal Value for unlisted companies\"]\nDRI[\"Debenture Redemption Investment: 15% deposited by April 30th\"]\nRoot --> DRR\nRoot --> DRI",
+              "what_to_explain": "Look at the twin pillars of investor protection: 10% reserve creation and 15% liquid investment.",
+              "timing_and_cue": "Step 2: Statutory compliance workflow",
+              "easy_analogy": "Keeping mandatory emergency cash in the bank before returning a major loan.",
+              "search_image_query": "debenture redemption reserve drr and dri rules",
+              "search_video_query": "animated short video DRR and DRI debentures"
+            },
+            {
+              "concept_title": "Classification / Types of Debentures: Debentures are classified from 5 perspectives: Security (Secured vs. Unsecured), Tenure (Redeemable vs. Irredeemable/Perpetual), Convertibility (Convertible vs. Non-Convertible), Coupon Rate (Specific Coupon Rate vs. Zero Coupon Rate/Deep Discount), and Registration (Registered vs. Bearer).",
+              "diagram_title": "Four Redemption Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRoot[\"Methods of Redemption\"]\nM1[\"1. Lump Sum at Maturity\"]\nM2[\"2. Draw of Lots (Instalments)\"]\nM3[\"3. Open Market Purchase (Cancellation)\"]\nM4[\"4. Conversion into Shares/Debentures\"]\nRoot --> M1\nRoot --> M2\nRoot --> M3\nRoot --> M4",
+              "what_to_explain": "Here are the four distinct ways a company can finally settle and clear its debenture liability.",
+              "timing_and_cue": "Step 3: Four pathways breakdown",
+              "easy_analogy": "Different ways to repay a loan: all at once, in EMI installments, buying back debt notes, or swapping debt for company shares.",
+              "search_image_query": "methods of redemption of debentures flowchart",
+              "search_video_query": "animated short video methods of redemption of debentures"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Issue for Consideration Other than Cash & Collateral Security",
+          "description": "Covers Issue for Consideration Other than Cash & Collateral Security from the CBSE Class 12 NCERT Accountancy textbook. Students master Compute the exact number of debentures issued to vendors at par, at a discount, or at a premium (including fractional cash settlement).; Account for purchase of a whole business by comparing Purchase Consideration against Net Assets to identify Goodwill or Capital Reserve. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Issue of Debentures for Consideration Other than Cash (Assets): When a company purchases assets from vendors and pays by issuing debentures instead of cash, two sets of entries are passed: (1) Purchase of Asset: Sundry Assets A/c Dr. To Vendors A/c; (2) Issue of Debentures at Par, Premium, or Discount.",
+            "Purchase of Whole Business (Goodwill vs. Capital Reserve): When both assets and liabilities are taken over, Net Assets = Sundry Assets − Sundry Liabilities. Compare Purchase Consideration (PC) with Net Assets to balance the purchase entry.",
+            "Issue of Debentures as Collateral Security (Two Methods): A collateral security is a subsidiary/secondary security given in addition to primary security for a bank loan or overdraft. No immediate interest is paid on such debentures; the lender can invoke them only if the company defaults and primary security falls short."
+          ],
+          "subtopics": [
+            "Compute the exact number of debentures issued to vendors at par, at a discount, or at a premium (including fractional cash settlement).",
+            "Account for purchase of a whole business by comparing Purchase Consideration against Net Assets to identify Goodwill or Capital Reserve.",
+            "Explain debentures issued as collateral security and apply both accounting methods (Memorandum/Note method and Debenture Suspense A/c method) with Balance Sheet presentation."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Issue of Debentures for Consideration Other than Cash (Assets)",
+              "definition": "When a company purchases assets from vendors and pays by issuing debentures instead of cash, two sets of entries are passed: (1) Purchase of Asset: Sundry Assets A/c Dr. To Vendors A/c; (2) Issue of Debentures at Par, Premium, or Discount.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Purchase of Whole Business (Goodwill vs. Capital Reserve)",
+              "definition": "When both assets and liabilities are taken over, Net Assets = Sundry Assets − Sundry Liabilities. Compare Purchase Consideration (PC) with Net Assets to balance the purchase entry.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Issue of Debentures as Collateral Security (Two Methods)",
+              "definition": "A collateral security is a subsidiary/secondary security given in addition to primary security for a bank loan or overdraft. No immediate interest is paid on such debentures; the lender can invoke them only if the company defaults and primary security falls short.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Dividing Purchase Consideration by Face Value (₹100) instead of Issue Price (₹90 or ₹110) to find number of debentures.",
+            "Crediting Goodwill instead of Capital Reserve when Net Assets exceed Purchase Consideration.",
+            "Adding Collateral Security debentures (₹12,00,000) to Bank Loan (₹10,00,000) in Balance Sheet total instead of deducting Debenture Suspense."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 9",
+              "pdf_page": 15,
+              "exact_heading": "Illustration 9",
+              "problem": "G.S. Rai Company Ltd. purchased assets of the book value of ₹99,000 from another firm. It was agreed that purchase consideration be paid by issuing 11% debentures of ₹100 each. Assume debentures have been issued: (1) At par, (2) At discount of 10%, and (3) At a premium of 10%. Record necessary journal entries.",
+              "given": "Purchase Consideration = ₹99,000; Face Value = ₹100; Coupon = 11%.",
+              "formula": "Number of Debentures = Purchase Consideration ÷ Issue Price per Debenture",
+              "substitution": "Case 1 (Par): ₹99,000 ÷ ₹100 = 990; Case 2 (10% Discount): ₹99,000 ÷ ₹90 = 1,100; Case 3 (10% Premium): ₹99,000 ÷ ₹110 = 900",
+              "calculation": "Common Entry: Sundry Assets A/c Dr. ₹99,000 To Vendors A/c ₹99,000\nCase 1 (Par): Vendors A/c Dr. ₹99,000 To 11% Debentures A/c ₹99,000 (990 debentures)\nCase 2 (10% Discount): Vendors A/c Dr. ₹99,000; Discount on Issue of Debentures A/c Dr. ₹11,000 To 11% Debentures A/c ₹1,10,000 (1,100 debentures × ₹100)\nCase 3 (10% Premium): Vendors A/c Dr. ₹99,000 To 11% Debentures A/c ₹90,000 To Securities Premium Reserve A/c ₹9,000 (900 debentures)",
+              "finalAnswer": "Debentures issued: Case 1 = 990; Case 2 = 1,100; Case 3 = 900",
+              "unit": "debentures",
+              "visual_cue": "Vendors A/c is always debited with ₹99,000 across all three cases."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 11",
+              "pdf_page": 16,
+              "exact_heading": "Illustration 11",
+              "problem": "Blue Prints Ltd., purchased building worth ₹1,50,000, machinery worth ₹1,40,000 and furniture worth ₹10,000 from XYZ Co., and took over its liabilities of ₹20,000 for a purchase consideration of ₹3,15,000. Blue Prints Ltd., paid the purchase consideration by issuing 12% debentures of ₹100 each at a premium of 5%. Record necessary journal entries.",
+              "given": "Assets = ₹1,50,000 + ₹1,40,000 + ₹10,000 = ₹3,00,000; Liabilities = ₹20,000; Purchase Consideration = ₹3,15,000; Debenture Face Value = ₹100; Premium = 5% (₹5) → Issue Price = ₹105.",
+              "formula": "Net Assets = Total Assets − Liabilities; Goodwill = Purchase Consideration − Net Assets; No. of Debentures = PC ÷ Issue Price",
+              "substitution": "Net Assets = ₹3,00,000 − ₹20,000 = ₹2,80,000; Goodwill = ₹3,15,000 − ₹2,80,000 = ₹35,000; No. of Debentures = ₹3,15,000 ÷ ₹105",
+              "calculation": "1. Building A/c Dr. ₹1,50,000; Plant & Machinery A/c Dr. ₹1,40,000; Furniture A/c Dr. ₹10,000; Goodwill A/c Dr. ₹35,000 To Sundry Liabilities A/c ₹20,000 To XYZ Co. ₹3,15,000\n2. XYZ Co. Dr. ₹3,15,000 To 12% Debentures A/c ₹3,00,000 To Securities Premium Reserve A/c ₹15,000 (3,000 debentures of ₹100 at ₹5 premium)",
+              "finalAnswer": "Goodwill = ₹35,000; Debentures issued = 3,000 (Face value ₹3,00,000 + SPR ₹15,000)",
+              "unit": "₹",
+              "visual_cue": "PC (₹3,15,000) > Net Assets (₹2,80,000) → Balancing figure on Debit side = Goodwill ₹35,000."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 12",
+              "pdf_page": 17,
+              "exact_heading": "Illustration 12",
+              "problem": "A Limited took over the assets of ₹3,00,000 and liabilities of ₹10,000 from B & Co. Ltd., for an agreed purchase consideration of ₹2,70,000 to be satisfied by issue of 15% debentures of ₹100 at 20% premium. Show the journal entries in the journal of A Limited.",
+              "given": "Sundry Assets = ₹3,00,000; Sundry Liabilities = ₹10,000; Purchase Consideration = ₹2,70,000; Face Value = ₹100; Premium = 20% (₹20) → Issue Price = ₹120.",
+              "formula": "Net Assets = Assets − Liabilities; Capital Reserve = Net Assets − Purchase Consideration; No. of Debentures = PC ÷ Issue Price",
+              "substitution": "Net Assets = ₹3,00,000 − ₹10,000 = ₹2,90,000; Capital Reserve = ₹2,90,000 − ₹2,70,000 = ₹20,000; No. of Debentures = ₹2,70,000 ÷ ₹120",
+              "calculation": "1. Sundry Assets A/c Dr. ₹3,00,000 To Sundry Liabilities A/c ₹10,000 To B & Co. Ltd. ₹2,70,000 To Capital Reserve A/c ₹20,000\n2. B & Co. Ltd. Dr. ₹2,70,000 To 15% Debentures A/c ₹2,25,000 To Securities Premium Reserve A/c ₹45,000 (2,250 debentures × ₹100 = ₹2,25,000; 2,250 × ₹20 = ₹45,000)",
+              "finalAnswer": "Capital Reserve = ₹20,000; Debentures issued = 2,250",
+              "unit": "₹",
+              "visual_cue": "PC (₹2,70,000) < Net Assets (₹2,90,000) → Balancing figure on Credit side = Capital Reserve ₹20,000."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 14",
+              "pdf_page": 21,
+              "exact_heading": "Illustration 14",
+              "problem": "A company took a loan of ₹10,00,000 from Punjab National Bank and issued 10% debentures of ₹12,00,000 of ₹100 each as a collateral security. Explain how you will deal with the issue of debentures in the books of the company.",
+              "given": "Bank Loan = ₹10,00,000; Collateral Debentures = 12,000, 10% debentures of ₹100 each = ₹12,00,000.",
+              "formula": "Second Method: Debenture Suspense A/c Dr. = Debentures A/c Cr. = Face Value of Collateral Debentures",
+              "substitution": "Debenture Suspense A/c = ₹12,00,000; 10% Debentures A/c = ₹12,00,000",
+              "calculation": "First Method (No Journal Entry): Show Secured Loan from PNB ₹10,00,000 under Long-term Borrowings with note: '(Secured by issue of 12,000, 10% debentures of ₹100 each as Collateral Security)'.\nSecond Method (Journal Entry): Debenture Suspense A/c Dr. ₹12,00,000 To 10% Debentures A/c ₹12,00,000. In Notes to Accounts under Long-term Borrowings: Secured Loan from PNB ₹10,00,000; 12,000, 10% Debentures ₹12,00,000 Less: Debenture Suspense ₹12,00,000 (Nil) → Total Long-term Borrowings = ₹10,00,000.",
+              "finalAnswer": "Long-term Borrowings in Balance Sheet = ₹10,00,000 under both methods",
+              "unit": "₹",
+              "visual_cue": "In Balance Sheet, only the actual loan liability (₹10,00,000) is added to the total; collateral debentures net to zero."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 10",
+              "pdf_page": 66,
+              "exact_heading": "Numerical Questions — Q. 10",
+              "problem": "B. Ltd. purchased assets of the book value of ₹4,00,000 and took over the liability of ₹50,000 from Mohan Bros. It was agreed that the purchase consideration, settled at ₹3,80,000, be paid by issuing debentures of ₹100 each. What Journal entries will be made in the following three cases, if debentures are issued: (a) at par; (b) at 10% discount; (c) at premium of 10%? It was agreed that any fraction of debentures be paid in cash.",
+              "given": "Assets = ₹4,00,000; Liabilities = ₹50,000; Net Assets = ₹3,50,000; Purchase Consideration = ₹3,80,000; Goodwill = ₹3,80,000 − ₹3,50,000 = ₹30,000.",
+              "formula": "No. of Debentures = Floor(PC ÷ Issue Price); Cash for Fraction = PC − (Whole Debentures × Issue Price)",
+              "substitution": "(a) ₹3,80,000 ÷ ₹100 = 3,800; (b) ₹3,80,000 ÷ ₹90 = 4,222.22 → 4,222 debentures + ₹20 cash; (c) ₹3,80,000 ÷ ₹110 = 3,454.54 → 3,454 debentures + ₹60 cash",
+              "calculation": "Purchase Entry: Sundry Assets A/c Dr. ₹4,00,000; Goodwill A/c Dr. ₹30,000 To Liabilities A/c ₹50,000 To Mohan Bros. ₹3,80,000\nCase (a) Par: Mohan Bros. Dr. ₹3,80,000 To Debentures A/c ₹3,80,000 (3,800 debentures)\nCase (b) 10% Discount (₹90): 4,222 × ₹90 = ₹3,79,980; Cash = ₹20. Mohan Bros. Dr. ₹3,80,000; Discount on Issue of Debentures A/c Dr. ₹42,220 To Debentures A/c ₹4,22,200 To Bank A/c ₹20\nCase (c) 10% Premium (₹110): 3,454 × ₹110 = ₹3,79,940; Cash = ₹60. Mohan Bros. Dr. ₹3,80,000 To Debentures A/c ₹3,45,400 To Securities Premium Reserve A/c ₹34,540 To Bank A/c ₹60",
+              "finalAnswer": "(a) 3,800 debentures; (b) 4,222 debentures + ₹20 cash; (c) 3,454 debentures + ₹60 cash",
+              "unit": "debentures",
+              "visual_cue": "Multiply whole debentures by issue price (₹90 or ₹110) and subtract from ₹3,80,000 to get exact cash fraction."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 12",
+              "pdf_page": 67,
+              "exact_heading": "Numerical Questions — Q. 12",
+              "problem": "X. Ltd. issued 15,000, 10% debentures of ₹100 each. Give journal entries and present it in the balance sheet in each of the following cases: (i) The debentures are issued at a premium of 10%; (ii) The debentures are issued at a discount of 5%; (iii) The debentures are issued as a collateral security to bank against a loan of ₹12,00,000; and (iv) The debentures are issued to a supplier of machinery costing ₹13,50,000.",
+              "given": "Debentures = 15,000 of ₹100 each (Total Face Value = ₹15,00,000); Coupon = 10%.",
+              "formula": "Case (iv): Discount = Face Value of Debentures Issued − Cost of Machinery",
+              "substitution": "(i) Issue Price = ₹16,50,000; (ii) Issue Price = ₹14,25,000; (iii) Collateral = ₹15,00,000 against ₹12,00,000 loan; (iv) Machinery = ₹13,50,000, Discount = ₹1,50,000",
+              "calculation": "Case (i): Bank Dr. ₹16,50,000 To Deb. App & Allot ₹16,50,000; Deb. App & Allot Dr. ₹16,50,000 To 10% Debentures ₹15,00,000 To SPR ₹1,50,000. (BS: SPR ₹1,50,000; Long-term Borrowings ₹15,00,000; Bank ₹16,50,000).\nCase (ii): Bank Dr. ₹14,25,000 To Deb. App & Allot ₹14,25,000; Deb. App & Allot Dr. ₹14,25,000; Discount on Issue Dr. ₹75,000 To 10% Debentures ₹15,00,000; Statement of P&L Dr. ₹75,000 To Discount on Issue ₹75,000.\nCase (iii): Debenture Suspense A/c Dr. ₹15,00,000 To 10% Debentures A/c ₹15,00,000. (BS Long-term Borrowings: Bank Loan ₹12,00,000 + Debentures ₹15,00,000 − Suspense ₹15,00,000 = ₹12,00,000).\nCase (iv): Machinery A/c Dr. ₹13,50,000 To Supplier ₹13,50,000; Supplier Dr. ₹13,50,000; Discount on Issue Dr. ₹1,50,000 To 10% Debentures ₹15,00,000.",
+              "finalAnswer": "(i) SPR ₹1,50,000; (ii) Discount ₹75,000; (iii) Bank Loan ₹12,00,000; (iv) Machinery ₹13,50,000 + Discount ₹1,50,000",
+              "unit": "₹",
+              "visual_cue": "In Case (iv), 15,000 debentures (₹15,00,000) settled a ₹13,50,000 machine → ₹1,50,000 is Discount on Issue."
+            }
+          ],
+          "concept_questions": [
+            "If Net Assets taken over are ₹4,50,000 and Purchase Consideration is ₹4,10,000, which account is credited with ₹40,000? (Answer: Capital Reserve A/c is credited with ₹40,000.)",
+            "Under which head is 'Debenture Suspense Account' shown in the Balance Sheet? (Answer: It is not shown as an asset; it is shown as a deduction from Debentures in Notes to Accounts under Long-term Borrowings.)",
+            "Explain the NCERT accounting rule and board-exam application for: Issue of Debentures for Consideration Other than Cash (Assets): When a company purchases assets from vendors and pays by issuing debentures instead of cash, two sets of entries are passed: (1) Purchase of Asset: Sundry Assets A/c Dr. To Vendors A/c; (2) Issue of Debentures at Par, Premium, or Discount.",
+            "Explain the NCERT accounting rule and board-exam application for: Purchase of Whole Business (Goodwill vs. Capital Reserve): When both assets and liabilities are taken over, Net Assets = Sundry Assets − Sundry Liabilities. Compare Purchase Consideration (PC) with Net Assets to balance the purchase entry.",
+            "Explain the NCERT accounting rule and board-exam application for: Issue of Debentures as Collateral Security (Two Methods): A collateral security is a subsidiary/secondary security given in addition to primary security for a bank loan or overdraft. No immediate interest is paid on such debentures; the lender can invoke them only if the company defaults and primary security falls short."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Issue for Consideration Other than Cash & Collateral Security with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying delivery trucks for your transport business without paying cash; instead, you hand the vehicle dealer signed company bonds. If the total bonds issued exceed net assets, the extra payment is simply goodwill for their established brand reputation.",
+            "simple_rule_of_thumb": "Purchase Consideration minus Net Assets gives Goodwill if positive, or Capital Reserve if negative.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Issue of Debentures for Consideration Other than Cash (Assets): When a company purchases assets from vendors and pays by issuing debentures instead of cash, two sets of entries are passed: (1) Purchase of Asset: Sundry Assets A/c Dr. To Vendors A/c; (2) Issue of Debentures at Par, Premium, or Discount.",
+              "diagram_title": "Vendor Payment Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Sundry Assets A/c Dr. To Vendor\"]\nB[\"Vendor A/c Dr. To Debentures (Par/Premium/Discount)\"]\nA --> B",
+              "what_to_explain": "First we record the asset purchase, then we settle the vendor liability through debentures.",
+              "timing_and_cue": "Step 1: Two-step vendor settlement",
+              "easy_analogy": "Paying a machinery supplier with corporate bonds instead of cash.",
+              "search_image_query": "issue of debentures consideration other than cash",
+              "search_video_query": "animated short video debentures other than cash"
+            },
+            {
+              "concept_title": "Purchase of Whole Business (Goodwill vs. Capital Reserve): When both assets and liabilities are taken over, Net Assets = Sundry Assets − Sundry Liabilities. Compare Purchase Consideration (PC) with Net Assets to balance the purchase entry.",
+              "diagram_title": "PC vs Net Assets Balance Scale",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Condition | Calculation | Resulting Account\nRow 1: Excess PC over Net Assets | PC > Net Assets | Goodwill (Dr.)\nRow 2: Excess Net Assets over PC | Net Assets > PC | Capital Reserve (Cr.)\nRow 3: Exact Match | PC = Net Assets | No balancing figure",
+              "what_to_explain": "We compare what we paid with the actual net worth of assets and liabilities taken over.",
+              "timing_and_cue": "Step 2: Balance comparison table",
+              "easy_analogy": "Buying a running restaurant for more than its physical assets because of its famous brand name.",
+              "search_image_query": "goodwill capital reserve purchase consideration formula",
+              "search_video_query": "animated short video goodwill vs capital reserve debentures"
+            },
+            {
+              "concept_title": "Issue of Debentures as Collateral Security (Two Methods): A collateral security is a subsidiary/secondary security given in addition to primary security for a bank loan or overdraft. No immediate interest is paid on such debentures; the lender can invoke them only if the company defaults and primary security falls short.",
+              "diagram_title": "Two Accounting Methods for Collateral Security",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRoot[\"Collateral Security Methods\"]\nM1[\"Method 1: No Entry in Books, Note in Balance Sheet\"]\nM2[\"Method 2: Debenture Suspense A/c Dr. To Debentures A/c\"]\nRoot --> M1\nRoot --> M2",
+              "what_to_explain": "Look at the two CBSE-accepted ways to present collateral security in the company's financial statements.",
+              "timing_and_cue": "Step 3: Two-method comparison flowchart",
+              "easy_analogy": "Pledging your gold ornaments as secondary backing for a heavy bank loan.",
+              "search_image_query": "issue of debentures as collateral security balance sheet",
+              "search_video_query": "animated short video debentures as collateral security"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Terms of Issue (Six Cases) & Writing Off Discount / Loss on Issue",
+          "description": "Covers Terms of Issue (Six Cases) & Writing Off Discount / Loss on Issue from the CBSE Class 12 NCERT Accountancy textbook. Students master Master journal entries for all 6 combinations of issue terms (par/discount/premium) and redemption terms (par/premium).; Apply the prudence principle by debiting 'Loss on Issue of Debentures A/c' and crediting 'Premium on Redemption of Debentures A/c' when debentures are redeemable at a premium. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Six Situations of Issue and Redemption Terms: Debentures can be issued at par, discount, or premium, and redeemed either at par or at a premium (never at a discount). When redeemable at a premium, the future premium payable is a known loss recorded at the time of issue.",
+            "Balance Sheet Treatment of Premium on Redemption: Premium on Redemption of Debentures is a personal/liability account representing an obligation payable in future upon maturity.",
+            "Writing Off Discount / Loss on Issue of Debentures (Section 52(2)): Discount or Loss on issue of debentures is a capital loss and is written off in the year in which debentures are issued. Under Section 52(2), Securities Premium Reserve is used first; any shortfall is written off from Statement of Profit and Loss."
+          ],
+          "subtopics": [
+            "Master journal entries for all 6 combinations of issue terms (par/discount/premium) and redemption terms (par/premium).",
+            "Apply the prudence principle by debiting 'Loss on Issue of Debentures A/c' and crediting 'Premium on Redemption of Debentures A/c' when debentures are redeemable at a premium.",
+            "Write off Discount/Loss on Issue of Debentures in the year of issue using Securities Premium Reserve (Section 52(2)) and Statement of Profit and Loss."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Six Situations of Issue and Redemption Terms",
+              "definition": "Debentures can be issued at par, discount, or premium, and redeemed either at par or at a premium (never at a discount). When redeemable at a premium, the future premium payable is a known loss recorded at the time of issue.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Balance Sheet Treatment of Premium on Redemption",
+              "definition": "Premium on Redemption of Debentures is a personal/liability account representing an obligation payable in future upon maturity.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Writing Off Discount / Loss on Issue of Debentures (Section 52(2))",
+              "definition": "Discount or Loss on issue of debentures is a capital loss and is written off in the year in which debentures are issued. Under Section 52(2), Securities Premium Reserve is used first; any shortfall is written off from Statement of Profit and Loss.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using 'Discount on Issue' and 'Loss on Issue' separately when debentures are issued at a discount and redeemable at a premium — both must be combined into 'Loss on Issue of Debentures A/c'.",
+            "Forgetting to write off Discount/Loss on Issue in the same year of issue.",
+            "Using Statement of Profit and Loss first when Securities Premium Reserve balance is available."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 15",
+              "pdf_page": 25,
+              "exact_heading": "Illustration 15",
+              "problem": "Give Journal entries for the following: (1) Issue of ₹1,00,000, 9% debentures of ₹100 each at par and redeemable at par. (2) Issue of ₹1,00,000, 9% debentures of ₹100 each at premium of 5% but redeemable at par. (3) Issue of ₹1,00,000, 9% debentures of ₹100 each at discount of 5% repayable at par. (4) Issue of ₹1,00,000, 9% debentures of ₹100 each at par but repayable at a premium of 5%. (5) Issue of ₹1,00,000, 9% debentures of ₹100 each at discount of 5% but redeemable at premium of 5%. (6) Issue of ₹1,00,000, 9% debentures of ₹100 each at premium of 5% and redeemable at premium of 5%.",
+              "given": "Face Value = ₹1,00,000 (1,000 debentures of ₹100 each); 5% = ₹5,000.",
+              "formula": "Loss on Issue (Case 5) = Discount on Issue + Premium on Redemption",
+              "substitution": "Case 1: Bank ₹1,00,000; Case 2: Bank ₹1,05,000; Case 3: Bank ₹95,000; Case 4: Bank ₹1,00,000, Loss ₹5,000; Case 5: Bank ₹95,000, Loss ₹10,000; Case 6: Bank ₹1,05,000, Loss ₹5,000, SPR ₹5,000",
+              "calculation": "1. Bank Dr. ₹1,00,000 To 9% Deb. App & Allot ₹1,00,000; Deb. App & Allot Dr. ₹1,00,000 To 9% Debentures ₹1,00,000.\n2. Bank Dr. ₹1,05,000 To 9% Deb. App & Allot ₹1,05,000; Deb. App & Allot Dr. ₹1,05,000 To 9% Debentures ₹1,00,000 To SPR ₹5,000.\n3. Bank Dr. ₹95,000 To 9% Deb. App & Allot ₹95,000; Deb. App & Allot Dr. ₹95,000; Discount on Issue Dr. ₹5,000 To 9% Debentures ₹1,00,000.\n4. Bank Dr. ₹1,00,000 To 9% Deb. App & Allot ₹1,00,000; Deb. App & Allot Dr. ₹1,00,000; Loss on Issue Dr. ₹5,000 To 9% Debentures ₹1,00,000 To Premium on Redemption ₹5,000.\n5. Bank Dr. ₹95,000 To 9% Deb. App & Allot ₹95,000; Deb. App & Allot Dr. ₹95,000; Loss on Issue Dr. ₹10,000 To 9% Debentures ₹1,00,000 To Premium on Redemption ₹5,000.\n6. Bank Dr. ₹1,05,000 To 9% Deb. App & Allot ₹1,05,000; Deb. App & Allot Dr. ₹1,05,000; Loss on Issue Dr. ₹5,000 To 9% Debentures ₹1,00,000 To Premium on Redemption ₹5,000 To SPR ₹5,000.",
+              "finalAnswer": "All 6 standard issue-redemption cases recorded; Case 5 Loss = ₹10,000, Case 6 Loss = ₹5,000 & SPR = ₹5,000",
+              "unit": "₹",
+              "visual_cue": "In Case 5, Loss on Issue (₹10,000) combines ₹5,000 discount + ₹5,000 redemption premium."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 16",
+              "pdf_page": 27,
+              "exact_heading": "Illustration 16",
+              "problem": "Pass journal entries in the books of X Ltd.: (a) 120, 8% debentures of ₹1,000 each are issued at 5% discount and repayable at par. Balance in Securities Premium Reserve is ₹10,000. (b) 150, 7% debentures of ₹1,000 each are issued at 5% discount and repayable at premium of 10%. Balance in Securities Premium Reserve is ₹20,000. (c) 80, 9% debentures of ₹1,000 each are issued at 5% premium. (d) Another 400, 8% debentures of ₹100 each are issued as collateral security against a loan of ₹40,000.",
+              "given": "(a) FV = ₹1,20,000, Discount = ₹6,000, SPR = ₹10,000; (b) FV = ₹1,50,000, Discount = ₹7,500, Red. Premium = ₹15,000, SPR = ₹20,000; (c) FV = ₹80,000, Premium = ₹4,000; (d) Collateral = ₹40,000.",
+              "formula": "Write-off = First from SPR (up to available balance), balance from Statement of P&L",
+              "substitution": "(a) Loss ₹6,000 ≤ SPR ₹10,000 → full ₹6,000 from SPR; (b) Loss = ₹7,500 + ₹15,000 = ₹22,500 → ₹20,000 from SPR + ₹2,500 from Statement of P&L",
+              "calculation": "(a) Bank Dr. ₹1,14,000 To Deb. App & Allot ₹1,14,000; Deb. App & Allot Dr. ₹1,14,000; Discount/Loss on Issue Dr. ₹6,000 To 8% Debentures ₹1,20,000; SPR Dr. ₹6,000 To Discount/Loss on Issue ₹6,000.\n(b) Bank Dr. ₹1,42,500 To Deb. App & Allot ₹1,42,500; Deb. App & Allot Dr. ₹1,42,500; Loss on Issue Dr. ₹22,500 To 7% Debentures ₹1,50,000 To Premium on Redemption ₹15,000; SPR Dr. ₹20,000; Statement of P&L Dr. ₹2,500 To Loss on Issue ₹22,500.\n(c) Bank Dr. ₹84,000 To Deb. App & Allot ₹84,000; Deb. App & Allot Dr. ₹84,000 To 9% Debentures ₹80,000 To SPR ₹4,000.\n(d) Debenture Suspense A/c Dr. ₹40,000 To 8% Debentures A/c ₹40,000.",
+              "finalAnswer": "(a) Written off from SPR ₹6,000; (b) SPR ₹20,000 + Statement of P&L ₹2,500; (c) SPR ₹4,000; (d) Collateral ₹40,000",
+              "unit": "₹",
+              "visual_cue": "In case (a), SPR balance is ₹10,000, but only ₹6,000 is needed to write off the ₹6,000 discount."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 18",
+              "pdf_page": 33,
+              "exact_heading": "Illustration-18",
+              "problem": "Rohit Ltd. has issued 50,000, 8% debentures of ₹100 each at a discount of 9% on July 1, 2019. The company has balance of ₹5,00,000 in securities premium reserve. Pass necessary journal entries for issue of debentures and to write-off discount/Loss on issue of debentures. The debentures are redeemable after 5 years at a premium of 7%.",
+              "given": "Debentures = 50,000 × ₹100 = ₹50,00,000; Discount = 9% = ₹4,50,000; Cash received = ₹45,50,000; Redemption Premium = 7% = ₹3,50,000; SPR = ₹5,00,000.",
+              "formula": "Total Loss on Issue = Discount on Issue + Premium on Redemption; Statement of P&L = Total Loss − SPR",
+              "substitution": "Total Loss = ₹4,50,000 + ₹3,50,000 = ₹8,00,000; Statement of P&L = ₹8,00,000 − ₹5,00,000 = ₹3,00,000",
+              "calculation": "1. Bank A/c Dr. ₹45,50,000 To Debenture Application and Allotment A/c ₹45,50,000\n2. Debenture Application and Allotment A/c Dr. ₹45,50,000; Loss on Issue of Debentures A/c Dr. ₹8,00,000 To 8% Debentures A/c ₹50,00,000 To Premium on Redemption of Debentures A/c ₹3,50,000\n3. Securities Premium Reserve A/c Dr. ₹5,00,000; Statement of Profit and Loss Dr. ₹3,00,000 To Loss on Issue of Debentures A/c ₹8,00,000",
+              "finalAnswer": "Loss on Issue = ₹8,00,000 (₹5,00,000 from SPR + ₹3,00,000 from Statement of P&L)",
+              "unit": "₹",
+              "visual_cue": "9% discount (₹4,50,000) + 7% redemption premium (₹3,50,000) = 16% total loss (₹8,00,000)."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 20",
+              "pdf_page": 34,
+              "exact_heading": "Illustration-20",
+              "problem": "On May 01, 2019 Amrit Ltd. issued 10,000, 8% debentures of ₹100 each at a discount of 10% redeemable at a premium of 10%. The issue was subscribed and amount was duly received. The company had balance of ₹70,000 in securities premium reserve on that date. On January 01, 2020, it issued 1,00,000 equity shares of ₹10 each at a premium of ₹1 per share. Issue was also fully subscribed. Pass the necessary journal entries.",
+              "given": "Debentures = 10,000 × ₹100 = ₹10,00,000; Discount = 10% (₹1,00,000); Red. Premium = 10% (₹1,00,000); Opening SPR = ₹70,000; New Equity Shares = 1,00,000 × ₹1 premium = ₹1,00,000 SPR.",
+              "formula": "Total SPR available at year-end = Opening SPR + SPR from Equity Issue; Statement of P&L = Total Loss − Total SPR",
+              "substitution": "Total Loss = ₹1,00,000 + ₹1,00,000 = ₹2,00,000; Total SPR = ₹70,000 + ₹1,00,000 = ₹1,70,000; Statement of P&L = ₹2,00,000 − ₹1,70,000 = ₹30,000",
+              "calculation": "1. May 01, 2019: Bank A/c Dr. ₹9,00,000 To Debenture App & Allot A/c ₹9,00,000\n2. May 01, 2019: Debenture App & Allot A/c Dr. ₹9,00,000; Loss on Issue of Debentures A/c Dr. ₹2,00,000 To 8% Debentures A/c ₹10,00,000 To Premium on Redemption A/c ₹1,00,000\n3. Jan 01, 2020: Bank A/c Dr. ₹11,00,000 To Share App & Allot A/c ₹11,00,000\n4. Jan 01, 2020: Share App & Allot A/c Dr. ₹11,00,000 To Share Capital A/c ₹10,00,000 To Securities Premium Reserve A/c ₹1,00,000\n5. Mar 31, 2020: Securities Premium Reserve A/c Dr. ₹1,70,000; Statement of Profit and Loss Dr. ₹30,000 To Loss on Issue of Debentures A/c ₹2,00,000",
+              "finalAnswer": "Loss ₹2,00,000 written off using ₹1,70,000 SPR and ₹30,000 Statement of Profit and Loss",
+              "unit": "₹",
+              "visual_cue": "Write-off happens at year-end (March 31), so include SPR earned on Jan 1 before computing Statement of P&L share."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 13",
+              "pdf_page": 67,
+              "exact_heading": "Numerical Questions — Q. 13",
+              "problem": "Journalise the following: (i) A debenture issued at ₹95, repayable at ₹100; (ii) A debenture issued at ₹95, repayable at ₹105; and (iii) A debenture issued at ₹100, repayable at ₹105. The face value of debenture in each of the above cases is ₹100.",
+              "given": "1 debenture of Face Value ₹100: (i) Issue ₹95, Repay ₹100; (ii) Issue ₹95, Repay ₹105; (iii) Issue ₹100, Repay ₹105.",
+              "formula": "Discount = FV − Issue Price; Premium on Redemption = Repayable Price − FV; Loss on Issue = Discount + Premium on Redemption",
+              "substitution": "(i) Discount = ₹5; (ii) Loss = ₹5 + ₹5 = ₹10; (iii) Loss = ₹5",
+              "calculation": "(i) Bank A/c Dr. ₹95 To Deb. App & Allot A/c ₹95; Deb. App & Allot A/c Dr. ₹95; Discount on Issue of Debentures A/c Dr. ₹5 To Debentures A/c ₹100\n(ii) Bank A/c Dr. ₹95 To Deb. App & Allot A/c ₹95; Deb. App & Allot A/c Dr. ₹95; Loss on Issue of Debentures A/c Dr. ₹10 To Debentures A/c ₹100 To Premium on Redemption of Debentures A/c ₹5\n(iii) Bank A/c Dr. ₹100 To Deb. App & Allot A/c ₹100; Deb. App & Allot A/c Dr. ₹100; Loss on Issue of Debentures A/c Dr. ₹5 To Debentures A/c ₹100 To Premium on Redemption of Debentures A/c ₹5",
+              "finalAnswer": "Per-debenture debits: (i) Discount ₹5; (ii) Loss ₹10; (iii) Loss ₹5",
+              "unit": "₹",
+              "visual_cue": "Classic 3-mark CBSE board question testing per-debenture entries."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 15",
+              "pdf_page": 67,
+              "exact_heading": "Numerical Questions — Q. 15",
+              "problem": "A listed company issues the following debentures: (i) 10,000, 12% debentures of ₹100 each at par but redeemable at premium of 5% after 5 years; (ii) 10,000, 12% debentures of ₹100 each at a discount of 10% but redeemable at par after 5 years; (iii) 5,000, 12% debentures of ₹1,000 each at a premium of 5% but redeemable at par after 5 years; (iv) 1,000, 12% debentures of ₹100 each issued to a supplier of machinery costing ₹95,000 (repayable after 5 years); and (v) 300, 12% debentures of ₹100 each as a collateral security to a bank which has advanced a loan of ₹25,000. Pass journal entries for (a) issue and (b) repayment after 5 years (note: listed company is exempt from DRR).",
+              "given": "All 5 cases are for a listed company (DRR = 0%).",
+              "formula": "Repayment of Debentures = Face Value + Premium on Redemption (if any)",
+              "substitution": "(i) FV ₹10,00,000, Red. Prem ₹50,000; (ii) FV ₹10,00,000, Disc ₹1,00,000; (iii) FV ₹50,00,000, SPR ₹2,50,000; (iv) Machinery ₹95,000, Disc ₹5,000; (v) Loan ₹25,000, Collateral ₹30,000",
+              "calculation": "(i) Issue: Bank Dr. ₹10,00,000 To App & Allot ₹10,00,000; App & Allot Dr. ₹10,00,000; Loss on Issue Dr. ₹50,000 To 12% Deb. ₹10,00,000 To Prem. on Red. ₹50,000. Repayment: 12% Deb. Dr. ₹10,00,000; Prem. on Red. Dr. ₹50,000 To Debentureholders ₹10,50,000; Debentureholders Dr. ₹10,50,000 To Bank ₹10,50,000.\n(ii) Issue: Bank Dr. ₹9,00,000 To App & Allot ₹9,00,000; App & Allot Dr. ₹9,00,000; Discount Dr. ₹1,00,000 To 12% Deb. ₹10,00,000. Repayment: 12% Deb. Dr. ₹10,00,000 To Debentureholders ₹10,00,000; Debentureholders Dr. ₹10,00,000 To Bank ₹10,00,000.\n(iii) Issue: Bank Dr. ₹52,50,000 To App & Allot ₹52,50,000; App & Allot Dr. ₹52,50,000 To 12% Deb. ₹50,00,000 To SPR ₹2,50,000. Repayment: 12% Deb. Dr. ₹50,00,000 To Debentureholders ₹50,00,000; Debentureholders Dr. ₹50,00,000 To Bank ₹50,00,000.\n(iv) Issue: Machinery Dr. ₹95,000 To Supplier ₹95,000; Supplier Dr. ₹95,000; Discount Dr. ₹5,000 To 12% Deb. ₹1,00,000. Repayment: 12% Deb. Dr. ₹1,00,000 To Debentureholders ₹1,00,000; Debentureholders Dr. ₹1,00,000 To Bank ₹1,00,000.\n(v) Issue: Bank Dr. ₹25,000 To Bank Loan ₹25,000; Deb. Suspense Dr. ₹30,000 To 12% Deb. ₹30,000. Repayment: Bank Loan Dr. ₹25,000 To Bank ₹25,000; 12% Deb. Dr. ₹30,000 To Deb. Suspense ₹30,000.",
+              "finalAnswer": "Total repayment: (i) ₹10,50,000; (ii) ₹10,00,000; (iii) ₹50,00,000; (iv) ₹1,00,000; (v) Bank Loan ₹25,000 repaid & collateral cancelled",
+              "unit": "₹",
+              "visual_cue": "In Case (v), collateral debentures are NOT repaid in cash; they are simply cancelled by reversing Debenture Suspense A/c when the loan is repaid."
+            }
+          ],
+          "concept_questions": [
+            "If 2,000, 10% debentures of ₹100 each are issued at 4% discount and redeemable at 6% premium, what is the debit to Loss on Issue of Debentures A/c? (Answer: ₹20,000 (₹8,000 discount + ₹12,000 premium on redemption).)",
+            "In what order is Loss on Issue of Debentures written off under Section 52(2)? (Answer: First from Securities Premium Reserve A/c (to the extent available), and the remaining balance from Statement of Profit and Loss.)",
+            "Explain the NCERT accounting rule and board-exam application for: Six Situations of Issue and Redemption Terms: Debentures can be issued at par, discount, or premium, and redeemed either at par or at a premium (never at a discount). When redeemable at a premium, the future premium payable is a known loss recorded at the time of issue.",
+            "Explain the NCERT accounting rule and board-exam application for: Balance Sheet Treatment of Premium on Redemption: Premium on Redemption of Debentures is a personal/liability account representing an obligation payable in future upon maturity.",
+            "Explain the NCERT accounting rule and board-exam application for: Writing Off Discount / Loss on Issue of Debentures (Section 52(2)): Discount or Loss on issue of debentures is a capital loss and is written off in the year in which debentures are issued. Under Section 52(2), Securities Premium Reserve is used first; any shortfall is written off from Statement of Profit and Loss."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Terms of Issue (Six Cases) & Writing Off Discount / Loss on Issue with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine taking a home loan where the bank says you must pay back 10 percent extra on maturity as a loyalty bonus. That future extra payment is a known loss right from day one, which prudent accounting forces us to book immediately.",
+            "simple_rule_of_thumb": "Redeemable at premium creates an immediate Loss on Issue debited alongside Premium on Redemption credited.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Six Situations of Issue and Redemption Terms: Debentures can be issued at par, discount, or premium, and redeemed either at par or at a premium (never at a discount). When redeemable at a premium, the future premium payable is a known loss recorded at the time of issue.",
+              "diagram_title": "Six Cases Matrix of Issue and Redemption",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Case | Issue Term | Redemption Term | Key Accounts Involved\nRow 1: Case 1 | At Par | At Par | Bank Dr. To Debenture Application\nRow 2: Case 2 | At Discount | At Par | Discount on Issue debited\nRow 3: Case 3 | At Premium | At Par | Securities Premium credited\nRow 4: Case 4 | At Par | At Premium | Loss on Issue Dr., Premium on Redemption Cr.\nRow 5: Case 5 | At Discount | At Premium | Discount + Loss Dr.\nRow 6: Case 6 | At Premium | At Premium | Premium on Issue & Redemption both recorded",
+              "what_to_explain": "Here are all six standard CBSE combinations of how debentures enter and leave the books.",
+              "timing_and_cue": "Step 1: Six cases matrix breakdown",
+              "easy_analogy": "Getting a discount when buying a ticket but promising a high refund bonus later.",
+              "search_image_query": "six cases issue and redemption of debentures table",
+              "search_video_query": "animated short video six cases of debentures issue and redemption"
+            },
+            {
+              "concept_title": "Balance Sheet Treatment of Premium on Redemption: Premium on Redemption of Debentures is a personal/liability account representing an obligation payable in future upon maturity.",
+              "diagram_title": "Balance Sheet Note Presentation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Non-Current Liabilities\"]\nB[\"Long-term Borrowings\"]\nC[\"Other Long-term Liabilities (Premium on Redemption)\"]\nA --> B --> C",
+              "what_to_explain": "Premium payable on redemption is presented safely under non-current liabilities until maturity.",
+              "timing_and_cue": "Step 2: Balance Sheet presentation structure",
+              "easy_analogy": "Recording future liability for a maturing fixed deposit.",
+              "search_image_query": "balance sheet presentation premium on redemption of debentures",
+              "search_video_query": "animated short video balance sheet treatment of debentures"
+            },
+            {
+              "concept_title": "Writing Off Discount / Loss on Issue of Debentures (Section 52(2)): Discount or Loss on issue of debentures is a capital loss and is written off in the year in which debentures are issued. Under Section 52(2), Securities Premium Reserve is used first; any shortfall is written off from Statement of Profit and Loss.",
+              "diagram_title": "Section 52(2) Write-Off Priority Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nStart[\"Loss / Discount on Issue\"]\nStep1[\"1. Securities Premium Reserve A/c (Sec 52(2))\"]\nStep2[\"2. Statement of Profit and Loss (Shortfall)\"]\nStart --> Step1 --> Step2",
+              "what_to_explain": "We clear out the capital loss first using Securities Premium Reserve, then remaining balance from P&L.",
+              "timing_and_cue": "Step 3: Write-off priority chart",
+              "easy_analogy": "Clearing past debts first using accumulated savings reserves.",
+              "search_image_query": "writing off loss on issue of debentures section 52 2",
+              "search_video_query": "animated short video write off discount on issue of debentures"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Interest on Debentures (TDS Excluded) & Redemption of Debentures",
+          "description": "Covers Interest on Debentures (TDS Excluded) & Redemption of Debentures from the CBSE Class 12 NCERT Accountancy textbook. Students master Calculate and journalise half-yearly and annual Interest on Debentures (TDS excluded per CBSE 2026-27 syllabus) and transfer it to Statement of Profit and Loss.; Apply Companies Act 2013 rules for Debenture Redemption Reserve (10% for other unlisted companies; exempt for listed/banking/NBFC/HFC/AIFI) and Debenture Redemption Investment (15% by April 30). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Interest on Debentures (TDS Excluded per CBSE Syllabus): Interest is calculated on the nominal (face) value of debentures at the prefixed coupon rate, regardless of issue price (par/discount/premium). It is a charge against profit and must be paid even if the company incurs a loss. Per CBSE Class 12 Accountancy Syllabus 2026-27, Tax Deducted at Source (TDS) is excluded.",
+            "DRR & DRI Statutory Rules for Redemption: Companies may redeem debentures out of capital or profits subject to Companies Act 2013 rules on Debenture Redemption Reserve (DRR) and Debenture Redemption Investment (DRI).",
+            "Four Methods of Redemption of Debentures: Debentures can be redeemed by: (1) Payment in lump sum at maturity; (2) Payment in instalments by draw of lots; (3) Purchase in open market for immediate cancellation; (4) Conversion into equity/preference shares or new debentures."
+          ],
+          "subtopics": [
+            "Calculate and journalise half-yearly and annual Interest on Debentures (TDS excluded per CBSE 2026-27 syllabus) and transfer it to Statement of Profit and Loss.",
+            "Apply Companies Act 2013 rules for Debenture Redemption Reserve (10% for other unlisted companies; exempt for listed/banking/NBFC/HFC/AIFI) and Debenture Redemption Investment (15% by April 30).",
+            "Record journal entries for Redemption of Debentures by Lump Sum, Draw of Lots (Instalments), Purchase in Open Market (Capital Reserve), and Conversion into Shares."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Interest on Debentures (TDS Excluded per CBSE Syllabus)",
+              "definition": "Interest is calculated on the nominal (face) value of debentures at the prefixed coupon rate, regardless of issue price (par/discount/premium). It is a charge against profit and must be paid even if the company incurs a loss. Per CBSE Class 12 Accountancy Syllabus 2026-27, Tax Deducted at Source (TDS) is excluded.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "DRR & DRI Statutory Rules for Redemption",
+              "definition": "Companies may redeem debentures out of capital or profits subject to Companies Act 2013 rules on Debenture Redemption Reserve (DRR) and Debenture Redemption Investment (DRI).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Four Methods of Redemption of Debentures",
+              "definition": "Debentures can be redeemed by: (1) Payment in lump sum at maturity; (2) Payment in instalments by draw of lots; (3) Purchase in open market for immediate cancellation; (4) Conversion into equity/preference shares or new debentures.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Including TDS entries for Debenture Interest even though TDS is excluded in the CBSE 2026-27 syllabus.",
+            "Creating 10% DRR for a Listed Company or Banking Company (they are exempted).",
+            "Calculating DRI as 15% of total outstanding debentures instead of 15% of debentures maturing during that financial year."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 17 (Adapted: TDS Excluded per CBSE Syllabus)",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 17",
+              "problem": "A Ltd. issued 2,000, 10% debentures of ₹100 each on April 01, 2016 at a discount of 10% redeemable at a premium of 10%. Give journal entries relating to the issue of debentures and debenture interest for the period ending March 31, 2017 assuming that interest was paid half-yearly on September 30 and March 31 (TDS excluded per CBSE syllabus).",
+              "given": "Debentures = 2,000 × ₹100 = ₹2,00,000; Issue Price = ₹90 (₹1,80,000); Discount = ₹20,000; Red. Premium = ₹20,000; Coupon = 10% p.a. payable half-yearly.",
+              "formula": "Half-yearly Interest = Face Value × Rate × (6 ÷ 12); Annual Interest = 2 × Half-yearly Interest",
+              "substitution": "Half-yearly Interest = ₹2,00,000 × 10% × (6 ÷ 12) = ₹10,000; Loss on Issue = ₹20,000 + ₹20,000 = ₹40,000",
+              "calculation": "1. Apr 01, 2016: Bank A/c Dr. ₹1,80,000 To 10% Debenture App & Allot A/c ₹1,80,000\n2. Apr 01, 2016: 10% Debenture App & Allot A/c Dr. ₹1,80,000; Loss on Issue of Debentures A/c Dr. ₹40,000 To 10% Debentures A/c ₹2,00,000 To Premium on Redemption of Debentures A/c ₹20,000\n3. Sept 30, 2016: Debenture Interest A/c Dr. ₹10,000 To Debentureholders A/c ₹10,000\n4. Sept 30, 2016: Debentureholders A/c Dr. ₹10,000 To Bank A/c ₹10,000\n5. Mar 31, 2017: Debenture Interest A/c Dr. ₹10,000 To Debentureholders A/c ₹10,000\n6. Mar 31, 2017: Debentureholders A/c Dr. ₹10,000 To Bank A/c ₹10,000\n7. Mar 31, 2017: Statement of Profit and Loss Dr. ₹20,000 To Debenture Interest A/c ₹20,000 (plus Statement of P&L Dr. ₹40,000 To Loss on Issue of Debentures A/c ₹40,000)",
+              "finalAnswer": "Half-yearly Interest = ₹10,000; Annual Interest transferred to Statement of P&L = ₹20,000",
+              "unit": "₹",
+              "visual_cue": "Interest is computed on ₹2,00,000 face value, NOT on ₹1,80,000 issue price."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 22",
+              "pdf_page": 40,
+              "exact_heading": "Illustration 22",
+              "problem": "XYZ Ltd. issued 200, 15% debentures of ₹100 each on April 01, 2016 at discount of 10% redeemable at premium of 10% out of profits. Give journal entries at the time of issue and redemption of debentures if debentures are to be redeemed in lump sum at the end of 4th year (March 31, 2020). Pass entries if (a) XYZ Ltd. is a listed company (b) XYZ Ltd. is 'other unlisted' company.",
+              "given": "Debentures = 200 × ₹100 = ₹20,000; Issue Price = ₹18,000; Loss on Issue = ₹2,000 + ₹2,000 = ₹4,000; DRI = 15% of ₹20,000 = ₹3,000; DRR (for unlisted) = 10% of ₹20,000 = ₹2,000.",
+              "formula": "DRR (other unlisted) = 10% of Outstanding Debentures; DRI = 15% of Maturing Debentures",
+              "substitution": "Case (a) Listed: DRR = ₹0, DRI = ₹3,000; Case (b) Unlisted: DRR = ₹2,000, DRI = ₹3,000",
+              "calculation": "Case (a) Listed:\n- Apr 1, 2016: Bank Dr. ₹18,000 To Deb. App & Allot ₹18,000; Deb. App & Allot Dr. ₹18,000; Loss on Issue Dr. ₹4,000 To 15% Deb. ₹20,000 To Prem. on Red. ₹2,000.\n- Apr 30, 2019: DRI A/c Dr. ₹3,000 To Bank A/c ₹3,000.\n- Mar 31, 2020: Bank A/c Dr. ₹3,000 To DRI A/c ₹3,000; 15% Deb. A/c Dr. ₹20,000; Prem. on Red. Dr. ₹2,000 To Debentureholders ₹22,000; Debentureholders Dr. ₹22,000 To Bank ₹22,000.\nCase (b) Other Unlisted:\n- Same issue entries + on Mar 31, 2019: Surplus (Statement of P&L) Dr. ₹2,000 To DRR A/c ₹2,000.\n- Apr 30, 2019: DRI A/c Dr. ₹3,000 To Bank ₹3,000.\n- Mar 31, 2020: Realise DRI ₹3,000, pay Debentureholders ₹22,000, then DRR A/c Dr. ₹2,000 To General Reserve A/c ₹2,000.",
+              "finalAnswer": "Listed: No DRR, DRI ₹3,000, Paid ₹22,000; Other Unlisted: DRR ₹2,000 (to General Reserve), DRI ₹3,000, Paid ₹22,000",
+              "unit": "₹",
+              "visual_cue": "Compare (a) vs (b): Only 'other unlisted' creates 10% DRR and transfers it to General Reserve after redemption."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 24",
+              "pdf_page": 45,
+              "exact_heading": "Illustration 24",
+              "problem": "XYZ Ltd., a listed company, issued 6,000, 12% Debentures of ₹50 each at a premium of 5% on April 1, 2014. Interest is payable annually on 31st March. The debentures are redeemable in four equal instalments at the end of third, fourth, fifth and sixth year at a premium of 10%. The company invested in DRI. Pass journal entries.",
+              "given": "Debentures = 6,000 × ₹50 = ₹3,00,000; Issue Premium = 5% (₹15,000); Red. Premium = 10% (₹30,000); 4 equal instalments = 1,500 debentures (₹75,000 FV + ₹7,500 premium = ₹82,500/yr) on Mar 31 of 2017, 2018, 2019, 2020. DRI = 15% of ₹75,000 = ₹11,250.",
+              "formula": "Annual Interest = Outstanding Face Value × 12%; DRI = 15% × ₹75,000",
+              "substitution": "2015, 2016, 2017 Interest = 12% of ₹3,00,000 = ₹36,000; 2018 = 12% of ₹2,25,000 = ₹27,000; 2019 = 12% of ₹1,50,000 = ₹18,000; 2020 = 12% of ₹75,000 = ₹9,000",
+              "calculation": "1. Apr 1, 2014: Bank Dr. ₹3,15,000 To App & Allot ₹3,15,000; App & Allot Dr. ₹3,15,000; Loss on Issue Dr. ₹30,000 To 12% Deb. ₹3,00,000 To SPR ₹15,000 To Prem. on Red. ₹30,000; Statement of P&L Dr. ₹30,000 To Loss on Issue ₹30,000.\n2. Mar 31, 2015 & 2016: Interest due & paid ₹36,000 each year.\n3. Apr 30, 2016: DRI A/c Dr. ₹11,250 To Bank ₹11,250 (carried forward through 2017–2019 as annual redemption remains ₹75,000).\n4. Mar 31, 2017: Interest ₹36,000 + Redemption (Deb. ₹75,000 + Prem. ₹7,500) = ₹1,18,500 paid.\n5. Mar 31, 2018: Interest ₹27,000 + Redemption ₹82,500 = ₹1,09,500 paid.\n6. Mar 31, 2019: Interest ₹18,000 + Redemption ₹82,500 = ₹1,00,500 paid.\n7. Mar 31, 2020: Bank Dr. ₹11,250 To DRI ₹11,250; Interest ₹9,000 + Redemption ₹82,500 = ₹91,500 paid.",
+              "finalAnswer": "DRI ₹11,250 invested once on Apr 30, 2016 and encashed on Mar 31, 2020; Total interest reduces ₹36,000 → ₹27,000 → ₹18,000 → ₹9,000",
+              "unit": "₹",
+              "visual_cue": "Since each instalment is equal (₹75,000), DRI of ₹11,250 stays invested until the final instalment is redeemed."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 28",
+              "pdf_page": 56,
+              "exact_heading": "Illustration 28",
+              "problem": "X Ltd. purchased its own debentures of ₹100 each of the face value of ₹20,000 from the open market for cancellation at ₹92. Record necessary journal entries.",
+              "given": "Face Value = ₹20,000 (200 debentures of ₹100 each); Purchase Price = ₹92 per debenture.",
+              "formula": "Cash Paid = No. of Debentures × Purchase Price; Profit on Redemption = Face Value − Cash Paid",
+              "substitution": "Cash Paid = 200 × ₹92 = ₹18,400; Profit = ₹20,000 − ₹18,400 = ₹1,600",
+              "calculation": "1. Debentures A/c Dr. ₹20,000 To Bank A/c ₹18,400 To Profit on Redemption of Debentures A/c ₹1,600\n2. Profit on Redemption of Debentures A/c Dr. ₹1,600 To Capital Reserve A/c ₹1,600",
+              "finalAnswer": "Bank credited ₹18,400; Capital Reserve credited ₹1,600",
+              "unit": "₹",
+              "visual_cue": "Immediate cancellation: Profit of ₹8 per debenture (₹1,600) goes straight to Capital Reserve."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Illustration 31",
+              "pdf_page": 59,
+              "exact_heading": "Illustration 31",
+              "problem": "Arjun Plastics Limited redeemed 1,000, 15% debentures of ₹100 each by converting them into equity shares of ₹10 each at a premium of ₹2.50 per share. The company also redeemed 500 debentures by utilising ₹50,000 out of profit. Give the necessary journal entries.",
+              "given": "Debentures converted = 1,000 × ₹100 = ₹1,00,000; Equity Share FV = ₹10; Share Premium = ₹2.50 → Issue Price = ₹12.50; Cash redemption = 500 debentures = ₹50,000.",
+              "formula": "Number of Equity Shares = Amount Payable on Conversion ÷ Issue Price per Share",
+              "substitution": "Number of Shares = ₹1,00,000 ÷ ₹12.50 = 8,000 equity shares; Share Capital = 8,000 × ₹10 = ₹80,000; SPR = 8,000 × ₹2.50 = ₹20,000",
+              "calculation": "1. 15% Debentures A/c Dr. ₹1,00,000 To Debentureholders A/c ₹1,00,000\n2. Debentureholders A/c Dr. ₹1,00,000 To Equity Share Capital A/c ₹80,000 To Securities Premium Reserve A/c ₹20,000\n3. 15% Debentures A/c Dr. ₹50,000 To Debentureholders A/c ₹50,000\n4. Debentureholders A/c Dr. ₹50,000 To Bank A/c ₹50,000",
+              "finalAnswer": "8,000 Equity Shares issued (Capital ₹80,000 + SPR ₹20,000) and ₹50,000 paid via Bank",
+              "unit": "₹",
+              "visual_cue": "Divide ₹1,00,000 by ₹12.50 (not ₹10) to get 8,000 shares."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 2 — Numerical Question 20",
+              "pdf_page": 68,
+              "exact_heading": "Numerical Questions — Q. 20",
+              "problem": "Madhur Ltd. (an 'other unlisted company') has outstanding 9% debentures of ₹50,00,000 redeemable at par on January 01, 2020. Debenture Redemption Reserve of ₹2,00,000 existed on March 31, 2018 and balance of required amount of DRR was created on March 31, 2019. The company invested in specified securities (DRI) the required amount on April 01, 2019. Debentures were redeemed on the due date. Record necessary journal entries (ignore interest).",
+              "given": "Outstanding 9% Debentures = ₹50,00,000; Existing DRR (Mar 31, 2018) = ₹2,00,000; Required DRR = 10% of ₹50,00,000 = ₹5,00,000; Required DRI = 15% of ₹50,00,000 = ₹7,50,000.",
+              "formula": "Balance DRR to create = Required DRR (10%) − Existing DRR; DRI = 15% of Maturing Debentures",
+              "substitution": "Balance DRR = ₹5,00,000 − ₹2,00,000 = ₹3,00,000; DRI = 15% × ₹50,00,000 = ₹7,50,000",
+              "calculation": "1. Mar 31, 2019: Surplus (Statement of Profit and Loss) Dr. ₹3,00,000 To Debenture Redemption Reserve A/c ₹3,00,000\n2. Apr 01, 2019: Debenture Redemption Investment A/c Dr. ₹7,50,000 To Bank A/c ₹7,50,000\n3. Jan 01, 2020: Bank A/c Dr. ₹7,50,000 To Debenture Redemption Investment A/c ₹7,50,000\n4. Jan 01, 2020: 9% Debentures A/c Dr. ₹50,00,000 To Debentureholders A/c ₹50,00,000\n5. Jan 01, 2020: Debentureholders A/c Dr. ₹50,00,000 To Bank A/c ₹50,00,000\n6. Jan 01, 2020: Debenture Redemption Reserve A/c Dr. ₹5,00,000 To General Reserve A/c ₹5,00,000",
+              "finalAnswer": "Additional DRR created = ₹3,00,000 (Total ₹5,00,000 transferred to General Reserve); DRI = ₹7,50,000",
+              "unit": "₹",
+              "visual_cue": "Total DRR transferred to General Reserve is ₹5,00,000 (₹2,00,000 existing + ₹3,00,000 newly created)."
+            }
+          ],
+          "concept_questions": [
+            "By what date must a company invest 15% in Debenture Redemption Investment (DRI) for debentures maturing in the financial year 2026-27? (Answer: On or before April 30, 2026.)",
+            "To which account is the balance of Debenture Redemption Reserve (DRR) transferred after all debentures are redeemed? (Answer: General Reserve A/c.)",
+            "Explain the NCERT accounting rule and board-exam application for: Interest on Debentures (TDS Excluded per CBSE Syllabus): Interest is calculated on the nominal (face) value of debentures at the prefixed coupon rate, regardless of issue price (par/discount/premium). It is a charge against profit and must be paid even if the company incurs a loss. Per CBSE Class 12 Accountancy Syllabus 2026-27, Tax Deducted at Source (TDS) is excluded.",
+            "Explain the NCERT accounting rule and board-exam application for: DRR & DRI Statutory Rules for Redemption: Companies may redeem debentures out of capital or profits subject to Companies Act 2013 rules on Debenture Redemption Reserve (DRR) and Debenture Redemption Investment (DRI).",
+            "Explain the NCERT accounting rule and board-exam application for: Four Methods of Redemption of Debentures: Debentures can be redeemed by: (1) Payment in lump sum at maturity; (2) Payment in instalments by draw of lots; (3) Purchase in open market for immediate cancellation; (4) Conversion into equity/preference shares or new debentures."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Interest on Debentures (TDS Excluded) & Redemption of Debentures with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of debenture interest like monthly house rent — whether your shop made a profit or loss this month, the landlord still gets paid on the agreement date. And before returning a big loan next year, smart families park 15% cash aside in a savings FD by April 30 so repayment day never causes a cash crunch.",
+            "simple_rule_of_thumb": "Interest is ALWAYS on Face Value (no TDS in CBSE 2026-27); park 10% DRR (unlisted only) and 15% DRI by April 30 before redeeming.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Interest on Debentures (TDS Excluded per CBSE Syllabus): Interest is calculated on the nominal (face) value of debentures at the prefixed coupon rate, regardless of issue price (par/discount/premium). It is a charge against profit and must be paid even if the company incurs a loss. Per CBSE Class 12 Accountancy Syllabus 2026-27, Tax Deducted at Source (TDS) is excluded.",
+              "diagram_title": "Debenture Interest Journal Cycle (Without TDS)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1. Interest Due: Debenture Interest A/c Dr. To Debentureholders A/c\"] --> B[\"2. Payment: Debentureholders A/c Dr. To Bank A/c\"]\nB --> C[\"3. Year-End Close: Statement of P&L Dr. To Debenture Interest A/c\"]",
+              "what_to_explain": "Interest is always computed on nominal face value and closed to Finance Cost in Statement of Profit and Loss, with no TDS deduction under the current CBSE syllabus.",
+              "timing_and_cue": "Step 1: Draw the 3-entry interest cycle before numericals",
+              "easy_analogy": "Like fixed EMI interest calculated on your original loan amount regardless of bank processing discounts.",
+              "search_image_query": "interest on debentures journal entries accounting",
+              "search_video_query": "animated short video interest on debentures accounting entries"
+            },
+            {
+              "concept_title": "DRR & DRI Statutory Rules for Redemption: Companies may redeem debentures out of capital or profits subject to Companies Act 2013 rules on Debenture Redemption Reserve (DRR) and Debenture Redemption Investment (DRI).",
+              "diagram_title": "DRR (10%) & DRI (15%) Statutory Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Company Category | Required DRR | Required DRI (by Apr 30) | Transfer After Redemption\nRow 1: Listed Companies | Nil (Exempt) | 15% of maturing face value | Not applicable\nRow 2: Banking / NBFC / HFC / AIFI | Nil (Exempt) | Nil (Exempt for regulated entities) | Not applicable\nRow 3: Unlisted (Other) Companies | 10% of outstanding debentures | 15% of maturing face value | DRR transferred to General Reserve A/c",
+              "what_to_explain": "Check company type first: unlisted companies keep 10% in DRR and invest 15% in DRI before April 30, while listed companies only need 15% DRI.",
+              "timing_and_cue": "Step 2: Check DRR and DRI applicability table before solving",
+              "easy_analogy": "Keeping an emergency reserve fund in a separate locker before your big loan maturity date.",
+              "search_image_query": "DRR DRI rules debenture redemption reserve table",
+              "search_video_query": "animated short video debenture redemption reserve and investment rules"
+            },
+            {
+              "concept_title": "Four Methods of Redemption of Debentures: Debentures can be redeemed by: (1) Payment in lump sum at maturity; (2) Payment in instalments by draw of lots; (3) Purchase in open market for immediate cancellation; (4) Conversion into equity/preference shares or new debentures.",
+              "diagram_title": "Four Methods of Debenture Redemption",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "mermaid_kind": "flowchart TD",
+              "what_to_make": "flowchart TD\nRoot[\"Four Redemption Methods\"] --> M1[\"1. Lump Sum at Maturity\"]\nRoot --> M2[\"2. Instalments via Draw of Lots\"]\nRoot --> M3[\"3. Open Market Purchase (Profit to Capital Reserve)\"]\nRoot --> M4[\"4. Conversion into Shares or New Debentures\"]",
+              "what_to_explain": "Every redemption ends by debiting Debentures A/c, settling Debentureholders via Bank or Shares, and cancelling any Own Debentures profit to Capital Reserve.",
+              "timing_and_cue": "Step 3: Map all four redemption exits side by side",
+              "easy_analogy": "Paying back a bond either all at once, in yearly lucky draws, buying it back cheap from the bazaar, or swapping it for company shares.",
+              "search_image_query": "methods of redemption of debentures flowchart",
+              "search_video_query": "animated short video methods of redemption of debentures"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

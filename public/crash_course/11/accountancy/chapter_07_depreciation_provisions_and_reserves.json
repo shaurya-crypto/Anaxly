@@ -71,7 +71,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark each for any two valid methods from NCERT Section 7.13."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Depreciation, Provisions and Reserves\"] --> B[\"Module 1: Meaning & Factors\"]\nA --> C[\"Module 2: Methods & Recording\"]\nA --> D[\"Module 3: Disposal & Additions\"]\nA --> E[\"Module 4: Provisions & Reserves\"]\nB --> B1[\"Depreciation, Depletion & Amortisation\"]\nB --> B2[\"Causes & Needs\"]\nC --> C1[\"SLM vs WDV Methods\"]\nC --> C2[\"Direct vs Provision A/c\"]\nD --> D1[\"Asset Disposal A/c\"]\nD --> D2[\"AS-6 Additions\"]\nE --> E1[\"Provisions & Doubtful Debts\"]\nE --> E2[\"General vs Specific Reserves\"]"
       },
       "modules": [
         {
@@ -209,6 +210,110 @@
             "Compute Original Cost, Net Residual Value, and Depreciable Cost from purchase and incidental expense data.",
             "Explain the four causes and four needs of charging depreciation in accordance with AS-6 (Revised) and Matching Principle.",
             "Answer True/False conceptual questions on depreciation (Test Your Understanding - I) with clear accounting reasoning."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying a brand new smartphone for ₹20,000; the moment you open the box and use it for a month, its resale value drops because of wear and tear, just like depreciation in a business. Like tracking the gradual drop in battery health, a business records this expired cost yearly under the matching principle.",
+            "simple_rule_of_thumb": "Depreciation is the permanent, gradual drop in a fixed asset value due to use, time, or obsolescence.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Depreciation as permanent, continuing, and gradual shrinkage in book value of tangible fixed assets",
+              "diagram_title": "Book Value Shrinkage Over Time",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Line Graph",
+              "what_to_make": "Graph showing reducing book value over useful life years.",
+              "what_to_explain": "Notice how the asset's book value decreases smoothly year after year until it hits the residual scrap value.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a car losing value every year from your garage.",
+              "search_image_query": "depreciation book value graph",
+              "search_video_query": "animated short video depreciation meaning",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      5,
+                      20
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "AS-6 (Revised) criteria for depreciable assets (used > 1 period, limited useful life, not held for resale)",
+              "diagram_title": "AS-6 Depreciable Asset Criteria",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fixed Asset\"] --> B[\"Used for > 1 period?\"]\nB -->|Yes| C[\"Limited Useful Life?\"]\nC -->|Yes| D[\"Not held for resale?\"]\nD -->|Yes| E[\"Eligible for Depreciation\"]",
+              "what_to_explain": "Here is the checklist from AS-6 to see if an asset qualifies for depreciation.",
+              "timing_and_cue": "Show when introducing accounting standards.",
+              "easy_analogy": "Like checking eligibility criteria before opening a bank account.",
+              "search_image_query": "accounting standards flowchart",
+              "search_video_query": "animated short video accounting standards depreciation",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Depreciation vs Depletion (natural resources) vs Amortisation (intangible assets)",
+              "diagram_title": "Comparison Table: Depreciation, Depletion, Amortisation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Term | Asset Type | Example\nRow 1: Depreciation | Tangible Assets | Machinery, Building\nRow 2: Depletion | Wasting Natural Resources | Mines, Quarries\nRow 3: Amortisation | Intangible Assets | Patents, Copyrights",
+              "what_to_explain": "We use different terms based on whether the asset is tangible, natural, or intangible.",
+              "timing_and_cue": "Present right after general depreciation meaning.",
+              "easy_analogy": "Machinery wears out (depreciation), oil wells empty (depletion), software license expires (amortisation).",
+              "search_image_query": "amortisation vs depreciation table",
+              "search_video_query": "animated short video depreciation depletion amortisation"
+            },
+            {
+              "concept_title": "Four causes: Wear & Tear, Expiration of Legal Rights, Obsolescence, and Abnormal Factors",
+              "diagram_title": "Four Causes of Depreciation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Causes))\n  Wear and Tear\n  Expiration of Legal Rights\n  Obsolescence\n  Abnormal Factors",
+              "what_to_explain": "Assets lose value due to physical usage, legal expiry, new technology, or sudden damage.",
+              "timing_and_cue": "List out clearly on the board.",
+              "easy_analogy": "Like getting a flat tire, copyright ending, phone becoming old model, or accidental flood damage.",
+              "search_image_query": "causes of depreciation mindmap",
+              "search_video_query": "animated short video causes of depreciation",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Four needs: Matching Costs & Revenue, Tax Consideration, True & Fair Financial Position, Legal Compliance",
+              "diagram_title": "Why Provide Depreciation?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Need for Depreciation\"] --> B[\"Matching Principle\"]\nA --> C[\"Tax Savings\"]\nA --> D[\"True Financial Position\"]\nA --> E[\"Legal Compliance\"]",
+              "what_to_explain": "We must charge depreciation to calculate correct profits, pay correct taxes, and show real asset values.",
+              "timing_and_cue": "Discuss business necessity.",
+              "easy_analogy": "Like servicing your bike regularly to avoid unexpected breakdown costs.",
+              "search_image_query": "need for depreciation accounting",
+              "search_video_query": "animated short video need for depreciation",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Three determinants: Cost of Asset, Estimated Net Residual Value, and Estimated Useful Life",
+              "diagram_title": "Three Pillars of Depreciation Amount",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Columns: Determinant | Description | Inclusion\nRow 1: Cost | Purchase Price + Setup | Freight, installation, initial overhaul\nRow 2: Residual Value | Scrap Value at end | Estimated sale value after useful life\nRow 3: Useful Life | Working period | Years or total units of production",
+              "what_to_explain": "The depreciation amount depends on these three core formula inputs.",
+              "timing_and_cue": "Before teaching calculation formulas.",
+              "easy_analogy": "Like calculating trip cost: initial car price minus scrap resale value divided by years you will drive it.",
+              "search_image_query": "factors affecting depreciation",
+              "search_video_query": "animated short video factors of depreciation"
+            }
           ]
         },
         {
@@ -346,6 +451,89 @@
             "Compute annual depreciation and rate of depreciation under both SLM and WDV, including mid-year acquisitions.",
             "Prepare Asset Account, Depreciation Account, and Provision for Depreciation Account for multiple years.",
             "Compare SLM and WDV across all five NCERT bases (basis, annual charge, total P&L burden, tax recognition, suitability)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Keeping aside money in a piggy bank for next month's unexpected medical bill is like creating a Provision, while putting profits into a long-term fixed deposit for future business expansion is like creating a Reserve.",
+            "simple_rule_of_thumb": "Provisions are for known liabilities of uncertain amounts; Reserves are undistributed profits kept for strengthening financial muscle.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Straight Line Method (Fixed Installment / Original Cost Method): constant annual depreciation",
+              "diagram_title": "Provision Creation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Known Liability / Expected Loss\"] --> B[\"Uncertain Exact Amount\"]\nB --> C[\"Charge against Profit & Loss (Prudence Principle)\"]\nC --> D[\"Create Provision (e.g. Provision for Doubtful Debts)\"]",
+              "what_to_explain": "Provisions are created out of profits for liabilities we know will happen, even if the exact amount is not yet known.",
+              "timing_and_cue": "Emphasize the Prudence principle.",
+              "easy_analogy": "Like keeping umbrella money ready before monsoon because you know it will rain.",
+              "search_image_query": "provision accounting concept flowchart",
+              "search_video_query": "animated short video provisions in accounting",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Written Down Value Method (Reducing Balance / Diminishing Value Method): fixed percentage on reducing book value",
+              "diagram_title": "Bad Debts & Provision Calculation Steps",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Calculation Flow Table",
+              "what_to_make": "Columns: Step | Action | Ledger Effect\nRow 1: 1 | Given Sundry Debtors | Starting Balance\nRow 2: 2 | Less: Further Bad Debts | Deduct from Debtors & Dr. P&L\nRow 3: 3 | Less: New Provision for Doubtful Debts % | Calculated on reduced debtors, Dr. P&L\nRow 4: 4 | Net Good Debtors | Shown in Balance Sheet asset side",
+              "what_to_explain": "Always deduct further bad debts first before calculating the percentage for provision for doubtful debts on remaining debtors.",
+              "timing_and_cue": "Walk through the sequential adjustment steps.",
+              "easy_analogy": "Like deducting bad debts from your friend's unpaid tab before calculating expected recovery.",
+              "search_image_query": "provision for doubtful debts adjustment table",
+              "search_video_query": "animated short video bad debts and provision for doubtful debts"
+            },
+            {
+              "concept_title": "5-point comparison between SLM and WDV (Basis, Annual Charge, Total P&L Burden with Repairs, Income Tax Recognition, Suitability)",
+              "diagram_title": "Reserve Appropriation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Net Profit Earned\"] --> B[\"Appropriation of Profit\"]\nB --> C[\"Transfer to Reserves\"]\nC --> D[\"Strengthens Financial Position & Funds Expansion\"]",
+              "what_to_explain": "Reserves are created by setting aside net profits to make the company financially stronger for future growth.",
+              "timing_and_cue": "Contrast with provisions.",
+              "easy_analogy": "Like saving a portion of your monthly salary in mutual funds for future investments.",
+              "search_image_query": "reserves in accounting flowchart",
+              "search_video_query": "animated short video reserves accounting",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Method 1 of Recording: Charging Depreciation directly to Asset A/c (Asset shown at Net Book Value)",
+              "diagram_title": "Provision vs Reserve Distinction Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Basis | Provision | Reserve\nRow 1: Nature | Charge against profit | Appropriation of profit\nRow 2: Purpose | To meet known liability | To strengthen financial position\nRow 3: Balance Sheet | Shown as deduction from asset or liability | Shown under Equity & Liabilities (Reserves & Surplus)\nRow 4: Taxable Profit | Reduces taxable profit | Does not reduce taxable profit\nRow 5: Compulsion | Must be created even if no profit | Created only if there is profit\nRow 6: Dividend | Cannot be used for dividends | Can be used for declaring dividends",
+              "what_to_explain": "This 6-point distinction is a favorite exam question for Accountancy tests.",
+              "timing_and_cue": "Spend adequate time on each difference point.",
+              "easy_analogy": "Like repair fund vs luxury savings fund.",
+              "search_image_query": "difference between provision and reserve table",
+              "search_video_query": "animated short video provision vs reserve difference"
+            },
+            {
+              "concept_title": "Method 2 of Recording: Creating Provision for Depreciation / Accumulated Depreciation A/c (Asset stays at Original Cost)",
+              "diagram_title": "Classification Tree of Reserves",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Reserves))\n  General Reserve\n  Specific Reserve\n  Revenue Reserve\n  Capital Reserve",
+              "what_to_explain": "Reserves are classified into general or specific based on purpose, and revenue or capital based on origin.",
+              "timing_and_cue": "Map out the tree structure on the board.",
+              "easy_analogy": "Like general savings vs earmarked wedding savings.",
+              "search_image_query": "classification of reserves mindmap",
+              "search_video_query": "animated short video types of reserves in accounting",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Pro-rata depreciation for partial-year asset acquisitions",
+              "diagram_title": "Secret Reserve Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Secret Reserve Created\"] --> B[\"Excess Depreciation\"]\nA --> C[\"Stock Undervaluation\"]\nA --> D[\"Excess Provision\"]\nE[\"Result: Financial position stronger than shown in Balance Sheet\"]",
+              "what_to_explain": "A secret reserve is not disclosed on the face of the balance sheet, often created by over-depreciating assets or undervaluing stock.",
+              "timing_and_cue": "Discuss why companies sometimes maintain secret reserves.",
+              "easy_analogy": "Like hiding extra cash in your jacket pocket that nobody else knows about.",
+              "search_image_query": "secret reserve accounting concept",
+              "search_video_query": "animated short video secret reserves in accounting",
+              "mermaid_kind": "flowchart TD"
+            }
           ]
         },
         {
@@ -475,6 +663,90 @@
             "Prepare Asset Disposal Account accurately by transferring Original Cost, Accumulated Depreciation, Sale/Insurance Proceeds, and Profit/Loss.",
             "Handle part-sale of assets with pro-rata current-year depreciation up to the date of sale.",
             "Distinguish capitalised asset modifications from routine revenue maintenance expenses under AS-6 (Revised)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you sell your old scooter after three years, you count how much you bought it for, subtract all the depreciation you experienced, and see if you got a profit or loss compared to the selling price. Asset disposal accounting does exactly this on the ledger.",
+            "simple_rule_of_thumb": "Asset Disposal Account aggregates original cost, accumulated depreciation, and sale proceeds to find profit or loss.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Journal entries for asset disposal under Asset A/c method vs Provision for Depreciation A/c method",
+              "diagram_title": "Disposal Journal Entry Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Journal Entry Table",
+              "what_to_make": "Columns: Transaction Stage | Asset A/c Method | Provision for Depr Method\nRow 1: Transfer Asset Cost | Not Applicable | Asset Disposal A/c Dr. To Asset A/c\nRow 2: Transfer Accumulated Depr | Not Applicable | Provision for Depr A/c Dr. To Asset Disposal A/c\nRow 3: Sale Proceeds | Bank A/c Dr. To Asset A/c | Bank A/c Dr. To Asset Disposal A/c\nRow 4: Profit on Sale | Asset A/c Dr. To P&L A/c | Asset Disposal A/c Dr. To P&L A/c",
+              "what_to_explain": "Here are the journal entries when selling an asset under both recording methods.",
+              "timing_and_cue": "Write entries clearly on the blackboard.",
+              "easy_analogy": "Like settling accounts when closing a partnership shop.",
+              "search_image_query": "asset disposal journal entries table",
+              "search_video_query": "animated short video asset disposal accounting",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Asset Disposal Account: consolidating Original Cost (Dr.), Accumulated Depreciation (Cr.), Sale/Insurance Proceeds (Cr.), and Profit/Loss transfer to P&L A/c",
+              "diagram_title": "Asset Disposal Account Ledger Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "T-Account Table",
+              "what_to_make": "Columns: Debit Side (Dr.) | Credit Side (Cr.)\nRow 1: To Asset A/c (Original Cost) | By Provision for Depr A/c (Accumulated Depr)\nRow 2: To Profit & Loss A/c (If Profit) | By Bank / Insurance A/c (Sale Proceeds)\nRow 3: Total Cost | By Profit & Loss A/c (If Loss)\nRow 4: Total Match | Total Match",
+              "what_to_explain": "The Asset Disposal Account acts as a temporary clearing house to settle all ledger entries for the sold asset.",
+              "timing_and_cue": "Draw T-account format on the board.",
+              "easy_analogy": "Like a clearing desk at an auction house.",
+              "search_image_query": "asset disposal account format ledger",
+              "search_video_query": "animated short video asset disposal ledger account"
+            },
+            {
+              "concept_title": "Calculating depreciation up to the date of sale/destruction on the disposed portion only",
+              "diagram_title": "Up-to-Date Depreciation Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"1st April: Year Start\"] --> B[\"30th June: Asset Sold\"]\nB --> C[\"Charge 3 months depreciation on sold portion\"]\nC --> D[\"Transfer net book value to Asset Disposal\"]",
+              "what_to_explain": "Always calculate depreciation for the fraction of the year up to the exact sale date before disposing.",
+              "timing_and_cue": "Highlight this crucial step in numerical problems.",
+              "easy_analogy": "Like paying electricity bill for only 10 days of the month before vacating a house.",
+              "search_image_query": "depreciation up to date of sale",
+              "search_video_query": "animated short video asset sale calculation",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Part-sale of an asset: separating sold portion from continuing portion",
+              "diagram_title": "Part-Sale Ledger Separation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Machinery (e.g. 4 Machines)\"] --> B[\"Machine 1 Sold\"]\nA --> C[\"Machines 2, 3, 4 Retained\"]\nB --> D[\"Transfer to Asset Disposal\"]\nC --> E[\"Continue charging regular depreciation\"]",
+              "what_to_explain": "When selling only a part of a machinery lot, split the original cost proportionately.",
+              "timing_and_cue": "Explain ratio splitting of asset blocks.",
+              "easy_analogy": "Like selling 2 plots out of a 4-plot agricultural land.",
+              "search_image_query": "part sale of machinery accounting",
+              "search_video_query": "animated short video part sale of asset",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Accidental destruction & insurance claim admitted (Insurance Co. A/c Dr. To Asset Disposal A/c)",
+              "diagram_title": "Insurance Claim Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Asset Destroyed by Fire\"] --> B[\"Transfer Book Value to Asset Disposal\"]\nB --> C[\"Insurance Claim Admitted\"]\nC --> D[\"Insurance Co. A/c Dr. To Asset Disposal\"]\nD --> E[\"Difference transferred to P&L A/c (Loss by fire)\"]",
+              "what_to_explain": "When an asset is destroyed, insurance claim proceeds are credited to Asset Disposal, and the shortfall is written off to P&L.",
+              "timing_and_cue": "Show insurance claim journal entry flow.",
+              "easy_analogy": "Like claiming vehicle insurance after an accident.",
+              "search_image_query": "loss of asset by fire accounting",
+              "search_video_query": "animated short video insurance claim on asset destruction",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "AS-6 (Revised) on additions/extensions: integral additions depreciated at existing asset rate/life vs independent additions depreciated over own useful life",
+              "diagram_title": "AS-6 Additions & Extensions Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Asset Addition / Extension\"] --> B[\"Is it an Integral Part? (e.g. major engine upgrade)\"]\nB -->|Yes| C[\"Depreciate at existing asset rate and life\"]\nB -->|No| D[\"Independent Addition (e.g. separate AC unit)\"]\nD --> E[\"Depreciate over its own useful life\"]",
+              "what_to_explain": "According to AS-6, additions that become an integral part of the main asset share its remaining life, while independent additions get their own schedule.",
+              "timing_and_cue": "Summarize accounting standard rule.",
+              "easy_analogy": "Like adding a turbocharger to your car engine vs buying a roof carrier box.",
+              "search_image_query": "as 6 accounting standard additions",
+              "search_video_query": "animated short video as 6 depreciation additions",
+              "mermaid_kind": "flowchart TD"
+            }
           ]
         },
         {
@@ -619,6 +891,85 @@
             "Pass journal entries and prepare Bad Debts A/c and Provision for Doubtful Debts A/c with Trial Balance and additional adjustment items.",
             "Distinguish clearly between Provision and Reserve, Revenue and Capital Reserve, and General and Specific Reserve.",
             "Identify Secret Reserve creation methods and evaluate conceptual True/False statements accurately."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Keeping money in an envelope for next month's electricity bill is a provision, while keeping some family savings in a fixed deposit for emergencies or future weddings is a reserve.",
+            "simple_rule_of_thumb": "Provisions cover known future liabilities; reserves strengthen financial stability out of earned profits.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Provisions: charge against profit for known liability/expected loss of uncertain amount (Prudence & Matching principles)",
+              "diagram_title": "Provision Creation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Known Liability / Expected Loss\"] --> B[\"Exact Amount Uncertain\"]\nB --> C[\"Charge against Profit & Loss (Prudence Principle)\"]\nC --> D[\"Create Provision (e.g. Provision for Doubtful Debts)\"]",
+              "what_to_explain": "Provisions are mandatory charges against profits created for expected losses whose exact amounts are not yet finalized.",
+              "timing_and_cue": "Step 1: Trace the creation of provisions from expected losses.",
+              "easy_analogy": "Like setting aside money for an expected car repair bill before it arrives.",
+              "search_image_query": "provision accounting flowchart",
+              "search_video_query": "animated short video provisions in accounting"
+            },
+            {
+              "concept_title": "Accounting treatment of Bad Debts & Provision for Doubtful Debts (calculated on Debtors after writing off further bad debts)",
+              "diagram_title": "Bad Debts & Provision Calculation Steps",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Step | Action | Ledger Effect\nRow 1: 1 | Given Sundry Debtors | Starting Balance in Trial Balance\nRow 2: 2 | Less: Further Bad Debts | Deduct from Debtors & Dr. P&L\nRow 3: 3 | Less: New Provision % | Calculated on reduced debtors balance, Dr. P&L\nRow 4: 4 | Net Good Debtors | Final figure shown in Balance Sheet asset side",
+              "what_to_explain": "Always deduct further bad debts from debtors first, then calculate the new provision percentage on the remaining balance.",
+              "timing_and_cue": "Step 2: Walk through debtor adjustment steps.",
+              "easy_analogy": "Like filtering out bad apples from a basket before estimating how many remaining might spoil.",
+              "search_image_query": "provision for doubtful debts calculation table",
+              "search_video_query": "animated short video provision for doubtful debts"
+            },
+            {
+              "concept_title": "Reserves: appropriation of profit to strengthen financial position, meet contingencies, or fund expansion",
+              "diagram_title": "Reserve Appropriation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Net Profit Earned\"] --> B[\"Appropriation of Profit\"]\nB --> C[\"Transfer to Reserves\"]\nC --> D[\"Strengthens Financial Position & Funds Expansion\"]",
+              "what_to_explain": "Reserves are created by setting aside net profits voluntarily to strengthen financial muscle and fund future business growth.",
+              "timing_and_cue": "Step 3: Show profit appropriation into reserves.",
+              "easy_analogy": "Like putting a portion of monthly salary into mutual funds for future investments.",
+              "search_image_query": "reserves appropriation flowchart",
+              "search_video_query": "animated short video reserves in accounting"
+            },
+            {
+              "concept_title": "6-point distinction between Provision and Reserve (Nature, Purpose, Balance Sheet Presentation, Taxable Profit, Compulsion, Dividend)",
+              "diagram_title": "Provision vs Reserve Distinction Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Basis | Provision | Reserve\nRow 1: Nature | Charge against profit | Appropriation of profit\nRow 2: Purpose | Meet known liability | Strengthen financial position\nRow 3: Balance Sheet | Deduction from asset/liability | Equity & Liabilities (Reserves & Surplus)\nRow 4: Taxable Profit | Reduces taxable profit | Does not reduce taxable profit\nRow 5: Compulsion | Must be created | Created only if profit exists\nRow 6: Dividend | Cannot be used | Can be used for dividends",
+              "what_to_explain": "Provisions are compulsory charges against profit, whereas reserves are voluntary appropriations of profit.",
+              "timing_and_cue": "Step 1: Compare provision and reserve across key differences.",
+              "easy_analogy": "Like compulsory medicine expenses versus voluntary savings investments.",
+              "search_image_query": "difference between provision and reserve table",
+              "search_video_query": "animated short video difference between provision and reserve"
+            },
+            {
+              "concept_title": "Classification of Reserves: General vs Specific; Revenue vs Capital Reserves",
+              "diagram_title": "Classification Tree of Reserves",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Reserves))\n  General Reserve\n  Specific Reserve\n  Revenue Reserve\n  Capital Reserve",
+              "what_to_explain": "Reserves are classified into general or specific based on purpose, and revenue or capital based on their source.",
+              "timing_and_cue": "Step 2: Explore the reserve classification mindmap.",
+              "easy_analogy": "Like general piggy bank savings versus earmarked wedding funds.",
+              "search_image_query": "classification of reserves mindmap",
+              "search_video_query": "animated short video types of reserves in accounting"
+            },
+            {
+              "concept_title": "Secret Reserve: undisclosed reserve created by excess depreciation, stock undervaluation, or excessive provisions",
+              "diagram_title": "Secret Reserve Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Secret Reserve Created\"] --> B[\"Excess Depreciation\"]\nA --> C[\"Stock Undervaluation\"]\nA --> D[\"Excess Provision\"]\nE[\"Result: Financial position stronger than shown in Balance Sheet\"]",
+              "what_to_explain": "Secret reserves are hidden reserves created by understating assets or overstating liabilities, making the business look financially sounder than reported.",
+              "timing_and_cue": "Step 3: Explain how secret reserves conceal financial strength.",
+              "easy_analogy": "Like keeping extra cash stashed away in a secret drawer that isn't listed in your wallet balance.",
+              "search_image_query": "secret reserve accounting flowchart",
+              "search_video_query": "animated short video secret reserves in accounting"
+            }
           ]
         }
       ]

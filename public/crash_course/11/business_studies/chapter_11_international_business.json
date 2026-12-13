@@ -34,7 +34,13 @@
           "Sight Draft vs Usance Draft",
           "WTO Role in Global Trade"
         ],
-        "summary_60s": "International business encompasses manufacturing and trade beyond national frontiers—covering not only merchandise (tangible) exports/imports, but also services (invisible trade), licensing, franchising, and foreign investments (FDI and portfolio investment). Driven by unequal natural resources and territorial division of labour, it differs from domestic business on 8 key grounds: nationality of buyers/stakeholders, lower factor mobility, customer heterogeneity, varied business systems, political risks, differing regulations, and multiple currencies. Firms enter foreign markets via Exporting/Importing, Contract Manufacturing (outsourcing), Licensing/Franchising, Joint Ventures, or Wholly Owned Subsidiaries (greenfield or acquisition). Export execution spans 17 steps from enquiry/proforma invoice and indent to Letter of Credit, IEC from DGFT, RCMC, ECGC, pre-shipment finance and inspection (EIA), excise/duty drawback, shipping bill, Mate's Receipt, Bill of Lading, and Bill of Exchange negotiation (sight vs usance draft). Import execution spans 10 steps culminating in Import General Manifest, Delivery Order, Port Trust Dues Receipt, and Bill of Entry customs clearance.",
+        "summary_60s": [
+          "International business encompasses manufacturing and trade beyond national frontiers—covering not only merchandise (tangible) exports/imports, but also services (invisible trade), licensing, franchising, and foreign investments (FDI and portfolio investment).",
+          "Driven by unequal natural resources and territorial division of labour, it differs from domestic business on 8 key grounds: nationality of buyers/stakeholders, lower factor mobility, customer heterogeneity, varied business systems, political risks, differing regulations, and multiple currencies.",
+          "Firms enter foreign markets via Exporting/Importing, Contract Manufacturing (outsourcing), Licensing/Franchising, Joint Ventures, or Wholly Owned Subsidiaries (greenfield or acquisition).",
+          "Export execution spans 17 steps from enquiry/proforma invoice and indent to Letter of Credit, IEC from DGFT, RCMC, ECGC, pre-shipment finance and inspection (EIA), excise/duty drawback, shipping bill, Mate's Receipt, Bill of Lading, and Bill of Exchange negotiation (sight vs usance draft).",
+          "Import execution spans 10 steps culminating in Import General Manifest, Delivery Order, Port Trust Dues Receipt, and Bill of Entry customs clearance."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between Domestic Business and International Business on any five bases.",
@@ -60,7 +66,8 @@
             "pdf_page": 20,
             "answer": "A Letter of Credit (LC) is a written guarantee issued by the importer's bank undertaking to honour payment of export bills up to a specified amount to the exporter's bank. Exporters insist on it because it eliminates the risk of non-payment by an unknown overseas importer and helps secure pre-shipment finance from banks."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"International Business\"] --> B[\"Module 1: Meaning & Scope\"]\n  A --> C[\"Module 2: Modes of Entry\"]\n  A --> D[\"Module 3: Export Procedure\"]\n  A --> E[\"Module 4: Import Procedure & WTO\"]\n  B --> B1[\"Definition & 8 Differences\"]\n  B --> B2[\"4-Part Scope & Benefits\"]\n  C --> C1[\"Export/Import & Contract Mfg\"]\n  C --> C2[\"Licensing, JV & WOS\"]\n  D --> D1[\"17-Step Export Cycle\"]\n  D --> D2[\"Export Documents & Finance\"]\n  E --> E1[\"10-Step Import Cycle\"]\n  E --> E2[\"Import Docs & WTO Role\"]"
       },
       "modules": [
         {
@@ -190,6 +197,73 @@
             "Explain the 8 differences between domestic and international business (Table 11.1).",
             "Differentiate merchandise trade, invisible trade, licensing/franchising, FDI, and portfolio investment.",
             "State all 4 national benefits and 5 firm-level benefits of international business."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a local kirana store owner who decides to sell homemade pickles to neighbourhood aunties first and then exports them to NRIs in Dubai via Amazon Global, businesses expand beyond national borders to chase bigger markets. Think of it like swapping your local UPI wallet for global forex exchange when your customer base crosses the street into another country.",
+            "simple_rule_of_thumb": "International business is domestic trade multiplied by multiple currencies, sovereign borders, and diverse consumer cultures.",
+            "board_flow": "Step 1 Visual: Draw a nation's border with goods crossing over -> Step 2 Core Rule: Highlight the 8 friction points like currencies and laws -> Step 3 Example Check: Compare Reliance selling in Mumbai vs selling in New York."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning of International Business & 1991 Globalisation Context",
+              "diagram_title": "Evolution of Global Trade",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Domestic Trade within National Boundaries\"] --> B[\"1991 LPG Reforms in India\"]\n  B --> C[\"International Business Beyond Borders\"]\n  C --> D[\"Merchandise & Invisible Trade & FDI\"]",
+              "what_to_explain": "Notice how trade evolved from local boundaries to global frontiers following the 1991 economic reforms.",
+              "timing_and_cue": "Step 1: Draw before explaining definitions to give historical context.",
+              "easy_analogy": "Moving from selling chips in your own colony to exporting them across the globe.",
+              "search_image_query": "global trade shipping containers",
+              "search_video_query": "animated short video international business globalisation"
+            },
+            {
+              "concept_title": "Reasons: Unequal Resource Distribution & Territorial Division of Labour",
+              "diagram_title": "Why Nations Trade",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Unequal Natural Resources\"] --> B[\"Territorial Division of Labour\"]\n  B --> C[\"Country A Specialises in Oil/Tech\"]\n  B --> D[\"Country B Specialises in Textiles/Spices\"]\n  C & D --> E[\"Mutual Exchange via International Trade\"]",
+              "what_to_explain": "No country has all resources. Middle East has crude oil, India has IT and textiles, leading to natural specialisation.",
+              "timing_and_cue": "Step 1: Use when explaining comparative advantage.",
+              "easy_analogy": "You are great at mathematics while your friend is great at history; you exchange notes so both score high.",
+              "search_image_query": "global resource distribution map",
+              "search_video_query": "animated short video comparative advantage international trade"
+            },
+            {
+              "concept_title": "8 Differences: Domestic vs International Business (Table 11.1)",
+              "diagram_title": "Domestic vs International Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Domestic Business | International Business\nCurrency | Single Home Currency (INR) | Multiple Currencies (USD, EUR, GBP)\nMobility of Factors | High mobility within country | Restricted mobility across borders\nCustomer Heterogeneity | Low variation in tastes | High cultural and lifestyle diversity\nPolitical Risk | Minimal sovereign risk | High political and exchange risk",
+              "what_to_explain": "Look at how crossing national borders introduces multiple currencies and high regulatory hurdles.",
+              "timing_and_cue": "Step 1: Present table side-by-side to highlight contrast.",
+              "easy_analogy": "Playing cricket in your own gully with your rules vs playing an international test match overseas under ICC rules.",
+              "search_image_query": "international business contract comparison",
+              "search_video_query": "animated short video domestic vs international business"
+            },
+            {
+              "concept_title": "4-Part Scope: Merchandise, Invisible Trade, Licensing/Franchising, FDI vs Portfolio",
+              "diagram_title": "Scope of International Business",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Scope of International Business\"] --> B[\"Merchandise Exports/Imports (Tangibles)\"]\n  A --> C[\"Invisible Trade (Services like Tourism/IT)\"]\n  A --> D[\"Licensing & Franchising (IP rights)\"]\n  A --> E[\"Foreign Investments (FDI & Portfolio)\"]",
+              "what_to_explain": "International business is not just physical goods; it includes software services, brand franchising, and direct investments.",
+              "timing_and_cue": "Step 1: Break down scope into four distinct pillars.",
+              "easy_analogy": "A restaurant doesn't just sell food packs (goods), but also offers dining experience (services) and sells its secret recipe franchise.",
+              "search_image_query": "scope of global business",
+              "search_video_query": "animated short video scope of international business"
+            },
+            {
+              "concept_title": "Benefits to Countries (4) & Benefits to Firms (5)",
+              "diagram_title": "Advantages of Global Expansion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Benefits))\n    Countries\n      Earning Foreign Exchange\n      Promoting Employment\n      Optimal Resource Use\n      Global Standard Goods\n    Firms\n      Prospects for Growth\n      Capacity Utilisation\n      Cost Reduction\n      Overcoming Saturation",
+              "what_to_explain": "Global expansion benefits both the home country's forex reserves and corporate profit margins.",
+              "timing_and_cue": "Step 1: Draw mindmap to segregate country-level vs firm-level perks.",
+              "easy_analogy": "Expanding your local sweet shop to worldwide delivery increases your revenue and saves unsold sweets from rotting.",
+              "search_image_query": "global business benefits",
+              "search_video_query": "animated short video benefits of international business"
+            }
           ]
         },
         {
@@ -324,6 +398,73 @@
             "Evaluate all 5 entry modes on capital required, control, risk, and suitability for SMEs vs MNCs.",
             "Distinguish licensing from franchising and greenfield ventures from acquisitions.",
             "Apply entry-mode trade-offs to case studies like Mr. Sudhir Manchanda."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Deciding how to enter a foreign market is like deciding whether to rent a stall in Dubai, partner with a local Dubai resident in a 50-50 venture, or buy a local supermarket outright. Each choice trades off your capital risk against how much control you want to keep over your secret recipe.",
+            "simple_rule_of_thumb": "Higher control requires higher capital investment and higher risk.",
+            "board_flow": "Step 1 Visual: Draw a ladder from Exporting (low control/risk) to WOS (high control/risk) -> Step 2 Core Rule: Match entry mode with firm resources -> Step 3 Example Check: Apple exporting vs setting up Apple Stores."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Exporting & Importing (Direct vs Indirect)",
+              "diagram_title": "Exporting and Importing Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Manufacturer\"] --> B[\"Direct Exporting (Sell directly to foreign buyer)\"]\n  A --> C[\"Indirect Exporting (Sell via intermediaries/export houses)\"]",
+              "what_to_explain": "You can either deal directly with overseas clients or use middlemen like export houses.",
+              "timing_and_cue": "Step 1: Draw the dual pathways of exporting.",
+              "easy_analogy": "Selling homemade chocolates directly to customers on Instagram vs placing them in a supermarket chain.",
+              "search_image_query": "export import cargo loading",
+              "search_video_query": "animated short video export import modes of entry"
+            },
+            {
+              "concept_title": "Contract Manufacturing / Outsourcing (3 Forms)",
+              "diagram_title": "Forms of Contract Manufacturing",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Contract Manufacturing / Outsourcing\"] --> B[\"Production of components according to specs\"]\n  A --> C[\"Assembly of parts into finished goods\"]\n  A --> D[\"Complete manufacture and supply of finished products\"]",
+              "what_to_explain": "Global brands like Nike or Apple outsource manufacturing to factories in developing nations to lower costs.",
+              "timing_and_cue": "Step 1: Illustrate the three tiers of outsourcing.",
+              "easy_analogy": "Giving your clothing design to a master tailor who stitches the shirts while you focus purely on selling them.",
+              "search_image_query": "contract manufacturing factory assembly",
+              "search_video_query": "animated short video contract manufacturing outsourcing"
+            },
+            {
+              "concept_title": "Licensing vs Franchising (Royalty, Cross-Licensing, Stringency)",
+              "diagram_title": "Licensing vs Franchising Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Licensing | Franchising\nPrimary Focus | Production of goods (patents, technology) | Service delivery (trademarks, business format)\nOperating Rules | Flexible production terms | Highly stringent operational guidelines\nExamples | Pepsi formula licensing to bottlers | McDonald's or Domino's franchise",
+              "what_to_explain": "Licensing deals with manufacturing rights and patents, while franchising deals with service brands and strict operating formats.",
+              "timing_and_cue": "Step 1: Contrast licensing and franchising using clear parameters.",
+              "easy_analogy": "Licensing is lending your song copyright to a movie; franchising is letting someone open a branded Subway outlet following your exact recipe.",
+              "search_image_query": "franchise business licensing",
+              "search_video_query": "animated short video licensing and franchising international business"
+            },
+            {
+              "concept_title": "Joint Ventures (3 Ways of Formation, Risk & Equity Sharing)",
+              "diagram_title": "Joint Venture Structures",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Joint Venture Formation\"] --> B[\"Foreign firm buys equity in local existing firm\"]\n  A --> C[\"Local firm buys equity in foreign firm\"]\n  A --> D[\"Both firms jointly create a brand new 3rd enterprise\"]",
+              "what_to_explain": "Joint ventures pool resources and split both risks and profits between a local and foreign partner.",
+              "timing_and_cue": "Step 1: Draw the three routes to forming a joint venture.",
+              "easy_analogy": "Two friends pooling their pocket money and culinary skills to open a new cafe together.",
+              "search_image_query": "business partnership handshake joint venture",
+              "search_video_query": "animated short video joint ventures in international business"
+            },
+            {
+              "concept_title": "Wholly Owned Subsidiaries (Greenfield Venture vs Acquisition, 100% Equity)",
+              "diagram_title": "Wholly Owned Subsidiaries",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Wholly Owned Subsidiary (100% Equity)\"] --> B[\"Greenfield Venture (Build from scratch)\"]\n  A --> C[\"Acquisition (Buy out existing local firm)\"]",
+              "what_to_explain": "When a firm wants total control without sharing profits, it sets up a 100% owned subsidiary.",
+              "timing_and_cue": "Step 1: Show the choice between greenfield setup and acquisition.",
+              "easy_analogy": "Building your own dream mansion from bare soil vs buying a fully furnished ready-made villa.",
+              "search_image_query": "corporate headquarters building",
+              "search_video_query": "animated short video wholly owned subsidiaries"
+            }
           ]
         },
         {
@@ -463,6 +604,85 @@
             "Recall the 17-step export procedure in exact chronological order.",
             "Distinguish Mate's Receipt, Shipping Bill, Carting Order, and Bill of Lading.",
             "Explain Sight Draft vs Usance Draft, Letter of Indemnity, and Bank Certificate of Payment."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Exporting goods is like playing a rigorous 17-level video game where every single document—from the IEC code and Letter of Credit to the Mate's Receipt and Bill of Lading—is a passport required to cross the final customs boss and collect your money.",
+            "simple_rule_of_thumb": "No export documentation, no customs clearance, no payment.",
+            "board_flow": "Step 1 Visual: Draw a step-by-step conveyor belt from enquiry to payment -> Step 2 Core Rule: Emphasize LC and shipping docs -> Step 3 Example Check: Trace an Indian textile shipment to London."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "17-Step Export Procedure Sequence",
+              "diagram_title": "Export Procedure Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Enquiry & Proforma Invoice\"] --> B[\"2. Receipt of Order / Indent\"]\n  B --> C[\"3. Assessing Creditworthiness & LC\"]\n  C --> D[\"4. Obtaining IEC & RCMC\"]\n  D --> E[\"5. Pre-Shipment Finance & Inspection\"]\n  E --> F[\"6. Customs Clearance & Shipping\"]",
+              "what_to_explain": "The export procedure follows a strict sequence from initial buyer enquiry to final payment collection.",
+              "timing_and_cue": "Step 1: Map out the sequential stages of the 17-step export procedure.",
+              "easy_analogy": "Applying for a passport, booking tickets, packing bags, passing airport security, and boarding a flight.",
+              "search_image_query": "shipping documentation export port",
+              "search_video_query": "animated short video export procedure steps"
+            },
+            {
+              "concept_title": "Export Licence Prerequisites: RBI-Authorised Bank, IEC (DGFT), RCMC, ECGC",
+              "diagram_title": "Mandatory Export Prerequisites",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Export Prerequisites\"] --> B[\"RBI-Authorised Bank Account\"]\n  A --> C[\"Import-Export Code (IEC) from DGFT\"]\n  A --> D[\"Registration-Cum-Membership Certificate (RCMC)\"]\n  A --> E[\"ECGC Credit Risk Cover Registration\"]",
+              "what_to_explain": "Before shipping anything, exporters must get statutory registrations like the IEC and RCMC.",
+              "timing_and_cue": "Step 1: Detail the four core regulatory prerequisites.",
+              "easy_analogy": "Getting your driving license, vehicle registration, and insurance before hitting the highway.",
+              "search_image_query": "export license certificate customs",
+              "search_video_query": "animated short video export licence requirements"
+            },
+            {
+              "concept_title": "Pre-Shipment Finance & Pre-Shipment Inspection (EIA / Export Quality Control Act 1963)",
+              "diagram_title": "Pre-Shipment Stage",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Pre-Shipment Stage\"] --> B[\"Obtain Pre-Shipment Finance from Bank\"]\n  B --> C[\"Procure or Manufacture Goods\"]\n  C --> D[\"Pre-Shipment Inspection by EIA (Export Inspection Agency)\"]",
+              "what_to_explain": "Banks finance production, and quality control agencies inspect goods to ensure international standards are met.",
+              "timing_and_cue": "Step 1: Highlight the link between bank finance and quality inspection.",
+              "easy_analogy": "Getting an advance loan from your uncle to bake cakes, followed by food safety quality checks before selling.",
+              "search_image_query": "quality inspection factory goods",
+              "search_video_query": "animated short video pre shipment inspection export"
+            },
+            {
+              "concept_title": "Excise Clearance & Duty Drawback Scheme",
+              "diagram_title": "Tax Clearance and Duty Drawback",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Goods Ready for Export\"] --> B[\"Excise Clearance (GST / Tax exemptions)\"]\n  B --> C[\"Export Goods Loaded onto Vessel\"]\n  C --> D[\"Duty Drawback Claim (Refund of taxes paid)\"]",
+              "what_to_explain": "Exporters get tax exemptions or refunds under the duty drawback scheme so local taxes aren't exported.",
+              "timing_and_cue": "Step 1: Show how export taxes are refunded or waived.",
+              "easy_analogy": "Getting a toll tax refund when your truck passes through a highway meant only for export cargo.",
+              "search_image_query": "customs duty refund tax",
+              "search_video_query": "animated short video duty drawback scheme export"
+            },
+            {
+              "concept_title": "Customs & Port Documents: Shipping Bill, Carting Order, Mate's Receipt, Bill of Lading / Airway Bill",
+              "diagram_title": "Key Shipping and Port Documents",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Document | Issued By | Purpose\nShipping Bill | Customs Authorities | Main customs clearance document for export\nCarting Order | Port Trust | Permission to bring cargo inside port gate\nMate's Receipt | Captain of Ship | Receipt given when goods are loaded on vessel\nBill of Lading | Shipping Company | Document of title and contract of carriage",
+              "what_to_explain": "Port documents track goods from customs gates onto the captain's vessel.",
+              "timing_and_cue": "Step 1: List the documents and their issuing authorities clearly.",
+              "easy_analogy": "Railway platform tickets, train conductor signatures, and luggage slips during a train journey.",
+              "search_image_query": "bill of lading shipping document",
+              "search_video_query": "animated short video bill of lading export documents"
+            },
+            {
+              "concept_title": "Securing Payment: Negotiation of Documents, Sight Draft vs Usance Draft, Letter of Indemnity, Bank Certificate of Payment",
+              "diagram_title": "Payment Securing Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Shipping Documents Sent to Bank\"] --> B[\"Documentary Bill of Exchange Presentation\"]\n  B --> C[\"Sight Draft (Pay immediately on presentation)\"]\n  B --> D[\"Usance Draft (Pay after a specified credit period)\"]\n  C & D --> E[\"Bank Certificate of Payment Issued\"]",
+              "what_to_explain": "Payment is secured through negotiable instruments where banks act as intermediaries between buyer and seller.",
+              "timing_and_cue": "Step 1: Differentiate between sight draft and usance draft settlement.",
+              "easy_analogy": "Cash on delivery vs post-dated cheque payment terms agreed with a trusted buyer.",
+              "search_image_query": "letter of credit bank negotiation",
+              "search_video_query": "animated short video sight draft vs usance draft"
+            }
           ]
         },
         {
@@ -597,6 +817,85 @@
             "Sequence all 10 steps of the import procedure accurately.",
             "Explain the purpose of Trade Enquiry, Shipment Advice, Retirement of Import Documents, Import General Manifest, Delivery Order, Port Trust Dues Receipt, Bill of Entry, and Dock Challan.",
             "State WTO's role in reducing cross-border trade barriers and integrating global markets."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Importing is the exact reverse of exporting—it is like ordering an item on international Amazon, waiting for customs clearance at the airport cargo terminal, paying import duties, and collecting your package through the local post office.",
+            "simple_rule_of_thumb": "Importing requires RBI forex sanction, custom duty payment, and Bill of Entry clearance.",
+            "board_flow": "Step 1 Visual: Draw import cargo arriving at port -> Step 2 Core Rule: Highlight Bill of Entry & Import General Manifest -> Step 3 Example Check: Importing machinery from Germany into India."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "10-Step Import Procedure Sequence",
+              "diagram_title": "Import Procedure Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Trade Enquiry & Proforma Invoice\"] --> B[\"2. Obtaining Import Licence & RBI Forex\"]\n  B --> C[\"3. Placing Indent & Letter of Credit\"]\n  C --> D[\"4. Shipment Advice & Retirement of Docs\"]\n  D --> E[\"5. Arrival of Goods & Customs Bill of Entry\"]",
+              "what_to_explain": "The import procedure moves from trade enquiry and forex sanction to final customs release.",
+              "timing_and_cue": "Step 1: Outline the 10 sequential import steps.",
+              "easy_analogy": "Ordering goods online, converting currency, tracking shipment, paying customs tax at the border.",
+              "search_image_query": "import cargo customs port",
+              "search_video_query": "animated short video import procedure steps"
+            },
+            {
+              "concept_title": "RBI Foreign Exchange Sanction & EXIM Policy Check",
+              "diagram_title": "Foreign Exchange and Policy Check",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Importers Intent to Buy\"] --> B[\"Check EXIM Policy Restrictions\"]\n  B --> C[\"Apply to RBI-Authorised Bank for Foreign Exchange\"]\n  C --> D[\"Sanction of Forex for International Payment\"]",
+              "what_to_explain": "Importers cannot buy foreign currency freely; they need RBI-authorised bank approval and adherence to EXIM policy.",
+              "timing_and_cue": "Step 1: Show the check against EXIM policy and forex sanction.",
+              "easy_analogy": "Getting RBI/bank permission before converting your rupees into dollars for studying abroad.",
+              "search_image_query": "foreign exchange banking approval",
+              "search_video_query": "animated short video forex sanction import"
+            },
+            {
+              "concept_title": "Retirement of Import Documents (Documentary Bill of Exchange)",
+              "diagram_title": "Retirement of Documents",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Exporter Ships Goods & Sends Docs via Bank\"] --> B[\"Documents Arrive at Importer's Bank\"]\n  B --> C[\"Importer Accepts/Pays Bill of Exchange\"]\n  C --> D[\"Retirement of Documents (Taking possession of title docs)\"]",
+              "what_to_explain": "Retiring documents means paying for or accepting the bill of exchange so the bank hands over title documents.",
+              "timing_and_cue": "Step 1: Explain document retirement in banking terms.",
+              "easy_analogy": "Paying the bank to collect property title deeds before taking possession of your new home.",
+              "search_image_query": "documentary bill of exchange bank",
+              "search_video_query": "animated short video retirement of import documents"
+            },
+            {
+              "concept_title": "Import General Manifest & Unloading of Cargo",
+              "diagram_title": "Manifest and Unloading",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Ship Arrives at Port\"] --> B[\"Captain Submits Import General Manifest (IGM)\"]\n  B --> C[\"Customs Officers Approve Unloading\"]\n  C --> D[\"Cargo Unloaded at Port Trust Docks\"]",
+              "what_to_explain": "The Import General Manifest is the captain's declared list of all cargo onboard before unloading begins.",
+              "timing_and_cue": "Step 1: Illustrate ship arrival and IGM submission.",
+              "easy_analogy": "Flight passenger manifest checked by immigration before passengers step into the terminal.",
+              "search_image_query": "cargo ship unloading port container",
+              "search_video_query": "animated short video import general manifest"
+            },
+            {
+              "concept_title": "Customs Clearance: Delivery Order, Port Trust Dues Receipt, Bill of Entry, Release Order",
+              "diagram_title": "Import Customs Clearance Documents",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Document | Issued By | Purpose\nDelivery Order | Shipping Company | Confirms freight is paid and cargo can be delivered\nPort Trust Dues Receipt | Port Authorities | Receipt for port handling and storage fees\nBill of Entry | Importer / Customs | Main document declaring description and value of imported goods\nRelease Order | Customs Authorities | Final permission to clear goods out of customs area",
+              "what_to_explain": "Customs clearance requires clearing port dues, submitting the Bill of Entry, and getting the final Release Order.",
+              "timing_and_cue": "Step 1: Present the four clearance documents in sequence.",
+              "easy_analogy": "Clearing toll receipts, baggage counters, and exit gate passes at an airport arrival lounge.",
+              "search_image_query": "bill of entry customs clearance",
+              "search_video_query": "animated short video custom clearance import documents"
+            },
+            {
+              "concept_title": "Role of WTO in Reducing Cross-Border Trade Obstacles",
+              "diagram_title": "WTO and Global Trade Liberalisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"World Trade Organisation (WTO)\"] --> B[\"Reducing Tariffs & Non-Tariff Barriers\"]\n  B --> C[\"Promoting Multilateral Free Trade\"]\n  C --> D[\"Settling Trade Disputes Between Nations\"]\n  D --> E[\"Ensuring Predictable Global Trading Rules\"]",
+              "what_to_explain": "The WTO acts as the global umpire, ensuring countries don't unfairly block imports with arbitrary tariffs.",
+              "timing_and_cue": "Step 1: Summarize WTO functions in global trade liberalisation.",
+              "easy_analogy": "The ICC referee panel ensuring fair play and uniform rules across all international cricket playing nations.",
+              "search_image_query": "WTO headquarters building Geneva",
+              "search_video_query": "animated short video role of WTO in international trade"
+            }
           ]
         }
       ]

@@ -11,7 +11,11 @@
       "session_count": 3,
       "ncert_pdf_filename": "keec106.pdf",
       "crash_course_meta": {
-        "scheduled_dates": ["2027-01-15", "2027-01-16", "2027-01-17"],
+        "scheduled_dates": [
+          "2027-01-15",
+          "2027-01-16",
+          "2027-01-17"
+        ],
         "board_weightage_marks": 6,
         "high_yield_tags": [
           "Worker-Population Ratio",
@@ -32,39 +36,56 @@
             "question": "Write the formula for Worker-Population Ratio.",
             "answer": "Worker-Population Ratio = (Total Number of Workers ÷ Total Population) × 100.",
             "time_limit_sec": 45,
-            "marking_key": ["1m exact formula"]
+            "marking_key": [
+              "1m exact formula"
+            ]
           },
           {
             "question": "An establishment with 4 hired workers belongs to which sector (formal or informal)?",
             "answer": "Informal sector (since private establishments with fewer than 10 hired workers are classified as informal).",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m informal sector", "0.5m < 10 hired workers rule"]
+            "marking_key": [
+              "0.5m informal sector",
+              "0.5m < 10 hired workers rule"
+            ]
           },
           {
             "question": "Why are more rural women found working compared to urban women?",
             "answer": "Widespread rural poverty compels women to work on family farms and informal activities to supplement household income, whereas urban families often have higher male earnings.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m economic necessity/poverty", "0.5m farm/family work availability"]
+            "marking_key": [
+              "0.5m economic necessity/poverty",
+              "0.5m farm/family work availability"
+            ]
           },
           {
             "question": "What is meant by 'casualisation of workforce'?",
             "answer": "A process in which the percentage of casually hired workers in the total workforce tends to rise over time.",
             "time_limit_sec": 45,
-            "marking_key": ["1m rising share of casual wage labourers"]
+            "marking_key": [
+              "1m rising share of casual wage labourers"
+            ]
           },
           {
             "question": "Identify the type of unemployment when 5 workers are cultivating a farm that requires only 3 workers.",
             "answer": "Disguised unemployment (marginal productivity of the extra 2 workers is zero).",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m disguised unemployment", "0.5m zero marginal productivity"]
+            "marking_key": [
+              "0.5m disguised unemployment",
+              "0.5m zero marginal productivity"
+            ]
           },
           {
             "question": "Are a thief, smuggler, or beggar considered workers in national income accounting?",
             "answer": "No, because they are not engaged in legitimate productive economic activities contributing to GNP.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m No", "0.5m no legitimate contribution to GNP"]
+            "marking_key": [
+              "0.5m No",
+              "0.5m no legitimate contribution to GNP"
+            ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Employment: Growth, Informalisation\"] --> B[\"Module 1: Workers, WPR & Categories\"]\nA --> C[\"Module 2: Sectors, Jobless Growth & Casualisation\"]\nA --> D[\"Module 3: Informalisation, Unemployment & Schemes\"]\nB --> B1[\"Worker Definition\"]\nB --> B2[\"Worker-Population Ratio\"]\nB --> B3[\"Self-Employed vs Hired\"]\nC --> C1[\"Primary, Secondary, Tertiary\"]\nC --> C2[\"Jobless Growth\"]\nC --> C3[\"Casualisation\"]\nD --> D1[\"Formal vs Informal Sector\"]\nD --> D2[\"Types of Unemployment\"]\nD --> D3[\"Government Programmes\"]"
       },
       "modules": [
         {
@@ -121,7 +142,21 @@
               "unit": "crore workers",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Completed 4-column table: Region | Population (crore) | WPR (%) | Estimated Workers (crore): Rural 30.12, Urban 9.61, Total 39.66."
               }
             },
@@ -138,7 +173,21 @@
               "unit": "Conceptual classification",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Decision table: Activity → Contributes to GNP? → Worker? (Pure household chores = No; Family farm/shop = Yes; Theft/begging = No)."
               }
             }
@@ -149,7 +198,62 @@
             "Why is the share of women in regular salaried employment lower than that of men?",
             "Classify an owner of a saloon, a cashier in SBI, and a construction labourer into employment status categories."
           ],
-          "success_criteria": "Students can calculate workforce from WPR data and classify workers accurately by economic activity and employment status."
+          "success_criteria": "Students can calculate workforce from WPR data and classify workers accurately by economic activity and employment status.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a bustling family-run kirana store where grandparents, parents, and kids pitch in without taking fixed monthly salaries. In economics, anyone contributing to the national income kit—even unpaid family helpers—is counted as a worker, just like everyone helping in that grocery shop!",
+            "simple_rule_of_thumb": "If it adds to the national product and isn't pure household chores or crime, it counts as economic work.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Definition of Worker & Economic Activity",
+              "diagram_title": "Who is a Worker?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Population\"] --> B[\"Engaged in Economic Activity?\"]\nB -->|Yes| C[\"Worker (Contributes to GNP)\"]\nB -->|No| D[\"Non-Worker (Students, Housewives, Rentiers)\"]",
+              "what_to_explain": "Notice how purely domestic work and illegal acts are excluded because they do not contribute to GNP.",
+              "timing_and_cue": "Step 1: Draw flowchart before discussing the textbook definition.",
+              "easy_analogy": "A cricket match where players on the field are workers while spectators are non-workers.",
+              "search_image_query": "economic activities workforce classification",
+              "search_video_query": "animated short video definition of worker economics"
+            },
+            {
+              "concept_title": "Worker-Population Ratio (Table 6.1)",
+              "diagram_title": "Worker-Population Ratio Formula",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Bar chart comparing Rural vs Urban WPR",
+              "what_to_explain": "Rural WPR is higher because rural poverty forces people to take up low-paying work immediately.",
+              "timing_and_cue": "Step 2: Show ratio formula and bar comparison.",
+              "easy_analogy": "Percentage of active players in a village cricket tournament versus a city league.",
+              "search_image_query": "worker population ratio graph india",
+              "search_video_query": "animated short video worker population ratio"
+            },
+            {
+              "concept_title": "Rural vs Urban & Male vs Female Participation",
+              "diagram_title": "Participation Rate Dynamics",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table comparing Rural Male, Rural Female, Urban Male, Urban Female participation drivers.",
+              "what_to_explain": "Rural women often work in farms as unpaid labor, while urban women face higher education barriers or social restrictions.",
+              "timing_and_cue": "Step 3: Analyze the four demographic quadrants on the board.",
+              "easy_analogy": "Comparing chores split in joint agrarian families versus nuclear urban households.",
+              "search_image_query": "rural urban female participation rate",
+              "search_video_query": "animated short video gender participation rate employment"
+            },
+            {
+              "concept_title": "Self-Employed, Regular Salaried & Casual Wage Labourers",
+              "diagram_title": "Employment Status Pie Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((\"Employment Status\"))\n  ((\"Self-Employed (~52%)\"))\n    ((\"Own account workers\"))\n    ((\"Unpaid family helpers\"))\n  ((\"Regular Salaried (~23%)\"))\n    ((\"Provident fund & perks\"))\n  ((\"Casual Wage Labourers (~25%)\"))\n    ((\"Daily daily-wage basis\"))",
+              "what_to_explain": "Over half of India's workforce is self-employed, mostly running small farms or tiny shops.",
+              "timing_and_cue": "Step 1: Draw the employment triad tree.",
+              "easy_analogy": "A roadside chaat vendor (self-employed) vs bank manager (regular salaried) vs construction daily wager (casual).",
+              "search_image_query": "employment status self employed casual regular",
+              "search_video_query": "animated short video types of employment india"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -199,7 +303,21 @@
               "unit": "million workers (%)",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Summary table showing 1972–73 Rural vs Urban workforce totals and Male vs Female percentage shares."
               }
             },
@@ -216,7 +334,21 @@
               "unit": "% share & growth rate",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Comparison table of Sectoral Workforce Share (1972–73 vs 2017–18): Primary 74.3% → 44.6%, Secondary 10.9% → 24.4%, Services 14.8% → 31.0%."
               }
             }
@@ -227,7 +359,62 @@
             "Why did self-employment fall and casual wage employment rise between 1972–73 and 2011–12?",
             "Which sector generates most newly emerging jobs in urban India?"
           ],
-          "success_criteria": "Students can interpret Tables 6.2–6.3 and explain structural shifts, jobless growth, and casualisation."
+          "success_criteria": "Students can interpret Tables 6.2–6.3 and explain structural shifts, jobless growth, and casualisation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine an economy shifting from everyone farming in fields to people working in delivery apps, tech parks, and factories. That structural transformation tells us whether a country is modernising or stuck with jobless growth!",
+            "simple_rule_of_thumb": "When GDP grows fast but new jobs don't keep pace, you have jobless growth.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Primary, Secondary & Tertiary Sector Employment (Table 6.2)",
+              "diagram_title": "Three-Sector Economic Shift",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Primary Sector (Agriculture)\"] --> B[\"Secondary Sector (Manufacturing)\"]\nB --> C[\"Tertiary Sector (Services)\"]",
+              "what_to_explain": "Workers migrate from farms to factories and finally to service hubs as development happens.",
+              "timing_and_cue": "Step 1: Outline the three economic pillars.",
+              "easy_analogy": "Going from growing wheat in fields (Primary) to milling flour in a plant (Secondary) to delivering pizza (Tertiary).",
+              "search_image_query": "primary secondary tertiary sector employment india",
+              "search_video_query": "animated short video three sectors of economy"
+            },
+            {
+              "concept_title": "Urban vs Rural Sectoral Distribution",
+              "diagram_title": "Sectoral Contrast Map",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Rural vs Urban sectoral reliance across Primary, Secondary, and Tertiary.",
+              "what_to_explain": "Rural areas rely heavily on agriculture, while urban areas depend on trade, transport, and finance.",
+              "timing_and_cue": "Step 2: Compare rural and urban percentages side by side.",
+              "easy_analogy": "Village haat vs city shopping mall ecosystem.",
+              "search_image_query": "rural urban sectoral distribution employment",
+              "search_video_query": "animated short video rural urban employment distribution"
+            },
+            {
+              "concept_title": "Jobless Growth (GDP vs Employment Growth)",
+              "diagram_title": "Jobless Growth Divergence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Mathematical graph showing GDP growth curve shooting up while employment growth curve remains flat.",
+              "what_to_explain": "GDP rises because of technology and capital, but employment does not grow at the same speed.",
+              "timing_and_cue": "Step 1: Plot the diverging curves on the chalkboard.",
+              "easy_analogy": "An automated robotic car factory making record high revenue with only three engineers inside.",
+              "search_image_query": "jobless growth curve economics graph",
+              "search_video_query": "animated short video jobless growth explained"
+            },
+            {
+              "concept_title": "Casualisation of Workforce (Table 6.3)",
+              "diagram_title": "Casualisation Trend Line",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Line graph showing rising casual wage labour share over decades.",
+              "what_to_explain": "Regular jobs are shrinking in proportion as employers prefer flexible daily-wage contracts.",
+              "timing_and_cue": "Step 3: Trace the upward casualisation trend.",
+              "easy_analogy": "Hiring freelance food delivery riders on a per-order basis instead of keeping staff on permanent payroll.",
+              "search_image_query": "casualisation of workforce india graph",
+              "search_video_query": "animated short video casualisation of workforce"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -284,7 +471,21 @@
               "unit": "Sectoral criteria",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Comparison table: Formal Sector (Public + Private ≥ 10 workers, Social security, Trade unions) vs Informal Sector (Private < 10 workers, No PF/pension, Vulnerable wages)."
               }
             },
@@ -301,7 +502,21 @@
               "unit": "Policy & conceptual application",
               "visual_cue": {
                 "preferred_tool": "draw_flowchart",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Three-branch chart of Unemployment in India: Open Unemployment (no work), Disguised Unemployment (zero marginal product on farms), Seasonal Unemployment (off-season agricultural idleness)."
               }
             }
@@ -312,7 +527,62 @@
             "Distinguish between direct and indirect employment generation by the government.",
             "Why is seasonal unemployment common in Indian agriculture?"
           ],
-          "success_criteria": "Students can distinguish formal/informal sectors, classify unemployment types, and explain direct and indirect government employment generation."
+          "success_criteria": "Students can distinguish formal/informal sectors, classify unemployment types, and explain direct and indirect government employment generation.",
+          "easy_intuition": {
+            "everyday_hook": "Think of working in a swanky corporate tech park with medical insurance and pension vs stitching garments in a dark alley workshop with no safety gear or paid leave. That barrier separates the formal sector from the informal jungle!",
+            "simple_rule_of_thumb": "Formal sector means 10+ workers plus social security; everything else is informal.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Formal vs Informal Sector (10-Worker Rule)",
+              "diagram_title": "Formal vs Informal Split",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table comparing Formal Sector (Public + Private 10+ workers, PF, job security) vs Informal Sector (<10 workers, no social security).",
+              "what_to_explain": "Over 90% of India's workforce is trapped in the informal sector without legal job protection.",
+              "timing_and_cue": "Step 1: Draw the formal-informal comparison table.",
+              "easy_analogy": "A government bank clerk with pension vs a neighborhood tailor shop helper working cash-in-hand.",
+              "search_image_query": "formal vs informal sector employment india",
+              "search_video_query": "animated short video formal and informal sector"
+            },
+            {
+              "concept_title": "Informalisation & Social Security Deficit",
+              "diagram_title": "Vulnerability Cycle of Informal Workers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Informal Enterprise\"] --> B[\"No Written Contract\"]\nB --> C[\"No Paid Leave or Medical Cover\"]\nC --> D[\"Extreme Vulnerability during Shocks\"]",
+              "what_to_explain": "Without social security nets, sickness or accidents push informal worker families into severe debt.",
+              "timing_and_cue": "Step 2: Connect enterprise size to worker vulnerability.",
+              "easy_analogy": "Walking on a tightrope without a safety net below.",
+              "search_image_query": "informalisation social security deficit india",
+              "search_video_query": "animated short video informalisation of workforce"
+            },
+            {
+              "concept_title": "Open, Disguised & Seasonal Unemployment",
+              "diagram_title": "Types of Unemployment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((\"Unemployment\"))\n  ((\"Open Unemployment\"))\n    ((\"Has ability & willingness, zero work\"))\n  ((\"Disguised Unemployment\"))\n    ((\"Productivity is zero, looks busy\"))\n  ((\"Seasonal Unemployment\"))\n    ((\"Jobless during off-season\"))",
+              "what_to_explain": "Disguised unemployment happens when 5 people work on a farm plot that only needs 2.",
+              "timing_and_cue": "Step 1: Map the three types of unemployment.",
+              "easy_analogy": "An umbrella seller in summer (seasonal) or ten people crowding one billing counter in a kirana store (disguised).",
+              "search_image_query": "types of unemployment open disguised seasonal",
+              "search_video_query": "animated short video unemployment types economics"
+            },
+            {
+              "concept_title": "Direct & Indirect Government Employment Generation",
+              "diagram_title": "Government Intervention Channels",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Government Policies\"] --> B[\"Direct Employment (Public Sector Enterprises & Offices)\"]\nA --> C[\"Indirect Employment (MGNREGS, Mudra loans, Infrastructure building)\"]",
+              "what_to_explain": "The government acts both as a direct employer and as an enabler of private job creation.",
+              "timing_and_cue": "Step 3: Summarize state-led employment schemes on the board.",
+              "easy_analogy": "A government building its own railway network (direct) and building highways so private trucks can run (indirect).",
+              "search_image_query": "government employment generation programmes india",
+              "search_video_query": "animated short video government employment generation"
+            }
+          ]
         }
       ]
     }

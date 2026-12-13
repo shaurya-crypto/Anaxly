@@ -1,0 +1,816 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Reproductive Health",
+      "session_count": 2,
+      "ncert_pdf_filename": "lebo103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "RCH Programmes & Statutory Ban on Amniocentesis",
+          "Population Stabilisation & Ideal Contraceptive Criteria",
+          "Contraceptive Methods (Natural, Barrier, IUDs, Pills, Saheli, Implants, Sterilisation)",
+          "MTP Amendment Act 2017 & First Trimester Safety",
+          "STIs Prevention, Non-Curable Infections & Complications",
+          "Infertility & ART (IVF-ET, ZIFT, IUT, GIFT, ICSI, AI, IUI)"
+        ],
+        "summary_60s": [
+          "WHO defines reproductive health as total well-being in physical, emotional, behavioural, and social aspects of reproduction; India launched Family Planning in 1951, now operated as Reproductive and Child Health Care (RCH) programmes.",
+          "Amniocentesis analyses foetal cells and dissolved substances in amniotic fluid to detect genetic disorders (Down syndrome, haemophilia, sickle-cell anaemia), but is statutorily banned for sex determination to prevent female foeticide.",
+          "Contraceptives are grouped into Natural (periodic abstinence days 10–17, coitus interruptus, lactational amenorrhea up to 6 months), Barrier (condoms, diaphragms, cervical caps, vaults), IUDs (Lippes loop; CuT, Cu7, Multiload 375; Progestasert, LNG-20), Oral Pills (21-day steroidal pills and weekly non-steroidal Saheli from CDRI Lucknow), Injectables/Implants, and Surgical Sterilisation (vasectomy, tubectomy).",
+          "MTP was legalised in India in 1971 and amended under the MTP (Amendment) Act, 2017: safe up to 12 weeks (1 registered medical practitioner), permitted between 12 and 24 weeks on opinion of 2 registered medical practitioners on specific medical/foetal grounds.",
+          "STIs (gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, HIV) are preventable via avoiding unknown/multiple partners, using condoms, and early medical diagnosis; all except hepatitis-B, genital herpes, and HIV are completely curable if detected early.",
+          "Infertility (inability to conceive after 2 years of unprotected cohabitation) is assisted via ART: IVF-ET (ZIFT up to 8 blastomeres; IUT more than 8 blastomeres), GIFT, ICSI, and AI/IUI, alongside legal adoption."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is amniocentesis banned for sex determination in India, and what is its legitimate medical purpose?",
+            "answer": "Amniocentesis is a prenatal diagnostic technique in which amniotic fluid of the developing foetus is analysed for foetal cells and dissolved substances to detect genetic disorders such as Down syndrome, haemophilia, and sickle-cell anaemia, and to determine foetal survivability. It is statutorily banned for sex determination to legally check the increasing menace of female foeticides.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Legitimate use (genetic disorders like Down syndrome, haemophilia, sickle-cell anaemia); 1 mark: Reason for ban (preventing female foeticide)."
+          },
+          {
+            "question": "Distinguish between copper-releasing IUDs and hormone-releasing IUDs in terms of examples and mechanism of action.",
+            "answer": "Copper-releasing IUDs (e.g., CuT, Cu7, Multiload 375) increase phagocytosis of sperms within the uterus and release Cu ions that suppress sperm motility and fertilising capacity. Hormone-releasing IUDs (e.g., Progestasert, LNG-20), in addition to increasing phagocytosis, make the uterus unsuitable for implantation and the cervix hostile to sperms.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Examples of each (CuT/Cu7/Multiload 375 vs Progestasert/LNG-20); 1 mark: Cu ions suppress motility/fertilising capacity vs uterus unsuitable for implantation and hostile cervix."
+          },
+          {
+            "question": "What are the provisions of the Medical Termination of Pregnancy (Amendment) Act, 2017 regarding gestational age and medical practitioners?",
+            "answer": "Under the MTP (Amendment) Act, 2017, a pregnancy may be terminated within the first 12 weeks on the opinion of one registered medical practitioner, and if it has lasted more than 12 weeks but fewer than 24 weeks, on the good-faith opinion of two registered medical practitioners, provided continuation risks the woman's life/health or poses substantial risk of serious physical or mental abnormalities in the child.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Up to 12 weeks (1 RMP) and 12–24 weeks (2 RMPs); 1 mark: Either of the two statutory grounds."
+          },
+          {
+            "question": "Name three STIs that are not completely curable, and state three simple principles to prevent contracting STIs.",
+            "answer": "Hepatitis-B, genital herpes, and HIV infections are not completely curable. Three prevention principles are: (i) avoid sex with unknown partners or multiple partners, (ii) always try to use condoms during coitus, and (iii) consult a qualified doctor for early detection and complete treatment in case of doubt.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Hepatitis-B, genital herpes, HIV; 1 mark: Three NCERT prevention principles."
+          },
+          {
+            "question": "Differentiate between ZIFT, IUT, and GIFT as Assisted Reproductive Technologies.",
+            "answer": "In ZIFT (Zygote Intra Fallopian Transfer), a zygote or early embryo with up to 8 blastomeres formed by IVF is transferred into the fallopian tube. In IUT (Intra Uterine Transfer), embryos with more than 8 blastomeres are transferred into the uterus. In GIFT (Gamete Intra Fallopian Transfer), an ovum collected from a donor is transferred into the fallopian tube of another female who cannot produce an ovum but can provide a suitable environment for fertilisation and further development.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: ZIFT (up to 8 blastomeres into fallopian tube); 1 mark: IUT (>8 blastomeres into uterus); 1 mark: GIFT (donor ovum into fallopian tube)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Reproductive Health\"] --> B[\"3.1 Strategies & Contraception\"]\n  A --> C[\"3.2 Population & Birth Control\"]\n  A --> D[\"3.3 MTP & Legislation\"]\n  A --> E[\"3.4 STIs & Prevention\"]\n  A --> F[\"3.5 Infertility & ART\"]\n  B --> B1[\"WHO Definition & RCH\"]\n  B --> B2[\"Amniocentesis & Saheli\"]\n  C --> C1[\"Natural & Barrier Methods\"]\n  C --> C2[\"IUDs, Pills & Surgery\"]\n  D --> D1[\"MTP 1971 & Amendment 2017\"]\n  E --> E1[\"Curable vs Incurable STIs\"]\n  F --> F1[\"IVF, ZIFT, IUT, GIFT, ICSI, AI\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Reproductive Health, RCH Programmes, Population Stabilisation and Contraceptive Methods",
+          "description": "Covers WHO definition of reproductive health, RCH programmes, sex education, statutory ban on amniocentesis, population explosion trends and causes, and all seven categories of contraceptive methods (Natural, Barrier, IUDs, Oral Pills including Saheli, Injectables, Implants, and Surgical Sterilisation) with NCERT back-exercise solutions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "WHO definition of reproductive health: total well-being in physical, emotional, behavioural, and social aspects of reproduction.",
+            "Family planning programmes initiated in India in 1951 evolved into Reproductive and Child Health Care (RCH) programmes.",
+            "Sex education in schools counters myths and misconceptions and informs adolescents about reproductive organs, safe sexual practices, STDs, and AIDS.",
+            "Statutory ban on amniocentesis for sex determination checks female foeticide while preserving its use for detecting genetic disorders (Down syndrome, haemophilia, sickle-cell anaemia).",
+            "Population explosion driven by rapid decline in death rate, maternal mortality rate (MMR), infant mortality rate (IMR), and increased reproductive-age population.",
+            "Contraceptive categories: Natural/Traditional (periodic abstinence days 10–17, coitus interruptus, lactational amenorrhea up to 6 months), Barrier (condoms, diaphragms, cervical caps, vaults), IUDs (Lippes loop, CuT, Cu7, Multiload 375, Progestasert, LNG-20), Oral Pills (21-day progestogen/estrogen pills and weekly non-steroidal Saheli), Injectables/Implants, Emergency contraceptives (within 72 hours), and Surgical Sterilisation (vasectomy, tubectomy)."
+          ],
+          "subtopics": [
+            {
+              "heading": "3.1 Reproductive Health – Problems and Strategies",
+              "pdf_page": 1,
+              "points": [
+                "WHO defines reproductive health as total well-being in all aspects of reproduction: physical, emotional, behavioural, and social.",
+                "India was among the first countries to launch national-level family planning programmes in 1951, now expanded as Reproductive and Child Health Care (RCH) programmes.",
+                "Awareness is built through audio-visual and print media by governmental and non-governmental agencies, along with parents, close relatives, teachers, and friends.",
+                "Introduction of sex education in schools provides accurate information on reproductive organs, adolescence, safe and hygienic sexual practices, STDs, and AIDS.",
+                "Strong infrastructural facilities, professional expertise, and material support are required for medical care in pregnancy, delivery, STDs, abortions, contraception, menstrual problems, and infertility.",
+                "Amniocentesis analyses amniotic fluid (foetal cells and dissolved substances) to test genetic disorders such as Down syndrome, haemophilia, and sickle-cell anaemia; it is statutorily banned for sex determination to check female foeticide.",
+                "Saheli, a new non-steroidal oral contraceptive for females, was developed by scientists at Central Drug Research Institute (CDRI), Lucknow, India.",
+                "Indicators of improved reproductive health include better awareness, more medically assisted deliveries, better post-natal care, reduced MMR and IMR, smaller families, and better detection and cure of STDs."
+              ]
+            },
+            {
+              "heading": "3.2 Population Stabilisation and Birth Control",
+              "pdf_page": 3,
+              "points": [
+                "World population grew from about 2 billion (2000 million) in 1900 to 6 billion in 2000 and 7.2 billion in 2011; India's population grew from about 350 million at independence to nearly 1 billion in 2000 and crossed 1.2 billion in May 2011.",
+                "Rapid decline in death rate, maternal mortality rate (MMR), infant mortality rate (IMR), and increase in people of reproductive age caused this population explosion.",
+                "According to the 2011 census, India's population growth rate was less than 2 per cent (20 per 1000 per year), necessitating measures such as motivating smaller families (Hum Do Hamare Do, one-child norm), raising statutory marriageable age (18 years for females, 21 years for males), and offering incentives.",
+                "An ideal contraceptive should be user-friendly, easily available, effective, reversible, have no or least side-effects, and not interfere with sexual drive, desire, or the sexual act.",
+                "Natural/Traditional methods avoid ovum-sperm meeting without medicines or devices (almost nil side-effects, high failure rate): Periodic abstinence (abstain on days 10–17 fertile period), Withdrawal or coitus interruptus (penis withdrawn before ejaculation), and Lactational amenorrhea (effective up to a maximum of 6 months following parturition during intense breastfeeding).",
+                "Barrier methods physically block sperm-ovum meeting: Condoms (thin rubber/latex sheath; Nirodh for males; female condoms; disposable, self-inserted, provide privacy, and protect against STIs and AIDS), and reusable female barriers (diaphragms, cervical caps, vaults) used with spermicidal creams, jellies, and foams.",
+                "Intra Uterine Devices (IUDs) are inserted into the uterus by doctors or expert nurses: Non-medicated (Lippes loop), Copper-releasing (CuT, Cu7, Multiload 375 — Cu ions suppress sperm motility and fertilising capacity), and Hormone-releasing (Progestasert, LNG-20 — make uterus unsuitable for implantation and cervix hostile to sperms). All IUDs increase phagocytosis of sperms; ideal for delaying pregnancy or spacing children.",
+                "Oral contraceptives (pills) contain small doses of progestogens or progestogen-estrogen combinations taken daily for 21 days (starting within first 5 days of menstrual cycle) followed by a 7-day gap; they inhibit ovulation and implantation and alter cervical mucus. Saheli is a non-steroidal 'once a week' pill with very few side effects and high contraceptive value.",
+                "Injectables and subcutaneous implants use progestogens alone or with estrogen for longer effective periods with a mode of action similar to pills. Progestogens, progestogen-estrogen combinations, or IUDs administered within 72 hours of coitus act as emergency contraceptives.",
+                "Surgical methods (sterilisation) are terminal methods blocking gamete transport with very poor reversibility: Vasectomy (small part of vas deferens removed or tied via scrotal incision) and Tubectomy (small part of fallopian tube removed or tied via abdominal or vaginal incision)."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Reproductive Health (WHO)",
+              "definition": "A total well-being in all aspects of reproduction, i.e., physical, emotional, behavioural and social.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Amniocentesis",
+              "definition": "A prenatal diagnostic procedure in which some of the amniotic fluid of the developing foetus is taken to analyse the foetal cells and dissolved substances to test for certain genetic disorders (such as Down syndrome, haemophilia, sickle-cell anaemia) and determine foetal survivability.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Periodic Abstinence",
+              "definition": "A natural contraceptive method in which couples avoid or abstain from coitus from day 10 to 17 of the menstrual cycle (fertile period) when ovulation is expected.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Coitus Interruptus (Withdrawal)",
+              "definition": "A natural contraceptive method in which the male partner withdraws his penis from the vagina just before ejaculation so as to avoid insemination.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Lactational Amenorrhea",
+              "definition": "Absence of menstruation and ovulation during the period of intense lactation following parturition, effective as a natural contraceptive method up to a maximum period of six months.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Sterilisation (Vasectomy and Tubectomy)",
+              "definition": "Terminal surgical contraceptive methods that block gamete transport to prevent conception; in vasectomy a small part of the vas deferens is removed or tied up, and in tubectomy a small part of the fallopian tube is removed or tied up.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Surgical methods of contraception (vasectomy and tubectomy) prevent gamete formation.",
+              "correction": "Sterilisation does not prevent gamete formation; testes still produce sperms and ovaries still produce ova. It only blocks gamete transport (NCERT Exercise Q.12a).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "Removal of gonads (testes or ovaries) can be considered a contraceptive option.",
+              "correction": "Contraceptives are reversible methods used to prevent pregnancy without interfering with sexual drive or normal physiology. Removal of gonads is irreversible, causes sterility, and halts essential sex hormone production (NCERT Exercise Q.7).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "Oral contraceptive pills are very popular among rural women in India.",
+              "correction": "Oral pills are popular mainly among urban, educated women; in rural areas, awareness and acceptance are comparatively lower, whereas IUDs are among the most widely accepted methods in India (NCERT Exercise Q.12c).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "Lactational amenorrhea works as a reliable contraceptive throughout the entire breastfeeding duration.",
+              "correction": "Lactational amenorrhea is effective only up to a maximum period of six months following parturition, and only as long as the mother breast-feeds the child fully.",
+              "pdf_page": 4
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.3",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "Is sex education necessary in schools? Why?",
+              "given": "Adolescents often lack accurate scientific information about reproductive health and are exposed to myths and misconceptions.",
+              "formula": "Role of school sex education under Reproductive and Child Health Care (RCH) awareness strategies.",
+              "substitution": "1. Provides right, scientifically accurate information to young people, discouraging myths and misconceptions about sex-related aspects. 2. Educates adolescents about reproductive organs, adolescence and related physiological changes, safe and hygienic sexual practices, sexually transmitted diseases (STDs), and AIDS.",
+              "calculation": "By delivering age-appropriate awareness during adolescence, sex education prevents unsafe sexual practices, reduces STI/AIDS risk, and helps build a socially responsible and reproductively healthy society.",
+              "finalAnswer": "Yes, sex education in schools is necessary to dispel myths and misconceptions and to equip adolescents with accurate knowledge of reproductive organs, adolescence, safe sexual practices, STDs, and AIDS.",
+              "unit": "Board Exam Solution (2–3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Connect school sex education to RCH awareness pillars: myths removal + safe practices + STD/AIDS prevention."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.8",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "Amniocentesis for sex determination is banned in our country. Is this ban necessary? Comment.",
+              "given": "Amniocentesis extracts amniotic fluid containing foetal cells and dissolved substances; in India, it was misused to detect foetal sex followed by illegal MTP of female foetuses.",
+              "formula": "Statutory ban rationale: balancing prenatal genetic diagnosis against female foeticide prevention.",
+              "substitution": "1. Legitimate medical purpose: Amniocentesis is meant to detect chromosomal/genetic disorders such as Down syndrome, haemophilia, and sickle-cell anaemia, and to determine foetal survivability. 2. Misuse: It was widely misused for pre-natal sex determination, leading to indiscriminate and illegal female foeticides.",
+              "calculation": "Banning sex determination via amniocentesis legally curbs female foeticide, prevents skewed sex ratios, and preserves the technique strictly for medical diagnosis of genetic disorders.",
+              "finalAnswer": "Yes, the statutory ban on amniocentesis for sex determination is strictly necessary to legally check the menace of female foeticide while retaining its medical use for detecting genetic disorders.",
+              "unit": "Board Exam Solution (2–3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Amniotic fluid sample -> Genetic testing (allowed) vs Sex determination -> Female foeticide (banned)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.5",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "What are the suggested reasons for population explosion?",
+              "given": "India's population rose from approximately 350 million at independence to nearly 1 billion in 2000 and crossed 1.2 billion in May 2011.",
+              "formula": "Demographic drivers of rapid population growth listed in NCERT Section 3.2.",
+              "substitution": "1. All-round development and improved health facilities along with better living conditions. 2. Rapid decline in death rate. 3. Rapid decline in maternal mortality rate (MMR) and infant mortality rate (IMR). 4. Increase in the number of people in the reproducible age group.",
+              "calculation": "Combining lower mortality (general, maternal, and infant) with a larger reproductive-age cohort directly increases net population growth rate (less than 2 per cent, i.e., 20 per 1000 per year in the 2011 census).",
+              "finalAnswer": "Population explosion is caused by improved health facilities and living conditions leading to a rapid decline in death rate, MMR, and IMR, together with an increase in the number of people in the reproducible age group.",
+              "unit": "Board Exam Solution (2–3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-point checklist: Death rate down + MMR down + IMR down + Reproductive-age population up."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.7",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "Removal of gonads cannot be considered as a contraceptive option. Why?",
+              "given": "Criteria of an ideal contraceptive (user-friendly, reversible, least side-effects, non-interference with sexual drive/desire) and physiological roles of gonads.",
+              "formula": "Contraceptive validity = pregnancy prevention without permanent loss of endocrine/reproductive physiology.",
+              "substitution": "1. Contraceptives are temporary or terminal birth-control measures that do not destroy endocrine organs; an ideal contraceptive should be reversible and must not interfere with sexual drive or desire. 2. Removal of gonads (testes/ovaries) causes permanent, irreversible sterility and stops secretion of essential sex hormones (androgens/estrogens and progesterone), severely disrupting normal physiological and sexual functions.",
+              "calculation": "Because gonadectomy is irreversible and eliminates hormonal regulation rather than merely preventing gamete meeting or transport, it fails the definition and criteria of a contraceptive.",
+              "finalAnswer": "Removal of gonads causes permanent sterility and halts essential sex hormone production, disrupting normal physiology and sexual drive; therefore, it cannot be considered a contraceptive option.",
+              "unit": "Board Exam Solution (2 Marks)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Gonads = Gametes + Hormones; Contraception blocks pregnancy, not hormone glands."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Section 3.2",
+              "pdf_page": 4,
+              "exact_heading": "3.2 POPULATION STABILISATION AND BIRTH CONTROL",
+              "problem": "Compare the three types of Intra Uterine Devices (IUDs) with examples and explain how they prevent pregnancy.",
+              "given": "Three IUD classes described in NCERT Section 3.2: non-medicated, copper-releasing, and hormone-releasing.",
+              "formula": "IUD contraceptive mechanisms: uterine phagocytosis + ion/hormone-mediated sperm and implantation inhibition.",
+              "substitution": "1. Non-medicated IUDs (e.g., Lippes loop): increase phagocytosis of sperms within the uterus. 2. Copper-releasing IUDs (e.g., CuT, Cu7, Multiload 375): increase phagocytosis of sperms and release Cu ions that suppress sperm motility and fertilising capacity. 3. Hormone-releasing IUDs (e.g., Progestasert, LNG-20): increase phagocytosis of sperms and additionally make the uterus unsuitable for implantation and the cervix hostile to sperms.",
+              "calculation": "Inserted by doctors or expert nurses through the vagina into the uterus, IUDs provide reversible, long-term contraception ideal for females wanting to delay pregnancy or space children.",
+              "finalAnswer": "Non-medicated (Lippes loop), Cu-releasing (CuT, Cu7, Multiload 375), and hormone-releasing (Progestasert, LNG-20) IUDs all increase sperm phagocytosis; Cu ions suppress motility/fertilising capacity, while hormones make the uterus unsuitable for implantation and the cervix hostile to sperms.",
+              "unit": "Board Exam Solution (3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Picture Figure 3.2 (Copper T) and 3 IUD tiers: Phagocytosis (all) + Cu ions (motility) + Hormones (implantation + hostile cervix)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are contraceptives used even though they are not regular requirements for maintaining reproductive health? (NCERT Exercise Q.6)",
+              "answer": "Contraceptives are practiced against natural reproductive events (conception/pregnancy). Their use is justified to prevent unwanted pregnancies, delay or space children for personal reasons, and check uncontrolled population growth.",
+              "difficulty": "medium",
+              "pdf_page": 10
+            },
+            {
+              "question": "Mention four areas indicating that reproductive health in India has improved over the past 50 years. (NCERT Exercise Q.4)",
+              "answer": "Improved awareness about sex-related matters, increased medically assisted deliveries and better post-natal care leading to decreased maternal and infant mortality rates, increased couples with small families, and better detection and cure of STDs.",
+              "difficulty": "easy",
+              "pdf_page": 10
+            },
+            {
+              "question": "What makes 'Saheli' different from conventional oral contraceptive pills?",
+              "answer": "Saheli, developed at CDRI Lucknow, contains a non-steroidal preparation and is a 'once a week' pill with very few side effects and high contraceptive value, unlike conventional daily 21-day steroidal pills.",
+              "difficulty": "easy",
+              "pdf_page": 5
+            },
+            {
+              "question": "What are emergency contraceptives and when must they be administered?",
+              "answer": "Administration of progestogens, progestogen-estrogen combinations, or IUDs within 72 hours of coitus acts as an effective emergency contraceptive to avoid possible pregnancy due to rape or casual unprotected intercourse.",
+              "difficulty": "medium",
+              "pdf_page": 5
+            },
+            {
+              "question": "Correct the following statements: (a) Surgical methods of contraception prevent gamete formation. (b) Oral pills are very popular contraceptives among the rural women. (NCERT Exercise Q.12a, c)",
+              "answer": "(a) Surgical methods of contraception prevent gamete transport (not gamete formation). (c) Oral pills are popular contraceptives mainly among urban women (not rural women).",
+              "difficulty": "easy",
+              "pdf_page": 10
+            }
+          ],
+          "success_criteria": [
+            "State the WHO definition of reproductive health and explain the goals of RCH programmes and school sex education.",
+            "Explain the legitimate diagnostic role of amniocentesis and why it is statutorily banned for sex determination.",
+            "List the demographic reasons for population explosion and India's 2011 census growth rate.",
+            "Classify all seven contraceptive methods with accurate NCERT examples, mechanisms of action, and reversibility."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a monthly household budget keeps expenses in check and prevents financial chaos, family planning and reproductive health programs ensure population stability and personal well-being. Think of contraceptive methods like safety locks on different doors of a house, each designed to stop an unwanted entry securely.",
+            "simple_rule_of_thumb": "Prevention is always easier than cure; choose the right contraceptive barrier matching your lifestyle.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "WHO definition of reproductive health: total well-being in physical, emotional, behavioural, and social aspects of reproduction.",
+              "diagram_title": "Four Pillars of Reproductive Health",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Reproductive Health\"] --> B[\"Physical Well-being\"]\n  A --> C[\"Emotional Well-being\"]\n  A --> D[\"Behavioural Well-being\"]\n  A --> E[\"Social Well-being\"]",
+              "what_to_explain": "Notice how WHO defines reproductive health not merely as absence of disease, but as complete physical, emotional, behavioural, and social harmony.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a car needing engine health, tire alignment, driver mindset, and road rules to run smoothly.",
+              "search_image_query": "reproductive health dimensions",
+              "search_video_query": "animated short video reproductive health WHO"
+            },
+            {
+              "concept_title": "Family planning programmes initiated in India in 1951 evolved into Reproductive and Child Health Care (RCH) programmes.",
+              "diagram_title": "Evolution of India's Family Planning",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"1951: Family Planning\"] --> B[\"Decades of Expansion\"] --> C[\"Modern RCH Programmes\"]",
+              "what_to_explain": "Trace how India pioneered national family planning in 1951, expanding it into comprehensive Reproductive and Child Health Care.",
+              "timing_and_cue": "Step 1: Timeline chart introduction",
+              "easy_analogy": "Like upgrading a local kirana delivery ledger to a digitized unified state-wide supply chain.",
+              "search_image_query": "RCH program India timeline",
+              "search_video_query": "animated short video India family planning RCH"
+            },
+            {
+              "concept_title": "Sex education in schools counters myths and misconceptions and informs adolescents about reproductive organs, safe sexual practices, STDs, and AIDS.",
+              "diagram_title": "Role of School Sex Education",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"School Sex Education\"] --> B[\"Counters Myths\"]\n  A --> C[\"Informs Safe Practices\"]\n  A --> D[\"Awareness of STDs & AIDS\"]",
+              "what_to_explain": "See how accurate school education replaces harmful social myths with scientific facts regarding adolescence and safety.",
+              "timing_and_cue": "Step 1: Present core benefits tree",
+              "easy_analogy": "Like clearing fog off a highway windshield before accelerating into teenage years.",
+              "search_image_query": "adolescent education health awareness",
+              "search_video_query": "animated short video school sex education benefits"
+            },
+            {
+              "concept_title": "Statutory ban on amniocentesis for sex determination checks female foeticide while preserving its use for detecting genetic disorders (Down syndrome, haemophilia, sickle-cell anaemia).",
+              "diagram_title": "Dual Face of Amniocentesis",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Application | Purpose | Legal Status\nAmniotic Fluid Test | Detect Down Syndrome & Haemophilia | Legal & Encouraged\nSex Determination | Female Foeticide Check | Strictly Banned",
+              "what_to_explain": "Examine the vital legal boundary: diagnostic testing for genetic disorders is saved, while sex determination is strictly penalised.",
+              "timing_and_cue": "Step 1: Compare legal versus illegal uses side by side",
+              "easy_analogy": "Like a kitchen knife used for chopping vegetables (allowed) versus misuse as a weapon (illegal).",
+              "search_image_query": "amniocentesis genetic testing procedure",
+              "search_video_query": "animated short video amniocentesis process"
+            },
+            {
+              "concept_title": "Population explosion driven by rapid decline in death rate, maternal mortality rate (MMR), infant mortality rate (IMR), and increased reproductive-age population.",
+              "diagram_title": "Causes of Population Explosion",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Graph showing exponential population growth alongside declining mortality rates over decades.",
+              "what_to_explain": "Observe the steep upward curve in population as death, MMR, and IMR plummet downwards.",
+              "timing_and_cue": "Step 1: Plot population growth curve against falling mortality",
+              "easy_analogy": "Like an incoming flood when inflow exceeds outflow due to blocked drains.",
+              "search_image_query": "india population growth graph census",
+              "search_video_query": "animated short video population explosion causes",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      8.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Contraceptive categories: Natural/Traditional (periodic abstinence days 10–17, coitus interruptus, lactational amenorrhea up to 6 months), Barrier (condoms, diaphragms, cervical caps, vaults), IUDs (Lippes loop, CuT, Cu7, Multiload 375, Progestasert, LNG-20), Oral Pills (21-day progestogen/estrogen pills and weekly non-steroidal Saheli), Injectables/Implants, Emergency contraceptives (within 72 hours), and Surgical Sterilisation (vasectomy, tubectomy).",
+              "diagram_title": "Master Tree of Contraceptive Methods",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Contraceptive Methods\"] --> B[\"Natural\"]\n  A --> C[\"Barrier\"]\n  A --> D[\"IUDs\"]\n  A --> E[\"Oral Pills & Saheli\"]\n  A --> F[\"Injectables & Implants\"]\n  A --> G[\"Emergency\"]\n  A --> H[\"Surgical Sterilisation\"]",
+              "what_to_explain": "Categorise all birth control options systematically from natural abstinence to terminal surgical sterilisation.",
+              "timing_and_cue": "Step 1: Build the complete taxonomy tree",
+              "easy_analogy": "Like stocking a first-aid kit with different layers of protection ranging from gloves to heavy duty fire extinguishers.",
+              "search_image_query": "contraceptive methods classification chart",
+              "search_video_query": "animated short video types of contraceptives"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Medical Termination of Pregnancy (MTP), STIs and Infertility (ART)",
+          "description": "Covers Medical Termination of Pregnancy (MTP), the MTP (Amendment) Act 2017, Sexually Transmitted Infections (STIs) including curability, complications, and prevention, and Infertility with Assisted Reproductive Technologies (IVF-ET, ZIFT, IUT, GIFT, ICSI, AI, IUI) and NCERT back-exercise solutions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "MTP (induced abortion) is legalised in India (1971) to terminate unwanted pregnancies (unprotected coitus, contraceptive failure, rape) or medically harmful pregnancies; safest in first trimester (up to 12 weeks).",
+            "MTP (Amendment) Act, 2017: termination up to 12 weeks needs 1 registered medical practitioner; >12 to <24 weeks needs good-faith opinion of 2 registered medical practitioners on specified maternal or foetal grounds.",
+            "STIs (VD/RTI) include gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, and HIV; all except hepatitis-B, genital herpes, and HIV are completely curable if detected early.",
+            "Untreated STIs (often asymptomatic in females and delayed by social stigma) cause PID, abortions, still births, ectopic pregnancies, infertility, or reproductive tract cancer; incidence is very high in 15–24 years.",
+            "Infertility is inability to conceive or produce children even after 2 years of unprotected sexual cohabitation; causes may be physical, congenital, diseases, drugs, immunological, or psychological (often in the male partner).",
+            "ART options: IVF-ET (test tube baby: ZIFT up to 8 blastomeres, IUT >8 blastomeres), in-vivo embryo transfer, GIFT (donor ovum into fallopian tube), ICSI (direct sperm injection into ovum), AI and IUI (semen into vagina or uterus); legal adoption is a key alternative."
+          ],
+          "subtopics": [
+            {
+              "heading": "3.3 Medical Termination of Pregnancy (MTP)",
+              "pdf_page": 6,
+              "points": [
+                "Intentional or voluntary termination of pregnancy before full term is called Medical Termination of Pregnancy (MTP) or induced abortion; 45–50 million MTPs occur yearly worldwide (1/5th of total conceived pregnancies).",
+                "Government of India legalised MTP in 1971 with strict conditions to prevent misuse such as indiscriminate and illegal female foeticides.",
+                "MTP is performed to get rid of unwanted pregnancies from casual unprotected intercourse, contraceptive failure, or rapes, and when continuation is harmful or fatal to mother, foetus, or both.",
+                "MTPs are relatively safe during the first trimester (up to 12 weeks); second-trimester abortions are much riskier. Illegal abortions by unqualified quacks and sex-selective MTP after amniocentesis are dangerous and illegal.",
+                "Under the Medical Termination of Pregnancy (Amendment) Act, 2017 (enacted to reduce illegal abortions and maternal mortality/morbidity): up to 12 weeks requires opinion of 1 registered medical practitioner; >12 to <24 weeks requires good-faith opinion of 2 registered medical practitioners.",
+                "Statutory grounds for MTP: (i) continuation involves risk to the life of the pregnant woman or grave physical/mental injury; or (ii) substantial risk that the child would suffer from serious physical or mental abnormalities."
+              ]
+            },
+            {
+              "heading": "3.4 Sexually Transmitted Infections (STIs)",
+              "pdf_page": 7,
+              "points": [
+                "Infections transmitted through sexual intercourse are called Sexually Transmitted Infections (STIs), Venereal Diseases (VD), or Reproductive Tract Infections (RTI).",
+                "Common STIs: gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, and HIV leading to AIDS.",
+                "Hepatitis-B and HIV can also spread by sharing injection needles or surgical instruments with infected persons, blood transfusion, or from infected mother to foetus.",
+                "Except hepatitis-B, genital herpes, and HIV, all other STIs are completely curable if detected early and treated properly.",
+                "Early symptoms are minor (itching, fluid discharge, slight pain, swellings in genital region); infected females are often asymptomatic. Combined with social stigma, this delays treatment.",
+                "Delayed treatment causes complications: pelvic inflammatory diseases (PID), abortions, still births, ectopic pregnancies, infertility, or cancer of the reproductive tract.",
+                "Incidence is very high in the 15–24 years age group. Prevention principles: (i) avoid sex with unknown/multiple partners, (ii) always use condoms during coitus, and (iii) consult a qualified doctor early if in doubt and complete treatment."
+              ]
+            },
+            {
+              "heading": "3.5 Infertility and Assisted Reproductive Technologies (ART)",
+              "pdf_page": 8,
+              "points": [
+                "Infertility is the inability to conceive or produce children even after 2 years of unprotected sexual cohabitation, due to physical, congenital, disease, drug, immunological, or psychological factors.",
+                "In India, females are often unfairly blamed for childlessness, though the problem frequently lies in the male partner.",
+                "In vitro fertilisation (IVF) followed by embryo transfer (ET), known as the test tube baby programme, fertilises ova and sperms in simulated laboratory conditions.",
+                "In ET: zygote or early embryo up to 8 blastomeres is transferred into the fallopian tube (ZIFT — Zygote Intra Fallopian Transfer); embryos with more than 8 blastomeres are transferred into the uterus (IUT — Intra Uterine Transfer). Embryos from in-vivo fertilisation can also be transferred.",
+                "GIFT (Gamete Intra Fallopian Transfer): transfer of a donor ovum into the fallopian tube of a female who cannot produce an ovum but can support fertilisation and development.",
+                "ICSI (Intra Cytoplasmic Sperm Injection): a sperm is directly injected into the ovum in the laboratory to form an embryo.",
+                "AI (Artificial Insemination) / IUI (Intra-Uterine Insemination): semen from husband or healthy donor is artificially introduced into the vagina or uterus to treat inability to inseminate or very low sperm counts.",
+                "Limitations of ART include requirement of specialised professionals, expensive instrumentation, limited availability, high cost, and emotional/religious/social deterrents; legal adoption of orphaned/destitute children is permitted and encouraged."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Medical Termination of Pregnancy (MTP)",
+              "definition": "Intentional or voluntary termination of pregnancy before full term, also known as induced abortion.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Sexually Transmitted Infections (STIs)",
+              "definition": "Infections or diseases transmitted through sexual intercourse, also referred to as venereal diseases (VD) or reproductive tract infections (RTI).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Infertility",
+              "definition": "Inability to conceive or produce children even after 2 years of unprotected sexual cohabitation.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "In Vitro Fertilisation (IVF)",
+              "definition": "Fertilisation outside the body in almost similar conditions as that in the body, followed by embryo transfer (ET), popularly known as the test tube baby programme.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "ZIFT and IUT",
+              "definition": "ZIFT (Zygote Intra Fallopian Transfer) is transfer of zygote or early embryos up to 8 blastomeres into the fallopian tube; IUT (Intra Uterine Transfer) is transfer of embryos with more than 8 blastomeres into the uterus.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "GIFT and ICSI",
+              "definition": "GIFT (Gamete Intra Fallopian Transfer) is transfer of a donor ovum into the fallopian tube of a female who cannot produce one; ICSI (Intra Cytoplasmic Sperm Injection) is direct injection of a sperm into an ovum in the laboratory to form an embryo.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Abortions can only be induced medically (MTP) and cannot occur naturally.",
+              "correction": "Abortions can happen spontaneously too (miscarriage) without any intentional medical intervention (NCERT Exercise Q.11a).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "Infertility is always due to abnormalities or defects in the female partner.",
+              "correction": "Infertility can be due to defects in either the male or female partner (or both); in fact, more often than not, the problem lies in the male partner (NCERT Exercise Q.11b).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "All sexually transmitted diseases (STDs/STIs) are completely curable.",
+              "correction": "Except for hepatitis-B, genital herpes, and HIV infections, other STIs are completely curable if detected early and treated properly (NCERT Exercise Q.12b).",
+              "pdf_page": 10
+            },
+            {
+              "misconception": "In Embryo Transfer (ET) techniques, embryos are always transferred into the uterus.",
+              "correction": "Zygotes or early embryos with up to 8 blastomeres are transferred into the fallopian tube (ZIFT), whereas only embryos with more than 8 blastomeres are transferred into the uterus (IUT) (NCERT Exercise Q.12d).",
+              "pdf_page": 10
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Section 3.3",
+              "pdf_page": 6,
+              "exact_heading": "3.3 MEDICAL TERMINATION OF PREGNANCY (MTP)",
+              "problem": "Explain the key provisions and statutory grounds of the Medical Termination of Pregnancy (Amendment) Act, 2017.",
+              "given": "India legalised MTP in 1971 and amended it in 2017 to reduce illegal abortions and consequent maternal mortality and morbidity.",
+              "formula": "Gestational age threshold -> Required medical practitioner opinion + Statutory ground.",
+              "substitution": "1. Within first 12 weeks: Pregnancy may be terminated on the opinion of one registered medical practitioner. 2. More than 12 weeks but fewer than 24 weeks: Two registered medical practitioners must form an opinion in good faith that the required grounds exist.",
+              "calculation": "Grounds: (i) Continuation would involve risk to the life of the pregnant woman or grave injury to her physical or mental health; or (ii) Substantial risk that the child, if born, would suffer from serious physical or mental abnormalities.",
+              "finalAnswer": "MTP is permitted up to 12 weeks with 1 RMP's opinion and between 12 and 24 weeks with 2 RMPs' good-faith opinion on grounds of maternal life/health risk or substantial foetal abnormality.",
+              "unit": "Board Exam Solution (3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Timeline: 0–12 weeks (1 RMP, safe) -> 12–24 weeks (2 RMPs, riskier)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.10",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "What are the measures one has to take to prevent from contracting STDs?",
+              "given": "STIs/STDs have high incidence among ages 15–24 years and can cause severe complications like PID, infertility, and ectopic pregnancies if untreated.",
+              "formula": "Three simple preventive principles from NCERT Section 3.4.",
+              "substitution": "1. Avoid sex with unknown partners or multiple partners. 2. Always try to use condoms during coitus. 3. In case of doubt, consult a qualified doctor for early detection and get complete treatment if diagnosed with an infection.",
+              "calculation": "Additionally, avoiding sharing of injection needles/surgical instruments and ensuring screened blood transfusions prevent blood-borne STIs such as hepatitis-B and HIV.",
+              "finalAnswer": "Contracting STDs can be prevented by avoiding sex with unknown/multiple partners, always using condoms during coitus, and seeking early medical diagnosis and complete treatment when in doubt.",
+              "unit": "Board Exam Solution (2–3 Marks)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step STI shield: Partner safety + Condom use + Early doctor check-up."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.9",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "Suggest some methods to assist infertile couples to have children.",
+              "given": "Infertile couples who cannot conceive even after 2 years of unprotected cohabitation and cannot be cured by corrective treatment at infertility clinics.",
+              "formula": "Assisted Reproductive Technologies (ART) pathway matched to the specific infertility cause.",
+              "substitution": "1. IVF-ET (Test tube baby): Ova and sperms fertilised in vitro; zygote/embryo up to 8 blastomeres transferred to fallopian tube (ZIFT) and >8 blastomeres to uterus (IUT). 2. GIFT: Donor ovum transferred into fallopian tube of a female unable to produce ova. 3. ICSI: Sperm directly injected into ovum in the laboratory. 4. AI / IUI: Semen from husband/donor artificially introduced into vagina or uterus (for male insemination failure or low sperm count).",
+              "calculation": "Where ART is inaccessible or unaffordable, legal adoption of orphaned/destitute children is one of the best methods for couples seeking parenthood.",
+              "finalAnswer": "Infertile couples can be assisted through ART methods — IVF-ET (ZIFT and IUT), GIFT, ICSI, and AI/IUI — or through legal adoption.",
+              "unit": "Board Exam Solution (3–5 Marks)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "ART decision tree: Block/general -> IVF-ET (ZIFT <=8 cells, IUT >8 cells); No ovum -> GIFT; Low sperm/insemination issue -> ICSI or AI/IUI."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 3, Exercise Q.11 & Q.12",
+              "pdf_page": 10,
+              "exact_heading": "EXERCISES",
+              "problem": "Evaluate and correct: (a) Abortions could happen spontaneously too (True/False). (b) Infertility is always due to defects in the female partner (True/False). (c) All sexually transmitted diseases are completely curable (Correct the statement). (d) In E.T. techniques, embryos are always transferred into the uterus (Correct the statement).",
+              "given": "NCERT Exercise Q.11(a), Q.11(b), Q.12(b), and Q.12(d).",
+              "formula": "Direct verification against NCERT Sections 3.3, 3.4, and 3.5.",
+              "substitution": "Q.11(a): True — spontaneous abortions (miscarriages) can occur naturally due to internal/medical factors. Q.11(b): False — infertility can be due to defects in either male or female partner (often the male partner). Q.12(b): Correction — Except for hepatitis-B, genital herpes, and HIV infections, other STDs are completely curable if detected early and treated properly. Q.12(d): Correction — In E.T., embryos up to 8 blastomeres are transferred into the fallopian tube (ZIFT), while embryos with more than 8 blastomeres are transferred into the uterus (IUT).",
+              "calculation": "Each statement tests a high-frequency board-exam trap involving absolute words ('always', 'all') and blastomere-stage transfer sites.",
+              "finalAnswer": "11(a) True; 11(b) False (often male partner too); 12(b) Except hepatitis-B, genital herpes, and HIV, other STDs are curable if detected early; 12(d) Up to 8 blastomeres go to fallopian tube (ZIFT) and >8 blastomeres go to uterus (IUT).",
+              "unit": "Board Exam Solution (4 Marks)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Watch out for absolute traps ('always', 'all') in True/False and statement-correction questions."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are second-trimester MTPs considered much riskier than first-trimester MTPs?",
+              "answer": "MTPs are relatively safe during the first trimester (up to 12 weeks of pregnancy); beyond 12 weeks (second trimester), the foetus is more developed and closely associated with maternal tissues, making termination much riskier.",
+              "difficulty": "easy",
+              "pdf_page": 6
+            },
+            {
+              "question": "Why do STIs often remain undetected for long in females, and what complications can result?",
+              "answer": "Early symptoms of STIs are minor (itching, discharge, slight pain, swellings) and infected females are often asymptomatic; combined with social stigma, this delays detection and can lead to pelvic inflammatory diseases (PID), abortions, still births, ectopic pregnancies, infertility, or cancer of the reproductive tract.",
+              "difficulty": "medium",
+              "pdf_page": 7
+            },
+            {
+              "question": "State two non-sexual modes of transmission for Hepatitis-B and HIV.",
+              "answer": "Sharing of injection needles or surgical instruments with infected persons, transfusion of infected blood, or transmission from an infected mother to the foetus.",
+              "difficulty": "easy",
+              "pdf_page": 7
+            },
+            {
+              "question": "When is Artificial Insemination (AI) / IUI recommended over GIFT?",
+              "answer": "AI (introducing semen into the vagina or uterus as IUI) is recommended when infertility is due to the inability of the male partner to inseminate the female or very low sperm counts in ejaculates, whereas GIFT is used when a female cannot produce an ovum but can provide a suitable environment for fertilisation and development.",
+              "difficulty": "medium",
+              "pdf_page": 8
+            }
+          ],
+          "success_criteria": [
+            "Explain MTP, its legalisation in 1971, first-trimester safety, and the exact provisions and grounds of the MTP (Amendment) Act, 2017.",
+            "List common STIs, identify the three non-curable STIs, explain complications of delayed treatment, and state the three prevention principles.",
+            "Distinguish clearly between IVF-ET (ZIFT vs IUT), GIFT, ICSI, and AI/IUI based on the specific infertility condition."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When natural agricultural crops face severe drought or pests, scientists use advanced laboratory grafting and tissue culture. Similarly, when natural conception fails, Assisted Reproductive Technologies step in like high-precision laboratory engineering to create new beginnings.",
+            "simple_rule_of_thumb": "Early diagnosis of STIs and timely medical intervention save future fertility and life.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "MTP (induced abortion) is legalised in India (1971) to terminate unwanted pregnancies (unprotected coitus, contraceptive failure, rape) or medically harmful pregnancies; safest in first trimester (up to 12 weeks).",
+              "diagram_title": "MTP Safety Window Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"0 to 12 Weeks (Trimester 1)\"] --> B[\"Safest / 1 Doctor Required\"]\n  C[\"12 to 24 Weeks\"] --> D[\"Strict Grounds / 2 Doctors Required\"]",
+              "what_to_explain": "Notice how medical safety and legal permissions shift strictly based on gestational weeks.",
+              "timing_and_cue": "Step 1: Draw timeline blocks from 0 to 24 weeks",
+              "easy_analogy": "Like checking expiry dates on packaged food; earlier action prevents severe poisoning.",
+              "search_image_query": "MTP timeline pregnancy weeks india",
+              "search_video_query": "animated short video MTP procedure and legality"
+            },
+            {
+              "concept_title": "MTP (Amendment) Act, 2017: termination up to 12 weeks needs 1 registered medical practitioner; >12 to <24 weeks needs good-faith opinion of 2 registered medical practitioners on specified maternal or foetal grounds.",
+              "diagram_title": "MTP Act 2017 Practitioner Requirements",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Gestational Age | Medical Opinion Required | Legal Grounds\nUp to 12 Weeks | 1 Registered Doctor | Routine / Request\n12 to 24 Weeks | 2 Registered Doctors | Foetal Abnormality / Risk to Mother",
+              "what_to_explain": "Compare how practitioner oversight increases as the pregnancy timeline extends.",
+              "timing_and_cue": "Step 1: Present threshold table",
+              "easy_analogy": "Like requiring one key for a savings locker, but dual authorization for high-security vault access.",
+              "search_image_query": "MTP amendment act 2017 rules",
+              "search_video_query": "animated short video MTP amendment act"
+            },
+            {
+              "concept_title": "STIs (VD/RTI) include gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, and HIV; all except hepatitis-B, genital herpes, and HIV are completely curable if detected early.",
+              "diagram_title": "Curable vs Incurable STIs Split",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Infections Included | Treatment Outcome\nCurable STIs | Gonorrhoea, Syphilis, Chlamydia | 100% Curable if Early\nIncurable STIs | Hepatitis-B, Genital Herpes, HIV | Manageable / Life-long",
+              "what_to_explain": "Distinguish clearly between bacterial/parasitic infections that are completely curable and viral infections requiring lifelong management.",
+              "timing_and_cue": "Step 1: Split board into two columns",
+              "easy_analogy": "Like catching a minor kitchen fire with water versus dealing with an electrical wiring hazard.",
+              "search_image_query": "sexually transmitted infections list chart",
+              "search_video_query": "animated short video STIs curable and incurable"
+            },
+            {
+              "concept_title": "Untreated STIs (often asymptomatic in females and delayed by social stigma) cause PID, abortions, still births, ectopic pregnancies, infertility, or reproductive tract cancer; incidence is very high in 15–24 years.",
+              "diagram_title": "Pathology of Untreated STIs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Untreated STI\"] --> B[\"Pelvic Inflammatory Disease (PID)\"]\n  A --> C[\"Ectopic Pregnancies\"]\n  A --> D[\"Infertility & Cancer\"]\n  A --> E[\"Stillbirths & Abortions\"]",
+              "what_to_explain": "Trace how hidden symptoms and social hesitation snowball into severe reproductive complications.",
+              "timing_and_cue": "Step 1: Connect root cause to cascading failure branches",
+              "easy_analogy": "Like ignoring a small rust spot on a car chassis until the entire axle snaps.",
+              "search_image_query": "complications of untreated STI PID",
+              "search_video_query": "animated short video complications of STIs"
+            },
+            {
+              "concept_title": "Infertility is inability to conceive or produce children even after 2 years of unprotected sexual cohabitation; causes may be physical, congenital, diseases, drugs, immunological, or psychological (often in the male partner).",
+              "diagram_title": "Infertility Diagnostic Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Infertility Causes\"] --> B[\"Physical & Congenital\"]\n  A --> C[\"Immunological & Hormonal\"]\n  A --> D[\"Psychological & Drugs\"]\n  A --> E[\"Male or Female Partner Factors\"]",
+              "what_to_explain": "Review all multidimensional causes behind childlessness, noting that evaluation applies equally to both partners.",
+              "timing_and_cue": "Step 1: Draw multifactorial diagnostic wheel",
+              "easy_analogy": "Like troubleshooting why a complex circuit fails; checking power supply, wiring, and switches on both ends.",
+              "search_image_query": "infertility causes male female medical chart",
+              "search_video_query": "animated short video causes of infertility"
+            },
+            {
+              "concept_title": "ART options: IVF-ET (test tube baby: ZIFT up to 8 blastomeres, IUT >8 blastomeres), in-vivo embryo transfer, GIFT (donor ovum into fallopian tube), ICSI (direct sperm injection into ovum), AI and IUI (semen into vagina or uterus); legal adoption is a key alternative.",
+              "diagram_title": "Assisted Reproductive Technologies (ART) Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"ART Options\"] --> B[\"IVF-ET\"]\n  B --> C[\"ZIFT (<= 8 Blastomeres)\"]\n  B --> D[\"IUT (> 8 Blastomeres)\"]\n  A --> E[\"GIFT (Donor Ovum)\"]\n  A --> F[\"ICSI (Direct Sperm Injection)\"]\n  A --> G[\"AI & IUI (Artificial Insemination)\"]",
+              "what_to_explain": "Map out every high-tech medical procedure used when natural gamete transport and fertilization fail.",
+              "timing_and_cue": "Step 1: Flowchart ART procedures with clear cellular distinctions",
+              "easy_analogy": "Like assembling delicate microchips in a sterile cleanroom when automated manufacturing stops.",
+              "search_image_query": "assisted reproductive technology IVF ZIFT GIFT ICSI",
+              "search_video_query": "animated short video IVF ZIFT GIFT ICSI procedures"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

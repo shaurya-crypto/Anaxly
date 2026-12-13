@@ -72,7 +72,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for cash payment ≤ cash available (always debit balance); 1 mark for bank overdraft causing credit balance in Bank column."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 4: Recording of Transactions - II\"] --> B[\"Special Purpose Books & Cash Books\"]\n  A --> C[\"Petty Cash Book (Imprest System)\"]\n  A --> D[\"Purchases & Sales Daybooks\"]\n  A --> E[\"Journal Proper & Ledger Balancing\"]\n  B --> B1[\"Single Column Cash Book\"]\n  B --> B2[\"Double Column Cash Book (Contra 'C')\"]\n  C --> C1[\"Fixed Imprest Amount\"]\n  C --> C2[\"Analytical Expense Columns\"]\n  D --> D1[\"Purchases & Returns Books\"]\n  D --> D2[\"Sales & Returns Books with GST\"]\n  E --> E1[\"Opening, Adjustment & Rectification\"]\n  E --> E2[\"Final Ledger Balancing c/d and b/d\"]"
       },
       "modules": [
         {
@@ -245,6 +246,73 @@
             "Correctly identify and mark Contra Entries ('C') and exclude non-cash/credit transactions and cash discounts.",
             "Handle opening Bank Overdraft balances, delayed cheque deposits, and cheque dishonour entries without error.",
             "Post non-contra Cash Book entries to their respective Ledger accounts on the correct sides."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a busy kirana store owner maintains separate notebooks for udhar purchases, cash sales, and bank deposits instead of one messy diary, businesses use Subsidiary Books. The Double Column Cash Book acts like your UPI wallet combined with physical cash drawer, handling both instantly!",
+            "simple_rule_of_thumb": "Subsidiary books handle repetitive transactions; contra entries ('C') never leave the cash-bank family.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Sub-division of Journal into Special Journals (Daybooks / Subsidiary Books) for repetitive transactions",
+              "diagram_title": "Flow of Business Transactions to Special Journals",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Business Transactions\"] --> B{\"Are they repetitive & same type?\"}\n  B -->|Yes| C[\"Subsidiary Books\"]\n  B -->|No| D[\"Journal Proper\"]\n  C --> C1[\"Cash Book\"]\n  C --> C2[\"Purchases Book\"]\n  C --> C3[\"Sales Book\"]\n  C --> C4[\"Return Books\"]",
+              "what_to_explain": "Notice how high-frequency transactions bypass the main journal to save accounting time.",
+              "timing_and_cue": "Step 1: Draw flowchart before explaining specific books.",
+              "easy_analogy": "Sorting mail into different departmental trays instead of reading every letter on one desk.",
+              "search_image_query": "subsidiary books flowchart accounting",
+              "search_video_query": "animated short video special purpose books accounting"
+            },
+            {
+              "concept_title": "Cash Book as both a Book of Original Entry (Journal) and a Ledger Account",
+              "diagram_title": "Dual Nature of Cash Book",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Aspect | As a Journal (Book of Original Entry) | As a Ledger Account\nRows: \"Recording\" | \"First recording from source vouchers\" | \"Takes form of Cash/Bank Account\"|\"Balancing\" | \"Not balanced here\" | \"Balanced regularly as c/d and b/d\"|\"Ledger Posting\" | \"Not posted again to Ledger\" | \"No separate Cash Account needed in Ledger\"",
+              "what_to_explain": "See how the Cash Book saves double work by playing the role of both journal and ledger.",
+              "timing_and_cue": "Step 2: Contrast journal vs ledger dual identity.",
+              "easy_analogy": "A hybrid vehicle that runs on both petrol and electricity.",
+              "search_image_query": "cash book format accounting",
+              "search_video_query": "animated short video cash book double entry"
+            },
+            {
+              "concept_title": "Single Column Cash Book format, recording, balancing, and ledger posting",
+              "diagram_title": "Single Column Cash Book Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "t_account",
+              "what_to_make": "Columns: Date | Receipts (Dr.) | L.F. | Amount (₹) | Date | Payments (Cr.) | L.F. | Amount (₹)\nRows: \"2023 Apr 1\" | \"Balance b/d\" | \"-\" | \"10,000\" | \"Apr 5\" | \"Purchases A/c\" | \"-\" | \"2,000\"|\"Apr 10\" | \"Sales A/c\" | \"-\" | \"5,000\" | \"Apr 30\" | \"Balance c/d\" | \"-\" | \"13,000\"|\"Total\" | \"-\" | \"-\" | \"15,000\" | \"Total\" | \"-\" | \"-\" | \"15,000\"",
+              "what_to_explain": "All cash inflows sit on the debit side and cash outflows on the credit side.",
+              "timing_and_cue": "Step 3: Walk through debit receipts and credit payments.",
+              "easy_analogy": "Your physical pocket wallet tracking money coming in and going out.",
+              "search_image_query": "single column cash book format",
+              "search_video_query": "animated short video single column cash book"
+            },
+            {
+              "concept_title": "Double Column Cash Book (Cash and Bank columns), Pay-in-slip, Bearer, Order, and Crossed Cheques",
+              "diagram_title": "Double Column Cash Book Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "t_account",
+              "what_to_make": "Columns: Date | Particulars | L.F. | Cash (₹) | Bank (₹) | Date | Particulars | L.F. | Cash (₹) | Bank (₹)\nRows: \"Apr 1\" | \"Capital A/c\" | \"-\" | \"20,000\" | \"50,000\" | \"Apr 4\" | \"Rent A/c\" | \"-\" | \"5,000\" | \"-\"|\"Apr 10\" | \"Cash A/c (C)\" | \"C\" | \"-\" | \"10,000\" | \"Apr 10\" | \"Bank A/c (C)\" | \"C\" | \"10,000\" | \"-\"",
+              "what_to_explain": "Notice how cash and bank transactions live side-by-side in separate columns.",
+              "timing_and_cue": "Step 4: Introduce the bank column alongside cash.",
+              "easy_analogy": "Maintaining two pockets in your jeans: one for physical cash, one for your smartphone bank app.",
+              "search_image_query": "double column cash book format",
+              "search_video_query": "animated short video double column cash book"
+            },
+            {
+              "concept_title": "Contra Entries ('C'), Bank Overdraft (credit opening/closing bank balance), Cheque deposited on a later date, and Dishonour of Cheque",
+              "diagram_title": "Contra Entry Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Cash Deposited into Bank\"] --> B[\"Debit Bank Column\"]\n  A --> C[\"Credit Cash Column\"]\n  B --> D[\"Mark 'C' in L.F.\"]\n  C --> D[\"Mark 'C' in L.F.\"]",
+              "what_to_explain": "A contra entry affects both cash and bank accounts internally, so no ledger posting is required.",
+              "timing_and_cue": "Step 5: Emphasize why contra entries get a 'C' mark.",
+              "easy_analogy": "Transferring cash from your left pocket to your right pocket—total wealth doesn't change.",
+              "search_image_query": "contra entry cash book accounting",
+              "search_video_query": "animated short video contra entries cash book"
+            }
           ]
         },
         {
@@ -373,6 +441,73 @@
             "Calculate closing petty cash balance and exact reimbursement under the Imprest System.",
             "Pass journal entries and post periodic totals from the Petty Cash Book to the Petty Cash Account and Expense Accounts.",
             "Balance Simple and Double Column Cash Books accurately and carry forward opening balances."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like parents give children fixed pocket money (imprest) for auto fares and pens rather than asking for corporate budget approval every time, businesses use an Imprest Petty Cash Book for small tea and stationery expenses!",
+            "simple_rule_of_thumb": "Petty cash runs on the imprest system: spend small, claim exact reimbursement at month-end.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Purpose of Petty Cash Book for small, repetitive expenses (conveyance, cartage, postage, stationery)",
+              "diagram_title": "Petty Expenses Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Petty Cash))\n    Conveyance\n    Cartage\n    Postage\n    Stationery\n    Refreshments",
+              "what_to_explain": "See how minor, recurring expenses are isolated from the main cash book.",
+              "timing_and_cue": "Step 1: List out typical petty expenses.",
+              "easy_analogy": "Keeping coin change in a desk drawer for chai and courier charges.",
+              "search_image_query": "petty cash expenses list",
+              "search_video_query": "animated short video petty cash book"
+            },
+            {
+              "concept_title": "Imprest System: fixed imprest amount, periodic expenditure, and exact reimbursement",
+              "diagram_title": "Imprest System Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Start of Period: Fixed Imprest ₹5,000\"] --> B[\"Minor Expenses Paid Out\"]\n  B --> C[\"End of Period: Spent ₹3,800\"]\n  C --> D[\"Reimbursement Received: Exact ₹3,800\"]\n  D --> E[\"Imprest Restored to ₹5,000\"]",
+              "what_to_explain": "Notice how the petty cashier always starts the new period with the exact same fixed float.",
+              "timing_and_cue": "Step 2: Trace the replenishment cycle.",
+              "easy_analogy": "A Metro smart card auto-top-up that restores balance to ₹500 every time it drops.",
+              "search_image_query": "imprest system petty cash flowchart",
+              "search_video_query": "animated short video imprest system accounting"
+            },
+            {
+              "concept_title": "Analytical Petty Cash Book columns (Receipts, Date, Particulars, Voucher No., Total Paid, Analysis columns, Miscellaneous)",
+              "diagram_title": "Analytical Petty Cash Book Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "t_account",
+              "what_to_make": "Columns: Receipts | Date | Particulars | V.No. | Total Paid | Postage | Conveyance | Stationery\nRows: \"5,000\" | \"May 1\" | \"Cash received\" | \"-\" | \"-\" | \"-\" | \"-\" | \"-\"|\"-\" | \"May 3\" | \"Auto fare\" | \"V1\" | \"100\" | \"-\" | \"100\" | \"-\"|\"-\" | \"May 5\" | \"Stamps\" | \"V2\" | \"200\" | \"200\" | \"-\" | \"-\"",
+              "what_to_explain": "Each expense is automatically sorted into its specific analytical column for easy ledger posting.",
+              "timing_and_cue": "Step 3: Show analytical distribution columns.",
+              "easy_analogy": "An organizer box with separate labeled slots for paperclips, stamps, and pens.",
+              "search_image_query": "analytical petty cash book format",
+              "search_video_query": "animated short video analytical petty cash book"
+            },
+            {
+              "concept_title": "Advantages: Saving chief cashier's time, effective cash control, convenient recording under Materiality Principle",
+              "diagram_title": "Benefits of Petty Cash",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Advantages of Petty Cash Book\"] --> B[\"Saves Chief Cashier Time\"]\n  A --> C[\"Effective Internal Control\"]\n  A --> D[\"Materiality Principle Compliance\"]\n  A --> E[\"Easy Ledger Summarization\"]",
+              "what_to_explain": "Review why segregating petty cash protects main cash assets from fraud and clutter.",
+              "timing_and_cue": "Step 4: Highlight time-saving and control benefits.",
+              "easy_analogy": "Delegating buying office snacks to an intern so the manager can focus on big client deals.",
+              "search_image_query": "advantages of petty cash book",
+              "search_video_query": "animated short video advantages of petty cash"
+            },
+            {
+              "concept_title": "Posting from Petty Cash Book (debiting individual expense accounts with periodic totals, crediting Petty Cash A/c) and Balancing of Cash Book",
+              "diagram_title": "Petty Cash Periodic Posting",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Column Totals at Month-End\"] --> B[\"Debit Respective Expense Accounts\"]\n  A --> C[\"Credit Petty Cash Account\"]",
+              "what_to_explain": "Instead of posting daily, we post monthly totals to respective ledger accounts.",
+              "timing_and_cue": "Step 5: Explain periodic summary posting to ledger.",
+              "easy_analogy": "Bulk-ordering monthly groceries rather than recording every single onion purchase in your main ledger.",
+              "search_image_query": "ledger posting from petty cash book",
+              "search_video_query": "animated short video ledger posting petty cash"
+            }
           ]
         },
         {
@@ -525,6 +660,73 @@
             "Compute net invoice and return amounts after deducting trade discounts and adding CGST/SGST or IGST where applicable.",
             "Prepare Purchases, Purchases Return, Sales, and Sales Return Books in proper NCERT format.",
             "Post daily party entries and monthly totals to the correct sides of Ledger accounts."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you buy bulk stock on credit from a wholesaler, you enter it in the Purchases Book, not the cash book. If some items are defective and you return them, you issue a Debit Note like returning a wrong shirt to Myntra!",
+            "simple_rule_of_thumb": "Subsidiary trade books record credit transactions of goods only, supported by Debit and Credit Notes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Purchases (Journal) Book: credit purchases of goods only (excluding cash purchases and credit purchases of fixed assets)",
+              "diagram_title": "Purchases Book Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"All Purchases\"] --> B{\"Is it credit purchase of goods?\"}\n  B -->|Yes| C[\"Recorded in Purchases Book\"]\n  B -->|No| D{\"Is it cash purchase?\"}\n  D -->|Yes| E[\"Recorded in Cash Book\"]\n  D -->|No| F[\"Fixed Asset credit goes to Journal Proper\"]",
+              "what_to_explain": "Only credit purchases of trading merchandise enter the Purchases Book.",
+              "timing_and_cue": "Step 1: Define what qualifies as goods vs assets.",
+              "easy_analogy": "A shoe store recording wholesale sneaker deliveries on udhar.",
+              "search_image_query": "purchases book format accounting",
+              "search_video_query": "animated short video purchases day book"
+            },
+            {
+              "concept_title": "Purchases Return (Return Outwards) Book & Debit Note as source document",
+              "diagram_title": "Purchases Return & Debit Note Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Goods Returned to Supplier\"] --> B[\"Issue Debit Note\"]\n  B --> C[\"Record in Purchases Return Book\"]\n  C --> D[\"Post to Supplier's Account (Dr.)\"]",
+              "what_to_explain": "Notice how returning goods results in debiting the supplier's account using a Debit Note.",
+              "timing_and_cue": "Step 2: Explain the Debit Note source document.",
+              "easy_analogy": "Returning a cracked coffee mug to Amazon and generating a return receipt.",
+              "search_image_query": "purchases return book debit note",
+              "search_video_query": "animated short video purchases return book"
+            },
+            {
+              "concept_title": "Sales (Journal) Book: credit sales of merchandise only (excluding cash sales and credit sales of fixed assets)",
+              "diagram_title": "Sales Book Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "t_account",
+              "what_to_make": "Columns: Date | Particulars (Name of Customer) | Inward Invoice No. | L.F. | Amount (₹)\nRows: \"2023 May 2\" | \"M/s Sharma Traders\" | \"101\" | \"-\" | \"15,000\"|\"May 15\" | \"M/s Gupta & Co.\" | \"102\" | \"-\" | \"25,000\"|\"May 31\" | \"Total Credit Sales\" | \"-\" | \"-\" | \"40,000\"",
+              "what_to_explain": "All credit sales of goods are accumulated here before periodic ledger posting.",
+              "timing_and_cue": "Step 3: Walk through the sales daybook columns.",
+              "easy_analogy": "A wholesale cloth merchant recording credit dispatches to retail shops.",
+              "search_image_query": "sales book format accounting",
+              "search_video_query": "animated short video sales day book"
+            },
+            {
+              "concept_title": "Sales Return (Return Inwards) Book & Credit Note as source document",
+              "diagram_title": "Sales Return & Credit Note Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Goods Returned by Customer\"] --> B[\"Issue Credit Note\"]\n  B --> C[\"Record in Sales Return Book\"]\n  C --> D[\"Post to Customer's Account (Cr.)\"]",
+              "what_to_explain": "When customers return goods, we issue a Credit Note and reduce their receivable balance.",
+              "timing_and_cue": "Step 4: Connect Credit Note to Sales Return.",
+              "easy_analogy": "A store issuing a credit voucher when a customer brings back a mismatched dress.",
+              "search_image_query": "sales return book credit note",
+              "search_video_query": "animated short video sales return book"
+            },
+            {
+              "concept_title": "Trade Discount calculation (deducted before recording net invoice amount) and Analytical Subsidiary Books with CGST, SGST, and IGST",
+              "diagram_title": "Invoice Calculation with Trade Discount & GST",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Calculation Step | Description | Amount (₹)\nRows: \"Step 1\" | \"List Price of Goods\" | \"10,000\"|\"Step 2\" | \"Less: Trade Discount (10%)\" | \"1,000\"|\"Step 3\" | \"Net Taxable Value\" | \"9,000\"|\"Step 4\" | \"Add: CGST (9%) & SGST (9%)\" | \"1,620\"|\"Step 5\" | \"Total Invoice Amount\" | \"10,620\"",
+              "what_to_explain": "Notice how trade discount is deducted from list price before computing GST taxes.",
+              "timing_and_cue": "Step 5: Explain trade discount vs GST sequence.",
+              "easy_analogy": "Getting a festive discount coupon at a mall and paying GST only on the discounted bill total.",
+              "search_image_query": "trade discount and gst accounting",
+              "search_video_query": "animated short video trade discount gst entries"
+            }
           ]
         },
         {
@@ -637,6 +839,73 @@
             "Post entries from all six subsidiary books into the Ledger without omissions or side reversals.",
             "Balance Personal and Real accounts using 'Balance c/d' and 'Balance b/d', and close Nominal accounts properly.",
             "Solve comprehensive multi-book problems like NCERT Q17 and Q18 with full accuracy."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "The Journal Proper is the accountant's miscellaneous catch-all drawer where odd items go—like opening balances at year start, fixing past errors, or purchasing office machinery on udhar.",
+            "simple_rule_of_thumb": "Journal Proper handles everything that doesn't fit into cash books or specialized daybooks.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Journal Proper (Journal Residual): Opening entries, Adjustment entries, Rectification entries, Transfer/Closing entries, and Other entries",
+              "diagram_title": "Five Categories of Journal Proper",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Journal Proper))\n    Opening Entries\n    Adjustment Entries\n    Rectification Entries\n    Transfer Entries\n    Other Residual Entries",
+              "what_to_explain": "See the five specific domains handled exclusively by the Journal Proper.",
+              "timing_and_cue": "Step 1: Categorize the five entry types.",
+              "easy_analogy": "A miscellaneous utility drawer in your kitchen for keys, tape, and batteries.",
+              "search_image_query": "journal proper entries classification",
+              "search_video_query": "animated short video journal proper accounting"
+            },
+            {
+              "concept_title": "Other entries in Journal Proper: discount cancellation on cheque dishonour, credit purchase/sale of assets, drawings of goods, free samples, bills of exchange, consignment/joint venture, loss by fire/theft",
+              "diagram_title": "Residual Transactions in Journal Proper",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Special Residual Transactions\"] --> B[\"Credit Purchase of Fixed Assets\"]\n  A --> C[\"Goods given as Free Samples\"]\n  A --> D[\"Loss by Fire or Theft\"]\n  A --> E[\"Discount Cancellation on Dishonour\"]",
+              "what_to_explain": "Non-routine transactions such as asset purchases on credit are recorded here.",
+              "timing_and_cue": "Step 2: List unusual entries like fire loss or samples.",
+              "easy_analogy": "Insurance claim documentation for unexpected damages in a warehouse.",
+              "search_image_query": "special entries in journal proper",
+              "search_video_query": "animated short video residual journal entries"
+            },
+            {
+              "concept_title": "Integration of Cash Book, Purchases/Sales Books, Return Books, and Journal Proper into Ledger",
+              "diagram_title": "Multi-Book Ledger Integration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cash Book\"] --> D[\"General Ledger Accounts\"]\n  B[\"Purchases & Sales Books\"] --> D\n  C[\"Return Books & Journal Proper\"] --> D\n  D --> E[\"Trial Balance Preparation\"]",
+              "what_to_explain": "All subsidiary books ultimately converge into the general ledger to prepare the trial balance.",
+              "timing_and_cue": "Step 3: Connect subsidiary books to ledger posting.",
+              "easy_analogy": "Various streams flowing into a single main river before reaching the ocean.",
+              "search_image_query": "ledger posting from subsidiary books",
+              "search_video_query": "animated short video ledger integration accounting"
+            },
+            {
+              "concept_title": "Balancing of Accounts: 'Balance c/d' on shorter side and 'Balance b/d' on opposite side",
+              "diagram_title": "Ledger Balancing Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "t_account",
+              "what_to_make": "Columns: Date | Particulars | JF | Amount (₹) | Date | Particulars | JF | Amount (₹)\nRows: \"May 1\" | \"To Balance b/d\" | \"-\" | \"10,000\" | \"May 15\" | \"By Cash A/c\" | \"-\" | \"4,000\"|\"-\" | \"-\" | \"-\" | \"-\" | \"May 31\" | \"By Balance c/d\" | \"-\" | \"6,000\"|\"Total\" | \"-\" | \"-\" | \"10,000\" | \"Total\" | \"-\" | \"-\" | \"10,000\"",
+              "what_to_explain": "Notice how 'Balance c/d' closes the shorter side to make both sides equal.",
+              "timing_and_cue": "Step 4: Demonstrate balancing t-accounts.",
+              "easy_analogy": "Weighing scales: adding a balancing weight on the lighter side to achieve equilibrium.",
+              "search_image_query": "balancing ledger accounts accounting",
+              "search_video_query": "animated short video balancing accounts ledger"
+            },
+            {
+              "concept_title": "Debit Balance vs. Credit Balance; why Expense/Loss and Revenue/Gain accounts are closed rather than balanced",
+              "diagram_title": "Debit vs Credit Balances & Account Closing",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Account Type | Normal Balance | Treatment at Year-End\nRows: \"Asset / Expense\" | \"Debit Balance\" | \"Assets carried down (c/d); Expenses transferred to Trading/P&L\"|\"Liability / Capital / Revenue\" | \"Credit Balance\" | \"Liabilities carried down (c/d); Revenues transferred to Trading/P&L\"",
+              "what_to_explain": "Real and personal accounts are balanced forward, while nominal accounts are closed to Trading and Profit & Loss.",
+              "timing_and_cue": "Step 5: Distinguish between carrying down balances and closing nominal accounts.",
+              "easy_analogy": "Resetting your step counter to zero at midnight (nominal accounts) vs keeping your total bank savings intact (real accounts).",
+              "search_image_query": "debit balance credit balance closing accounts",
+              "search_video_query": "animated short video closing nominal accounts accounting"
+            }
           ]
         }
       ]

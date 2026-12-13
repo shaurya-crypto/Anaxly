@@ -8,9 +8,11 @@ import { motion, AnimatePresence } from 'motion/react'
 import { createClient } from '@/utils/supabase/client'
 import { sendEmailCode, verifyEmailCode, loginWithPassword } from './actions'
 import { completeOnboardingAction } from '@/app/onboarding/actions'
-import { Loader2, ArrowLeft, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react'
+import { Loader2, ArrowLeft, Check, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react'
 import { MailSentCard } from '@/components/auth/MailSentCard'
 import { triggerCompanionGuidance } from '@/components/mascot/companionEvents'
+import { toMarketingHomeUrl } from '@/lib/appUrls'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 interface SixDigitOtpInputProps {
   value: string
@@ -197,6 +199,9 @@ function LoginForm() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [infoMsg, setInfoMsg] = useState<string | null>(null)
   const [resendCooldown, setResendCooldown] = useState(0)
+  const [acceptedPolicies, setAcceptedPolicies] = useState(false)
+  const [policyError, setPolicyError] = useState(false)
+  const policyCheckboxRef = useRef<HTMLInputElement | null>(null)
 
   // Cooldown timer for resending OTP
   useEffect(() => {
@@ -248,8 +253,20 @@ function LoginForm() {
     })
   }, [router, supabase])
 
+  const requirePoliciesAccepted = (): boolean => {
+    if (acceptedPolicies) {
+      setPolicyError(false)
+      return true
+    }
+    setPolicyError(true)
+    setErrorMsg('Please confirm that you have read the Terms & Conditions and Privacy Policy.')
+    policyCheckboxRef.current?.focus()
+    return false
+  }
+
   // Handle Google OAuth
   const handleGoogleSignIn = async () => {
+    if (!requirePoliciesAccepted()) return
     try {
       setIsLoading(true)
       setErrorMsg(null)
@@ -273,6 +290,7 @@ function LoginForm() {
   // Handle Send Sign-in Code
   const handleSendCode = async (e?: React.FormEvent) => {
     if (e) e.preventDefault()
+    if (!requirePoliciesAccepted()) return
     if (!email || !email.includes('@')) {
       setErrorMsg('Please enter a valid email address.')
       return
@@ -329,6 +347,7 @@ function LoginForm() {
   // Handle Password Sign-in fallback
   const handlePasswordSignIn = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!requirePoliciesAccepted()) return
     if (!email || !password) {
       setErrorMsg('Please enter your email and password.')
       return
@@ -355,13 +374,74 @@ function LoginForm() {
     }
   }
 
+  const renderPolicyCheckbox = (inputId: string) => (
+    <label
+      htmlFor={inputId}
+      className={`mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs leading-relaxed transition-colors select-none ${
+        policyError && !acceptedPolicies
+          ? 'border-rose-300 bg-rose-50/70 text-rose-900'
+          : 'border-neutral-200/80 bg-white/70 text-neutral-600 hover:border-neutral-300 hover:bg-white'
+      }`}
+    >
+      <span className="relative mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+        <input
+          ref={policyCheckboxRef}
+          id={inputId}
+          type="checkbox"
+          checked={acceptedPolicies}
+          aria-required="true"
+          onChange={(e) => {
+            const checked = e.target.checked
+            setAcceptedPolicies(checked)
+            if (checked) {
+              setPolicyError(false)
+              setErrorMsg((prev) =>
+                prev === 'Please confirm that you have read the Terms & Conditions and Privacy Policy.' ? null : prev
+              )
+            }
+          }}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className="flex h-4 w-4 items-center justify-center rounded border border-neutral-300 bg-white text-white transition-colors peer-checked:border-[var(--accent-primary)] peer-checked:bg-[var(--accent-primary)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent-warm)] peer-focus-visible:ring-offset-1"
+        >
+          {acceptedPolicies && <Check className="h-3 w-3 stroke-[3]" />}
+        </span>
+      </span>
+      <span>
+        I have read the{' '}
+        <Link
+          href="/terms"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="font-medium text-[var(--ink-primary)] underline decoration-neutral-300 underline-offset-2 hover:decoration-[var(--ink-primary)]"
+        >
+          Terms &amp; Conditions
+        </Link>{' '}
+        and{' '}
+        <Link
+          href="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="font-medium text-[var(--ink-primary)] underline decoration-neutral-300 underline-offset-2 hover:decoration-[var(--ink-primary)]"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </span>
+    </label>
+  )
+
   return (
     <div className="flex min-h-screen w-full bg-[var(--canvas-base)] text-[var(--ink-primary)]">
       {/* Left Column: Form (45% - 50%) */}
       <div className="flex w-full flex-col justify-between p-8 md:w-1/2 md:p-12 lg:w-[46%] lg:p-16">
         {/* Brand Header */}
         <div className="flex items-center justify-between">
-          <Link href="/" className="font-serif text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
+          <Link href={toMarketingHomeUrl()} className="font-serif text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
             Anaxly
           </Link>
         </div>
@@ -441,6 +521,8 @@ function LoginForm() {
                       className="w-full rounded-2xl border border-neutral-200/90 bg-white px-4 py-3.5 text-sm text-neutral-900 placeholder:text-neutral-400 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-colors focus:border-neutral-900 focus:outline-none"
                     />
                   </div>
+
+                  {renderPolicyCheckbox('accept-policies-email')}
 
                   <button
                     id="email-continue-btn"
@@ -635,6 +717,8 @@ function LoginForm() {
                     />
                   </div>
 
+                  {renderPolicyCheckbox('accept-policies-password')}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -682,7 +766,7 @@ function LoginForm() {
       <div className="relative hidden md:block md:w-1/2 lg:w-[54%] overflow-hidden border-l border-neutral-200/60 bg-[var(--canvas-soft)]">
         {/* Editorial side artwork: /landing_images/hero-clouds-clean.jpg or /landing_images/classical-arch.jpg */}
         <Image
-          src="/landing_images/classical-arch.jpg"
+          src={cdnAssetUrl('/landing_images/classical-arch.jpg')}
           alt="Classical Italian arch overlooking golden sunlit hills"
           fill
           priority

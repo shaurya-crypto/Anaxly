@@ -70,7 +70,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for defining tariffs (price/tax mechanism); 1 mark for defining quotas (quantity ceiling); 1 mark for common objective (protecting domestic firms and saving foreign exchange)."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Indian Economy 1950-1990\"] --> B[\"Economic Systems & Planning\"]\nA --> C[\"Agricultural Development\"]\nA --> D[\"Industry & Trade Policy\"]\nB --> B1[\"Mixed Economy Model\"]\nB --> B2[\"Five Year Plan Goals\"]\nC --> C1[\"Land Reforms\"]\nC --> C2[\"Green Revolution\"]\nD --> D1[\"IPR 1956 & Licensing\"]\nD --> D2[\"Import Substitution\"]"
       },
       "modules": [
         {
@@ -248,6 +249,97 @@
             "Define all four Five Year Plan goals (Growth, Modernisation, Self-Reliance, Equity) accurately in NCERT language",
             "Compute and interpret the 1950–51 to 1990–91 sectoral GDP shifts (59.0% → 34.9% agriculture, 13.0% → 24.6% industry, 28.0% → 40.5% services)",
             "Solve all conceptual and matching questions from NCERT Exercises 1–3, 8–11, and 19 without external jargon"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a family budget balancing savings, education, and daily groceries under one roof, independent India balanced public welfare and private enterprise through Five Year Plans. Think of P.C. Mahalanobis as the master architect drafting the blueprint for India's economic household.",
+            "simple_rule_of_thumb": "Growth fills the plate, modernization upgrades the tools, self-reliance locks the front door against foreign dependency, and equity shares the meal with everyone.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three central questions of every economic system: what to produce, how to produce, and for whom to distribute",
+              "diagram_title": "Three Central Economic Problems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Three Central Problems\"] --> B[\"What to produce?\"]\nA --> C[\"How to produce?\"]\nA --> D[\"For whom to distribute?\"]",
+              "what_to_explain": "Every society must decide what goods to make, whether to use labour or machinery, and how to distribute income among people.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Deciding whether a bakery makes bread or cakes, bakes by hand or oven, and sells to rich or poor.",
+              "search_image_query": "central economic problems flowchart",
+              "search_video_query": "animated short video central problems of economy"
+            },
+            {
+              "concept_title": "Capitalist vs. Socialist vs. Mixed Economy model adopted by independent India",
+              "diagram_title": "Comparison of Economic Systems",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Features | Capitalist Economy | Socialist Economy | Mixed Economy\nOwnership | Private | Public/State | Both Public & Private\nPrice Mechanism | Free Market | Government Controlled | Regulated Market\nIndia's Choice | Rejected | Rejected | Adopted",
+              "what_to_explain": "India chose the middle path, blending the efficiency of private enterprise with the social justice of state ownership.",
+              "timing_and_cue": "Step 1: Draw table comparing economic models",
+              "easy_analogy": "Choosing a restaurant buffet where some dishes are fixed by the host while others you order à la carte.",
+              "search_image_query": "types of economic systems table",
+              "search_video_query": "animated short video capitalist socialist mixed economy"
+            },
+            {
+              "concept_title": "Planning Commission (1950), Five Year Plans, 20-year Perspective Plans, and P.C. Mahalanobis's role in the Second Five Year Plan",
+              "diagram_title": "Evolution of Indian Planning",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Planning Commission 1950\"] --> B[\"Five Year Plans (Short-term)\"]\nA --> C[\"Perspective Plans (20-year)\"]\nB --> D[\"Mahalanobis Second Plan Focus on Heavy Industry\"]",
+              "what_to_explain": "India set up centralized planning with 5-year execution windows and a 20-year vision.",
+              "timing_and_cue": "Step 1: Sketch timeline of planning bodies",
+              "easy_analogy": "A cricket captain planning both the immediate over and the entire 50-over innings strategy.",
+              "search_image_query": "planning commission india mahalanobis",
+              "search_video_query": "animated short video planning commission second five year plan"
+            },
+            {
+              "concept_title": "Growth (steady increase in GDP) and Structural Composition across agriculture, industry, and services",
+              "diagram_title": "GDP Growth & Structural Shift",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing sectoral contributions to GDP over decades",
+              "what_to_explain": "Growth means increasing the size of the national pie while shifting dependence away from farming.",
+              "timing_and_cue": "Step 1: Plot sector share bars",
+              "easy_analogy": "A growing family shifting income sources from farming to running shops and IT jobs.",
+              "search_image_query": "gdp sectoral composition india graph",
+              "search_video_query": "animated short video gdp growth structural change india",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Agriculture",
+                    "value": 50
+                  },
+                  {
+                    "label": "Industry",
+                    "value": 25
+                  },
+                  {
+                    "label": "Services",
+                    "value": 25
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  100
+                ]
+              }
+            },
+            {
+              "concept_title": "Modernisation (new technology and social outlook on women's rights), Self-Reliance (reducing foreign dependence), and Equity (meeting basic needs and reducing wealth inequality)",
+              "diagram_title": "Four Goals of Five Year Plans",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((\"Five Year Plan Goals\"))\n  Growth\n    Increase GDP\n    Expand productive capacity\n  Modernisation\n    New technology\n    Social outlook equality\n  Self-Reliance\n    Avoid foreign imports\n    Domestic food security\n  Equity\n    Reduce poverty\n    Distribute wealth fairly",
+              "what_to_explain": "All four goals had to be balanced simultaneously without conflicting with one another.",
+              "timing_and_cue": "Step 1: Mindmap the four core pillars",
+              "easy_analogy": "Balancing a bicycle where pedalling is growth, balancing is equity, steering is modernisation, and self-reliance is riding without training wheels.",
+              "search_image_query": "four goals of five year plans india",
+              "search_video_query": "animated short video goals of five year plans"
+            }
           ]
         },
         {
@@ -392,6 +484,73 @@
             "Describe the two phases of the Green Revolution, marketed surplus, buffer stocks, and small-farmer credit/research support",
             "Present balanced arguments for and against agricultural subsidies using NCERT Section 2.3 and Box 2.6",
             "Explain why ~65% of India's workforce remained in agriculture through 1990 despite agriculture's falling share in GDP"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a tenant farmer working all day on rented land without owning a single inch of soil—why invest in tractors? Land reforms and the Green Revolution acted like handing ownership deeds and high-octane fertilizer to farmers, turning food scarcity into surplus overnight.",
+            "simple_rule_of_thumb": "Land to the tiller plus HYV seeds equals food self-reliance.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Land Reforms: abolition of zamindari/intermediaries (~200 lakh tenants) and land ceiling to promote equity",
+              "diagram_title": "Land Reform Measures",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Land Reforms\"] --> B[\"Abolition of Intermediaries\"]\nA --> C[\"Land Ceiling Legislation\"]\nB --> D[\"Connected ~200 lakh tenants directly with government\"]\nC --> E[\"Capped maximum land holding per person\"]",
+              "what_to_explain": "Land reforms removed middlemen and capped large estates to distribute land fairly.",
+              "timing_and_cue": "Step 1: Flowchart land reform steps",
+              "easy_analogy": "Cutting out corrupt ticket scalpers so genuine fans buy directly from the stadium counter.",
+              "search_image_query": "land reforms india abolition of intermediaries",
+              "search_video_query": "animated short video land reforms in india"
+            },
+            {
+              "concept_title": "Ownership as an incentive for investment (Box 2.5) and reasons land reforms succeeded mainly in Kerala and West Bengal",
+              "diagram_title": "Success of Land Reforms by Region",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "State | Policy Implementation | Result\nKerala | Strong political will | Radical success in tenancy reform\nWest Bengal | Pro-tenant government | Successful redistribution\nOther States | Loopholes & legal delays | Limited equity impact",
+              "what_to_explain": "Only states with committed political leadership successfully executed radical land reforms.",
+              "timing_and_cue": "Step 1: Draw regional success table",
+              "easy_analogy": "A school principal strictly enforcing homework rules vs teachers turning a blind eye.",
+              "search_image_query": "land reforms kerala west bengal",
+              "search_video_query": "animated short video land reforms kerala west bengal success"
+            },
+            {
+              "concept_title": "Green Revolution: HYV seeds, irrigation, fertilisers, and pesticides across Phase 1 (mid-1960s–mid-1970s) and Phase 2 (mid-1970s–mid-1980s)",
+              "diagram_title": "Phases of the Green Revolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Green Revolution\"] --> B[\"Phase 1: Mid-1960s to Mid-1970s\"]\nB --> C[\"Restricted to Punjab, AP, TN & wheat/rice\"]\nA --> D[\"Phase 2: Mid-1970s to Mid-1980s\"]\nD --> E[\"Spread to more states and diverse crops\"]",
+              "what_to_explain": "The Green Revolution arrived in two waves, drastically multiplying crop yields using high-yielding variety seeds.",
+              "timing_and_cue": "Step 1: Draw timeline of agricultural phases",
+              "easy_analogy": "Upgrading from bullock-cart farming to a high-speed mechanized assembly line.",
+              "search_image_query": "green revolution phases india",
+              "search_video_query": "animated short video green revolution in india"
+            },
+            {
+              "concept_title": "Marketed surplus, relative fall in food grain prices for low-income groups, and government buffer stocks",
+              "diagram_title": "Marketed Surplus & Buffer Stocks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Agricultural Production\"] --> B[\"Farmer Consumption\"]\nA --> C[\"Marketed Surplus (Sold in market)]\"\nC --> D[\"Lower food prices for urban poor\"]\nC --> E[\"Government Buffer Stocks for emergencies\"]",
+              "what_to_explain": "Surplus grain sold in markets dropped food prices, benefiting poor consumers while building national reserves.",
+              "timing_and_cue": "Step 1: Trace flow of farm produce to market",
+              "easy_analogy": "A grocery store stocking extra wheat during harvest so prices stay low all year round.",
+              "search_image_query": "marketed surplus buffer stock india",
+              "search_video_query": "animated short video marketed surplus buffer stocks"
+            },
+            {
+              "concept_title": "Debate over agricultural subsidies (equity vs. fiscal burden and Box 2.6 'Prices as Signals') and occupational stagnation (~65% in agriculture by 1990)",
+              "diagram_title": "Subsidy Debate & Occupational Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Argument | Pro-Subsidy | Anti-Subsidy\nEconomic View | Farming is risky; support small farmers | Heavy fiscal burden on government\nResource Use | Promotes adoption of new technology | Leads to overuse of water and fertilizer\nOccupational Impact | Keeps rural livelihoods afloat | Fails to shift workforce to industries",
+              "what_to_explain": "While subsidies protected small farmers, they strained government finances and caused resource misallocation.",
+              "timing_and_cue": "Step 1: Draw pro and con table for subsidies",
+              "easy_analogy": "Giving free fuel to drivers—helps them drive further, but empties the national treasury.",
+              "search_image_query": "agricultural subsidies debate india",
+              "search_video_query": "animated short video agricultural subsidies pros and cons"
+            }
           ]
         },
         {
@@ -541,6 +700,73 @@
             "State the Karve Committee (1955) rationale, SSI investment limits (₹ 5 lakh → ₹ 1 crore), and protection measures",
             "Distinguish tariffs from quotas under import substitution and evaluate both achievements (13.0% → 24.6% GDP share, 6% growth) and drawbacks (PSU losses, permit license raj, weak exports)",
             "Answer NCERT Exercises 12, 16, 17, and 18 with exact textbook examples and balanced evaluation"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of India's 1950-1990 industrial policy as a strict fortress: high import tariffs and license raj kept foreign goods out while nurturing local baby industries inside. But over time, the baby industries grew into lazy giants sheltered from global competition.",
+            "simple_rule_of_thumb": "State command built heavy factories, but licenses and quotas choked private dynamism.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Rationale for public-sector leadership in industry: capital shortage, small domestic market, and socialist 'commanding heights'",
+              "diagram_title": "Public Sector Rationale",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Public Sector Leadership\"] --> B[\"Private sector lacked capital\"]\nA --> C[\"Market was too small for big investments\"]\nA --> D[\"Goal: Social welfare & commanding heights\"]",
+              "what_to_explain": "Private industrialists lacked the massive funds needed for steel and power plants, forcing the state to take charge.",
+              "timing_and_cue": "Step 1: Outline why state led industrialization",
+              "easy_analogy": "Building a mega airport when no local private company has enough money to build the runway.",
+              "search_image_query": "public sector role industrial development india",
+              "search_video_query": "animated short video public sector industrialization india"
+            },
+            {
+              "concept_title": "Industrial Policy Resolution 1956 (IPR 1956): three categories of industries and industrial licensing for regional equality",
+              "diagram_title": "IPR 1956 Threefold Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Control | Description\nSchedule A | Exclusively State-owned | Atomic energy, railways, heavy defense\nSchedule B | Mixed (State leading) | Machine tools, fertilizers, chemical industry\nSchedule C | Private Sector | Remaining industries regulated by license",
+              "what_to_explain": "IPR 1956 divided industries into three strict tiers, placing heavy strategic sectors firmly under state control.",
+              "timing_and_cue": "Step 1: Draw IPR 1956 classification table",
+              "easy_analogy": "Traffic signals where heavy trucks need special permits, cars can move on green, and government vehicles have exclusive lanes.",
+              "search_image_query": "industrial policy resolution 1956 categories",
+              "search_video_query": "animated short video ipr 1956 industrial licensing"
+            },
+            {
+              "concept_title": "Small-Scale Industries (SSI): Karve Committee (1955), investment ceiling (₹ 5 lakh in 1950 → ₹ 1 crore at present), product reservation, and concessions",
+              "diagram_title": "Small-Scale Industries Support",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Karve Committee 1955\"] --> B[\"SSI Promotion\"]\nB --> C[\"Product Reservation for small units\"]\nB --> D[\"Tax concessions & cheap bank loans\"]\nB --> E[\"Employment generation focus\"]",
+              "what_to_explain": "The Karve Committee championed small industries to create massive local employment through reserved product lines.",
+              "timing_and_cue": "Step 1: Flowchart SSI promotional policies",
+              "easy_analogy": "A local handloom weaver protected from competing with giant mechanized textile mills.",
+              "search_image_query": "small scale industries karve committee",
+              "search_video_query": "animated short video small scale industries india"
+            },
+            {
+              "concept_title": "Import Substitution (inward-looking trade strategy): protecting domestic firms through tariffs (taxes on imports) and quotas (quantity limits)",
+              "diagram_title": "Import Substitution Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Import Substitution Strategy\"] --> B[\"Tariffs (Import Taxes)\"]\nA --> C[\"Quotas (Quantity Limits)\"]\nB --> D[\"Made foreign goods expensive\"]\nC --> E[\"Restricted total foreign goods entering\"]\nDtoF[\"Protected domestic infant industries\"]",
+              "what_to_explain": "India slapped heavy tariffs and strict quotas on foreign goods to force citizens to buy local products.",
+              "timing_and_cue": "Step 1: Sketch tariff and quota barriers",
+              "easy_analogy": "Imposing a heavy entry tax on foreign toys so parents buy handmade local toys.",
+              "search_image_query": "import substitution tariffs quotas india",
+              "search_video_query": "animated short video import substitution policy india"
+            },
+            {
+              "concept_title": "Outcomes (1950–1990): GDP share of industry rose from 13.0% to 24.6% at 6% annual growth, diversification vs. PSU losses, permit license raj, captive market inefficiency, and 1991 reforms",
+              "diagram_title": "Industrial Policy Outcomes & Criticisms",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Area | Achievement (1950-1990) | Shortcoming / Criticism\nGDP Share | Rose from 13% to 24.6% | Inefficient public sector monopolies\nDiversification | Expanded beyond consumer goods | Permit License Raj corruption\nMarket Structure | Protected domestic firms | Lack of global quality competition",
+              "what_to_explain": "While industrial output diversified and grew, red tape and protected monopolies led to heavy inefficiencies by 1991.",
+              "timing_and_cue": "Step 1: Draw success vs criticism table",
+              "easy_analogy": "A student passing exams through rote learning but failing to develop real-world problem-solving skills.",
+              "search_image_query": "indian industry achievements 1950 to 1990",
+              "search_video_query": "animated short video indian economy 1950 1990 achievements and failures"
+            }
           ]
         }
       ]

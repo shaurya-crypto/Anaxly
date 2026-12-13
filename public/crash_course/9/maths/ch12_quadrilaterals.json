@@ -130,7 +130,8 @@
               "Derives 4 < d < 18 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 9: Quadrilaterals\"]\nB[\"Session 1: Definition & Parallelogram Tests\"]\nC[\"Session 2: Midpoint & Centroid Theorems\"]\nD[\"Session 3: Plane Tiling & Proof Mastery\"]\nA --> B\nA --> C\nA --> D\nB --> B1[\"Rigorous Classification & Convexity\"]\nB --> B2[\"Theorems 1-5 Parallelogram Rules\"]\nC --> C1[\"Theorem 6-7 Midpoint Theorems\"]\nC --> C2[\"Theorem 8-9 Centroid & Varignon\"]\nD --> D1[\"Tiling the Plane\"]\nD --> D2[\"Trapeziums & High-Yield Proofs\"]"
       },
       "modules": [
         {
@@ -185,16 +186,64 @@
                 "purpose": "Plot parallelogram ABCD with opposite sides equal and diagonal AC creating congruent triangles △ACD ≅ △CAB by SSS.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#38bdf8", "label": "Parallelogram ABCD" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          0
+                        ],
+                        [
+                          6,
+                          3
+                        ],
+                        [
+                          1,
+                          3
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Parallelogram ABCD"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 0], "to": [6, 3], "color": "#f59e0b", "label": "Diagonal AC" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        6,
+                        3
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Diagonal AC"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 5, "y": 0, "label": "B" },
-                    { "x": 6, "y": 3, "label": "C" },
-                    { "x": 1, "y": 3, "label": "D" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 5,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 6,
+                      "y": 3,
+                      "label": "C"
+                    },
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "D"
+                    }
                   ]
                 }
               }
@@ -215,13 +264,50 @@
                 "purpose": "Plot parallelogram ABCD marking equal opposite angle pairs (∠A = ∠C = x, ∠B = ∠D = y) whose adjacent sum x + y = 180° proves AD ∥ BC and AB ∥ DC.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#22c55e", "label": "ABCD (x + y = 180°)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          0
+                        ],
+                        [
+                          6,
+                          3
+                        ],
+                        [
+                          1,
+                          3
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "ABCD (x + y = 180°)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A (x)" },
-                    { "x": 5, "y": 0, "label": "B (y)" },
-                    { "x": 6, "y": 3, "label": "C (x)" },
-                    { "x": 1, "y": 3, "label": "D (y)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A (x)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 0,
+                      "label": "B (y)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 3,
+                      "label": "C (x)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "D (y)"
+                    }
                   ]
                 }
               }
@@ -242,18 +328,81 @@
                 "purpose": "Plot diagonals AC and BD intersecting at E(3, 1.5) where ASA congruence △EAB ≅ △ECD proves EA = EC and EB = ED.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 0], [6, 3], [1, 3]], "color": "#38bdf8", "label": "ABCD" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          0
+                        ],
+                        [
+                          6,
+                          3
+                        ],
+                        [
+                          1,
+                          3
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "ABCD"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 0], "to": [6, 3], "color": "#ef4444", "label": "EA = EC" },
-                    { "from": [5, 0], "to": [1, 3], "color": "#22c55e", "label": "EB = ED" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        6,
+                        3
+                      ],
+                      "color": "#ef4444",
+                      "label": "EA = EC"
+                    },
+                    {
+                      "from": [
+                        5,
+                        0
+                      ],
+                      "to": [
+                        1,
+                        3
+                      ],
+                      "color": "#22c55e",
+                      "label": "EB = ED"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 5, "y": 0, "label": "B" },
-                    { "x": 6, "y": 3, "label": "C" },
-                    { "x": 1, "y": 3, "label": "D" },
-                    { "x": 3, "y": 1.5, "label": "E (Midpoint)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 5,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 6,
+                      "y": 3,
+                      "label": "C"
+                    },
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "D"
+                    },
+                    {
+                      "x": 3,
+                      "y": 1.5,
+                      "label": "E (Midpoint)"
+                    }
                   ]
                 }
               }
@@ -316,7 +465,11 @@
               "search_image_query": "convex non convex quadrilateral diagonals diagram",
               "search_video_query": "convex vs concave quadrilaterals class 9 ncert",
               "diagram_type": "geometry_comparison",
-              "what_to_make": "Draw Fig. 12.4–12.5 side-by-side: Convex ABCD (all angles < 180°, dashed diagonals AC & BD intersecting inside) vs Non-convex DART (reflex ∠D > 180°, dashed diagonal AT outside and DR inside, not intersecting), plus Venn diagram of 4-gons."
+              "what_to_make": "Draw Fig. 12.4–12.5 side-by-side: Convex ABCD (all angles < 180°, dashed diagonals AC & BD intersecting inside) vs Non-convex DART (reflex ∠D > 180°, dashed diagonal AT outside and DR inside, not intersecting), plus Venn diagram of 4-gons.",
+              "diagram_title": "Convex vs Non-Convex Quadrilaterals",
+              "what_to_explain": "Notice how in a convex quadrilateral both diagonals live completely inside the boundary, whereas non-convex shapes push one vertex outward causing diagonals to escape.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a stretched rubber band versus a crumpled paper boomerang."
             },
             {
               "concept_title": "Theorem 1: Core Properties of a Parallelogram",
@@ -324,7 +477,11 @@
               "search_image_query": "parallelogram properties angles diagonals proof diagram",
               "search_video_query": "properties of parallelogram theorems class 9",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Three-panel parallelogram ABCD (Fig. 12.6): (a) diagonal AC with alternate interior angle arcs for ASA; (b) angles x, 180° − x, x, 180° − x; (c) both diagonals meeting at E with tick marks EA = EC, EB = ED."
+              "what_to_make": "Three-panel parallelogram ABCD (Fig. 12.6): (a) diagonal AC with alternate interior angle arcs for ASA; (b) angles x, 180° − x, x, 180° − x; (c) both diagonals meeting at E with tick marks EA = EC, EB = ED.",
+              "diagram_title": "Parallelogram Symmetry Properties",
+              "what_to_explain": "When you slice a parallelogram with a diagonal, you get two identical triangles through ASA congruence.",
+              "timing_and_cue": "Step 1: Highlight alternate interior angles along parallel rails",
+              "easy_analogy": "Like a rectangular picture frame sagging into a skewed rhombus shape."
             },
             {
               "concept_title": "Theorems 2–4: Backward-Retracing Proofs of Parallelogram Converses",
@@ -332,7 +489,11 @@
               "search_image_query": "parallelogram converse tests congruence proof table",
               "search_video_query": "four ways to prove a parallelogram class 9",
               "diagram_type": "theorem_summary_table",
-              "what_to_make": "Table summarizing Theorems 2, 3, 4, 5: Given Condition, Key Congruence/Tool (SSS, Angle Sum 360°, SAS, ASA), Intermediate Deduction, Conclusion (AB ∥ DC & AD ∥ BC)."
+              "what_to_make": "Table summarizing Theorems 2, 3, 4, 5: Given Condition, Key Congruence/Tool (SSS, Angle Sum 360°, SAS, ASA), Intermediate Deduction, Conclusion (AB ∥ DC & AD ∥ BC).",
+              "diagram_title": "Parallelogram Converse Tests Summary",
+              "what_to_explain": "These four tests act like biometric security scans: any single matched condition guarantees the shape is a true parallelogram.",
+              "timing_and_cue": "Step 1: Walk through the four tests as a checklist",
+              "easy_analogy": "Like unlocking a smartphone using face ID, passcode, or fingerprint."
             },
             {
               "concept_title": "Theorem 5 (Equal Parallel Sides Test) & Special Parallelograms",
@@ -340,9 +501,18 @@
               "search_image_query": "angle bisectors of parallelogram form rectangle",
               "search_video_query": "angle bisectors of parallelogram form rectangle proof",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.11: Parallelogram ABCD (AB > BC) with all four interior angle bisectors drawn, intersecting at P, Q, R, S and clearly marking 90° right-angle boxes at P, Q, R, S."
+              "what_to_make": "Draw Fig. 12.11: Parallelogram ABCD (AB > BC) with all four interior angle bisectors drawn, intersecting at P, Q, R, S and clearly marking 90° right-angle boxes at P, Q, R, S.",
+              "diagram_title": "Angle Bisectors of Parallelogram",
+              "what_to_explain": "When interior angle bisectors meet, they always intersect at right angles because adjacent angles sum to 180 degrees.",
+              "timing_and_cue": "Step 1: Trace angle bisectors to show 90 degree formation",
+              "easy_analogy": "Like folding a piece of paper along crease lines to create crisp square corners."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a folding metal scissor-gate or a pantograph used in engineering workshops. When you push one corner, all four sides adjust together while keeping opposite rods parallel like tracks on a railway line.",
+            "simple_rule_of_thumb": "Opposite sides equal and parallel? Instant parallelogram!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -397,18 +567,77 @@
                 "purpose": "Plot △ABC with midpoints P(1, 3) of AB and Q(4, 3) of AC demonstrating Mid-Point Theorem PQ ∥ BC and PQ = BC ÷ 2.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[2, 6], [0, 0], [6, 0]], "color": "#38bdf8", "label": "△ABC" }
+                    {
+                      "points": [
+                        [
+                          2,
+                          6
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "△ABC"
+                    }
                   ],
                   "segments": [
-                    { "from": [1, 3], "to": [4, 3], "color": "#ef4444", "label": "PQ = 3 (BC ÷ 2)" },
-                    { "from": [0, 0], "to": [6, 0], "color": "#22c55e", "label": "BC = 6" }
+                    {
+                      "from": [
+                        1,
+                        3
+                      ],
+                      "to": [
+                        4,
+                        3
+                      ],
+                      "color": "#ef4444",
+                      "label": "PQ = 3 (BC ÷ 2)"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        6,
+                        0
+                      ],
+                      "color": "#22c55e",
+                      "label": "BC = 6"
+                    }
                   ],
                   "points": [
-                    { "x": 2, "y": 6, "label": "A" },
-                    { "x": 0, "y": 0, "label": "B" },
-                    { "x": 6, "y": 0, "label": "C" },
-                    { "x": 1, "y": 3, "label": "P" },
-                    { "x": 4, "y": 3, "label": "Q" }
+                    {
+                      "x": 2,
+                      "y": 6,
+                      "label": "A"
+                    },
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 6,
+                      "y": 0,
+                      "label": "C"
+                    },
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "P"
+                    },
+                    {
+                      "x": 4,
+                      "y": 3,
+                      "label": "Q"
+                    }
                   ]
                 }
               }
@@ -429,18 +658,82 @@
                 "purpose": "Plot △ABC with midpoints P, Q, R and medians AP, BQ, CR concurring at centroid M(2, 2) in 2 : 1 ratio.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 6], [0, 0], [6, 0]], "color": "#38bdf8", "label": "△ABC" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          6
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "△ABC"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 6], "to": [3, 0], "color": "#f59e0b", "label": "Median" },
-                    { "from": [0, 0], "to": [3, 3], "color": "#22c55e" },
-                    { "from": [6, 0], "to": [0, 3], "color": "#ef4444" }
+                    {
+                      "from": [
+                        0,
+                        6
+                      ],
+                      "to": [
+                        3,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Median"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        3,
+                        3
+                      ],
+                      "color": "#22c55e"
+                    },
+                    {
+                      "from": [
+                        6,
+                        0
+                      ],
+                      "to": [
+                        0,
+                        3
+                      ],
+                      "color": "#ef4444"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 6, "label": "A" },
-                    { "x": 0, "y": 0, "label": "B" },
-                    { "x": 6, "y": 0, "label": "C" },
-                    { "x": 2, "y": 2, "label": "Centroid M (2:1)" }
+                    {
+                      "x": 0,
+                      "y": 6,
+                      "label": "A"
+                    },
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 6,
+                      "y": 0,
+                      "label": "C"
+                    },
+                    {
+                      "x": 2,
+                      "y": 2,
+                      "label": "Centroid M (2:1)"
+                    }
                   ]
                 }
               }
@@ -461,18 +754,92 @@
                 "purpose": "Plot general quadrilateral ABCD and inner Varignon midpoint quadrilateral PQRS using Mid-Point Theorem on both diagonals.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [6, 1], [5, 5], [1, 4]], "color": "#38bdf8", "label": "Outer Quad ABCD" },
-                    { "points": [[3, 0.5], [5.5, 3], [3, 4.5], [0.5, 2]], "color": "#22c55e", "label": "Inner Parallelogram PQRS" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          1
+                        ],
+                        [
+                          5,
+                          5
+                        ],
+                        [
+                          1,
+                          4
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Outer Quad ABCD"
+                    },
+                    {
+                      "points": [
+                        [
+                          3,
+                          0.5
+                        ],
+                        [
+                          5.5,
+                          3
+                        ],
+                        [
+                          3,
+                          4.5
+                        ],
+                        [
+                          0.5,
+                          2
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Inner Parallelogram PQRS"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 6, "y": 1, "label": "B" },
-                    { "x": 5, "y": 5, "label": "C" },
-                    { "x": 1, "y": 4, "label": "D" },
-                    { "x": 3, "y": 0.5, "label": "P" },
-                    { "x": 5.5, "y": 3, "label": "Q" },
-                    { "x": 3, "y": 4.5, "label": "R" },
-                    { "x": 0.5, "y": 2, "label": "S" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 6,
+                      "y": 1,
+                      "label": "B"
+                    },
+                    {
+                      "x": 5,
+                      "y": 5,
+                      "label": "C"
+                    },
+                    {
+                      "x": 1,
+                      "y": 4,
+                      "label": "D"
+                    },
+                    {
+                      "x": 3,
+                      "y": 0.5,
+                      "label": "P"
+                    },
+                    {
+                      "x": 5.5,
+                      "y": 3,
+                      "label": "Q"
+                    },
+                    {
+                      "x": 3,
+                      "y": 4.5,
+                      "label": "R"
+                    },
+                    {
+                      "x": 0.5,
+                      "y": 2,
+                      "label": "S"
+                    }
                   ]
                 }
               }
@@ -535,7 +902,11 @@
               "search_image_query": "midpoint theorem triangle parallel line proof",
               "search_video_query": "midpoint theorem proof class 9 ncert",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.14: △ABC with midpoints P on AB, Q on AC, extended line PQ meeting auxiliary line l through C (parallel to AB) at R, with equal tick marks AP = PB, AQ = QC, PQ = QR, and parallel arrows on AB ∥ CR and PR ∥ BC."
+              "what_to_make": "Draw Fig. 12.14: △ABC with midpoints P on AB, Q on AC, extended line PQ meeting auxiliary line l through C (parallel to AB) at R, with equal tick marks AP = PB, AQ = QC, PQ = QR, and parallel arrows on AB ∥ CR and PR ∥ BC.",
+              "diagram_title": "Triangle Midpoint Theorem Construction",
+              "what_to_explain": "By constructing a clever parallel line, we turn triangle halves into congruent triangles and prove length is exactly half.",
+              "timing_and_cue": "Step 1: Draw auxiliary extension line",
+              "easy_analogy": "Like scaling down a blueprint by exactly 50 percent."
             },
             {
               "concept_title": "Theorem 7: Converse of Midpoint Theorem (Two Proofs)",
@@ -543,7 +914,11 @@
               "search_image_query": "converse of midpoint theorem triangle diagram",
               "search_video_query": "converse of midpoint theorem proof class 9",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.15–12.16: △ABC with midpoint P on AB, parallel ray through P (double arrows PQ ∥ BC) meeting AC at Q, and dashed parallel line CR showing BCRP is a parallelogram so AQ = QC."
+              "what_to_make": "Draw Fig. 12.15–12.16: △ABC with midpoint P on AB, parallel ray through P (double arrows PQ ∥ BC) meeting AC at Q, and dashed parallel line CR showing BCRP is a parallelogram so AQ = QC.",
+              "diagram_title": "Converse of Midpoint Theorem",
+              "what_to_explain": "If you start at the midpoint and walk parallel to the base, you are guaranteed to land squarely on the opposite midpoint.",
+              "timing_and_cue": "Step 1: Trace ray from midpoint parallel to base",
+              "easy_analogy": "Like dropping a plumb line straight down from a ceiling beam."
             },
             {
               "concept_title": "Theorem 8: Centroid Theorem (Concurrency & 2 : 1 Division)",
@@ -551,7 +926,11 @@
               "search_image_query": "centroid theorem triangle medians ratio proof",
               "search_video_query": "centroid divides median in ratio 2 to 1 proof",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.18: △ABC with medians BQ and CP intersecting at M, midpoints X of BM and Y of CM, dashed parallel segments PQ and XY (both ∥ BC and = BC ÷ 2), highlighting BX = XM = MQ and CY = YM = MP."
+              "what_to_make": "Draw Fig. 12.18: △ABC with medians BQ and CP intersecting at M, midpoints X of BM and Y of CM, dashed parallel segments PQ and XY (both ∥ BC and = BC ÷ 2), highlighting BX = XM = MQ and CY = YM = MP.",
+              "diagram_title": "Triangle Centroid and Medians",
+              "what_to_explain": "The centroid acts as the exact physical balancing point or center of mass of the triangle, dividing every median in a 2 is to 1 ratio.",
+              "timing_and_cue": "Step 1: Mark 2:1 segments from vertex to centroid",
+              "easy_analogy": "Like balancing a triangular tray on your fingertip."
             },
             {
               "concept_title": "Theorem 9: Varignon Parallelogram & Midpoint Quadrilaterals",
@@ -559,9 +938,18 @@
               "search_image_query": "varignon parallelogram midpoints of quadrilateral diagram",
               "search_video_query": "varignon theorem midpoints of quadrilateral form parallelogram",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.21: Irregular quadrilateral ABCD with dashed diagonals AC and BD, midpoints P, Q, R, S connected to form highlighted inner parallelogram PQRS with parallel arrows PQ ∥ AC ∥ SR and QR ∥ BD ∥ PS."
+              "what_to_make": "Draw Fig. 12.21: Irregular quadrilateral ABCD with dashed diagonals AC and BD, midpoints P, Q, R, S connected to form highlighted inner parallelogram PQRS with parallel arrows PQ ∥ AC ∥ SR and QR ∥ BD ∥ PS.",
+              "diagram_title": "Varignon Parallelogram Construction",
+              "what_to_explain": "No matter how messy or twisted your outer quadrilateral is, connecting consecutive midpoints always births a perfect parallelogram inside.",
+              "timing_and_cue": "Step 1: Connect outer midpoints to reveal inner shape",
+              "easy_analogy": "Like carving a neat diamond shape out of an irregular potato slice."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine balancing a heavy wooden plank across two sawhorses exactly halfway; the middle point of the plank stays horizontal and tracks half the ground distance.",
+            "simple_rule_of_thumb": "Midpoint segment is always half the base and parallel to it!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -610,22 +998,86 @@
                 "purpose": "Plot trapezium ABCD (top AD = 3, bottom BC = 5) split by midline EF = 4 into top and bottom sub-trapezia in area ratio 7 : 9.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 0], [4, 4], [1, 4]], "color": "#38bdf8", "label": "Trapezium ABCD" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          0
+                        ],
+                        [
+                          4,
+                          4
+                        ],
+                        [
+                          1,
+                          4
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Trapezium ABCD"
+                    }
                   ],
                   "segments": [
-                    { "from": [0.5, 2], "to": [4.5, 2], "color": "#ef4444", "label": "Midline EF = 4 cm" }
+                    {
+                      "from": [
+                        0.5,
+                        2
+                      ],
+                      "to": [
+                        4.5,
+                        2
+                      ],
+                      "color": "#ef4444",
+                      "label": "Midline EF = 4 cm"
+                    }
                   ],
                   "points": [
-                    { "x": 1, "y": 4, "label": "A" },
-                    { "x": 4, "y": 4, "label": "D" },
-                    { "x": 0, "y": 0, "label": "B" },
-                    { "x": 5, "y": 0, "label": "C" },
-                    { "x": 0.5, "y": 2, "label": "E" },
-                    { "x": 4.5, "y": 2, "label": "F" }
+                    {
+                      "x": 1,
+                      "y": 4,
+                      "label": "A"
+                    },
+                    {
+                      "x": 4,
+                      "y": 4,
+                      "label": "D"
+                    },
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 5,
+                      "y": 0,
+                      "label": "C"
+                    },
+                    {
+                      "x": 0.5,
+                      "y": 2,
+                      "label": "E"
+                    },
+                    {
+                      "x": 4.5,
+                      "y": 2,
+                      "label": "F"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.5, "y": 3, "text": "Top Area = 7 parts" },
-                    { "x": 2.5, "y": 1, "text": "Bottom Area = 9 parts" }
+                    {
+                      "x": 2.5,
+                      "y": 3,
+                      "text": "Top Area = 7 parts"
+                    },
+                    {
+                      "x": 2.5,
+                      "y": 1,
+                      "text": "Bottom Area = 9 parts"
+                    }
                   ]
                 }
               }
@@ -646,20 +1098,98 @@
                 "purpose": "Plot parallelogram ABCD with midpoint segments DM and BN trisecting diagonal AC at P and Q into equal thirds.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [6, 0], [8, 4], [2, 4]], "color": "#38bdf8", "label": "ABCD" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ],
+                        [
+                          8,
+                          4
+                        ],
+                        [
+                          2,
+                          4
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "ABCD"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 0], "to": [8, 4], "color": "#f59e0b", "label": "Diagonal AC (AP = PQ = QC)" },
-                    { "from": [2, 4], "to": [3, 0], "color": "#22c55e", "label": "DM" },
-                    { "from": [6, 0], "to": [5, 4], "color": "#ef4444", "label": "BN" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        8,
+                        4
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Diagonal AC (AP = PQ = QC)"
+                    },
+                    {
+                      "from": [
+                        2,
+                        4
+                      ],
+                      "to": [
+                        3,
+                        0
+                      ],
+                      "color": "#22c55e",
+                      "label": "DM"
+                    },
+                    {
+                      "from": [
+                        6,
+                        0
+                      ],
+                      "to": [
+                        5,
+                        4
+                      ],
+                      "color": "#ef4444",
+                      "label": "BN"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 6, "y": 0, "label": "B" },
-                    { "x": 8, "y": 4, "label": "C" },
-                    { "x": 2, "y": 4, "label": "D" },
-                    { "x": 2.67, "y": 1.33, "label": "P (1/3)" },
-                    { "x": 5.33, "y": 2.67, "label": "Q (2/3)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 6,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 8,
+                      "y": 4,
+                      "label": "C"
+                    },
+                    {
+                      "x": 2,
+                      "y": 4,
+                      "label": "D"
+                    },
+                    {
+                      "x": 2.67,
+                      "y": 1.33,
+                      "label": "P (1/3)"
+                    },
+                    {
+                      "x": 5.33,
+                      "y": 2.67,
+                      "label": "Q (2/3)"
+                    }
                   ]
                 }
               }
@@ -680,19 +1210,96 @@
                 "purpose": "Plot outer parallelogram ABCD with inner APCQ formed by marking DP = BQ along diagonal BD.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [6, 0], [8, 4], [2, 4]], "color": "#38bdf8", "label": "Outer ABCD" },
-                    { "points": [[0, 0], [4.67, 1.33], [8, 4], [3.33, 2.67]], "color": "#22c55e", "label": "Inner APCQ" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ],
+                        [
+                          8,
+                          4
+                        ],
+                        [
+                          2,
+                          4
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Outer ABCD"
+                    },
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          4.67,
+                          1.33
+                        ],
+                        [
+                          8,
+                          4
+                        ],
+                        [
+                          3.33,
+                          2.67
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Inner APCQ"
+                    }
                   ],
                   "segments": [
-                    { "from": [6, 0], "to": [2, 4], "color": "#f59e0b", "label": "Diagonal BD" }
+                    {
+                      "from": [
+                        6,
+                        0
+                      ],
+                      "to": [
+                        2,
+                        4
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Diagonal BD"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "A" },
-                    { "x": 6, "y": 0, "label": "B" },
-                    { "x": 8, "y": 4, "label": "C" },
-                    { "x": 2, "y": 4, "label": "D" },
-                    { "x": 3.33, "y": 2.67, "label": "P" },
-                    { "x": 4.67, "y": 1.33, "label": "Q" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 6,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 8,
+                      "y": 4,
+                      "label": "C"
+                    },
+                    {
+                      "x": 2,
+                      "y": 4,
+                      "label": "D"
+                    },
+                    {
+                      "x": 3.33,
+                      "y": 2.67,
+                      "label": "P"
+                    },
+                    {
+                      "x": 4.67,
+                      "y": 1.33,
+                      "label": "Q"
+                    }
                   ]
                 }
               }
@@ -755,7 +1362,11 @@
               "search_image_query": "irregular quadrilateral plane tiling 180 rotation",
               "search_video_query": "tiling the plane with any quadrilateral animation",
               "diagram_type": "tessellation_diagram",
-              "what_to_make": "Draw Fig. 12.28–12.31: Irregular 4-gon SOME with angles 1, 2, 3, 4 rotated 180° around edge midpoints so angles 1, 2, 3, 4 meet around every vertex (sum 360°), overlaid with dashed white Varignon parallelogram grid."
+              "what_to_make": "Draw Fig. 12.28–12.31: Irregular 4-gon SOME with angles 1, 2, 3, 4 rotated 180° around edge midpoints so angles 1, 2, 3, 4 meet around every vertex (sum 360°), overlaid with dashed white Varignon parallelogram grid.",
+              "diagram_title": "Plane Tiling with Irregular Quadrilateral",
+              "what_to_explain": "By rotating the four-gon around its edge midpoints, all four interior angles assemble around every vertex to form a complete 360 degree circle.",
+              "timing_and_cue": "Step 1: Demonstrate 180 rotation around edge midpoints",
+              "easy_analogy": "Like assembling puzzle pieces on a kitchen table."
             },
             {
               "concept_title": "Trapezium Midpoint Theorem & Area Ratio Problems",
@@ -763,7 +1374,11 @@
               "search_image_query": "trapezium midline segment area ratio diagram",
               "search_video_query": "trapezium midpoint theorem proof class 9",
               "diagram_type": "geometry_diagram",
-              "what_to_make": "Draw Fig. 12.38: Trapezium ABCD with top AD = 3 cm, midline EF = 4 cm, bottom BC = 5 cm, green top region AEFD (7 parts) and orange bottom region EBCF (9 parts), plus dashed diagonal BD through midpoint M."
+              "what_to_make": "Draw Fig. 12.38: Trapezium ABCD with top AD = 3 cm, midline EF = 4 cm, bottom BC = 5 cm, green top region AEFD (7 parts) and orange bottom region EBCF (9 parts), plus dashed diagonal BD through midpoint M.",
+              "diagram_title": "Trapezium Midline and Area Divisions",
+              "what_to_explain": "Using the midline in a trapezium splits the total area into predictable proportional slices based on parallel side lengths.",
+              "timing_and_cue": "Step 1: Draw midline EF parallel to bases",
+              "easy_analogy": "Like slicing layers of a multi-tiered birthday cake."
             },
             {
               "concept_title": "High-Yield Proofs: Diagonal Trisection, APCQ & Ruled-Line Bisection",
@@ -771,7 +1386,11 @@
               "search_image_query": "parallelogram diagonal trisected by midpoint segments",
               "search_video_query": "prove segments from midpoints trisect diagonal parallelogram",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Draw Fig. 12.40: Parallelogram ABCD with midpoints M of AB and N of CD, segments DM and BN intersecting diagonal AC at P and Q with triple equal tick marks AP = PQ = QC."
+              "what_to_make": "Draw Fig. 12.40: Parallelogram ABCD with midpoints M of AB and N of CD, segments DM and BN intersecting diagonal AC at P and Q with triple equal tick marks AP = PQ = QC.",
+              "diagram_title": "Diagonal Trisection in Parallelogram",
+              "what_to_explain": "Connecting vertices to opposite side midpoints neatly trisects the main diagonal into three equal segments.",
+              "timing_and_cue": "Step 1: Trace segments DM and BN across diagonal AC",
+              "easy_analogy": "Like dividing a licorice string into three equal bite-sized pieces."
             },
             {
               "concept_title": "Polygon Diagonals, Angle Sum & Rational Proportionality Preview",
@@ -779,9 +1398,18 @@
               "search_image_query": "square midpoints joined inner shaded square",
               "search_video_query": "fraction of square shaded midpoint segments proof",
               "diagram_type": "geometry_puzzle_diagram",
-              "what_to_make": "Draw Fig. 12.43: Large square with each vertex joined to the midpoint of an opposite side in cyclic order, forming 4 outer corner triangles and 4 trapezoids around the central shaded square (= 1 ÷ 5 of total area)."
+              "what_to_make": "Draw Fig. 12.43: Large square with each vertex joined to the midpoint of an opposite side in cyclic order, forming 4 outer corner triangles and 4 trapezoids around the central shaded square (= 1 ÷ 5 of total area).",
+              "diagram_title": "Shaded Square and Corner Triangles Challenge",
+              "what_to_explain": "By connecting square corners to side midpoints, we carve out a central square whose area is precisely one-fifth of the total area.",
+              "timing_and_cue": "Step 1: Construct cyclic midpoint segments inside square",
+              "easy_analogy": "Like slicing an origami paper napkin into geometric fractions."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of ceramic bathroom floor tiles or interlocking pavement bricks. You can spin and fit irregular shapes together seamlessly without leaving any empty gaps.",
+            "simple_rule_of_thumb": "Sum of angles meeting at any vertex in a plane tiling must be exactly 360 degrees!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

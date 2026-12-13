@@ -110,7 +110,8 @@
               "9.6 ≤ MA ≤ 16.8"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Linear Inequalities\"] --> B[\"Session 1: 1-Variable Algebraic Solutions & Number-Line Plots\"]\nA --> C[\"Session 2: Double Inequalities & Systems\"]\nB --> B1[\"Negative Multiplier Sign-Reversal Rule\"]\nB --> B2[\"Domain-Sensitive Solutions (N, Z, R)\"]\nB --> B3[\"Word Problem Modelling\"]\nC --> C1[\"Simultaneous Double-Inequality Isolation\"]\nC --> C2[\"Number-Line Intersection Systems\"]\nC --> C3[\"Concentration-Mixture & Formula Bounds\"]"
       },
       "modules": [
         {
@@ -172,14 +173,70 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Negative Multiplier Sign-Reversal Rule & Fraction Clearing",
+              "diagram_title": "Effect of Multiplying by Negative Numbers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Start: -2x < 6\"] --> B[\"Divide both sides by -2\"]\nB --> C[\"Sign Flips: x > 6 / -2\"]\nC --> D[\"Result: x > -3\"]",
+              "what_to_explain": "Notice how the less-than sign miraculously flips to greater-than the exact moment we divide by negative two.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Reversing the direction of a car when you shift into reverse gear.",
+              "search_image_query": "inequality sign reversal number line",
+              "search_video_query": "animated short video linear inequalities negative sign flip"
+            },
+            {
               "concept_title": "Domain-Sensitive Solutions (N vs Z vs R) & Number-Line Plotting",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "linear inequality solution number line NCERT fig 5.1 5.2",
               "search_video_query": "linear inequalities number line representation class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Three stacked number lines plotting Example 5 (x < 3, hollow circle at 3 shaded left), Example 6 (x ≥ 1, solid dot at 1 shaded right), and Example 11 overlap (2 ≤ x < 6, solid dot at 2 to hollow circle at 6)."
+              "what_to_make": "Three stacked number lines plotting Example 5 (x < 3, hollow circle at 3 shaded left), Example 6 (x ≥ 1, solid dot at 1 shaded right), and Example 11 overlap (2 ≤ x < 6, solid dot at 2 to hollow circle at 6).",
+              "diagram_title": "Number Line Plots for Strict vs Slack Domains",
+              "what_to_explain": "We use a hollow circle when the endpoint is excluded and a solid dot when it's included.",
+              "timing_and_cue": "Step 2: Core Rule visualization on number line",
+              "easy_analogy": "Open gate versus closed gate in a park.",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -5,
+                      0
+                    ],
+                    "label": "x < 3",
+                    "to": [
+                      3,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Single-Variable Word Problem Modelling (Marks, Integers, Lengths)",
+              "diagram_title": "Word Problem Translation Blueprint",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Read Statement\"] --> B[\"Identify Unknown as x\"]\nB --> C[\"Translate At Least to >= / At Most to <=\"]\nC --> D[\"Solve and Verify Domain\"]",
+              "what_to_explain": "We convert English sentences into mathematical symbols step by step without losing constraints.",
+              "timing_and_cue": "Step 3: Example check for word problem translation",
+              "easy_analogy": "Converting a recipe ingredient requirement into grocery list items.",
+              "search_image_query": "word problem inequality flowchart",
+              "search_video_query": "animated short video word problems linear inequalities"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a UPI wallet balance where spending money decreases your balance, but multiplying debts or reversing signs turns things upside down. Just like balancing a kirana ledger, whatever you do to one side, you must do carefully to keep truth intact.",
+            "simple_rule_of_thumb": "Multiply or divide by a negative number? Flip the inequality sign instantly!",
+            "board_flow": "Step 1 Visual number line setup -> Step 2 Core rule for negative multiplier -> Step 3 Example check with natural numbers vs reals."
+          }
         },
         {
           "order_index": 2,
@@ -240,14 +297,70 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Simultaneous Double-Inequality Isolation & Sign Reversal",
+              "diagram_title": "Double Inequality Sandwich Method",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"-5 <= (5-3x)/2 <= 8\"] --> B[\"Multiply all three parts by 2\"]\nB --> C[\"-10 <= 5-3x <= 16\"]\nC --> D[\"Subtract 5 from all parts\"]\nD --> E[\"-15 <= -3x <= 11\"]\nE --> F[\"Divide by -3 and flip BOTH signs\"]",
+              "what_to_explain": "Whatever we do to the middle variable expression, we execute across the left and right fortresses simultaneously.",
+              "timing_and_cue": "Step 1: Double inequality step-by-step simplification",
+              "easy_analogy": "Adjusting three knobs on a music equalizer together.",
+              "search_image_query": "double inequality solution steps",
+              "search_video_query": "animated short video solving double inequalities"
+            },
+            {
               "concept_title": "Number-Line Intersection of 1-Variable Systems",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "system of linear inequalities intersection number line NCERT fig 5.3",
               "search_video_query": "double linear inequalities and mixture word problems class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Number line showing Ray 1 (x < 6, hollow at 6 going left) above axis, Ray 2 (x ≥ 2, solid at 2 going right) below axis, and highlighted bold overlap interval [2, 6) on the axis."
+              "what_to_make": "Number line showing Ray 1 (x < 6, hollow at 6 going left) above axis, Ray 2 (x ≥ 2, solid at 2 going right) below axis, and highlighted bold overlap interval [2, 6) on the axis.",
+              "diagram_title": "Overlapping Rays on Number Line",
+              "what_to_explain": "The final solution is only where both upper and lower ray shading overlap perfectly.",
+              "timing_and_cue": "Step 2: Visualize intersection interval on axis",
+              "easy_analogy": "The overlapping shadow of two window blinds pulled halfway.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "label": "[2, 6)",
+                    "to": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Concentration-Mixture & Formula-Bound Modelling",
+              "diagram_title": "Acid Dilution Mixture Setup",
+              "preferred_tool": "draw_table",
+              "diagram_type": "draw_table",
+              "what_to_make": "Table comparing Solution Type, Volume, and Acid Content for mixture problems.",
+              "what_to_explain": "We set up a clear ledger table tracking volume and percentage strength before forming our inequality.",
+              "timing_and_cue": "Step 3: Mixture problem table construction",
+              "easy_analogy": "Mixing milk and water to keep fat percentage within safe limits.",
+              "search_image_query": "mixture problem table chemistry math",
+              "search_video_query": "animated short video mixture word problems inequalities"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking the water temperature in a swimming pool where it must stay comfortably between 20°C and 30°C. Double inequalities squeeze x from both left and right simultaneously like a sandwich press.",
+            "simple_rule_of_thumb": "Whatever operation you perform on the middle part, apply to both outer boundaries simultaneously!",
+            "board_flow": "Step 1 Visual overlap region -> Step 2 Simultaneous isolation -> Step 3 Temperature range check."
+          }
         }
       ]
     }

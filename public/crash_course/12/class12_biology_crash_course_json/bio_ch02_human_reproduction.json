@@ -1,0 +1,1132 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Human Reproduction",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Male and Female Reproductive Anatomy",
+          "Spermatogenesis vs Oogenesis",
+          "Menstrual Cycle and LH Surge",
+          "Fertilisation, Cleavage and Implantation",
+          "Placental Hormones and Parturition Reflex"
+        ],
+        "summary_60s": [
+          "Testes lie in the scrotum (2 to 2.5°C below body temperature) with ~250 lobules containing seminiferous tubules (spermatogonia + Sertoli cells) and interstitial Leydig cells secreting androgens.",
+          "Female reproductive tract includes ovaries (2 to 4 cm), fallopian tubes (infundibulum with fimbriae, ampulla, isthmus), uterus (perimetrium, myometrium, endometrium), cervix, vagina, external genitalia, and 15 to 20 lobed mammary glands.",
+          "Spermatogenesis produces 4 haploid spermatids per primary spermatocyte under GnRH, LH (Leydig cells), and FSH (Sertoli cells), whereas oogenesis starts in fetal life, arrests at prophase-I, and yields 1 ovum plus polar bodies.",
+          "The 28/29-day menstrual cycle runs through menstrual (days 1 to 5), follicular (proliferative), ovulatory (day 14 LH surge), and luteal (corpus luteum secreting progesterone) phases between menarche and menopause.",
+          "Fertilisation in the ampullary region triggers meiosis II completion and forms a diploid zygote (46 chromosomes) whose sex (XX or XY) is determined by the sperm; cleavage forms a morula (8 to 16 blastomeres) and then a blastocyst that implants into the endometrium.",
+          "Chorionic villi and uterine tissue form the placenta (secreting hCG, hPL, estrogens, progestogens); parturition is driven by the foetal ejection reflex and oxytocin positive feedback, followed by lactation with antibody-rich colostrum."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are human testes located outside the abdominal cavity in the scrotum, and which cells inside and outside the seminiferous tubules support sperm formation?",
+            "answer": "The scrotum maintains testicular temperature 2 to 2.5°C lower than normal internal body temperature, which is necessary for spermatogenesis. Inside seminiferous tubules, Sertoli cells nourish germ cells; outside in interstitial spaces, Leydig cells secrete androgens.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: 2 to 2.5°C lower temperature for spermatogenesis; 1 mark: Sertoli cells (nutrition) + Leydig cells (androgens)."
+          },
+          {
+            "question": "Trace the path of spermatozoa from the seminiferous tubules to the urethral meatus.",
+            "answer": "Seminiferous tubules -> Rete testis -> Vasa efferentia -> Epididymis -> Vas deferens -> Ejaculatory duct (after receiving seminal vesicle duct) -> Urethra -> Urethral meatus.",
+            "time_limit_sec": 45,
+            "marking_key": "2 marks for complete, accurate sequence of all accessory ducts."
+          },
+          {
+            "question": "Explain the hormonal regulation of spermatogenesis by GnRH, LH, and FSH.",
+            "answer": "At puberty, hypothalamic GnRH stimulates the anterior pituitary to secrete LH and FSH. LH acts on Leydig cells to stimulate androgen synthesis and secretion, which stimulates spermatogenesis. FSH acts on Sertoli cells to stimulate secretion of factors that help spermiogenesis.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: GnRH -> anterior pituitary LH & FSH; 0.5 mark: LH on Leydig cells (androgens); 0.5 mark: FSH on Sertoli cells (spermiogenesis factors)."
+          },
+          {
+            "question": "What is the LH surge, when does it occur in a 28-day menstrual cycle, and what happens to the Graafian follicle immediately afterwards?",
+            "answer": "Rapid secretion of LH reaching its maximum level in mid-cycle (about day 14) is called the LH surge. It induces rupture of the Graafian follicle and release of the secondary oocyte (ovulation). Thereafter, in the luteal phase, the remaining Graafian follicle transforms into the corpus luteum, which secretes progesterone.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: mid-cycle (day 14) peak of LH causing ovulation; 1 mark: remaining follicle forms corpus luteum secreting progesterone."
+          },
+          {
+            "question": "How is polyspermy prevented during human fertilisation, and what does sperm entry induce in the secondary oocyte?",
+            "answer": "When a sperm contacts the zona pellucida, it induces changes in the membrane that block the entry of additional sperms, ensuring monospermy. Entry of the sperm into the ovum cytoplasm induces completion of the second meiotic division of the secondary oocyte, forming a second polar body and a haploid ovum (ootid).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: zona pellucida membrane changes block extra sperms; 1 mark: completion of meiosis II forming second polar body and haploid ootid."
+          },
+          {
+            "question": "Name the three hormones produced in women only during pregnancy, and explain the neuroendocrine reflex of parturition.",
+            "answer": "Human chorionic gonadotropin (hCG), human placental lactogen (hPL), and relaxin are produced only during pregnancy. During parturition, signals from the fully developed foetus and placenta trigger mild uterine contractions (foetal ejection reflex), which stimulate maternal pituitary oxytocin release; oxytocin causes stronger contractions, stimulating further oxytocin secretion until delivery.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: hCG, hPL, relaxin; 1 mark: foetal ejection reflex -> oxytocin -> positive feedback contractions."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Human Reproduction\"] --> B[\"Male & Female Reproductive Systems\"]\nA --> C[\"Gametogenesis & Hormonal Control\"]\nA --> D[\"Menstrual Cycle, Fertilisation, & Parturition\"]\nB --> B1[\"Testes & Scrotum\"]\nB --> B2[\"Accessory Ducts & Glands\"]\nB --> B3[\"Female Anatomy & Mammary Glands\"]\nC --> C1[\"Spermatogenesis\"]\nC --> C2[\"Sperm Structure\"]\nC --> C3[\"Oogenesis & Follicular Development\"]\nD --> D1[\"Menstrual Cycle Phases\"]\nD --> D2[\"Fertilisation & Implantation\"]\nD --> D3[\"Placenta & Parturition\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Male and Female Reproductive Systems and Mammary Glands",
+          "description": "Covers human reproductive events overview, male reproductive anatomy (testes, seminiferous tubules, accessory ducts, glands, penis) and female reproductive anatomy (ovaries, fallopian tubes, uterus, external genitalia, mammary glands) strictly per NCERT Sections 2.1 and 2.2.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Humans are sexually reproducing and viviparous; reproductive events occur after puberty.",
+            "Testes lie in the scrotum (2 to 2.5°C below body temperature); each testis (4 to 5 cm by 2 to 3 cm) has ~250 testicular lobules, each with 1 to 3 seminiferous tubules.",
+            "Seminiferous tubules are lined by spermatogonia (diploid germ cells) and Sertoli cells (nutrition); interstitial spaces contain Leydig cells (androgens) and immunologically competent cells.",
+            "Male accessory ducts (rete testis, vasa efferentia, epididymis, vas deferens) store and transport sperms; accessory glands (paired seminal vesicles, prostate, paired bulbourethral glands) form seminal plasma rich in fructose, calcium, and enzymes.",
+            "Ovaries (2 to 4 cm) produce ova and steroid hormones; stroma has peripheral cortex and inner medulla.",
+            "Fallopian tubes (10 to 12 cm) comprise infundibulum (with fimbriae), ampulla, and isthmus; uterus has perimetrium, myometrium (contractions at birth), and endometrium (cyclical menstrual changes).",
+            "Cervical canal plus vagina forms the birth canal; hymen is not a reliable indicator of virginity or sexual experience.",
+            "Each mammary gland has 15 to 20 mammary lobes containing milk-secreting alveoli; milk flows through mammary tubules, mammary duct, mammary ampulla, and lactiferous duct to the nipple."
+          ],
+          "subtopics": [
+            "2.1 The Male Reproductive System: Scrotum, Testicular Lobules, Seminiferous Tubules, Leydig and Sertoli Cells (PDF Pages 1 to 2)",
+            "2.1 Male Sex Accessory Ducts, Penis, and Accessory Glands (PDF Pages 2 to 3)",
+            "2.2 The Female Reproductive System: Ovaries, Oviducts, Uterus, and Cervical Canal (PDF Pages 3 to 5)",
+            "2.2 Female External Genitalia and Mammary Glands (PDF Pages 5 to 6)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Scrotum",
+              "definition": "A pouch outside the abdominal cavity housing the testes that maintains a temperature 2 to 2.5°C lower than the normal internal body temperature, necessary for spermatogenesis.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Leydig cells (Interstitial cells)",
+              "definition": "Cells located in the interstitial spaces outside the seminiferous tubules that synthesise and secrete testicular hormones called androgens.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Sertoli cells",
+              "definition": "Cells lining the inside of seminiferous tubules alongside male germ cells (spermatogonia) that provide nutrition to the germ cells.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Seminal plasma",
+              "definition": "The fluid constituted by secretions of the male accessory glands (paired seminal vesicles, a prostate, and paired bulbourethral glands), rich in fructose, calcium, and certain enzymes.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Fimbriae",
+              "definition": "Finger-like projections at the edges of the funnel-shaped infundibulum of the fallopian tube that help collect the ovum after ovulation.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Birth canal",
+              "definition": "The passage formed by the cervical canal (cavity of the cervix) together with the vagina through which the baby is delivered.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Endometrium",
+              "definition": "The inner glandular layer of the uterine wall lining the uterine cavity that undergoes cyclical changes during the menstrual cycle.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Myometrium",
+              "definition": "The middle thick layer of smooth muscle in the uterine wall that exhibits strong contractions during delivery of the baby.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "The presence or absence of the hymen is a reliable indicator of virginity or sexual experience.",
+              "correction": "False. The hymen can be broken by a sudden fall or jolt, insertion of a vaginal tampon, or active participation in sports like horseback riding or cycling, and it may persist in some women even after coitus.",
+              "pdf_page": 5
+            },
+            {
+              "misconception": "Androgens are produced by Sertoli cells inside the seminiferous tubules.",
+              "correction": "False (NCERT Exercise Q16a, c). Androgens are synthesised and secreted by Leydig (interstitial) cells located in the interstitial spaces outside the seminiferous tubules in the testis; Sertoli cells provide nutrition to germ cells.",
+              "pdf_page": 2
+            },
+            {
+              "misconception": "All male accessory glands are unpaired, or bulbourethral glands only add fructose.",
+              "correction": "Seminal vesicles and bulbourethral glands are paired, whereas the prostate is single. Bulbourethral gland secretions specifically also help in lubrication of the penis.",
+              "pdf_page": 3
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.1 Quantitative Anatomy (Page 27)",
+              "pdf_page": 2,
+              "exact_heading": "2.1 THE MALE REPRODUCTIVE SYSTEM",
+              "problem": "An adult human male has a pair of testes. Using NCERT structural counts, calculate the approximate total number of testicular lobules and the minimum and maximum number of seminiferous tubules present in both testes combined.",
+              "given": "Number of testes = 2; testicular lobules per testis = about 250; seminiferous tubules per testicular lobule = 1 to 3.",
+              "formula": "Total lobules = (Testes) × (Lobules per testis); Total seminiferous tubules = (Total lobules) × (Tubules per lobule).",
+              "substitution": "Total lobules = 2 × 250; Minimum tubules = 500 × 1; Maximum tubules = 500 × 3.",
+              "calculation": "Total lobules = 500; Minimum seminiferous tubules = 500; Maximum seminiferous tubules = 1500.",
+              "finalAnswer": "500 testicular lobules containing 500 to 1500 seminiferous tubules in both testes combined",
+              "unit": "lobules and tubules",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Refer to Figure 2.1(b) showing a testis sectioned open into compartments (testicular lobules) housing coiled seminiferous tubules."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.2 Duct Pathway (Page 30-31)",
+              "pdf_page": 6,
+              "exact_heading": "2.2 THE FEMALE REPRODUCTIVE SYSTEM",
+              "problem": "Trace the complete pathway of milk from its site of synthesis to its release during breastfeeding in a human female mammary gland, stating the number of mammary lobes per breast.",
+              "given": "Glandular tissue per breast = 15 to 20 mammary lobes containing clusters of milk-secreting alveoli.",
+              "formula": "Milk pathway: Site of synthesis and storage -> Collecting tubules -> Lobe duct -> Expanded reservoir -> Terminal exit duct -> External opening.",
+              "substitution": "Alveoli cells secrete milk into alveolar lumens -> Mammary tubules -> Mammary duct (per lobe) -> Mammary ampulla -> Lactiferous duct -> Nipple.",
+              "calculation": "Step 1: Alveoli (synthesis and lumen storage); Step 2: Mammary tubules; Step 3: Mammary duct; Step 4: Mammary ampulla; Step 5: Lactiferous duct opening at nipple.",
+              "finalAnswer": "15 to 20 mammary lobes; Alveoli -> Mammary tubules -> Mammary duct -> Mammary ampulla -> Lactiferous duct -> Nipple",
+              "unit": "anatomical sequence",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Refer to Figure 2.4 (sectional view of mammary gland) showing grape-like alveoli converging into ducts and the wider ampulla before the nipple."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Write two major functions each of testis and ovary. (NCERT Exercise Q4)",
+              "answer": "Testis: (1) Produces male gametes (sperms) by spermatogenesis in seminiferous tubules. (2) Synthesises and secretes testicular hormones called androgens from Leydig cells. Ovary: (1) Produces female gamete (ovum) by oogenesis. (2) Produces several steroid hormones (ovarian hormones).",
+              "marks": 2,
+              "marking_key": "0.5 mark for each of the four functions (gamete production + hormone secretion for both organs).",
+              "pdf_page": 15
+            },
+            {
+              "question": "Describe the structure of a seminiferous tubule. (NCERT Exercise Q5)",
+              "answer": "Each testicular lobule contains 1 to 3 highly coiled seminiferous tubules where sperms are produced. Each tubule is lined on its inside by two cell types: male germ cells (spermatogonia), which undergo meiotic divisions to form sperms, and Sertoli cells, which provide nutrition to the germ cells. Outside the tubules lie interstitial spaces containing small blood vessels, Leydig (interstitial) cells that secrete androgens, and other immunologically competent cells.",
+              "marks": 3,
+              "marking_key": "1 mark: coiled tubule inside lobule; 1 mark: inner lining of spermatogonia + Sertoli cells with functions; 1 mark: interstitial spaces with Leydig cells and blood vessels.",
+              "pdf_page": 15
+            },
+            {
+              "question": "What are the major components of seminal plasma? What are the major functions of male accessory ducts and glands? (NCERT Exercise Q10, Q11)",
+              "answer": "Seminal plasma is rich in fructose, calcium, and certain enzymes. Male accessory ducts (rete testis, vasa efferentia, epididymis, vas deferens) store and transport sperms from the testis to the outside through the urethra. Male accessory glands (paired seminal vesicles, prostate, paired bulbourethral glands) secrete seminal plasma essential for maturation and motility of sperms; bulbourethral secretions also help lubricate the penis.",
+              "marks": 3,
+              "marking_key": "1 mark: fructose, calcium, enzymes; 1 mark: duct function (storage and transport); 1 mark: gland function (maturation, motility, and lubrication).",
+              "pdf_page": 15
+            },
+            {
+              "question": "Name the functions of (a) Endometrium and (b) Fimbriae. (NCERT Exercise Q15 b, e)",
+              "answer": "(a) Endometrium: Inner glandular layer of the uterus that lines the uterine cavity, undergoes cyclical changes during the menstrual cycle, and supports implantation of the blastocyst. (b) Fimbriae: Finger-like projections at the edges of the infundibulum of the fallopian tube that help collect the ovum after ovulation.",
+              "marks": 2,
+              "marking_key": "1 mark for endometrium function; 1 mark for fimbriae function.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Identify True/False and correct each false statement: (a) Androgens are produced by Sertoli cells. (b) Spermatozoa get nutrition from Sertoli cells. (c) Leydig cells are found in ovary. (d) Leydig cells synthesise androgens. (g) Presence or absence of hymen is not a reliable indicator of virginity or sexual experience. (NCERT Exercise Q16 a-d, g)",
+              "answer": "(a) False — Androgens are produced by Leydig cells. (b) True. (c) False — Leydig cells are found in the interstitial spaces of the testis. (d) True. (g) True.",
+              "marks": 3,
+              "marking_key": "0.5 mark per item + 0.5 mark for correcting false statements (a) and (c).",
+              "pdf_page": 15
+            },
+            {
+              "question": "Fill in the blanks: (a) Humans reproduce _____ (asexually/sexually). (b) Humans are _____ (oviparous, viviparous, ovoviviparous). (c) Fertilisation is _____ in humans (external/internal). (NCERT Exercise Q1 a-c)",
+              "answer": "(a) sexually, (b) viviparous, (c) internal.",
+              "marks": 3,
+              "marking_key": "1 mark for each correct blank.",
+              "pdf_page": 14
+            }
+          ],
+          "success_criteria": [
+            "Can draw and label the male reproductive system (Figure 2.1) and female reproductive system (Figure 2.3).",
+            "Can trace sperm transport from seminiferous tubules to urethral meatus and milk flow from alveoli to nipple.",
+            "Can distinguish functions of spermatogonia, Sertoli cells, and Leydig cells, as well as perimetrium, myometrium, and endometrium."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a high-tech incubator needs precise cooling to keep delicate computer servers from overheating, our testes hang outside the abdominal cavity in the scrotum to stay 2 to 2.5°C cooler than body temperature for healthy sperm production. Similarly, a mother's mammary glands act like a biological factory complex with 15 to 20 independent production lines ready to dispense nutrient-rich milk at a moment's notice.",
+            "simple_rule_of_thumb": "Testes need cool storage in the scrotum, while female accessory structures like the ampulla set the stage for fertilization.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Humans are sexually reproducing and viviparous; reproductive events occur after puberty.",
+              "diagram_title": "Human Reproductive Life Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Puberty\"] --> B[\"Gametogenesis\"]\nB --> C[\"Insemination\"]\nC --> D[\"Fertilisation\"]\nD --> E[\"Implantation\"]\nE --> F[\"Gestation & Viviparity\"]",
+              "what_to_explain": "Notice how the timeline flows strictly from puberty through internal fertilization to live birth.",
+              "timing_and_cue": "Step 1: Draw flowchart before discussing developmental milestones.",
+              "easy_analogy": "Like an automated assembly line going live only after the master power switch is turned on at puberty.",
+              "search_image_query": "human reproductive life cycle flowchart",
+              "search_video_query": "animated short video human reproductive events"
+            },
+            {
+              "concept_title": "Testes lie in the scrotum (2 to 2.5°C below body temperature); each testis (4 to 5 cm by 2 to 3 cm) has ~250 testicular lobules, each with 1 to 3 seminiferous tubules.",
+              "diagram_title": "Testis Cross Section Structure",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "photograph",
+              "what_to_make": "",
+              "what_to_explain": "Observe the lobular compartmentalization inside the protective scrotal casing.",
+              "timing_and_cue": "Step 1: Show image to highlight the 250 partitioned lobules.",
+              "easy_analogy": "Like an apartment building divided into 250 distinct residential blocks.",
+              "search_image_query": "cross section of human testis histology",
+              "search_video_query": "animated short video structure of human testis"
+            },
+            {
+              "concept_title": "Seminiferous tubules are lined by spermatogonia (diploid germ cells) and Sertoli cells (nutrition); interstitial spaces contain Leydig cells (androgens) and immunologically competent cells.",
+              "diagram_title": "Seminiferous Tubule Cellular Layout",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Interstitial Space\"] --> B[\"Leydig Cells: Androgens\"]\nC[\"Tubule Epithelium\"] --> D[\"Spermatogonia: Germ Cells\"]\nC --> E[\"Sertoli Cells: Nutrition\"]",
+              "what_to_explain": "See how Sertoli cells nurse developing germ cells while Leydig cells pump out hormones in the gaps.",
+              "timing_and_cue": "Step 1: Map cellular niches on the board.",
+              "easy_analogy": "Like a school classroom where teachers (Sertoli) feed knowledge to students (spermatogonia) while security guards (Leydig) patrol outside.",
+              "search_image_query": "seminiferous tubule cross section diagram",
+              "search_video_query": "animated short video seminiferous tubules histology"
+            },
+            {
+              "concept_title": "Male accessory ducts (rete testis, vasa efferentia, epididymis, vas deferens) store and transport sperms; accessory glands (paired seminal vesicles, prostate, paired bulbourethral glands) form seminal plasma rich in fructose, calcium, and enzymes.",
+              "diagram_title": "Male Accessory Duct and Gland System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Seminiferous Tubules\"] --> B[\"Rete Testis\"]\nB --> C[\"Vasa Efferentia\"]\nC --> D[\"Epididymis\"]\nD --> E[\"Vas Defierens\"]\nE --> F[\"Urethra with Seminal Plasma\"]",
+              "what_to_explain": "Trace the highway of tubes carrying sperm from the testes right out through the urethra.",
+              "timing_and_cue": "Step 1: Draw the sequence of ducts step-by-step.",
+              "easy_analogy": "Like a courier delivery network moving packages from local warehouses through highway transit hubs.",
+              "search_image_query": "male reproductive system ducts glands",
+              "search_video_query": "animated short video male accessory ducts glands"
+            },
+            {
+              "concept_title": "Ovaries (2 to 4 cm) produce ova and steroid hormones; stroma has peripheral cortex and inner medulla.",
+              "diagram_title": "Ovary Internal Anatomy",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "photograph",
+              "what_to_make": "",
+              "what_to_explain": "Note the outer cortex containing various follicular stages surrounding the inner vascular medulla.",
+              "timing_and_cue": "Step 1: Display structural highlights of the human ovary.",
+              "easy_analogy": "Like a secure vault storing precious jewel pods in the outer layer.",
+              "search_image_query": "human ovary histology cortex medulla",
+              "search_video_query": "animated short video ovary structure anatomy"
+            },
+            {
+              "concept_title": "Fallopian tubes (10 to 12 cm) comprise infundibulum (with fimbriae), ampulla, and isthmus; uterus has perimetrium, myometrium (contractions at birth), and endometrium (cyclical menstrual changes).",
+              "diagram_title": "Female Uterine Tube and Uterine Wall Layers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table of Uterine and Oviduct Segments: [Region, Key Feature, Function] | [Fimbriae, Finger-like projections, Catch ovum] | [Ampulla, Wider oviduct segment, Site of fertilisation] | [Myometrium, Smooth muscle layer, Labour contractions] | [Endometrium, Glandular mucosal layer, Menstrual shedding]",
+              "what_to_explain": "Examine how each distinct layer and tubal region serves a specialized role during transport and pregnancy.",
+              "timing_and_cue": "Step 1: Build the comparison table on the chalkboard.",
+              "easy_analogy": "Like a multi-layered security and transport corridor in a high-security complex.",
+              "search_image_query": "fallopian tube uterus structure diagram",
+              "search_video_query": "animated short video female reproductive tract anatomy"
+            },
+            {
+              "concept_title": "Cervical canal plus vagina forms the birth canal; hymen is not a reliable indicator of virginity or sexual experience.",
+              "diagram_title": "Birth Canal Composition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Cervical Canal\"] --> B[\"Vagina\"]\nB --> C[\"Birth Canal\"]\nD[\"Hymen\"] -.->|\"Can rupture via sports or cycling\"| C",
+              "what_to_explain": "Understand that the birth canal is formed by combining the cervix and vagina, while the hymen is merely a fragile membrane.",
+              "timing_and_cue": "Step 1: Outline canal components clearly.",
+              "easy_analogy": "Like a tunnel exit ramp that can experience wear and tear from normal athletic activity.",
+              "search_image_query": "cervix vagina birth canal diagram",
+              "search_video_query": "animated short video birth canal anatomy"
+            },
+            {
+              "concept_title": "Each mammary gland has 15 to 20 mammary lobes containing milk-secreting alveoli; milk flows through mammary tubules, mammary duct, mammary ampulla, and lactiferous duct to the nipple.",
+              "diagram_title": "Mammary Gland Milk Pathway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Alveoli\"] --> B[\"Mammary Tubules\"]\nB --> C[\"Mammary Duct\"]\nC --> D[\"Ampulla\"]\nD --> E[\"Lactiferous Duct\"]\nE --> F[\"Nipple\"]",
+              "what_to_explain": "Follow the continuous drainage pipeline from milk-producing cells straight to the nipple.",
+              "timing_and_cue": "Step 1: Draw horizontal flow of milk secretion steps.",
+              "easy_analogy": "Like an irrigation network channeling water from storage reservoirs to individual spigots.",
+              "search_image_query": "mammary gland structure milk duct diagram",
+              "search_video_query": "animated short video structure of mammary gland"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Gametogenesis: Spermatogenesis, Sperm Structure, Oogenesis and Hormonal Control",
+          "description": "Covers spermatogenesis, spermiogenesis, spermiation, hypothalamic-pituitary-testicular hormonal axis, microscopic structure of sperm and semen criteria, and oogenesis from fetal oogonia through primary, secondary, tertiary, and Graafian follicles strictly per NCERT Section 2.3.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Spermatogenesis begins at puberty: diploid spermatogonia (46 chromosomes) divide by mitosis; primary spermatocytes (2n = 46) undergo meiosis I to form 2 haploid secondary spermatocytes (n = 23), which undergo meiosis II to form 4 haploid spermatids (n = 23).",
+            "Spermiogenesis transforms spermatids into spermatozoa; spermiation is release of sperm heads from Sertoli cells into the seminiferous tubule lumen.",
+            "Hormonal control: GnRH (hypothalamus) stimulates anterior pituitary LH (acts on Leydig cells -> androgens -> stimulate spermatogenesis) and FSH (acts on Sertoli cells -> factors aiding spermiogenesis).",
+            "Sperm structure: plasma membrane encloses head (elongated haploid nucleus + cap-like acrosome with enzymes), neck, middle piece (numerous mitochondria for tail motility energy), and tail.",
+            "Normal fertility requires 200 to 300 million sperms per ejaculate, with at least 60% having normal shape and size and at least 40% showing vigorous motility.",
+            "Oogenesis begins in embryonic life (couple of million oogonia per fetal ovary; no more added after birth); primary oocytes arrest in prophase-I inside primary follicles, leaving 60,000 to 80,000 primary follicles per ovary at puberty.",
+            "Secondary follicle -> tertiary follicle (antrum + theca interna and externa); primary oocyte completes unequal meiosis I inside the tertiary follicle to form a large haploid secondary oocyte and a tiny first polar body.",
+            "Tertiary follicle matures into Graafian follicle; secondary oocyte forms zona pellucida and is released at ovulation."
+          ],
+          "subtopics": [
+            "2.3 Spermatogenesis, Spermiogenesis, Spermiation, and Hormonal Regulation (PDF Pages 6 to 7)",
+            "2.3 Structure of a Sperm and Semen Composition (PDF Page 7)",
+            "2.3 Oogenesis and Ovarian Follicular Development (PDF Pages 7 to 8)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Spermatogenesis",
+              "definition": "The process beginning at puberty by which immature male germ cells (spermatogonia) in the testis produce sperms.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Spermiogenesis",
+              "definition": "The process by which haploid spermatids are transformed into spermatozoa (sperms).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Spermiation",
+              "definition": "The process by which spermatozoa, after their heads become embedded in Sertoli cells, are finally released from the seminiferous tubules.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Acrosome",
+              "definition": "A cap-like structure covering the anterior portion of the sperm head, filled with enzymes that help fertilisation of the ovum.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Semen",
+              "definition": "The fluid constituted by the seminal plasma along with the sperms.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Oogenesis",
+              "definition": "The process of formation of a mature female gamete, initiated during embryonic development.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Antrum",
+              "definition": "The fluid-filled cavity characteristic of a tertiary ovarian follicle.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Ovulation",
+              "definition": "The process by which the mature Graafian follicle ruptures to release the secondary oocyte (ovum) from the ovary.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Spermiogenesis and spermiation mean the same thing.",
+              "correction": "No. Spermiogenesis is the morphological transformation of spermatids into spermatozoa, whereas spermiation is the release of mature spermatozoa from Sertoli cells into the lumen of seminiferous tubules.",
+              "pdf_page": 6
+            },
+            {
+              "misconception": "Oogonia continue to be produced in human ovaries after birth and throughout reproductive life.",
+              "correction": "False. A couple of million oogonia are formed within each fetal ovary during embryonic development, and no more oogonia are formed and added after birth.",
+              "pdf_page": 7
+            },
+            {
+              "misconception": "Oogenesis takes place in the corpus luteum.",
+              "correction": "False (NCERT Exercise Q16e). Oogenesis takes place inside the ovarian follicles (primary, secondary, tertiary, and Graafian follicles), not in the corpus luteum.",
+              "pdf_page": 7
+            },
+            {
+              "misconception": "The ovum released during ovulation has already completed meiosis II.",
+              "correction": "False. Inside the tertiary follicle, the primary oocyte completes meiosis I to form the secondary oocyte, which is released at ovulation; meiosis II completes only after sperm entry during fertilisation.",
+              "pdf_page": 8
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.3 In-Text Question (Page 31)",
+              "pdf_page": 6,
+              "exact_heading": "2.3 GAMETOGENESIS",
+              "problem": "Each human spermatogonium has 46 chromosomes. What would be the number of chromosomes in the spermatids, and how many spermatids are produced from 100 primary spermatocytes?",
+              "given": "Chromosome number in diploid spermatogonium and primary spermatocyte (2n) = 46; 1 primary spermatocyte produces 4 haploid spermatids.",
+              "formula": "Haploid number n = 2n ÷ 2; Total spermatids = (Number of primary spermatocytes) × 4.",
+              "substitution": "n = 46 ÷ 2; Total spermatids = 100 × 4.",
+              "calculation": "After meiosis I (reduction division), secondary spermatocytes have 23 chromosomes. After meiosis II (equational division), each spermatid has 23 chromosomes. From 100 primary spermatocytes: 100 × 4 = 400 spermatids.",
+              "finalAnswer": "23 chromosomes per spermatid; 400 spermatids from 100 primary spermatocytes",
+              "unit": "chromosomes and spermatids",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Refer to Figure 2.8(a) showing chromosome number per cell dropping from 46 (primary spermatocyte) to 23 (secondary spermatocyte and spermatids)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.3 Fertility Calculation (Page 32)",
+              "pdf_page": 7,
+              "exact_heading": "2.3 GAMETOGENESIS",
+              "problem": "A human male ejaculates 250 million sperms during a coitus. According to NCERT normal fertility criteria, calculate the minimum number of sperms that must have normal shape and size, and the minimum number that must show vigorous motility.",
+              "given": "Total sperms ejaculated = 250 million (within NCERT range of 200 to 300 million); normal shape and size criterion = at least 60%; vigorous motility criterion = at least 40%.",
+              "formula": "Normal shape/size sperms = 60% of total; Vigorously motile sperms = 40% of total.",
+              "substitution": "Normal shape/size = (60 ÷ 100) × 250 million; Vigorous motility = (40 ÷ 100) × 250 million.",
+              "calculation": "0.60 × 250 = 150 million sperms with normal shape and size; 0.40 × 250 = 100 million sperms with vigorous motility.",
+              "finalAnswer": "At least 150 million sperms with normal shape and size, and at least 100 million with vigorous motility",
+              "unit": "million sperms",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Picture Figure 2.6 (structure of a sperm) with intact acrosome head for normal morphology and mitochondrion-rich middle piece powering the tail."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.3 In-Text Question (Page 33)",
+              "pdf_page": 8,
+              "exact_heading": "2.3 GAMETOGENESIS",
+              "problem": "In oogenesis, meiosis I is an unequal division where the secondary oocyte retains the bulk of the nutrient-rich cytoplasm of the primary oocyte. What is the advantage of this, and what happens to the first polar body?",
+              "given": "Primary oocyte completes meiosis I inside tertiary follicle, producing 1 large haploid secondary oocyte and 1 tiny first polar body.",
+              "formula": "Functional resource allocation principle in oogenesis: conserve cytoplasmic nutrients in a single egg cell rather than dividing them equally.",
+              "substitution": "Retaining bulk nutrient-rich cytoplasm in the secondary oocyte supports early embryonic development (cleavage) after fertilisation.",
+              "calculation": "1 primary oocyte -> 1 nutrient-rich secondary oocyte + 1 tiny first polar body (NCERT notes we are not very certain whether the first polar body divides further or degenerates).",
+              "finalAnswer": "Retention of nutrient-rich cytoplasm nourishes the early embryo after fertilisation; it is uncertain whether the first polar body divides further or degenerates",
+              "unit": "conceptual",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Refer to Figure 2.8(b) comparing unequal cytokinesis in oogenesis with equal cytokinesis in spermatogenesis Figure 2.8(a)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is spermatogenesis? Briefly describe the process of spermatogenesis. (NCERT Exercise Q6)",
+              "answer": "Spermatogenesis is the process of formation of sperms from immature male germ cells (spermatogonia) in the testis, beginning at puberty. (1) Spermatogonia (2n = 46) on the inner wall of seminiferous tubules multiply by mitosis. (2) Some differentiate into primary spermatocytes (2n = 46), which undergo meiosis I to form two equal haploid secondary spermatocytes (n = 23). (3) Secondary spermatocytes undergo meiosis II to produce four equal haploid spermatids (n = 23). (4) Spermatids transform into spermatozoa by spermiogenesis and are released by spermiation.",
+              "marks": 3,
+              "marking_key": "0.5 mark: definition; 1.5 marks: mitosis, meiosis I, meiosis II with ploidy; 1 mark: spermiogenesis and spermiation.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Name the hormones involved in regulation of spermatogenesis. (NCERT Exercise Q7)",
+              "answer": "Gonadotropin releasing hormone (GnRH) from the hypothalamus; Luteinising Hormone (LH) and Follicle Stimulating Hormone (FSH) from the anterior pituitary; and androgens from Leydig cells. LH stimulates Leydig cells to secrete androgens (which stimulate spermatogenesis), while FSH acts on Sertoli cells to stimulate secretion of factors helping spermiogenesis.",
+              "marks": 2,
+              "marking_key": "1 mark: naming GnRH, LH, FSH, androgens; 1 mark: specific target cells and roles.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Define spermiogenesis and spermiation. (NCERT Exercise Q8)",
+              "answer": "Spermiogenesis is the transformation of haploid spermatids into spermatozoa (sperms). Spermiation is the release of mature spermatozoa from the Sertoli cells of the seminiferous tubules.",
+              "marks": 2,
+              "marking_key": "1 mark for each accurate NCERT definition.",
+              "pdf_page": 15
+            },
+            {
+              "question": "What is oogenesis? Give a brief account of oogenesis. (NCERT Exercise Q12)",
+              "answer": "Oogenesis is the formation of a mature female gamete (ovum). It begins during embryonic development when a couple of million oogonia form in each fetal ovary (none added after birth). Oogonia enter prophase-I of meiosis and arrest as primary oocytes, surrounded by granulosa cells to form primary follicles (60,000 to 80,000 left per ovary at puberty). Primary follicles form secondary follicles and then tertiary follicles (with antrum and theca interna/externa). Inside the tertiary follicle, the primary oocyte completes unequal meiosis I to form a large haploid secondary oocyte and a tiny first polar body. The tertiary follicle becomes a Graafian follicle, which ruptures at ovulation to release the secondary oocyte surrounded by zona pellucida.",
+              "marks": 5,
+              "marking_key": "1 mark: embryonic initiation and prophase-I arrest; 1 mark: primary to tertiary follicle (60,000-80,000 at puberty, antrum); 2 marks: unequal meiosis I in tertiary follicle; 1 mark: Graafian follicle, zona pellucida, ovulation.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Identify major differences between spermatogenesis and oogenesis. (NCERT Section 2.3 In-Text Question)",
+              "answer": "(1) Onset: Spermatogenesis starts at puberty and continues even in old men, whereas oogenesis begins during embryonic development and ceases around age 50 (menopause). (2) Equal vs unequal division: Meiosis in spermatogenesis yields four equal haploid spermatids per primary spermatocyte, whereas oogenesis involves unequal meiotic divisions yielding one large ovum and polar bodies. (3) Arrest phase: Spermatogenesis proceeds continuously without meiotic arrest, whereas primary oocytes arrest in prophase-I until puberty/follicle maturation.",
+              "marks": 3,
+              "marking_key": "1 mark for each clear contrast grounded in NCERT text and Figure 2.8.",
+              "pdf_page": 8
+            },
+            {
+              "question": "Name the functions of (c) Acrosome and (d) Sperm tail. (NCERT Exercise Q15 c, d)",
+              "answer": "(c) Acrosome: Filled with enzymes that help fertilisation by enabling the sperm to enter the cytoplasm of the ovum through the zona pellucida and plasma membrane. (d) Sperm tail: Moves to facilitate sperm motility essential for fertilisation (powered by energy from mitochondria in the middle piece).",
+              "marks": 2,
+              "marking_key": "1 mark for acrosome function; 1 mark for sperm tail function.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Fill in the blank and evaluate True/False: (1d) Male and female gametes are _____ (diploid/haploid). (16e) Oogenesis takes place in corpus luteum. (True/False, correct if false). (NCERT Exercise Q1d, Q16e)",
+              "answer": "(1d) haploid. (16e) False — Oogenesis takes place inside ovarian follicles in the ovary, whereas the corpus luteum forms from the ruptured Graafian follicle after ovulation.",
+              "marks": 2,
+              "marking_key": "1 mark for haploid; 1 mark for False + correction.",
+              "pdf_page": 14
+            }
+          ],
+          "success_criteria": [
+            "Can trace spermatogenesis and oogenesis with exact chromosome numbers (46 vs 23) and stage names.",
+            "Can draw and label a human sperm (Figure 2.6), a section of ovary (Figure 2.7), and a Graafian follicle.",
+            "Can explain the roles of GnRH, LH, FSH, androgens, Sertoli cells, and Leydig cells in gametogenesis."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of spermatogenesis as a wholesale manufacturing plant where one starter stem cell (diploid) undergoes strict quality control mitosis and double-stage meiosis to churn out four nimble, uniform sperm swimmers. Oogenesis, on the other hand, is like an exclusive artisanal boutique that starts production during fetal life, pauses mid-way, and releases only one prized, nutrient-heavy ovum per month.",
+            "simple_rule_of_thumb": "Spermatogenesis yields 4 active haploid sperms, whereas oogenesis yields 1 large ovum plus non-functional polar bodies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Spermatogenesis begins at puberty: diploid spermatogonia (46 chromosomes) divide by mitosis; primary spermatocytes (2n = 46) undergo meiosis I to form 2 haploid secondary spermatocytes (n = 23), which undergo meiosis II to form 4 haploid spermatids (n = 23).",
+              "diagram_title": "Spermatogenesis Stages and Chromosome Count",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Spermatogonium (2n = 46)\"] -->|Mitosis| B[\"Primary Spermatocyte (2n = 46)\"]\nB -->|Meiosis I| C[\"Secondary Spermatocytes (n = 23)\"]\nC -->|Meiosis II| D[\"Spermatids (n = 23)\"]",
+              "what_to_explain": "Trace how chromosome numbers halve from diploid to haploid across successive cell divisions.",
+              "timing_and_cue": "Step 1: Write chromosome counts alongside each stage.",
+              "easy_analogy": "Like photocopying a master blueprint twice to create four compact pocket guides.",
+              "search_image_query": "spermatogenesis flowchart stages chromosome number",
+              "search_video_query": "animated short video spermatogenesis process"
+            },
+            {
+              "concept_title": "Spermiogenesis transforms spermatids into spermatozoa; spermiation is release of sperm heads from Sertoli cells into the seminiferous tubule lumen.",
+              "diagram_title": "Spermiogenesis vs Spermiation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Round Spermatid\"] -->|\"Spermiogenesis: Morphological Change\"| B[\"Spermatozoon\"]\nB -->|\"Spermiation: Release into Lumen\"| C[\"Free Sperm in Tubule\"]",
+              "what_to_explain": "Observe how a round spermatid reshapes into an aerodynamic sperm before detaching into the lumen.",
+              "timing_and_cue": "Step 1: Differentiate structural remodeling from final release.",
+              "easy_analogy": "Like a car rolling off the assembly line and then driving out of the factory gate.",
+              "search_image_query": "spermiogenesis and spermiation diagram",
+              "search_video_query": "animated short video spermiogenesis and spermiation"
+            },
+            {
+              "concept_title": "Hormonal control: GnRH (hypothalamus) stimulates anterior pituitary LH (acts on Leydig cells -> androgens -> stimulate spermatogenesis) and FSH (acts on Sertoli cells -> factors aiding spermiogenesis).",
+              "diagram_title": "Hypothalamic-Pituitary-Testicular Axis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Hypothalamus: GnRH\"] --> B[\"Pituitary Gland\"]\nB -->|LH| C[\"Leydig Cells: Androgens\"]\nB -->|FSH| D[\"Sertoli Cells: Spermiogenesis Factors\"]\nC & D --> E[\"Normal Spermatogenesis\"]",
+              "what_to_explain": "Follow the master endocrine command chain from the brain down to the testicular cells.",
+              "timing_and_cue": "Step 1: Draw arrows from hypothalamus to pituitary and target cells.",
+              "easy_analogy": "Like a corporate headquarters sending direct operational memos to two separate regional factory branches.",
+              "search_image_query": "hormonal control of spermatogenesis flowchart",
+              "search_video_query": "animated short video male reproductive hormonal control"
+            },
+            {
+              "concept_title": "Sperm structure: plasma membrane encloses head (elongated haploid nucleus + cap-like acrosome with enzymes), neck, middle piece (numerous mitochondria for tail motility energy), and tail.",
+              "diagram_title": "Spermatozoon Ultrastructure",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Detailed diagram of sperm showing head with acrosome, nucleus, neck, middle piece packed with mitochondria, and flagellar tail.",
+              "what_to_explain": "Point out the energy-packed mitochondria in the middle piece driving the tail's propulsion.",
+              "timing_and_cue": "Step 1: Sketch head, mid-piece, and tail with clear labels.",
+              "easy_analogy": "Like an aquatic micro-submarine equipped with a cutting drill (acrosome), engine room (mitochondria), and steering propeller (tail).",
+              "search_image_query": "sperm structure labeled diagram",
+              "search_video_query": "animated short video structure of sperm"
+            },
+            {
+              "concept_title": "Normal fertility requires 200 to 300 million sperms per ejaculate, with at least 60% having normal shape and size and at least 40% showing vigorous motility.",
+              "diagram_title": "Semen Quality Criteria Checklist",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Semen Quality Parameters Table: [Parameter, Minimum Threshold, Significance] | [Total Count, 200-300 million per ejaculate, Delivery volume] | [Normal Morphology, At least 60%, Proper shape and swimming ability] | [Vigorous Motility, At least 40%, Forward propulsion speed]",
+              "what_to_explain": "Review the quantitative benchmark scores needed for clinical fertility assessments.",
+              "timing_and_cue": "Step 1: Present threshold percentages clearly on the board.",
+              "easy_analogy": "Like passing a rigorous quality inspection before a rocket launch team is cleared for flight.",
+              "search_image_query": "semen analysis parameters normal range",
+              "search_video_query": "animated short video semen quality standards"
+            },
+            {
+              "concept_title": "Oogenesis begins in embryonic life (couple of million oogonia per fetal ovary; no more added after birth); primary oocytes arrest in prophase-I inside primary follicles, leaving 60,000 to 80,000 primary follicles per ovary at puberty.",
+              "diagram_title": "Oogenesis Timeline from Fetal Life to Puberty",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fetal Life: Millions of Oogonia\"] --> B[\"Primary Oocyte Arrested in Prophase-I\"]\nB --> C[\"Childhood Atresia\"]\nC --> D[\"Puberty: 60,000 to 80,000 Primary Follicles\"]",
+              "what_to_explain": "Notice how the supply of follicles undergoes massive natural reduction from fetal development to puberty.",
+              "timing_and_cue": "Step 1: Outline the timeline milestones chronologically.",
+              "easy_analogy": "Like setting up a fixed endowment fund in childhood that steadily draws down over the years.",
+              "search_image_query": "oogenesis timeline fetal life puberty",
+              "search_video_query": "animated short video oogenesis development stages"
+            },
+            {
+              "concept_title": "Secondary follicle -> tertiary follicle (antrum + theca interna and externa); primary oocyte completes unequal meiosis I inside the tertiary follicle to form a large haploid secondary oocyte and a tiny first polar body.",
+              "diagram_title": "Tertiary Follicle and Meiotic Division",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Primary Oocyte in Tertiary Follicle\"] -->|\"Unequal Meiosis I\"| B[\"Large Secondary Oocyte (n)\"]\nA -->|\"Unequal Meiosis I\"| C[\"Tiny First Polar Body\"]",
+              "what_to_explain": "See how meiosis I divides the cytoplasm unequally to preserve nutrients in the secondary oocyte.",
+              "timing_and_cue": "Step 1: Draw unequal cell partitioning side-by-side.",
+              "easy_analogy": "Like dividing an inheritance so one primary heir gets nearly all the resources while another gets a token share.",
+              "search_image_query": "tertiary follicle structure oocyte meiosis",
+              "search_video_query": "animated short video ovarian follicular development"
+            },
+            {
+              "concept_title": "Tertiary follicle matures into Graafian follicle; secondary oocyte forms zona pellucida and is released at ovulation.",
+              "diagram_title": "Graafian Follicle and Ovulation Event",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "photograph",
+              "what_to_make": "",
+              "what_to_explain": "Observe the fully mature Graafian follicle rupturing to release the zona-covered secondary oocyte.",
+              "timing_and_cue": "Step 1: Display the histological snapshot of ovulation.",
+              "easy_analogy": "Like a volcanic crater bursting open to launch a precious payload into orbit.",
+              "search_image_query": "graafian follicle ovulation histology diagram",
+              "search_video_query": "animated short video ovulation process"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Menstrual Cycle, Fertilisation, Embryonic Development, Parturition and Lactation",
+          "description": "Covers the 28/29-day menstrual cycle phases and hormonal curves, fertilisation in the ampulla, sex determination, cleavage to blastocyst implantation, placenta and pregnancy hormones, monthly embryonic milestones, parturition neuroendocrine reflex, and lactation strictly per NCERT Sections 2.4 to 2.7.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Menstrual cycle (average 28/29 days) extends from menarche (puberty) to menopause (~50 years) in female primates.",
+            "Four phases: Menstrual phase (days 1 to 5, endometrial breakdown if ovum unfertilised), Follicular/Proliferative phase (FSH/LH rise, follicles mature, estrogen regenerates endometrium), Ovulatory phase (~day 14 LH surge ruptures Graafian follicle), Luteal/Secretory phase (corpus luteum secretes progesterone to maintain endometrium).",
+            "Fertilisation occurs only when ovum and sperms reach the ampullary region simultaneously; zona pellucida blocks polyspermy; acrosome enzymes aid entry; meiosis II completes to form ootid + second polar body, then diploid zygote (46 chromosomes).",
+            "Sex of the baby is determined at fertilisation by the father's sperm (50% X, 50% Y), since all ova carry X.",
+            "Cleavage forms 2, 4, 8, 16 blastomeres; 8 to 16 blastomeres = morula -> blastocyst (outer trophoblast + inner cell mass); trophoblast attaches to endometrium for implantation.",
+            "Chorionic villi + uterine tissue form the placenta (O2/nutrient supply, CO2/waste removal via umbilical cord; secretes hCG, hPL, estrogens, progestogens); relaxin is secreted by the ovary in later pregnancy; hCG, hPL, and relaxin occur only during pregnancy.",
+            "Inner cell mass contains stem cells and forms ectoderm, endoderm, and mesoderm; fetal milestones: 1 month (heart), 2nd month (limbs/digits), 12 weeks (major organ systems), 5th month (movements, head hair), 24 weeks (fine body hair, eyelids separate, eyelashes), 9 months (ready for delivery).",
+            "Parturition (~9 months gestation) is a neuroendocrine positive-feedback reflex: foetal ejection reflex -> maternal pituitary oxytocin -> stronger uterine contractions -> delivery of baby and placenta; colostrum provides antibodies during initial lactation."
+          ],
+          "subtopics": [
+            "2.4 Menstrual Cycle: Phases, Pituitary and Ovarian Hormones, Menarche, Menopause, and Menstrual Hygiene (PDF Pages 8 to 10)",
+            "2.5 Fertilisation, Sex Determination, Cleavage, Morula, Blastocyst, and Implantation (PDF Pages 10 to 12)",
+            "2.6 Pregnancy, Placenta, Pregnancy Hormones, Germ Layers, and Embryonic Timeline (PDF Pages 12 to 13)",
+            "2.7 Parturition (Foetal Ejection Reflex and Oxytocin) and Lactation (Colostrum) (PDF Page 13)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Menarche",
+              "definition": "The first menstruation, which begins at puberty in female primates.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Menopause",
+              "definition": "The permanent cessation of menstrual cycles in human females around 50 years of age.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "LH surge",
+              "definition": "The rapid secretion of luteinising hormone leading to its maximum level during the mid-cycle (about day 14), which induces rupture of the Graafian follicle and ovulation.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Cleavage",
+              "definition": "The rapid mitotic division of the zygote as it moves through the isthmus of the oviduct towards the uterus, forming daughter cells called blastomeres.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Morula",
+              "definition": "The early embryo stage consisting of 8 to 16 blastomeres.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Implantation",
+              "definition": "The embedding of the blastocyst in the endometrium of the uterus after attachment of the trophoblast and division of uterine cells to cover it, leading to pregnancy.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Placenta",
+              "definition": "The structural and functional unit formed by the interdigitation of chorionic villi and uterine tissue between the developing embryo (foetus) and maternal body.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Parturition",
+              "definition": "The process of delivery of the foetus (childbirth) at the end of pregnancy, induced by a complex neuroendocrine mechanism involving vigorous uterine contractions.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Foetal ejection reflex",
+              "definition": "Mild uterine contractions induced by signals originating from the fully developed foetus and placenta, triggering oxytocin release from the maternal pituitary.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Colostrum",
+              "definition": "The milk produced during the initial few days of lactation, containing several antibodies essential to develop resistance for new-born babies.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Lack of menstruation always confirms pregnancy.",
+              "correction": "While lack of menstruation may indicate pregnancy, it can also be caused by other underlying factors such as stress or poor health.",
+              "pdf_page": 9
+            },
+            {
+              "misconception": "Women are biologically responsible for determining the sex of the child.",
+              "correction": "False (NCERT Exercise Q19). Females produce only X-bearing ova, whereas males produce 50% X-bearing and 50% Y-bearing sperms; thus, the sex chromosome of the fertilising sperm determines whether the zygote is XX (female) or XY (male).",
+              "pdf_page": 11
+            },
+            {
+              "misconception": "Relaxin is secreted by the placenta, and estrogens/progestogens are produced only during pregnancy.",
+              "correction": "Relaxin is secreted by the ovary in the later phase of pregnancy. Among pregnancy hormones, hCG, hPL, and relaxin are produced in women only during pregnancy, whereas estrogens and progestogens are also produced during the normal menstrual cycle (though increased several-fold during pregnancy).",
+              "pdf_page": 12
+            },
+            {
+              "misconception": "Identical twins require the release of two ova from the ovary.",
+              "correction": "False (NCERT Exercise Q20). Identical twins develop from a single fertilised egg (1 ovum), whereas fraternal twins develop when 2 ova are released and fertilised separately.",
+              "pdf_page": 15
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Exercise Q20 (Page 40)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES",
+              "problem": "How many eggs are released by a human ovary in a month? How many eggs do you think would have been released if the mother gave birth to identical twins? Would your answer change if the twins born were fraternal?",
+              "given": "Normal human menstrual cycle releases 1 ovum per month (Section 2.4); identical twins arise from 1 zygote splitting; fraternal twins arise from 2 separate zygotes.",
+              "formula": "Number of eggs released = Number of independent fertilisation events required.",
+              "substitution": "Normal month = 1 ovum; Identical twins = 1 fertilised ovum -> 1 egg; Fraternal twins = 2 separately fertilised ova -> 2 eggs.",
+              "calculation": "Normal monthly release = 1 egg; Identical twins = 1 egg; Fraternal twins = 2 eggs.",
+              "finalAnswer": "1 egg per month normally; 1 egg for identical twins; yes, it changes to 2 eggs for fraternal twins",
+              "unit": "eggs (ova)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Picture Figure 2.11 showing 1 ovum released into the fallopian tube per cycle, which after fertilisation forms 1 zygote."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Exercise Q21 (Page 40)",
+              "pdf_page": 15,
+              "exact_heading": "EXERCISES",
+              "problem": "How many eggs do you think were released by the ovary of a female dog which gave birth to 6 puppies?",
+              "given": "A female dog gave birth to 6 puppies (each puppy develops from a separate fertilised ovum in polytocous mammals like dogs).",
+              "formula": "Minimum eggs released = Number of offspring born (assuming each puppy developed from one fertilised egg).",
+              "substitution": "Number of puppies = 6 -> Number of eggs fertilised = 6.",
+              "calculation": "6 eggs released and fertilised -> 6 zygotes -> 6 puppies.",
+              "finalAnswer": "6 eggs",
+              "unit": "eggs (ova)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Visualise 6 independent ova released simultaneously and fertilised to implant and develop into 6 embryos."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Chapter 2: Human Reproduction, Section 2.5 In-Text Question (Page 36)",
+              "pdf_page": 11,
+              "exact_heading": "2.5 FERTILISATION AND IMPLANTATION",
+              "problem": "After sperm entry induces completion of meiosis II in the secondary oocyte, the haploid sperm nucleus fuses with the haploid ovum nucleus. How many chromosomes will be there in the zygote?",
+              "given": "Haploid sperm nucleus (n) = 23 chromosomes; haploid ovum/ootid nucleus (n) = 23 chromosomes.",
+              "formula": "Diploid zygote chromosome number (2n) = n (sperm) + n (ovum).",
+              "substitution": "2n = 23 + 23.",
+              "calculation": "23 + 23 = 46 chromosomes (22 pairs of autosomes + 1 pair of sex chromosomes, either XX or XY).",
+              "finalAnswer": "46 chromosomes",
+              "unit": "chromosomes",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Refer to Figure 2.11(b)-(c) showing sperm-ovum fusion restoring diploid chromosome count in the zygote before cleavage."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is menstrual cycle? Which hormones regulate menstrual cycle? (NCERT Exercise Q17)",
+              "answer": "The menstrual cycle is the reproductive cycle in female primates (monkeys, apes, humans) repeated at an average interval of about 28/29 days from menarche to menopause, involving cyclical changes in the ovary and uterus. It is regulated by pituitary gonadotropins (LH and FSH) and ovarian hormones (estrogens and progesterone): FSH and LH stimulate follicular growth and estrogen secretion; the mid-cycle LH surge causes ovulation; and progesterone from the corpus luteum maintains the endometrium.",
+              "marks": 3,
+              "marking_key": "1 mark: definition and 28/29-day interval; 1 mark: naming FSH, LH, estrogens, progesterone; 1 mark: roles in follicular, ovulatory, and luteal phases.",
+              "pdf_page": 15
+            },
+            {
+              "question": "What is parturition? Which hormones are involved in induction of parturition? (NCERT Exercise Q18)",
+              "answer": "Parturition is the process of delivery of the fully developed foetus (childbirth) at the end of ~9 months of pregnancy. It is induced by a complex neuroendocrine mechanism involving cortisol, estrogens, and oxytocin: signals from the foetus and placenta trigger mild uterine contractions (foetal ejection reflex), releasing oxytocin from the maternal pituitary, which causes stronger uterine contractions in a positive feedback loop until expulsion of the baby and placenta.",
+              "marks": 3,
+              "marking_key": "1 mark: definition; 1 mark: hormones (cortisol, estrogens, oxytocin); 1 mark: foetal ejection reflex and oxytocin feedback.",
+              "pdf_page": 15
+            },
+            {
+              "question": "In our society the women are often blamed for giving birth to daughters. Can you explain why this is not correct? (NCERT Exercise Q19)",
+              "answer": "Human females have XX sex chromosomes and produce only one type of ovum carrying an X chromosome. Human males have XY sex chromosomes and produce 50% sperms with an X chromosome and 50% with a Y chromosome. Fertilisation with an X-bearing sperm produces a female (XX) zygote, while a Y-bearing sperm produces a male (XY) zygote. Therefore, scientifically, the sex of the baby is determined by the father and not the mother.",
+              "marks": 2,
+              "marking_key": "1 mark: female produces only X ova, male produces 50% X and 50% Y sperms; 1 mark: father determines sex of the baby.",
+              "pdf_page": 15
+            },
+            {
+              "question": "Name the functions of (a) Corpus luteum. Also state what doctors inject to induce delivery. (NCERT Exercise Q15a and Section 2.7 In-Text Question)",
+              "answer": "(a) Corpus luteum: Formed from the remaining parts of the Graafian follicle after ovulation during the luteal phase; it secretes large amounts of progesterone essential for maintaining the endometrium for implantation and pregnancy. To induce delivery, doctors inject oxytocin, which acts on the uterine myometrium to stimulate strong contractions.",
+              "marks": 2,
+              "marking_key": "1 mark: corpus luteum secretes progesterone to maintain endometrium; 1 mark: oxytocin injected to induce delivery.",
+              "pdf_page": 15
+            },
+            {
+              "question": "List the major milestones of human embryonic development from month 1 to month 9. (NCERT Section 2.6, Page 38)",
+              "answer": "After 1 month: embryo's heart is formed (heart sound heard via stethoscope). End of 2nd month: limbs and digits develop. End of 12 weeks (1st trimester): most major organ systems, limbs, and external genital organs are well-developed. 5th month: first foetal movements and appearance of hair on head. End of 24 weeks (2nd trimester): body covered with fine hair, eyelids separate, eyelashes form. End of 9 months: foetus is fully developed and ready for delivery.",
+              "marks": 3,
+              "marking_key": "0.5 mark for each of the six NCERT developmental milestones.",
+              "pdf_page": 13
+            },
+            {
+              "question": "Fill in the blanks: (e) Zygote is _____ (diploid/haploid). (f) Release of ovum from a mature follicle is called _____. (g) Ovulation is induced by a hormone called _____. (h) Fusion of male and female gametes is called _____. (i) Fertilisation takes place in _____. (j) Zygote divides to form _____ which is implanted in uterus. (k) Vascular connection between foetus and uterus is called _____. (NCERT Exercise Q1 e-k)",
+              "answer": "(e) diploid, (f) ovulation, (g) luteinising hormone (LH), (h) fertilisation, (i) ampullary region of the fallopian tube, (j) blastocyst, (k) placenta.",
+              "marks": 3.5,
+              "marking_key": "0.5 mark for each of the 7 correct blanks.",
+              "pdf_page": 14
+            },
+            {
+              "question": "Identify True/False: (f) Menstrual cycle ceases during pregnancy. (NCERT Exercise Q16f)",
+              "answer": "True. During pregnancy all events of the menstrual cycle stop and there is no menstruation.",
+              "marks": 1,
+              "marking_key": "1 mark for True with brief NCERT justification.",
+              "pdf_page": 15
+            }
+          ],
+          "success_criteria": [
+            "Can sketch and interpret the hormonal and uterine/ovarian changes across the 28/29-day menstrual cycle (Figure 2.9).",
+            "Can trace fertilisation in the ampulla, cleavage to morula and blastocyst, and implantation into the endometrium (Figure 2.11).",
+            "Can list placenta functions, pregnancy-exclusive hormones (hCG, hPL, relaxin), embryonic milestones, parturition reflex, and colostrum benefits."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the menstrual cycle as a 28-day financial budgeting cycle where the endometrium is built up with rich deposits during the follicular phase, maintained by the luteal phase's progesterone interest, and abruptly liquidated if no pregnancy investment arrives. Parturition acts like an automated panic alarm system where the baby's stretching signal triggers a positive feedback loop of oxytocin until delivery is achieved.",
+            "simple_rule_of_thumb": "LH surge on day 14 triggers ovulation, corpus luteum secretes progesterone, and fetal oxytocin drives birth.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Menstrual cycle (average 28/29 days) extends from menarche (puberty) to menopause (~50 years) in female primates.",
+              "diagram_title": "Menstrual Cycle Reproductive Window",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "",
+              "what_to_explain": "Trace the active reproductive span bounded by menarche and menopause.",
+              "timing_and_cue": "Step 1: Plot cycle duration across reproductive years.",
+              "easy_analogy": "Like a recurring subscription billing cycle that runs reliably month after month for years.",
+              "search_image_query": "menstrual cycle timeline menarche menopause",
+              "search_video_query": "animated short video menstrual cycle overview",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  30
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      28,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four phases: Menstrual phase (days 1 to 5, endometrial breakdown if ovum unfertilised), Follicular/Proliferative phase (FSH/LH rise, follicles mature, estrogen regenerates endometrium), Ovulatory phase (~day 14 LH surge ruptures Graafian follicle), Luteal/Secretory phase (corpus luteum secretes progesterone to maintain endometrium).",
+              "diagram_title": "Four Phases of Menstrual Cycle and Hormone Curves",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "",
+              "what_to_explain": "Observe how estrogen, progesterone, FSH, and LH peak at different times to govern each phase.",
+              "timing_and_cue": "Step 1: Plot the hormone curves over a 28-day axis.",
+              "easy_analogy": "Like a traffic light synchronization system where different signals turn green in precise sequence.",
+              "search_image_query": "menstrual cycle hormone levels graph",
+              "search_video_query": "animated short video menstrual cycle hormones phases",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  28
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      6,
+                      4
+                    ],
+                    "to": [
+                      14,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      15,
+                      6
+                    ],
+                    "to": [
+                      28,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Fertilisation occurs only when ovum and sperms reach the ampullary region simultaneously; zona pellucida blocks polyspermy; acrosome enzymes aid entry; meiosis II completes to form ootid + second polar body, then diploid zygote (46 chromosomes).",
+              "diagram_title": "Fertilisation Sequence in Ampulla",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Sperm Reaches Ampulla\"] --> B[\"Acrosomal Enzyme Release\"]\nB --> C[\"Zona Pellucida Block to Polyspermy\"]\nC --> D[\"Completion of Meiosis II\"]\nD --> E[\"Diploid Zygote Formation (46 Chromosomes)\"]",
+              "what_to_explain": "Trace how sperm penetration instantly triggers chemical blocks and completes the second meiotic division.",
+              "timing_and_cue": "Step 1: Draw the sequential checkpoints of fertilization.",
+              "easy_analogy": "Like a specialized key locking into a security door and instantly engaging deadbolts to lock out all other keys.",
+              "search_image_query": "fertilisation process ampulla diagram",
+              "search_video_query": "animated short video human fertilization stages"
+            },
+            {
+              "concept_title": "Sex of the baby is determined at fertilisation by the father's sperm (50% X, 50% Y), since all ova carry X.",
+              "diagram_title": "Chromosomal Sex Determination Punnett Check",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Sex Determination Table: [Ovum, Sperm Type, Resulting Zygote, Child Sex] | [X, X Sperm, XX, Female] | [X, Y Sperm, XY, Male]",
+              "what_to_explain": "Verify how the paternal X or Y chromosome dictates the genetic sex of the offspring.",
+              "timing_and_cue": "Step 1: Set up the genetic cross table on the board.",
+              "easy_analogy": "Like a coin flip where one parent always supplies heads (X) and the other supplies a 50-50 heads or tails (X or Y).",
+              "search_image_query": "sex determination in humans flowchart",
+              "search_video_query": "animated short video human sex determination"
+            },
+            {
+              "concept_title": "Cleavage forms 2, 4, 8, 16 blastomeres; 8 to 16 blastomeres = morula -> blastocyst (outer trophoblast + inner cell mass); trophoblast attaches to endometrium for implantation.",
+              "diagram_title": "Cleavage, Morula, and Blastocyst Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Zygote\"] --> B[\"2-4-8 Blastomeres\"]\nB --> C[\"Morula (8-16 cells)\"]\nC --> D[\"Blastocyst (Trophoblast + ICM)\"]\nD --> E[\"Implantation\"]",
+              "what_to_explain": "Follow the dividing zygote as it compacts into a morula and differentiates into a blastocyst ready for nesting.",
+              "timing_and_cue": "Step 1: Draw cell division stages leading to blastocyst implantation.",
+              "easy_analogy": "Like a modular building kit assembling its outer shell and interior rooms before anchoring to a foundation.",
+              "search_image_query": "cleavage morula blastocyst implantation diagram",
+              "search_video_query": "animated short video cleavage and blastocyst formation"
+            },
+            {
+              "concept_title": "Chorionic villi + uterine tissue form the placenta (O2/nutrient supply, CO2/waste removal via umbilical cord; secretes hCG, hPL, estrogens, progestogens); relaxin is secreted by the ovary in later pregnancy; hCG, hPL, and relaxin occur only during pregnancy.",
+              "diagram_title": "Placental Hormones and Exchange Functions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Pregnancy Hormone Table: [Hormone, Source, Unique Role] | [hCG, Trophoblast / Placenta, Pregnancy test marker] | [hPL, Placenta, Maternal metabolism support] | [Relaxin, Ovary / Placenta, Pelvic ligament relaxation] | [Progesterone, Placenta, Uterine lining maintenance]",
+              "what_to_explain": "Examine the exclusive pregnancy hormones and how the placenta acts as the fetus's lifeline.",
+              "timing_and_cue": "Step 1: List hormones and their precise secretory sources.",
+              "easy_analogy": "Like a life support and supply depot set up exclusively during a mission.",
+              "search_image_query": "placenta structure and hormones diagram",
+              "search_video_query": "animated short video placenta function and hormones"
+            },
+            {
+              "concept_title": "Inner cell mass contains stem cells and forms ectoderm, endoderm, and mesoderm; fetal milestones: 1 month (heart), 2nd month (limbs/digits), 12 weeks (major organ systems), 5th month (movements, head hair), 24 weeks (fine body hair, eyelids separate, eyelashes), 9 months (ready for delivery).",
+              "diagram_title": "Embryonic Milestone Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1 Month: Heartbeat\"] --> B[\"2 Months: Limbs & Digits\"]\nB --> C[\"12 Weeks: Major Organ Systems\"]\nC --> D[\"5 Months: First Movements & Hair\"]\nD --> E[\"24 Weeks: Eyelids Separate\"]\nE --> F[\"9 Months: Full Term Delivery\"]",
+              "what_to_explain": "Track the remarkable organ development timeline month by month.",
+              "timing_and_cue": "Step 1: Outline milestone markers chronologically.",
+              "easy_analogy": "Like constructing a skyscraper where the foundation, steel frame, electrical wiring, and interior fittings are installed in strict succession.",
+              "search_image_query": "embryonic development timeline fetal milestones",
+              "search_video_query": "animated short video fetal development milestones month by month"
+            },
+            {
+              "concept_title": "Parturition (~9 months gestation) is a neuroendocrine positive-feedback reflex: foetal ejection reflex -> maternal pituitary oxytocin -> stronger uterine contractions -> delivery of baby and placenta; colostrum provides antibodies during initial lactation.",
+              "diagram_title": "Parturition Neuroendocrine Positive Feedback Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fully Developed Fetus & Placenta\"] --> B[\"Foetal Ejection Reflex\"]\nB --> C[\"Hypothalamus / Pituitary: Oxytocin Release\"]\nC --> D[\"Stronger Myometrial Contractions\"]\nD -->|\"Positive Feedback Loop\"| B\nC --> E[\"Delivery of Baby and Placenta\"]",
+              "what_to_explain": "Observe how the positive feedback loop amplifies oxytocin release until delivery is complete.",
+              "timing_and_cue": "Step 1: Draw the circular loop linking fetal stretch to oxytocin release.",
+              "easy_analogy": "Like a microphone feeding sound into an amplifier, creating an escalating loop until the final action is triggered.",
+              "search_image_query": "parturition neuroendocrine reflex oxytocin feedback loop",
+              "search_video_query": "animated short video parturition and lactation mechanism"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

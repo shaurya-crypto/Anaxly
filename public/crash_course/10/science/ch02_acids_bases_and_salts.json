@@ -130,7 +130,8 @@
               "Rehydration restores blue colour"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 2: Acids, Bases and Salts\"] --> B[\"Session 1: Indicators & Chemical Properties\"]\nA --> C[\"Session 2: Aqueous Ionisation & pH Scale\"]\nA --> D[\"Session 3: Salt Families & Chlor-Alkali Process\"]\nB --> B1[\"Visual & Olfactory Indicators\"]\nB --> B2[\"Hydrogen Pop Test & CO₂ Test\"]\nB --> B3[\"Neutralisation & Oxides\"]\nC --> C1[\"Role of Water in Ionisation\"]\nC --> C2[\"pH Scale & Strong vs Weak\"]\nC --> C3[\"Everyday pH & Natural Acids\"]\nD --> D1[\"Parent Acid-Base Strength\"]\nD --> D2[\"Chlor-Alkali Process\"]\nD --> D3[\"Water of Crystallisation\"]"
       },
       "modules": [
         {
@@ -228,7 +229,11 @@
               "search_image_query": "acid base indicators colour change table class 10",
               "search_video_query": "indicators acids bases class 10 NCERT",
               "diagram_type": "table",
-              "what_to_make": "Master indicator table with columns: Indicator (Red litmus, Blue litmus, Phenolphthalein, Methyl orange, Turmeric, Onion/Vanilla/Clove), Colour/Smell in Acid, Colour/Smell in Base, Neutral state."
+              "what_to_make": "Master indicator table with columns: Indicator (Red litmus, Blue litmus, Phenolphthalein, Methyl orange, Turmeric, Onion/Vanilla/Clove), Colour/Smell in Acid, Colour/Smell in Base, Neutral state.",
+              "diagram_title": "Master Indicator Table",
+              "what_to_explain": "Notice how synthetic indicators like phenolphthalein turn pink in bases, while olfactory indicators like vanilla lose their smell completely.",
+              "timing_and_cue": "Step 1: Draw table structure before explaining colour transitions.",
+              "easy_analogy": "Like wearing sunglasses that only change colour when sunlight hits them."
             },
             {
               "concept_title": "Hydrogen Pop Test & Limewater Two-Stage CO₂ Test",
@@ -236,9 +241,30 @@
               "search_image_query": "zinc dilute sulphuric acid hydrogen pop test NCERT",
               "search_video_query": "reaction of acids with metals and carbonates class 10",
               "diagram_type": "image",
-              "what_to_make": "Labeled apparatus diagrams of Fig. 2.1 (Zn + dil. H₂SO₄ → soap bubbles burning with pop) and Fig. 2.2 (thistle funnel + Na₂CO₃ + HCl → CO₂ bubbling into limewater)."
+              "what_to_make": "Labeled apparatus diagrams of Fig. 2.1 (Zn + dil. H₂SO₄ → soap bubbles burning with pop) and Fig. 2.2 (thistle funnel + Na₂CO₃ + HCl → CO₂ bubbling into limewater).",
+              "diagram_title": "Gas Evolution Apparatus",
+              "what_to_explain": "Here we capture hydrogen gas with a soap solution and bring a burning candle to hear a distinct pop sound.",
+              "timing_and_cue": "Step 2: Point to the delivery tube bubbling gas into limewater.",
+              "easy_analogy": "Like blowing bubbles into a cold drink through a straw."
+            },
+            {
+              "concept_title": "Neutralisation & Acidic/Basic Oxide Classification",
+              "diagram_title": "Neutralisation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Acid + Base\"] --> B[\"Salt + Water\"]\nC[\"Metallic Oxide\"] --> D[\"Basic Nature\"]\nE[\"Non-Metallic Oxide\"] --> F[\"Acidic Nature\"]",
+              "what_to_explain": "When an acid cancels out a base, they neutralise each other completely to form simple salt and water.",
+              "timing_and_cue": "Step 3: Trace arrows from reactants to products.",
+              "easy_analogy": "Like mixing sweet sugar into bitter black coffee to balance the taste.",
+              "search_image_query": "neutralisation reaction flow chart",
+              "search_video_query": "animated short video neutralisation reaction"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a traffic light instantly tells you whether to stop (red) or go (green), chemical indicators change colours to tell you if a solution is a dangerous acid or a helpful base. If you ever added lemon juice to hot milk and saw it curdle, you witnessed acid-base chemistry in your kitchen.",
+            "simple_rule_of_thumb": "Acids turn blue litmus red, and bases turn red litmus blue.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -341,12 +367,28 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Role of Water in Ionisation (H₃O⁺ / OH⁻) & Safe Dilution",
+              "diagram_title": "Ionisation Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Dry HCl Gas\"] -->|\"No Water\"| B[\"No Free Ions (No Colour Change)\"]\nC[\"HCl in Water\"] -->|\"Aqueous Medium\"| D[\"H⁺ + H₂O → H₃O⁺ (Conducts Electricity)\"]",
+              "what_to_explain": "Water acts like a magic key that unlocks hydrogen ions from acid molecules so they can conduct current.",
+              "timing_and_cue": "Step 1: Emphasize that dry gas cannot light up a bulb.",
+              "easy_analogy": "Like salt crystals that only dissolve and carry charge when dropped in water.",
+              "search_image_query": "role of water in ionisation",
+              "search_video_query": "animated short video acid conductivity water"
+            },
+            {
               "concept_title": "pH Scale Inverse Relationship with [H⁺] & Strong vs Weak Strength",
               "preferred_tool": "draw_shape",
               "search_image_query": "pH scale 0 to 14 common substances NCERT figure 2.7",
               "search_video_query": "pH scale and importance in everyday life class 10",
               "diagram_type": "shape",
-              "what_to_make": "Color-graded 0–14 pH bar (Figs. 2.6–2.7) marking Gastric juice (1.2), Lemon (2.2), Tooth decay (< 5.5), Acid rain (< 5.6), Pure water/Blood (7.0–7.4), Milk of magnesia (10), and NaOH (14), with opposing [H⁺] and [OH⁻] wedges."
+              "what_to_make": "Color-graded 0–14 pH bar (Figs. 2.6–2.7) marking Gastric juice (1.2), Lemon (2.2), Tooth decay (< 5.5), Acid rain (< 5.6), Pure water/Blood (7.0–7.4), Milk of magnesia (10), and NaOH (14), with opposing [H⁺] and [OH⁻] wedges.",
+              "diagram_title": "pH Scale and Concentration",
+              "what_to_explain": "As the pH value drops from 14 down to 0, the concentration of active hydrogen ions shoots up exponentially.",
+              "timing_and_cue": "Step 2: Show the downward curve representing inverse scaling.",
+              "easy_analogy": "Like a seesaw where higher weight on one side forces the other side down."
             },
             {
               "concept_title": "Everyday pH Thresholds & Natural Organic Acids",
@@ -354,9 +396,18 @@
               "search_image_query": "naturally occurring acids table 2.3 NCERT class 10",
               "search_video_query": "natural sources of acids class 10",
               "diagram_type": "table",
-              "what_to_make": "8-row Table 2.3 mapping Natural Source → Acid: Vinegar (Acetic), Orange & Lemon (Citric), Tamarind (Tartaric), Tomato (Oxalic), Curd (Lactic), Ant sting & Nettle sting (Methanoic)."
+              "what_to_make": "8-row Table 2.3 mapping Natural Source → Acid: Vinegar (Acetic), Orange & Lemon (Citric), Tamarind (Tartaric), Tomato (Oxalic), Curd (Lactic), Ant sting & Nettle sting (Methanoic).",
+              "diagram_title": "Table of Natural Acids",
+              "what_to_explain": "Every natural food item we taste gets its sourness from specific organic acids present inside it.",
+              "timing_and_cue": "Step 3: Read down the list connecting sour foods to their respective chemical acids.",
+              "easy_analogy": "Like different spices giving distinct flavours to Indian curries."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the pH scale like a high-score meter in a video game where 7 is a safe neutral zone, anything below 7 is acidic damage, and anything above is basic alkaline power. Just like a smartphone battery indicator shows green or red, water decides whether ions flow and conduct electricity.",
+            "simple_rule_of_thumb": "Lower the pH number, stronger the acid and higher the hydrogen ion concentration.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -460,12 +511,28 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Parent Acid–Base Strength Rule for Salt pH",
+              "diagram_title": "Salt pH Prediction Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Strong Acid + Strong Base\"] --> B[\"Neutral Salt (pH = 7)\"]\nC[\"Strong Acid + Weak Base\"] --> D[\"Acidic Salt (pH < 7)\"]\nE[\"Weak Acid + Strong Base\"] --> F[\"Basic Salt (pH > 7)\"]",
+              "what_to_explain": "The parent with greater chemical strength wins the race, deciding whether the resulting salt solution is acidic or basic.",
+              "timing_and_cue": "Step 1: Compare parent strengths before predicting final salt pH.",
+              "easy_analogy": "Like a tug-of-war where the stronger team pulls the rope to their side.",
+              "search_image_query": "salt hydrolysis parent acid base chart",
+              "search_video_query": "animated short video salt pH parent acid base"
+            },
+            {
               "concept_title": "Chlor-Alkali Process & Five Industrial Salts from Common Salt",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "chlor alkali process membrane cell diagram NCERT figure 2.8",
               "search_video_query": "chlor alkali process and salts from common salt class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Hub-and-spoke reaction map with NaCl (Brine) at centre branching to: (1) Electrolysis → NaOH (soaps/paper), Cl₂ (bleaching powder Ca(ClO)₂, PVC, water treatment), H₂ (fuels/ammonia); (2) Solvay → NaHCO₃ (baking powder, antacids, fire extinguisher) → Heat + 10H₂O → Na₂CO₃·10H₂O (glass/soap/softening water)."
+              "what_to_make": "Hub-and-spoke reaction map with NaCl (Brine) at centre branching to: (1) Electrolysis → NaOH (soaps/paper), Cl₂ (bleaching powder Ca(ClO)₂, PVC, water treatment), H₂ (fuels/ammonia); (2) Solvay → NaHCO₃ (baking powder, antacids, fire extinguisher) → Heat + 10H₂O → Na₂CO₃·10H₂O (glass/soap/softening water).",
+              "diagram_title": "Chlor-Alkali Hub and Spoke",
+              "what_to_explain": "Passing electricity through salty brine breaks it down into caustic soda, chlorine gas, and hydrogen gas.",
+              "timing_and_cue": "Step 2: Trace the central brine input branching into three useful industrial products.",
+              "easy_analogy": "Like an oil refinery turning crude petroleum into petrol, diesel, and lubricants."
             },
             {
               "concept_title": "Water of Crystallisation (CuSO₄·5H₂O, Washing Soda, Gypsum & Plaster of Paris)",
@@ -473,9 +540,18 @@
               "search_image_query": "five salts formula preparation uses summary table class 10",
               "search_video_query": "plaster of paris and water of crystallisation class 10",
               "diagram_type": "table",
-              "what_to_make": "5-row rapid-revision table for NaOH, Ca(ClO)₂, NaHCO₃, Na₂CO₃·10H₂O, and CaSO₄·½H₂O listing Common Name, Chemical Name & Formula, Preparation Equation, and Top 3 Board Uses."
+              "what_to_make": "5-row rapid-revision table for NaOH, Ca(ClO)₂, NaHCO₃, Na₂CO₃·10H₂O, and CaSO₄·½H₂O listing Common Name, Chemical Name & Formula, Preparation Equation, and Top 3 Board Uses.",
+              "diagram_title": "Industrial Salts Summary Table",
+              "what_to_explain": "This master table links chemical formulas directly to their daily life manufacturing methods and board exam uses.",
+              "timing_and_cue": "Step 3: Review formulas and preparation steps for quick board revision.",
+              "easy_analogy": "Like a master recipe book listing ingredients and baking instructions."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a giant kitchen factory where common salt is raw flour, and using different machines we bake soap, bleaching powder, and baking soda. Water of crystallisation is like the fixed amount of moisture that keeps a crystal shining and rigid, much like setting concrete.",
+            "simple_rule_of_thumb": "Strong acid plus weak base makes an acidic salt with pH under 7.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

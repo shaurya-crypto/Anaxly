@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 import { Ornament } from './illustrations'
 
 interface SectionDividerProps {
@@ -17,7 +18,7 @@ export function SectionDivider({ className = '' }: SectionDividerProps) {
       {/* Background Cloud Atmosphere */}
       <div className="absolute inset-0">
         <Image
-          src="/landing_images/hero-clouds-clean.jpg"
+          src={cdnAssetUrl('/landing_images/hero-clouds-clean.jpg')}
           alt="Clouds divider atmosphere"
           fill
           sizes="100vw"

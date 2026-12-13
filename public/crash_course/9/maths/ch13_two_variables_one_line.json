@@ -130,7 +130,8 @@
               "4(2) + n(1) = −10 → n = −18 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 13: Two Variables, One Line\"] --> B[\"Session 1: Standard Form & Slope\"]\nB --> B1[\"Standard Form ax + by + c = 0\"]\nB --> B2[\"Solutions & Intercepts\"]\nB --> B3[\"Slope Formula & Slope-Intercept\"]\n\nA --> C[\"Session 2: Pairs of Linear Equations\"]\nC --> C1[\"Word Problems to Equations\"]\nC --> C2[\"Substitution Method\"]\nC --> C3[\"Elimination Method\"]\nC --> C4[\"Coefficient Ratio Rules\"]\n\nA --> D[\"Session 3: Graphical & Applications\"]\nD --> D1[\"Graphical Solutions\"]\nD --> D2[\"Mahāvīrāchārya Shortcut\"]\nD --> D3[\"Real-Life Linear Models\"]\nD --> D4[\"Board Word Problems\"]"
       },
       "modules": [
         {
@@ -187,10 +188,18 @@
                 "mafs_graph_config": {
                   "formula": "(9 - 2*x) / 5",
                   "points": [
-                    { "x": 2, "y": 1, "label": "Solution point" }
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "label": "Solution point"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 2.5, "text": "a = 2, b = 5 satisfies both points" }
+                    {
+                      "x": 1.5,
+                      "y": 2.5,
+                      "text": "a = 2, b = 5 satisfies both points"
+                    }
                   ]
                 }
               }
@@ -211,10 +220,18 @@
                 "purpose": "Plot linear solution point showing parameter k = −1 on the coordinate plane.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 2, "y": -1, "label": "Value = −1" }
+                    {
+                      "x": 2,
+                      "y": -1,
+                      "label": "Value = −1"
+                    }
                   ],
                   "texts": [
-                    { "x": 1, "y": 0.5, "text": "Substitute point into ax + by + c = 0 → −1" }
+                    {
+                      "x": 1,
+                      "y": 0.5,
+                      "text": "Substitute point into ax + by + c = 0 → −1"
+                    }
                   ]
                 }
               }
@@ -236,12 +253,28 @@
                 "mafs_graph_config": {
                   "formula": "-5*x + 3",
                   "points": [
-                    { "x": 0, "y": 3, "label": "(0, 3) y-int" },
-                    { "x": 1, "y": -2, "label": "(1, −2)" },
-                    { "x": -1, "y": 8, "label": "(−1, 8)" }
+                    {
+                      "x": 0,
+                      "y": 3,
+                      "label": "(0, 3) y-int"
+                    },
+                    {
+                      "x": 1,
+                      "y": -2,
+                      "label": "(1, −2)"
+                    },
+                    {
+                      "x": -1,
+                      "y": 8,
+                      "label": "(−1, 8)"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.8, "y": 3, "text": "Slope m = −5" }
+                    {
+                      "x": 1.8,
+                      "y": 3,
+                      "text": "Slope m = −5"
+                    }
                   ]
                 }
               }
@@ -304,33 +337,54 @@
               "search_image_query": "linear equation standard form coefficients table",
               "search_video_query": "standard form ax by c equals zero class 9",
               "diagram_type": "classification_table",
-              "what_to_make": "Table converting Example 1 equations (5x + 2y = 2.7; x÷2 − 4 = 3y÷2; 4 = 1.5x − 1.3y; 3y = 5) into ax + by + c = 0 with columns for a, b, c and integer-cleared form."
+              "what_to_make": "Table converting Example 1 equations (5x + 2y = 2.7; x÷2 − 4 = 3y÷2; 4 = 1.5x − 1.3y; 3y = 5) into ax + by + c = 0 with columns for a, b, c and integer-cleared form.",
+              "diagram_title": "Equation Conversion Table",
+              "what_to_explain": "Let us look at how any scattered linear equation can be cleaned up into standard ax + by + c = 0 form by taking LCM and shifting terms.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Sorting loose change into proper denominations of ₹10, ₹5, and ₹1 coins."
             },
             {
               "concept_title": "Ordered-Pair Solutions, Intercepts & Origin Criterion (c = 0)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "linear equation graph x y intercepts",
               "search_video_query": "graphing linear equation using intercepts class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot 4x + 3y = 12 highlighting y-intercept B(0, 4) and x-intercept A(3, 0), alongside 2x + 5y = 0 passing through origin A(0, 0) and C(5, −2) to contrast c ≠ 0 vs c = 0."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot 4x + 3y = 12 highlighting y-intercept B(0, 4) and x-intercept A(3, 0), alongside 2x + 5y = 0 passing through origin.",
+              "diagram_title": "Intercepts and Origin Graph",
+              "what_to_explain": "Notice how setting x to zero gives the y-intercept, and when constant c is zero, the line directly pierces through the origin (0, 0).",
+              "timing_and_cue": "Step 2: Trace intercepts on the axes",
+              "easy_analogy": "Entering a metro station starting exactly at gate zero versus starting outside."
             },
             {
               "concept_title": "Slope Formula m = (y₂ − y₁) ÷ (x₂ − x₁) & Steepness",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "rise over run slope triangle graph",
               "search_video_query": "understanding slope rise over run class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot line through A(2, 0), B(4, 3), C(6, 6), D(8, 9) (Fig. 13.7–13.8) with right-angled slope triangles showing Run = 2, Rise = 3 and Run = 4, Rise = 6 verifying constant slope m = 3 ÷ 2."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot line through points with right-angled slope triangles showing constant slope m = 3 ÷ 2.",
+              "diagram_title": "Rise Over Run Slope Triangles",
+              "what_to_explain": "Steepness is simply the vertical rise divided by horizontal run, and it remains perfectly constant anywhere along a straight line.",
+              "timing_and_cue": "Step 3: Draw right triangles under the line segment",
+              "easy_analogy": "Climbing a staircase where every step has the exact same height and width ratio."
             },
             {
               "concept_title": "Slope-Intercept Form y = mx + d & Horizontal/Vertical Lines",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "positive negative zero undefined slope lines",
               "search_video_query": "slope intercept form horizontal vertical lines class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Four-quadrant showcase plotting y = 2x + 1 (m > 0), y = −5x + 3 (m < 0, y-intercept (0, 3)), horizontal y = 5 (m = 0), and vertical x = 2 (undefined slope)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Four-quadrant showcase plotting y = 2x + 1, y = −5x + 3, horizontal y = 5, and vertical x = 2.",
+              "diagram_title": "Four-Quadrant Slope Showcase",
+              "what_to_explain": "Here m tells you the tilt while d is your starting height on the y-axis. Horizontal lines have zero slope, while vertical lines have undefined slope.",
+              "timing_and_cue": "Step 4: Compare positive vs negative slopes",
+              "easy_analogy": "Walking up a hill (positive slope), walking down (negative slope), or walking on a flat floor (zero slope)."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a local kirana store bill where buying x items of sugar and y items of rice totals a fixed amount, forming a straight line of possible combinations just like tracking monthly expenses. Every point on this budget line is a valid shopping basket combination!",
+            "simple_rule_of_thumb": "Standard form is ax + by + c = 0, and slope is rise divided by run.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -380,10 +434,18 @@
                 "purpose": "Plot intersecting pair of linear equations crossing uniquely at (49 ÷ 29, 19 ÷ 29) ≈ (1.69, 0.66).",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1.69, "y": 0.66, "label": "(49/29, 19/29)" }
+                    {
+                      "x": 1.69,
+                      "y": 0.66,
+                      "label": "(49/29, 19/29)"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.69, "y": 1.5, "text": "Unique intersection (1.69, 0.66)" }
+                    {
+                      "x": 1.69,
+                      "y": 1.5,
+                      "text": "Unique intersection (1.69, 0.66)"
+                    }
                   ]
                 }
               }
@@ -404,11 +466,23 @@
                 "purpose": "Plot linear income equations (in ₹ thousands) intersecting at (18, 14) for ₹18,000 and ₹14,000.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 18, "y": 14, "label": "(18, 14) → ₹18k & ₹14k" }
+                    {
+                      "x": 18,
+                      "y": 14,
+                      "label": "(18, 14) → ₹18k & ₹14k"
+                    }
                   ],
                   "bars": [
-                    { "label": "Person 1 (₹k)", "value": 18, "color": "#38bdf8" },
-                    { "label": "Person 2 (₹k)", "value": 14, "color": "#22c55e" }
+                    {
+                      "label": "Person 1 (₹k)",
+                      "value": 18,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Person 2 (₹k)",
+                      "value": 14,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -430,8 +504,16 @@
                 "mafs_graph_config": {
                   "formula": "6 - x",
                   "points": [
-                    { "x": 4, "y": 2, "label": "(4, 2) → Number 42" },
-                    { "x": 2, "y": 4, "label": "(2, 4) → Number 24" }
+                    {
+                      "x": 4,
+                      "y": 2,
+                      "label": "(4, 2) → Number 42"
+                    },
+                    {
+                      "x": 2,
+                      "y": 4,
+                      "label": "(2, 4) → Number 24"
+                    }
                   ]
                 }
               }
@@ -494,7 +576,11 @@
               "search_image_query": "word problem to linear equations table",
               "search_video_query": "framing pair of linear equations word problems",
               "diagram_type": "modelling_table",
-              "what_to_make": "Table mapping Paratha-Dahi (x + 2y = 90, 2x + 7y = 260), Exhibition Tickets (2x + 3y = 600, 3x + 2y = 700), and Taxi Fare (x + 6y = 122, x + 8y = 160) from English clues to equations."
+              "what_to_make": "Table mapping Paratha-Dahi (x + 2y = 90, 2x + 7y = 260), Exhibition Tickets (2x + 3y = 600, 3x + 2y = 700), and Taxi Fare (x + 6y = 122, x + 8y = 160) from English clues to equations.",
+              "diagram_title": "Word Problem to Equation Mapping",
+              "what_to_explain": "Let us translate everyday sentence clues into clean algebraic equations by assigning variables x and y.",
+              "timing_and_cue": "Step 1: Convert sentence clues column by column",
+              "easy_analogy": "Translating a recipe list into exact ingredient measurements."
             },
             {
               "concept_title": "Solving Systems by Substitution Method",
@@ -502,7 +588,11 @@
               "search_image_query": "substitution method linear equations step flowchart",
               "search_video_query": "substitution method linear equations class 9",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "4-step flowchart: Pick variable with coefficient 1 (x = 3 − 2y) → Substitute into OTHER equation (7(3 − 2y) − 15y = 2) → Solve 1-variable equation (y = 19 ÷ 29) → Back-substitute & verify in both equations."
+              "what_to_make": "4-step flowchart: Pick variable with coefficient 1 (x = 3 − 2y) → Substitute into OTHER equation (7(3 − 2y) − 15y = 2) → Solve 1-variable equation (y = 19 ÷ 29) → Back-substitute & verify in both equations.",
+              "diagram_title": "Substitution Method Flowchart",
+              "what_to_explain": "We isolate a single variable from one equation and plug it inside the other, reducing two unknowns down to just one.",
+              "timing_and_cue": "Step 2: Follow the substitution replacement arrow",
+              "easy_analogy": "Swapping a token of equivalent value in your pocket before making a purchase."
             },
             {
               "concept_title": "Solving Systems by Elimination Method",
@@ -510,7 +600,11 @@
               "search_image_query": "elimination method simultaneous equations step diagram",
               "search_video_query": "elimination method pair of linear equations class 9",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Visual column alignment showing Eq (1) × 3 → 27x − 12y = 6000 and Eq (2) × 4 → 28x − 12y = 8000, cancelling −12y on subtraction to isolate x = 2000."
+              "what_to_make": "Visual column alignment showing Eq (1) × 3 → 27x − 12y = 6000 and Eq (2) × 4 → 28x − 12y = 8000, cancelling −12y on subtraction to isolate x = 2000.",
+              "diagram_title": "Elimination Alignment Diagram",
+              "what_to_explain": "By matching coefficients and subtracting the equations, one variable completely vanishes, leaving an easy equation to solve.",
+              "timing_and_cue": "Step 3: Equalize coefficients before subtraction",
+              "easy_analogy": "Weighing scales where you remove equal weights from both sides to find the unknown mass."
             },
             {
               "concept_title": "Coefficient Ratio Rules for Unique, Infinite & No Solutions",
@@ -518,9 +612,18 @@
               "search_image_query": "intersecting parallel coincident lines ratio table",
               "search_video_query": "unique infinite no solution ratio test class 9",
               "diagram_type": "reference_table",
-              "what_to_make": "Master 3-row summary table with columns: Ratio Condition (a₁÷a₂ ≠ b₁÷b₂; a₁÷a₂ = b₁÷b₂ = c₁÷c₂; a₁÷a₂ = b₁÷b₂ ≠ c₁÷c₂), Elimination Outcome (variable survives; 0 = 0; 0 = non-zero), Graph Type (Intersecting; Coincident; Parallel), Solutions (Unique; Infinitely many; None)."
+              "what_to_make": "Master 3-row summary table with columns: Ratio Condition (a₁÷a₂ ≠ b₁÷b₂; a₁÷a₂ = b₁÷b₂ = c₁÷c₂; a₁÷a₂ = b₁÷b₂ ≠ c₁÷c₂), Elimination Outcome (variable survives; 0 = 0; 0 = non-zero), Graph Type (Intersecting; Coincident; Parallel), Solutions (Unique; Infinitely many; None).",
+              "diagram_title": "Consistency Ratio Master Table",
+              "what_to_explain": "Without even solving, looking at the ratio of coefficients immediately tells us if lines intersect, coincide, or run parallel.",
+              "timing_and_cue": "Step 4: Check ratio conditions for consistency",
+              "easy_analogy": "Checking railway track alignments: crossing tracks, overlapping tracks, or parallel tracks."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When buying parathas and dahi for a family picnic, you get two distinct price bills. Solving simultaneous equations is just like deducing the individual price of one paratha and one dahi from those two combined bills!",
+            "simple_rule_of_thumb": "Eliminate one variable first to turn two equations into a simple one-variable puzzle.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -570,10 +673,18 @@
                 "purpose": "Plot two distinct linear lines intersecting directly on the x-axis at unique solution (6, 0).",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 6, "y": 0, "label": "Unique Solution (6, 0)" }
+                    {
+                      "x": 6,
+                      "y": 0,
+                      "label": "Unique Solution (6, 0)"
+                    }
                   ],
                   "texts": [
-                    { "x": 6, "y": 1.2, "text": "x = 6, y = 0" }
+                    {
+                      "x": 6,
+                      "y": 1.2,
+                      "text": "x = 6, y = 0"
+                    }
                   ]
                 }
               }
@@ -594,11 +705,23 @@
                 "purpose": "Plot ancient Indian word-problem linear equations intersecting at (8, 5).",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 8, "y": 5, "label": "Citron = 8, Wood-apple = 5" }
+                    {
+                      "x": 8,
+                      "y": 5,
+                      "label": "Citron = 8, Wood-apple = 5"
+                    }
                   ],
                   "bars": [
-                    { "label": "Citron Price", "value": 8, "color": "#f59e0b" },
-                    { "label": "Wood-apple Price", "value": 5, "color": "#22c55e" }
+                    {
+                      "label": "Citron Price",
+                      "value": 8,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Wood-apple Price",
+                      "value": 5,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -619,13 +742,33 @@
                 "purpose": "Plot supplementary angle bars verifying ∠A + ∠C = 180° and ∠B + ∠D = 180°.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "∠A = 37°", "value": 37, "color": "#38bdf8" },
-                    { "label": "∠C = 143°", "value": 143, "color": "#38bdf8" },
-                    { "label": "∠B = 48°", "value": 48, "color": "#22c55e" },
-                    { "label": "∠D = 132°", "value": 132, "color": "#22c55e" }
+                    {
+                      "label": "∠A = 37°",
+                      "value": 37,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "∠C = 143°",
+                      "value": 143,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "∠B = 48°",
+                      "value": 48,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "∠D = 132°",
+                      "value": 132,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.5, "y": 160, "text": "Opposite angles sum to 180°" }
+                    {
+                      "x": 2.5,
+                      "y": 160,
+                      "text": "Opposite angles sum to 180°"
+                    }
                   ]
                 }
               }
@@ -684,11 +827,15 @@
           "concept_visuals": [
             {
               "concept_title": "Graphical Solutions: Intersecting, Parallel & Coincident Lines",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "intersecting parallel coincident linear equations graphs",
               "search_video_query": "graphical solution pair of linear equations class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Three side-by-side Mafs graphs: (1) Example 11: x + 3y = 6 and 2x − 3y = 12 intersecting at B(6, 0); (2) Example 12: x + 2y = 4 and 2x + 4y = 12 parallel (y-intercepts 2 & 3); (3) Example 13: 2x + 3y = 9 and 4x + 6y = 18 coincident line through (0, 3) & (4.5, 0)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Three side-by-side Mafs graphs showing intersecting, parallel, and coincident line systems.",
+              "diagram_title": "Three Graphical Cases",
+              "what_to_explain": "Here we visualize the intersection point as the unique solution, parallel lines as having zero intersection, and coincident lines as overlapping everywhere.",
+              "timing_and_cue": "Step 1: Plot both equations on the grid",
+              "easy_analogy": "Road intersections on a city map representing meeting points."
             },
             {
               "concept_title": "Mahāvīrāchārya's Symmetric Coefficient Shortcut (Add & Subtract)",
@@ -696,25 +843,42 @@
               "search_image_query": "symmetric linear equations add subtract shortcut",
               "search_video_query": "shortcut for symmetric linear equations class 9",
               "diagram_type": "algorithm_flowchart",
-              "what_to_make": "Flowchart for 9x + 7y = 107 & 7x + 9y = 101 branching into Left Path (Add → 16x + 16y = 208 → x + y = 13) and Right Path (Subtract → 2x − 2y = 6 → x − y = 3) merging to yield x = 8, y = 5."
+              "what_to_make": "Flowchart for 9x + 7y = 107 & 7x + 9y = 101 branching into Left Path (Add → 16x + 16y = 208 → x + y = 13) and Right Path (Subtract → 2x − 2y = 6 → x − y = 3) merging to yield x = 8, y = 5.",
+              "diagram_title": "Symmetric Addition & Subtraction Flowchart",
+              "what_to_explain": "Ancient mathematician Mahāvīrāchārya showed that when coefficients swap places, adding and subtracting the equations gives you the solution instantly.",
+              "timing_and_cue": "Step 2: Notice the swapped coefficients pattern",
+              "easy_analogy": "Balancing two symmetric weights to cancel out complexity."
             },
             {
               "concept_title": "Real-Life Linear Models (Celsius-Fahrenheit & Breakeven Plans)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "two mobile plans cost breakeven graph",
               "search_video_query": "linear equations breakeven word problem graph",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Plan A (y = 50 + 0.20x) and Plan B (y = 30 + 0.30x) for x ∈ [0, 350] min, highlighting y-intercepts (0, 50) & (0, 30), breakeven intersection at (200, ₹90), and shading Plan B cheaper for x < 200 vs Plan A cheaper for x > 200."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Plan A and Plan B highlighting y-intercepts, breakeven intersection, and cheaper pricing zones.",
+              "diagram_title": "Breakeven Cost Analysis Graph",
+              "what_to_explain": "This cost graph highlights the breakeven point where choosing between two service plans depends entirely on your usage volume.",
+              "timing_and_cue": "Step 3: Locate the intersection breakeven point",
+              "easy_analogy": "Choosing between buying a monthly metro pass versus buying single tickets."
             },
             {
               "concept_title": "Multi-Concept Board Problems (Parameters, Cyclic Quad & Train Speed)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "celsius fahrenheit linear conversion line graph",
               "search_video_query": "celsius to fahrenheit linear graph class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot F = (9 ÷ 5)C + 32 alongside identity line F = C on [−60, 60], marking (0, 32), (30, 86), (35, 95), and the intersection point (−40, −40)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot temperature conversion line alongside identity line marking key points and intersection at (−40, −40).",
+              "diagram_title": "Celsius Fahrenheit Conversion Graph",
+              "what_to_explain": "Notice how the Fahrenheit and Celsius temperature lines cross at minus forty degrees, a wonderful geometric intersection.",
+              "timing_and_cue": "Step 4: Check the special minus forty crossing point",
+              "easy_analogy": "A thermometer scale reading the exact same freezing number on two different units."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine two friends starting mobile phone prepaid plans with different base charges and per-minute rates; drawing their cost lines on a graph instantly reveals the exact minute where both plans cost the exact same amount!",
+            "simple_rule_of_thumb": "Intersecting lines mean one solution, parallel lines mean no solution, and overlapping lines mean infinite solutions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

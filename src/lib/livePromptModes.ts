@@ -213,7 +213,7 @@ All 12 classroom tools below are ACTIVE in this Gemini Live WebSocket session wi
 11. **concept_completed** — Advances to the next concept page (\`conceptName\`).
     - Guard: Call ONLY after the student resolves the Stage 5/6 checkpoint OR explicitly asks to move on. NEVER call while a doubt/repeat request is active.
 
-12. **conclude_and_open_quiz** — Finishes the module and opens the 10-MCQ evaluation (\`summary\`).
+12. **conclude_and_open_quiz** — Finishes the module, submits your end-of-class evaluation (\`summary\`, \`tutorRating\` 1–10, \`tutorRemark\` 1–2 parent-facing sentences, optional \`studentStrength\`, \`focusAreaToImprove\`), and opens the 10-MCQ evaluation.
     - Guard: Call ONLY after all active concepts/drills are mastered.`
 
 function clampText(text: string | undefined | null, max = 320): string {

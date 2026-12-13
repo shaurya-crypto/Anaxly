@@ -109,7 +109,8 @@
               "Multiplies by 0.5 L → ~10,000 L (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 9 Science Chapter 1\"] --> B[\"Session 1: Models, Units & Math\"]\nA --> C[\"Session 2: Laws, Theories & Estimation\"]\nB --> B1[\"Scientific Models & Saha\"]\nB --> B2[\"Math Relationships\"]\nB --> B3[\"Standard SI Units\"]\nC --> C1[\"Laws vs Theories\"]\nC --> C2[\"Testable Predictions\"]\nC --> C3[\"Estimation & Masks\"]"
       },
       "modules": [
         {
@@ -210,7 +211,11 @@
               "search_image_query": "scientific model assumptions variables cricket table",
               "search_video_query": "animated short video scientific models simplifications class 9",
               "diagram_type": "table",
-              "what_to_make": "Two-column modelling table for Cricket Six, Star Light (Meghnad Saha), and Bicycle Commute showing 'Variables Kept' vs 'Details Deliberately Ignored'."
+              "what_to_make": "Two-column modelling table for Cricket Six, Star Light (Meghnad Saha), and Bicycle Commute showing 'Variables Kept' vs 'Details Deliberately Ignored'.",
+              "diagram_title": "Modelling Table",
+              "what_to_explain": "Notice how Meghnad Saha kept stellar temperature and pressure while ignoring individual stellar dust specks to decode star spectra.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a metro map ignoring actual winding street paths to show clear station connections."
             },
             {
               "concept_title": "Mathematics as a Language of Relationships in Science",
@@ -218,7 +223,11 @@
               "search_image_query": "situation quantities mathematical equation prediction flowchart",
               "search_video_query": "role of mathematics in science class 9",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step reasoning pipeline: Observe Situation → Identify Relevant Quantities & Units → Express Relationship as Equation → Test Predictions Against Nature."
+              "what_to_make": "4-step reasoning pipeline: Observe Situation → Identify Relevant Quantities & Units → Express Relationship as Equation → Test Predictions Against Nature.",
+              "diagram_title": "Reasoning Pipeline",
+              "what_to_explain": "Math translates messy natural phenomena into clean equations so we can calculate exact future states.",
+              "timing_and_cue": "Step 2: Trace the arrows from raw observation to predictive formula.",
+              "easy_analogy": "Like converting spoken grocery items into a precise multiplication bill total."
             },
             {
               "concept_title": "Importance of Standard SI Units & International Symbols",
@@ -226,9 +235,18 @@
               "search_image_query": "standard si units symbols science table",
               "search_video_query": "importance of si units aircraft fuel error",
               "diagram_type": "table",
-              "what_to_make": "Reference table of core symbols & SI units (mass m in kg, velocity v in m s⁻¹, force F in N, current I in A, speed of light c = 299,792,458 m s⁻¹) with warning box on lb vs kg conversion failure."
+              "what_to_make": "Reference table of core symbols & SI units (mass m in kg, velocity v in m s⁻¹, force F in N, current I in A, speed of light c = 299,792,458 m s⁻¹) with warning box on lb vs kg conversion failure.",
+              "diagram_title": "SI Units Reference Table",
+              "what_to_explain": "Always check your units! Mixing pounds and kilograms can crash aircraft or ruin space probes.",
+              "timing_and_cue": "Step 3: Highlight the warning row on unit conversion errors.",
+              "easy_analogy": "Like speaking the same currency language across international borders."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a kirana store owner notes down total udhar in a quick ledger instead of describing every single item you bought, scientists build models that capture the big picture while ignoring tiny details. Imagine calculating a cricket six without measuring the brand of the bat or the color of the ball!",
+            "simple_rule_of_thumb": "Models simplify reality by keeping vital variables and stripping away noise.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -276,8 +294,16 @@
                 "purpose": "Compare two independent Fermi estimation methods (Method 1: 10,000 L/day vs Method 2 cross-check: 8,640 L/day) confirming order of magnitude ~10⁴ L/day.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Method 1 (Breaths × 0.5 L)", "value": 10000, "color": "#38bdf8" },
-                    { "label": "Method 2 (Balloons/min)", "value": 8640, "color": "#22c55e" }
+                    {
+                      "label": "Method 1 (Breaths × 0.5 L)",
+                      "value": 10000,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Method 2 (Balloons/min)",
+                      "value": 8640,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -298,9 +324,21 @@
                 "purpose": "Show sanity-check magnitude comparison placing 75 kg/month realistically between 0.1 kg and 1000 kg.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Too Low (1 kg)", "value": 1, "color": "#94a3b8" },
-                    { "label": "Realistic Rice Need (75 kg)", "value": 75, "color": "#22c55e" },
-                    { "label": "Too High (200 kg)", "value": 200, "color": "#ef4444" }
+                    {
+                      "label": "Too Low (1 kg)",
+                      "value": 1,
+                      "color": "#94a3b8"
+                    },
+                    {
+                      "label": "Realistic Rice Need (75 kg)",
+                      "value": 75,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Too High (200 kg)",
+                      "value": 200,
+                      "color": "#ef4444"
+                    }
                   ]
                 }
               }
@@ -351,7 +389,11 @@
               "search_image_query": "scientific method cycle prediction evidence revision",
               "search_video_query": "law vs theory vs principle science class 9",
               "diagram_type": "flowchart",
-              "what_to_make": "Self-correcting science cycle: Observation → Model/Theory → Testable Prediction → Experiment → Match? (Yes: Confidence Grows; No: Revise Model/Assumptions, never ignore evidence)."
+              "what_to_make": "Self-correcting science cycle: Observation → Model/Theory → Testable Prediction → Experiment → Match? (Yes: Confidence Grows; No: Revise Model/Assumptions, never ignore evidence).",
+              "diagram_title": "Self-Correcting Science Cycle",
+              "what_to_explain": "Science never ignores conflicting evidence; a failed experiment forces us to refine our model.",
+              "timing_and_cue": "Step 1: Walk through the loop from observation to revision.",
+              "easy_analogy": "Like debugging a broken UPI app payment workflow step by step."
             },
             {
               "concept_title": "Testable Predictions & Debunking Non-Scientific Claims",
@@ -359,7 +401,11 @@
               "search_image_query": "scientific prediction versus guesswork comparison table",
               "search_video_query": "how to check viral claims scientifically",
               "diagram_type": "table",
-              "what_to_make": "Comparison table contrasting Guesswork ('clouds look dark', 'eclipse spoils food') vs Evidence-Based Inquiry (humidity > 80%, temperature trend, shadow physics)."
+              "what_to_make": "Comparison table contrasting Guesswork ('clouds look dark', 'eclipse spoils food') vs Evidence-Based Inquiry (humidity > 80%, temperature trend, shadow physics).",
+              "diagram_title": "Claim vs Evidence Comparison",
+              "what_to_explain": "Evidence-based inquiry measures exact parameters like humidity and wind speed instead of relying on gut feelings.",
+              "timing_and_cue": "Step 2: Contrast the guesswork column with the rigorous evidence column.",
+              "easy_analogy": "Fact-checking a viral WhatsApp forward before forwarding it."
             },
             {
               "concept_title": "Scientific Estimation & Interdisciplinary Connections (Masks)",
@@ -367,9 +413,18 @@
               "search_image_query": "surgical mask physics chemistry biology mindmap",
               "search_video_query": "how surgical masks filter viruses physics chemistry",
               "diagram_type": "shape",
-              "what_to_make": "Four-branch concept web centred on a Surgical Mask: Physics (electrostatic attraction & particle motion), Chemistry (polymer fibres), Biology (virus size/behaviour), Maths (airflow & filtration efficiency)."
+              "what_to_make": "Four-branch concept web centred on a Surgical Mask: Physics (electrostatic attraction & particle motion), Chemistry (polymer fibres), Biology (virus size/behaviour), Maths (airflow & filtration efficiency).",
+              "diagram_title": "Surgical Mask Interdisciplinary Web",
+              "what_to_explain": "A simple surgical mask brings together physics, chemistry, biology, and math in harmony!",
+              "timing_and_cue": "Step 3: Show how multiple disciplines intersect in everyday items.",
+              "easy_analogy": "Like cooking a dish that requires chemistry, economics, and time management."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like checking weather apps for rain probability before carrying an umbrella, science relies on testable predictions rather than blind superstitions. When solar eclipses happen, we use physics, not myths!",
+            "simple_rule_of_thumb": "Laws describe what happens; theories explain why it happens.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

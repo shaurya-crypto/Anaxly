@@ -64,8 +64,20 @@ export interface CrashCourseChapterJson {
       search_image_query?: string
       search_video_query?: string
       diagram_type?: string
+      mermaid_kind?: string
       what_to_make?: string
+      what_to_explain?: string
+      timing_and_cue?: string
+      easy_analogy?: string
+      why_needed?: string
+      mafs_graph_config?: any
+      interactive_math_formula?: string | null
     }>
+    easy_intuition?: {
+      everyday_hook?: string
+      simple_rule_of_thumb?: string
+      board_flow?: string
+    } | null
   }>
 }
 

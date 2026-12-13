@@ -124,7 +124,8 @@
               "Difference = 8π = 25.12 cm³"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Surface Areas and Volumes (Class 10)\"] --> B[\"Session 1: Surface Area of Combinations\"]\n    A --> C[\"Session 2: Volumes of Combinations\"]\n    B --> B1[\"Exposed Surface Accounting: Paintable Area Only\"]\n    B --> B2[\"Cone Slant Height: l = √(r² + h²)\"]\n    B --> B3[\"Scooped Cavities & Overhang Rings\"]\n    C --> C1[\"Additive vs Subtractive Volume\"]\n    C --> C2[\"Water Displacement & Shot Counting\"]\n    C --> C3[\"Algebraic Factoring & Unit Conversions (cm³ → m³, g → kg)\"]"
       },
       "modules": [
         {
@@ -206,14 +207,90 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Exposed-Surface Accounting (Add CSAs, Subtract Hidden Bases)",
+              "diagram_title": "Exposed Surface Accounting Logic",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart",
+              "what_to_make": "flowchart TD\n    A[\"Combined Solid (e.g., Cone + Hemisphere)\"] --> B{\"Is the surface exposed to air?\"}\n    B -- \"No (Glued Interface)\" --> C[\"Do NOT include in Total Area\"]\n    B -- \"Yes (Outer/Inner Surface)\" --> D[\"Add Curved Surface Area (CSA)\"]\n    D --> E[\"Total Area = CSA (Cone) + CSA (Hemisphere)\"]",
+              "what_to_explain": "Point out how joining two solids hides their circular bases. Explain that total surface area is simply the sum of all exposed curved and flat surfaces.",
+              "timing_and_cue": "Draw this flowchart at the start of Session 1 before writing any algebraic formulas.",
+              "easy_analogy": "Gluing two slices of bread together hides the butter spread between them—you only count the outer crusts.",
+              "search_image_query": "surface area combined solids top cone hemisphere",
+              "search_video_query": "animated short video surface area combined solids",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Total-Height Decomposition & Slant Height l = √(r² + h²)",
+              "diagram_title": "Cone Height vs Slant Height Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Curve & Vector Plot",
+              "what_to_make": "Graph plotting slant height l as a function of cone height h for a fixed radius r = 3 cm, showing the right-angled triangle relation l = sqrt(r² + h²).",
+              "what_to_explain": "Highlight the right triangle formed inside the cone by radius, vertical height, and slant height. Point out that when h=4 and r=3, slant height l equals 5 cm.",
+              "timing_and_cue": "Plot this when decomposing total height into cone height and hemisphere radius.",
+              "easy_analogy": "Climbing a steep slide slant edge versus measuring its vertical ladder height.",
+              "search_image_query": "cone slant height pythagoras right triangle",
+              "search_video_query": "animated short video cone slant height formula",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "concept_title": "Scooped Cavity Surface Additions & Overhang Rings",
               "preferred_tool": "draw_shape",
               "search_image_query": "wooden rocket cone cylinder base ring overhang diagram",
               "search_video_query": "surface area combination of solids class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 12.8 rocket side view (cone h = 6 cm, d = 5 cm; cylinder h' = 20 cm, d' = 3 cm) next to bottom-up concentric cross-section ring showing exposed orange annulus π(2.5² − 1.5²)."
+              "what_to_make": "Draw Fig. 12.8 rocket side view (cone h = 6 cm, d = 5 cm; cylinder h' = 20 cm, d' = 3 cm) next to bottom-up concentric cross-section ring showing exposed orange annulus π(2.5² − 1.5²).",
+              "diagram_title": "Surface Area Breakdown: Mounted vs Scooped vs Overhang",
+              "what_to_explain": "Point to Rows 1 and 2 to show students the surprising fact that scooping a dome IN or mounting a dome OUT yields the exact same total surface area formula 6a² + πr².",
+              "timing_and_cue": "Show this comparison table right after solving the wooden cube dome problem.",
+              "easy_analogy": "Scooping out a bowl of ice cream leaves a curved cavity inside that you can paint just like a dome sticking out."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine wrapping a shiny gift paper over a toy top made of a cone stuck on a hemisphere. You only wrap the outside visible skin; the flat circular faces where they glue together are hidden inside and take zero paper!",
+            "simple_rule_of_thumb": "Surface area counts only exposed paintable surfaces—hidden joined faces vanish, while hollowed cavities add internal skin!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -310,9 +387,64 @@
               "search_image_query": "cone on hemisphere inside circumscribing cylinder diagram",
               "search_video_query": "volume of combination of solids class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 12.14: cylinder EFGH (r = 2 cm, h = 4 cm) tightly enclosing cone ABC (h = 2 cm) resting on hemisphere BPC (r = 2 cm), clearly showing total height = h_cone + r = 4 cm."
+              "what_to_make": "Draw Fig. 12.14: cylinder EFGH (r = 2 cm, h = 4 cm) tightly enclosing cone ABC (h = 2 cm) resting on hemisphere BPC (r = 2 cm), clearly showing total height = h_cone + r = 4 cm.",
+              "diagram_title": "Volume Decomposition Rule",
+              "what_to_explain": "Show students that unlike surface area, volume never loses boundary faces. You simply add space filled or subtract hollowed spaces.",
+              "timing_and_cue": "Draw before setting up volume equations for multi-part objects like gulab jamuns or pen stands.",
+              "easy_analogy": "Pouring extra chai into a cup adds volume, while drinking a spoon of chai subtracts volume."
+            },
+            {
+              "concept_title": "Water Displacement & Sphere-Counting Ratios",
+              "diagram_title": "Displaced Water Volume vs Number of Submerged Spheres",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Linear Relationship Graph",
+              "what_to_make": "Graph plotting displaced volume V against number of spheres n, following V(n) = n × (4/3)πr³ for lead shots of radius r = 0.5 cm.",
+              "what_to_explain": "Explain how Archimedes' principle links total displaced water volume directly to n times the volume of a single sphere.",
+              "timing_and_cue": "Plot during the lead shots submerged in a vessel full of water example.",
+              "easy_analogy": "Dropping marble pebbles into a brim-full glass of water causes an equal volume of water to spill over the sides.",
+              "search_image_query": "water displacement lead shot sphere vessel",
+              "search_video_query": "animated short video water displacement lead shots",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      8,
+                      4.19
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Factoring Common Terms & Unit Conversions (cm³ → m³, g → kg)",
+              "diagram_title": "Calculation Simplification & Conversion Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Calculation Guide Table",
+              "what_to_make": "Table with columns: Concept Stage | Mathematical Trick / Conversion Factor | Worked Example\nRow 1: Algebraic Factoring | Factor out common πr² or πr before multiplying | V = πr²(h₁ + (2/3)r) instead of separate steps\nRow 2: Volume Conversion | 1 m³ = 1,000,000 cm³ (10⁶ cm³) | 500,000 cm³ = 0.5 m³\nRow 3: Mass Calculation | Mass (kg) = Volume (cm³) × Density (g/cm³) ÷ 1000 | 11,153.28 cm³ × 7.8 g/cm³ = 87 kg",
+              "what_to_explain": "Point to Row 1 to demonstrate how factoring π avoids repeating long 22/7 multiplications. Point to Rows 2 & 3 for error-free unit conversions.",
+              "timing_and_cue": "Show this table before students compute heavy numerical solutions for iron poles or solid masses.",
+              "easy_analogy": "Grouping grocery items by price before calculating total bill to save time and prevent math mistakes.",
+              "search_image_query": "density volume mass unit conversion algebra factoring",
+              "search_video_query": "animated short video volume unit conversion density mass"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you drop rasgullas into a jar full of syrup, the total volume in the jar increases by the exact physical space each rasgulla takes. Volume doesn't care about touch points or hidden faces—it just adds up!",
+            "simple_rule_of_thumb": "Volume is 3D space filled: add volumes for joined solids, subtract volumes for hollowed cavities!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -129,7 +129,8 @@
               "Fragrance attracts nocturnal pollinators (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 11: Reproduction\"] --> B[\"Session 1: Asexual Reproduction\"]\nA --> C[\"Session 2: Sexual Reproduction in Plants & Animals\"]\nA --> D[\"Session 3: Human Reproduction & Health\"]\nB --> B1[\"Vegetative Propagation\"]\nB --> B2[\"Budding & Spores\"]\nB --> B3[\"Meiosis & Variation\"]\nC --> C1[\"Flower Anatomy\"]\nC --> C2[\"Pollination & Fertilisation\"]\nC --> C3[\"External vs Internal Fertilisation\"]\nD --> D1[\"Male & Female Anatomy\"]\nD --> D2[\"Menstrual Cycle & Fertilisation\"]\nD --> D3[\"Pregnancy & Contraception\"]"
       },
       "modules": [
         {
@@ -230,7 +231,11 @@
               "search_image_query": "plant cutting grafting layering tissue culture",
               "search_video_query": "animated short video vegetative propagation grafting layering",
               "diagram_type": "image",
-              "what_to_make": "4-panel horticulture card (Figs. 11.2–11.5): 45–60° stem cutting in soil, stem graft (Plant B inserted into slit of rooted Plant A & wrapped), lemon twig layering under soil, and jar-to-field banana tissue culture."
+              "what_to_make": "4-panel horticulture card (Figs. 11.2–11.5): 45–60° stem cutting in soil, stem graft (Plant B inserted into slit of rooted Plant A & wrapped), lemon twig layering under soil, and jar-to-field banana tissue culture.",
+              "diagram_title": "4-Panel Horticulture Card",
+              "what_to_explain": "Notice how human farmers bypass seeds by cloning stems directly to preserve elite crop quality.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like making photocopies of a master textbook instead of rewriting it by hand."
             },
             {
               "concept_title": "Budding (Yeast/Hydra) & Fungal Spore Formation (Rhizopus/Aspergillus)",
@@ -238,7 +243,11 @@
               "search_image_query": "hydra yeast budding rhizopus bread mould",
               "search_video_query": "animated short video budding hydra spore formation rhizopus",
               "diagram_type": "image",
-              "what_to_make": "Labeled anatomy pair (Figs. 11.6–11.8): Yeast/Hydra bud outgrowth detaching into independent organism vs Rhizopus hyphae with bursting round spore sac releasing lightweight airborne spores."
+              "what_to_make": "Labeled anatomy pair (Figs. 11.6–11.8): Yeast/Hydra bud outgrowth detaching into independent organism vs Rhizopus hyphae with bursting round spore sac releasing lightweight airborne spores.",
+              "diagram_title": "Budding and Spore Formation",
+              "what_to_explain": "Watch how a small outgrowth pinches off in yeast, while fungi release millions of lightweight spores into the wind.",
+              "timing_and_cue": "Step 2: Highlight the parent cell and daughter bud.",
+              "easy_analogy": "Like a small branch growing out from the main trunk and eventually standing on its own root."
             },
             {
               "concept_title": "Meiosis, Chromosome Halving & Combinatorial Variation (Activity 11.4)",
@@ -246,9 +255,18 @@
               "search_image_query": "meiosis diploid to haploid gamete variation",
               "search_video_query": "animated short video meiosis genetic variation gametes",
               "diagram_type": "flowchart",
-              "what_to_make": "Chromosome-number balance flowchart: Male 2n (46) → Meiosis → Sperm n (23) + Female 2n (46) → Meiosis → Egg n (23) → Fertilisation → Unique Zygote 2n (46), paired with Fig. 11.9 three-bead colour sorting."
+              "what_to_make": "Chromosome-number balance flowchart: Male 2n (46) → Meiosis → Sperm n (23) + Female 2n (46) → Meiosis → Egg n (23) → Fertilisation → Unique Zygote 2n (46), paired with Fig. 11.9 three-bead colour sorting.",
+              "diagram_title": "Chromosome Balance Flowchart",
+              "what_to_explain": "See how halving chromosomes in gametes ensures the next generation keeps a stable chromosome count.",
+              "timing_and_cue": "Step 3: Trace the chromosome numbers from parent to zygote.",
+              "easy_analogy": "Like taking half the ingredients from two different kitchens to bake a completely new recipe."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like your local halwai makes duplicate jalebis using the exact same batter recipe to ensure identical taste, plants use vegetative propagation and mitosis to produce genetically identical clones. Meanwhile, meiosis acts like shuffling a deck of cards before dealing, ensuring every offspring gets a unique combination of traits.",
+            "simple_rule_of_thumb": "Mitosis makes exact clones for stability, while meiosis shuffles genes for survival.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -296,11 +314,23 @@
                 "purpose": "Contrast average seeds produced vs efficiency of wind pollination (6,000 pollen per seed) against targeted insect pollination (33 pollen per seed).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Wind Seeds/Flower", "value": 125, "color": "#94a3b8" },
-                    { "label": "Insect Seeds/Flower", "value": 900, "color": "#22c55e" }
+                    {
+                      "label": "Wind Seeds/Flower",
+                      "value": 125,
+                      "color": "#94a3b8"
+                    },
+                    {
+                      "label": "Insect Seeds/Flower",
+                      "value": 900,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 980, "text": "Insect uses ~33 pollen/seed vs Wind ~6,000 pollen/seed (~180× efficiency)" }
+                    {
+                      "x": 1.5,
+                      "y": 980,
+                      "text": "Insect uses ~33 pollen/seed vs Wind ~6,000 pollen/seed (~180× efficiency)"
+                    }
                   ]
                 }
               }
@@ -321,10 +351,26 @@
                 "purpose": "Reproduce NCERT Fig. 11.24 Apple Orchard bar graph contrasting Natural Pollination (Fruit Set 26%, Fruit Drop 35%) vs Managed Bee Colonies (Fruit Set 40%, Fruit Drop 8%).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Place A Fruit Set", "value": 26, "color": "#38bdf8" },
-                    { "label": "Place B (+Bees) Set", "value": 40, "color": "#22c55e" },
-                    { "label": "Place A Fruit Drop", "value": 35, "color": "#ef4444" },
-                    { "label": "Place B (+Bees) Drop", "value": 8, "color": "#f59e0b" }
+                    {
+                      "label": "Place A Fruit Set",
+                      "value": 26,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Place B (+Bees) Set",
+                      "value": 40,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Place A Fruit Drop",
+                      "value": 35,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "Place B (+Bees) Drop",
+                      "value": 8,
+                      "color": "#f59e0b"
+                    }
                   ]
                 }
               }
@@ -375,7 +421,11 @@
               "search_image_query": "bisexual flower longitudinal section pollen tube",
               "search_video_query": "animated short video pollination fertilisation flowering plants",
               "diagram_type": "image",
-              "what_to_make": "Labeled L.S. flower (Figs. 11.10 & 11.14): Sepal, Petal, Stamen (anther + filament), Pistil (stigma + style + ovary + ovules), with pollen tube delivering male germ cell down style to egg cell."
+              "what_to_make": "Labeled L.S. flower (Figs. 11.10 & 11.14): Sepal, Petal, Stamen (anther + filament), Pistil (stigma + style + ovary + ovules), with pollen tube delivering male germ cell down style to egg cell.",
+              "diagram_title": "Labeled L.S. Flower",
+              "what_to_explain": "Identify the male stamen producing pollen and the female pistil housing the hidden ovules.",
+              "timing_and_cue": "Step 1: Point to reproductive whorls during flower dissection.",
+              "easy_analogy": "Like a botanical assembly line with dedicated male and female workstations."
             },
             {
               "concept_title": "Pollinator Adaptations, Fertilisation (Ovule → Seed, Ovary → Fruit) & Apple Orchard Case",
@@ -383,7 +433,11 @@
               "search_image_query": "wind water insect pollination adaptations table",
               "search_video_query": "animated short video types of pollination seed dispersal",
               "diagram_type": "table",
-              "what_to_make": "Comparison table across Wind (maize/wheat), Water (Vallisneria/Hydrilla), Insect (sunflower/marigold), and Bird (coral tree/hibiscus) pollination + bar chart of Fig. 11.24 Apple Orchard Fruit Set (26% vs 40%) & Drop (35% vs 8%)."
+              "what_to_make": "Comparison table across Wind (maize/wheat), Water (Vallisneria/Hydrilla), Insect (sunflower/marigold), and Bird (coral tree/hibiscus) pollination + bar chart of Fig. 11.24 Apple Orchard Fruit Set (26% vs 40%) & Drop (35% vs 8%).",
+              "diagram_title": "Pollination and Fruit Set Comparison",
+              "what_to_explain": "Notice how different vector adaptations match specific floral structures for efficient pollen transfer.",
+              "timing_and_cue": "Step 2: Compare vector traits across table rows.",
+              "easy_analogy": "Like choosing between a cargo ship, postal service, or drone delivery depending on the package."
             },
             {
               "concept_title": "Animal External vs Internal Fertilisation & Larval Metamorphosis (Table 11.4)",
@@ -391,9 +445,18 @@
               "search_image_query": "butterfly life cycle egg larva pupa",
               "search_video_query": "animated short video external internal fertilisation metamorphosis",
               "diagram_type": "flowchart",
-              "what_to_make": "Cycle diagram (Fig. 11.17): Egg (limited yolk) → Larva (active feeding caterpillar) → Pupa (transformation) → Emergence → Adult Butterfly, paired with Table 11.4 (Fish/Frog external vs Lizard/Bird internal)."
+              "what_to_make": "Cycle diagram (Fig. 11.17): Egg (limited yolk) → Larva (active feeding caterpillar) → Pupa (transformation) → Emergence → Adult Butterfly, paired with Table 11.4 (Fish/Frog external vs Lizard/Bird internal).",
+              "diagram_title": "Butterfly Metamorphosis Cycle",
+              "what_to_explain": "Trace how a single organism completely restructures its body shape through distinct life stages.",
+              "timing_and_cue": "Step 3: Follow the cyclical stages from caterpillar to adult.",
+              "easy_analogy": "Like a complete software reboot where the old operating system is entirely replaced."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a flowering plant as a high-end restaurant where brightly colored petals act like neon signboards attracting insect delivery partners. Once pollen meets the ovule, the kitchen transforms the flower structure into juicy fruits and packed seeds.",
+            "simple_rule_of_thumb": "Petals attract pollinators, pollen fertilizes the egg, ovules become seeds, and ovaries become fruits.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -494,7 +557,11 @@
               "search_image_query": "human male female reproductive system labeled",
               "search_video_query": "animated short video human reproductive system class 9",
               "diagram_type": "image",
-              "what_to_make": "Clean labeled clinical diagrams (Figs. 11.18–11.19): Male (testis, scrotum, vas deferens, seminal vesicle, prostate, urethra, penis) and Female (ovary, fallopian tube, uterus, cervix, vagina) + Table 11.5 Sperm vs Egg."
+              "what_to_make": "Clean labeled clinical diagrams (Figs. 11.18–11.19): Male (testis, scrotum, vas deferens, seminal vesicle, prostate, urethra, penis) and Female (ovary, fallopian tube, uterus, cervix, vagina) + Table 11.5 Sperm vs Egg.",
+              "diagram_title": "Clinical Reproductive System Anatomy",
+              "what_to_explain": "Locate testes and ovaries as the primary organs producing sperm and egg gametes.",
+              "timing_and_cue": "Step 1: Point out primary and accessory ducts in clinical diagrams.",
+              "easy_analogy": "Like a specialized factory setup with dedicated manufacturing and transport units."
             },
             {
               "concept_title": "Fertilisation, Implantation, Menstrual Cycle & Sex Determination (XX/XY)",
@@ -502,7 +569,11 @@
               "search_image_query": "28 day menstrual cycle four phases",
               "search_video_query": "animated short video menstrual cycle ovulation fertilisation",
               "diagram_type": "flowchart",
-              "what_to_make": "Circular 28-day cycle (Fig. 11.21): Day 1–5 Menstruation → Day 6–14 Lining Rebuilds & Egg Matures → Day 14 Ovulation → Day 15–28 Thick Vascular Lining (branches: Fertilised → Pregnancy vs Unfertilised → Day 1)."
+              "what_to_make": "Circular 28-day cycle (Fig. 11.21): Day 1–5 Menstruation → Day 6–14 Lining Rebuilds & Egg Matures → Day 14 Ovulation → Day 15–28 Thick Vascular Lining (branches: Fertilised → Pregnancy vs Unfertilised → Day 1).",
+              "diagram_title": "Circular 28-Day Menstrual Cycle",
+              "what_to_explain": "Follow the hormonal timeline from endometrial shedding to ovulation and potential implantation.",
+              "timing_and_cue": "Step 2: Trace the circular timeline day by day.",
+              "easy_analogy": "Like a monthly rental cycle where a room is prepared, held, and cleared if unoccupied."
             },
             {
               "concept_title": "Pregnancy Trimesters, STIs, Contraceptive Methods & Reproductive Health",
@@ -510,9 +581,18 @@
               "search_image_query": "contraceptive methods mechanism sti protection table",
               "search_video_query": "animated short video reproductive health contraception stis",
               "diagram_type": "table",
-              "what_to_make": "Two-section table: Top shows Trimester 1 (embryo → foetus at wk 9, organs form), Trimester 2 (movements felt), Trimester 3 (rapid growth); Bottom compares Condoms, Oral Pills, Copper-T (Fig. 11.23), and Surgery on Pregnancy vs STI protection."
+              "what_to_make": "Two-section table: Top shows Trimester 1 (embryo → foetus at wk 9, organs form), Trimester 2 (movements felt), Trimester 3 (rapid growth); Bottom compares Condoms, Oral Pills, Copper-T (Fig. 11.23), and Surgery on Pregnancy vs STI protection.",
+              "diagram_title": "Pregnancy Trimesters and Contraception",
+              "what_to_explain": "Compare how different contraceptive methods block gamete meeting or implantation.",
+              "timing_and_cue": "Step 3: Review contraceptive efficacy and STI protection across rows.",
+              "easy_analogy": "Like installing security firewalls or physical locks to manage system access safely."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine the female reproductive system as a 28-day financial calendar where the uterus rents out a fully furnished vascular room every month waiting for an embryo to check in. If no embryo arrives, the lease expires and the room is cleaned out during menstruation.",
+            "simple_rule_of_thumb": "The 28-day cycle prepares the uterine lining for pregnancy or resets with menstruation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

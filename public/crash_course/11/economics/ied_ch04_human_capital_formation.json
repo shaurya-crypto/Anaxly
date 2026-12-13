@@ -11,7 +11,10 @@
       "session_count": 2,
       "ncert_pdf_filename": "keec104.pdf",
       "crash_course_meta": {
-        "scheduled_dates": ["2027-01-11", "2027-01-12"],
+        "scheduled_dates": [
+          "2027-01-11",
+          "2027-01-12"
+        ],
         "board_weightage_marks": 5,
         "high_yield_tags": [
           "5 Sources of Human Capital",
@@ -32,33 +35,48 @@
             "question": "List the five sources of human capital formation.",
             "answer": "Expenditure on education, health, on-the-job training, migration, and acquiring information.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m first 3 sources", "0.5m remaining 2 sources"]
+            "marking_key": [
+              "0.5m first 3 sources",
+              "0.5m remaining 2 sources"
+            ]
           },
           {
             "question": "How is human development broader than human capital?",
             "answer": "Human capital views humans as a means to higher productivity, whereas human development treats human beings as ends in themselves whose well-being must be enhanced.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m means vs ends", "0.5m productivity vs well-being"]
+            "marking_key": [
+              "0.5m means vs ends",
+              "0.5m productivity vs well-being"
+            ]
           },
           {
             "question": "Why is expenditure on migration considered a source of human capital formation?",
             "answer": "Because the enhanced earnings in the new place outweigh the costs of transport and higher cost of living.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m transport & living costs", "0.5m higher future earnings"]
+            "marking_key": [
+              "0.5m transport & living costs",
+              "0.5m higher future earnings"
+            ]
           },
           {
             "question": "What percentage of GDP was recommended by the Education Commission (1964–66) for education expenditure?",
             "answer": "At least 6% of GDP.",
             "time_limit_sec": 45,
-            "marking_key": ["1m exact figure 6% of GDP"]
+            "marking_key": [
+              "1m exact figure 6% of GDP"
+            ]
           },
           {
             "question": "Name the apex regulatory bodies for higher education and medical research in India.",
             "answer": "UGC (University Grants Commission) and AICTE (technical education) for higher education; ICMR (Indian Council of Medical Research) for health.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m UGC/AICTE", "0.5m ICMR"]
+            "marking_key": [
+              "0.5m UGC/AICTE",
+              "0.5m ICMR"
+            ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Human Capital Formation\"] --> B[\"4.1-4.4 Sources and Concepts\"]\nA --> C[\"4.5-4.8 State, Education, and Prospects\"]\nB --> B1[\"Physical vs Human Capital\"]\nB --> B2[\"Five Sources of Formation\"]\nB --> B3[\"Human Capital vs Human Development\"]\nC --> C1[\"Government Intervention\"]\nC --> C2[\"Regulatory Bodies\"]\nC --> C3[\"Education Expenditure & RTE\"]\nC --> C4[\"Disparities & Future Prospects\"]"
       },
       "modules": [
         {
@@ -116,7 +134,21 @@
               "unit": "Conceptual comparison",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Comparison table: Basis (Objective, Criterion of Productivity, Scope) across Human Capital and Human Development."
               }
             },
@@ -133,7 +165,21 @@
               "unit": "Source analysis",
               "visual_cue": {
                 "preferred_tool": "draw_flowchart",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Radial diagram with Human Capital Formation at centre and 5 spokes: Education, Health, On-the-Job Training, Migration, Information."
               }
             },
@@ -150,7 +196,21 @@
               "unit": "Market efficiency",
               "visual_cue": {
                 "preferred_tool": "draw_flowchart",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Flowchart: Labour & Education Market Information → Informed Career/Health Choice → Higher Productivity & Effective Human Resource Utilisation."
               }
             }
@@ -161,7 +221,85 @@
             "Why do firms insist that workers stay for a specific period after on-the-job training?",
             "How does higher education expenditure reduce income inequality worldwide?"
           ],
-          "success_criteria": "Students can explain all five sources of human capital and clearly contrast human capital with physical capital and human development."
+          "success_criteria": "Students can explain all five sources of human capital and clearly contrast human capital with physical capital and human development.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a carpenter invests money in buying a better toolkit (physical capital) or taking a carpentry workshop to learn modern designs (human capital), a nation must invest in its people. Think of your brain and health as the ultimate UPI wallet that earns higher returns the more you upgrade its software!",
+            "simple_rule_of_thumb": "Physical capital is dead machinery; human capital is the living skill inside the worker.",
+            "board_flow": "Step 1 Visual Comparison -> Step 2 Five Sources Rule -> Step 3 Example Check with Kirana Delivery Boy"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Physical Capital vs Human Capital",
+              "diagram_title": "Physical vs Human Capital Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Feature, Physical Capital, Human Capital. Row 1: Nature, Tangible and can be sold separately, Intangible and embodied in the owner. Row 2: Mobility, Perfectly mobile between countries, Partially restricted by nationality and culture. Row 3: Depreciation, Continuous wear and tear with use, Reduced partly by aging but enhanced through training.",
+              "what_to_explain": "Notice how a factory machine can be easily shipped across borders, but a skilled software engineer takes their expertise right inside their mind.",
+              "timing_and_cue": "Step 1: Draw table structure before diving into definitions.",
+              "easy_analogy": "A sewing machine is physical capital; the master tailor's secret cutting technique is human capital.",
+              "search_image_query": "factory machine vs skilled worker",
+              "search_video_query": "animated short video physical vs human capital"
+            },
+            {
+              "concept_title": "Five Sources of Human Capital Formation",
+              "diagram_title": "Five Pillars of Human Capital Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Human Capital Formation\"] --> B[\"1. Expenditure on Education\"]\nA --> C[\"2. Expenditure on Health\"]\nA --> D[\"3. On-the-Job Training\"]\nA --> E[\"4. Migration\"]\nA --> F[\"5. Information\"]",
+              "what_to_explain": "These five channels act like inputs in a recipe to boost worker productivity and earning capacity.",
+              "timing_and_cue": "Step 2: Map out the 5 branches clearly on the board.",
+              "easy_analogy": "Getting a health check-up, learning coding online, and shifting cities for a better job are all investments in yourself.",
+              "search_image_query": "education health training migration information",
+              "search_video_query": "animated short video sources of human capital formation"
+            },
+            {
+              "concept_title": "Human Capital vs Economic Growth (Two-Way Link)",
+              "diagram_title": "Two-Way Link Between Human Capital and Growth",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Graph",
+              "what_to_make": "Plot showing positive correlation between education index and GDP growth.",
+              "what_to_explain": "As health and education levels rise, worker productivity increases, which pumps up national income, which in turn allows more spending on schools and hospitals.",
+              "timing_and_cue": "Step 3: Sketch the upward sloping curve to show reciprocal causation.",
+              "easy_analogy": "Studying hard gets you a higher salary, and a higher salary lets you pay for better coaching classes.",
+              "search_image_query": "economic growth and human capital graph",
+              "search_video_query": "animated short video human capital and economic growth",
+              "interactive_math_formula": "y = 2*x + 1",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      10,
+                      21
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Human Capital vs Human Development",
+              "diagram_title": "Human Capital vs Human Development Approach",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Aspect, Human Capital Perspective, Human Development Perspective. Row 1: Core View, Education and health are means to increase productivity, Education and health are ends in themselves for well-being. Row 2: Focus, Economic output and GDP contribution, Human freedom, health, and capability expansion.",
+              "what_to_explain": "Human capital looks at you as an engine of economic production, while human development looks at you as a human being who deserves a joyful, healthy life.",
+              "timing_and_cue": "Step 4: Emphasize the difference between 'means' and 'ends'.",
+              "easy_analogy": "Studying just to clear exams (capital) versus reading books because you genuinely love learning (development).",
+              "search_image_query": "human capital vs human development",
+              "search_video_query": "animated short video human development approach"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -212,7 +350,21 @@
               "unit": "Policy rationale",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Table mapping Regulatory Bodies: NCERT (School Curriculum), UGC (Universities), AICTE (Technical Education), ICMR (Health Research)."
               }
             },
@@ -230,11 +382,111 @@
               "visual_cue": {
                 "preferred_tool": "plot_mathematical_graph",
                 "mafs_graph_config": {
-                  "domain": [0, 5],
-                  "range": [0, 100],
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    0,
+                    100
+                  ],
                   "formulas": [],
-                  "points": [[1, 61.9], [2, 68.4], [3, 79], [4, 82], [1, 37.9], [2, 45.4], [3, 59], [4, 66]],
-                  "segments": [[[1, 61.9], [2, 68.4]], [[2, 68.4], [3, 79]], [[3, 79], [4, 82]], [[1, 37.9], [2, 45.4]], [[2, 45.4], [3, 59]], [[3, 59], [4, 66]]],
+                  "points": [
+                    [
+                      1,
+                      61.9
+                    ],
+                    [
+                      2,
+                      68.4
+                    ],
+                    [
+                      3,
+                      79
+                    ],
+                    [
+                      4,
+                      82
+                    ],
+                    [
+                      1,
+                      37.9
+                    ],
+                    [
+                      2,
+                      45.4
+                    ],
+                    [
+                      3,
+                      59
+                    ],
+                    [
+                      4,
+                      66
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      [
+                        1,
+                        61.9
+                      ],
+                      [
+                        2,
+                        68.4
+                      ]
+                    ],
+                    [
+                      [
+                        2,
+                        68.4
+                      ],
+                      [
+                        3,
+                        79
+                      ]
+                    ],
+                    [
+                      [
+                        3,
+                        79
+                      ],
+                      [
+                        4,
+                        82
+                      ]
+                    ],
+                    [
+                      [
+                        1,
+                        37.9
+                      ],
+                      [
+                        2,
+                        45.4
+                      ]
+                    ],
+                    [
+                      [
+                        2,
+                        45.4
+                      ],
+                      [
+                        3,
+                        59
+                      ]
+                    ],
+                    [
+                      [
+                        3,
+                        59
+                      ],
+                      [
+                        4,
+                        66
+                      ]
+                    ]
+                  ],
                   "vectors": [],
                   "bars": []
                 },
@@ -248,7 +500,62 @@
             "What is 'brain drain' and how does it affect human capital formation in India?",
             "Why is adult female literacy still lower than male literacy in Table 4.2?"
           ],
-          "success_criteria": "Students can cite Table 4.2 literacy trends, explain the 6% GDP education target, and evaluate India's human capital challenges."
+          "success_criteria": "Students can cite Table 4.2 literacy trends, explain the 6% GDP education target, and evaluate India's human capital challenges.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine trying to run a massive Indian Premier League tournament without umpires, rules, or stadiums—it would be total chaos. That is why the government needs to step in to regulate schools, fund hospitals, and ensure affordable education for every child from Kashmir to Kanyakumari.",
+            "simple_rule_of_thumb": "Market forces alone fail in education and health; government intervention bridges the equity gap.",
+            "board_flow": "Step 1 Regulatory Tree -> Step 2 RTE & Expenditure -> Step 3 Future Challenges & Solutions"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Need for Government Intervention in Education & Health",
+              "diagram_title": "Why Government Intervention is Needed",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Market Failure in Education & Health\"] --> B[\"High Private Costs\"]\nA --> C[\"Information Asymmetry\"]\nA --> D[\"Need for Public Provision\"]\nB --> E[\"Ensure Access for Poor\"]\nC --> E\nD --> E",
+              "what_to_explain": "Private schools and hospitals often charge fees that poor families cannot afford, making government intervention essential.",
+              "timing_and_cue": "Step 1: Outline why private markets cannot be left completely unchecked.",
+              "easy_analogy": "Like government building public highways because private toll roads would shut out poor villagers.",
+              "search_image_query": "government school hospital public goods",
+              "search_video_query": "animated short video government intervention in education and health"
+            },
+            {
+              "concept_title": "Regulatory Bodies (NCERT, UGC, AICTE, ICMR)",
+              "diagram_title": "Educational and Health Regulators in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Regulatory Bodies\"] --> B[\"NCERT - School Education Textbooks\"]\nA --> C[\"UGC - University Grants & Standards\"]\nA --> D[\"AICTE - Technical & Management Education\"]\nA --> E[\"ICMR - Medical Research Coordination\"]",
+              "what_to_explain": "These watchdogs maintain quality standards so that fake degrees and substandard medical practices do not flood the market.",
+              "timing_and_cue": "Step 2: List the key acronyms and their specific domains.",
+              "easy_analogy": "Like the referee and rulebook in a cricket match ensuring fair play.",
+              "search_image_query": "ugc ncert aicte icmr logos india",
+              "search_video_query": "animated short video educational regulators in india"
+            },
+            {
+              "concept_title": "Education Expenditure & Right to Education Act 2009",
+              "diagram_title": "Education Expenditure Targets & RTE Act",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Summary Table",
+              "what_to_make": "Columns: Initiative / Commission, Recommended / Target Value, Purpose. Row 1: Education Commission 1964-66, 6 percent of GDP, Long-term national spending goal on education. Row 2: Tapas Majumdar Committee 1999, Rs 1.37 lakh crore over 10 years, Universalizing elementary education for ages 6-14. Row 3: RTE Act 2009, Free and compulsory education, Fundamental right for children aged 6-14.",
+              "what_to_explain": "India has consistently fallen short of the 6 percent GDP spending recommendation, though legal milestones like RTE 2009 have boosted elementary enrollment.",
+              "timing_and_cue": "Step 3: Highlight the gap between target spending and actual expenditure.",
+              "easy_analogy": "Promising your parents you will study 6 hours a day, but actually managing only 3 hours.",
+              "search_image_query": "right to education act 2009 classroom",
+              "search_video_query": "animated short video right to education act india"
+            },
+            {
+              "concept_title": "Regional Disparities & Women's Education",
+              "diagram_title": "Challenges in Human Capital Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Future Challenges\"] --> B[\"Regional Disparities in Literacy\"]\nA --> C[\"Gender Bias and Low Women Education\"]\nA --> D[\"Rising Educated Unemployment\"]\nB --> E[\"Need Targeted Policy Action\"]\nC --> E\nD --> E",
+              "what_to_explain": "Disparities between states like Kerala and Bihar, along with lagging female literacy, remain major hurdles in India's growth story.",
+              "timing_and_cue": "Step 4: Conclude with the unresolved challenges of the Indian education system.",
+              "easy_analogy": "A train where the front bogies are super-fast AC coaches, but the rear bogies are still waiting on the platform.",
+              "search_image_query": "womens education india regional disparity",
+              "search_video_query": "animated short video challenges of education in india"
+            }
+          ]
         }
       ]
     }

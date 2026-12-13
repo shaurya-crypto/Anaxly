@@ -37,7 +37,7 @@
 /* Clean Whiteboard Container Styling with Archival Paper Texture */
 .whiteboard-container {
   background-color: var(--canvas-base, #FAF8F4) !important;
-  background-image: url('/landing_images/bg.jpg') !important;
+  background-image: url('https://cdn.anaxly.in/landing_images/bg.jpg') !important;
   background-repeat: repeat !important;
   background-size: 1000px auto !important;
 }

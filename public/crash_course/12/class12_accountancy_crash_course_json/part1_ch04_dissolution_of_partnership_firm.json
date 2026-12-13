@@ -1,0 +1,587 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Dissolution of Partnership Firm",
+      "session_count": 3,
+      "ncert_pdf_filename": "leac104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Dissolution of Partnership vs Firm",
+          "Section 48 Settlement Order",
+          "Realisation Account & Journal Entries",
+          "Realisation Expenses & Remuneration",
+          "Unrecorded Assets & Liabilities",
+          "Partner's Loan & Capital Settlement"
+        ],
+        "summary_60s": [
+          "Section 39 of the Indian Partnership Act, 1932 defines dissolution of a firm as the dissolution of partnership among all partners, closing the business and winding up its books.",
+          "Under Section 48, realised assets pay: (1) third-party debts, (2) partner's loans proportionately, (3) partner's capitals proportionately, and (4) any residue in profit-sharing ratio.",
+          "Realisation Account records all non-cash assets (excluding fictitious assets) at book value on the debit side and all external liabilities (plus provisions like PDD and IFF) on the credit side.",
+          "When a creditor accepts an asset in full settlement, no entry is passed; cash difference is recorded only for part payment or excess returned by the creditor.",
+          "Partner's own loan is never transferred to Realisation Account; it is settled directly via Bank Account, whereas a spouse's or relative's loan is an external liability transferred to Realisation Account.",
+          "After transferring reserves, accumulated profits/losses, and realisation profit/loss to Capital Accounts, the final Bank/Cash payment to partners must exactly equal the available Bank/Cash balance, closing all books to zero."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "State the order of application of realised assets on dissolution of a firm under Section 48(b) of the Indian Partnership Act, 1932.",
+            "answer": "First, pay third-party debts (secured before unsecured); second, repay partner's loans/advances proportionately; third, repay partner's capitals proportionately; fourth, divide any residue in the profit-sharing ratio.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each of the four sequential steps (2 marks total)."
+          },
+          {
+            "question": "What journal entry is passed when a creditor of ₹50,000 accepts an unrecorded investment valued at ₹50,000 in full settlement?",
+            "answer": "No journal entry is passed because both the external liability and the asset have already been settled mutually without cash flow.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating 'No Entry' and 1 mark for reason (asset accepted by creditor in full settlement)."
+          },
+          {
+            "question": "Anubha was allowed remuneration of ₹12,000 to look after dissolution and agreed to bear expenses. Actual expenses of ₹9,500 were paid by the firm. Pass the journal entries.",
+            "answer": "(i) Realisation A/c Dr. ₹12,000 To Anubha's Capital A/c ₹12,000 (remuneration allowed). (ii) Anubha's Capital A/c Dr. ₹9,500 To Cash/Bank A/c ₹9,500 (expenses borne by Anubha paid by firm).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for each correct journal entry with exact amounts."
+          },
+          {
+            "question": "How is a loan from a partner's spouse (e.g., Mrs. Ashwani's loan) treated differently from a partner's own loan on dissolution?",
+            "answer": "A spouse's loan is an external third-party liability, so it is transferred to the credit of Realisation Account and paid through Bank (or taken over by a partner). A partner's own loan is not transferred to Realisation Account and is paid directly via Bank after third-party debts.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for classifying spouse's loan as external liability in Realisation A/c; 1 mark for excluding partner's own loan from Realisation A/c."
+          },
+          {
+            "question": "How are Sundry Debtors of ₹40,000 with Provision for Doubtful Debts of ₹4,000 transferred to Realisation Account?",
+            "answer": "Sundry Debtors are transferred at gross value (₹40,000) to the debit side of Realisation Account, and Provision for Doubtful Debts (₹4,000) is transferred to the credit side of Realisation Account.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for gross debtors on debit side; 1 mark for provision on credit side."
+          },
+          {
+            "question": "State two key differences between Revaluation Account and Realisation Account.",
+            "answer": "1. Revaluation Account is prepared on reconstitution (admission, retirement, death, PSR change) when the firm continues; Realisation Account is prepared on dissolution when the firm closes. 2. Revaluation records only changes in values of assets/liabilities; Realisation closes all non-cash assets and external liabilities at book value and records actual cash realised/paid.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark per valid point of distinction (2 marks total)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Dissolution of Partnership Firm\"] --> B[\"Module 1: Partnership vs Firm, Modes & Section 48/49\"]\n  A --> C[\"Module 2: Realisation Account & 17 Standard Entries\"]\n  A --> D[\"Module 3: Partner Loans, Capital & Final Settlement\"]\n  B --> B1[\"Section 39 & Section 48/49\"]\n  C --> C1[\"Transfer Rules & Creditor Settlements\"]\n  D --> D1[\"Final Bank Tally & Closing Books\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Dissolution of Partnership vs Firm, Modes & Settlement of Accounts (Sections 48 & 49)",
+          "description": "Covers Dissolution of Partnership vs Firm, Modes & Settlement of Accounts (Sections 48 & 49) from the CBSE Class 12 NCERT Accountancy textbook. Students master Distinguish clearly between dissolution of partnership (reconstitution) and dissolution of a firm under Section 39.; Identify all 5 modes of dissolution of a firm (with and without court intervention). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dissolution of Partnership vs Dissolution of Firm (Section 39) — 1 — ['Dissolution of partnership changes the existing relationship between partners (admission, retirement, death, change in PSR, insolvency, venture completion, or expiry of term), while the firm continues.', 'Under Section 39 of the Indian Partnership Act, 1932, dissolution of partnership between all partners of a firm is called dissolution of the firm.', \"Dissolution of a firm terminates business, sells all assets, pays off all liabilities, settles partners' claims, and closes books of account permanently.\", 'Dissolution of firm necessarily involves dissolution of partnership, but dissolution of partnership does not necessarily dissolve the firm.']",
+            "Five Modes of Dissolution of a Firm — 2 — ['1. Dissolution by Agreement: With consent of all partners or in accordance with a contract between them.', '2. Compulsory Dissolution: When all partners (or all except one) become insolvent, or when business becomes illegal/unlawful (e.g., a partner becomes an alien enemy due to war).', '3. On Happening of Certain Contingencies (subject to contract): Expiry of fixed term, completion of venture, death of a partner, or adjudication of a partner as insolvent.', '4. Dissolution by Notice: In a partnership at will, any partner gives written notice to other partners seeking dissolution.', \"5. Dissolution by Court (7 grounds at a partner's suit): Insanity, permanent incapacity, misconduct affecting business, persistent breach of agreement, transfer of whole interest to third party, continuous loss, or just and equitable grounds.\"]",
+            "Distinction: Dissolution of Partnership vs Dissolution of Firm — 3 — ['Termination of business: Business is not terminated in dissolution of partnership; business is closed in dissolution of firm.', 'Settlement of assets and liabilities: Assets and liabilities are revalued and a new balance sheet is drawn vs assets are sold and liabilities are paid off.', \"Court's intervention: No court intervention in dissolution of partnership vs firm can be dissolved by court order.\", 'Economic relationship: Continues in a changed form vs comes to an end.', 'Closure of books: Books are not closed vs books of account are closed.']",
+            "Settlement of Accounts under Section 48 — 4 — ['Section 48(a) Treatment of Losses (including deficiencies of capital): Paid first out of profits, next out of capital of partners, and lastly by partners individually in their profit-sharing ratio.', \"Section 48(b) Application of Assets: (i) Paying firm's debts to third parties (secured loans have precedence over unsecured loans); (ii) Paying each partner proportionately for advances/loans (distinguished from capital); (iii) Paying each partner proportionately on account of capital; (iv) Dividing any residue among partners in their profit-sharing ratio.\"]",
+            "Private Debts vs Firm's Debts (Section 49) & Insolvency Note — 4 — [\"Section 49(a): Firm's property is applied first to pay firm's debts; any surplus is divided among partners and can pay their private debts.\", \"Section 49(b): Partner's private property is applied first to pay his private debts; any surplus may pay firm's debts if firm's liabilities exceed firm's assets.\", 'Private property of a partner excludes personal properties of spouse and children.', \"Inability to contribute capital deficiency (insolvency): Under Garner vs. Murray, solvent partners bear the insolvent partner's capital loss in the ratio of their capitals on dissolution date (accounting for insolvency is excluded from Class 12 scope).\"]"
+          ],
+          "subtopics": [
+            "Distinguish clearly between dissolution of partnership (reconstitution) and dissolution of a firm under Section 39.",
+            "Identify all 5 modes of dissolution of a firm (with and without court intervention).",
+            "Apply Section 48 rules for treatment of losses and order of application of realised assets.",
+            "Apply Section 49 rules distinguishing firm's debts and partner's private debts."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Dissolution of Partnership vs Dissolution of Firm (Section 39)', 'pdf_page': 1, 'points': ['Dissolution of partnership changes the existing relationship between partners (admission, retirement, death, change in PSR, insolvency, venture completion, or expiry of term), while the firm continues.', 'Under Section 39 of the Indian Partnership Act, 1932, dissolution of partnership between all partners of a firm is called dissolution of the firm.', \"Dissolution of a firm terminates business, sells all assets, pays off all liabilities, settles partners' claims, and closes books of account permanently.\", 'Dissolution of firm necessarily involves dissolution of partnership, but dissolution of partnership does not necessarily dissolve the firm.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Five Modes of Dissolution of a Firm', 'pdf_page': 2, 'points': ['1. Dissolution by Agreement: With consent of all partners or in accordance with a contract between them.', '2. Compulsory Dissolution: When all partners (or all except one) become insolvent, or when business becomes illegal/unlawful (e.g., a partner becomes an alien enemy due to war).', '3. On Happening of Certain Contingencies (subject to contract): Expiry of fixed term, completion of venture, death of a partner, or adjudication of a partner as insolvent.', '4. Dissolution by Notice: In a partnership at will, any partner gives written notice to other partners seeking dissolution.', \"5. Dissolution by Court (7 grounds at a partner's suit): Insanity, permanent incapacity, misconduct affecting business, persistent breach of agreement, transfer of whole interest to third party, continuous loss, or just and equitable grounds.\"]}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Distinction: Dissolution of Partnership vs Dissolution of Firm', 'pdf_page': 3, 'points': ['Termination of business: Business is not terminated in dissolution of partnership; business is closed in dissolution of firm.', 'Settlement of assets and liabilities: Assets and liabilities are revalued and a new balance sheet is drawn vs assets are sold and liabilities are paid off.', \"Court's intervention: No court intervention in dissolution of partnership vs firm can be dissolved by court order.\", 'Economic relationship: Continues in a changed form vs comes to an end.', 'Closure of books: Books are not closed vs books of account are closed.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Settlement of Accounts under Section 48', 'pdf_page': 4, 'points': ['Section 48(a) Treatment of Losses (including deficiencies of capital): Paid first out of profits, next out of capital of partners, and lastly by partners individually in their profit-sharing ratio.', \"Section 48(b) Application of Assets: (i) Paying firm's debts to third parties (secured loans have precedence over unsecured loans); (ii) Paying each partner proportionately for advances/loans (distinguished from capital); (iii) Paying each partner proportionately on account of capital; (iv) Dividing any residue among partners in their profit-sharing ratio.\"]}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': \"Private Debts vs Firm's Debts (Section 49) & Insolvency Note\", 'pdf_page': 4, 'points': [\"Section 49(a): Firm's property is applied first to pay firm's debts; any surplus is divided among partners and can pay their private debts.\", \"Section 49(b): Partner's private property is applied first to pay his private debts; any surplus may pay firm's debts if firm's liabilities exceed firm's assets.\", 'Private property of a partner excludes personal properties of spouse and children.', \"Inability to contribute capital deficiency (insolvency): Under Garner vs. Murray, solvent partners bear the insolvent partner's capital loss in the ratio of their capitals on dissolution date (accounting for insolvency is excluded from Class 12 scope).\"]}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing dissolution of partnership (reconstitution on retirement/admission) with compulsory dissolution of the firm.",
+            "Treating a partner's spouse's personal property as available for paying firm's debts under Section 49.",
+            "Putting Partner's Capital repayment ahead of Partner's Loan repayment in Section 48(b) order."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise Numerical Q9",
+              "pdf_page": 31,
+              "exact_heading": "Numerical Questions — Q9 (Yastin and Amart)",
+              "problem": "All partners wish to dissolve the firm. Yastin, a partner, wants her loan of ₹2,00,000 paid off before payment of capitals to the partners. Amart, another partner, wants capitals paid before Yastin's loan. Settle the conflict giving reasons.",
+              "given": "Yastin's Loan = ₹2,00,000; Conflict between Yastin (loan first) and Amart (capitals first) on dissolution.",
+              "formula": "Section 48(b) of the Indian Partnership Act, 1932: Order of application of assets → (1) Third-party debts → (2) Partner's loans/advances → (3) Partner's capitals → (4) Residue in PSR",
+              "substitution": "Yastin's Loan (₹2,00,000) falls under priority (2), whereas Partners' Capitals fall under priority (3).",
+              "calculation": "Priority (2) precedes Priority (3); therefore, ₹2,00,000 towards Yastin's loan must be paid after third-party debts and before any capital repayment.",
+              "finalAnswer": "Yastin is correct; her loan of ₹2,00,000 must be paid before partners' capitals.",
+              "unit": "₹",
+              "visual_cue": "Section 48(b) Waterfall: Outside Debts → Partner's Loan (₹2,00,000) → Partner's Capitals → Profit-Sharing Residue."
+            },
+            {
+              "source": "NCERT Test your Understanding – I (Q1 to Q8)",
+              "pdf_page": 3,
+              "exact_heading": "Test your Understanding – I",
+              "problem": "State with reasons whether each statement is True or False: (1) Dissolution of a partnership is different from dissolution of a firm. (4) A firm is compulsorily dissolved when a partner decides to retire. (6) A firm is compulsorily dissolved when all partners or all except one partner become insolvent. (8) Dissolution of partnership cannot take place without intervention of the court.",
+              "given": "Four conceptual statements testing Sections 39, 4.1, and 4.2 of the NCERT chapter.",
+              "formula": "Section 39 (Firm vs Partnership dissolution) and Section 4.2 (Compulsory dissolution & court intervention rules)",
+              "substitution": "(1) Partnership dissolution = reconstitution; firm dissolution = closure. (4) Retirement = dissolution of partnership only. (6) Insolvency of all or all-but-one = compulsory dissolution. (8) Partnership dissolution happens by mutual agreement without court.",
+              "calculation": "(1) True; (4) False (retirement only reconstitutes partnership); (6) True (incompetent to contract); (8) False (court does not intervene in dissolution of partnership).",
+              "finalAnswer": "(1) True, (4) False, (6) True, (8) False",
+              "unit": "Conceptual",
+              "visual_cue": "Remember: Firm dissolution ALWAYS dissolves partnership, but partnership dissolution does NOT dissolve the firm."
+            },
+            {
+              "source": "NCERT Short Answer Q4 & Section 49 Application",
+              "pdf_page": 30,
+              "exact_heading": "Short Answer Questions — Q4 (Firm's Debts vs Private Debts)",
+              "problem": "A firm has assets worth ₹1,20,000 and third-party liabilities of ₹1,50,000. Partner A has private assets of ₹60,000 and private debts of ₹45,000 (his spouse also owns jewellery worth ₹50,000). How much can be recovered from A's estate for firm's debts under Section 49?",
+              "given": "Firm assets = ₹1,20,000; Firm liabilities = ₹1,50,000; A's private assets = ₹60,000; A's private debts = ₹45,000; Spouse's property = ₹50,000.",
+              "formula": "Section 49(b): Surplus of private property = Private Assets − Private Debts (excluding spouse/children's property)",
+              "substitution": "Firm's shortfall = ₹1,50,000 − ₹1,20,000 = ₹30,000; A's private surplus = ₹60,000 − ₹45,000",
+              "calculation": "A's private surplus = ₹15,000; Spouse's ₹50,000 is excluded. Thus, maximum ₹15,000 can be utilised from A's private estate.",
+              "finalAnswer": "₹15,000 can be recovered from A's private assets",
+              "unit": "₹",
+              "visual_cue": "Section 49 Rule: Firm property pays firm debts first; private property pays private debts first. Only net private surplus covers firm shortfall."
+            }
+          ],
+          "concept_questions": [
+            "In which case is a partnership firm compulsorily dissolved?",
+            "Under Section 48(b), after paying third-party debts, the realised amount is next applied to pay:",
+            "Explain the NCERT accounting rule and board-exam application for: Dissolution of Partnership vs Dissolution of Firm (Section 39) — 1 — ['Dissolution of partnership changes the existing relationship between partners (admission, retirement, death, change in PSR, insolvency, venture completion, or expiry of term), while the firm continues.', 'Under Section 39 of the Indian Partnership Act, 1932, dissolution of partnership between all partners of a firm is called dissolution of the firm.', \"Dissolution of a firm terminates business, sells all assets, pays off all liabilities, settles partners' claims, and closes books of account permanently.\", 'Dissolution of firm necessarily involves dissolution of partnership, but dissolution of partnership does not necessarily dissolve the firm.']",
+            "Explain the NCERT accounting rule and board-exam application for: Five Modes of Dissolution of a Firm — 2 — ['1. Dissolution by Agreement: With consent of all partners or in accordance with a contract between them.', '2. Compulsory Dissolution: When all partners (or all except one) become insolvent, or when business becomes illegal/unlawful (e.g., a partner becomes an alien enemy due to war).', '3. On Happening of Certain Contingencies (subject to contract): Expiry of fixed term, completion of venture, death of a partner, or adjudication of a partner as insolvent.', '4. Dissolution by Notice: In a partnership at will, any partner gives written notice to other partners seeking dissolution.', \"5. Dissolution by Court (7 grounds at a partner's suit): Insanity, permanent incapacity, misconduct affecting business, persistent breach of agreement, transfer of whole interest to third party, continuous loss, or just and equitable grounds.\"]",
+            "Explain the NCERT accounting rule and board-exam application for: Distinction: Dissolution of Partnership vs Dissolution of Firm — 3 — ['Termination of business: Business is not terminated in dissolution of partnership; business is closed in dissolution of firm.', 'Settlement of assets and liabilities: Assets and liabilities are revalued and a new balance sheet is drawn vs assets are sold and liabilities are paid off.', \"Court's intervention: No court intervention in dissolution of partnership vs firm can be dissolved by court order.\", 'Economic relationship: Continues in a changed form vs comes to an end.', 'Closure of books: Books are not closed vs books of account are closed.']"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Dissolution of Partnership vs Firm, Modes & Settlement of Accounts (Sections 48 & 49) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a local kirana shop where two friends run the business together; if they just change their profit-sharing ratio, it is like rearranging items on the same shelf (dissolution of partnership). But if they shutter the shutters permanently, sell off all dal and rice bags, and clear all wholesale dues, that is shutting down the entire shop for good (dissolution of the firm).",
+            "simple_rule_of_thumb": "Partnership dissolution changes the bond; firm dissolution closes the shop and locks the doors forever.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Dissolution of Partnership vs Dissolution of Firm (Section 39) — 1 — ['Dissolution of partnership changes the existing relationship between partners (admission, retirement, death, change in PSR, insolvency, venture completion, or expiry of term), while the firm continues.', 'Under Section 39 of the Indian Partnership Act, 1932, dissolution of partnership between all partners of a firm is called dissolution of the firm.', \"Dissolution of a firm terminates business, sells all assets, pays off all liabilities, settles partners' claims, and closes books of account permanently.\", 'Dissolution of firm necessarily involves dissolution of partnership, but dissolution of partnership does not necessarily dissolve the firm.']",
+              "diagram_title": "Partnership Reconstitution vs Complete Firm Closure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Event Occurs\"] --> B{\"Changes Relationship Only?\"}\n  B -->|Yes| C[\"Dissolution of Partnership \\n(\"Firm Continues\")\"]\n  B -->|No| D[\"Dissolution of Firm \\n(\"Business Closes Completely\")\"]",
+              "what_to_explain": "Notice how partnership dissolution only reshuffles the agreement, whereas firm dissolution liquidates every asset and stops all trading permanently.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Changing team members in a cricket club vs dissolving the entire cricket board.",
+              "search_image_query": "partnership firm closure legal document",
+              "search_video_query": "animated short video dissolution of partnership firm class 12"
+            },
+            {
+              "concept_title": "Five Modes of Dissolution of a Firm — 2 — ['1. Dissolution by Agreement: With consent of all partners or in accordance with a contract between them.', '2. Compulsory Dissolution: When all partners (or all except one) become insolvent, or when business becomes illegal/unlawful (e.g., a partner becomes an alien enemy due to war).', '3. On Happening of Certain Contingencies (subject to contract): Expiry of fixed term, completion of venture, death of a partner, or adjudication of a partner as insolvent.', '4. Dissolution by Notice: In a partnership at will, any partner gives written notice to other partners seeking dissolution.', \"5. Dissolution by Court (7 grounds at a partner's suit): Insanity, permanent incapacity, misconduct affecting business, persistent breach of agreement, transfer of whole interest to third party, continuous loss, or just and equitable grounds.\"]",
+              "diagram_title": "Five Legal Modes of Closing a Firm",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Modes of Dissolution\"] --> B[\"1. By Agreement\"]\n  A --> C[\"2. Compulsory\"]\n  A --> D[\"3. Contingencies\"]\n  A --> E[\"4. By Notice\"]\n  A --> F[\"5. By Court Order\"]",
+              "what_to_explain": "A firm can close down voluntarily through mutual consent or get forced to shut by law, insolvency, contingencies, or court intervention.",
+              "timing_and_cue": "Step 2: Walk through the 5 statutory gateways",
+              "easy_analogy": "Five different ways a metro train service can terminate its route.",
+              "search_image_query": "indian partnership act court gavel",
+              "search_video_query": "animated short video modes of dissolution of firm"
+            },
+            {
+              "concept_title": "Distinction: Dissolution of Partnership vs Dissolution of Firm — 3 — ['Termination of business: Business is not terminated in dissolution of partnership; business is closed in dissolution of firm.', 'Settlement of assets and liabilities: Assets and liabilities are revalued and a new balance sheet is drawn vs assets are sold and liabilities are paid off.', \"Court's intervention: No court intervention in dissolution of partnership vs firm can be dissolved by court order.\", 'Economic relationship: Continues in a changed form vs comes to an end.', 'Closure of books: Books are not closed vs books of account are closed.']",
+              "diagram_title": "Difference Matrix Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Dissolution of Partnership | Dissolution of Firm\nBusiness Continuity | Continues | Closed permanently\nBooks of Account | Not closed | Closed forever\nCourt Intervention | Never required | May be ordered by court\nAsset Treatment | Revalued | Sold off and realised",
+              "what_to_explain": "This comparison table highlights why board examiners always test the difference in business closure and book finalisation.",
+              "timing_and_cue": "Step 3: Quick review table for board exams",
+              "easy_analogy": "Renovating a kitchen vs demolishing the entire house.",
+              "search_image_query": "accounting comparison table balance sheet",
+              "search_video_query": "animated short video partnership vs firm difference accountancy"
+            },
+            {
+              "concept_title": "Settlement of Accounts under Section 48 — 4 — ['Section 48(a) Treatment of Losses (including deficiencies of capital): Paid first out of profits, next out of capital of partners, and lastly by partners individually in their profit-sharing ratio.', \"Section 48(b) Application of Assets: (i) Paying firm's debts to third parties (secured loans have precedence over unsecured loans); (ii) Paying each partner proportionately for advances/loans (distinguished from capital); (iii) Paying each partner proportionately on account of capital; (iv) Dividing any residue among partners in their profit-sharing ratio.\"]",
+              "diagram_title": "Section 48 Asset Realisation Priority Waterfall",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Realised Cash Pool\"] --> B[\"1. Third Party External Debts\"]\n  B --> C[\"2. Partner Advances / Loans\"]\n  C --> D[\"3. Partner Capital Balances\"]\n  D --> E[\"4. Surplus Profit Sharing Residue\"]",
+              "what_to_explain": "Section 48 acts like a strict waterfall: outsiders get paid first, then partner loans, then capital, and only leftover cash goes to profit sharing.",
+              "timing_and_cue": "Step 4: Memorize the strict payment hierarchy",
+              "easy_analogy": "Distributing salary earnings: rent and electricity first, bank EMI next, pocket money last.",
+              "search_image_query": "financial priority waterfall chart",
+              "search_video_query": "animated short video section 48 settlement of accounts"
+            },
+            {
+              "concept_title": "Private Debts vs Firm's Debts (Section 49) & Insolvency Note — 4 — [\"Section 49(a): Firm's property is applied first to pay firm's debts; any surplus is divided among partners and can pay their private debts.\", \"Section 49(b): Partner's private property is applied first to pay his private debts; any surplus may pay firm's debts if firm's liabilities exceed firm's assets.\", 'Private property of a partner excludes personal properties of spouse and children.', \"Inability to contribute capital deficiency (insolvency): Under Garner vs. Murray, solvent partners bear the insolvent partner's capital loss in the ratio of their capitals on dissolution date (accounting for insolvency is excluded from Class 12 scope).\"]",
+              "diagram_title": "Section 49 Dual Property Application Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Firm Property\"] --> B[\"Pays Firm Debts First\"]\n  B --> C[\"Surplus goes to Private Debts\"]\n  D[\"Partner Private Property\"] --> E[\"Pays Private Debts First\"]\n  E --> F[\"Surplus goes to Firm Debts if needed\"]",
+              "what_to_explain": "Section 49 ensures firm assets clear business liabilities first, while personal assets clear home debts before helping the firm.",
+              "timing_and_cue": "Step 5: Contrast firm assets vs personal assets",
+              "easy_analogy": "Company laptop vs personal smartphone in your pocket.",
+              "search_image_query": "legal liability separation balance sheet",
+              "search_video_query": "animated short video private debts vs firm debts"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Realisation Account, 17 Standard Journal Entries & Realisation Expenses",
+          "description": "Covers Realisation Account, 17 Standard Journal Entries & Realisation Expenses from the CBSE Class 12 NCERT Accountancy textbook. Students master Prepare Realisation Account by transferring non-cash assets and external liabilities at book values.; Pass all standard dissolution journal entries including creditor-asset settlements. for full board-exam accuracy.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Realisation Account: Purpose & Transfer Rules — 5 — ['Realisation Account is a nominal account prepared to compute net profit or loss on sale of assets and discharge of external liabilities.', 'Debit side (closing assets): Transfer all assets at book value EXCEPT Cash in hand, Cash at bank, Fictitious assets (e.g., P&L Dr balance, Deferred Revenue Expenditure), and Loan to Partner.', 'Sundry Debtors are transferred at gross value on the Debit side, while Provision for Doubtful Debts is transferred to the Credit side.', \"Credit side (closing liabilities): Transfer all external liabilities (Creditors, Bills Payable, Bank Loan, Bank Overdraft, Outstanding Expenses, Spouse/Relative's Loan) and asset-linked reserves like Investment Fluctuation Fund/Reserve.\"]",
+            "Creditor Settlement Through Transfer of Assets — 10 — ['Full settlement: When a creditor accepts an asset in full and final settlement of his account, NO journal entry is passed.', 'Part payment: When a creditor accepts an asset for part payment and receives cash for the balance, pass entry ONLY for the cash paid: Realisation A/c Dr. To Bank A/c.', 'Excess value: When a creditor accepts an asset valued higher than his claim and pays the excess cash to the firm, pass entry for cash received: Bank A/c Dr. To Realisation A/c.']",
+            "Realisation Expenses & Remuneration (All Cases) — 10 — ['Incurred and paid by firm: Realisation A/c Dr. To Bank A/c.', \"Paid by partner on behalf of firm (firm bears): Realisation A/c Dr. To Partner's Capital A/c.\", \"Partner agrees to bear expenses & receives fixed remuneration: Realisation A/c Dr. To Partner's Capital A/c (for remuneration). If partner pays actual expenses himself → No entry. If firm pays actual expenses → Partner's Capital A/c Dr. To Bank A/c.\", 'Silent case rule: In the absence of information about who is paying, it is implied that expenses are paid by the partner who agreed to bear them.']",
+            "Realisation Account vs Revaluation Account — 30 — ['Timing: Revaluation A/c is prepared at reconstitution; Realisation A/c is prepared at dissolution of the firm.', 'Effect on books: Assets/liabilities continue in books after Revaluation; all asset/liability accounts are closed in Realisation.', \"Frequency: Revaluation can happen multiple times during a firm's life; Realisation is prepared only once when the firm winds up.\"]"
+          ],
+          "subtopics": [
+            "Prepare Realisation Account by transferring non-cash assets and external liabilities at book values.",
+            "Pass all standard dissolution journal entries including creditor-asset settlements.",
+            "Master all 7 board-tested cases of realisation expenses and partner's remuneration.",
+            "Calculate profit or loss on realisation and distribute it in the profit-sharing ratio."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Realisation Account: Purpose & Transfer Rules', 'pdf_page': 5, 'points': ['Realisation Account is a nominal account prepared to compute net profit or loss on sale of assets and discharge of external liabilities.', 'Debit side (closing assets): Transfer all assets at book value EXCEPT Cash in hand, Cash at bank, Fictitious assets (e.g., P&L Dr balance, Deferred Revenue Expenditure), and Loan to Partner.', 'Sundry Debtors are transferred at gross value on the Debit side, while Provision for Doubtful Debts is transferred to the Credit side.', \"Credit side (closing liabilities): Transfer all external liabilities (Creditors, Bills Payable, Bank Loan, Bank Overdraft, Outstanding Expenses, Spouse/Relative's Loan) and asset-linked reserves like Investment Fluctuation Fund/Reserve.\"]}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Creditor Settlement Through Transfer of Assets', 'pdf_page': 10, 'points': ['Full settlement: When a creditor accepts an asset in full and final settlement of his account, NO journal entry is passed.', 'Part payment: When a creditor accepts an asset for part payment and receives cash for the balance, pass entry ONLY for the cash paid: Realisation A/c Dr. To Bank A/c.', 'Excess value: When a creditor accepts an asset valued higher than his claim and pays the excess cash to the firm, pass entry for cash received: Bank A/c Dr. To Realisation A/c.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Realisation Expenses & Remuneration (All Cases)', 'pdf_page': 10, 'points': ['Incurred and paid by firm: Realisation A/c Dr. To Bank A/c.', \"Paid by partner on behalf of firm (firm bears): Realisation A/c Dr. To Partner's Capital A/c.\", \"Partner agrees to bear expenses & receives fixed remuneration: Realisation A/c Dr. To Partner's Capital A/c (for remuneration). If partner pays actual expenses himself → No entry. If firm pays actual expenses → Partner's Capital A/c Dr. To Bank A/c.\", 'Silent case rule: In the absence of information about who is paying, it is implied that expenses are paid by the partner who agreed to bear them.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Realisation Account vs Revaluation Account', 'pdf_page': 30, 'points': ['Timing: Revaluation A/c is prepared at reconstitution; Realisation A/c is prepared at dissolution of the firm.', 'Effect on books: Assets/liabilities continue in books after Revaluation; all asset/liability accounts are closed in Realisation.', \"Frequency: Revaluation can happen multiple times during a firm's life; Realisation is prepared only once when the firm winds up.\"]}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Transferring Cash/Bank balance or Profit & Loss (Dr) / General Reserve to Realisation Account instead of keeping Cash/Bank separate and transferring Reserves/P&L directly to Partners' Capital Accounts.",
+            "Forgetting to pay off an external liability (like Bills Payable or Creditors) in full when the question is silent about its settlement.",
+            "Recording an entry when a partner pays realisation expenses that the partner himself agreed to bear."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 1",
+              "pdf_page": 7,
+              "exact_heading": "Illustration 1 (Supriya and Monika)",
+              "problem": "Supriya and Monika share profits 3:2. Balance Sheet (31.03.2020): Liabilities — Supriya Cap ₹32,500, Monika Cap ₹11,500, Creditors ₹48,000, General Reserve ₹13,500; Assets — Cash & Bank ₹40,500, Stock ₹7,500, Debtors ₹21,500 less Provision ₹500 = ₹21,000, Fixed Assets ₹36,500. Adjustments: Debtors realised at 5% discount; Stock ₹7,000; Fixed Assets ₹42,000; Realisation expenses ₹1,500; Creditors paid in full. Prepare Realisation Account and pass final settlement entries.",
+              "given": "PSR = 3:2; Stock = ₹7,500; Gross Debtors = ₹21,500; PDD = ₹500; Fixed Assets = ₹36,500; Creditors = ₹48,000; General Reserve = ₹13,500.",
+              "formula": "Realisation Profit = Total Credit (Liabilities transferred + PDD + Assets realised) − Total Debit (Gross Assets transferred + Liabilities paid + Expenses)",
+              "substitution": "Debtors realised = ₹21,500 − 5% of ₹21,500 = ₹20,425; Total Assets Realised = ₹20,425 + ₹7,000 + ₹42,000 = ₹69,425; Total Credit = ₹500 + ₹48,000 + ₹69,425 = ₹1,17,925; Total Debit = (₹7,500 + ₹21,500 + ₹36,500) + (₹48,000 + ₹1,500) = ₹65,500 + ₹49,500 = ₹1,15,000.",
+              "calculation": "Realisation Profit = ₹1,17,925 − ₹1,15,000 = ₹2,925. Supriya (3/5) = ₹1,755; Monika (2/5) = ₹1,170. General Reserve ₹13,500 → Supriya ₹8,100, Monika ₹5,400. Final Capital Paid: Supriya = ₹32,500 + ₹8,100 + ₹1,755 = ₹42,355; Monika = ₹11,500 + ₹5,400 + ₹1,170 = ₹18,070.",
+              "finalAnswer": "Realisation Profit ₹2,925; Final Bank payment ₹60,425 (Supriya ₹42,355, Monika ₹18,070)",
+              "unit": "₹",
+              "visual_cue": "Always transfer Gross Debtors (₹21,500) to Debit and Provision for Doubtful Debts (₹500) to Credit of Realisation A/c."
+            },
+            {
+              "source": "NCERT Illustration 3",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 3 (Vibha, Shobha and Anubha — Realisation Expenses)",
+              "problem": "Record journal entries for dissolution expenses: (a) Paid by firm ₹6,500; (b) Paid by Anubha ₹7,800; (c) Vibha given remuneration ₹12,000; (d) Shobha allowed remuneration ₹15,000 and bears expenses, actual ₹11,800 paid by her; (e) Anubha allowed remuneration ₹12,000 and bears expenses, actual ₹9,500 paid by firm; (f) Anubha gets ₹8,500 remuneration and bears expenses up to ₹6,000, actual ₹7,600 paid by her; (g) Vibha takes investments (book value ₹13,000, already in Realisation A/c) towards ₹14,000 remuneration.",
+              "given": "7 distinct realisation expense and remuneration scenarios (a) to (g) for Vibha, Shobha, and Anubha.",
+              "formula": "Debit Realisation A/c only for expenses/remuneration borne by the firm; Debit Partner's Capital A/c if firm pays what the partner agreed to bear.",
+              "substitution": "(a) Realisation Dr ₹6,500 To Bank ₹6,500. (b) Realisation Dr ₹7,800 To Anubha's Cap ₹7,800. (c) Realisation Dr ₹12,000 To Vibha's Cap ₹12,000. (d) Realisation Dr ₹15,000 To Shobha's Cap ₹15,000 (no entry for ₹11,800). (e)(i) Realisation Dr ₹12,000 To Anubha's Cap ₹12,000; (ii) Anubha's Cap Dr ₹9,500 To Bank ₹9,500. (f)(i) Realisation Dr ₹8,500 To Anubha's Cap ₹8,500; (ii) Excess over ₹6,000 = ₹7,600 − ₹6,000 = ₹1,600 → Realisation Dr ₹1,600 To Anubha's Cap ₹1,600. (g) No Entry.",
+              "calculation": "In case (f), firm bears expenses exceeding the ₹6,000 cap (₹1,600). In case (g), asset transferred in Realisation A/c settles remuneration in full, so no entry is passed.",
+              "finalAnswer": "7 journal treatments verified; case (f) excess ₹1,600 credited to Anubha's Capital A/c; case (g) No Entry",
+              "unit": "₹",
+              "visual_cue": "2-Question Test: (1) Who bears? (2) Who pays? If Borne by Partner & Paid by Partner → No Entry; if Borne by Partner & Paid by Firm → Partner's Capital Dr To Bank."
+            },
+            {
+              "source": "NCERT Exercise Numerical Q2",
+              "pdf_page": 30,
+              "exact_heading": "Numerical Questions — Q2 (Creditors Settlement with Assets)",
+              "problem": "Record journal entries: (a) Creditors ₹85,000 accepted ₹40,000 cash and Investments ₹43,000 in full settlement; (b) Creditors ₹16,000 accepted Machinery valued at ₹18,000 in full settlement; (c) Creditors ₹90,000 accepted Buildings valued ₹1,20,000 and paid cash ₹30,000 to the firm.",
+              "given": "(a) Claim ₹85,000 settled by ₹40,000 cash + ₹43,000 investments; (b) Claim ₹16,000 settled by ₹18,000 machinery; (c) Claim ₹90,000 settled by ₹1,20,000 building with ₹30,000 cash refund.",
+              "formula": "Record only actual cash/bank movement; no entry for asset transfer against liability.",
+              "substitution": "(a) Cash paid = ₹40,000; (b) Cash movement = ₹0; (c) Cash received = ₹1,20,000 − ₹90,000 = ₹30,000.",
+              "calculation": "(a) Realisation A/c Dr. ₹40,000 To Bank A/c ₹40,000. (b) No Entry. (c) Bank A/c Dr. ₹30,000 To Realisation A/c ₹30,000.",
+              "finalAnswer": "(a) Realisation Dr To Bank ₹40,000; (b) No Entry; (c) Bank Dr To Realisation ₹30,000",
+              "unit": "₹",
+              "visual_cue": "Asset given to creditor = invisible in journal; only cash paid (Dr Realisation) or cash received back (Dr Bank) is recorded!"
+            },
+            {
+              "source": "NCERT Exercise Numerical Q7",
+              "pdf_page": 31,
+              "exact_heading": "Numerical Questions — Q7 (Stepwise Asset Realisation)",
+              "problem": "Book value of assets transferred to Realisation A/c is ₹1,00,000. 50% are taken over by partner Atul at 20% discount; 40% of remaining are sold at 30% profit on cost; 5% of the balance being obsolete realised nothing; remaining assets are handed over to a Creditor in full settlement. Pass journal entries for realisation of assets.",
+              "given": "Total Assets = ₹1,00,000; Atul takes 50% at 20% discount; 40% of remaining sold at 30% profit; 5% of balance obsolete; rest given to Creditor.",
+              "formula": "Stepwise split of ₹1,00,000 → Atul (50%) → Remaining (50%) → Sold (40% of remaining) → Balance → Obsolete (5%) + Creditor (95%).",
+              "substitution": "Atul's share = 50% of ₹1,00,000 = ₹50,000; taken at 20% discount = ₹50,000 − ₹10,000 = ₹40,000. Remaining = ₹50,000. Sold = 40% of ₹50,000 = ₹20,000; Sale price = ₹20,000 + 30% of ₹20,000 = ₹26,000. Balance = ₹50,000 − ₹20,000 = ₹30,000 (5% obsolete = ₹1,500 realises ₹0; 95% = ₹28,500 given to creditor = No Entry).",
+              "calculation": "(1) Atul's Capital A/c Dr. ₹40,000 To Realisation A/c ₹40,000. (2) Bank A/c Dr. ₹26,000 To Realisation A/c ₹26,000. (3) No Entry for obsolete assets and assets handed over to creditor.",
+              "finalAnswer": "Atul's Capital Dr ₹40,000; Bank Dr ₹26,000; No entry for obsolete/creditor portion",
+              "unit": "₹",
+              "visual_cue": "Break ₹1,00,000 down in sequence: ₹50,000 (Atul → ₹40,000) | ₹20,000 (Sold → ₹26,000) | ₹30,000 (₹1,500 nil + ₹28,500 to creditor → No Entry)."
+            }
+          ],
+          "concept_questions": [
+            "After transferring Creditors and Bills Payable to Realisation Account, in the absence of any information regarding their payment, they are treated as:",
+            "When realisation expenses are paid by the firm on behalf of a partner who agreed to bear them, the debit is given to:",
+            "Explain the NCERT accounting rule and board-exam application for: Realisation Account: Purpose & Transfer Rules — 5 — ['Realisation Account is a nominal account prepared to compute net profit or loss on sale of assets and discharge of external liabilities.', 'Debit side (closing assets): Transfer all assets at book value EXCEPT Cash in hand, Cash at bank, Fictitious assets (e.g., P&L Dr balance, Deferred Revenue Expenditure), and Loan to Partner.', 'Sundry Debtors are transferred at gross value on the Debit side, while Provision for Doubtful Debts is transferred to the Credit side.', \"Credit side (closing liabilities): Transfer all external liabilities (Creditors, Bills Payable, Bank Loan, Bank Overdraft, Outstanding Expenses, Spouse/Relative's Loan) and asset-linked reserves like Investment Fluctuation Fund/Reserve.\"]",
+            "Explain the NCERT accounting rule and board-exam application for: Creditor Settlement Through Transfer of Assets — 10 — ['Full settlement: When a creditor accepts an asset in full and final settlement of his account, NO journal entry is passed.', 'Part payment: When a creditor accepts an asset for part payment and receives cash for the balance, pass entry ONLY for the cash paid: Realisation A/c Dr. To Bank A/c.', 'Excess value: When a creditor accepts an asset valued higher than his claim and pays the excess cash to the firm, pass entry for cash received: Bank A/c Dr. To Realisation A/c.']",
+            "Explain the NCERT accounting rule and board-exam application for: Realisation Expenses & Remuneration (All Cases) — 10 — ['Incurred and paid by firm: Realisation A/c Dr. To Bank A/c.', \"Paid by partner on behalf of firm (firm bears): Realisation A/c Dr. To Partner's Capital A/c.\", \"Partner agrees to bear expenses & receives fixed remuneration: Realisation A/c Dr. To Partner's Capital A/c (for remuneration). If partner pays actual expenses himself → No entry. If firm pays actual expenses → Partner's Capital A/c Dr. To Bank A/c.\", 'Silent case rule: In the absence of information about who is paying, it is implied that expenses are paid by the partner who agreed to bear them.']"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Realisation Account, 17 Standard Journal Entries & Realisation Expenses with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine clearing out your old study desk before graduating; you gather all scattered books and pens into one box (transferring assets to Realisation Account) and list every borrowed pencil you owe your friends (transferring external liabilities). Whatever money you get by selling old paper goes straight into settling those dues.",
+            "simple_rule_of_thumb": "Realisation Account is the grand clearing house: debit book value of assets, credit book value of liabilities.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Realisation Account: Purpose & Transfer Rules — 5 — ['Realisation Account is a nominal account prepared to compute net profit or loss on sale of assets and discharge of external liabilities.', 'Debit side (closing assets): Transfer all assets at book value EXCEPT Cash in hand, Cash at bank, Fictitious assets (e.g., P&L Dr balance, Deferred Revenue Expenditure), and Loan to Partner.', 'Sundry Debtors are transferred at gross value on the Debit side, while Provision for Doubtful Debts is transferred to the Credit side.', \"Credit side (closing liabilities): Transfer all external liabilities (Creditors, Bills Payable, Bank Loan, Bank Overdraft, Outstanding Expenses, Spouse/Relative's Loan) and asset-linked reserves like Investment Fluctuation Fund/Reserve.\"]",
+              "diagram_title": "Realisation Account Structure & Transfer Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Realisation Account Debit (Assets Closed) | Realisation Account Credit (Liabilities Closed)\nSundry Assets (at book value except cash/bank) | External Liabilities (Creditors, Bills Payable)\nSundry Debtors (Gross book value) | Provisions (Provision for Doubtful Debts)\nExpenses paid on realisation | Reserves tied to assets (Investment Fluctuation Fund)\nPartner Capital (if partner takes over liability) | Partner Capital (if partner takes over asset)",
+              "what_to_explain": "This T-account layout shows how all non-cash assets move to the debit side and all external liabilities move to the credit side.",
+              "timing_and_cue": "Step 1: Master the opening ledger posting rules",
+              "easy_analogy": "Sorting items into 'things to sell' and 'bills to pay' during a garage sale.",
+              "search_image_query": "realisation account ledger format",
+              "search_video_query": "animated short video realisation account preparation class 12"
+            },
+            {
+              "concept_title": "Creditor Settlement Through Transfer of Assets — 10 — ['Full settlement: When a creditor accepts an asset in full and final settlement of his account, NO journal entry is passed.', 'Part payment: When a creditor accepts an asset for part payment and receives cash for the balance, pass entry ONLY for the cash paid: Realisation A/c Dr. To Bank A/c.', 'Excess value: When a creditor accepts an asset valued higher than his claim and pays the excess cash to the firm, pass entry for cash received: Bank A/c Dr. To Realisation A/c.']",
+              "diagram_title": "Creditor and Asset Settlement Decision Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Creditor Takes Asset\"] --> B{\"Asset Value vs Claim?\"}\n  B -->|Equal Value| C[\"No Journal Entry Required\"]\n  B -->|Asset Worth Less than Claim| D[\"Record Cash Paid for Balance \\n Realisation Dr To Bank\"]\n  B -->|Asset Worth More than Claim| E[\"Record Cash Received from Creditor \\n Bank Dr To Realisation\"]",
+              "what_to_explain": "When creditors take over assets, always compare asset valuation with the claim amount to decide whether cash is paid or received.",
+              "timing_and_cue": "Step 2: Handle creditor settlement cases carefully",
+              "easy_analogy": "Swapping your old bicycle with the mechanic in full or partial settlement of repair bills.",
+              "search_image_query": "ledger entry settlement flowchart",
+              "search_video_query": "animated short video creditor asset settlement dissolution"
+            },
+            {
+              "concept_title": "Realisation Expenses & Remuneration (All Cases) — 10 — ['Incurred and paid by firm: Realisation A/c Dr. To Bank A/c.', \"Paid by partner on behalf of firm (firm bears): Realisation A/c Dr. To Partner's Capital A/c.\", \"Partner agrees to bear expenses & receives fixed remuneration: Realisation A/c Dr. To Partner's Capital A/c (for remuneration). If partner pays actual expenses himself → No entry. If firm pays actual expenses → Partner's Capital A/c Dr. To Bank A/c.\", 'Silent case rule: In the absence of information about who is paying, it is implied that expenses are paid by the partner who agreed to bear them.']",
+              "diagram_title": "Realisation Expenses Treatment Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Who Bears Expense? | Who Actually Paid? | Journal Entry Needed\nFirm | Firm directly | Realisation A/c Dr. To Bank A/c\nFirm | Partner | Realisation A/c Dr. To Partner Capital A/c\nPartner (fixed remuneration) | Firm pays actuals | Partner Capital A/c Dr. To Bank A/c\nPartner (agrees to bear) | Partner pays | No entry in firm books",
+              "what_to_explain": "This summary table covers all four exam scenarios for dissolution expenses based on who bears versus who pays.",
+              "timing_and_cue": "Step 3: Solve realisation expense journal entries",
+              "easy_analogy": "Reimbursing office travel expenses to an employee vs paying the taxi driver directly.",
+              "search_image_query": "accounting expenses ledger entries",
+              "search_video_query": "animated short video realisation expenses partner remuneration"
+            },
+            {
+              "concept_title": "Realisation Account vs Revaluation Account — 30 — ['Timing: Revaluation A/c is prepared at reconstitution; Realisation A/c is prepared at dissolution of the firm.', 'Effect on books: Assets/liabilities continue in books after Revaluation; all asset/liability accounts are closed in Realisation.', \"Frequency: Revaluation can happen multiple times during a firm's life; Realisation is prepared only once when the firm winds up.\"]",
+              "diagram_title": "Revaluation vs Realisation Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Revaluation Account | Realisation Account\nWhen Prepared | Reconstitution (Admission/Retirement) | Dissolution of Firm\nContinuity of Books | Accounts remain open and adjusted | Accounts closed permanently\nFrequency | Can occur multiple times | Prepared only once at wind-up\nObjective | Assess value change | Complete liquidation",
+              "what_to_explain": "Students frequently confuse Revaluation and Realisation; remember that Revaluation keeps the firm alive, while Realisation shuts it down.",
+              "timing_and_cue": "Step 4: Clarify common exam confusion",
+              "easy_analogy": "Annual health check-up vs final hospital discharge summary.",
+              "search_image_query": "account difference comparison chart",
+              "search_video_query": "animated short video revaluation vs realisation account"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Partner's Loan, Capital & Bank Accounts, Unrecorded Items & Full-Fledged Problems",
+          "description": "Covers Partner's Loan, Capital & Bank Accounts, Unrecorded Items & Full-Fledged Problems from the CBSE Class 12 NCERT Accountancy textbook. Students master Distinguish accounting treatment of Partner's Loan (Assets side vs Liabilities side) and Spouse's Loan.; Close Partner's Current Accounts into Capital Accounts under Fixed Capital method. for full board-exam accuracy.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Partner's Loan Account vs Spouse's Loan Account — 11 — [\"Partner's Loan on Liabilities side (Loan by Partner): Never transferred to Realisation A/c. Settled directly: Partner's Loan A/c Dr. To Bank A/c. If the partner's Capital A/c has a debit balance (deficiency), the deficiency can be adjusted against Partner's Loan A/c.\", \"Partner's Loan on Assets side (Loan to Partner): Never transferred to Realisation A/c. Recovered in cash: Bank A/c Dr. To Loan to Partner A/c (or adjusted against Capital A/c).\", \"Spouse's/Relative's Loan (e.g., Mrs. Ashwani's Loan, Sonia's Husband's Loan): Treated as an external third-party liability, transferred to Credit of Realisation A/c, and paid via Bank or assumed by a partner.\"]",
+            "Unrecorded Assets, Unrecorded Liabilities & Contingent Liabilities — 10 — ['Unrecorded Asset sold for cash: Bank A/c Dr. To Realisation A/c.', \"Unrecorded Asset taken over by a partner: Partner's Capital A/c Dr. To Realisation A/c.\", 'Unrecorded Liability or Contingent Liability materialising and paid (e.g., discounted bill dishonoured, outstanding repair bill): Realisation A/c Dr. To Bank A/c.', 'Bad debts recovered (written off earlier): Bank A/c Dr. To Realisation A/c.']",
+            "Reserves, Accumulated Losses & Fixed Capital Current Accounts — 15 — [\"General Reserve, Reserve Fund, Profit & Loss (Cr), and Workmen Compensation Reserve (when no claim exists) are transferred directly to Partners' Capital/Current Accounts in PSR — NOT to Realisation A/c.\", 'Investment Fluctuation Reserve (IFR) is transferred to Credit of Realisation A/c when Investments are transferred to Realisation A/c.', \"Fictitious assets / P&L (Dr) are debited directly to Partners' Capital/Current Accounts in PSR.\", 'Under Fixed Capital method, transfer all adjustments (Realisation P/L, Reserves, Assets taken) to Current Accounts first, then close Current Account balances into Capital Accounts before final Bank settlement.']",
+            "Final Settlement & Bank/Cash Account Tally — 11 — [\"If a partner's Capital A/c shows a debit balance after all adjustments, the partner brings in cash: Bank A/c Dr. To Partner's Capital A/c.\", \"Partners with credit balances are paid off: Partners' Capital A/cs Dr. To Bank A/c.\", 'Self-check rule: Total of Bank/Cash Account on both sides must tally exactly, leaving zero balance in every account.']"
+          ],
+          "subtopics": [
+            "Distinguish accounting treatment of Partner's Loan (Assets side vs Liabilities side) and Spouse's Loan.",
+            "Close Partner's Current Accounts into Capital Accounts under Fixed Capital method.",
+            "Handle unrecorded assets, unrecorded liabilities, contingent liabilities, and percentage commission on asset sales.",
+            "Prepare complete Realisation, Partner's Loan, Partner's Capital, and Bank/Cash Accounts that tally exactly to zero."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': \"Partner's Loan Account vs Spouse's Loan Account\", 'pdf_page': 11, 'points': [\"Partner's Loan on Liabilities side (Loan by Partner): Never transferred to Realisation A/c. Settled directly: Partner's Loan A/c Dr. To Bank A/c. If the partner's Capital A/c has a debit balance (deficiency), the deficiency can be adjusted against Partner's Loan A/c.\", \"Partner's Loan on Assets side (Loan to Partner): Never transferred to Realisation A/c. Recovered in cash: Bank A/c Dr. To Loan to Partner A/c (or adjusted against Capital A/c).\", \"Spouse's/Relative's Loan (e.g., Mrs. Ashwani's Loan, Sonia's Husband's Loan): Treated as an external third-party liability, transferred to Credit of Realisation A/c, and paid via Bank or assumed by a partner.\"]}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Unrecorded Assets, Unrecorded Liabilities & Contingent Liabilities', 'pdf_page': 10, 'points': ['Unrecorded Asset sold for cash: Bank A/c Dr. To Realisation A/c.', \"Unrecorded Asset taken over by a partner: Partner's Capital A/c Dr. To Realisation A/c.\", 'Unrecorded Liability or Contingent Liability materialising and paid (e.g., discounted bill dishonoured, outstanding repair bill): Realisation A/c Dr. To Bank A/c.', 'Bad debts recovered (written off earlier): Bank A/c Dr. To Realisation A/c.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Reserves, Accumulated Losses & Fixed Capital Current Accounts', 'pdf_page': 15, 'points': [\"General Reserve, Reserve Fund, Profit & Loss (Cr), and Workmen Compensation Reserve (when no claim exists) are transferred directly to Partners' Capital/Current Accounts in PSR — NOT to Realisation A/c.\", 'Investment Fluctuation Reserve (IFR) is transferred to Credit of Realisation A/c when Investments are transferred to Realisation A/c.', \"Fictitious assets / P&L (Dr) are debited directly to Partners' Capital/Current Accounts in PSR.\", 'Under Fixed Capital method, transfer all adjustments (Realisation P/L, Reserves, Assets taken) to Current Accounts first, then close Current Account balances into Capital Accounts before final Bank settlement.']}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Key Concept",
+              "definition": "{'heading': 'Final Settlement & Bank/Cash Account Tally', 'pdf_page': 11, 'points': [\"If a partner's Capital A/c shows a debit balance after all adjustments, the partner brings in cash: Bank A/c Dr. To Partner's Capital A/c.\", \"Partners with credit balances are paid off: Partners' Capital A/cs Dr. To Bank A/c.\", 'Self-check rule: Total of Bank/Cash Account on both sides must tally exactly, leaving zero balance in every account.']}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Transferring a partner's own loan to Realisation Account instead of paying it directly through Bank Account.",
+            "Treating Mrs./Mr. (spouse's) loan as a partner's loan — a spouse's loan is an external liability and MUST be transferred to Realisation Account.",
+            "Forgetting to include opening Cash/Bank balance on the Debit side of Cash/Bank Account or forgetting to bring in a partner's capital deficiency in cash."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 4 (Nayana and Arushi — Fixed Capitals & Current Accounts)",
+              "problem": "Nayana and Arushi share profits equally. Balance Sheet (31.03.2020): Capitals — Nayana ₹1,00,000, Arushi ₹50,000; Arushi's Current A/c (Cr) ₹10,000; Creditors ₹20,000; WCR ₹15,000; Bank Overdraft ₹5,000; Assets — Bank ₹30,000, Debtors ₹25,000, Stock ₹35,000, Furniture ₹40,000, Machinery ₹60,000, Nayana's Current A/c (Dr) ₹10,000. Adjustments: Nayana took 50% stock at 10% less, remaining sold at 15% gain; Furniture ₹30,000, Machinery ₹50,000; Unrecorded investment sold ₹34,000; Debtors 90% plus ₹1,200 bad debts recovered; Outstanding repair bill paid ₹2,000. Prepare ledger accounts.",
+              "given": "PSR = 1:1; Fixed Capitals (₹1,00,000, ₹50,000); Current A/cs (Nayana Dr ₹10,000, Arushi Cr ₹10,000); WCR = ₹15,000; Bank Overdraft = ₹5,000.",
+              "formula": "Stock taken = 50% × ₹35,000 × 90%; Remaining stock sold = 50% × ₹35,000 × 115%; Transfer Current A/c balances to Capital A/cs before Bank payment.",
+              "substitution": "Assets transferred = ₹25,000 + ₹35,000 + ₹40,000 + ₹60,000 = ₹1,60,000; Liabilities transferred = ₹20,000 + ₹5,000 = ₹25,000. Nayana's stock = ₹17,500 × 0.90 = ₹15,750. Remaining stock = ₹17,500 × 1.15 = ₹20,125. Cash realised = ₹34,000 + ₹30,000 + ₹50,000 + ₹22,500 + ₹20,125 + ₹1,200 = ₹1,57,825. Liabilities paid = ₹20,000 + ₹5,000 + ₹2,000 = ₹27,000.",
+              "calculation": "Realisation Credit = ₹25,000 + ₹1,57,825 + ₹15,750 = ₹1,98,575; Debit = ₹1,60,000 + ₹27,000 = ₹1,87,000; Profit = ₹11,575 (Nayana ₹5,788, Arushi ₹5,787). Current A/cs: Nayana Net Dr = ₹10,000 + ₹15,750 − ₹7,500 (WCR) − ₹5,788 = ₹12,462; Arushi Net Cr = ₹10,000 + ₹7,500 + ₹5,787 = ₹23,287. Final Capital Paid: Nayana = ₹1,00,000 − ₹12,462 = ₹87,538; Arushi = ₹50,000 + ₹23,287 = ₹73,287. Bank Total = ₹30,000 + ₹1,57,825 = ₹1,87,825 = ₹27,000 + ₹87,538 + ₹73,287.",
+              "finalAnswer": "Realisation Profit ₹11,575; Paid to Nayana ₹87,538, Arushi ₹73,287; Bank Total ₹1,87,825",
+              "unit": "₹",
+              "visual_cue": "Fixed Capital Rule: Route WCR, Realisation P/L, and Asset Taken through Current A/cs, then close Current A/cs into Capital A/cs."
+            },
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 5 (Ashwani and Bharat — Spouse's Loans & IFF)",
+              "problem": "Ashwani and Bharat (equal partners) dissolve on 31.03.2017. Balance Sheet: Creditors ₹76,000, Mrs. Ashwani's loan ₹10,000, Mrs. Bharat's loan ₹20,000, Investment Fluctuation Reserve ₹2,000, General Reserve ₹20,000, Capitals ₹20,000 each; Assets — Bank ₹17,000, Stock ₹10,000, Investments ₹20,000, Debtors ₹40,000 (less PDD ₹4,000 = ₹36,000), Buildings ₹70,000, Goodwill ₹15,000. Adjustments: Ashwani pays Mrs. Ashwani's loan and takes Stock ₹8,000; Bharat takes half Investments at 10% less and unrecorded typewriter ₹600; Debtors ₹38,000; Creditors paid ₹380 less; Buildings ₹1,30,000; Goodwill ₹12,000; remaining Investments ₹9,000; Expenses ₹2,000. Prepare accounts.",
+              "given": "PSR = 1:1; Mrs. Ashwani's loan = ₹10,000; Mrs. Bharat's loan = ₹20,000; IFR = ₹2,000; PDD = ₹4,000; Goodwill = ₹15,000.",
+              "formula": "Transfer Goodwill, Gross Debtors, Investments, Stock, Buildings to Realisation Dr; Transfer PDD, IFR, Creditors, both Mrs. Loans to Realisation Cr.",
+              "substitution": "Total Dr Assets = ₹20,000 + ₹40,000 + ₹70,000 + ₹10,000 + ₹15,000 = ₹1,55,000. Dr Payments/Assumptions: Ashwani's Cap (Mrs. Ashwani's loan) ₹10,000 + Bank (Mrs. Bharat's loan ₹20,000 + Creditors ₹75,620 + Expenses ₹2,000) = ₹1,07,620. Total Cr Liabilities/Reserves = ₹4,000 + ₹76,000 + ₹10,000 + ₹20,000 + ₹2,000 = ₹1,12,000. Cr Assets Taken/Sold: Ashwani (Stock) ₹8,000 + Bharat (Typewriter ₹600 + Half Inv ₹9,000) + Bank (Inv ₹9,000 + Debtors ₹38,000 + Buildings ₹1,30,000 + Goodwill ₹12,000 = ₹1,89,000) = ₹2,06,600.",
+              "calculation": "Realisation Credit = ₹1,12,000 + ₹2,06,600 = ₹3,18,600; Debit = ₹1,55,000 + ₹1,07,620 = ₹2,62,620; Profit = ₹55,980 (₹27,990 each). Final Capital Paid: Ashwani = ₹20,000 + ₹10,000 (GR) + ₹10,000 (loan) + ₹27,990 − ₹8,000 = ₹59,990; Bharat = ₹20,000 + ₹10,000 (GR) + ₹27,990 − ₹600 − ₹9,000 = ₹48,390. Bank Total = ₹17,000 + ₹1,89,000 = ₹2,06,000.",
+              "finalAnswer": "Realisation Profit ₹55,980; Paid to Ashwani ₹59,990, Bharat ₹48,390; Bank Total ₹2,06,000",
+              "unit": "₹",
+              "visual_cue": "Key Traps: (1) Goodwill is transferred to Realisation A/c like any other asset; (2) IFR goes to Realisation Cr; (3) Spouse's loans are external liabilities."
+            },
+            {
+              "source": "NCERT Exercise Numerical Q11",
+              "pdf_page": 32,
+              "exact_heading": "Numerical Questions — Q11 (Rose and Lily)",
+              "problem": "Rose and Lily share profits 2:3. Balance Sheet (31.03.2017): Creditors ₹40,000, Lily's loan ₹32,000, Profit & Loss ₹50,000, Capitals — Lily ₹1,60,000, Rose ₹2,40,000; Assets — Cash ₹16,000, Debtors ₹80,000 (less PDD ₹3,600), Inventory ₹1,09,600, Bills Receivable ₹40,000, Buildings ₹2,80,000. Adjustments: Assets (except B/R) realised ₹4,84,000; Creditors took ₹38,000; Cost of realisation ₹2,400; Unrecorded motorcycle sold ₹10,000; Contingent electric bill paid ₹5,000; B/R taken over by Rose ₹33,000. Prepare accounts.",
+              "given": "PSR = 2:3 (Rose 2/5, Lily 3/5); Lily's loan = ₹32,000; P&L (Cr) = ₹50,000; Cash = ₹16,000.",
+              "formula": "Lily's Loan A/c paid directly via Cash A/c (not Realisation A/c); P&L (Cr) distributed to Capitals in 2:3.",
+              "substitution": "Realisation Dr: Assets ₹5,09,600 (80,000 + 1,09,600 + 40,000 + 2,80,000) + Payments ₹45,400 (38,000 + 2,400 + 5,000) = ₹5,55,000. Realisation Cr: Liabilities/PDD ₹43,600 (3,600 + 40,000) + Cash ₹4,94,000 (4,84,000 + 10,000) + Rose Cap ₹33,000 = ₹5,70,600.",
+              "calculation": "Realisation Profit = ₹5,70,600 − ₹5,55,000 = ₹15,600 (Rose ₹6,240, Lily ₹9,360). P&L ₹50,000 → Rose ₹20,000, Lily ₹30,000. Final Cash Paid: Lily = ₹1,60,000 + ₹30,000 + ₹9,360 = ₹1,99,360; Rose = ₹2,40,000 + ₹20,000 + ₹6,240 − ₹33,000 = ₹2,33,240. Cash A/c Total = ₹16,000 + ₹4,94,000 = ₹5,10,000 = ₹38,000 + ₹2,400 + ₹5,000 + ₹32,000 (Lily's loan) + ₹1,99,360 + ₹2,33,240.",
+              "finalAnswer": "Realisation Profit ₹15,600; Lily's Capital ₹1,99,360; Rose's Capital ₹2,33,240; Cash Total ₹5,10,000",
+              "unit": "₹",
+              "visual_cue": "Lily's Loan (₹32,000) bypasses Realisation A/c completely and appears on the Credit side of Cash A/c."
+            },
+            {
+              "source": "NCERT Exercise Numerical Q14",
+              "pdf_page": 33,
+              "exact_heading": "Numerical Questions — Q14 (Rita, Geeta and Ashish)",
+              "problem": "Rita, Geeta and Ashish share profits 3:2:1. Balance Sheet (31.03.2017): Capitals — Rita ₹80,000, Geeta ₹50,000, Ashish ₹30,000; Creditors ₹65,000; Bills Payable ₹26,000; General Reserve ₹20,000; Assets — Cash ₹22,500, Debtors ₹52,300, Stock ₹36,000, Investments ₹69,000, Plant ₹91,200. Rita receives 5% commission on sale of assets (except cash) and bears all realisation expenses. Realised: Debtors ₹30,000, Stock ₹26,000, Plant ₹42,750, Investments 85% of book value. Actual expenses ₹4,100. Paid unrecorded salary ₹7,200 and contingent liability on discounted bills ₹9,800. Prepare accounts.",
+              "given": "PSR = 3:2:1; Commission = 5% on assets realised; Expenses ₹4,100 borne by Rita; Creditors ₹65,000 & B/P ₹26,000 (silent → paid in full).",
+              "formula": "Commission = 5% × Total Assets Realised; No entry for ₹4,100 expenses since borne and paid by Rita.",
+              "substitution": "Investments realised = 85% × ₹69,000 = ₹58,650. Total Assets Realised = ₹30,000 + ₹26,000 + ₹42,750 + ₹58,650 = ₹1,57,400. Rita's Commission = 5% × ₹1,57,400 = ₹7,870. Realisation Dr = Assets ₹2,48,500 + Rita Commission ₹7,870 + Cash Paid (Creditors ₹65,000 + B/P ₹26,000 + Salary ₹7,200 + Discounted Bills ₹9,800 = ₹1,08,000) = ₹3,64,370. Realisation Cr = Liabilities ₹91,000 + Cash Realised ₹1,57,400 = ₹2,48,400.",
+              "calculation": "Realisation Loss = ₹3,64,370 − ₹2,48,400 = ₹1,15,970 (Rita ₹57,985, Geeta ₹38,657, Ashish ₹19,328). General Reserve ₹20,000 → Rita ₹10,000, Geeta ₹6,667, Ashish ₹3,333. Final Capital Paid: Rita = ₹80,000 + ₹10,000 + ₹7,870 − ₹57,985 = ₹39,885; Geeta = ₹50,000 + ₹6,667 − ₹38,657 = ₹18,010; Ashish = ₹30,000 + ₹3,333 − ₹19,328 = ₹14,005. Cash Total = ₹22,500 + ₹1,57,400 = ₹1,79,900.",
+              "finalAnswer": "Realisation Loss ₹1,15,970; Cash Total ₹1,79,900; Paid to Rita ₹39,885, Geeta ₹18,010, Ashish ₹14,005",
+              "unit": "₹",
+              "visual_cue": "Silent external liabilities (Creditors ₹65,000 + B/P ₹26,000) MUST be paid in full; actual expenses (₹4,100) are ignored when borne by commissioned partner."
+            },
+            {
+              "source": "NCERT Exercise Numerical Q19",
+              "pdf_page": 36,
+              "exact_heading": "Numerical Questions — Q19 (Ashok, Babu and Chetan)",
+              "problem": "Ashok, Babu and Chetan share profits 1/2, 1/3, 1/6 (3:2:1). Balance Sheet (31.12.2017): Creditors ₹20,000, Bills Payable ₹25,500, Chetan's Loan ₹30,000, Capitals (₹70,000, ₹55,000, ₹27,000), Current A/cs (₹10,000, ₹5,000, ₹3,000); Assets — Bank ₹7,500, Debtors ₹58,000, Stock ₹39,500, Machinery ₹48,000, Investment ₹42,000, Freehold Property ₹50,500. Adjustments: Babu took Machinery ₹45,000; Ashok took Investment ₹40,000; Chetan took Freehold Property ₹55,000; Debtors ₹56,500; Stock ₹36,500; Creditors settled at 7% discount; Unrecorded office computer realised ₹9,000; Realisation expenses ₹3,000. Prepare accounts.",
+              "given": "PSR = 3:2:1; Chetan's Loan = ₹30,000; Fixed Capitals + Current A/cs; Creditors discount = 7%.",
+              "formula": "Close Current A/cs into Capital A/cs; if Chetan's Capital shows a debit balance, he brings in cash (₹24,600) while his ₹30,000 loan is paid off (net ₹5,400 outflow).",
+              "substitution": "Realisation Dr: Assets ₹2,38,000 + Payments (Creditors ₹18,600 + B/P ₹25,500 + Expenses ₹3,000 = ₹47,100) = ₹2,85,100. Realisation Cr: Liabilities ₹45,500 + Assets taken (Babu ₹45,000 + Ashok ₹40,000 + Chetan ₹55,000) + Bank (₹56,500 + ₹36,500 + ₹9,000 = ₹1,02,000) = ₹2,87,500.",
+              "calculation": "Realisation Profit = ₹2,87,500 − ₹2,85,100 = ₹2,400 (Ashok ₹1,200, Babu ₹800, Chetan ₹400). Net Capital Balances: Ashok = ₹70,000 + ₹10,000 + ₹1,200 − ₹40,000 = ₹41,200 (note: NCERT printed answer states ₹41,800 due to a ₹600 print discrepancy); Babu = ₹55,000 + ₹5,000 + ₹800 − ₹45,000 = ₹15,800; Chetan = ₹27,000 + ₹3,000 + ₹400 − ₹55,000 = −₹24,600 (debit deficiency). Chetan brings ₹24,600 cash and receives ₹30,000 loan repayment (net ₹5,400 paid towards Chetan's loan). Bank Total = ₹7,500 + ₹1,02,000 + ₹24,600 = ₹1,34,100.",
+              "finalAnswer": "Realisation Profit ₹2,400; Bank Total ₹1,34,100; Babu ₹15,800, Ashok ₹41,200 (NCERT print ₹41,800), Net paid towards Chetan's loan ₹5,400",
+              "unit": "₹",
+              "visual_cue": "When a partner's capital goes negative (Chetan −₹24,600) while holding a ₹30,000 loan, net cash outflow to that partner is ₹30,000 − ₹24,600 = ₹5,400."
+            }
+          ],
+          "concept_questions": [
+            "On dissolution of a firm, a partner's loan account (appearing on the liabilities side) is transferred to:",
+            "Unrecorded assets when taken over by a partner are shown on the:",
+            "Explain the NCERT accounting rule and board-exam application for: Partner's Loan Account vs Spouse's Loan Account — 11 — [\"Partner's Loan on Liabilities side (Loan by Partner): Never transferred to Realisation A/c. Settled directly: Partner's Loan A/c Dr. To Bank A/c. If the partner's Capital A/c has a debit balance (deficiency), the deficiency can be adjusted against Partner's Loan A/c.\", \"Partner's Loan on Assets side (Loan to Partner): Never transferred to Realisation A/c. Recovered in cash: Bank A/c Dr. To Loan to Partner A/c (or adjusted against Capital A/c).\", \"Spouse's/Relative's Loan (e.g., Mrs. Ashwani's Loan, Sonia's Husband's Loan): Treated as an external third-party liability, transferred to Credit of Realisation A/c, and paid via Bank or assumed by a partner.\"]",
+            "Explain the NCERT accounting rule and board-exam application for: Unrecorded Assets, Unrecorded Liabilities & Contingent Liabilities — 10 — ['Unrecorded Asset sold for cash: Bank A/c Dr. To Realisation A/c.', \"Unrecorded Asset taken over by a partner: Partner's Capital A/c Dr. To Realisation A/c.\", 'Unrecorded Liability or Contingent Liability materialising and paid (e.g., discounted bill dishonoured, outstanding repair bill): Realisation A/c Dr. To Bank A/c.', 'Bad debts recovered (written off earlier): Bank A/c Dr. To Realisation A/c.']",
+            "Explain the NCERT accounting rule and board-exam application for: Reserves, Accumulated Losses & Fixed Capital Current Accounts — 15 — [\"General Reserve, Reserve Fund, Profit & Loss (Cr), and Workmen Compensation Reserve (when no claim exists) are transferred directly to Partners' Capital/Current Accounts in PSR — NOT to Realisation A/c.\", 'Investment Fluctuation Reserve (IFR) is transferred to Credit of Realisation A/c when Investments are transferred to Realisation A/c.', \"Fictitious assets / P&L (Dr) are debited directly to Partners' Capital/Current Accounts in PSR.\", 'Under Fixed Capital method, transfer all adjustments (Realisation P/L, Reserves, Assets taken) to Current Accounts first, then close Current Account balances into Capital Accounts before final Bank settlement.']"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Partner's Loan, Capital & Bank Accounts, Unrecorded Items & Full-Fledged Problems with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of settling accounts with roommates when vacating a rented flat; first you return the separate security deposit loan your roommate gave you, then you clear individual pocket-money ledgers, and finally, the remaining cash wallet balance must tally down to absolute zero.",
+            "simple_rule_of_thumb": "Partner loans are settled separately, reserves go straight to capital, and Bank/Cash must close with zero balance.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Partner's Loan Account vs Spouse's Loan Account — 11 — [\"Partner's Loan on Liabilities side (Loan by Partner): Never transferred to Realisation A/c. Settled directly: Partner's Loan A/c Dr. To Bank A/c. If the partner's Capital A/c has a debit balance (deficiency), the deficiency can be adjusted against Partner's Loan A/c.\", \"Partner's Loan on Assets side (Loan to Partner): Never transferred to Realisation A/c. Recovered in cash: Bank A/c Dr. To Loan to Partner A/c (or adjusted against Capital A/c).\", \"Spouse's/Relative's Loan (e.g., Mrs. Ashwani's Loan, Sonia's Husband's Loan): Treated as an external third-party liability, transferred to Credit of Realisation A/c, and paid via Bank or assumed by a partner.\"]",
+              "diagram_title": "Treatment of Partner Loan vs Spouse Loan",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Loan Account Type\"] --> B[\"Partner Loan (Liabilities Side)\"]\n  A --> C[\"Loan to Partner (Assets Side)\"]\n  A --> D[\"Spouse / Relative Loan\"]\n  B --> E[\"Settle Directly via Bank A/c (Not Realisation)\"]\n  C --> D2[\"Recover in Cash or Adjust Capital\"]\n  D --> F[\"Transfer to Realisation Credit Side as Third Party Debt\"]",
+              "what_to_explain": "Be extremely careful: a loan from a partner stays out of Realisation, but a loan from a partner's spouse is treated as an ordinary outside liability.",
+              "timing_and_cue": "Step 1: Distinguish partner loans from spouse loans",
+              "easy_analogy": "Borrowing money from your sibling vs borrowing from a bank.",
+              "search_image_query": "loan account ledger flowchart",
+              "search_video_query": "animated short video partner loan vs spouse loan dissolution"
+            },
+            {
+              "concept_title": "Unrecorded Assets, Unrecorded Liabilities & Contingent Liabilities — 10 — ['Unrecorded Asset sold for cash: Bank A/c Dr. To Realisation A/c.', \"Unrecorded Asset taken over by a partner: Partner's Capital A/c Dr. To Realisation A/c.\", 'Unrecorded Liability or Contingent Liability materialising and paid (e.g., discounted bill dishonoured, outstanding repair bill): Realisation A/c Dr. To Bank A/c.', 'Bad debts recovered (written off earlier): Bank A/c Dr. To Realisation A/c.']",
+              "diagram_title": "Unrecorded Items Accounting Treatment",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item Type | Scenario | Journal Entry\nUnrecorded Asset | Sold for cash | Bank A/c Dr. To Realisation A/c\nUnrecorded Asset | Taken over by partner | Partner Capital A/c Dr. To Realisation A/c\nUnrecorded Liability | Paid off | Realisation A/c Dr. To Bank A/c\nBad Debts Recovered | Cash collected | Bank A/c Dr. To Realisation A/c",
+              "what_to_explain": "Unrecorded assets and liabilities still need proper journal entries when discovered during firm dissolution.",
+              "timing_and_cue": "Step 2: Record hidden assets and unexpected liabilities",
+              "easy_analogy": "Finding an old gold coin hidden in the attic while cleaning up.",
+              "search_image_query": "accounting journal entries table",
+              "search_video_query": "animated short video unrecorded assets and liabilities dissolution"
+            },
+            {
+              "concept_title": "Reserves, Accumulated Losses & Fixed Capital Current Accounts — 15 — [\"General Reserve, Reserve Fund, Profit & Loss (Cr), and Workmen Compensation Reserve (when no claim exists) are transferred directly to Partners' Capital/Current Accounts in PSR — NOT to Realisation A/c.\", 'Investment Fluctuation Reserve (IFR) is transferred to Credit of Realisation A/c when Investments are transferred to Realisation A/c.', \"Fictitious assets / P&L (Dr) are debited directly to Partners' Capital/Current Accounts in PSR.\", 'Under Fixed Capital method, transfer all adjustments (Realisation P/L, Reserves, Assets taken) to Current Accounts first, then close Current Account balances into Capital Accounts before final Bank settlement.']",
+              "diagram_title": "Reserves and Accumulated Profits Routing",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Reserves & Accumulated P&L\"] --> B[\"General Reserve / P&L Credit / WCR (No Claim)\"]\n  A --> C[\"Investment Fluctuation Reserve (IFR)\"]\n  A --> D[\"Fictitious Assets / P&L Debit\"]\n  B --> E[\"Transfer Directly to Partners Capital in PSR\"]\n  C --> F[\"Transfer to Realisation Credit (along with Investments)\"]\n  D --> G[\"Transfer Directly to Partners Capital Debit in PSR\"]",
+              "what_to_explain": "General reserves bypass the Realisation account and go straight to partner capitals, whereas investment fluctuation reserve follows investments.",
+              "timing_and_cue": "Step 3: Route reserves correctly in capital accounts",
+              "easy_analogy": "Dividing leftover household savings among family members before closing a joint bank account.",
+              "search_image_query": "reserves distribution flowchart",
+              "search_video_query": "animated short video reserves and accumulated profits dissolution"
+            },
+            {
+              "concept_title": "Final Settlement & Bank/Cash Account Tally — 11 — [\"If a partner's Capital A/c shows a debit balance after all adjustments, the partner brings in cash: Bank A/c Dr. To Partner's Capital A/c.\", \"Partners with credit balances are paid off: Partners' Capital A/cs Dr. To Bank A/c.\", 'Self-check rule: Total of Bank/Cash Account on both sides must tally exactly, leaving zero balance in every account.']",
+              "diagram_title": "Final Cash Account Tally Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Final Capital Balances\"] --> B{\"Debit or Credit Balance?\"}\n  B -->|Debit Balance| C[\"Partner Brings Cash \\n Bank Dr To Capital\"]\n  B -->|Credit Balance| D[\"Firm Pays Partner \\n Capital Dr To Bank\"]\n  C & D --> E[\"Bank Account Total Tally to Zero\"]\n  E --> F[\"Books Closed Permanently\"]",
+              "what_to_explain": "The ultimate test of your full-fledged dissolution problem is when the Bank account tallies perfectly on both sides with zero remainder.",
+              "timing_and_cue": "Step 4: Conclude with the final bank tally check",
+              "easy_analogy": "Matching wallet cash down to the last rupee before closing your wallet for good.",
+              "search_image_query": "bank account ledger tally balance",
+              "search_video_query": "animated short video final settlement and bank account tally dissolution"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

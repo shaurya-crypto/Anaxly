@@ -48,6 +48,13 @@ import {
   ensureCrashCourseInSchedule,
   getCrashCourseDayByDate,
 } from '@/lib/schedule/crashCourseSchedule'
+import { FocusPointsPill } from '@/components/dashboard/focus/FocusPointsPill'
+import { LeaderboardView } from '@/components/dashboard/focus/LeaderboardView'
+import { RecoveryQuestCard } from '@/components/dashboard/focus/RecoveryQuestCard'
+import { StreakRewardsCard } from '@/components/dashboard/focus/StreakRewardsCard'
+import { Coins, Mail, MessageSquareQuote, TrendingDown } from 'lucide-react'
+import { NotificationsView } from '@/components/dashboard/notifications/NotificationsView'
+import type { NotificationsSummary } from '@/lib/notifications/notificationTypes'
 import {
   calculateStudentProgress,
   getCachedStudentProgress,
@@ -150,6 +157,8 @@ export type DashboardViewId =
   | 'tools'
   | 'tokens'
   | 'progress'
+  | 'leaderboard'
+  | 'notifications'
   | 'learn'
 
 const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = {
@@ -160,6 +169,8 @@ const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = 
   tools: { title: 'Tools', subtitle: '' },
   tokens: { title: 'Study Tokens', subtitle: '' },
   progress: { title: 'Progress', subtitle: '' },
+  leaderboard: { title: 'Leaderboard', subtitle: 'Focus Points ranking in your class' },
+  notifications: { title: 'Notifications', subtitle: '' },
   learn: { title: 'Syllabus', subtitle: '' },
 }
 
@@ -219,13 +230,17 @@ export function StitchDashboardView({
     window.scrollTo({ top: 0 })
   }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [liveModalOpen, setLiveModalOpen] = useState(false)
+  const [notifBadge, setNotifBadge] = useState<{ unreadCount: number; hasFocusDrop: boolean }>({
+    unreadCount: 0,
+    hasFocusDrop: false,
+  })
+  const [notifSummary, setNotifSummary] = useState<NotificationsSummary | null>(null)
   const [preferencesOpen, setPreferencesOpen] = useState(false)
   const [notesDialogOpen, setNotesDialogOpen] = useState(false)
   const [coursesDialogOpen, setCoursesDialogOpen] = useState(false)
-  const [isStartingSession, setIsStartingSession] = useState(false)
   const [quizModalOpen, setQuizModalOpen] = useState(false)
   const [syllabusModalOpen, setSyllabusModalOpen] = useState(false)
+  const [historyFilter, setHistoryFilter] = useState<'all' | 'completed' | 'in_progress'>('all')
   const [selectedSyllabusCurriculumId, setSelectedSyllabusCurriculumId] = useState<string | null>(null)
   const [selectedSyllabusCategory, setSelectedSyllabusCategory] = useState<string | null>(null)
 
@@ -422,6 +437,59 @@ export function StitchDashboardView({
       isCancelled = true
     }
   }, [view, selectedPyqChapterId])
+
+  // Sync header notification bell badge with live feed + read state
+  useEffect(() => {
+    let cancelled = false
+    const syncFromFeed = () => {
+      fetch('/api/notifications', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (cancelled || !j?.ok || !Array.isArray(j.items)) return
+          let readSet = new Set<string>()
+          try {
+            const raw = window.localStorage.getItem(`anaxly_notif_read_${user.id}`)
+            if (raw) {
+              const parsed = JSON.parse(raw)
+              if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
+            }
+          } catch {}
+          const unread = j.items.filter((it: any) => !readSet.has(it.id))
+          setNotifBadge({
+            unreadCount: unread.length,
+            hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
+          })
+          if (j.summary) setNotifSummary(j.summary)
+        })
+        .catch(() => {})
+    }
+    if (initialView !== 'notifications') {
+      syncFromFeed()
+    }
+    const onNotifSync = (evt: Event) => {
+      const detail = (evt as CustomEvent<{
+        unreadCount?: number
+        hasFocusDrop?: boolean
+        summary?: NotificationsSummary | null
+      }>).detail
+      if (typeof detail?.unreadCount === 'number') {
+        setNotifBadge({
+          unreadCount: detail.unreadCount,
+          hasFocusDrop: Boolean(detail.hasFocusDrop),
+        })
+      }
+      if (detail?.summary) {
+        setNotifSummary(detail.summary)
+      }
+    }
+    window.addEventListener('anaxly:notifications-updated', onNotifSync)
+    window.addEventListener('anaxly:page-refresh', syncFromFeed)
+    return () => {
+      cancelled = true
+      window.removeEventListener('anaxly:notifications-updated', onNotifSync)
+      window.removeEventListener('anaxly:page-refresh', syncFromFeed)
+    }
+  }, [user.id])
 
   // Prefetch hot classroom and settings routes during browser idle time for instant navigation
   useEffect(() => {
@@ -623,18 +691,6 @@ export function StitchDashboardView({
     setPreferencesOpen(false)
   }
 
-  const handleStartSession = () => {
-    setIsStartingSession(true)
-    setTimeout(() => {
-      setLiveModalOpen(false)
-      if (activeModule?.id) {
-        router.push(`/dashboard/${user.id}/class/${activeModule.id}`)
-      } else {
-        router.push(`/dashboard/${user.id}/class`)
-      }
-    }, 800)
-  }
-
   // Navigation config shared by the desktop sidebar and the mobile drawer
   const openSyllabus = (curriculumId?: string | null) => {
     const c = curriculumId ? allCurriculums.find((x) => x.id === curriculumId) || enrolledCurriculums.find((x) => x.id === curriculumId) : null
@@ -710,12 +766,13 @@ export function StitchDashboardView({
 
   const navItems: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: () => goToView('home') },
-    { id: 'syllabus', label: 'Syllabus', icon: 'menu_book', comingSoon: !mainLaunched, onSelect: () => goToView('syllabus') },
+    ...(mainLaunched ? [{ id: 'syllabus' as const, label: 'Syllabus', icon: 'menu_book', onSelect: () => goToView('syllabus') }] : []),
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: () => goToView('schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: () => goToView('practice') },
     { id: 'tools', label: 'Tools', icon: 'widgets', onSelect: () => goToView('tools') },
     { id: 'tokens', label: 'Tokens', icon: 'toll', onSelect: () => goToView('tokens') },
     { id: 'progress', label: 'Progress', icon: 'insights', onSelect: () => goToView('progress') },
+    { id: 'leaderboard', label: 'Leaderboard', icon: 'trophy', onSelect: () => goToView('leaderboard') },
   ]
 
   const hour = new Date().getHours()
@@ -800,17 +857,36 @@ export function StitchDashboardView({
               initialBalance={profile.token_balance}
               onSelect={() => goToView('tokens')}
             />
-            <div className="relative max-[379px]:hidden">
+            <FocusPointsPill onSelect={() => goToView('leaderboard')} />
+            <div className="relative">
               <button
                 type="button"
-                onClick={() => setLiveModalOpen(true)}
-                className={iconButtonClass}
-                aria-label={memories.length > 0 ? 'Notifications, new items' : 'Notifications'}
+                onClick={() => goToView('notifications')}
+                className={`${iconButtonClass} ${
+                  view === 'notifications' ? 'border-accent-primary bg-accent-primary-soft text-primary' : ''
+                }`}
+                aria-label={
+                  notifBadge.unreadCount > 0
+                    ? `Notifications, ${notifBadge.unreadCount} unread`
+                    : 'Notifications'
+                }
+                aria-current={view === 'notifications' ? 'page' : undefined}
               >
-                <span aria-hidden="true" className="material-symbols-outlined text-xl">notifications</span>
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-xl"
+                  style={{ fontVariationSettings: view === 'notifications' ? '"FILL" 1' : '"FILL" 0' }}
+                >
+                  notifications
+                </span>
               </button>
-              {memories.length > 0 && (
-                <span aria-hidden="true" className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary ring-2 ring-canvas" />
+              {notifBadge.unreadCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-2 ring-canvas ${
+                    notifBadge.hasFocusDrop ? 'bg-red-600' : 'bg-primary'
+                  }`}
+                />
               )}
             </div>
 
@@ -833,6 +909,7 @@ export function StitchDashboardView({
         <main className="flex-1 px-4 sm:px-10 lg:px-12 py-8 max-w-[1536px] w-full mx-auto space-y-10">
           
           {(view === 'home') && (<>
+          <RecoveryQuestCard userId={user.id} />
           {/* SECTION 1: CRASH COURSE HERO CARD (Deep Primary + Today's Completion Ring) */}
           <section aria-labelledby="continue-heading">
             <DashCard tone="primary" size="lg" className="relative overflow-hidden md:p-10">
@@ -974,6 +1051,8 @@ export function StitchDashboardView({
           </section>
 
           </>)}
+          {view === 'leaderboard' && <LeaderboardView />}
+          {view === 'notifications' && <NotificationsView userId={user.id} />}
           {(view === 'progress') && (<>
           {/* SECTION 2: STUDY RHYTHM (stats, activity chart, weekly streak) */}
           <section id="consistency-section" aria-labelledby="rhythm-heading" className="space-y-5">
@@ -1024,35 +1103,106 @@ export function StitchDashboardView({
               </div>
             </div>
 
-            {/* Weekly streak: derived from currentStreak and today's weekday */}
-            <DashCard tone="soft" size="sm" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="text-sm font-medium text-ink-primary">This week</span>
-                <ul className="flex items-center gap-1.5" aria-label="Study days this week">
-                  {weekDays.map((day, idx) => {
-                    const isToday = idx === currentDayIndex
-                    const isChecked = currentStreak > 0 && idx < currentStreak && idx <= currentDayIndex
-                    const base = 'flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold'
-                    const state = isChecked || (isToday && currentStreak > 0)
-                      ? 'bg-accent-primary text-on-primary'
-                      : 'border border-dashed border-border-strong text-ink-muted'
-                    return (
-                      <li
-                        key={idx}
-                        className={`${base} ${state} ${isToday ? 'ring-2 ring-accent-warm ring-offset-2 ring-offset-canvas-soft' : ''}`}
-                        aria-label={`${day}${isToday ? ' (today)' : ''}: ${isChecked || (isToday && currentStreak > 0) ? 'studied' : 'not studied'}`}
-                      >
-                        {isChecked || (isToday && currentStreak > 0) ? (
-                          <span aria-hidden="true" className="material-symbols-outlined text-base leading-none">check</span>
-                        ) : (
-                          <span aria-hidden="true">{day}</span>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
+            {/* Moved Activity Overview Cards: Focus standing, Total tokens used, Parent alerts, Tutor rating */}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="rounded-[24px] border border-border-subtle bg-canvas-soft/90 p-1.5 lg:col-span-5">
+                <div className="flex h-full flex-col justify-between gap-4 rounded-[18px] border border-border-subtle/80 bg-surface p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-medium text-ink-muted">Focus standing</p>
+                      <div className="mt-1 flex items-baseline gap-2.5">
+                        <span className="text-3xl font-semibold tracking-tight tabular-nums text-ink-primary">
+                          {notifSummary ? notifSummary.focusPoints : '--'}
+                        </span>
+                        <span className="text-xs font-medium text-ink-muted">
+                          Focus Points · Rank #{notifSummary ? notifSummary.rank : '--'}
+                        </span>
+                      </div>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums ${
+                        (notifSummary?.focusDrops7d ?? 0) > 0
+                          ? 'border-red-200 bg-red-50 text-red-700'
+                          : 'border-accent-sage-border bg-accent-sage-soft text-accent-sage'
+                      }`}
+                    >
+                      <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      {notifSummary
+                        ? `${notifSummary.focusDrops7d} drop${notifSummary.focusDrops7d === 1 ? '' : 's'} (7d)`
+                        : 'Loading'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
+                    <span>
+                      {notifSummary
+                        ? `${notifSummary.cohortLabel} · ${notifSummary.weeklyFocusPoints} weekly FP across ${notifSummary.totalPeers} classmate${notifSummary.totalPeers === 1 ? '' : 's'}`
+                        : 'Syncing class standing and Focus ledger'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => goToView('leaderboard')}
+                      className="cursor-pointer font-medium text-primary hover:underline"
+                    >
+                      Leaderboard
+                    </button>
+                  </div>
+                </div>
               </div>
-            </DashCard>
+
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 lg:col-span-7">
+                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                  <div className="flex items-center justify-between text-xs text-ink-muted">
+                    <span>Total tokens used</span>
+                    <Coins className="h-4 w-4 text-primary" aria-hidden="true" />
+                  </div>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                    {notifSummary ? notifSummary.tokensUsedTotal : '--'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => goToView('tokens')}
+                    className="mt-1 cursor-pointer text-left text-xs font-medium text-primary hover:underline"
+                  >
+                    {notifSummary
+                      ? `${notifSummary.tokensUsed7d} in 7d · ${notifSummary.tokenBalance} left`
+                      : 'Open wallet'}
+                  </button>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                  <div className="flex items-center justify-between text-xs text-ink-muted">
+                    <span>Parent alerts sent</span>
+                    <Mail className="h-4 w-4 text-accent-warm" aria-hidden="true" />
+                  </div>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                    {notifSummary ? notifSummary.parentEmailsSent : '--'}
+                  </p>
+                  <Link
+                    href={`/dashboard/${user.id}/settings?tab=parent`}
+                    className="mt-1 text-xs font-medium text-primary hover:underline"
+                  >
+                    Parent settings
+                  </Link>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-4">
+                  <div className="flex items-center justify-between text-xs text-ink-muted">
+                    <span>Tutor rating</span>
+                    <MessageSquareQuote className="h-4 w-4 text-accent-sage" aria-hidden="true" />
+                  </div>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-ink-primary">
+                    {notifSummary?.avgTutorRating != null ? `${notifSummary.avgTutorRating.toFixed(1)}/10` : '--'}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-secondary tabular-nums">
+                    {notifSummary ? `${notifSummary.streakDays}d active streak` : 'Recent classes'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Enhanced Daily Streak & Token Rewards */}
+            <StreakRewardsCard initialStreak={currentStreak} longestStreak={profile.longest_streak} />
 
             {/* Crash Course Milestone Strip grounded in live Day status */}
             <DashCard size="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -1085,6 +1235,115 @@ export function StitchDashboardView({
                 </button>
               </div>
             </DashCard>
+          </section>
+
+          {/* SECTION 3: LESSON HISTORY (Restored from real user_progress records) */}
+          <section id="lesson-history-section" aria-labelledby="lesson-history-heading" className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="lesson-history-heading" className="font-editorial text-2xl text-ink-primary">
+                  Lesson history
+                </h2>
+                <p className="text-sm text-ink-secondary">
+                  Real classes you started or completed, with direct links to review or resume.
+                </p>
+              </div>
+              <div role="tablist" aria-label="Filter lesson history" className="inline-flex rounded-xl border border-border-subtle bg-surface p-1">
+                {([
+                  { id: 'all', label: 'All' },
+                  { id: 'completed', label: 'Completed' },
+                  { id: 'in_progress', label: 'In progress' },
+                ] as const).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={historyFilter === tab.id}
+                    onClick={() => setHistoryFilter(tab.id)}
+                    className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                      historyFilter === tab.id
+                        ? 'bg-primary text-white'
+                        : 'text-ink-muted hover:text-ink-primary'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {(() => {
+              const modMap = new Map(modules.map((m) => [m.id, m]))
+              const currMap = new Map(allAvailableCurriculums.map((c) => [c.id, c]))
+              const items = progressRecords
+                .filter((p) => p.status === 'completed' || p.status === 'in_progress' || !!p.completed_at || !!p.started_at)
+                .map((p) => {
+                  const mod = modMap.get(p.syllabus_module_id)
+                  const curr = mod ? currMap.get(mod.curriculum_id) : undefined
+                  const isDone = p.status === 'completed' || Boolean(p.completed_at)
+                  const sortTs = new Date(p.completed_at || p.started_at || 0).getTime()
+                  return { p, mod, curr, isDone, sortTs }
+                })
+                .filter((item) => item.mod && (historyFilter === 'all' || (historyFilter === 'completed' ? item.isDone : !item.isDone)))
+                .sort((a, b) => b.sortTs - a.sortTs)
+                .slice(0, 30)
+
+              if (items.length === 0) {
+                return (
+                  <DashCard size="sm">
+                    <p className="text-sm text-ink-muted">
+                      {historyFilter === 'all'
+                        ? 'No lessons recorded yet. Start a class from Home or Schedule to build your history.'
+                        : `No ${historyFilter === 'completed' ? 'completed' : 'in-progress'} lessons yet.`}
+                    </p>
+                  </DashCard>
+                )
+              }
+
+              return (
+                <div className="space-y-2.5">
+                  {items.map(({ p, mod, curr, isDone }) => {
+                    const dateLabel = p.completed_at || p.started_at
+                      ? new Date(p.completed_at || p.started_at || '').toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })
+                      : ''
+                    return (
+                      <div
+                        key={p.id || p.syllabus_module_id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-3.5"
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <p className="truncate text-sm font-medium text-ink-primary">{mod!.title}</p>
+                          <p className="truncate text-xs text-ink-muted">
+                            {curr?.title || 'Curriculum'}
+                            {dateLabel ? ` · ${dateLabel}` : ''}
+                            {typeof p.score === 'number' ? ` · Quiz ${Math.round(p.score)}%` : ''}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2.5">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                              isDone ? 'bg-accent-primary-soft text-accent-sage' : 'bg-canvas-soft text-ink-secondary'
+                            }`}
+                          >
+                            {isDone ? 'Done' : 'In progress'}
+                          </span>
+                          <Link
+                            href={`/dashboard/${user.id}/class/${mod!.id}`}
+                            className="inline-flex min-h-9 items-center rounded-lg border border-border-subtle bg-surface px-3 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
+                          >
+                            {isDone ? 'Review' : 'Resume'}
+                          </Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )
+            })()}
           </section>
 
           </>)}
@@ -1244,7 +1503,24 @@ export function StitchDashboardView({
           </section>
 
           </>)}
-          {(view === 'syllabus' || view === 'learn') && (
+          {(view === 'syllabus' || view === 'learn') && !mainLaunched && (
+            <section className="rounded-3xl border border-border-subtle bg-surface p-8 text-center space-y-4">
+              <h2 className="font-editorial text-2xl text-ink-primary">Full Syllabus opens at Main Launch</h2>
+              <p className="mx-auto max-w-md text-sm text-ink-secondary">
+                Right now only your 45-Day Crash Course is active. Use Schedule, Practice, and Study Tools for your Crash Course chapters.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => goToView('schedule')}
+                  className="inline-flex min-h-10 cursor-pointer items-center rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-accent-hover"
+                >
+                  Open Crash Course schedule
+                </button>
+              </div>
+            </section>
+          )}
+          {(view === 'syllabus' || view === 'learn') && mainLaunched && (
       <div className="w-full bg-surface border border-border-subtle rounded-3xl overflow-hidden shadow-xs flex flex-col text-ink-primary">
           {/* Header */}
           <div className="p-6 md:p-7 border-b border-border-subtle bg-surface/95 flex flex-col gap-3">
@@ -1631,79 +1907,6 @@ export function StitchDashboardView({
         </main>
 
       </div>
-
-      {/* ========================================================================= */}
-      {/* 3. MODAL: LIVE AI TUTOR SOCRATIC DIALOGUE PREVIEW                         */}
-      {/* ========================================================================= */}
-      {liveModalOpen && (
-        <div className="fixed inset-0 z-50 bg-ink-primary/30 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-surface rounded-3xl border border-border-subtle max-w-lg w-full p-8 shadow-card relative">
-            {/* Close button */}
-            <button
-              type="button"
-              aria-label="Close modal"
-              className="absolute top-6 right-6 p-2 rounded-full text-ink-muted hover:text-ink-primary hover:bg-canvas transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-              onClick={() => setLiveModalOpen(false)}
-            >
-              <span className="material-symbols-outlined text-xl">close</span>
-            </button>
-
-            {/* Modal Header */}
-            <div className="space-y-3">
-              <p className="text-sm text-ink-muted">Connecting to your tutor…</p>
-              <h3 className="font-editorial text-2xl text-ink-primary leading-tight">
-                {activeCourse ? `Ready to explore ${activeModule?.title || activeCourse.title}?` : 'Ready to begin your study session?'}
-              </h3>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {(() => {
-                  const memorySnippet = (memories[0]?.memory_text || memories[0]?.content || '').trim()
-                  if (memorySnippet) {
-                    return `Anaxly has synthesized your recent sessions: "${memorySnippet.slice(0, 110)}..."`
-                  }
-                  if (activeModule?.description) {
-                    return `Beginning with ${activeModule.title}. Let's go over the key ideas together.`
-                  }
-                  return 'Your tutor is ready.'
-                })()}
-              </p>
-            </div>
-
-            {/* Clean static mic readiness waveform */}
-            <div className="my-6 p-6 rounded-2xl bg-canvas border border-border-subtle flex flex-col items-center justify-center space-y-3 text-center">
-              <div className="flex items-center justify-center gap-1.5 h-10" aria-hidden="true">
-                <span className="w-1.5 h-4 bg-secondary/75 rounded-full" />
-                <span className="w-1.5 h-7 bg-secondary rounded-full" />
-                <span className="w-1.5 h-10 bg-primary rounded-full" />
-                <span className="w-1.5 h-6 bg-secondary rounded-full" />
-                <span className="w-1.5 h-3.5 bg-secondary/75 rounded-full" />
-              </div>
-              <span className="text-xs font-mono text-ink-muted">
-                Microphone ready
-              </span>
-            </div>
-
-            {/* Action buttons */}
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                className="flex-1 py-2.5 px-4 rounded-xl border border-border-subtle text-ink-primary text-sm font-medium hover:bg-canvas-soft transition-colors active:scale-[0.98] cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                onClick={() => setLiveModalOpen(false)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={isStartingSession}
-                onClick={handleStartSession}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-primary hover:bg-accent-hover text-white text-sm font-semibold transition-colors active:scale-[0.98] flex items-center justify-center gap-2 shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2"
-              >
-                <span className="material-symbols-outlined text-lg">mic</span>
-                <span>{isStartingSession ? 'Connecting...' : 'Begin Conversation'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* 4. MODAL: CHAPTER NOTES DIALOG                                            */}

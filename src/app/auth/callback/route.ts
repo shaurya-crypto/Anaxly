@@ -57,7 +57,8 @@ async function getPostAuthDestination(supabase: any, user: any, nextParam: strin
 }
 
 function resolveRedirect(destination: string, request: Request, origin: string): NextResponse {
-  const forwardedHost = request.headers.get('x-forwarded-host')
+  const rawForwardedHost = request.headers.get('x-forwarded-host')
+  const forwardedHost = rawForwardedHost ? rawForwardedHost.split(',')[0].trim() : null
   const isLocalNode = process.env.NODE_ENV === 'development'
 
   if (isLocalNode) {

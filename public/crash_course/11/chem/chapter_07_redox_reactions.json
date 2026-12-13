@@ -1,0 +1,647 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 7,
+      "chapter_title": "Redox Reactions",
+      "session_count": 2,
+      "ncert_pdf_filename": "kech201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Oxidation Number & Stock Notation",
+          "Fractional Oxidation States",
+          "Disproportionation Reactions",
+          "Balancing Redox Equations (Ion-Electron & Oxidation Number)",
+          "Daniell Cell & Standard Electrode Potential (E⁰)"
+        ],
+        "summary_60s": [
+          "Oxidation and reduction always occur simultaneously; oxidation is loss of electrons (increase in oxidation number) and reduction is gain of electrons (decrease in oxidation number).",
+          "Oxidation number rules assign 0 to free elements, +1 to alkali metals, +2 to alkaline earth metals, −1 to fluorine, +1 to H (−1 in metal hydrides), and −2 to O (−1 in peroxides, −½ in superoxides, +2 in OF₂, +1 in O₂F₂).",
+          "Fractional oxidation numbers such as 4/3 in C₃O₂, 16/3 in Br₃O₈, and +2.5 in S₄O₆²⁻ are average values of atoms in different whole-number oxidation states.",
+          "Redox reactions fall into four classes: combination, decomposition, displacement (metal and non-metal), and disproportionation (an intermediate oxidation state simultaneously oxidised and reduced).",
+          "Redox equations are balanced by either the Oxidation Number Method or the Half-Reaction (Ion-Electron) Method in acidic (H⁺, H₂O) or basic (OH⁻, H₂O) medium.",
+          "In a Daniell cell, Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s), a more negative standard electrode potential E⁰ indicates a stronger reducing agent than the H⁺/H₂ couple (E⁰ = 0.00 V)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the Stock notation for HAuCl₄, Fe₂O₃, and MnO₂.",
+            "answer": "HAu(III)Cl₄, Fe₂(III)O₃, and Mn(IV)O₂.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct Roman numeral in parentheses immediately after the metal symbol for each compound (HAu(III)Cl₄, Fe₂(III)O₃, Mn(IV)O₂)."
+          },
+          {
+            "question": "Why does ClO₄⁻ not undergo disproportionation reaction whereas ClO⁻, ClO₂⁻, and ClO₃⁻ do?",
+            "answer": "In ClO₄⁻, chlorine is already in its maximum possible oxidation state of +7, so it cannot be oxidised further to a higher oxidation state.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying oxidation state of Cl in ClO₄⁻ as +7; 1 mark for stating it is the highest oxidation state and cannot increase further."
+          },
+          {
+            "question": "Explain why the average oxidation number of sulphur in Na₂S₄O₆ is +2.5 while individual S atoms have whole-number oxidation states.",
+            "answer": "In S₄O₆²⁻, the two terminal sulphur atoms bonded to oxygen are in the +5 oxidation state each, whereas the two central sulphur atoms bonded only to sulphur are in the 0 oxidation state; the average is (+5 + 0 + 0 + 5) ÷ 4 = +2.5.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for assigning +5 to the two terminal S atoms and 0 to the two middle S atoms; 1 mark for showing the average equals +2.5."
+          },
+          {
+            "question": "Why is fluorine unable to show a disproportionation reaction in alkaline medium?",
+            "answer": "Fluorine is the most electronegative element and can only exhibit −1 (or 0 in F₂) oxidation states; it cannot exhibit any positive oxidation state, which is required for disproportionation.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating fluorine is the most electronegative element; 1 mark for noting it cannot exhibit any positive oxidation state."
+          },
+          {
+            "question": "Arrange K, Ag, Mg, and Cr in increasing order of reducing power given E⁰ values: K⁺/K = −2.93 V, Mg²⁺/Mg = −2.37 V, Cr³⁺/Cr = −0.74 V, Ag⁺/Ag = +0.80 V.",
+            "answer": "Ag < Cr < Mg < K. A more negative standard electrode potential corresponds to a stronger reducing agent.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct order Ag < Cr < Mg < K; 1 mark for stating that lower (more negative) E⁰ means greater reducing power."
+          },
+          {
+            "question": "What role does the salt bridge play in a Daniell cell, and which substances are commonly used in it?",
+            "answer": "The salt bridge (a U-tube containing KCl or NH₄NO₃ solidified with agar-agar) provides electrical contact and maintains electrical neutrality by allowing ion migration between the two half-cells without mixing the solutions.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for electrical contact without mixing solutions (and ion migration); 1 mark for naming KCl or NH₄NO₃ with agar-agar."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Redox Reactions\"] --> B[\"Module 1: Concepts, ON & Types\"]\nA --> C[\"Module 2: Balancing, Titrations & Electrodes\"]\nB --> B1[\"Classical & Electronic Concept\"]\nB --> B2[\"Oxidation Number Rules\"]\nB --> B3[\"Fractional Oxidation State\"]\nB --> B4[\"Types of Redox Reactions\"]\nC --> C1[\"Oxidation Number Method\"]\nC --> C2[\"Ion-Electron Method\"]\nC --> C3[\"Redox Titrations\"]\nC --> C4[\"Daniell Cell & Electrode Potentials\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Classical & Electronic Concepts, Oxidation Number, and Types of Redox Reactions",
+          "description": "This session establishes the classical, electron-transfer, and oxidation-number frameworks for identifying oxidation, reduction, oxidants, and reductants. You will master oxidation-number rules (including peroxide, superoxide, and hydride exceptions), Stock notation, fractional oxidation states, and the four classes of redox reactions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classical vs. Electron-Transfer Definitions of Redox",
+            "Rules for Assigning Oxidation Number & Stock Notation",
+            "Paradox of Fractional Oxidation Numbers",
+            "Four Types of Redox Reactions (Combination, Decomposition, Displacement, Disproportionation)"
+          ],
+          "subtopics": [
+            "7.1 Classical Idea of Redox Reactions – Oxidation and Reduction Reactions",
+            "7.2 Redox Reactions in Terms of Electron Transfer Reactions & 7.2.1 Competitive Electron Transfer Reactions",
+            "7.3 Oxidation Number & Stock Notation",
+            "The Paradox of Fractional Oxidation Number",
+            "7.3.1 Types of Redox Reactions (Combination, Decomposition, Displacement, Disproportionation)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Oxidation (Classical)",
+              "definition": "The addition of oxygen or an electronegative element to a substance, or the removal of hydrogen or an electropositive element from a substance.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Reduction (Classical)",
+              "definition": "The removal of oxygen or an electronegative element from a substance, or the addition of hydrogen or an electropositive element to a substance.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Oxidation & Reduction (Electronic)",
+              "definition": "Oxidation is the loss of electron(s) by any species, while reduction is the gain of electron(s) by any species. An oxidising agent (oxidant) is an acceptor of electron(s), and a reducing agent (reductant) is a donor of electron(s).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Oxidation Number",
+              "definition": "The oxidation state of an element in a compound ascertained according to a set of rules formulated on the basis that the electron pair in a covalent bond belongs entirely to the more electronegative element.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Stock Notation",
+              "definition": "A notation given by Alfred Stock in which the oxidation number of a metal in a compound is expressed by putting a Roman numeral in parentheses immediately after the symbol of the metal in the molecular formula (e.g., Au(III)Cl₃).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Disproportionation Reaction",
+              "definition": "A special type of redox reaction in which an element in one intermediate oxidation state is simultaneously oxidised to a higher oxidation state and reduced to a lower oxidation state.",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming oxygen always has an oxidation number of −2: it is −1 in peroxides (H₂O₂, Na₂O₂), −½ in superoxides (KO₂, RbO₂), +2 in OF₂, and +1 in O₂F₂.",
+            "Assuming hydrogen always has an oxidation number of +1: in binary metal hydrides such as LiH, NaH, and CaH₂, hydrogen has an oxidation number of −1.",
+            "Treating all decomposition reactions as redox reactions: thermal decomposition of CaCO₃(s) → CaO(s) + CO₂(g) involves no change in oxidation number of any atom and is not a redox reaction.",
+            "Believing fractional oxidation numbers represent partial electron transfer: values like 4/3 in C₃O₂ or +2.5 in S₄O₆²⁻ are only average oxidation numbers of atoms sitting in different chemical environments."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.1",
+              "pdf_page": 2,
+              "exact_heading": "Problem 7.1",
+              "problem": "In the reactions given below, identify the species undergoing oxidation and reduction: (i) H₂S(g) + Cl₂(g) → 2HCl(g) + S(s), (ii) 3Fe₃O₄(s) + 8Al(s) → 9Fe(s) + 4Al₂O₃(s), (iii) 2Na(s) + H₂(g) → 2NaH(s).",
+              "given": "Three balanced chemical equations involving classical addition/removal of oxygen, hydrogen, and electronegative/electropositive elements.",
+              "formula": "Oxidation = addition of O or electronegative element, or removal of H or electropositive element; Reduction = removal of O or electronegative element, or addition of H or electropositive element.",
+              "substitution": "(i) H is removed from H₂S (and Cl is added to H); H is added to Cl₂. (ii) O is added to Al; O is removed from Fe₃O₄. (iii) Electropositive Na loses electron density to more electronegative H.",
+              "calculation": "(i) H₂S → S (H removed → oxidised); Cl₂ → 2HCl (H added → reduced). (ii) Al → Al₂O₃ (O added → oxidised); Fe₃O₄ → Fe (O removed → reduced). (iii) Na → Na⁺ in NaH (oxidised); H₂ → H⁻ in NaH (reduced).",
+              "finalAnswer": "(i) H₂S is oxidised, Cl₂ is reduced; (ii) Al is oxidised, Fe₃O₄ is reduced; (iii) Na is oxidised, H₂ is reduced.",
+              "unit": "Dimensionless",
+              "visual_cue": "In reaction (iii), hydrogen acts as the electronegative partner forming hydride ion H⁻, prompting the electronic view of redox."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.2",
+              "pdf_page": 3,
+              "exact_heading": "Problem 7.2",
+              "problem": "Justify that the reaction: 2Na(s) + H₂(g) → 2NaH(s) is a redox change.",
+              "given": "Reaction: 2Na(s) + H₂(g) → 2NaH(s); NaH is an ionic compound represented as Na⁺H⁻(s).",
+              "formula": "Oxidation half-reaction = loss of electrons; Reduction half-reaction = gain of electrons.",
+              "substitution": "Split 2Na(s) + H₂(g) → 2Na⁺H⁻(s) into electron-loss and electron-gain half-reactions.",
+              "calculation": "Oxidation half: 2Na(s) → 2Na⁺(g) + 2e⁻. Reduction half: H₂(g) + 2e⁻ → 2H⁻(g).",
+              "finalAnswer": "Sodium is oxidised (loses electrons to form Na⁺) and hydrogen is reduced (gains electrons to form H⁻); hence the overall reaction is a redox change.",
+              "unit": "Dimensionless",
+              "visual_cue": "Splitting an ionic synthesis into two half-reactions explicitly shows electron transfer from Na to H₂."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.3",
+              "pdf_page": 7,
+              "exact_heading": "Problem 7.3",
+              "problem": "Using Stock notation, represent the following compounds: HAuCl₄, Tl₂O, FeO, Fe₂O₃, CuI, CuO, MnO, and MnO₂.",
+              "given": "Eight metal compounds: HAuCl₄, Tl₂O, FeO, Fe₂O₃, CuI, CuO, MnO, MnO₂.",
+              "formula": "Algebraic sum of oxidation numbers in a neutral compound = 0 (with H = +1, Cl = −1, I = −1, O = −2).",
+              "substitution": "HAuCl₄: +1 + x + 4(−1) = 0; Tl₂O: 2x − 2 = 0; FeO: x − 2 = 0; Fe₂O₃: 2x − 6 = 0; CuI: x − 1 = 0; CuO: x − 2 = 0; MnO: x − 2 = 0; MnO₂: x − 4 = 0.",
+              "calculation": "Au = +3, Tl = +1, Fe(in FeO) = +2, Fe(in Fe₂O₃) = +3, Cu(in CuI) = +1, Cu(in CuO) = +2, Mn(in MnO) = +2, Mn(in MnO₂) = +4.",
+              "finalAnswer": "HAu(III)Cl₄, Tl₂(I)O, Fe(II)O, Fe₂(III)O₃, Cu(I)I, Cu(II)O, Mn(II)O, Mn(IV)O₂.",
+              "unit": "Dimensionless",
+              "visual_cue": "Place the Roman numeral in parentheses immediately after the metal symbol, before any subscript or anion."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.4",
+              "pdf_page": 7,
+              "exact_heading": "Problem 7.4",
+              "problem": "Justify that the reaction: 2Cu₂O(s) + Cu₂S(s) → 6Cu(s) + SO₂(g) is a redox reaction. Identify the species oxidised/reduced, which acts as an oxidant and which acts as a reductant.",
+              "given": "2Cu₂O(s) + Cu₂S(s) → 6Cu(s) + SO₂(g).",
+              "formula": "Increase in oxidation number = oxidation (reductant); decrease in oxidation number = reduction (oxidant).",
+              "substitution": "Assign oxidation numbers: Cu₂O (Cu = +1, O = −2), Cu₂S (Cu = +1, S = −2), Cu (0), SO₂ (S = +4, O = −2).",
+              "calculation": "Cu changes from +1 to 0 (decrease of 1 per Cu atom → reduced). S changes from −2 to +4 (increase of 6 → oxidised). Cu(I) in Cu₂O and Cu₂S accepts electrons, while S²⁻ in Cu₂S donates electrons.",
+              "finalAnswer": "It is a redox reaction: Cu(I) is reduced to Cu(0) and acts as the oxidant; S(−2) in Cu₂S is oxidised to S(+4) in SO₂ and acts as the reductant.",
+              "unit": "Dimensionless",
+              "visual_cue": "Notice that Cu(I) in both Cu₂O and Cu₂S is reduced, while sulphur in Cu₂S is the sole species oxidised."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.5",
+              "pdf_page": 10,
+              "exact_heading": "Problem 7.5",
+              "problem": "Which of the following species do not show disproportionation reaction and why? ClO⁻, ClO₂⁻, ClO₃⁻, and ClO₄⁻. Also write reaction for each of the species that disproportionates.",
+              "given": "Chlorine oxoanions: ClO⁻, ClO₂⁻, ClO₃⁻, ClO₄⁻.",
+              "formula": "An element disproportionates only if it is in an intermediate oxidation state that can both increase and decrease.",
+              "substitution": "Oxidation states of Cl: ClO⁻ (+1), ClO₂⁻ (+3), ClO₃⁻ (+5), ClO₄⁻ (+7).",
+              "calculation": "ClO₄⁻ has Cl in its maximum oxidation state (+7), so it cannot be oxidised further. The other three disproportionate: 3ClO⁻ → 2Cl⁻ + ClO₃⁻ (+1 → −1 and +5); 6ClO₂⁻ → 4ClO₃⁻ + 2Cl⁻ (+3 → +5 and −1); 4ClO₃⁻ → Cl⁻ + 3ClO₄⁻ (+5 → −1 and +7).",
+              "finalAnswer": "ClO₄⁻ does not disproportionate because chlorine is in its highest oxidation state (+7). ClO⁻, ClO₂⁻, and ClO₃⁻ disproportionate as shown.",
+              "unit": "Dimensionless",
+              "visual_cue": "Cl can range from −1 to +7; only the highest (+7) and lowest (−1) states cannot disproportionate."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.6",
+              "pdf_page": 10,
+              "exact_heading": "Problem 7.6",
+              "problem": "Suggest a scheme of classification of the following redox reactions: (a) N₂(g) + O₂(g) → 2NO(g), (b) 2Pb(NO₃)₂(s) → 2PbO(s) + 4NO₂(g) + O₂(g), (c) NaH(s) + H₂O(l) → NaOH(aq) + H₂(g), (d) 2NO₂(g) + 2OH⁻(aq) → NO₂⁻(aq) + NO₃⁻(aq) + H₂O(l).",
+              "given": "Four balanced redox reactions (a)–(d).",
+              "formula": "Classify into combination (A + B → C), decomposition (AB → A + B), displacement (X + YZ → XZ + Y), or disproportionation (single intermediate state → higher + lower states).",
+              "substitution": "(a) Elemental N₂ and O₂ combine to form NO. (b) Pb(NO₃)₂ breaks down into PbO, NO₂, and O₂. (c) H⁻ of NaH displaces H from H₂O to form H₂. (d) NO₂ (N = +4) forms NO₂⁻ (N = +3) and NO₃⁻ (N = +5).",
+              "calculation": "Oxidation number checks: (a) 0, 0 → +2, −2; (b) +2, +5, −2 → +2, +4, 0; (c) −1, +1 → 0; (d) +4 → +3 and +5.",
+              "finalAnswer": "(a) Combination redox reaction; (b) Decomposition redox reaction; (c) Displacement redox reaction; (d) Disproportionation redox reaction.",
+              "unit": "Dimensionless",
+              "visual_cue": "In (d), nitrogen in NO₂ (+4) simultaneously drops to +3 in NO₂⁻ and rises to +5 in NO₃⁻."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.7",
+              "pdf_page": 12,
+              "exact_heading": "Problem 7.7",
+              "problem": "Why do the following reactions proceed differently? Pb₃O₄ + 8HCl → 3PbCl₂ + Cl₂ + 4H₂O and Pb₃O₄ + 4HNO₃ → 2Pb(NO₃)₂ + PbO₂ + 2H₂O.",
+              "given": "Pb₃O₄ is a stoichiometric mixture of 2 mol PbO (Pb = +2) and 1 mol PbO₂ (Pb = +4).",
+              "formula": "PbO is a basic oxide (undergoes acid-base reaction); PbO₂ has Pb(+4), which acts as a strong oxidant.",
+              "substitution": "With HCl: 2PbO + 4HCl → 2PbCl₂ + 2H₂O (acid-base) and PbO₂ + 4HCl → PbCl₂ + Cl₂ + 2H₂O (redox, Cl⁻ oxidised from −1 to 0). With HNO₃: 2PbO + 4HNO₃ → 2Pb(NO₃)₂ + 2H₂O (acid-base).",
+              "calculation": "HNO₃ is itself a strong oxidising agent, so PbO₂ does not oxidise HNO₃ and remains passive/unreacted.",
+              "finalAnswer": "PbO₂ oxidises Cl⁻ of HCl to Cl₂ (redox) alongside acid-base neutralisation of PbO, whereas PbO₂ is passive towards the oxidising acid HNO₃, so only PbO reacts via acid-base neutralisation.",
+              "unit": "Dimensionless",
+              "visual_cue": "View Pb₃O₄ as 2PbO·PbO₂ to separate the basic (+2) oxide from the oxidising (+4) oxide."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.1",
+              "pdf_page": 18,
+              "exact_heading": "7.1",
+              "problem": "Assign oxidation number to the underlined elements in each of the following species: (a) NaH₂PO₄ (P), (b) NaHSO₄ (S), (c) H₄P₂O₇ (P), (d) K₂MnO₄ (Mn), (e) CaO₂ (O), (f) NaBH₄ (B), (g) H₂S₂O₇ (S), (h) KAl(SO₄)₂·12H₂O (S).",
+              "given": "Standard oxidation numbers: Na = +1, K = +1, Ca = +2, Al = +3, H = +1 (−1 in hydrides), O = −2 (−1 in peroxides), H₂O = 0.",
+              "formula": "Sum of oxidation numbers of all atoms in a neutral compound = 0.",
+              "substitution": "(a) +1 + 2(+1) + x + 4(−2) = 0; (b) +1 + 1 + x + 4(−2) = 0; (c) 4(+1) + 2x + 7(−2) = 0; (d) 2(+1) + x + 4(−2) = 0; (e) +2 + 2x = 0; (f) +1 + x + 4(−1) = 0; (g) 2(+1) + 2x + 7(−2) = 0; (h) +1 + 3 + 2x + 8(−2) + 12(0) = 0.",
+              "calculation": "(a) x = +5; (b) x = +6; (c) 2x = 10 → x = +5; (d) x = +6; (e) 2x = −2 → x = −1; (f) x = +3; (g) 2x = 12 → x = +6; (h) 2x = 12 → x = +6.",
+              "finalAnswer": "(a) P = +5, (b) S = +6, (c) P = +5, (d) Mn = +6, (e) O = −1, (f) B = +3, (g) S = +6, (h) S = +6.",
+              "unit": "Dimensionless",
+              "visual_cue": "Watch out for CaO₂ (peroxide, O = −1) and NaBH₄ (hydride, H = −1)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.2",
+              "pdf_page": 18,
+              "exact_heading": "7.2",
+              "problem": "What are the oxidation numbers of the underlined elements in each of the following and how do you rationalise your results? (a) KI₃ (I), (b) H₂S₄O₆ (S), (c) Fe₃O₄ (Fe), (d) CH₃CH₂OH (C), (e) CH₃COOH (C).",
+              "given": "Five species with multiple atoms of the underlined element in non-equivalent bonding environments.",
+              "formula": "Calculated oxidation number = average oxidation state across all atoms of that element; actual states are determined from structure.",
+              "substitution": "(a) +1 + 3x = 0; (b) 2 + 4x − 12 = 0; (c) 3x − 8 = 0; (d) 2x + 6 − 2 = 0; (e) 2x + 4 − 4 = 0.",
+              "calculation": "(a) x = −1/3 (K⁺I₃⁻ contains one I₂ unit at 0 and one I⁻ at −1: (0 + 0 − 1) ÷ 3 = −1/3). (b) x = +2.5 (two terminal S at +5, two middle S at 0: (+5 + 0 + 0 + 5) ÷ 4 = +2.5). (c) x = +8/3 (mixed oxide FeO·Fe₂O₃ with one Fe²⁺ and two Fe³⁺: (+2 + 3 + 3) ÷ 3 = +8/3). (d) x = −2 (C of −CH₃ is −3, C of −CH₂OH is −1: (−3 − 1) ÷ 2 = −2). (e) x = 0 (C of −CH₃ is −3, C of −COOH is +3: (−3 + 3) ÷ 2 = 0).",
+              "finalAnswer": "(a) −1/3 (0, 0, −1); (b) +2.5 (+5, 0, 0, +5); (c) +8/3 (+2, +3, +3); (d) −2 (−3 and −1); (e) 0 (−3 and +3).",
+              "unit": "Dimensionless",
+              "visual_cue": "Fractional or unexpected average oxidation numbers always resolve into whole-number states when you inspect the Lewis structure."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.6",
+              "pdf_page": 18,
+              "exact_heading": "7.6",
+              "problem": "Write formulas for the following compounds: (a) Mercury(II) chloride, (b) Nickel(II) sulphate, (c) Tin(IV) oxide, (d) Thallium(I) sulphate, (e) Iron(III) sulphate, (f) Chromium(III) oxide.",
+              "given": "Stock names with Roman numerals indicating metal cation charges, paired with Cl⁻ (−1), SO₄²⁻ (−2), and O²⁻ (−2).",
+              "formula": "Balance total positive charge of metal cations with total negative charge of anions so net charge = 0.",
+              "substitution": "(a) Hg²⁺ + 2Cl⁻; (b) Ni²⁺ + SO₄²⁻; (c) Sn⁴⁺ + 2O²⁻; (d) 2Tl⁺ + SO₄²⁻; (e) 2Fe³⁺ + 3SO₄²⁻; (f) 2Cr³⁺ + 3O²⁻.",
+              "calculation": "Cross-multiply valencies and reduce to simplest whole-number ratio.",
+              "finalAnswer": "(a) HgCl₂, (b) NiSO₄, (c) SnO₂, (d) Tl₂SO₄, (e) Fe₂(SO₄)₃, (f) Cr₂O₃.",
+              "unit": "Dimensionless",
+              "visual_cue": "Use parentheses around polyatomic ions like SO₄²⁻ whenever their subscript is greater than 1."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Define oxidation and reduction in terms of electron transfer and identify the oxidant and reductant in Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s).",
+              "answer": "Oxidation is loss of electrons and reduction is gain of electrons. Here Zn(s) is oxidised to Zn²⁺(aq) and acts as the reductant (electron donor), while Cu²⁺(aq) is reduced to Cu(s) and acts as the oxidant (electron acceptor).",
+              "difficulty": "Easy"
+            },
+            {
+              "question": "What is the oxidation number of oxygen in H₂O₂, KO₂, and OF₂?",
+              "answer": "In H₂O₂ (peroxide), oxygen is −1; in KO₂ (superoxide), oxygen is −½; in OF₂ (oxygen difluoride), oxygen is +2 because fluorine (−1) is more electronegative than oxygen.",
+              "difficulty": "Medium"
+            },
+            {
+              "question": "Why is the thermal decomposition of CaCO₃(s) → CaO(s) + CO₂(g) not classified as a redox reaction?",
+              "answer": "In CaCO₃, Ca is +2, C is +4, and O is −2; in CaO and CO₂, Ca remains +2, C remains +4, and O remains −2. Since there is no change in oxidation number of any element, it is not a redox reaction.",
+              "difficulty": "Easy"
+            },
+            {
+              "question": "Explain why chlorine displaces bromine and iodine from their aqueous halide solutions, whereas fluorine displacement of other halides is not carried out in water.",
+              "answer": "Oxidising power of halogens decreases down Group 17 (F₂ > Cl₂ > Br₂ > I₂), so Cl₂ oxidises Br⁻ and I⁻ to Br₂ and I₂. However, F₂ is so reactive that it attacks water itself (2H₂O + 2F₂ → 4HF + O₂).",
+              "difficulty": "Medium"
+            },
+            {
+              "question": "Distinguish between the average oxidation number and actual oxidation states of carbon in C₃O₂ (carbon suboxide).",
+              "answer": "From the formula C₃O₂, the average oxidation number of carbon is +4/3. Structurally (O=C=C′=C=O), the two terminal carbons have oxidation state +2 each and the central carbon has oxidation state 0.",
+              "difficulty": "Hard"
+            }
+          ],
+          "success_criteria": [
+            "Accurately assign oxidation numbers to any element in neutral molecules or polyatomic ions, including peroxides, superoxides, and metal hydrides.",
+            "Convert between chemical formulas and Stock notation for transition and main-group metal compounds.",
+            "Resolve fractional oxidation numbers into individual whole-number oxidation states using molecular structures.",
+            "Classify any given chemical equation as combination, decomposition, displacement, disproportionation, or non-redox."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a kirana shop ledger where one customer's account balance increases (oxidation, loss of money/electrons) while another customer's balance decreases correspondingly (reduction, gain of money/electrons). Both transactions happen together instantly at the counter.",
+            "simple_rule_of_thumb": "OIL RIG: Oxidation Is Loss of electrons, Reduction Is Gain of electrons.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classical vs. Electron-Transfer Definitions of Redox",
+              "diagram_title": "Electron Transfer and Classical Shift",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Classical Concept\"] --> B[\"Addition of Oxygen/Electronegative element = Oxidation\"]\nA --> C[\"Addition of Hydrogen/Electropositive element = Reduction\"]\nD[\"Electronic Concept\"] --> E[\"Loss of electrons = Oxidation (Increase in ON)\"]\nD --> F[\"Gain of electrons = Reduction (Decrease in ON)\"]",
+              "what_to_explain": "Notice how the old addition of oxygen and hydrogen maps directly to losing and gaining negative electrons today.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like gaining and losing debts in a local marketplace.",
+              "search_image_query": "electron transfer redox reaction diagram",
+              "search_video_query": "animated short video electron transfer redox reactions"
+            },
+            {
+              "concept_title": "Rules for Assigning Oxidation Number & Stock Notation",
+              "diagram_title": "Oxidation Number Assignment Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Element Category | Oxidation Number Rule | Example\nFree Elements | Zero (0) | O₂, Cl₂, Na\nFluorine | Always −1 | HF, NaF\nHydrogen | +1 (except −1 in metal hydrides) | HCl vs NaH\nOxygen | −2 (except −1 in peroxides, +2 in OF₂) | H₂O vs H₂O₂",
+              "what_to_explain": "We use these fixed checkpoint values like ticket prices to calculate the unknown oxidation state of the central atom.",
+              "timing_and_cue": "Step 2: Present table right before solving numerical problems",
+              "easy_analogy": "Like fixed exchange rates for different foreign currencies.",
+              "search_image_query": "oxidation number rules table chemistry",
+              "search_video_query": "animated short video oxidation number rules"
+            },
+            {
+              "concept_title": "Paradox of Fractional Oxidation Numbers",
+              "diagram_title": "Average vs Actual Oxidation States in C₃O₂",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter_plot",
+              "what_to_make": "Bar chart representation of fractional oxidation number average vs actual structure values",
+              "what_to_explain": "The fractional value +4/3 is just a mathematical average; individual carbon atoms in the chain actually have distinct whole numbers like +2 and 0.",
+              "timing_and_cue": "Step 3: Plot graph to resolve the mathematical illusion",
+              "easy_analogy": "Like an average family size of 2.4 children where no single family actually has a fraction of a child.",
+              "search_image_query": "fractional oxidation number structure carbon suboxide",
+              "search_video_query": "animated short video fractional oxidation states",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  -2,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four Types of Redox Reactions (Combination, Decomposition, Displacement, Disproportionation)",
+              "diagram_title": "Classification of Redox Reactions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Redox Reactions\"] --> B[\"Combination\"]\nA --> C[\"Decomposition\"]\nA --> D[\"Displacement\"]\nA --> E[\"Disproportionation\"]\nE --> E1[\"Same element oxidized and reduced\"]",
+              "what_to_explain": "Disproportionation is the most unique case where one middle-bencher simultaneously gets promoted and demoted.",
+              "timing_and_cue": "Step 1: Map out the 4 branches clearly on the board",
+              "easy_analogy": "Like a shopkeeper who both buys and sells the same item at different fluctuating rates.",
+              "search_image_query": "types of redox reactions flowchart",
+              "search_video_query": "animated short video disproportionation reaction"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Balancing Redox Equations, Redox Titrations, and Electrode Processes",
+          "description": "This session covers systematic balancing of redox equations in acidic and basic media using both the oxidation number method and the half-reaction (ion-electron) method. You will also learn how redox indicators work in titrations and how standard electrode potentials govern galvanic cells and reaction feasibility.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Balancing by Oxidation Number Method (Acidic & Basic Media)",
+            "Balancing by Half-Reaction / Ion-Electron Method",
+            "Redox Titrations & Indicator Systems (MnO₄⁻, Cr₂O₇²⁻, I₂/S₂O₃²⁻)",
+            "Daniell Cell, Redox Couples & Standard Electrode Potentials (E⁰)"
+          ],
+          "subtopics": [
+            "7.3.2 Balancing of Redox Reactions: (a) Oxidation Number Method & (b) Half Reaction Method",
+            "7.3.3 Redox Reactions as the Basis for Titrations",
+            "7.3.4 Limitations of Concept of Oxidation Number",
+            "7.4 Redox Reactions and Electrode Processes (Daniell Cell & Table 7.1)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Redox Couple",
+              "definition": "The oxidised and reduced forms of a substance taking part in an oxidation or reduction half-reaction, represented by separating the oxidised form from the reduced form by a vertical line or slash (e.g., Zn²⁺/Zn, Cu²⁺/Cu).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Daniell Cell",
+              "definition": "A galvanic cell in which metallic zinc in zinc sulphate solution and metallic copper in copper sulphate solution are placed in separate beakers connected by a salt bridge and an external metallic wire, converting chemical energy of the redox reaction into electrical energy.",
+              "si_units": "V (cell potential)"
+            },
+            {
+              "concept": "Salt Bridge",
+              "definition": "A U-tube containing a solution of potassium chloride or ammonium nitrate solidified with agar-agar that provides electrical contact between two half-cell solutions by ion migration without allowing them to mix.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Standard Electrode Potential (E⁰)",
+              "definition": "The electrode potential of a half-cell when the concentration of each species taking part in the electrode reaction is unity (1 mol dm⁻³), any gas is at 1 atmospheric pressure, and the reaction is carried out at 298 K. By convention, E⁰ of the standard hydrogen electrode (H⁺/H₂) is 0.00 V.",
+              "si_units": "V (volts)"
+            },
+            {
+              "concept": "Self-Indicator in Redox Titration",
+              "definition": "An intensely coloured oxidant such as permanganate ion (MnO₄⁻) that signals its own end point by imparting a first lasting tinge of pink colour at concentrations as low as 10⁻⁶ mol dm⁻³ immediately after all reductant is consumed.",
+              "si_units": "mol dm⁻³ (concentration)"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to balance atoms other than O and H (such as Cr in Cr₂O₇²⁻ → 2Cr³⁺) before balancing oxygen and hydrogen in the half-reaction method.",
+            "Adding H⁺ and OH⁻ inconsistently in basic medium: in the half-reaction method, balance as in acidic medium first and then add an equal number of OH⁻ ions to both sides to convert H⁺ + OH⁻ into H₂O.",
+            "Confusing the direction of electron flow and electric current in a Daniell cell: electrons flow from the Zn anode to the Cu cathode through the external wire, whereas conventional current flows in the opposite direction (Cu to Zn).",
+            "Thinking a negative E⁰ means a weak reducing agent: a negative E⁰ means the redox couple is a stronger reducing agent than the H⁺/H₂ couple, whereas a positive E⁰ means it is a weaker reducing agent than H⁺/H₂."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.8",
+              "pdf_page": 12,
+              "exact_heading": "Problem 7.8",
+              "problem": "Write the net ionic equation for the reaction of potassium dichromate(VI), K₂Cr₂O₇ with sodium sulphite, Na₂SO₃, in an acid solution to give chromium(III) ion and the sulphate ion.",
+              "given": "Skeletal ionic equation in acidic medium: Cr₂O₇²⁻(aq) + SO₃²⁻(aq) → Cr³⁺(aq) + SO₄²⁻(aq).",
+              "formula": "Oxidation Number Method: equalise total increase and decrease in oxidation number, balance charge with H⁺, and balance H/O with H₂O.",
+              "substitution": "Cr changes from +6 in Cr₂O₇²⁻ to +3 in Cr³⁺ (decrease of 3 per Cr, 6 per Cr₂O₇²⁻). S changes from +4 in SO₃²⁻ to +6 in SO₄²⁻ (increase of 2 per S).",
+              "calculation": "Multiply SO₃²⁻/SO₄²⁻ by 3 and Cr³⁺ by 2: Cr₂O₇²⁻(aq) + 3SO₃²⁻(aq) → 2Cr³⁺(aq) + 3SO₄²⁻(aq). Left charge = −2 + 3(−2) = −8; right charge = 2(+3) + 3(−2) = 0. Add 8H⁺ on left, then add 4H₂O on right.",
+              "finalAnswer": "Cr₂O₇²⁻(aq) + 3SO₃²⁻(aq) + 8H⁺(aq) → 2Cr³⁺(aq) + 3SO₄²⁻(aq) + 4H₂O(l)",
+              "unit": "Balanced ionic equation",
+              "visual_cue": "Verify atoms (Cr: 2, S: 3, H: 8, O: 16) and net charge (0 on both sides)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.9",
+              "pdf_page": 13,
+              "exact_heading": "Problem 7.9",
+              "problem": "Permanganate ion reacts with bromide ion in basic medium to give manganese dioxide and bromate ion. Write the balanced ionic equation for the reaction.",
+              "given": "Skeletal ionic equation in basic medium: MnO₄⁻(aq) + Br⁻(aq) → MnO₂(s) + BrO₃⁻(aq).",
+              "formula": "Oxidation Number Method: equalise oxidation number change, balance charge with OH⁻ in basic medium, and balance H/O with H₂O.",
+              "substitution": "Mn changes from +7 in MnO₄⁻ to +4 in MnO₂ (decrease of 3). Br changes from −1 in Br⁻ to +5 in BrO₃⁻ (increase of 6).",
+              "calculation": "Multiply MnO₄⁻ and MnO₂ by 2: 2MnO₄⁻(aq) + Br⁻(aq) → 2MnO₂(s) + BrO₃⁻(aq). Left charge = −3; right charge = −1. Add 2OH⁻ on right to equalise charge (−3 on both sides). Add 1H₂O on left to balance H and O.",
+              "finalAnswer": "2MnO₄⁻(aq) + Br⁻(aq) + H₂O(l) → 2MnO₂(s) + BrO₃⁻(aq) + 2OH⁻(aq)",
+              "unit": "Balanced ionic equation",
+              "visual_cue": "Check O atoms: 8 + 1 = 9 on left; 4 + 3 + 2 = 9 on right."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Problem 7.10",
+              "pdf_page": 14,
+              "exact_heading": "Problem 7.10",
+              "problem": "Permanganate(VII) ion, MnO₄⁻ in basic solution oxidises iodide ion, I⁻ to produce molecular iodine (I₂) and manganese(IV) oxide (MnO₂). Write a balanced ionic equation to represent this redox reaction.",
+              "given": "Skeletal equation in basic medium: MnO₄⁻(aq) + I⁻(aq) → MnO₂(s) + I₂(s).",
+              "formula": "Half-Reaction (Ion-Electron) Method: balance each half-reaction in acidic medium, neutralise H⁺ with OH⁻ on both sides, balance electrons, and add.",
+              "substitution": "Oxidation half: 2I⁻(aq) → I₂(s) + 2e⁻. Reduction half: MnO₄⁻(aq) + 4H⁺(aq) → MnO₂(s) + 2H₂O(l); add 4OH⁻ to both sides → MnO₄⁻(aq) + 2H₂O(l) + 3e⁻ → MnO₂(s) + 4OH⁻(aq).",
+              "calculation": "Equalise electrons (LCM of 2 and 3 is 6): multiply oxidation half by 3 (6I⁻ → 3I₂ + 6e⁻) and reduction half by 2 (2MnO₄⁻ + 4H₂O + 6e⁻ → 2MnO₂ + 8OH⁻). Add both half-reactions and cancel 6e⁻.",
+              "finalAnswer": "6I⁻(aq) + 2MnO₄⁻(aq) + 4H₂O(l) → 3I₂(s) + 2MnO₂(s) + 8OH⁻(aq)",
+              "unit": "Balanced ionic equation",
+              "visual_cue": "Verify atoms (I: 6, Mn: 2, H: 8, O: 12) and charge (−8 on both sides)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.18",
+              "pdf_page": 20,
+              "exact_heading": "7.18",
+              "problem": "Balance the following redox reactions by ion-electron method: (b) MnO₄⁻(aq) + SO₂(g) → Mn²⁺(aq) + HSO₄⁻(aq) (in acidic solution); (c) H₂O₂(aq) + Fe²⁺(aq) → Fe³⁺(aq) + H₂O(l) (in acidic solution); (d) Cr₂O₇²⁻(aq) + SO₂(g) → Cr³⁺(aq) + SO₄²⁻(aq) (in acidic solution).",
+              "given": "Three skeletal ionic equations in acidic medium.",
+              "formula": "Ion-Electron Method in acidic medium: balance non-O/H atoms, add H₂O for O, add H⁺ for H, add e⁻ for charge, equalise e⁻, and combine.",
+              "substitution": "(b) Red: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O; Ox: SO₂ + 2H₂O → HSO₄⁻ + 3H⁺ + 2e⁻. (c) Red: H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O; Ox: Fe²⁺ → Fe³⁺ + e⁻. (d) Red: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O; Ox: SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻.",
+              "calculation": "(b) Multiply Red by 2 and Ox by 5, cancel 10e⁻, 15H⁺, 8H₂O. (c) Multiply Ox by 2, cancel 2e⁻. (d) Multiply Ox by 3, cancel 6e⁻, 12H⁺, 6H₂O.",
+              "finalAnswer": "(b) 2MnO₄⁻(aq) + 5SO₂(g) + 2H₂O(l) + H⁺(aq) → 2Mn²⁺(aq) + 5HSO₄⁻(aq); (c) H₂O₂(aq) + 2Fe²⁺(aq) + 2H⁺(aq) → 2Fe³⁺(aq) + 2H₂O(l); (d) Cr₂O₇²⁻(aq) + 3SO₂(g) + 2H⁺(aq) → 2Cr³⁺(aq) + 3SO₄²⁻(aq) + H₂O(l).",
+              "unit": "Balanced ionic equations",
+              "visual_cue": "Always cancel common H⁺ ions and H₂O molecules appearing on both sides after adding the half-reactions."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.19",
+              "pdf_page": 20,
+              "exact_heading": "7.19",
+              "problem": "Balance the following equations in basic medium by ion-electron method and oxidation number method and identify the oxidising agent and the reducing agent: (b) N₂H₄(l) + ClO₃⁻(aq) → NO(g) + Cl⁻(aq), (c) Cl₂O₇(g) + H₂O₂(aq) → ClO₂⁻(aq) + O₂(g).",
+              "given": "Two redox equations in basic medium.",
+              "formula": "Equalise total electron transfer (or oxidation number change), then balance O and H in basic medium using OH⁻ and H₂O.",
+              "substitution": "(b) N₂H₄ (N = −2) → 2NO (N = +2), total increase = 8; ClO₃⁻ (Cl = +5) → Cl⁻ (Cl = −1), decrease = 6. LCM(8, 6) = 24. (c) Cl₂O₇ (Cl = +7) → 2ClO₂⁻ (Cl = +3), decrease = 8; H₂O₂ (O = −1) → O₂ (O = 0), increase = 2.",
+              "calculation": "(b) Multiply N₂H₄ by 3 and ClO₃⁻ by 4: 3N₂H₄ + 4ClO₃⁻ → 6NO + 4Cl⁻; balance H and O with 6H₂O on right. (c) Multiply H₂O₂ by 4: Cl₂O₇ + 4H₂O₂ → 2ClO₂⁻ + 4O₂; right charge = −2, add 2OH⁻ on left and 5H₂O on right.",
+              "finalAnswer": "(b) 3N₂H₄(l) + 4ClO₃⁻(aq) → 6NO(g) + 4Cl⁻(aq) + 6H₂O(l) [Oxidant: ClO₃⁻, Reductant: N₂H₄]; (c) Cl₂O₇(g) + 4H₂O₂(aq) + 2OH⁻(aq) → 2ClO₂⁻(aq) + 4O₂(g) + 5H₂O(l) [Oxidant: Cl₂O₇, Reductant: H₂O₂].",
+              "unit": "Balanced ionic equations",
+              "visual_cue": "In (b), each N₂H₄ molecule has 2 N atoms, so total oxidation number increase per N₂H₄ is 2 × 4 = 8."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.21",
+              "pdf_page": 20,
+              "exact_heading": "7.21",
+              "problem": "The Mn³⁺ ion is unstable in solution and undergoes disproportionation to give Mn²⁺, MnO₂, and H⁺ ion. Write a balanced ionic equation for the reaction.",
+              "given": "Skeletal disproportionation: Mn³⁺(aq) → Mn²⁺(aq) + MnO₂(s) + H⁺(aq).",
+              "formula": "Separate into oxidation and reduction half-reactions, balance O with H₂O, H with H⁺, and charge with e⁻.",
+              "substitution": "Oxidation half: Mn³⁺(aq) + 2H₂O(l) → MnO₂(s) + 4H⁺(aq) + e⁻. Reduction half: Mn³⁺(aq) + e⁻ → Mn²⁺(aq).",
+              "calculation": "Electrons are already equal (1e⁻ each). Add the two half-reactions and cancel e⁻.",
+              "finalAnswer": "2Mn³⁺(aq) + 2H₂O(l) → Mn²⁺(aq) + MnO₂(s) + 4H⁺(aq)",
+              "unit": "Balanced ionic equation",
+              "visual_cue": "One Mn³⁺ is oxidised to +4 (MnO₂) while another Mn³⁺ is reduced to +2 (Mn²⁺)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.26",
+              "pdf_page": 20,
+              "exact_heading": "7.26",
+              "problem": "Using the standard electrode potentials given in Table 7.1, predict if the reaction between the following is feasible: (a) Fe³⁺(aq) and I⁻(aq), (b) Ag⁺(aq) and Cu(s), (c) Fe³⁺(aq) and Cu(s), (d) Ag(s) and Fe³⁺(aq), (e) Br₂(aq) and Fe²⁺(aq).",
+              "given": "From Table 7.1 (298 K): E⁰(Fe³⁺/Fe²⁺) = +0.77 V, E⁰(I₂/I⁻) = +0.54 V, E⁰(Ag⁺/Ag) = +0.80 V, E⁰(Cu²⁺/Cu) = +0.34 V, E⁰(Br₂/Br⁻) = +1.09 V.",
+              "formula": "A redox reaction is feasible if E⁰_cell = E⁰_cathode(reduction) − E⁰_anode(oxidation) > 0.",
+              "substitution": "(a) 0.77 − 0.54; (b) 0.80 − 0.34; (c) 0.77 − 0.34; (d) 0.77 − 0.80; (e) 1.09 − 0.77.",
+              "calculation": "(a) +0.23 V (> 0); (b) +0.46 V (> 0); (c) +0.43 V (> 0); (d) −0.03 V (< 0); (e) +0.32 V (> 0).",
+              "finalAnswer": "Reactions (a), (b), (c), and (e) are feasible because E⁰_cell > 0; reaction (d) between Ag(s) and Fe³⁺(aq) is not feasible because E⁰_cell = −0.03 V < 0.",
+              "unit": "V (volts)",
+              "visual_cue": "A species with a higher E⁰ value oxidises the reduced form of any couple with a lower E⁰ value."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.29",
+              "pdf_page": 21,
+              "exact_heading": "7.29",
+              "problem": "Given the standard electrode potentials: K⁺/K = −2.93 V, Ag⁺/Ag = +0.80 V, Hg²⁺/Hg = +0.79 V, Mg²⁺/Mg = −2.37 V, Cr³⁺/Cr = −0.74 V, arrange these metals in their increasing order of reducing power.",
+              "given": "E⁰ values: K⁺/K = −2.93 V, Mg²⁺/Mg = −2.37 V, Cr³⁺/Cr = −0.74 V, Hg²⁺/Hg = +0.79 V, Ag⁺/Ag = +0.80 V.",
+              "formula": "Reducing power of a metal increases as its standard reduction potential E⁰ becomes more negative (lower E⁰).",
+              "substitution": "Order of decreasing E⁰: +0.80 V (Ag) > +0.79 V (Hg) > −0.74 V (Cr) > −2.37 V (Mg) > −2.93 V (K).",
+              "calculation": "Lowest reducing power corresponds to highest E⁰ (+0.80 V, Ag) and highest reducing power to lowest E⁰ (−2.93 V, K).",
+              "finalAnswer": "Ag < Hg < Cr < Mg < K",
+              "unit": "Dimensionless",
+              "visual_cue": "Potassium has the most negative E⁰ (−2.93 V), making it the strongest reducing agent in this set."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 7, Exercise 7.30",
+              "pdf_page": 21,
+              "exact_heading": "7.30",
+              "problem": "Depict the galvanic cell in which the reaction Zn(s) + 2Ag⁺(aq) → Zn²⁺(aq) + 2Ag(s) takes place. Further show: (i) which of the electrodes is negatively charged, (ii) the carriers of the current in the cell, and (iii) individual reaction at each electrode.",
+              "given": "Overall cell reaction: Zn(s) + 2Ag⁺(aq) → Zn²⁺(aq) + 2Ag(s).",
+              "formula": "Cell representation: Anode (oxidation) ‖ Cathode (reduction).",
+              "substitution": "Zn(s) is oxidised to Zn²⁺(aq) at the anode; Ag⁺(aq) is reduced to Ag(s) at the cathode.",
+              "calculation": "Cell notation: Zn(s) | Zn²⁺(aq) ‖ Ag⁺(aq) | Ag(s). Electrons released at Zn make the Zn electrode negative.",
+              "finalAnswer": "Cell: Zn(s) | Zn²⁺(aq) ‖ Ag⁺(aq) | Ag(s). (i) The zinc electrode (anode) is negatively charged. (ii) Electrons carry current in the external wire (Zn to Ag) and ions carry current in the solutions and salt bridge. (iii) Anode: Zn(s) → Zn²⁺(aq) + 2e⁻; Cathode: 2Ag⁺(aq) + 2e⁻ → 2Ag(s).",
+              "unit": "Dimensionless",
+              "visual_cue": "Remember: Anode = Oxidation = Negative electrode in a galvanic cell, placed on the left of the double vertical bar."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What are the key differences between the Oxidation Number Method and the Half-Reaction Method for balancing redox equations?",
+              "answer": "The Oxidation Number Method balances the overall equation directly by equalising the total increase and decrease in oxidation number, whereas the Half-Reaction Method splits the equation into oxidation and reduction half-reactions, balances each separately (including electrons), and adds them.",
+              "difficulty": "Easy"
+            },
+            {
+              "question": "How does diphenylamine act as an indicator in potassium dichromate (Cr₂O₇²⁻) titrations?",
+              "answer": "Unlike MnO₄⁻, Cr₂O₇²⁻ is not a self-indicator; diphenylamine is oxidised by excess Cr₂O₇²⁻ immediately after the equivalence point to produce an intense blue colour, signalling the end point.",
+              "difficulty": "Medium"
+            },
+            {
+              "question": "Explain the principle of iodometric titration of Cu²⁺ ions using starch and thiosulphate.",
+              "answer": "Cu²⁺ oxidises I⁻ to liberate I₂ (2Cu²⁺ + 4I⁻ → Cu₂I₂ + I₂), which gives an intense blue colour with starch. As I₂ is titrated with S₂O₃²⁻ (I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻), the blue colour disappears sharply at the end point.",
+              "difficulty": "Medium"
+            },
+            {
+              "question": "Why must the concentration of species be unity and temperature 298 K when defining Standard Electrode Potential (E⁰)?",
+              "answer": "Electrode potential depends on ion concentration, gas pressure, and temperature; fixing concentration at 1 mol dm⁻³, gas pressure at 1 atm, and temperature at 298 K provides a uniform standard reference relative to the hydrogen electrode (E⁰ = 0.00 V).",
+              "difficulty": "Easy"
+            },
+            {
+              "question": "What does a negative E⁰ value indicate about the reducing strength of a redox couple compared to H⁺/H₂?",
+              "answer": "A negative E⁰ value means the redox couple has a greater tendency to lose electrons and is a stronger reducing agent than the H⁺/H₂ couple (E⁰ = 0.00 V).",
+              "difficulty": "Easy"
+            }
+          ],
+          "success_criteria": [
+            "Balance any redox equation in acidic or basic medium using both the Oxidation Number Method and the Half-Reaction (Ion-Electron) Method.",
+            "Explain the role of self-indicators (MnO₄⁻), external redox indicators (diphenylamine), and starch-iodine indicators in redox titrations.",
+            "Draw and label a Daniell cell, write its cell notation and half-cell reactions, and state the function of the salt bridge.",
+            "Use Standard Electrode Potential (E⁰) values from Table 7.1 to rank oxidising/reducing agents and predict the feasibility of redox reactions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Balancing a redox equation is like tallying a heavy corporate balance sheet across two separate bank accounts (acidic and basic media) until debits equal credits.",
+            "simple_rule_of_thumb": "Balance atoms first, change in oxidation number second, oxygen with H₂O, and hydrogen with H⁺ or OH⁻.",
+            "board_flow": "Step 1 Method Map -> Step 2 Live Balancing -> Step 3 Cell Potential Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Balancing by Oxidation Number Method (Acidic & Basic Media)",
+              "diagram_title": "Oxidation Number Method Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Assign ON to all atoms\"] --> B[\"Identify atoms oxidized and reduced\"]\nB --> C[\"Calculate increase/decrease in ON\"]\nD[\"Cross-multiply to balance changes\"] --> E[\"Balance O using H₂O and H using H⁺ or OH⁻\"]",
+              "what_to_explain": "Follow this step-by-step checklist to ensure charge and mass are balanced on both sides.",
+              "timing_and_cue": "Step 1: Keep this flowchart visible while solving equation problems",
+              "easy_analogy": "Like balancing a multi-ingredient recipe to get the exact taste right.",
+              "search_image_query": "balancing redox equation oxidation number method",
+              "search_video_query": "animated short video balancing redox equations"
+            },
+            {
+              "concept_title": "Balancing by Half-Reaction / Ion-Electron Method",
+              "diagram_title": "Ion-Electron Half-Cell Split",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Write skeleton ionic equation\"] --> B[\"Split into Oxidation and Reduction half-reactions\"]\nB --> C[\"Balance atoms other than O and H\"]\nC --> D[\"Balance O with H₂O and H with H⁺\"]\nD --> E[\"Add electrons to balance net charge and combine\"]",
+              "what_to_explain": "Splitting the reaction into two halves stops us from getting confused between electrons and atoms.",
+              "timing_and_cue": "Step 2: Demonstrate the split clearly with colored markers",
+              "easy_analogy": "Like separating income and expense ledgers before final auditing.",
+              "search_image_query": "ion electron method balancing redox",
+              "search_video_query": "animated short video half reaction method"
+            },
+            {
+              "concept_title": "Redox Titrations & Indicator Systems (MnO₄⁻, Cr₂O₇²⁻, I₂/S₂O₃²⁻)",
+              "diagram_title": "Redox Titration Setup",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Burette containing KMnO₄ solution dripping into a conical flask containing Fe²⁺ and acid, showing color change at end point.",
+              "what_to_explain": "The purple permanganate solution acts as its own self-indicator, turning colorless until the exact end point is reached.",
+              "timing_and_cue": "Step 3: Draw the titration apparatus and color transition",
+              "easy_analogy": "Like adding drops of food coloring to water until the entire glass changes shade permanently.",
+              "search_image_query": "redox titration setup chemistry",
+              "search_video_query": "animated short video redox titration experiment"
+            },
+            {
+              "concept_title": "Daniell Cell, Redox Couples & Standard Electrode Potentials (E⁰)",
+              "diagram_title": "Daniell Cell Electron Flow and Standard Potential",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Zinc rod in ZnSO₄ connected via salt bridge and voltmeter to Copper rod in CuSO₄, showing electron flow from Zn to Cu.",
+              "what_to_explain": "Electrons naturally flow from the anode (oxidation) to the cathode (reduction) driven by the standard electrode potential difference.",
+              "timing_and_cue": "Step 1: Sketch cell compartments before writing Nernst or cell potential equations",
+              "easy_analogy": "Like water flowing naturally from a higher tank to a lower tank through a connecting pipe.",
+              "search_image_query": "daniell cell electrochemical cell diagram",
+              "search_video_query": "animated short video daniell cell working principle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

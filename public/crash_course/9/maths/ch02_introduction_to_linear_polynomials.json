@@ -116,7 +116,8 @@
               "b = 5 − 3 = 2 → p(x) = 3x + 2 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Introduction to Linear Polynomials\"] --> B[\"Session 1: Algebraic Expressions & Polynomials\"]\nB --> B1[\"Terms, Variables, Coefficients\"]\nB --> B2[\"Degree Classification\"]\nB --> B3[\"Linear Input-Output Functions\"]\nA --> C[\"Session 2: Linear Patterns & Models\"]\nC --> C1[\"Constant First-Difference Test\"]\nC --> C2[\"Piecewise & Offset Models\"]\nC --> C3[\"Linear Growth vs Decay\"]\nA --> D[\"Session 3: Relationships y = ax + b\"]\nD --> D1[\"Two Points Determination\"]\nD --> D2[\"Graphing & Slope\"]\nD --> D3[\"Intercepts & Parallel Lines\"]"
       },
       "modules": [
         {
@@ -168,7 +169,7 @@
               "visual_cue": {
                 "tool": "plot_mathematical_graph",
                 "title": "Rectangle Area A(x) = 10x − x² (20 cm Wire)",
-                "formula": "10*x - x^2",
+                "formula": "10*x - x²",
                 "points": "A(6, 24), Vertex(5, 25), (0, 0), (10, 0)",
                 "domain": "[0, 10]",
                 "range": "[0, 28]",
@@ -262,7 +263,11 @@
               "search_image_query": "polynomial terms coefficients constant table",
               "search_video_query": "terms coefficients degree of polynomial class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create a 5-column breakdown table [Expression, Variable(s), Terms, Coefficients, Constant Term] for 4x + 5y + 3, 200l + 160w + 50lw, 10x − x², and 5y³ + y² + 2y − 1."
+              "what_to_make": "Create a 5-column breakdown table [Expression, Variable(s), Terms, Coefficients, Constant Term] for 4x + 5y + 3, 200l + 160w + 50lw, 10x − x², and 5y³ + y² + 2y − 1.",
+              "diagram_title": "Algebraic Breakdown Table",
+              "what_to_explain": "Notice how each expression splits cleanly into individual terms with distinct numerical coefficients attached to the variables.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like sorting different grocery items into separate billing baskets."
             },
             {
               "concept_title": "Degree Classification of Polynomials (0, 1, 2, 3)",
@@ -270,7 +275,11 @@
               "search_image_query": "types of polynomials by degree chart",
               "search_video_query": "linear quadratic cubic constant polynomials class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create a 4-column classification table [Degree, Polynomial Type, Textbook Example, General Form] covering Degree 0 (Constant: 8 = 8x⁰), Degree 1 (Linear: 3z + 7), Degree 2 (Quadratic: x² + 5x + 1), Degree 3 (Cubic: 5y³ + y² + 2y − 1)."
+              "what_to_make": "Create a 4-column classification table [Degree, Polynomial Type, Textbook Example, General Form] covering Degree 0 (Constant: 8 = 8x⁰), Degree 1 (Linear: 3z + 7), Degree 2 (Quadratic: x² + 5x + 1), Degree 3 (Cubic: 5y³ + y² + 2y − 1).",
+              "diagram_title": "Polynomial Classification Matrix",
+              "what_to_explain": "The highest power of the variable dictates the entire family name of the polynomial.",
+              "timing_and_cue": "Step 2: Highlight the degree exponent column in bright chalk.",
+              "easy_analogy": "Like grading students from kindergarten up to graduation based on their highest achievement."
             },
             {
               "concept_title": "Linear Polynomials as Input-Output Functions & Linear Equations",
@@ -278,9 +287,18 @@
               "search_image_query": "linear function input output machine diagram",
               "search_video_query": "input output machine linear function algebra",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw an input-output machine diagram matching Fig. 2.3: Input box [x = 4] → Process box [y = 2x + 3] → Output box [y = 11], alongside a second branch [x = −6] → [y = 2(−6) + 3] → [y = −9]."
+              "what_to_make": "Draw an input-output machine diagram matching Fig. 2.3: Input box [x = 4] → Process box [y = 2x + 3] → Output box [y = 11], alongside a second branch [x = −6] → [y = 2(−6) + 3] → [y = −9].",
+              "diagram_title": "Input-Output Function Machine",
+              "what_to_explain": "Feed any number into the machine rule 2x + 3, and out pops a predictable transformed number.",
+              "timing_and_cue": "Step 3: Trace numbers flowing through the machine step by step.",
+              "easy_analogy": "Like a vending machine where pressing button x delivers a specific snack."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a kirana store where each item has a fixed price tag, just like a term in a polynomial. When you add up different items, you get an algebraic expression whose highest price tag tells you its power level!",
+            "simple_rule_of_thumb": "Count the highest exponent of the variable to find the degree of the polynomial instantly.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -427,7 +445,11 @@
               "search_image_query": "growing square tile pattern stages 1 to 4",
               "search_video_query": "linear number patterns growing tile stages algebra",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 2.4 showing Stage 1 (1 square), Stage 2 (3 squares in L-shape), Stage 3 (5 squares), Stage 4 (7 squares), with +2 arrows between stages and label Stage n → 2n − 1 tiles."
+              "what_to_make": "Draw Fig. 2.4 showing Stage 1 (1 square), Stage 2 (3 squares in L-shape), Stage 3 (5 squares), Stage 4 (7 squares), with +2 arrows between stages and label Stage n → 2n − 1 tiles.",
+              "diagram_title": "Tile Pattern Growth Stages",
+              "what_to_explain": "Every new stage adds exactly two extra squares, maintaining a steady step of 2.",
+              "timing_and_cue": "Step 1: Count squares across stages to spot the +2 jump.",
+              "easy_analogy": "Adding two more bricks to a staircase step for every new floor."
             },
             {
               "concept_title": "Piecewise & Offset Linear Models (Auto-Rickshaw Fare)",
@@ -435,17 +457,30 @@
               "search_image_query": "auto rickshaw linear fare distance table",
               "search_video_query": "word problems linear polynomials class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw table from Example 8 with columns [Distance (km): 1, 2, 3, 4, 5, 6, n (n ≥ 2)] and [Fare (₹): 25, 25, 40, 55, 70, 85, 15n − 5], highlighting constant +15 step from km 2 onward."
+              "what_to_make": "Draw table from Example 8 with columns [Distance (km): 1, 2, 3, 4, 5, 6, n (n ≥ 2)] and [Fare (₹): 25, 25, 40, 55, 70, 85, 15n − 5], highlighting constant +15 step from km 2 onward.",
+              "diagram_title": "Auto Fare Calculation Table",
+              "what_to_explain": "Notice how the first two kilometers share a flat rate before the regular linear meter kicks in.",
+              "timing_and_cue": "Step 2: Circle the flat starting rate versus the changing km rate.",
+              "easy_analogy": "Minimum metro ticket charge covering the first few stations."
             },
             {
               "concept_title": "Linear Growth vs Linear Decay Models",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "linear growth positive slope decay negative slope",
               "search_video_query": "linear growth and linear decay graph class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot two side-by-side rays in Q1: Growth line C(d) = 100 + 60d through (0, 100) and (5, 400) rising upward, and Decay line h(t) = 3 − 0.5t through (0, 3) and (6, 0) sloping downward."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot two side-by-side rays in Q1: Growth line C(d) = 100 + 60d through (0, 100) and (5, 400) upward, and Decay line h(t) = 3 - 0.5t through (0, 3) and (6, 0) downward.",
+              "diagram_title": "Growth and Decay Rays",
+              "what_to_explain": "One line climbs steadily upwards as distance increases while the other slopes downwards as time passes.",
+              "timing_and_cue": "Step 3: Compare upward slope with downward slope side-by-side.",
+              "easy_analogy": "Filling a water tank with a tap versus water draining out through a leak."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of booking an auto-rickshaw where you pay a base flag-down charge plus a fixed amount for every kilometer traveled. That steady jump per kilometer is your constant first difference!",
+            "simple_rule_of_thumb": "If the gap between consecutive steps is constant, it is a linear pattern.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -588,29 +623,46 @@
           "concept_visuals": [
             {
               "concept_title": "Determining y = ax + b from Two Given Points",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "line through two points cartesian graph",
               "search_video_query": "finding equation of line from two points class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot straight line y = 2x + 1 (Fig. 2.5) passing through A(0, 1), (1, 3), and B(3, 7) with labeled coordinates and rise/run triangle showing slope = 2."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot straight line y = 2x + 1 passing through A(0, 1), (1, 3), and B(3, 7) with labeled coordinates and rise/run triangle showing slope = 2.",
+              "diagram_title": "Two-Point Line Construction",
+              "what_to_explain": "Just two fixed milestones on a map are enough to draw the entire straight highway through them.",
+              "timing_and_cue": "Step 1: Plot the two anchor points and connect with a straight ruler line.",
+              "easy_analogy": "Connecting two checkpoints on a hiking trail to find the exact path."
             },
             {
               "concept_title": "Graphing y = ax: Origin Lines, Positive/Negative Slopes & Steepness",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "lines through origin comparing slopes graph",
               "search_video_query": "slope of line y equals ax steepness graph",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = 2x, y = x, and y = (1 ÷ 2)x on one coordinate plane (Fig. 2.9, x: −6 to 6, y: −4 to 4) all intersecting at (0, 0), and separately y = −3x, y = −x, y = (−1 ÷ 3)x (Fig. 2.11)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot y = 2x, y = x, and y = 0.5x on one coordinate plane with x from -6 to 6, y from -4 to 4, all passing through origin, and separately y = -3x, y = -x, y = -0.33x.",
+              "diagram_title": "Origin Lines Family",
+              "what_to_explain": "All these lines pivot around the exact center origin, swinging steeper or shallower like clock hands.",
+              "timing_and_cue": "Step 2: Observe how larger numbers make the line stand up taller.",
+              "easy_analogy": "Opening a book cover wider or narrower from its binding spine."
             },
             {
               "concept_title": "Slope-Intercept Form y = ax + b, Intercepts & Parallel Lines",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "parallel lines same slope different y intercept",
               "search_video_query": "parallel lines slope and y intercept class 9",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot three parallel lines y = 2x − 1, y = 2x + 1, and y = 2x + 5 on the same axes (Fig. 2.13, x: −6 to 6, y: −3 to 6), highlighting y-intercepts (0, −1), (0, 1), and (0, 5)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot three parallel lines y = 2x - 1, y = 2x + 1, and y = 2x + 5 on the same axes with x from -6 to 6, y from -3 to 6, highlighting y-intercepts (0, -1), (0, 1), and (0, 5).",
+              "diagram_title": "Parallel Lines Family",
+              "what_to_explain": "These lines maintain the exact same steepness tilt but start at different heights on the vertical pole.",
+              "timing_and_cue": "Step 3: Notice identical slopes keeping the railway tracks perfectly parallel.",
+              "easy_analogy": "Multiple railway tracks running side-by-side without ever meeting."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Drawing a straight line graph is like mapping out a metro track where the slope tells you how steeply the train climbs and the intercept tells you where the journey begins at station zero.",
+            "simple_rule_of_thumb": "Slope is rise over run, and y-intercept is where the line crosses the vertical axis.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

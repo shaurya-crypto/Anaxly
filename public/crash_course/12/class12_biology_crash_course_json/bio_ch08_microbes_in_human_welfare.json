@@ -1,0 +1,882 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Microbes in Human Welfare",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Household & Fermented Products (LAB, Yeast, Cheese)",
+          "Industrial Bioactive Molecules (Cyclosporin A, Statins, Streptokinase)",
+          "Sewage Treatment Plants (Primary vs Secondary Treatment & BOD)",
+          "Biogas Production (Methanobacterium & Gobar Gas)",
+          "Microbial Biocontrol Agents (Bt, Trichoderma, Baculoviruses)",
+          "Biofertilisers (Rhizobium, Glomus Mycorrhiza, Cyanobacteria)"
+        ],
+        "summary_60s": [
+          "• Household & Industry: Lactic acid bacteria (LAB) convert milk to curd and enrich vitamin B₁₂; Saccharomyces cerevisiae ferments bread dough and malted cereals; Propionibacterium sharmanii produces large CO₂ holes in Swiss cheese.",
+          "• Bioactive Molecules: Penicillin (Penicillium notatum) was the first antibiotic; Streptokinase (Streptococcus) acts as a clot buster; Cyclosporin A (Trichoderma polysporum) is an immunosuppressant; Statins (Monascus purpureus) lower blood cholesterol.",
+          "• Sewage Treatment: Primary treatment uses physical filtration and sedimentation (primary sludge); secondary treatment uses aerobic flocs in aeration tanks to reduce Biochemical Oxygen Demand (BOD) before anaerobic sludge digestion.",
+          "• Biogas: Methanogens such as Methanobacterium grow anaerobically on cellulosic waste and cattle dung (gobar) to produce inflammable biogas rich in CH₄, along with CO₂ and H₂.",
+          "• Biocontrol: Bacillus thuringiensis (Bt) targets butterfly caterpillars, Trichoderma controls root pathogens, and Nucleopolyhedrovirus (baculovirus) offers species-specific insect control in IPM.",
+          "• Biofertilisers: Rhizobium (symbiotic) and Azospirillum or Azotobacter (free-living) fix N₂; Glomus (mycorrhiza) absorbs phosphorus; cyanobacteria (Anabaena, Nostoc, Oscillatoria) enrich paddy fields."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the microbe that produces cyclosporin A and state its medical application.",
+            "answer": "Cyclosporin A is produced by the fungus Trichoderma polysporum and is used as an immunosuppressive agent in organ-transplant patients.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Trichoderma polysporum; 0.5 mark for immunosuppressive agent in organ-transplant patients."
+          },
+          {
+            "question": "How do statins lower blood cholesterol levels, and which microbe produces them?",
+            "answer": "Statins are produced by the yeast Monascus purpureus and act by competitively inhibiting the enzyme responsible for cholesterol synthesis.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Monascus purpureus; 0.5 mark for competitive inhibition of cholesterol-synthesising enzyme."
+          },
+          {
+            "question": "What are flocs in secondary sewage treatment, and how do they affect BOD?",
+            "answer": "Flocs are masses of aerobic bacteria associated with fungal filaments forming mesh-like structures; they consume organic matter in the effluent and significantly reduce BOD.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for definition of flocs; 0.5 mark for organic matter consumption and BOD reduction."
+          },
+          {
+            "question": "Why is Nucleopolyhedrovirus preferred in Integrated Pest Management (IPM) programmes?",
+            "answer": "Nucleopolyhedrovirus is a species-specific, narrow-spectrum baculovirus that has no negative impacts on plants, mammals, birds, fish, or non-target beneficial insects.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for species-specific narrow-spectrum action; 0.5 mark for safety to non-target organisms."
+          },
+          {
+            "question": "Give two benefits a plant derives from a Glomus mycorrhizal association.",
+            "answer": "Glomus absorbs phosphorus from the soil and passes it to the plant, and also confers resistance to root-borne pathogens and tolerance to salinity and drought.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for phosphorus absorption; 0.5 mark for pathogen resistance or salinity and drought tolerance."
+          },
+          {
+            "question": "Name the gas predominantly present in biogas and the group of bacteria responsible for its production.",
+            "answer": "Methane (CH₄) is the predominant gas in biogas, produced by anaerobic bacteria collectively called methanogens (such as Methanobacterium).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for methane (CH₄); 0.5 mark for methanogens or Methanobacterium."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Microbes in Human Welfare\"] --> B[\"Household and Industrial Products\"]\nB --> B1[\"LAB and Curd\"]\nB --> B2[\"Saccharomyces and Bread/Wine\"]\nB --> B3[\"Antibiotics and Bioactive Molecules\"]\nA --> C[\"Sewage Treatment and Biogas\"]\nC --> C1[\"Primary Sedimentation\"]\nC --> C2[\"Secondary Biological Aeration\"]\nC --> C3[\"Anaerobic Digestion and Biogas\"]\nA --> D[\"Biocontrol and Biofertilisers\"]\nD --> D1[\"Bt and Trichoderma\"]\nD --> D2[\"Rhizobium and Mycorrhiza\"]\nD --> D3[\"Cyanobacteria\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Microbes in Household & Industrial Products",
+          "description": "Master everyday microbial fermentations (curd, dough, toddy, cheese) alongside industrial-scale fermentors producing alcoholic beverages, antibiotics, organic acids, enzymes, and high-yield bioactive molecules.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Lactic acid bacteria (LAB) coagulate milk proteins to form curd, enhance vitamin B₁₂ content, and check disease-causing microbes in the stomach.",
+            "Saccharomyces cerevisiae (baker's and brewer's yeast) drives CO₂ release in bread dough and ethanol fermentation in beverages (undistilled wine and beer vs distilled whisky, brandy, and rum).",
+            "Penicillin (discovered by Alexander Fleming from Penicillium notatum and developed by Chain and Florey) pioneered antibiotic therapy against bacterial diseases.",
+            "Industrial microbes yield organic acids (Aspergillus niger, Acetobacter aceti, Clostridium butylicum, Lactobacillus), enzymes (lipases, pectinases, proteases, streptokinase), and bioactive molecules (cyclosporin A, statins)."
+          ],
+          "subtopics": [
+            "8.0 Ubiquity and Culturing of Microbes (Protozoa, Bacteria, Fungi, Viruses, Viroids, Prions; Colonies on Nutritive Media)",
+            "8.1 Microbes in Household Products (Curd by LAB, Dosa & Idli Dough, Bread by Saccharomyces cerevisiae, Toddy, Swiss Cheese & Roquefort Cheese)",
+            "8.2 Microbes in Industrial Products & Fermentors",
+            "8.2.1 Fermented Beverages (Undistilled vs Distilled Alcoholic Drinks)",
+            "8.2.2 Antibiotics (Discovery of Penicillin by Fleming, Chain & Florey; Nobel Prize 1945)",
+            "8.2.3 Chemicals, Enzymes and other Bioactive Molecules (Organic Acids, Lipases, Pectinases, Proteases, Streptokinase, Cyclosporin A, Statins)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lactic Acid Bacteria (LAB)",
+              "definition": "Micro-organisms such as Lactobacillus that grow in milk, produce acids that coagulate and partially digest milk proteins to form curd, and improve nutritional quality by increasing vitamin B₁₂.",
+              "si_units": "N/A (microbial culture)"
+            },
+            {
+              "concept": "Fermentors",
+              "definition": "Very large vessels used in industry to grow microbes on a large scale for synthesising valuable products such as beverages and antibiotics.",
+              "si_units": "m³ or L (vessel volume)"
+            },
+            {
+              "concept": "Antibiotics",
+              "definition": "Chemical substances produced by some microbes that can kill or retard the growth of other disease-causing microbes.",
+              "si_units": "mg or μg (dosage)"
+            },
+            {
+              "concept": "Streptokinase",
+              "definition": "An enzyme produced by the bacterium Streptococcus and modified by genetic engineering, used as a clot buster for removing clots from blood vessels of patients who have undergone myocardial infarction.",
+              "si_units": "IU (enzyme activity)"
+            },
+            {
+              "concept": "Cyclosporin A",
+              "definition": "A bioactive molecule produced by the fungus Trichoderma polysporum that is used as an immunosuppressive agent in organ-transplant patients.",
+              "si_units": "mg (dosage)"
+            },
+            {
+              "concept": "Statins",
+              "definition": "Bioactive molecules produced by the yeast Monascus purpureus that are commercialised as blood-cholesterol lowering agents by competitively inhibiting the enzyme responsible for cholesterol synthesis.",
+              "si_units": "mg (dosage)"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: All fermented alcoholic drinks undergo distillation → Reality: Wine and beer are produced without distillation, whereas whisky, brandy, and rum are produced by distillation of the fermented broth.",
+            "Misconception: Swiss cheese and Roquefort cheese are ripened by the same type of microbe → Reality: Swiss cheese gets large CO₂ holes from the bacterium Propionibacterium sharmanii, while Roquefort cheese is ripened by a specific fungus.",
+            "Misconception: Alexander Fleming alone established the clinical potential of Penicillin → Reality: Fleming discovered Penicillin by chance, while Ernest Chain and Howard Florey established its full potential as an effective antibiotic (all three shared the 1945 Nobel Prize).",
+            "Misconception: Cyclosporin A and Statins are both produced by bacteria → Reality: Cyclosporin A is produced by the fungus Trichoderma polysporum, and statins are produced by the yeast Monascus purpureus."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 1",
+              "problem": "Bacteria cannot be seen with the naked eyes, but these can be seen with the help of a microscope. If you have to carry a sample from your home to your biology laboratory to demonstrate the presence of microbes with the help of a microscope, which sample would you carry and why?",
+              "given": "Need an easily available household sample rich in safe, observable bacteria for microscopic examination.",
+              "formula": "Household inoculum → Curd contains millions of Lactic Acid Bacteria (LAB)",
+              "substitution": "Select a small sample of fresh curd (yoghurt) from home.",
+              "calculation": "Curd contains millions of Lactobacillus (LAB) cells that can be stained and observed directly under a compound microscope.",
+              "finalAnswer": "Curd, because it is readily available at home, safe to handle, and contains millions of Lactic Acid Bacteria (Lactobacillus) easily visible under a microscope.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Microscopic field diagram showing rod-shaped Lactobacillus (LAB) cells alongside coagulated milk casein micelles from a curd smear."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 2",
+              "problem": "Give examples to prove that microbes release gases during metabolism.",
+              "given": "Microbial metabolic pathways in household foods, cheese making, and anaerobic digestion.",
+              "formula": "Fermentation or anaerobic respiration → Gaseous end-products (CO₂, CH₄, H₂)",
+              "substitution": "1. Dosa or idli and bread dough puff up due to CO₂ release. 2. Swiss cheese develops large holes due to CO₂ produced by Propionibacterium sharmanii. 3. Methanogens release CH₄, CO₂, and H₂ in biogas plants.",
+              "calculation": "Each observed physical change (dough rising, cheese holes, gas-holder rising) directly confirms gas evolution during microbial metabolism.",
+              "finalAnswer": "Puffed-up dosa or idli and bread dough (CO₂), large holes in Swiss cheese (CO₂ by Propionibacterium sharmanii), and biogas production (CH₄, CO₂, H₂ by Methanobacterium).",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-column summary table mapping Process (Bread or Idli dough, Swiss cheese, Biogas), Microbe (Saccharomyces cerevisiae, Propionibacterium sharmanii, Methanobacterium), and Gas Released (CO₂, CO₂, CH₄ + CO₂ + H₂)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 3 & Question 4",
+              "problem": "In which food would you find lactic acid bacteria? Mention some of their useful applications. Also name some traditional Indian foods made of wheat, rice, and Bengal gram involving microbes.",
+              "given": "Household dairy and cereal-pulse fermented foods from Section 8.1.",
+              "formula": "LAB in milk → Curd (acids + vitamin B₁₂); Cereal or pulse fermentation → Traditional Indian foods",
+              "substitution": "Food with LAB: Curd. Applications: Coagulates and partially digests milk proteins, increases vitamin B₁₂, checks disease-causing microbes in the stomach. Indian foods: Dosa and idli (rice and black gram), bread or naan or bhature (wheat), dhokla or jalebi (Bengal gram or wheat).",
+              "calculation": "Combine nutritional enrichment (vitamin B₁₂) and gut protection with traditional fermented substrates.",
+              "finalAnswer": "LAB are found in curd; they convert milk to curd, increase vitamin B₁₂, and inhibit gut pathogens. Traditional microbe-fermented foods include dosa and idli (rice), bread and bhature (wheat), and dhokla (Bengal gram).",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table linking substrate (Milk, Rice + Black gram, Wheat flour, Bengal gram) to fermented product (Curd, Idli and Dosa, Bread and Bhature, Dhokla) and microbial benefit."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 5 & Question 6",
+              "problem": "In which way have microbes played a major role in controlling diseases caused by harmful bacteria? Name any two species of fungus which are used in the production of antibiotics.",
+              "given": "Antibiotic action and fungal sources from Section 8.2.2.",
+              "formula": "Antibiotic = Microbial metabolite that kills or retards growth of pathogenic microbes",
+              "substitution": "Microbes produce antibiotics such as Penicillin that treat deadly bacterial diseases like plague, whooping cough (kali khansi), diphtheria (gal ghotu), and leprosy (kusht rog). Fungal species: Penicillium notatum (Penicillin) and Penicillium chrysogenum or Cephalosporium acremonium (Cephalosporin).",
+              "calculation": "Connect antibiotic mechanism (anti = against, bio = life of pathogen) with fungal antibiotic producers.",
+              "finalAnswer": "Microbes produce antibiotics that kill or inhibit pathogenic bacteria (treating plague, diphtheria, whooping cough, leprosy). Two antibiotic-producing fungi are Penicillium notatum and Penicillium chrysogenum (or Cephalosporium acremonium).",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Penicillium notatum → Penicillin secretion → Inhibition of Staphylococci → Clinical use by Chain & Florey → Control of plague, diphtheria, whooping cough, leprosy."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "EXERCISES — Question 12 & Question 14",
+              "problem": "Find out the name of the microbes from which Cyclosporin A and Statins are obtained. Also arrange Biogas, Citric acid, Penicillin, and Curd in decreasing order of importance for human welfare with reasons.",
+              "given": "Bioactive molecules (Section 8.2.3) and four microbial products (Penicillin, Biogas, Curd, Citric acid).",
+              "formula": "Priority order: Life-saving medicine > Renewable energy > Daily nutrition > Industrial food additive",
+              "substitution": "Cyclosporin A: Trichoderma polysporum (fungus). Statins: Monascus purpureus (yeast). Decreasing order: 1. Penicillin (saves millions of lives from fatal bacterial infections) → 2. Biogas (clean renewable fuel from waste, reduces pollution) → 3. Curd (daily nutritious food rich in vitamin B₁₂ and gut-protective LAB) → 4. Citric acid (industrial preservative and flavouring agent).",
+              "calculation": "Rank strictly by impact on survival, energy sustainability, nutrition, and industrial utility.",
+              "finalAnswer": "Cyclosporin A is obtained from Trichoderma polysporum and Statins from Monascus purpureus. Decreasing order of importance: Penicillin > Biogas > Curd > Citric acid.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Ranked comparison table of Penicillin, Biogas, Curd, and Citric acid showing rank (1 to 4), microbial source, and primary welfare role."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are bottled fruit juices bought from the market clearer than those made at home?",
+              "answer": "Market-bought bottled fruit juices are clarified using microbial enzymes called pectinases and proteases."
+            },
+            {
+              "question": "Which enzyme is used in detergent formulations to remove oily stains from laundry?",
+              "answer": "Lipases."
+            },
+            {
+              "question": "Name the bacterium used as a source of the clot-buster streptokinase and explain its clinical use.",
+              "answer": "Streptococcus produces streptokinase (modified by genetic engineering), which is used to dissolve blood clots in patients who have undergone myocardial infarction (heart attack)."
+            },
+            {
+              "question": "Match the organic acid with its microbial producer: Citric acid, Acetic acid, Butyric acid, Lactic acid.",
+              "answer": "Citric acid → Aspergillus niger (fungus); Acetic acid → Acetobacter aceti (bacterium); Butyric acid → Clostridium butylicum (bacterium); Lactic acid → Lactobacillus (bacterium)."
+            },
+            {
+              "question": "What is the role of the small amount of curd added to fresh milk as an inoculum?",
+              "answer": "It acts as a starter containing millions of Lactic Acid Bacteria (LAB) which multiply at suitable temperatures and convert milk into curd."
+            }
+          ],
+          "success_criteria": [
+            "Accurately match all 4 organic acids, 4 enzymes, and 2 bioactive molecules to their exact microbial sources and kingdoms (bacterium vs fungus vs yeast).",
+            "Distinguish undistilled (wine, beer) from distilled (whisky, brandy, rum) fermented beverages.",
+            "Explain the discovery and clinical development of Penicillin (Fleming, Chain, Florey) and the mechanism of statins and cyclosporin A."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like how a spoonful of overnight mother-curd (jamun) transforms lukewarm milk into sweet thick curd by morning, microbes silently ferment our daily idli-dosa batter and produce life-saving medicines in giant industrial tanks.",
+            "simple_rule_of_thumb": "Tiny microbes do big chemistry: they sour milk, raise dough, and manufacture blockbuster drugs.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Lactic acid bacteria (LAB) coagulate milk proteins to form curd, enhance vitamin B₁₂ content, and check disease-causing microbes in the stomach.",
+              "diagram_title": "LAB Action on Milk",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Warm Milk + Starter Culture (LAB)\"] --> B[\"Lactic Acid Production\"]\nB --> C[\"Coagulation of Milk Casein Protein\"]\nC --> D[\"Nutrient-Rich Curd with Boosted Vitamin B₁₂\"]",
+              "what_to_explain": "Notice how the starter culture introduces millions of LAB cells that ferment lactose into lactic acid, curdling the milk and enriching vitamin B₁₂.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like adding a tiny drop of rennet or old curd to set a giant bowl of sweet milk overnight.",
+              "search_image_query": "lactic acid bacteria microscope view",
+              "search_video_query": "animated short video how curd is made by bacteria"
+            },
+            {
+              "concept_title": "Saccharomyces cerevisiae (baker's and brewer's yeast) drives CO₂ release in bread dough and ethanol fermentation in beverages (undistilled wine and beer vs distilled whisky, brandy, and rum).",
+              "diagram_title": "Yeast Fermentation Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Saccharomyces cerevisiae (Yeast)\"] --> B[\"Anaerobic Respiration\"]\nB --> C[\"Bread Dough: CO₂ Trapping → Puffy Bread\"]\nB --> D[\"Beverages: Ethanol Production\"]\nD --> E[\"Undistilled: Wine & Beer\"]\nD --> F[\"Distilled: Whisky, Brandy, Rum\"]",
+              "what_to_explain": "See how single-celled yeast handles sugar differently for baking versus brewing, releasing trapped carbon dioxide gas to make bread fluffy.",
+              "timing_and_cue": "Step 1: Draw flowchart for yeast fermentation branches",
+              "easy_analogy": "Like blowing tiny gas balloons inside bread dough to make it rise like a fluffy sponge cake.",
+              "search_image_query": "saccharomyces cerevisiae budding yeast",
+              "search_video_query": "animated short video yeast fermentation bread and alcohol"
+            },
+            {
+              "concept_title": "Penicillin (discovered by Alexander Fleming from Penicillium notatum and developed by Chain and Florey) pioneered antibiotic therapy against bacterial diseases.",
+              "diagram_title": "Penicillin Discovery and Action",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Penicillium notatum mold\"] --> B[\"Alexander Fleming Observes Staphylococci Inhibition\"]\nB --> C[\"Purification by Chain and Florey\"]\nC --> D[\"Commercial Antibiotic Saving Millions in WWII\"]",
+              "what_to_explain": "Observe how a accidental mold contaminant on a petri dish sparked the entire modern antibiotic revolution.",
+              "timing_and_cue": "Step 1: Outline historical discovery flowchart",
+              "easy_analogy": "Like finding a natural chemical shield produced by one fungus that stops invading enemy bacteria in their tracks.",
+              "search_image_query": "penicillium notatum mold culture",
+              "search_video_query": "animated short video discovery of penicillin alexander fleming"
+            },
+            {
+              "concept_title": "Industrial microbes yield organic acids (Aspergillus niger, Acetobacter aceti, Clostridium butylicum, Lactobacillus), enzymes (lipases, pectinases, proteases, streptokinase), and bioactive molecules (cyclosporin A, statins).",
+              "diagram_title": "Industrial Microbial Products Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Microbe Category | Species Name | Commercial Product | Primary Use\nOrganic Acid | Aspergillus niger | Citric Acid | Food flavoring and preservation\nEnzyme | Streptococcus | Streptokinase | Clot buster for myocardial infarction\nBioactive Molecule | Trichoderma polysporum | Cyclosporin A | Immunosuppressant in organ transplants\nBioactive Molecule | Monascus purpureus | Statins | Blood cholesterol lowering agent",
+              "what_to_explain": "Look at this master classification table linking exact microbial strains to their life-saving commercial extracts.",
+              "timing_and_cue": "Step 1: Display clean product-microbe pairing table",
+              "easy_analogy": "Like a specialized pharmaceutical factory where different microscopic workers produce custom-tailored wonder drugs.",
+              "search_image_query": "aspergillus niger industrial fermentation",
+              "search_video_query": "animated short video industrial microbiology products enzymes"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Microbes in Sewage Treatment & Biogas Production",
+          "description": "Master the two-stage Sewage Treatment Plant (STP) workflow, Biochemical Oxygen Demand (BOD) numericals, activated sludge recycling, and anaerobic biogas generation by methanogens.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Primary treatment is a physical process (sequential filtration and sedimentation) producing primary sludge and primary effluent.",
+            "Secondary (biological) treatment uses aerobic flocs (bacteria + fungal filaments) in aeration tanks to oxidise organic matter and lower BOD.",
+            "BOD is directly proportional to the organic matter and polluting potential of waste water.",
+            "Anaerobic sludge digesters and rural biogas plants rely on methanogens (Methanobacterium) to break down sludge or cattle dung (gobar) into CH₄, CO₂, and H₂."
+          ],
+          "subtopics": [
+            "8.3 Microbes in Sewage Treatment (Municipal Waste-water & STPs)",
+            "Primary Treatment (Sequential Filtration, Grit Sedimentation, Primary Sludge, Supernatant Effluent)",
+            "Secondary or Biological Treatment (Aeration Tanks, Flocs, BOD Reduction, Settling Tank, Activated Sludge, Inoculum Recycling)",
+            "Anaerobic Sludge Digesters & River Action Plans (Ganga Action Plan, Yamuna Action Plan)",
+            "8.4 Microbes in Production of Biogas (Methanogens, Methanobacterium, Rumen of Cattle, Gobar Gas)",
+            "Biogas Plant Design & Indian Institutions (Concrete Tank, Floating Cover, Spent Slurry Fertiliser, IARI & KVIC)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sewage",
+              "definition": "Municipal waste-water generated everyday in cities and towns, containing human excreta as a major component along with large amounts of organic matter and pathogenic microbes.",
+              "si_units": "L or m³ (volume)"
+            },
+            {
+              "concept": "Flocs",
+              "definition": "Masses of aerobic bacteria associated with fungal filaments to form mesh-like structures in aeration tanks during secondary sewage treatment.",
+              "si_units": "N/A (microbial aggregate)"
+            },
+            {
+              "concept": "Biochemical Oxygen Demand (BOD)",
+              "definition": "The amount of oxygen that would be consumed if all the organic matter in one litre of water were oxidised by bacteria; indirectly measures organic matter and polluting potential.",
+              "si_units": "mg/L (milligrams of O₂ per litre)"
+            },
+            {
+              "concept": "Activated Sludge",
+              "definition": "The sediment of bacterial flocs formed in the settling tank after BOD of sewage is significantly reduced; a small part serves as inoculum in the aeration tank and the rest enters anaerobic sludge digesters.",
+              "si_units": "kg or m³"
+            },
+            {
+              "concept": "Methanogens",
+              "definition": "Bacteria (such as Methanobacterium) that grow anaerobically on cellulosic material and produce large amounts of methane (CH₄) along with CO₂ and H₂.",
+              "si_units": "N/A (anaerobic bacteria)"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Higher BOD means cleaner water with more dissolved oxygen → Reality: Higher BOD means more organic matter is present for bacteria to oxidise, indicating higher polluting potential and lower water quality.",
+            "Misconception: Primary sewage treatment involves microbes → Reality: Primary treatment is purely physical (filtration and sedimentation); microbial action occurs in secondary (biological) treatment.",
+            "Misconception: Activated sludge is discarded completely → Reality: A small part of activated sludge is pumped back into the aeration tank as inoculum, while the major part is pumped into anaerobic sludge digesters.",
+            "Misconception: Biogas contains only methane → Reality: Biogas is predominantly methane (CH₄) mixed with carbon dioxide (CO₂) and hydrogen (H₂) (plus trace H₂S in anaerobic sludge digesters)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 7",
+              "problem": "What is sewage? In which way can sewage be harmful to us?",
+              "given": "Municipal waste-water composition and discharge risks from Section 8.3.",
+              "formula": "Untreated sewage → High organic matter + Pathogenic microbes → Water pollution & water-borne diseases",
+              "substitution": "Sewage is municipal waste-water containing human excreta, large amounts of organic matter, and microbes (many pathogenic). Direct discharge into rivers pollutes water bodies, depletes dissolved oxygen (high BOD), and spreads water-borne diseases.",
+              "calculation": "Evaluate both ecological impact (oxygen depletion) and public health impact (pathogen transmission).",
+              "finalAnswer": "Sewage is municipal waste-water rich in human excreta, organic matter, and microbes; if discharged untreated, it pollutes rivers and increases water-borne diseases.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart comparing Untreated Sewage Discharge (River pollution + Water-borne diseases) vs STP Treatment (Safe river release)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 8",
+              "problem": "What is the key difference between primary and secondary sewage treatment?",
+              "given": "Two-stage STP process described in Section 8.3 (PDF page 6).",
+              "formula": "Primary = Physical separation; Secondary = Biological oxidation by aerobic flocs",
+              "substitution": "Primary treatment removes floating debris by sequential filtration and grit by sedimentation (forming primary sludge and effluent). Secondary treatment uses aerobic microbes (flocs) in mechanically agitated aeration tanks to consume organic matter and reduce BOD.",
+              "calculation": "Contrast mechanism, agents involved, and end-products of both stages.",
+              "finalAnswer": "Primary treatment is a physical process (filtration and sedimentation) removing solid debris and grit, whereas secondary treatment is a biological process using aerobic microbial flocs to digest dissolved organic matter and reduce BOD.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2-column comparison table contrasting Primary Treatment (Physical, Filtration & Sedimentation, Primary Sludge) vs Secondary Treatment (Biological, Aerobic Flocs in Aeration Tank, BOD Reduction & Activated Sludge)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 9",
+              "problem": "Do you think microbes can also be used as source of energy? If yes, how?",
+              "given": "Anaerobic digestion of cellulosic waste and cattle dung by methanogens (Section 8.4).",
+              "formula": "Cellulosic bio-waste or Gobar + Methanobacterium (anaerobic) → Biogas (CH₄ + CO₂ + H₂)",
+              "substitution": "Yes. Methanogens such as Methanobacterium grow anaerobically on cellulosic waste and cattle dung (gobar) in a 10–15 feet deep concrete biogas tank, generating inflammable methane-rich biogas used for cooking and lighting.",
+              "calculation": "Anaerobic microbial conversion of organic waste yields combustible CH₄ fuel plus spent slurry fertiliser.",
+              "finalAnswer": "Yes; anaerobic methanogens (such as Methanobacterium) digest cellulosic bio-wastes and cattle dung in biogas plants to produce inflammable biogas (predominantly CH₄) for cooking and lighting.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Cross-section diagram of a typical biogas plant (NCERT Fig 8.8): Dung + Water inlet, 10–15 ft concrete Digester tank, floating Gas-holder rising with CH₄ + CO₂, Gas outlet pipe, and Sludge outlet."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 11",
+              "problem": "Three water samples namely river water, untreated sewage water and secondary effluent discharged from a sewage treatment plant were subjected to BOD test. The samples were labelled A, B and C; but the laboratory attendant did not note which was which. The BOD values of the three samples A, B and C were recorded as 20 mg/L, 8 mg/L and 400 mg/L, respectively. Which sample of the water is most polluted? Can you assign the correct label to each assuming the river water is relatively clean?",
+              "given": "BOD(A) = 20 mg/L, BOD(B) = 8 mg/L, BOD(C) = 400 mg/L; river water is relatively clean.",
+              "formula": "BOD ∝ Organic matter present ∝ Polluting potential",
+              "substitution": "Compare values: 400 mg/L (Sample C) > 20 mg/L (Sample A) > 8 mg/L (Sample B).",
+              "calculation": "Highest BOD (400 mg/L) corresponds to untreated sewage water (Sample C). Intermediate BOD (20 mg/L) corresponds to secondary effluent from STP (Sample A). Lowest BOD (8 mg/L) corresponds to relatively clean river water (Sample B).",
+              "finalAnswer": "Sample C (400 mg/L) is the most polluted. Labels: A = Secondary effluent (20 mg/L), B = River water (8 mg/L), C = Untreated sewage water (400 mg/L).",
+              "unit": "mg/L",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    450
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 8,
+                      "label": "B: River Water (8 mg/L)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 20,
+                      "label": "A: Secondary Effluent (20 mg/L)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 400,
+                      "label": "C: Untreated Sewage (400 mg/L)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart comparing BOD (mg/L) across Sample B (River water = 8 mg/L), Sample A (Secondary effluent = 20 mg/L), and Sample C (Untreated sewage = 400 mg/L)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is a small part of activated sludge pumped back into the aeration tank?",
+              "answer": "It serves as an inoculum of useful aerobic microbes to rapidly seed the incoming primary effluent."
+            },
+            {
+              "question": "Name the three gases produced during anaerobic digestion of sludge in anaerobic sludge digesters.",
+              "answer": "Methane (CH₄), hydrogen sulphide (H₂S), and carbon dioxide (CO₂)."
+            },
+            {
+              "question": "Which two Indian organisations developed the technology of biogas production in India?",
+              "answer": "Indian Agricultural Research Institute (IARI) and Khadi and Village Industries Commission (KVIC)."
+            },
+            {
+              "question": "Why is cattle dung (gobar) ideal for biogas generation?",
+              "answer": "Cattle dung is rich in methanogens (such as Methanobacterium) present in the rumen of cattle where they break down cellulose."
+            },
+            {
+              "question": "Name the two river conservation plans initiated by the Ministry of Environment and Forests to build STPs.",
+              "answer": "Ganga Action Plan and Yamuna Action Plan."
+            }
+          ],
+          "success_criteria": [
+            "Trace the complete STP pipeline from raw sewage → primary sludge and effluent → aeration tank flocs → activated sludge → anaerobic sludge digester.",
+            "Solve BOD-based water pollution comparison problems using the proportionality BOD ∝ Organic matter ∝ Polluting potential.",
+            "Describe the structure and microbial basis of a rural biogas (gobar gas) plant and name IARI and KVIC."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just as a municipal water treatment plant filters dirty city sewage before releasing it safely into a river, wastewater plants use hungry bacterial flocs to clean up organic mess.",
+            "simple_rule_of_thumb": "More organic waste means higher BOD and dirtier water; aerobic bacteria eat this mess to clean it up.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Primary treatment is a physical process (sequential filtration and sedimentation) producing primary sludge and primary effluent.",
+              "diagram_title": "Primary Sewage Treatment Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Raw Municipal Wastewater\"] --> B[\"Sequential Filtration (Floating Debris Removal)\"]\nB --> C[\"Grit Sedimentation (Soil and Pebbles)\"]\nC --> D[\"Primary Sludge (Settled Solids)\"]\nC --> E[\"Primary Effluent (Passed to Secondary Tank)\"]",
+              "what_to_explain": "Notice how primary treatment purely relies on mechanical filtering and settling to separate floating debris and heavy grit.",
+              "timing_and_cue": "Step 1: Flowchart physical separation stages",
+              "easy_analogy": "Like passing dirty muddy kitchen water through a sieve and letting heavy sand settle at the bottom of a bucket.",
+              "search_image_query": "primary sewage treatment plant clarifier",
+              "search_video_query": "animated short video primary sewage treatment process"
+            },
+            {
+              "concept_title": "Secondary (biological) treatment uses aerobic flocs (bacteria + fungal filaments) in aeration tanks to oxidise organic matter and lower BOD.",
+              "diagram_title": "Secondary Aerobic Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Primary Effluent\"] --> B[\"Aeration Tank (Mechanical Agitation & Air Pumping)\"]\nB --> C[\"Growth of Aerobic Flocs (Bacteria + Fungi)\"]\nC --> D[\"Consumption of Organic Matter (BOD Reduction)\"]\nD --> E[\"Settling Tank (Activated Sludge Sedimentation)\"]",
+              "what_to_explain": "See how vigorous aeration pumps oxygen into the tank, letting microbial flocs voraciously feast on dissolved organic pollutants.",
+              "timing_and_cue": "Step 1: Map aeration tank biological digestion",
+              "easy_analogy": "Like an aquarium oxygen pump fueling a swarm of hungry microscopic cleaning fish.",
+              "search_image_query": "activated sludge flocs microscope",
+              "search_video_query": "animated short video secondary biological sewage treatment aeration tank"
+            },
+            {
+              "concept_title": "BOD is directly proportional to the organic matter and polluting potential of waste water.",
+              "diagram_title": "BOD vs Pollution Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Linear relationship showing BOD increasing with organic pollutant concentration.",
+              "what_to_explain": "Observe how Biochemical Oxygen Demand climbs steadily as organic pollutant levels rise in water bodies.",
+              "timing_and_cue": "Step 1: Plot linear BOD graph",
+              "easy_analogy": "Like measuring how much oxygen runners consume when the track gets steeper and heavier with obstacles.",
+              "search_image_query": "biochemical oxygen demand test apparatus",
+              "search_video_query": "animated short video what is bod in wastewater"
+            },
+            {
+              "concept_title": "Anaerobic sludge digesters and rural biogas plants rely on methanogens (Methanobacterium) to break down sludge or cattle dung (gobar) into CH₄, CO₂, and H₂.",
+              "diagram_title": "Biogas Plant Cross-Section",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Cattle Dung Gobar Slurry\"] --> B[\"Anaerobic Sludge Digester Tank\"]\nB --> C[\"Methanobacterium (Methanogens Action)\"]\nC --> D[\"Biogas Production (CH₄ + CO₂ + H₂)\"]\nC --> E[\"Spent Slurry Used as Organic Fertilizer\"]",
+              "what_to_explain": "Watch how methanogenic bacteria thrive without oxygen inside sealed underground concrete tanks, generating clean cooking fuel and rich fertilizer.",
+              "timing_and_cue": "Step 1: Draw biogas plant compartment flowchart",
+              "easy_analogy": "Like a closed organic kitchen composter that traps and cooks with the natural gas bubbles produced inside.",
+              "search_image_query": "gobar gas plant diagram",
+              "search_video_query": "animated short video biogas plant working mechanism"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Microbes as Biocontrol Agents & Biofertilisers",
+          "description": "Explore sustainable organic farming tools: microbial and insect biocontrol agents (Bt, Trichoderma, Baculoviruses, Ladybird, Dragonflies) and nitrogen- or phosphorus-enriching biofertilisers.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Biocontrol relies on natural predation and ecological checks and balances rather than toxic chemical insecticides, pesticides, and weedicides.",
+            "Bacillus thuringiensis (Bt) controls butterfly caterpillars via gut-activated toxin; Bt-cotton expresses the Bt toxin gene.",
+            "Trichoderma (root-ecosystem fungi) controls plant pathogens, while Nucleopolyhedrovirus (baculovirus) provides species-specific, narrow-spectrum insect control ideal for IPM.",
+            "Biofertilisers enrich soil nutrients via bacteria (symbiotic Rhizobium; free-living Azospirillum and Azotobacter), fungi (Glomus mycorrhiza), and cyanobacteria (Anabaena, Nostoc, Oscillatoria)."
+          ],
+          "subtopics": [
+            "8.5 Microbes as Biocontrol Agents (Organic Farming, Biodiversity & Sustainability)",
+            "Predators & Microbial Biocontrol (Ladybird vs Aphids, Dragonflies vs Mosquitoes, Bacillus thuringiensis & Bt-cotton)",
+            "Fungal & Viral Biocontrol (Trichoderma in Root Ecosystems, Baculoviruses / Nucleopolyhedrovirus in IPM)",
+            "8.6 Microbes as Biofertilisers (Bacterial Symbiotic Rhizobium & Free-living Azospirillum, Azotobacter)",
+            "Mycorrhizal Fungi (Glomus: Phosphorus Absorption, Pathogen Resistance, Salinity & Drought Tolerance)",
+            "Cyanobacterial Biofertilisers (Anabaena, Nostoc, Oscillatoria in Paddy Fields)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biocontrol",
+              "definition": "The use of biological methods (relying on natural predation and host-pathogen interactions rather than introduced toxic chemicals) for controlling plant diseases and pests.",
+              "si_units": "N/A (ecological method)"
+            },
+            {
+              "concept": "Baculoviruses (Nucleopolyhedrovirus)",
+              "definition": "Pathogens that attack insects and other arthropods; majority used as biological control agents belong to genus Nucleopolyhedrovirus, offering species-specific, narrow-spectrum insecticidal action with no harm to non-target organisms.",
+              "si_units": "N/A (viral biocontrol)"
+            },
+            {
+              "concept": "Biofertilisers",
+              "definition": "Living organisms (bacteria, fungi, and cyanobacteria) that enrich the nutrient quality of the soil and reduce dependence on chemical fertilisers.",
+              "si_units": "kg N per ha (nutrient enrichment)"
+            },
+            {
+              "concept": "Mycorrhiza",
+              "definition": "A symbiotic association between fungi (many members of genus Glomus) and the roots of higher plants, in which the fungal symbiont absorbs phosphorus from soil and passes it to the plant.",
+              "si_units": "N/A (symbiotic association)"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Organic farmers aim to completely eradicate all insect pests → Reality: Organic farmers believe eradication is both impossible and undesirable, because beneficial predatory and parasitic insects depend on pests as food or hosts.",
+            "Misconception: Bacillus thuringiensis kills all insects indiscriminately → Reality: Bt toxin kills target butterfly caterpillars in their gut while leaving other non-target insects unharmed.",
+            "Misconception: Only Rhizobium fixes atmospheric nitrogen → Reality: Free-living soil bacteria (Azospirillum, Azotobacter) and cyanobacteria (Anabaena, Nostoc, Oscillatoria) also fix atmospheric nitrogen.",
+            "Misconception: Mycorrhizal fungi fix nitrogen for plants → Reality: Glomus mycorrhiza absorbs phosphorus from the soil and passes it to the plant (while receiving carbohydrates from the plant)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Question 10",
+              "problem": "Microbes can be used to decrease the use of chemical fertilisers and pesticides. Explain how this can be accomplished.",
+              "given": "Biocontrol agents (Section 8.5) and biofertilisers (Section 8.6).",
+              "formula": "Biofertilisers replace chemical NPK; Microbial biocontrol replaces chemical pesticides",
+              "substitution": "1. Replacing chemical pesticides: Use Bacillus thuringiensis (Bt) spores against caterpillars, Trichoderma fungi against root plant pathogens, and Nucleopolyhedrovirus against specific insect pests. 2. Replacing chemical fertilisers: Use Rhizobium, Azospirillum, Azotobacter, and cyanobacteria (Anabaena, Nostoc, Oscillatoria) for N₂ fixation, and Glomus mycorrhiza for phosphorus uptake.",
+              "calculation": "Integrate microbial pest suppression with biological nutrient enrichment to eliminate toxic agrochemical runoff.",
+              "finalAnswer": "Chemical pesticides are reduced by using microbial biocontrol agents (Bt, Trichoderma, Nucleopolyhedrovirus), while chemical fertilisers are reduced by applying biofertilisers (Rhizobium, Azotobacter, Azospirillum, Glomus, and cyanobacteria).",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-panel table: Left panel lists Biocontrol Agents (Bt, Trichoderma, Nucleopolyhedrovirus) replacing chemical pesticides; Right panel lists Biofertilisers (Rhizobium, Azotobacter, Glomus, Anabaena) replacing chemical fertilisers."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "EXERCISES — Question 13",
+              "problem": "Find out the role of microbes in the following and discuss it with your teacher: (a) Single cell protein (SCP) (b) Soil.",
+              "given": "Microbial biomass as protein supplement and soil decomposers and biofertilisers.",
+              "formula": "(a) Microbial biomass → Protein-rich food or feed; (b) Soil microbes → Decomposition + Nutrient enrichment",
+              "substitution": "(a) SCP: Microbes such as Spirulina and Methylophilus methylotrophus are grown on industrial or agricultural wastes to yield protein-rich biomass as an alternative human or animal protein source. (b) Soil: Microbes decompose dead organic matter into humus and inorganic nutrients, and biofertilisers (Rhizobium, Azotobacter, cyanobacteria, Glomus) fix N₂ and mobilise phosphorus.",
+              "calculation": "Distinguish nutritional biomass production (SCP) from soil biogeochemical cycling and fertility.",
+              "finalAnswer": "(a) SCP uses high-protein microbial biomass (e.g., Spirulina) to supplement food and feed; (b) Soil microbes decompose organic matter, recycle nutrients, and enrich soil fertility via N₂ fixation and phosphorus absorption.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Dual flowchart showing (a) Microbial culture on waste → SCP biomass → Protein supplement, and (b) Soil microbes → Organic decomposition + N₂ and P enrichment → Fertile soil."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "EXERCISES — Question 15",
+              "problem": "How do biofertilisers enrich the fertility of the soil?",
+              "given": "Three main groups of biofertilisers from Section 8.6 (PDF page 10).",
+              "formula": "Soil Fertility = Biological N₂ Fixation + Phosphorus Mobilisation + Organic Matter Addition",
+              "substitution": "1. Bacteria: Symbiotic Rhizobium in legume root nodules and free-living Azospirillum and Azotobacter fix atmospheric N₂ into organic nitrogenous forms. 2. Fungi: Glomus forms mycorrhiza, absorbing phosphorus from soil for the plant and conferring pathogen, salinity, and drought resistance. 3. Cyanobacteria: Autotrophic Anabaena, Nostoc, and Oscillatoria fix atmospheric N₂ and add organic matter in paddy fields.",
+              "calculation": "Sum the contributions of bacteria (N₂), mycorrhizal fungi (P + stress tolerance), and cyanobacteria (N₂ + humus).",
+              "finalAnswer": "Biofertilisers enrich soil fertility by fixing atmospheric N₂ (Rhizobium, Azospirillum, Azotobacter, Anabaena, Nostoc, Oscillatoria), absorbing phosphorus (Glomus mycorrhiza), and adding organic matter to the soil.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-row table grouping Biofertilisers by Kingdom (Bacteria, Fungi, Cyanobacteria), Examples (Rhizobium, Azotobacter, Azospirillum; Glomus; Anabaena, Nostoc, Oscillatoria), and Soil Enrichment Mechanism."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Which two insects are used in biocontrol to get rid of aphids and mosquitoes, respectively?",
+              "answer": "Ladybird beetles get rid of aphids, and dragonflies get rid of mosquitoes."
+            },
+            {
+              "question": "How are dried spores of Bacillus thuringiensis applied to protect brassicas and fruit trees?",
+              "answer": "Dried spores in sachets are mixed with water and sprayed onto vulnerable plants; when eaten by insect larvae, the toxin is released in the gut and kills the caterpillars."
+            },
+            {
+              "question": "What is the role of Trichoderma species in biological control?",
+              "answer": "Trichoderma species are free-living fungi common in root ecosystems that act as effective biocontrol agents against several plant pathogens."
+            },
+            {
+              "question": "Give two examples of free-living nitrogen-fixing bacteria in soil.",
+              "answer": "Azospirillum and Azotobacter."
+            },
+            {
+              "question": "How do cyanobacteria benefit paddy fields besides fixing atmospheric nitrogen?",
+              "answer": "Blue-green algae (cyanobacteria such as Anabaena, Nostoc, Oscillatoria) also add organic matter to the soil and increase its fertility."
+            }
+          ],
+          "success_criteria": [
+            "Match every biocontrol agent (Ladybird, Dragonfly, Bt, Trichoderma, Nucleopolyhedrovirus) to its exact target pest or pathogen.",
+            "Explain why organic farming preserves pest populations at manageable levels rather than eradicating them.",
+            "Classify biofertilisers into bacteria, fungi (Glomus), and cyanobacteria, specifying the exact nutrient (N₂ vs P) each supplies."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just as an organic farmer releases friendly ladybug beetles to eat harmful aphids off crop leaves instead of spraying poisonous chemical pesticides, nature balances itself.",
+            "simple_rule_of_thumb": "Use living predators, bio-pesticides, and nutrient-fixing microbes to keep soils fertile and chemical-free.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Biocontrol relies on natural predation and ecological checks and balances rather than toxic chemical insecticides, pesticides, and weedicides.",
+              "diagram_title": "Biocontrol vs Chemical Farming",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Chemical Farming | Biocontrol / Organic Farming\nTarget Specificity | Broad spectrum, kills beneficial insects too | Species-specific, highly targeted\nEnvironmental Impact | Toxic residue buildup in food chain | Eco-friendly, natural ecological balance\nSustainability | Degrades soil fertility over time | Sustains long-term soil biodiversity",
+              "what_to_explain": "Compare how chemical pesticides harm entire ecosystems whereas targeted biocontrol preserves beneficial wildlife.",
+              "timing_and_cue": "Step 1: Present comparison table",
+              "easy_analogy": "Like deploying a targeted security guard team instead of blanketing an entire neighborhood with tear gas.",
+              "search_image_query": "ladybug eating aphids biological control",
+              "search_video_query": "animated short video biocontrol agents in agriculture"
+            },
+            {
+              "concept_title": "Bacillus thuringiensis (Bt) controls butterfly caterpillars via gut-activated toxin; Bt-cotton expresses the Bt toxin gene.",
+              "diagram_title": "Bt Toxin Activation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bacillus thuringiensis Inactive Protoxin Crystals\"]\nB[\"Caterpillar Ingests Plant Tissue/Spray\"]\nC[\"Alkaline Gut pH of Insect Solubilizes Crystals\"]\nD[\"Active Toxin Bores Pores in Gut Epithelial Cells\"]\nE[\"Insect Dies of Starvation and Gut Lysis\"]\nA --> B\nB --> C\nC --> D\nD --> E",
+              "what_to_explain": "See the ingenious biochemical trap where harmless bacterial crystals become lethal poisons only inside the alkaline insect gut.",
+              "timing_and_cue": "Step 1: Walk through step-by-step insecticidal activation",
+              "easy_analogy": "Like a sleeping pill that only wakes up and dissolves when it touches a very specific acidic or alkaline stomach juice.",
+              "search_image_query": "bacillus thuringiensis spore crystals",
+              "search_video_query": "animated short video bt cotton mechanism of action"
+            },
+            {
+              "concept_title": "Trichoderma (root-ecosystem fungi) controls plant pathogens, while Nucleopolyhedrovirus (baculovirus) provides species-specific, narrow-spectrum insect control ideal for IPM.",
+              "diagram_title": "Trichoderma and Baculovirus IPM",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Integrated Pest Management (IPM)\"] --> B[\"Trichoderma Fungi (Root Pathogen Suppressor)\"]\nA --> C[\"Nucleopolyhedrovirus / Baculovirus (Species-Specific Insecticide)\"]\nB --> D[\"Protects Plant Roots from Soil-Borne Diseases\"]\nC --> E[\"Targets Specific Pests without Harming Mammals or Birds\"]",
+              "what_to_explain": "Observe how fungal root guardians and targeted viral sprays form the ultimate pillars of safe Integrated Pest Management.",
+              "timing_and_cue": "Step 1: Summarize fungal and viral biocontrol roles",
+              "easy_analogy": "Like installing specialized firewall software that blocks only malicious computer viruses without touching regular files.",
+              "search_image_query": "trichoderma viride colony",
+              "search_video_query": "animated short video baculovirus integrated pest management"
+            },
+            {
+              "concept_title": "Biofertilisers enrich soil nutrients via bacteria (symbiotic Rhizobium; free-living Azospirillum and Azotobacter), fungi (Glomus mycorrhiza), and cyanobacteria (Anabaena, Nostoc, Oscillatoria).",
+              "diagram_title": "Biofertiliser Categories",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Biofertilisers (Nutrient Enrichers)\"] --> B[\"Bacteria (Rhizobium, Azotobacter, Azospirillum - Nitrogen Fixation)\"]\nA --> C[\"Fungi (Glomus Mycorrhiza - Phosphorus Uptake & Drought Resistance)\"]\nA --> D[\"Cyanobacteria (Anabaena, Nostoc - Paddy Field Nitrogen Enrichment)\"]",
+              "what_to_explain": "Look at how diverse microscopic kingdoms cooperate with plant roots to fix nitrogen, absorb phosphorus, and enrich exhausted soils.",
+              "timing_and_cue": "Step 1: Map out biofertiliser microbe branches",
+              "easy_analogy": "Like hiring professional subterranean fertilizer delivery micro-contractors that supply plant roots with free mineral nutrients.",
+              "search_image_query": "rhizobium root nodules legume",
+              "search_video_query": "animated short video biofertilisers nitrogen fixation mycorrhiza"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

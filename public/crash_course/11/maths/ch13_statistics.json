@@ -116,7 +116,8 @@
               "Double: 2² × 5 = 20"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Statistics\"] --> B[\"Session 1: Dispersion, Range & M.D.\"]\nA --> C[\"Session 2: Variance & Standard Deviation\"]\nA --> D[\"Session 3: Scaling, Missing Data & Correction\"]\nB --> B1[\"Range = Max - Min\"]\nB --> B2[\"Mean Deviation about Mean & Median\"]\nB --> B3[\"Inclusive to Continuous Class Boundaries\"]\nC --> C1[\"Variance and SD (Direct & Computational)\"]\nC --> C2[\"Step-Deviation Shortcut\"]\nC --> C3[\"Variance of First n Natural Numbers\"]\nD --> D1[\"Shift-Invariance & Scale-Change Properties\"]\nD --> D2[\"Missing Observations Reconstruction\"]\nD --> D3[\"Data Correction & Omission Protocols\"]"
       },
       "modules": [
         {
@@ -183,9 +184,64 @@
               "search_image_query": "dot plot dispersion batsman A vs batsman B NCERT fig 13.1 13.2",
               "search_video_query": "mean deviation about mean and median class 11 statistics",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Two aligned dot-plots (Figs. 13.1–13.2) on axis 0–120 showing Batsman A (widely scattered 0 to 117) vs Batsman B (tightly bunched 46 to 60), both marked at Mean = Median = 53."
+              "what_to_make": "Two aligned dot-plots (Figs. 13.1–13.2) on axis 0–120 showing Batsman A (widely scattered 0 to 117) vs Batsman B (tightly bunched 46 to 60), both marked at Mean = Median = 53.",
+              "diagram_title": "Batsman Consistency Scatter Plot",
+              "what_to_explain": "Notice how both datasets share the exact same mean of 53, yet Batsman A fluctuates wildly while Batsman B stays tightly grouped.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition about the limits of averages.",
+              "easy_analogy": "Comparing a volatile stock market fund versus a stable fixed deposit that both yield an average 8percent return.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  120
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      53,
+                      0
+                    ],
+                    "to": [
+                      53,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Continuous Grouped M.D.(M) with Median Formula & c.f.",
+              "diagram_title": "Continuous Median and Cumulative Frequency Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Find Total Frequency N\"] --> B[\"Compute N/2 and locate Median Class via c.f.\"]\nB --> C[\"Apply Median Formula: L + ((N/2 - c)/f) * h\"]\nC --> D[\"Compute M.D.(M) = (1/N) * Sum(\"fᵢ * |xᵢ - M|\")\"]",
+              "what_to_explain": "We first locate the median class using cumulative frequency, find the exact median, and then measure deviations from it.",
+              "timing_and_cue": "Step 2: Walk through cumulative frequency calculation before applying the formula.",
+              "easy_analogy": "Finding the exact median house price in a neighborhood by lining up all prices from lowest to highest.",
+              "search_image_query": "cumulative frequency table statistics",
+              "search_video_query": "animated short video continuous median mean deviation"
+            },
+            {
+              "concept_title": "Inclusive-to-Continuous Class Boundary Adjustment (±0.5)",
+              "diagram_title": "Inclusive vs Continuous Class Boundaries",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Inclusive Classes (16-20, 21-25) with gaps against Continuous Boundaries (15.5-20.5, 20.5-25.5) with gap adjustment factor 0.5.",
+              "what_to_explain": "Inclusive classes have gaps between upper and lower limits. We subtract 0.5 from lower limits and add 0.5 to upper limits to make them continuous.",
+              "timing_and_cue": "Step 3: Emphasize boundary correction before calculating midpoints xᵢ.",
+              "easy_analogy": "Joining two puzzle pieces that have a small gap between them by filing down their edges.",
+              "search_image_query": "class boundaries continuous frequency table",
+              "search_video_query": "animated short video inclusive exclusive classes statistics"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine two cricket batsmen who both scored an average of 53 runs across 10 matches. Batsman A scored anywhere from 0 to 117 runs, while Batsman B consistently scored between 46 and 60 runs. Just knowing their average does not reveal how risky Batsman A is compared to the reliable Batsman B!",
+            "simple_rule_of_thumb": "Central tendency tells you where the center is, but dispersion tells you how wildly the data scatters around that center.",
+            "board_flow": "Step 1 Visual: Plot dot diagrams comparing spread -> Step 2 Core Rule: Compute Range and absolute deviations |xᵢ - a| -> Step 3 Example Check: Solve M.D. for discrete frequency distribution."
+          }
         },
         {
           "order_index": 2,
@@ -246,14 +302,69 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Definition Form vs Computational Form of Variance & SD",
+              "diagram_title": "Variance Formulas Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Definition Form: sigma² = (1/N) * Sum(fᵢ * (xᵢ - x̄)²)\"] --> B[\"Algebraic Expansion\"]\nB --> C[\"Computational Form: sigma² = (1/N) * Sum(\"fᵢ * xᵢ²\") - (x̄)²\"]\nC --> D[\"Standard Deviation: sigma = sqrt(\"sigma²\")\"]",
+              "what_to_explain": "The computational form saves us from calculating the mean first for every single data point, reducing decimal calculation errors.",
+              "timing_and_cue": "Step 1: Compare definition versus computational form side-by-side.",
+              "easy_analogy": "Using a shortcut mathematical identity instead of multiplying long brackets manually.",
+              "search_image_query": "variance standard deviation formula flowchart",
+              "search_video_query": "animated short video variance and standard deviation shortcut"
+            },
+            {
               "concept_title": "Step-Deviation Shortcut for Large Continuous Data (yᵢ = (xᵢ − A)/h)",
               "preferred_tool": "draw_table",
               "search_image_query": "step deviation table mean variance standard deviation NCERT table 13.11",
               "search_video_query": "shortcut method variance and standard deviation class 11",
               "diagram_type": "table",
-              "what_to_make": "7-column Step-Deviation Blueprint (Class | fᵢ | xᵢ | yᵢ = (xᵢ − A)/h | yᵢ² | fᵢyᵢ | fᵢyᵢ²) showing Example 12 totals N = 50, ∑fᵢyᵢ = −15, ∑fᵢyᵢ² = 105 feeding directly into x̄, σ², and σ."
+              "what_to_make": "7-column Step-Deviation Blueprint (Class | fᵢ | xᵢ | yᵢ = (xᵢ − A)/h | yᵢ² | fᵢyᵢ | fᵢyᵢ²) showing Example 12 totals N = 50, ∑fᵢyᵢ = −15, ∑fᵢyᵢ² = 105 feeding directly into x̄, σ², and σ.",
+              "diagram_title": "7-Column Step-Deviation Blueprint",
+              "what_to_explain": "By scaling large numbers down into small integers yᵢ using an assumed mean A and class width h, heavy arithmetic becomes mental math.",
+              "timing_and_cue": "Step 2: Trace row by row how large midpoints transform into tiny integers.",
+              "easy_analogy": "Converting large rupee amounts into simpler currency units for quick tallying."
+            },
+            {
+              "concept_title": "Closed-Form Variance of First n Natural Numbers (n² − 1)/12",
+              "diagram_title": "Natural Numbers Variance Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Quadratic growth curve showing variance of first n natural numbers growing as (n² - 1)/12.",
+              "what_to_explain": "As n increases, the variance of natural numbers grows quadratically according to the exact closed-form formula.",
+              "timing_and_cue": "Step 3: Plot the growth curve for n = 1 to 10.",
+              "easy_analogy": "The accelerating spread of parking slots in an expanding linear parking lot.",
+              "search_image_query": "variance natural numbers graph",
+              "search_video_query": "animated short video variance of first n natural numbers",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      8.25
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When calculating Mean Deviation, we take absolute values |xᵢ - a| to avoid negative and positive deviations cancelling out. However, absolute values are messy in calculus and advanced algebra. Squaring the deviations gives us Variance, which handles cancellations smoothly!",
+            "simple_rule_of_thumb": "Variance is the average of squared distances from the mean, and Standard Deviation brings it back to original units by taking the square root.",
+            "board_flow": "Step 1 Visual: Setup computational table -> Step 2 Core Rule: Apply shortcut formula -> Step 3 Example Check: Compute variance of natural numbers."
+          }
         },
         {
           "order_index": 3,
@@ -313,14 +424,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Proof of Shift-Invariance & Scale-Change Laws for Variance",
+              "diagram_title": "Shift and Scale Transformations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Original Data xᵢ with variance sigma²\"] --> B[\"Shift: yᵢ = xᵢ + a -> Variance is unchanged (sigma²)\"]\nA --> C[\"Scale: yᵢ = k * xᵢ -> Variance scales to k² * sigma²\"]\nB --> D[\"Origin shift does not affect spread\"]\nC --> E[\"Multiplication scales spread quadratically\"]",
+              "what_to_explain": "Shifting data slides the entire distribution along the axis without altering the spread, while scaling stretches both the mean and the squared deviations.",
+              "timing_and_cue": "Step 1: Prove shift invariance and scale change with clear algebraic steps.",
+              "easy_analogy": "Shifting temperature scale from Celsius to Fahrenheit adds a constant offset, while converting currency scales values proportionally.",
+              "search_image_query": "variance shift and scale properties",
+              "search_video_query": "animated short video effect of change of origin and scale on variance"
+            },
+            {
+              "concept_title": "Missing-Pair Reconstruction via (x + y)² and (x − y)²",
+              "diagram_title": "Missing Observations Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given Mean and Variance for n items with 2 missing\"] --> B[\"Compute Sum(\"x\") and Sum(\"x²\") to find x + y and x² + y²\"]\nB --> C[\"Use identity (x - y)² = 2(\"x² + y²\") - (x + y)²\"]\nC --> D[\"Solve simultaneous equations for x and y\"]",
+              "what_to_explain": "When two data points are missing, we use the known mean and variance to set up two simultaneous equations for their sum and sum of squares.",
+              "timing_and_cue": "Step 2: Show how algebraic identities unlock missing values.",
+              "easy_analogy": "Solving for two unknown weights on a balanced seesaw using total weight and moment of inertia.",
+              "search_image_query": "missing frequency statistics algebra",
+              "search_video_query": "animated short video missing observations mean variance"
+            },
+            {
               "concept_title": "Error Replacement vs Omission Protocol (Update ∑xᵢ, ∑xᵢ², and n!)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "correcting wrong observations mean standard deviation flowchart",
               "search_video_query": "miscellaneous exercise statistics class 11 wrong observation",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step Recovery Pipeline: [Extract Wrong ∑x = n·x̄ & Wrong ∑x² = n(σ² + x̄²)] → [Branch: Omit (n′ = n − k, subtract wrong & wrong²) OR Replace (n′ = n, −wrong + right & −wrong² + right²)] → [New x̄′ = ∑x′/n′] → [New σ′ = √(∑x′²/n′ − x̄′²)]."
+              "what_to_make": "4-step Recovery Pipeline: [Extract Wrong ∑x = n·x̄ & Wrong ∑x² = n(σ² + x̄²)] → [Branch: Omit (n′ = n − k, subtract wrong & wrong²) OR Replace (n′ = n, −wrong + right & −wrong² + right²)] → [New x̄′ = ∑x′/n′] → [New σ′ = √(∑x′²/n′ − x̄′²)].",
+              "diagram_title": "4-Step Data Recovery Pipeline",
+              "what_to_explain": "When a data entry is misread, we subtract the wrong contribution and add the correct contribution to our running sums before recalculating.",
+              "timing_and_cue": "Step 3: Walk through the exact bookkeeping steps for data correction.",
+              "easy_analogy": "Auditing a ledger book where a wrong expense entry must be subtracted and replaced with the actual invoice amount."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "If everyone in a company gets a flat salary bonus of 5,000 rupees, their average salary increases by 5,000, but do their salary inequalities change? Their spread or variance remains completely unchanged because everyone shifted together!",
+            "simple_rule_of_thumb": "Adding a constant shifts the mean but leaves variance untouched; multiplying by a constant scales variance by the square of that factor.",
+            "board_flow": "Step 1 Visual: Shift and scale laws -> Step 2 Core Rule: Missing pair equations -> Step 3 Example Check: Data correction protocol."
+          }
         }
       ]
     }

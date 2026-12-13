@@ -116,7 +116,8 @@
               "t = 0.015 s (15 ms) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 6: How Forces Affect Motion\"] --> B[\"Session 1: Newton's First Law & Net Force\"]\nA --> C[\"Session 2: Newton's Second Law & F = ma\"]\nD[\"Session 3: Newton's Third Law & Systems\"]\nA --> D\nB --> B1[\"Balanced vs Unbalanced Forces\"]\nB --> B2[\"Friction & Surfaces\"]\nB --> B3[\"Galileo & Inertia\"]\nC --> C1[\"Cart-Pulley Experiments\"]\nC --> C2[\"Impact Safety\"]\nC --> C3[\"Kinematics & v-t Graphs\"]\nD --> D1[\"Third Law Interaction Pairs\"]\nD --> D2[\"Unequal Accelerations\"]\nD --> D3[\"Connected Two-Box System\"]"
       },
       "modules": [
         {
@@ -165,9 +166,42 @@
                 "purpose": "Draw net horizontal force vectors for cases (a) +16 N right, (b) +4 N right, and (c) −4 N left.",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 3], "to": [16, 3], "color": "#ef4444", "label": "(a) Net = 16 N right" },
-                    { "from": [0, 1], "to": [4, 1], "color": "#22c55e", "label": "(b) Net = 4 N right" },
-                    { "from": [0, -1], "to": [-4, -1], "color": "#38bdf8", "label": "(c) Net = 4 N left" }
+                    {
+                      "from": [
+                        0,
+                        3
+                      ],
+                      "to": [
+                        16,
+                        3
+                      ],
+                      "color": "#ef4444",
+                      "label": "(a) Net = 16 N right"
+                    },
+                    {
+                      "from": [
+                        0,
+                        1
+                      ],
+                      "to": [
+                        4,
+                        1
+                      ],
+                      "color": "#22c55e",
+                      "label": "(b) Net = 4 N right"
+                    },
+                    {
+                      "from": [
+                        0,
+                        -1
+                      ],
+                      "to": [
+                        -4,
+                        -1
+                      ],
+                      "color": "#38bdf8",
+                      "label": "(c) Net = 4 N left"
+                    }
                   ]
                 }
               }
@@ -218,7 +252,11 @@
               "search_image_query": "balanced versus unbalanced forces block arrows",
               "search_video_query": "animated short video balanced and unbalanced forces",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 6.6 & Fig. 6.11: Free-body block showing four arrows (Normal ↑ = Gravitational ↓ balanced; Applied → vs Friction ← determining net force) plus collinear addition/subtraction cases."
+              "what_to_make": "Draw Fig. 6.6 & Fig. 6.11: Free-body block showing four arrows (Normal ↑ = Gravitational ↓ balanced; Applied → vs Friction ← determining net force) plus collinear addition/subtraction cases.",
+              "diagram_title": "Free-Body Block and Collinear Forces",
+              "what_to_explain": "Notice how the vertical forces cancel out completely, while the horizontal applied force winning over friction results in a net forward push.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a tug-of-war where equal team sizes result in zero movement, but an extra player pulls victory."
             },
             {
               "concept_title": "Friction on Different Surfaces (Activities 6.1–6.2) & Normal Force",
@@ -226,7 +264,11 @@
               "search_image_query": "coin stack friction surfaces distance table",
               "search_video_query": "animated short video force of friction surfaces",
               "diagram_type": "table",
-              "what_to_make": "Comparison table across 3 surfaces (Rough Wood, Laminated Top, Polished Marble) showing Spring Balance Reading (High → Medium → Low), Stopping Distance (Short → Medium → Long), and Deceleration Rate."
+              "what_to_make": "Comparison table across 3 surfaces (Rough Wood, Laminated Top, Polished Marble) showing Spring Balance Reading (High → Medium → Low), Stopping Distance (Short → Medium → Long), and Deceleration Rate.",
+              "diagram_title": "Surface Friction Comparison Table",
+              "what_to_explain": "Observe how rougher surfaces grab the block tighter, requiring more spring force to slide and stopping it much faster.",
+              "timing_and_cue": "Step 2: Table analysis after activity demonstration",
+              "easy_analogy": "Like running on sandy beach sand versus polished skating rink tiles."
             },
             {
               "concept_title": "Galileo's Thought Experiment & Newton's First Law (Inertia & Graphs)",
@@ -234,9 +276,47 @@
               "search_image_query": "zero net force position velocity graphs",
               "search_video_query": "animated short video newtons first law inertia",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Side-by-side pairs (Figs. 6.15–6.16): Object at Rest (x = const, v = 0) and Constant Velocity (x = vt straight line, v = const horizontal line), both labeled F_net = 0, a = 0."
+              "what_to_make": "Side-by-side pairs (Figs. 6.15–6.16): Object at Rest (x = const, v = 0) and Constant Velocity (x = vt straight line, v = const horizontal line), both labeled F_net = 0, a = 0.",
+              "diagram_title": "Position and Velocity Graphs for Constant Motion",
+              "what_to_explain": "When net force is zero, velocity stays flat and constant forever unless something disturbs it.",
+              "timing_and_cue": "Step 3: Graph correlation with inertia law",
+              "easy_analogy": "Like sliding a puck on an air hockey table where it keeps gliding forever without slowing down.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      5,
+                      null
+                    ]
+                  },
+                  {
+                    "label": "Constant velocity line",
+                    "to": [
+                      5,
+                      5
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine two friends pushing a heavy almirah from opposite sides with equal strength so it doesn't budge; that is a balanced force like your UPI wallet balance staying still when credit equals debit. But the moment one friend stops pushing, the unbalanced force makes it slide across the floor!",
+            "simple_rule_of_thumb": "Balanced forces mean zero net push and zero acceleration; unbalanced forces make things move.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -284,11 +364,30 @@
                 "purpose": "Compare balanced block at 50 N = 50 N friction (0 m shift) versus 55 N − 50 N = 5 N net force moving 0.4 m in 2 s.",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 1], "to": [0.4, 1], "color": "#22c55e", "label": "(ii) F_net = 5 N → +0.4 m in 2 s" }
+                    {
+                      "from": [
+                        0,
+                        1
+                      ],
+                      "to": [
+                        0.4,
+                        1
+                      ],
+                      "color": "#22c55e",
+                      "label": "(ii) F_net = 5 N → +0.4 m in 2 s"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "(i) Balanced 50 N = 50 N → 0 m" },
-                    { "x": 0.4, "y": 1, "label": "s = 0.4 m" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "(i) Balanced 50 N = 50 N → 0 m"
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 1,
+                      "label": "s = 0.4 m"
+                    }
                   ]
                 }
               }
@@ -309,11 +408,37 @@
                 "purpose": "Plot net force vectors across acceleration (+3000 N east), constant velocity (0 N), and deceleration (−3000 N west).",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 2], "to": [3, 2], "color": "#22c55e", "label": "(i) +3000 N East" },
-                    { "from": [0, -2], "to": [-3, -2], "color": "#ef4444", "label": "(iii) −3000 N West" }
+                    {
+                      "from": [
+                        0,
+                        2
+                      ],
+                      "to": [
+                        3,
+                        2
+                      ],
+                      "color": "#22c55e",
+                      "label": "(i) +3000 N East"
+                    },
+                    {
+                      "from": [
+                        0,
+                        -2
+                      ],
+                      "to": [
+                        -3,
+                        -2
+                      ],
+                      "color": "#ef4444",
+                      "label": "(iii) −3000 N West"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "(ii) Constant velocity → F_net = 0 N" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "(ii) Constant velocity → F_net = 0 N"
+                    }
                   ]
                 }
               }
@@ -334,8 +459,30 @@
                 "purpose": "Plot deceleration curve of 2 kg block entering rough patch at u = 10 m s⁻¹ under 10 N opposing force stopping at s = 10 m.",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 1], "to": [10, 1], "color": "#f59e0b", "label": "Stopping distance s = 10 m" },
-                    { "from": [10, 2], "to": [0, 2], "color": "#ef4444", "label": "Opposing F_net = −10 N (a = −5 m s⁻²)" }
+                    {
+                      "from": [
+                        0,
+                        1
+                      ],
+                      "to": [
+                        10,
+                        1
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Stopping distance s = 10 m"
+                    },
+                    {
+                      "from": [
+                        10,
+                        2
+                      ],
+                      "to": [
+                        0,
+                        2
+                      ],
+                      "color": "#ef4444",
+                      "label": "Opposing F_net = −10 N (a = −5 m s⁻²)"
+                    }
                   ]
                 }
               }
@@ -382,11 +529,15 @@
           "concept_visuals": [
             {
               "concept_title": "Experimental Law a = F ÷ m (Activities 6.3–6.4) & Definition of 1 N",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "acceleration versus mass inverse curve constant",
               "search_video_query": "animated short video newtons second law f equals ma",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 6.40: a = 10 ÷ m for m ∈ [1, 5] kg passing through (1, 10), (2, 5), (4, 2.5), (5, 2) alongside the flat F = 10 N force-mass graph."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Fig. 6.40: a = 10 ÷ m for m in [1, 5] kg passing through (1, 10), (2, 5), (4, 2.5), (5, 2) alongside the flat F = 10 N force-mass graph.",
+              "diagram_title": "Acceleration vs Mass Inverse Graph",
+              "what_to_explain": "Notice the downward curve showing that as mass doubles, acceleration drops exactly by half.",
+              "timing_and_cue": "Step 1: Plot points step-by-step on the chalkboard grid.",
+              "easy_analogy": "Pushing an empty shopping cart versus one loaded with heavy bags of rice."
             },
             {
               "concept_title": "Impact-Time Cushioning Applications (Airbags, Cricket Catch, High Jump)",
@@ -394,17 +545,30 @@
               "search_image_query": "airbag cricket catch longer time smaller",
               "search_video_query": "animated short video airbags physics newtons second law",
               "diagram_type": "flowchart",
-              "what_to_make": "Causal chain: Soft Airbag / Pulling Hands Back → Increases Stopping Time Δt → Smaller Deceleration a = Δv ÷ Δt → Smaller Impact Force F = ma → Prevents Injury (contrasted with hard concrete coconut crack)."
+              "what_to_make": "Causal chain: Soft Airbag / Pulling Hands Back → Increases Stopping Time Δt → Smaller Deceleration a = Δv ÷ Δt → Smaller Impact Force F = ma → Prevents Injury (contrasted with hard concrete coconut crack).",
+              "diagram_title": "Impact Force Safety Causal Flow",
+              "what_to_explain": "By spreading the collision over more time, we slash the dangerous impact force down to safe levels.",
+              "timing_and_cue": "Step 2: Draw flowchart boxes outward from the central core rule.",
+              "easy_analogy": "Bending your knees when landing from a high jump instead of landing with stiff legs."
             },
             {
               "concept_title": "Combined Kinematics, v-t Graphs & F = ma Problem Solving",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "sports car velocity time graph three",
               "search_video_query": "animated short video finding force from velocity graph",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 6.21 trapezoidal v-t graph: (0, 0)→(5, 10) labeled F = +3000 N east, (5, 10)→(10, 10) labeled F = 0 N, (10, 10)→(15, 0) labeled F = −3000 N west."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Fig. 6.21 trapezoidal v-t graph: (0, 0)->(5, 10) labeled F = +3000 N east, (5, 10)->(10, 10) labeled F = 0 N, (10, 10)->(15, 0) labeled F = −3000 N west.",
+              "diagram_title": "Trapezoidal Velocity-Time Graph with Force Segments",
+              "what_to_explain": "The slope of each section gives acceleration, which instantly tells us the exact net force acting during that interval.",
+              "timing_and_cue": "Step 3: Analyze slope changes to calculate numerical force values.",
+              "easy_analogy": "Driving a car by accelerating, maintaining cruise control, and finally braking at a red light."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Try throwing a lightweight cricket tennis ball versus a heavy cricket leather ball with the exact same effort; the tennis ball zips away quickly while the heavy ball barely accelerates. Newton's Second Law proves that acceleration depends directly on force and inversely on mass.",
+            "simple_rule_of_thumb": "More push means more acceleration, but more mass slows down that acceleration.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -452,11 +616,37 @@
                 "purpose": "Show equal-and-opposite action-reaction force vectors yielding a_bullet = +20 m s⁻² vs massive gun recoil a_gun = −0.4 m s⁻².",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 1], "to": [20, 1], "color": "#ef4444", "label": "Bullet a = +20 m s⁻²" },
-                    { "from": [0, -1], "to": [-0.4, -1], "color": "#38bdf8", "label": "Gun a = −0.4 m s⁻²" }
+                    {
+                      "from": [
+                        0,
+                        1
+                      ],
+                      "to": [
+                        20,
+                        1
+                      ],
+                      "color": "#ef4444",
+                      "label": "Bullet a = +20 m s⁻²"
+                    },
+                    {
+                      "from": [
+                        0,
+                        -1
+                      ],
+                      "to": [
+                        -0.4,
+                        -1
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Gun a = −0.4 m s⁻²"
+                    }
                   ],
                   "texts": [
-                    { "x": 8, "y": 2.5, "text": "Equal F = ma → Smaller mass accelerates 50× faster" }
+                    {
+                      "x": 8,
+                      "y": 2.5,
+                      "text": "Equal F = ma → Smaller mass accelerates 50× faster"
+                    }
                   ]
                 }
               }
@@ -477,12 +667,28 @@
                 "purpose": "Visualize combined-mass acceleration harmonic rule (a₁a₂) ÷ (a₁ + a₂) smaller than both individual accelerations.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "a₁ (mass m₁)", "value": 6, "color": "#38bdf8" },
-                    { "label": "a₂ (mass m₂)", "value": 3, "color": "#f59e0b" },
-                    { "label": "Combined (m₁+m₂)", "value": 2, "color": "#22c55e" }
+                    {
+                      "label": "a₁ (mass m₁)",
+                      "value": 6,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "a₂ (mass m₂)",
+                      "value": 3,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Combined (m₁+m₂)",
+                      "value": 2,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 6.8, "text": "Example: (6 × 3) ÷ (6 + 3) = 2" }
+                    {
+                      "x": 2,
+                      "y": 6.8,
+                      "text": "Example: (6 × 3) ÷ (6 + 3) = 2"
+                    }
                   ]
                 }
               }
@@ -533,7 +739,11 @@
               "search_image_query": "newtons third law canoe rocket walking",
               "search_video_query": "animated short video newtons third law action reaction",
               "diagram_type": "shape",
-              "what_to_make": "4-panel interaction-pair card (Figs. 6.25–6.30): Walking (foot ← ground; ground → foot), Canoe (paddle ← water; water → paddle), Rocket (engine ↓ gas; gas ↑ rocket), Two Spring Balances reading identical N."
+              "what_to_make": "4-panel interaction-pair card (Figs. 6.25–6.30): Walking (foot ← ground; ground → foot), Canoe (paddle ← water; water → paddle), Rocket (engine ↓ gas; gas ↑ rocket), Two Spring Balances reading identical N.",
+              "diagram_title": "Four-Panel Interaction Pair Schematic",
+              "what_to_explain": "Notice how the arrows point in opposite directions across two different interacting objects.",
+              "timing_and_cue": "Step 1: Sketch all four interaction panels side by side.",
+              "easy_analogy": "Pushing against a wall and feeling the wall push back against your palms."
             },
             {
               "concept_title": "Equal Force but Different Accelerations (Bullet–Gun, Fruit–Earth, Magnet–Compass)",
@@ -541,7 +751,11 @@
               "search_image_query": "equal force unequal acceleration mass comparison",
               "search_video_query": "animated short video gun recoil newtons third law",
               "diagram_type": "table",
-              "what_to_make": "Comparison table for Bullet vs Gun (0.1 kg → 20 m s⁻² vs 5 kg → 0.4 m s⁻²), Papaya vs Earth, and Compass Needle vs Bar Magnet proving equal F produces drastically different a = F ÷ m."
+              "what_to_make": "Comparison table for Bullet vs Gun (0.1 kg → 20 m s⁻² vs 5 kg → 0.4 m s⁻²), Papaya vs Earth, and Compass Needle vs Bar Magnet proving equal F produces drastically different a = F ÷ m.",
+              "diagram_title": "Bullet and Gun Mass Acceleration Comparison Table",
+              "what_to_explain": "Even though the force on both objects is identical, the lighter object flies off while the heavier one barely budges.",
+              "timing_and_cue": "Step 2: Display table to explain why guns recoil differently than bullets fly.",
+              "easy_analogy": "A small child pushing a heavyweight sumo wrestler and getting pushed back much faster."
             },
             {
               "concept_title": "System Approach for Connected Objects: a = F ÷ (m₁ + m₂)",
@@ -549,9 +763,18 @@
               "search_image_query": "two boxes connected string system external",
               "search_video_query": "animated short video connected blocks system forces",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 6.34–6.35: Dashed system boundary enclosing Box 1 (m₁), Box 2 (m₂), and string (internal opposing tensions T cancelled inside), with external pull F →, downward (m₁ + m₂)g, and upward N₁ + N₂."
+              "what_to_make": "Draw Fig. 6.34–6.35: Dashed system boundary enclosing Box 1 (m₁), Box 2 (m₂), and string (internal opposing tensions T cancelled inside), with external pull F →, downward (m₁ + m₂)g, and upward N₁ + N₂.",
+              "diagram_title": "Two-Box Connected System Free-Body Diagram",
+              "what_to_explain": "By treating both boxes as one combined system, internal tensions cancel out so we can easily find overall system acceleration.",
+              "timing_and_cue": "Step 3: Draw dashed system boundary to simplify multi-body problems.",
+              "easy_analogy": "A railway engine pulling multiple bogies connected by heavy coupling chains."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you step out of a small wooden boat onto the riverbank, your foot pushes the boat backward while the boat pushes you forward onto land. Nature never allows a one-sided push; every single force always comes in equal and opposite pairs.",
+            "simple_rule_of_thumb": "Action and reaction forces are equal in magnitude but act on two different bodies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

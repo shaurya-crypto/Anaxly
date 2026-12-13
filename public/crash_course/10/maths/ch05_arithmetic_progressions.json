@@ -125,7 +125,8 @@
               "Compute S₂₄ = 12 × 56 = 672"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 5: Arithmetic Progressions\"] --> B[\"Module 1: Recognising APs\"]\nB --> C[\"Module 2: The nth Term Formula\"]\nC --> D[\"Module 3: Sum of First n Terms\"]\nB1[\"Constant Difference d\"] --> B\nB2[\"Positive, Zero, Negative d\"] --> B\nB3[\"Linear vs Exponential Growth\"] --> B\nC1[\"General Term aₙ\"] --> C\nC2[\"Simultaneous Equations\"] --> C\nC3[\"Divisibility & End Reversal\"] --> C\nD1[\"Sum Formulae Sₙ\"] --> D\nD2[\"Recovery Identity aₙ = Sₙ - Sₙ₋₁\"] --> D\nD3[\"Quadratic Models & Word Problems\"] --> D"
       },
       "modules": [
         {
@@ -205,14 +206,69 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Constant Common Difference Test (aₖ₊₁ − aₖ = d)",
+              "diagram_title": "Consecutive Step Gap Check",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"List: a₁, a₂, a₃, a₄\"] --> B[\"Check a₂ - a₁ = d\"] --> C[\"Check a₃ - a₂ = d\"]\nC --> D[\"Check a₄ - a₃ = d\"]\nD --> E{\"Are all gaps equal?\"}\nE -->|Yes| F[\"It is an AP!\"]\nE -->|No| G[\"Not an AP\"]",
+              "what_to_explain": "Notice how we test every consecutive gap; if the difference remains constant throughout, the sequence qualifies as an Arithmetic Progression.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like checking if every rung on a ladder is spaced exactly 1 foot apart.",
+              "search_image_query": "number sequence stairs gap",
+              "search_video_query": "animated short video arithmetic progression basics"
+            },
+            {
+              "concept_title": "Positive, Negative & Zero Common Differences",
+              "diagram_title": "Three Directions of Common Difference",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Type | Example Sequence | Common Difference (d) | Behavior\nPositive | 2, 5, 8, 11 | d = +3 | Increasing\nNegative | 10, 7, 4, 1 | d = -3 | Decreasing\nZero | 5, 5, 5, 5 | d = 0 | Constant",
+              "what_to_explain": "The common difference can push the sequence up, drag it down, or keep it completely flat depending on its sign.",
+              "timing_and_cue": "Step 2: Present table right after introducing d",
+              "easy_analogy": "Like walking up a hill (positive), walking down into a valley (negative), or standing on a flat road (zero).",
+              "search_image_query": "increasing decreasing constant graph slope",
+              "search_video_query": "animated short video positive negative common difference"
+            },
+            {
               "concept_title": "Linear Growth (AP) vs Exponential Growth (Non-AP)",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "arithmetic progression linear graph vs compound interest",
               "search_video_query": "arithmetic progressions introduction class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot discrete points of an AP (n, 15 + 8(n − 1)) for n = 1..6 lying strictly on a straight line (slope d = 8) alongside non-AP (n, 100(3/4)ⁿ⁻¹) curving nonlinearly."
+              "what_to_make": "Plot discrete points of an AP (n, 15 + 8(n − 1)) for n = 1..6 lying strictly on a straight line (slope d = 8) alongside non-AP (n, 100(3/4)ⁿ⁻¹) curving nonlinearly.",
+              "diagram_title": "Straight Line vs Curved Growth",
+              "what_to_explain": "Look at how the AP grows in straight, perfectly steady steps, whereas compound interest shoots up curved and wild.",
+              "timing_and_cue": "Step 3: Overlay both graphs to contrast linear vs exponential",
+              "easy_analogy": "Climbing a uniform staircase versus riding a rocket ship into the sky.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  60
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      15
+                    ],
+                    "to": [
+                      6,
+                      55
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine saving a fixed ₹50 every single day in your piggy bank like clockwork. That predictable step-by-step staircase climb is exactly what an Arithmetic Progression is!",
+            "simple_rule_of_thumb": "Subtract any term from the one right after it; if the gap is always identical, it is an AP.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -328,9 +384,42 @@
               "search_image_query": "nth term of AP pattern table derivation",
               "search_video_query": "nth term of arithmetic progression class 10",
               "diagram_type": "table",
-              "what_to_make": "Pattern buildup table showing Term Index (1, 2, 3, ..., n), Value (a, a+d, a+2d, ..., a+(n−1)d), and Number of d-jumps (0, 1, 2, ..., n−1) highlighting why multiplier is (n−1) not n."
+              "what_to_make": "Pattern buildup table showing Term Index (1, 2, 3, ..., n), Value (a, a+d, a+2d, ..., a+(n−1)d), and Number of d-jumps (0, 1, 2, ..., n−1) highlighting why multiplier is (n−1) not n.",
+              "diagram_title": "Pattern Buildup of Jumps",
+              "what_to_explain": "Notice how the number of jump intervals is always one less than the term index n.",
+              "timing_and_cue": "Step 1: Build table row by row with student participation",
+              "easy_analogy": "Counting fence posts: 4 posts need only 3 gaps between them."
+            },
+            {
+              "concept_title": "Simultaneous Equations from Two AP Terms",
+              "diagram_title": "Solving Two AP Equations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given two terms: aₘ and aₙ\"] --> B[\"Form two linear equations in a and d\"] --> C[\"Subtract equations to eliminate a\"]\nD[\"Solve for common difference d\"] --> E[\"Substitute d back to find first term a\"]",
+              "what_to_explain": "Two clues give us two equations, locking down both starting point a and step size d uniquely.",
+              "timing_and_cue": "Step 2: Walk through elimination method step by step",
+              "easy_analogy": "Finding two unknown weights on a balance scale using two different packages.",
+              "search_image_query": "simultaneous linear equations steps",
+              "search_video_query": "animated short video solving simultaneous equations AP"
+            },
+            {
+              "concept_title": "Divisibility Counting & Term-from-End Reversal Shortcut",
+              "diagram_title": "Reversing an AP from the End",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Original AP: a, a+d, ..., l\"] --> B[\"Flip Direction\"] --> C[\"New First Term = l\"] --> D[\"New Difference = -d\"] --> E[\"Formula: l - (k - 1)d\"]",
+              "what_to_explain": "Instead of marching forward from the start, we simply turn around at the last term and walk backwards with a negative step.",
+              "timing_and_cue": "Step 3: Demonstrate backward march with a concrete 3-digit number example",
+              "easy_analogy": "Walking backward down a numbered street to count houses from the dead end.",
+              "search_image_query": "backward counting number line",
+              "search_video_query": "animated short video kth term from the end AP"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "If you want to know how many stairs you've climbed to reach the 50th floor, you don't count every single step from scratch—you multiply the step height by 49 jumps!",
+            "simple_rule_of_thumb": "To find the nth term, take the starting value and add (n - 1) jumps of d.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -451,7 +540,23 @@
               "search_image_query": "AP sum formula selection decision flowchart",
               "search_video_query": "sum of n terms of AP class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision flowchart: Given last term l and n? YES → Use Sₙ = (n/2)(a + l); NO, given a, d, n? → Use Sₙ = (n/2)[2a + (n − 1)d]; Given Sₙ as a function of n? → Use a₁ = S₁, aₙ = Sₙ − Sₙ₋₁."
+              "what_to_make": "Decision flowchart: Given last term l and n? YES → Use Sₙ = (n/2)(a + l); NO, given a, d, n? → Use Sₙ = (n/2)[2a + (n − 1)d]; Given Sₙ as a function of n? → Use a₁ = S₁, aₙ = Sₙ − Sₙ₋₁.",
+              "diagram_title": "Decision Flowchart for Sum Formulae",
+              "what_to_explain": "Choose your formula wisely based on whether the final destination l is already in your hands.",
+              "timing_and_cue": "Step 1: Put formula selection guide on board",
+              "easy_analogy": "Choosing between taking a direct highway (a+l formula) or navigating all side streets (2a+... formula)."
+            },
+            {
+              "concept_title": "Extracting General Term from Sum Formula (aₙ = Sₙ − Sₙ₋₁)",
+              "diagram_title": "Peeling Off the Last Term from Total Sum",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total sum up to n: Sₙ\"] --> B[\"Total sum up to n-1: Sₙ₋₁\"]\nB --> C[\"Subtract Sₙ₋₁ from Sₙ\"]\nC --> D[\"Result is exactly the nth term: aₙ\"]",
+              "what_to_explain": "If you know the total weight of all items up to n and subtract the weight up to n-1, only the very last item remains.",
+              "timing_and_cue": "Step 2: Show brick-stack analogy for sum subtraction",
+              "easy_analogy": "Weighing a stack of 10 books, then weighing 9 books, and finding the weight of the 10th book by subtraction.",
+              "search_image_query": "stack of books subtraction math",
+              "search_video_query": "animated short video Sn minus Sn-1 formula"
             },
             {
               "concept_title": "Quadratic Solutions for n & Applied AP Modelling",
@@ -459,9 +564,18 @@
               "search_image_query": "semicircle spiral AP length diagram",
               "search_video_query": "exercise 5.3 question 18 spiral AP",
               "diagram_type": "shape",
-              "what_to_make": "Draw the spiral Fig. 5.4 with alternating centres A and B, semicircles l₁ = π(0.5), l₂ = π(1.0), l₃ = π(1.5), l₄ = π(2.0), showing AP with a = 0.5π and d = 0.5π."
+              "what_to_make": "Draw the spiral Fig. 5.4 with alternating centres A and B, semicircles l₁ = π(0.5), l₂ = π(1.0), l₃ = π(1.5), l₄ = π(2.0), showing AP with a = 0.5π and d = 0.5π.",
+              "diagram_title": "Spiral Semicircles AP Diagram",
+              "what_to_explain": "Real-world problems like spirals and log stacks translate directly into quadratic equations in n.",
+              "timing_and_cue": "Step 3: Sketch spiral curve and write corresponding AP sequence",
+              "easy_analogy": "Winding a tape measure tighter and tighter around a spool."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Legend has it young Gauss added numbers 1 to 100 instantly by pairing opposite ends like matching socks in a laundry pile—genius shortcut!",
+            "simple_rule_of_thumb": "Sum equals half the number of terms times the sum of the first and last terms.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

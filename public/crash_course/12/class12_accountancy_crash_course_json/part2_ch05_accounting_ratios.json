@@ -1,0 +1,1131 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Accounting Ratios",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-11",
+          "2027-01-12",
+          "2027-01-13",
+          "2027-01-14"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Current & Quick Ratio (Transaction Impact)",
+          "Debt-Equity & Interest Coverage Ratio",
+          "Inventory & Trade Receivables Turnover",
+          "Gross Profit, Operating & Net Profit Ratios",
+          "Return on Investment (ROI / ROCE)",
+          "Combined Missing-Figure Ratio Problems"
+        ],
+        "summary_60s": [
+          "Accounting ratios express meaningful mathematical relationships between two figures from financial statements as pure ratios (x : 1), percentages (%), times, or days/months.",
+          "Liquidity ratios (Current Ratio ideal 2 : 1; Quick Ratio ideal 1 : 1) measure short-term solvency; Quick Assets = Current Assets − (Inventories + Prepaid Expenses + Advance Tax).",
+          "Solvency ratios (Debt-Equity ideal 2 : 1, Debt to Capital Employed, Proprietary, Total Assets to Debt, Interest Coverage) evaluate long-term debt-servicing capacity.",
+          "Activity/Turnover ratios (Inventory, Trade Receivables, Trade Payables, Net Assets, Fixed Assets, Working Capital Turnover) measure operational efficiency in times; faster turnover means better resource utilisation.",
+          "Profitability ratios (Gross Profit, Operating, Operating Profit, Net Profit, ROI, RONW, EPS, Book Value per Share, Dividend Payout, P/E) measure earning capacity; Operating Ratio + Operating Profit Ratio = 100%.",
+          "In missing-figure board problems, link Gross Profit Ratio, Inventory Turnover Ratio, and Quick Ratio step-by-step to unlock Cost of Revenue from Operations, Closing Inventory, and Current Assets."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If Current Ratio is 2 : 1, state with reason whether purchase of goods on credit will improve, reduce, or not change the ratio.",
+            "answer": "It will reduce the Current Ratio. Purchasing goods on credit increases both Current Assets (Inventories) and Current Liabilities (Trade Payables) by the same amount; when the initial ratio is greater than 1 : 1, adding an equal amount to numerator and denominator reduces the ratio (e.g., ₹50,000 + ₹10,000 = ₹60,000 and ₹25,000 + ₹10,000 = ₹35,000, giving 1.71 : 1 < 2 : 1).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for stating 'Reduce'; 0.5 mark for showing equal increase in Current Assets and Current Liabilities with numerical verification."
+          },
+          {
+            "question": "Calculate Interest Coverage Ratio if Net Profit after tax is ₹60,000, 15% Long-term Debt is ₹10,00,000, and Tax rate is 40%.",
+            "answer": "Net Profit before Tax = ₹60,000 × 100 ÷ (100 − 40) = ₹1,00,000. Interest on Long-term Debt = 15% of ₹10,00,000 = ₹1,50,000. Net Profit before Interest and Tax (PBIT) = ₹1,00,000 + ₹1,50,000 = ₹2,50,000. Interest Coverage Ratio = ₹2,50,000 ÷ ₹1,50,000 = 1.67 times.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Profit before Tax; 0.5 mark for Interest & PBIT; 1 mark for formula and final answer (1.67 times)."
+          },
+          {
+            "question": "Why are Inventories and Prepaid Expenses excluded while computing Quick Assets?",
+            "answer": "Quick Assets are assets quickly convertible into cash without loss of value. Inventories take time to sell and realise cash, while prepaid expenses and advance tax cannot be converted into cash at all; hence both are excluded from Current Assets to obtain Quick Assets.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for liquidity/time-to-cash of inventories; 0.5 mark for non-convertibility of prepaid expenses into cash."
+          },
+          {
+            "question": "A trader carries an average inventory of ₹40,000 with an Inventory Turnover Ratio of 8 times. If he sells goods at a profit of 20% on Revenue from Operations, find Gross Profit.",
+            "answer": "Cost of Revenue from Operations = 8 × ₹40,000 = ₹3,20,000. Since Gross Profit is 20% on Revenue from Operations, Cost is 80% of Revenue. Revenue from Operations = ₹3,20,000 × 100 ÷ 80 = ₹4,00,000. Gross Profit = ₹4,00,000 − ₹3,20,000 = ₹80,000.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Cost of Revenue (₹3,20,000); 0.5 mark for Revenue (₹4,00,000); 1 mark for Gross Profit (₹80,000)."
+          },
+          {
+            "question": "State the relationship between Operating Ratio and Operating Profit Ratio. If Operating Cost is ₹2,40,000 and Revenue from Operations is ₹3,40,000, find Operating Profit Ratio.",
+            "answer": "Operating Ratio + Operating Profit Ratio = 100%. Operating Ratio = (₹2,40,000 ÷ ₹3,40,000) × 100 = 70.59%. Therefore, Operating Profit Ratio = 100% − 70.59% = 29.41%.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 100% complement identity; 0.5 mark for Operating Ratio (70.59%); 1 mark for Operating Profit Ratio (29.41%)."
+          },
+          {
+            "question": "In Trade Receivables Turnover Ratio, should Trade Debtors be taken before or after deducting Provision for Doubtful Debts? Give reason.",
+            "answer": "Trade Debtors must be taken before deducting Provision for Doubtful Debts (i.e., gross figure), because the purpose of the ratio is to measure the efficiency of collecting total credit sales from debtors, not to estimate realisable value.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 'Before deducting Provision for Doubtful Debts'; 0.5 mark for collection-efficiency rationale."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Accounting Ratios Class 12\"] --> B[\"Module 1 Liquidity Ratios\"]\n  A --> C[\"Module 2 Solvency Ratios\"]\n  A --> D[\"Module 3 Activity Turnover Ratios\"]\n  A --> E[\"Module 4 Profitability Ratios\"]\n  B --> B1[\"Current Ratio 2:1\"]\n  B --> B2[\"Quick Ratio 1:1\"]\n  C --> C1[\"Debt-Equity 2:1\"]\n  C --> C2[\"Interest Coverage\"]\n  D --> D1[\"Inventory Turnover\"]\n  D --> D2[\"Trade Receivables\"]\n  E --> E1[\"Gross Profit Ratio\"]\n  E --> E2[\"Return on Investment ROI\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Introduction, Classification of Ratios & Liquidity Ratios (Current & Quick)",
+          "description": "Covers meaning, objectives, advantages, and limitations of accounting ratios, traditional vs functional classification, and complete computation and transaction-impact analysis of Current Ratio and Quick (Liquid / Acid-Test) Ratio.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "An accounting ratio expresses a meaningful mathematical relationship between two accounting numbers from financial statements as a pure ratio (x : 1), percentage (%), number of times, or fraction.",
+            "Functional classification groups ratios by purpose into four categories: Liquidity Ratios (short-term solvency), Solvency Ratios (long-term solvency), Activity/Turnover Ratios (operational efficiency), and Profitability Ratios (earning capacity).",
+            "Current Ratio = Current Assets ÷ Current Liabilities (ideal benchmark 2 : 1); it measures the safety margin available to meet short-term obligations within 12 months or the operating cycle.",
+            "Quick (Liquid / Acid-Test) Ratio = Quick Assets ÷ Current Liabilities (ideal benchmark 1 : 1), where Quick Assets = Current Assets − (Inventories + Prepaid Expenses + Advance Tax).",
+            "When Current Ratio > 1 : 1, paying a current liability or selling a fixed asset improves the ratio, while purchasing goods on credit reduces it."
+          ],
+          "subtopics": [
+            "5.1 Meaning of Accounting Ratios (Forms of Expression & Meaningful Correlation)",
+            "5.2 Objectives & 5.3 Advantages of Ratio Analysis (SWOT, Intra-firm & Inter-firm Comparison)",
+            "5.4 Limitations of Ratio Analysis (Accounting Data Limitations & Ratio Limitations)",
+            "5.5 Types of Ratios (Traditional vs Functional Classification)",
+            "5.6 Liquidity Ratios: 5.6.1 Current Ratio & 5.6.2 Quick or Liquid Ratio"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Accounting Ratio",
+              "definition": "A mathematical number calculated as a reference to the relationship of two or more meaningfully correlated accounting numbers derived from financial statements.",
+              "si_units": "Pure Ratio (x : 1), Percentage (%), Times, or Fraction"
+            },
+            {
+              "concept": "Current Ratio",
+              "definition": "The proportion of current assets to current liabilities, measuring the degree to which current assets cover short-term obligations.",
+              "si_units": "Pure Ratio (x : 1), Ideal 2 : 1"
+            },
+            {
+              "concept": "Current Assets",
+              "definition": "Assets expected to be realised in cash or consumed within 12 months or the operating cycle, including current investments, inventories, trade receivables, cash and cash equivalents, short-term loans and advances, prepaid expenses, advance tax, and accrued income.",
+              "si_units": "Rupees (₹)"
+            },
+            {
+              "concept": "Current Liabilities",
+              "definition": "Short-term obligations payable within 12 months, including short-term borrowings (e.g., bank overdraft), trade payables (creditors and bills payable), other current liabilities, and short-term provisions.",
+              "si_units": "Rupees (₹)"
+            },
+            {
+              "concept": "Quick (Liquid / Acid-Test) Ratio",
+              "definition": "The ratio of quick (liquid) assets to current liabilities, serving as a stringent supplementary check on immediate liquidity by excluding non-liquid current assets.",
+              "si_units": "Pure Ratio (x : 1), Ideal 1 : 1"
+            },
+            {
+              "concept": "Quick Assets",
+              "definition": "Current assets that are quickly convertible into cash without loss of value, computed as Current Assets − (Inventories + Prepaid Expenses + Advance Tax).",
+              "si_units": "Rupees (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming a very high Current Ratio (e.g., 5 : 1) is always favourable: NCERT explicitly notes that a very high Current Ratio signals heavy investment in current assets and under-utilisation or improper utilisation of resources.",
+            "Including Advance Tax or Prepaid Expenses in Quick Assets: both must be excluded alongside Inventories because they cannot be converted into cash to pay liabilities.",
+            "Thinking Bank Overdraft is excluded from Current Liabilities by default: in NCERT Current and Quick Ratio computations, Short-term borrowings (Bank Overdraft) are included in Current Liabilities.",
+            "Using unrelated accounting numbers to form a ratio (e.g., Purchases to Furniture): a ratio is meaningless unless the two numbers are meaningfully correlated."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 1",
+              "pdf_page": 7,
+              "exact_heading": "Illustration 1",
+              "problem": "Calculate Current Ratio from: Inventories ₹50,000; Trade receivables ₹50,000; Advance tax ₹4,000; Cash and cash equivalents ₹30,000; Trade payables ₹1,00,000; Short-term borrowings (bank overdraft) ₹4,000.",
+              "given": "Inventories = ₹50,000; Trade receivables = ₹50,000; Advance tax = ₹4,000; Cash and cash equivalents = ₹30,000; Trade payables = ₹1,00,000; Short-term borrowings (bank overdraft) = ₹4,000",
+              "formula": "Current Ratio = Current Assets ÷ Current Liabilities",
+              "substitution": "Current Assets = ₹50,000 + ₹50,000 + ₹4,000 + ₹30,000 = ₹1,34,000; Current Liabilities = ₹1,00,000 + ₹4,000 = ₹1,04,000; Current Ratio = ₹1,34,000 ÷ ₹1,04,000",
+              "calculation": "1,34,000 ÷ 1,04,000 = 1.2884... ≈ 1.29",
+              "finalAnswer": "1.29 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Current Ratio = Current Assets (₹1,34,000) ÷ Current Liabilities (₹1,04,000) → 1.29 : 1 (below ideal 2 : 1)"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 2",
+              "pdf_page": 8,
+              "exact_heading": "Illustration 2",
+              "problem": "Calculate Quick Ratio from the information given in Illustration 1 (Current Assets = ₹1,34,000; Inventories = ₹50,000; Advance tax = ₹4,000; Current Liabilities = ₹1,04,000).",
+              "given": "Current Assets = ₹1,34,000; Inventories = ₹50,000; Advance tax = ₹4,000; Current Liabilities = ₹1,04,000",
+              "formula": "Quick Ratio = Quick Assets ÷ Current Liabilities; Quick Assets = Current Assets − (Inventories + Advance tax)",
+              "substitution": "Quick Assets = ₹1,34,000 − (₹50,000 + ₹4,000) = ₹80,000; Quick Ratio = ₹80,000 ÷ ₹1,04,000",
+              "calculation": "80,000 ÷ 1,04,000 = 0.7692... ≈ 0.77",
+              "finalAnswer": "0.77 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Quick Assets = ₹1,34,000 − ₹54,000 (Inventories + Advance tax) = ₹80,000 → ₹80,000 ÷ ₹1,04,000 = 0.77 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 4",
+              "pdf_page": 9,
+              "exact_heading": "Illustration 4",
+              "problem": "X Ltd. has a current ratio of 3.5 : 1 and quick ratio of 2 : 1. If excess of current assets over quick assets represented by inventories is ₹24,000, calculate current assets and current liabilities.",
+              "given": "Current Ratio = 3.5 : 1; Quick Ratio = 2 : 1; Inventories = Current Assets − Quick Assets = ₹24,000",
+              "formula": "Inventories = Current Assets − Quick Assets; Current Assets = 3.5 × Current Liabilities; Quick Assets = 2 × Current Liabilities",
+              "substitution": "Let Current Liabilities = x; then Current Assets = 3.5x and Quick Assets = 2x; ₹24,000 = 3.5x − 2x",
+              "calculation": "1.5x = ₹24,000 → x = ₹24,000 ÷ 1.5 = ₹16,000; Current Assets = 3.5 × ₹16,000 = ₹56,000",
+              "finalAnswer": "Current Liabilities = ₹16,000; Current Assets = ₹56,000",
+              "unit": "Rupees (₹)",
+              "visual_cue": "Gap (3.5x − 2x = 1.5x) = Inventories (₹24,000) → x (CL) = ₹16,000 → CA = 3.5 × ₹16,000 = ₹56,000"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 5",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 5",
+              "problem": "Calculate the current ratio from: Total assets = ₹3,00,000; Non-current liabilities = ₹80,000; Shareholders' Funds = ₹2,00,000; Fixed assets = ₹1,60,000; Non-current Investments = ₹1,00,000.",
+              "given": "Total assets = ₹3,00,000; Non-current liabilities = ₹80,000; Shareholders' Funds = ₹2,00,000; Fixed assets = ₹1,60,000; Non-current Investments = ₹1,00,000",
+              "formula": "Current Assets = Total Assets − Non-Current Assets; Current Liabilities = Total Equity and Liabilities − (Shareholders' Funds + Non-Current Liabilities); Current Ratio = Current Assets ÷ Current Liabilities",
+              "substitution": "Non-Current Assets = ₹1,60,000 + ₹1,00,000 = ₹2,60,000; Current Assets = ₹3,00,000 − ₹2,60,000 = ₹40,000; Current Liabilities = ₹3,00,000 − (₹2,00,000 + ₹80,000) = ₹20,000",
+              "calculation": "Current Ratio = ₹40,000 ÷ ₹20,000 = 2",
+              "finalAnswer": "2 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Balance Sheet identity: Total Assets (₹3,00,000) − NCA (₹2,60,000) = CA (₹40,000); Total L&E (₹3,00,000) − (SF + NCL = ₹2,80,000) = CL (₹20,000) → 2 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 6",
+              "pdf_page": 11,
+              "exact_heading": "Illustration 6",
+              "problem": "The current ratio is 2 : 1. State giving reasons which of the following transactions would improve, reduce and not change the current ratio: (a) Payment of current liability; (b) Purchased goods on credit; (c) Sale of a Computer (Book value ₹4,000) for ₹3,000; (d) Sale of goods costing ₹10,000 for ₹11,000; (e) Payment of unclaimed dividend.",
+              "given": "Initial Current Ratio = 2 : 1; assume Current Assets = ₹50,000 and Current Liabilities = ₹25,000",
+              "formula": "New Current Ratio = New Current Assets ÷ New Current Liabilities",
+              "substitution": "(a) Pay ₹10,000 creditors → ₹40,000 ÷ ₹15,000; (b) Credit purchase ₹10,000 → ₹60,000 ÷ ₹35,000; (c) Sell computer for ₹3,000 → ₹53,000 ÷ ₹25,000; (d) Sell ₹10,000 goods for ₹11,000 → ₹51,000 ÷ ₹25,000; (e) Pay ₹5,000 unclaimed dividend → ₹45,000 ÷ ₹20,000",
+              "calculation": "(a) 2.67 : 1 (Improve); (b) 1.71 : 1 (Reduce); (c) 2.12 : 1 (Improve); (d) 2.04 : 1 (Improve); (e) 2.25 : 1 (Improve)",
+              "finalAnswer": "(a) Improve, (b) Reduce, (c) Improve, (d) Improve, (e) Improve",
+              "unit": "Direction of Change",
+              "visual_cue": "Test with ₹50,000 ÷ ₹25,000 = 2 : 1: equal subtraction improves (> 2), equal addition reduces (< 2), cash inflow from fixed asset or profit improves"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 2",
+              "pdf_page": 42,
+              "exact_heading": "Numerical Question 2",
+              "problem": "From the Balance Sheet of Title Machine Ltd. as at March 31, 2017 (Short-term borrowings ₹6,00,000; Trade payables ₹23,40,000; Short-term provisions ₹60,000; Inventories ₹12,00,000; Trade receivables ₹9,00,000; Cash and cash equivalents ₹2,28,000; Short-term loans and advances ₹72,000), calculate Current Ratio and Liquid Ratio.",
+              "given": "Current Liabilities: Short-term borrowings ₹6,00,000, Trade payables ₹23,40,000, Short-term provisions ₹60,000. Current Assets: Inventories ₹12,00,000, Trade receivables ₹9,00,000, Cash ₹2,28,000, Short-term loans and advances ₹72,000",
+              "formula": "Current Ratio = Current Assets ÷ Current Liabilities; Liquid Ratio = (Current Assets − Inventories) ÷ Current Liabilities",
+              "substitution": "Current Assets = ₹12,00,000 + ₹9,00,000 + ₹2,28,000 + ₹72,000 = ₹24,00,000; Current Liabilities = ₹6,00,000 + ₹23,40,000 + ₹60,000 = ₹30,00,000; Liquid Assets = ₹24,00,000 − ₹12,00,000 = ₹12,00,000",
+              "calculation": "Current Ratio = ₹24,00,000 ÷ ₹30,00,000 = 0.8; Liquid Ratio = ₹12,00,000 ÷ ₹30,00,000 = 0.4",
+              "finalAnswer": "Current Ratio = 0.8 : 1; Liquid Ratio = 0.4 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "CA = ₹24,00,000, CL = ₹30,00,000 → CR = 0.8 : 1; Liquid Assets = ₹12,00,000 → LR = 0.4 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 3",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Question 3",
+              "problem": "Current Ratio is 3.5 : 1. Working Capital is ₹90,000. Calculate the amount of Current Assets and Current Liabilities.",
+              "given": "Current Ratio = 3.5 : 1; Working Capital = ₹90,000",
+              "formula": "Working Capital = Current Assets − Current Liabilities",
+              "substitution": "Let Current Liabilities = x; Current Assets = 3.5x; ₹90,000 = 3.5x − x",
+              "calculation": "2.5x = ₹90,000 → x = ₹90,000 ÷ 2.5 = ₹36,000; Current Assets = 3.5 × ₹36,000 = ₹1,26,000",
+              "finalAnswer": "Current Assets = ₹1,26,000; Current Liabilities = ₹36,000",
+              "unit": "Rupees (₹)",
+              "visual_cue": "Working Capital = 3.5x − 1x = 2.5x = ₹90,000 → CL = ₹36,000 → CA = ₹1,26,000"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Traditional Classification and Functional Classification of accounting ratios.",
+              "answer": "Traditional classification groups ratios by the financial statement from which their variables are drawn: Statement of Profit and Loss Ratios, Balance Sheet Ratios, and Composite Ratios. Functional classification groups ratios by analytical purpose: Liquidity, Solvency, Activity (Turnover), and Profitability Ratios, and is the most commonly used in practice.",
+              "marking_key": "1 mark for Traditional (3 types by statement); 1 mark for Functional (4 types by purpose) and noting Functional is more widely used."
+            },
+            {
+              "question": "State any three limitations of Ratio Analysis arising from the nature of financial statements.",
+              "answer": "1. Limitations of Accounting Data (based on conventions and personal judgements). 2. Ignores Price-level Changes (inflation distorts multi-year comparisons). 3. Ignores Qualitative/Non-monetary Aspects (only monetary figures are reflected).",
+              "marking_key": "1 mark each for any three valid NCERT limitations."
+            },
+            {
+              "question": "What is the significance of the Current Ratio, and what are the risks of it being too high or too low?",
+              "answer": "Current Ratio measures the safety margin of current assets over current liabilities (ideal 2 : 1). A very low ratio risks default on short-term debts and harms creditworthiness; a very high ratio indicates heavy investment in current assets and under-utilisation of resources.",
+              "marking_key": "1 mark for safety margin & 2 : 1 benchmark; 1 mark for risks of too low vs too high."
+            },
+            {
+              "question": "State whether the following statements are True or False (NCERT Test your Understanding – I): (a) Ratios help in comparisons of a firm's results over a number of accounting periods as well as with other business enterprises. (b) A ratio reflects quantitative and qualitative aspects of results.",
+              "answer": "(a) True (intra-firm and inter-firm comparisons). (b) False (ratios reflect only quantitative/monetary aspects and ignore qualitative aspects).",
+              "marking_key": "0.5 mark for (a) True; 0.5 mark for (b) False."
+            }
+          ],
+          "success_criteria": [
+            "Classify any NCERT ratio under Traditional (P&L, Balance Sheet, Composite) and Functional (Liquidity, Solvency, Activity, Profitability) categories.",
+            "Compute Current Ratio and Quick Ratio accurately by excluding Inventories, Prepaid Expenses, and Advance Tax from Quick Assets.",
+            "Solve reverse-algebra problems linking Current Ratio, Quick Ratio, Working Capital, and Inventories.",
+            "Determine whether routine transactions improve, reduce, or leave Current Ratio unchanged using numerical verification."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking your UPI wallet balance before boarding the metro versus your total savings in fixed deposits. Liquidity ratios are like checking if you have enough loose change for today's ticket, not tomorrow's property purchase!",
+            "simple_rule_of_thumb": "Current Ratio ideal is 2:1 and Quick Ratio ideal is 1:1, meaning double the short-term cushion for current debts.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "An accounting ratio expresses a meaningful mathematical relationship between two accounting numbers from financial statements as a pure ratio (x : 1), percentage (%), number of times, or fraction.",
+              "diagram_title": "Forms of Expression",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Financial Statement Numbers\"] --> B[\"Pure Ratio x:1\"]\n  A --> C[\"Percentage %\"]\n  A --> D[\"Number of Times\"]\n  A --> E[\"Fraction\"]",
+              "what_to_explain": "Notice how any two numbers from balance sheets or P&L can be expressed in four different mathematical formats.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like expressing your marks out of total as a percentage or fraction.",
+              "search_image_query": "accounting ratio forms financial statements",
+              "search_video_query": "animated short video accounting ratios introduction"
+            },
+            {
+              "concept_title": "Functional classification groups ratios by purpose into four categories: Liquidity Ratios (short-term solvency), Solvency Ratios (long-term solvency), Activity/Turnover Ratios (operational efficiency), and Profitability Ratios (earning capacity).",
+              "diagram_title": "Functional Classification Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Functional Ratios\"] --> B[\"Liquidity Ratios\"]\n  A --> C[\"Solvency Ratios\"]\n  A --> D[\"Activity Turnover Ratios\"]\n  A --> E[\"Profitability Ratios\"]",
+              "what_to_explain": "We group ratios based on what financial health aspect they measure.",
+              "timing_and_cue": "Step 2: Present classification tree",
+              "easy_analogy": "Like sorting a kirana store into pulses, spices, beverages, and personal care.",
+              "search_image_query": "classification of accounting ratios",
+              "search_video_query": "animated short video types of accounting ratios"
+            },
+            {
+              "concept_title": "Current Ratio = Current Assets ÷ Current Liabilities (ideal benchmark 2 : 1); it measures the safety margin available to meet short-term obligations within 12 months or the operating cycle.",
+              "diagram_title": "Current Ratio Formula & Benchmark",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Component | Amount (Rs.) | Formula Link\nCurrent Assets | 2,00,000 | Numerator\nCurrent Liabilities | 1,00,000 | Denominator\nCurrent Ratio | 2:1 | CA ÷ CL",
+              "what_to_explain": "For every rupee of short-term liability, we maintain two rupees of current assets.",
+              "timing_and_cue": "Step 3: Show table computation",
+              "easy_analogy": "Keeping two cash notes in your pocket for every single coin you owe to your friend.",
+              "search_image_query": "current ratio formula balance sheet",
+              "search_video_query": "animated short video current ratio calculation"
+            },
+            {
+              "concept_title": "Quick (Liquid / Acid-Test) Ratio = Quick Assets ÷ Current Liabilities (ideal benchmark 1 : 1), where Quick Assets = Current Assets − (Inventories + Prepaid Expenses + Advance Tax).",
+              "diagram_title": "Quick Assets Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Current Assets\"] --> B[\"Less: Inventories\"]\n  A --> C[\"Less: Prepaid Expenses\"]\n  A --> D[\"Less: Advance Tax\"]\n  A --> E[\"Quick Assets\"]\n  E --> F[\"Divide by Current Liabilities = Quick Ratio 1:1\"]",
+              "what_to_explain": "We subtract inventory and prepaid expenses because they cannot be turned into cash instantly.",
+              "timing_and_cue": "Step 4: Flowchart deduction",
+              "easy_analogy": "Removing unsold stock from your shop counter when counting emergency ready cash.",
+              "search_image_query": "quick ratio liquid assets formula",
+              "search_video_query": "animated short video quick ratio accounting"
+            },
+            {
+              "concept_title": "When Current Ratio > 1 : 1, paying a current liability or selling a fixed asset improves the ratio, while purchasing goods on credit reduces it.",
+              "diagram_title": "Transaction Impact on Current Ratio",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Transaction Type | Effect on Current Ratio | Reason\nPay Creditors in Cash | Increases | Both CA and CL reduce equally\nPurchase Goods on Credit | Decreases | Both CA and CL increase equally\nSell Fixed Asset for Cash | Increases | CA increases, CL unchanged",
+              "what_to_explain": "Observe how equal subtractions boost a ratio above 1:1 due to mathematical proportion.",
+              "timing_and_cue": "Step 5: Impact analysis table",
+              "easy_analogy": "Paying off your credit card bill immediately lifts your credit health score.",
+              "search_image_query": "effect of transactions on current ratio",
+              "search_video_query": "animated short video current ratio transaction effect"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Solvency Ratios (Debt-Equity, Debt to Capital Employed, Proprietary, Total Assets to Debt & Interest Coverage)",
+          "description": "Covers long-term solvency analysis through Debt-Equity Ratio, Debt to Capital Employed Ratio, Proprietary Ratio, Total Assets to Debt Ratio, Interest Coverage Ratio, and transaction-impact analysis on Debt-Equity Ratio.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Solvency ratios assess the firm's ability to meet long-term contractual obligations (periodic interest and principal repayment).",
+            "Debt-Equity Ratio = Long-term Debts ÷ Shareholders' Funds (safe benchmark 2 : 1); Shareholders' Funds include Share Capital, Reserves & Surplus, Money received against share warrants, and Share application money pending allotment.",
+            "Capital Employed (Net Assets) = Long-term Debts + Shareholders' Funds = Total Assets − Current Liabilities.",
+            "Debt to Capital Employed Ratio = Long-term Debt ÷ Capital Employed; Proprietary Ratio = Shareholders' Funds ÷ Capital Employed (or Total Assets). When both use Capital Employed, Debt to Capital Employed + Proprietary Ratio = 1.",
+            "Total Assets to Debt Ratio = Total Assets ÷ Long-term Debts; Interest Coverage Ratio = Net Profit before Interest and Tax (PBIT) ÷ Interest on Long-term Debts (in times)."
+          ],
+          "subtopics": [
+            "5.7.1 Debt-Equity Ratio & Components of Long-term Debt vs Shareholders' Funds",
+            "5.7.2 Debt to Capital Employed Ratio (Two Approaches)",
+            "5.7.3 Proprietary Ratio & Relationship with Debt to Capital Employed",
+            "5.7.4 Total Assets to Debt Ratio",
+            "5.7.5 Interest Coverage Ratio (Working Back from PAT & Tax Rate)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Debt-Equity Ratio",
+              "definition": "Measures the relationship between long-term external debt and shareholders' funds (equity) to assess degree of indebtedness and lender security.",
+              "si_units": "Pure Ratio (x : 1), Safe 2 : 1"
+            },
+            {
+              "concept": "Shareholders' Funds (Equity)",
+              "definition": "Share Capital (Equity + Preference) + Reserves and Surplus + Money received against share warrants + Share application money pending allotment; alternatively, Non-current Assets + Working Capital − Non-current Liabilities.",
+              "si_units": "Rupees (₹)"
+            },
+            {
+              "concept": "Long-term Debts",
+              "definition": "Non-current liabilities comprising Long-term borrowings + Other long-term liabilities + Long-term provisions.",
+              "si_units": "Rupees (₹)"
+            },
+            {
+              "concept": "Debt to Capital Employed Ratio",
+              "definition": "Ratio of long-term debt to total external and internal long-term funds (Capital Employed = Long-term Debt + Shareholders' Funds = Total Assets − Current Liabilities).",
+              "si_units": "Pure Ratio (x : 1)"
+            },
+            {
+              "concept": "Proprietary Ratio",
+              "definition": "Expresses the relationship of proprietors' (shareholders') funds to Capital Employed (net assets) or Total Assets, showing the share of assets financed by owners.",
+              "si_units": "Pure Ratio (x : 1) or Percentage (%)"
+            },
+            {
+              "concept": "Total Assets to Debt Ratio",
+              "definition": "Measures the extent of coverage of long-term debts by total assets (Total Assets ÷ Long-term Debts).",
+              "si_units": "Pure Ratio (x : 1)"
+            },
+            {
+              "concept": "Interest Coverage Ratio",
+              "definition": "Measures the number of times interest on long-term debts is covered by Net Profit before Interest and Tax (PBIT).",
+              "si_units": "Times"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Total Debts with Long-term Debts: Total Debts = Long-term Debts + Current Liabilities; Debt-Equity Ratio uses ONLY Long-term Debts in the numerator.",
+            "Omitting Share Application Money Pending Allotment or Money Received Against Share Warrants from Shareholders' Funds: NCERT Illustrations 7 and 8 explicitly include both in Equity.",
+            "Computing Interest Coverage Ratio using Net Profit after Tax instead of Net Profit before Interest and Tax: you must first convert PAT to PBT via PAT × 100 ÷ (100 − Tax Rate) and then add back Interest on Long-term Debt.",
+            "Thinking Proprietary Ratio is only computed on Capital Employed: NCERT Illustration 9 computes Proprietary Ratio as Shareholders' Funds ÷ Total Assets (while page 16 also notes Capital Employed as denominator)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 7",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 7",
+              "problem": "From the Balance Sheet of ABC Co. Ltd. (Share capital ₹12,00,000; Reserves & surplus ₹2,00,000; Money received against share warrants ₹1,00,000; Long-term borrowings ₹4,00,000; Other long-term liabilities ₹40,000; Long-term provisions ₹60,000), calculate Debt-Equity Ratio.",
+              "given": "Share capital = ₹12,00,000; Reserves & surplus = ₹2,00,000; Money received against share warrants = ₹1,00,000; Long-term borrowings = ₹4,00,000; Other long-term liabilities = ₹40,000; Long-term provisions = ₹60,000",
+              "formula": "Debt-Equity Ratio = Long-term Debts ÷ Shareholders' Funds (Equity)",
+              "substitution": "Debt = ₹4,00,000 + ₹40,000 + ₹60,000 = ₹5,00,000; Equity = ₹12,00,000 + ₹2,00,000 + ₹1,00,000 = ₹15,00,000; Debt-Equity Ratio = ₹5,00,000 ÷ ₹15,00,000",
+              "calculation": "5,00,000 ÷ 15,00,000 = 0.3333... ≈ 0.33",
+              "finalAnswer": "0.33 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Debt (all 3 Non-current Liabilities = ₹5,00,000) ÷ Equity (including Share Warrants = ₹15,00,000) = 0.33 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 8",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 8",
+              "problem": "Calculate Debt-Equity Ratio from: Share capital ₹8,00,000; Reserves and Surplus ₹1,00,000; Share application money pending allotment ₹2,00,000; Long-term borrowings ₹1,50,000; Current liabilities ₹1,50,000.",
+              "given": "Share capital = ₹8,00,000; Reserves and Surplus = ₹1,00,000; Share application money pending allotment = ₹2,00,000; Long-term borrowings = ₹1,50,000; Current liabilities = ₹1,50,000",
+              "formula": "Debt-Equity Ratio = Long-term Debts ÷ Equity (Shareholders' Funds)",
+              "substitution": "Long-term Debts = ₹1,50,000; Equity = ₹8,00,000 + ₹1,00,000 + ₹2,00,000 = ₹11,00,000; Debt-Equity Ratio = ₹1,50,000 ÷ ₹11,00,000",
+              "calculation": "1,50,000 ÷ 11,00,000 = 0.1363... ≈ 0.136",
+              "finalAnswer": "0.136 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Include Share application money pending allotment (₹2,00,000) in Equity → ₹1,50,000 ÷ ₹11,00,000 = 0.136 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 9",
+              "pdf_page": 17,
+              "exact_heading": "Illustration 9",
+              "problem": "From Balance Sheet (Share capital ₹4,00,000; Reserves & surplus ₹1,00,000; Long-term borrowings ₹1,50,000; Current liabilities ₹50,000; Fixed assets ₹4,00,000; Non-current investments ₹1,00,000; Current assets ₹2,00,000), calculate Debt-Equity, Total Assets to Debt, Proprietary, and Debt to Capital Employed Ratios.",
+              "given": "Shareholders' Funds = ₹5,00,000; Long-term Debt = ₹1,50,000; Current Liabilities = ₹50,000; Total Assets = ₹7,00,000; Capital Employed = ₹6,50,000",
+              "formula": "(i) Debt ÷ Equity; (ii) Total Assets ÷ Long-term Debts; (iii) Shareholders' Funds ÷ Total Assets; (iv) Long-term Debts ÷ Capital Employed",
+              "substitution": "(i) ₹1,50,000 ÷ ₹5,00,000; (ii) ₹7,00,000 ÷ ₹1,50,000; (iii) ₹5,00,000 ÷ ₹7,00,000; (iv) ₹1,50,000 ÷ ₹6,50,000",
+              "calculation": "(i) 0.3 : 1; (ii) 4.67 : 1; (iii) 0.71 : 1; (iv) 0.23 : 1",
+              "finalAnswer": "Debt-Equity = 0.3 : 1; Total Assets to Debt = 4.67 : 1; Proprietary = 0.71 : 1; Debt to Capital Employed = 0.23 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "4-ratio Solvency Dashboard from one Balance Sheet: Equity = ₹5L, Debt = ₹1.5L, Cap Emp = ₹6.5L, Total Assets = ₹7L"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 10",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 10",
+              "problem": "The debt equity ratio of X Ltd. is 0.5 : 1. Which of the following would increase, decrease, or not change the ratio? (i) Further issue of equity shares; (ii) Cash received from debtors; (iii) Sale of goods on cash basis; (iv) Redemption of debentures; (v) Purchase of goods on credit.",
+              "given": "Initial Debt-Equity Ratio = 0.5 : 1; assume Long-term Debt = ₹5,00,000 and Equity = ₹10,00,000",
+              "formula": "New Debt-Equity Ratio = New Long-term Debt ÷ New Equity",
+              "substitution": "(i) Issue ₹1,00,000 equity → ₹5,00,000 ÷ ₹11,00,000; (ii) Cash from debtors → no effect on Debt or Equity; (iii) Cash sale → no effect on Debt or Equity; (iv) Redeem ₹1,00,000 debentures → ₹4,00,000 ÷ ₹10,00,000; (v) Credit purchase → affects only CA and CL",
+              "calculation": "(i) 0.45 : 1 (Decrease); (ii) 0.5 : 1 (No change); (iii) 0.5 : 1 (No change); (iv) 0.4 : 1 (Decrease); (v) 0.5 : 1 (No change)",
+              "finalAnswer": "(i) Decrease, (ii) No change, (iii) No change, (iv) Decrease, (v) No change",
+              "unit": "Direction of Change",
+              "visual_cue": "Current-asset / Current-liability transactions (ii, iii, v) never alter Debt-Equity; issuing equity or redeeming debentures reduces it"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 11",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 11",
+              "problem": "From the following details, calculate Interest Coverage Ratio: Net Profit after tax ₹60,000; 15% Long-term debt ₹10,00,000; Tax rate 40%.",
+              "given": "Net Profit after tax = ₹60,000; 15% Long-term debt = ₹10,00,000; Tax rate = 40%",
+              "formula": "Interest Coverage Ratio = Net Profit before Interest and Tax ÷ Interest on Long-term Debts",
+              "substitution": "Net Profit before tax = ₹60,000 × 100 ÷ (100 − 40) = ₹1,00,000; Interest = 15% of ₹10,00,000 = ₹1,50,000; PBIT = ₹1,00,000 + ₹1,50,000 = ₹2,50,000",
+              "calculation": "Interest Coverage Ratio = ₹2,50,000 ÷ ₹1,50,000 = 1.666... ≈ 1.67",
+              "finalAnswer": "1.67 times",
+              "unit": "Times",
+              "visual_cue": "PAT (₹60,000) → ÷ 0.60 → PBT (₹1,00,000) → + Interest (₹1,50,000) → PBIT (₹2,50,000) ÷ ₹1,50,000 = 1.67 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 7",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Question 7",
+              "problem": "Calculate Debt-Equity Ratio from: Total Assets ₹15,00,000; Current Liabilities ₹6,00,000; Total Debts ₹12,00,000.",
+              "given": "Total Assets = ₹15,00,000; Current Liabilities = ₹6,00,000; Total Debts = ₹12,00,000",
+              "formula": "Long-term Debts = Total Debts − Current Liabilities; Shareholders' Funds = Total Assets − Total Debts; Debt-Equity Ratio = Long-term Debts ÷ Shareholders' Funds",
+              "substitution": "Long-term Debts = ₹12,00,000 − ₹6,00,000 = ₹6,00,000; Shareholders' Funds = ₹15,00,000 − ₹12,00,000 = ₹3,00,000",
+              "calculation": "Debt-Equity Ratio = ₹6,00,000 ÷ ₹3,00,000 = 2",
+              "finalAnswer": "2 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Total Assets (₹15L) = Total Debts (₹12L) + Equity (₹3L); Long-term Debt = Total Debts (₹12L) − CL (₹6L) = ₹6L → 6L ÷ 3L = 2 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 19",
+              "pdf_page": 46,
+              "exact_heading": "Numerical Question 19",
+              "problem": "Calculate (a) Debt-Equity Ratio, (b) Total Assets to Debt Ratio, and (c) Proprietary Ratio from: Equity Share Capital ₹75,000; Share application money pending allotment ₹25,000; General Reserve ₹45,000; Balance in Statement of Profit & Loss ₹30,000; Debentures ₹75,000; Trade Payables ₹40,000; Outstanding Expenses ₹10,000.",
+              "given": "Equity Share Capital = ₹75,000; Share application money pending allotment = ₹25,000; General Reserve = ₹45,000; Balance in P&L = ₹30,000; Debentures = ₹75,000; Trade Payables = ₹40,000; Outstanding Expenses = ₹10,000",
+              "formula": "(a) Long-term Debts ÷ Shareholders' Funds; (b) Total Assets ÷ Long-term Debts; (c) Shareholders' Funds ÷ Total Assets",
+              "substitution": "Shareholders' Funds = ₹75,000 + ₹25,000 + ₹45,000 + ₹30,000 = ₹1,75,000; Long-term Debts = ₹75,000; Current Liabilities = ₹40,000 + ₹10,000 = ₹50,000; Total Assets = Total Equity & Liabilities = ₹1,75,000 + ₹75,000 + ₹50,000 = ₹3,00,000",
+              "calculation": "(a) ₹75,000 ÷ ₹1,75,000 = 0.4285 ≈ 0.43 : 1; (b) ₹3,00,000 ÷ ₹75,000 = 4 : 1; (c) ₹1,75,000 ÷ ₹3,00,000 = 0.5833 ≈ 0.58 : 1",
+              "finalAnswer": "Debt-Equity Ratio = 0.43 : 1; Total Assets to Debt Ratio = 4 : 1; Proprietary Ratio = 0.58 : 1",
+              "unit": "Pure Ratio",
+              "visual_cue": "Sum all liability-side items to get Total Assets = ₹3,00,000; SF = ₹1,75,000; Debt = ₹75,000"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "How does trading on equity relate to Debt-Equity Ratio?",
+              "answer": "While a low Debt-Equity Ratio provides greater security to long-term lenders, greater use of debt (trading on equity) can enhance returns for equity shareholders provided the rate of earnings on capital employed exceeds the rate of interest payable on debt.",
+              "marking_key": "1 mark for lender security vs owner return; 1 mark for condition (ROCE > interest rate)."
+            },
+            {
+              "question": "Explain how Debt to Capital Employed Ratio and Proprietary Ratio complement each other.",
+              "answer": "When both ratios use Capital Employed (Net Assets) as the denominator, Debt to Capital Employed Ratio + Proprietary Ratio = 1 (or 100%). For example, if Debt to Capital Employed is 0.25 : 1 (25%), Proprietary Ratio is 0.75 : 1 (75%).",
+              "marking_key": "1 mark for stating their sum equals 1; 1 mark for brief numerical illustration."
+            },
+            {
+              "question": "Why is Total Assets to Debt Ratio important to long-term lenders?",
+              "answer": "It measures the extent of coverage of long-term debts by total assets. A higher ratio indicates that assets are financed mainly by owners' funds and long-term loans are adequately secured by assets.",
+              "marking_key": "1 mark for asset coverage meaning; 1 mark for interpretation of higher ratio."
+            },
+            {
+              "question": "Given Total Assets = ₹10,00,000, Current Liabilities = ₹2,00,000, and Shareholders' Funds = ₹5,00,000, find Long-term Debt and Debt to Capital Employed Ratio.",
+              "answer": "Capital Employed = Total Assets − Current Liabilities = ₹10,00,000 − ₹2,00,000 = ₹8,00,000. Long-term Debt = Capital Employed − Shareholders' Funds = ₹8,00,000 − ₹5,00,000 = ₹3,00,000. Debt to Capital Employed Ratio = ₹3,00,000 ÷ ₹8,00,000 = 0.375 : 1.",
+              "marking_key": "0.5 mark for Capital Employed; 0.5 mark for Long-term Debt; 1 mark for ratio (0.375 : 1)."
+            }
+          ],
+          "success_criteria": [
+            "Identify all components of Shareholders' Funds (including Share Warrants and Share Application Money Pending Allotment) and Long-term Debts.",
+            "Compute Debt-Equity, Debt to Capital Employed, Proprietary, and Total Assets to Debt Ratios from Balance Sheet extracts.",
+            "Convert Net Profit after Tax to Net Profit before Interest and Tax (PBIT) accurately for Interest Coverage Ratio.",
+            "Predict whether financing or operating transactions increase, decrease, or leave Debt-Equity Ratio unchanged."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Taking a 20-year home loan versus borrowing pocket money from a sibling. Long-term solvency checks whether your property empire can comfortably pay off big multi-year borrowings.",
+            "simple_rule_of_thumb": "Debt-Equity ideal benchmark is 2:1, guarding owners against excessive outside borrowing.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Solvency ratios assess the firm's ability to meet long-term contractual obligations (periodic interest and principal repayment).",
+              "diagram_title": "Long-Term Solvency Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Solvency Analysis\"] --> B[\"Interest Payments\"]\n  A --> C[\"Principal Repayment\"]\n  A --> D[\"Long-Term Creditors Safety\"]",
+              "what_to_explain": "These ratios give comfort to debenture holders and banks lending for 5 to 10 years.",
+              "timing_and_cue": "Step 1: Overview of solvency",
+              "easy_analogy": "Checking a borrower's monthly salary before approving a home loan.",
+              "search_image_query": "solvency ratios long term debt",
+              "search_video_query": "animated short video solvency ratios explained"
+            },
+            {
+              "concept_title": "Debt-Equity Ratio = Long-term Debts ÷ Shareholders' Funds (safe benchmark 2 : 1); Shareholders' Funds include Share Capital, Reserves & Surplus, Money received against share warrants, and Share application money pending allotment.",
+              "diagram_title": "Debt-Equity Components",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Component Category | Items Included | Ratio Placement\nLong-term Debts | Debentures, Long-term Loans, Bonds | Numerator\nShareholders' Funds | Equity Share Capital, Reserves & Surplus | Denominator\nSafe Benchmark | 2 : 1 | Standard Limit",
+              "what_to_explain": "We compare outside borrowed funds against total owner's equity funds.",
+              "timing_and_cue": "Step 2: Table components",
+              "easy_analogy": "Comparing the bank loan on your car against the down payment you paid from savings.",
+              "search_image_query": "debt equity ratio formula balance sheet",
+              "search_video_query": "animated short video debt equity ratio"
+            },
+            {
+              "concept_title": "Capital Employed (Net Assets) = Long-term Debts + Shareholders' Funds = Total Assets − Current Liabilities.",
+              "diagram_title": "Capital Employed Two Approaches",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Capital Employed Net Assets\"] --> B[\"Liability Side: Long-term Debt + Shareholders Funds\"]\n  A --> C[\"Asset Side: Total Assets minus Current Liabilities\"]",
+              "what_to_explain": "Both approaches lead to the exact same permanent capital pool employed in the business.",
+              "timing_and_cue": "Step 3: Two approaches flowchart",
+              "easy_analogy": "Measuring total water in a tank either by adding inlet pipes or subtracting leaks.",
+              "search_image_query": "capital employed formula accounting",
+              "search_video_query": "animated short video capital employed net assets"
+            },
+            {
+              "concept_title": "Debt to Capital Employed Ratio = Long-term Debt ÷ Capital Employed; Proprietary Ratio = Shareholders' Funds ÷ Capital Employed (or Total Assets). When both use Capital Employed, Debt to Capital Employed + Proprietary Ratio = 1.",
+              "diagram_title": "Debt to Capital Employed & Proprietary Ratio Sum",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Line graph showing sum equals 1",
+              "what_to_explain": "Since Capital Employed equals Debt plus Equity, their fractional shares always add up to exactly 1.",
+              "timing_and_cue": "Step 4: Graph relationship",
+              "easy_analogy": "Your pizza shares: debt slice plus equity slice equals 1 full pizza.",
+              "search_image_query": "proprietary ratio debt to capital employed",
+              "search_video_query": "animated short video proprietary ratio calculation",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  1.2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      1,
+                      0.5000000000000001
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Total Assets to Debt Ratio = Total Assets ÷ Long-term Debts; Interest Coverage Ratio = Net Profit before Interest and Tax (PBIT) ÷ Interest on Long-term Debts (in times).",
+              "diagram_title": "Interest Coverage Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Step | Item | Calculation\n1 | Net Profit After Tax & Tax Rate | Given in problem\n2 | Add Back Tax and Interest | Arrive at PBIT\n3 | Divide PBIT by Interest on Long-term Debt | Interest Coverage Ratio in times",
+              "what_to_explain": "We check how many times our operating earnings can cover annual interest commitments.",
+              "timing_and_cue": "Step 5: Working back from PAT table",
+              "easy_analogy": "Checking if your monthly salary is 5 times your monthly EMI.",
+              "search_image_query": "interest coverage ratio formula PBIT",
+              "search_video_query": "animated short video interest coverage ratio"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Activity (Turnover) Ratios (Inventory, Trade Receivables, Trade Payables & Capital / Working Capital Turnover)",
+          "description": "Covers operational efficiency ratios: Inventory Turnover Ratio, Trade Receivables Turnover Ratio & Average Collection Period, Trade Payables Turnover Ratio & Average Payment Period, and Net Assets, Fixed Assets & Working Capital Turnover Ratios.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Activity (Efficiency / Turnover) Ratios measure the speed (in times) at which assets or working capital components are converted into Revenue from Operations.",
+            "Inventory Turnover Ratio = Cost of Revenue from Operations ÷ Average Inventory, where Average Inventory = (Opening Inventory + Closing Inventory) ÷ 2.",
+            "Trade Receivables Turnover Ratio = Net Credit Revenue from Operations ÷ Average Trade Receivables (Debtors + Bills Receivable taken before Provision for Doubtful Debts); Average Collection Period = 365 (or 12) ÷ Trade Receivables Turnover Ratio.",
+            "Trade Payables Turnover Ratio = Net Credit Purchases ÷ Average Trade Payables (Creditors + Bills Payable); Average Payment Period = 365 (or 12) ÷ Trade Payables Turnover Ratio.",
+            "Net Assets (Capital Employed) Turnover = Revenue from Operations ÷ Capital Employed; Fixed Assets Turnover = Net Revenue from Operations ÷ Net Fixed Assets; Working Capital Turnover = Net Revenue from Operations ÷ Working Capital."
+          ],
+          "subtopics": [
+            "5.8.1 Inventory Turnover Ratio (Direct Cost & GP Margin Conversions)",
+            "5.8.2 Trade Receivables Turnover Ratio & Average Collection Period",
+            "5.8.3 Trade Payables Turnover Ratio & Average Payment Period",
+            "5.8.4 Net Assets (Capital Employed), Fixed Assets & Working Capital Turnover Ratios"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Inventory Turnover Ratio",
+              "definition": "Determines the number of times inventory is converted into revenue from operations during an accounting period (Cost of Revenue from Operations ÷ Average Inventory).",
+              "si_units": "Times"
+            },
+            {
+              "concept": "Cost of Revenue from Operations",
+              "definition": "Revenue from Operations − Gross Profit; alternatively, Opening Inventory + Net Purchases + Direct Expenses (Wages, Carriage Inwards) − Closing Inventory.",
+              "si_units": "Rupees (₹)"
+            },
+            {
+              "concept": "Trade Receivables Turnover Ratio",
+              "definition": "Expresses the relationship between Net Credit Revenue from Operations and Average Trade Receivables (Debtors + Bills Receivable before provision for doubtful debts).",
+              "si_units": "Times"
+            },
+            {
+              "concept": "Average Collection Period",
+              "definition": "Average number of days or months taken to collect credit sales from trade receivables, computed as Number of days (365) or months (12) ÷ Trade Receivables Turnover Ratio.",
+              "si_units": "Days or Months"
+            },
+            {
+              "concept": "Trade Payables Turnover Ratio",
+              "definition": "Indicates the pattern of payment to suppliers by dividing Net Credit Purchases by Average Trade Payables (Creditors + Bills Payable).",
+              "si_units": "Times"
+            },
+            {
+              "concept": "Working Capital Turnover Ratio",
+              "definition": "Measures how efficiently working capital is utilised to generate revenue, computed as Net Revenue from Operations ÷ Working Capital (Current Assets − Current Liabilities).",
+              "si_units": "Times"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Revenue from Operations instead of Cost of Revenue from Operations in the numerator of Inventory Turnover Ratio: Inventory is valued at cost, so the numerator must be Cost of Revenue from Operations.",
+            "Dividing closing Trade Receivables or closing Inventory by 2 when opening figures are not given: NCERT Illustration 17 explicitly states that when only year-end figures are available, use the closing figure directly as Average Trade Receivables/Payables without dividing by 2.",
+            "Confusing Gross Profit % on Sales with Gross Profit % on Cost: if GP is 20% on Cost, then Cost = Revenue × 100 ÷ 120; if GP is 20% on Revenue (Sales), then Cost = 80% of Revenue.",
+            "Deducting Provision for Doubtful Debts from Debtors in Trade Receivables Turnover Ratio: always take gross Debtors + Bills Receivable."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 12",
+              "pdf_page": 22,
+              "exact_heading": "Illustration 12",
+              "problem": "Calculate Inventory Turnover Ratio from: Opening Inventory ₹18,000; Closing Inventory ₹22,000; Net purchases ₹46,000; Wages ₹14,000; Revenue from operations ₹80,000; Carriage inwards ₹4,000.",
+              "given": "Opening Inventory = ₹18,000; Closing Inventory = ₹22,000; Net purchases = ₹46,000; Wages = ₹14,000; Carriage inwards = ₹4,000; Revenue from operations = ₹80,000",
+              "formula": "Inventory Turnover Ratio = Cost of Revenue from Operations ÷ Average Inventory",
+              "substitution": "Cost of Revenue from Operations = ₹18,000 + ₹46,000 + ₹14,000 + ₹4,000 − ₹22,000 = ₹60,000; Average Inventory = (₹18,000 + ₹22,000) ÷ 2 = ₹20,000",
+              "calculation": "Inventory Turnover Ratio = ₹60,000 ÷ ₹20,000 = 3",
+              "finalAnswer": "3 times",
+              "unit": "Times",
+              "visual_cue": "Cost of Revenue = Opening + Purchases + Direct Exp − Closing = ₹60,000; Avg Inv = ₹20,000 → 3 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 14",
+              "pdf_page": 23,
+              "exact_heading": "Illustration 14",
+              "problem": "A trader carries an average inventory of ₹40,000. His inventory turnover ratio is 8 times. If he sells goods at a profit of 20% on Revenue from operations, find out the gross profit.",
+              "given": "Average Inventory = ₹40,000; Inventory Turnover Ratio = 8 times; Gross Profit = 20% on Revenue from operations",
+              "formula": "Cost of Revenue from Operations = Inventory Turnover Ratio × Average Inventory; Revenue from Operations = Cost × 100 ÷ (100 − GP%)",
+              "substitution": "Cost of Revenue from Operations = 8 × ₹40,000 = ₹3,20,000; Revenue from Operations = ₹3,20,000 × 100 ÷ 80 = ₹4,00,000; Gross Profit = ₹4,00,000 − ₹3,20,000",
+              "calculation": "Gross Profit = ₹4,00,000 − ₹3,20,000 = ₹80,000",
+              "finalAnswer": "₹80,000",
+              "unit": "Rupees (₹)",
+              "visual_cue": "8 × ₹40,000 = ₹3,20,000 (80% of Sales) → Sales = ₹4,00,000 → GP = ₹80,000"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 15",
+              "pdf_page": 24,
+              "exact_heading": "Illustration 15",
+              "problem": "Calculate Trade Receivables Turnover Ratio from: Total Revenue from operations ₹4,00,000; Cash Revenue from operations 20% of Total Revenue from operations; Trade receivables as at 1.4.2016 ₹40,000; Trade receivables as at 31.3.2017 ₹1,20,000.",
+              "given": "Total Revenue from operations = ₹4,00,000; Cash Revenue = 20% of Total; Opening Trade receivables = ₹40,000; Closing Trade receivables = ₹1,20,000",
+              "formula": "Trade Receivables Turnover Ratio = Net Credit Revenue from Operations ÷ Average Trade Receivables",
+              "substitution": "Cash Revenue = 20% of ₹4,00,000 = ₹80,000; Net Credit Revenue = ₹4,00,000 − ₹80,000 = ₹3,20,000; Average Trade Receivables = (₹40,000 + ₹1,20,000) ÷ 2 = ₹80,000",
+              "calculation": "Trade Receivables Turnover Ratio = ₹3,20,000 ÷ ₹80,000 = 4",
+              "finalAnswer": "4 times",
+              "unit": "Times",
+              "visual_cue": "Credit Revenue = 80% of ₹4,00,000 = ₹3,20,000; Avg TR = ₹80,000 → 4 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 16",
+              "pdf_page": 25,
+              "exact_heading": "Illustration 16",
+              "problem": "Calculate Trade Payables Turnover Ratio from: Credit purchases ₹12,00,000; Creditors on 1.4.2016 ₹3,00,000; Bills Payables on 1.4.2016 ₹1,00,000; Creditors on 31.3.2017 ₹1,30,000; Bills Payables on 31.3.2017 ₹70,000.",
+              "given": "Credit purchases = ₹12,00,000; Opening Creditors = ₹3,00,000; Opening BP = ₹1,00,000; Closing Creditors = ₹1,30,000; Closing BP = ₹70,000",
+              "formula": "Trade Payables Turnover Ratio = Net Credit Purchases ÷ Average Trade Payables",
+              "substitution": "Opening Trade Payables = ₹3,00,000 + ₹1,00,000 = ₹4,00,000; Closing Trade Payables = ₹1,30,000 + ₹70,000 = ₹2,00,000; Average Trade Payables = (₹4,00,000 + ₹2,00,000) ÷ 2 = ₹3,00,000",
+              "calculation": "Trade Payables Turnover Ratio = ₹12,00,000 ÷ ₹3,00,000 = 4",
+              "finalAnswer": "4 times",
+              "unit": "Times",
+              "visual_cue": "Avg TP = (₹4,00,000 + ₹2,00,000) ÷ 2 = ₹3,00,000 → ₹12,00,000 ÷ ₹3,00,000 = 4 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 17",
+              "pdf_page": 26,
+              "exact_heading": "Illustration 17",
+              "problem": "Calculate (i) Trade receivables turnover ratio, (ii) Average collection period, (iii) Trade payable turnover ratio, (iv) Average payment period from: Revenue from Operations ₹8,75,000; Creditors ₹90,000; Bills receivable ₹48,000; Bills payable ₹52,000; Purchases ₹4,20,000; Trade debtors ₹59,000.",
+              "given": "Revenue from Operations = ₹8,75,000; Trade debtors = ₹59,000; Bills receivable = ₹48,000; Purchases = ₹4,20,000; Creditors = ₹90,000; Bills payable = ₹52,000",
+              "formula": "TR Turnover = Net Credit Revenue ÷ Closing TR; Collection Period = 365 ÷ TR Turnover; TP Turnover = Purchases ÷ Closing TP; Payment Period = 365 ÷ TP Turnover",
+              "substitution": "TR = ₹59,000 + ₹48,000 = ₹1,07,000; TR Turnover = ₹8,75,000 ÷ ₹1,07,000; TP = ₹90,000 + ₹52,000 = ₹1,42,000; TP Turnover = ₹4,20,000 ÷ ₹1,42,000",
+              "calculation": "(i) ₹8,75,000 ÷ ₹1,07,000 = 8.18 times; (ii) 365 ÷ 8.18 = 44.62 ≈ 45 days; (iii) ₹4,20,000 ÷ ₹1,42,000 = 2.96 times; (iv) 365 ÷ 2.96 = 123.31 ≈ 123 days",
+              "finalAnswer": "(i) 8.18 times; (ii) 45 days; (iii) 2.96 times; (iv) 123 days",
+              "unit": "Times & Days",
+              "visual_cue": "Only year-end balances given → do NOT divide by 2; use 365 days for collection and payment periods"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 18",
+              "pdf_page": 28,
+              "exact_heading": "Illustration 18",
+              "problem": "Calculate (i) Net assets turnover, (ii) Fixed assets turnover, and (iii) Working capital turnover ratios from: Preference share capital ₹4,00,000; Equity share capital ₹6,00,000; General reserve ₹1,00,000; Balance in Statement of P&L ₹3,00,000; 15% debentures ₹2,00,000; 14% Loan ₹2,00,000; Creditors ₹1,40,000; Bills payable ₹50,000; Outstanding expenses ₹10,000; Fixed assets (Plant ₹8,00,000, Land ₹5,00,000, Motor Car ₹2,00,000, Furniture ₹1,00,000); Current assets (Inventory ₹1,80,000, Debtors ₹1,10,000, Bank ₹80,000, Cash ₹30,000); Revenue from operations ₹30,00,000.",
+              "given": "Revenue from Operations = ₹30,00,000; Share Capital = ₹10,00,000; Reserves & Surplus = ₹4,00,000; Long-term Debts = ₹4,00,000; Fixed Assets = ₹16,00,000; Current Assets = ₹4,00,000; Current Liabilities = ₹2,00,000",
+              "formula": "Net Assets Turnover = Revenue ÷ Capital Employed; Fixed Assets Turnover = Revenue ÷ Fixed Assets; Working Capital Turnover = Revenue ÷ Working Capital",
+              "substitution": "Capital Employed = ₹10,00,000 + ₹4,00,000 + ₹4,00,000 = ₹18,00,000; Fixed Assets = ₹16,00,000; Working Capital = ₹4,00,000 − ₹2,00,000 = ₹2,00,000",
+              "calculation": "(i) ₹30,00,000 ÷ ₹18,00,000 = 1.67 times; (ii) ₹30,00,000 ÷ ₹16,00,000 = 1.88 times; (iii) ₹30,00,000 ÷ ₹2,00,000 = 15 times",
+              "finalAnswer": "(i) 1.67 times; (ii) 1.88 times; (iii) 15 times",
+              "unit": "Times",
+              "visual_cue": "Revenue (₹30L) ÷ [Cap Emp (₹18L), Fixed Assets (₹16L), Working Capital (₹2L)] → 1.67, 1.88, 15 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 12",
+              "pdf_page": 44,
+              "exact_heading": "Numerical Question 12",
+              "problem": "Compute Working Capital Turnover Ratio, Debt Equity Ratio and Proprietary Ratio from: Paid-up Share Capital ₹5,00,000; Current Assets ₹4,00,000; Revenue from Operations ₹10,00,000; 13% Debentures ₹2,00,000; Current Liabilities ₹2,80,000.",
+              "given": "Paid-up Share Capital = ₹5,00,000; Current Assets = ₹4,00,000; Revenue from Operations = ₹10,00,000; 13% Debentures = ₹2,00,000; Current Liabilities = ₹2,80,000",
+              "formula": "Working Capital Turnover = Revenue ÷ Working Capital; Debt-Equity = Debt ÷ Equity; Proprietary = Shareholders' Funds ÷ Capital Employed",
+              "substitution": "Working Capital = ₹4,00,000 − ₹2,80,000 = ₹1,20,000; Capital Employed = ₹5,00,000 + ₹2,00,000 = ₹7,00,000",
+              "calculation": "Working Capital Turnover = ₹10,00,000 ÷ ₹1,20,000 = 8.33 times; Debt-Equity = ₹2,00,000 ÷ ₹5,00,000 = 0.4 : 1; Proprietary = ₹5,00,000 ÷ ₹7,00,000 = 0.71 : 1",
+              "finalAnswer": "Working Capital Turnover = 8.33 times; Debt-Equity = 0.4 : 1; Proprietary = 0.71 : 1",
+              "unit": "Times & Pure Ratio",
+              "visual_cue": "WC = ₹1,20,000 → 8.33 times; Debt-Equity = ₹2L ÷ ₹5L = 0.4 : 1; Proprietary = ₹5L ÷ ₹7L = 0.71 : 1"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 17",
+              "pdf_page": 45,
+              "exact_heading": "Numerical Question 17",
+              "problem": "From the Balance Sheet (Share capital ₹10,00,000; Reserves & surplus ₹7,00,000; Money received against share warrants ₹2,00,000; Long-term borrowings ₹12,00,000; Trade payables ₹5,00,000; Fixed assets ₹18,00,000; Inventories ₹4,00,000; Trade Receivables ₹9,00,000; Cash ₹5,00,000) and Revenue from Operations ₹18,00,000, calculate (i) Debt-Equity Ratio, (ii) Working Capital Turnover Ratio, (iii) Trade Receivables Turnover Ratio.",
+              "given": "Shareholders' Funds = ₹10,00,000 + ₹7,00,000 + ₹2,00,000 = ₹19,00,000; Long-term Debt = ₹12,00,000; Current Assets = ₹4,00,000 + ₹9,00,000 + ₹5,00,000 = ₹18,00,000; Current Liabilities = ₹5,00,000; Trade Receivables = ₹9,00,000; Revenue from Operations = ₹18,00,000",
+              "formula": "(i) Long-term Debt ÷ Shareholders' Funds; (ii) Revenue ÷ Working Capital; (iii) Revenue ÷ Trade Receivables",
+              "substitution": "(i) ₹12,00,000 ÷ ₹19,00,000; (ii) Working Capital = ₹18,00,000 − ₹5,00,000 = ₹13,00,000 → ₹18,00,000 ÷ ₹13,00,000; (iii) ₹18,00,000 ÷ ₹9,00,000",
+              "calculation": "(i) 0.6315 ≈ 0.63 : 1; (ii) 1.3846 ≈ 1.38 times; (iii) 2 times",
+              "finalAnswer": "Debt-Equity Ratio = 0.63 : 1; Working Capital Turnover Ratio = 1.38 times; Trade Receivables Turnover Ratio = 2 times",
+              "unit": "Pure Ratio & Times",
+              "visual_cue": "SF = ₹19L, Debt = ₹12L, WC = ₹13L, TR = ₹9L, Revenue = ₹18L → 0.63 : 1, 1.38 times, 2 times"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What does a very high or very low Inventory Turnover Ratio signify?",
+              "answer": "A low Inventory Turnover Ratio indicates slow-moving or obsolete inventory or poor buying/sales performance. A high turnover generally indicates efficient inventory management, though an unusually high ratio may signal buying in small lots or stockouts and lost sales.",
+              "marking_key": "1 mark for low turnover (obsolete stock/inefficiency); 1 mark for high turnover (efficiency vs stockout risk)."
+            },
+            {
+              "question": "ABC Co. extends credit terms of 45 days to its customers. Which average collection period indicates poor credit collection: 30 days, 36 days, 47 days, or 37 days? (NCERT Test your Understanding – III)",
+              "answer": "47 days, because it exceeds the allowed credit period of 45 days, indicating delayed collection from customers.",
+              "marking_key": "1 mark for identifying 47 days and comparing against the 45-day credit term."
+            },
+            {
+              "question": "Why are lenders and suppliers especially interested in the Average Payment Period?",
+              "answer": "Average Payment Period reveals the firm's bill-paying pattern towards suppliers; a very long payment period indicates delayed payments, which can harm the firm's creditworthiness and supplier relationships.",
+              "marking_key": "1 mark for bill-paying pattern; 1 mark for creditworthiness/supplier-relationship impact."
+            },
+            {
+              "question": "Calculate Gross Profit if Average Inventory is ₹80,000, Inventory Turnover Ratio is 6 times, and Selling Price is 25% above cost (NCERT Do it Yourself, p. 23).",
+              "answer": "Cost of Revenue from Operations = 6 × ₹80,000 = ₹4,80,000. Since Selling Price is 25% above cost, Gross Profit = 25% of ₹4,80,000 = ₹1,20,000.",
+              "marking_key": "1 mark for Cost of Revenue (₹4,80,000); 1 mark for Gross Profit (₹1,20,000)."
+            }
+          ],
+          "success_criteria": [
+            "Compute Cost of Revenue from Operations from either Purchases/Inventory/Direct Expenses or Revenue and Gross Profit margin.",
+            "Calculate Inventory, Trade Receivables, and Trade Payables Turnover Ratios along with Average Collection and Payment Periods (using 365 days or 12 months).",
+            "Handle missing opening balances correctly by using closing Trade Receivables/Payables directly without dividing by 2.",
+            "Compute Net Assets (Capital Employed), Fixed Assets, and Working Capital Turnover Ratios from Balance Sheet and Revenue data."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "How fast a grocery shop sells milk packets before they spoil versus how fast customers pay their credit tab. Activity ratios measure inventory rotation speed and cash collection velocity.",
+            "simple_rule_of_thumb": "Higher turnover means faster operational cycling and greater efficiency in resource use.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Activity (Efficiency / Turnover) Ratios measure the speed (in times) at which assets or working capital components are converted into Revenue from Operations.",
+              "diagram_title": "Operational Cycle Speed",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cash / Resources\"] --> B[\"Inventory / Production\"]\n  B --> C[\"Revenue from Operations\"]\n  C --> D[\"Trade Receivables Collection\"]\n  D --> A",
+              "what_to_explain": "Turnover ratios check how many times this loop completes in a single financial year.",
+              "timing_and_cue": "Step 1: Cycle flowchart",
+              "easy_analogy": "How many times you restock your vegetable cart in a single week.",
+              "search_image_query": "activity turnover ratios operating cycle",
+              "search_video_query": "animated short video activity turnover ratios"
+            },
+            {
+              "concept_title": "Inventory Turnover Ratio = Cost of Revenue from Operations ÷ Average Inventory, where Average Inventory = (Opening Inventory + Closing Inventory) ÷ 2.",
+              "diagram_title": "Inventory Turnover Formula",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item | Value (Rs.) | Formula\nCost of Revenue from Ops | 6,00,000 | Opening + Purchases + Direct Exp - Closing\nAverage Inventory | 1,00,000 | (Opening Inventory + Closing Inventory) ÷ 2\nInventory Turnover Ratio | 6 Times | Cost ÷ Average Inventory",
+              "what_to_explain": "Our inventory turned over 6 times during the year, meaning stock was replaced every two months.",
+              "timing_and_cue": "Step 2: Table computation",
+              "easy_analogy": "Clearing out your wardrobe shelves and restocking them 6 times a year.",
+              "search_image_query": "inventory turnover ratio formula",
+              "search_video_query": "animated short video inventory turnover ratio"
+            },
+            {
+              "concept_title": "Trade Receivables Turnover Ratio = Net Credit Revenue from Operations ÷ Average Trade Receivables (Debtors + Bills Receivable taken before Provision for Doubtful Debts); Average Collection Period = 365 (or 12) ÷ Trade Receivables Turnover Ratio.",
+              "diagram_title": "Debtors & Collection Period",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Net Credit Sales\"] --> B[\"Divide by Average Trade Receivables\"]\n  B --> C[\"Trade Receivables Turnover Ratio\"]\n  C --> D[\"Divide 365 days by Turnover Ratio\"]\n  D --> E[\"Average Collection Period in Days\"]",
+              "what_to_explain": "This tells us on average how many days customers take to pay their bills.",
+              "timing_and_cue": "Step 3: Collection period flow",
+              "easy_analogy": "Calling up your credit clients every 30 days to collect pending bills.",
+              "search_image_query": "trade receivables turnover ratio collection period",
+              "search_video_query": "animated short video trade receivables turnover ratio"
+            },
+            {
+              "concept_title": "Trade Payables Turnover Ratio = Net Credit Purchases ÷ Average Trade Payables (Creditors + Bills Payable); Average Payment Period = 365 (or 12) ÷ Trade Payables Turnover Ratio.",
+              "diagram_title": "Creditors Payment Period",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Metric | Formula | Purpose\nTrade Payables Turnover Ratio | Net Credit Purchases ÷ Average Payables | Speed of paying suppliers\nAverage Payment Period | 365 days ÷ Turnover Ratio | Days taken to clear dues",
+              "what_to_explain": "Measures how long we hold onto supplier credit before paying them off.",
+              "timing_and_cue": "Step 4: Payables table",
+              "easy_analogy": "How long your neighborhood wholesaler lets you delay paying for flour bags.",
+              "search_image_query": "trade payables turnover ratio payment period",
+              "search_video_query": "animated short video trade payables turnover ratio"
+            },
+            {
+              "concept_title": "Net Assets (Capital Employed) Turnover = Revenue from Operations ÷ Capital Employed; Fixed Assets Turnover = Net Revenue from Operations ÷ Net Fixed Assets; Working Capital Turnover = Net Revenue from Operations ÷ Working Capital.",
+              "diagram_title": "Asset Turnover Ratios Summary",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Net Revenue from Operations\"] --> B[\"÷ Capital Employed = Net Assets Turnover\"]\n  A --> C[\"÷ Net Fixed Assets = Fixed Assets Turnover\"]\n  A --> D[\"÷ Working Capital = Working Capital Turnover\"]",
+              "what_to_explain": "Each asset category is tested against total sales revenue generated.",
+              "timing_and_cue": "Step 5: Summary flowchart",
+              "easy_analogy": "Checking how much clothing sales a boutique generates for every square foot of shop space.",
+              "search_image_query": "working capital fixed assets turnover ratio",
+              "search_video_query": "animated short video asset turnover ratios"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Profitability Ratios & Comprehensive Mixed-Ratio Problems",
+          "description": "Covers all NCERT profitability ratios—Gross Profit, Operating, Operating Profit, Net Profit, Return on Investment (ROI / ROCE), Return on Shareholders' Funds (RONW), EPS, Book Value per Share, Dividend Payout, and P/E Ratio—plus multi-ratio missing-figure board problems.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Gross Profit Ratio = (Gross Profit ÷ Net Revenue from Operations) × 100; measures gross margin available to cover operating and non-operating expenses.",
+            "Operating Ratio = [(Cost of Revenue from Operations + Operating Expenses) ÷ Net Revenue from Operations] × 100; Operating Profit Ratio = 100 − Operating Ratio = (Operating Profit ÷ Revenue from Operations) × 100.",
+            "Net Profit Ratio = (Net Profit after Tax ÷ Revenue from Operations) × 100; reflects overall operational and non-operational efficiency.",
+            "Return on Investment (ROI / ROCE) = (Profit before Interest and Tax ÷ Capital Employed) × 100, where Capital Employed = Shareholders' Funds + Long-term Debts = Non-current Assets + Working Capital.",
+            "Return on Shareholders' Funds (RONW) = (PAT ÷ Shareholders' Funds) × 100; EPS = (PAT − Preference Dividend) ÷ Number of Equity Shares; Book Value per Share = Equity Shareholders' Funds ÷ Number of Equity Shares; Dividend Payout = DPS ÷ EPS; P/E Ratio = Market Price per Share ÷ EPS."
+          ],
+          "subtopics": [
+            "5.9.1 Gross Profit Ratio & 5.9.2–5.9.3 Operating Ratio / Operating Profit Ratio",
+            "5.9.4 Net Profit Ratio",
+            "5.9.5 Return on Investment (ROI / ROCE) & 5.9.6 Return on Shareholders' Funds (RONW)",
+            "5.9.7 EPS, 5.9.8 Book Value per Share, 5.9.9 Dividend Payout & 5.9.10 P/E Ratio",
+            "Combined Missing-Figure & Multi-Ratio Comprehensive Problems"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gross Profit Ratio",
+              "definition": "Gross profit expressed as a percentage of net revenue from operations, indicating the gross margin on products sold.",
+              "si_units": "Percentage (%)"
+            },
+            {
+              "concept": "Operating Ratio",
+              "definition": "Ratio of Operating Cost (Cost of Revenue from Operations + Operating Expenses) to Net Revenue from Operations, expressed as a percentage; excludes non-operating expenses and incomes.",
+              "si_units": "Percentage (%)"
+            },
+            {
+              "concept": "Operating Profit Ratio",
+              "definition": "Operating Profit as a percentage of Revenue from Operations; equals 100% − Operating Ratio.",
+              "si_units": "Percentage (%)"
+            },
+            {
+              "concept": "Net Profit Ratio",
+              "definition": "Ratio of Net Profit (generally Profit after Tax) to Revenue from Operations, expressed as a percentage.",
+              "si_units": "Percentage (%)"
+            },
+            {
+              "concept": "Return on Investment (ROI / ROCE)",
+              "definition": "Measures overall return on long-term funds employed in the business: (Profit before Interest and Tax ÷ Capital Employed) × 100.",
+              "si_units": "Percentage (%)"
+            },
+            {
+              "concept": "Earnings Per Share (EPS)",
+              "definition": "Profit available for equity shareholders (PAT − Preference Dividend) divided by Number of Equity Shares.",
+              "si_units": "Rupees per Share (₹)"
+            },
+            {
+              "concept": "Book Value Per Share",
+              "definition": "Equity Shareholders' Funds (Shareholders' Funds − Preference Share Capital) divided by Number of Equity Shares.",
+              "si_units": "Rupees per Share (₹)"
+            },
+            {
+              "concept": "Price / Earning (P/E) Ratio",
+              "definition": "Market Price of a Share divided by Earnings Per Share (EPS), reflecting investor expectations of future earnings growth.",
+              "si_units": "Times"
+            }
+          ],
+          "common_misconceptions": [
+            "Including Salaries or Office Expenses in Cost of Revenue from Operations when computing Gross Profit Ratio: in Illustration 19, Salaries are an operating expense (excluded from Cost of Revenue), whereas Wages and Carriage Inwards are direct expenses (included).",
+            "Using Profit after Tax instead of Profit before Interest and Tax (PBIT) in Return on Investment (ROI): ROI always uses PBIT in the numerator because Capital Employed includes both Shareholders' Funds and Long-term Debt.",
+            "Forgetting to subtract Preference Dividend before computing EPS or Preference Share Capital before computing Book Value per Share (see Illustration 22).",
+            "Including non-operating items (interest paid, loss by fire, loss on sale of fixed assets) in Operating Cost: Operating Ratio strictly excludes non-operating expenses and incomes."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 19",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 19",
+              "problem": "Calculate Gross Profit Ratio for 2016-17 from: Cash Revenue ₹25,000; Credit Revenue ₹75,000; Cash Purchases ₹15,000; Credit Purchases ₹60,000; Carriage Inwards ₹2,000; Salaries ₹25,000; Decrease in Inventory ₹10,000; Return Outwards ₹2,000; Wages ₹5,000.",
+              "given": "Revenue = ₹25,000 + ₹75,000 = ₹1,00,000; Purchases = ₹15,000 + ₹60,000 = ₹75,000; Return Outwards = ₹2,000; Decrease in Inventory = ₹10,000; Carriage Inwards = ₹2,000; Wages = ₹5,000; Salaries = ₹25,000 (excluded)",
+              "formula": "Gross Profit Ratio = (Gross Profit ÷ Net Revenue from Operations) × 100",
+              "substitution": "Net Purchases = ₹75,000 − ₹2,000 = ₹73,000; Cost of Revenue = ₹73,000 + ₹10,000 + (₹2,000 + ₹5,000) = ₹90,000; Gross Profit = ₹1,00,000 − ₹90,000 = ₹10,000",
+              "calculation": "Gross Profit Ratio = (₹10,000 ÷ ₹1,00,000) × 100 = 10%",
+              "finalAnswer": "10%",
+              "unit": "Percentage (%)",
+              "visual_cue": "Exclude Salaries (indirect); Cost = Net Purchases (₹73k) + Decrease in Inv (₹10k) + Direct Exp (₹7k) = ₹90k → GP = ₹10k → 10%"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 20",
+              "pdf_page": 32,
+              "exact_heading": "Illustration 20",
+              "problem": "Given Revenue from Operations ₹3,40,000; Cost of Revenue from Operations ₹1,20,000; Selling expenses ₹80,000; Administrative Expenses ₹40,000. Calculate Gross Profit Ratio and Operating Ratio.",
+              "given": "Revenue from Operations = ₹3,40,000; Cost of Revenue from Operations = ₹1,20,000; Selling expenses = ₹80,000; Administrative Expenses = ₹40,000",
+              "formula": "Gross Profit Ratio = (Gross Profit ÷ Revenue) × 100; Operating Ratio = (Operating Cost ÷ Revenue) × 100",
+              "substitution": "Gross Profit = ₹3,40,000 − ₹1,20,000 = ₹2,20,000; Operating Cost = ₹1,20,000 + ₹80,000 + ₹40,000 = ₹2,40,000",
+              "calculation": "Gross Profit Ratio = (₹2,20,000 ÷ ₹3,40,000) × 100 = 64.71%; Operating Ratio = (₹2,40,000 ÷ ₹3,40,000) × 100 = 70.59%",
+              "finalAnswer": "Gross Profit Ratio = 64.71%; Operating Ratio = 70.59%",
+              "unit": "Percentage (%)",
+              "visual_cue": "GP = ₹2,20,000 (64.71%); Operating Cost = ₹1,20,000 + ₹80,000 + ₹40,000 = ₹2,40,000 (70.59%)"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 21",
+              "pdf_page": 33,
+              "exact_heading": "Illustration 21",
+              "problem": "Gross profit ratio of a company was 25%. Its credit revenue from operations was ₹20,00,000 and its cash revenue from operations was 10% of total revenue from operations. If indirect expenses were ₹50,000, calculate its Net Profit Ratio.",
+              "given": "GP Ratio = 25%; Credit Revenue = ₹20,00,000 (90% of Total Revenue); Cash Revenue = 10% of Total Revenue; Indirect Expenses = ₹50,000",
+              "formula": "Net Profit Ratio = (Net Profit ÷ Revenue from Operations) × 100",
+              "substitution": "Cash Revenue = ₹20,00,000 × 10 ÷ 90 = ₹2,22,222; Total Revenue = ₹22,22,222; Gross Profit = 25% of ₹22,22,222 = ₹5,55,555; Net Profit = ₹5,55,555 − ₹50,000 = ₹5,05,555",
+              "calculation": "Net Profit Ratio = (₹5,05,555 ÷ ₹22,22,222) × 100 = 22.75%",
+              "finalAnswer": "22.75%",
+              "unit": "Percentage (%)",
+              "visual_cue": "Credit Revenue = 90% of Total → Total Revenue = ₹22,22,222 → GP (25%) = ₹5,55,555 − ₹50,000 = ₹5,05,555 → 22.75%"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 22",
+              "pdf_page": 35,
+              "exact_heading": "Illustration 22",
+              "problem": "From: Equity Share Capital (₹10) ₹4,00,000; 12% Preference Share Capital ₹1,00,000; General Reserve ₹1,84,000; 10% Debentures ₹4,00,000; Net Profit after tax ₹1,50,000; Tax ₹50,000; Market price per share ₹34. Calculate ROI, Return on Shareholders' Funds, EPS, Book Value per share, and P/E Ratio.",
+              "given": "Equity Capital = ₹4,00,000 (40,000 shares); 12% Pref Capital = ₹1,00,000; General Reserve = ₹1,84,000; 10% Debentures = ₹4,00,000; PAT = ₹1,50,000; Tax = ₹50,000; Market Price = ₹34",
+              "formula": "ROI = (PBIT ÷ Cap Emp) × 100; RONW = (PAT ÷ SF) × 100; EPS = (PAT − Pref Div) ÷ No. of Equity Shares; BVPS = Equity SF ÷ No. of Equity Shares; P/E = Market Price ÷ EPS",
+              "substitution": "PBIT = ₹1,50,000 + ₹40,000 (Deb Int) + ₹50,000 (Tax) = ₹2,40,000; Capital Employed = ₹4,00,000 + ₹1,00,000 + ₹1,84,000 + ₹4,00,000 = ₹10,84,000; Shareholders' Funds = ₹6,84,000; Equity SF = ₹5,84,000; Pref Div = ₹12,000; Profit for Equity = ₹1,38,000",
+              "calculation": "ROI = (₹2,40,000 ÷ ₹10,84,000) × 100 = 22.14%; RONW = (₹1,50,000 ÷ ₹6,84,000) × 100 = 21.93%; EPS = ₹1,38,000 ÷ 40,000 = ₹3.45; BVPS = ₹5,84,000 ÷ 40,000 = ₹14.60; P/E = 34 ÷ 3.45 = 9.86 times",
+              "finalAnswer": "ROI = 22.14%; RONW = 21.93%; EPS = ₹3.45; Book Value per share = ₹14.60; P/E Ratio = 9.86 times",
+              "unit": "%, ₹, and Times",
+              "visual_cue": "PBIT = ₹2.40L, Cap Emp = ₹10.84L → ROI 22.14%; PAT − Pref Div (₹12k) = ₹1.38L ÷ 40k shares → EPS ₹3.45"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 23",
+              "pdf_page": 36,
+              "exact_heading": "Illustration 23",
+              "problem": "Calculate Current Assets from: Inventory turnover ratio = 4 times; Inventory at the end is ₹20,000 more than inventory in the beginning; Revenue from Operations = ₹3,00,000; Gross profit ratio = 20% of revenue from operations; Current liabilities = ₹40,000; Quick ratio = 0.75 : 1.",
+              "given": "ITR = 4 times; Closing Inv = Opening Inv + ₹20,000; Revenue = ₹3,00,000; GP = 20% of Revenue; CL = ₹40,000; Quick Ratio = 0.75 : 1",
+              "formula": "Cost of Revenue = Revenue − GP; Avg Inv = Cost ÷ ITR; Liquid Assets = Quick Ratio × CL; Current Assets = Liquid Assets + Closing Inventory",
+              "substitution": "Cost = ₹3,00,000 − ₹60,000 = ₹2,40,000; Avg Inv = ₹2,40,000 ÷ 4 = ₹60,000; (Opening + Opening + ₹20,000) ÷ 2 = ₹60,000 → Opening = ₹50,000, Closing = ₹70,000; Liquid Assets = 0.75 × ₹40,000 = ₹30,000",
+              "calculation": "Current Assets = ₹30,000 + ₹70,000 = ₹1,00,000",
+              "finalAnswer": "₹1,00,000",
+              "unit": "Rupees (₹)",
+              "visual_cue": "Chain: GP (20%) → Cost (₹2.4L) → Avg Inv (₹60k) → Closing Inv (₹70k) + Liquid Assets (₹30k) = CA (₹1,00,000)"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Illustration 25",
+              "pdf_page": 37,
+              "exact_heading": "Illustration 25",
+              "problem": "From: Inventory ₹1,00,000; Total Current Assets ₹1,60,000; Shareholders' funds ₹4,00,000; 13% Debentures ₹3,00,000; Current liabilities ₹1,00,000; Net Profit Before Tax ₹3,51,000; Cost of revenue from operations ₹5,00,000. Calculate: (i) Current Ratio, (ii) Liquid Ratio, (iii) Debt-Equity Ratio, (iv) Interest Coverage Ratio, (v) Inventory Turnover Ratio.",
+              "given": "Inventory = ₹1,00,000; CA = ₹1,60,000; SF = ₹4,00,000; 13% Debentures = ₹3,00,000; CL = ₹1,00,000; PBT = ₹3,51,000; Cost of Revenue = ₹5,00,000",
+              "formula": "(i) CA ÷ CL; (ii) (CA − Inv) ÷ CL; (iii) Debt ÷ SF; (iv) (PBT + Interest) ÷ Interest; (v) Cost of Revenue ÷ Inventory",
+              "substitution": "(i) ₹1,60,000 ÷ ₹1,00,000; (ii) (₹1,60,000 − ₹1,00,000) ÷ ₹1,00,000; (iii) ₹3,00,000 ÷ ₹4,00,000; (iv) Interest = 13% of ₹3,00,000 = ₹39,000, PBIT = ₹3,51,000 + ₹39,000 = ₹3,90,000; (v) ₹5,00,000 ÷ ₹1,00,000",
+              "calculation": "(i) 1.6 : 1; (ii) 0.6 : 1; (iii) 0.75 : 1; (iv) ₹3,90,000 ÷ ₹39,000 = 10 times; (v) 5 times",
+              "finalAnswer": "(i) 1.6 : 1; (ii) 0.6 : 1; (iii) 0.75 : 1; (iv) 10 times; (v) 5 times",
+              "unit": "Pure Ratio & Times",
+              "visual_cue": "5-Ratio All-in-One: CR 1.6:1 | LR 0.6:1 | DER 0.75:1 | ICR 10 times | ITR 5 times"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 11",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Question 11",
+              "problem": "Calculate (i) Gross Profit Ratio, (ii) Inventory Turnover Ratio, (iii) Current Ratio, (iv) Liquid Ratio, (v) Net Profit Ratio, (vi) Working Capital Turnover Ratio from: Revenue from Operations ₹25,20,000; Net Profit ₹3,60,000; Cost of Revenue ₹19,20,000; Long-term Debts ₹9,00,000; Trade Payables ₹2,00,000; Average Inventory ₹8,00,000; Liquid Assets ₹7,60,000; Fixed Assets ₹14,40,000; Current Liabilities ₹6,00,000; Net Profit before Interest and Tax ₹8,00,000.",
+              "given": "Revenue = ₹25,20,000; Cost of Revenue = ₹19,20,000; Net Profit = ₹3,60,000; Avg Inventory = ₹8,00,000; Liquid Assets = ₹7,60,000; CL = ₹6,00,000",
+              "formula": "CA = Liquid Assets + Inventory (₹7,60,000 + ₹8,00,000 = ₹15,60,000); WC = CA − CL; apply all 6 ratio formulas",
+              "substitution": "GP = ₹25,20,000 − ₹19,20,000 = ₹6,00,000; CA = ₹15,60,000; WC = ₹15,60,000 − ₹6,00,000 = ₹9,60,000",
+              "calculation": "(i) (₹6,00,000 ÷ ₹25,20,000) × 100 = 23.81%; (ii) ₹19,20,000 ÷ ₹8,00,000 = 2.4 times; (iii) ₹15,60,000 ÷ ₹6,00,000 = 2.6 : 1; (iv) ₹7,60,000 ÷ ₹6,00,000 = 1.27 : 1; (v) (₹3,60,000 ÷ ₹25,20,000) × 100 = 14.29%; (vi) ₹25,20,000 ÷ ₹9,60,000 = 2.625 times",
+              "finalAnswer": "GP Ratio = 23.81%; ITR = 2.4 times; CR = 2.6 : 1; LR = 1.27 : 1; NP Ratio = 14.29%; WC Turnover = 2.625 times",
+              "unit": "%, Times, and Pure Ratio",
+              "visual_cue": "Reconstruct CA = Liquid Assets (₹7.6L) + Inventory (₹8L) = ₹15.6L → WC = ₹9.6L"
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II Ch 5, Numerical Question 18",
+              "pdf_page": 46,
+              "exact_heading": "Numerical Question 18",
+              "problem": "Calculate (i) Liquid Ratio, (ii) Inventory turnover ratio, (iii) Return on investment from: Opening Inventory ₹50,000; Closing Inventory ₹60,000; Net Profit ₹2,17,900; 10% Debentures ₹2,50,000; Revenue from operations ₹4,00,000; Gross Profit ₹1,94,000; Cash ₹40,000; Money received against share warrants ₹20,000; Trade Receivables ₹1,00,000; Trade Payables ₹1,90,000; Other Current Liabilities ₹70,000; Share Capital ₹2,00,000; Reserves and Surplus ₹1,20,000.",
+              "given": "Opening Inv = ₹50,000; Closing Inv = ₹60,000; Net Profit = ₹2,17,900; 10% Debentures = ₹2,50,000; Revenue = ₹4,00,000; GP = ₹1,94,000; Cash = ₹40,000; TR = ₹1,00,000; TP = ₹1,90,000; Other CL = ₹70,000; Share Capital = ₹2,00,000; Reserves = ₹1,20,000; Share Warrants = ₹20,000",
+              "formula": "(i) Liquid Assets ÷ CL; (ii) Cost of Revenue ÷ Avg Inventory; (iii) (PBIT ÷ Capital Employed) × 100",
+              "substitution": "Liquid Assets = ₹40,000 + ₹1,00,000 = ₹1,40,000; CL = ₹1,90,000 + ₹70,000 = ₹2,60,000; Cost of Revenue = ₹4,00,000 − ₹1,94,000 = ₹2,06,000; Avg Inv = (₹50,000 + ₹60,000) ÷ 2 = ₹55,000; PBIT = ₹2,17,900 + ₹25,000 (10% Deb Int) = ₹2,42,900; Capital Employed = ₹2,00,000 + ₹1,20,000 + ₹20,000 + ₹2,50,000 = ₹5,90,000",
+              "calculation": "(i) ₹1,40,000 ÷ ₹2,60,000 = 0.54 : 1; (ii) ₹2,06,000 ÷ ₹55,000 = 3.75 times; (iii) (₹2,42,900 ÷ ₹5,90,000) × 100 = 41.17%",
+              "finalAnswer": "Liquid Ratio = 0.54 : 1; Inventory Turnover Ratio = 3.75 times; Return on Investment = 41.17%",
+              "unit": "Pure Ratio, Times, and %",
+              "visual_cue": "PBIT = NP (₹2,17,900) + 10% Deb Interest (₹25,000) = ₹2,42,900; Cap Emp = ₹5,90,000 (includes Share Warrants) → ROI = 41.17%"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What does Operating Ratio measure, and why is a lower Operating Ratio considered a healthy sign?",
+              "answer": "Operating Ratio measures total operating cost (Cost of Revenue from Operations + Operating Expenses) as a percentage of Net Revenue from Operations. A lower Operating Ratio indicates higher operational efficiency and leaves a larger Operating Profit margin (100% − Operating Ratio).",
+              "marking_key": "1 mark for definition; 1 mark for efficiency and Operating Profit margin implication."
+            },
+            {
+              "question": "Explain why Profit before Interest and Tax (PBIT) is used as the numerator in Return on Investment (ROI).",
+              "answer": "Capital Employed represents total long-term funds supplied by both shareholders and long-term lenders (debentures and loans). Since interest on debt is a return to lenders and tax is paid after interest, PBIT measures the total return earned on all long-term funds before distribution to lenders, government, and owners.",
+              "marking_key": "1 mark for Capital Employed including debt + equity; 1 mark for PBIT matching total long-term funds."
+            },
+            {
+              "question": "If Cost of Revenue from Operations is ₹1,50,000, Operating Expenses are ₹60,000, and Revenue from Operations is ₹2,50,000, find Operating Ratio and Operating Profit Ratio (NCERT Numerical Question 20).",
+              "answer": "Operating Cost = ₹1,50,000 + ₹60,000 = ₹2,10,000. Operating Ratio = (₹2,10,000 ÷ ₹2,50,000) × 100 = 84%. Operating Profit Ratio = 100% − 84% = 16%.",
+              "marking_key": "1 mark for Operating Ratio (84%); 1 mark for Operating Profit Ratio (16%)."
+            },
+            {
+              "question": "Distinguish between Return on Investment (ROI) and Return on Shareholders' Funds (RONW).",
+              "answer": "ROI = (PBIT ÷ Capital Employed) × 100 measures return on all long-term funds (debt + equity), whereas RONW = (PAT ÷ Shareholders' Funds) × 100 measures return earned specifically for owners after paying interest and tax.",
+              "marking_key": "1 mark for ROI formula/scope; 1 mark for RONW formula/scope."
+            }
+          ],
+          "success_criteria": [
+            "Compute Gross Profit, Operating, Operating Profit, and Net Profit Ratios while excluding non-operating items from Operating Cost.",
+            "Calculate Return on Investment (ROI / ROCE) and Return on Shareholders' Funds (RONW) accurately from Balance Sheet and Profit & Loss data.",
+            "Compute EPS, Book Value per Share, Dividend Payout Ratio, and P/E Ratio, properly adjusting for Preference Dividend and Preference Share Capital.",
+            "Solve multi-ratio missing-figure board problems chaining Gross Profit, Inventory Turnover, and Quick Ratio."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Running a restaurant: counting gross profit after buying veggies, net profit after paying the chef and electricity, and final return on your total restaurant investment.",
+            "simple_rule_of_thumb": "Return on Investment (ROI) is the ultimate litmus test of overall business earning efficiency.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gross Profit Ratio = (Gross Profit ÷ Net Revenue from Operations) × 100; measures gross margin available to cover operating and non-operating expenses.",
+              "diagram_title": "Gross Profit Percentage Breakdown",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Revenue Component | Amount (Rs.) | Percentage\nNet Revenue from Operations | 10,00,000 | 100%\nCost of Revenue from Ops | 6,00,000 | 60%\nGross Profit | 4,00,000 | 40% (Gross Profit Ratio)",
+              "what_to_explain": "Out of every 100 rupees of sales, 40 rupees remain as gross profit after direct manufacturing costs.",
+              "timing_and_cue": "Step 1: Gross profit table",
+              "easy_analogy": "Buying a notebook for 60 rupees and selling it for 100 rupees, keeping 40 rupees margin.",
+              "search_image_query": "gross profit ratio formula percentage",
+              "search_video_query": "animated short video gross profit ratio"
+            },
+            {
+              "concept_title": "Operating Ratio = [(Cost of Revenue from Operations + Operating Expenses) ÷ Net Revenue from Operations] × 100; Operating Profit Ratio = 100 − Operating Ratio = (Operating Profit ÷ Revenue from Operations) × 100.",
+              "diagram_title": "Operating vs Operating Profit Ratio",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Net Revenue 100%\"] --> B[\"Operating Ratio e.g. 80%\"]\n  A --> C[\"Operating Profit Ratio e.g. 20%\"]\n  B --> D[\"Cost of Goods + Operating Expenses\"]\n  C --> E[\"Net Operating Earnings\"]",
+              "what_to_explain": "These two ratios always add up to exactly 100 percent.",
+              "timing_and_cue": "Step 2: Operating ratio split",
+              "easy_analogy": "Your monthly expenses share versus your monthly savings share out of your salary.",
+              "search_image_query": "operating ratio operating profit ratio formula",
+              "search_video_query": "animated short video operating ratio accounting"
+            },
+            {
+              "concept_title": "Net Profit Ratio = (Net Profit after Tax ÷ Revenue from Operations) × 100; reflects overall operational and non-operational efficiency.",
+              "diagram_title": "Net Profit Ratio Flow",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Step | Financial Item | Calculation\n1 | Net Profit After Tax (PAT) | Operating Profit + Non-Operating Incomes - Non-Operating Expenses - Tax\n2 | Net Revenue from Operations | Total Credit and Cash Sales minus Sales Return\n3 | Net Profit Ratio | (PAT ÷ Revenue from Operations) × 100",
+              "what_to_explain": "Shows the ultimate bottom line percentage retained after paying all expenses and taxes.",
+              "timing_and_cue": "Step 3: Net profit table",
+              "easy_analogy": "The actual cash left in your wallet after paying rent, electricity, snacks, and taxes.",
+              "search_image_query": "net profit ratio formula accountancy",
+              "search_video_query": "animated short video net profit ratio calculation"
+            },
+            {
+              "concept_title": "Return on Investment (ROI / ROCE) = (Profit before Interest and Tax ÷ Capital Employed) × 100, where Capital Employed = Shareholders' Funds + Long-term Debts = Non-current Assets + Working Capital.",
+              "diagram_title": "Return on Investment Formula",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Profit Before Interest & Tax PBIT\"] --> B[\"Divide by Capital Employed\"]\n  B --> C[\"Multiply by 100\"]\n  C --> D[\"Return on Investment ROI %\"]",
+              "what_to_explain": "This is the master benchmark investors use to test how profitably the firm uses total long-term capital.",
+              "timing_and_cue": "Step 4: ROI flowchart",
+              "easy_analogy": "Interest rate earned on a fixed deposit compared to money invested in the bank.",
+              "search_image_query": "return on investment ROI ROCE formula",
+              "search_video_query": "animated short video return on investment accounting"
+            },
+            {
+              "concept_title": "Return on Shareholders' Funds (RONW) = (PAT ÷ Shareholders' Funds) × 100; EPS = (PAT − Preference Dividend) ÷ Number of Equity Shares; Book Value per Share = Equity Shareholders' Funds ÷ Number of Equity Shares; Dividend Payout = DPS ÷ EPS; P/E Ratio = Market Price per Share ÷ EPS.",
+              "diagram_title": "Shareholder Value Ratios",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Ratio Name | Formula | Focus Area\nRONW | (PAT ÷ Shareholders' Funds) × 100 | Owner return percentage\nEPS | (PAT − Preference Div) ÷ No. of Equity Shares | Earnings per share\nBook Value per Share | Equity Shareholders' Funds ÷ No. of Shares | Net asset backing per share\nP/E Ratio | Market Price ÷ EPS | Stock valuation multiple",
+              "what_to_explain": "Advanced investor ratios evaluating equity earnings, dividends, and market pricing.",
+              "timing_and_cue": "Step 5: Shareholder ratios table",
+              "easy_analogy": "Checking dividend payouts on shares purchased through your stock trading app.",
+              "search_image_query": "earnings per share book value P/E ratio",
+              "search_video_query": "animated short video profitability shareholder ratios"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

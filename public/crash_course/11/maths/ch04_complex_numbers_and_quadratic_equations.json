@@ -124,7 +124,8 @@
               "Simplify to 1 + 2√2 i"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Complex Numbers and Quadratic Equations\"] --> B[\"Session 1: Algebra of Complex Numbers\"]:::session\nA --> C[\"Session 2: Argand Plane & Modulus\"]:::session\nB --> B1[\"Cyclic Powers of i & Negative Roots\"]\nB --> B2[\"Standard Form a + ib\"]\nB --> B3[\"Multiplicative Inverse\"]\nC --> C1[\"Argand Plane Geometry\"]\nC --> C2[\"Conjugate Shortcuts\"]\nC --> C3[\"Unit-Modulus Substitution\"]\nclassDef session fill:#e1f5fe,stroke:#01579b,stroke-width:2px;"
       },
       "modules": [
         {
@@ -191,9 +192,42 @@
               "search_image_query": "powers of i cycle table complex numbers class 11",
               "search_video_query": "complex numbers algebra powers of i class 11",
               "diagram_type": "table",
-              "what_to_make": "4-cycle table of iⁿ for remainder r = 0, 1, 2, 3 (1, i, −1, −i) plus negative-exponent column (i⁻¹ = −i, i⁻² = −1, i⁻³ = i, i⁻⁴ = 1) and side warning box showing √(−a)√(−b) = −√(ab)."
+              "what_to_make": "4-cycle table of iⁿ for remainder r = 0, 1, 2, 3 (1, i, −1, −i) plus negative-exponent column (i⁻¹ = −i, i⁻² = −1, i⁻³ = i, i⁻⁴ = 1) and side warning box showing √(−a)√(−b) = −√(ab).",
+              "diagram_title": "The 4-Cycle Wheel of i and Negative Root Trap",
+              "what_to_explain": "Notice how powers of i repeat in a predictable 4-step loop just like days of the week, and watch out for the negative sign when multiplying two negative square roots!",
+              "timing_and_cue": "Step 1: Draw the 4-cycle loop before computing large exponents like i²⁰²⁴.",
+              "easy_analogy": "Like a digital clock resetting every 24 hours, powers of i reset every 4 steps."
+            },
+            {
+              "concept_title": "Standard Form a + ib via Conjugate Rationalisation",
+              "diagram_title": "Conjugate Rationalisation Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Operation | Initial Expression | Conjugate Multiplier | Final Standard Form a + ib. Row 1: Division | 1 ÷ (1 + i) | (1 − i) ÷ (1 − i) | 0.5 − 0.5i. Row 2: Product | (2 + 3i)(1 − i) | N/A (Expand directly) | 5 + i. Row 3: Sum | (3 + 2i) + (1 − 4i) | N/A (Combine real/imag) | 4 − 2i.",
+              "what_to_explain": "We multiply the numerator and denominator by the denominator's conjugate to purge i from the basement.",
+              "timing_and_cue": "Step 2: Show the table to contrast direct expansion vs rationalisation.",
+              "easy_analogy": "Like rationalising surds in Class 10 by removing radicals from the denominator.",
+              "search_image_query": "complex number division conjugate",
+              "search_video_query": "animated short video complex number standard form"
+            },
+            {
+              "concept_title": "Multiplicative Inverse z⁻¹ = z̄ ÷ |z|²",
+              "diagram_title": "Steps to Find Multiplicative Inverse",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given complex number z = a + ib\"] --> B[\"Find Conjugate z̄ = a − ib\"]\nB --> C[\"Find Modulus Squared |z|² = a² + b²\"]\nC --> D[\"Divide z̄ by |z|² to get z⁻¹\"]",
+              "what_to_explain": "Finding the reciprocal of a complex number is just finding its conjugate and scaling it down by the square of its distance from origin.",
+              "timing_and_cue": "Step 3: Connect reciprocal formula directly to the conjugate and modulus.",
+              "easy_analogy": "Like finding a mirror reflection and adjusting its brightness level.",
+              "search_image_query": "multiplicative inverse of complex number",
+              "search_video_query": "animated short video complex number reciprocal inverse"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine you run a kirana store where standard credit and debit transactions are real numbers, but sometimes a customer gives you an IOU note marked with an imaginary phantom coin i. Just like treating i² as −1 to balance your daily ledger, we use complex numbers to solve equations that normal numbers cannot touch!",
+            "simple_rule_of_thumb": "Treat i² as −1 always, and whenever i is in the denominator, multiply top and bottom by its conjugate to clear it out!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -258,9 +292,106 @@
               "search_image_query": "Argand plane complex number modulus conjugate reflection NCERT fig 4.2 4.3",
               "search_video_query": "Argand plane modulus and conjugate class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Argand plane plotting P(3, 4) for z = 3 + 4i with segment OP labeled |z| = 5, reflected vertically across Real axis to Q(3, −4) for z̄ = 3 − 4i with OQ = 5, plus Fig. 4.1 sample points on real and imaginary axes."
+              "what_to_make": "Argand plane plotting P(3, 4) for z = 3 + 4i with segment OP labeled |z| = 5, reflected vertically across Real axis to Q(3, −4) for z̄ = 3 − 4i with OQ = 5, plus Fig. 4.1 sample points on real and imaginary axes.",
+              "diagram_title": "Argand Plane Point P(3, 4) and Reflection",
+              "what_to_explain": "Here point P represents 3 + 4i at a distance of 5 units from origin, and Q right below it is its conjugate mirror reflection 3 − 4i.",
+              "timing_and_cue": "Step 1: Plot the point and draw distance hypotenuse before writing Pythagoras formula.",
+              "easy_analogy": "Like looking at a ceiling fan and its reflection on a polished glass tabletop.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      -4
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      3,
+                      -4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Conjugate-Multiplication Shortcut for x² + y² Proofs",
+              "diagram_title": "Conjugate Product Property Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Start with z = x + iy\"] --> B[\"Write Conjugate z̄ = x − iy\"]\nB --> C[\"Multiply z × z̄ = (x + iy)(x − iy)\"]\nC --> D[\"Result: x² + y² = |z|²\"]",
+              "what_to_explain": "Whenever you see a sum of squares like x² + y² in miscellaneous proofs, immediately replace it with z times z bar!",
+              "timing_and_cue": "Step 2: Highlight this algebraic identity as the master key for proofs.",
+              "easy_analogy": "Like multiplying a number by its negative counterpart to wipe out middle cross-terms.",
+              "search_image_query": "complex conjugate multiplication property",
+              "search_video_query": "animated short video complex proofs miscellaneous exercise"
+            },
+            {
+              "concept_title": "Unit-Modulus Substitution Trick (|β| = 1 ⇒ ββ̄ = 1)",
+              "diagram_title": "Unit Modulus Circle Rule",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "cartesian_graph",
+              "what_to_make": "Plot a unit circle with radius 1 and points satisfying magnitude 1.",
+              "what_to_explain": "If a complex number has a magnitude of 1, its conjugate is simply its reciprocal because their product equals 1.",
+              "timing_and_cue": "Step 3: Show how |β| = 1 simplifies complex fraction proofs instantly.",
+              "easy_analogy": "Like walking exactly one meter away from the center in any direction on a merry-go-round.",
+              "search_image_query": "unit circle complex numbers modulus",
+              "search_video_query": "animated short video unit modulus complex numbers",
+              "mafs_graph_config": {
+                "domain": [
+                  -1.5,
+                  1.5
+                ],
+                "range": [
+                  -1.5,
+                  1.5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      0.707,
+                      0.707
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the real number line as a single highway where cars only move forward or backward. The Argand plane adds a vertical flyover road of imaginary numbers, turning our 1D highway into a 2D city map where every location is a complex address!",
+            "simple_rule_of_thumb": "Modulus is your straight-line GPS distance from the origin, and conjugate is your exact mirror image reflected across the ground floor real axis.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

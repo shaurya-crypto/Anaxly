@@ -1,0 +1,672 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 6,
+      "chapter_title": "Electromagnetic Induction",
+      "session_count": 2,
+      "ncert_pdf_filename": "leph106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Magnetic Flux & Faraday's Laws of Induction",
+          "Lenz's Law & Conservation of Energy",
+          "Motional EMF (ε = Blv & Rotating Rod ½BωR²)",
+          "Self-Inductance (L = μ₀μᵣn²Al) & Mutual Inductance (M = μ₀n₁n₂πr₁²l)",
+          "Magnetic Energy Stored (U = ½LI²) & AC Generator (ε = NBAω sin ωt)"
+        ],
+        "summary_60s": [
+          "Magnetic flux Φ_B = B · A = BA cos θ is a scalar quantity with SI unit weber (Wb = T m²), where θ is the angle between magnetic field B and area vector A.",
+          "Faraday's law: Induced emf ε = −N (dΦ_B ÷ dt); the negative sign represents Lenz's law, stating that induced emf opposes the change in magnetic flux that produces it (conservation of energy).",
+          "Motional emf across a straight conductor of length l moving at speed v perpendicular to B is ε = Blv; for a rod of length R rotating at angular speed ω in uniform perpendicular B, ε = ½ B ω R².",
+          "Mutual inductance of two long co-axial solenoids: M = μ₀ n₁ n₂ π r₁² l (with M₁₂ = M₂₁ = M), and induced emf in coil 1 is ε₁ = −M (dI₂ ÷ dt).",
+          "Self-inductance of a long solenoid: L = μ₀ μᵣ n² A l (SI unit: henry, H), back emf ε = −L (dI ÷ dt), and magnetic energy stored is U_B = ½ L I² with energy density u_B = B² ÷ (2μ₀).",
+          "AC generator converts mechanical energy into electrical energy: Φ_B = BA cos ωt, so instantaneous emf ε = NBAω sin ωt = ε₀ sin(2πνt), where ε₀ = NBA(2πν)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "State Lenz's law. Explain briefly how it is a direct consequence of the law of conservation of energy.",
+            "answer": "Lenz's law states that the polarity of induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it. When a North-pole of a magnet is pushed towards a closed coil, the induced current develops a North-pole on the face towards the magnet, creating a repulsive force. Mechanical work done by the external agent against this opposition is converted into electrical energy (dissipated as Joule heat).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Exact NCERT statement of Lenz's law; 1 mark: Explanation of work done against opposing force converting mechanical energy to electrical energy/Joule heat."
+          },
+          {
+            "question": "A metallic rod of length R rotates with angular speed ω about one end in a plane perpendicular to a uniform magnetic field B. Derive the expression for the induced emf between its ends.",
+            "answer": "Consider a small element dr at distance r from the centre moving with linear speed v = ωr perpendicular to B. The emf across dr is dε = B v dr = B ω r dr. Integrating from r = 0 to r = R: ε = ∫₀ᴿ B ω r dr = ½ B ω R².",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Differential element dε = B(ωr)dr; 1 mark: Integration from 0 to R yielding ε = ½BωR²."
+          },
+          {
+            "question": "Define self-inductance of a coil and write its SI unit. Why is self-induced emf called back emf?",
+            "answer": "Self-inductance (L) of a coil is defined as the magnetic flux linkage per unit current through the coil (NΦ_B = LI), or numerically equal to the induced emf when the current changes at unit rate (ε = −L dI ÷ dt). Its SI unit is henry (H). It is called back emf because it always opposes any change (increase or decrease) of current in the coil, acting as electrical inertia.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Definition via flux linkage or rate of change of current + SI unit henry (H); 1 mark: Reason (opposes any change in current)."
+          },
+          {
+            "question": "Derive the expression for magnetic energy stored in an inductor of self-inductance L carrying a steady current I.",
+            "answer": "Work done against the back emf ε = L (dI ÷ dt) in establishing current at rate dW ÷ dt = εI = L I (dI ÷ dt). Integrating from 0 to I: W = ∫₀ᴵ L I dI = ½ L I². This work is stored as magnetic potential energy U_B = ½ L I².",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Rate of work dW ÷ dt = εI = LI (dI ÷ dt); 1 mark: Integration from 0 to I giving U_B = ½LI²."
+          },
+          {
+            "question": "Write the expression for mutual inductance of two long co-axial solenoids of length l, inner radius r₁, and turns per unit length n₁ and n₂. What happens if a core of relative permeability μᵣ is inserted?",
+            "answer": "For two long co-axial solenoids with air core, M = μ₀ n₁ n₂ π r₁² l (where r₁ is the radius of the inner solenoid). If a medium of relative permeability μᵣ is present inside, the mutual inductance increases by a factor of μᵣ: M = μᵣ μ₀ n₁ n₂ π r₁² l.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Formula M = μ₀n₁n₂πr₁²l; 1 mark: Multiplying by μᵣ for magnetic core."
+          },
+          {
+            "question": "State the principle of an AC generator and write the expression for the instantaneous emf induced in a coil of N turns and area A rotating with angular speed ω in a uniform magnetic field B.",
+            "answer": "An AC generator works on the principle of electromagnetic induction by rotating a coil in a uniform magnetic field, which periodically changes the magnetic flux Φ_B = BA cos ωt through it and converts mechanical energy into electrical energy. Instantaneous emf is ε = −N dΦ_B ÷ dt = NBAω sin ωt = ε₀ sin(2πνt).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Principle (changing magnetic flux by rotating coil); 1 mark: Instantaneous emf ε = NBAω sin ωt."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Electromagnetic Induction\"] --> B[\"Magnetic Flux & Faraday's Law\"]\nB --> B1[\"Magnetic Flux: Φ_B = BA cos θ\"]\nB --> B2[\"Faraday's Law: ε = -N (dΦ_B ÷ dt)\"]\nB --> B3[\"Lenz's Law & Conservation of Energy\"]\nB --> B4[\"Motional EMF: ε = Blv & ½ B ω R²\"]\nA --> C[\"Inductance & AC Generator\"]\nC --> C1[\"Mutual Inductance: M = μ₀ n₁ n₂ π r₁² l\"]\nC --> C2[\"Self-Inductance: L = μ₀ n² A l\"]\nC --> C3[\"Magnetic Energy: U = ½ L I²\"]\nC --> C4[\"AC Generator: ε = NBAω sin ωt\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Magnetic Flux, Faraday's & Lenz's Laws, and Motional EMF",
+          "description": "This session covers the pioneering experiments of Faraday and Henry, the definition and units of magnetic flux, Faraday's law of electromagnetic induction, Lenz's law and energy conservation, and motional emf in straight and rotating conductors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Relative motion or time-varying magnetic field changes magnetic flux through a coil and induces an emf.",
+            "Magnetic flux Φ_B = B · A = BA cos θ (SI unit: weber, Wb); it is a scalar quantity.",
+            "Faraday's law: ε = −N (dΦ_B ÷ dt); magnitude equals time rate of change of flux linkage.",
+            "Lenz's law gives polarity of induced emf, ensuring conservation of energy (work against opposition → Joule heat).",
+            "Motional emf: ε = Blv for a straight rod moving perpendicular to B; ε = ½ B ω R² for a rotating rod."
+          ],
+          "subtopics": [
+            "6.1 Introduction & 6.2 The Experiments of Faraday and Henry",
+            "6.3 Magnetic Flux (Φ_B = BA cos θ)",
+            "6.4 Faraday's Law of Induction & 6.5 Lenz's Law",
+            "6.6 Motional Electromotive Force (Straight & Rotating Conductors)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electromagnetic Induction",
+              "definition": "The phenomenon in which electric current (or emf) is generated in a circuit by varying magnetic fields (changing magnetic flux).",
+              "si_units": "Induced emf in volt (V), induced current in ampere (A)"
+            },
+            {
+              "concept": "Magnetic Flux (Φ_B)",
+              "definition": "For a plane surface of area A placed in a uniform magnetic field B, magnetic flux is Φ_B = B · A = BA cos θ, where θ is the angle between B and the area vector A. For nonuniform fields, Φ_B = Σ Bᵢ · dAᵢ.",
+              "si_units": "weber (Wb) or T m²; dimensions [M L² T⁻² A⁻¹]"
+            },
+            {
+              "concept": "Faraday's Law of Electromagnetic Induction",
+              "definition": "The magnitude of the induced emf in a circuit is equal to the time rate of change of magnetic flux through the circuit: ε = −dΦ_B ÷ dt. For a closely wound coil of N turns, ε = −N (dΦ_B ÷ dt).",
+              "si_units": "volt (V); dimensions [M L² T⁻³ A⁻¹]"
+            },
+            {
+              "concept": "Lenz's Law",
+              "definition": "The polarity of induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it.",
+              "si_units": "Qualitative polarity rule (represented by negative sign in Faraday's law)"
+            },
+            {
+              "concept": "Motional Electromotive Force",
+              "definition": "The emf induced across the ends of a conductor moving in a uniform and time-independent magnetic field due to the Lorentz force on free charge carriers: ε = Blv (when B, l, and v are mutually perpendicular).",
+              "si_units": "volt (V)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a strong stationary magnetic field induces current: a steady magnetic flux produces zero induced emf; only a change in flux induces emf.",
+            "Confusing the angle θ in Φ_B = BA cos θ: θ is the angle between magnetic field B and the normal (area vector A) to the plane, NOT the angle with the plane itself.",
+            "Thinking a wheel with 10 spokes produces 10 times the emf of 1 spoke: all spokes connect the axle to the rim in parallel, so the net emf equals that across a single spoke (½ B ω R²).",
+            "Assuming electric flux change induces current like magnetic flux change: moving a closed loop in a constant electric field induces no current."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 6.1",
+              "pdf_page": 5,
+              "exact_heading": "6.4 Faraday's Law of Induction",
+              "problem": "Consider Experiment 6.2 (two coils C₁ and C₂, where C₂ is connected to a battery and C₁ to a galvanometer). (a) What would you do to obtain a large deflection of the galvanometer? (b) How would you demonstrate the presence of an induced current in the absence of a galvanometer?",
+              "given": "Coil C₁ connected to galvanometer G; coil C₂ connected to a battery.",
+              "formula": "ε = −N (dΦ_B ÷ dt)",
+              "substitution": "Increasing B (using soft iron core or stronger battery) or decreasing Δt (moving coil rapidly) increases dΦ_B ÷ dt.",
+              "calculation": "(a) Use a soft iron rod inside coil C₂, connect C₂ to a powerful battery, and move the arrangement rapidly towards C₁. (b) Replace the galvanometer with a small torch bulb; relative motion makes the bulb glow.",
+              "finalAnswer": "(a) Soft iron core in C₂, stronger battery, and rapid relative motion. (b) Replace galvanometer with a small torch bulb which glows during relative motion.",
+              "unit": "Conceptual",
+              "visual_cue": "Faster motion increases the rate of change of magnetic flux, increasing induced current."
+            },
+            {
+              "source": "NCERT Example 6.2",
+              "pdf_page": 5,
+              "exact_heading": "6.4 Faraday's Law of Induction",
+              "problem": "A square loop of side 10 cm and resistance 0.5 Ω is placed vertically in the east-west plane. A uniform magnetic field of 0.10 T is set up across the plane in the north-east direction. The magnetic field is decreased to zero in 0.70 s at a steady rate. Determine the magnitudes of induced emf and current during this time-interval.",
+              "given": "Side a = 10 cm = 0.10 m, Area A = (0.10)² = 10⁻² m², R = 0.5 Ω, Bᵢ = 0.10 T, B_f = 0, Δt = 0.70 s. Loop is in east-west plane so area vector A points North; B is North-East, so θ = 45°.",
+              "formula": "Φ_B = BA cos θ; |ε| = ΔΦ_B ÷ Δt; I = |ε| ÷ R",
+              "substitution": "Φ_initial = 0.10 × 10⁻² × cos 45° = (10⁻³ ÷ √2) Wb; Φ_final = 0",
+              "calculation": "|ε| = (10⁻³ ÷ √2) ÷ 0.70 ≈ (0.707 × 10⁻³) ÷ 0.70 ≈ 1.0 × 10⁻³ V = 1.0 mV; I = (1.0 × 10⁻³ V) ÷ 0.5 Ω = 2 × 10⁻³ A = 2 mA.",
+              "finalAnswer": "Induced emf = 1.0 mV; Induced current = 2 mA",
+              "unit": "mV and mA",
+              "visual_cue": "Note: Earth's steady magnetic field produces constant flux and induces no emf."
+            },
+            {
+              "source": "NCERT Example 6.3",
+              "pdf_page": 6,
+              "exact_heading": "6.4 Faraday's Law of Induction",
+              "problem": "A circular coil of radius 10 cm, 500 turns and resistance 2 Ω is placed with its plane perpendicular to the horizontal component of the earth's magnetic field. It is rotated about its vertical diameter through 180° in 0.25 s. Estimate the magnitudes of the emf and current induced in the coil. Horizontal component of the earth's magnetic field at the place is 3.0 × 10⁻⁵ T.",
+              "given": "r = 10 cm = 0.10 m, A = π r² = π × 10⁻² m², N = 500, R = 2 Ω, B = 3.0 × 10⁻⁵ T, θ₁ = 0°, θ₂ = 180°, Δt = 0.25 s.",
+              "formula": "Φ_B = BA cos θ; |ε| = N (ΔΦ_B ÷ Δt); I = |ε| ÷ R",
+              "substitution": "Φ_initial = 3.0 × 10⁻⁵ × (π × 10⁻²) × cos 0° = 3π × 10⁻⁷ Wb; Φ_final = 3.0 × 10⁻⁵ × (π × 10⁻²) × cos 180° = −3π × 10⁻⁷ Wb",
+              "calculation": "ΔΦ_B = 3π × 10⁻⁷ − (−3π × 10⁻⁷) = 6π × 10⁻⁷ Wb; |ε| = 500 × (6π × 10⁻⁷) ÷ 0.25 = 1200π × 10⁻⁶ ≈ 3.8 × 10⁻³ V; I = (3.8 × 10⁻³) ÷ 2 = 1.9 × 10⁻³ A.",
+              "finalAnswer": "Estimated emf = 3.8 × 10⁻³ V; Estimated current = 1.9 × 10⁻³ A",
+              "unit": "V and A",
+              "visual_cue": "180° flip doubles the flux change: ΔΦ = 2BA, not BA."
+            },
+            {
+              "source": "NCERT Example 6.4",
+              "pdf_page": 8,
+              "exact_heading": "6.5 Lenz's Law and Conservation of Energy",
+              "problem": "Figure 6.7 shows planar loops of different shapes moving out of or into a region of a magnetic field which is directed normal to the plane of the loop away from the reader. Determine the direction of induced current in each loop using Lenz's law: (i) rectangular loop abcd entering the field, (ii) triangular loop abc leaving the field, (iii) irregular loop abcd leaving the field.",
+              "given": "Magnetic field B directed into the plane (away from reader). Loop (i) enters field; loops (ii) and (iii) leave field.",
+              "formula": "Lenz's Law: Induced current opposes the change in magnetic flux.",
+              "substitution": "(i) Inward flux increases → induced field must point out of page (anticlockwise). (ii), (iii) Inward flux decreases → induced field must point into page (clockwise).",
+              "calculation": "(i) Flux through rectangular loop abcd increases, so induced current flows anticlockwise along bcdab. (ii) Flux through triangular loop abc decreases, so induced current flows clockwise along bacb. (iii) Flux through irregular loop abcd decreases, so induced current flows clockwise along cdabc.",
+              "finalAnswer": "(i) Along bcdab (anticlockwise); (ii) Along bacb (clockwise); (iii) Along cdabc (clockwise).",
+              "unit": "Direction",
+              "visual_cue": "No current is induced while a loop is completely inside or completely outside a uniform field."
+            },
+            {
+              "source": "NCERT Example 6.5",
+              "pdf_page": 8,
+              "exact_heading": "6.5 Lenz's Law and Conservation of Energy",
+              "problem": "(a) A closed loop is held stationary between the N and S poles of fixed permanent magnets. Can we generate current using very strong magnets? (b) A closed loop moves normal to the constant electric field between capacitor plates (wholly inside or partially outside). Is current induced? (c) A rectangular loop and a circular loop move out of a uniform magnetic field at constant velocity v. In which loop is induced emf constant? (d) Predict the polarity of the capacitor in Fig. 6.9 as a magnet approaches with N-pole on left and S-pole on right.",
+              "given": "Situations (a), (b), (c), and (d) testing Faraday's and Lenz's laws.",
+              "formula": "ε = −dΦ_B ÷ dt",
+              "substitution": "(a) B is constant and loop is stationary → dΦ_B ÷ dt = 0. (b) Changing electric flux does not induce current. (c) Area exit rate dA ÷ dt is constant only for straight-edged rectangle. (d) Right coil face opposes approaching S-pole (develops S-polarity, clockwise from right).",
+              "calculation": "(a) No, flux must change. (b) No current in either case. (c) Constant emf only in rectangular loop (for circular loop, width inside field varies, so dA ÷ dt varies). (d) Plate A is positive with respect to plate B.",
+              "finalAnswer": "(a) No; (b) No in either case; (c) Rectangular loop; (d) Plate A is positive with respect to plate B.",
+              "unit": "Conceptual",
+              "visual_cue": "Constant velocity out of uniform B gives constant emf only when the active edge length is constant."
+            },
+            {
+              "source": "NCERT Example 6.6",
+              "pdf_page": 10,
+              "exact_heading": "6.6 Motional Electromotive Force",
+              "problem": "A metallic rod of 1 m length is rotated with a frequency of 50 rev s⁻¹, with one end hinged at the centre and the other end at the circumference of a circular metallic ring of radius 1 m, about an axis passing through the centre and perpendicular to the plane of the ring. A constant and uniform magnetic field of 1 T parallel to the axis is present everywhere. What is the emf between the centre and the metallic ring?",
+              "given": "R = 1 m, ν = 50 rev s⁻¹, B = 1 T.",
+              "formula": "ε = ½ B ω R² = ½ B (2πν) R²",
+              "substitution": "ε = ½ × 1.0 × (2 × π × 50) × (1)²",
+              "calculation": "ε = 50 × 3.14 = 157 V",
+              "finalAnswer": "157 V",
+              "unit": "V",
+              "visual_cue": "Both integration of dε = B(ωr)dr and area-swept rate B(dA ÷ dt) give ½BωR²."
+            },
+            {
+              "source": "NCERT Example 6.7",
+              "pdf_page": 12,
+              "exact_heading": "6.6 Motional Electromotive Force",
+              "problem": "A wheel with 10 metallic spokes each 0.5 m long is rotated with a speed of 120 rev min⁻¹ in a plane normal to the horizontal component of earth's magnetic field H_E at a place. If H_E = 0.4 G at the place, what is the induced emf between the axle and the rim of the wheel? Note that 1 G = 10⁻⁴ T.",
+              "given": "Number of spokes = 10, R = 0.5 m, ν = 120 rev min⁻¹ = 120 ÷ 60 = 2 rev s⁻¹, ω = 2πν = 4π rad s⁻¹, B = H_E = 0.4 G = 0.4 × 10⁻⁴ T.",
+              "formula": "ε = ½ ω B R²",
+              "substitution": "ε = ½ × 4π × (0.4 × 10⁻⁴) × (0.5)²",
+              "calculation": "ε = 2 × 3.14 × 0.4 × 10⁻⁴ × 0.25 = 6.28 × 10⁻⁵ V",
+              "finalAnswer": "6.28 × 10⁻⁵ V",
+              "unit": "V",
+              "visual_cue": "Number of spokes is immaterial because the emfs across all spokes are in parallel."
+            },
+            {
+              "source": "NCERT Exercise 6.3",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "A long solenoid with 15 turns per cm has a small loop of area 2.0 cm² placed inside the solenoid normal to its axis. If the current carried by the solenoid changes steadily from 2.0 A to 4.0 A in 0.1 s, what is the induced emf in the loop while the current is changing?",
+              "given": "n = 15 turns cm⁻¹ = 1500 turns m⁻¹, A = 2.0 cm² = 2.0 × 10⁻⁴ m², I₁ = 2.0 A, I₂ = 4.0 A, Δt = 0.1 s, μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "B = μ₀ n I; |ε| = A (ΔB ÷ Δt) = μ₀ n A (ΔI ÷ Δt)",
+              "substitution": "|ε| = (4π × 10⁻⁷) × 1500 × (2.0 × 10⁻⁴) × ((4.0 − 2.0) ÷ 0.1)",
+              "calculation": "|ε| = 4 × 3.1416 × 10⁻⁷ × 1500 × 2.0 × 10⁻⁴ × 20 = 7.54 × 10⁻⁶ V",
+              "finalAnswer": "7.54 × 10⁻⁶ V (or 7.5 μV)",
+              "unit": "V",
+              "visual_cue": "Convert turns per cm to turns per m (×100) and cm² to m² (×10⁻⁴) before substituting."
+            },
+            {
+              "source": "NCERT Exercise 6.4",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "A rectangular wire loop of sides 8 cm and 2 cm with a small cut is moving out of a region of uniform magnetic field of magnitude 0.3 T directed normal to the loop. What is the emf developed across the cut if the velocity of the loop is 1 cm s⁻¹ in a direction normal to the (a) longer side, (b) shorter side of the loop? For how long does the induced voltage last in each case?",
+              "given": "Length l₁ = 8 cm = 0.08 m, width l₂ = 2 cm = 0.02 m, B = 0.3 T, v = 1 cm s⁻¹ = 0.01 m s⁻¹.",
+              "formula": "ε = B l v; Duration t = distance moved ÷ v",
+              "substitution": "(a) Moving normal to longer side: active length l = 0.08 m, distance to exit = 0.02 m. (b) Moving normal to shorter side: active length l = 0.02 m, distance to exit = 0.08 m.",
+              "calculation": "(a) ε = 0.3 × 0.08 × 0.01 = 2.4 × 10⁻⁴ V; t = 0.02 ÷ 0.01 = 2 s. (b) ε = 0.3 × 0.02 × 0.01 = 6.0 × 10⁻⁵ V; t = 0.08 ÷ 0.01 = 8 s.",
+              "finalAnswer": "(a) 2.4 × 10⁻⁴ V lasting for 2 s; (b) 6.0 × 10⁻⁵ V lasting for 8 s",
+              "unit": "V and s",
+              "visual_cue": "Check: total flux change ε × t = (2.4 × 10⁻⁴ × 2) = (6.0 × 10⁻⁵ × 8) = 4.8 × 10⁻⁴ Wb = BA in both cases."
+            },
+            {
+              "source": "NCERT Exercise 6.5",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "A 1.0 m long metallic rod is rotated with an angular frequency of 400 rad s⁻¹ about an axis normal to the rod passing through its one end. The other end of the rod is in contact with a circular metallic ring. A constant and uniform magnetic field of 0.5 T parallel to the axis exists everywhere. Calculate the emf developed between the centre and the ring.",
+              "given": "R = 1.0 m, ω = 400 rad s⁻¹, B = 0.5 T.",
+              "formula": "ε = ½ B ω R²",
+              "substitution": "ε = ½ × 0.5 × 400 × (1.0)²",
+              "calculation": "ε = 0.5 × 200 × 1.0 = 100 V",
+              "finalAnswer": "100 V",
+              "unit": "V",
+              "visual_cue": "Angular frequency ω is already in rad s⁻¹, so do not multiply by 2π."
+            },
+            {
+              "source": "NCERT Exercise 6.6",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "A horizontal straight wire 10 m long extending from east to west is falling with a speed of 5.0 m s⁻¹, at right angles to the horizontal component of the earth's magnetic field, 0.30 × 10⁻⁴ Wb m⁻². (a) What is the instantaneous value of the emf induced in the wire? (b) What is the direction of the emf? (c) Which end of the wire is at the higher electrical potential?",
+              "given": "l = 10 m (east-west), v = 5.0 m s⁻¹ (downward), B_H = 0.30 × 10⁻⁴ Wb m⁻² (south to north).",
+              "formula": "ε = B_H l v",
+              "substitution": "ε = (0.30 × 10⁻⁴) × 10 × 5.0",
+              "calculation": "(a) ε = 1.5 × 10⁻³ V. (b) By Fleming's right-hand rule (or Lorentz force q(v × B) with v downward and B_H northward), induced emf is directed from West to East. (c) Eastern end is at higher potential.",
+              "finalAnswer": "(a) 1.5 × 10⁻³ V; (b) West to East; (c) Eastern end",
+              "unit": "V",
+              "visual_cue": "Positive charges are pushed towards the East end by v × B, making the East end positive (higher potential)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Use Lenz's law to determine the direction of induced current when (a) a wire of irregular shape in a magnetic field directed into the page turns into a circular shape, and (b) a circular loop in a magnetic field directed out of the page is deformed into a narrow straight wire.",
+              "answer": "(a) Turning an irregular wire into a circle increases the enclosed area and hence increases the inward magnetic flux; to oppose this, induced current flows anticlockwise. (b) Deforming a circular loop into a narrow straight wire reduces the enclosed area to zero and decreases the outward flux; to oppose this, induced current flows anticlockwise.",
+              "marking_key": "1 mark each for identifying area/flux change and correct anticlockwise direction using Lenz's law."
+            },
+            {
+              "question": "Why are sensitive electrical instruments in the vicinity of an electromagnet damaged when the electromagnet is turned on or off?",
+              "answer": "When the electromagnet is turned on or off, the current and magnetic field change rapidly in a short time, causing a large rate of change of magnetic flux through nearby circuits. This induces a large emf and strong current that can damage sensitive instruments.",
+              "marking_key": "1 mark: Rapid change in magnetic flux during switching; 1 mark: Large induced emf/current."
+            },
+            {
+              "question": "Predict the direction of induced current in a closed circular loop when the North-pole of a bar magnet is (a) pushed towards the loop, and (b) pulled away from the loop.",
+              "answer": "(a) Counter-clockwise (anticlockwise) as seen from the magnet's side, creating a North-pole to repel the approaching magnet. (b) Clockwise as seen from the magnet's side, creating a South-pole to attract the receding magnet.",
+              "marking_key": "1 mark per case with correct sense of current and pole formation."
+            },
+            {
+              "question": "Can a changing magnetic field exert a force on a stationary charge? Explain briefly.",
+              "answer": "Yes. A time-varying magnetic field generates an electric field E, which exerts a force F = qE on a stationary charge (even though v = 0 so the magnetic Lorentz force q(v × B) is zero).",
+              "marking_key": "1 mark: Yes, time-varying magnetic field produces an electric field; 1 mark: Force F = qE acts on stationary charge."
+            }
+          ],
+          "success_criteria": [
+            "Calculate magnetic flux Φ_B = BA cos θ and induced emf ε = −N (dΦ_B ÷ dt) accurately with SI units.",
+            "Determine the direction of induced current and polarity using Lenz's law in moving loops and magnet-coil setups.",
+            "Apply motional emf formulas ε = Blv and ε = ½ B ω R² to straight and rotating conductors."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like swiping your FASTag scanner quickly near a toll gate reads more data cards and rings the buzzer louder, waving a bar magnet faster near a coiled wire generates a stronger electric current. When you push that magnet away, the wire fights back with an opposite magnetic field, exactly like a speed breaker resisting your scooter.",
+            "simple_rule_of_thumb": "Change in magnetic flux produces induced emf, and it always opposes whatever caused it.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Relative motion or time-varying magnetic field changes magnetic flux through a coil and induces an emf.",
+              "diagram_title": "Faraday Henry Magnet Coil Experiment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bar Magnet Motion\"] --> B[\"Changing Magnetic Field B\"]\nB --> C[\"Magnetic Flux Variation ΔΦ_B\"]\nC --> D[\"Induced EMF & Current in Galvanometer\"]",
+              "what_to_explain": "Notice how moving the magnet towards the coil alters the field lines crossing through, instantly deflecting the galvanometer needle.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Pushing a water piston faster forces more water through a pipe opening.",
+              "search_image_query": "Faraday experiment electromagnetic induction coil magnet",
+              "search_video_query": "animated short video Faraday induction experiment"
+            },
+            {
+              "concept_title": "Magnetic flux Φ_B = B · A = BA cos θ (SI unit: weber, Wb); it is a scalar quantity.",
+              "diagram_title": "Magnetic Flux Through Area Vector",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot of magnetic flux variation with angle theta",
+              "what_to_explain": "We plot cos θ on the y-axis against angle θ, showing maximum flux when field is normal to the area and zero when parallel.",
+              "timing_and_cue": "Step 2: Show graphical variation of dot product with angle.",
+              "easy_analogy": "Catching rain in an open bucket tilted at different angles to the wind.",
+              "search_image_query": "magnetic flux area vector angle theta",
+              "search_video_query": "animated short video magnetic flux calculation"
+            },
+            {
+              "concept_title": "Faraday's law: ε = −N (dΦ_B ÷ dt); magnitude equals time rate of change of flux linkage.",
+              "diagram_title": "Faraday Law Rate of Change",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Flux vs Time Graph",
+              "what_to_make": "Linear and nonlinear flux curves showing steep slope giving high induced emf",
+              "what_to_explain": "The slope of the flux-time graph at any instant gives the magnitude of the induced emf.",
+              "timing_and_cue": "Step 3: Relate slope of graph to instantaneous voltage.",
+              "easy_analogy": "Faster you empty a piggy bank, higher the flow rate of coins per second.",
+              "search_image_query": "Faradays law flux time graph",
+              "search_video_query": "animated short video Faradays law of induction",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Lenz's law gives polarity of induced emf, ensuring conservation of energy (work against opposition → Joule heat).",
+              "diagram_title": "Lenz Law Magnetic Pole Opposition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"North Pole Approaching\"] --> B[\"Induced North Pole Created\"]\nB --> C[\"Mechanical Opposition Work\"]\nC --> D[\"Conversion to Electrical Joule Heat\"]",
+              "what_to_explain": "The coil sets up a repelling magnetic pole to oppose the incoming bar magnet, embodying the principle of energy conservation.",
+              "timing_and_cue": "Step 4: Emphasize the negative sign and conservation of energy.",
+              "easy_analogy": "Your younger sibling resisting when you try to grab their favorite toy.",
+              "search_image_query": "Lenz law magnetic poles opposition",
+              "search_video_query": "animated short video Lenz law explanation"
+            },
+            {
+              "concept_title": "Motional emf: ε = Blv for a straight rod moving perpendicular to B; ε = ½ B ω R² for a rotating rod.",
+              "diagram_title": "Motional EMF Rod in Magnetic Field",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic Rod Moving in B Field",
+              "what_to_make": "A conducting rod of length l sliding on rails inside uniform magnetic field B",
+              "what_to_explain": "Free electrons inside the moving rod experience magnetic Lorentz force, separating charges and setting up motional emf ε = Blv.",
+              "timing_and_cue": "Step 5: Derive using Lorentz force acting on charge carriers.",
+              "easy_analogy": "Water swirling inside a spinning mixer blade.",
+              "search_image_query": "motional emf straight conductor sliding rod",
+              "search_video_query": "animated short video motional emf derivation"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Inductance (Mutual & Self), Magnetic Energy & AC Generator",
+          "description": "This session covers mutual inductance of co-axial solenoids and concentric coils, self-inductance of a solenoid, back emf as electrical inertia, magnetic energy and energy density stored in an inductor, and the working principle and emf derivation of an AC generator.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Flux linkage NΦ_B is proportional to current I; the proportionality constant is inductance (SI unit: henry, H).",
+            "Mutual inductance of two long co-axial solenoids: M₁₂ = M₂₁ = M = μ₀ μᵣ n₁ n₂ π r₁² l; ε₁ = −M (dI₂ ÷ dt).",
+            "Self-inductance of a long solenoid: L = μ₀ μᵣ n² A l; self-induced (back) emf ε = −L (dI ÷ dt) acts as electrical inertia.",
+            "Magnetic energy stored in an inductor is U_B = ½ L I², and magnetic energy density in a field B is u_B = B² ÷ (2μ₀).",
+            "AC generator converts mechanical energy to electrical energy with instantaneous emf ε = NBAω sin ωt = ε₀ sin(2πνt)."
+          ],
+          "subtopics": [
+            "6.7.1 Mutual Inductance (Co-axial Solenoids & Reciprocity M₁₂ = M₂₁)",
+            "6.7.2 Self-Inductance (Solenoid Formula & Back EMF)",
+            "Magnetic Energy Stored (U = ½LI²) & Energy Density (u_B = B² ÷ 2μ₀)",
+            "6.8 AC Generator (Principle, Construction & Instantaneous EMF)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Inductance",
+              "definition": "The ratio of magnetic flux linkage (NΦ_B) to current (I) in a coil. It is a scalar quantity depending only on the geometry of the coil and intrinsic permeability of the medium.",
+              "si_units": "henry (H); dimensions [M L² T⁻² A⁻²]"
+            },
+            {
+              "concept": "Mutual Inductance (M)",
+              "definition": "The property of a pair of coils by which a changing current in one coil induces an emf in the neighbouring coil: N₁Φ₁ = M₁₂ I₂ and ε₁ = −M (dI₂ ÷ dt). Always M₁₂ = M₂₁ = M.",
+              "si_units": "henry (H)"
+            },
+            {
+              "concept": "Self-Inductance (L) / Back EMF",
+              "definition": "The property of a single isolated coil by which a changing current in it induces an opposing (back) emf in the same coil: NΦ_B = LI and ε = −L (dI ÷ dt). Physically, L plays the role of electrical inertia.",
+              "si_units": "henry (H)"
+            },
+            {
+              "concept": "Magnetic Energy Stored in an Inductor",
+              "definition": "The work done against the back emf in establishing a steady current I in an inductor of self-inductance L, stored as magnetic potential energy: U_B = ½ L I². Energy per unit volume (energy density) is u_B = B² ÷ (2μ₀).",
+              "si_units": "joule (J) for energy; J m⁻³ for energy density"
+            },
+            {
+              "concept": "AC Generator",
+              "definition": "A device that converts mechanical energy into alternating electrical energy by rotating an armature coil in a uniform magnetic field, producing instantaneous emf ε = NBAω sin ωt.",
+              "si_units": "Output emf in volt (V); mains frequency 50 Hz in India"
+            }
+          ],
+          "common_misconceptions": [
+            "Using the outer solenoid radius r₂ instead of the inner solenoid radius r₁ in M = μ₀n₁n₂πr₁²l: magnetic flux linkage is confined to the smaller cross-sectional area πr₁².",
+            "Confusing total turns N with turns per unit length n: in L = μ₀n²Al, n = N ÷ l, so L = μ₀N²A ÷ l.",
+            "Assuming self-inductance L or mutual inductance M depends on the current I: inductance depends only on coil geometry, relative orientation/separation, and core permeability μᵣ.",
+            "Thinking AC generator emf is maximum when magnetic flux is maximum: at θ = 0° flux is maximum (BA) but dΦ_B ÷ dt = 0, so ε = 0; emf is maximum at θ = 90° and 270° when flux is zero."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 6.8",
+              "pdf_page": 14,
+              "exact_heading": "6.7.1 Mutual inductance",
+              "problem": "Two concentric circular coils, one of small radius r₁ and the other of large radius r₂, such that r₁ << r₂, are placed co-axially with centres coinciding. Obtain the mutual inductance of the arrangement.",
+              "given": "Two concentric co-axial circular coils of radii r₁ and r₂ with r₁ << r₂.",
+              "formula": "B₂ = μ₀ I₂ ÷ (2 r₂); Φ₁ = π r₁² B₂ = M₁₂ I₂; M₁₂ = M₂₁ = M",
+              "substitution": "Φ₁ = π r₁² × [μ₀ I₂ ÷ (2 r₂)] = (μ₀ π r₁² ÷ 2 r₂) I₂",
+              "calculation": "Comparing with Φ₁ = M₁₂ I₂, we get M₁₂ = μ₀ π r₁² ÷ (2 r₂). By reciprocity, M₂₁ = M₁₂ = μ₀ π r₁² ÷ (2 r₂).",
+              "finalAnswer": "M = μ₀ π r₁² ÷ (2 r₂)",
+              "unit": "H (in SI)",
+              "visual_cue": "Because r₁ << r₂, B₂ at the centre is nearly uniform across the small coil's area πr₁²."
+            },
+            {
+              "source": "NCERT Example 6.9",
+              "pdf_page": 16,
+              "exact_heading": "6.7.2 Self-inductance",
+              "problem": "(a) Obtain the expression for the magnetic energy stored in a solenoid in terms of magnetic field B, area A and length l of the solenoid. (b) How does this magnetic energy compare with the electrostatic energy stored in a capacitor?",
+              "given": "Solenoid of cross-sectional area A, length l, turns per unit length n, carrying current I with magnetic field B = μ₀ n I.",
+              "formula": "U_B = ½ L I²; L = μ₀ n² A l; I = B ÷ (μ₀ n)",
+              "substitution": "U_B = ½ × (μ₀ n² A l) × [B ÷ (μ₀ n)]²",
+              "calculation": "(a) U_B = ½ × μ₀ n² A l × B² ÷ (μ₀² n²) = B² A l ÷ (2 μ₀). (b) Magnetic energy per unit volume u_B = U_B ÷ (A l) = B² ÷ (2 μ₀). Comparing with electrostatic energy density u_E = ½ ε₀ E², both energy densities are proportional to the square of the field strength.",
+              "finalAnswer": "(a) U_B = B² A l ÷ (2 μ₀); (b) u_B = B² ÷ (2 μ₀), analogous to u_E = ½ ε₀ E² (both proportional to square of field strength).",
+              "unit": "J and J m⁻³",
+              "visual_cue": "Notice μ₀ is in the denominator for u_B, whereas ε₀ is in the numerator for u_E."
+            },
+            {
+              "source": "NCERT Example 6.10",
+              "pdf_page": 19,
+              "exact_heading": "6.8 AC Generator",
+              "problem": "Kamla peddles a stationary bicycle. The pedals of the bicycle are attached to a 100 turn coil of area 0.10 m². The coil rotates at half a revolution per second and it is placed in a uniform magnetic field of 0.01 T perpendicular to the axis of rotation of the coil. What is the maximum voltage generated in the coil?",
+              "given": "N = 100, A = 0.10 m², ν = 0.5 Hz, B = 0.01 T.",
+              "formula": "ε₀ = N B A ω = N B A (2 π ν)",
+              "substitution": "ε₀ = 100 × 0.01 × 0.10 × (2 × 3.14 × 0.5)",
+              "calculation": "ε₀ = 0.1 × 3.14 = 0.314 V",
+              "finalAnswer": "0.314 V",
+              "unit": "V",
+              "visual_cue": "Maximum voltage occurs when sin ωt = ±1, giving ε₀ = NBAω."
+            },
+            {
+              "source": "NCERT Exercise 6.7",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "Current in a circuit falls from 5.0 A to 0.0 A in 0.1 s. If an average emf of 200 V is induced, give an estimate of the self-inductance of the circuit.",
+              "given": "I₁ = 5.0 A, I₂ = 0.0 A, ΔI = −5.0 A, Δt = 0.1 s, |ε| = 200 V.",
+              "formula": "|ε| = L (|ΔI| ÷ Δt)",
+              "substitution": "200 = L × (5.0 ÷ 0.1)",
+              "calculation": "L = (200 × 0.1) ÷ 5.0 = 20 ÷ 5.0 = 4 H",
+              "finalAnswer": "4 H",
+              "unit": "H",
+              "visual_cue": "A large rate of current drop (50 A s⁻¹) induces a high back emf of 200 V even for a 4 H inductor."
+            },
+            {
+              "source": "NCERT Exercise 6.8",
+              "pdf_page": 23,
+              "exact_heading": "EXERCISES",
+              "problem": "A pair of adjacent coils has a mutual inductance of 1.5 H. If the current in one coil changes from 0 to 20 A in 0.5 s, what is the change of flux linkage with the other coil?",
+              "given": "M = 1.5 H, I₁ = 0 A, I₂ = 20 A, ΔI = 20 A, Δt = 0.5 s.",
+              "formula": "Δ(NΦ) = M ΔI",
+              "substitution": "Δ(NΦ) = 1.5 × 20",
+              "calculation": "Δ(NΦ) = 30 Wb",
+              "finalAnswer": "30 Wb",
+              "unit": "Wb",
+              "visual_cue": "Change in flux linkage depends only on M and ΔI, independent of the time Δt taken."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is self-inductance called the electromagnetic analogue of mass in mechanics?",
+              "answer": "Self-inductance L opposes any growth or decay of current in a circuit just as mass m opposes any change in velocity (inertia) in mechanics. Moreover, magnetic energy U_B = ½ L I² has the same mathematical form as kinetic energy ½ m v².",
+              "marking_key": "1 mark: L opposes change in current (electrical inertia); 1 mark: Analogy between ½LI² and ½mv²."
+            },
+            {
+              "question": "List three factors on which the mutual inductance of a pair of coils depends.",
+              "answer": "1. Geometry (size, shape, and number of turns) of the coils. 2. Separation and relative orientation between the two coils. 3. Relative permeability (μᵣ) of the medium/core inside the coils.",
+              "marking_key": "1 mark for any two correct factors; 2 marks for all three."
+            },
+            {
+              "question": "In an AC generator, at what angle θ between the magnetic field B and area vector A is the induced emf (a) maximum and (b) zero?",
+              "answer": "Since ε = NBAω sin θ: (a) Induced emf is maximum (extremum ±NBAω) when θ = 90° or 270° (coil plane parallel to B). (b) Induced emf is zero when θ = 0° or 180° (coil plane perpendicular to B).",
+              "marking_key": "1 mark for θ = 90°, 270° (max); 1 mark for θ = 0°, 180° (zero)."
+            },
+            {
+              "question": "Explain how the reciprocity relation M₁₂ = M₂₁ simplifies the calculation of mutual inductance when a short solenoid is placed well inside a much longer outer solenoid.",
+              "answer": "Calculating M₂₁ directly is extremely difficult because the magnetic field of the short inner solenoid varies across the length and cross-section of the outer solenoid. Using M₁₂ = M₂₁, we instead pass current in the long outer solenoid, which produces a uniform field inside, making M₁₂ easy to calculate.",
+              "marking_key": "1 mark: Field of short solenoid is non-uniform over outer solenoid; 1 mark: Field of long outer solenoid is uniform over inner solenoid, so M₁₂ is easy to compute."
+            }
+          ],
+          "success_criteria": [
+            "Derive and apply formulas for mutual inductance M = μ₀μᵣn₁n₂πr₁²l and self-inductance L = μ₀μᵣn²Al.",
+            "Calculate induced back emf ε = −L(dI ÷ dt) and magnetic energy U_B = ½LI² stored in an inductor.",
+            "Explain the working of an AC generator and compute peak and instantaneous emf ε = NBAω sin ωt."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a heavy ceiling fan keeps spinning for a few seconds after you switch off the power due to inertia, an electrical inductor stores energy in magnetic fields and resists sudden changes in current like a heavy flywheel.",
+            "simple_rule_of_thumb": "Inductance opposes current changes, and energy is safely stored inside the magnetic field core.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Flux linkage NΦ_B is proportional to current I; the proportionality constant is inductance (SI unit: henry, H).",
+              "diagram_title": "Flux Linkage vs Current Proportionality",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Linear Graph NPhi vs I",
+              "what_to_make": "Straight line graph passing through origin representing NΦ_B = LI",
+              "what_to_explain": "The slope of this linear graph directly gives the self-inductance L of the coil in henrys.",
+              "timing_and_cue": "Step 1: Plot linear proportionality between flux linkage and current.",
+              "easy_analogy": "Filling water buckets proportional to the tap opening size.",
+              "search_image_query": "flux linkage versus current linear graph",
+              "search_video_query": "animated short video self inductance henry",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Mutual inductance of two long co-axial solenoids: M₁₂ = M₂₁ = M = μ₀ μᵣ n₁ n₂ π r₁² l; ε₁ = −M (dI₂ ÷ dt).",
+              "diagram_title": "Co-axial Solenoids Mutual Induction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Current I₂ in Outer Solenoid 2\"] --> B[\"Magnetic Flux Φ₁ in Inner Solenoid 1\"]\nB --> C[\"Time Derivative dI₂ ÷ dt\"]\nC --> D[\"Induced EMF ε₁ = -M (dI₂ ÷ dt)\"]",
+              "what_to_explain": "Changing current in the primary outer solenoid links magnetic flux with the secondary inner solenoid, creating mutual induction.",
+              "timing_and_cue": "Step 2: Show two nested coils exchanging magnetic flux lines.",
+              "easy_analogy": "Wireless charging pad transferring power to a smartphone battery.",
+              "search_image_query": "mutual inductance co-axial solenoids",
+              "search_video_query": "animated short video mutual inductance formula"
+            },
+            {
+              "concept_title": "Self-inductance of a long solenoid: L = μ₀ μᵣ n² A l; self-induced (back) emf ε = −L (dI ÷ dt) acts as electrical inertia.",
+              "diagram_title": "Solenoid Back EMF Electrical Inertia",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Solenoid Circuit Schematic",
+              "what_to_make": "Circuit diagram showing switch, battery, and inductor coil generating back emf opposing circuit growth",
+              "what_to_explain": "The back emf acts like inertia, delaying current rise when the switch is closed and creating a spark when opened.",
+              "timing_and_cue": "Step 3: Illustrate mechanical inertia vs electrical inductance analogy.",
+              "easy_analogy": "A heavy flywheel resisting sudden speed changes in an engine.",
+              "search_image_query": "self inductance solenoid back emf circuit",
+              "search_video_query": "animated short video self induction back emf"
+            },
+            {
+              "concept_title": "Magnetic energy stored in an inductor is U_B = ½ L I², and magnetic energy density in a field B is u_B = B² ÷ (2μ₀).",
+              "diagram_title": "Magnetic Energy Stored in Inductor",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Parabolic Energy Curve",
+              "what_to_make": "Parabolic curve showing U_B = ½ L I² growing quadratically with current",
+              "what_to_explain": "Energy storage scales quadratically with current, identical to kinetic energy ½ m v² in mechanics.",
+              "timing_and_cue": "Step 4: Draw parabola comparing magnetic energy with kinetic energy.",
+              "easy_analogy": "Stretching a rubber band tighter stores more potential energy.",
+              "search_image_query": "magnetic energy stored in inductor parabola graph",
+              "search_video_query": "animated short video magnetic energy density inductor",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "AC generator converts mechanical energy to electrical energy with instantaneous emf ε = NBAω sin ωt = ε₀ sin(2πνt).",
+              "diagram_title": "AC Generator Sine Wave Output",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Sine Wave EMF vs Time",
+              "what_to_make": "Sine wave plot showing alternating emf peaks during coil rotation in magnetic field",
+              "what_to_explain": "As the armature coil rotates at constant angular speed ω, flux changes sinusoidally, producing an alternating voltage waveform.",
+              "timing_and_cue": "Step 5: Plot sinusoidal output voltage against rotating angle ωt.",
+              "easy_analogy": "A bicycle dynamo glowing brighter as you pedal faster.",
+              "search_image_query": "AC generator working principle sine wave output",
+              "search_video_query": "animated short video AC generator working principle",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6.28
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      6.28,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

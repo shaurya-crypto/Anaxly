@@ -1,0 +1,195 @@
+'use client'
+
+import React, { useEffect, useId, useState } from 'react'
+
+type Mode = 'weekly' | 'all'
+
+interface Row {
+  rank: number
+  displayName: string
+  focusPoints: number
+  weeklyFocusPoints: number
+  avgTutorRating: number | null
+  streakDays: number
+  isMe: boolean
+}
+
+interface Payload {
+  cohortLabel: string
+  standing: { todayNetDelta: number; behindPrev: number; prevRank: number | null }
+  me: {
+    displayName: string
+    rank: number
+    totalPeers: number
+    focusPoints: number
+    weeklyFocusPoints: number
+    avgTutorRating: number | null
+    tutorRatingsCount: number
+    streakDays: number
+    activeRecoveryQuest: { subject: string; chapterLabel: string; bonusPoints: number } | null
+  }
+  leaderboard: Row[]
+  series7d: { istDate: string; label: string; netDelta: number; studyPoints: number; penalties: number }[]
+  recentRemarks: any[]
+  recentEvents: { id: string; delta: number; title: string; created_at: string }[]
+}
+
+const TABS: { id: Mode; label: string }[] = [
+  { id: 'weekly', label: 'This week' },
+  { id: 'all', label: 'All time' },
+]
+
+export function LeaderboardView() {
+  const uid = useId()
+  const [mode, setMode] = useState<Mode>('weekly')
+  const [data, setData] = useState<Payload | null>(null)
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const loadLeaderboard = () => {
+      setError(false)
+      fetch(`/api/focus/leaderboard?mode=${mode}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j) => !cancelled && setData(j))
+        .catch(() => !cancelled && setError(true))
+    }
+    loadLeaderboard()
+    window.addEventListener('anaxly:page-refresh', loadLeaderboard)
+    return () => {
+      cancelled = true
+      window.removeEventListener('anaxly:page-refresh', loadLeaderboard)
+    }
+  }, [mode])
+
+  if (error) return <p className="text-sm text-ink-muted">Could not load the leaderboard. Please refresh.</p>
+  if (!data) return <p className="text-sm text-ink-muted">Loading leaderboard…</p>
+
+  const { me, leaderboard, series7d } = data
+  const maxAbs = Math.max(10, ...series7d.map((d) => Math.abs(d.netDelta)))
+  const W = 420
+  const H = 120
+  const step = W / Math.max(1, series7d.length - 1)
+  const points = series7d
+    .map((d, i) => `${(i * step).toFixed(1)},${(H / 2 - (d.netDelta / maxAbs) * (H / 2 - 12)).toFixed(1)}`)
+    .join(' ')
+
+  return (
+    <div className="space-y-6">
+      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Your standing">
+        {[
+          { label: 'Your rank', value: `#${me.rank}`, hint: data.standing.prevRank ? `${data.standing.behindPrev} FP behind #${data.standing.prevRank} · ${data.cohortLabel}` : `Top of ${data.cohortLabel}` },
+          { label: 'Focus Points', value: me.focusPoints, hint: `${data.standing.todayNetDelta >= 0 ? '+' : ''}${data.standing.todayNetDelta} today · ${me.weeklyFocusPoints} this week` },
+          { label: 'Tutor rating', value: me.avgTutorRating != null ? `${me.avgTutorRating.toFixed(1)}/10` : '--', hint: `${me.tutorRatingsCount} sessions rated` },
+          { label: 'Streak', value: `${me.streakDays}d`, hint: 'Consecutive study days' },
+        ].map((s) => (
+          <div key={s.label} className="rounded-2xl border border-border-subtle bg-surface p-4">
+            <p className="text-xs text-ink-muted">{s.label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-ink-primary">{s.value}</p>
+            <p className="mt-0.5 text-xs text-ink-muted">{s.hint}</p>
+          </div>
+        ))}
+      </section>
+
+      {me.activeRecoveryQuest && (
+        <div className="rounded-2xl border border-border-subtle bg-canvas-soft p-4 text-sm text-ink-primary">
+          Recovery Quest: finish {me.activeRecoveryQuest.subject} ({me.activeRecoveryQuest.chapterLabel}) within 48 hours and score 75% or more to earn +{me.activeRecoveryQuest.bonusPoints} Focus Points.
+        </div>
+      )}
+
+      <section className="rounded-2xl border border-border-subtle bg-surface">
+        <div role="tablist" aria-label="Leaderboard period" className="flex overflow-x-auto border-b border-border-subtle px-3">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`${uid}-tab-${t.id}`}
+              aria-selected={mode === t.id}
+              aria-controls={`${uid}-panel`}
+              tabIndex={mode === t.id ? 0 : -1}
+              onClick={() => setMode(t.id)}
+              className={`relative cursor-pointer whitespace-nowrap px-4 py-3 text-sm font-medium after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                mode === t.id ? 'text-ink-primary after:bg-primary' : 'text-ink-muted after:bg-transparent hover:text-ink-primary'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div
+          role="tabpanel"
+          id={`${uid}-panel`}
+          aria-labelledby={`${uid}-tab-${mode}`}
+          className="focus-leaderboard-region"
+          tabIndex={0}
+        >
+          <table className="focus-leaderboard-table">
+            <caption className="sr-only">Focus Points leaderboard for {data.cohortLabel}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Student</th>
+                <th scope="col">{mode === 'weekly' ? 'Week' : 'Points'}</th>
+                <th scope="col">Rating</th>
+                <th scope="col">Streak</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leaderboard.map((r) => (
+                <tr key={r.rank} className={r.isMe ? 'is-me' : undefined}>
+                  <td data-label="Rank" className="tabular-nums">#{r.rank}</td>
+                  <th scope="row" data-label="Student">{r.displayName}{r.isMe ? ' (you)' : ''}</th>
+                  <td data-label={mode === 'weekly' ? 'Week' : 'Points'} className="tabular-nums">{mode === 'weekly' ? r.weeklyFocusPoints : r.focusPoints}</td>
+                  <td data-label="Rating" className="tabular-nums">{r.avgTutorRating != null ? r.avgTutorRating.toFixed(1) : '--'}</td>
+                  <td data-label="Streak" className="tabular-nums">{r.streakDays}d</td>
+                </tr>
+              ))}
+              {leaderboard.length === 0 && (
+                <tr><td colSpan={5} className="text-ink-muted">No classmates ranked yet.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="rounded-2xl border border-border-subtle bg-surface p-5" aria-labelledby={`${uid}-traj`}>
+          <h2 id={`${uid}-traj`} className="text-sm font-semibold text-ink-primary">Last 7 days</h2>
+          <svg viewBox={`0 0 ${W} ${H + 18}`} className="mt-3 h-auto w-full" role="img" aria-label="Daily net Focus Points over the last seven days">
+            <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="currentColor" className="text-border-subtle" />
+            <polyline fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" className="text-primary" points={points} />
+            {series7d.map((d, i) => (
+              <text key={d.istDate} x={i * step} y={H + 14} textAnchor={i === 0 ? 'start' : i === series7d.length - 1 ? 'end' : 'middle'} className="fill-current text-ink-muted" fontSize="11">{d.label}</text>
+            ))}
+          </svg>
+        </section>
+
+        <section className="rounded-2xl border border-border-subtle bg-surface p-5" aria-labelledby={`${uid}-rem`}>
+          <h2 id={`${uid}-rem`} className="text-sm font-semibold text-ink-primary">Tutor remarks</h2>
+          <ul className="mt-3 space-y-3">
+            {data.recentRemarks.length === 0 && <li className="text-sm text-ink-muted">Remarks appear after you finish a class.</li>}
+            {data.recentRemarks.slice(0, 4).map((r: any) => (
+              <li key={r.id} className="text-sm text-ink-primary">
+                <span className="font-medium tabular-nums">{r.tutor_rating}/10</span> {r.tutor_remark}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="rounded-2xl border border-border-subtle bg-surface p-5" aria-labelledby={`${uid}-ledger`}>
+        <h2 id={`${uid}-ledger`} className="text-sm font-semibold text-ink-primary">Focus ledger</h2>
+        <ul className="mt-3 divide-y divide-border-subtle">
+          {data.recentEvents.length === 0 && <li className="py-2 text-sm text-ink-muted">No Focus Point changes yet.</li>}
+          {data.recentEvents.map((e) => (
+            <li key={e.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+              <span className="min-w-0 truncate text-ink-primary">{e.title}</span>
+              <span className={`shrink-0 font-medium tabular-nums ${e.delta >= 0 ? 'text-accent-sage' : 'text-red-700'}`}>{e.delta >= 0 ? `+${e.delta}` : e.delta}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}

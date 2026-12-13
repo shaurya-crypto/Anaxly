@@ -10,6 +10,7 @@ import { getToolGenerationCost } from '@/lib/tokens/tokenPricing'
 import { chargeUserTokens, ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
 import { createToolArtifactId, resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { runChapterPracticePaperPipeline } from '@/lib/tools/chapterPaperPipeline'
+import { checkAndRecordTokenWaste } from '@/lib/focus/focusPointsEngine'
 
 const TOOL_MODEL_CASCADE = [
   'gemini-3.5-flash-lite',
@@ -801,6 +802,7 @@ export async function POST(req: Request) {
 
       const paperTitle = `${subject}: ${chapterTitle} · ${difficulty}`
       await persistArtifactInDb(pipelineResult.paperId, paperTitle, pipelineResult.paperData)
+      void checkAndRecordTokenWaste(user.id).catch(() => {})
 
       return NextResponse.json({
         success: true,
@@ -952,6 +954,7 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
           ? `${subject}: ${chapterTitle} (${complexity})`
           : `${subject}: ${chapterTitle} (${cardCount} cards)`
       await persistArtifactInDb(artifactId, artifactTitle, merged)
+      void checkAndRecordTokenWaste(user.id).catch(() => {})
 
       return NextResponse.json({
         success: true,

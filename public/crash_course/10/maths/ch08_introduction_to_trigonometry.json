@@ -125,7 +125,8 @@
               "Simplify to √3/2 = sin 60°"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 8: Introduction to Trigonometry\"] --> B[\"Session 1: Six Trig Ratios & Right Triangles\"]\nA --> C[\"Session 2: Specific Angles (0°, 30°, 45°, 60°, 90°)\"]\nA --> D[\"Session 3: Trigonometric Identities & Proofs\"]\nB --> B1[\"Angle-Dependent Opp/Adj\"]\nB --> B2[\"Six Ratios & Reciprocals\"]\nB --> B3[\"Pythagoras k-Method\"]\nC --> C1[\"Geometric Derivations\"]\nC --> C2[\"Standard Table & Domain Gaps\"]\nC --> C3[\"Rationalising & Linear Systems\"]\nD --> D1[\"Three Pythagorean Identities\"]\nD --> D2[\"Interconvert Ratios\"]\nD --> D3[\"Identity Proof Playbook\"]"
       },
       "modules": [
         {
@@ -224,9 +225,42 @@
               "search_image_query": "right triangle opposite adjacent hypotenuse angle A vs C",
               "search_video_query": "trigonometric ratios class 10 introduction",
               "diagram_type": "shape",
-              "what_to_make": "Side-by-side right triangles △ABC (Figs. 8.4 & 8.5, ∠B = 90°): Left highlights ∠A with BC = Opposite, AB = Adjacent; Right highlights ∠C with AB = Opposite, BC = Adjacent; both keep AC = Hypotenuse."
+              "what_to_make": "Side-by-side right triangles △ABC (Figs. 8.4 & 8.5, ∠B = 90°): Left highlights ∠A with BC = Opposite, AB = Adjacent; Right highlights ∠C with AB = Opposite, BC = Adjacent; both keep AC = Hypotenuse.",
+              "diagram_title": "Comparing Reference Angles A and C",
+              "what_to_explain": "Notice how the opposite side flips from BC to AB the moment we switch our attention from angle A to angle C.",
+              "timing_and_cue": "Step 1: Draw right triangles before writing equations to build angle intuition.",
+              "easy_analogy": "Like looking at a cricket pitch from the pavilion end versus the bowler's end—the fielders shift perspective!"
+            },
+            {
+              "concept_title": "Six Ratios, Reciprocal & Quotient Relations",
+              "diagram_title": "Hexagonal Web of Six Trigonometric Ratios",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"sin A = Opp / Hyp\"] -->|Reciprocal| B[\"cosec A = Hyp / Opp\"]\nC[\"cos A = Adj / Hyp\"] -->|Reciprocal| D[\"sec A = Hyp / Adj\"]\nE[\"tan A = Opp / Adj\"] -->|Quotient| F[\"sin A ÷ cos A\"]\nE -->|Reciprocal| G[\"cot A = Adj / Opp\"]",
+              "what_to_explain": "Here are all six ratios mapped out. Notice how cosec, sec, and cot are just flipped upside down versions of sin, cos, and tan!",
+              "timing_and_cue": "Step 2: Connect ratios to their reciprocals immediately on the board.",
+              "easy_analogy": "Like currency exchange rates: USD to INR is one ratio, and INR to USD is its reciprocal.",
+              "search_image_query": "six trigonometric ratios formulas table",
+              "search_video_query": "animated short video trigonometric ratios reciprocals"
+            },
+            {
+              "concept_title": "Pythagoras k-Method & Side-Constraint Triangles",
+              "diagram_title": "Solving Ratios using k-Multiplier",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot a right-angled triangle schematic using segments for k-method demonstration.",
+              "what_to_explain": "When given sin A = 3/5, we introduce a scaling factor k so sides are 3k and 5k, ensuring absolute geometric accuracy.",
+              "timing_and_cue": "Step 3: Solve a sample problem using Pythagoras theorem with variable k.",
+              "easy_analogy": "Like mixing rasna squash: water and syrup are in ratio 3:2, meaning 3k and 2k cups regardless of total volume.",
+              "search_image_query": "pythagoras theorem k method trigonometry",
+              "search_video_query": "animated short video pythagoras theorem trigonometry problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of sitting on a giant Ferris wheel in a Delhi mela: your perpendicular height above the ground and your base distance from the ticket counter keep changing with the angle of your cabin, but the metal rods holding you to the center (the hypotenuse) never change length! Similarly, opposite and adjacent sides swap roles depending on which angle you look from, but the hypotenuse remains the rock-solid king.",
+            "simple_rule_of_thumb": "Opposite and adjacent swap when you change your viewing corner, but the hypotenuse never changes!",
+            "board_flow": "Step 1 Visual triangle comparison -> Step 2 Core rule for sin, cos, tan -> Step 3 Pythagoras k-method example check"
+          }
         },
         {
           "order_index": 2,
@@ -307,14 +341,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Geometric Origin of 30°, 45°, 60° Surd Values",
+              "diagram_title": "Bisected Equilateral & Isosceles Triangles",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "SVG diagram showing an equilateral triangle of side 2a split down the middle into two 30°-60°-90° triangles with height a√3.",
+              "what_to_explain": "By cutting an equilateral triangle in half, we magically expose 30° and 60° angles with clean side lengths.",
+              "timing_and_cue": "Step 1: Draw the bisected equilateral triangle to prove where √3/2 comes from.",
+              "easy_analogy": "Like slicing a paratha perfectly in half to reveal equal inner layers.",
+              "search_image_query": "geometric derivation of trigonometric values 30 60 45",
+              "search_video_query": "animated short video derivation of trigonometric table"
+            },
+            {
               "concept_title": "Complete Standard Angle Table (0°–90°) & Domain Gaps",
               "preferred_tool": "draw_table",
               "search_image_query": "trigonometric ratios table 0 30 45 60 90",
               "search_video_query": "trigonometry table trick class 10",
               "diagram_type": "table",
-              "what_to_make": "Complete 6×5 Table 8.1 for sin, cos, tan, cosec, sec, cot across 0°, 30°, 45°, 60°, 90°, highlighting the √(0/4)..√(4/4) memory pattern and flagging the four 'Not defined' cells in red."
+              "what_to_make": "Complete 6×5 Table 8.1 for sin, cos, tan, cosec, sec, cot across 0°, 30°, 45°, 60°, 90°, highlighting the √(0/4)..√(4/4) memory pattern and flagging the four 'Not defined' cells in red.",
+              "diagram_title": "Master Trigonometric Table 8.1",
+              "what_to_explain": "Notice the four red spots where division by zero happens—those are our domain gaps where ratios are Not Defined.",
+              "timing_and_cue": "Step 2: Build the table row by row while explaining the division by zero rule.",
+              "easy_analogy": "Like trying to divide 10 sweets among 0 children—it is simply impossible (Not Defined)."
+            },
+            {
+              "concept_title": "Rationalising Expressions & Solving (A + B, A − B) Systems",
+              "diagram_title": "Solving Linear Systems in Trigonometry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given: tan(\"A + B\") = √3 & tan(\"A - B\") = 1/√3\"] --> B[\"Equate angles: A + B = 60° & A - B = 30°\"]\nB --> C[\"Add equations: 2A = 90° → A = 45°\"]\nC --> D[\"Substitute back: B = 15°\"]",
+              "what_to_explain": "We turn tricky trigonometric angle equations into simple simultaneous linear equations in seconds!",
+              "timing_and_cue": "Step 3: Solve simultaneous angle equations using standard table values.",
+              "easy_analogy": "Like solving simultaneous equations for two friends' ages given their sum and difference.",
+              "search_image_query": "solving trigonometric equations linear systems class 10",
+              "search_video_query": "animated short video solving trigonometric value problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Remember folding a square handkerchief in half diagonally to get 45 degrees, or folding an equilateral triangle to get 30 and 60 degrees? Geometry gives us exact values without needing a calculator, just like standard weights in a kirana shop!",
+            "simple_rule_of_thumb": "Use finger-counting tricks for sine and cosine roots: √(fingers below ÷ 4).",
+            "board_flow": "Step 1 Geometric triangle proofs -> Step 2 Master Table 8.1 construction -> Step 3 Solving linear angle systems"
+          }
         },
         {
           "order_index": 3,
@@ -395,14 +462,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Three Pythagorean Identities & Their Valid Domains",
+              "diagram_title": "Deriving Identities from Pythagoras Theorem",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Start: AB² + BC² = AC²\"] -->|Divide by AC²| B[\"sin²A + cos²A = 1\"]\nA -->|Divide by AB²| C[\"1 + tan²A = sec²A\"]\nA -->|Divide by BC²| D[\"cot²A + 1 = cosec²A\"]",
+              "what_to_explain": "By dividing the classic Pythagoras equation by each side squared, we generate all three fundamental identity pillars.",
+              "timing_and_cue": "Step 1: Divide the right triangle sides by AC², AB², and BC² to derive the three identities.",
+              "easy_analogy": "Like multiplying a basic algebraic equation by different constants to reveal three new powerful formulas.",
+              "search_image_query": "pythagorean trigonometric identities proof",
+              "search_video_query": "animated short video proof of trigonometric identities"
+            },
+            {
+              "concept_title": "Converting Any Trig Ratio in Terms of Another",
+              "diagram_title": "Interconverting All Ratios via sin A",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Target Ratio: Any Ratio\"] --> B[\"cos A = √(1 - sin²A)\"]\nB --> C[\"tan A = sin A ÷ √(1 - sin²A)\"]\nC --> D[\"sec A = 1 ÷ √(1 - sin²A)\"]",
+              "what_to_explain": "Every single trigonometric ratio can be expressed purely in terms of sin A using our identity bridge.",
+              "timing_and_cue": "Step 2: Show how sin A acts as the universal currency for all other ratios.",
+              "easy_analogy": "Like converting foreign currencies (Yen, Euros, Pounds) all back into Indian Rupees.",
+              "search_image_query": "express all trigonometric ratios in terms of sin a",
+              "search_video_query": "animated short video express trigonometric ratios in terms of sine"
+            },
+            {
               "concept_title": "Four-Pattern Identity Proof Playbook (Ex 8.3 Q4)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "trigonometric identities proof strategy flowchart",
               "search_video_query": "trigonometric identities class 10 exercise 8.3",
               "diagram_type": "flowchart",
-              "what_to_make": "4-branch strategy flowchart for proving identities: (1) Square root fraction → Multiply inside by conjugate; (2) 3-term sin/cos fraction → Divide by cos θ or sin θ & substitute 1 = sec²θ − tan²θ; (3) Squares/binomials → Expand & apply sin² + cos² = 1; (4) Mixed tan/cot/sec/cosec → Convert all to sin & cos and take LCM."
+              "what_to_make": "4-branch strategy flowchart for proving identities: (1) Square root fraction → Multiply inside by conjugate; (2) 3-term sin/cos fraction → Divide by cos θ or sin θ & substitute 1 = sec²θ − tan²θ; (3) Squares/binomials → Expand & apply sin² + cos² = 1; (4) Mixed tan/cot/sec/cosec → Convert all to sin & cos and take LCM.",
+              "diagram_title": "4-Step Identity Proof Strategy Playbook",
+              "what_to_explain": "Keep this 4-pattern playbook in mind during exams; every board proof maps directly into one of these four categories.",
+              "timing_and_cue": "Step 3: Walk through the 4-pattern strategy playbook before solving textbook proofs.",
+              "easy_analogy": "Like having a cheat code menu in a video game for different types of boss battles."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of trigonometric identities as master skeleton keys in a hotel: once you have the key formula sin²A + cos²A = 1, you can unlock and open any locked door or prove any complex algebraic fraction on your board exam!",
+            "simple_rule_of_thumb": "When stuck in an identity proof, convert everything cleanly to sine and cosine.",
+            "board_flow": "Step 1 Pythagorean theorem division proof -> Step 2 Interconversion web -> Step 3 4-pattern identity playbook"
+          }
         }
       ]
     }

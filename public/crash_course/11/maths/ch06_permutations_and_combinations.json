@@ -125,7 +125,8 @@
               "Total = ²²C₇ + ²²C₁₀"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Permutations and Combinations\"] --> B[\"Session 1: Counting & Permutations\"]\n  A --> C[\"Session 2: Identical Objects & Tricks\"]\n  A --> D[\"Session 3: Combinations\"]\n  B --> B1[\"Slot-Filling Rule\"]\n  B --> B2[\"Factorial & ⁿPᵣ\"]\n  B --> B3[\"Digit-Formation & Zero\"]\n  C --> C1[\"Multiset Permutations\"]\n  C --> C2[\"Block & Gap Methods\"]\n  C --> C3[\"Dictionary Rank\"]\n  D --> D1[\"Combination Identities\"]\n  D --> D2[\"Committees & Cards\"]\n  D --> D3[\"Select-Then-Arrange\"]"
       },
       "modules": [
         {
@@ -192,9 +193,42 @@
               "search_image_query": "fundamental principle of counting tree diagram NCERT fig 6.2",
               "search_video_query": "fundamental principle of counting and permutations class 11",
               "diagram_type": "flowchart",
-              "what_to_make": "Branching decision tree of Fig. 6.2 (2 bags × 3 tiffins × 2 bottles = 12 paths) alongside a 3-box slot diagram for Ex. 6.3 Q3 marking [4 choices] [5 choices] [3 even choices (fill first!)] = 60."
+              "what_to_make": "Branching decision tree of Fig. 6.2 (2 bags × 3 tiffins × 2 bottles = 12 paths) alongside a 3-box slot diagram for Ex. 6.3 Q3 marking [4 choices] [5 choices] [3 even choices (fill first!)] = 60.",
+              "diagram_title": "Slot Filling Decision Tree",
+              "what_to_explain": "Notice how we multiply each independent stage together, tackling the restricted slot first so our choices never clash.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like building a custom thali plate by picking 1 dal, 2 sabzis, and 1 sweet."
+            },
+            {
+              "concept_title": "Factorial Reduction & ⁿPᵣ Equation Solving",
+              "diagram_title": "Factorial Expansion Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "n | n! Expression | Simplified Value\n1 | 1 | 1\n2 | 2 × 1 | 2\n3 | 3 × 2 × 1 | 6\n4 | 4 × 3! | 24\nn | n(n-1)(n-2)... | n!",
+              "what_to_explain": "Watch how large factorials cancel out cleanly when we expand the numerator down to match the denominator.",
+              "timing_and_cue": "Step 2: Show factorial cancellation step-by-step",
+              "easy_analogy": "Like unwrapping Russian nesting dolls until you reach the exact size you need.",
+              "search_image_query": "factorial formula math table",
+              "search_video_query": "animated short video factorials permutations"
+            },
+            {
+              "concept_title": "Digit-Formation Rules (Zero Restriction & Even-Number Parity)",
+              "diagram_title": "Digit Slot Restriction Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plotting constraint visualization using bar charts or points for digit choices.",
+              "what_to_explain": "We lock the units place first for even numbers (0, 2, 4) and exclude 0 from the leftmost slot to prevent illegal numbers.",
+              "timing_and_cue": "Step 3: Graph digit placement constraints",
+              "easy_analogy": "Like setting a bank locker passcode where the first digit cannot be zero.",
+              "search_image_query": "digit formation permutations math",
+              "search_video_query": "animated short video permutation digit problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine dressing up for a wedding where you have 2 shirts, 3 trousers, and 2 pairs of shoes; you don't add them up, you multiply 2 × 3 × 2 to get 12 complete outfits! Just like filling slots at a ticket counter, always handle the strictest VIP window first before anyone else grabs the seats.",
+            "simple_rule_of_thumb": "Multiply sequential choices, add mutually exclusive cases, and always fill the most restricted slot first.",
+            "board_flow": "Step 1 Visual: Draw the slot boxes on the chalkboard -> Step 2 Core Rule: Apply multiplication for independent choices and zero/parity constraints -> Step 3 Example Check: Solve 3-digit even number formation without repetition."
+          }
         },
         {
           "order_index": 2,
@@ -255,14 +289,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Multiset Permutations: Dividing Out Identical-Object Factorials",
+              "diagram_title": "Identical Letter Division Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Word: ALLAHABAD\"] --> B[\"Total Letters n = 9\"]\n  B --> C[\"Repeats: A=4, L=2\"]\n  C --> D[\"Formula: 9! ÷ (4! × 2!)\"]",
+              "what_to_explain": "Because identical letters look identical, we divide total arrangements by the factorial of each duplicate's frequency.",
+              "timing_and_cue": "Step 1: Highlight identical item division",
+              "easy_analogy": "Arranging identical red marbles in a row where color swaps go unnoticed.",
+              "search_image_query": "permutations with repetition identical objects",
+              "search_video_query": "animated short video permutations identical objects"
+            },
+            {
               "concept_title": "String-Block Method vs Gap Method (Crucial Distinction!)",
               "preferred_tool": "draw_shape",
               "search_image_query": "gap method seating boys and girls permutation class 11",
               "search_video_query": "permutations with repetition string and gap method class 11",
               "diagram_type": "shape",
-              "what_to_make": "Visual contrast of two diagrams: Top (Block Method): [AUE] boxed as 1 unit among 5 consonants = 6! × 3!; Bottom (Gap Method, Example 24): × G × G × G × G × G × showing 5! girl seats creating 6 ×-gaps for 3 boys in ⁶P₃ ways."
+              "what_to_make": "Visual contrast of two diagrams: Top (Block Method): [AUE] boxed as 1 unit among 5 consonants = 6! × 3!; Bottom (Gap Method, Example 24): × G × G × G × G × G × showing 5! girl seats creating 6 ×-gaps for 3 boys in ⁶P₃ ways.",
+              "diagram_title": "Block vs Gap Layout",
+              "what_to_explain": "The block method shrink-wraps companions into one super-entity, while the gap method builds defensive fences so rivals never touch.",
+              "timing_and_cue": "Step 2: Compare block and gap schematics side-by-side",
+              "easy_analogy": "Block method is holding hands in a train; gap method is sitting on alternate chairs in a cinema hall."
+            },
+            {
+              "concept_title": "Lexicographical (Dictionary) Rank Counting with Repeats",
+              "diagram_title": "Dictionary Rank Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Target Word\"] --> B[\"Alphabetize Letters\"]\n  B --> C[\"Fix 1st Letter & Count Sub-Permutations\"]\n  C --> D[\"Add 1 for Exact Match Rank\"]",
+              "what_to_explain": "We alphabetical sort the letters, count how many words come before our target in each slot, and sum them up.",
+              "timing_and_cue": "Step 3: Walk through alphabetical dictionary rank calculation",
+              "easy_analogy": "Flipping through a heavy paper dictionary page by page until you find your target word.",
+              "search_image_query": "dictionary rank permutation problems",
+              "search_video_query": "animated short video dictionary rank permutations"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When spelling MISSISSIPPI, swapping two identical 'S' tiles doesn't create a new word, so we must divide out the repeats like slicing a shared pizza equally! For keeping friends together, tie them into one single backpack block; if they refuse to sit together, seat the others first and drop the rebels into the empty gaps between them.",
+            "simple_rule_of_thumb": "Divide identical items by their factorial repeats, use the Block Method for togetherness, and the Gap Method for keeping items apart.",
+            "board_flow": "Step 1 Visual: Draw the block bundle and gap markers -> Step 2 Core Rule: Set up multiset division and gap formulas -> Step 3 Example Check: Solve the 3 vowels together vs no two boys together problems."
+          }
         },
         {
           "order_index": 3,
@@ -324,14 +391,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Combination Identities (Symmetry & Pascal's Addition Rule)",
+              "diagram_title": "Pascal's Identity Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Identity Name | Formula / Rule | Intuition\nSymmetry | ⁿCᵣ = ⁿCₙ₋ᵣ | Choosing r items equals leaving (n-r) out\nPascal's Rule | ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ | Including or excluding a star player\nBoundary | ⁿC₀ = ⁿCₙ = 1 | One way to choose all or none",
+              "what_to_explain": "Pascal's rule shows how building committees either including or excluding a captain adds up to the next larger group.",
+              "timing_and_cue": "Step 1: Present combination identities in a clear comparison table",
+              "easy_analogy": "Choosing 2 fruits to leave behind is mathematically identical to choosing 3 fruits to take home.",
+              "search_image_query": "pascals identity combinations table",
+              "search_video_query": "animated short video combinations pascals rule"
+            },
+            {
+              "concept_title": "Disjoint Case-Splitting for 'At Least / At Most' Selections",
+              "diagram_title": "At Least Case Split Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Condition: At least 2 girls\"] --> B[\"Case 1: 2 girls, 2 boys\"]\n  A --> C[\"Case 2: 3 girls, 1 boy\"]\n  A --> D[\"Case 3: 4 girls, 0 boys\"]\n  B --> E[\"Add all case totals\"]",
+              "what_to_explain": "When the problem says 'at least', we split the requirement into mutually exclusive cases and add their combination values together.",
+              "timing_and_cue": "Step 2: Map out 'at least' case splitting tree",
+              "easy_analogy": "Ordering a thali with 'at least 2 sweets' means you can take 2, 3, or all of them and add up the joy.",
+              "search_image_query": "at least combinations probability word problems",
+              "search_video_query": "animated short video combinations at least problems"
+            },
+            {
               "concept_title": "Hybrid Select-Then-Arrange Strategy (ⁿCᵣ × k!)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "permutation vs combination decision flowchart class 11",
               "search_video_query": "combinations committee card problems class 11",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision tree: Does Order Matter? → [NO → Combination ⁿCᵣ (committees, cards, chords)] | [YES → Are objects all distinct? (YES + no repeat → ⁿPᵣ; YES + repeat → nʳ; NO → n!/(p₁!p₂!...))] | [Select subset FIRST then arrange → ⁿCᵣ × k!]."
+              "what_to_make": "Decision tree: Does Order Matter? → [NO → Combination ⁿCᵣ (committees, cards, chords)] | [YES → Are objects all distinct? (YES + no repeat → ⁿPᵣ; YES + repeat → nʳ; NO → n!/(p₁!p₂!...))] | [Select subset FIRST then arrange → ⁿCᵣ × k!].",
+              "diagram_title": "Select Then Arrange Decision Tree",
+              "what_to_explain": "First pick your team members using combinations, and then put them in order using factorials for the final arrangement.",
+              "timing_and_cue": "Step 3: Flowchart for hybrid selection and arrangement problems",
+              "easy_analogy": "First picking your cricket playing 11 from a squad, then assigning their batting order positions 1 through 11."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When picking a cricket team of 11 players from a squad of 15, the order in which you call their names doesn't matter; that is a combination, not a permutation! Once selected, you can then arrange them or handle complex 'at least' committee conditions by adding up mutually exclusive case scenarios.",
+            "simple_rule_of_thumb": "Use combinations when order does not matter (ⁿCᵣ), and multiply by r! if you need to arrange them afterward.",
+            "board_flow": "Step 1 Visual: Contrast combination selection vs permutation arrangement -> Step 2 Core Rule: State Pascal's identity and ⁿCᵣ formula -> Step 3 Example Check: Solve committee card selection and select-then-arrange problems."
+          }
         }
       ]
     }

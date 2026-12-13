@@ -120,7 +120,8 @@
               "Separating funnel (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Exploring Mixtures\"] --> B[\"Session 1: Solutions, Colloids & Suspensions\"]\nA --> C[\"Session 2: Separation Techniques\"]\nB --> D[\"True Solutions\"] \nB --> E[\"Colloids\"]\nB --> F[\"Suspensions\"]\nB --> G[\"Concentration & Solubility\"]\nC --> H[\"Homogeneous Separation\"]\nC --> I[\"Heterogeneous Separation\"]\nC --> J[\"Centrifugation & Coagulation\"]"
       },
       "modules": [
         {
@@ -175,9 +176,21 @@
                 "purpose": "Plot mass-by-mass composition bar chart of the baking mixture (Flour 84%, Sugar 15%, Baking Soda 1%).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Flour (84%)", "value": 84, "color": "#f59e0b" },
-                    { "label": "Sugar (15%)", "value": 15, "color": "#38bdf8" },
-                    { "label": "Baking Soda (1%)", "value": 1, "color": "#22c55e" }
+                    {
+                      "label": "Flour (84%)",
+                      "value": 84,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Sugar (15%)",
+                      "value": 15,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Baking Soda (1%)",
+                      "value": 1,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -198,9 +211,21 @@
                 "purpose": "Compare solubility at 60°C (287 g/100 g) vs 40°C (241 g/100 g) showing the 46 g crystallised solute precipitate.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "At 60°C (287 g)", "value": 287, "color": "#ef4444" },
-                    { "label": "At 40°C (241 g)", "value": 241, "color": "#38bdf8" },
-                    { "label": "Crystals Formed (46 g)", "value": 46, "color": "#22c55e" }
+                    {
+                      "label": "At 60°C (287 g)",
+                      "value": 287,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "At 40°C (241 g)",
+                      "value": 241,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Crystals Formed (46 g)",
+                      "value": 46,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -251,7 +276,11 @@
               "search_image_query": "solution colloid suspension tyndall effect table",
               "search_video_query": "animated short video tyndall effect colloids solutions",
               "diagram_type": "table",
-              "what_to_make": "Complete NCERT Table 5.1: Solution (< 1 nm, homogeneous, no Tyndall), Colloid (1–1000 nm, heterogeneous, stable, Tyndall YES), Suspension (> 1000 nm, settles, filterable, Tyndall YES when stirred)."
+              "what_to_make": "Complete NCERT Table 5.1: Solution (< 1 nm, homogeneous, no Tyndall), Colloid (1–1000 nm, heterogeneous, stable, Tyndall YES), Suspension (> 1000 nm, settles, filterable, Tyndall YES when stirred).",
+              "diagram_title": "NCERT Table 5.1 Comparison",
+              "what_to_explain": "Notice how particle size jumps from nanometers to micrometers, entirely changing whether light passes straight through or scatters like headlights in fog.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Car headlights cutting through highway fog versus clear air."
             },
             {
               "concept_title": "Concentration Formulas (% m/m, % m/v, % v/v) & Calculations",
@@ -259,7 +288,11 @@
               "search_image_query": "mass volume percentage solution concentration formulas",
               "search_video_query": "animated short video concentration percentage calculations",
               "diagram_type": "table",
-              "what_to_make": "3-row formula card: % m/m (milk powder, brass), % m/v (0.9% hospital saline, 5% glucose drip), % v/v (5% vinegar, 1% pesticide spray), flagging 'Total Solution' in every denominator."
+              "what_to_make": "3-row formula card: % m/m (milk powder, brass), % m/v (0.9% hospital saline, 5% glucose drip), % v/v (5% vinegar, 1% pesticide spray), flagging 'Total Solution' in every denominator.",
+              "diagram_title": "Solution Concentration Formula Card",
+              "what_to_explain": "Always check your denominator: it is never just the solvent mass, it is always the total mass or volume of the final solution!",
+              "timing_and_cue": "Step 2: Highlight denominator with a red marker",
+              "easy_analogy": "Making sweet sharbat: water volume plus sugar volume equals total solution volume."
             },
             {
               "concept_title": "Temperature-Solubility Curves & Saturated Solutions (Activity 5.2)",
@@ -267,9 +300,40 @@
               "search_image_query": "solubility curve temperature potassium nitrate salt",
               "search_video_query": "animated short video solubility curves temperature class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Table 5.4 solubility curves on T ∈ [10, 80]°C: steep KNO₃ (21 → 167 g), moderate NH₄Cl (24 → 66 g) & KCl (35 → 54 g), and nearly flat NaCl (36 → 37 g)."
+              "what_to_make": "Plot Table 5.4 solubility curves on T ∈ [10, 80]°C: steep KNO₃ (21 → 167 g), moderate NH₄Cl (24 → 66 g) & KCl (35 → 54 g), and nearly flat NaCl (36 → 37 g).",
+              "diagram_title": "Solubility Curves Graph",
+              "what_to_explain": "Look at how potassium nitrate shoots straight up with temperature while table salt stays completely flat and stubborn.",
+              "timing_and_cue": "Step 3: Trace curves with finger to show slope differences",
+              "easy_analogy": "Dissolving extra sugar in hot chai versus cold nimbu pani.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  200
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      10,
+                      21
+                    ],
+                    "to": [
+                      80,
+                      167
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a kirana store ledger: a true solution is like clean sugar syrup where every spoon tastes uniformly sweet, while a suspension is like muddy water where sand settles down at the bottom if left undisturbed. Just like adjusting tea sugar with temperature, solid solubility changes when you heat your milk!",
+            "simple_rule_of_thumb": "Particle size dictates destiny: filter paper stops suspensions, light beams catch colloids, and heat dissolves solids.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -370,7 +434,11 @@
               "search_image_query": "simple distillation apparatus condenser paper chromatography",
               "search_video_query": "animated short video distillation chromatography crystallization",
               "diagram_type": "image",
-              "what_to_make": "Labeled distillation apparatus (Fig. 5.12: distillation flask with thermometer, water condenser with bottom cold-water inlet & top outlet, conical flask collecting acetone at 56°C) + paper chromatography strip (Fig. 5.15, spot above water)."
+              "what_to_make": "Labeled distillation apparatus (Fig. 5.12: distillation flask with thermometer, water condenser with bottom cold-water inlet & top outlet, conical flask collecting acetone at 56°C) + paper chromatography strip (Fig. 5.15, spot above water).",
+              "diagram_title": "Distillation & Chromatography Setup",
+              "what_to_explain": "Notice how cooling water enters from the bottom of the condenser jacket so it stays completely filled for maximum condensation efficiency.",
+              "timing_and_cue": "Step 1: Point out thermometer placement opposite the side arm",
+              "easy_analogy": "Cooking pressure cooker steam condensing back into water droplets on the lid."
             },
             {
               "concept_title": "Heterogeneous Separation: Separating Funnel & Sublimation",
@@ -378,7 +446,11 @@
               "search_image_query": "separating funnel immiscible liquids sublimation apparatus",
               "search_video_query": "animated short video separating funnel sublimation camphor",
               "diagram_type": "image",
-              "what_to_make": "Side-by-side lab setups: Separating funnel (Fig. 5.16: upper oil layer, lower water layer, stopcock) and Sublimation setup (Fig. 5.17: china dish on wire gauze, inverted funnel with cotton plug, white camphor sublimate on cool walls)."
+              "what_to_make": "Side-by-side lab setups: Separating funnel (Fig. 5.16: upper oil layer, lower water layer, stopcock) and Sublimation setup (Fig. 5.17: china dish on wire gauze, inverted funnel with cotton plug, white camphor sublimate on cool walls).",
+              "diagram_title": "Separating Funnel and Sublimation Setup",
+              "what_to_explain": "Oil floats on water due to lower density, letting us drain the water layer smoothly by turning the stopcock tap.",
+              "timing_and_cue": "Step 2: Trace the oil and water boundary line",
+              "easy_analogy": "Oil floating on top of a delicious bowl of dal."
             },
             {
               "concept_title": "Centrifugation (Paperfuge), Coagulation (Alum) & Multi-Step Separation",
@@ -386,9 +458,18 @@
               "search_image_query": "mixture separation decision tree flowchart chemistry",
               "search_video_query": "animated short video centrifugation paperfuge coagulation alum",
               "diagram_type": "flowchart",
-              "what_to_make": "Master Separation Decision Tree: Homogeneous (Solid-in-liquid → Crystallization/Distillation; Miscible liquids → ΔBP ≥ 25°C Simple vs < 25°C Fractional; Pigments → Paper Chromatography) vs Heterogeneous (Immiscible → Separating Funnel; Sublimable solid → Sublimation; Fine mud/blood → Coagulation/Centrifugation)."
+              "what_to_make": "Master Separation Decision Tree: Homogeneous (Solid-in-liquid → Crystallization/Distillation; Miscible liquids → ΔBP ≥ 25°C Simple vs < 25°C Fractional; Pigments → Paper Chromatography) vs Heterogeneous (Immiscible → Separating Funnel; Sublimable solid → Sublimation; Fine mud/blood → Coagulation/Centrifugation).",
+              "diagram_title": "Master Separation Decision Tree",
+              "what_to_explain": "Follow this flowchart like a railway map: check if your mixture is homogeneous or heterogeneous first, then pick your property tool.",
+              "timing_and_cue": "Step 3: Ask student to trace path for muddy water and crude oil",
+              "easy_analogy": "A railway junction board directing trains to different destinations."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Separating mixtures is like cleaning a messy kitchen drawer: you use a sieve for big items, a magnet for iron nails, and filter paper for tea leaves. In a chemical lab, we use precise boiling points and densities instead of our hands!",
+            "simple_rule_of_thumb": "Match the physical property difference: boiling point for distillation, density for separating funnel, and particle affinity for chromatography.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -116,7 +116,8 @@
               "Notes adding (2,3) & (3,2) forces transitivity ⇒ 1 relation (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Relations and Functions\"]\nB[\"Types of Relations\"]\nC[\"Equivalence Classes\"]\nD[\"Functions & Injective/Surjective\"]\nE[\"Counting & Composition\"]\n\nA --> B\nA --> C\nA --> D\nA --> E\nB --> |Reflexive, Symmetric, Transitive| C\nD --> |One-One & Onto| E"
       },
       "modules": [
         {
@@ -225,7 +226,11 @@
               "search_image_query": "reflexive symmetric transitive relation test flowchart",
               "search_video_query": "animated short video equivalence relation class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "3-gate verification checklist: Gate 1 Self-loops (a, a) ∀a ∈ A → Gate 2 Reverse arrows (a, b) ⇒ (b, a) → Gate 3 Shortcut arrows (a, b)&(b, c) ⇒ (a, c) → All 3 PASS ⇒ Equivalence Relation; Any 1 FAIL ⇒ Give 1 explicit counterexample."
+              "what_to_make": "3-gate verification checklist: Gate 1 Self-loops (a, a) ∀a ∈ A → Gate 2 Reverse arrows (a, b) ⇒ (b, a) → Gate 3 Shortcut arrows (a, b)&(b, c) ⇒ (a, c) → All 3 PASS ⇒ Equivalence Relation; Any 1 FAIL ⇒ Give 1 explicit counterexample.",
+              "diagram_title": "3-Gate Verification Checklist",
+              "what_to_explain": "We walk through the three gates sequentially; if any gate fails, we immediately cite a counterexample.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Passing three security checkpoints at an airport before entering the VIP lounge."
             },
             {
               "concept_title": "Equivalence Relations & Disjoint Equivalence Classes [a]",
@@ -233,7 +238,11 @@
               "search_image_query": "equivalence classes disjoint partition set diagram",
               "search_video_query": "animated short video equivalence classes partition",
               "diagram_type": "shape",
-              "what_to_make": "Partition box of A = {0, 1, ..., 12} sliced into 4 disjoint chambers under |a − b| divisible by 4: [0] = {0,4,8,12}, [1] = {1,5,9}, [2] = {2,6,10}, [3] = {3,7,11}."
+              "what_to_make": "Partition box of A = {0, 1, ..., 12} sliced into 4 disjoint chambers under |a − b| divisible by 4: [0] = {0,4,8,12}, [1] = {1,5,9}, [2] = {2,6,10}, [3] = {3,7,11}.",
+              "diagram_title": "Partition Box of Integers",
+              "what_to_explain": "Notice how the entire universe of integers is neatly sliced into four mutually disjoint rooms with zero overlap.",
+              "timing_and_cue": "Step 2: Show table chambers after proving relation.",
+              "easy_analogy": "Sorting clothes into four separate laundry baskets by color without mixing them."
             },
             {
               "concept_title": "Geometric & Ordered-Pair Equivalence Relations (Misc Examples 18–20)",
@@ -241,9 +250,41 @@
               "search_image_query": "concentric circles parallel lines equivalence classes",
               "search_video_query": "geometric equivalence classes circles parallel lines",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot concentric circles x² + y² = r² (r = 1, 2, 3) representing equivalence classes of OP = OQ alongside parallel lines y = 2x + c (c = −2, 0, 4) representing Exercise 1.1 Q14."
+              "what_to_make": "Plot concentric circles x² + y² = r² (r = 1, 2, 3) representing equivalence classes of OP = OQ alongside parallel lines y = 2x + c (c = −2, 0, 4) representing Exercise 1.1 Q14.",
+              "diagram_title": "Concentric Circles & Parallel Lines",
+              "what_to_explain": "Every point on a specific circle shares the same distance from the origin, forming an equivalence class.",
+              "timing_and_cue": "Step 3: Plot curves to visualize geometric classes.",
+              "easy_analogy": "Ripping onion layers where each layer is a distinct geometric equivalence class.",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      -2
+                    ],
+                    "label": "y = x",
+                    "to": [
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a group of friends forming selfie pairs where everyone takes a selfie with themselves (reflexive), if Amit hugs Rahul then Rahul hugs Amit back (symmetric), and if Amit is taller than Rahul and Rahul is taller than Rohit, Amit is taller than Rohit (transitive). When all three hold true, the friend circle forms a tight-knit exclusive club (equivalence relation).",
+            "simple_rule_of_thumb": "Check self-loops first, mirror pairs second, and chain shortcuts third.",
+            "board_flow": "Step 1 Visual: Draw relation directed graph -> Step 2 Core Rule: Verify Reflexive, Symmetric, and Transitive gates -> Step 3 Example Check: Test divisibility relation on integers."
+          }
         },
         {
           "order_index": 2,
@@ -346,7 +387,34 @@
               "search_image_query": "horizontal line test injective parabola line",
               "search_video_query": "animated short video one one onto bijective functions",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Compare Figs. 1.3–1.4: Line y = 2x (every horizontal line hits exactly once → bijective) vs Parabola y = x² (y = 1 hits x = ±1 → fails one-one; y = −2 hits nowhere → fails onto)."
+              "what_to_make": "Compare Figs. 1.3–1.4: Line y = 2x (every horizontal line hits exactly once → bijective) vs Parabola y = x² (y = 1 hits x = ±1 → fails one-one; y = −2 hits nowhere → fails onto).",
+              "diagram_title": "Horizontal Line Test Comparison",
+              "what_to_explain": "A straight line passes the horizontal line test once, whereas a parabola gets hit twice, failing injectivity.",
+              "timing_and_cue": "Step 1: Graph functions and pass horizontal lines across them.",
+              "easy_analogy": "Shooting an arrow horizontally; if it hits two points on the curve, it is not one-one.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  -1,
+                  9
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      4
+                    ],
+                    "label": "Horizontal Line",
+                    "to": [
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Piecewise & Rational Function Bijectivity Proofs (Ex 1.2 Q9–Q10)",
@@ -354,7 +422,34 @@
               "search_image_query": "rational function hyperbola asymptotes bijective graph",
               "search_video_query": "animated short video proving rational function bijective",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = (x − 2) ÷ (x − 3) with dashed vertical asymptote x = 3 (removed from domain) and horizontal asymptote y = 1 (removed from codomain), showing every remaining horizontal line cuts once."
+              "what_to_make": "Plot y = (x − 2) ÷ (x − 3) with dashed vertical asymptote x = 3 (removed from domain) and horizontal asymptote y = 1 (removed from codomain), showing every remaining horizontal line cuts once.",
+              "diagram_title": "Rational Function Asymptotes",
+              "what_to_explain": "The excluded asymptote value precisely defines the domain and codomain boundaries.",
+              "timing_and_cue": "Step 2: Draw dashed lines for asymptotes before plotting.",
+              "easy_analogy": "Electric fences guarding boundaries where a function cannot venture.",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  10
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      -5
+                    ],
+                    "label": "x = 3",
+                    "to": [
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Special Functions ([x], |x|, sgn(x)) & Finite vs Infinite Set Contrast",
@@ -362,9 +457,18 @@
               "search_image_query": "mapping arrow diagrams injective surjective bijective",
               "search_video_query": "animated short video finite set one one onto",
               "diagram_type": "shape",
-              "what_to_make": "Reproduce Fig. 1.2(i–iv) four oval arrow diagrams showing (i) One-one into, (ii) Many-one into, (iii) Many-one onto, and (iv) Bijective (1-to-1 and onto)."
+              "what_to_make": "Reproduce Fig. 1.2(i–iv) four oval arrow diagrams showing (i) One-one into, (ii) Many-one into, (iii) Many-one onto, and (iv) Bijective (1-to-1 and onto).",
+              "diagram_title": "Four Arrow Diagrams for Mappings",
+              "what_to_explain": "We map elements from set X to set Y to visually categorize function types.",
+              "timing_and_cue": "Step 3: Contrast finite set ovals side by side.",
+              "easy_analogy": "Allocating hostel rooms to students where some rooms stay empty or share beds."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a ticket counter at a metro station. If every passenger enters through a unique designated turnstile and gets a unique seat (one-one), and every single seat on the train is occupied by someone (onto), the seating arrangement is fully bijective.",
+            "simple_rule_of_thumb": "One-One means distinct inputs yield distinct outputs; Onto means codomain equals range.",
+            "board_flow": "Step 1 Visual: Draw arrow diagrams -> Step 2 Core Rule: Solve f(x1) = f(x2) and y = f(x) -> Step 3 Example Check: Test rational function bijectivity."
+          }
         },
         {
           "order_index": 3,
@@ -466,7 +570,11 @@
               "search_image_query": "counting equivalence relations decision tree finite",
               "search_video_query": "counting equivalence relations on set 1 2 3",
               "diagram_type": "flowchart",
-              "what_to_make": "Branching closure tree starting from R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} testing additions of (2,1), (3,2), and (3,1), marking the 3 valid non-symmetric outcomes vs forced universal collapse."
+              "what_to_make": "Branching closure tree starting from R₁ = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)} testing additions of (2,1), (3,2), and (3,1), marking the 3 valid non-symmetric outcomes vs forced universal collapse.",
+              "diagram_title": "Branching Closure Tree",
+              "what_to_explain": "We branch out by adding missing symmetric pairs and track which combinations survive.",
+              "timing_and_cue": "Step 1: Draw decision tree for relation combinations.",
+              "easy_analogy": "Building Lego block combinations while keeping structural rules intact."
             },
             {
               "concept_title": "Bijectivity of Modulus-Rational Map f(x) = x ÷ (1 + |x|) (Misc Ex Q1)",
@@ -474,7 +582,45 @@
               "search_image_query": "sigmoid rational function bounded minus one",
               "search_video_query": "graph of x over 1 plus mod x",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x ÷ (1 + |x|) for x ∈ [−8, 8] smoothly rising between horizontal asymptotes y = −1 and y = +1 through (0, 0), visually confirming strict injectivity and range (−1, 1)."
+              "what_to_make": "Plot y = x ÷ (1 + |x|) for x ∈ [−8, 8] smoothly rising between horizontal asymptotes y = −1 and y = +1 through (0, 0), visually confirming strict injectivity and range (−1, 1).",
+              "diagram_title": "Bounded S-Curve Graph",
+              "what_to_explain": "Notice how the graph flattens asymptotically towards -1 and 1, confirming the strict range.",
+              "timing_and_cue": "Step 2: Plot S-curve bounded by horizontal asymptotes.",
+              "easy_analogy": "A rubber band stretched tightly between two fixed ceiling and floor limits.",
+              "mafs_graph_config": {
+                "domain": [
+                  -8,
+                  8
+                ],
+                "range": [
+                  -1.5,
+                  1.5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -8,
+                      1
+                    ],
+                    "label": "y = 1",
+                    "to": [
+                      8,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      -8,
+                      -1
+                    ],
+                    "label": "y = -1",
+                    "to": [
+                      8,
+                      -1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Composition & Invertibility Bridge to Inverse Trig (Section 1.4)",
@@ -482,9 +628,18 @@
               "search_image_query": "function composition chain diagram a b",
               "search_video_query": "animated short video composition and inverse functions",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 1.5 three-set bridge: A (x) →[f] B (f(x)) →[g] C (g(f(x))) with lower direct arc g ∘ f, paired with inverse return arrow f⁻¹ when f is bijective."
+              "what_to_make": "Draw Fig. 1.5 three-set bridge: A (x) →[f] B (f(x)) →[g] C (g(f(x))) with lower direct arc g ∘ f, paired with inverse return arrow f⁻¹ when f is bijective.",
+              "diagram_title": "Three-Set Bridge Diagram",
+              "what_to_explain": "We traverse forward from set A to C, and then trace the return path using the inverse map.",
+              "timing_and_cue": "Step 3: Sketch composite arrow bridge across three ovals.",
+              "easy_analogy": "Taking a connecting flight from Delhi to Mumbai via Bangalore and flying straight back."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine dressing up in layers: first wear a shirt, then a jacket. That is composition of functions! If you can easily reverse the process by taking off the jacket first and then the shirt, you have inverted the outfit.",
+            "simple_rule_of_thumb": "Invertibility happens if and only if the function is completely bijective.",
+            "board_flow": "Step 1 Visual: Draw 3-set bridge diagram -> Step 2 Core Rule: Verify g circle f and invertibility -> Step 3 Example Check: Count relations on finite sets."
+          }
         }
       ]
     }

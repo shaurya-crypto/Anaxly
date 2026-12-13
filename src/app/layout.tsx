@@ -2,7 +2,7 @@ import { PrefsRuntime } from '@/components/settings/PrefsRuntime';
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MascotLazy } from "@/components/mascot/MascotLazy";
-import { Analytics } from "@vercel/analytics/next";
+import { CookieConsentBanner } from "@/components/privacy/CookieConsentBanner";
 import { Inter } from "next/font/google";
 
 // Self-hosted by Next at build time: no render-blocking Google Fonts request.
@@ -81,7 +81,7 @@ export default function RootLayout({
         {children}
         <PrefsRuntime />
         <MascotLazy />
-        <Analytics />
+        <CookieConsentBanner />
       </body>
     </html>
   );

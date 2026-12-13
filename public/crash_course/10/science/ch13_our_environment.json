@@ -123,7 +123,8 @@
               "Progressive decrease (~10% transfer)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Our Environment\"] --> B[\"Ecosystem & Energy Dynamics\"]\n    A --> C[\"Environmental Issues & Management\"]\n    B --> B1[\"Biotic & Abiotic Components\"]\n    B --> B2[\"1% Solar Capture & 10% Energy Law\"]\n    B --> B3[\"Unidirectional Flow & Biomagnification\"]\n    C --> C1[\"Ozone Layer Depletion & CFC Freeze\"]\n    C --> C2[\"Enzyme Specificity & Waste Classification\"]\n    C --> C3[\"Sustainable Waste Disposal Strategies\"]"
       },
       "modules": [
         {
@@ -191,14 +192,49 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Ecosystem Components, Decomposers & Artificial vs Natural Systems",
+              "diagram_title": "Ecosystem Architecture & Component Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    A[\"Ecosystem\"] --> B[\"Biotic Components (Living)\"]\n    A --> C[\"Abiotic Components (Non-Living)\"]\n    B --> B1[\"Producers (Green Plants)\"]\n    B --> B2[\"Consumers (Herbivores, Carnivores)\"]\n    B --> B3[\"Decomposers (Bacteria & Fungi)\"]\n    C --> C1[\"Temperature, Water, Soil, Minerals, Air\"]\n    A --> D[\"Ecosystem Types\"]\n    D --> D1[\"Natural (Self-sustaining: Forest, Lake)\"]\n    D --> D2[\"Artificial (Human-managed: Aquarium, Crop Field)\"]",
+              "what_to_explain": "Point out how artificial systems like aquariums lack complete decomposer chains, requiring manual cleaning, unlike natural ponds where bacteria recycle nutrients continuously.",
+              "timing_and_cue": "Step 1: Draw ecosystem branching at the beginning of Session 1 before discussing food chains.",
+              "easy_analogy": "A natural forest is like a self-cleaning smart city, while an aquarium is like a room requiring daily manual dusting.",
+              "search_image_query": "ecosystem biotic abiotic components diagram",
+              "search_video_query": "animated short video ecosystem components natural artificial",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
               "concept_title": "1% Solar Capture vs 10% Trophic Transfer Numericals",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "unidirectional energy flow trophic levels pyramid NCERT figure 13.2 13.4",
               "search_video_query": "10 percent law energy flow food chain class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Upward unidirectional energy pyramid (Figs. 13.2 & 13.4): [Sunlight: 100,000 J] → (1% capture) → [T₁ Producers: 1,000 J] → (10%) → [T₂ Herbivores: 100 J] → (10%) → [T₃ Small Carnivores: 10 J] → (10%) → [T₄ Top Carnivores: 1 J], paired with inverted Pesticide Biomagnification arrow growing widest at T₄."
+              "what_to_make": "Upward unidirectional energy pyramid (Figs. 13.2 & 13.4): [Sunlight: 100,000 J] → (1% capture) → [T₁ Producers: 1,000 J] → (10%) → [T₂ Herbivores: 100 J] → (10%) → [T₃ Small Carnivores: 10 J] → (10%) → [T₄ Top Carnivores: 1 J], paired with inverted Pesticide Biomagnification arrow growing widest at T₄.",
+              "diagram_title": "Trophic Level Energy Loss Bar Graph",
+              "what_to_explain": "Show students that green plants capture only 1% of total sunlight energy, and thereafter only 10% of energy moves to each next trophic level, lost mostly as heat and metabolism.",
+              "timing_and_cue": "Step 2: Plot this graph while solving the 10% energy law numerical problems on the board.",
+              "easy_analogy": "It's like spending 90% of your salary on daily rent and food expenses, leaving only 10% to pass on to your savings pool."
+            },
+            {
+              "concept_title": "Unidirectional Energy Flow & Biological Magnification",
+              "diagram_title": "Energy Flow vs Pesticide Concentration Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n    A[\"Sunlight (100,000 J)\"] -->|\"1% Capture\"| B[\"Producers (1,000 J | Pesticide: 2 ppm)\"]\n    B -->|\"10% Energy\"| C[\"Herbivores (100 J | Pesticide: 20 ppm)\"]\n    C -->|\"10% Energy\"| D[\"Carnivores (10 J | Pesticide: 200 ppm)\"]\n    D -->|\"10% Energy\"| E[\"Top Carnivores / Humans (1 J | Pesticide: 2000 ppm)\"]",
+              "what_to_explain": "Highlight the contrast: Energy flows strictly UNIDIRECTIONALLY and decreases, whereas toxic non-biodegradable pesticides build up progressively HIGHER at top trophic levels.",
+              "timing_and_cue": "Step 3: Draw dual pathways after explaining food chains to contrast energy loss with chemical concentration.",
+              "easy_analogy": "Energy is like water evaporating out of a bucket with holes, while pesticide toxicity is like dust accumulating inside that same bucket.",
+              "search_image_query": "biological magnification trophic levels food chain diagram",
+              "search_video_query": "animated short video biological magnification food web",
+              "mermaid_kind": "flowchart LR"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine sending ₹100 through a chain of 4 friends where each person charges a 90% platform fee, leaving the last friend with only 10 paise! Similarly, an aquarium at home needs regular water changes because it lacks natural bacteria to clean fish waste, unlike a self-sustaining village pond.",
+            "simple_rule_of_thumb": "Energy drops by 90% at every food chain step, but non-biodegradable toxins accumulate to maximum levels at the top!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -259,14 +295,49 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Stratospheric Ozone Formation, UV Protection & CFC Regulation",
+              "diagram_title": "Ozone Cycle & Depletion Mechanism Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    A[\"High Energy UV Radiation\"] --> B[\"Splits Oxygen Gas: O₂ → O + O\"]\n    B --> C[\"Free Oxygen Combines: O + O₂ → O₃ (Ozone Shield)\"]\n    C --> D[\"Ozone Blocks Harmful UV (Prevents Skin Cancer & Cataracts)\"]\n    E[\"CFCs (Refrigerants)\"] -->|\"Release Chlorine Atoms under UV\"| F[\"Destroys O₃ Molecules → Ozone Hole\"]\n    F --> G[\"1987 UNEP Agreement: Freeze CFC Production\"]",
+              "what_to_explain": "Walk through the chemical steps showing how UV light creates the protective ozone layer from O₂ molecules, and how industrial CFCs break down this shield.",
+              "timing_and_cue": "Step 1: Write chemical reactions on the board before discussing the 1987 UNEP global protocol.",
+              "easy_analogy": "Ozone is like an umbrella protecting you from hot solar rain; CFCs act like acid drops burning holes into that umbrella.",
+              "search_image_query": "stratospheric ozone formation chemical equation diagram",
+              "search_video_query": "animated short video ozone formation layer depletion cfcs",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
               "concept_title": "Enzyme Specificity & Biodegradable vs Non-Biodegradable Waste",
               "preferred_tool": "draw_table",
               "search_image_query": "biodegradable vs non biodegradable waste comparison table class 10",
               "search_video_query": "ozone layer depletion and waste management class 10",
               "diagram_type": "table",
-              "what_to_make": "Comparison table contrasting Biodegradable vs Non-Biodegradable wastes across Definition, Enzyme Action, Persistence Time, NCERT Examples (Activity 13.5), Environmental Harm, and Disposal Strategy (composting vs reduce/reuse/recycle)."
+              "what_to_make": "Comparison table contrasting Biodegradable vs Non-Biodegradable wastes across Definition, Enzyme Action, Persistence Time, NCERT Examples (Activity 13.5), Environmental Harm, and Disposal Strategy (composting vs reduce/reuse/recycle).",
+              "diagram_title": "Biodegradable vs Non-Biodegradable Waste Comparison",
+              "what_to_explain": "Emphasize why enzymes are substrate-specific: an enzyme that breaks down starch cannot digest synthetic polymers like polyethylene.",
+              "timing_and_cue": "Step 2: Present this comparison table during Activity 13.5 waste burial discussion.",
+              "easy_analogy": "A key (enzyme) opens only its specific lock (organic matter); it cannot open a solid steel plate (plastic)."
+            },
+            {
+              "concept_title": "Sustainable Waste Management & Real-Life Case Choices",
+              "diagram_title": "Tea-Cup Case Study Decision Tree (Train Catering)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    A[\"Serving Tea in Trains & Public Places\"] --> B[\"Plastic Cups: Hygienic but Non-biodegradable Pollution\"]\n    A --> C[\"Clay Kulhads: Natural but Topsoil Depletion Loss\"]\n    A --> D[\"Disposable Paper Cups: Recyclable & Biodegradable Best Choice!\"]\n    D --> E[\"Action: Source Segregation (Green Bin vs Blue Bin)\"]",
+              "what_to_explain": "Guide students through the real-life NCERT historical example of plastic vs clay kulhads vs paper cups to demonstrate sustainable eco-decisions.",
+              "timing_and_cue": "Step 3: Draw decision tree at the close of the chapter to consolidate environmental problem-solving skills.",
+              "easy_analogy": "Choosing paper cups over clay kulhads is like using fallen dry leaves for manure instead of digging up fertile garden topsoil.",
+              "search_image_query": "sustainable waste management options kulhad paper cup",
+              "search_video_query": "animated short video waste management disposable paper cups kulhads",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Your stomach digest enzymes can break down a boiled potato, but if you swallow a plastic toy, the enzymes cannot touch it. Similarly, biological decomposers break down paper cup waste naturally, whereas plastic tea cups remain un-decayed in landfills for centuries!",
+            "simple_rule_of_thumb": "Specific enzymes degrade organic waste; synthetic plastics lack specific decomposer enzymes and cause long-term pollution.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

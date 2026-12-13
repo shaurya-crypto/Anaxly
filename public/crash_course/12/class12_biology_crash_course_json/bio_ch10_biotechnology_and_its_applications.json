@@ -1,0 +1,931 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Biotechnology and Its Applications",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Bt Cotton & Cry Genes",
+          "RNA Interference (RNAi)",
+          "Genetically Engineered Insulin",
+          "ADA Gene Therapy",
+          "Molecular Diagnosis (PCR & ELISA)",
+          "Transgenic Animals & Biopiracy"
+        ],
+        "summary_60s": [
+          "• Three critical research areas of biotechnology: providing the best catalyst (improved microbe or pure enzyme), creating optimal engineering conditions, and downstream processing to purify products.",
+          "• Tissue culture uses totipotency to regenerate whole plants from explants via micro-propagation (producing somaclones), virus-free meristem culture, and somatic hybridisation (e.g., pomato).",
+          "• Bt cotton carries Bacillus thuringiensis cryIAc and cryIIAb genes; inactive protoxin crystals dissolve in the alkaline insect gut (pH > 7), forming active toxin that lyses midgut epithelial cells.",
+          "• RNA interference (RNAi) protects tobacco plants against the nematode Meloidegyne incognita by using Agrobacterium-delivered sense and anti-sense DNA to form dsRNA that silences nematode mRNA.",
+          "• Eli Lilly (1983) produced human insulin in E. coli by expressing A and B polypeptide chains separately and linking them with disulphide bonds, bypassing the C peptide maturation step.",
+          "• Gene therapy (1990) treats ADA deficiency using retroviral ADA cDNA in patient lymphocytes (temporary) or embryonic marrow cells (permanent); GEAC regulates GMOs and India combats biopiracy via the Indian Patents Bill."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why does the Bt toxin protein not kill Bacillus thuringiensis itself, but kills cotton bollworms?",
+            "answer": "In Bacillus thuringiensis, Bt toxin exists as an inactive protoxin. Once ingested by the insect, the alkaline pH of the insect midgut solubilises the crystals and converts the protoxin into active toxin, which binds to midgut epithelial cells and creates pores causing swelling and lysis.",
+            "time_limit_sec": 45,
+            "marking_key": "Inactive protoxin in bacterium (1 mark) + alkaline gut pH activation (1 mark) + midgut pore formation and cell lysis (1 mark)."
+          },
+          {
+            "question": "Name the nematode that infects tobacco roots and explain the molecular mechanism used to make tobacco plants resistant to it.",
+            "answer": "Meloidegyne incognita infects tobacco roots. Using Agrobacterium vectors, nematode-specific genes are introduced to produce both sense and anti-sense RNA, which form complementary dsRNA and trigger RNA interference (RNAi), silencing specific nematode mRNA and preventing parasite survival.",
+            "time_limit_sec": 45,
+            "marking_key": "Nematode name Meloidegyne incognita (1 mark) + sense and anti-sense RNA forming dsRNA (1 mark) + silencing of nematode mRNA via RNAi (1 mark)."
+          },
+          {
+            "question": "How did Eli Lilly overcome the main challenge in producing mature human insulin using recombinant DNA technology?",
+            "answer": "Mammalian pro-insulin contains an extra C peptide that is removed during maturation. In 1983, Eli Lilly prepared two separate DNA sequences for chains A and B of human insulin, introduced them into E. coli plasmids to produce the chains separately, and joined them via disulphide bonds.",
+            "time_limit_sec": 45,
+            "marking_key": "Challenge of C peptide removal (1 mark) + separate synthesis of A and B chains in E. coli (1 mark) + joining via disulphide bonds (1 mark)."
+          },
+          {
+            "question": "Why is periodic infusion of genetically engineered lymphocytes required in ADA gene therapy, and how can a permanent cure be achieved?",
+            "answer": "Genetically engineered lymphocytes carrying functional ADA cDNA are not immortal, so the patient needs periodic infusions. A permanent cure is possible if the ADA-producing gene isolated from bone marrow cells is introduced into cells at early embryonic stages.",
+            "time_limit_sec": 45,
+            "marking_key": "Lymphocytes are not immortal (1 mark) + embryonic stage gene introduction into marrow cells gives permanent cure (1 mark)."
+          },
+          {
+            "question": "State the principle of ELISA and explain how PCR enables early detection of HIV before symptoms appear.",
+            "answer": "ELISA is based on antigen-antibody interaction, detecting pathogen antigens or host antibodies. PCR amplifies trace amounts of viral nucleic acid (DNA or cDNA) by billions of times, allowing detection of HIV even at very low pathogen concentrations before disease symptoms develop.",
+            "time_limit_sec": 45,
+            "marking_key": "ELISA antigen-antibody interaction (1 mark) + PCR amplification of trace nucleic acid before symptom onset (1 mark)."
+          },
+          {
+            "question": "What is biopiracy? Cite one example involving an Indian biological resource.",
+            "answer": "Biopiracy is the unauthorised use of bio-resources by multinational companies and organisations without proper authorisation or compensatory payment to the countries and people concerned. Example: In 1997, a US company obtained a patent on a 'new' Basmati rice variety derived by crossing Indian farmer varieties with semi-dwarf varieties.",
+            "time_limit_sec": 45,
+            "marking_key": "Definition mentioning unauthorised use without compensation (1 mark) + 1997 US Basmati rice patent or turmeric/neem example (1 mark)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 10: Biotechnology and Its Applications\"] --> B[\"10.1 Agriculture\"]\nA --> C[\"10.2 Medicine\"]\nA --> D[\"10.3 Transgenic Animals & Ethics\"]\nB --> B1[\"Three Research Areas\"]\nB --> B2[\"Tissue Culture\"]\nB --> B3[\"Bt Cotton & RNAi\"]\nC --> C1[\"Genetically Engineered Insulin\"]\nC --> C2[\"Gene Therapy & ADA\"]\nC --> C3[\"Molecular Diagnostics\"]\nD --> D1[\"Transgenic Animals\"]\nD --> D2[\"GEAC & Biopiracy\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Biotechnological Applications in Agriculture",
+          "description": "Covers the three critical research areas of biotechnology, tissue culture (totipotency, micro-propagation, meristem culture, somatic hybridisation), GMOs, Bt cotton (cry genes and alkaline gut activation), and RNA interference (RNAi) for pest-resistant tobacco.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three critical research areas of biotechnology: best catalyst, optimal conditions, and downstream processing",
+            "Tissue culture: totipotency, micro-propagation of somaclones, virus-free meristem culture, and somatic hybridisation",
+            "Genetically Modified Organisms (GMOs): abiotic stress tolerance, reduced pesticide reliance, and Golden rice (Vitamin A enriched)",
+            "Bt Cotton: Bacillus thuringiensis cryIAc, cryIIAb, and cryIAb genes; protoxin activation in alkaline insect midgut",
+            "RNA interference (RNAi): dsRNA-mediated mRNA silencing against Meloidegyne incognita in tobacco"
+          ],
+          "subtopics": [
+            "10.1 Biotechnological Applications in Agriculture",
+            "Tissue Culture: Explants, Totipotency, Micro-propagation & Somaclones",
+            "Meristem Culture & Somatic Hybridisation (Pomato)",
+            "Genetically Modified Organisms (GMOs) & Benefits of GM Crops",
+            "Bt Cotton & Cry Protein Mechanism",
+            "Pest Resistant Plants: RNA Interference (RNAi) in Tobacco"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Explant",
+              "definition": "Any part of a plant taken out and grown in a test tube under sterile conditions in special nutrient media to regenerate a whole plant.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Totipotency",
+              "definition": "The capacity to generate a whole plant from any plant cell or explant.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Micro-propagation",
+              "definition": "The method of producing thousands of genetically identical plants through tissue culture in very short durations.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Somaclones",
+              "definition": "Plants produced through micro-propagation that are genetically identical to the original plant from which they were grown.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Somatic hybrids",
+              "definition": "Hybrid plants obtained by fusing naked protoplasts isolated from two different varieties of plants, each having a desirable character (e.g., pomato from tomato and potato).",
+              "si_units": "None"
+            },
+            {
+              "concept": "Genetically Modified Organisms (GMO)",
+              "definition": "Plants, bacteria, fungi, and animals whose genes have been altered by manipulation.",
+              "si_units": "None"
+            },
+            {
+              "concept": "RNA interference (RNAi)",
+              "definition": "A natural cellular defense mechanism in all eukaryotic organisms involving silencing of a specific mRNA due to a complementary double-stranded RNA (dsRNA) molecule that binds to and prevents its translation.",
+              "si_units": "None"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Bt toxin kills Bacillus thuringiensis if produced in large amounts. → Correction: Bt toxin exists as an inactive protoxin crystal inside the bacterium and is activated only in the alkaline pH of the insect gut.",
+            "Misconception: All cry genes target the same insect group. → Correction: Cry proteins are insect-group specific; cryIAc and cryIIAb control cotton bollworms, whereas cryIAb controls corn borer.",
+            "Misconception: Virus-infected plants cannot yield healthy offspring via tissue culture. → Correction: The apical and axillary meristems remain free of virus, so culturing the meristem in vitro yields virus-free plants.",
+            "Misconception: In RNAi, only anti-sense RNA is introduced into the tobacco plant. → Correction: Agrobacterium introduces nematode-specific DNA engineered to produce both sense and anti-sense RNA, which pair to form dsRNA."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "EXERCISES — Q1 & Q2: Meristem Culture and Micro-propagation",
+              "problem": "Which part of a virus-infected plant is best suited for making virus-free plants and why? Also state the major advantage of producing plants by micro-propagation.",
+              "given": "A plant infected with a systemic virus; goal is to recover healthy, genetically identical plants rapidly.",
+              "formula": "Meristem (apical and axillary) → Virus-free zone → In vitro culture → Virus-free somaclones",
+              "substitution": "Active cell division and high metabolic activity in apical and axillary meristems keep them free of viral particles even when the rest of the plant is infected.",
+              "calculation": "1. Excise the apical or axillary meristem as an explant. 2. Culture it in vitro on sterile nutrient medium containing sucrose, inorganic salts, vitamins, amino acids, auxins, and cytokinins. 3. Thousands of genetically identical, virus-free somaclones (banana, sugarcane, potato) are regenerated rapidly.",
+              "finalAnswer": "Apical and axillary meristems are best suited because they remain virus-free even in infected plants. Micro-propagation produces thousands of genetically identical plants (somaclones) in a very short duration.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Virus-infected plant → Excise apical/axillary meristem (virus-free) → Sterile nutrient medium (sucrose, salts, vitamins, auxins, cytokinins) → Rapid micro-propagation → Thousands of virus-free somaclones."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "EXERCISES — Q3: Nutrient Medium Components for Explant Propagation",
+              "problem": "What are the various components of the nutrient medium used for propagation of an explant in vitro?",
+              "given": "Explant cultured under sterile conditions in a test tube to express totipotency.",
+              "formula": "Nutrient Medium = Carbon source + Inorganic salts + Vitamins + Amino acids + Growth regulators",
+              "substitution": "Carbon source: sucrose; Growth regulators: auxins and cytokinins.",
+              "calculation": "1. Sucrose supplies energy and carbon skeleton. 2. Inorganic salts provide macro- and micro-nutrients. 3. Vitamins and amino acids support metabolism. 4. Auxins and cytokinins regulate cell division, root initiation, and shoot differentiation.",
+              "finalAnswer": "The in vitro nutrient medium must provide a carbon source (sucrose), inorganic salts, vitamins, amino acids, and plant growth regulators such as auxins and cytokinins.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column table listing Tissue Culture Medium Component (Sucrose, Inorganic salts, Vitamins & amino acids, Auxins & cytokinins) and Role in Explant Growth."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "10.1 Bt Cotton & EXERCISES — Q4 & Q7: Cry Proteins and Protoxin Activation",
+              "problem": "What are Cry proteins? Name the organism that produces them, explain why crystals of Bt toxin do not kill the bacteria themselves (Q4 MCQ), and describe how man has exploited this protein (Q7).",
+              "given": "Crystals of Bt toxin produced by Bacillus thuringiensis; MCQ options: (a) bacteria are resistant to the toxin, (b) toxin is immature, (c) toxin is inactive, (d) bacteria encloses toxin in a special sac.",
+              "formula": "Inactive protoxin (in Bacillus) → Ingestion by insect → Alkaline gut pH → Solubilisation & activation → Midgut epithelial pore formation → Cell swelling & lysis",
+              "substitution": "Organism: Bacillus thuringiensis. Cry genes: cryIAc and cryIIAb (cotton bollworms), cryIAb (corn borer). Correct MCQ option: (c) toxin is inactive.",
+              "calculation": "1. Bacillus thuringiensis synthesises insecticidal Cry proteins as inactive protoxin crystals during a specific growth phase, so the bacterium is unharmed (option c). 2. When an insect (lepidopteran, coleopteran, or dipteran) ingests the crop tissue, the alkaline pH of its gut solubilises the crystals and activates the toxin. 3. The activated toxin binds to midgut epithelial cell surfaces, creating pores that cause cell swelling, lysis, and insect death. 4. Scientists cloned cry genes (cryIAc, cryIIAb, cryIAb) into cotton, corn, rice, tomato, potato, and soyabean to create pest-resistant bio-pesticide crops.",
+              "finalAnswer": "Cry proteins are toxic insecticidal proteins encoded by cry genes and produced as inactive protoxins by Bacillus thuringiensis. Option (c) toxin is inactive is correct. Humans cloned cryIAc and cryIIAb into cotton (for bollworms) and cryIAb into corn (for corn borer) to reduce chemical pesticide use.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Mechanism flowchart: cryIAc/cryIIAb gene in Bt Cotton → Inactive protoxin crystal → Insect ingests leaf → Alkaline midgut pH solubilises crystal → Active Cry toxin binds midgut epithelium → Pores form → Cell swelling, lysis & insect death."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "10.1 Pest Resistant Plants: RNA Interference (RNAi) in Tobacco",
+              "problem": "Explain the molecular mechanism by which transgenic tobacco plants are protected from infestation by the root-knot nematode Meloidegyne incognita.",
+              "given": "Host: Tobacco plant; Parasite: Meloidegyne incognita (infects roots and reduces yield); Vector: Agrobacterium tumefaciens.",
+              "formula": "Agrobacterium T-DNA (nematode-specific gene) → Sense RNA + Anti-sense RNA → Complementary dsRNA → RNAi silencing of nematode mRNA → Parasite death",
+              "substitution": "Eukaryotic cellular defense mechanism (RNAi) triggered by double-stranded RNA (dsRNA) prevents translation of essential nematode mRNA.",
+              "calculation": "1. Nematode-specific genes are introduced into tobacco plants using Agrobacterium vectors. 2. The DNA construct is designed to transcribe both sense and anti-sense RNA simultaneously in host cells. 3. Being complementary, the two RNAs pair to form dsRNA, initiating RNAi. 4. When Meloidegyne incognita feeds on transgenic roots, the dsRNA silences the nematode's specific mRNA, preventing protein synthesis and killing the parasite.",
+              "finalAnswer": "Transgenic tobacco expresses both sense and anti-sense nematode RNA via Agrobacterium vectors, forming dsRNA that triggers RNAi and silences specific nematode mRNA, protecting the roots from Meloidegyne incognita.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram showing Agrobacterium vector delivering nematode-specific gene into tobacco root cell → Transcription of sense and anti-sense RNA → Formation of dsRNA → Silencing of Meloidegyne incognita mRNA → Protected healthy root."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "EXERCISES — Q6 & Q11: GM Crops Pros/Cons and Golden Rice",
+              "problem": "Compare and contrast the advantages and disadvantages of genetically modified (GM) crops (Q6), and explain what Golden rice is (Q11).",
+              "given": "GM plants have altered genes for agronomic and nutritional traits.",
+              "formula": "GM Benefits = Abiotic stress tolerance + Pest resistance + Reduced post-harvest loss + Mineral efficiency + Biofortification (Golden rice)",
+              "substitution": "Golden rice is genetically engineered to be enriched with Vitamin A (beta-carotene precursor) to combat Vitamin A deficiency.",
+              "calculation": "1. Advantages: (i) Tolerance to cold, drought, salt, heat; (ii) Reduced chemical pesticide use (e.g., Bt cotton); (iii) Lower post-harvest losses; (iv) Higher mineral usage efficiency preventing early soil exhaustion; (v) Enhanced nutrition (Golden rice enriched with Vitamin A) and industrial products (starches, fuels, pharmaceuticals). 2. Disadvantages/Concerns: Potential ecological disruption, gene flow to wild relatives, development of pest resistance, loss of crop biodiversity, and high seed costs or patent restrictions for farmers.",
+              "finalAnswer": "GM crops increase stress tolerance, reduce pesticide reliance, minimise post-harvest losses, improve mineral efficiency, and enhance nutrition (e.g., Golden rice enriched with Vitamin A), though they raise ecological, biodiversity, and socio-economic patent concerns.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of GM Crops: Column 1 (Advantages: Abiotic stress tolerance, Pest resistance, Mineral efficiency, Vitamin A Golden rice) vs Column 2 (Disadvantages/Risks: Gene flow, Non-target effects, Pest resistance, Patent issues)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List the three critical research areas of biotechnology.",
+            "Differentiate between micro-propagation and somatic hybridisation with one example each.",
+            "Name the specific cry genes used to control (a) cotton bollworms and (b) corn borer.",
+            "What is the source of complementary RNA in natural eukaryotic RNAi defense?",
+            "Why did pomato fail to achieve commercial utilisation despite successful protoplast fusion?"
+          ],
+          "success_criteria": [
+            "I can explain totipotency, micro-propagation, somaclones, meristem culture, and somatic hybridisation.",
+            "I can trace the activation of Bt protoxin in the alkaline insect gut and match cry genes to target pests.",
+            "I can describe how Agrobacterium-mediated sense and anti-sense RNA production silences Meloidegyne incognita mRNA via RNAi."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a master chef who needs top-quality raw ingredients, precise kitchen temperature, and clean packaging before serving food, biotechnology requires prime microbial catalysts, optimal bioreactor conditions, and rigorous downstream processing. Think of Bt cotton like a built-in security alarm system in a house that only goes off when an uninvited pest enters.",
+            "simple_rule_of_thumb": "Prime Catalyst + Optimal Reactor + Clean Downstream = Industrial Biotech Success.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three critical research areas of biotechnology: best catalyst, optimal conditions, and downstream processing",
+              "diagram_title": "Three Pillars of Biotech Research",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1. Best Catalyst\"] --> B[\"2. Optimal Engineering Conditions\"]\nB --> C[\"3. Downstream Processing\"]\nC --> D[\"Pure Product Market Ready\"]",
+              "what_to_explain": "Notice how biotech production moves sequentially from finding the right enzyme catalyst to managing reactor conditions and finally purifying the end product.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like preparing a recipe: picking ingredients, cooking at the right heat, and filtering the dish.",
+              "search_image_query": "biotech processing pipeline",
+              "search_video_query": "animated short video biotechnology research areas"
+            },
+            {
+              "concept_title": "Tissue culture: totipotency, micro-propagation of somaclones, virus-free meristem culture, and somatic hybridisation",
+              "diagram_title": "Tissue Culture Techniques",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Explant Explant\"] --> B[\"Totipotency Expression\"]\nB --> C[\"Micro-propagation (Somaclones)\"]\nB --> D[\"Meristem Culture (Virus-Free)\"]\nB --> E[\"Somatic Hybridisation (Pomato)\"]",
+              "what_to_explain": "A single plant cell can regenerate an entire plant via totipotency, allowing rapid cloning and disease-free growth.",
+              "timing_and_cue": "Step 2: Show branching pathways of plant tissue culture",
+              "easy_analogy": "Like printing thousands of exact photo copies from one master digital image file.",
+              "search_image_query": "plant tissue culture stages",
+              "search_video_query": "animated short video plant tissue culture totipotency"
+            },
+            {
+              "concept_title": "Genetically Modified Organisms (GMOs): abiotic stress tolerance, reduced pesticide reliance, and Golden rice (Vitamin A enriched)",
+              "diagram_title": "Benefits of GM Crops",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "GM Attribute | Mechanism | Benefit | Example\nAbiotic Stress | Gene insertion | Withstands cold/drought | Drought-tolerant maize\nPest Resistance | Toxins expressed | Less chemical sprays | Bt Cotton\nNutritional | Biofortification | Enhanced vitamins | Golden Rice (Vitamin A)",
+              "what_to_explain": "GM technology allows us to custom-build crops for stress tolerance, reduced chemical pesticide use, and enhanced nutrition.",
+              "timing_and_cue": "Step 3: Tabulate key agricultural genetic modifications",
+              "easy_analogy": "Upgrading a basic smartphone with premium camera and battery modules.",
+              "search_image_query": "golden rice transgenic crops",
+              "search_video_query": "animated short video genetically modified crops"
+            },
+            {
+              "concept_title": "Bt Cotton: Bacillus thuringiensis cryIAc, cryIIAb, and cryIAb genes; protoxin activation in alkaline insect midgut",
+              "diagram_title": "Bt Toxin Activation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bt Crystal Inactive Protoxin\"] --> B[\"Ingested by Insect Pest\"]\nB --> C[\"Alkaline Gut (pH > 7) Dissolves Crystal\"]\nC --> D[\"Activated Toxin Binds Midgut Epithelial Cells\"]\nD --> E[\"Pores Form & Cell Lysis Kills Pest\"]",
+              "what_to_explain": "The inactive crystal protein becomes a lethal weapon only inside the alkaline gut of specific insect pests.",
+              "timing_and_cue": "Step 4: Trace gut activation step-by-step",
+              "easy_analogy": "A time-bomb that only detonates when it detects a specific alkaline lock.",
+              "search_image_query": "bt cotton mechanism diagram",
+              "search_video_query": "animated short video bt cotton mechanism"
+            },
+            {
+              "concept_title": "RNA interference (RNAi): dsRNA-mediated mRNA silencing against Meloidegyne incognita in tobacco",
+              "diagram_title": "RNA Interference (RNAi) Silencing",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Agrobacterium Vector Delivery\"] --> B[\"Sense & Anti-sense DNA Synthesis\"]\nB --> C[\"Double-Stranded RNA (dsRNA) Formed\"]\nC --> D[\"Nematode mRNA Silenced\"]\nE[\"Parasite Cannot Survive in Transgenic Host\"]",
+              "what_to_explain": "RNAi acts like a cellular censorship program, neutralizing the nematode's messenger RNA before it can build proteins.",
+              "timing_and_cue": "Step 5: Illustrate molecular silencing pathway",
+              "easy_analogy": "Intercepting and shredding a spy's blueprint before they can read it.",
+              "search_image_query": "rna interference mechanism plant pest",
+              "search_video_query": "animated short video rna interference tobacco"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Biotechnological Applications in Medicine",
+          "description": "Covers recombinant therapeutics (30 worldwide, 12 in India), genetically engineered human insulin (pro-insulin C peptide, Eli Lilly 1983), ADA deficiency gene therapy (1990), and molecular diagnosis using PCR, radioactive probes, and ELISA.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Recombinant therapeutics avoid unwanted immunological responses seen with animal-derived proteins (30 approved globally, 12 marketed in India)",
+            "Genetically engineered insulin: mature insulin has A and B chains linked by disulphide bridges; C peptide is absent",
+            "Eli Lilly (1983) expressed A and B chains separately in E. coli plasmids and joined them via disulphide bonds",
+            "Gene therapy (1990): functional ADA cDNA introduced into lymphocytes via retroviral vector; embryonic marrow gene transfer offers permanent cure",
+            "Molecular diagnosis: PCR amplifies trace pathogen DNA/HIV; radioactive probes detect gene mutations via autoradiography; ELISA uses antigen-antibody interaction"
+          ],
+          "subtopics": [
+            "10.2 Biotechnological Applications in Medicine",
+            "10.2.1 Genetically Engineered Insulin (Pro-insulin vs Mature Insulin)",
+            "10.2.2 Gene Therapy: Adenosine Deaminase (ADA) Deficiency",
+            "10.2.3 Molecular Diagnosis: PCR, Radioactive Probes & ELISA",
+            "Oral Protein Pharmaceuticals & Blood Proteases/Nucleases"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Pro-insulin",
+              "definition": "The inactive precursor form of mammalian insulin containing three polypeptide stretches: chain A, chain B, and an extra C peptide that is removed during maturation.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Gene therapy",
+              "definition": "A collection of methods that allows correction of a gene defect diagnosed in a child or embryo by delivering a normal gene into the person's cells and tissues to take over the function of and compensate for the non-functional gene.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Polymerase Chain Reaction (PCR)",
+              "definition": "A molecular technique used to amplify specific nucleic acid sequences in vitro, enabling early detection of very low concentrations of bacteria, viruses (like HIV), or gene mutations before symptoms appear.",
+              "si_units": "None"
+            },
+            {
+              "concept": "ELISA (Enzyme Linked Immuno-sorbent Assay)",
+              "definition": "A diagnostic technique based on the principle of antigen-antibody interaction, used to detect pathogen infection via the presence of pathogen antigens or host antibodies.",
+              "si_units": "None"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Mature human insulin contains the C peptide linking chains A and B. → Correction: The C peptide is present only in pro-insulin and is removed during maturation; mature insulin has only chains A and B linked by disulphide bonds.",
+            "Misconception: Eli Lilly inserted the entire human pro-insulin gene into a single E. coli cell to obtain mature insulin directly. → Correction: Bacteria lack the splicing/processing enzymes to cleave C peptide, so Eli Lilly expressed chains A and B separately in E. coli and linked them chemically via disulphide bonds.",
+            "Misconception: In autoradiography with a radioactive probe, the mutated gene appears as a bright band on the photographic film. → Correction: The clone with the mutated gene does NOT appear on the photographic film because the probe lacks complementarity to the mutated sequence.",
+            "Misconception: Human blood contains active proteases and nucleases that rapidly destroy all circulating proteins and DNA. → Correction: Our blood does not contain free-acting digestive proteases and nucleases (unlike the digestive tract); however, oral protein pharmaceuticals are digested by stomach/intestinal proteases."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "10.2.1 Genetically Engineered Insulin & Maturation of Pro-insulin",
+              "problem": "Why did insulin extracted from slaughtered cattle and pigs cause problems in some patients, and how did Eli Lilly (1983) solve the challenge of producing mature human insulin using rDNA technology?",
+              "given": "Animal insulin from cattle/pigs; human insulin consists of chain A and chain B linked by disulphide bridges, while pro-insulin has an extra C peptide.",
+              "formula": "Pro-insulin (Chain A + Chain B + C peptide) → Removal of C peptide → Mature Insulin (Chain A —S—S— Chain B)",
+              "substitution": "Eli Lilly (1983) synthesised two separate DNA sequences for chain A and chain B, cloned them into E. coli plasmids, extracted each chain, and created disulphide bonds in vitro.",
+              "calculation": "1. Animal-sourced insulin triggered allergic or immune reactions because it was a foreign protein. 2. In humans, insulin is made as pro-insulin with an extra C peptide that E. coli cannot process away. 3. Eli Lilly bypassed C peptide by producing A and B chains separately in E. coli and joining them via disulphide bonds to yield identical human insulin.",
+              "finalAnswer": "Animal insulin caused allergies in some patients. Eli Lilly (1983) solved the maturation challenge by expressing DNA sequences for chains A and B separately in E. coli plasmids, extracting them, and combining them via disulphide bonds to form functional human insulin without the C peptide.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-panel diagram: Top shows Pro-insulin with A peptide, B peptide, disulphide bridges, and connecting C peptide; Bottom shows Mature Insulin (A + B linked by disulphide bonds) plus Free C peptide, alongside Eli Lilly E. coli separate-chain synthesis."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "10.2.2 Gene Therapy & EXERCISES — Q8: ADA Deficiency",
+              "problem": "What is gene therapy? Illustrate using the example of adenosine deaminase (ADA) deficiency, comparing temporary and permanent treatment approaches.",
+              "given": "First clinical gene therapy in 1990 on a 4-year-old girl with ADA deficiency caused by deletion of the ADA gene.",
+              "formula": "Patient lymphocytes + Functional ADA cDNA (retroviral vector) → Re-infusion (temporary) | Marrow ADA gene + Early embryo → Permanent cure",
+              "substitution": "Conventional treatments: bone marrow transplantation and enzyme replacement therapy (neither is completely curative).",
+              "calculation": "1. Patient blood lymphocytes are grown in culture outside the body. 2. A functional ADA cDNA is introduced into these lymphocytes using a retroviral vector. 3. Engineered lymphocytes are returned to the patient, restoring immune function. 4. Because lymphocytes are not immortal, periodic infusions are required. 5. Introducing the ADA gene isolated from marrow cells into cells at early embryonic stages provides a permanent cure.",
+              "finalAnswer": "Gene therapy inserts normal genes into cells/tissues to compensate for a defective gene. In ADA deficiency (1990), retroviral ADA cDNA in cultured lymphocytes gives temporary relief requiring periodic infusions, whereas introducing the marrow ADA gene at early embryonic stages offers a permanent cure.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: ADA-deficient patient → Isolate blood lymphocytes → Culture in vitro → Insert functional ADA cDNA via retroviral vector → Re-infuse engineered lymphocytes (periodic) vs Early embryonic marrow gene transfer (permanent cure)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "10.2.3 Molecular Diagnosis: PCR, Radioactive Probes & ELISA",
+              "problem": "How do PCR, radioactive DNA/RNA probes, and ELISA enable early diagnosis of diseases compared to conventional serum and urine analysis?",
+              "given": "Conventional methods detect pathogens only after high concentration and symptom onset.",
+              "formula": "PCR: Trace nucleic acid → Exponential amplification | Probe: ssDNA/ssRNA + Complementary DNA → Autoradiography | ELISA: Antigen ↔ Antibody",
+              "substitution": "PCR detects HIV and cancer gene mutations; autoradiography fails to show mutated clones; ELISA detects pathogen proteins/glycoproteins or host antibodies.",
+              "calculation": "1. PCR amplifies trace bacterial or viral nucleic acid before symptoms appear, enabling routine early HIV detection and cancer mutation screening. 2. A radioactive ssDNA or ssRNA probe hybridises with complementary DNA in cell clones; mutated genes lack complementarity and therefore do not appear on the photographic film during autoradiography. 3. ELISA detects either pathogen antigens or host antibodies via specific antigen-antibody binding.",
+              "finalAnswer": "PCR amplifies trace pathogen DNA for pre-symptomatic detection (e.g., HIV); radioactive probes reveal mutations by their absence on autoradiography film; ELISA detects antigens or antibodies via antigen-antibody interaction.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three-row diagnostic comparison table: Technique (PCR, Radioactive Probe + Autoradiography, ELISA), Principle, and Clinical Application (HIV/mutations, Mutated gene absence on film, Pathogen antigens/antibodies)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Q5 & Q9: Transgenic Bacteria and Cloning Human Growth Hormone",
+              "problem": "What are transgenic bacteria? Illustrate using one example (Q5). Diagrammatically represent the experimental steps in cloning and expressing a human gene (such as growth hormone) into E. coli (Q9).",
+              "given": "Human growth hormone gene and E. coli plasmid vector.",
+              "formula": "Isolate human gene + Cut plasmid with same restriction enzyme → Ligate (DNA ligase) → Transform competent E. coli → Express recombinant protein",
+              "substitution": "Example of transgenic bacteria: E. coli carrying recombinant plasmids with human insulin chain A and chain B genes.",
+              "calculation": "1. Isolate human growth hormone gene and plasmid vector from E. coli. 2. Cut both with the same restriction endonuclease to generate complementary sticky ends. 3. Join them using DNA ligase to form recombinant DNA (rDNA). 4. Introduce rDNA into competent E. coli cells (transformation). 5. Culture transformed E. coli in bioreactors to express and purify human growth hormone.",
+              "finalAnswer": "Transgenic bacteria carry and express foreign genes (e.g., E. coli producing human insulin chains A and B). Cloning human growth hormone involves restriction digestion of gene and plasmid, ligation, transformation into E. coli, and large-scale expression.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Step-by-step cloning flowchart: Human GH gene + E. coli plasmid → Same restriction enzyme cut → DNA ligase forms rDNA → Transformation into E. coli → Selection & bioreactor expression → Purified human growth hormone."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Q12 & Q13: Blood Enzymes and Oral Protein Pharmaceuticals",
+              "problem": "Does our blood have proteases and nucleases (Q12)? How can an orally active protein pharmaceutical be made, and what is the major problem encountered (Q13)?",
+              "given": "Protein pharmaceuticals (such as insulin) are susceptible to digestive breakdown.",
+              "formula": "Oral protein drug → Gastric HCl + Digestive proteases (pepsin, trypsin) → Hydrolysis into amino acids (loss of activity)",
+              "substitution": "Protection strategy: enteric-coated capsules or liposome/polymer encapsulation to bypass stomach acid and proteases until intestinal absorption.",
+              "calculation": "1. Blood does not contain free digestive proteases and nucleases (protease inhibitors in plasma prevent self-digestion, though clotting/complement proteases exist in zymogen form). 2. Major problem for oral protein drugs: proteases and acidic pH in the stomach and small intestine denature and hydrolyse the protein before it enters the bloodstream. 3. Solution: encapsulate the protein in protective liposomes, nanoparticles, or enteric coatings with protease inhibitors.",
+              "finalAnswer": "Blood lacks free digestive proteases and nucleases. The major problem with oral protein pharmaceuticals is degradation by digestive proteases and stomach acid; this is overcome by encapsulating the protein in protective enteric coatings or liposomes.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison flowchart: Unprotected oral protein → Destroyed by gastric acid & proteases vs Encapsulated/enteric-coated protein → Survives stomach → Absorbed in intestine."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why can insulin not be administered orally to diabetic patients?",
+            "How many recombinant therapeutics are approved worldwide, and how many are currently marketed in India?",
+            "Why does a mutated gene clone fail to appear on photographic film during autoradiography?",
+            "Distinguish between enzyme replacement therapy and gene therapy for ADA deficiency.",
+            "Explain why recombinant therapeutics do not elicit unwanted immunological responses."
+          ],
+          "success_criteria": [
+            "I can explain the structural difference between pro-insulin and mature insulin and how Eli Lilly produced it in E. coli.",
+            "I can outline the 1990 ADA gene therapy protocol and distinguish temporary lymphocyte infusion from permanent embryonic cure.",
+            "I can compare PCR, radioactive probe autoradiography, and ELISA in early molecular diagnosis."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Using animal insulin in human bodies is like trying to plug an iPhone charger into an Android device—it triggers an immune alarm system rejection. Recombinant DNA technology acts like a universal adapter, letting bacteria manufacture pure human insulin without any mismatch.",
+            "simple_rule_of_thumb": "Recombinant Protein = Zero Immune Reaction + High Therapeutic Efficacy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Recombinant therapeutics avoid unwanted immunological responses seen with animal-derived proteins (30 approved globally, 12 marketed in India)",
+              "diagram_title": "Recombinant vs Animal Proteins",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Protein Source | Immune Response Risk | Purity | Availability\nAnimal-Derived | High (Allergic reactions) | Variable | Limited by slaughter\nRecombinant (DNA) | Minimal (Identical to human) | High purity | Scalable fermentation",
+              "what_to_explain": "Recombinant proteins prevent allergic side-effects because their molecular structure matches human biology perfectly.",
+              "timing_and_cue": "Step 1: Compare therapeutic protein sources",
+              "easy_analogy": "Using a customized custom-fit key rather than forcing a generic master key.",
+              "search_image_query": "recombinant therapeutics pharmaceuticals",
+              "search_video_query": "animated short video recombinant therapeutics"
+            },
+            {
+              "concept_title": "Genetically engineered insulin: mature insulin has A and B chains linked by disulphide bridges; C peptide is absent",
+              "diagram_title": "Pro-Insulin vs Mature Insulin Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Pro-Insulin | Mature Insulin\nChains | A, B, and C Peptide | A and B Chains Only\nC-peptide | Present (Extra segment) | Absent (Removed during maturation)\nActivity | Inactive precursor | Active hormone",
+              "what_to_explain": "Pro-insulin contains an extra C peptide spacer that must be cleaved out to form the active, functional mature insulin.",
+              "timing_and_cue": "Step 2: Contrast pro-insulin and mature insulin",
+              "easy_analogy": "Like removing the safety cap from a fire extinguisher before it can be operated.",
+              "search_image_query": "insulin structure proinsulin mature",
+              "search_video_query": "animated short video insulin structure"
+            },
+            {
+              "concept_title": "Eli Lilly (1983) expressed A and B chains separately in E. coli plasmids and joined them via disulphide bonds",
+              "diagram_title": "Eli Lilly Recombinant Insulin Production",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Human Insulin A & B Genes Synthesized\"] --> B[\"Cloned into E. coli Plasmids Separately\"]\nB --> C[\"Bacteria Express Chains A & B\"]\nC --> D[\"Chains Extracted & Purified\"]\nD --> E[\"Joined via Disulphide Bonds (Human Insulin)\"]",
+              "what_to_explain": "In 1983, Eli Lilly successfully engineered E. coli to produce separate A and B chains, later chemically bonding them into functional insulin.",
+              "timing_and_cue": "Step 3: Map Eli Lilly bacterial synthesis flow",
+              "easy_analogy": "Baking two separate puzzle halves in different ovens and clicking them together.",
+              "search_image_query": "eli lilly recombinant insulin process",
+              "search_video_query": "animated short video eli lilly insulin"
+            },
+            {
+              "concept_title": "Gene therapy (1990): functional ADA cDNA introduced into lymphocytes via retroviral vector; embryonic marrow gene transfer offers permanent cure",
+              "diagram_title": "ADA Gene Therapy Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Patient Lymphocytes Extracted\"] --> B[\"Retroviral Vector Inserts Functional ADA cDNA\"]\nB --> C[\"Genetically Engineered Cells Cultured\"]\nC --> D[\"Infused Back into Patient\"]\nD --> E[\"Periodic Infusions Needed (Marrow Cure Permanent)\"]",
+              "what_to_explain": "Gene therapy patches missing immune enzyme genes, though permanent cures require bone marrow stem cell integration.",
+              "timing_and_cue": "Step 4: Trace ADA gene correction steps",
+              "easy_analogy": "Installing a missing software patch on a computer operating system.",
+              "search_image_query": "ada deficiency gene therapy diagram",
+              "search_video_query": "animated short video ada gene therapy"
+            },
+            {
+              "concept_title": "Molecular diagnosis: PCR amplifies trace pathogen DNA/HIV; radioactive probes detect gene mutations via autoradiography; ELISA uses antigen-antibody interaction",
+              "diagram_title": "Molecular Diagnostic Tools",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Diagnostic Tool | Target Molecule | Core Mechanism | Clinical Use\nPCR | DNA / RNA | Exponential amplification | Early HIV/Pathogen detection\nRadioactive Probe | Mutated DNA | Hybridisation + Autoradiography | Genetic mutation screening\nELISA | Antigens / Antibodies | Enzyme-substrate color change | Infection & disease detection",
+              "what_to_explain": "Modern diagnostics use amplification (PCR), probes, and antibody-antigen binding (ELISA) to detect diseases before symptoms appear.",
+              "timing_and_cue": "Step 5: Summarize diagnostic methods in a table",
+              "easy_analogy": "Like using a magnifying glass, fingerprint powder, and chemical test kit at a crime scene.",
+              "search_image_query": "elisa pcr molecular diagnostics",
+              "search_video_query": "animated short video molecular diagnostics pcr elisa"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Transgenic Animals & Ethical Issues",
+          "description": "Covers transgenic animals (>95% mice) and their five applications (physiology, disease models, biological products like α-1-antitrypsin and Rosie's milk, vaccine safety, chemical toxicity testing), plus GEAC, Basmati/turmeric/neem patents, biopiracy, and the Indian Patents Bill.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Transgenic animals (>95% are mice) carry and express an extra foreign gene",
+            "Five benefits: normal physiology/development (IGF), disease models (cancer, cystic fibrosis, rheumatoid arthritis, Alzheimer's), biological products, vaccine safety (polio), chemical safety testing",
+            "Biological products: human α-1-antitrypsin (emphysema); first transgenic cow Rosie (1997) produced human alpha-lactalbumin milk (2.4 g L⁻¹)",
+            "GEAC (Genetic Engineering Approval Committee) evaluates validity of GM research and safety of GMOs for public services in India",
+            "Biopiracy: unauthorised use of bio-resources without compensatory payment (e.g., 1997 US Basmati patent; India countered via second amendment of Indian Patents Bill)"
+          ],
+          "subtopics": [
+            "10.3 Transgenic Animals: Definition & Mouse Dominance (>95%)",
+            "Five Applications of Transgenic Animals",
+            "Transgenic Cow Rosie (1997) & Human α-1-Antitrypsin",
+            "10.4 Ethical Issues & GEAC",
+            "Biopiracy, Basmati Rice Patent & Indian Patents Bill"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Transgenic animals",
+              "definition": "Animals that have had their DNA manipulated to possess and express an extra (foreign) gene (over 95% of all existing transgenic animals are mice).",
+              "si_units": "None"
+            },
+            {
+              "concept": "Chemical safety testing (toxicity testing)",
+              "definition": "Testing in which transgenic animals are engineered to carry genes that make them more sensitive to toxic substances than non-transgenic animals, allowing results to be obtained in less time.",
+              "si_units": "None"
+            },
+            {
+              "concept": "GEAC (Genetic Engineering Approval Committee)",
+              "definition": "The organisation set up by the Indian Government to make decisions regarding the validity of GM research and the safety of introducing GM-organisms for public services.",
+              "si_units": "None"
+            },
+            {
+              "concept": "Biopiracy",
+              "definition": "The use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment.",
+              "si_units": "None"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Rosie, the first transgenic cow, produced insulin-enriched milk. → Correction: Rosie (1997) produced human protein-enriched milk (2.4 g L⁻¹) containing human alpha-lactalbumin, nutritionally balanced for human babies.",
+            "Misconception: Transgenic animals are less sensitive to toxins so they survive chemical safety tests. → Correction: Transgenic animals are engineered to be MORE sensitive to toxic substances so toxicity results are obtained in less time.",
+            "Misconception: Only 27 varieties of rice exist in India. → Correction: India has an estimated 200,000 varieties of rice, of which 27 are documented varieties of Basmati.",
+            "Misconception: GEAC only regulates plant GMOs. → Correction: GEAC evaluates the validity of all GM research and the safety of introducing GM-organisms for public services."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "10.3 Transgenic Animals: Biological Products (Rosie & α-1-antitrypsin)",
+              "problem": "Explain how transgenic animals are used to produce expensive biological products for human health, citing α-1-antitrypsin and the first transgenic cow Rosie (1997).",
+              "given": "Human protein α-1-antitrypsin; Rosie (1997) milk protein concentration = 2.4 grams per litre.",
+              "formula": "Foreign human gene → Transgenic animal expression → Harvested biological product (milk/serum)",
+              "substitution": "α-1-antitrypsin treats emphysema; human alpha-lactalbumin in Rosie's milk (2.4 g L⁻¹) provides balanced nutrition for human babies.",
+              "calculation": "1. DNA coding for a useful human protein is introduced into an animal's genome. 2. Human α-1-antitrypsin is produced to treat emphysema (similar attempts exist for phenylketonuria and cystic fibrosis). 3. In 1997, Rosie produced milk containing 2.4 g L⁻¹ of human alpha-lactalbumin, making it nutritionally superior to natural cow milk for human infants.",
+              "finalAnswer": "Transgenic animals express human genes to yield therapeutic proteins such as α-1-antitrypsin for emphysema, and in 1997 Rosie produced milk with 2.4 g L⁻¹ human alpha-lactalbumin for human infants.",
+              "unit": "g L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table of the 5 applications of transgenic animals: Normal physiology (IGF), Disease models (cancer, CF, RA, Alzheimer's), Biological products (α-1-antitrypsin, Rosie 2.4 g L⁻¹), Vaccine safety (polio in mice), Chemical safety testing (high-sensitivity toxicity)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "10.3 Transgenic Animals: Vaccine Safety and Chemical Safety Testing",
+              "problem": "Why are transgenic mice preferred over monkeys for polio vaccine safety testing, and how do transgenic animals speed up chemical toxicity testing?",
+              "given": "Transgenic mice engineered for polio susceptibility and toxin sensitivity.",
+              "formula": "Transgenic sensitivity ↑ → Shorter exposure time required → Faster toxicity/vaccine safety results",
+              "substitution": "Transgenic mice can replace monkeys in polio vaccine batch testing; toxin-sensitive transgenic animals yield faster chemical safety data.",
+              "calculation": "1. For vaccine safety, transgenic mice are tested for polio vaccine batches before human use, offering a reliable alternative to monkeys. 2. For chemical safety (toxicity testing), transgenic animals carry genes that make them more sensitive to toxic substances than non-transgenic animals, allowing adverse effects to be detected in less time.",
+              "finalAnswer": "Transgenic mice provide a reliable replacement for monkeys in polio vaccine batch testing, while toxin-sensitive transgenic animals reveal chemical toxicity effects in less time.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-branch flowchart: Branch 1 (Polio vaccine batch → Transgenic mice → Safety verified without monkeys); Branch 2 (Toxic chemical → Toxin-sensitive transgenic animal → Rapid toxicity readout)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "10.4 Ethical Issues: GEAC, Basmati Patent & Biopiracy",
+              "problem": "Explain the role of GEAC in India and discuss the 1997 Basmati rice patent controversy as a case of biopiracy.",
+              "given": "India has 200,000 rice varieties and 27 documented Basmati varieties; 1997 US Patent and Trademark Office patent.",
+              "formula": "Bio-resources + Traditional knowledge (without authorisation or payment) = Biopiracy",
+              "substitution": "US company crossed Indian Basmati with semi-dwarf varieties and patented it as a 'new' variety, threatening Indian sellers; India responded via the second amendment of the Indian Patents Bill.",
+              "calculation": "1. GEAC (Genetic Engineering Approval Committee) regulates GM research validity and GMO release safety to prevent unpredictable ecosystem impacts. 2. In 1997, an American company patented a Basmati variety derived from Indian farmers' varieties, claiming functional equivalents (similar attempts targeted turmeric and neem). 3. India cleared the second amendment of the Indian Patents Bill covering emergency provisions, research, and development initiatives to prevent biopiracy.",
+              "finalAnswer": "GEAC oversees GM research validity and GMO safety in India. The 1997 US patent on Indian-derived Basmati rice is a classic case of biopiracy, which India is countering through the second amendment of the Indian Patents Bill.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Indian bio-resources (27 Basmati varieties, turmeric, neem) → Unauthorised foreign patent (1997 US Basmati patent) = Biopiracy → Countered by Second Amendment of Indian Patents Bill & GEAC regulation."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "EXERCISES — Q10: Removing Oil (Hydrocarbon) from Seeds via rDNA Technology",
+              "problem": "Suggest a method to remove oil (hydrocarbon) from seeds based on your understanding of rDNA technology and chemistry of oil.",
+              "given": "Oils in seeds are triglycerides composed of glycerol and fatty acids synthesised by specific seed enzymes.",
+              "formula": "Oil synthesis = Glycerol + Fatty acids (via seed lipid-biosynthesis genes) → Silence/delete gene via RNAi or rDNA → Oil-free seeds",
+              "substitution": "Target the genes encoding key enzymes in fatty acid or triglyceride synthesis in seeds.",
+              "calculation": "1. Identify the specific genes responsible for synthesising glycerol and fatty acids (triglyceride oil) in the seed. 2. Use rDNA technology (such as antisense RNA or RNAi constructs) to silence or block the expression of these oil-biosynthesis genes specifically in the seed. 3. Without the enzymes, hydrocarbon/oil accumulation in the seeds is prevented.",
+              "finalAnswer": "Identify the genes encoding enzymes for fatty acid and glycerol synthesis in seeds and silence or knock them out using rDNA technology (e.g., antisense RNA or RNAi) so that oil is not synthesised in the seeds.",
+              "unit": "None",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Seed oil-synthesis genes (fatty acid & glycerol pathways) → Introduce rDNA/RNAi silencing construct → Block enzyme expression → Reduced/zero oil in seeds."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do mice account for over 95 per cent of all existing transgenic animals?",
+            "Name four human diseases for which transgenic animal models currently exist.",
+            "What was unique about the milk produced by the transgenic cow Rosie in 1997?",
+            "Expand GEAC and state its two primary responsibilities.",
+            "How does the second amendment of the Indian Patents Bill address biopiracy?"
+          ],
+          "success_criteria": [
+            "I can explain all five applications of transgenic animals with specific NCERT examples (IGF, Rosie, α-1-antitrypsin, polio vaccine, toxicity testing).",
+            "I can state the full form and mandate of GEAC in regulating GMOs in India.",
+            "I can define biopiracy and explain the Basmati rice, turmeric, and neem patent issues alongside India's legal response."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like crash-test dummies help engineers test car safety before vehicles hit highways, transgenic animals let scientists test medical treatments and produce lifesaving proteins like human alpha-lactalbumin. Patent protection laws act like legal security guards preventing biopiracy of traditional knowledge.",
+            "simple_rule_of_thumb": "Transgenic Models + GEAC Oversight + Patent Protection = Safe & Ethical Biotech.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Transgenic animals (>95% are mice) carry and express an extra foreign gene",
+              "diagram_title": "Transgenic Animal Distribution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Bar chart showing dominance of mice in transgenic models",
+              "what_to_explain": "Mice make up over 95 percent of all transgenic research animals due to their mammalian biological similarity and quick breeding cycles.",
+              "timing_and_cue": "Step 1: Plot transgenic animal proportion",
+              "easy_analogy": "Like using standard test tablets in a smartphone factory lab.",
+              "search_image_query": "transgenic mice laboratory model",
+              "search_video_query": "animated short video transgenic animals mice",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": []
+              }
+            },
+            {
+              "concept_title": "Five benefits: normal physiology/development (IGF), disease models (cancer, cystic fibrosis, rheumatoid arthritis, Alzheimer's), biological products, vaccine safety (polio), chemical safety testing",
+              "diagram_title": "Five Applications of Transgenic Animals",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Transgenic Animals\"] --> B[\"1. Normal Physiology & Growth (IGF)\"]\nA --> C[\"2. Disease Models (Cancer / Alzheimer's)\"]\nA --> D[\"3. Biological Products (Proteins / Milk)\"]\nA --> E[\"4. Vaccine Safety Testing (Polio)\"]\nA --> F[\"5. Toxicity / Chemical Safety Testing\"]",
+              "what_to_explain": "Transgenic animals serve five crucial roles ranging from basic developmental study to rigorous vaccine safety screening.",
+              "timing_and_cue": "Step 2: Map the five core applications",
+              "easy_analogy": "A multi-purpose flight simulator testing aircraft design under extreme weather.",
+              "search_image_query": "applications of transgenic animals",
+              "search_video_query": "animated short video transgenic animal applications"
+            },
+            {
+              "concept_title": "Biological products: human α-1-antitrypsin (emphysema); first transgenic cow Rosie (1997) produced human alpha-lactalbumin milk (2.4 g L⁻¹)",
+              "diagram_title": "Transgenic Biological Products",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Product Name | Target Condition | Transgenic Source | Key Feature\nα-1-Antitrypsin | Emphysema treatment | Transgenic animals | Treats tissue damage\nAlpha-lactalbumin | Nutritionally rich milk | Cow Rosie (1997) | 2.4 g L⁻¹ human milk protein",
+              "what_to_explain": "Transgenic livestock like cow Rosie produce therapeutic human proteins directly in their milk for scalable pharmaceutical harvesting.",
+              "timing_and_cue": "Step 3: Tabulate key biological products",
+              "easy_analogy": "A living pharmaceutical factory producing medicine inside dairy milk.",
+              "search_image_query": "transgenic cow rosie alpha lactalbumin",
+              "search_video_query": "animated short video transgenic cow rosie"
+            },
+            {
+              "concept_title": "GEAC (Genetic Engineering Approval Committee) evaluates validity of GM research and safety of GMOs for public services in India",
+              "diagram_title": "GEAC Regulatory Role in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"GM Research Proposal\"] --> B[\"GEAC Safety Review\"]\nB --> C[\"Validity & Ecological Risk Assessment\"]\nC --> D[\"Approval for Public Service / Field Trials\"]",
+              "what_to_explain": "GEAC acts as India's supreme regulatory gatekeeper, ensuring all GMO research and commercial release meet strict safety standards.",
+              "timing_and_cue": "Step 4: Flowchart GEAC regulatory approval",
+              "easy_analogy": "An airport customs security check ensuring no dangerous cargo enters the country.",
+              "search_image_query": "geac regulatory body india biotechnology",
+              "search_video_query": "animated short video geac india biotechnology"
+            },
+            {
+              "concept_title": "Biopiracy: unauthorised use of bio-resources without compensatory payment (e.g., 1997 US Basmati patent; India countered via second amendment of Indian Patents Bill)",
+              "diagram_title": "Biopiracy and Patent Protection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Case / Issue | Traditional Resource | Exploitation Attempt | Indian Countermeasure\nBasmati Patent (1997) | Indian Rice Strains | US Patent Office grant | Challenged & repealed\nBiopiracy | Indigenous herbs/crops | Commercial monopoly without royalties | Indian Patents Bill Amendments",
+              "what_to_explain": "Biopiracy involves stealing indigenous bio-resources for patents without compensating local communities, which India actively combats through patent law amendments.",
+              "timing_and_cue": "Step 5: Summarize biopiracy and patent safeguards",
+              "easy_analogy": "Stealing a family recipe and patenting it as your own invention without crediting the creators.",
+              "search_image_query": "biopiracy basmati patent india",
+              "search_video_query": "animated short video biopiracy and patents"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

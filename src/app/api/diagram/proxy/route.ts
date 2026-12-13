@@ -42,8 +42,8 @@ const proxyCache = new Map<
   { dataURL: string; contentType: string; sizeBytes: number; timestamp: number }
 >()
 const PROXY_CACHE_TTL_MS = 12 * 60 * 60 * 1000 // 12 hours
-const MAX_PROXY_CACHE = 400
-const MAX_MEDIA_BYTES = 10 * 1024 * 1024 // 10MB payload cap
+const MAX_PROXY_CACHE = 25
+const MAX_MEDIA_BYTES = 2 * 1024 * 1024 // 2MB payload cap (Voroa RAM safe)
 
 // In-memory cache for upstream 404 / 410 / 504 negative responses (5-minute TTL)
 const negativeProxyCache = new Map<

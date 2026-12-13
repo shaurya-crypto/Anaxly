@@ -125,7 +125,8 @@
               "State scale factor 3 : 7"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 6: Triangles\"] --> B[\"Session 1: Similar Figures & BPT\"]\nA --> C[\"Session 2: Similarity Criteria\"]\nA --> D[\"Session 3: High-Yield Board Proofs\"]\nB --> B1[\"Two Necessary Conditions for Polygon Similarity\"]\nB --> B2[\"Theorem 6.1 (BPT) Proof\"]\nB --> B3[\"Theorem 6.2 (Converse of BPT)\"]\nC --> C1[\"AA Similarity Criterion\"]\nC --> C2[\"SSS Proportional-Sides Criterion\"]\nC --> C3[\"SAS Included-Angle Criterion\"]\nD --> D1[\"Shadow & Indirect-Height Problems\"]\nD --> D2[\"Corresponding Medians & Bisectors\"]\nD --> D3[\"Parallelogram-Doubling Construction\"]"
       },
       "modules": [
         {
@@ -252,12 +253,28 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Two Necessary Conditions for Polygon Similarity",
+              "diagram_title": "Similar vs Congruent Polygons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Comparison table with columns: Feature, Similar Figures, Congruent Figures, Everyday Analogy; with rows for Angles, Sides, and Size relation.",
+              "what_to_explain": "Notice how similar figures match in shape with proportional sides, whereas congruent figures match in both shape and absolute size.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a miniature toy car versus the actual real-life car.",
+              "search_image_query": "similar vs congruent figures geometry",
+              "search_video_query": "animated short video similar figures geometry"
+            },
+            {
               "concept_title": "Theorem 6.1 (BPT) Proof via Equal-Area Triangles",
               "preferred_tool": "draw_shape",
               "search_image_query": "basic proportionality theorem BPT proof diagram",
               "search_video_query": "basic proportionality theorem proof class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw △ABC (Fig. 6.10) with horizontal base BC, parallel segment DE ∥ BC, dashed diagonals BE and CD, and dashed perpendiculars EN ⊥ AB and DM ⊥ AC with right-angle markers, highlighting equal-area triangles △BDE and △DEC."
+              "what_to_make": "Draw △ABC (Fig. 6.10) with horizontal base BC, parallel segment DE ∥ BC, dashed diagonals BE and CD, and dashed perpendiculars EN ⊥ AB and DM ⊥ AC with right-angle markers, highlighting equal-area triangles △BDE and △DEC.",
+              "diagram_title": "Basic Proportionality Theorem Construction",
+              "what_to_explain": "We equate areas of triangles on the same base between parallel lines to prove AD over DB equals AE over EC.",
+              "timing_and_cue": "Step 2: Trace area ratios on the board",
+              "easy_analogy": "Like splitting a chocolate bar evenly along parallel cuts."
             },
             {
               "concept_title": "Theorem 6.2 (Converse of BPT) & Multi-Triangle Chaining",
@@ -265,9 +282,18 @@
               "search_image_query": "trapezium BPT diagonal construction diagram",
               "search_video_query": "example 2 triangles chapter 6 class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw trapezium ABCD (Fig. 6.15) with AB ∥ EF ∥ DC and dashed diagonal AC crossing EF at G, shading △ADC and △CAB to show shared ratio AG/GC."
+              "what_to_make": "Draw trapezium ABCD (Fig. 6.15) with AB ∥ EF ∥ DC and dashed diagonal AC crossing EF at G, shading △ADC and △CAB to show shared ratio AG/GC.",
+              "diagram_title": "Converse of BPT & Trapezium Parallel Lines",
+              "what_to_explain": "If the side ratios are equal, the line is forced to be parallel to the base.",
+              "timing_and_cue": "Step 3: Solve numerical proportion check",
+              "easy_analogy": "Like train tracks maintaining a fixed gauge width to stay parallel."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of zooming in on a passport-size photo to a giant poster on a hoarding: every feature stretches by the exact same scale factor without distorting shapes. Similarly, in geometry, similar figures are identical in shape though they may differ in size like a toy model car and a real sedan.",
+            "simple_rule_of_thumb": "Equal corresponding angles and proportional sides mean shapes are twin-scaled similar.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -370,14 +396,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "AA (Two-Angle) Similarity Criterion",
+              "diagram_title": "AA Similarity Setup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Angle A = Angle P\"] --> C[\"Triangle ABC is Similar to Triangle PQR\"]\nB[\"Angle B = Angle Q\"] --> C",
+              "what_to_explain": "If two angles of one triangle are respectively equal to two angles of another triangle, their third angle is automatically equal.",
+              "timing_and_cue": "Step 1: Highlight equal angle pairs",
+              "easy_analogy": "Like looking at two shadow projections cast by the same streetlamp.",
+              "search_image_query": "AA similarity criterion triangles",
+              "search_video_query": "animated short video AA similarity triangles"
+            },
+            {
+              "concept_title": "SSS Proportional-Sides Criterion & Vertex Pairing",
+              "diagram_title": "SSS Proportionality Match",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"AB/PQ = BC/QR = CA/RP\"] --> B[\"All three side ratios are equal\"] --> C[\"Triangles are similar by SSS\"]",
+              "what_to_explain": "Vertex pairing is vital: match corresponding letters carefully so side ratios align correctly.",
+              "timing_and_cue": "Step 2: Map correct vertex correspondence",
+              "easy_analogy": "Like scaling up a blueprint where every room dimension is multiplied by two.",
+              "search_image_query": "SSS similarity criterion triangles",
+              "search_video_query": "animated short video SSS similarity geometry"
+            },
+            {
               "concept_title": "SAS Criterion & Strict Included-Angle Verification",
               "preferred_tool": "draw_table",
               "search_image_query": "triangle similarity criteria AA SSS SAS table",
               "search_video_query": "criteria for similarity of triangles class 10",
               "diagram_type": "table",
-              "what_to_make": "Comparison table of AA, SSS, and SAS similarity criteria showing Required Conditions, Valid Example, Common Invalid Trap (e.g., SSA non-included angle), and Resulting Conclusions."
+              "what_to_make": "Comparison table of AA, SSS, and SAS similarity criteria showing Required Conditions, Valid Example, Common Invalid Trap (e.g., SSA non-included angle), and Resulting Conclusions.",
+              "diagram_title": "SAS Comparison & Traps",
+              "what_to_explain": "The angle must be strictly 'included' between the two proportional sides; non-included angles fail completely.",
+              "timing_and_cue": "Step 3: Point out the included angle trap",
+              "easy_analogy": "Like the hinged corner of a laptop screen controlling the distance between corners."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When drawing a triangle on a computer screen, locking two angles automatically fixes the third angle and dictates how long the sides must grow. You do not need to measure all six parts to know two triangles are identical in shape.",
+            "simple_rule_of_thumb": "AA, SSS, or SAS shortcuts guarantee similarity without full measurements.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -473,7 +532,23 @@
               "search_image_query": "lamp post girl shadow similar triangles diagram",
               "search_video_query": "triangles example 7 shadow length class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw nested right triangles △ABE and △CDE (Fig. 6.32) with vertical lamp AB = 3.6 m, girl CD = 0.9 m, ground segment BD = 4.8 m, shadow DE = x m, right-angle markers at B and D, and shared vertex angle E."
+              "what_to_make": "Draw nested right triangles △ABE and △CDE (Fig. 6.32) with vertical lamp AB = 3.6 m, girl CD = 0.9 m, ground segment BD = 4.8 m, shadow DE = x m, right-angle markers at B and D, and shared vertex angle E.",
+              "diagram_title": "Lamp-Post and Girl Shadow Setup",
+              "what_to_explain": "We use the shared angle at the shadow tip to establish AA similarity between the small girl triangle and large lamp triangle.",
+              "timing_and_cue": "Step 1: Draw nested triangles clearly",
+              "easy_analogy": "Like measuring tree height using your own shadow stick."
+            },
+            {
+              "concept_title": "Proportionality of Corresponding Medians & Angle Bisectors",
+              "diagram_title": "Median Proportionality in Similar Triangles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Triangle ABC is Similar to Triangle PQR\"] --> B[\"Ratio of sides = AB/PQ\"]\nB --> C[\"Ratio of medians AD/PM = AB/PQ\"]\nB --> D[\"Ratio of altitudes = AB/PQ\"]",
+              "what_to_explain": "Corresponding parts of similar triangles—including medians, altitudes, and angle bisectors—all share the exact same ratio.",
+              "timing_and_cue": "Step 2: List ratio extensions",
+              "easy_analogy": "Like every internal wire of a scaled-up architectural model shrinking or growing together.",
+              "search_image_query": "medians of similar triangles proportion",
+              "search_video_query": "animated short video medians of similar triangles"
             },
             {
               "concept_title": "Parallelogram-Doubling Construction for Ex 6.3 Q14",
@@ -481,9 +556,18 @@
               "search_image_query": "median proportional triangle similarity parallelogram construction",
               "search_video_query": "exercise 6.3 question 14 class 10 maths",
               "diagram_type": "shape",
-              "what_to_make": "Draw △ABC and △PQR with medians AD and PM extended to E and N such that AD = DE and PM = MN, forming parallelograms ABEC and PQNR so △ABE ∼ △PQN by SSS."
+              "what_to_make": "Draw △ABC and △PQR with medians AD and PM extended to E and N such that AD = DE and PM = MN, forming parallelograms ABEC and PQNR so △ABE ∼ △PQN by SSS.",
+              "diagram_title": "Parallelogram Extension Construction",
+              "what_to_explain": "We extend the median to double its length, completing a parallelogram to unlock SSS similarity.",
+              "timing_and_cue": "Step 3: Construct auxiliary parallelogram lines",
+              "easy_analogy": "Like reflecting a shape across a mirror line to complete a symmetrical structure."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Have you ever noticed how your shadow lengthens under a streetlamp as you walk away? By using similar right triangles formed by heights and ground shadows, we can calculate towering heights without climbing them.",
+            "simple_rule_of_thumb": "Construct auxiliary lines or use shadow ratios to bridge unknown dimensions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

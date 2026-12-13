@@ -1,0 +1,1116 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Human Health and Disease",
+      "session_count": 4,
+      "ncert_pdf_filename": "lebo107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Plasmodium Life Cycle & Haemozoin",
+          "Innate vs Acquired Immunity & H₂L₂ Antibody",
+          "Active vs Passive Immunisation & Lymphoid Organs",
+          "HIV Retrovirus Replication & ELISA",
+          "Cancer Metastasis, Carcinogens & Biopsy",
+          "Opioids, Cannabinoids, Coca Alkaloids & Addiction"
+        ],
+        "summary_60s": [
+          "• Health is complete physical, mental, and social well-being; William Harvey disproved the 'good humor' hypothesis by discovering blood circulation and normal body temperature in 'blackbile' persons.",
+          "• Major human pathogens: Salmonella typhi (typhoid, Widal test), Streptococcus pneumoniae (pneumonia), Rhino viruses (common cold), Plasmodium falciparum (malignant malaria, haemozoin), Entamoeba histolytica (amoebiasis), Ascaris (ascariasis), Wuchereria (elephantiasis), and Microsporum, Trichophyton, Epidermophyton (ringworms).",
+          "• Immunity comprises non-specific Innate immunity (4 barriers: physical, physiological, cellular, cytokine interferons) and memory-based pathogen-specific Acquired immunity (humoral B-cell H₂L₂ antibodies and T-cell mediated CMI responsible for graft rejection).",
+          "• Primary lymphoid organs (bone marrow, thymus) mature lymphocytes, while secondary organs (spleen, lymph nodes, tonsils, Peyer's patches, MALT) provide sites for antigen interaction; MALT forms ~50% of human lymphoid tissue.",
+          "• HIV (retrovirus) uses reverse transcriptase to replicate in macrophages (HIV factory) and destroys helper T-lymphocytes (Tₕ), causing opportunistic infections; diagnosed by ELISA.",
+          "• Cancer cells lose contact inhibition and show metastasis; opioids (Papaver somniferum), cannabinoids (Cannabis sativa), and cocaine (Erythroxylum coca) cause addiction, dependence, and withdrawal syndrome."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the toxic substance responsible for the chill and high fever recurring every 3–4 days in malaria, and state its source.",
+            "answer": "Haemozoin; it is released upon the rupture of infected red blood cells (RBCs) by Plasmodium.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for haemozoin + 0.5 mark for rupture of RBCs."
+          },
+          {
+            "question": "Why is an antibody molecule represented as H₂L₂? Which type of immunity does it mediate?",
+            "answer": "Each antibody molecule has four peptide chains: two longer heavy (H) chains and two small light (L) chains, hence H₂L₂. It mediates humoral (antibody-mediated) immune response.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 2 heavy + 2 light chains + 0.5 mark for humoral immune response."
+          },
+          {
+            "question": "Name the primary lymphoid organs and state why the thymus reduces in size with age.",
+            "answer": "Bone marrow and thymus are primary lymphoid organs. The thymus is large at birth but reduces to a very small size by puberty after T-lymphocyte maturation.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for bone marrow and thymus + 0.5 mark for reduction by puberty."
+          },
+          {
+            "question": "How do macrophages act as an 'HIV factory' in an infected person?",
+            "answer": "HIV enters macrophages where its RNA genome replicates into viral DNA via reverse transcriptase, incorporates into host DNA, and continuously directs the production of progeny virus particles without killing the macrophage.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for reverse transcription & host DNA integration + 0.5 mark for continuous virus production."
+          },
+          {
+            "question": "Differentiate between benign and malignant tumors on the basis of metastasis.",
+            "answer": "Benign tumors remain confined to their original location and do not spread, whereas malignant tumors grow rapidly, invade surrounding tissues, and spread to distant sites via blood (metastasis).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for benign (confined) + 0.5 mark for malignant (metastasis)."
+          },
+          {
+            "question": "Name the source plant and target neurotransmitter or system for (a) Heroin and (b) Cocaine.",
+            "answer": "(a) Heroin (smack): obtained by acetylation of morphine from Papaver somniferum; binds opioid receptors in CNS and GI tract. (b) Cocaine (coke): obtained from Erythroxylum coca; interferes with dopamine transport in CNS.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each plant source and target."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Human Health and Disease\"] --> B[\"Module 1: Pathogens and Common Diseases\"]\nA --> C[\"Module 2: Immunity and Lymphoid Organs\"]\nA --> D[\"Module 3: AIDS and Cancer\"]\nA --> E[\"Module 4: Drugs and Alcohol Abuse\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Health, Pathogens, and Common Human Diseases",
+          "description": "Covers the evolution of the concept of health, infectious vs non-infectious diseases, major bacterial, viral, protozoan, helminthic, and fungal pathogens, the Plasmodium life cycle, and personal and public hygiene measures.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Concept of Health (physical, mental, and social well-being) and disproving the 'good humor' hypothesis by William Harvey",
+            "Bacterial & Viral Diseases: Typhoid (Salmonella typhi, Widal test), Pneumonia (Streptococcus pneumoniae, Haemophilus influenzae), Common Cold (Rhino viruses)",
+            "Protozoan Diseases: Malaria (Plasmodium vivax, P. malaria, P. falciparum; sporozoites, haemozoin) and Amoebiasis (Entamoeba histolytica)",
+            "Helminthic & Fungal Diseases: Ascariasis (Ascaris), Elephantiasis or Filariasis (Wuchereria bancrofti, W. malayi), Ringworms (Microsporum, Trichophyton, Epidermophyton)",
+            "Personal and Public Hygiene, Vector Control (Gambusia fish, Aedes & Anopheles control), and Immunisation"
+          ],
+          "subtopics": [
+            "7.1 Common Diseases in Humans — Bacterial, Viral, Protozoan, Helminthic, and Fungal Pathogens",
+            "Life Cycle of Plasmodium (Human Host & Female Anopheles Mosquito Host)",
+            "Prevention and Control of Infectious Diseases (Personal Hygiene, Public Hygiene, Vector Control)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Health",
+              "definition": "A state of complete physical, mental and social well-being, not merely the absence of disease or physical fitness.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pathogens",
+              "definition": "Disease-causing organisms belonging to bacteria, viruses, fungi, protozoans, helminths, etc., that enter the host body, multiply, and cause morphological and functional damage.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Haemozoin",
+              "definition": "A toxic substance released upon the rupture of red blood cells during Plasmodium infection, responsible for the chill and high fever recurring every three to four days.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Widal Test",
+              "definition": "The diagnostic test used to confirm typhoid fever caused by Salmonella typhi.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Rhino viruses (common cold) infect the lungs. Correction: Rhino viruses infect only the nose and respiratory passage, not the lungs, whereas pneumonia bacteria infect the alveoli of the lungs.",
+            "Misconception: Female Anopheles mosquito is only a passive carrier like a housefly. Correction: Female Anopheles is both a biological host (where fertilisation and development of Plasmodium occur) and the vector, whereas houseflies are only mechanical carriers for Entamoeba histolytica.",
+            "Misconception: Malaria fever is caused directly by the mosquito bite. Correction: The chill and high fever every 3–4 days are caused by haemozoin released when RBCs rupture."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "7.1 COMMON DISEASES IN HUMANS — Life Cycle of Plasmodium",
+              "problem": "Trace the complete life cycle of the malarial parasite Plasmodium across its two hosts, specifying the infectious form entering humans and the cause of recurring fever.",
+              "given": "Hosts: Human and Female Anopheles mosquito; Species: P. vivax, P. malaria, P. falciparum (malignant malaria).",
+              "formula": "Mosquito bite (sporozoites) → Liver cells (asexual reproduction) → RBCs (asexual reproduction + haemozoin) → Gametocytes → Mosquito gut (fertilisation) → Salivary glands (sporozoites)",
+              "substitution": "Infectious form injected into human: Sporozoites → Multiply in liver → Attack and rupture RBCs releasing haemozoin → Sexual stages (gametocytes) develop in RBCs → Taken up by female Anopheles.",
+              "calculation": "Inside mosquito gut: Fertilisation and development → Mature sporozoites migrate to salivary glands → Stored for transmission to next human host.",
+              "finalAnswer": "Plasmodium requires two hosts (human and female Anopheles); sporozoites infect humans, and haemozoin from ruptured RBCs causes chills and high fever every 3–4 days.",
+              "unit": "days (3–4 days fever cycle)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Cyclic flowchart with two halves: Human Host (Sporozoites → Liver cells → RBC rupture + Haemozoin → Gametocytes) and Mosquito Host (Gametocyte uptake → Gut fertilisation → Salivary gland sporozoites)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q1",
+              "problem": "What are the various public health measures, which you would suggest as safeguard against infectious diseases?",
+              "given": "NCERT Section 7.1 (PDF pages 7–8): Food and water-borne, air-borne, and vector-borne transmission routes.",
+              "formula": "Public Health Safeguards = Waste Disposal + Water Hygiene + Vector Control + Air-borne Precautions",
+              "substitution": "1. Proper disposal of waste and excreta. 2. Periodic cleaning and disinfection of water reservoirs, pools, cesspools, and tanks; standard hygiene in public catering.",
+              "calculation": "3. Avoiding close contact with infected persons or belongings for air-borne diseases. 4. Eliminating vector breeding sites (no stagnant water, cleaning coolers, Gambusia fish in ponds, insecticides, wire mesh on doors and windows).",
+              "finalAnswer": "Proper waste and excreta disposal, periodic disinfection of water reservoirs and public catering hygiene, avoiding contact in air-borne infections, and vector control (preventing water stagnation, introducing Gambusia, using mosquito nets and wire mesh).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-column table: Disease Category (Food and Water-borne, Air-borne, Vector-borne) | Examples | Key Public Health Safeguards."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q2",
+              "problem": "In which way has the study of biology helped us to control infectious diseases?",
+              "given": "NCERT Section 7.1 (PDF page 8): Advancements in biological science, vaccines, and antibiotics.",
+              "formula": "Disease Control = Pathogen and Vector Understanding + Immunisation (Vaccines) + Therapeutics (Antibiotics & Drugs)",
+              "substitution": "Vaccines and immunisation programmes completely eradicated smallpox and largely controlled polio, diphtheria, pneumonia, and tetanus.",
+              "calculation": "Biotechnology enables safer, newer vaccines (e.g., recombinant hepatitis B vaccine), while discovery of antibiotics and drugs enables effective treatment of bacterial and parasitic infections.",
+              "finalAnswer": "Biology enabled identification of pathogens and vectors, development of vaccines and immunisation (eradicating smallpox; controlling polio, diphtheria, pneumonia, tetanus), biotechnology-based safer vaccines, and discovery of antibiotics and drugs.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Biological Research → Pathogen and Vector Identification → Vaccines (Smallpox eradicated; Polio and Tetanus controlled) + Antibiotics → Effective Disease Control."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q3 & Q4",
+              "problem": "How does transmission of (a) Amoebiasis, (b) Malaria, (c) Ascariasis, (d) Pneumonia take place? Also state measures to prevent water-borne diseases.",
+              "given": "NCERT Section 7.1 (PDF pages 5–8): Pathogen transmission routes and preventive hygiene.",
+              "formula": "Transmission Mode → Preventive Measure",
+              "substitution": "(a) Amoebiasis (Entamoeba histolytica): Houseflies act as mechanical carriers transferring cysts from faeces to food and water. (b) Malaria (Plasmodium): Bite of infected female Anopheles mosquito.",
+              "calculation": "(c) Ascariasis (Ascaris): Contaminated water, vegetables, fruits carrying eggs excreted in faeces. (d) Pneumonia (Streptococcus pneumoniae): Inhaling droplets or aerosols or sharing glasses and utensils. Water-borne prevention: Clean drinking water, proper excreta disposal, periodic disinfection of water tanks and reservoirs.",
+              "finalAnswer": "(a) Faecal-oral via houseflies and contaminated food or water; (b) Female Anopheles bite; (c) Faecally contaminated water, soil, fruits, vegetables; (d) Droplets or aerosols and shared utensils. Prevent water-borne diseases via clean drinking water, sanitary waste disposal, and disinfecting water reservoirs.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-row table mapping Disease, Causal Organism, Mode of Transmission, and Target Organ or Key Symptom."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Who was Mary Mallon and why is she significant in the study of typhoid?",
+              "answer": "Mary Mallon, nicknamed 'Typhoid Mary', was a cook by profession who was a typhoid carrier and spread Salmonella typhi for several years through the food she prepared."
+            },
+            {
+              "question": "Name the causal organism and three key symptoms of pneumonia. Why do lips and fingernails turn bluish in severe cases?",
+              "answer": "Caused by Streptococcus pneumoniae or Haemophilus influenzae. Symptoms: fever, chills, cough, headache. Alveoli fill with fluid, impairing respiration and oxygen uptake, causing lips and fingernails to turn gray to bluish."
+            },
+            {
+              "question": "How does Wuchereria bancrofti affect the human body and how is it transmitted?",
+              "answer": "It causes slowly developing chronic inflammation of lymphatic vessels of the lower limbs (elephantiasis or filariasis) and often affects genital organs causing gross deformities. Transmitted by female mosquito vectors."
+            },
+            {
+              "question": "Name the three fungal genera that cause ringworms and state why they thrive in groin and between toes.",
+              "answer": "Microsporum, Trichophyton, and Epidermophyton. Heat and moisture help these fungi grow, so they thrive in skin folds like the groin and between the toes."
+            },
+            {
+              "question": "Why is the introduction of Gambusia fish recommended in ponds for controlling malaria and dengue?",
+              "answer": "Gambusia fish feed on mosquito larvae in ponds, eliminating vector breeding stages (Anopheles and Aedes mosquitoes)."
+            }
+          ],
+          "success_criteria": [
+            "Can match every NCERT disease (typhoid, pneumonia, common cold, malaria, amoebiasis, ascariasis, filariasis, ringworm) to its pathogen, transmission route, and diagnostic or key symptom.",
+            "Can trace all stages of the Plasmodium life cycle across human liver, RBCs, and female Anopheles mosquito.",
+            "Can list specific personal and public hygiene measures for air-borne, water-borne, and vector-borne diseases."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a city's security force must know the exact face of every infiltrator to protect its borders, our body relies on white blood cells to hunt down specific foreign pathogens like Salmonella and Plasmodium. Think of disease symptoms as the alarms ringing across the city when an intruder breaks in.",
+            "simple_rule_of_thumb": "Every infectious disease has a specific culprit pathogen and a distinct transmission vector.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Concept of Health (physical, mental, and social well-being) and disproving the 'good humor' hypothesis by William Harvey",
+              "diagram_title": "William Harvey and Health Concept",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Ancient Belief: Good Humor Hypothesis\"] --> B[\"Blackbile in warm personality\"]\nC[\"William Harvey Disproval\"] --> D[\"Blood Circulation Discovery\"]\nD --> E[\"Normal Body Temperature in Healthy Individuals\"]\nF[\"Modern Definition of Health\"] --> G[\"Physical Well-being\"]\nF --> H[\"Mental Well-being\"]\nF --> I[\"Social Well-being\"]",
+              "what_to_explain": "Notice how William Harvey shifted medicine from mystical humoral theories to concrete physiological circulation.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like upgrading from astrology to weather forecasting instruments.",
+              "search_image_query": "William Harvey blood circulation",
+              "search_video_query": "animated short video William Harvey health history"
+            },
+            {
+              "concept_title": "Bacterial & Viral Diseases: Typhoid (Salmonella typhi, Widal test), Pneumonia (Streptococcus pneumoniae, Haemophilus influenzae), Common Cold (Rhino viruses)",
+              "diagram_title": "Bacterial and Viral Pathogens Overview",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Pathogen Table\nColumns: Disease, Pathogen, Affected Organ, Diagnostic Test\nRow 1: Typhoid | Salmonella typhi | Small Intestine | Widal Test\nRow 2: Pneumonia | Streptococcus pneumoniae | Alveoli of Lungs | Chest X-ray\nRow 3: Common Cold | Rhino viruses | Upper Respiratory Tract | Clinical Symptoms",
+              "what_to_explain": "Compare how bacterial infections target deep organs while rhinoviruses restrict themselves to the upper respiratory passages.",
+              "timing_and_cue": "Step 2: Table layout for quick comparison",
+              "easy_analogy": "Like comparing a localized plumbing leak to a clogged main water line.",
+              "search_image_query": "Salmonella typhi bacteria microscope",
+              "search_video_query": "animated short video typhoid pneumonia pathogens"
+            },
+            {
+              "concept_title": "Protozoan Diseases: Malaria (Plasmodium vivax, P. malaria, P. falciparum; sporozoites, haemozoin) and Amoebiasis (Entamoeba histolytica)",
+              "diagram_title": "Plasmodium Life Cycle and Amoebiasis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Female Anopheles Bites Human\"] --> B[\"Injects Sporozoites\"]\nB --> C[\"Liver Cells (Asexual Reproduction)\"]\nC --> D[\"RBCs (Rupture releases Haemozoin toxin)\"]\nD --> E[\"Gametocytes Form in RBCs\"]\nE --> F[\"Mosquito Ingests Gametocytes\"]\nF --> G[\"Fertilization in Mosquito Gut\"]\nG --> A",
+              "what_to_explain": "Trace the dual-host journey of Plasmodium between human liver/RBCs and the mosquito gut.",
+              "timing_and_cue": "Step 1: Trace cycle arrows sequentially",
+              "easy_analogy": "Like a dual-nation passport holder traveling between two headquarters.",
+              "search_image_query": "Plasmodium life cycle malaria",
+              "search_video_query": "animated short video malaria life cycle"
+            },
+            {
+              "concept_title": "Helminthic & Fungal Diseases: Ascariasis (Ascaris), Elephantiasis or Filariasis (Wuchereria bancrofti, W. malayi), Ringworms (Microsporum, Trichophyton, Epidermophyton)",
+              "diagram_title": "Helminthic and Fungal Infections",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Worms and Fungi Table\nColumns: Disease, Causative Agent, Key Symptom\nRow 1: Ascariasis | Ascaris lumbricoides | Internal intestinal blockage\nRow 2: Elephantiasis | Wuchereria bancrofti | Chronic inflammation of lymphatic vessels\nRow 3: Ringworm | Microsporum / Trichophyton | Dry scaly lesions on skin and nails",
+              "what_to_explain": "Observe how multicellular parasites cause structural blockages or tissue irritation.",
+              "timing_and_cue": "Step 2: Categorize by organism type",
+              "easy_analogy": "Like unwanted vine weeds choking a garden plant.",
+              "search_image_query": "Wuchereria bancrofti filariasis",
+              "search_video_query": "animated short video helminthic fungal diseases"
+            },
+            {
+              "concept_title": "Personal and Public Hygiene, Vector Control (Gambusia fish, Aedes & Anopheles control), and Immunisation",
+              "diagram_title": "Vector Control and Hygiene",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Vector Control Measures\"] --> B[\"Drain Stagnant Water\"]\nA --> C[\"Introduce Gambusia Fish in Ponds\"]\nA --> D[\"Spray Insecticides like DDT\"]\nE[\"Personal Hygiene\"] --> F[\"Clean Drinking Water\"]\nE --> G[\"Proper Sanitation\"]",
+              "what_to_explain": "See how breaking the breeding cycle of mosquitoes stops disease spread entirely.",
+              "timing_and_cue": "Step 3: Actionable checklist format",
+              "easy_analogy": "Like closing garbage lids to keep flies away from the kitchen.",
+              "search_image_query": "Gambusia fish mosquito control",
+              "search_video_query": "animated short video vector control hygiene"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Immunity, Immunisation, Allergies, Auto Immunity & Lymphoid Organs",
+          "description": "Covers innate immunity (4 barriers), acquired immunity (primary and secondary responses, B-cells, T-cells, H₂L₂ antibody structure, CMI and graft rejection), active vs passive immunity, vaccination, allergies, auto-immunity, and primary and secondary lymphoid organs.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Innate Immunity: Physical (skin, mucus), Physiological (stomach acid, saliva, tears), Cellular (PMNL-neutrophils, monocytes, NK cells, macrophages), and Cytokine (interferons) barriers",
+            "Acquired Immunity: Memory-based, pathogen-specific; Humoral (B-lymphocytes, H₂L₂ antibodies: IgA, IgM, IgE, IgG) vs Cell-Mediated Immunity (T-lymphocytes, graft rejection)",
+            "Active Immunity (slow, antigen exposure or vaccination) vs Passive Immunity (fast, ready-made antibodies: IgA in colostrum, placental transfer, tetanus antitoxin, snakebite antivenom)",
+            "Allergies (IgE, mast cells, histamine & serotonin; anti-histamine, adrenalin, steroids) & Auto-immunity (Rheumatoid arthritis)",
+            "Lymphoid Organs: Primary (bone marrow, thymus) vs Secondary (spleen, lymph nodes, tonsils, Peyer's patches, appendix, MALT = 50% of lymphoid tissue)"
+          ],
+          "subtopics": [
+            "7.2.1 Innate Immunity (Four Barriers)",
+            "7.2.2 Acquired Immunity (Humoral & Cell-Mediated Immunity, H₂L₂ Structure)",
+            "7.2.3 Active and Passive Immunity & 7.2.4 Vaccination and Immunisation",
+            "7.2.5 Allergies & 7.2.6 Auto Immunity",
+            "7.2.7 Immune System in the Body (Primary and Secondary Lymphoid Organs)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Immunity",
+              "definition": "The overall ability of the host to fight disease-causing organisms, conferred by the immune system.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Innate Immunity",
+              "definition": "A non-specific type of defence present at the time of birth, accomplished by providing physical, physiological, cellular, and cytokine barriers.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Interferons",
+              "definition": "Proteins secreted by virus-infected cells that protect non-infected cells from further viral infection (cytokine barrier).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Allergy",
+              "definition": "The exaggerated response of the immune system to certain environmental antigens (allergens), mediated by IgE antibodies and release of histamine and serotonin from mast cells.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Auto-immune Disease",
+              "definition": "A condition where, due to genetic or unknown reasons, the body's immune system attacks self-cells, causing damage (e.g., Rheumatoid arthritis).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: T-lymphocytes secrete antibodies. Correction: B-lymphocytes produce and secrete antibodies; T-cells do not secrete antibodies, though they help B-cells produce them and directly mediate CMI.",
+            "Misconception: Humoral immunity causes organ transplant rejection. Correction: Cell-mediated immune response (CMI) mediated by T-lymphocytes is responsible for graft rejection by distinguishing 'self' from 'nonself'.",
+            "Misconception: Vaccination always provides passive immunity. Correction: Standard vaccination (antigenic proteins or inactivated or weakened pathogens) induces active immunity by generating memory B and T cells; injecting preformed antitoxin or antivenom (e.g., tetanus, snakebite) is passive immunisation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q9",
+              "problem": "Draw a well-labelled diagram of an antibody molecule and explain its structural representation H₂L₂.",
+              "given": "NCERT Section 7.2.2, Figure 7.4 (PDF page 9): Structure of an antibody molecule.",
+              "formula": "Antibody = H₂L₂ (2 Heavy chains + 2 Light chains held by disulphide bonds)",
+              "substitution": "Each antibody has two small light (L) chains and two longer heavy (H) chains forming a Y-shaped structure.",
+              "calculation": "The N-terminal ends of both heavy and light chains form two identical antigen-binding sites; C-terminal ends form the constant stem region; interchain and intrachain disulphide (–S–S–) bonds stabilise the four chains.",
+              "finalAnswer": "A Y-shaped molecule represented as H₂L₂ with 2 heavy chains, 2 light chains, disulphide bonds, and two antigen-binding sites at the N-terminal tips.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Y-shaped antibody diagram (H₂L₂) showing two long Heavy chains, two short Light chains, –S–S– disulphide bridges, N and C termini, and two Antigen-binding sites at the upper tips."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q8",
+              "problem": "Differentiate between (a) Innate and acquired immunity, and (b) Active and passive immunity, giving examples of each.",
+              "given": "NCERT Sections 7.2.1, 7.2.2, 7.2.3 (PDF pages 8–10).",
+              "formula": "Comparison across specificity, memory, onset speed, and examples",
+              "substitution": "(a) Innate: Non-specific, present from birth, no memory (e.g., skin, stomach HCl, PMNL-neutrophils, interferons). Acquired: Pathogen-specific, develops after birth, has memory (primary & anamnestic secondary response; e.g., B-cell antibodies, T-cell CMI).",
+              "calculation": "(b) Active: Host produces own antibodies on antigen exposure; slow, long-lasting (e.g., natural infection, hepatitis B vaccine). Passive: Ready-made antibodies directly given; fast, short-lived (e.g., IgA in mother's colostrum, maternal IgG across placenta, tetanus antitoxin, snakebite antivenom).",
+              "finalAnswer": "Innate is non-specific and inborn without memory; Acquired is pathogen-specific with memory. Active immunity involves host antibody production (slow, e.g., vaccination); Passive immunity transfers ready-made antibodies (fast, e.g., colostrum IgA, antitoxin).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-column comparison table: Feature | Innate vs Acquired | Active vs Passive | Examples."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q6 & Q7(a, b)",
+              "problem": "Name the primary and secondary lymphoid organs, and expand (a) MALT and (b) CMI.",
+              "given": "NCERT Sections 7.2.2 & 7.2.7 (PDF pages 9, 11–12).",
+              "formula": "Primary (Origin and Maturation) → Secondary (Antigen Interaction & Proliferation)",
+              "substitution": "Primary lymphoid organs: Bone marrow and Thymus (immature lymphocytes differentiate into antigen-sensitive lymphocytes).",
+              "calculation": "Secondary lymphoid organs: Spleen, lymph nodes, tonsils, Peyer's patches of small intestine, and appendix. Abbreviations: (a) MALT = Mucosa-Associated Lymphoid Tissue (~50% of human lymphoid tissue); (b) CMI = Cell-Mediated Immunity.",
+              "finalAnswer": "Primary: Bone marrow, Thymus. Secondary: Spleen, lymph nodes, tonsils, Peyer's patches, appendix. MALT = Mucosa-Associated Lymphoid Tissue; CMI = Cell-Mediated Immunity.",
+              "unit": "% (~50% of lymphoid tissue for MALT)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Lymphocyte maturation pathway: Bone marrow (all blood cells) & Thymus (T-cells) → Migration to Secondary organs (Spleen, Lymph nodes, Tonsils, Peyer's patches, MALT) → Effector cells."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q5",
+              "problem": "Discuss what 'a suitable gene' means, in the context of DNA vaccines.",
+              "given": "NCERT Section 7.2.4 (PDF page 10): Recombinant DNA technology and vaccines.",
+              "formula": "Suitable Gene → Antigenic Polypeptide → Immune Response & Memory B and T Cells",
+              "substitution": "In recombinant or DNA vaccines, a 'suitable gene' is a specific DNA segment encoding an immunogenic (antigenic) protein or polypeptide of the pathogen that triggers antibody production without causing the disease.",
+              "calculation": "For example, introducing the gene for an antigenic polypeptide of Hepatitis B virus into yeast allows large-scale safe vaccine production; in DNA vaccines, the gene is expressed to elicit protective memory B and T cells.",
+              "finalAnswer": "A 'suitable gene' refers to a specific non-infectious gene segment of a pathogen that codes for an antigenic protein capable of eliciting a protective immune response and immunological memory.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Pathogen Antigenic Gene ('suitable gene') → Recombinant Vector or Host (e.g., Yeast) → Antigenic Polypeptide or Vaccine → Memory B & T cells."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is mother's colostrum considered essential for a newborn infant?",
+              "answer": "Colostrum (yellowish fluid secreted during initial lactation) is rich in IgA antibodies, providing passive immunity to protect the newborn infant."
+            },
+            {
+              "question": "What is the role of spleen and lymph nodes in the immune system?",
+              "answer": "Spleen filters blood by trapping blood-borne micro-organisms and holds a large reservoir of erythrocytes. Lymph nodes trap micro-organisms and antigens from lymph and tissue fluid to activate lymphocytes."
+            },
+            {
+              "question": "Name the chemicals released during an allergic reaction and three drugs used to quickly reduce allergy symptoms.",
+              "answer": "Histamine and serotonin are released from mast cells. Anti-histamine, adrenalin, and steroids quickly reduce symptoms."
+            },
+            {
+              "question": "Why must an organ transplant patient take immunosuppressants lifelong?",
+              "answer": "Because T-lymphocytes mediate cell-mediated immunity (CMI), which recognises the transplanted organ as 'nonself' and attempts graft rejection."
+            }
+          ],
+          "success_criteria": [
+            "Can classify all four barriers of innate immunity with exact NCERT examples.",
+            "Can draw and label the H₂L₂ antibody molecule and distinguish humoral vs cell-mediated immunity.",
+            "Can contrast active vs passive immunity and primary vs secondary lymphoid organs including MALT."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Drug addiction is like taking a loan from a loan shark (temporary high), but soon the interest payments (withdrawal symptoms) become so unbearable that your entire life revolves around paying the debt.",
+            "simple_rule_of_thumb": "Receptor tolerance demands higher doses; stopping abruptly triggers withdrawal agony.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Innate Immunity: Physical (skin, mucus), Physiological (stomach acid, saliva, tears), Cellular (PMNL-neutrophils, monocytes, NK cells, macrophages), and Cytokine (interferons) barriers",
+              "diagram_title": "Opioids Source and Action",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Papaver somniferum (Poppy Plant)\"] --> B[\"Extract Morphine\"]\nB --> C[\"Acetylation Process\"]\nC --> D[\"Heroin / Smack (Diacetylmorphine)\"]\nD --> E[\"Binds to Opioid Receptors in CNS and Gastrointestinal Tract\"]\nE --> F[\"Acts as CNS Depressant, Slowing Body Functions\"]",
+              "what_to_explain": "Trace how morphine extracted from poppy flowers is chemically modified into heroin.",
+              "timing_and_cue": "Step 1: Chemical pathway flowchart",
+              "easy_analogy": "Like turning a mild sedative into a heavy depressant brake pad on the brain.",
+              "search_image_query": "Papaver somniferum opium poppy flower",
+              "search_video_query": "animated short video opioids heroin mechanism"
+            },
+            {
+              "concept_title": "Acquired Immunity: Memory-based, pathogen-specific; Humoral (B-lymphocytes, H₂L₂ antibodies: IgA, IgM, IgE, IgG) vs Cell-Mediated Immunity (T-lymphocytes, graft rejection)",
+              "diagram_title": "Cannabinoids and Coca Alkaloids",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Drugs Table\nColumns: Drug Category, Plant Source, Primary Body Effect\nRow 1: Cannabinoids | Cannabis sativa | Affects cardiovascular system and brain receptors\nRow 2: Coca Alkaloids (Cocaine) | Erythroxylum coca | Blocks dopamine transport, causing extreme euphoria\nRow 3: Opioids | Papaver somniferum | CNS depressant, slows body down",
+              "what_to_explain": "Compare how plant-derived alkaloids alter neurotransmitter transport and cardiovascular rhythms.",
+              "timing_and_cue": "Step 2: Summary table of plant drugs",
+              "easy_analogy": "Like tampering with the accelerator and brake cables of a racing car.",
+              "search_image_query": "Cannabis sativa plant leaves",
+              "search_video_query": "animated short video cannabinoids coca alkaloids"
+            },
+            {
+              "concept_title": "Active Immunity (slow, antigen exposure or vaccination) vs Passive Immunity (fast, ready-made antibodies: IgA in colostrum, placental transfer, tetanus antitoxin, snakebite antivenom)",
+              "diagram_title": "Tobacco and Nicotine Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Tobacco Nicotine Ingestion\"] --> B[\"Stimulates Adrenal Glands\"]\nB --> C[\"Releases Adrenaline & Nor-adrenaline\"]\nC --> D[\"Increases Blood Pressure & Heart Rate\"]\nE[\"Carbon Monoxide in Smoke\"] --> F[\"Reduces Hemoglobin-bound Oxygen Capacity\"]\nF --> G[\"Leads to Emphysema & Lung Cancer\"]",
+              "what_to_explain": "Observe how nicotine spikes blood pressure while carbon monoxide starves tissues of oxygen.",
+              "timing_and_cue": "Step 1: Physiological pathway diagram",
+              "easy_analogy": "Like revving an engine while choking its air filter at the same time.",
+              "search_image_query": "tobacco smoking lung cancer effect",
+              "search_video_query": "animated short video tobacco nicotine effects"
+            },
+            {
+              "concept_title": "Allergies (IgE, mast cells, histamine & serotonin; anti-histamine, adrenalin, steroids) & Auto-immunity (Rheumatoid arthritis)",
+              "diagram_title": "Addiction, Dependence, and Withdrawal",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Addiction vs Dependence Table\nColumns: Concept, Description, Key Symptom / Risk\nRow 1: Addiction | Psychological attachment to euphoria | Craving recurrent use despite harm\nRow 2: Dependence | Physiological state of adaptation | Severe withdrawal syndrome (sweating, nausea)\nRow 3: Shared Needles Risk | Transmission via contaminated blood | High risk of HIV and Hepatitis B infections",
+              "what_to_explain": "Differentiate psychological craving from the painful physical tremors of withdrawal syndrome.",
+              "timing_and_cue": "Step 2: Comparison table of dependency",
+              "easy_analogy": "Like a phone battery that dies instantly without a charger, shutting down normal functions.",
+              "search_image_query": "drug addiction dependence brain receptors",
+              "search_video_query": "animated short video addiction and withdrawal syndrome"
+            },
+            {
+              "concept_title": "Lymphoid Organs: Primary (bone marrow, thymus) vs Secondary (spleen, lymph nodes, tonsils, Peyer's patches, appendix, MALT = 50% of lymphoid tissue)",
+              "diagram_title": "Adolescence Drug Prevention and Counselling",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Adolescent Prevention Strategy\"] --> B[\"Avoid Undue Peer Pressure\"]\nA --> C[\"Education & Counselling\"]\nA --> D[\"Seeking Help from Parents & Teachers\"]\nA --> E[\"Professional Medical & Psychiatric Help\"]\nE --> F[\"Rehabilitation and Support Systems\"]",
+              "what_to_explain": "Review the vital community and familial support pillars required during adolescence.",
+              "timing_and_cue": "Step 3: Actionable prevention steps",
+              "easy_analogy": "Like a safety net installed below a tightrope walker.",
+              "search_image_query": "adolescence counseling drug prevention",
+              "search_video_query": "animated short video prevention and control drug abuse"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "AIDS (HIV) and Cancer",
+          "description": "Covers HIV structure, retroviral replication in macrophages and helper T-cells, modes of transmission, ELISA diagnosis, NACO and WHO prevention, and cancer biology (loss of contact inhibition, benign vs malignant tumors, metastasis, carcinogens, c-onc and proto-oncogenes, biopsy, CT, MRI, and treatments).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "HIV (Retrovirus with RNA genome & envelope): Replication via reverse transcriptase in macrophages (HIV factory) and progressive destruction of helper T-lymphocytes (Tₕ)",
+            "AIDS Transmission & Diagnosis: Sexual contact, contaminated blood, shared needles, mother-to-child via placenta; NOT by mere touch; ELISA test; NACO & WHO prevention",
+            "Cancer Biology: Breakdown of cell regulation, loss of contact inhibition, benign vs malignant tumors, and metastasis",
+            "Carcinogens & Oncogenes: Physical (X-rays, gamma rays, UV), chemical (tobacco smoke), biological (oncogenic viruses with viral oncogenes; cellular c-onc and proto-oncogenes)",
+            "Cancer Detection & Treatment: Biopsy and histopathology, blood and bone marrow tests (leukemia), radiography, CT (X-rays, 3D), MRI (magnetic fields, non-ionising), surgery, radiotherapy, chemotherapy, α-interferon immunotherapy"
+          ],
+          "subtopics": [
+            "7.3 AIDS — Retrovirus Replication, Transmission, Diagnosis (ELISA), and Prevention (NACO)",
+            "7.4 Cancer — Benign vs Malignant Tumors, Metastasis, and Causes (Carcinogens & Oncogenes)",
+            "Cancer Detection, Diagnosis (Biopsy, CT, MRI), and Treatment (α-Interferon)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "AIDS (Acquired Immuno Deficiency Syndrome)",
+              "definition": "A fatal deficiency of the immune system acquired during an individual's lifetime (not congenital), caused by the Human Immuno deficiency Virus (HIV), a retrovirus.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Contact Inhibition",
+              "definition": "A property shown by normal cells by virtue of which contact with other cells inhibits their uncontrolled growth; cancer cells lose this property.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Metastasis",
+              "definition": "The most feared property of malignant tumors in which cells sloughed from the tumor reach distant sites through blood and start new tumors wherever they get lodged.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Carcinogens",
+              "definition": "Physical, chemical, or biological agents that induce transformation of normal cells into cancerous neoplastic cells (e.g., X-rays, UV rays, tobacco smoke, oncogenic viruses).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "α-Interferon",
+              "definition": "A biological response modifier given to cancer patients to activate their immune system and help destroy tumor cells.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: HIV spreads by touch, hugging, or sharing food. Correction: HIV and AIDS do not spread by mere touch or physical contact; transmission occurs only through body fluids.",
+            "Misconception: MRI uses X-rays like CT scans. Correction: CT uses X-rays to generate 3D images, whereas MRI uses strong magnetic fields and non-ionising radiations.",
+            "Misconception: Proto-oncogenes (c-onc) are foreign viral genes. Correction: Cellular oncogenes (c-onc) or proto-oncogenes are normal cellular genes that, when activated under certain conditions, lead to oncogenic transformation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "7.3 AIDS — Figure 7.6 Replication of Retrovirus & Q11",
+              "problem": "Explain the mechanism by which the AIDS virus (HIV) replicates inside host cells and causes deficiency of the immune system (NCERT Exercise Q11).",
+              "given": "NCERT Section 7.3 & Exercise Q11 (PDF pages 13, 14, 22).",
+              "formula": "Viral RNA → (Reverse Transcriptase) → Viral DNA → Host Genome Integration → Progeny Viral RNA & Viruses → Tₕ Depletion",
+              "substitution": "1. HIV enters macrophages; viral RNA replicates to form viral DNA using reverse transcriptase and integrates into host DNA, turning macrophages into an 'HIV factory'.",
+              "calculation": "2. Simultaneously, HIV enters helper T-lymphocytes (Tₕ), replicates, and destroys them, causing a progressive drop in Tₕ count. 3. The person suffers bouts of fever, diarrhoea, weight loss, and opportunistic infections (Mycobacterium, viruses, fungi, Toxoplasma).",
+              "finalAnswer": "HIV converts its RNA into DNA via reverse transcriptase in macrophages (HIV factory) and progressively destroys helper T-lymphocytes (Tₕ), leaving the patient immunodeficient against opportunistic infections.",
+              "unit": "years (5–10 years typical lag period)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Retrovirus replication flowchart: HIV RNA enters animal cell → Reverse transcriptase forms viral DNA → Integrates into host nucleus DNA → Produces new viral RNA & virions → Infects helper T-cells."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q7(c, d, e) & Q10",
+              "problem": "Expand (c) AIDS, (d) NACO, (e) HIV, and list the various routes by which HIV transmission takes place.",
+              "given": "NCERT Section 7.3 & Exercises Q7, Q10 (PDF pages 12–14, 22).",
+              "formula": "Four Primary Transmission Routes of HIV",
+              "substitution": "Expansions: AIDS = Acquired Immuno Deficiency Syndrome; NACO = National AIDS Control Organisation; HIV = Human Immuno deficiency Virus.",
+              "calculation": "Transmission routes: (a) Sexual contact with an infected person; (b) Transfusion of contaminated blood and blood products; (c) Sharing infected needles (intravenous drug abusers); (d) From infected mother to her child through placenta.",
+              "finalAnswer": "AIDS: Acquired Immuno Deficiency Syndrome; NACO: National AIDS Control Organisation; HIV: Human Immuno deficiency Virus. Transmitted via sexual contact, contaminated blood transfusion, shared infected needles, and infected mother to child via placenta.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2-column table listing the 4 HIV transmission routes and corresponding preventive measures (condoms, blood bank screening, disposable needles, antenatal check-ups)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q12 & Q13",
+              "problem": "How is a cancerous cell different from a normal cell? Explain what is meant by metastasis.",
+              "given": "NCERT Section 7.4 & Exercises Q12, Q13 (PDF pages 15, 22).",
+              "formula": "Normal Cell (Contact Inhibition + Controlled Division) vs Cancer Cell (Loss of Contact Inhibition + Uncontrolled Division + Metastasis)",
+              "substitution": "Normal cells show regulated growth and differentiation and exhibit contact inhibition (stopping division upon contact with neighbouring cells).",
+              "calculation": "Cancer cells lose contact inhibition, divide uncontrollably to form tumors, starve normal cells of nutrients, and in malignant tumors show metastasis—sloughed cells travel via blood to distant sites to form secondary tumors.",
+              "finalAnswer": "Cancer cells lack contact inhibition and divide uncontrollably unlike normal cells. Metastasis is the spread of sloughed malignant tumor cells through blood to distant body sites where they establish new tumors.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table: Normal Cell vs Benign Tumor Cell vs Malignant Tumor Cell (Contact inhibition, Growth rate, Nutrient competition, Metastasis)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Name the widely used diagnostic test for AIDS and explain why anti-retroviral drugs are only partially effective.",
+              "answer": "ELISA (Enzyme Linked Immuno-sorbent Assay) is used to diagnose AIDS. Anti-retroviral drugs can only prolong the life of the patient but cannot prevent death."
+            },
+            {
+              "question": "Distinguish between CT and MRI in cancer diagnosis.",
+              "answer": "CT (Computed Tomography) uses X-rays to generate a 3D image of internal organs, while MRI (Magnetic Resonance Imaging) uses strong magnetic fields and non-ionising radiations to detect pathological and physiological changes in living tissue."
+            },
+            {
+              "question": "Why are cancer patients sometimes administered α-interferon?",
+              "answer": "Tumor cells avoid detection and destruction by the immune system; α-interferon acts as a biological response modifier that activates the immune system to help destroy the tumor."
+            },
+            {
+              "question": "Give one example each of physical, chemical, and biological carcinogens.",
+              "answer": "Physical: X-rays, gamma rays, or UV rays; Chemical: chemical carcinogens in tobacco smoke; Biological: oncogenic viruses (viral oncogenes)."
+            }
+          ],
+          "success_criteria": [
+            "Can trace HIV replication in macrophages and explain why depletion of Tₕ cells leads to opportunistic infections.",
+            "Can state the four HIV transmission routes, ELISA diagnosis, and NACO and WHO prevention steps.",
+            "Can contrast normal vs cancerous cells, benign vs malignant tumors, CT vs MRI, and explain metastasis and α-interferon therapy."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "HIV works like a malicious software hacker that sneaks into the computer's central IT admin office (Helper T-cells) and reprograms the entire network to build more hackers. Cancer is like a rogue factory machine whose off-switch is broken, producing endless useless cells uncontrollably.",
+            "simple_rule_of_thumb": "HIV destroys immunity commanders; Cancer cells multiply with zero brakes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "HIV (Retrovirus with RNA genome & envelope): Replication via reverse transcriptase in macrophages (HIV factory) and progressive destruction of helper T-lymphocytes (Tₕ)",
+              "diagram_title": "Retroviral Replication of HIV",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"HIV Enters Host Cell\"] --> B[\"Viral RNA converted to DNA via Reverse Transcriptase\"]\nB --> C[\"Viral DNA integrates into Host Genome\"]\nC --> D[\"Produces Viral Particles in Macrophages (HIV Factory)\"]\nD --> E[\"Destruction of Helper T-lymphocytes (Tₕ)\"]",
+              "what_to_explain": "Trace how the retrovirus uses reverse transcriptase to hijack host genetic machinery.",
+              "timing_and_cue": "Step 1: Sequence of infection steps",
+              "easy_analogy": "Like a forged USB drive plugged into a server that rewrites the system administrator password.",
+              "search_image_query": "HIV replication cycle diagram",
+              "search_video_query": "animated short video HIV retrovirus replication"
+            },
+            {
+              "concept_title": "AIDS Transmission & Diagnosis: Sexual contact, contaminated blood, shared needles, mother-to-child via placenta; NOT by mere touch; ELISA test; NACO & WHO prevention",
+              "diagram_title": "AIDS Transmission and ELISA Test",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "AIDS Transmission Table\nColumns: Mode of Spread, Preventive Measure\nRow 1: Unprotected Sexual Contact | Use of barrier contraceptives (condoms)\nRow 2: Contaminated Blood Transfusion | Screening blood banks for HIV\nRow 3: Shared Needles among Addicts | Use of disposable sterile syringes\nRow 4: Infected Mother to Child | Antiviral therapy during pregnancy",
+              "what_to_explain": "Review safe practices promoted by NACO and WHO alongside the ELISA diagnostic screening.",
+              "timing_and_cue": "Step 2: Prevention matrix",
+              "easy_analogy": "Like safety checklists implemented during surgical procedures.",
+              "search_image_query": "ELISA test principle diagram",
+              "search_video_query": "animated short video AIDS transmission ELISA test"
+            },
+            {
+              "concept_title": "Cancer Biology: Breakdown of cell regulation, loss of contact inhibition, benign vs malignant tumors, and metastasis",
+              "diagram_title": "Benign vs Malignant Tumors and Metastasis",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Tumor Comparison Table\nColumns: Feature, Benign Tumors, Malignant Tumors\nRow 1: Growth Rate | Usually slow | Rapid and uncontrolled\nRow 2: Spread | Confined to original location | Spreads to other organs (Metastasis)\nRow 3: Danger | Limited damage, non-cancerous | Highly lethal, cancerous\nRow 4: Contact Inhibition | Retained partially | Lost completely",
+              "what_to_explain": "Contrast localized benign growths with invasive malignant tumors that break off and spread.",
+              "timing_and_cue": "Step 2: Comparison of tumor types",
+              "easy_analogy": "Like a local fence fire versus a forest fire spreading rapidly through embers.",
+              "search_image_query": "metastasis cancer spread diagram",
+              "search_video_query": "animated short video benign vs malignant tumors metastasis"
+            },
+            {
+              "concept_title": "Carcinogens & Oncogenes: Physical (X-rays, gamma rays, UV), chemical (tobacco smoke), biological (oncogenic viruses with viral oncogenes; cellular c-onc and proto-oncogenes)",
+              "diagram_title": "Carcinogens and Oncogene Activation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Carcinogens Exposure\"] --> B[\"Physical (X-rays, UV Rays)\"]\nA --> C[\"Chemical (Tobacco Smoke, Nicotine)\"]\nA --> D[\"Biological (Oncogenic Viruses)\"]\nE[\"Proto-oncogenes in Normal Cells\"] --> F[\"Mutation Activation into Viral/Cellular Oncogenes\"]\nF --> G[\"Uncontrolled Cell Division (Cancer)\"]",
+              "what_to_explain": "Examine how environmental mutagens activate latent proto-oncogenes into cancer-causing drivers.",
+              "timing_and_cue": "Step 1: Categorize carcinogen types",
+              "easy_analogy": "Like sparks flying near an open barrel of gunpowder.",
+              "search_image_query": "carcinogens types and oncogenes",
+              "search_video_query": "animated short video carcinogens and oncogenes"
+            },
+            {
+              "concept_title": "Cancer Detection & Treatment: Biopsy and histopathology, blood and bone marrow tests (leukemia), radiography, CT (X-rays, 3D), MRI (magnetic fields, non-ionising), surgery, radiotherapy, chemotherapy, α-interferon immunotherapy",
+              "diagram_title": "Cancer Diagnostics and Treatment",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Cancer Treatments Table\nColumns: Treatment Modality, Mechanism\nRow 1: Surgery | Physical removal of tumor mass\nRow 2: Radiotherapy | Lethal irradiation of tumor cells preserving surrounding tissue\nRow 3: Chemotherapy | Drugs targeting rapidly dividing cancer cells\nRow 4: Immunotherapy | Use of alpha-interferons to activate patient immune system",
+              "what_to_explain": "Review medical imaging and multi-pronged therapeutic strategies against malignancies.",
+              "timing_and_cue": "Step 2: Treatment classification table",
+              "easy_analogy": "Like combining targeted airstrikes, surgical removal, and troop reinforcement in warfare.",
+              "search_image_query": "MRI CT scan cancer diagnosis",
+              "search_video_query": "animated short video cancer detection and treatment"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Drugs and Alcohol Abuse, Addiction & Prevention",
+          "description": "Covers commonly abused drugs (opioids, cannabinoids, coca alkaloids, hallucinogens, barbiturates, amphetamines, benzodiazepines), tobacco and nicotine effects, adolescence (12–18 years), addiction vs dependence and withdrawal syndrome, anabolic steroid abuse in sports, and 5 prevention and control measures.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Opioids: Heroin or smack (diacetylmorphine) from acetylation of morphine (Papaver somniferum); depressant binding CNS & GI opioid receptors",
+            "Cannabinoids (Cannabis sativa inflorescence → marijuana, hashish, charas, ganja; cardiovascular effects) & Coca Alkaloids (Erythroxylum coca → cocaine, coke, crack; blocks dopamine transport, euphoria and hallucinations)",
+            "Tobacco & Nicotine: Stimulates adrenal gland (adrenaline & nor-adrenaline → high BP & heart rate), increases CO in blood reducing haembound O₂, causes lung and oral cancer & emphysema",
+            "Addiction (psychological attachment, receptor tolerance) vs Dependence (withdrawal syndrome: anxiety, shakiness, nausea, sweating) & Adverse Effects (cirrhosis, IV HIV and Hepatitis B, anabolic steroid side effects)",
+            "Prevention & Control in Adolescence (12–18 years): Avoid undue peer pressure, education & counselling, seeking help from parents and peers, looking for danger signs, professional and medical help"
+          ],
+          "subtopics": [
+            "7.5 Drugs and Alcohol Abuse — Opioids, Cannabinoids, Coca Alkaloids, Hallucinogens & Tobacco",
+            "7.5.1 Adolescence and Drug/Alcohol Abuse (12–18 Years)",
+            "7.5.2 Addiction, Receptor Tolerance, Dependence & Withdrawal Syndrome",
+            "7.5.3 Effects of Drug/Alcohol Abuse & Anabolic Steroids in Sports",
+            "7.5.4 Prevention and Control"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Addiction",
+              "definition": "A psychological attachment to certain effects such as euphoria and a temporary feeling of well-being associated with drugs and alcohol, driving repeated self-destructive intake.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Dependence",
+              "definition": "The tendency of the body to manifest a characteristic and unpleasant withdrawal syndrome (anxiety, shakiness, nausea, sweating) if regular doses of drugs or alcohol are abruptly discontinued.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Heroin (Smack)",
+              "definition": "Chemically diacetylmorphine, a white, odourless, bitter crystalline opioid depressant obtained by acetylation of morphine extracted from the latex of Papaver somniferum.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Adolescence",
+              "definition": "Both a period (12–18 years of age) and a process during which a child becomes mature in attitudes and beliefs, acting as a vulnerable bridge between childhood and adulthood.",
+              "si_units": "years (12–18 years)"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Heroin is a stimulant like cocaine. Correction: Heroin is a depressant that slows down body functions, whereas cocaine is a potent CNS stimulant.",
+            "Misconception: Smoking only causes lung cancer. Correction: Nicotine stimulates adrenaline and nor-adrenaline release raising BP and heart rate, increases CO reducing haembound oxygen, and increases risk of lung, urinary bladder, throat, and oral cavity cancers, bronchitis, emphysema, coronary heart disease, and gastric ulcer.",
+            "Misconception: Using addictive drugs once or twice cannot lead to addiction. Correction: Even a single use can act as a fore-runner to addiction because repeated use increases receptor tolerance, pulling the user into a vicious circle."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "7.5 DRUGS AND ALCOHOL ABUSE — Classification of Abused Drugs",
+              "problem": "Compare Opioids, Cannabinoids, and Coca Alkaloids with respect to their botanical source, chemical or common name, target receptor or neurotransmitter, and physiological effect.",
+              "given": "NCERT Section 7.5 (PDF pages 16–17).",
+              "formula": "Drug Class → Botanical Source → Target → Physiological Effect",
+              "substitution": "1. Opioids (Heroin or smack = diacetylmorphine from Papaver somniferum latex) → Opioid receptors in CNS & GI tract → Depressant, slows body functions.",
+              "calculation": "2. Cannabinoids (Marijuana, hashish, charas, ganja from Cannabis sativa inflorescence) → Brain cannabinoid receptors → Affects cardiovascular system. 3. Coca alkaloid (Cocaine, coke, or crack from Erythroxylum coca) → Interferes with dopamine transport → Potent CNS stimulant, euphoria, hallucinations in excess.",
+              "finalAnswer": "Opioids (Papaver somniferum) depress CNS and GI; Cannabinoids (Cannabis sativa) affect cardiovascular system; Cocaine (Erythroxylum coca) blocks dopamine transport causing CNS stimulation.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-column table comparing Opioids, Cannabinoids, and Coca Alkaloids across Source Plant, Common Products, Target Site, and Effect."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q14",
+              "problem": "List the harmful effects caused by alcohol and drug abuse.",
+              "given": "NCERT Section 7.5.3 & Exercise Q14 (PDF pages 19–20, 22).",
+              "formula": "Harmful Effects = Immediate Behavioural + Overdose and Organ Damage + IV Infections + Steroid Misuse",
+              "substitution": "Immediate: Reckless behaviour, vandalism, violence; overdose causes coma and death via respiratory failure, heart failure, or cerebral hemorrhage. Warning signs: drop in academics, isolation, depression, hygiene neglect.",
+              "calculation": "Long-term: Liver cirrhosis, nervous system damage, foetal harm in pregnancy, IV transmission of AIDS and Hepatitis B via shared needles, and permanent masculinisation, feminisation, or stunted growth from anabolic steroid abuse.",
+              "finalAnswer": "Reckless behaviour, violence, academic decline, overdose coma or death, liver cirrhosis, nervous system damage, foetal damage, AIDS and Hepatitis B via shared needles, and severe anabolic steroid side effects.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2-column table grouping Drug and Alcohol Harmful Effects into Immediate Effects, Long-Term Organ and Social Effects, and Anabolic Steroid Effects (Male vs Female)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q16",
+              "problem": "Why is that once a person starts taking alcohol or drugs, it is difficult to get rid of this habit?",
+              "given": "NCERT Section 7.5.2 & Exercise Q16 (PDF pages 19, 22).",
+              "formula": "Repeated Use → Increased Receptor Tolerance → Higher Doses → Addiction + Dependence (Withdrawal Syndrome)",
+              "substitution": "Alcohol and drugs have inherent addictive potential; repeated use increases the tolerance level of body receptors, requiring progressively higher doses to achieve euphoria.",
+              "calculation": "Abruptly stopping triggers severe, unpleasant withdrawal syndrome (anxiety, shakiness, nausea, sweating) due to physical dependence, pulling the user back into a vicious cycle of abuse.",
+              "finalAnswer": "Increased receptor tolerance demands higher doses (addiction), while abrupt discontinuation triggers painful or life-threatening withdrawal syndrome (dependence), trapping the user in a vicious cycle.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Vicious cycle flowchart: Initial use → Perceived euphoria → Receptor tolerance increases → Higher dose needed → Dependence → Abrupt stop causes withdrawal syndrome → Resumed intake."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "EXERCISES — Q15 & Q17",
+              "problem": "What motivates youngsters to take to alcohol or drugs, can friends influence this, and how can such influence be avoided or prevented?",
+              "given": "NCERT Sections 7.5.1, 7.5.4 & Exercises Q15, Q17 (PDF pages 18, 20–22).",
+              "formula": "Motivation and Peer Pressure → 5-Step Prevention & Control Strategy",
+              "substitution": "Motivations: Curiosity, adventure and excitement, experimentation, escaping problems, academic or exam stress, media portrayal as 'cool', unstable family, and peer pressure from friends.",
+              "calculation": "Prevention: (1) Avoid undue peer pressure and respect child's limits; (2) Education and counselling to handle stress and failure and channel energy into sports, music, and yoga; (3) Seeking immediate help from parents and trusted peers; (4) Identifying danger signs early; (5) Seeking professional and medical de-addiction help.",
+              "finalAnswer": "Curiosity, stress, media influence, and peer pressure motivate youth. Yes, friends can influence intake; this is avoided via resisting undue peer pressure, counselling, healthy extracurriculars, parental and peer support, early detection of danger signs, and professional de-addiction care.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "5-pillar prevention diagram: (1) Avoid Peer Pressure, (2) Education & Counselling, (3) Parent and Peer Support, (4) Spot Danger Signs, (5) Professional De-addiction Care."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "How does smoking cause oxygen deficiency in the body and raise blood pressure?",
+              "answer": "Smoking increases carbon monoxide (CO) in blood, reducing haembound oxygen concentration. Nicotine stimulates the adrenal gland to release adrenaline and nor-adrenaline, raising blood pressure and heart rate."
+            },
+            {
+              "question": "Name two other plants with hallucinogenic properties besides Erythroxylum coca and Cannabis sativa.",
+              "answer": "Atropa belladona and Datura."
+            },
+            {
+              "question": "State four side effects of anabolic steroid abuse in females and four in males.",
+              "answer": "Females: masculinisation, increased aggressiveness, abnormal menstrual cycles, excessive facial and body hair, enlargement of clitoris, deepening of voice. Males: acne, reduction of testicle size, decreased sperm production, breast enlargement, premature baldness, prostate enlargement."
+            },
+            {
+              "question": "What are the four characteristic symptoms of withdrawal syndrome?",
+              "answer": "Anxiety, shakiness, nausea, and sweating (which may be severe and life-threatening in some cases)."
+            }
+          ],
+          "success_criteria": [
+            "Can match opioids, cannabinoids, cocaine, hallucinogens, and nicotine to their plant sources, receptors, and physiological effects.",
+            "Can explain receptor tolerance, addiction, dependence, and withdrawal syndrome.",
+            "Can list anabolic steroid side effects in males and females and all five NCERT prevention and control measures."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Falling into drug addiction is like taking a loan shark's quick cash; at first it feels wonderful, but soon the interest payments (withdrawal symptoms and receptor tolerance) take over your entire life.",
+            "simple_rule_of_thumb": "Tolerance demands higher doses, plunging the user deeper into painful physical dependence.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Opioids: Heroin or smack (diacetylmorphine) from acetylation of morphine (Papaver somniferum); depressant binding CNS & GI opioid receptors",
+              "diagram_title": "Opioids Source and Action",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Papaver somniferum (Poppy Plant)\"] --> B[\"Extract Morphine\"]\nB --> C[\"Acetylation Process\"]\nC --> D[\"Heroin / Smack (Diacetylmorphine)\"]\nD --> E[\"Binds to Opioid Receptors in CNS and Gastrointestinal Tract\"]\nE --> F[\"Acts as CNS Depressant, Slowing Body Functions\"]",
+              "what_to_explain": "Follow the chemical upgrade from poppy plant latex to heroin, and see how it slows down central nervous system activity.",
+              "timing_and_cue": "Step 1: Draw plant extraction to receptor binding path",
+              "easy_analogy": "Like pulling the emergency brake on a speeding railway train.",
+              "search_image_query": "Papaver somniferum opium poppy flower",
+              "search_video_query": "animated short video opioids and heroin action"
+            },
+            {
+              "concept_title": "Cannabinoids (Cannabis sativa inflorescence → marijuana, hashish, charas, ganja; cardiovascular effects) & Coca Alkaloids (Erythroxylum coca → cocaine, coke, crack; blocks dopamine transport, euphoria and hallucinations)",
+              "diagram_title": "Cannabinoids and Coca Alkaloids",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Drugs Table\nColumns: Drug Category, Plant Source, Primary Body Effect\nRow 1: Cannabinoids | Cannabis sativa | Affects cardiovascular system and brain receptors\nRow 2: Coca Alkaloids (Cocaine) | Erythroxylum coca | Blocks dopamine transport, causing extreme euphoria\nRow 3: Opioids | Papaver somniferum | CNS depressant, slows body down",
+              "what_to_explain": "Compare how cannabinoids target heart rhythm while cocaine short-circuits dopamine reabsorption channels in the brain.",
+              "timing_and_cue": "Step 2: Contrast cardiovascular versus neural stimulant effects",
+              "easy_analogy": "Like flooding an electrical circuit with excess voltage until it sparks.",
+              "search_image_query": "Cannabis sativa plant leaves",
+              "search_video_query": "animated short video cannabinoids and cocaine effects"
+            },
+            {
+              "concept_title": "Tobacco & Nicotine: Stimulates adrenal gland (adrenaline & nor-adrenaline → high BP & heart rate), increases CO in blood reducing haembound O₂, causes lung and oral cancer & emphysema",
+              "diagram_title": "Tobacco and Nicotine Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Tobacco Nicotine Ingestion\"] --> B[\"Stimulates Adrenal Glands\"]\nB --> C[\"Releases Adrenaline & Nor-adrenaline\"]\nC --> D[\"Increases Blood Pressure & Heart Rate\"]\nE[\"Carbon Monoxide in Smoke\"] --> F[\"Reduces Hemoglobin-bound Oxygen Capacity\"]\nF --> G[\"Leads to Emphysema & Lung Cancer\"]",
+              "what_to_explain": "Observe how nicotine spikes adrenaline while carbon monoxide starves red blood cells of precious oxygen.",
+              "timing_and_cue": "Step 1: Map adrenaline spike alongside carbon monoxide oxygen blockage",
+              "easy_analogy": "Like stepping on a car accelerator while simultaneously choking the engine air filter.",
+              "search_image_query": "tobacco smoke health hazards lungs",
+              "search_video_query": "animated short video tobacco and nicotine impact"
+            },
+            {
+              "concept_title": "Addiction (psychological attachment, receptor tolerance) vs Dependence (withdrawal syndrome: anxiety, shakiness, nausea, sweating) & Adverse Effects (cirrhosis, IV HIV and Hepatitis B, anabolic steroid side effects)",
+              "diagram_title": "Addiction, Dependence, and Withdrawal",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Addiction vs Dependence Table\nColumns: Concept, Description, Key Symptom / Risk\nRow 1: Addiction | Psychological attachment to euphoria | Craving recurrent use despite harm\nRow 2: Dependence | Physiological state of adaptation | Severe withdrawal syndrome (sweating, nausea)\nRow 3: Shared Needles Risk | Transmission via contaminated blood | High risk of HIV and Hepatitis B infections",
+              "what_to_explain": "Distinguish psychological craving from the painful physical tremors of withdrawal and shared needle infection risks.",
+              "timing_and_cue": "Step 2: Review psychological attachment versus physical withdrawal",
+              "easy_analogy": "Like a trapped loop where the body rebels violently whenever the substance supply stops.",
+              "search_image_query": "drug addiction dependence withdrawal cycle",
+              "search_video_query": "animated short video addiction and dependence"
+            },
+            {
+              "concept_title": "Prevention & Control in Adolescence (12–18 years): Avoid undue peer pressure, education & counselling, seeking help from parents and peers, looking for danger signs, professional and medical help",
+              "diagram_title": "Adolescence Drug Prevention and Counselling",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Adolescent Prevention Strategy\"] --> B[\"Avoid Undue Peer Pressure\"]\nA --> C[\"Education & Counselling\"]\nA --> D[\"Seeking Help from Parents & Teachers\"]\nA --> E[\"Professional Medical & Psychiatric Help\"]\nE --> F[\"Rehabilitation and Support Systems\"]",
+              "what_to_explain": "Follow this support network flowchart showing how early counselling and peer awareness protect youth during critical adolescent years.",
+              "timing_and_cue": "Step 3: Conclude with a supportive counseling and rehabilitation checklist",
+              "easy_analogy": "Like erecting safety nets and support pillars around a young sapling.",
+              "search_image_query": "youth counseling mental health support",
+              "search_video_query": "animated short video adolescent drug prevention guidance"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

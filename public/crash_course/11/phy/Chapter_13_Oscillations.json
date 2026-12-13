@@ -85,9 +85,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  F[\"Given Function f(t)\"] --> R{\"Repeats after least positive T?\"}\n  R -->|\"No (e.g. e⁻ωᵗ, log ωt, 1 + ωt)\"| NP[\"Non-Periodic Motion\"]\n  R -->|\"Yes: f(t + T) = f(t)\"| S{\"Expressible as single sinusoid A cos(ωt + φ)?\"}\n  S -->|\"Yes (e.g. sin ωt ± cos ωt)\"| SHM[\"Simple Harmonic Motion (Period T = 2π ÷ ω)\"]\n  S -->|\"No (e.g. sin² ωt, sin ωt + cos 2ωt)\"| PER[\"Periodic but NOT SHM (Period = LCM of component periods)\"]",
+              "what_to_make": "flowchart TD\n  F[\"Given Function f(\"t\")\"] --> R{\"Repeats after least positive T?\"}\n  R -->|\"No (e.g. e⁻ωᵗ, log ωt, 1 + ωt)\"| NP[\"Non-Periodic Motion\"]\n  R -->|\"Yes: f(\"t + T\") = f(\"t\")\"| S{\"Expressible as single sinusoid A cos(\"ωt + φ\")?\"}\n  S -->|\"Yes (e.g. sin ωt ± cos ωt)\"| SHM[\"Simple Harmonic Motion (Period T = 2π ÷ ω)\"]\n  S -->|\"No (e.g. sin² ωt, sin ωt + cos 2ωt)\"| PER[\"Periodic but NOT SHM (Period = LCM of component periods)\"]",
               "what_to_explain": "Use this decision tree to solve Example 13.2, Example 13.3, and Exercise 13.4 effortlessly.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw flowchart before discussing equations to build clear taxonomy.",
+              "easy_analogy": "Like sorting a kirana store inventory into daily perishables versus household items.",
+              "search_image_query": "periodic motion graphs physics",
+              "search_video_query": "animated short video periodic and oscillatory motion"
             },
             {
               "concept_title": "SHM as Projection of Uniform Circular Motion (Reference Circle)",
@@ -95,9 +99,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  C[\"Reference Particle P on Circle of Radius A, Period T\"] --> W[\"Angular Speed ω = 2π ÷ T\"]\n  W --> A{\"Sense of Revolution\"}\n  A -->|\"Anticlockwise from initial angle φ\"| AC[\"Angle θ(t) = ωt + φ -> x(t) = A cos(ωt + φ)\"]\n  A -->|\"Clockwise from initial angle φ₀\"| CL[\"Angle θ(t) = φ₀ - ωt -> x(t) = A cos(φ₀ - ωt)\"]",
+              "what_to_make": "flowchart LR\n  C[\"Reference Particle P on Circle of Radius A, Period T\"] --> W[\"Angular Speed ω = 2π ÷ T\"]\n  W --> A{\"Sense of Revolution\"}\n  A -->|\"Anticlockwise from initial angle φ\"| AC[\"Angle θ(t) = ωt + φ -> x(\"t\") = A cos(\"ωt + φ\")\"]\n  A -->|\"Clockwise from initial angle φ₀\"| CL[\"Angle θ(t) = φ₀ - ωt -> x(\"t\") = A cos(\"φ₀ - ωt\")\"]",
               "what_to_explain": "Show how reading initial angle φ at t = 0 and tracking angular sweep ±ωt immediately writes x(t) for any reference circle.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Show the spinning wheel on the board, then project its shadow on the floor.",
+              "easy_analogy": "Like a ceiling fan blade casting a moving shadow back and forth across the opposite wall.",
+              "search_image_query": "reference circle projection shm",
+              "search_video_query": "animated short video shm as projection of circular motion"
             },
             {
               "concept_title": "Displacement, Velocity & Acceleration in SHM (Phase Differences)",
@@ -105,9 +113,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  X[\"Displacement: x(t) = A cos(ωt)\"] -->|\"Leads by π ÷ 2\"| V[\"Velocity: v(t) = -ωA sin(ωt) = ±ω√(A² - x²)\"]\n  V -->|\"Leads by π ÷ 2\"| A[\"Acceleration: a(t) = -ω²A cos(ωt) = -ω²x (Phase π opposite to x)\"]",
+              "what_to_make": "flowchart LR\n  X[\"Displacement: x(\"t\") = A cos(\"ωt\")\"] -->|\"Leads by π ÷ 2\"| V[\"Velocity: v(\"t\") = -ωA sin(\"ωt\") = ±ω√(A² - x²)\"]\n  V -->|\"Leads by π ÷ 2\"| A[\"Acceleration: a(\"t\") = -ω²A cos(\"ωt\") = -ω²x (Phase π opposite to x)\"]",
               "what_to_explain": "Highlight the π ÷ 2 phase lead of velocity and π phase opposition of acceleration relative to displacement.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Compare peak values on the chalkboard graph.",
+              "easy_analogy": "Like three runners pacing each other around a circular racing track with fixed distance gaps.",
+              "search_image_query": "phase relationship shm graphs",
+              "search_video_query": "animated short video velocity and acceleration in shm"
             }
           ],
           "textbook_definitions": [
@@ -202,7 +214,12 @@
             "How many initial conditions are required to completely specify a linear SHM of known angular frequency ω?",
             "Give an example of a motion that is periodic but not oscillatory."
           ],
-          "success_criteria": "Student identifies SHM functions, writes x(t) from reference circles, and computes x, v, and a at any instant."
+          "success_criteria": "Student identifies SHM functions, writes x(t) from reference circles, and computes x, v, and a at any instant.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a ceiling fan rotating continuously—that is periodic motion, but it never swings back and forth like a playground swing. A playground swing executing Simple Harmonic Motion is like a pendulum ticking steadily back and forth past the middle point.",
+            "simple_rule_of_thumb": "All SHM is periodic, but not all periodic motion is SHM.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -227,9 +244,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  F[\"Restoring Force F = -k_eff x\"] --> N[\"Equate to Newton's 2nd Law: m(d²x ÷ dt²) = -k_eff x\"]\n  N --> W[\"Angular Frequency ω = √(k_eff ÷ m)\"]\n  W --> T[\"Time Period T = 2π √(m ÷ k_eff)\"]\n  T --> P[\"Two Springs Flanking Mass (Ex 13.6): F = -kx - kx = -2kx -> k_eff = 2k\"]",
+              "what_to_make": "flowchart LR\n  F[\"Restoring Force F = -k_eff x\"] --> N[\"Equate to Newton's 2nd Law: m(\"d²x ÷ dt²\") = -k_eff x\"]\n  N --> W[\"Angular Frequency ω = √(k_eff ÷ m)\"]\n  W --> T[\"Time Period T = 2π √(m ÷ k_eff)\"]\n  T --> P[\"Two Springs Flanking Mass (Ex 13.6): F = -kx - kx = -2kx -> k_eff = 2k\"]",
               "what_to_explain": "Show how proving F = −k_eff x immediately yields T = 2π √(m ÷ k_eff) for any linear oscillator.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw the stretched spring and highlight the inward force arrow.",
+              "easy_analogy": "Like compressing a cycle pump piston; the harder you push inward, the harder it pushes back out.",
+              "search_image_query": "spring mass system hookes law",
+              "search_video_query": "animated short video force law for shm"
             },
             {
               "concept_title": "Kinetic, Potential & Total Mechanical Energy in SHM (E = ½kA²)",
@@ -239,7 +260,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> MeanPos: x = 0: K = ½kA² (100% E), U = 0 (0% E)\n  MeanPos --> HalfAmp: x = ±A ÷ 2: K = 75% E, U = 25% E\n  HalfAmp --> EqualSplit: x = ±A ÷ √2: K = 50% E, U = 50% E\n  EqualSplit --> ExtremePos: x = ±A: K = 0 (0% E), U = ½kA² (100% E)\n  ExtremePos --> MeanPos: Total Energy E = K + U = ½kA² Constant",
               "what_to_explain": "Use this landmark table to solve board energy-ratio questions at x = A ÷ 2 and x = A ÷ √2 in seconds.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Plot both energy curves on the same axes to see energy conservation.",
+              "easy_analogy": "Like a roller coaster rider trading height for speed at every dip and crest.",
+              "search_image_query": "energy in shm graph potential kinetic",
+              "search_video_query": "animated short video energy conservation in shm"
             },
             {
               "concept_title": "Derivation of Time Period of a Simple Pendulum (T = 2π √(L ÷ g))",
@@ -247,9 +272,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  G[\"Resolve Weight mg: Radial mg cos θ (balanced by T), Tangential mg sin θ\"] --> TQ[\"Restoring Torque about Pivot: τ = -L(mg sin θ)\"]\n  TQ -->|\"Small Angle sin θ ≈ θ (in rad)\"| L[\"τ = -mgL θ = I α\"]\n  L -->|\"Moment of Inertia I = mL²\"| A[\"α = -(mgL ÷ mL²)θ = -(g ÷ L)θ = -ω²θ\"]\n  A --> T[\"ω = √(g ÷ L) -> T = 2π √(L ÷ g)\"]",
+              "what_to_make": "flowchart TD\n  G[\"Resolve Weight mg: Radial mg cos θ (balanced by T), Tangential mg sin θ\"] --> TQ[\"Restoring Torque about Pivot: τ = -L(\"mg sin θ\")\"]\n  TQ -->|\"Small Angle sin θ ≈ θ (in rad)\"| L[\"τ = -mgL θ = I α\"]\n  L -->|\"Moment of Inertia I = mL²\"| A[\"α = -(mgL ÷ mL²)θ = -(g ÷ L)θ = -ω²θ\"]\n  A --> T[\"ω = √(g ÷ L) -> T = 2π √(L ÷ g)\"]",
               "what_to_explain": "Walk through the rotational torque derivation τ = Iα using small-angle approximation sin θ ≈ θ.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw the suspended bob at angle theta with tension and weight vectors.",
+              "easy_analogy": "Like a grand pendulum clock ticking away seconds in a heritage railway station.",
+              "search_image_query": "simple pendulum forces diagram",
+              "search_video_query": "animated short video derivation of simple pendulum time period"
             }
           ],
           "textbook_definitions": [
@@ -378,7 +407,12 @@
             "How does the time period of a simple pendulum change if it is taken inside an artificial satellite orbiting the Earth?",
             "What happens to the time period of a spring-mass system if the mass is quadrupled?"
           ],
-          "success_criteria": "Student derives the simple pendulum period and solves spring-mass, energy-partition, and pendulum problems."
+          "success_criteria": "Student derives the simple pendulum period and solves spring-mass, energy-partition, and pendulum problems.",
+          "easy_intuition": {
+            "everyday_hook": "When you pull a rubber band and let it snap back, the pull gets stronger the more you stretch it. That pull obeying Hooke's Law is the exact engine driving all spring oscillations.",
+            "simple_rule_of_thumb": "Total energy in SHM remains constant, constantly trading hats between kinetic and potential energy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

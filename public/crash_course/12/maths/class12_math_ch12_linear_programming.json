@@ -109,7 +109,8 @@
               "Satisfies x ≥ 0, y ≥ 0 (inside/boundary) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 12: Linear Programming\"] --> B[\"Session 1: Bounded Regions & Multiple Optima\"]\nA --> C[\"Session 2: Unbounded Regions & Infeasibility\"]\nB --> B1[\"Graphing & Quadrant-I Constraints\"]\nB --> B2[\"Corner Point Method (Theorems 1-2)\"]\nB --> B3[\"Multiple Optimal Solutions on Edges\"]\nC --> C1[\"Open Half-Plane Test for Unbounded Regions\"]\nC --> C2[\"Distinguishing Valid vs Non-Existent Extrema\"]\nC --> C3[\"Diagnosing Infeasible Constraints\"]"
       },
       "modules": [
         {
@@ -211,7 +212,43 @@
               "search_image_query": "bounded feasible region polygon corner points",
               "search_video_query": "animated short video graphical method linear programming",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 12.1 (Furniture Dealer): Lines 5x + y = 100 and x + y = 60 in Q-I enclosing shaded bounded polygon O(0,0), A(20,0), B(10,50), C(0,60)."
+              "what_to_make": "Reproduce Fig. 12.1 (Furniture Dealer): Lines 5x + y = 100 and x + y = 60 in Q-I enclosing shaded bounded polygon O(0,0), A(20,0), B(10,50), C(0,60).",
+              "diagram_title": "Furniture Dealer Feasible Region",
+              "what_to_explain": "Notice how the shaded region stays strictly in Quadrant-I because you cannot manufacture negative chairs or tables.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Allocating floor space inside a tight local grocery godown.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  30
+                ],
+                "range": [
+                  0,
+                  70
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      60
+                    ],
+                    "to": [
+                      60,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      20,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Corner Point Table Evaluation for Bounded Regions (Examples 1–2)",
@@ -219,7 +256,43 @@
               "search_image_query": "bounded triangle feasible region minimum cost",
               "search_video_query": "corner point method linear programming class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 12.3: Lines x + 2y = 10 and 3x + 4y = 24 shading bounded triangle A(0, 5), B(4, 3), C(0, 6) with Z = 2300 minimum callout at B(4, 3)."
+              "what_to_make": "Reproduce Fig. 12.3: Lines x + 2y = 10 and 3x + 4y = 24 shading bounded triangle A(0, 5), B(4, 3), C(0, 6) with Z = 2300 minimum callout at B(4, 3).",
+              "diagram_title": "Corner Point Method Triangle",
+              "what_to_explain": "We test every vertex coordinate inside our objective function formula table to find the absolute minimum value.",
+              "timing_and_cue": "Step 2: List corner coordinates cleanly in a table.",
+              "easy_analogy": "Checking item prices at four different stalls to find the cheapest overall basket.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      6
+                    ],
+                    "to": [
+                      8,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Multiple Optimal Solutions Along a Parallel Boundary Edge (Example 3 & Ex 12.1 Q7–Q8)",
@@ -227,9 +300,50 @@
               "search_image_query": "multiple optimal solutions feasible region edge",
               "search_video_query": "multiple optimal solutions linear programming class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 12.4: Shaded quadrilateral A(0,10), B(5,5), C(15,15), D(0,20) with bold highlighted top edge CD (x + 3y = 60) where Z = 3x + 9y = 180 everywhere."
+              "what_to_make": "Reproduce Fig. 12.4: Shaded quadrilateral A(0,10), B(5,5), C(15,15), D(0,20) with bold highlighted top edge CD (x + 3y = 60) where Z = 3x + 9y = 180 everywhere.",
+              "diagram_title": "Parallel Edge Optimal Line",
+              "what_to_explain": "When the objective function slope matches a boundary constraint slope, every single point along that entire edge gives the exact same maximum profit.",
+              "timing_and_cue": "Step 3: Highlight the special boundary edge when two corners tie.",
+              "easy_analogy": "Two different checkout counters offering identical cashback offers across the entire billing slab.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  20
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      15,
+                      15
+                    ]
+                  },
+                  {
+                    "from": [
+                      15,
+                      15
+                    ],
+                    "to": [
+                      5,
+                      5
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a small kirana store where you have limited shelf space for desks and chairs, and you want to maximize your daily profit without violating space limits. The constraints act like narrow doorways, and the corner points are your best checkout counters where profit peaks.",
+            "simple_rule_of_thumb": "For bounded regions, the ultimate profit or cost always hides right at the sharp corners.",
+            "board_flow": "Step 1 Visual: Plot shaded Quadrant-I polygon -> Step 2 Core Rule: Evaluate Z at every corner vertex -> Step 3 Example Check: Identify maximum or minimum profit point."
+          }
         },
         {
           "order_index": 2,
@@ -330,7 +444,33 @@
               "search_image_query": "unbounded feasible region dashed open half",
               "search_video_query": "animated short video unbounded feasible region linear programming",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 12.5 (Example 4): Unbounded region bounded by 2x − y = −5, 3x + y = 3, 2x − 3y = 12 with dashed line −5x + 2y = −30 slicing RIGHT THROUGH the feasible region (darker overlap proving NO minimum!)."
+              "what_to_make": "Reproduce Fig. 12.5 (Example 4): Unbounded region bounded by 2x − y = −5, 3x + y = 3, 2x − 3y = 12 with dashed line −5x + 2y = −30 slicing RIGHT THROUGH the feasible region (darker overlap proving NO minimum!).",
+              "diagram_title": "Dashed Half-Plane Overlap Check",
+              "what_to_explain": "We draw a dashed line for strict inequality to see if a better value sneaks into the forbidden zone.",
+              "timing_and_cue": "Step 1: Plot dashed inequality line carefully.",
+              "easy_analogy": "Checking if a higher speed limit test ticket cuts through your actual permitted driving route.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  10
+                ],
+                "range": [
+                  -2,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Distinguishing Valid vs Non-Existent Extrema on Unbounded Regions",
@@ -338,7 +478,11 @@
               "search_image_query": "bounded versus unbounded lpp corner point",
               "search_video_query": "corner point method bounded unbounded cases class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Complete Corner-Point Decision Tree: Region Empty? → Infeasible | Bounded? → M & m guaranteed optimal | Unbounded? → Plot dashed ax + by > M (or < m) → Overlap? (YES → No Optimum; NO → M/m IS Optimal!)."
+              "what_to_make": "Complete Corner-Point Decision Tree: Region Empty? → Infeasible | Bounded? → M & m guaranteed optimal | Unbounded? → Plot dashed ax + by > M (or < m) → Overlap? (YES → No Optimum; NO → M/m IS Optimal!).",
+              "diagram_title": "Corner-Point Decision Tree",
+              "what_to_explain": "Follow this decision tree step-by-step to avoid losing 5-mark evaluation points in exams.",
+              "timing_and_cue": "Step 2: Memorize this exact flowchart branching logic.",
+              "easy_analogy": "A clear diagnostic flowchart used by a doctor diagnosing a patient's symptoms."
             },
             {
               "concept_title": "Diagnosing Infeasible LPP Constraints Graphically (Example 5 & Q10)",
@@ -346,9 +490,50 @@
               "search_image_query": "infeasible linear programming disjoint parallel half",
               "search_video_query": "infeasible solution linear programming graph class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 12.6: Line 3x + 5y = 15 shaded downward to origin and line x + y = 8 shaded upward/outward with a clear white empty gap between them proving zero common points."
+              "what_to_make": "Reproduce Fig. 12.6: Line 3x + 5y = 15 shaded downward to origin and line x + y = 8 shaded upward/outward with a clear white empty gap between them proving zero common points.",
+              "diagram_title": "Infeasible Gap Diagram",
+              "what_to_explain": "When conflicting constraints push regions in opposite directions, the intersection is completely empty and no solution exists.",
+              "timing_and_cue": "Step 3: Point out the empty white gap between opposite shading directions.",
+              "easy_analogy": "Two friends booking train tickets in opposite directions with zero overlapping destinations.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      8,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Sometimes your business plan has no upper ceiling, like investing in the stock market where growth can theoretically go on forever. To verify if a record high profit is truly guaranteed, you draw a dashed boundary line to check if higher profits pierce through your allowed territory.",
+            "simple_rule_of_thumb": "For unbounded regions, always deploy the dashed open half-plane test before declaring victory.",
+            "board_flow": "Step 1 Visual: Sketch unbounded region -> Step 2 Core Rule: Apply dashed open half-plane test -> Step 3 Example Check: Confirm overlap vs disjoint status."
+          }
         }
       ]
     }

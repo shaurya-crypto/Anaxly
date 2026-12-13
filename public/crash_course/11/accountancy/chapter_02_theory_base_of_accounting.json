@@ -73,7 +73,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for CGST and SGST at 9% each; 1 mark for ₹900 each."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Theory Base of Accounting\"] --> B[\"Module 1: GAAP & Basic Concepts\"]\n  A --> C[\"Module 2: Operational & Modifying Concepts\"]\n  A --> D[\"Module 3: Systems, Basis, Standards & GST\"]\n  B --> B1[\"Meaning of GAAP\"]\n  B --> B2[\"Business Entity & Money Measurement\"]\n  B --> B3[\"Going Concern & Period\"]\n  B --> B4[\"Cost & Dual Aspect\"]\n  C --> C1[\"Revenue Recognition & Matching\"]\n  C --> C2[\"Full Disclosure & Consistency\"]\n  C --> C3[\"Conservatism, Materiality & Objectivity\"]\n  D --> D1[\"Double vs Single Entry\"]\n  D --> D2[\"Cash vs Accrual Basis\"]\n  D --> D3[\"Accounting Standards & GST\"]"
       },
       "modules": [
         {
@@ -242,6 +243,117 @@
             "Apply Business Entity, Money Measurement, Going Concern, and Accounting Period concepts to real-world scenarios.",
             "Compute the recorded cost of an asset by including acquisition, transport, pre-use repair, and installation expenses.",
             "Demonstrate the two-fold effect of transactions using the Accounting Equation: Assets = Liabilities + Capital."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a local kirana shop where your personal grocery expenses cannot be mixed with shop cash, just like separating your family UPI wallet from your business payment app. GAAP works like the official rulebook of cricket umpires, ensuring every team follows the same standards.",
+            "simple_rule_of_thumb": "Treat the business as a separate person and record historical cost without guessing future market values.",
+            "board_flow": "Step 1 Visual (Entity separation diagram) -> Step 2 Core Rule (Capital is liability, Assets = Liabilities + Capital) -> Step 3 Example Check (Purchasing machinery on historical cost)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning and dynamic nature of Generally Accepted Accounting Principles (GAAP)",
+              "diagram_title": "GAAP Structure Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"GAAP\"] --> B[\"Accounting Concepts\"]\n  A --> C[\"Accounting Conventions\"]\n  B --> D[\"Entity, Going Concern, Cost\"]\n  C --> E[\"Consistency, Conservatism\"]",
+              "what_to_explain": "Notice how GAAP acts as the universal grammar of accounting, ensuring uniform financial reporting across all firms.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Traffic rules ensuring everyone drives on the correct side of the road safely.",
+              "search_image_query": "accounting principles flowchart",
+              "search_video_query": "animated short video GAAP accounting concepts"
+            },
+            {
+              "concept_title": "Business Entity Concept: separation of owner and business (Capital and Drawings)",
+              "diagram_title": "Business vs Owner Entity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Feature | Business Entity | Owner (Proprietor)\nPerspective | Treated as separate legal entity | Human being / Investor\nFunds Invested | Recorded as Capital (Liability) | Personal asset given out\nWithdrawals | Recorded as Drawings (Reduces Capital) | Personal use of funds",
+              "what_to_explain": "Observe how the business owes money to the owner as Capital, keeping personal and business funds strictly apart.",
+              "timing_and_cue": "Step 1: Compare owner and business pockets",
+              "easy_analogy": "Your personal piggy bank versus the local club locker fund.",
+              "search_image_query": "business entity concept balance sheet",
+              "search_video_query": "animated short video business entity concept"
+            },
+            {
+              "concept_title": "Money Measurement Concept and its limitation regarding changing value of money",
+              "diagram_title": "Money Measurement Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Business Events\"] --> B{\"Expressed in Money?\"}\n  B -->|Yes| C[\"Recorded in Books\"]\n  B -->|No| D[\"Ignored e.g. Employee Morale\"]",
+              "what_to_explain": "See how non-monetary items like managerial efficiency or staff motivation are left out because currency is the only common denominator.",
+              "timing_and_cue": "Step 2: Highlight limitation of inflation impact",
+              "easy_analogy": "A cricket scorecard only counts runs scored, not player confidence or stadium noise.",
+              "search_image_query": "money measurement concept accounting",
+              "search_video_query": "animated short video money measurement concept"
+            },
+            {
+              "concept_title": "Going Concern and Accounting Period Concepts: indefinite life vs periodic reporting",
+              "diagram_title": "Going Concern Timeline",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Timeline graph of indefinite business life split into 12-month accounting periods.",
+              "what_to_explain": "Look at how the infinite timeline is sliced into neat annual intervals for tax and performance checking.",
+              "timing_and_cue": "Step 3: Show yearly slicing of infinite timeline",
+              "easy_analogy": "Watching an ongoing cricket test match broken down into daily play sessions.",
+              "search_image_query": "going concern concept timeline",
+              "search_video_query": "animated short video going concern accounting",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      10,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Cost Concept (historical acquisition cost) and Dual Aspect (Assets = Liabilities + Capital)",
+              "diagram_title": "Dual Aspect Balance Sheet Equation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "accounting_equation",
+              "what_to_make": "Graphical representation of Assets equal to Liabilities plus Capital balance.",
+              "what_to_explain": "Notice how every transaction affects both sides equally, keeping the balance scale perfectly level.",
+              "timing_and_cue": "Step 2: Demonstrate balance scale equivalence",
+              "easy_analogy": "A weighing scale where total weights added to the right tray must match goods on the left.",
+              "search_image_query": "accounting equation balance sheet",
+              "search_video_query": "animated short video accounting equation dual aspect",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      10,
+                      5
+                    ]
+                  }
+                ]
+              }
+            }
           ]
         },
         {
@@ -387,6 +499,73 @@
             "Explain the role of Full Disclosure and Consistency in ensuring true, fair, and comparable financial statements.",
             "Apply Conservatism (Prudence) to closing stock valuation, doubtful debts, and pending legal liabilities.",
             "Justify immediate expensing of low-value items using Materiality and documentary verification using Objectivity."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of matching expenses to revenue like pairing your cricket batting pads and helmet to the exact innings you play today, rather than paying for next year's gear upfront. Conservatism acts like an umbrella kept ready for unexpected rain showers.",
+            "simple_rule_of_thumb": "Anticipate no profit but provide for all possible losses.",
+            "board_flow": "Step 1 Visual (Matching principle timeline) -> Step 2 Core Rule (Revenue matched with period expenses) -> Step 3 Example Check (Closing stock valuation at lower of cost or net realizable value)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Revenue Recognition (Realisation) Concept and its exceptions (long-term construction & hire purchase)",
+              "diagram_title": "Revenue Realisation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Goods Delivered or Services Rendered\"] --> B[\"Legal Right to Receive Cash Established\"]\n  B --> C[\"Revenue Recognised in Books\"]",
+              "what_to_explain": "Observe that revenue is booked when ownership passes, not necessarily when cash physically arrives.",
+              "timing_and_cue": "Step 1: Point to sale milestone",
+              "easy_analogy": "Booking a food delivery order when the rider hands over the pizza box at your doorstep.",
+              "search_image_query": "revenue recognition concept",
+              "search_video_query": "animated short video revenue recognition accounting"
+            },
+            {
+              "concept_title": "Matching Concept: pairing expenses incurred with revenues earned in the same period",
+              "diagram_title": "Matching Principle Visual",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Period | Revenues Earned | Expenses Incurred (Matched)\nApril-March | ₹5,00,000 Sales | ₹3,00,000 Cost of Goods & Salaries\nAdjustment | Unearned Income | Prepaid / Outstanding Expenses accounted",
+              "what_to_explain": "See how matching revenues and expenses in the same financial window gives the correct net profit.",
+              "timing_and_cue": "Step 2: Match income with corresponding cost",
+              "easy_analogy": "Matching petrol burnt during a taxi trip against the fare collected for that exact trip.",
+              "search_image_query": "matching concept accounting",
+              "search_video_query": "animated short video matching principle accounting"
+            },
+            {
+              "concept_title": "Full Disclosure and Consistency Concepts for transparent and comparable financial statements",
+              "diagram_title": "Disclosure and Consistency Grid",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Financial Statements\"] --> B[\"Full Disclosure (All material facts in footnotes)\"]\n  A --> C[\"Consistency (Same depreciation method year after year)\"]",
+              "what_to_explain": "Notice how consistency allows year-on-year comparison while full disclosure hides no material secrets.",
+              "timing_and_cue": "Step 1: Show footnote disclosures",
+              "easy_analogy": "Following the same syllabus format across test semesters so your progress report can be genuinely compared.",
+              "search_image_query": "full disclosure and consistency concept",
+              "search_video_query": "animated short video consistency convention accounting"
+            },
+            {
+              "concept_title": "Conservatism (Prudence) Concept: provide for all anticipated losses, ignore unrealised gains",
+              "diagram_title": "Prudence Principle Scale",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n    title Prudence Rule Matrix\n    x-axis Low Uncertainty --> High Uncertainty\n    y-axis Low Impact --> High Impact\n    quadrant-1 Anticipate Losses\n    quadrant-2 Ignore Unrealised Gains\n    quadrant-3 Safe Provisioning\n    quadrant-4 Conservative Valuation",
+              "what_to_explain": "See how accountants play safe by recording expected losses immediately while ignoring unearned profits.",
+              "timing_and_cue": "Step 2: Explain lower of cost or market rule",
+              "easy_analogy": "Packing an extra umbrella when cloudy, even though rain hasn't started yet.",
+              "search_image_query": "conservatism concept accounting prudence",
+              "search_video_query": "animated short video conservatism concept accounting"
+            },
+            {
+              "concept_title": "Materiality Concept (small items expensed immediately) and Objectivity Concept (verifiable vouchers)",
+              "diagram_title": "Materiality vs Objectivity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Concept | Core Rule | Practical Example\nMateriality | Ignore insignificant details, focus on big financial impacts | Writing off calculator cost as stationery expense\nObjectivity | Base entries on verifiable source documents | Cash receipt, invoice, or bank statement",
+              "what_to_explain": "Notice how buying a paper punch is expensed instantly because its value is immaterial, backed by bills.",
+              "timing_and_cue": "Step 3: Show cash memos and invoice proofs",
+              "easy_analogy": "Ignoring loose change found on the street while keeping strict records of your monthly salary slip.",
+              "search_image_query": "materiality and objectivity accounting",
+              "search_video_query": "animated short video materiality concept accounting"
+            }
           ]
         },
         {
@@ -519,6 +698,73 @@
             "Classify transactions under Cash Basis and Accrual Basis and explain why Cash Basis violates Matching.",
             "State the meaning, benefits, and statutory limitations of Accounting Standards issued by ICAI.",
             "Identify CGST, SGST, and IGST applicability and compute GST amounts for intra-state and inter-state transactions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Using Double Entry is like having two security cameras monitoring every cash counter transaction, whereas Single Entry is like keeping notes on a loose paper slip. GST works like a unified metro transit card valid across every state in India.",
+            "simple_rule_of_thumb": "Every debit has a corresponding credit, and GST travels with the consumer destination.",
+            "board_flow": "Step 1 Visual (Double entry debit-credit flow) -> Step 2 Core Rule (Cash vs Accrual difference) -> Step 3 Example Check (CGST/SGST/IGST calculation)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Systems of Accounting: Double Entry System (complete, reliable) vs Single Entry System (incomplete records)",
+              "diagram_title": "Double vs Single Entry Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Feature | Double Entry System | Single Entry System (Incomplete)\nAspects Recorded | Two-fold aspect (Debit & Credit) | One-fold or mixed aspects\nReliability | High, trial balance checks accuracy | Low, prone to errors and fraud\nSuitability | All companies and large firms | Small sole proprietorships",
+              "what_to_explain": "Observe how double-entry records both giving and receiving aspects, ensuring total mathematical accuracy.",
+              "timing_and_cue": "Step 1: Compare two-fold vs incomplete records",
+              "easy_analogy": "Recording both your debit card alert and bank balance statement versus writing items on a fridge magnet.",
+              "search_image_query": "double entry system vs single entry",
+              "search_video_query": "animated short video double entry system accounting"
+            },
+            {
+              "concept_title": "Basis of Accounting: Cash Basis vs Accrual Basis and link to Matching Principle",
+              "diagram_title": "Cash vs Accrual Basis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Basis of Accounting\"] --> B[\"Cash Basis (Cash received or paid only)\"]\n  A --> C[\"Accrual Basis (Revenue earned & expenses incurred)\"]",
+              "what_to_explain": "See how accrual basis follows the matching principle by recording credit sales and unpaid bills immediately.",
+              "timing_and_cue": "Step 2: Highlight cash flow timing differences",
+              "easy_analogy": "Paying cash at a restaurant counter immediately versus running a monthly mess bill tab.",
+              "search_image_query": "cash basis vs accrual basis accounting",
+              "search_video_query": "animated short video cash vs accrual basis"
+            },
+            {
+              "concept_title": "Accounting Standards issued by ICAI: meaning, need, 3 benefits, and 3 limitations",
+              "diagram_title": "Accounting Standards Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"ICAI Accounting Standards\"] --> B[\"Benefits (Uniformity, Transparency, Credibility)\"]\n  A --> C[\"Limitations (Rigidity, Restricted choices, Statute limits)\"]",
+              "what_to_explain": "Notice how ICAI standards harmonize accounting policies globally to protect investor trust.",
+              "timing_and_cue": "Step 1: Outline ICAI rule framework",
+              "easy_analogy": "Standardized cricket pitch dimensions and ball weights set by the international board.",
+              "search_image_query": "accounting standards icai benefits limitations",
+              "search_video_query": "animated short video accounting standards icai"
+            },
+            {
+              "concept_title": "Goods and Services Tax (GST): destination-based tax, One Country One Tax, CGST, SGST, and IGST",
+              "diagram_title": "GST Tax Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Intra-State Supply\"] --> B[\"CGST + SGST\"]\n  C[\"Inter-State Supply\"] --> D[\"IGST\"]\n  B & D --> E[\"Destination-Based Tax\"]",
+              "what_to_explain": "See how intra-state sales split tax between Central and State governments, while inter-state sales use IGST.",
+              "timing_and_cue": "Step 2: Draw state border tax routing",
+              "easy_analogy": "A toll pass that applies equally whether you drive within your district or cross state highways.",
+              "search_image_query": "gst cgst sgst igst flowchart",
+              "search_video_query": "animated short video GST basics accounting"
+            },
+            {
+              "concept_title": "Characteristics and advantages of GST (removal of cascading effect and input tax credit)",
+              "diagram_title": "Input Tax Credit Mechanism",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Stage | Tax Paid | Input Tax Credit (ITC) Claim\nRaw Material Purchase | ₹50 GST | Claimable as ITC\nValue Addition & Sale | ₹80 GST | Offset ₹50 ITC, pay net ₹30\nFinal Consumer Burden | Single tax burden | No cascading tax on tax",
+              "what_to_explain": "Observe how Input Tax Credit eliminates tax-on-tax, ensuring lower final prices for consumers.",
+              "timing_and_cue": "Step 3: Calculate net tax payable with ITC",
+              "easy_analogy": "Getting a discount coupon on your next purchase for the tax you already paid on raw materials.",
+              "search_image_query": "input tax credit mechanism gst",
+              "search_video_query": "animated short video input tax credit accounting"
+            }
           ]
         }
       ]

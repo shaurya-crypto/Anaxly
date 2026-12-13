@@ -6,7 +6,7 @@
       "class_level": "Class 11",
       "subject": "Economics",
       "term": "Final-Term",
-      "chapter_number": 6,
+      "chapter_number": 12,
       "chapter_title": "Correlation",
       "session_count": 3,
       "ncert_pdf_filename": "kest106.pdf",
@@ -24,7 +24,10 @@
           "Properties of r: Unit-free, −1 ≤ r ≤ +1, Independent of Origin and Scale",
           "Spearman's Rank Correlation (r_s): Distinct Ranks & Repeated/Tied Ranks with Correction Factor"
         ],
-        "summary_60s": "Correlation analysis measures the direction and intensity of the linear relationship between two variables X and Y, capturing covariation rather than causation. Three core tools are used: (1) Scatter Diagram gives a visual picture of any linear or non-linear relationship without a numerical value; (2) Karl Pearson's coefficient of correlation (r) provides a unit-free numerical measure between −1 and +1 for linear relationships, unaffected by changes of origin and scale; and (3) Spearman's rank correlation (r_s) measures linear association between ranks—ideal for qualitative attributes (beauty, honesty), extreme values, or monotonic non-linear trends, with a correction factor Σ m(m² − 1) ÷ 12 when ranks are repeated.",
+        "summary_60s": [
+          "Correlation analysis measures the direction and intensity of the linear relationship between two variables X and Y, capturing covariation rather than causation.",
+          "Three core tools are used: (1) Scatter Diagram gives a visual picture of any linear or non-linear relationship without a numerical value; (2) Karl Pearson's coefficient of correlation (r) provides a unit-free numerical measure between −1 and +1 for linear relationships, unaffected by changes of origin and scale; and (3) Spearman's rank correlation (r_s) measures linear association between ranks—ideal for qualitative attributes (beauty, honesty), extreme values, or monotonic non-linear trends, with a correction factor Σ m(m² − 1) ÷ 12 when ranks are repeated."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Does a high positive correlation between ice-cream sales and deaths due to drowning imply that eating ice-cream causes drowning? Explain briefly.",
@@ -62,7 +65,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for m(m² − 1) ÷ 12; 1 mark for full adjusted formula."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 12: Correlation\"] --> B[\"Module 1: Meaning, Types & Scatter Diagram\"]\nA --> C[\"Module 2: Karl Pearson's Coefficient\"]\nA --> D[\"Module 3: Spearman's Rank Correlation\"]\nB --> B1[\"Covariation vs Causation\"]\nB --> B2[\"Positive & Negative\"]\nB --> B3[\"Scatter Diagrams\"]\nC --> C1[\"Actual Mean Method\"]\nC --> C2[\"Direct Method\"]\nC --> C3[\"Step-Deviation Method\"]\nD --> D1[\"Distinct Ranks\"]\nD --> D2[\"Repeated Ranks Correction\"]"
       },
       "modules": [
         {
@@ -181,6 +185,155 @@
             "Explain why correlation measures covariation rather than causation using coincidence and third-variable examples.",
             "Distinguish positive, negative, and zero correlation with everyday economic examples.",
             "Identify all seven NCERT scatter diagram patterns (Fig. 6.1 to Fig. 6.7) at a glance."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of tracking your daily study hours versus your exam scores: as study hours go up, scores usually follow in the same direction, showing a direct connection. But if you compare shoe size to your pocket money, you will find a random coincidence with zero real link.",
+            "simple_rule_of_thumb": "Correlation measures how two variables move together, but never assume one causes the other!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Correlation studies and measures the direction and intensity of relationship among two variables X and Y.",
+              "diagram_title": "Overview of Bivariate Relationship",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Variable X\"] --> C[\"Correlation Analysis\"]\nB[\"Variable Y\"] --> C\nC --> D[\"Direction & Intensity\"]",
+              "what_to_explain": "Notice how two separate variables X and Y feed into our correlation analysis to output both the direction and intensity of their relationship.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like checking if taller people in your class tend to weigh more.",
+              "search_image_query": "bivariate data relationship graph",
+              "search_video_query": "animated short video meaning of correlation economics"
+            },
+            {
+              "concept_title": "Correlation measures covariation, NOT causation; it must never be interpreted as implying a cause-and-effect relationship.",
+              "diagram_title": "Covariation vs Causation Trap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Co-movement Observed\"] --> B{\"Is it Causation?\"}\nB -->|No| C[\"Spurious or Third Variable\"]\nB -->|Yes| D[\"Direct Cause & Effect\"]",
+              "what_to_explain": "Always remember that things moving together does not mean one caused the other.",
+              "timing_and_cue": "Step 2: Emphasize the caution against false causal claims",
+              "easy_analogy": "Roosters crowing at sunrise do not cause the sun to rise.",
+              "search_image_query": "correlation vs causation concept",
+              "search_video_query": "animated short video correlation vs causation"
+            },
+            {
+              "concept_title": "Apparent correlation can arise from pure coincidence (e.g., shoe size and money in pocket) or a third variable's impact (e.g., temperature affecting both ice-cream sales and drownings).",
+              "diagram_title": "Third Variable Confounding",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Third Variable (Z): Temperature\"] --> B[\"Ice-Cream Sales (X)\"]\nA --> C[\"Drownings (Y)\"]\nD[\"False Link between X and Y\"]",
+              "what_to_explain": "Here a hidden third factor drives both observed variables, creating an illusion of direct connection.",
+              "timing_and_cue": "Step 3: Point out the hidden third factor driving both variables",
+              "easy_analogy": "Hot summer days increase both swimming pool visits and ice-cream sales independently.",
+              "search_image_query": "third variable problem correlation",
+              "search_video_query": "animated short video confounding variables"
+            },
+            {
+              "concept_title": "Positive correlation: both variables move together in the same direction (e.g., income and consumption; temperature and ice-cream sales).",
+              "diagram_title": "Positive Linear Trend",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "linear graph",
+              "what_to_make": "Positive slope graph",
+              "what_to_explain": "As X increases from left to right, Y also climbs upward steadily.",
+              "timing_and_cue": "Step 1: Plot upward slope to show positive correlation",
+              "easy_analogy": "Higher monthly salary leads to higher monthly spending.",
+              "search_image_query": "positive correlation graph",
+              "search_video_query": "animated short video positive correlation economics",
+              "interactive_math_formula": "y = 2*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      18
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Negative correlation: variables move in opposite directions (e.g., price of apples and demand; study hours and chances of failing).",
+              "diagram_title": "Negative Linear Trend",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "linear graph",
+              "what_to_make": "Negative slope graph",
+              "what_to_explain": "As X increases, Y slopes downward.",
+              "timing_and_cue": "Step 1: Plot downward slope to show negative correlation",
+              "easy_analogy": "As woolen jacket prices rise, consumer demand drops.",
+              "search_image_query": "negative correlation graph",
+              "search_video_query": "animated short video negative correlation economics",
+              "interactive_math_formula": "y = 10 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      9
+                    ],
+                    "to": [
+                      9,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "A scatter diagram plots (X, Y) pairs on graph paper to visually examine both linear and non-linear relationships without calculating a numerical value.",
+              "diagram_title": "Scatter Plot Visualization",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter plot",
+              "what_to_make": "Scatter points",
+              "what_to_explain": "We plot dots for each pair without drawing a strict line yet.",
+              "timing_and_cue": "Step 1: Scatter dots across the coordinate plane",
+              "easy_analogy": "Sprinkling seeds on a garden bed to see if they form a pattern.",
+              "search_image_query": "scatter diagram economics class 11",
+              "search_video_query": "animated short video scatter diagram statistics",
+              "interactive_math_formula": "scatter points",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": []
+              }
+            },
+            {
+              "concept_title": "Degree of closeness of scatter points to a straight line shows intensity: points on a line mean perfect correlation (unity), close to a line mean high linear correlation, and widely dispersed mean low correlation.",
+              "diagram_title": "Intensity of Scatter Dispersion",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Comparison Table",
+              "what_to_explain": "Observe how tight or loose the dot cluster is around an imaginary central line.",
+              "timing_and_cue": "Step 2: Compare tight clusters with scattered clouds",
+              "easy_analogy": "Archer arrows hitting right on the bullseye versus scattered all over the target.",
+              "search_image_query": "degrees of correlation scatter diagrams",
+              "search_video_query": "animated short video scatter plot interpretation"
+            }
           ]
         },
         {
@@ -289,6 +442,97 @@
             "Compute r accurately using the Actual Mean Method when x̄ and ȳ are integers (Example 1).",
             "Simplify large-number calculations using the Step-Deviation Method (Example 2) and Assumed Mean Method.",
             "State and apply all properties of r: unit-free, bounded in [−1, +1], and invariant to origin and scale."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine calculating your exact batting average in cricket by dividing total runs by matches played while adjusting for pitch difficulty. Karl Pearson's formula gives us that exact mathematical score between minus one and plus one.",
+            "simple_rule_of_thumb": "r always stays strictly between -1 and +1.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Karl Pearson's coefficient of correlation (product-moment or simple correlation coefficient) gives a precise numerical value of the degree of linear relationship between X and Y.",
+              "diagram_title": "Karl Pearson Coefficient Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Raw Data (X, Y)\"] --> B[\"Karl Pearson Formula (r)\"]\nB --> C[\"Exact Number between -1 and +1\"]",
+              "what_to_explain": "This formula converts raw scatter points into a single definitive numerical index.",
+              "timing_and_cue": "Step 1: Introduce r as the ultimate numerical scorecard",
+              "easy_analogy": "Like getting a precise percentage score in your board exams.",
+              "search_image_query": "karl pearson coefficient formula",
+              "search_video_query": "animated short video karl pearson correlation coefficient"
+            },
+            {
+              "concept_title": "Karl Pearson's r should be calculated only when the scatter diagram shows a linear relation; using it for non-linear relations can be misleading.",
+              "diagram_title": "Linearity Check for Pearson r",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Check Scatter Diagram\"] --> B{\"Is Trend Linear?\"}\nB -->|Yes| C[\"Use Karl Pearson r\"]\nB -->|No| D[\"Do Not Use Pearson r\"]",
+              "what_to_explain": "Never apply a straight-line formula to a curved U-shape relationship.",
+              "timing_and_cue": "Step 2: Check scatter shape before computing r",
+              "easy_analogy": "Measuring curved road length with a straight ruler gives wrong results.",
+              "search_image_query": "linear vs non linear relationship statistics",
+              "search_video_query": "animated short video assumptions of pearson correlation"
+            },
+            {
+              "concept_title": "Covariance Cov(X, Y) = Σ(X − x̄)(Y − ȳ) ÷ N = Σxy ÷ N; its sign determines the sign of r, while standard deviations σx and σy are always positive.",
+              "diagram_title": "Covariance and Standard Deviations",
+              "preferred_tool": "draw_table",
+              "diagram_type": "formula breakdown table",
+              "what_to_make": "Table of components",
+              "what_to_explain": "Covariance tells us joint variation direction while standard deviations normalize the scale.",
+              "timing_and_cue": "Step 1: Break down numerator and denominator components",
+              "easy_analogy": "Numerator is team coordination; denominator is individual player variances.",
+              "search_image_query": "covariance formula statistics",
+              "search_video_query": "animated short video covariance explained"
+            },
+            {
+              "concept_title": "Actual Mean Method: r = Σxy ÷ (N × σx × σy) = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²].",
+              "diagram_title": "Actual Mean Calculation Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Find Means x̄ and ȳ\"] --> B[\"Compute Deviations x and y\"]\nB --> C[\"Multiply xy and Square Deviations\"]\nD[\"Apply Formula for r\"]",
+              "what_to_explain": "Subtracting the mean centers our data right at the origin.",
+              "timing_and_cue": "Step 1: Find means first before deviations",
+              "easy_analogy": "Measuring each student's height deviation from the classroom average height.",
+              "search_image_query": "actual mean method correlation",
+              "search_video_query": "animated short video karl pearson actual mean method"
+            },
+            {
+              "concept_title": "Direct Method: r = [NΣXY − (ΣX)(ΣY)] ÷ √[(NΣX² − (ΣX)²) × (NΣY² − (ΣY)²)].",
+              "diagram_title": "Direct Method Formula Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table of sums",
+              "what_to_make": "Table showing columns X, Y, XY, X², Y²",
+              "what_to_explain": "This method avoids calculating decimal means directly by working with raw sums.",
+              "timing_and_cue": "Step 2: Build sum columns systematically",
+              "easy_analogy": "Keeping a ledger of totals without constantly re-averaging.",
+              "search_image_query": "direct method correlation formula",
+              "search_video_query": "animated short video direct method correlation"
+            },
+            {
+              "concept_title": "Step-Deviation Method: U = (X − A) ÷ h and V = (Y − B) ÷ k (where h, k have the same sign), giving rXY = rUV.",
+              "diagram_title": "Step-Deviation Scale Transformation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Choose Assumed Means A and B\"] --> B[\"Divide by Common Scale Factors h and k\"]\nB --> C[\"Compute rUV on Simplified Numbers\"]\nD[\"rXY equals rUV\"]",
+              "what_to_explain": "Scaling down huge numbers makes manual calculation lightning fast.",
+              "timing_and_cue": "Step 3: Scale down large numbers using common divisors",
+              "easy_analogy": "Converting large currency amounts from paisa into rupees to simplify math.",
+              "search_image_query": "step deviation method correlation",
+              "search_video_query": "animated short video step deviation correlation"
+            },
+            {
+              "concept_title": "Properties of r: (1) Pure number with no unit; (2) −1 ≤ r ≤ +1; (3) Independent of change of origin and scale; (4) Sign shows direction, magnitude near 1 shows strong linear relation, near 0 shows weak linear relation.",
+              "diagram_title": "Properties and Range of r",
+              "preferred_tool": "draw_table",
+              "diagram_type": "property summary table",
+              "what_to_make": "Property Table",
+              "what_to_explain": "Notice how r is completely unit-free and strictly bound between -1 and +1.",
+              "timing_and_cue": "Step 2: Highlight boundary conditions and unitless nature",
+              "easy_analogy": "Like a thermometer scale that works the same whether measuring in Celsius or Fahrenheit relative shifts.",
+              "search_image_query": "properties of correlation coefficient r",
+              "search_video_query": "animated short video properties of karl pearson coefficient"
+            }
           ]
         },
         {
@@ -396,6 +640,97 @@
             "Calculate Spearman's r_s accurately for both given ranks (Case 1) and unranked data (Case 2).",
             "Assign average ranks properly and apply the correction factor Σ m(m² − 1) ÷ 12 for repeated ranks (Case 3).",
             "Answer all CBSE Class 11 conceptual MCQs (Exercises Q1–Q6) with full reasoning."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a beauty pageant or a singing contest where judges assign ranks (1st, 2nd, 3rd) instead of giving exact marks. Spearman's rank correlation helps us compare judges' scorecards even when exact numerical scores are impossible to measure.",
+            "simple_rule_of_thumb": "Use ranks when exact data is missing or qualitative.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Developed by British psychologist C.E. Spearman, rank correlation measures the linear association between ranks assigned to items rather than their numerical values.",
+              "diagram_title": "Spearman Rank Correlation Concept",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Qualitative Attributes\"] --> B[\"Assign Ranks (1, 2, 3...)\"]\nB --> C[\"Compute Rank Differences D\"]\nC --> D[\"Spearman r_s Score\"]",
+              "what_to_explain": "When exact numbers fail us, we convert data into ordered ranks.",
+              "timing_and_cue": "Step 1: Introduce rank assignment for subjective traits",
+              "easy_analogy": "Ranking students from tallest to shortest without using a measuring tape.",
+              "search_image_query": "spearman rank correlation concept",
+              "search_video_query": "animated short video spearman rank correlation"
+            },
+            {
+              "concept_title": "Four NCERT situations for using r_s: (1) measuring instruments unavailable (e.g., ranking heights/weights in a remote village), (2) qualitative attributes (fairness, honesty, beauty, intelligence), (3) clear-direction non-linear monotonic relations, and (4) data with extreme values (r_s is unaffected by outliers).",
+              "diagram_title": "Four Use Cases for Rank Correlation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "use case summary table",
+              "what_to_make": "Table of 4 NCERT Scenarios",
+              "what_to_explain": "Keep these four exact scenarios in mind for exam applications.",
+              "timing_and_cue": "Step 2: List the four mandatory NCERT use cases",
+              "easy_analogy": "Judging a dance competition where judges rank contestants from best to worst.",
+              "search_image_query": "when to use spearman rank correlation",
+              "search_video_query": "animated short video applications of rank correlation"
+            },
+            {
+              "concept_title": "Formula for distinct ranks: r_s = 1 − (6ΣD²) ÷ (n³ − n), where D = R1 − R2 and n is the number of observations.",
+              "diagram_title": "Distinct Ranks Formula Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "formula table",
+              "what_to_make": "Table of formula terms (D, ΣD², n)",
+              "what_to_explain": "Observe how simple the formula becomes once rank differences D are squared and summed.",
+              "timing_and_cue": "Step 1: Write down the distinct ranks formula clearly",
+              "easy_analogy": "Comparing difference in sports rankings between two different tournaments.",
+              "search_image_query": "spearman rank correlation formula distinct",
+              "search_video_query": "animated short video spearman formula derivation"
+            },
+            {
+              "concept_title": "Properties of r_s match r: lies between −1 and +1; however, r_s is generally less accurate than Karl Pearson's r because it does not use all numerical information (r_s ≤ r in general; identical only if first differences of sorted values are constant).",
+              "diagram_title": "Spearman vs Pearson Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Comparison Table",
+              "what_to_explain": "Spearman is easier to compute for subjective data, but loses some precision by discarding exact values.",
+              "timing_and_cue": "Step 2: Compare accuracy trade-offs between Pearson and Spearman",
+              "easy_analogy": "Grading essays with letter grades (A, B, C) versus exact percentage marks.",
+              "search_image_query": "spearman vs karl pearson correlation",
+              "search_video_query": "animated short video spearman vs pearson"
+            },
+            {
+              "concept_title": "Case 1 (Ranks given): directly compute D = R1 − R2 and ΣD².",
+              "diagram_title": "Case 1 Computation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given Ranks R1 and R2\"] --> B[\"Find D = R1 - R2\"]\nB --> C[\"Square D and Sum ΣD²\"]\nC --> D[\"Apply r_s Formula\"]",
+              "what_to_explain": "When ranks are already provided, skip straight to finding differences.",
+              "timing_and_cue": "Step 1: Direct subtraction when ranks are ready",
+              "easy_analogy": "Subtracting rank positions directly from two score sheets.",
+              "search_image_query": "spearman rank correlation case 1",
+              "search_video_query": "animated short video rank correlation case 1"
+            },
+            {
+              "concept_title": "Case 2 (Ranks not given): assign ranks 1 to n in descending (or ascending) order for both X and Y, then compute D and ΣD².",
+              "diagram_title": "Case 2 Ranking Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Raw Data X and Y\"] --> B[\"Assign Ranks 1 to n (Descending)\"]\nB --> C[\"Calculate D and ΣD²\"]\nC --> D[\"Apply r_s Formula\"]",
+              "what_to_explain": "First sort raw numbers and assign sequential ranks before finding differences.",
+              "timing_and_cue": "Step 2: Rank raw data first before subtraction",
+              "easy_analogy": "Sorting a scrambled list of students by height before numbering them 1 to 10.",
+              "search_image_query": "spearman rank correlation case 2",
+              "search_video_query": "animated short video rank correlation case 2"
+            },
+            {
+              "concept_title": "Case 3 (Repeated/tied ranks): assign the average rank to tied items, and add correction factor m(m² − 1) ÷ 12 for each tie of size m to ΣD²: r_s = 1 − [6 × (ΣD² + Σ m(m² − 1) ÷ 12)] ÷ (n³ − n).",
+              "diagram_title": "Tied Ranks Correction Factor",
+              "preferred_tool": "draw_table",
+              "diagram_type": "correction factor breakdown table",
+              "what_to_make": "Table showing tie size m and correction term",
+              "what_to_explain": "When two items share the same score, we give them average ranks and add this correction factor.",
+              "timing_and_cue": "Step 3: Apply the correction factor formula for tied ranks",
+              "easy_analogy": "Sharing first and second prize equally when two runners tie at the finish line.",
+              "search_image_query": "spearman rank correlation repeated ranks correction factor",
+              "search_video_query": "animated short video spearman tied ranks"
+            }
           ]
         }
       ]

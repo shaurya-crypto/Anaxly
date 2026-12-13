@@ -125,7 +125,8 @@
               "Conclude x = 0, y = 0"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Pair of Linear Equations in Two Variables\"] --> B[\"Graphical Method\"]\nA --> C[\"Algebraic Methods\"]\nB --> B1[\"Intersecting Lines\"]\nB --> B2[\"Coincident Lines\"]\nB --> B3[\"Parallel Lines\"]\nC --> C1[\"Substitution Method\"]\nC --> C2[\"Elimination Method\"]"
       },
       "modules": [
         {
@@ -235,7 +236,43 @@
               "search_image_query": "intersecting lines x+3y=6 2x-3y=12 graph",
               "search_video_query": "graphical method linear equations class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot x + 3y = 6 through (0, 2) and (6, 0) and 2x − 3y = 12 through (0, −4), (3, −2), and (6, 0); mark unique intersection B(6, 0)."
+              "what_to_make": "Plot x + 3y = 6 through (0, 2) and (6, 0) and 2x − 3y = 12 through (0, −4), (3, −2), and (6, 0); mark unique intersection B(6, 0).",
+              "diagram_title": "Intersection of Two Lines",
+              "what_to_explain": "Notice how the two straight lines meet precisely at the coordinate point (6, 0), giving us our unique solution.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Two roads crossing at a single traffic square.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  8
+                ],
+                "range": [
+                  -6,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      6,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      -4
+                    ],
+                    "to": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Three Ratio Conditions for Consistency & Line Behaviour",
@@ -243,7 +280,11 @@
               "search_image_query": "consistency of linear equations ratio table",
               "search_video_query": "conditions for unique infinite no solution",
               "diagram_type": "table",
-              "what_to_make": "Master reference table (Table 3.1) mapping ratio tests to line behaviour, solution count, and consistency status."
+              "what_to_make": "Master reference table (Table 3.1) mapping ratio tests to line behaviour, solution count, and consistency status.",
+              "diagram_title": "Consistency Ratio Matrix",
+              "what_to_explain": "Check these three ratio conditions to instantly know if lines intersect, coincide, or remain parallel.",
+              "timing_and_cue": "Step 2: Present comparison table right after graph",
+              "easy_analogy": "Traffic signals controlling three types of road alignments."
             },
             {
               "concept_title": "Finding Vertices of Triangle Bounded by Two Lines and an Axis",
@@ -251,9 +292,50 @@
               "search_image_query": "shaded triangle x-y+1=0 3x+2y-12=0 x-axis",
               "search_video_query": "exercise 3.1 question 7 class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x + 1 and y = (12 − 3x)/2; mark intersection (2, 3) and x-intercepts (−1, 0), (4, 0), shading the enclosed triangle."
+              "what_to_make": "Plot y = x + 1 and y = (12 − 3x)/2; mark intersection (2, 3) and x-intercepts (−1, 0), (4, 0), shading the enclosed triangle.",
+              "diagram_title": "Triangular Region on Coordinate Plane",
+              "what_to_explain": "We trace the three boundary vertices where the lines intersect each other and the x-axis to form a triangle.",
+              "timing_and_cue": "Step 3: Shade the region step by step",
+              "easy_analogy": "A triangular slice of land bordered by two fences and a road.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  5
+                ],
+                "range": [
+                  -1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -1,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine tracking two metro trains on intersecting tracks on a live digital map; where their paths cross is the only exact station they arrive at simultaneously. Similarly, two linear equations meet at a unique coordinate point which is their simultaneous solution.",
+            "simple_rule_of_thumb": "Compare ratios a₁/a₂, b₁/b₂, and c₁/c₂ before you even start plotting graphs to know your line behavior instantly.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -369,9 +451,42 @@
               "search_image_query": "substitution method linear equations flowchart",
               "search_video_query": "substitution method class 10 maths",
               "diagram_type": "flowchart",
-              "what_to_make": "4-stage flowchart: Clear fractions → Isolate variable with coeff ±1 → Substitute into OTHER equation → Branch into Unique (solve & back-substitute) | True identity (infinite) | False statement (no solution)."
+              "what_to_make": "4-stage flowchart: Clear fractions → Isolate variable with coeff ±1 → Substitute into OTHER equation → Branch into Unique (solve & back-substitute) | True identity (infinite) | False statement (no solution).",
+              "diagram_title": "Substitution Method Flowchart",
+              "what_to_explain": "Follow this algorithmic path to isolate, substitute, and branch out based on whether the statement is true, false, or solvable.",
+              "timing_and_cue": "Step 1: Walk through flowchart boxes sequentially",
+              "easy_analogy": "Replacing a placeholder token in a game with its actual point value."
+            },
+            {
+              "concept_title": "Clearing Decimals and Fractions Before Substituting",
+              "diagram_title": "Fraction Clearing Technique",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Comparison Table showing equations with fractions vs multiplied whole number equivalents.",
+              "what_to_explain": "Multiplying the entire equation by the LCM of denominators instantly wipes out fractions, saving you from calculation errors.",
+              "timing_and_cue": "Step 2: Demonstrate the LCM multiplication trick on the side board.",
+              "easy_analogy": "Converting foreign currency into crisp local notes for easy counting.",
+              "search_image_query": "clearing fractions in linear equations",
+              "search_video_query": "animated short video eliminating fractions equations"
+            },
+            {
+              "concept_title": "Detecting Infinite and No-Solution Cases Algebraically",
+              "diagram_title": "Algebraic Edge Cases",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Summary table contrasting 0 = 0 (infinite solutions) with contradictory outputs like 5 = 2 (no solution).",
+              "what_to_explain": "When variables completely vanish during substitution, a true statement means infinite solutions while a false statement means parallel no-solution lines.",
+              "timing_and_cue": "Step 3: Emphasize what happens when the variables drop out entirely.",
+              "easy_analogy": "Finding out your weighing scale reads 0 equals 0 when empty versus a broken error reading.",
+              "search_image_query": "infinite and no solution algebraic check",
+              "search_video_query": "animated short video special cases linear equations"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of substitution like swapping an ingredient in your kitchen recipe: you take the exact value of one variable from equation one and plug it straight into equation two to clear out the clutter.",
+            "simple_rule_of_thumb": "Always isolate the variable with a coefficient of 1 or -1 first to avoid messy fractions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -475,14 +590,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Coefficient Equalisation & Sign Rule",
+              "diagram_title": "Word-Problem Blueprint Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Reference Table",
+              "what_to_make": "5-row Word-Problem Blueprint Table covering Two-digit (10x + y), Fraction (x/y), Age (x ± t), Currency notes, and Fixed-day library charges.",
+              "what_to_explain": "Use this master blueprint table to translate tricky word sentences directly into algebraic equations.",
+              "timing_and_cue": "Step 2: Reference this blueprint before solving word problems",
+              "easy_analogy": "Translating English sentences directly into a computer programming syntax.",
+              "search_image_query": "word problems linear equations table",
+              "search_video_query": "animated short video elimination method word problems"
+            },
+            {
               "concept_title": "Two-Digit Number & Reversed-Digit Modelling (10x + y vs 10y + x)",
               "preferred_tool": "draw_table",
               "search_image_query": "linear equations word problems translation table",
               "search_video_query": "elimination method word problems class 10",
               "diagram_type": "table",
-              "what_to_make": "5-row Word-Problem Blueprint Table: Two-digit (10x + y), Fraction (x/y), Age (x ± t), Currency notes (x + y = N, 50x + 100y = T), Fixed + extra days (x + (d − 3)y = C)."
+              "what_to_make": "5-row Word-Problem Blueprint Table: Two-digit (10x + y), Fraction (x/y), Age (x ± t), Currency notes (x + y = N, 50x + 100y = T), Fixed + extra days (x + (d − 3)y = C).",
+              "diagram_title": "Word-Problem Blueprint Table",
+              "what_to_explain": "Use this master blueprint table to translate tricky word sentences directly into algebraic equations.",
+              "timing_and_cue": "Step 2: Reference this blueprint before solving word problems",
+              "easy_analogy": "Translating English sentences directly into a computer programming syntax."
+            },
+            {
+              "concept_title": "Ratio, Currency-Note & Fixed-Threshold Word Problems",
+              "diagram_title": "Currency and Library Problem Model",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Structured breakdown table for fixed charges and variable per-day library or taxi rates.",
+              "what_to_explain": "Separate the fixed base fee from the variable per-day charges so you can set up x + (n - fixed)y = Total effortlessly.",
+              "timing_and_cue": "Step 3: Solve a full 4-mark library charge problem using this structured table.",
+              "easy_analogy": "Standard cab fare with a fixed base drop charge plus per-kilometer running rates.",
+              "search_image_query": "library charge word problem linear equations",
+              "search_video_query": "animated short video word problems taxi library charges"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Elimination is just like balancing a weighing scale by adding or removing exact weights from both sides until one variable completely cancels out, leaving you easily with the other.",
+            "simple_rule_of_thumb": "Match the coefficients using LCM first; if signs are the same, subtract the equations; if signs are opposite, add them.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -125,7 +125,8 @@
               "State contradiction with irrationality of √2"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Real Numbers Chapter\"] --> B[\"Session 1: FTA, HCF, LCM\"] \n  A --> C[\"Session 2: Irrationality Proofs\"]\n  B --> B1[\"Unique Prime Factorisation\"]\n  B --> B2[\"Exponent Rules HCF & LCM\"]\n  B --> B3[\"Two-Number Product Identity\"]\n  B --> B4[\"Trailing-Zero Test\"]\n  C --> C1[\"Prime Divisibility Property\"]\n  C --> C2[\"Contradiction Proof for \\u221ap\"]\n  C --> C3[\"Isolation Method for Surds\"]"
       },
       "modules": [
         {
@@ -290,7 +291,11 @@
               "search_image_query": "prime factor tree 32760 diagram",
               "search_video_query": "fundamental theorem of arithmetic class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Draw the binary factor tree of 32760 branching top-down: 32760 → (2, 16380) → (2, 8190) → (2, 4095) → (3, 1365) → (3, 455) → (5, 91) → (7, 13), highlighting all leaf nodes as prime factors giving 2³ × 3² × 5 × 7 × 13."
+              "what_to_make": "Draw the binary factor tree of 32760 branching top-down: 32760 → (2, 16380) → (2, 8190) → (2, 4095) → (3, 1365) → (3, 455) → (5, 91) → (7, 13), highlighting all leaf nodes as prime factors giving 2³ × 3² × 5 × 7 × 13.",
+              "diagram_title": "Binary Factor Tree of 32760",
+              "what_to_explain": "Notice how we keep dividing by the smallest prime until only prime leaves remain at the bottom!",
+              "timing_and_cue": "Step 1: Draw binary branches downward to build intuition before writing powers.",
+              "easy_analogy": "Like a family tree where every ultimate descendant is an unbreakable prime ancestor."
             },
             {
               "concept_title": "Exponent Rules for HCF and LCM",
@@ -298,7 +303,23 @@
               "search_image_query": "HCF LCM prime factorisation table",
               "search_video_query": "HCF LCM prime factorisation class 10",
               "diagram_type": "table",
-              "what_to_make": "Create a side-by-side comparison table for 6 = 2¹ × 3¹, 72 = 2³ × 3², and 120 = 2³ × 3¹ × 5¹ showing Prime Factor, Powers, Common?, Min Exponent (HCF = 6), Max Exponent (LCM = 360)."
+              "what_to_make": "Create a side-by-side comparison table for 6 = 2¹ × 3¹, 72 = 2³ × 3², and 120 = 2³ × 3¹ × 5¹ showing Prime Factor, Powers, Common?, Min Exponent (HCF = 6), Max Exponent (LCM = 360).",
+              "diagram_title": "Min and Max Exponent Comparison",
+              "what_to_explain": "HCF grabs the smallest power present in all numbers, while LCM grabs the absolute highest power seen anywhere.",
+              "timing_and_cue": "Step 2: Compare prime columns side by side to pick powers safely.",
+              "easy_analogy": "HCF is like a strict club where everyone must share the minimum item; LCM is a grand party welcoming the maximum contribution from anyone."
+            },
+            {
+              "concept_title": "Two-Number Product Relation & Its Three-Number Limitation",
+              "diagram_title": "Two-Number Identity vs Three-Number Failure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph comparing two-number product equality line versus three-number disparity points.",
+              "what_to_explain": "HCF x LCM equals the product of numbers strictly for two integers, but fails completely for three or more numbers.",
+              "timing_and_cue": "Step 3: Plot validation check to warn students against common board traps.",
+              "easy_analogy": "A two-person partnership contract works smoothly, but adding a third person breaks the simple two-way balance equation.",
+              "search_image_query": "hcf times lcm equals product of numbers",
+              "search_video_query": "animated short video hcf and lcm identity"
             },
             {
               "concept_title": "Prime Factor Test for Numbers Ending in Zero (aⁿ)",
@@ -306,9 +327,18 @@
               "search_image_query": "number ending with digit zero flowchart",
               "search_video_query": "check whether 6ⁿ ends with 0",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision tree: Prime factorise base a of aⁿ → Contains both 2 and 5? YES → Divisible by 10 → Ends with 0; NO → By FTA uniqueness, never ends with 0 (e.g., 4ⁿ = 2²ⁿ, 6ⁿ = 2ⁿ × 3ⁿ)."
+              "what_to_make": "Decision tree: Prime factorise base a of aⁿ → Contains both 2 and 5? YES → Divisible by 10 → Ends with 0; NO → By FTA uniqueness, never ends with 0 (e.g., 4ⁿ = 2²ⁿ, 6ⁿ = 2ⁿ × 3ⁿ).",
+              "diagram_title": "Trailing Zero Decision Tree",
+              "what_to_explain": "For any number to end in zero, its prime factors must mandatorily contain both 2 and 5 because 10 equals 2 times 5.",
+              "timing_and_cue": "Step 1: Draw flowchart before solving problems like 4\\u207f or 6\\u207f.",
+              "easy_analogy": "A lock needs both key teeth (2 and 5) to open the zero door; missing either means the door stays shut."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of prime factorisation like breaking down any sweet box into individual fundamental laddoos and jalebis. Just like every mithai mix has a unique recipe of base ingredients, every composite number breaks down into a fixed set of prime building blocks no matter how you split it!",
+            "simple_rule_of_thumb": "Composite number = Unique product of primes. HCF takes lowest powers, LCM takes highest powers!",
+            "board_flow": "Step 1 Visual factor tree -> Step 2 Core prime exponent rule -> Step 3 Example check with HCF x LCM = a x b"
+          }
         },
         {
           "order_index": 2,
@@ -435,12 +465,28 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Prime Divisibility Property (Theorem 1.2)",
+              "diagram_title": "Theorem 1.2 Logic Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Prime p divides a\\u00b2\"] --> B[\"p is a prime factor of a\\u00b2\"]\n  B --> C[\"By FTA uniqueness, prime factors of a\\u00b2 are twice the prime factors of a\"]\n  C --> D[\"Therefore p must divide a\"]",
+              "what_to_explain": "If a prime divides a squared number, it must already be hiding inside the original unsquared number.",
+              "timing_and_cue": "Step 1: Establish this core theorem before touching any radical proofs.",
+              "easy_analogy": "If a building blueprint contains a secret pillar in the squared floor plan, that pillar must exist in the single room layout too.",
+              "search_image_query": "prime divisibility theorem mathematics",
+              "search_video_query": "animated short video theorem prime divides a squared"
+            },
+            {
               "concept_title": "Direct Contradiction Proof for √p (p prime)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "proof by contradiction root 2 flowchart",
               "search_video_query": "prove root 2 is irrational class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "Linear proof flowchart for √p: [Assume √p = a/b, HCF(a, b) = 1] → [Square: pb² = a²] → [p divides a² → Theorem 1.2 → p divides a] → [Let a = pc → b² = pc²] → [p divides b] → [CONTRADICTION: common factor p] → [√p is irrational]."
+              "what_to_make": "Linear proof flowchart for √p: [Assume √p = a/b, HCF(a, b) = 1] → [Square: pb² = a²] → [p divides a² → Theorem 1.2 → p divides a] → [Let a = pc → b² = pc²] → [p divides b] → [CONTRADICTION: common factor p] → [√p is irrational].",
+              "diagram_title": "Proof Flowchart for \\u221ap",
+              "what_to_explain": "We assumed coprimality, but landed on both a and b sharing common prime p, proving our assumption wrong.",
+              "timing_and_cue": "Step 2: Walk through each box step-by-step so students master the board writing template.",
+              "easy_analogy": "Like stepping on your own shoelaces; the assumption trips over itself and collapses."
             },
             {
               "concept_title": "Isolation Method for Composite Irrationals (a ± b√p, b√p)",
@@ -448,9 +494,18 @@
               "search_image_query": "irrationality proof rearrangement template table",
               "search_video_query": "prove 3 plus 2 root 5 irrational",
               "diagram_type": "table",
-              "what_to_make": "3-row template table with columns: Expression, Assume Rational (= a/b), Isolated Radical Equation, Contradiction Statement for 5 − √3, 3 + 2√5, and 1/√2."
+              "what_to_make": "3-row template table with columns: Expression, Assume Rational (= a/b), Isolated Radical Equation, Contradiction Statement for 5 − √3, 3 + 2√5, and 1/√2.",
+              "diagram_title": "Surd Isolation Template Table",
+              "what_to_explain": "Isolate the stubborn radical on one side and put all safe rational fractions on the other to expose the contradiction instantly.",
+              "timing_and_cue": "Step 3: Use this table template to solve all composite surd questions in board exams.",
+              "easy_analogy": "Quarantine the troublesome germ (the surd) all by itself on one side of the room away from healthy rationals."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine proving someone is innocent by assuming they are guilty, tracking their steps until logic completely breaks down into an impossible contradiction. That is how we prove surds like \\u221a2 are stubbornly irrational!",
+            "simple_rule_of_thumb": "Assume rational a/b in simplest form, square it, find a common factor contradiction, and conclude irrationality!",
+            "board_flow": "Step 1 Contradiction setup -> Step 2 Theorem 1.2 application -> Step 3 Final absurd conclusion"
+          }
         }
       ]
     }

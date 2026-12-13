@@ -34,7 +34,13 @@
           "GST & GST Council",
           "Chambers of Commerce (FICCI, CII, ASSOCHAM)"
         ],
-        "summary_60s": "Internal trade is buying and selling of goods and services within a nation's geographical boundaries, settled in domestic legal tender with no customs or import duty. It divides into Wholesale Trade (bulk buying for resale or intermediate use, creating time and place utility and relieving manufacturers and retailers of storage, credit, and market risks) and Retail Trade (selling small quantities directly to ultimate consumers). Retailers are classified into Itinerant Retailers (no fixed place: peddlers and hawkers, market traders, street traders, cheap jacks) and Fixed Shop Retailers (small: general stores, speciality shops, street stall holders, second-hand goods shops, single line stores; large: departmental stores, chain stores/multiple shops, mail order houses via VPP, consumer cooperative stores, super markets, and vending machines). GST (launched July 1, 2017 under 'One Nation, One Tax') replaced 17 indirect taxes and 23 cesses with destination-based CGST, SGST, and IGST across 5%, 12%, 18%, and 28% slabs, governed by the GST Council. Chambers of Commerce (ASSOCHAM, CII, FICCI) promote internal trade by harmonising taxes, improving interstate transport, and enforcing weights, measures, and brand protection.",
+        "summary_60s": [
+          "Internal trade is buying and selling of goods and services within a nation's geographical boundaries, settled in domestic legal tender with no customs or import duty.",
+          "It divides into Wholesale Trade (bulk buying for resale or intermediate use, creating time and place utility and relieving manufacturers and retailers of storage, credit, and market risks) and Retail Trade (selling small quantities directly to ultimate consumers).",
+          "Retailers are classified into Itinerant Retailers (no fixed place: peddlers and hawkers, market traders, street traders, cheap jacks) and Fixed Shop Retailers (small: general stores, speciality shops, street stall holders, second-hand goods shops, single line stores; large: departmental stores, chain stores/multiple shops, mail order houses via VPP, consumer cooperative stores, super markets, and vending machines).",
+          "GST (launched July 1, 2017 under 'One Nation, One Tax') replaced 17 indirect taxes and 23 cesses with destination-based CGST, SGST, and IGST across 5%, 12%, 18%, and 28% slabs, governed by the GST Council.",
+          "Chambers of Commerce (ASSOCHAM, CII, FICCI) promote internal trade by harmonising taxes, improving interstate transport, and enforcing weights, measures, and brand protection."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between Departmental Stores and Multiple Shops (Chain Stores) on any five bases.",
@@ -60,7 +66,8 @@
             "pdf_page": 17,
             "answer": "Consumer cooperative stores buy in bulk directly from manufacturers or wholesalers, eliminating middlemen and passing lower prices and quality goods to members. Limitations include: (i) lack of initiative among honorary managers, (ii) shortage of funds due to limited membership, (iii) lack of regular patronage by members, and (iv) lack of business training among managers."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Internal Trade Chapter\"] --> B[\"Module 1: Wholesale Trade\"]\nA --> C[\"Module 2: Retail Trade & Itinerant\"]\nA --> D[\"Module 3: Large-Scale Retail & GST\"]\nB --> B1[\"Meaning of Internal Trade\"]\nB --> B2[\"Wholesale vs Retail\"]\nB --> B3[\"Services to Manufacturers & Retailers\"]\nC --> C1[\"Retailer Services\"]\nC --> C2[\"Terms of Trade\"]\nC --> C3[\"Itinerant & Small Fixed Retailers\"]\nD --> D1[\"Departmental & Chain Stores\"]\nD --> D2[\"Mail Order & Super Markets\"]\nD --> D3[\"Goods and Services Tax GST\"]\nD --> D4[\"Chambers of Commerce\"]"
       },
       "modules": [
         {
@@ -185,6 +192,73 @@
             "Define internal trade and state why customs/import duty is not levied on it.",
             "Distinguish wholesale trade from retail trade based on quantity and buyer type.",
             "Recall all 7 services of wholesalers to manufacturers and 5 services to retailers with NCERT keywords."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a massive wholesale sabzi Mandi in Delhi gathers truckloads of vegetables from farmers and distributes them in smaller crates to local neighborhood pushcart vendors, internal trade operates within our national borders without any customs clearance hassle. Wholesalers act as the massive shock-absorbers of the supply chain.",
+            "simple_rule_of_thumb": "Internal trade = Buying and selling within national borders in domestic currency using no import duties.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning of Trade & Internal Trade (No Customs/Import Duty, Domestic Legal Tender)",
+              "diagram_title": "Scope of Internal Trade",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Internal Trade\"] --> B[\"Within Country Boundaries\"]\nA --> C[\"Settled in Domestic Currency\"]\nA --> D[\"No Customs Duty Paid\"]",
+              "what_to_explain": "Notice how goods never cross international borders, eliminating import paperwork entirely.",
+              "timing_and_cue": "Step 1: Draw before definitions to ground concept",
+              "easy_analogy": "Buying mangoes from Maharashtra inside UP using Indian Rupees.",
+              "search_image_query": "domestic market warehouse india",
+              "search_video_query": "animated short video internal trade meaning"
+            },
+            {
+              "concept_title": "Wholesale Trade vs Retail Trade",
+              "diagram_title": "Wholesale vs Retail Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Feature | Wholesale Trade | Retail Trade\nRow 1: Scale | Bulk quantities | Small quantities\nRow 2: Customers | Retailers/Industrial users | Ultimate consumers\nRow 3: Link | Between producer and retailer | Between wholesaler and consumer",
+              "what_to_explain": "Look at how the wholesaler bridges the gap in massive bulk, whereas the retailer deals directly with end users.",
+              "timing_and_cue": "Step 2: Contrast both distinct supply chain tiers",
+              "easy_analogy": "Buying 100 sacks of wheat from a mandi versus buying 5 kg atta packet from local kirana.",
+              "search_image_query": "wholesale market vs retail store",
+              "search_video_query": "animated short video wholesale and retail trade"
+            },
+            {
+              "concept_title": "Time Utility & Place Utility Created by Wholesalers",
+              "diagram_title": "Utilities Created by Wholesalers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Production\"] --> B[\"Wholesaler Storage\"]\nB --> C[\"Time Utility (Available later)\"]\nB --> D[\"Place Utility (Transported to markets)\"]",
+              "what_to_explain": "Wholesalers store goods to create time utility and shift them geographically to create place utility.",
+              "timing_and_cue": "Step 1: Draw utility creation flowchart",
+              "easy_analogy": "Stroing winter woolens in summer warehouses until cold weather arrives.",
+              "search_image_query": "warehouse logistics storage india",
+              "search_video_query": "animated short video time and place utility"
+            },
+            {
+              "concept_title": "Services of Wholesalers to Manufacturers (7 Services)",
+              "diagram_title": "Manufacturer Services by Wholesalers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Wholesaler\"] --> B[\"Large Scale Production\"]\nA --> C[\"Bearing Risk\"]\nA --> D[\"Financial Assistance\"]\nA --> E[\"Expert Advice\"]\nA --> F[\"Storage & Grading\"]",
+              "what_to_explain": "See how wholesalers take away the heavy lifting of financing, warehousing, and risk-bearing from manufacturers.",
+              "timing_and_cue": "Step 1: Map out the 7 key services provided upstream",
+              "easy_analogy": "A distributor taking the headache of inventory management off a mobile phone maker.",
+              "search_image_query": "business distribution network india",
+              "search_video_query": "animated short video wholesaler services to manufacturer"
+            },
+            {
+              "concept_title": "Services of Wholesalers to Retailers (5 Services)",
+              "diagram_title": "Retailer Services by Wholesalers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Wholesaler\"] --> B[\"Readily Available Stock\"]\nA --> C[\"Credit Facilities\"]\nA --> D[\"Marketing Support\"]\nA --> E[\"Risk Sharing\"]\nA --> F[\"Specialized Knowledge\"]",
+              "what_to_explain": "Notice how small retailers do not need to block massive capital thanks to wholesaler credit and stock availability.",
+              "timing_and_cue": "Step 1: Map downstream services to small shopkeepers",
+              "easy_analogy": "Local kirana store getting 15-day credit from the wholesale distributor.",
+              "search_image_query": "retail store owner shopkeeper india",
+              "search_video_query": "animated short video wholesaler services to retailer"
+            }
           ]
         },
         {
@@ -319,6 +393,73 @@
             "Explain all 5 services of retailers to manufacturers/wholesalers and 6 services to consumers.",
             "Differentiate the 4 types of itinerant retailers and 5 types of small fixed-shop retailers.",
             "Define COD, FoB/FOR, CIF, and E&OE accurately."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of your neighborhood corner kirana store owner or the weekly Sunday vegetable hawker who brings goods right to your doorstep. They represent the final frontier of retail trade, solving the last-mile connectivity problem just like blinkit or Zepto do digitally!",
+            "simple_rule_of_thumb": "Retailer = Final link between intermediaries and ultimate consumers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Retailer as Final Stage in Distribution",
+              "diagram_title": "Distribution Chain Final Stage",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Manufacturer\"] --> B[\"Wholesaler\"]\nB --> C[\"Retailer\"]\nC --> D[\"Consumer\"]",
+              "what_to_explain": "Trace the path from producer down to the final consumer where the retailer stands right at the finish line.",
+              "timing_and_cue": "Step 1: Trace complete supply chain endpoint",
+              "easy_analogy": "The last runner in a relay race handing the baton to the customer.",
+              "search_image_query": "retail store checkout counter india",
+              "search_video_query": "animated short video retail trade distribution channel"
+            },
+            {
+              "concept_title": "Services of Retailers to Manufacturers/Wholesalers (5 Services) & Consumers (6 Services)",
+              "diagram_title": "Retailer Dual Services",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Target Group | Key Services Offered\nRow 1: Manufacturers/Wholesalers | Helps distribute goods, personal selling, collecting market information, bearing risks\nRow 2: Consumers | Regular stock availability, wide variety, credit facilities, guidance and home delivery",
+              "what_to_explain": "Observe how retailers serve both ends of the supply chain simultaneously like a two-way mirror.",
+              "timing_and_cue": "Step 2: Compare upstream vs downstream retailer benefits",
+              "easy_analogy": "A bridge that lets traffic flow smoothly in both directions.",
+              "search_image_query": "supermarket shopper consumer india",
+              "search_video_query": "animated short video functions of a retailer"
+            },
+            {
+              "concept_title": "Terms of Trade: COD, FoB/FOR, CIF, E&OE",
+              "diagram_title": "Commercial Trade Terms Glossary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Term | Full Form | Meaning / Implication\nRow 1: COD | Cash on Delivery | Payment made when goods arrive\nRow 2: FoB/FOR | Free on Board / Free on Rail | Seller pays loading expenses up to transport point\nRow 3: CIF | Cost, Insurance, and Freight | Price includes item cost, marine insurance, and freight charges\nRow 4: E&OE | Errors and Omissions Excepted | Disclaimer for clerical mistakes in invoices",
+              "what_to_explain": "These acronyms form the legal language of commercial contracts on every invoice.",
+              "timing_and_cue": "Step 1: Break down invoice shorthand terms",
+              "easy_analogy": "Decoding shipping tags on Amazon orders.",
+              "search_image_query": "commercial invoice shipping document",
+              "search_video_query": "animated short video terms of trade commercial abbreviations"
+            },
+            {
+              "concept_title": "Itinerant Retailers: Peddlers & Hawkers, Market Traders, Street Traders, Cheap Jacks",
+              "diagram_title": "Itinerant Retailer Categories",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Itinerant Retailers (No Fixed Shop)\"] --> B[\"Peddlers & Hawkers (Move on foot/cycle)\"]\nA --> C[\"Market Traders (Periodic market days)\"]\nA --> D[\"Street Traders (Busy street corners)\"]\nA --> E[\"Cheap Jacks (Independent temporary shops)\"]",
+              "what_to_explain": "These merchants lack fixed establishments and move dynamically to where customers gather.",
+              "timing_and_cue": "Step 1: Classify mobile merchants without permanent stores",
+              "easy_analogy": "The vegetable cart vendor moving down your residential lane every morning.",
+              "search_image_query": "street vendor hawker india",
+              "search_video_query": "animated short video itinerant retailers types"
+            },
+            {
+              "concept_title": "Fixed Shop Small Retailers: General Stores, Speciality Shops, Street Stall Holders, Second-hand Goods Shops, Single Line Stores",
+              "diagram_title": "Small Fixed-Shop Retail Formats",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fixed Shop Small Retailers\"]\nAI[\"General Stores\"]\nAII[\"Speciality Shops\"]\nAIII[\"Street Stall Holders\"]\nAIV[\"Second-hand Goods Shops\"]\nAV[\"Single Line Stores\"]\nA --> AI\nA --> AII\nA --> AIII\nA --> AIV\nA --> AV",
+              "what_to_explain": "Unlike mobile vendors, these small merchants operate from permanent little shops in local markets.",
+              "timing_and_cue": "Step 1: Outline small brick-and-mortar storefronts",
+              "easy_analogy": "The local stationery or chemist shop in your neighborhood market block.",
+              "search_image_query": "local kirana general store india",
+              "search_video_query": "animated short video small fixed shop retailers"
+            }
           ]
         },
         {
@@ -460,6 +601,97 @@
             "Explain the working, merits, and limitations of Mail Order Houses, Consumer Cooperatives, Super Markets, and Vending Machines.",
             "Describe GST's destination-based mechanism, 4 tax slabs, CGST/SGST/IGST split, and GST Council voting rules.",
             "List the 8 areas where Chambers of Commerce promote internal trade."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a massive departmental store like Shoppers Stop or a chain store like Reliance Smart where you can buy everything from groceries to designer clothes under one roof, while GST smoothly unites India under 'One Nation, One Tax'.",
+            "simple_rule_of_thumb": "Large scale retail achieves economies of scale; GST eliminates cascading tax burdens.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Departmental Stores: Features, Advantages, Limitations",
+              "diagram_title": "Departmental Store Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Departmental Store\"]\nB[\"Features: Centralized, Wide Variety\"]\nC[\"Advantages: Convenience, Economies of Scale\"]\nD[\"Limitations: High Operating Cost, Lack of Personal Touch\"]\nA --> B\nA --> C\nA --> D",
+              "what_to_explain": "Multiple departments housed under one unified roof providing ultimate shopping convenience.",
+              "timing_and_cue": "Step 1: Map pros and cons of multi-department buildings",
+              "easy_analogy": "A giant multi-story shopping mall where every floor sells a completely different category.",
+              "search_image_query": "department store interior retail india",
+              "search_video_query": "animated short video departmental stores features advantages"
+            },
+            {
+              "concept_title": "Chain Stores (Multiple Shops): Features, Advantages, Limitations",
+              "diagram_title": "Chain Store Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Head Office / Central Warehouse\"]\nA --> B[\"Branch 1: Mumbai\"]\nA --> C[\"Branch 2: Delhi\"]\nA --> D[\"Branch 3: Bengaluru\"]\nE[\"Features: Uniform Pricing, Centralized Buying\"]\nF[\"Advantages: No Bad Debts, Low Advertising Cost\"]",
+              "what_to_explain": "Identical shops spread across different cities selling standardized products under centralized ownership.",
+              "timing_and_cue": "Step 1: Show decentralized branches controlled by central office",
+              "easy_analogy": "McDonald's or Bata shoe outlets spread across every major city street with identical interiors.",
+              "search_image_query": "retail chain store franchise india",
+              "search_video_query": "animated short video chain stores multiple shops"
+            },
+            {
+              "concept_title": "Departmental Stores vs Multiple Shops (7 Bases of Comparison)",
+              "diagram_title": "Departmental Stores vs Multiple Shops",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Basis | Departmental Stores | Multiple Shops (Chain Stores)\nRow 1: Location | Central city location | Residential / Local market areas\nRow 2: Variety | Wide range of products | Specialized narrow range\nRow 3: Services Offered | High customer service | Limited or cash-only service\nRow 4: Pricing | Uniform pricing not guaranteed | Strictly uniform standardized prices",
+              "what_to_explain": "Compare how departmental stores focus on variety at central locations, while chain stores focus on standardized identical outlets everywhere.",
+              "timing_and_cue": "Step 2: Contrast multi-department setup with multi-branch chain setup",
+              "easy_analogy": "A massive central hypermarket versus neighborhood Bata shoe showrooms.",
+              "search_image_query": "shopping mall department store vs retail chain",
+              "search_video_query": "animated short video difference between departmental store and multiple shops"
+            },
+            {
+              "concept_title": "Mail Order Houses (VPP, Suitable Products, Merits & Demerits)",
+              "diagram_title": "Mail Order Business Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Catalog / Advertisement\"]\nB[\"Customer Order via VPP\"]\nC[\"Postal / Courier Dispatch\"]\nD[\"Merits: Low Capital, No Middlemen\"]\nE[\"Demerits: No Personal Inspection, Fraud Risk\"]\nA --> B\nB --> C\nC --> D\nC --> E",
+              "what_to_explain": "Transactions conducted entirely through mail, catalogs, or Value Payable Post without face-to-face contact.",
+              "timing_and_cue": "Step 1: Trace postal order transaction lifecycle",
+              "easy_analogy": "Traditional mail-order catalog shopping before e-commerce apps like Amazon existed.",
+              "search_image_query": "mail order parcel delivery india",
+              "search_video_query": "animated short video mail order houses vpp"
+            },
+            {
+              "concept_title": "Consumer Cooperative Stores & Super Markets & Vending Machines",
+              "diagram_title": "Modern Retail Formats",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Format | Core Principle | Key Advantage\nRow 1: Consumer Cooperative | Formed, owned, and run by consumers themselves | Eliminates middlemen profit, low prices\nRow 2: Super Markets | Large self-service stores for food and groceries | Huge variety, economy, no salesmen pressure\nRow 3: Vending Machines | Coin or token operated automatic dispensing | 24/7 availability without staff",
+              "what_to_explain": "These innovative retail formats leverage cooperation, self-service, and automation.",
+              "timing_and_cue": "Step 1: Compare cooperative ownership, supermarkets, and vending tech",
+              "easy_analogy": "Buying cold drinks from an automatic metro station vending machine.",
+              "search_image_query": "supermarket interior grocery store india",
+              "search_video_query": "animated short video consumer cooperatives and supermarkets"
+            },
+            {
+              "concept_title": "GST: One Nation One Tax, CGST/SGST/IGST, 4 Tax Slabs, GST Council",
+              "diagram_title": "GST Structure & Slabs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Goods and Services Tax GST\"]\nA --> B[\"Intrastate: CGST + SGST\"]\nA --> C[\"Interstate: IGST\"]\nA --> D[\"Tax Slabs: 5%, 12%, 18%, 28%\"]\nA --> E[\"Governed by GST Council\"]\nF[\"One Nation One Tax Goal\"]",
+              "what_to_explain": "GST replaced cascading indirect taxes with a unified destination-based tax system across four slabs.",
+              "timing_and_cue": "Step 1: Map CGST, SGST, IGST and tax slab breakdown",
+              "easy_analogy": "Paying one uniform tax bill across state borders during a road trip.",
+              "search_image_query": "goods and services tax gst india",
+              "search_video_query": "animated short video GST tax slabs CGST SGST IGST"
+            },
+            {
+              "concept_title": "Role of Chambers of Commerce & Industry (ASSOCHAM, CII, FICCI)",
+              "diagram_title": "Chambers of Commerce Functions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Chambers of Commerce (FICCI, CII, ASSOCHAM)\"]\nA --> B[\"Policy Advocacy & Representation\"]\nA --> C[\"Trade Promotion & Fairs\"]\nA --> D[\"Arbitration & Dispute Resolution\"]\nA --> E[\"Business Information & Advisory\"]",
+              "what_to_explain": "These apex business associations act as the voice of industry, lobbying governments and promoting trade.",
+              "timing_and_cue": "Step 1: Outline apex business lobbying and trade promotion roles",
+              "easy_analogy": "A trade union protecting the collective business interests of all merchants.",
+              "search_image_query": "federation of indian chambers of commerce and industry",
+              "search_video_query": "animated short video role of chambers of commerce"
+            }
           ]
         }
       ]

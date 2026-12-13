@@ -1,0 +1,1003 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Organic Chemistry – Some Basic Principles and Techniques",
+      "session_count": 4,
+      "ncert_pdf_filename": "kech202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 11,
+        "high_yield_tags": [
+          "Hybridisation & σ/π Bonds",
+          "IUPAC Nomenclature & Isomerism",
+          "Electronic Effects & Carbocation Stability",
+          "Lassaigne's Test & Purification",
+          "Dumas, Kjeldahl & Carius Numericals"
+        ],
+        "summary_60s": [
+          "Carbon's catenation and sp³, sp², sp hybridisation govern bond length, bond enthalpy, and electronegativity (sp > sp² > sp³ due to higher s-character).",
+          "IUPAC naming follows longest carbon chain, lowest locant rule, and functional group priority (-COOH > -SO₃H > -COOR > -COCl > -CONH₂ > -CN > -CHO > >C=O > -OH > -NH₂ > C=C > C≡C).",
+          "Structural isomerism includes chain, position, functional group, and metamerism; stereoisomerism covers geometrical and optical isomerism.",
+          "Reaction mechanisms depend on heterolytic/homolytic cleavage, nucleophiles/electrophiles, and electronic effects: permanent (inductive, resonance, hyperconjugation) and temporary (electromeric).",
+          "Purification uses sublimation, crystallisation, distillation (simple, fractional, reduced pressure, steam), differential extraction, and chromatography (Rf = x ÷ y).",
+          "Qualitative detection uses Lassaigne's sodium fusion extract (N, S, X), while quantitative estimation uses Liebig's (C, H), Dumas/Kjeldahl (N), and Carius (X, S) methods."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Arrange the following carbocations in increasing order of stability and name the effect responsible: CH₃⁺, (CH₃)₃C⁺, CH₃CH₂⁺, (CH₃)₂CH⁺.",
+            "answer": "CH₃⁺ < CH₃CH₂⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺. Stability increases due to +I (inductive) effect and hyperconjugation (number of α-C–H bonds: 0, 3, 6, and 9 respectively).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for correct stability order; 0.5 mark for naming inductive effect and hyperconjugation."
+          },
+          {
+            "question": "Why is nitric acid added to sodium fusion extract before adding silver nitrate for testing halogens?",
+            "answer": "To decompose sodium cyanide (NaCN) and sodium sulphide (Na₂S) formed during Lassaigne's test into volatile HCN and H₂S; otherwise they react with AgNO₃ to give precipitates that interfere with the halogen test.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for decomposing NaCN/Na₂S; 0.5 mark for preventing interference with AgNO₃."
+          },
+          {
+            "question": "How many σ and π bonds are present in HC≡C–CH=CH–CH₃?",
+            "answer": "10 σ bonds (4 C–C σ bonds and 6 C–H σ bonds) and 3 π bonds (1 π bond in C=C and 2 π bonds in C≡C).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 10 σ bonds; 0.5 mark for 3 π bonds."
+          },
+          {
+            "question": "Which is more stable: O₂NCH₂CH₂O⁻ or CH₃CH₂O⁻? Give reason.",
+            "answer": "O₂NCH₂CH₂O⁻ is more stable because the strongly electron-withdrawing –NO₂ group exerts a –I effect, dispersing the negative charge on oxygen, whereas –CH₃ exerts a +I effect that intensifies the negative charge.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for identifying O₂NCH₂CH₂O⁻; 0.5 mark for –I effect dispersal of negative charge."
+          },
+          {
+            "question": "Name a suitable technique to separate: (a) glycerol from spent-lye in soap industry, and (b) aniline from an aniline–water mixture.",
+            "answer": "(a) Distillation under reduced pressure (vacuum distillation), as glycerol decomposes at its normal boiling point. (b) Steam distillation, as aniline is steam volatile and immiscible with water.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for distillation under reduced pressure; 0.5 mark for steam distillation."
+          },
+          {
+            "question": "What colour is obtained in Lassaigne's test when both nitrogen and sulphur are present in an organic compound, and which species causes it?",
+            "answer": "Blood red colour due to the formation of [Fe(SCN)]²⁺ from sodium thiocyanate (NaSCN) reacting with Fe³⁺ ions.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for blood red colour; 0.5 mark for [Fe(SCN)]²⁺ or NaSCN."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Organic Chemistry Basics\"]\n  A --> B[\"Module 1: Tetravalence, Hybridisation & Structures\"]\n  A --> C[\"Module 2: IUPAC Nomenclature & Isomerism\"]\n  A --> D[\"Module 3: Reaction Mechanisms & Electronic Effects\"]\n  A --> E[\"Module 4: Purification & Elemental Analysis\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Tetravalence, Hybridisation, Structural Representations & Classification",
+          "description": "This session covers carbon's catenation, hybridisation (sp³, sp², sp), π-bond characteristics, and how hybridisation governs bond length, bond strength, and electronegativity. It also builds fluency in converting between complete, condensed, bond-line, and 3D wedge-and-dash structures and classifying organic compounds.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "sp³, sp², sp hybridisation and s-character effects on bond length and electronegativity",
+            "Counting σ and π bonds and restricted rotation around C=C double bonds",
+            "Complete, condensed, bond-line, and 3D wedge-and-dash structural formulas",
+            "Classification of organic compounds: acyclic, alicyclic, aromatic (benzenoid, non-benzenoid, heterocyclic), functional groups, and homologous series"
+          ],
+          "subtopics": [
+            {
+              "title": "8.1 General Introduction & Rejection of Vital Force Theory",
+              "pdf_page": 1,
+              "summary": "Carbon forms covalent bonds with itself (catenation) and H, O, N, S, P, and halogens. Berzelius's vital force theory was disproved in 1828 when F. Wöhler synthesised urea (NH₂CONH₂) from inorganic ammonium cyanate (NH₄CNO), followed by Kolbe's acetic acid (1845) and Berthelot's methane (1856)."
+            },
+            {
+              "title": "8.2 Tetravalence of Carbon & Shapes of Organic Compounds",
+              "pdf_page": 2,
+              "summary": "Carbon forms sp³ (tetrahedral, 25% s), sp² (trigonal planar, 33.3% s), and sp (linear, 50% s) hybrid orbitals. Higher s-character pulls electrons closer to the nucleus, yielding shorter, stronger bonds and higher electronegativity (sp > sp² > sp³). Sideways overlap of parallel p orbitals creates π bonds with electron density above and below the molecular plane, restricting C=C rotation and making π bonds reactive centres."
+            },
+            {
+              "title": "8.3 Structural Representations & 3D Molecular Models",
+              "pdf_page": 3,
+              "summary": "Structures are represented as complete (all dashes shown), condensed (identical groups in subscripts), or bond-line formulas (zig-zag lines where terminals are –CH₃ and junctions are carbons). Three-dimensional shapes on paper use solid wedges (towards observer), dashed wedges (away from observer), and normal lines (in-plane), alongside framework, ball-and-stick, and space-filling models."
+            },
+            {
+              "title": "8.4 Classification, Functional Groups & Homologous Series",
+              "pdf_page": 6,
+              "summary": "Organic compounds divide into acyclic (aliphatic) and cyclic (alicyclic homocyclic/heterocyclic, and aromatic benzenoid/non-benzenoid/heterocyclic). A functional group dictates chemical reactivity, and a homologous series shares a general formula with successive members differing by a –CH₂– unit."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Functional Group",
+              "definition": "An atom or a group of atoms joined to the carbon chain which is responsible for the characteristic chemical properties of the organic compounds.",
+              "si_units": "Dimensionless (structural unit)"
+            },
+            {
+              "concept": "Homologous Series",
+              "definition": "A group or a series of organic compounds each containing a characteristic functional group, represented by a general molecular formula, where successive members differ from each other in molecular formula by a –CH₂ unit.",
+              "si_units": "Molar mass difference: 14 g mol⁻¹"
+            },
+            {
+              "concept": "Bond-line Structural Formula",
+              "definition": "A structural representation in which carbon and hydrogen atoms are not shown and carbon-carbon bonds are drawn in a zig-zag fashion; terminals denote methyl (–CH₃) groups unless indicated otherwise, and line junctions denote carbon atoms bonded to the required hydrogens.",
+              "si_units": "Dimensionless (notation)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Only carbon–carbon single bonds count as σ bonds, while double or triple bonds have no σ bond.",
+              "correction": "Every covalent bond between two atoms contains exactly one σ bond. A double bond consists of 1 σ + 1 π bond, and a triple bond consists of 1 σ + 2 π bonds."
+            },
+            {
+              "misconception": "All C–C bonds in an organic molecule have the same electronegativity and bond length.",
+              "correction": "Electronegativity and bond length depend on hybridisation: sp carbon (50% s-character) is more electronegative and forms shorter, stronger bonds than sp² (33.3% s) and sp³ (25% s) carbons."
+            },
+            {
+              "misconception": "In bond-line formulas, heteroatoms like O, N, or Cl and the hydrogens attached to them are omitted.",
+              "correction": "Only carbon atoms and carbon-bound hydrogens are omitted in bond-line formulas; heteroatoms (O, N, Cl, Br) and hydrogens attached to heteroatoms (such as –OH or –NH₂) must be written explicitly."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Problem 8.1",
+              "pdf_page": 2,
+              "exact_heading": "Problem 8.1",
+              "problem": "How many σ and π bonds are present in each of the following molecules? (a) HC≡CCH=CHCH₃ (b) CH₂=C=CHCH₃",
+              "given": "Expanded structures: (a) H–C≡C–C(H)=C(H)–CH₃ (b) H₂C=C=C(H)–CH₃",
+              "formula": "Single bond = 1 σ; Double bond = 1 σ + 1 π; Triple bond = 1 σ + 2 π",
+              "substitution": "(a) Count C–C single/multiple skeletons (4 C–C σ bonds), C–H single bonds (6 C–H σ bonds), one C=C (1 π) and one C≡C (2 π). (b) Count 3 C–C σ bonds, 6 C–H σ bonds, and two C=C double bonds (2 × 1 π).",
+              "calculation": "(a) Total σ = 4 (C–C) + 6 (C–H) = 10 σ; Total π = 1 (C=C) + 2 (C≡C) = 3 π. (b) Total σ = 3 (C–C) + 6 (C–H) = 9 σ; Total π = 2 (C=C) = 2 π.",
+              "finalAnswer": "(a) 10 σ bonds (4 C–C, 6 C–H) and 3 π bonds (1 C=C, 2 C≡C); (b) 9 σ bonds (3 C–C, 6 C–H) and 2 π bonds (2 C=C)",
+              "unit": "bonds",
+              "visual_cue": "Expand every CH₃, CH₂, and CH group into explicit C–H single bonds before counting σ bonds so none are missed."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.2",
+              "pdf_page": 2,
+              "exact_heading": "Problem 8.2",
+              "problem": "What is the type of hybridisation of each carbon in the following compounds? (a) CH₃Cl, (b) (CH₃)₂CO, (c) CH₃CN, (d) HCONH₂, (e) CH₃CH=CHCN",
+              "given": "Compounds: (a) CH₃Cl, (b) CH₃–C(=O)–CH₃, (c) CH₃–C≡N, (d) H–C(=O)–NH₂, (e) CH₃–CH=CH–C≡N",
+              "formula": "Hybridisation from σ-bond count around C: 4 σ bonds → sp³; 3 σ bonds (1 π) → sp²; 2 σ bonds (2 π) → sp",
+              "substitution": "(a) C has 4 σ bonds. (b) Terminal CH₃ carbons have 4 σ; carbonyl C=O has 3 σ. (c) CH₃ carbon has 4 σ; –C≡N carbon has 2 σ. (d) Carbonyl C=O has 3 σ. (e) C4 (CH₃) has 4 σ; C3 and C2 (=CH–) have 3 σ each; C1 (–C≡N) has 2 σ.",
+              "calculation": "Assign left-to-right: (a) sp³; (b) sp³, sp², sp³; (c) sp³, sp; (d) sp²; (e) sp³, sp², sp², sp.",
+              "finalAnswer": "(a) sp³; (b) sp³ (CH₃), sp² (C=O); (c) sp³ (CH₃), sp (CN); (d) sp²; (e) sp³, sp², sp², sp",
+              "unit": "hybridisation state",
+              "visual_cue": "Count only the σ-bonded neighbours around each carbon: 4 → sp³, 3 → sp², 2 → sp."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.3",
+              "pdf_page": 2,
+              "exact_heading": "Problem 8.3",
+              "problem": "Write the state of hybridisation of carbon in the following compounds and shapes of each of the molecules: (a) H₂C=O, (b) CH₃F, (c) HC≡N.",
+              "given": "(a) Formaldehyde H₂C=O, (b) Fluoromethane CH₃F, (c) Hydrogen cyanide HC≡N",
+              "formula": "sp² → trigonal planar (120°); sp³ → tetrahedral (109.5°); sp → linear (180°)",
+              "substitution": "(a) C forms 3 σ bonds (two C–H, one C–O) and 1 π bond → sp². (b) C forms 4 σ bonds (three C–H, one C–F) → sp³. (c) C forms 2 σ bonds (one C–H, one C–N) and 2 π bonds → sp.",
+              "calculation": "Match hybridisation to VSEPR geometry: sp² gives trigonal planar, sp³ gives tetrahedral, sp gives linear.",
+              "finalAnswer": "(a) sp² hybridised carbon, trigonal planar; (b) sp³ hybridised carbon, tetrahedral; (c) sp hybridised carbon, linear",
+              "unit": "geometry",
+              "visual_cue": "Picture the 3D arrangement: 3 electron domains lie flat in a triangle, 4 form a 3D tetrahedron, 2 form a straight line."
+            },
+            {
+              "source": "NCERT Exercise 8.2",
+              "pdf_page": 37,
+              "exact_heading": "Exercises 8.2",
+              "problem": "Indicate the σ and π bonds in the following molecules: C₆H₆, C₆H₁₂, CH₂Cl₂, CH₂=C=CH₂, CH₃NO₂, HCONHCH₃",
+              "given": "Six molecules: benzene (C₆H₆), cyclohexane (C₆H₁₂), dichloromethane (CH₂Cl₂), allene (CH₂=C=CH₂), nitromethane (CH₃NO₂), and N-methylformamide (HCONHCH₃).",
+              "formula": "Total σ bonds = sum of all single bond skeletons; Total π bonds = sum of π components in double/triple bonds (note: –NO₂ has one N=O double bond).",
+              "substitution": "C₆H₆: 6 C–C σ + 6 C–H σ + 3 C=C π. C₆H₁₂: 6 C–C σ + 12 C–H σ. CH₂Cl₂: 2 C–H σ + 2 C–Cl σ. CH₂=C=CH₂: 2 C–C σ + 4 C–H σ + 2 C=C π. CH₃NO₂: 3 C–H σ + 1 C–N σ + 2 N–O σ + 1 N=O π. HCONHCH₃: 1 C–H (CHO) + 1 C–O σ + 2 C–N σ + 1 N–H σ + 3 C–H (CH₃) + 1 C=O π.",
+              "calculation": "C₆H₆: 12 σ, 3 π; C₆H₁₂: 18 σ, 0 π; CH₂Cl₂: 4 σ, 0 π; CH₂=C=CH₂: 6 σ, 2 π; CH₃NO₂: 6 σ, 1 π; HCONHCH₃: 8 σ, 1 π.",
+              "finalAnswer": "C₆H₆: 12 σ, 3 π; C₆H₁₂: 18 σ, 0 π; CH₂Cl₂: 4 σ, 0 π; CH₂=C=CH₂: 6 σ, 2 π; CH₃NO₂: 6 σ, 1 π; HCONHCH₃: 8 σ, 1 π",
+              "unit": "bonds",
+              "visual_cue": "In cyclic rings like benzene and cyclohexane, remember there are 6 C–C ring σ bonds plus all peripheral C–H σ bonds."
+            },
+            {
+              "source": "NCERT Exercise 8.6",
+              "pdf_page": 37,
+              "exact_heading": "Exercises 8.6",
+              "problem": "Draw formulas for the first five members of each homologous series beginning with the following compounds: (a) H–COOH (b) CH₃COCH₃ (c) H–CH=CH₂",
+              "given": "First members: (a) Methanoic acid HCOOH, (b) Propanone CH₃COCH₃, (c) Ethene CH₂=CH₂",
+              "formula": "Successive homologues differ by adding one –CH₂– unit (mass +14 u).",
+              "substitution": "(a) Add –CH₂– to HCOOH consecutively. (b) Add –CH₂– to CH₃COCH₃ consecutively. (c) Add –CH₂– to CH₂=CH₂ consecutively.",
+              "calculation": "(a) HCOOH, CH₃COOH, CH₃CH₂COOH, CH₃CH₂CH₂COOH, CH₃CH₂CH₂CH₂COOH. (b) CH₃COCH₃, CH₃COCH₂CH₃, CH₃COCH₂CH₂CH₃, CH₃CO(CH₂)₃CH₃, CH₃CO(CH₂)₄CH₃. (c) CH₂=CH₂, CH₃CH=CH₂, CH₃CH₂CH=CH₂, CH₃CH₂CH₂CH=CH₂, CH₃(CH₂)₃CH=CH₂.",
+              "finalAnswer": "(a) HCOOH, CH₃COOH, C₂H₅COOH, C₃H₇COOH, C₄H₉COOH; (b) CH₃COCH₃, CH₃COC₂H₅, CH₃COC₃H₇, CH₃COC₄H₉, CH₃COC₅H₁₁; (c) C₂H₄, C₃H₆, C₄H₈, C₅H₁₀, C₆H₁₂ (1-alkenes)",
+              "unit": "formulas",
+              "visual_cue": "Keep the functional group intact and lengthen the carbon chain by one –CH₂– group per step."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is rotation around a carbon–carbon double bond (C=C) restricted at room temperature?",
+              "answer": "A π bond is formed by sideways overlap of two parallel p orbitals perpendicular to the molecular plane. Rotating one CH₂ fragment relative to the other disrupts this parallel overlap and would break the π bond.",
+              "marking_scheme": "1 mark for parallel sideways overlap of p orbitals; 1 mark for disruption of overlap upon rotation."
+            },
+            {
+              "question": "Arrange sp, sp², and sp³ hybrid orbitals in decreasing order of electronegativity and explain briefly.",
+              "answer": "sp > sp² > sp³. Greater s-character (50% in sp, 33.3% in sp², 25% in sp³) holds the bonding electrons closer to the carbon nucleus, increasing electronegativity.",
+              "marking_scheme": "1 mark for correct order; 1 mark for s-character explanation."
+            },
+            {
+              "question": "Distinguish between benzenoid and non-benzenoid aromatic compounds with one NCERT example each.",
+              "answer": "Benzenoid aromatic compounds contain one or more benzene rings (e.g., benzene, aniline, naphthalene), whereas non-benzenoid aromatic compounds show aromaticity without a benzene ring (e.g., tropone).",
+              "marking_scheme": "1 mark for definition distinction; 1 mark for correct examples (aniline/naphthalene and tropone)."
+            },
+            {
+              "question": "Explain the difference between a ball-and-stick model and a space-filling model of organic molecules.",
+              "answer": "A ball-and-stick model shows both atoms (balls) and bonds (sticks/springs for C=C), whereas a space-filling model omits sticks and emphasises the relative volume occupied by each atom based on its van der Waals radius.",
+              "marking_scheme": "1 mark for ball-and-stick description; 1 mark for space-filling description (van der Waals radius)."
+            }
+          ],
+          "success_criteria": [
+            "Accurately identify sp³, sp², and sp hybridisation and count σ and π bonds in any open-chain or cyclic organic molecule.",
+            "Convert smoothly between complete, condensed, and bond-line structural formulas.",
+            "Classify organic compounds into acyclic, alicyclic, aromatic (benzenoid/non-benzenoid/heterocyclic), and homologous series."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of carbon atoms as expert Lego builders who can snap together in chains, branches, and rings using single, double, or triple bonds. Just like upgrading from a standard bicycle gear to a high-speed racing gear, changing hybridisation from sp³ to sp² and sp alters bond strength and geometry completely!",
+            "simple_rule_of_thumb": "More s-character means tighter electrons, shorter bonds, and higher electronegativity (sp > sp² > sp³).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "sp³, sp², sp hybridisation and s-character effects on bond length and electronegativity",
+              "diagram_title": "Hybridisation and s-Character Trends",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot showing trend of bond length vs electronegativity across sp³, sp², and sp hybridisations.",
+              "what_to_explain": "Notice how sp has 50% s-character, pulling the electron cloud tightly inward to make the bond shortest and strongest.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Pulling a rubber band shorter makes it tighter and harder to break, just like high s-character.",
+              "search_image_query": "carbon hybridisation sp3 sp2 sp",
+              "search_video_query": "animated short video carbon hybridisation geometry",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  3
+                ],
+                "range": [
+                  1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      3
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Counting σ and π bonds and restricted rotation around C=C double bonds",
+              "diagram_title": "Sigma and Pi Bond Overlap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Single Bond (C-C)\"] --> B[\"1 Sigma Bond\"]\n  C[\"Double Bond (C=C)\"] --> D[\"1 Sigma + 1 Pi Bond\"]\n  E[\"Triple Bond (C≡C)\"] --> F[\"1 Sigma + 2 Pi Bonds\"]",
+              "what_to_explain": "Every single bond starts with a strong head-on sigma bond, while extra parallel p-orbitals form sideways pi bonds that lock rotation.",
+              "timing_and_cue": "Show while counting bonds in an ethene molecule.",
+              "easy_analogy": "A single bond is like holding hands, while pi bonds are like wrapping arms around each other, stopping you from spinning.",
+              "search_image_query": "sigma and pi bonds overlap",
+              "search_video_query": "animated short video sigma and pi bonds"
+            },
+            {
+              "concept_title": "Complete, condensed, bond-line, and 3D wedge-and-dash structural formulas",
+              "diagram_title": "Structural Representation Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Complete, Condensed, Bond-line, and Wedge-Dash formulas with propane or butane example.",
+              "what_to_explain": "Bond-line formulas use zig-zag lines where line ends are methyl groups and corners are carbons, saving drawing time.",
+              "timing_and_cue": "Display right before practicing structural conversions.",
+              "easy_analogy": "Like looking at a car from a blueprint, a skeleton sketch, or a 3D showroom model.",
+              "search_image_query": "bond line formula organic chemistry",
+              "search_video_query": "animated short video bond line structures"
+            },
+            {
+              "concept_title": "Classification of organic compounds: acyclic, alicyclic, aromatic (benzenoid, non-benzenoid, heterocyclic), functional groups, and homologous series",
+              "diagram_title": "Classification Tree of Organic Compounds",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Organic Compounds\"] --> B[\"Acyclic / Open Chain\"]\n  A --> C[\"Cyclic / Closed Chain\"]\n  C --> D[\"Alicyclic\"]\n  C --> E[\"Aromatic\"]\n  E --> F[\"Benzenoid\"]\n  E --> G[\"Non-Benzenoid\"]\n  C --> H[\"Heterocyclic\"]",
+              "what_to_explain": "Organic molecules branch into open chains and rings, with aromatic rings possessing special stability like benzene.",
+              "timing_and_cue": "Introduce at the start of compound classification.",
+              "easy_analogy": "Sorting clothes into open shelves (acyclic) versus circular hangers and locked cabinets (cyclic).",
+              "search_image_query": "classification of organic compounds flowchart",
+              "search_video_query": "animated short video classification of organic compounds"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "IUPAC Nomenclature & Structural/Stereoisomerism",
+          "description": "This session masters the IUPAC rules for naming branched-chain alkanes, cyclic compounds, polyfunctional molecules using the NCERT priority table, and substituted benzene rings. It also covers structural isomerism (chain, position, functional group, metamerism) and introduces stereoisomerism.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "IUPAC rules: longest chain, lowest locant set, alphabetical order (ignoring di/tri/sec-/tert-, keeping iso-/neo-)",
+            "Functional group priority order for polyfunctional compounds",
+            "Nomenclature of mono-, di-, and tri-substituted benzene derivatives (o-, m-, p- vs locants)",
+            "Types of structural isomerism (chain, position, functional group, metamerism) and stereoisomerism"
+          ],
+          "subtopics": [
+            {
+              "title": "8.5.1–8.5.2 IUPAC Nomenclature of Alkanes & Cyclic Compounds",
+              "pdf_page": 7,
+              "summary": "Identify the longest carbon chain (or the one with more side chains if equal), number from the end giving the lowest locant set, and list substituents alphabetically (di-, tri-, sec-, tert- are ignored in alphabetisation; iso- and neo- are included). Monocyclic saturated rings take the prefix 'cyclo-'."
+            },
+            {
+              "title": "8.5.3 Nomenclature of Compounds Having Functional Group(s)",
+              "pdf_page": 10,
+              "summary": "Number the longest carbon chain containing the principal functional group so it receives the lowest locant. Decreasing priority order: –COOH > –SO₃H > –COOR > –COCl > –CONH₂ > –CN > –HC=O > >C=O > –OH > –NH₂ > >C=C< > –C≡C–. Subordinate groups and –R, –C₆H₅, halogens, –NO₂, –OR are written as prefixes."
+            },
+            {
+              "title": "8.5.4 Nomenclature of Substituted Benzene Compounds",
+              "pdf_page": 13,
+              "summary": "Disubstituted benzenes use 1,2- (ortho, o-), 1,3- (meta, m-), or 1,4- (para, p-). Tri- or higher substituted benzenes use lowest locants without o/m/p prefixes, or base names like toluene, anisole, aniline, or phenol (with the base substituent at C-1). When attached to a functionalised alkane, C₆H₅– is named 'phenyl'."
+            },
+            {
+              "title": "8.6 Isomerism: Structural & Stereoisomerism",
+              "pdf_page": 15,
+              "summary": "Isomers share a molecular formula but differ in properties. Structural isomerism includes chain (different carbon skeletons, e.g., pentane/isopentane/neopentane), position (e.g., propan-1-ol/propan-2-ol), functional group (e.g., propanone/propanal), and metamerism (different alkyl chains around a functional group, e.g., methoxypropane/ethoxyethane). Stereoisomers differ in 3D spatial arrangement (geometrical and optical)."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Isomerism",
+              "definition": "The phenomenon of existence of two or more compounds possessing the same molecular formula but different properties.",
+              "si_units": "Dimensionless (phenomenon)"
+            },
+            {
+              "concept": "Metamerism",
+              "definition": "A type of structural isomerism that arises due to different alkyl chains on either side of the functional group in the molecule (for example, C₄H₁₀O representing methoxypropane and ethoxyethane).",
+              "si_units": "Dimensionless (classification)"
+            },
+            {
+              "concept": "Stereoisomerism",
+              "definition": "Isomerism exhibited by compounds that have the same constitution and sequence of covalent bonds but differ in relative positions of their atoms or groups in space; classified into geometrical and optical isomerism.",
+              "si_units": "Dimensionless (classification)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "The prefixes di-, tri-, sec-, and tert- are used when alphabetising substituents in IUPAC names.",
+              "correction": "Multiplicative prefixes (di-, tri-, tetra-) and hyphenated prefixes (sec-, tert-) are ignored in alphabetical ordering; only 'iso-' and 'neo-' are treated as part of the fundamental alkyl name."
+            },
+            {
+              "misconception": "Ortho, meta, and para prefixes can be used for trisubstituted benzene derivatives.",
+              "correction": "The prefixes o-, m-, and p- are strictly for disubstituted benzenes; tri- and higher-substituted benzenes must be numbered using the lowest locant rule."
+            },
+            {
+              "misconception": "In 6-hydroxyheptanal, the carbon atom of the –CHO group is excluded from the parent chain count.",
+              "correction": "Carbon-containing principal functional groups like –COOH, –CHO, and –CN have their carbon atom counted as C-1 of the parent chain."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Problem 8.7",
+              "pdf_page": 10,
+              "exact_heading": "Problem 8.7",
+              "problem": "Explain why the names given in parentheses are incorrect: (a) 2,5,6-Trimethyloctane [and not 3,4,7-Trimethyloctane], (b) 3-Ethyl-5-methylheptane [and not 5-Ethyl-3-methylheptane].",
+              "given": "Two pairs of IUPAC names for the same branched alkanes.",
+              "formula": "Lowest locant rule: compare locant sets at the first point of difference; if locants are identical, the alphabetically first substituent gets the lower number.",
+              "substitution": "(a) Compare locant sets (2,5,6) vs (3,4,7). (b) Substituents ethyl and methyl are at equivalent positions 3 and 5 from either end.",
+              "calculation": "(a) At the first locant, 2 < 3, so (2,5,6) is lower. (b) 'Ethyl' precedes 'methyl' alphabetically, so ethyl receives locant 3 and methyl receives locant 5.",
+              "finalAnswer": "(a) 2,5,6-Trimethyloctane is correct due to the lowest locant rule (2 < 3 at first point of difference); (b) 3-Ethyl-5-methylheptane is correct because ethyl comes before methyl alphabetically at equivalent positions",
+              "unit": "IUPAC rule",
+              "visual_cue": "Always check the very first differing locant number rather than adding locant numbers together."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.8",
+              "pdf_page": 11,
+              "exact_heading": "Problem 8.8",
+              "problem": "Write the IUPAC names of the following polyfunctional/functional compounds: (i) octan-3-ol with a methyl at C-6, (ii) 6-carbon chain with keto groups at C-2 and C-4, (iii) 6-carbon carboxylic acid with a keto group at C-5, (iv) 6-carbon chain with C=C at C-1, C-3 and C≡C at C-5.",
+              "given": "(i) –OH at C-3, –CH₃ at C-6 on 8-C chain; (ii) two >C=O at C-2, C-4 on 6-C chain; (iii) –COOH at C-1 and >C=O at C-5 on 6-C chain; (iv) C=C at C-1, C-3 and C≡C at C-5 on 6-C chain.",
+              "formula": "Priority: –COOH > >C=O > –OH; multiple –C=O use '-dione'; diene + yne drop final 'e' of diene before 'y'? NCERT writes 'hexa-1,3-dien-5-yne'.",
+              "substitution": "(i) Principal group –OH → suffix '-ol', parent octane. (ii) Two ketones → suffix '-dione', parent hexane. (iii) –COOH is principal (C-1, '-oic acid'), >C=O is subordinate prefix '5-oxo'. (iv) Two C=C at 1,3 ('1,3-dien') + C≡C at 5 ('-5-yne') on hexane ('hexa-').",
+              "calculation": "(i) 6-methyloctan-3-ol; (ii) hexane-2,4-dione; (iii) 5-oxohexanoic acid; (iv) hexa-1,3-dien-5-yne.",
+              "finalAnswer": "(i) 6-methyloctan-3-ol; (ii) hexane-2,4-dione; (iii) 5-oxohexanoic acid; (iv) hexa-1,3-dien-5-yne",
+              "unit": "IUPAC name",
+              "visual_cue": "Underline the highest-priority functional group first; every other functional group becomes a prefix."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.9",
+              "pdf_page": 13,
+              "exact_heading": "Problem 8.9",
+              "problem": "Derive the structure of (i) 2-chlorohexane, (ii) pent-4-en-2-ol, (iii) 3-nitrocyclohexene, (iv) cyclohex-2-en-1-ol, (v) 6-hydroxyheptanal.",
+              "given": "Five IUPAC names with parent chains, unsaturations, and substituents.",
+              "formula": "Parse root chain length → place principal functional group at lowest locant → place double bonds and prefixes → satisfy carbon tetravalence with H.",
+              "substitution": "(i) 6-C chain, –Cl at C-2. (ii) 5-C chain, –OH at C-2, C=C at C-4. (iii) 6-C ring with C=C at C-1–C-2, –NO₂ at C-3. (iv) 6-C ring with –OH at C-1, C=C at C-2–C-3. (v) 7-C chain with –CHO at C-1, –OH at C-6.",
+              "calculation": "(i) CH₃CH₂CH₂CH₂CH(Cl)CH₃; (ii) CH₂=CHCH₂CH(OH)CH₃; (iii) cyclohexene ring with NO₂ at C-3; (iv) cyclohexene ring with OH at C-1 and C=C between C-2 and C-3; (v) CH₃CH(OH)CH₂CH₂CH₂CH₂CHO.",
+              "finalAnswer": "(i) CH₃(CH₂)₃CH(Cl)CH₃; (ii) CH₂=CHCH₂CH(OH)CH₃; (iii) 3-nitrocyclohex-1-ene; (iv) 1-OH, 2,3-ene on cyclohexane ring; (v) CH₃CH(OH)(CH₂)₄CHO",
+              "unit": "condensed/structural formula",
+              "visual_cue": "Number the skeleton first, attach groups to numbered carbons, then fill remaining valencies with hydrogens."
+            },
+            {
+              "source": "NCERT Exercise 8.5",
+              "pdf_page": 37,
+              "exact_heading": "Exercises 8.5",
+              "problem": "Which of the following represents the correct IUPAC name for the compounds concerned? (a) 2,2-dimethylpentane or 2-dimethylpentane (b) 2,4,7-trimethyloctane or 2,5,7-trimethyloctane (c) 2-chloro-4-methylpentane or 4-chloro-2-methylpentane (d) but-3-yn-1-ol or but-4-ol-1-yne.",
+              "given": "Four pairs of candidate IUPAC names.",
+              "formula": "Repeat locant for each identical substituent; lowest locant set at first difference; alphabetical tie-breaker; principal functional group gets suffix and lowest locant.",
+              "substitution": "(a) Two methyls at C-2 require '2,2-'. (b) Compare (2,4,7) vs (2,5,7) → 4 < 5. (c) Locants (2,4) are identical from both ends; 'chloro' precedes 'methyl' alphabetically. (d) –OH has higher priority than C≡C, so –OH gets C-1 and suffix '-1-ol'.",
+              "calculation": "(a) 2,2-dimethylpentane; (b) 2,4,7-trimethyloctane; (c) 2-chloro-4-methylpentane; (d) but-3-yn-1-ol.",
+              "finalAnswer": "(a) 2,2-dimethylpentane; (b) 2,4,7-trimethyloctane; (c) 2-chloro-4-methylpentane; (d) but-3-yn-1-ol",
+              "unit": "IUPAC name",
+              "visual_cue": "Every substituent needs its own locant number—never write '2-dimethyl'."
+            },
+            {
+              "source": "NCERT Exercise 8.7",
+              "pdf_page": 37,
+              "exact_heading": "Exercises 8.7",
+              "problem": "Give condensed structural formulas and identify the functional group(s) present, if any, for: (a) 2,2,4-trimethylpentane, (b) 2-hydroxy-1,2,3-propanetricarboxylic acid, (c) hexanedial.",
+              "given": "Three named organic compounds.",
+              "formula": "Build parent carbon chain, attach substituents/functional groups, and identify functional classes.",
+              "substitution": "(a) 5-C chain with methyls at C-2, C-2, C-4 (alkane, no functional group). (b) 3-C chain with –COOH at C-1, C-2, C-3 and –OH at C-2. (c) 6-C chain with –CHO at both ends.",
+              "calculation": "(a) (CH₃)₃CCH₂CH(CH₃)₂ (no functional group); (b) HOOC–CH₂–C(OH)(COOH)–CH₂–COOH (carboxylic acid –COOH and hydroxyl –OH); (c) OHC(CH₂)₄CHO (aldehyde –CHO).",
+              "finalAnswer": "(a) (CH₃)₃CCH₂CH(CH₃)₂, no functional group; (b) HOOCCH₂C(OH)(COOH)CH₂COOH, functional groups: –COOH (carboxylic acid) and –OH (hydroxyl); (c) OHC(CH₂)₄CHO, functional group: –CHO (aldehyde)",
+              "unit": "formula & functional group",
+              "visual_cue": "In 'propanetricarboxylic acid', the three –COOH carbons are outside the 3-carbon propane chain."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Write the IUPAC functional group priority order from carboxylic acid (–COOH) down to alkyne (–C≡C–).",
+              "answer": "–COOH > –SO₃H > –COOR > –COCl > –CONH₂ > –CN > –HC=O > >C=O > –OH > –NH₂ > >C=C< > –C≡C–.",
+              "marking_scheme": "2 marks for complete, accurate priority sequence as per NCERT Section 8.5.3."
+            },
+            {
+              "question": "Distinguish between position isomerism and functional group isomerism with one NCERT example each.",
+              "answer": "Position isomers have the same functional group at different carbon positions (e.g., propan-1-ol and propan-2-ol, C₃H₈O). Functional isomers have the same molecular formula but different functional groups (e.g., propanone and propanal, C₃H₆O).",
+              "marking_scheme": "1 mark for position isomerism + example; 1 mark for functional isomerism + example."
+            },
+            {
+              "question": "Why is 1-chloro-2,4-dinitrobenzene not named as 4-chloro-1,3-dinitrobenzene?",
+              "answer": "By the lowest locant rule, the locant set (1,2,4) is lower than (1,3,4) at the second point of difference (2 < 3).",
+              "marking_scheme": "1 mark for comparing locant sets (1,2,4) vs (1,3,4)."
+            },
+            {
+              "question": "What is the IUPAC name of anisole, toluene, and aniline?",
+              "answer": "Anisole: methoxybenzene; Toluene: methylbenzene; Aniline: aminobenzene.",
+              "marking_scheme": "1 mark for all three correct systematic names."
+            }
+          ],
+          "success_criteria": [
+            "Apply lowest locant, alphabetical, and functional group priority rules to name complex and polyfunctional compounds.",
+            "Draw exact structures from IUPAC names including substituted cyclohexenes and benzene derivatives.",
+            "Identify and distinguish chain, position, functional group, and metamerism isomers."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Naming organic molecules is exactly like assigning a proper postal address: Country, State, District, House Number, and Resident Name (Suffixes and Prefixes). If you follow the priority sequence correctly, anyone in the world can draw the exact same molecule!",
+            "simple_rule_of_thumb": "Longest chain first, lowest locant for principal functional group second, and alphabetise substituents third.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "IUPAC rules: longest chain, lowest locant set, alphabetical order (ignoring di/tri/sec-/tert-, keeping iso-/neo-)",
+              "diagram_title": "Locant Numbering Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Find Longest Carbon Chain\"] --> B[\"Number from End Giving Lowest Locant\"]\n  B --> C[\"List Substituents Alphabetically\"]\n  C --> D[\"Ignore di, tri, sec, tert prefixes\"]",
+              "what_to_explain": "Always scan from the direction that gives substituents the lowest possible numbers at the very first point of difference.",
+              "timing_and_cue": "Point to the chain numbering order during alkane naming.",
+              "easy_analogy": "Like numbering house plots on a street so delivery drivers find the lowest numbers first.",
+              "search_image_query": "IUPAC naming rules flowchart",
+              "search_video_query": "animated short video IUPAC nomenclature rules"
+            },
+            {
+              "concept_title": "Functional group priority order for polyfunctional compounds",
+              "diagram_title": "NCERT Functional Group Priority Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table of priority order: -COOH > -SO₃H > -COOR > -COCl > -CONH₂ > -CN > -CHO > >C=O > -OH > -NH₂ > C=C > C≡C with suffix and prefix names.",
+              "what_to_explain": "The highest priority group becomes the main suffix, while lower priority groups are written as prefixes.",
+              "timing_and_cue": "Use when dealing with polyfunctional molecules containing both -OH and -COOH.",
+              "easy_analogy": "A corporate hierarchy where the CEO (-COOH) dictates the company suffix and junior staff (-OH) become prefixes.",
+              "search_image_query": "functional group priority table IUPAC",
+              "search_video_query": "animated short video functional group priority"
+            },
+            {
+              "concept_title": "Nomenclature of mono-, di-, and tri-substituted benzene derivatives (o-, m-, p- vs locants)",
+              "diagram_title": "Benzene Substitution Positions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Disubstituted Benzene\"] --> B[\"1,2 Position = ortho (o-)\"]\n  A --> C[\"1,3 Position = meta (m-)\"]\n  A --> D[\"1,4 Position = para (p-)\"]",
+              "what_to_explain": "For disubstituted benzenes, we use ortho, meta, and para tags, whereas tri-substituted rings require strict numbering locants.",
+              "timing_and_cue": "Refer to this when naming chlorotoluene isomers.",
+              "easy_analogy": "Sitting at a hexagonal dining table: right next seat is ortho, alternate seat is meta, and directly opposite is para.",
+              "search_image_query": "ortho meta para benzene nomenclature",
+              "search_video_query": "animated short video benzene derivatives nomenclature"
+            },
+            {
+              "concept_title": "Types of structural isomerism (chain, position, functional group, metamerism) and stereoisomerism",
+              "diagram_title": "Isomerism Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Isomerism\"] --> B[\"Structural Isomerism\"]\n  A --> C[\"Stereoisomerism\"]\n  B --> D[\"Chain, Position, Functional, Metamerism\"]\n  C --> E[\"Geometrical & Optical\"]",
+              "what_to_explain": "Isomers share identical molecular formulas but differ in structural connectivity or 3D spatial arrangement.",
+              "timing_and_cue": "Introduce before working out isomer drawing problems.",
+              "easy_analogy": "Using the same set of Lego bricks to build either a tall tower or a wide bungalow.",
+              "search_image_query": "types of isomerism flowchart",
+              "search_video_query": "animated short video structural and stereoisomerism"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Reaction Mechanisms, Intermediates & Electronic Displacement Effects",
+          "description": "This session explains how covalent bonds cleave homolytically or heterolytically to form free radicals, carbocations, and carbanions, and how nucleophiles and electrophiles interact using curved-arrow notation. It also covers inductive, resonance, electromeric, and hyperconjugation effects and the four major classes of organic reactions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Homolytic vs heterolytic cleavage: free radicals, carbocations (sp², trigonal planar), and carbanions (sp³, distorted tetrahedral)",
+            "Nucleophiles (Nu:) vs Electrophiles (E⁺) and curved-arrow electron movement",
+            "Permanent electronic effects: Inductive effect (+I/–I), Resonance (+R/–R), and Hyperconjugation (no-bond resonance)",
+            "Temporary Electromeric effect (+E/–E) and types of organic reactions (substitution, addition, elimination, rearrangement)"
+          ],
+          "subtopics": [
+            {
+              "title": "8.7.1–8.7.3 Bond Fission, Intermediates, Nucleophiles & Electrophiles",
+              "pdf_page": 16,
+              "summary": "Heterolytic cleavage gives ions: carbocations (carbon sextet, sp² trigonal planar, stability CH₃⁺ < 1° < 2° < 3°) and carbanions (carbon octet with lone pair, sp³ distorted tetrahedral). Homolytic cleavage (half-headed fish-hook arrows) gives neutral free radicals (stability 1° < 2° < 3°). Nucleophiles donate an electron pair (e.g., HO⁻, NC⁻, R₃C:⁻, NH₃); electrophiles accept an electron pair (e.g., CH₃⁺, BF₃, >C=O)."
+            },
+            {
+              "title": "8.7.4–8.7.5 Inductive Effect (+I and –I)",
+              "pdf_page": 19,
+              "summary": "Permanent polarisation of a σ-bond caused by an adjacent polar σ-bond, diminishing rapidly and becoming vanishingly small after three bonds. Electron-withdrawing groups (–NO₂, –CN, –COOH, –COOR, –OC₆H₅, halogens) show –I effect; alkyl groups (–CH₃, –C₂H₅) show +I effect."
+            },
+            {
+              "title": "8.7.6–8.7.7 Resonance Structures & Resonance Effect (+R / –R)",
+              "pdf_page": 20,
+              "summary": "When one Lewis structure cannot explain bond lengths (e.g., benzene C–C = 139 pm), the real molecule is a lower-energy resonance hybrid of canonical forms. Stability increases with more covalent bonds, complete octets, minimal charge separation, and negative charge on more electronegative atoms. +R groups (–X, –OH, –OR, –NH₂, –NHR, –NR₂) donate π/lone-pair electrons to conjugated systems; –R groups (–COOH, –CHO, >C=O, –CN, –NO₂) withdraw them."
+            },
+            {
+              "title": "8.7.8–8.7.10 Electromeric Effect, Hyperconjugation & Reaction Types",
+              "pdf_page": 22,
+              "summary": "Electromeric effect (E) is a temporary complete transfer of π-electrons on demand of an attacking reagent (+E towards reagent, –E away). Hyperconjugation is permanent delocalisation of α C–H σ-electrons into an adjacent empty p orbital or π system, explaining carbocation and alkene stability. Organic reactions are classified as substitution, addition, elimination, or rearrangement."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Carbocation",
+              "definition": "A species having a carbon atom possessing sextet of electrons and a positive charge; carbon is sp² hybridised with a trigonal planar shape.",
+              "si_units": "Charge: +1 e"
+            },
+            {
+              "concept": "Nucleophile (Nu:)",
+              "definition": "A reagent that brings an electron pair to the electron-deficient reactive site of a substrate (nucleus-seeking species).",
+              "si_units": "Dimensionless (species)"
+            },
+            {
+              "concept": "Electrophile (E⁺)",
+              "definition": "A reagent that takes away an electron pair from the electron-rich reactive site of a substrate (electron-seeking species).",
+              "si_units": "Dimensionless (species)"
+            },
+            {
+              "concept": "Inductive Effect",
+              "definition": "The permanent polarisation of a σ-bond caused by the polarisation of an adjacent σ-bond due to electronegativity difference, diminishing rapidly after three bonds.",
+              "si_units": "Dimensionless (electronic effect)"
+            },
+            {
+              "concept": "Hyperconjugation",
+              "definition": "A permanent general stabilising interaction involving delocalisation of σ electrons of a C–H bond of an alkyl group directly attached to an atom of an unsaturated system or to an atom with an unshared p orbital (also called no-bond resonance).",
+              "si_units": "Dimensionless (electronic effect)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Resonance structures exist as rapidly interconverting real molecules in equilibrium.",
+              "correction": "Canonical (resonance) structures are hypothetical and do not exist individually; the actual molecule is a single resonance hybrid that is more stable than any contributing structure."
+            },
+            {
+              "misconception": "The electromeric effect is present permanently in all unsaturated molecules even without a reagent.",
+              "correction": "The electromeric effect is strictly temporary and occurs only in the presence of an attacking reagent; it disappears as soon as the reagent is removed."
+            },
+            {
+              "misconception": "Halogens show only a +R effect and therefore donate electrons overall by both inductive and resonance effects.",
+              "correction": "Halogens show a +R (lone-pair donation) effect into conjugated π systems, but simultaneously exert a strong –I (electron-withdrawing) effect through σ bonds."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Problems 8.12 & 8.13",
+              "pdf_page": 18,
+              "exact_heading": "Problem 8.12 & 8.13",
+              "problem": "Categorise as nucleophile or electrophile: HS⁻, BF₃, C₂H₅O⁻, (CH₃)₃N:, Cl⁺, CH₃–C⁺=O, H₂N:⁻, NO₂⁺. Also identify the electrophilic centre in CH₃CH=O, CH₃CN, and CH₃I.",
+              "given": "Eight species for classification and three neutral polar molecules.",
+              "formula": "Nucleophiles have an unshared electron pair (lone pair/negative charge) to donate; Electrophiles have an incomplete octet or positive charge to accept electrons.",
+              "substitution": "HS⁻, C₂H₅O⁻, (CH₃)₃N:, H₂N:⁻ possess lone pairs. BF₃, Cl⁺, CH₃–C⁺=O, NO₂⁺ have only 6 valence electrons at the reactive atom. In CH₃CH=O, CH₃CN, and CH₃I, carbon is bonded to more electronegative O, N, or I.",
+              "calculation": "Nucleophiles: HS⁻, C₂H₅O⁻, (CH₃)₃N:, H₂N:⁻. Electrophiles: BF₃, Cl⁺, CH₃–C⁺=O, NO₂⁺. Electrophilic centres: carbonyl C of CH₃CH=O, nitrile C of CH₃C≡N, and methyl C of CH₃I (each bears δ⁺).",
+              "finalAnswer": "Nucleophiles: HS⁻, C₂H₅O⁻, (CH₃)₃N:, H₂N:⁻; Electrophiles: BF₃, Cl⁺, CH₃–C⁺=O, NO₂⁺; Electrophilic centres: carbonyl C in CH₃CH=O, nitrile C in CH₃CN, and C in CH₃I",
+              "unit": "species classification",
+              "visual_cue": "Look for a partial positive charge (δ⁺) on carbon attached to O, N, or halogen to spot the electrophilic centre."
+            },
+            {
+              "source": "NCERT In-Text Problems 8.14 & 8.15",
+              "pdf_page": 20,
+              "exact_heading": "Problem 8.14 & 8.15",
+              "problem": "Which bond is more polar in: (a) H₃C–H vs H₃C–Br, (b) H₃C–NH₂ vs H₃C–OH, (c) H₃C–OH vs H₃C–SH? In which C–C bond of CH₃CH₂CH₂Br is the inductive effect expected to be the least?",
+              "given": "Three bond pairs and 1-bromopropane (C₃H₇Br, numbered C-1 at CH₂Br).",
+              "formula": "Greater electronegativity difference → greater bond polarity; inductive effect decreases with distance from the polar C–Br bond.",
+              "substitution": "(a) Br is more electronegative than H. (b) O is more electronegative than N. (c) O is more electronegative than S. In CH₃(C-3)–CH₂(C-2)–CH₂(C-1)–Br, C-2–C-3 is farther from Br than C-1–C-2.",
+              "calculation": "Most polar bonds: (a) C–Br, (b) C–O, (c) C–O. Least inductive effect in CH₃CH₂CH₂Br: between C-3 and H (or C-2–C-3 C–C bond compared to C-1–C-2).",
+              "finalAnswer": "More polar bonds: (a) C–Br, (b) C–O, (c) C–O; Inductive effect is least in the bond farthest from Br (C-3–H / C-2–C-3)",
+              "unit": "polarity comparison",
+              "visual_cue": "Inductive effect fades rapidly with every σ bond away from the electronegative atom."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.17",
+              "pdf_page": 21,
+              "exact_heading": "Problem 8.17",
+              "problem": "Write resonance structures of CH₂=CH–CHO and indicate relative stability of the contributing structures.",
+              "given": "Propenal (acrolein): CH₂=CH–CH=O",
+              "formula": "Resonance stability rules: (1) more covalent bonds and complete octets, (2) no charge separation, (3) negative charge on more electronegative atom (O > C).",
+              "substitution": "Structure I: CH₂=CH–CH=O (neutral, all octets complete). Structure II: ⁺CH₂–CH=CH–O⁻ (charge separation, – on O, + on C). Structure III: ⁻CH₂–CH=CH–O⁺ (+ on electronegative O, incomplete octet on O/charge opposite).",
+              "calculation": "Compare stability: I (neutral, max covalent bonds, complete octets) > II (negative charge on electronegative O, positive on C) > III (positive charge on electronegative O, negative on C).",
+              "finalAnswer": "Stability order: I (CH₂=CH–CH=O) > II (⁺CH₂–CH=CH–O⁻) > III (⁻CH₂–CH=CH–O⁺)",
+              "unit": "stability order",
+              "visual_cue": "Neutral canonical structures with full octets always outrank charge-separated structures."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.19",
+              "pdf_page": 23,
+              "exact_heading": "Problem 8.19",
+              "problem": "Explain why (CH₃)₃C⁺ is more stable than CH₃CH₂⁺ and CH₃⁺ is the least stable cation.",
+              "given": "Three carbocations: (CH₃)₃C⁺ (tert-butyl), CH₃CH₂⁺ (ethyl), CH₃⁺ (methyl).",
+              "formula": "Number of α-C–H bonds available for hyperconjugation + +I effect of methyl groups.",
+              "substitution": "(CH₃)₃C⁺ has 3 methyl groups → 9 α-C–H bonds. CH₃CH₂⁺ has 1 methyl group → 3 α-C–H bonds. CH₃⁺ has 0 α-C–H bonds (vacant p orbital is perpendicular to the plane of C–H bonds).",
+              "calculation": "Hyperconjugative dispersal of positive charge: 9 α-C–H > 3 α-C–H > 0 α-C–H.",
+              "finalAnswer": "(CH₃)₃C⁺ > CH₃CH₂⁺ > CH₃⁺ because (CH₃)₃C⁺ has 9 hyperconjugating C–H bonds, CH₃CH₂⁺ has 3, and CH₃⁺ has none (perpendicular vacant p orbital)",
+              "unit": "stability order",
+              "visual_cue": "Count the C–H bonds on carbons directly attached to C⁺: more α-hydrogens = greater hyperconjugation."
+            },
+            {
+              "source": "NCERT Exercises 8.9 & 8.17",
+              "pdf_page": 37,
+              "exact_heading": "Exercises 8.9 & 8.17",
+              "problem": "Which of O₂NCH₂CH₂O⁻ or CH₃CH₂O⁻ is more stable and why? Also explain the acidity orders: (a) Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH, (b) CH₃CH₂COOH > (CH₃)₂CHCOOH > (CH₃)₃CCOOH.",
+              "given": "Alkoxide ions and substituted carboxylic acids.",
+              "formula": "–I groups disperse negative charge (stabilise conjugate base, increase acidity); +I groups intensify negative charge (destabilise conjugate base, decrease acidity).",
+              "substitution": "In O₂NCH₂CH₂O⁻, –NO₂ exerts –I effect; in CH₃CH₂O⁻, –CH₃ exerts +I effect. In (a), number of –I Cl atoms decreases from 3 to 2 to 1. In (b), number of +I methyl groups increases from 1 to 2 to 3.",
+              "calculation": "O₂NCH₂CH₂O⁻ is more stable. In (a), 3 Cl > 2 Cl > 1 Cl gives strongest –I stabilisation of carboxylate ion in Cl₃CCOOH. In (b), more +I methyl groups destabilise RCOO⁻, lowering acidity.",
+              "finalAnswer": "O₂NCH₂CH₂O⁻ is more stable (–I effect of –NO₂); acidity orders in (a) and (b) are governed by decreasing –I effect of Cl atoms and increasing +I effect of methyl groups respectively",
+              "unit": "stability & acidity order",
+              "visual_cue": "Anything that pulls electrons away (–I) stabilises an anion and boosts acid strength."
+            },
+            {
+              "source": "NCERT Exercise 8.14",
+              "pdf_page": 38,
+              "exact_heading": "Exercises 8.14",
+              "problem": "Classify the following reactions into reaction types studied in this unit: (a) CH₃CH₂Br + HS⁻ → CH₃CH₂SH + Br⁻, (b) (CH₃)₂C=CH₂ + HCl → (CH₃)₂ClC–CH₃, (c) CH₃CH₂Br + HO⁻ → CH₂=CH₂ + H₂O + Br⁻, (d) (CH₃)₃C–CH₂OH + HBr → (CH₃)₂CBrCH₂CH₂CH₃ + H₂O.",
+              "given": "Four organic reactions.",
+              "formula": "Substitution: one group replaces another; Addition: reagent adds across multiple bond; Elimination: two groups leave to form a π bond; Rearrangement: carbon skeleton reorganises.",
+              "substitution": "(a) HS⁻ replaces Br⁻. (b) HCl adds across C=C. (c) H and Br are eliminated to form C=C. (d) Carbocation skeleton shifts along with –OH replacement.",
+              "calculation": "(a) Nucleophilic substitution; (b) Electrophilic addition; (c) Elimination; (d) Nucleophilic substitution with rearrangement.",
+              "finalAnswer": "(a) Nucleophilic substitution; (b) Addition; (c) Elimination; (d) Substitution involving rearrangement",
+              "unit": "reaction type",
+              "visual_cue": "Check whether the saturation changes: single → single (substitution), double → single (addition), single → double (elimination)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is a carbocation trigonal planar while a methyl carbanion is distorted tetrahedral?",
+              "answer": "In a carbocation, the positively charged carbon has 3 bond pairs and an empty p orbital (sp², trigonal planar). In a carbanion, the negatively charged carbon has 3 bond pairs and 1 lone pair (sp³, distorted tetrahedral).",
+              "marking_scheme": "1 mark for carbocation sp² geometry; 1 mark for carbanion sp³ + lone pair."
+            },
+            {
+              "question": "When inductive and electromeric effects operate in opposite directions, which one predominates?",
+              "answer": "The electromeric effect predominates over the inductive effect.",
+              "marking_scheme": "1 mark for stating electromeric effect predominates."
+            },
+            {
+              "question": "List three +R groups and three –R groups as given in NCERT.",
+              "answer": "+R groups: –OH, –OR, –NH₂ (also halogens, –OCOR, –NHR, –NR₂). –R groups: –COOH, –CHO, –NO₂ (also >C=O, –CN).",
+              "marking_scheme": "1 mark for three +R groups; 1 mark for three –R groups."
+            },
+            {
+              "question": "What does a half-headed curved arrow (fish-hook) represent in organic reaction mechanisms?",
+              "answer": "It represents the movement of a single electron during homolytic bond cleavage, forming free radicals.",
+              "marking_scheme": "1 mark for single-electron movement; 1 mark for homolytic cleavage."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish homolytic and heterolytic bond fission and rank carbocation and free-radical stability.",
+            "Identify nucleophiles, electrophiles, and electrophilic centres in polar substrates.",
+            "Explain acidity, bond polarity, and intermediate stability using inductive, resonance, electromeric, and hyperconjugation effects."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Organic reactions are like a marketplace dance where rich electron donors (nucleophiles) seek out electron-deficient lovers (electrophiles). Permanent electronic effects like inductive and resonance act like permanent magnets pulling electron cash across the bond street.",
+            "simple_rule_of_thumb": "Nucleophiles share pairs (Nu:), electrophiles accept them (E⁺), and electrons always flow from high to low density via curved arrows.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Homolytic vs heterolytic cleavage: free radicals, carbocations (sp², trigonal planar), and carbanions (sp³, distorted tetrahedral)",
+              "diagram_title": "Bond Fission Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Homolytic Cleavage (free radicals, fish-hook arrows) vs Heterolytic Cleavage (carbocations and carbanions, full-headed arrows).",
+              "what_to_explain": "Homolytic cleavage gives neutral free radicals with unpaired electrons, whereas heterolytic cleavage gives ions like carbocations.",
+              "timing_and_cue": "Draw during bond cleavage mechanism discussions.",
+              "easy_analogy": "Homolytic cleavage is a fair breakup where both partners take their own jacket, while heterolytic cleavage is an unequal split where one takes everything.",
+              "search_image_query": "homolytic and heterolytic cleavage",
+              "search_video_query": "animated short video bond fission free radicals carbocation"
+            },
+            {
+              "concept_title": "Nucleophiles (Nu:) vs Electrophiles (E⁺) and curved-arrow electron movement",
+              "diagram_title": "Nucleophile vs Electrophile Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nucleophile (Nu:)\"] --> B[\"Rich in electrons, donates pair\"]\n  C[\"Electrophile (E⁺)\"] --> D[\"Deficient in electrons, accepts pair\"]\n  B -->|Curved Arrow| D",
+              "what_to_explain": "Curved arrows always start from the electron source (lone pair or bond) and point directly to the electron sink.",
+              "timing_and_cue": "Demonstrate when showing reaction mechanisms.",
+              "easy_analogy": "A rich donor (Nucleophile) funding an ambitious startup founder (Electrophile).",
+              "search_image_query": "nucleophile and electrophile mechanism",
+              "search_video_query": "animated short video nucleophiles and electrophiles curved arrows"
+            },
+            {
+              "concept_title": "Permanent electronic effects: Inductive effect (+I/–I), Resonance (+R/–R), and Hyperconjugation (no-bond resonance)",
+              "diagram_title": "Electronic Displacement Effects",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Inductive effect (sigma electron shift), Resonance effect (pi/lone pair delocalisation), and Hyperconjugation (sigma-pi overlap).",
+              "what_to_explain": "These permanent effects dictate molecular stability, dipole moments, and acid-base strength.",
+              "timing_and_cue": "Use when comparing acid strengths of substituted carboxylic acids.",
+              "easy_analogy": "Inductive effect is like pulling a tight rope from one end; resonance is sharing a common bank account among partners.",
+              "search_image_query": "inductive and resonance effect organic chemistry",
+              "search_video_query": "animated short video resonance and hyperconjugation"
+            },
+            {
+              "concept_title": "Temporary Electromeric effect (+E/–E) and types of organic reactions (substitution, addition, elimination, rearrangement)",
+              "diagram_title": "Organic Reaction Types",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Organic Reactions\"] --> B[\"Substitution\"]\n  A --> C[\"Addition\"]\n  A --> D[\"Elimination\"]\n  A --> E[\"Rearrangement\"]",
+              "what_to_explain": "Reactions fall into four main choreography styles depending on whether atoms are replaced, added, removed, or rearranged.",
+              "timing_and_cue": "Summarise at the end of reaction mechanism units.",
+              "easy_analogy": "Swapping players on a sports field (substitution) versus adding new team members.",
+              "search_image_query": "types of organic reactions flowchart",
+              "search_video_query": "animated short video types of organic reactions substitution addition"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Purification Techniques, Qualitative & Quantitative Analysis",
+          "description": "This session covers physical purification methods—sublimation, crystallisation, all four distillation types, differential extraction, and adsorption/partition chromatography. It concludes with qualitative element detection (Liebig's C/H test and Lassaigne's test for N, S, X, P) and quantitative percentage-composition numericals (Liebig, Dumas, Kjeldahl, and Carius).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Purification: sublimation, crystallisation, simple/fractional/vacuum/steam distillation, differential extraction, and chromatography (Rf = x ÷ y)",
+            "Qualitative analysis: CuO oxidation for C & H; Lassaigne's sodium fusion test for N, S, halogens, and P",
+            "Quantitative estimation formulas for C, H, N (Dumas & Kjeldahl), halogens (Carius), S (Carius), P, and O"
+          ],
+          "subtopics": [
+            {
+              "title": "8.8 Methods of Purification of Organic Compounds",
+              "pdf_page": 23,
+              "summary": "Purity is checked by sharp melting/boiling points. Sublimation separates sublimable solids (e.g., camphor from CaSO₄). Crystallisation uses solubility differences in hot vs cold solvent. Distillation separates volatile liquids: simple (large b.p. gap, e.g., chloroform 334 K & aniline 457 K), fractional (close b.p.s using theoretical plates), reduced pressure (high b.p./decomposing liquids like glycerol from spent-lye), and steam distillation (steam-volatile water-immiscible liquids like aniline, boiling below 373 K when p = p₁ + p₂). Differential extraction uses immiscible solvents in a separatory funnel. Chromatography includes adsorption (column, TLC with Rf = x ÷ y) and partition (paper chromatography)."
+            },
+            {
+              "title": "8.9 Qualitative Analysis: Detection of Elements",
+              "pdf_page": 29,
+              "summary": "C and H are oxidised by CuO to CO₂ (turns lime water milky) and H₂O (turns anhydrous CuSO₄ blue). In Lassaigne's test, Na fusion converts covalent N, S, X into ionic NaCN, Na₂S, NaX. N gives Prussian blue Fe₄[Fe(CN)₆]₃·xH₂O; S gives black PbS with lead acetate or violet [Fe(CN)₅NOS]⁴⁻ with sodium nitroprusside; N+S together give blood-red [Fe(SCN)]²⁺ (unless excess Na decomposes NaSCN). Halogens give AgCl (white, NH₄OH soluble), AgBr (pale yellow, sparingly soluble), or AgI (yellow, insoluble) after boiling off CN⁻/S²⁻ with HNO₃. P forms yellow ammonium phosphomolybdate."
+            },
+            {
+              "title": "8.10 Quantitative Analysis: Percentage Composition Numericals",
+              "pdf_page": 30,
+              "summary": "C and H are absorbed in KOH and anhydrous CaCl₂ U-tubes respectively. Nitrogen is estimated by Dumas (N₂ volume reduced to STP, 22400 mL N₂ = 28 g) or Kjeldahl's method (NH₃ absorbed in excess standard H₂SO₄, not applicable to nitro, azo, or ring nitrogen like pyridine). Halogens (AgX) and sulphur (BaSO₄) are estimated by Carius method; phosphorus as ammonium phosphomolybdate or Mg₂P₂O₇; oxygen by difference (100 – sum of other %) or I₂O₅ method."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Retardation Factor (Rf)",
+              "definition": "The relative adsorption of each component of a mixture in thin layer or paper chromatography, equal to the distance moved by the substance from the base line (x) divided by the distance moved by the solvent from the base line (y).",
+              "si_units": "Dimensionless ratio (Rf = x ÷ y)"
+            },
+            {
+              "concept": "Lassaigne's Test",
+              "definition": "A qualitative elemental detection method in which an organic compound is fused with metallic sodium to convert covalently bonded nitrogen, sulphur, and halogens into water-soluble ionic sodium cyanide (NaCN), sodium sulphide (Na₂S), and sodium halides (NaX).",
+              "si_units": "Dimensionless (qualitative test)"
+            },
+            {
+              "concept": "Theoretical Plate",
+              "definition": "Each successive condensation and vaporisation unit inside a fractionating column used during fractional distillation.",
+              "si_units": "Dimensionless (count)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Kjeldahl's method can be used to estimate nitrogen in all organic compounds, including nitrobenzene and pyridine.",
+              "correction": "Kjeldahl's method is NOT applicable to compounds containing nitrogen in nitro (–NO₂), azo (–N=N–) groups, or nitrogen present in a ring (e.g., pyridine), because their nitrogen does not convert to (NH₄)₂SO₄."
+            },
+            {
+              "misconception": "In Lassaigne's test for sulphur, sulphuric acid can be used instead of acetic acid before adding lead acetate.",
+              "correction": "Acetic acid must be used; if H₂SO₄ were used, it would react with lead acetate to precipitate white PbSO₄ and interfere with the black PbS precipitate."
+            },
+            {
+              "misconception": "In Dumas method, the atmospheric pressure directly equals the pressure of dry N₂ gas.",
+              "correction": "Because nitrogen is collected over aqueous KOH, you must subtract aqueous tension: P₁ = Atmospheric pressure – Aqueous tension before converting to STP."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Problem 8.20",
+              "pdf_page": 31,
+              "exact_heading": "Problem 8.20",
+              "problem": "On complete combustion, 0.246 g of an organic compound gave 0.198 g of carbon dioxide and 0.1014 g of water. Determine the percentage composition of carbon and hydrogen in the compound.",
+              "given": "Mass of compound (m) = 0.246 g; Mass of CO₂ (m₂) = 0.198 g; Mass of H₂O (m₁) = 0.1014 g",
+              "formula": "% of C = (12 × m₂ × 100) ÷ (44 × m); % of H = (2 × m₁ × 100) ÷ (18 × m)",
+              "substitution": "% of C = (12 × 0.198 × 100) ÷ (44 × 0.246); % of H = (2 × 0.1014 × 100) ÷ (18 × 0.246)",
+              "calculation": "% of C = 237.6 ÷ 10.824 = 21.95%; % of H = 20.28 ÷ 4.428 = 4.58%",
+              "finalAnswer": "Percentage of carbon = 21.95%, Percentage of hydrogen = 4.58%",
+              "unit": "%",
+              "visual_cue": "CO₂ is absorbed in KOH tube and H₂O in anhydrous CaCl₂ tube; always keep 12/44 for C and 2/18 for H."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.21",
+              "pdf_page": 32,
+              "exact_heading": "Problem 8.21",
+              "problem": "In Dumas' method for estimation of nitrogen, 0.3 g of an organic compound gave 50 mL of nitrogen collected at 300 K temperature and 715 mm pressure. Calculate the percentage composition of nitrogen in the compound. (Aqueous tension at 300 K = 15 mm)",
+              "given": "m = 0.3 g; V₁ = 50 mL; T₁ = 300 K; P(total) = 715 mm; Aqueous tension = 15 mm",
+              "formula": "P₁ = P(total) – Aqueous tension; V(STP) = (P₁ × V₁ × 273) ÷ (760 × T₁); % of N = (28 × V(STP) × 100) ÷ (22400 × m)",
+              "substitution": "P₁ = 715 – 15 = 700 mm; V(STP) = (700 × 50 × 273) ÷ (760 × 300); % of N = (28 × V(STP) × 100) ÷ (22400 × 0.3)",
+              "calculation": "V(STP) = 9555000 ÷ 228000 = 41.9 mL; % of N = (28 × 41.9 × 100) ÷ 6720 = 17.46%",
+              "finalAnswer": "Percentage of nitrogen = 17.46%",
+              "unit": "%",
+              "visual_cue": "Subtract aqueous tension first before applying the combined gas law to convert to STP."
+            },
+            {
+              "source": "NCERT In-Text Problem 8.22",
+              "pdf_page": 33,
+              "exact_heading": "Problem 8.22",
+              "problem": "During estimation of nitrogen present in an organic compound by Kjeldahl's method, the ammonia evolved from 0.5 g of the compound neutralised 10 mL of 1 M H₂SO₄. Find out the percentage of nitrogen in the compound.",
+              "given": "m = 0.5 g; Volume of 1 M H₂SO₄ neutralised = 10 mL",
+              "formula": "2 NH₃ + H₂SO₄ → (NH₄)₂SO₄; 10 mL of 1 M H₂SO₄ ≡ 20 mL of 1 M NH₃; 1000 mL of 1 M NH₃ contains 14 g N",
+              "substitution": "Mass of N in 20 mL of 1 M NH₃ = (14 × 20) ÷ 1000 g; % of N = (14 × 20 × 100) ÷ (1000 × 0.5)",
+              "calculation": "% of N = 28000 ÷ 500 = 56.0%",
+              "finalAnswer": "Percentage of nitrogen = 56.0%",
+              "unit": "%",
+              "visual_cue": "Remember H₂SO₄ is dibasic: 1 mole of H₂SO₄ neutralises 2 moles of NH₃."
+            },
+            {
+              "source": "NCERT In-Text Problems 8.23 & 8.24",
+              "pdf_page": 34,
+              "exact_heading": "Problem 8.23 & 8.24",
+              "problem": "(8.23) In Carius method, 0.15 g of an organic compound gave 0.12 g of AgBr. Find % of bromine. (8.24) In sulphur estimation, 0.157 g of an organic compound gave 0.4813 g of BaSO₄. Find % of sulphur.",
+              "given": "8.23: m = 0.15 g, m(AgBr) = 0.12 g, M(AgBr) = 108 + 80 = 188 g mol⁻¹. 8.24: m = 0.157 g, m(BaSO₄) = 0.4813 g, M(BaSO₄) = 137 + 32 + 64 = 233 g mol⁻¹.",
+              "formula": "% of Br = (80 × m₁ × 100) ÷ (188 × m); % of S = (32 × m₁ × 100) ÷ (233 × m)",
+              "substitution": "% of Br = (80 × 0.12 × 100) ÷ (188 × 0.15); % of S = (32 × 0.4813 × 100) ÷ (233 × 0.157)",
+              "calculation": "% of Br = 960 ÷ 28.2 = 34.04%; % of S = 1540.16 ÷ 36.581 = 42.10%",
+              "finalAnswer": "(8.23) Percentage of bromine = 34.04%; (8.24) Percentage of sulphur = 42.10%",
+              "unit": "%",
+              "visual_cue": "Keep molar masses handy: AgCl = 143.5, AgBr = 188, AgI = 235, BaSO₄ = 233 g mol⁻¹."
+            },
+            {
+              "source": "NCERT Exercise 8.32",
+              "pdf_page": 39,
+              "exact_heading": "Exercises 8.32",
+              "problem": "An organic compound contains 69% carbon and 4.8% hydrogen, the remainder being oxygen. Calculate the masses of carbon dioxide and water produced when 0.20 g of this substance is subjected to complete combustion.",
+              "given": "% of C = 69%; % of H = 4.8%; Mass of compound (m) = 0.20 g",
+              "formula": "% of C = (12 × m(CO₂) × 100) ÷ (44 × m); % of H = (2 × m(H₂O) × 100) ÷ (18 × m)",
+              "substitution": "69 = (12 × m(CO₂) × 100) ÷ (44 × 0.20); 4.8 = (2 × m(H₂O) × 100) ÷ (18 × 0.20)",
+              "calculation": "m(CO₂) = (69 × 44 × 0.20) ÷ 1200 = 607.2 ÷ 1200 = 0.506 g; m(H₂O) = (4.8 × 18 × 0.20) ÷ 200 = 17.28 ÷ 200 = 0.0864 g",
+              "finalAnswer": "Mass of CO₂ = 0.506 g; Mass of H₂O = 0.0864 g",
+              "unit": "g",
+              "visual_cue": "Rearrange the standard Liebig percentages to solve backwards for m(CO₂) and m(H₂O)."
+            },
+            {
+              "source": "NCERT Exercise 8.33",
+              "pdf_page": 39,
+              "exact_heading": "Exercises 8.33",
+              "problem": "A sample of 0.50 g of an organic compound was treated according to Kjeldahl's method. The ammonia evolved was absorbed in 50 mL of 0.5 M H₂SO₄. The residual acid required 60 mL of 0.5 M solution of NaOH for neutralisation. Find the percentage composition of nitrogen in the compound.",
+              "given": "m = 0.50 g; V(H₂SO₄) = 50 mL of 0.5 M; V₁(NaOH) = 60 mL of 0.5 M",
+              "formula": "% of N = [1.4 × M × 2(V – V₁ ÷ 2)] ÷ m",
+              "substitution": "60 mL of 0.5 M NaOH ≡ 30 mL of 0.5 M H₂SO₄ unused; Acid used by NH₃ = 50 – 30 = 20 mL of 0.5 M H₂SO₄ ≡ 40 mL of 0.5 M NH₃; % of N = (1.4 × 0.5 × 40) ÷ 0.50",
+              "calculation": "% of N = 28 ÷ 0.50 = 56.0%",
+              "finalAnswer": "Percentage of nitrogen = 56.0%",
+              "unit": "%",
+              "visual_cue": "Convert residual NaOH volume to half its volume of H₂SO₄ of the same molarity, subtract from initial H₂SO₄, then double for NH₃."
+            },
+            {
+              "source": "NCERT Exercises 8.34 & 8.35",
+              "pdf_page": 39,
+              "exact_heading": "Exercises 8.34 & 8.35",
+              "problem": "(8.34) 0.3780 g of an organic chloro compound gave 0.5740 g of silver chloride in Carius estimation. Calculate % of chlorine. (8.35) 0.468 g of an organic sulphur compound afforded 0.668 g of barium sulphate. Find % of sulphur.",
+              "given": "8.34: m = 0.3780 g, m(AgCl) = 0.5740 g, M(AgCl) = 143.5 g mol⁻¹, M(Cl) = 35.5 g mol⁻¹. 8.35: m = 0.468 g, m(BaSO₄) = 0.668 g, M(BaSO₄) = 233 g mol⁻¹.",
+              "formula": "% of Cl = (35.5 × m₁ × 100) ÷ (143.5 × m); % of S = (32 × m₁ × 100) ÷ (233 × m)",
+              "substitution": "% of Cl = (35.5 × 0.5740 × 100) ÷ (143.5 × 0.3780); % of S = (32 × 0.668 × 100) ÷ (233 × 0.468)",
+              "calculation": "% of Cl = 2037.7 ÷ 54.243 = 37.57%; % of S = 2137.6 ÷ 109.044 = 19.60%",
+              "finalAnswer": "(8.34) Percentage of chlorine = 37.57%; (8.35) Percentage of sulphur = 19.60%",
+              "unit": "%",
+              "visual_cue": "Notice 0.5740 ÷ 143.5 = 0.004 exactly—spotting clean ratios makes CBSE board arithmetic fast."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is an organic compound fused with metallic sodium in Lassaigne's test?",
+              "answer": "To convert covalently bonded elements (N, S, and halogens) into water-soluble ionic sodium salts (NaCN, Na₂S, NaX), which can then be detected by standard ionic reactions in aqueous solution.",
+              "marking_scheme": "1 mark for covalent-to-ionic conversion; 1 mark for naming NaCN, Na₂S, or NaX."
+            },
+            {
+              "question": "Will CCl₄ give a white precipitate of AgCl on heating with AgNO₃? Give reason.",
+              "answer": "No, because chlorine in CCl₄ is covalently bonded to carbon and does not ionise to give free Cl⁻ ions needed to precipitate AgCl.",
+              "marking_scheme": "1 mark for 'No'; 1 mark for covalent C–Cl bond / absence of Cl⁻ ions."
+            },
+            {
+              "question": "Explain why an organic liquid vaporises below its normal boiling point during steam distillation.",
+              "answer": "In steam distillation, the mixture boils when the sum of vapour pressure of the organic liquid (p₁) and water (p₂) equals atmospheric pressure (p = p₁ + p₂). Since p₁ < p, the organic liquid vaporises below its normal boiling point.",
+              "marking_scheme": "1 mark for p = p₁ + p₂; 1 mark for p₁ < p lowering vaporisation temperature."
+            },
+            {
+              "question": "What is the principle of paper chromatography, and which phase acts as the stationary phase?",
+              "answer": "Paper chromatography is a type of partition chromatography based on continuous differential partitioning of components between a stationary phase (water trapped in chromatography paper) and a mobile solvent phase.",
+              "marking_scheme": "1 mark for partition chromatography; 1 mark for water trapped in paper as stationary phase."
+            }
+          ],
+          "success_criteria": [
+            "Select the exact purification method (sublimation, crystallisation, simple/fractional/reduced-pressure/steam distillation, extraction, or chromatography) for any given mixture.",
+            "Write balanced chemical equations and observations for Lassaigne's tests for N, S, N+S, halogens, and P.",
+            "Solve Liebig (C, H), Dumas (N), Kjeldahl (N), and Carius (X, S) quantitative numericals accurately."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Purifying and analyzing an organic compound is like solving a high-stakes forensic crime scene investigation: first you separate the mixture using boiling points and chromatography, then you perform Lassaigne's color test to finger-print hidden nitrogen or sulfur atoms!",
+            "simple_rule_of_thumb": "Chromatography separates by partition/adsorption (Rf = spot distance ÷ solvent distance), and Lassaigne test reveals hidden elements.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Purification: sublimation, crystallisation, simple/fractional/vacuum/steam distillation, differential extraction, and chromatography (Rf = x ÷ y)",
+              "diagram_title": "Purification Techniques Selector",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Impure Compound\"] --> B[\"Sublimation (Solid to Vapour)\"]\n  A --> C[\"Distillation (Boiling Point Gap)\"]\n  A --> D[\"Chromatography (Adsorption/Partition)\"]\n  D --> E[\"Rf = Distance moved by substance ÷ Distance moved by solvent\"]",
+              "what_to_explain": "The Rf value is a fingerprint ratio telling us how far a component travels up a chromatography plate compared to the solvent front.",
+              "timing_and_cue": "Explain during chromatography numerical practice.",
+              "easy_analogy": "Like a running race where different athletes cover different fractions of the track in the same time.",
+              "search_image_query": "chromatography Rf value calculation",
+              "search_video_query": "animated short video purification techniques organic chemistry"
+            },
+            {
+              "concept_title": "Qualitative analysis: CuO oxidation for C & H; Lassaigne's sodium fusion test for N, S, halogens, and P",
+              "diagram_title": "Lassaigne's Sodium Fusion Test",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Sodium Fusion Extract (SFE)\"] --> B[\"Nitrogen -> Prussian Blue (Fe₄[Fe(\"CN\")₆]₃)\"]\n  A --> C[\"Sulfur -> Black PbS or Violet Complex\"]\n  A --> D[\"Halogens -> AgX Precipitate\"]\n  A --> E[\"Phosphorus -> Yellow Ammonium Phosphomolybdate\"]",
+              "what_to_explain": "Melting covalent organic compounds with sodium metal converts elements into ionic water-soluble salts for easy color testing.",
+              "timing_and_cue": "Walk through the color changes step by step on the board.",
+              "easy_analogy": "Turning invisible ink visible by applying chemical developer sprays in a spy movie.",
+              "search_image_query": "Lassaigne test color reactions",
+              "search_video_query": "animated short video Lassaigne test qualitative analysis"
+            },
+            {
+              "concept_title": "Quantitative estimation formulas for C, H, N (Dumas & Kjeldahl), halogens (Carius), S (Carius), P, and O",
+              "diagram_title": "Quantitative Estimation Methods",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table listing elements (C, H, N, Halogen, Sulfur) with their respective estimation methods (Liebig, Dumas/Kjeldahl, Carius AgX, Carius BaSO₄) and percentage formulas.",
+              "what_to_explain": "We trap carbon and hydrogen as CO₂ and H₂O, nitrogen as gas or ammonia, and sulfur as barium sulfate to calculate exact percentage weights.",
+              "timing_and_cue": "Keep this formula summary visible while solving numerical problems.",
+              "easy_analogy": "Weighing ingredients meticulously in a chemistry bakery to get the exact recipe percentage.",
+              "search_image_query": "quantitative analysis organic chemistry formulas",
+              "search_video_query": "animated short video quantitative estimation Dumas Kjeldahl Carius"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

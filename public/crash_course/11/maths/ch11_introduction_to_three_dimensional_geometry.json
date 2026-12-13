@@ -109,7 +109,8 @@
               "C(1, 1, 2)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Introduction to Three Dimensional Geometry\"] --> B[\"Session 1: 3D Coordinate Axes, Planes, Octants & Projections\"]\n  A --> C[\"Session 2: 3D Distance Formula & Applications\"]\n  B --> B1[\"3D Coordinate Planes & Projections\"]\n  B --> B2[\"Eight Octants Sign Rule\"]\n  B --> B3[\"Distances from Planes & Axes\"]\n  C --> C1[\"3D Distance Formula\"]\n  C --> C2[\"3D Locus Algebra\"]\n  C --> C3[\"Midpoint & Centroid Formula\"]"
       },
       "modules": [
         {
@@ -175,9 +176,64 @@
               "search_image_query": "3D coordinate box cuboid point P(x,y,z) NCERT fig 11.3",
               "search_video_query": "introduction to 3D geometry octants and coordinates class 11",
               "diagram_type": "shape",
-              "what_to_make": "Isometric 3D cuboid OADB–CFPE (Fig. 11.3) with origin O(0,0,0), opposite vertex P(x,y,z), edge lengths x, y, z along axes, and labeled plane feet D(x,y,0), E(0,y,z), F(x,0,z)."
+              "what_to_make": "Isometric 3D cuboid OADB–CFPE (Fig. 11.3) with origin O(0,0,0), opposite vertex P(x,y,z), edge lengths x, y, z along axes, and labeled plane feet D(x,y,0), E(0,y,z), F(x,0,z).",
+              "diagram_title": "3D Cuboid Projections on Coordinate Planes",
+              "what_to_explain": "Notice how dropping a perpendicular from point P straight down to the floor gives the XY-plane coordinate projection (x, y, 0).",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition of 3D spatial addresses.",
+              "easy_analogy": "A corner of a room where the floor is XY, left wall is ZX, and right wall is YZ."
+            },
+            {
+              "concept_title": "Eight Octants (I–VIII) Quadrant-Plus-4 Rule",
+              "diagram_title": "Octant Sign Flowchart & Rules",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Point P(\"x, y, z\")\"] --> B{\"Is z positive or negative?\"}\n  B -->|z > 0| C[\"Check (x, y) 2D Quadrant (I to IV)\"]\n  B -->|z < 0| D[\"Check (x, y) 2D Quadrant & Add 4 (V to VIII)\"]\n  C --> E[\"Octants I, II, III, IV\"]\n  D --> F[\"Octants V, VI, VII, VIII\"]",
+              "what_to_explain": "Instead of memorizing a massive sign table, just look at the standard (x, y) quadrant and add 4 if the z-coordinate is negative.",
+              "timing_and_cue": "Step 2: Present the shortcut rule right after introducing the 8 octants.",
+              "easy_analogy": "Ground floor apartments (I-IV) versus basement parking levels (V-VIII).",
+              "search_image_query": "eight octants sign table 3d geometry",
+              "search_video_query": "animated short video octants in 3d geometry"
+            },
+            {
+              "concept_title": "Distances of P(x, y, z) from Planes vs Coordinate Axes",
+              "diagram_title": "Distance Graph from Axes vs Planes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "cartesian_distance_plot",
+              "what_to_make": "Plot showing distance components from axes using Pythagorean theorem relationships.",
+              "what_to_explain": "The distance from the x-axis involves the hypotenuse in the yz-plane, giving square root of y squared plus z squared.",
+              "timing_and_cue": "Step 3: Solve a numerical checking distance from axis versus distance from plane.",
+              "easy_analogy": "Measuring distance to a straight railway track versus distance to a flat station wall.",
+              "search_image_query": "distance of point from axis 3d geometry",
+              "search_video_query": "animated short video 3d distance from axes and planes",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine standing in a multi-story Delhi Metro station where your exact location is measured by how far you are from the side wall (x), the front wall (y), and the floor (z). Just like a cinema seat ticket reading Row D, Seat 12, Floor 2 gives you a unique 3D address in space!",
+            "simple_rule_of_thumb": "An ordered triplet (x, y, z) represents signed perpendicular distances from the YZ, ZX, and XY coordinate planes.",
+            "board_flow": "Step 1 Visual: Draw the 3D axes and rectangular cuboid box -> Step 2 Core Rule: Match (x, y) sign to 2D quadrants and add 4 if z is negative for octants -> Step 3 Example Check: Locate point (4, -2, -5) in Octant VIII."
+          }
         },
         {
           "order_index": 2,
@@ -243,9 +299,42 @@
               "search_image_query": "3D distance formula parallelepiped diagonal PQ NCERT fig 11.4",
               "search_video_query": "distance formula in 3D geometry class 11",
               "diagram_type": "shape",
-              "what_to_make": "Isometric parallelepiped (Fig. 11.4) between P(x₁,y₁,z₁) and Q(x₂,y₂,z₂) highlighting right triangles △ANQ (AQ² = Δx² + Δz²) and △PAQ (PQ² = Δy² + AQ² = Δx² + Δy² + Δz²)."
+              "what_to_make": "Isometric parallelepiped (Fig. 11.4) between P(x₁,y₁,z₁) and Q(x₂,y₂,z₂) highlighting right triangles △ANQ (AQ² = Δx² + Δz²) and △PAQ (PQ² = Δy² + AQ² = Δx² + Δy² + Δz²).",
+              "diagram_title": "Cuboid Right Triangles for Distance Formula",
+              "what_to_explain": "We first find base diagonal AQ squared as delta x squared plus delta z squared, then add delta y squared to get PQ squared.",
+              "timing_and_cue": "Step 1: Derive the formula visually using the 3D box model before writing equations.",
+              "easy_analogy": "Finding the length of a bamboo stick packed diagonally inside a shipping container."
+            },
+            {
+              "concept_title": "3D Locus Algebra (Squaring Radicals Twice for PA + PB = 10)",
+              "diagram_title": "Flowchart for Locus Radical Elimination",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Write distance equation PA + PB = 10\"] --> B[\"Isolate one square root radical\"]\n  B --> C[\"Square both sides once\"]\n  C --> D[\"Isolate remaining radical\"]\n  D --> E[\"Square both sides second time to get standard equation\"]",
+              "what_to_explain": "When dealing with sum of square roots like ellipsoids, isolate one radical and square twice carefully to clear all square roots.",
+              "timing_and_cue": "Step 2: Walk through algebraic squaring steps clearly on the board.",
+              "easy_analogy": "Peeling two layers of an onion to reveal the core equation hidden inside.",
+              "search_image_query": "3d locus equations ellipse ellipsoid",
+              "search_video_query": "animated short video 3d locus problems math"
+            },
+            {
+              "concept_title": "3D Midpoint, Median Lengths & Centroid Formula",
+              "diagram_title": "Table of 3D Coordinate Formulas",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table comparing Midpoint formula, Section formula, and Triangle Centroid formula with sample coordinate values.",
+              "what_to_explain": "The centroid is simply the arithmetic mean of all three x, y, and z coordinates of the triangle vertices.",
+              "timing_and_cue": "Step 3: Summarize all coordinate formulas in a quick revision table.",
+              "easy_analogy": "Finding the center of gravity of a triangle by averaging the positions of its three corners.",
+              "search_image_query": "centroid of triangle 3d coordinates formula",
+              "search_video_query": "animated short video 3d midpoint and centroid"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Calculating the shortest flight path for a drone flying between two apartment balconies in Mumbai requires extending Pythagoras' theorem from flat 2D maps into full 3D space.",
+            "simple_rule_of_thumb": "3D distance is simply Pythagoras applied twice: once for the floor diagonal, and once for the vertical height.",
+            "board_flow": "Step 1 Visual: Draw cuboid diagonal and right triangles -> Step 2 Core Rule: Apply square root of sum of squared coordinate differences -> Step 3 Example Check: Verify collinearity using distance sums."
+          }
         }
       ]
     }

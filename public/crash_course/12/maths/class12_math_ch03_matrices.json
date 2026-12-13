@@ -116,7 +116,8 @@
               "Uses associativity B = B(AC) = (BA)C = C (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 3: Matrices\"] --> B[\"Session 1: Order, Types & Addition\"]\nB --> C[\"Session 2: Multiplication & Polynomials\"]\nC --> D[\"Session 3: Transpose & Inverses\"]"
       },
       "modules": [
         {
@@ -219,7 +220,11 @@
               "search_image_query": "hierarchy of square diagonal scalar identity",
               "search_video_query": "animated short video types of matrices class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Nested Venn/flowchart hierarchy: Rectangular Matrix (m × n) → Square Matrix (m = n) → Diagonal Matrix (off-diagonals 0) → Scalar Matrix (all diagonals = k) → Identity Matrix I_n (k = 1)."
+              "what_to_make": "Nested Venn/flowchart hierarchy: Rectangular Matrix (m × n) → Square Matrix (m = n) → Diagonal Matrix (off-diagonals 0) → Scalar Matrix (all diagonals = k) → Identity Matrix I_n (k = 1).",
+              "diagram_title": "Matrix Types Hierarchy",
+              "what_to_explain": "We follow the descending hierarchy from a general rectangular shape down to the pristine Identity matrix.",
+              "timing_and_cue": "Step 1: Draw the flowchart before writing indices to build structural intuition.",
+              "easy_analogy": "Like zooming in from a whole housing society layout down to one exact apartment door number."
             },
             {
               "concept_title": "Matrix Equality & Detecting Inconsistent Matrix Equations (Ex 3.1 Q9)",
@@ -227,7 +232,11 @@
               "search_image_query": "matrix equality element wise comparison checklist",
               "search_video_query": "equality of matrices solved examples class 12",
               "diagram_type": "table",
-              "what_to_make": "Two-step equality checker: (1) Same order? (2) Every a_ij = b_ij consistent? Highlighting Ex 3.1 Q9 conflict (x = −7 ÷ 3 vs x = −2 ÷ 3 → Not Possible)."
+              "what_to_make": "Two-step equality checker: (1) Same order? (2) Every a_ij = b_ij consistent? Highlighting Ex 3.1 Q9 conflict (x = −7 ÷ 3 vs x = −2 ÷ 3 → Not Possible).",
+              "diagram_title": "Equality & Consistency Table",
+              "what_to_explain": "Notice how comparing corresponding elements can sometimes trap you with two conflicting values for x, making the solution impossible.",
+              "timing_and_cue": "Step 2: Check matching entries carefully before declaring equality.",
+              "easy_analogy": "Like two friends splitting a restaurant bill where one says you owe 500 rupees and another says 400 rupees—someone is lying!"
             },
             {
               "concept_title": "Matrix Addition, Scalar Multiplication & Solving Linear Systems in X, Y",
@@ -235,9 +244,18 @@
               "search_image_query": "matrix addition scalar multiplication entry wise",
               "search_video_query": "matrix addition scalar multiplication operations class 12",
               "diagram_type": "shape",
-              "what_to_make": "Visual grid showing Factory A + Factory B shoes table (p. 43) adding corresponding cells and doubling every cell under scalar 2A."
+              "what_to_make": "Visual grid showing Factory A + Factory B shoes table (p. 43) adding corresponding cells and doubling every cell under scalar 2A.",
+              "diagram_title": "Matrix Addition Grid",
+              "what_to_explain": "When adding matrices or multiplying by a scalar, we simply handle each room in the building independently.",
+              "timing_and_cue": "Step 3: Add corresponding slots just like combining two identical egg trays.",
+              "easy_analogy": "Adding two monthly grocery bills item by item."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a matrix like a massive seating arrangement in a movie theater or a kirana store ledger neatly organized into rows and columns. If you change even one item's row or column, the total inventory bill goes completely haywire!",
+            "simple_rule_of_thumb": "Rows run horizontally like sleeping rows in a sleeper coach, columns stand vertically like pillars in a metro station!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -352,7 +370,11 @@
               "search_image_query": "matrix multiplication row times column dimension",
               "search_video_query": "animated short video matrix multiplication row by column",
               "diagram_type": "shape",
-              "what_to_make": "Dimension handshake graphic: A_(m × n) · B_(n × p) → circle matching inner 'n's (must match!) and outer bracket m × p (result order), with highlighted Row i sweeping across Column k."
+              "what_to_make": "Dimension handshake graphic: A_(m × n) · B_(n × p) → circle matching inner 'n's (must match!) and outer bracket m × p (result order), with highlighted Row i sweeping across Column k.",
+              "diagram_title": "Dimension Handshake Graphic",
+              "what_to_explain": "See how the inner dimensions lock together, leaving the outer dimensions as the final room size.",
+              "timing_and_cue": "Step 1: Check the inner dimensions before attempting any row-column dot product.",
+              "easy_analogy": "Like a lock and key—the grooves must match precisely."
             },
             {
               "concept_title": "Zero Divisors (AB = O with A, B ≠ O) & Matrix Polynomial Identities",
@@ -360,7 +382,11 @@
               "search_image_query": "real number versus matrix algebra rules",
               "search_video_query": "non commutativity zero divisors matrix algebra",
               "diagram_type": "table",
-              "what_to_make": "Side-by-side 'Real Numbers vs Matrices' trap table: ab = ba (FAILS: AB ≠ BA), ab = 0 ⇒ a=0 or b=0 (FAILS: Example 15), (a+b)² = a²+2ab+b² (FAILS: A²+AB+BA+B²), Associative & Distributive (HOLD!)."
+              "what_to_make": "Side-by-side 'Real Numbers vs Matrices' trap table: ab = ba (FAILS: AB ≠ BA), ab = 0 ⇒ a=0 or b=0 (FAILS: Example 15), (a+b)² = a²+2ab+b² (FAILS: A²+AB+BA+B²), Associative & Distributive (HOLD!).",
+              "diagram_title": "Real Numbers vs Matrices Trap Table",
+              "what_to_explain": "Be careful! Matrix algebra breaks many golden rules of normal arithmetic that you learned in middle school.",
+              "timing_and_cue": "Step 2: Highlight the zero divisor trap where two non-zero matrices multiply to zero.",
+              "easy_analogy": "Like driving rules that change completely when you cross state borders."
             },
             {
               "concept_title": "Rotation Matrix F(x)F(y) = F(x + y), Half-Angle Identity (Q18) & Commerce Models",
@@ -368,9 +394,18 @@
               "search_image_query": "2d rotation matrix angle addition geometric",
               "search_video_query": "rotation matrix composition geometric interpretation",
               "diagram_type": "shape",
-              "what_to_make": "Unit-circle rotation diagram showing successive rotations by angle x then angle y equalling a single rotation by (x + y), visually explaining F(x)F(y) = F(x + y) and Example 23 Aⁿ = R(nθ)."
+              "what_to_make": "Unit-circle rotation diagram showing successive rotations by angle x then angle y equalling a single rotation by (x + y), visually explaining F(x)F(y) = F(x + y) and Example 23 Aⁿ = R(nθ).",
+              "diagram_title": "Unit-Circle Rotation Diagram",
+              "what_to_explain": "Rotating an object by x degrees and then y degrees is exactly equivalent to turning it by x + y in one sweep.",
+              "timing_and_cue": "Step 3: Combine rotation angles using trigonometric identities.",
+              "easy_analogy": "Turning a steering wheel first by 30 degrees and then by 45 degrees."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Matrix multiplication is like calculating total shopping bills across multiple clothing stores using different coupon rates. The inner columns and rows act like custom puzzle pieces that must click together perfectly.",
+            "simple_rule_of_thumb": "Inner dimensions must match like train bogies coupling together, or the train cannot move!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -477,7 +512,11 @@
               "search_image_query": "matrix transpose symmetric skew symmetric properties",
               "search_video_query": "animated short video transpose symmetric skew symmetric matrices",
               "diagram_type": "table",
-              "what_to_make": "Quick-reference property card: (A′)′ = A, (kA)′ = kA′, (A±B)′ = A′±B′, (AB)′ = B′A′, Symmetric (A′ = A), Skew-Symmetric (A′ = −A, diagonal = 0)."
+              "what_to_make": "Quick-reference property card: (A′)′ = A, (kA)′ = kA′, (A±B)′ = A′±B′, (AB)′ = B′A′, Symmetric (A′ = A), Skew-Symmetric (A′ = −A, diagonal = 0).",
+              "diagram_title": "Quick-Reference Property Card",
+              "what_to_explain": "Keep these quick-reference property rules handy when simplifying complex transpose proofs.",
+              "timing_and_cue": "Step 1: Memorize the reversal rule for transposes.",
+              "easy_analogy": "Taking off your jacket and shirt vs taking off your shirt and jacket."
             },
             {
               "concept_title": "Symmetric + Skew-Symmetric Unique Decomposition (Theorem 2)",
@@ -485,7 +524,11 @@
               "search_image_query": "matrix decomposition symmetric skew symmetric flowchart",
               "search_video_query": "express matrix as sum symmetric skew symmetric",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step decomposition workflow: Given A → Compute A′ → P = (1 ÷ 2)(A + A′) & Q = (1 ÷ 2)(A − A′) → Verify P′ = P, Q′ = −Q, and P + Q = A."
+              "what_to_make": "4-step decomposition workflow: Given A → Compute A′ → P = (1 ÷ 2)(A + A′) & Q = (1 ÷ 2)(A − A′) → Verify P′ = P, Q′ = −Q, and P + Q = A.",
+              "diagram_title": "4-Step Decomposition Workflow",
+              "what_to_explain": "Every square matrix can be split uniquely into a perfectly symmetric mirror and a skew-symmetric counterpart.",
+              "timing_and_cue": "Step 2: Follow the step-by-step formula to extract both parts safely.",
+              "easy_analogy": "Splitting a mixed fruit basket neatly into a basket of sweet apples and a basket of sour lemons."
             },
             {
               "concept_title": "Invertible Matrices, Uniqueness Theorem & Reversal Law (AB)⁻¹ = B⁻¹A⁻¹",
@@ -493,9 +536,18 @@
               "search_image_query": "uniqueness inverse matrix reversal law proof",
               "search_video_query": "proof of uniqueness of inverse matrix class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Two-column algebraic proof strip: Left shows B = BI = B(AC) = (BA)C = IC = C; Right shows pre-multiplying (AB)(AB)⁻¹ = I first by A⁻¹ then by B⁻¹ to yield (AB)⁻¹ = B⁻¹A⁻¹."
+              "what_to_make": "Two-column algebraic proof strip: Left shows B = BI = B(AC) = (BA)C = IC = C; Right shows pre-multiplying (AB)(AB)⁻¹ = I first by A⁻¹ then by B⁻¹ to yield (AB)⁻¹ = B⁻¹A⁻¹.",
+              "diagram_title": "Algebraic Proof Strip",
+              "what_to_explain": "By regrouping terms using associativity, we prove that the inverse of product AB is indeed B⁻¹A⁻¹.",
+              "timing_and_cue": "Step 3: Walk through the algebraic rearrangement carefully.",
+              "easy_analogy": "Reversing steps to unlock a safe with two separate key combinations."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Taking a transpose is like looking at your spreadsheet in the mirror where rows become columns and columns become rows. Inverting a matrix is like pressing 'Undo' on a complicated computer action!",
+            "simple_rule_of_thumb": "Transpose flips rows to columns, and the reversal law (AB)′ = B′A′ puts shoes on before socks backwards!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

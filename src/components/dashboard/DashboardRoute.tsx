@@ -280,15 +280,22 @@ export async function DashboardRoute({
       null;
   }
 
+  const visibleCurriculums = mainLaunched ? allCurriculums : allCurriculums.filter(playableFilter);
+  const visibleEnrolled = mainLaunched ? enrolledCurriculums : enrolledCurriculums.filter(playableFilter);
+  const visibleCurrIds = new Set(visibleCurriculums.map((c: any) => c.id));
+  const visibleModules = mainLaunched ? allModules : allModules.filter((m: any) => visibleCurrIds.has(m.curriculum_id));
+  const visibleModIds = new Set(visibleModules.map((m: any) => m.id));
+  const visibleProgress = mainLaunched ? userProgress : userProgress.filter((p: any) => visibleModIds.has(p.syllabus_module_id));
+
   return (
     <StitchDashboardView
       user={{ id: user.id, email: user.email }}
       profile={profile}
       primaryCurriculum={primaryCurriculum}
-      enrolledCurriculums={enrolledCurriculums}
-      allCurriculums={allCurriculums}
-      modules={allModules}
-      progressRecords={userProgress}
+      enrolledCurriculums={visibleEnrolled}
+      allCurriculums={visibleCurriculums}
+      modules={visibleModules}
+      progressRecords={visibleProgress}
       memories={userMemories}
       studyPlan={studyPlan}
       entitlement={{

@@ -123,7 +123,8 @@
               "Identify R − Q as the set of irrational numbers T"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 1: Sets\"] --> B[\"Session 1: Representations & Subsets\"]\nA --> C[\"Session 2: Venn Diagrams & Operations\"]\nB --> B1[\"Roster & Set-Builder\"]\nB --> B2[\"Membership vs Subset\"]\nB --> B3[\"Real Intervals\"]\nC --> C1[\"Venn Shading\"]\nC --> C2[\"De Morgan Laws\"]\nC --> C3[\"Element-Chasing Proofs\"]"
       },
       "modules": [
         {
@@ -204,14 +205,103 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Roster ↔ Set-Builder Translation & Well-Defined Criteria",
+              "diagram_title": "Roster vs Set-Builder Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Set Name | Roster Form | Set-Builder Form | Description. Row 1: Vowels | {a, e, i, o, u} | {x : x is a vowel in English alphabet} | Letters. Row 2: Even Numbers | {2, 4, 6, 8} | {x : x = 2n, n ∈ N, 1 ≤ n ≤ 4} | Multiples of 2. Row 3: Prime factors of 12 | {2, 3} | {x : x divides 12 and x is prime} | Factors.",
+              "what_to_explain": "Notice how roster lists every single member explicitly, whereas set-builder uses a rule like a mathematical password.",
+              "timing_and_cue": "Step 1: Draw table before converting notations.",
+              "easy_analogy": "Roster form is like a guest list with every guest's name written down, while set-builder form is the rule 'all students from Class 11 Science'.",
+              "search_image_query": "set roster and builder notation math",
+              "search_video_query": "animated short video roster set builder notation"
+            },
+            {
+              "concept_title": "Strict ∈ (Membership) vs ⊂ (Subset) Logic on Nested Sets",
+              "diagram_title": "Nested Set Trap Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Set A = {1, 2, {3, 4}, 5}\"] --> B{\"Is it an element or set?\"}\nB -->|Single item {3, 4}| C[\"{3, 4} ∈ A is TRUE\"]\nB -->|Wrapped in extra braces {{3, 4}}| D[\"{{3, 4}} ⊂ A is TRUE\"]\nC --> E[\"{3, 4} ⊂ A is FALSE without extra braces\"]",
+              "what_to_explain": "Be extremely careful when a set contains another set as an element. You need an extra pair of curly braces to call it a subset!",
+              "timing_and_cue": "Step 2: Core Rule for membership vs subset distinction.",
+              "easy_analogy": "An apple inside a fruit basket is an element (∈). A smaller basket containing that apple placed inside the big basket is a subset (⊂).",
+              "search_image_query": "element vs subset math logic",
+              "search_video_query": "animated short video element vs subset"
+            },
+            {
               "concept_title": "Real Number Hierarchy (N ⊂ Z ⊂ Q ⊂ R) & Interval Notation",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "open closed half open intervals number line NCERT fig 1.1",
               "search_video_query": "intervals as subsets of real numbers class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Four stacked real number lines (Fig. 1.1) plotting (a, b) with two hollow circles, [a, b] with two solid dots, [a, b) solid-to-hollow, and (a, b] hollow-to-solid, shaded between a and b."
+              "what_to_make": "Four stacked real number lines (Fig. 1.1) plotting (a, b) with two hollow circles, [a, b] with two solid dots, [a, b) solid-to-hollow, and (a, b] hollow-to-solid, shaded between a and b.",
+              "diagram_title": "Real Number Intervals Graph",
+              "what_to_explain": "Hollow circles mean the endpoint is excluded (strict inequality < or >), while solid dots mean the endpoint is included (≤ or ≥).",
+              "timing_and_cue": "Step 1: Visualise interval types on number lines.",
+              "easy_analogy": "An open interval is like a railway platform with barriers stopping you right before the ends, while a closed interval lets you step right on the boundary line.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  5
+                ],
+                "range": [
+                  -1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      4
+                    ],
+                    "label": "(a, b) Open",
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "label": "[a, b] Closed",
+                    "to": [
+                      3,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "label": "[a, b) Half-open",
+                    "to": [
+                      3,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "label": "(a, b] Half-open",
+                    "to": [
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a set like a locked dabba in your kitchen, where putting in multiple identical laddoos doesn't create new varieties, and subjective labels like 'delicious laddoos' are banned because everyone disagrees on taste. Similarly, an element is a single laddoo inside the dabba (∈), while a smaller dabba placed inside your main dabba is a subset (⊂).",
+            "simple_rule_of_thumb": "An element belongs to a set (∈), while a subset is contained in a set (⊂).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -307,9 +397,42 @@
               "search_image_query": "Venn diagram De Morgan laws and set difference NCERT",
               "search_video_query": "Venn diagrams operations on sets De Morgan laws class 11",
               "diagram_type": "shape",
-              "what_to_make": "4-panel Venn diagram grid inside rectangle U showing: (1) Partition of A ∪ B into disjoint A − B, A ∩ B, B − A (Fig. 1.9); (2) (A ∪ B)′ = A′ ∩ B′ (outside both circles); (3) (A ∩ B)′ = A′ ∪ B′ (everything except central lens); (4) 3-circle Distributive Law A ∩ (B ∪ C) (Fig. 1.7)."
+              "what_to_make": "4-panel Venn diagram grid inside rectangle U showing: (1) Partition of A ∪ B into disjoint A − B, A ∩ B, B − A (Fig. 1.9); (2) (A ∪ B)′ = A′ ∩ B′ (outside both circles); (3) (A ∩ B)′ = A′ ∪ B′ (everything except central lens); (4) 3-circle Distributive Law A ∩ (B ∪ C) (Fig. 1.7).",
+              "diagram_title": "Venn Diagram Grid for Set Operations",
+              "what_to_explain": "Shading these distinct regions helps us see why algebraic formulas like De Morgan's laws hold true universally.",
+              "timing_and_cue": "Step 1: Draw regions carefully before writing algebraic proofs.",
+              "easy_analogy": "Like overlapping color filters in physics lab to see which region receives light."
+            },
+            {
+              "concept_title": "Algebraic Laws of Sets (Distributive & De Morgan's Laws)",
+              "diagram_title": "Set Laws Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"De Morgan's First Law: (A ∪ B)′ = A′ ∩ B′\"] --> B[\"Complement turns Union into Intersection\"]\nC[\"De Morgan's Second Law: (A ∩ B)′ = A′ ∪ B′\"] --> D[\"Complement turns Intersection into Union\"]\nE[\"Distributive Law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)\"] --> F[\"Intersection distributes over Union\"]",
+              "what_to_explain": "Notice how complementation flips union symbols to intersection symbols and vice-versa, exactly like multiplying negative signs in algebra.",
+              "timing_and_cue": "Step 2: Core Rule for set algebra transformations.",
+              "easy_analogy": "Like distributing multiplication over addition in regular algebra: a × (b + c) = ab + ac.",
+              "search_image_query": "De Morgan laws set theory formulas",
+              "search_video_query": "animated short video De Morgan laws sets"
+            },
+            {
+              "concept_title": "Two-Way Inclusion & Set-Algebra Proof Techniques",
+              "diagram_title": "Element-Chasing Proof Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"To prove Set X = Set Y\"] --> B[\"Part 1: Prove X ⊂ Y\"] --> C[\"Take arbitrary element x ∈ X, show x ∈ Y\"]\nA --> D[\"Part 2: Prove Y ⊂ X\"] --> E[\"Take arbitrary element y ∈ Y, show y ∈ X\"]\nB --> F[\"Conclusion: X = Y by mutual subset inclusion\"]",
+              "what_to_explain": "To prove two sets are identical, we always prove each is a subset of the other in two separate steps.",
+              "timing_and_cue": "Step 3: Example check for formal proofs.",
+              "easy_analogy": "Proving two currency notes have equal value by showing note A can buy note B's items and vice-versa.",
+              "search_image_query": "set equality proof element chasing",
+              "search_video_query": "animated short video set theory proofs"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of universal set U as your entire locality, set A as cricket fans, and set B as football fans. Shading regions in a Venn diagram is just like coloring different parts of a shared community playground based on who plays which sport.",
+            "simple_rule_of_thumb": "Union means combining everything (OR), while intersection means keeping only the overlap (AND).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

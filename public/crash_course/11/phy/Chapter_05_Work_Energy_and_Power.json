@@ -89,7 +89,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Scalar Product A · B))\n    Definition\n      A · B = AB cos θ (Scalar Output)\n      Projection of B on A is B cos θ\n    Algebraic Laws\n      Commutative A · B = B · A\n      Distributive A · (B + C) = A · B + A · C\n    Unit Vector Rules\n      î · î = ĵ · ĵ = k̂ · k̂ = 1\n      î · ĵ = ĵ · k̂ = k̂ · î = 0\n    Component Formula\n      A · B = AₓBₓ + AᵧBᵧ + A_zB_z\n      Perpendicular Test A · B = 0",
               "what_to_explain": "Connect the geometric projection definition AB cos θ to the Cartesian formula AₓBₓ + AᵧBᵧ + A_zB_z.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Finding how much of your velocity vector points straight down a hilly street.",
+              "search_image_query": "vector dot product geometry",
+              "search_video_query": "animated short video vector dot product"
             },
             {
               "concept_title": "Work Done by Constant and Variable Forces (Area under F-x Curve)",
@@ -97,9 +101,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  W[\"Work W = F · d = Fd cos θ\"] --> C{\"Angle θ between F and d\"}\n  C -->|\"0° ≤ θ < 90° (cos θ > 0)\"| P[\"Positive Work (e.g. gravity on falling body)\"]\n  C -->|\"θ = 90° (cos 90° = 0)\"| Z[\"Zero Work (e.g. centripetal force, porter walking level)\"]\n  C -->|\"90° < θ ≤ 180° (cos θ < 0)\"| N[\"Negative Work (e.g. kinetic friction opposing sliding)\"]\n  W --> V[\"Variable Force F(x): W = ∫(x_i to x_f) F(x) dx = Signed Area under F-x Graph\"]",
+              "what_to_make": "flowchart TD\n  W[\"Work W = F · d = Fd cos θ\"] --> C{\"Angle θ between F and d\"}\n  C -->|\"0° ≤ θ < 90° (cos θ > 0)\"| P[\"Positive Work (e.g. gravity on falling body)\"]\n  C -->|\"θ = 90° (cos 90° = 0)\"| Z[\"Zero Work (e.g. centripetal force, porter walking level)\"]\n  C -->|\"90° < θ ≤ 180° (cos θ < 0)\"| N[\"Negative Work (e.g. kinetic friction opposing sliding)\"]\n  W --> V[\"Variable Force F(\"x\"): W = ∫(x_i to x_f) F(\"x\") dx = Signed Area under F-x Graph\"]",
               "what_to_explain": "Classify positive, zero, and negative work by angle θ and link variable-force work to signed area under F(x).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Highlight angle quadrants during live derivation",
+              "easy_analogy": "Pedaling a bicycle with the wind (positive work) versus against a heavy headwind (negative work).",
+              "search_image_query": "work done by force angle",
+              "search_video_query": "animated short video work done by force"
             },
             {
               "concept_title": "Proof & Applications of the Work-Energy Theorem (ΔK = W_net)",
@@ -107,9 +115,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  K[\"K = ½mv²\"] -->|\"Differentiate w.r.t. t\"| DK[\"dK ÷ dt = mv(dv ÷ dt) = Fv\"]\n  DK -->|\"v = dx ÷ dt\"| DX[\"dK = F dx\"]\n  DX -->|\"Integrate x_i to x_f\"| WE[\"K_f - K_i = ∫(x_i to x_f) F dx = W_net\"]",
+              "what_to_make": "flowchart LR\n  K[\"K = ½mv²\"] -->|\"Differentiate w.r.t. t\"| DK[\"dK ÷ dt = mv(\"dv ÷ dt\") = Fv\"]\n  DK -->|\"v = dx ÷ dt\"| DX[\"dK = F dx\"]\n  DX -->|\"Integrate x_i to x_f\"| WE[\"K_f - K_i = ∫(x_i to x_f) F dx = W_net\"]",
               "what_to_explain": "Walk through the four-step calculus derivation of ΔK = W_net.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Connect differential calculus step-by-step to final energy state",
+              "easy_analogy": "Your monthly savings balance equals your total earnings minus total expenditures summed over time.",
+              "search_image_query": "work energy theorem proof",
+              "search_video_query": "animated short video work energy theorem"
             }
           ],
           "textbook_definitions": [
@@ -287,7 +299,12 @@
             "Why can the Work-Energy Theorem determine the work done by air drag on a falling raindrop even when the drag law is unknown?",
             "If two vectors A = 2î + 3ĵ − k̂ and B = −4î + 2ĵ + c k̂ are perpendicular, find the value of c."
           ],
-          "success_criteria": "Student computes scalar products, evaluates variable-force work via F-x area/integration, and applies ΔK = W_net."
+          "success_criteria": "Student computes scalar products, evaluates variable-force work via F-x area/integration, and applies ΔK = W_net.",
+          "easy_intuition": {
+            "everyday_hook": "Just like calculating your net UPI expenses by combining multiple bank accounts using dot products, work is the effective push along your direction of motion. When you push a heavy grocery cart across a floor, only the forward component of your push does actual work.",
+            "simple_rule_of_thumb": "Work is force times displacement along the force direction; net work equals the exact change in kinetic energy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -315,7 +332,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Property | Conservative Force | Non-Conservative Force |\n|---|---|---|\n| Path Dependence | Work depends ONLY on initial & final positions | Work depends on the actual path taken |\n| Closed-Loop Work | Zero (∮ F · dr = 0) | Non-zero (energy dissipated as heat/sound) |\n| Potential Energy V(x) | Defined via F(x) = −dV ÷ dx | Cannot be defined |\n| Mechanical Energy E = K + V | Conserved (ΔK + ΔV = 0) | Changes by W_nc (E_f − E_i = W_nc) |\n| NCERT Examples | Gravitational force, ideal spring force | Kinetic friction, air resistance, viscous drag |",
               "what_to_explain": "Contrast path independence and closed-loop zero work for conservative forces against energy dissipation by friction.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Tabulate key differences before solving conservation problems",
+              "easy_analogy": "Putting money in a locker (conservative) versus spending cash on toll booths and snacks during a trip (non-conservative).",
+              "search_image_query": "conservative vs nonconservative forces table",
+              "search_video_query": "animated short video conservative forces"
             },
             {
               "concept_title": "Motion in a Vertical Circle (Critical Speeds & Tensions)",
@@ -325,7 +346,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> LowestA: Point A (h = 0): v₀ = √(5gL), T_A = 6mg, E = (5/2)mgL\n  LowestA --> HorizontalB: Ascent by L: v_B = √(3gL), T_B = 3mg, K_B = (3/2)mgL\n  HorizontalB --> TopmostC: Ascent by 2L: v_C = √(gL), T_C = 0 (slack limit), K_C = ½mgL\n  TopmostC --> LowestA: Completes full vertical circle",
               "what_to_explain": "Walk through the energy conservation equations connecting A, B, and C when string tension just vanishes (T_C = 0) at the top.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Trace critical speed checkpoints from bottom to top",
+              "easy_analogy": "Swinging a bucket of water in a vertical loop fast enough so the water doesn't spill out at the top.",
+              "search_image_query": "vertical circular motion tension critical speed",
+              "search_video_query": "animated short video vertical circular motion"
             },
             {
               "concept_title": "Potential Energy of a Spring (V = ½kx²) & Power (P = F · v)",
@@ -373,7 +398,11 @@
                 "segments": [],
                 "vectors": [],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 3: Plot spring energy curves to visualize continuous energy trading",
+              "easy_analogy": "Pulling a rubber band tight and letting it snap forward.",
+              "search_image_query": "spring potential energy graph",
+              "search_video_query": "animated short video spring potential energy"
             }
           ],
           "textbook_definitions": [
@@ -512,7 +541,12 @@
             "Why is the tension at the bottom of a vertical circle 6mg when the bob barely completes the loop?",
             "How many joules are equal to 1 kilowatt-hour (kWh)?"
           ],
-          "success_criteria": "Student applies mechanical energy conservation to vertical circles and springs, and computes power in W and hp."
+          "success_criteria": "Student applies mechanical energy conservation to vertical circles and springs, and computes power in W and hp.",
+          "easy_intuition": {
+            "everyday_hook": "Like a pendulum in a grandfather clock or a roller coaster dipping down a track, mechanical energy seamlessly converts back and forth between height (potential energy) and speed (kinetic energy).",
+            "simple_rule_of_thumb": "When only conservative forces act, the total sum of kinetic and potential energy remains completely constant.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -539,7 +573,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Collision Type | Total Linear Momentum | Total Kinetic Energy | Post-Collision Behaviour |\n|---|---|---|---|\n| Elastic Collision | Conserved (p_i = p_f) | Conserved (K_i = K_f after separation) | Bodies separate cleanly; no permanent deformation |\n| Inelastic Collision | Conserved (p_i = p_f) | NOT conserved (K_f < K_i; heat/sound lost) | Bodies separate with reduced relative speed |\n| Completely Inelastic | Conserved (p_i = p_f) | Maximum KE loss: ΔK = ½[m₁m₂ ÷ (m₁ + m₂)]v₁ᵢ² | Bodies stick together and move with common velocity v_f |",
               "what_to_explain": "Emphasize that total linear momentum is conserved in ALL isolated collisions because internal impulsive forces obey Newton's third law.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Outline collision categories in a comparison table",
+              "easy_analogy": "A superball bouncing back up (elastic) versus a ball of clay hitting the wall and sticking (completely inelastic).",
+              "search_image_query": "types of collisions physics table",
+              "search_video_query": "animated short video elastic inelastic collisions"
             },
             {
               "concept_title": "1D Head-On Elastic & Completely Inelastic Collision Formulae",
@@ -549,7 +587,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  E[\"1D Elastic Formulas: v₁f = [(m₁-m₂)÷(m₁+m₂)]v₁i, v₂f = [2m₁÷(m₁+m₂)]v₁i\"] --> C1{\"Mass Ratio Case\"}\n  C1 -->|\"Equal Masses (m₁ = m₂)\"| R1[\"Velocities Exchange: v₁f = 0, v₂f = v₁i\"]\n  C1 -->|\"Heavy Target (m₂ ≫ m₁)\"| R2[\"Light Ball Rebounds: v₁f ≈ -v₁i, v₂f ≈ 0\"]\n  C1 -->|\"Heavy Projectile (m₁ ≫ m₂)\"| R3[\"Target Flies at Double Speed: v₁f ≈ v₁i, v₂f ≈ 2v₁i\"]",
               "what_to_explain": "Walk through the three limiting mass cases from the general 1D elastic equations.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Analyze special mass ratio formulas for 1D impacts",
+              "easy_analogy": "Newton's cradle balls transferring momentum instantly down the line.",
+              "search_image_query": "one dimensional elastic collision formulas",
+              "search_video_query": "animated short video 1d elastic collisions"
             },
             {
               "concept_title": "2D Glancing Elastic Collision & Equal-Mass Right-Angle Theorem",
@@ -557,9 +599,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  M[\"Momentum (m₁ = m₂): v₁ᵢ = v₁f + v₂f\"] --> S[\"Square Both Sides: v₁ᵢ² = v₁f² + v₂f² + 2v₁f · v₂f\"]\n  K[\"Elastic KE (m₁ = m₂): v₁ᵢ² = v₁f² + v₂f²\"] --> C[\"Compare: 2v₁f · v₂f = 0 -> cos(θ₁ + θ₂) = 0\"]\n  C --> R[\"θ₁ + θ₂ = 90° (Perpendicular Trajectories)\"]",
+              "what_to_make": "flowchart LR\n  M[\"Momentum (m₁ = m₂): v₁ᵢ = v₁f + v₂f\"] --> S[\"Square Both Sides: v₁ᵢ² = v₁f² + v₂f² + 2v₁f · v₂f\"]\n  K[\"Elastic KE (m₁ = m₂): v₁ᵢ² = v₁f² + v₂f²\"] --> C[\"Compare: 2v₁f · v₂f = 0 -> cos(\"θ₁ + θ₂\") = 0\"]\n  C --> R[\"θ₁ + θ₂ = 90° (Perpendicular Trajectories)\"]",
               "what_to_explain": "Show how comparing squared momentum vectors with kinetic energy conservation immediately forces v₁f · v₂f = 0.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Walk through vector algebraic proof for 2D billiard ball scattering",
+              "easy_analogy": "Breaking a pack of carrom coins with the striker and watching two equal coins shoot off at right angles.",
+              "search_image_query": "two dimensional elastic collision 90 degrees",
+              "search_video_query": "animated short video 2d elastic collisions"
             }
           ],
           "textbook_definitions": [
@@ -688,7 +734,12 @@
             "Prove that two equal masses undergoing a glancing elastic collision with one at rest move perpendicular to each other afterwards.",
             "In a collision, is total kinetic energy conserved during the brief time the bodies are deformed in contact?"
           ],
-          "success_criteria": "Student derives 1D collision velocities, calculates inelastic KE loss, and solves 2D elastic collision angles."
+          "success_criteria": "Student derives 1D collision velocities, calculates inelastic KE loss, and solves 2D elastic collision angles.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a game of carrom or billiards where the striker hits another coin: momentum is always preserved across the board, but whether kinetic energy is saved depends on whether the collision is bouncy (elastic) or sticky (inelastic).",
+            "simple_rule_of_thumb": "Total momentum is conserved in every collision, but kinetic energy is only conserved in perfectly elastic impacts.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

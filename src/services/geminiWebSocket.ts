@@ -1069,6 +1069,14 @@ export class GeminiLiveClient {
       if (args.summary) {
         this.callbacks.onChalkboardToolCall?.("chapter_summary", args.summary);
       }
+      if (args.tutorRating !== undefined || args.tutorRemark) {
+        this.callbacks.onChalkboardToolCall?.("tutor_remark", JSON.stringify({
+          tutorRating: typeof args.tutorRating === "number" ? args.tutorRating : Number(args.tutorRating) || 8,
+          tutorRemark: typeof args.tutorRemark === "string" ? args.tutorRemark : "",
+          studentStrength: typeof args.studentStrength === "string" ? args.studentStrength : "",
+          focusAreaToImprove: typeof args.focusAreaToImprove === "string" ? args.focusAreaToImprove : "",
+        }));
+      }
       this.callbacks.onChalkboardToolCall?.("open_quiz", args.summary || "10-MCQ Diagnostic Evaluation");
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "close_graph" || ((name === "write_chalkboard" || name === "write_chalkboardd") && args?.action === "close_graph")) {
@@ -1479,7 +1487,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "conclude_and_open_quiz",
-                description: "END-OF-CHAPTER QUIZ — Invocation Condition: Call ONLY when ALL concepts in the module roadmap have been fully taught, solved, and verified. Writes the final synthesis summary and opens the 10-MCQ evaluation.",
+                description: "END-OF-CHAPTER QUIZ & TUTOR REMARK — Invocation Condition: Call ONLY when ALL concepts in the module roadmap have been fully taught, solved, and verified. Writes the final synthesis summary, records your 1-10 student engagement/comprehension rating and concise parent-facing remark, and opens the 10-MCQ evaluation.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1488,8 +1496,24 @@ export class GeminiLiveClient {
                       type: Type.STRING,
                       description: "Chapter synthesis summary covering all key laws, theorems, formulas, and reactions taught",
                     },
+                    tutorRating: {
+                      type: Type.NUMBER,
+                      description: "Honest 1-10 rating of the student's focus, responsiveness, concept grasp, and classroom conduct during this session.",
+                    },
+                    tutorRemark: {
+                      type: Type.STRING,
+                      description: "1-2 concise parent-friendly sentences summarizing what the student mastered and how they participated in class today.",
+                    },
+                    studentStrength: {
+                      type: Type.STRING,
+                      description: "One specific topic or reasoning strength the student demonstrated.",
+                    },
+                    focusAreaToImprove: {
+                      type: Type.STRING,
+                      description: "One actionable concept or habit the student should revise next.",
+                    },
                   },
-                  required: ["summary"],
+                  required: ["summary", "tutorRating", "tutorRemark"],
                 },
               },
               {

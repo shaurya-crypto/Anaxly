@@ -23,6 +23,9 @@ function normalizeDbCategory(subject: string): string {
   if (s.includes('phys')) return 'Physics'
   if (s.includes('chem')) return 'Chemistry'
   if (s.includes('bio')) return 'Biology'
+  if (s.includes('account')) return 'Accountancy'
+  if (s.includes('business')) return 'Business Studies'
+  if (s.includes('econ')) return 'Economics'
   return subject
 }
 
@@ -127,6 +130,7 @@ async function fetchCrashCourseChapterFromDb(
           ? plan.concept_questions
           : parseJsonArray(m.quiz_questions),
         concept_visuals: Array.isArray(plan.concept_visuals) ? plan.concept_visuals : [],
+        easy_intuition: plan.easy_intuition || null,
       }
     })
 

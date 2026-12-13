@@ -123,7 +123,8 @@
               "Solve x = 20 m → h = 20√3 m"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Some Applications of Trigonometry\"] --> B[\"Session 1: Single-Triangle Models\"]\nB --> B1[\"Correct Diagram Construction\"]\nB --> B2[\"Choosing sin, cos, tan\"]\nB --> B3[\"Observer Height & Broken Tree\"]\nA --> C[\"Session 2: Two-Triangle Board Mastery\"]\nC --> C1[\"Shared-Base Elimination\"]\nC --> C2[\"Double Angle of Depression\"]\nC --> C3[\"Uniform-Speed Distance\"]"
       },
       "modules": [
         {
@@ -208,9 +209,64 @@
               "search_image_query": "angle of elevation vs depression horizontal diagram",
               "search_video_query": "heights and distances introduction class 10",
               "diagram_type": "shape",
-              "what_to_make": "Split diagram (Figs. 9.2 & 9.3): Left shows eye-level dashed horizontal, upward line of sight, and Angle of Elevation above horizontal; Right shows balcony dashed horizontal, downward line of sight, Angle of Depression below horizontal, and equal alternate angle at ground object."
+              "what_to_make": "Split diagram (Figs. 9.2 & 9.3): Left shows eye-level dashed horizontal, upward line of sight, and Angle of Elevation above horizontal; Right shows balcony dashed horizontal, downward line of sight, Angle of Depression below horizontal, and equal alternate angle at ground object.",
+              "diagram_title": "Elevation and Depression Angles",
+              "what_to_explain": "Notice how the angle of depression from the top balcony matches the angle of elevation from the ground because alternate interior angles are equal.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like looking from a train window down to the tracks and matching it with looking up from the tracks."
+            },
+            {
+              "concept_title": "Choosing Between sin, cos, and tan in Single Right Triangles",
+              "diagram_title": "Trigonometric Ratios Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Plot sine, cosine and tangent ratios against angle degrees.",
+              "what_to_explain": "We use tangent most often in height and distance problems because it directly connects the perpendicular height and the base distance.",
+              "timing_and_cue": "Step 2: Use when selecting ratio for unknown sides",
+              "easy_analogy": "Like picking the right wrench size for a nut: tan for height and base, sin for ladder length.",
+              "search_image_query": "trigonometric ratios right triangle graph",
+              "search_video_query": "animated short video trigonometric ratios application",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  90
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      30,
+                      0.577
+                    ],
+                    "to": [
+                      60,
+                      1.732
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Observer Height & Two-Part Vertical Geometry (Broken Tree)",
+              "diagram_title": "Broken Tree and Observer Height",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Height of Tree\"] --> B[\"Remaining Standing Height\"]\nA --> C[\"Broken Part acting as Hypotenuse\"]\nB --> D[\"Subtract Observer Eye-Level h₀ at start\"]\nC --> E[\"Add back observer height if measured from ground\"]",
+              "what_to_explain": "Always remember to subtract the observer's eye height when calculating right triangles, just like adjusting weighing scale tare weight.",
+              "timing_and_cue": "Step 3: Apply corrections before final calculation",
+              "easy_analogy": "Like discounting your own height when measuring a door frame.",
+              "search_image_query": "broken tree trigonometry problem diagram",
+              "search_video_query": "animated short video observer height trigonometry"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine standing on your balcony and looking down at a delivery guy at the gate using a parallel line from your eye just like a surveyor's spirit level. It is just like measuring the height of a coconut tree in your colony by simply stepping back and checking your shadow!",
+            "simple_rule_of_thumb": "Always draw the horizontal baseline first, then look UP or DOWN from it!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -303,14 +359,69 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Shared-Base & Shared-Height Two-Triangle Elimination",
+              "diagram_title": "Shared Base Nested Triangles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Tall Tower with Flagstaff\"] --> B[\"Smaller Triangle (Building Only)\"]\nA --> C[\"Larger Triangle (Building + Flagstaff)\"]\nB --> D[\"Express Base x in terms of h₁ and tan(\"θ₁\")\"]\nC --> E[\"Substitute x into larger equation to find total height\"]",
+              "what_to_explain": "We write two equations using tan for both triangles and eliminate the shared base distance to find the unknown height.",
+              "timing_and_cue": "Step 1: Set up simultaneous tan equations",
+              "easy_analogy": "Like solving a simultaneous linear equation using substitution in algebra.",
+              "search_image_query": "flagstaff on top of building trigonometry",
+              "search_video_query": "animated short video two triangles height and distance"
+            },
+            {
               "concept_title": "Double Angle of Depression & Rectangle Splitting",
               "preferred_tool": "draw_shape",
               "search_image_query": "multi storeyed building angles of depression 30 45",
               "search_video_query": "example 6 applications of trigonometry class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 9.9: vertical tall building PC, smaller building AB = 8 m, horizontal dashed ray PQ at top showing 30° and 45° depression arcs, internal horizontal BD forming rectangle ABDC, and alternate interior angles ∠PBD = 30° and ∠PAC = 45°."
+              "what_to_make": "Draw Fig. 9.9: vertical tall building PC, smaller building AB = 8 m, horizontal dashed ray PQ at top showing 30° and 45° depression arcs, internal horizontal BD forming rectangle ABDC, and alternate interior angles ∠PBD = 30° and ∠PAC = 45°.",
+              "diagram_title": "Double Depression Building Diagram",
+              "what_to_explain": "Split the complex shape into a clean rectangle at the bottom and a simple right triangle at the top using horizontal dashed construction lines.",
+              "timing_and_cue": "Step 2: Draw horizontal construction lines to form rectangles",
+              "easy_analogy": "Like building partition walls inside a flat to create rectangular rooms."
+            },
+            {
+              "concept_title": "Uniform-Speed Distance-to-Time Conversion (Ex 9.1 Q15)",
+              "diagram_title": "Car Approaching Tower Timeline",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Plot distance decreasing uniformly against time as a car approaches a tower.",
+              "what_to_explain": "Since speed is uniform, distance is proportional to time taken. We convert distance ratios directly into time ratios!",
+              "timing_and_cue": "Step 3: Convert distance variables into speed into time",
+              "easy_analogy": "Like calculating travel time on the expressway when driving at a constant 80 km/h.",
+              "search_image_query": "car approaching tower trigonometry problem",
+              "search_video_query": "animated short video uniform speed height and distance",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Solving a two-triangle board problem is like using two different CCTV cameras mounted at different heights to track a moving auto-rickshaw on the road. By combining both angles, you can pin down the exact distance without stepping onto the street!",
+            "simple_rule_of_thumb": "Two triangles mean two equations with a shared base or shared height—eliminate the common side to win!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

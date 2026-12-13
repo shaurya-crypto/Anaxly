@@ -130,7 +130,8 @@
               "Salt = 3.33%, Sugar = 2.67% (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 10: How Quantities Combine\"] --> B[\"Session 1: Average of Averages & Weighted Mean\"]\n  A --> C[\"Session 2: Custom Weights & Stacked Charts\"]\n  A --> D[\"Session 3: 100% Stacked Bars & Inferences\"]\n  B --> B1[\"Combined Mean & Weights\"]\n  B --> B2[\"Brahmagupta & Śrīdharācārya\"]\n  C --> C1[\"Custom Weight Ratios\"]\n  C --> C2[\"Cluster vs Stacked Charts\"]\n  D --> D1[\"100% Stacked Bars\"]\n  D --> D2[\"Inference Traps & Scaling\"]"
       },
       "modules": [
         {
@@ -181,9 +182,21 @@
                 "purpose": "Compare senior (8 @ 165.5 cm) and junior (3 @ 149.33 cm) means with weighted combined average 161.09 cm.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Juniors (n=3)", "value": 149.33, "color": "#38bdf8" },
-                    { "label": "Combined Mean", "value": 161.09, "color": "#22c55e" },
-                    { "label": "Seniors (n=8)", "value": 165.5, "color": "#f59e0b" }
+                    {
+                      "label": "Juniors (n=3)",
+                      "value": 149.33,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Combined Mean",
+                      "value": 161.09,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Seniors (n=8)",
+                      "value": 165.5,
+                      "color": "#f59e0b"
+                    }
                   ]
                 }
               }
@@ -204,9 +217,21 @@
                 "purpose": "Compare 500 mL @ 10% and 200 mL @ 20% jaggery concentrations balancing to 12.86% ≈ 13% when mixed.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Bowl 500 mL (10%)", "value": 10, "color": "#38bdf8" },
-                    { "label": "Mixture 700 mL (~13%)", "value": 12.86, "color": "#22c55e" },
-                    { "label": "Glass 200 mL (20%)", "value": 20, "color": "#f59e0b" }
+                    {
+                      "label": "Bowl 500 mL (10%)",
+                      "value": 10,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Mixture 700 mL (~13%)",
+                      "value": 12.86,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Glass 200 mL (20%)",
+                      "value": 20,
+                      "color": "#f59e0b"
+                    }
                   ]
                 }
               }
@@ -227,10 +252,18 @@
                 "purpose": "Plot weighted mass contributions summing to the combined 240 kg alloy batch.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Combined Alloy (kg)", "value": 240, "color": "#38bdf8" }
+                    {
+                      "label": "Combined Alloy (kg)",
+                      "value": 240,
+                      "color": "#38bdf8"
+                    }
                   ],
                   "texts": [
-                    { "x": 1, "y": 260, "text": "Weighted alloy mixture = 240 kg" }
+                    {
+                      "x": 1,
+                      "y": 260,
+                      "text": "Weighted alloy mixture = 240 kg"
+                    }
                   ]
                 }
               }
@@ -293,7 +326,11 @@
               "search_image_query": "weighted average balance seesaw fulcrum diagram",
               "search_video_query": "weighted average intuition balance point class 9",
               "diagram_type": "balance_line_diagram",
-              "what_to_make": "Number line from 145 to 170 cm showing a seesaw beam with 3 blocks at 149.33 cm (Juniors) and 8 blocks at 165.5 cm (Seniors); mark simple midpoint 157.42 cm (unbalanced) vs true weighted balance fulcrum at 161.09 cm."
+              "what_to_make": "Number line from 145 to 170 cm showing a seesaw beam with 3 blocks at 149.33 cm (Juniors) and 8 blocks at 165.5 cm (Seniors); mark simple midpoint 157.42 cm (unbalanced) vs true weighted balance fulcrum at 161.09 cm.",
+              "diagram_title": "Seesaw Fulcrum & Unequal Group Balance",
+              "what_to_explain": "Notice how the true fulcrum shifts away from the simple midpoint toward the heavier senior group.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A seesaw with a heavy adult on one side and a light child on the other needs the fulcrum shifted to balance."
             },
             {
               "concept_title": "Weighted Mean Formula for Mixtures and Alloys",
@@ -301,7 +338,11 @@
               "search_image_query": "mixing two liquid solutions concentration diagram",
               "search_video_query": "mixture weighted average percentage problems class 9",
               "diagram_type": "container_diagram",
-              "what_to_make": "Draw 500 mL beaker (10% jaggery = 50 mL shaded) + 200 mL glass (20% jaggery = 40 mL shaded) pouring into 700 mL jar (90 mL shaded → 12.86% ≈ 13%)."
+              "what_to_make": "Draw 500 mL beaker (10% jaggery = 50 mL shaded) + 200 mL glass (20% jaggery = 40 mL shaded) pouring into 700 mL jar (90 mL shaded → 12.86% ≈ 13%).",
+              "diagram_title": "Jaggery Solution Mixing Beaker",
+              "what_to_explain": "We add the absolute jaggery amounts (50 mL + 40 mL = 90 mL) and divide by the total volume 700 mL.",
+              "timing_and_cue": "Step 2: Show how volumes act as natural weights",
+              "easy_analogy": "Mixing sweet tea and milk where the stronger concentration contributes proportionally to its volume."
             },
             {
               "concept_title": "Solving for Unknown Weight in a Target Mixture",
@@ -309,7 +350,11 @@
               "search_image_query": "alloy mixture copper weight table calculation",
               "search_video_query": "solving unknown weight alloy mixture weighted mean",
               "diagram_type": "calculation_table",
-              "what_to_make": "Structured table with columns Batch (A, B, C, Combined), Weight (200, 120, y, 320 + y), Copper % (70%, 50%, 45%, 55%), Copper Mass (140, 60, 0.45y, 0.55(320 + y)) leading to y = 240 kg."
+              "what_to_make": "Structured table with columns Batch (A, B, C, Combined), Weight (200, 120, y, 320 + y), Copper % (70%, 50%, 45%, 55%), Copper Mass (140, 60, 0.45y, 0.55(320 + y)) leading to y = 240 kg.",
+              "diagram_title": "Alloy Batch Calculation Table",
+              "what_to_explain": "We equate the sum of individual copper masses to the total copper mass expression to solve for y = 240 kg.",
+              "timing_and_cue": "Step 3: Solve linear equation step-by-step on board",
+              "easy_analogy": "Balancing ingredients in a bakery recipe to achieve exact sweetness."
             },
             {
               "concept_title": "Historical Weighted Mean (Brahmagupta & Śrīdharācārya)",
@@ -317,9 +362,18 @@
               "search_image_query": "irregular pit depth sections weighted mean",
               "search_video_query": "brahmagupta weighted mean pit depth history",
               "diagram_type": "cross_section_diagram",
-              "what_to_make": "Stepped cross-section of Pṛthūdakasvāmī's 30-hasta pit showing 5 contiguous rectangular blocks of lengths 4, 5, 6, 7, 8 hastas and depths 9, 7, 7, 3, 2 hastas with dashed horizontal mean-depth line."
+              "what_to_make": "Stepped cross-section of Pṛthūdakasvāmī's 30-hasta pit showing 5 contiguous rectangular blocks of lengths 4, 5, 6, 7, 8 hastas and depths 9, 7, 7, 3, 2 hastas with dashed horizontal mean-depth line.",
+              "diagram_title": "Pṛthūdakasvāmī Pit & Gold Purity",
+              "what_to_explain": "Ancient mathematicians used these exact weighted sums for earth excavation volumes and gold alloy taxation.",
+              "timing_and_cue": "Connect historical roots to modern formulas",
+              "easy_analogy": "Ancient gold smiths melting different purity coins to mint standard currency."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a kirana store owner calculates the true average cost of mixed rice grains based on different sack weights rather than just mixing bag counts, combining two groups requires looking at their sizes. If you mix 2 kg of expensive cashews with 50 kg of cheap peanuts, the average price leans heavily towards the peanuts!",
+            "simple_rule_of_thumb": "The combined mean always gets pulled closer to the group with the larger weight or size.",
+            "board_flow": "Step 1 Visual seesaw balance -> Step 2 Formula sum(w_i * x_i) ÷ sum(w_i) -> Step 3 Mixture & alloy calculation check"
+          }
         },
         {
           "order_index": 2,
@@ -368,10 +422,18 @@
                 "purpose": "Visualize overall weighted score 67.3% between component percentages.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Overall Weighted %", "value": 67.3, "color": "#22c55e" }
+                    {
+                      "label": "Overall Weighted %",
+                      "value": 67.3,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1, "y": 75, "text": "Combined Score = 67.3%" }
+                    {
+                      "x": 1,
+                      "y": 75,
+                      "text": "Combined Score = 67.3%"
+                    }
                   ]
                 }
               }
@@ -392,11 +454,23 @@
                 "purpose": "Plot weighted average rating 4.11 stars against the 5-star scale.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Weighted Mean", "value": 4.11, "color": "#f59e0b" },
-                    { "label": "Max Scale", "value": 5, "color": "#94a3b8" }
+                    {
+                      "label": "Weighted Mean",
+                      "value": 4.11,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Max Scale",
+                      "value": 5,
+                      "color": "#94a3b8"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 5.5, "text": "Weighted Mean = Σ(r × f) ÷ Σf = 4.11" }
+                    {
+                      "x": 1.5,
+                      "y": 5.5,
+                      "text": "Weighted Mean = Σ(r × f) ÷ Σf = 4.11"
+                    }
                   ]
                 }
               }
@@ -417,9 +491,21 @@
                 "purpose": "Compare monthly totals for Family A (₹8425), Family B (₹7286), and Family C (₹7040).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Family A (₹8425)", "value": 8425, "color": "#ef4444" },
-                    { "label": "Family B (₹7286)", "value": 7286, "color": "#38bdf8" },
-                    { "label": "Family C (₹7040)", "value": 7040, "color": "#22c55e" }
+                    {
+                      "label": "Family A (₹8425)",
+                      "value": 8425,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "Family B (₹7286)",
+                      "value": 7286,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Family C (₹7040)",
+                      "value": 7040,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -482,7 +568,11 @@
               "search_image_query": "weighted marks ratio calculation table school",
               "search_video_query": "weighted average custom weights exam marks class 9",
               "diagram_type": "weighted_table",
-              "what_to_make": "Table for Rehmat's marks showing Component (Internals, Project, Final), Score % (60, 64, 73), Weight (3, 2, 5), Weighted Contribution (180, 128, 365), Total Weight = 10, Final Weighted % = 67.3%."
+              "what_to_make": "Table for Rehmat's marks showing Component (Internals, Project, Final), Score % (60, 64, 73), Weight (3, 2, 5), Weighted Contribution (180, 128, 365), Total Weight = 10, Final Weighted % = 67.3%.",
+              "diagram_title": "Energy Consumption Percentage Scaling",
+              "what_to_explain": "Notice how normalizing both bars to 100% reveals proportion shifts even when total consumption doubled.",
+              "timing_and_cue": "Emphasize equal 100% height for both years",
+              "easy_analogy": "Comparing percentage marks in Class 9 vs Class 10 even if total marks increased."
             },
             {
               "concept_title": "Choosing Cluster-Column Orientation (Category vs Entity)",
@@ -490,7 +580,11 @@
               "search_image_query": "clustered column bar chart comparison categories",
               "search_video_query": "clustered column chart data interpretation class 9",
               "diagram_type": "clustered_bar_chart",
-              "what_to_make": "Side-by-side clustered column charts from Table 10.2: Left clusters by Expense Category (Housing, Food, Education, Transport, Healthcare, Recreation) with 3 family bars each; Right clusters by Family (A, B, C) with 6 category bars each."
+              "what_to_make": "Side-by-side clustered column charts from Table 10.2: Left clusters by Expense Category (Housing, Food, Education, Transport, Healthcare, Recreation) with 3 family bars each; Right clusters by Family (A, B, C) with 6 category bars each.",
+              "diagram_title": "Fatima vs Naveen Garden Ratings Trap",
+              "what_to_explain": "A higher percentage does not automatically mean a higher absolute quantity if the group totals differ.",
+              "timing_and_cue": "Pause for student poll on absolute vs percentage",
+              "easy_analogy": "Having 50% of a small pocket money vs 40% of a large salary."
             },
             {
               "concept_title": "Constructing & Reading Stacked Bar Charts",
@@ -498,7 +592,11 @@
               "search_image_query": "horizontal stacked bar chart family expenditure",
               "search_video_query": "how to read stacked bar chart class 9",
               "diagram_type": "stacked_bar_chart",
-              "what_to_make": "Horizontal stacked bar chart for Family A (total ₹8425), Family B (total ₹7286), Family C (total ₹7040) on 0–8500 axis with colour-coded segments for Housing, Food, Education, Transport, Healthcare, Recreation."
+              "what_to_make": "Horizontal stacked bar chart for Family A (total ₹8425), Family B (total ₹7286), Family C (total ₹7040) on 0–8500 axis with colour-coded segments for Housing, Food, Education, Transport, Healthcare, Recreation.",
+              "diagram_title": "National Time Use Survey Disaggregation",
+              "what_to_explain": "Breaking down population averages into subgroups reveals hidden daily routines masked by macro numbers.",
+              "timing_and_cue": "Walk through each age demographic bar",
+              "easy_analogy": "An average family temperature is 37°C, but looking at individuals reveals a fever in one child."
             },
             {
               "concept_title": "Strengths & Limitations of Stacked vs Clustered Charts",
@@ -506,9 +604,18 @@
               "search_image_query": "stacked bar versus clustered bar chart",
               "search_video_query": "when to use stacked bar vs clustered bar",
               "diagram_type": "comparison_table",
-              "what_to_make": "Two-column comparison matrix contrasting Cluster-Column Charts (easy single-category comparison, common zero baseline, hard to see totals) vs Stacked Bar Charts (instant total comparison, part-to-whole sense, middle bars lack common zero baseline)."
+              "what_to_make": "Two-column comparison matrix contrasting Cluster-Column Charts (easy single-category comparison, common zero baseline, hard to see totals) vs Stacked Bar Charts (instant total comparison, part-to-whole sense, middle bars lack common zero baseline).",
+              "diagram_title": "Share Price Asymptote Curve",
+              "what_to_explain": "Watch how the weighted average curve starts at 150 and gracefully approaches the horizontal asymptote y = 30 as x grows large.",
+              "timing_and_cue": "Trace the curve from x=0 to asymptotic limit",
+              "easy_analogy": "Adding more cheap water to a concentrated syrup until the mixture tastes like plain water."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When looking at a pizza chart, you care about the percentage slices rather than the absolute size of the pizza. A 100% stacked bar chart turns pie charts into straight bars, letting you compare proportions across time or groups effortlessly!",
+            "simple_rule_of_thumb": "100% stacked bars show relative proportions, but always check absolute numbers to avoid traps.",
+            "board_flow": "Step 1 Absolute to percentage conversion -> Step 2 Inference trap warning -> Step 3 Algebraic scaling check"
+          }
         },
         {
           "order_index": 3,
@@ -558,14 +665,46 @@
                 "purpose": "Plot paired percentage bars comparing 2005 vs 2025 distribution shares across all four categories.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Cat 1 '05", "value": 36, "color": "#38bdf8" },
-                    { "label": "Cat 1 '25", "value": 11, "color": "#f59e0b" },
-                    { "label": "Cat 2 '05", "value": 30, "color": "#38bdf8" },
-                    { "label": "Cat 2 '25", "value": 40, "color": "#f59e0b" },
-                    { "label": "Cat 3 '05", "value": 12, "color": "#38bdf8" },
-                    { "label": "Cat 3 '25", "value": 23, "color": "#f59e0b" },
-                    { "label": "Cat 4 '05", "value": 22, "color": "#38bdf8" },
-                    { "label": "Cat 4 '25", "value": 26, "color": "#f59e0b" }
+                    {
+                      "label": "Cat 1 '05",
+                      "value": 36,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Cat 1 '25",
+                      "value": 11,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Cat 2 '05",
+                      "value": 30,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Cat 2 '25",
+                      "value": 40,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Cat 3 '05",
+                      "value": 12,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Cat 3 '25",
+                      "value": 23,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Cat 4 '05",
+                      "value": 22,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Cat 4 '25",
+                      "value": 26,
+                      "color": "#f59e0b"
+                    }
                   ]
                 }
               }
@@ -586,8 +725,16 @@
                 "purpose": "Visualize male langur count (25) and updated male average mass (16.5 kg).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Male Count", "value": 25, "color": "#38bdf8" },
-                    { "label": "New Male Mean (kg)", "value": 16.5, "color": "#22c55e" }
+                    {
+                      "label": "Male Count",
+                      "value": 25,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "New Male Mean (kg)",
+                      "value": 16.5,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -608,10 +755,18 @@
                 "purpose": "Plot weighted mean solution reaching 10 shares.",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 10, "y": 0, "label": "Required = 10 shares" }
+                    {
+                      "x": 10,
+                      "y": 0,
+                      "label": "Required = 10 shares"
+                    }
                   ],
                   "bars": [
-                    { "label": "Solved Shares", "value": 10, "color": "#22c55e" }
+                    {
+                      "label": "Solved Shares",
+                      "value": 10,
+                      "color": "#22c55e"
+                    }
                   ]
                 }
               }
@@ -674,7 +829,11 @@
               "search_image_query": "100 percent stacked bar chart electricity",
               "search_video_query": "100 percent stacked bar chart vs pie chart",
               "diagram_type": "stacked_100_bar_chart",
-              "what_to_make": "Paired charts for Example 7: Top regular stacked bar (2005 = 1000 kWh, 2025 = 2000 kWh) and bottom 100% stacked bar (2005: 36%, 30%, 12%, 22%; 2025: 11%, 40%, 23%, 26%) highlighting how total doubled while lighting share fell."
+              "what_to_make": "Paired charts for Example 7: Top regular stacked bar (2005 = 1000 kWh, 2025 = 2000 kWh) and bottom 100% stacked bar (2005: 36%, 30%, 12%, 22%; 2025: 11%, 40%, 23%, 26%) highlighting how total doubled while lighting share fell.",
+              "diagram_title": "Energy Consumption Percentage Scaling",
+              "what_to_explain": "Normalization stretches every bar to 100%, highlighting percentage share shifts even when total consumption doubles.",
+              "timing_and_cue": "Step 1: Normalizing absolute bars to 100%",
+              "easy_analogy": "Converting marks out of 50 and marks out of 100 into standard percentage scores."
             },
             {
               "concept_title": "Valid vs Invalid Inferences on 100% Stacked Bars",
@@ -682,7 +841,11 @@
               "search_image_query": "100 percent stacked bar misleading comparison",
               "search_video_query": "interpreting 100 percent stacked bar charts class 9",
               "diagram_type": "case_comparison_bars",
-              "what_to_make": "Show Fatima (50%, 30%, 20%) vs Naveen (40%, 25%, 35%) 100% bar at top, branching into Case 1 (Fatima total 210 → 105 summer > Naveen total 120 → 48 summer) and Case 2 (Fatima total 180 → 90 summer < Naveen total 240 → 96 summer)."
+              "what_to_make": "Show Fatima (50%, 30%, 20%) vs Naveen (40%, 25%, 35%) 100% bar at top, branching into Case 1 (Fatima total 210 → 105 summer > Naveen total 120 → 48 summer) and Case 2 (Fatima total 180 → 90 summer < Naveen total 240 → 96 summer).",
+              "diagram_title": "Inference Trap Decision Tree",
+              "what_to_explain": "A higher percentage does not automatically mean a higher absolute quantity if the overall totals differ vastly.",
+              "timing_and_cue": "Step 2: Spotting inference traps",
+              "easy_analogy": "Scoring 90% in an easy school test might yield fewer raw points than scoring 60% in a tough national olympiad."
             },
             {
               "concept_title": "Hidden Subgroups in Averages (National Time Use Survey)",
@@ -690,7 +853,11 @@
               "search_image_query": "time use survey stacked column chart",
               "search_video_query": "why averages hide subgroup differences statistics",
               "diagram_type": "dual_axis_stacked_column",
-              "what_to_make": "Vertical stacked column chart with left axis 0%–100% and right axis 0h–24h for Children (38% sleep, 22% learning), Youth (34% sleep, 11% learning), Adults (32% sleep, 14% paid, 15% unpaid), Elderly (37% sleep, 33% leisure)."
+              "what_to_make": "Vertical stacked column chart with left axis 0%–100% and right axis 0h–24h for Children (38% sleep, 22% learning), Youth (34% sleep, 11% learning), Adults (32% sleep, 14% paid, 15% unpaid), Elderly (37% sleep, 33% leisure).",
+              "diagram_title": "Time Use Survey Subgroup Breakdown",
+              "what_to_explain": "Disaggregating national averages by age groups reveals stark differences hidden inside a single summary number.",
+              "timing_and_cue": "Step 3: Uncovering hidden subgroup averages",
+              "easy_analogy": "Average city temperature hiding the scorching afternoon heat and chilly midnight breeze."
             },
             {
               "concept_title": "Algebraic Properties of Weighted Means & Exam Numericals",
@@ -698,9 +865,40 @@
               "search_image_query": "weighted average dilution curve graph math",
               "search_video_query": "weighted average algebra scaling weights class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot average share price y = (750 + 30x) ÷ (5 + x) for x ≥ 0 showing starting point (0, 150), target point (10, 70), and horizontal asymptote y = 30."
+              "what_to_make": "Plot average share price y = (750 + 30x) ÷ (5 + x) for x ≥ 0 showing starting point (0, 150), target point (10, 70), and horizontal asymptote y = 30.",
+              "diagram_title": "Share Price Asymptote Curve",
+              "what_to_explain": "As the number of shares x grows larger, the average share price stabilizes towards the limiting value of 30.",
+              "timing_and_cue": "Step 2: Plotting algebraic weighted average curves",
+              "easy_analogy": "Adding drops of lemon juice into a massive tank of water until the taste stabilizes.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  25
+                ],
+                "range": [
+                  0,
+                  160
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      150
+                    ],
+                    "to": [
+                      25,
+                      60
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Looking at a pie chart of household expenses tells you food is 50%, but a 100% stacked bar chart lets you line up multiple households side-by-side like running tracks to compare proportions instantly without doing mental math.",
+            "simple_rule_of_thumb": "100% stacked bars show relative proportions, but never absolute sizes unless you look at the total scale underneath.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

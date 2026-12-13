@@ -116,7 +116,8 @@
               "(adj A)B ≠ O ⇒ Inconsistent (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Determinants Chapter\"] --> B[\"Session 1: Determinants & Areas\"]\nA --> C[\"Session 2: Adjoints & Inverses\"]\nA --> D[\"Session 3: Linear Systems & Matrix Method\"]\nB --> B1[\"Evaluating 2x2 & 3x3 Determinants\"]\nB --> B2[\"Area of Triangle & Collinearity\"]\nB --> B3[\"Minors & Cofactors\"]\nC --> C1[\"Adjoint & Fundamental Identity\"]\nC --> C2[\"Matrix Inverse via Adjoint\"]\nC --> C3[\"Polynomial Inverses\"]\nD --> D1[\"Consistency Decision Tree\"]\nD --> D2[\"Solving AX = B\"]\nD --> D3[\"Product & Reciprocal Shortcuts\"]"
       },
       "modules": [
         {
@@ -219,7 +220,11 @@
               "search_image_query": "determinant checkerboard sign matrix cofactor expansion",
               "search_video_query": "animated short video 3x3 determinant cofactor expansion",
               "diagram_type": "shape",
-              "what_to_make": "3 × 3 checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] paired with cross-arrow 2 × 2 rule (a₁₁a₂₂ − a₂₁a₁₂) and scaling badge |kA| = kⁿ|A|."
+              "what_to_make": "3 × 3 checkerboard sign pattern [[+, −, +], [−, +, −], [+, −, +]] paired with cross-arrow 2 × 2 rule (a₁₁a₂₂ − a₂₁a₁₂) and scaling badge |kA| = kⁿ|A|.",
+              "diagram_title": "Determinant Sign Checkerboard & Cross Rule",
+              "what_to_explain": "Notice how the signs alternate just like black and white squares on a chessboard, and remember that pulling a scalar out of an n × n matrix raises it to power n.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Chessboard alternating squares represent the alternating signs in 3x3 cofactor expansion."
             },
             {
               "concept_title": "Determinant Area of Triangle, Collinearity & Equation of a Line",
@@ -227,7 +232,73 @@
               "search_image_query": "triangle vertices area determinant coordinate plane",
               "search_video_query": "area of triangle using determinants class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot line y = 3x through B(0, 0) and A(1, 3) with BOTH valid triangles △ABD₁ (D₁(2, 0)) and △ABD₂ (D₂(−2, 0)), each shaded with Area = 3 sq units (explaining why ±3 yields two solutions!)."
+              "what_to_make": "Plot line y = 3x through B(0, 0) and A(1, 3) with BOTH valid triangles △ABD₁ (D₁(2, 0)) and △ABD₂ (D₂(−2, 0)), each shaded with Area = 3 sq units (explaining why ±3 yields two solutions!).",
+              "diagram_title": "Triangle Area Dual-Solution Graph",
+              "what_to_explain": "Because an absolute value gives both positive and negative outcomes, a given fixed area always gives two possible triangle vertices on either side of the base line.",
+              "timing_and_cue": "Step 2: Point out the two symmetric coordinate locations for the unknown vertex.",
+              "easy_analogy": "Swinging a compass left or right from a fixed hinge gives two possible placement points for the tip.",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  4
+                ],
+                "range": [
+                  -4,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "to": [
+                      -2,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      -2,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Minors, Cofactors & Zero Sum of Alien-Row Cofactor Products",
@@ -235,9 +306,18 @@
               "search_image_query": "minor and cofactor row column strikeout",
               "search_video_query": "minors and cofactors of 3x3 determinant",
               "diagram_type": "shape",
-              "what_to_make": "Visual strikeout of Row 2 and Column 3 on [[1,2,3],[4,5,6],[7,8,9]] revealing 2 × 2 minor M₂₃ = −6 and sign multiplier (−1)⁵ = −1 ⇒ A₂₃ = +6."
+              "what_to_make": "Visual strikeout of Row 2 and Column 3 on [[1,2,3],[4,5,6],[7,8,9]] revealing 2 × 2 minor M₂₃ = −6 and sign multiplier (−1)⁵ = −1 ⇒ A₂₃ = +6.",
+              "diagram_title": "Strikeout Minor and Cofactor Sign Extraction",
+              "what_to_explain": "Striking out the row and column containing an element leaves a smaller 2x2 subgrid, whose determinant is the minor, ready for its chessboard sign adjustment.",
+              "timing_and_cue": "Step 3: Show how crossing fingers horizontally and vertically isolates the minor.",
+              "easy_analogy": "Removing a row and column in a seating chart to focus on a single person's immediate neighbors."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Calculating a determinant is like finding the net profit of your kirana shop by multiplying cross-investments, where the alternating sign checkerboard is just like keeping separate ledgers for cash and credit. When you scale all inventory prices by a factor of k, your total profit scales by k raised to the power of dimensions, exactly like |kA| = kⁿ|A|!",
+            "simple_rule_of_thumb": "Expand along the row or column with the most zeros to save calculation time and eliminate silly mistakes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -339,7 +419,11 @@
               "search_image_query": "determinant adjoint inverse properties formula sheet",
               "search_video_query": "animated short video adjoint and inverse of matrix",
               "diagram_type": "table",
-              "what_to_make": "Board exam formula sheet: A(adj A) = |A|I, |kA| = kⁿ|A|, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, |A⁻¹| = 1 ÷ |A|, (AB)⁻¹ = B⁻¹A⁻¹, (A′)⁻¹ = (A⁻¹)′."
+              "what_to_make": "Board exam formula sheet: A(adj A) = |A|I, |kA| = kⁿ|A|, |AB| = |A||B|, |adj A| = |A|ⁿ⁻¹, |A⁻¹| = 1 ÷ |A|, (AB)⁻¹ = B⁻¹A⁻¹, (A′)⁻¹ = (A⁻¹)′.",
+              "diagram_title": "Board Exam Master Formula Sheet",
+              "what_to_explain": "Memorize these core identities because board examiners frequently test them as direct 1-mark objective questions or quick substitution steps.",
+              "timing_and_cue": "Step 1: Highlight the fundamental identity connecting matrix multiplication with scalar determinants.",
+              "easy_analogy": "A master toolkit containing universal keys that unlock multiple lock types instantly."
             },
             {
               "concept_title": "Computing A⁻¹ = (1 ÷ |A|) adj(A) for Non-Singular 2 × 2 & 3 × 3 Matrices",
@@ -347,7 +431,11 @@
               "search_image_query": "step by step 3x3 matrix inverse",
               "search_video_query": "how to find inverse of 3x3 matrix class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "5-step inverse pipeline: Compute |A| → If |A| = 0 STOP (Singular, no inverse) → Compute all 9 Cofactors A_ij with signs → TRANSPOSE to adj(A) → Divide by |A| & Quick-Check Row1(A)·Col1(A⁻¹) = 1!"
+              "what_to_make": "5-step inverse pipeline: Compute |A| → If |A| = 0 STOP (Singular, no inverse) → Compute all 9 Cofactors A_ij with signs → TRANSPOSE to adj(A) → Divide by |A| & Quick-Check Row1(A)·Col1(A⁻¹) = 1!",
+              "diagram_title": "Five-Step Inverse Pipeline Flowchart",
+              "what_to_explain": "Follow this assembly line strictly: check determinant first, build cofactors, transpose them into the adjoint, and scale down by the determinant.",
+              "timing_and_cue": "Step 2: Trace each box in the pipeline sequentially to prevent arithmetic slip-ups.",
+              "easy_analogy": "An assembly line in a factory where raw metal is cut, tested, polished, and stamped."
             },
             {
               "concept_title": "Finding A⁻¹ Directly from Matrix Polynomial Equations (Ex 4.4 Q13–Q16)",
@@ -355,9 +443,18 @@
               "search_image_query": "matrix polynomial equation to inverse flowchart",
               "search_video_query": "finding inverse using matrix polynomial equation",
               "diagram_type": "flowchart",
-              "what_to_make": "3-step shortcut: Start with A³ − 6A² + 5A + 11I = O → Multiply through by A⁻¹ (A² − 6A + 5I + 11A⁻¹ = O) → Isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I)."
+              "what_to_make": "3-step shortcut: Start with A³ − 6A² + 5A + 11I = O → Multiply through by A⁻¹ (A² − 6A + 5I + 11A⁻¹ = O) → Isolate A⁻¹ = −(1 ÷ 11)(A² − 6A + 5I).",
+              "diagram_title": "Polynomial Shortcut Flowchart",
+              "what_to_explain": "Instead of slogging through 9 cofactors for a polynomial equation, simply multiply through by A inverse and solve algebraically.",
+              "timing_and_cue": "Step 3: Emphasize how multiplying by A inverse skips massive cofactor calculations.",
+              "easy_analogy": "Using a shortcut alleyway instead of walking all the way around the block."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Finding the inverse of a matrix is like reversing a currency exchange transaction: you take the original rate, adjust for inflation using the determinant, and flip the conversion factors using the adjoint transpose ledger.",
+            "simple_rule_of_thumb": "If the determinant is zero, the matrix is singular and the inverse gate is permanently locked.",
+            "board_flow": "Step 1 Formula Sheet -> Step 2 Pipeline -> Step 3 Polynomial Shortcut"
+          }
         },
         {
           "order_index": 3,
@@ -460,7 +557,11 @@
               "search_image_query": "consistency of linear system determinant flowchart",
               "search_video_query": "animated short video matrix method consistency determinants",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision tree for AX = B: Compute |A| → If |A| ≠ 0: Consistent, Unique X = A⁻¹B | If |A| = 0: Compute (adj A)B → If ≠ O: Inconsistent (No solution); If = O: Infinitely many or No solution."
+              "what_to_make": "Decision tree for AX = B: Compute |A| → If |A| ≠ 0: Consistent, Unique X = A⁻¹B | If |A| = 0: Compute (adj A)B → If ≠ O: Inconsistent (No solution); If = O: Infinitely many or No solution.",
+              "diagram_title": "Linear System Decision Tree",
+              "what_to_explain": "The determinant acts as the security guard at the door: if it is non-zero, you get a unique solution; if it is zero, you must check the adjoint product.",
+              "timing_and_cue": "Step 1: Walk through both branches of the decision tree based on whether the determinant vanishes.",
+              "easy_analogy": "A traffic signal turning green for clear path, red for a roadblock, or yellow for caution."
             },
             {
               "concept_title": "Solving 3 × 3 Linear Systems via Matrix Method X = A⁻¹B",
@@ -468,7 +569,11 @@
               "search_image_query": "matrix method solving linear equations checklist",
               "search_video_query": "solving 3 variable equations matrix method class 12",
               "diagram_type": "table",
-              "what_to_make": "5-checkpoint board-exam rubric for 5-mark Matrix Method questions: (1) Write AX = B with 0s for missing variables, (2) |A| ≠ 0, (3) All 9 cofactors + transpose to adj A, (4) X = (1÷|A|)(adj A)B, (5) Substitute x, y, z back into eq 1–3 to verify 100% accuracy."
+              "what_to_make": "5-checkpoint board-exam rubric for 5-mark Matrix Method questions: (1) Write AX = B with 0s for missing variables, (2) |A| ≠ 0, (3) All 9 cofactors + transpose to adj A, (4) X = (1÷|A|)(adj A)B, (5) Substitute x, y, z back into eq 1–3 to verify 100% accuracy.",
+              "diagram_title": "Five-Checkpoint Board Exam Rubric",
+              "what_to_explain": "Board examiners award step-marking across these five checkpoints, so lay out your matrix multiplications cleanly without skipping intermediate signs.",
+              "timing_and_cue": "Step 2: Check off each of the 5 board rubric points to secure full marks in long answers.",
+              "easy_analogy": "A flight checklist that pilots follow sequentially before takeoff to ensure zero mishaps."
             },
             {
               "concept_title": "Product-Given Shortcut, Transpose-System Trap & Reciprocal-Variable Systems",
@@ -476,9 +581,18 @@
               "search_image_query": "product given matrix inverse transpose system",
               "search_video_query": "using product of two matrices to solve equations",
               "diagram_type": "flowchart",
-              "what_to_make": "Branching trick card: Given AB = kI ⇒ A⁻¹ = (1 ÷ k)B; Check system matrix M: If M = A ⇒ X = (1 ÷ k)BC; If M = A′ ⇒ X = (1 ÷ k)B′C; If 1÷x, 1÷y, 1÷z ⇒ solve for u, v, w then reciprocate."
+              "what_to_make": "Branching trick card: Given AB = kI ⇒ A⁻¹ = (1 ÷ k)B; Check system matrix M: If M = A ⇒ X = (1 ÷ k)BC; If M = A′ ⇒ X = (1 ÷ k)B′C; If 1÷x, 1÷y, 1÷z ⇒ solve for u, v, w then reciprocate.",
+              "diagram_title": "Branching Trick Card",
+              "what_to_explain": "Watch out for board traps like transpose systems or reciprocal variables where you must substitute dummy variables before applying matrix inversion.",
+              "timing_and_cue": "Step 3: Point out the hidden substitution tricks that catch students off guard in board exams.",
+              "easy_analogy": "Switching gear ratios on a bicycle when climbing a sudden steep hill."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Solving a 3-variable word problem with matrices is like balancing bills for three different items (rice, wheat, pulses) purchased across multiple grocery visits, using a single UPI master formula to find individual prices.",
+            "simple_rule_of_thumb": "Always verify your final x, y, z values by substituting them back into the original equations before submitting your board answer sheet.",
+            "board_flow": "Step 1 Decision Tree -> Step 2 Matrix Method Rubric -> Step 3 Special Shortcuts"
+          }
         }
       ]
     }

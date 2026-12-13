@@ -32,6 +32,8 @@ export function QuickQuestionCardsClient({
   const [revealed, setRevealed] = useState(false)
   const [scratchByIdx, setScratchByIdx] = useState<Record<number, string>>({})
   const [solvedMap, setSolvedMap] = useState<Record<number, 'got-it' | 'retry'>>({})
+  const [savedScoreInfo, setSavedScoreInfo] = useState<{ accuracy: number; delta: number } | null>(null)
+  const [savingScore, setSavingScore] = useState(false)
 
   useEffect(() => {
     if (!artifact) {
@@ -50,7 +52,36 @@ export function QuickQuestionCardsClient({
   }, [artifact])
 
   if (!artifact || cards.length === 0) {
-    return (
+    const saveDeckPracticeScore = async (nextMap: Record<number, 'got-it' | 'retry'>) => {
+    if (savingScore || cards.length === 0) return
+    setSavingScore(true)
+    const count = Object.values(nextMap).filter((v) => v === 'got-it').length
+    try {
+      const res = await fetch('/api/focus/practice-score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cardId,
+          title: chapterTitle,
+          gotItCount: count,
+          totalCount: cards.length,
+        }),
+      })
+      const json = await res.json().catch(() => null)
+      if (res.ok && json?.ok) {
+        setSavedScoreInfo({ accuracy: json.accuracy, delta: json.delta })
+        if (json.focusPoints != null && typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: json.focusPoints } }))
+        }
+      }
+    } catch {
+      // ignore offline error
+    } finally {
+      setSavingScore(false)
+    }
+  }
+
+  return (
       <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-8">
           <h1 className="font-editorial text-2xl text-ink-primary">Quick practice deck not found</h1>
@@ -73,6 +104,35 @@ export function QuickQuestionCardsClient({
   const subject = artifact.subject || artifact.payload?.subject || 'Subject'
   const detailing = artifact.payload?.detailing || 'standard'
   const gotItCount = Object.values(solvedMap).filter((v) => v === 'got-it').length
+
+  const saveDeckPracticeScore = async (nextMap: Record<number, 'got-it' | 'retry'>) => {
+    if (savingScore || cards.length === 0) return
+    setSavingScore(true)
+    const count = Object.values(nextMap).filter((v) => v === 'got-it').length
+    try {
+      const res = await fetch('/api/focus/practice-score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cardId,
+          title: chapterTitle,
+          gotItCount: count,
+          totalCount: cards.length,
+        }),
+      })
+      const json = await res.json().catch(() => null)
+      if (res.ok && json?.ok) {
+        setSavedScoreInfo({ accuracy: json.accuracy, delta: json.delta })
+        if (json.focusPoints != null && typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: json.focusPoints } }))
+        }
+      }
+    } catch {
+      // ignore offline error
+    } finally {
+      setSavingScore(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-ink-primary">
@@ -187,16 +247,24 @@ export function QuickQuestionCardsClient({
             <button
               type="button"
               onClick={() => {
-                setSolvedMap((p) => ({ ...p, [idx]: 'got-it' }))
+                const nextMap: Record<number, 'got-it' | 'retry'> = { ...solvedMap, [idx]: 'got-it' }
+                setSolvedMap(nextMap)
                 if (idx < cards.length - 1) {
                   setIdx((i) => i + 1)
                   setRevealed(false)
+                } else {
+                  void saveDeckPracticeScore(nextMap)
                 }
               }}
               className="inline-flex min-h-10 cursor-pointer items-center rounded-lg bg-accent-sage px-4 text-xs font-semibold text-white hover:opacity-95"
             >
-              Got it
+              {idx >= cards.length - 1 ? 'Got it & save score' : 'Got it'}
             </button>
+            {savedScoreInfo && (
+              <span className="text-xs font-medium text-accent-sage tabular-nums">
+                Saved · {savedScoreInfo.accuracy}% ({savedScoreInfo.delta >= 0 ? `+${savedScoreInfo.delta}` : savedScoreInfo.delta} FP)
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2">

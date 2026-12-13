@@ -71,7 +71,8 @@
             "time_limit_sec": 45,
             "marking_key": "0.5 mark for each correct classification (3 Permanent + 3 Temporary = 3 marks)."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Recording of Transactions - I\"] --> B[\"1. Vouchers & Source Documents\"]\n    A --> C[\"2. Accounting Equation & Dr/Cr Rules\"]\n    A --> D[\"3. Journal & GST Accounting\"]\n    A --> E[\"4. Ledger & Posting Process\"]\n    B --> B1[\"Source Documents: Cash Memo, Invoice, Cheque\"]\n    B --> B2[\"Vouchers: Simple, Compound, Complex\"]\n    C --> C1[\"Accounting Equation: A = L + C\"]\n    C --> C2[\"5 Account Categories & Dr/Cr Rules\"]\n    D --> D1[\"Journal Format & Sub-divisions\"]\n    D --> D2[\"5 Goods Accounts & GST ITC Set-off\"]\n    E --> E1[\"8-Column Ledger Format & 5-Step Posting\"]\n    E --> E2[\"Permanent vs Temporary Accounts\"]"
       },
       "modules": [
         {
@@ -221,6 +222,76 @@
             "Classify any transaction into Transaction Voucher, Debit Voucher, Credit Voucher, or Journal Voucher.",
             "Draft a complete accounting voucher including firm name, transaction date, serial number, Dr./Cr. accounts, narration, and signatures.",
             "Explain the distinction between source documents and accounting vouchers in 3 clear points."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you buy samosas at a local sweet shop, you give ₹50 cash and take a paper bill and delicious samosas. Every single business event is a two-way street where something comes in and something goes out, supported by a written receipt as proof.",
+            "simple_rule_of_thumb": "No written proof, no accounting entry—every transaction requires a source document and a verified voucher.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Business Transaction as reciprocal exchange (Give and Take aspect)",
+              "diagram_title": "Dual Aspect of Business Transactions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n    PartyA[\"Buyer / Business\"]\n    PartyB[\"Seller / Vendor\"]\n    PartyA -->|\"Gives: Cash / Bank Payment (₹10,000)\"| PartyB\n    PartyB -->|\"Gives: Goods / Furniture (Assets)\"| PartyA",
+              "what_to_explain": "Point out that every financial event has two sides: one receiving value and one parting with value. This dual effect forms the foundation of double-entry bookkeeping.",
+              "timing_and_cue": "Draw before defining debit and credit to build physical dual-aspect intuition.",
+              "easy_analogy": "Trading a cricket bat for a leather ball—you gain a ball but give up a bat.",
+              "search_image_query": "reciprocal business exchange dual aspect",
+              "search_video_query": "animated short video dual aspect business transaction",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Source Documents (Cash memo, Invoice, Sales bill, Pay-in-slip, Cheque, Salary slip)",
+              "diagram_title": "Summary of Key Source Documents",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Document Name | Transaction Type | Written Evidence Provided\nCash Memo | Cash Sales / Purchases | Proof of instant cash received or paid\nInvoice / Sales Bill | Credit Sales / Purchases | Proof of debt created between buyer and seller\nPay-in-Slip | Bank Cash Deposit | Counterfoil stamped by bank as deposit proof\nCheque | Bank Payment | Written instruction to bank to pay specified amount\nSalary Slip | Monthly Wage Payment | Detailed breakup of employee salary payment",
+              "what_to_explain": "Highlight that auditor verification relies entirely on these physical source documents. They serve as legal evidence for every entry recorded.",
+              "timing_and_cue": "Show table while discussing why accountants cannot make entries from memory.",
+              "easy_analogy": "A bus ticket proved you paid the conductor for your journey.",
+              "search_image_query": "source documents accounting vouchers cash memo invoice",
+              "search_video_query": "animated short video accounting source documents"
+            },
+            {
+              "concept_title": "Simple Transaction Voucher (one debit and one credit)",
+              "diagram_title": "Structure of a Simple Transaction Voucher",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    V[\"Voucher No. 101 | Date: 10-April\"]\n    V --> Dr[\"Debit: Furniture Account (₹15,000)\"]\n    V --> Cr[\"Credit: Cash Account (₹15,000)\"]\n    V --> N[\"Narration: Being furniture purchased for cash\"]\n    V --> S[\"Signatures: Accountant & Manager\"]",
+              "what_to_explain": "Show how a simple voucher contains exactly one debit account and one credit account with equal amounts.",
+              "timing_and_cue": "Sketch after source documents to show how raw receipts are converted into accounting documents.",
+              "easy_analogy": "A single UPI payment receipt showing sender and receiver details.",
+              "search_image_query": "simple transaction voucher accounting format",
+              "search_video_query": "animated short video simple accounting voucher format",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Compound Vouchers: Debit Voucher (multiple debits, one credit) and Credit Voucher (multiple credits, one debit)",
+              "diagram_title": "Debit Voucher vs Credit Voucher Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    subgraph DV[\"Debit Voucher (Multiple Debits, One Credit)\"]\n        D1[\"Dr. Salary A/c: ₹20,000\"]\n        D2[\"Dr. Rent A/c: ₹5,000\"]\n        C1[\"Cr. Bank A/c: ₹25,000\"]\n    end\n    subgraph CV[\"Credit Voucher (Multiple Credits, One Debit)\"]\n        D3[\"Dr. Cash A/c: ₹18,000\"]\n        C2[\"Cr. Sales A/c: ₹15,000\"]\n        C3[\"Cr. Commission A/c: ₹3,000\"]\n    end",
+              "what_to_explain": "Explain that compound vouchers handle situations where cash/bank is received or paid for multiple reasons simultaneously.",
+              "timing_and_cue": "Present when moving from single-item transactions to multi-head office expenses.",
+              "easy_analogy": "Paying your monthly apartment maintenance bill that breaks down into water, security, and cleaning charges in one total cheque.",
+              "search_image_query": "compound debit credit voucher accounting",
+              "search_video_query": "animated short video compound debit credit vouchers",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Complex / Journal Voucher (multiple debits and multiple credits) and essential voucher elements",
+              "diagram_title": "Complex Journal Voucher Template",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Field | Voucher Details | Purpose / Verification\nVoucher No. & Date | V-2024-88 | 15-May-2024 | Sequential audit tracking\nDebits | Dr. Plant A/c ₹50,000, Dr. Freight A/c ₹2,000 | Multiple asset & expense heads\nCredits | Cr. Cash A/c ₹12,000, Cr. Supplier A/c ₹40,000 | Multiple payment & credit heads\nNarration | Machinery purchased with partial cash and balance on credit | Explanation of transaction context\nSignatures | Prepared by: Accounts Clerk | Approved by: Finance Manager | Internal control verification",
+              "what_to_explain": "Walk through the essential fields of a complex voucher where multiple debits match multiple credits.",
+              "timing_and_cue": "Display before ending Module 1 to solidify document audit readiness.",
+              "easy_analogy": "A detailed salary payslip showing multiple earnings and multiple tax deductions yielding one net pay.",
+              "search_image_query": "journal voucher format complex accounting",
+              "search_video_query": "animated short video complex journal voucher elements"
+            }
           ]
         },
         {
@@ -360,6 +431,98 @@
             "Correctly handle profit/loss on sale of goods, full-settlement discounts, depreciation, prepaid expenses, and outstanding expenses in the equation.",
             "Classify any business account into Asset, Liability, Capital, Expense/Loss, or Revenue/Gain.",
             "Apply the Rules of Debit and Credit accurately without confusing Debit with increase."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine your personal net worth: all your pocket money, phone, and cycle equal what you borrowed from friends plus your own saved money. In business, everything the company owns is financed either by outside lenders or the owner's personal capital.",
+            "simple_rule_of_thumb": "Assets must ALWAYS equal Liabilities plus Capital after every single transaction without exception.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Accounting Equation: Assets (A) = Liabilities (L) + Capital (C)",
+              "diagram_title": "Visual Equilibrium of Accounting Equation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Bar chart illustrating that total asset value is balanced by liabilities and owner capital.",
+              "what_to_explain": "Demonstrate how Assets on the left side perfectly balance the combined total of external Liabilities and internal Capital on the right side.",
+              "timing_and_cue": "Plot at the start of Module 2 before analyzing transactions.",
+              "easy_analogy": "A seesaw balanced perfectly with Assets on one side and Liabilities + Capital on the other.",
+              "search_image_query": "accounting equation balance visual assets liabilities capital",
+              "search_video_query": "animated short video accounting equation balance sheet",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  120
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      100
+                    ],
+                    "to": [
+                      9,
+                      100
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Derivatives: A − L = C and A − C = L",
+              "diagram_title": "Algebraic Rearrangements of Accounting Equation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    EQ[\"Base Equation: Assets = Liabilities + Capital\"]\n    EQ --> D1[\"Derivative 1: Capital = Assets - Liabilities\"]\n    EQ --> D2[\"Derivative 2: Liabilities = Assets - Capital\"]\n    D1 --> EX1[\"Owner's claim is residual interest in assets\"]\n    D2 --> EX2[\"Outside claim is assets minus owner capital\"]",
+              "what_to_explain": "Show how basic algebra allows us to calculate owner equity (Capital) by subtracting external debts from total assets.",
+              "timing_and_cue": "Derive immediately after establishing A = L + C.",
+              "easy_analogy": "If your total belongings are worth ₹1,000 and you owe ₹300 to a friend, your own clear capital is ₹700.",
+              "search_image_query": "accounting equation derivatives algebraic formula",
+              "search_video_query": "animated short video accounting equation derivatives formulas",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "T-Account structure: Left side Debit (Dr.), Right side Credit (Cr.)",
+              "diagram_title": "Standard T-Account Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dr. | Account Title | Cr.\nDate | Particulars | J.F. | Amount (₹) || Date | Particulars | J.F. | Amount (₹)\n01-Jan | To Cash | 1 | 50,000 || 15-Jan | By Machinery | 2 | 20,000\n05-Jan | To Bank | 1 | 10,000 || 31-Jan | By Balance c/d | -- | 40,000",
+              "what_to_explain": "Point out the left side (Debit) and right side (Credit) structure of a standard T-Account used to record increases and decreases.",
+              "timing_and_cue": "Draw a large T on the board before explaining rules of Debit and Credit.",
+              "easy_analogy": "A traditional weighing scale with a Left Pan (Debit) and a Right Pan (Credit).",
+              "search_image_query": "t account format accounting debit credit",
+              "search_video_query": "animated short video T account debit credit layout"
+            },
+            {
+              "concept_title": "Five categories of accounts: Asset, Liability, Capital, Expenses/Losses, Revenues/Gains",
+              "diagram_title": "Five-Fold Account Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    Main[\"Five Categories of Accounts\"]\n    Main --> A[\"1. Asset Accounts (Cash, Building, Stock)\"]\n    Main --> L[\"2. Liability Accounts (Creditors, Bank Loan)\"]\n    Main --> C[\"3. Capital Account (Owner Equity)\"]\n    Main --> E[\"4. Expense / Loss Accounts (Rent, Salary, Loss by Fire)\"]\n    Main --> R[\"5. Revenue / Gain Accounts (Sales, Interest Received)\"]",
+              "what_to_explain": "Group all ledger accounts into five standard functional categories to simplify applying debit/credit rules.",
+              "timing_and_cue": "Use before teaching the Modern Rules of Debit and Credit.",
+              "easy_analogy": "Sorting clothes into 5 separate drawers: shirts, pants, socks, jackets, and accessories.",
+              "search_image_query": "five categories of accounting accounts classification",
+              "search_video_query": "animated short video classification of accounting accounts",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Rules of Debit and Credit for increases and decreases across all 5 categories",
+              "diagram_title": "Modern Rules of Debit and Credit Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Account Category | To Increase (+) | To Decrease (-) | Normal Balance Side\nAssets | Debit (Dr.) | Credit (Cr.) | Debit\nExpenses / Losses | Debit (Dr.) | Credit (Cr.) | Debit\nLiabilities | Credit (Cr.) | Debit (Dr.) | Credit\nCapital | Credit (Cr.) | Debit (Dr.) | Credit\nRevenues / Gains | Credit (Cr.) | Debit (Dr.) | Credit",
+              "what_to_explain": "Emphasize that Assets and Expenses share the exact same Debit-to-increase rule, while Liabilities, Capital, and Revenues share the Credit-to-increase rule.",
+              "timing_and_cue": "Keep this table visible on board throughout transaction practice problems.",
+              "easy_analogy": "Accelerator (Debit for Assets/Expenses) speeds up, Brakes (Credit) slow down; vice versa for Liabilities/Capital/Revenues.",
+              "search_image_query": "rules of debit and credit accounting chart",
+              "search_video_query": "animated short video rules of debit and credit accounting"
+            }
           ]
         },
         {
@@ -512,6 +675,76 @@
             "Pass compound journal entries and special adjustment entries (bad debts, insolvency, depreciation, interest on capital, drawings in goods).",
             "Compute Input and Output CGST, SGST, and IGST accurately for intra-state and inter-state transactions.",
             "Execute the GST Input Tax Credit set-off sequence and record net payment via Electronic Cash Ledger."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the Journal as your daily WhatsApp chat history where events are logged as they happen, minute by minute. Later, you summarize and categorize these messages into specific contact folders.",
+            "simple_rule_of_thumb": "Record transactions chronologically first in the Journal before transferring them anywhere else.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Journal as Book of Original Entry and its sub-division (Journal Proper, Cash Book, Day Books)",
+              "diagram_title": "Sub-division of Journal System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    J[\"Journal (Book of Original Entry)\"]\n    J --> CB[\"Cash Book (Cash & Bank transactions)\"]\n    J --> PB[\"Purchases Day Book (Credit purchase of goods)\"]\n    J --> SB[\"Sales Day Book (Credit sale of goods)\"]\n    J --> PRB[\"Purchases Returns Book\"]\n    J --> SRB[\"Sales Returns Book\"]\n    J --> JP[\"Journal Proper (Residual & Special Entries)\"]",
+              "what_to_explain": "Illustrate how a large business splits the main journal into specialized sub-journals to prevent bottlenecking single-entry recording.",
+              "timing_and_cue": "Draw when introducing why high-volume businesses don't maintain just one single journal.",
+              "easy_analogy": "A hospital having specialized registration counters for General, OPD, Emergency, and Cash payments instead of one single line.",
+              "search_image_query": "subdivision of journal subsidiary books accounting",
+              "search_video_query": "animated short video subdivision of journal books",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Journal Format (Date, Particulars, L.F., Debit Amount, Credit Amount), Narration, c/f and b/f totals",
+              "diagram_title": "Standard Journal Entry Layout",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Date | Particulars | L.F. | Debit Amount (₹) | Credit Amount (₹)\n2024 April 1 | Cash A/c Dr. | 12 | 50,000 | --\n -- | To Capital A/c | 25 | -- | 50,000\n -- | (Being cash invested into business by owner) | -- | -- | --\n -- | Total c/f | -- | 50,000 | 50,000",
+              "what_to_explain": "Walk through each column: Date for chronology, Particulars for accounts affected, L.F. for cross-referencing ledger pages, and balanced Debit/Credit amounts with a brief narration.",
+              "timing_and_cue": "Show standard journal lines on chalkboard before solving numerical problems.",
+              "easy_analogy": "A bank passbook line item showing transaction date, description, and debit/credit columns.",
+              "search_image_query": "journal format accounting particulars LF debit credit",
+              "search_video_query": "animated short video journal entry format narration"
+            },
+            {
+              "concept_title": "Division of Goods Account into Purchases, Sales, Purchases Returns, Sales Returns, and Stock",
+              "diagram_title": "Five-Fold Split of Goods Account",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    G[\"Goods (Items bought for resale)\"]\n    G --> P[\"Purchases A/c (Goods bought)\"]\n    G --> S[\"Sales A/c (Goods sold)\"]\n    G --> PR[\"Purchases Returns A/c (Goods returned to seller)\"]\n    G --> SR[\"Sales Returns A/c (Goods returned by buyer)\"]\n    G --> ST[\"Stock A/c (Unsold goods at end of period)\"]",
+              "what_to_explain": "Explain why accountants never use a single 'Goods Account'—splitting it into 5 operational accounts provides clear managerial control over purchases, sales, and inventory.",
+              "timing_and_cue": "Explain before writing journal entries involving purchase and sale of inventory.",
+              "easy_analogy": "A grocery store tracking stock added to shelves, stock sold at counter, spoiled items returned, and unsold stock left at night separately.",
+              "search_image_query": "division of goods account purchases sales stock accounting",
+              "search_video_query": "animated short video split of goods account accounting",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Simple vs. Compound Journal Entries & Opening Journal Entry",
+              "diagram_title": "Comparison of Entry Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Entry Type | Definition | Structure / Example\nSimple Journal Entry | Single debit and single credit account | Rent A/c Dr. ₹2000 to Cash A/c ₹2000\nCompound Journal Entry | Multiple debits or credits for same date event | Salary A/c Dr. ₹8000, Rent A/c Dr. ₹2000 to Cash A/c ₹10,000\nOpening Journal Entry | First entry of financial year transferring asset/liability balances | Assets A/cs Dr. to Liabilities A/cs to Capital A/c",
+              "what_to_explain": "Show how simple entries deal with 2 accounts, compound entries group simultaneous transactions, and opening entries carry forward previous year balance sheet items.",
+              "timing_and_cue": "Present before practicing complex journal adjustments.",
+              "easy_analogy": "Simple entry is sending 1 text to 1 person; compound entry is sending a group message with multiple tagged items.",
+              "search_image_query": "simple compound opening journal entry accounting",
+              "search_video_query": "animated short video compound and opening journal entries"
+            },
+            {
+              "concept_title": "GST Accounting: Input vs Output CGST, SGST (intra-state) and IGST (inter-state), and ITC set-off order",
+              "diagram_title": "GST Tax Flow and ITC Set-Off Order",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    Purchase[\"Purchase of Goods\"]\n    Purchase -->|\"Intra-State (Within State)\"| InputIntra[\"Input CGST + Input SGST (Asset / Dr.)\"]\n    Purchase -->|\"Inter-State (Between States)\"| InputInter[\"Input IGST (Asset / Dr.)\"]\n    Sale[\"Sale of Goods\"]\n    Sale -->|\"Intra-State\"| OutputIntra[\"Output CGST + Output SGST (Liability / Cr.)\"]\n    Sale -->|\"Inter-State\"| OutputInter[\"Output IGST (Liability / Cr.)\"]\n    SetOff[\"ITC Set-off Hierarchy: 1. Input IGST -> 2. Input CGST -> 3. Input SGST\"]",
+              "what_to_explain": "Demonstrate how tax paid on purchases (Input GST) acts as an asset that offsets tax collected on sales (Output GST liability).",
+              "timing_and_cue": "Sketch flow diagram before solving GST numerical journal entries.",
+              "easy_analogy": "Using prepaid recharge coupons (Input GST) to pay off your monthly phone bill (Output GST).",
+              "search_image_query": "gst accounting flow input output cgst sgst igst set off",
+              "search_video_query": "animated short video gst accounting input output tax credit set off",
+              "mermaid_kind": "flowchart TD"
+            }
           ]
         },
         {
@@ -633,6 +866,75 @@
             "Post simple, compound, and opening journal entries accurately into Ledger accounts without self-referencing account names.",
             "Distinguish clearly between Journal and Ledger on 5 NCERT parameters.",
             "Classify any ledger account as Permanent (Balance Sheet) or Temporary (Trading and Profit & Loss A/c)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "If the Journal is your phone's full transaction history, the Ledger is the individual contact page where all messages with one specific person are cleanly collated in one place. You go to the Ledger to answer: 'How much total money do I owe this exact person today?'",
+            "simple_rule_of_thumb": "Journal chronological records lead to Ledger analytical totals—the Ledger gives the final net balance of every account.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ledger as the Principal Book of Entry and its utility",
+              "diagram_title": "Role of Ledger in Accounting Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n    SD[\"Source Documents\"] --> J[\"Journal (Original Entry)\"]\n    J -->|\"Posting Process\"| L[\"Ledger (Principal Book)\"]\n    L --> TB[\"Trial Balance\"]\n    TB --> FS[\"Financial Statements (P&L & Balance Sheet)\"]",
+              "what_to_explain": "Show that while Journal captures chronologically, Ledger categorizes account-wise and is therefore known as the Principal Book of accounting.",
+              "timing_and_cue": "Draw full accounting pipeline at the start of Module 4.",
+              "easy_analogy": "A filing cabinet where individual customer files store all separate receipts chronological from day 1.",
+              "search_image_query": "ledger principal book accounting cycle flowchart",
+              "search_video_query": "animated short video ledger principal book accounting utility",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Ledger Account Format (Dr. and Cr. sides: Date, Particulars, J.F., Amount)",
+              "diagram_title": "Standard 8-Column Ledger Account Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dr. | Cash Account | Cr.\nDate | Particulars | J.F. | Amount (₹) | Date | Particulars | J.F. | Amount (₹)\n2024 Apr 1 | To Capital A/c | J-1 | 1,00,000 | 2024 Apr 5 | By Rent A/c | J-1 | 10,000\n2024 Apr 10 | To Sales A/c | J-2 | 25,000 | 2024 Apr 30 | By Balance c/d | -- | 1,15,000\nTotal | -- | -- | 1,25,000 | Total | -- | -- | 1,25,000",
+              "what_to_explain": "Explain the 8-column T-shape structure with 'To' written on the Debit side and 'By' on the Credit side, cross-referenced using Journal Folio (J.F.).",
+              "timing_and_cue": "Draw exact board layout before doing a live posting example.",
+              "easy_analogy": "A two-sided passbook showing deposits on left and withdrawals on right.",
+              "search_image_query": "ledger account format 8 column Dr Cr",
+              "search_video_query": "animated short video ledger account format 8 column layout"
+            },
+            {
+              "concept_title": "Distinction between Journal and Ledger (5 NCERT points)",
+              "diagram_title": "5 Key Differences: Journal vs Ledger",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Journal | Ledger\n1. Name of Book | Book of Original Entry | Principal Book of Entry\n2. Order of Recording | Chronological (Date-wise) | Analytical (Account-wise)\n3. Process Name | Journalising | Posting\n4. Reference Column | Journal Folio (L.F.) page of ledger | Ledger Folio (J.F.) page of journal\n5. Net Position | Cannot reveal net balance of an account directly | Reveals clear net ending balance of any account immediately",
+              "what_to_explain": "Compare the 5 mandatory NCERT points of distinction between Journal and Ledger.",
+              "timing_and_cue": "Review table after showing both formats on board.",
+              "easy_analogy": "A raw daily diary (Journal) vs an indexed organized binder (Ledger).",
+              "search_image_query": "difference between journal and ledger accounting table",
+              "search_video_query": "animated short video distinction between journal and ledger"
+            },
+            {
+              "concept_title": "Permanent Accounts (Assets, Liabilities, Capital) vs Temporary Accounts (Revenues, Expenses)",
+              "diagram_title": "Permanent vs Temporary Account Trajectory",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Account Type | Categories Included | End-of-Year Treatment | Carried to Next Year?\nPermanent Accounts | Assets, Liabilities, Capital | Balances carried forward (c/d to b/d) | Yes (Appears in Balance Sheet)\nTemporary Accounts | Expenses, Losses, Revenues, Gains | Balances closed by transfer to Trading & P&L A/c | No (Reset to zero for new year)",
+              "what_to_explain": "Differentiate between accounts whose balances carry forward to future years and expense/revenue accounts that close out at year-end.",
+              "timing_and_cue": "Explain right before demonstrating account balancing techniques.",
+              "easy_analogy": "Permanent accounts are like your savings bank account balance; temporary accounts are like your monthly phone data limit that resets to zero every month.",
+              "search_image_query": "permanent vs temporary accounts accounting balance sheet pnl",
+              "search_video_query": "animated short video permanent and temporary accounts accounting"
+            },
+            {
+              "concept_title": "5-Step Posting Process from Journal to Ledger & Opening Entry Posting",
+              "diagram_title": "5-Step Posting Algorithm",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n    Step1[\"Step 1: Locate relevant Account in Ledger\"]\n    Step2[\"Step 2: Enter Date on Dr or Cr side corresponding to Journal\"]\n    Step3[\"Step 3: Write opposing Account Name (with 'To' on Dr / 'By' on Cr)\"]\n    Step4[\"Step 4: Record Journal Page No. in J.F. Column\"]\n    Step5[\"Step 5: Record exact Amount in Amount Column\"]",
+              "what_to_explain": "Walk through the systematic 5-step posting algorithm to ensure error-free transfer of debit and credit entries from Journal to Ledger.",
+              "timing_and_cue": "Annotate while physically transferring a sample journal entry into two T-accounts live on board.",
+              "easy_analogy": "Copying contacts from your paper diary into your smartphone address book under specific letter tabs.",
+              "search_image_query": "posting process from journal to ledger accounting steps",
+              "search_video_query": "animated short video posting from journal to ledger step by step",
+              "mermaid_kind": "flowchart TD"
+            }
           ]
         }
       ]

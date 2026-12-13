@@ -123,7 +123,8 @@
               "Solve p = 7"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Coordinate Geometry\"] --> B[\"Session 1: Distance & Shapes\"]\n    A --> C[\"Session 2: Section & Midpoint\"]\n    B --> B1[\"Distance Formula: d = √[(x₂ − x₁)² + (y₂ − y₁)²]\"]\n    B --> B2[\"Origin Distance: d = √(x² + y²)\"]\n    B --> B3[\"Collinearity & Equidistant Points\"]\n    C --> C1[\"Section Formula: P(\"x, y\")\"]\n    C --> C2[\"Ratio Shortcut k : 1\"]\n    C --> C3[\"Midpoint & Trisection Points\"]"
       },
       "modules": [
         {
@@ -222,7 +223,65 @@
               "search_image_query": "distance formula right triangle derivation coordinate plane",
               "search_video_query": "distance formula derivation class 10 maths",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot P(x₁, y₁) = (1, 2), Q(x₂, y₂) = (6, 5), and right-angle vertex T(6, 2) forming right △PTQ with horizontal leg x₂ − x₁ = 5, vertical leg y₂ − y₁ = 3, and hypotenuse PQ = √34."
+              "what_to_make": "Plot P(x₁, y₁) = (1, 2), Q(x₂, y₂) = (6, 5), and right-angle vertex T(6, 2) forming right △PTQ with horizontal leg x₂ − x₁ = 5, vertical leg y₂ − y₁ = 3, and hypotenuse PQ = √34.",
+              "diagram_title": "Pythagorean Derivation of Distance Formula",
+              "what_to_explain": "Point out how the horizontal leg length is 6 - 1 = 5 and the vertical leg is 5 - 2 = 3. Applying Pythagoras theorem gives PQ² = 5² + 3² = 34, so PQ = √34.",
+              "timing_and_cue": "Draw this grid before introducing the formula so students see Pythagoras in action.",
+              "easy_analogy": "Finding the hypotenuse shortcut when walking diagonally across a rectangular park.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  8
+                ],
+                "range": [
+                  -1,
+                  7
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      6,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      6,
+                      2
+                    ],
+                    "to": [
+                      6,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      6,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Coordinate Classification of Triangles & Quadrilaterals",
+              "diagram_title": "Geometric Classification Matrix from Coordinates",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Classification Matrix",
+              "what_to_make": "Table columns: Shape | Side Length Condition | Diagonal Length Condition. Rows: Parallelogram | Opposite sides equal (AB=CD, BC=DA) | Diagonals unequal (AC ≠ BD); Rectangle | Opposite sides equal (AB=CD, BC=DA) | Diagonals equal (AC = BD); Rhombus | All four sides equal (AB=BC=CD=DA) | Diagonals unequal (AC ≠ BD); Square | All four sides equal (AB=BC=CD=DA) | Diagonals equal (AC = BD).",
+              "what_to_explain": "Highlight that side lengths alone cannot distinguish a rhombus from a square; you must calculate diagonal lengths using the distance formula.",
+              "timing_and_cue": "Display this table during shape classification practice to standardise verification steps.",
+              "easy_analogy": "Checking both frame sides and cross-bracing diagonals to ensure a window frame is perfectly square.",
+              "search_image_query": "quadrilateral properties side diagonal distance formula table",
+              "search_video_query": "animated short video coordinate geometry classifying quadrilaterals"
             },
             {
               "concept_title": "Collinearity & Equidistant Axis-Point Equations",
@@ -230,9 +289,40 @@
               "search_image_query": "perpendicular bisector equidistant points graph x-y=2",
               "search_video_query": "equidistant point coordinate geometry class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 7.7: segment joining A(7, 1) and B(3, 5) with its perpendicular bisector line x − y = 2 intersecting AB at midpoint (5, 3)."
+              "what_to_make": "Plot Fig. 7.7: segment joining A(7, 1) and B(3, 5) with its perpendicular bisector line x − y = 2 intersecting AB at midpoint (5, 3).",
+              "diagram_title": "Perpendicular Bisector and Axis Equidistance",
+              "what_to_explain": "Explain that any point P(x,y) on the perpendicular bisector line satisfies PA = PB. Point out that squaring both sides (PA² = PB²) removes roots immediately.",
+              "timing_and_cue": "Show this graph when introducing equidistant points on axes like P(x,0) or P(0,y).",
+              "easy_analogy": "Standing at a point on the center-line of a badminton court where you are equally far from both side boundary corners.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  9
+                ],
+                "range": [
+                  -1,
+                  7
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      7,
+                      1
+                    ],
+                    "to": [
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine finding the straight line path between two stalls in a planned street market layout. By measuring the horizontal blocks and vertical blocks between them, you construct a right-angled triangle where the real walking distance is simply the hypotenuse!",
+            "simple_rule_of_thumb": "Subtract x-values, subtract y-values, square both differences, add them, and take the square root.",
+            "board_flow": "Step 1 Visual -> Draw right triangle on grid with horizontal leg Δx and vertical leg Δy -> Step 2 Core Rule -> State distance formula d = √[(x₂ − x₁)² + (y₂ − y₁)²] -> Step 3 Example Check -> Verify distance from origin O(0,0) to P(3,4) equals 5 units."
+          }
         },
         {
           "order_index": 2,
@@ -353,9 +443,65 @@
               "search_image_query": "section formula trisection line segment coordinate graph",
               "search_video_query": "section formula class 10 coordinate geometry",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot segment from A(2, −2) to B(−7, 4) marking trisection points P(−1, 0) and Q(−4, 2) with equal-segment ticks (1 : 1 : 1), illustrating AP : PB = 1 : 2 and AQ : QB = 2 : 1."
+              "what_to_make": "Plot segment from A(2, −2) to B(−7, 4) marking trisection points P(−1, 0) and Q(−4, 2) with equal-segment ticks (1 : 1 : 1), illustrating AP : PB = 1 : 2 and AQ : QB = 2 : 1.",
+              "diagram_title": "Internal Section Division and Similar Triangles",
+              "what_to_explain": "Show how the horizontal and vertical projection steps form similar right triangles, leading directly to the section formula.",
+              "timing_and_cue": "Draw before solving section formula numericals to emphasize weighted averages.",
+              "easy_analogy": "Finding the fulcrum position on a see-saw so two children of different weights stay balanced.",
+              "mafs_graph_config": {
+                "domain": [
+                  -8,
+                  3
+                ],
+                "range": [
+                  -3,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      -2
+                    ],
+                    "to": [
+                      -7,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "k : 1 Ratio Shortcut for Axis-Division Problems",
+              "diagram_title": "Decision Flow for Division Ratio Determination",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart",
+              "what_to_make": "flowchart TD\n    A[\"Assume Ratio k : 1\"] --> B[\"Express Point P: ((k x₂ + x₁)/(k + 1), (k y₂ + y₁)/(k + 1))\"]\n    B --> C{\"Which Axis Divides?\"}\n    C -->|\"x-axis (y = 0)\"| D[\"Set y-coordinate = 0 to solve for k\"]\n    C -->|\"y-axis (x = 0)\"| E[\"Set x-coordinate = 0 to solve for k\"]\n    D --> F[\"Substitute k back to find exact division point coordinates\"]\n    E --> F",
+              "what_to_explain": "Walk through the single-variable ratio k:1 shortcut, pointing out how setting y=0 for x-axis division reduces complex systems to one simple linear equation.",
+              "timing_and_cue": "Present this flowchart when solving axis-intersection ratio problems.",
+              "easy_analogy": "Using a single currency conversion rate k instead of managing two separate conversion factors.",
+              "search_image_query": "ratio k 1 section formula axis division flowchart",
+              "search_video_query": "animated short video k to 1 ratio shortcut section formula",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Midpoint Formula, Trisection & Parallelogram Diagonal Property",
+              "diagram_title": "Midpoint, Trisection & Diagonal Properties Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Summary Table",
+              "what_to_make": "Table columns: Concept | Ratio / Property | Formula Shortcut. Rows: Midpoint | Equal ratio 1 : 1 | M = ((x₁ + x₂)/2, (y₁ + y₂)/2); Trisection Point P | Ratio 1 : 2 | P = ((1x₂ + 2x₁)/3, (1y₂ + 2y₁)/3); Trisection Point Q | Ratio 2 : 1 | Q = ((2x₂ + 1x₁)/3, (2y₂ + 1y₁)/3); Parallelogram Diagonals | Diagonals bisect each other | Midpoint of AC = Midpoint of BD.",
+              "what_to_explain": "Highlight that parallelogram diagonal bisectors share the exact same midpoint, letting you equate coordinates to find missing vertices instantly.",
+              "timing_and_cue": "Use this visual during revision of midpoint applications and unknown vertex calculations.",
+              "easy_analogy": "Finding the center point of two diagonal strings crossed over a kite frame.",
+              "search_image_query": "midpoint formula trisection parallelogram diagonals summary",
+              "search_video_query": "animated short video midpoint formula parallelogram diagonals property"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When two friends split a bill or a long ribbon in a 2:1 ratio, the division point sits closer to one end. The section formula calculates the exact coordinates of that dividing marker along a straight line segment!",
+            "simple_rule_of_thumb": "Cross-multiply ratio weights: m₁ multiplies the far coordinates (x₂, y₂) and m₂ multiplies the near coordinates (x₁, y₁).",
+            "board_flow": "Step 1 Visual -> Draw line AB divided by point P in ratio m₁:m₂ -> Step 2 Core Rule -> Write P = ((m₁x₂ + m₂x₁)/(m₁+m₂), (m₁y₂ + m₂y₁)/(m₁+m₂)) -> Step 3 Example Check -> Use k:1 for unknown ratios and set coordinates to zero for axis intercepts."
+          }
         }
       ]
     }

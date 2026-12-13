@@ -54,14 +54,13 @@ export async function DashboardToolRoute({
   const crashCurrs = (rawCurriculums || []).filter(
     (c: any) => getCurriculumCourseMode(c) === 'crash_course'
   )
-  const prioritizedCurriculums =
-    !mainLaunched && crashCurrs.length > 0
-      ? crashCurrs
-      : [...(rawCurriculums || [])].sort((a: any, b: any) => {
-          const ac = getCurriculumCourseMode(a) === 'crash_course' ? 0 : 1
-          const bc = getCurriculumCourseMode(b) === 'crash_course' ? 0 : 1
-          return ac - bc
-        })
+  const prioritizedCurriculums = mainLaunched
+    ? [...(rawCurriculums || [])].sort((a: any, b: any) => {
+        const ac = getCurriculumCourseMode(a) === 'crash_course' ? 0 : 1
+        const bc = getCurriculumCourseMode(b) === 'crash_course' ? 0 : 1
+        return ac - bc
+      })
+    : crashCurrs
 
   const curriculumIds = prioritizedCurriculums.map((c: any) => c.id).filter(Boolean)
   const allModules =

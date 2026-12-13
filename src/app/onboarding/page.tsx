@@ -7,6 +7,7 @@ import { createClient } from '@/utils/supabase/client'
 import { SobiVectorBot } from '@/components/mascot/SobiVectorBot'
 import { completeOnboardingAction, Phase4OnboardingData } from './actions'
 import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 import {
   ArrowLeft,
   ArrowRight,
@@ -67,7 +68,7 @@ const QUESTIONS: QuestionConfig[] = [
     sobiExpression: 'joyful-wide',
     type: 'text',
     placeholder: 'Type your name...',
-    audioFile: '/q2_name.wav',
+    audioFile: cdnAssetUrl('/q2_name.wav'),
   },
   {
     id: 'classLevel',
@@ -75,7 +76,7 @@ const QUESTIONS: QuestionConfig[] = [
     subtitle: 'Loads your authentic board syllabus from Classes 6 to 12',
     sobiExpression: 'small-attentive',
     type: 'select',
-    audioFile: '/q4_class.wav',
+    audioFile: cdnAssetUrl('/q4_class.wav'),
     options: [
       { value: 'Class 6', label: '6th grade' },
       { value: 'Class 7', label: '7th grade' },
@@ -92,7 +93,7 @@ const QUESTIONS: QuestionConfig[] = [
     subtitle: 'Selects authentic curriculum format, definitions, and grading rubrics',
     sobiExpression: 'attentive-left',
     type: 'select',
-    audioFile: '/q5_board.wav',
+    audioFile: cdnAssetUrl('/q5_board.wav'),
     options: [
       { value: 'CBSE', label: 'CBSE (NCERT & Competency-Based Application)' },
       { value: 'ICSE', label: 'ICSE / ISC (Concise Formulations & Deep Precision)' },
@@ -105,7 +106,7 @@ const QUESTIONS: QuestionConfig[] = [
     subtitle: 'Language of talking & spoken conversation during class',
     sobiExpression: 'attentive-left',
     type: 'select',
-    audioFile: '/q0_language.wav',
+    audioFile: cdnAssetUrl('/q0_language.wav'),
     options: [
       { value: 'English', label: 'English (Academic & Conversational English)' },
       { value: 'Hinglish', label: 'Hinglish (Conversational English + Hindi)' },
@@ -121,7 +122,7 @@ const QUESTIONS: QuestionConfig[] = [
     subtitle: 'Determines pause frequencies and question checkpoints',
     sobiExpression: 'curious-left',
     type: 'select',
-    audioFile: '/q7_pace.wav',
+    audioFile: cdnAssetUrl('/q7_pace.wav'),
     options: [
       { value: 'fast_and_curious', label: 'Fast & curious — give me challenging problems quickly' },
       { value: 'steady_and_balanced', label: 'Steady & balanced — balance concepts with step-by-step examples' },
@@ -134,7 +135,7 @@ const QUESTIONS: QuestionConfig[] = [
     subtitle: 'Choose a studio voice persona or clone a parent voice',
     sobiExpression: 'attentive-left',
     type: 'voice_selection',
-    audioFile: '/q10_voice.wav',
+    audioFile: cdnAssetUrl('/q10_voice.wav'),
     options: [
       { value: 'Charon', label: 'Charon — Realistic, calm, authoritative male mentor (Recommended Default)' },
       { value: 'Puck', label: 'Puck — Upbeat, lively, energetic male voice' },

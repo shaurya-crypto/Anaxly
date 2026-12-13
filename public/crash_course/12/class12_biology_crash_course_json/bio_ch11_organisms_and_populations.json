@@ -1,0 +1,787 @@
+{
+  "chapters": [
+    {
+      "chapter_number": 11,
+      "chapter_title": "Organisms and Populations",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Population Attributes & Age Pyramids",
+          "Exponential vs Logistic Growth (Verhulst-Pearl)",
+          "Intrinsic Rate of Natural Increase (r) & Carrying Capacity (K)",
+          "Gause's Competitive Exclusion & Resource Partitioning",
+          "Interspecific Interactions Matrix (+, −, 0)",
+          "Mutualism Co-evolution (Fig-Wasp & Ophrys)"
+        ],
+        "summary_60s": [
+          "• Population Attributes: Unlike individuals, populations possess per capita birth/death rates, sex ratio, and age pyramids (expanding, stable, declining) that reveal growth status.",
+          "• Population Density (N): Changes via Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]; under normal conditions natality (B) and mortality (D) dominate, while immigration (I) matters during colonisation.",
+          "• Exponential Growth: With unlimited resources, dN÷dt = rN and Nₜ = N₀ eʳᵗ yield a J-shaped curve; r = b − d is the intrinsic rate of natural increase.",
+          "• Logistic Growth: Limited resources impose a carrying capacity (K), producing a realistic sigmoid curve described by the Verhulst-Pearl equation dN÷dt = rN((K − N) ÷ K).",
+          "• Population Interactions: Mutualism (+, +), Competition (−, −), Predation (+, −), Parasitism (+, −), Commensalism (+, 0), and Amensalism (−, 0) structure communities.",
+          "• Co-evolution & Defences: Plants evolve thorns and cardiac glycosides (Calotropis); competitors coexist via resource partitioning (MacArthur's warblers); Ophrys uses sexual deceit."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the Verhulst-Pearl Logistic Growth equation and state what each symbol represents.",
+            "answer": "dN÷dt = rN((K − N) ÷ K), where N is population density at time t, r is intrinsic rate of natural increase, and K is carrying capacity of the habitat.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for exact equation + 0.5 mark for defining N, r, and K."
+          },
+          {
+            "question": "If 8 new lotus plants are added to an existing population of 20 lotus plants in a year, calculate the birth rate.",
+            "answer": "Birth rate = 8 ÷ 20 = 0.4 offspring per lotus per year.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for formula (ΔN ÷ N₀) + 0.5 mark for 0.4 offspring per lotus per year."
+          },
+          {
+            "question": "Name the chemical defence produced by Calotropis and explain why cattle do not browse on it.",
+            "answer": "Calotropis produces highly poisonous cardiac glycosides that make herbivores sick, inhibit feeding or digestion, or even kill them, deterring cattle and goats.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for cardiac glycosides + 0.5 mark for toxic physiological effect on grazers."
+          },
+          {
+            "question": "How did MacArthur demonstrate that five closely related warbler species avoid competitive exclusion on the same tree?",
+            "answer": "They coexisted through resource partitioning by exhibiting behavioural differences in their foraging activities and feeding times on different parts of the same tree.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for naming resource partitioning + 0.5 mark for behavioural differences in foraging."
+          },
+          {
+            "question": "What type of population interaction is shown by an orchid growing on a mango branch, and why?",
+            "answer": "Commensalism (+, 0): the orchid (epiphyte) benefits by gaining physical support and access to sunlight, while the mango tree is neither harmed nor benefited.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Commensalism (+, 0) + 0.5 mark for explaining benefit to orchid and neutrality to mango."
+          },
+          {
+            "question": "Explain how the Mediterranean orchid Ophrys achieves pollination without offering nectar rewards.",
+            "answer": "It employs sexual deceit: one petal mimics the female bee in size, colour, and markings; the male bee pseudocopulates with the flower, picking up and transferring pollen.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for sexual deceit/petal mimicry + 0.5 mark for pseudocopulation pollen transfer."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Organisms and Populations\"] --> B[\"Population Attributes and Density\"]\nB --> C[\"Population Growth Models\"]\nC --> D[\"Population Interactions\"]\nD --> E[\"Mutualism & Adaptations\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Population Attributes & Density Measurement",
+          "description": "Master the distinction between individual organisms and populations, per capita birth and death rate calculations, sex ratio, human age pyramids, and direct versus indirect methods of measuring population density (N).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Population definition and link to natural selection and evolution",
+            "Per capita birth rate and death rate calculations",
+            "Sex ratio and age pyramids (expanding, stable, declining)",
+            "Population density (N) via total count, biomass, percent cover, and indirect indices"
+          ],
+          "subtopics": [
+            "11.1 Populations — Individuals vs Population",
+            "11.1.1 Population Attributes: Birth Rates & Death Rates",
+            "Sex Ratio and Age Distribution (Age Pyramids — Fig. 11.1)",
+            "Population Size / Density (N) and Relative/Indirect Estimation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Population",
+              "definition": "A group of individuals of a given species living in a well-defined geographical area, sharing or competing for similar resources, and potentially interbreeding (including groups formed by asexual reproduction for ecological studies).",
+              "si_units": "individuals (dimensionless count)"
+            },
+            {
+              "concept": "Birth Rate (Natality, per capita)",
+              "definition": "Change in number (increase) through reproduction per member of the initial population per unit time.",
+              "si_units": "offspring per individual per unit time (e.g., yr⁻¹)"
+            },
+            {
+              "concept": "Death Rate (Mortality, per capita)",
+              "definition": "Change in number (decrease) due to deaths per member of the initial population per unit time.",
+              "si_units": "individuals per individual per unit time (e.g., week⁻¹ or yr⁻¹)"
+            },
+            {
+              "concept": "Age Pyramid",
+              "definition": "The graphical structure obtained when the age distribution (percent individuals of a given age or age group: pre-reproductive, reproductive, post-reproductive) is plotted for a population.",
+              "si_units": "percent (%) per age class"
+            },
+            {
+              "concept": "Population Density (N)",
+              "definition": "The size of a population in a given habitat, measured as total numbers, percent cover, biomass, or relative density depending on the species.",
+              "si_units": "individuals m⁻² or kg m⁻² or % cover"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing total births/deaths with per capita birth/death rates: population rates are always divided by the initial population size (e.g., 8 ÷ 20 = 0.4, not 8).",
+            "Assuming population density (N) must always be counted in numbers: for 200 Parthenium plants vs 1 huge banyan tree, biomass or percent cover is ecologically more meaningful.",
+            "Thinking natural selection acts on an isolated individual in a vacuum: while individuals cope with environmental change, natural selection operates at the population level."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "11.1.1 Population Attributes — Lotus Pond Birth Rate",
+              "problem": "If in a pond there were 20 lotus plants last year and through reproduction 8 new plants are added, taking the current population to 28, calculate the per capita birth rate of the lotus population.",
+              "given": "Initial population (N₀) = 20 lotus plants; New plants added (ΔN) = 8; Time interval (Δt) = 1 year.",
+              "formula": "Birth rate = ΔN ÷ N₀",
+              "substitution": "Birth rate = 8 ÷ 20",
+              "calculation": "8 ÷ 20 = 0.4",
+              "finalAnswer": "0.4",
+              "unit": "offspring per lotus per year",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column summary table showing Initial Population (20), New Additions (+8), Current Population (28), and Per Capita Birth Rate (8 ÷ 20 = 0.4 offspring per lotus per year)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "11.1.1 Population Attributes — Fruitfly Death Rate",
+              "problem": "If 4 individuals in a laboratory population of 40 fruitflies died during a specified time interval of one week, calculate the per capita death rate in the population during that period.",
+              "given": "Initial population (N₀) = 40 fruitflies; Number of deaths (ΔN) = 4; Time interval (Δt) = 1 week.",
+              "formula": "Death rate = ΔN ÷ N₀",
+              "substitution": "Death rate = 4 ÷ 40",
+              "calculation": "4 ÷ 40 = 0.1",
+              "finalAnswer": "0.1",
+              "unit": "individuals per fruitfly per week",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Compact data table showing Initial Fruitflies (40), Deaths in 1 Week (4), Remaining (36), and Per Capita Death Rate (4 ÷ 40 = 0.1 individuals per fruitfly per week)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q1 & Q10 — Population Attributes and Age Pyramids",
+              "problem": "List the attributes that populations possess but not individuals (Q1), and explain how age pyramids reflect the growth status of a human population (Q10, Fig. 11.1 on p. 5).",
+              "given": "Three age classes: Pre-reproductive (base), Reproductive (middle), Post-reproductive (top).",
+              "formula": "Population Growth Status = f(Pre-reproductive : Reproductive : Post-reproductive ratio)",
+              "substitution": "Case A: Broad base (Pre > Repro) → Expanding; Case B: Equal base & middle (Pre ≈ Repro) → Stable; Case C: Narrow base (Pre < Repro) → Declining.",
+              "calculation": "Compare relative bar widths of the three horizontal tiers in Figure 11.1 (PDF page 5).",
+              "finalAnswer": "Expanding (triangular), Stable (bell-shaped), and Declining (urn-shaped)",
+              "unit": "growth status categories",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three side-by-side 3-tier horizontal age pyramids labelled Pre-reproductive (bottom), Reproductive (middle), Post-reproductive (top): Expanding (wide base), Stable (uniform lower tiers), Declining (narrow base)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is population ecology considered the link between ecology, population genetics, and evolution?",
+            "Distinguish between an individual's birth/death and a population's birth rate/death rate with one numerical example.",
+            "Why is percent cover or biomass a better measure of population density than total number when comparing 200 Parthenium plants with one large banyan tree?",
+            "How is the tiger census conducted indirectly in Indian national parks and tiger reserves without sighting every tiger?",
+            "Draw and label the three types of age pyramids for human populations and state what each shape indicates."
+          ],
+          "success_criteria": [
+            "Can compute per capita birth and death rates accurately with proper units.",
+            "Can identify expanding, stable, and declining populations from age pyramid shapes.",
+            "Can justify using biomass, percent cover, relative density (fish per trap), or indirect signs (pug marks, fecal pellets) instead of absolute counts."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a school classroom where individual students have unique marks, but the class as a whole has an average score and a pass-to-fail ratio. Similarly, individuals have ages and sexes, but a population has birth rates, death rates, and age pyramids that reveal its future.",
+            "simple_rule_of_thumb": "Individuals are born and die, but populations grow, age, and shift in density over time.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Population definition and link to natural selection and evolution",
+              "diagram_title": "Population vs Individual",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Individual Organism\"] --> B[\"Interbreeding Group in Same Area\"]\nB --> C[\"Population\"]\nC --> D[\"Natural Selection & Evolution\"]",
+              "what_to_explain": "Notice how evolution acts on populations, not just isolated single organisms.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a single cricket player vs the entire Indian cricket team winning a World Cup.",
+              "search_image_query": "population ecology definition diagram",
+              "search_video_query": "animated short video population vs individual organism"
+            },
+            {
+              "concept_title": "Per capita birth rate and death rate calculations",
+              "diagram_title": "Per Capita Calculation Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Metric | Lotus Pond Example | Calculation\nBirth Rate | 8 new lotus plants born from 20 | 8 ÷ 20 = 0.4 per week\nDeath Rate | 4 lotus plants die from 20 | 4 ÷ 20 = 0.2 per week",
+              "what_to_explain": "We divide the new or lost individuals by the initial total population size to find per capita rates.",
+              "timing_and_cue": "Step 2: Use the kirana ledger analogy for per capita math.",
+              "easy_analogy": "Calculating interest rate on a bank deposit.",
+              "search_image_query": "per capita birth rate formula",
+              "search_video_query": "animated short video per capita birth death rate"
+            },
+            {
+              "concept_title": "Sex ratio and age pyramids (expanding, stable, declining)",
+              "diagram_title": "Age Pyramids",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "svg diagram showing expanding triangular pyramid, bell-shaped stable pyramid, and urn-shaped declining pyramid",
+              "what_to_explain": "Observe the broad base in expanding pyramids versus the constricted base in declining populations.",
+              "timing_and_cue": "Step 3: Compare pyramid shapes side by side.",
+              "easy_analogy": "Like a demographic pyramid of school children vs retired senior citizens in a town.",
+              "search_image_query": "age pyramids expanding stable declining",
+              "search_video_query": "animated short video age pyramids ecology"
+            },
+            {
+              "concept_title": "Population density (N) via total count, biomass, percent cover, and indirect indices",
+              "diagram_title": "Density Estimation Methods",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Population Density N\"] --> B[\"Total Count\"]\nA --> C[\"Biomass\"]\nA --> D[\"Percent Cover\"]\nA --> E[\"Indirect Census (e.g. Pugmarks)\"]",
+              "what_to_explain": "When counting every individual is impossible, we use biomass, pugmarks, or percent cover as clever shortcuts.",
+              "timing_and_cue": "Step 4: Connect tiger pugmarks to indirect estimation.",
+              "easy_analogy": "Counting crowd size in a political rally by measuring area density instead of counting heads.",
+              "search_image_query": "population density estimation methods",
+              "search_video_query": "animated short video measuring population density"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Population Growth Models & Life History Variation",
+          "description": "Analyse the four processes governing population density fluctuations, derive and apply the Exponential and Verhulst-Pearl Logistic growth equations, and connect Darwinian fitness to life history strategies.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Four basic processes: Natality (B), Mortality (D), Immigration (I), Emigration (E)",
+            "Exponential growth (dN÷dt = rN, Nₜ = N₀ eʳᵗ) and J-shaped curve",
+            "Verhulst-Pearl Logistic growth (dN÷dt = rN((K − N) ÷ K)), carrying capacity (K), and sigmoid curve",
+            "Life history variation and Darwinian fitness (high r value)"
+          ],
+          "subtopics": [
+            "11.1.2 Population Growth: B, D, I, E & Density Equation (Fig. 11.2)",
+            "Exponential Growth Model & Intrinsic Rate of Natural Increase (r)",
+            "Logistic Growth Model (Verhulst-Pearl) & Carrying Capacity (K) (Fig. 11.3)",
+            "11.1.3 Life History Variation & Reproductive Strategies"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Natality (B)",
+              "definition": "The number of births during a given period in the population that are added to the initial density.",
+              "si_units": "individuals per unit time"
+            },
+            {
+              "concept": "Immigration (I)",
+              "definition": "The number of individuals of the same species that have come into the habitat from elsewhere during the time period under consideration.",
+              "si_units": "individuals per unit time"
+            },
+            {
+              "concept": "Intrinsic Rate of Natural Increase (r)",
+              "definition": "The difference between per capita birth rate (b) and per capita death rate (d), r = b − d, representing the inherent potential of a population to grow.",
+              "si_units": "yr⁻¹ (per unit time)"
+            },
+            {
+              "concept": "Carrying Capacity (K)",
+              "definition": "The maximum possible population size that a given habitat has enough resources to support, beyond which no further growth is possible.",
+              "si_units": "individuals (or biomass per habitat)"
+            },
+            {
+              "concept": "Darwinian Fitness",
+              "definition": "The reproductive fitness of a population in its habitat, measured as a high intrinsic rate of natural increase (r).",
+              "si_units": "yr⁻¹ (dimensionless relative rate)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking immigration (I) and emigration (E) always equal births and deaths in importance: under normal conditions B and D dominate; I becomes more significant when a new habitat is just being colonised.",
+            "Believing exponential growth continues indefinitely in nature: no population has unlimited resources forever, so the logistic model with carrying capacity (K) is more realistic.",
+            "Confusing b and d in dN÷dt = (b − d) × N with total births (B) and total deaths (D): b and d are per capita rates, whereas B and D in Nₜ₊₁ = Nₜ + [(B + I) − (D + E)] are total counts."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q2 — Exponential Doubling Time and Intrinsic Rate (r)",
+              "problem": "If a population growing exponentially doubles in size in 3 years, what is the intrinsic rate of increase (r) of the population?",
+              "given": "Population doubles: Nₜ = 2 N₀; Time (t) = 3 years; e ≈ 2.71828; ln(2) ≈ 0.6931.",
+              "formula": "Nₜ = N₀ eʳᵗ",
+              "substitution": "2 N₀ = N₀ e³ʳ → e³ʳ = 2",
+              "calculation": "3r = ln(2) = 0.6931 → r = 0.6931 ÷ 3 = 0.231",
+              "finalAnswer": "0.231",
+              "unit": "yr⁻¹ (or 23.1% per year)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    5
+                  ],
+                  "formulas": [
+                    "Nₜ = N₀e⁰·²³¹ᵗ"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "J-shaped exponential growth curve plotting N÷N₀ vs time t (years), highlighting (0, 1) and doubling point (3, 2) for r = 0.231 yr⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "11.1.2 Population Growth — Density Change Equation (Fig. 11.2)",
+              "problem": "A colonising bird population has initial density Nₜ = 120. During one year, 30 chicks hatch (B), 15 birds immigrate (I), 10 die (D), and 5 emigrate (E). Find the new population density Nₜ₊₁.",
+              "given": "Nₜ = 120; B = 30; I = 15; D = 10; E = 5.",
+              "formula": "Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]",
+              "substitution": "Nₜ₊₁ = 120 + [(30 + 15) − (10 + 5)]",
+              "calculation": "Nₜ₊₁ = 120 + [45 − 15] = 120 + 30 = 150",
+              "finalAnswer": "150",
+              "unit": "individuals",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Central box Population Density (N) with incoming (+) arrows from Natality (B = 30) and Immigration (I = 15), and outgoing (−) arrows to Mortality (D = 10) and Emigration (E = 5), matching Figure 11.2."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q8 — Verhulst-Pearl Logistic Population Growth Curve",
+              "problem": "With the help of a suitable diagram describe the logistic population growth curve (Q8, referencing Fig. 11.3 on p. 7 & Verhulst-Pearl equation on p. 8).",
+              "given": "Habitat has finite resources with carrying capacity K; population starts at small N₀ with intrinsic rate r.",
+              "formula": "dN÷dt = rN((K − N) ÷ K)",
+              "substitution": "When N ≪ K, (K − N) ÷ K ≈ 1 (rapid growth); as N → K, (K − N) ÷ K → 0 (growth stops at asymptote).",
+              "calculation": "Four phases on S-shaped (sigmoid) curve: (1) Lag phase, (2) Acceleration phase, (3) Deceleration phase, (4) Asymptote at N = K.",
+              "finalAnswer": "Sigmoid (S-shaped) curve plateauing at carrying capacity K",
+              "unit": "individuals vs time (t)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    10
+                  ],
+                  "range": [
+                    0,
+                    12
+                  ],
+                  "formulas": [
+                    "N(t) = 10 ÷ (1 + 9e⁻⁰·⁸ᵗ)",
+                    "K = 10"
+                  ],
+                  "points": [
+                    [
+                      5,
+                      5
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Sigmoid logistic growth curve N(t) approaching horizontal dashed asymptote K = 10, showing lag, acceleration, deceleration, and asymptote phases as in Figure 11.3 curve b."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Under what special ecological condition does immigration contribute more significantly to population growth than birth rate?",
+            "Compare the shapes, equations, and resource assumptions of exponential and logistic growth curves (Fig. 11.3).",
+            "What happens to the growth rate dN÷dt in the Verhulst-Pearl equation when N equals K?",
+            "Give the NCERT benchmark r values for the Norway rat, flour beetle, and human population in India (1981).",
+            "Contrast the life history strategies of Pacific salmon/bamboo with most birds and mammals, and of oysters/pelagic fishes with mammals."
+          ],
+          "success_criteria": [
+            "Can solve for r or Nₜ using Nₜ = N₀ eʳᵗ and explain why r = b − d.",
+            "Can sketch and interpret both J-shaped (exponential) and S-shaped (logistic) curves with carrying capacity K.",
+            "Can link life history traits (semelparity vs iteroparity, offspring size vs number) to habitat constraints and Darwinian fitness."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine filling water in a bucket with a tap turned on full blast. At first, water rises rapidly (exponential growth), but as it reaches the brim, it slows down and levels off due to the bucket's size limit (logistic growth and carrying capacity).",
+            "simple_rule_of_thumb": "Resources are always limited, so unchecked J-curves eventually bend into stable S-curves.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four basic processes: Natality (B), Mortality (D), Immigration (I), Emigration (E)",
+              "diagram_title": "B, D, I, E Flux Model",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nB[\"Natality (+)\"] --> N[\"Population Density N\"]\nI[\"Immigration (+)\"] --> N\nN --> D[\"Mortality (-)\"]\nN --> E[\"Emigration (-)\"]",
+              "what_to_explain": "Population size goes up with births and immigration, and goes down with deaths and emigration.",
+              "timing_and_cue": "Step 1: Draw the four arrows flowing in and out of box N.",
+              "easy_analogy": "Money flowing into and out of a bank savings account.",
+              "search_image_query": "population density bdi e model",
+              "search_video_query": "animated short video population density processes"
+            },
+            {
+              "concept_title": "Exponential growth (dN÷dt = rN, Nₜ = N₀ eʳᵗ) and J-shaped curve",
+              "diagram_title": "Exponential Growth Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "exponential_curve",
+              "what_to_make": "Plot exponential growth curve showing J-shape",
+              "what_to_explain": "When food and space are infinite, growth accelerates skyward in a J-shaped curve.",
+              "timing_and_cue": "Step 2: Plot the exponential curve on the chalkboard graph.",
+              "easy_analogy": "Viral WhatsApp message forwarding in a college group.",
+              "search_image_query": "exponential growth j shaped curve",
+              "search_video_query": "animated short video exponential population growth",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      4,
+                      16
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Verhulst-Pearl Logistic growth (dN÷dt = rN((K − N) ÷ K)), carrying capacity (K), and sigmoid curve",
+              "diagram_title": "Logistic Growth Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "sigmoid_curve",
+              "what_to_make": "Plot logistic sigmoid curve with carrying capacity asymptote K",
+              "what_to_explain": "As population N nears carrying capacity K, growth slows down, forming an S-shaped sigmoid curve.",
+              "timing_and_cue": "Step 3: Superimpose carrying capacity K as a ceiling on the graph.",
+              "easy_analogy": "Seating capacity in a metro train compartment during peak hours.",
+              "search_image_query": "logistic growth sigmoid curve carrying capacity",
+              "search_video_query": "animated short video logistic population growth",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  12
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      9,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Life history variation and Darwinian fitness (high r value)",
+              "diagram_title": "Life History Strategies",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Strategy | Offspring Count | Breeding Frequency | Example\nPacific Salmon / Oysters | Large number (Many small) | Breed once in lifetime | Insects, Pelagic fish\nBirds / Mammals | Small number (Few large) | Breed many times | Mammals, Birds",
+              "what_to_explain": "Organisms evolve towards the most efficient reproductive strategy to maximize Darwinian fitness.",
+              "timing_and_cue": "Step 4: Compare Pacific salmon vs mammals.",
+              "easy_analogy": "Producing many low-cost items vs a few high-value luxury products.",
+              "search_image_query": "life history variation r and k selection",
+              "search_video_query": "animated short video life history variation darwinian fitness"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Population Interactions & Ecological Adaptations",
+          "description": "Synthesise all six interspecific interactions (+, −, 0), predator-prey dynamics and plant defences, Gause's Competitive Exclusion vs resource partitioning, parasitism, commensalism, and co-evolved mutualisms.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Six interspecific interactions matrix: Mutualism, Competition, Predation, Parasitism, Commensalism, Amensalism",
+            "Predation roles, biocontrol, and plant morphological/chemical defences",
+            "Competition: Competitive exclusion, competitive release, and resource partitioning",
+            "Parasitism (ecto-, endo-, brood), Commensalism, and Mutualism co-evolution"
+          ],
+          "subtopics": [
+            "11.1.4 Population Interactions Overview (Table 11.1)",
+            "(i) Predation & Plant Anti-Herbivore Defences",
+            "(ii) Competition: Gause's Principle, Connell's Barnacles & MacArthur's Warblers",
+            "(iii) Parasitism, (iv) Commensalism & (v) Mutualism (Fig. 11.4 & 11.5)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Predation (+, −)",
+              "definition": "An interspecific interaction where one species (predator) kills and consumes another (prey), transferring energy across trophic levels, controlling prey populations, and maintaining species diversity.",
+              "si_units": "interaction sign (+, −)"
+            },
+            {
+              "concept": "Competition (−, −)",
+              "definition": "A process in which the fitness of one species (measured in terms of its intrinsic rate of increase r) is significantly lower in the presence of another species.",
+              "si_units": "interaction sign (−, −)"
+            },
+            {
+              "concept": "Gause's Competitive Exclusion Principle",
+              "definition": "States that two closely related species competing for the same limiting resources cannot co-exist indefinitely and the competitively inferior one will be eliminated eventually.",
+              "si_units": "qualitative ecological principle"
+            },
+            {
+              "concept": "Resource Partitioning",
+              "definition": "A mechanism promoting coexistence where competing species avoid competition by choosing different times for feeding or different foraging patterns.",
+              "si_units": "qualitative ecological mechanism"
+            },
+            {
+              "concept": "Commensalism (+, 0)",
+              "definition": "An interspecific interaction in which one species benefits and the other is neither harmed nor benefited.",
+              "si_units": "interaction sign (+, 0)"
+            },
+            {
+              "concept": "Mutualism (+, +)",
+              "definition": "An interspecific interaction that confers benefits on both interacting species, often involving tight co-evolution.",
+              "si_units": "interaction sign (+, +)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking competition only occurs between closely related species when resources are limiting: unrelated species (flamingoes and resident fishes for zooplankton) also compete, and interference competition occurs even when resources are abundant.",
+            "Classifying the female mosquito as a parasite: NCERT explicitly notes the female mosquito is not considered a parasite although it needs human blood for reproduction (it does not live on/in the host for lodging and meals).",
+            "Assuming all orchids offer nectar rewards: the Mediterranean orchid Ophrys offers no reward and instead uses sexual deceit (pseudocopulation) to achieve pollination."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q3 & Q5 — Plant Defences & Biological Control",
+              "problem": "Name important defence mechanisms in plants against herbivory (Q3), and state the ecological principle behind biological control of pest insects (Q5).",
+              "given": "Nearly 25% of all insects are phytophagous; plants cannot flee from herbivores.",
+              "formula": "Plant Defence = Morphological (thorns) + Chemical (toxic secondary metabolites); Biocontrol = Predation (+, −)",
+              "substitution": "Morphological: Thorns in Acacia, Cactus. Chemical: Cardiac glycosides in Calotropis; nicotine, caffeine, quinine, strychnine, opium. Biocontrol: Cactus-feeding moth controlling prickly pear cactus in Australia (1920s).",
+              "calculation": "Match each adaptation to its ecological role: deterring grazers/browsers or regulating invasive prey density below ecosystem instability.",
+              "finalAnswer": "Thorns + toxic chemicals (cardiac glycosides in Calotropis); biocontrol relies on predator regulation of prey population",
+              "unit": "ecological defence & control mechanisms",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Structured 3-row table comparing Morphological Defences (Acacia, Cactus thorns), Chemical Defences (Calotropis cardiac glycosides, nicotine, caffeine), and Biocontrol Predation (Prickly pear cactus + moth)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q4 & Q7 — Commensalism & Interspecific Interactions",
+              "problem": "Describe the interaction between an orchid plant growing on a mango tree branch (Q4), and classify all six interspecific interactions with signs and examples (Q7, Table 11.1 on p. 10).",
+              "given": "Orchid gains support/light; mango tree is unaffected. Assign + (benefit), − (harm), 0 (neutral).",
+              "formula": "Interaction Matrix = (Species A sign, Species B sign)",
+              "substitution": "Orchid + Mango = (+, 0) Commensalism; Mutualism (+, +); Competition (−, −); Predation (+, −); Parasitism (+, −); Amensalism (−, 0).",
+              "calculation": "Verify all 6 rows of Table 11.1: Mutualism (lichens, fig-wasp), Competition (Balanus & Chthamalus), Predation (Pisaster & invertebrates), Parasitism (Cuscuta, koel-crow), Commensalism (orchid-mango, cattle egret-cattle, clown fish-sea anemone), Amensalism (−, 0).",
+              "finalAnswer": "Commensalism (+, 0) for orchid on mango; 6 interaction types mapped",
+              "unit": "interaction signs (+, −, 0)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Replica of NCERT Table 11.1 with columns Species A, Species B, Interaction Name, and Classic NCERT Example across all 6 rows."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES Q9 — Parasitism Definition & Adaptations",
+              "problem": "Select the statement which explains best parasitism (Q9): (a) One organism is benefited. (b) Both the organisms are benefited. (c) One organism is benefited, other is not affected. (d) One organism is benefited, other is affected.",
+              "given": "Parasitism is a (+, −) interaction where the parasite gains free lodging and meals while harming the host.",
+              "formula": "Parasitism = Parasite (+) + Host (−)",
+              "substitution": "Evaluate options: (a) incomplete, (b) Mutualism (+, +), (c) Commensalism (+, 0), (d) One benefited (+), other affected/harmed (−).",
+              "calculation": "Option (d) uniquely captures the asymmetric (+, −) outcome of parasitism.",
+              "finalAnswer": "(d) One organism is benefited, other is affected",
+              "unit": "MCQ option",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Classification tree branching Parasitism (+, −) into Ectoparasites (lice, ticks, Cuscuta), Endoparasites (human liver fluke via snail & fish), and Brood Parasitism (koel & crow)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how removing the starfish Pisaster from the American Pacific rocky intertidal zone led to the extinction of over 10 invertebrate species.",
+            "Differentiate between competitive release (Connell's barnacles) and resource partitioning (MacArthur's warblers).",
+            "List four special adaptations evolved by parasites for their parasitic mode of life, and trace the intermediate hosts of human liver fluke.",
+            "Explain brood parasitism in birds using the cuckoo (koel) and crow example.",
+            "Why are plant-pollinator mutualisms like fig-wasp and Ophrys-bee vulnerable to 'cheaters' and dependent on co-evolution?"
+          ],
+          "success_criteria": [
+            "Can reproduce Table 11.1 signs (+, −, 0) and give two NCERT examples for each interaction.",
+            "Can distinguish predation, parasitism, commensalism, amensalism, competition, and mutualism in novel ecological scenarios.",
+            "Can explain co-evolution in fig-wasp and Ophrys sexual deceit, and contrast Gause's exclusion with MacArthur's resource partitioning."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Nature is like a busy Mumbai local train where different species either share seats (mutualism), fight for legroom (competition), or ride ticketless on someone's luggage (parasitism and commensalism).",
+            "simple_rule_of_thumb": "Every species interaction either benefits, harms, or leaves each party unaffected.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Six interspecific interactions matrix: Mutualism, Competition, Predation, Parasitism, Commensalism, Amensalism",
+              "diagram_title": "Interaction Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Interaction Name | Species A | Species B\nMutualism | + | +\nCompetition | - | -\nPredation | + | -\nParasitism | + | -\nCommensalism | + | 0\nAmensalism | - | 0",
+              "what_to_explain": "This +/-/0 matrix summarizes how interspecific interactions affect both participating species.",
+              "timing_and_cue": "Step 1: Draw the 6 interaction types on the table.",
+              "easy_analogy": "Business partnerships where both win (+ +), both lose (- -), or one wins at the expense of another (+ -).",
+              "search_image_query": "population interactions table plus minus",
+              "search_video_query": "animated short video ecological interactions matrix"
+            },
+            {
+              "concept_title": "Predation roles, biocontrol, and plant morphological/chemical defences",
+              "diagram_title": "Predator Prey & Defences",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Predation Pressure\"] --> B[\"Plant Thorns (Morphological)\"]\nA --> C[\"Calotropis Poisonous Glycosides (Chemical)\"]",
+              "what_to_explain": "Plants fight back against herbivores using thorns or lethal chemical toxins like cardiac glycosides.",
+              "timing_and_cue": "Step 2: Highlight Calotropis and acacia thorns.",
+              "easy_analogy": "CCTV cameras and electric fences protecting a high-security bank vault.",
+              "search_image_query": "plant defense mechanisms against herbivores",
+              "search_video_query": "animated short video plant anti herbivore defenses"
+            },
+            {
+              "concept_title": "Competition: Competitive exclusion, competitive release, and resource partitioning",
+              "diagram_title": "Gause's Principle & Partitioning",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Competitive Exclusion (Gause)\"] --> B[\"One species eliminated if resources are limited\"]\nC[\"Resource Partitioning\"] --> D[\"Species coexist by foraging at different times or places\"]",
+              "what_to_explain": "If two species compete for the exact same limited resource, either one gets excluded or they partition resources.",
+              "timing_and_cue": "Step 3: Explain MacArthur's warblers and resource partitioning.",
+              "easy_analogy": "Two shops selling identical items in the same lane; one must specialize or close down.",
+              "search_image_query": "resource partitioning and competitive exclusion",
+              "search_video_query": "animated short video competitive exclusion principle"
+            },
+            {
+              "concept_title": "Parasitism (ecto-, endo-, brood), Commensalism, and Mutualism co-evolution",
+              "diagram_title": "Parasitism and Mutualism",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Interaction Type | Description | Example\nEctoparasite | Lives on host body surface | Lice on humans, ticks on dogs\nBrood Parasitism | Laying eggs in host nest | Cuckoo bird in crow nest\nCommensalism | One benefits, other unaffected | Orchid on mango branch\nMutualism | Obligate beneficial co-evolution | Fig tree and wasp pollination",
+              "what_to_explain": "Notice how brood parasitism tricks host species into raising another bird's chick.",
+              "timing_and_cue": "Step 4: Use the cuckoo and crow egg analogy.",
+              "easy_analogy": "A freeloading guest staying at a friend's house without paying rent.",
+              "search_image_query": "brood parasitism cuckoo crow",
+              "search_video_query": "animated short video parasitism mutualism commensalism"
+            }
+          ]
+        }
+      ],
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term"
+    }
+  ]
+}

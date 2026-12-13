@@ -1,0 +1,928 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Some Basic Concepts of Chemistry",
+      "session_count": 3,
+      "ncert_pdf_filename": "kech101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Significant Figures & Scientific Notation",
+          "Laws of Chemical Combination",
+          "Mole Concept & Avogadro Constant",
+          "Empirical & Molecular Formula",
+          "Limiting Reagent & Stoichiometry",
+          "Molarity, Molality & Mole Fraction"
+        ],
+        "summary_60s": [
+          "Matter is classified into pure substances (elements and compounds with fixed composition) and mixtures (homogeneous or heterogeneous with variable composition).",
+          "SI has 7 base units (m, kg, s, A, K, mol, cd); precision is closeness among repeated measurements while accuracy is closeness to the true value.",
+          "Five laws of chemical combination—Conservation of Mass, Definite Proportions, Multiple Proportions, Gay-Lussac's Law of Gaseous Volumes, and Avogadro's Law—underpin Dalton's Atomic Theory.",
+          "One mole contains 6.022 × 10²³ elementary entities; molar mass in g mol⁻¹ is numerically equal to atomic, molecular, or formula mass in unified mass units (u).",
+          "Empirical formula gives the simplest whole-number atomic ratio, whereas Molecular Formula = n × Empirical Formula where n = Molar Mass ÷ Empirical Formula Mass.",
+          "In stoichiometry, the limiting reagent is consumed first and governs product yield; molality (m) and mole fraction (x) are temperature-independent whereas molarity (M) depends on temperature."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is molality preferred over molarity for expressing concentration in experiments involving temperature changes?",
+            "answer": "Molality depends on the mass of solvent (in kg), which does not change with temperature, whereas molarity depends on the volume of solution, which expands or contracts with temperature.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for linking molarity to temperature-dependent volume; 1 mark for linking molality to temperature-independent mass."
+          },
+          {
+            "question": "State the Law of Multiple Proportions with a suitable chemical example from NCERT.",
+            "answer": "If two elements combine to form more than one compound, the masses of one element that combine with a fixed mass of the other element are in the ratio of small whole numbers. Example: In H₂O (2 g H + 16 g O) and H₂O₂ (2 g H + 32 g O), the masses of oxygen combining with 2 g hydrogen bear a 16 : 32 or 1 : 2 ratio.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for exact law statement; 1 mark for valid example showing small whole-number mass ratio."
+          },
+          {
+            "question": "How many significant figures are present in (i) 0.0025, (ii) 2.0034, and (iii) 500.0?",
+            "answer": "(i) 0.0025 has 2 significant figures (leading zeros are not significant); (ii) 2.0034 has 5 significant figures (zeros between non-zero digits are significant); (iii) 500.0 has 4 significant figures (trailing zeros after decimal point are significant).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for each correct count with brief rule justification (3 × 1 = 3 marks)."
+          },
+          {
+            "question": "Define limiting reagent in a chemical reaction.",
+            "answer": "The reactant which is present in the smaller stoichiometric amount than required by the balanced chemical equation, gets consumed first, and limits the amount of product formed is called the limiting reagent.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying it as the reactant consumed completely first; 1 mark for stating it limits product formation."
+          },
+          {
+            "question": "What is the difference between 0.50 mol Na₂CO₃ and 0.50 M Na₂CO₃?",
+            "answer": "0.50 mol Na₂CO₃ represents 0.50 × 106 g = 53 g of sodium carbonate (an amount of substance), whereas 0.50 M Na₂CO₃ represents a solution containing 0.50 mol (53 g) of Na₂CO₃ dissolved per litre (1 L) of solution.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for defining 0.50 mol as amount/mass (53 g); 1 mark for defining 0.50 M as concentration per litre of solution."
+          },
+          {
+            "question": "Write the relationship between °C, °F, and K temperature scales, and state why negative Kelvin temperatures are not possible.",
+            "answer": "°F = (9 ÷ 5)(°C) + 32 and K = °C + 273.15. Negative temperatures are not possible on the Kelvin scale because 0 K (−273.15 °C) is the lowest attainable temperature (absolute zero).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for both conversion formulas; 1 mark for noting 0 K as the lowest limit."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Some Basic Concepts of Chemistry\"]\n  B[\"Nature of Matter & SI Units\"]\n  C[\"Dalton's Theory & Mole Concept\"]\n  D[\"Stoichiometry & Concentration Terms\"]\n  A --> B\n  A --> C\n  A --> D\n  B --> B1[\"Classification & Laws\"]\n  C --> C1[\"Atomic Mass & Moles\"]\n  D --> D1[\"Limiting Reagent & Molarity\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Nature of Matter, SI Units, Uncertainty & Laws of Chemical Combination",
+          "description": "This session covers the classification of matter, physical and chemical properties, SI base units, scientific notation, significant figures, and dimensional analysis. It also establishes the five foundational laws of chemical combination that govern how elements react.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification of matter into pure substances (elements, compounds) and mixtures (homogeneous, heterogeneous)",
+            "Seven SI base units, mass vs. weight, volume, density, and temperature conversions (°C, °F, K)",
+            "Precision vs. accuracy, scientific notation (N × 10ⁿ), significant figures rules, and rounding off",
+            "Factor-label method (dimensional analysis) for unit conversions",
+            "Five laws of chemical combination: Conservation of Mass, Definite Proportions, Multiple Proportions, Gay-Lussac's Law, and Avogadro's Law"
+          ],
+          "subtopics": [
+            "1.1 Importance of Chemistry (cisplatin, taxol, AZT, CFC alternatives)",
+            "1.2 Nature of Matter: States of Matter and Classification of Matter",
+            "1.3 Properties of Matter and Their Measurement (SI Base Units & Prefixes)",
+            "1.4 Uncertainty in Measurement: Scientific Notation, Precision, Accuracy, Significant Figures, Dimensional Analysis",
+            "1.5 Laws of Chemical Combinations (Lavoisier, Proust, Dalton, Gay-Lussac, Avogadro)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Matter",
+              "definition": "Anything which has mass and occupies space is called matter.",
+              "si_units": "Mass in kilogram (kg); Volume in cubic metre (m³)"
+            },
+            {
+              "concept": "Pure Substance",
+              "definition": "A substance in which all constituent particles are the same in chemical nature and have a fixed composition (elements or compounds).",
+              "si_units": "Dimensionless classification"
+            },
+            {
+              "concept": "Mixture",
+              "definition": "A material containing particles of two or more pure substances present in any ratio, with variable composition, separable by physical methods.",
+              "si_units": "Dimensionless classification"
+            },
+            {
+              "concept": "Density",
+              "definition": "Amount of mass per unit volume of a substance: Density = Mass ÷ Volume.",
+              "si_units": "kg m⁻³ (commonly g cm⁻³ in laboratory)"
+            },
+            {
+              "concept": "Significant Figures",
+              "definition": "Meaningful digits in an experimental or calculated value which are known with certainty plus one digit which is estimated or uncertain.",
+              "si_units": "Dimensionless count"
+            },
+            {
+              "concept": "Precision and Accuracy",
+              "definition": "Precision refers to the closeness of various measurements for the same quantity; accuracy is the agreement of a particular value to the true value of the result.",
+              "si_units": "Same unit as the measured quantity"
+            },
+            {
+              "concept": "Law of Conservation of Mass",
+              "definition": "Put forth by Antoine Lavoisier (1789): in all physical and chemical changes, there is no net change in mass; matter can neither be created nor destroyed.",
+              "si_units": "kg or g"
+            },
+            {
+              "concept": "Law of Definite Proportions",
+              "definition": "Given by Joseph Proust: a given compound always contains exactly the same proportion of elements by weight, irrespective of its source.",
+              "si_units": "Mass ratio or percentage (%)"
+            },
+            {
+              "concept": "Law of Multiple Proportions",
+              "definition": "Proposed by John Dalton (1803): if two elements combine to form more than one compound, the masses of one element combining with a fixed mass of the other bear a ratio of small whole numbers.",
+              "si_units": "Small whole-number mass ratio"
+            },
+            {
+              "concept": "Gay-Lussac's Law of Gaseous Volumes",
+              "definition": "Given by Gay-Lussac (1808): when gases combine or are produced in a chemical reaction they do so in a simple ratio by volume, provided all gases are at the same temperature and pressure.",
+              "si_units": "m³ or L (at constant T and P)"
+            },
+            {
+              "concept": "Avogadro's Law",
+              "definition": "Proposed by Avogadro (1811): equal volumes of all gases at the same temperature and pressure should contain equal number of molecules.",
+              "si_units": "Volume in m³ or L; amount in mol"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing precision with accuracy: repeated readings like 1.95 g and 1.93 g (true value 2.00 g) are precise because they are close to each other, even though they are not accurate.",
+            "Treating trailing zeros in whole numbers without a decimal point as significant: 100 has only 1 significant figure, whereas 100. has 3 and 100.0 has 4 significant figures.",
+            "Applying the significant-figure multiplication rule to addition/subtraction: addition and subtraction are limited by the fewest decimal places, not the fewest total significant figures.",
+            "Confusing mass and weight: mass is the constant amount of matter in a body, while weight is the gravitational force on it and varies with location.",
+            "Applying Gay-Lussac's Law of Gaseous Volumes to solids or liquids: it holds strictly for gases measured at identical temperature and pressure."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.13",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.13",
+              "problem": "Pressure is determined as force per unit area of the surface. The SI unit of pressure, pascal, is 1 Pa = 1 N m⁻². If mass of air at sea level is 1034 g cm⁻², calculate the pressure in pascal.",
+              "given": "Mass per unit area = 1034 g cm⁻²; g (acceleration due to gravity) = 9.8 m s⁻²",
+              "formula": "Pressure (P) = Force ÷ Area = (Mass × g) ÷ Area",
+              "substitution": "Convert 1034 g cm⁻² to kg m⁻²: (1034 g ÷ cm²) × (1 kg ÷ 1000 g) × (100 cm ÷ 1 m)²",
+              "calculation": "Mass per m² = 1034 × 10⁻³ × 10⁴ kg m⁻² = 10340 kg m⁻². Pressure = 10340 kg m⁻² × 9.8 m s⁻² = 101332 kg m⁻¹ s⁻² = 1.01332 × 10⁵ N m⁻²",
+              "finalAnswer": "1.01332 × 10⁵",
+              "unit": "Pa",
+              "visual_cue": "Show unit cancellation chain: g → kg (× 10⁻³) and cm⁻² → m⁻² (× 10⁴), leaving kg m⁻¹ s⁻² = Pa."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.19",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.19",
+              "problem": "How many significant figures are present in the following? (i) 0.0025 (ii) 208 (iii) 5005 (iv) 126,000 (v) 500.0 (vi) 2.0034",
+              "given": "Six measured numbers: 0.0025, 208, 5005, 126,000, 500.0, 2.0034",
+              "formula": "Apply NCERT significant figure rules (non-zero digits, captive zeros, leading zeros, trailing zeros with/without decimal)",
+              "substitution": "(i) 0.0025 → leading zeros excluded; (ii) 208 → zero between 2 and 8 included; (iii) 5005 → zeros between 5 and 5 included; (iv) 126,000 → no decimal so trailing zeros excluded; (v) 500.0 → decimal present so trailing zeros included; (vi) 2.0034 → zeros between 2 and 3 included.",
+              "calculation": "(i) 2 significant figures; (ii) 3 significant figures; (iii) 4 significant figures; (iv) 3 significant figures; (v) 4 significant figures; (vi) 5 significant figures.",
+              "finalAnswer": "(i) 2, (ii) 3, (iii) 4, (iv) 3, (v) 4, (vi) 5",
+              "unit": "significant figures",
+              "visual_cue": "Highlight the significant digits in each number: 0.00[25], [208], [5005], [126]000, [500.0], [2.0034]."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.20",
+              "pdf_page": 27,
+              "exact_heading": "EXERCISES — 1.20",
+              "problem": "Round up the following up to three significant figures: (i) 34.216 (ii) 10.4107 (iii) 0.04597 (iv) 2808",
+              "given": "Numbers to round to 3 significant figures: 34.216, 10.4107, 0.04597, 2808",
+              "formula": "Inspect the 4th significant digit: if > 5, increase 3rd digit by 1; if < 5, keep 3rd digit unchanged.",
+              "substitution": "(i) 34.216 → 4th digit is 1 (< 5); (ii) 10.4107 → 4th digit is 1 (< 5); (iii) 0.04597 → leading zeros excluded, 3rd digit is 9, 4th digit is 7 (> 5); (iv) 2808 → 4th digit is 8 (> 5).",
+              "calculation": "(i) 34.2; (ii) 10.4; (iii) 0.04597 rounds up 9 → 10, giving 0.0460; (iv) 2808 rounds to 2810 (written as 2.81 × 10³ for unambiguous 3 significant figures).",
+              "finalAnswer": "(i) 34.2, (ii) 10.4, (iii) 0.0460, (iv) 2810 (or 2.81 × 10³)",
+              "unit": "dimensionless",
+              "visual_cue": "Mark the 3rd significant figure and the deciding 4th digit with an arrow."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.21",
+              "pdf_page": 27,
+              "exact_heading": "EXERCISES — 1.21",
+              "problem": "Dinitrogen and dioxygen react to form different compounds: (i) 14 g N₂ + 16 g O₂, (ii) 14 g N₂ + 32 g O₂, (iii) 28 g N₂ + 32 g O₂, (iv) 28 g N₂ + 80 g O₂. (a) Which law of chemical combination is obeyed? Give its statement. (b) Fill in: 1 km = ... mm = ... pm; 1 mg = ... kg = ... ng; 1 mL = ... L = ... dm³.",
+              "given": "Mass pairs of N₂ and O₂: (14 g, 16 g), (14 g, 32 g), (28 g, 32 g), (28 g, 80 g)",
+              "formula": "Fix mass of N₂ at 28 g and compare combining masses of O₂; use SI prefix powers: k = 10³, m = 10⁻³, p = 10⁻¹², n = 10⁻⁹, 1 L = 1 dm³ = 1000 mL.",
+              "substitution": "For 28 g N₂: (i) 32 g O₂, (ii) 64 g O₂, (iii) 32 g O₂, (iv) 80 g O₂ → ratio = 32 : 64 : 32 : 80 = 2 : 4 : 2 : 5.",
+              "calculation": "(a) Simple whole-number ratio 2 : 4 : 2 : 5 obeys Law of Multiple Proportions. (b)(i) 1 km = 10⁶ mm = 10¹⁵ pm; (ii) 1 mg = 10⁻⁶ kg = 10⁶ ng; (iii) 1 mL = 10⁻³ L = 10⁻³ dm³.",
+              "finalAnswer": "(a) Law of Multiple Proportions (ratio 2 : 4 : 2 : 5); (b)(i) 10⁶ mm, 10¹⁵ pm; (ii) 10⁻⁶ kg, 10⁶ ng; (iii) 10⁻³ L, 10⁻³ dm³",
+              "unit": "ratio and SI units",
+              "visual_cue": "Two-column table fixing N₂ at 28 g on the left and showing O₂ masses simplifying to 2 : 4 : 2 : 5."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.22",
+              "pdf_page": 27,
+              "exact_heading": "EXERCISES — 1.22",
+              "problem": "If the speed of light is 3.0 × 10⁸ m s⁻¹, calculate the distance covered by light in 2.00 ns.",
+              "given": "Speed (c) = 3.0 × 10⁸ m s⁻¹; Time (t) = 2.00 ns",
+              "formula": "Distance = Speed × Time; 1 ns = 10⁻⁹ s",
+              "substitution": "t = 2.00 × 10⁻⁹ s; Distance = (3.0 × 10⁸ m s⁻¹) × (2.00 × 10⁻⁹ s)",
+              "calculation": "Distance = 6.0 × 10⁻¹ m = 0.60 m (reported to 2 significant figures as in 3.0 × 10⁸)",
+              "finalAnswer": "0.60",
+              "unit": "m",
+              "visual_cue": "Unit cancellation: (m s⁻¹) × s = m; exponent sum 8 + (−9) = −1."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.31",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.31",
+              "problem": "How many significant figures should be present in the answer of the following calculations? (i) (0.02856 × 298.15 × 0.112) ÷ 0.5785 (ii) 5 × 5.364 (iii) 0.0125 + 0.7864 + 0.0215",
+              "given": "(i) 0.02856 (4 SF), 298.15 (5 SF), 0.112 (3 SF), 0.5785 (4 SF); (ii) exact 5 and 5.364 (4 SF); (iii) 0.0125, 0.7864, 0.0215 (all 4 decimal places)",
+              "formula": "Multiplication/division: fewest significant figures among measured values (exact counts have infinite SF). Addition/subtraction: fewest decimal places.",
+              "substitution": "(i) Least SF among 4, 5, 3, 4 is 3; (ii) 5 is an exact number (infinite SF), 5.364 has 4 SF; (iii) All addends have 4 decimal places, sum = 0.8204.",
+              "calculation": "(i) 3 significant figures; (ii) 4 significant figures; (iii) 0.8204 has 4 decimal places and 4 significant figures.",
+              "finalAnswer": "(i) 3, (ii) 4, (iii) 4",
+              "unit": "significant figures",
+              "visual_cue": "Contrast the two rules side by side: fewest SF for ×/÷ vs. fewest decimal places for +/−."
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between a homogeneous mixture and a pure compound using sugar solution and water as examples.",
+            "State the seven SI base quantities and their respective SI unit symbols.",
+            "Why does 2.5 × 1.25 equal 3.1 rather than 3.125 when reported with proper significant figures?",
+            "A student measures a 2.00 g standard weight twice and gets 1.94 g and 2.05 g. Comment on the precision and accuracy of these readings.",
+            "Explain how Avogadro's Law resolved the contradiction between Gay-Lussac's Law of Gaseous Volumes and Dalton's Atomic Theory."
+          ],
+          "success_criteria": [
+            "Classify any given sample into element, compound, homogeneous mixture, or heterogeneous mixture.",
+            "Convert temperatures between °C, °F, and K and convert units using dimensional analysis.",
+            "Determine significant figures and round arithmetic results accurately.",
+            "Identify and state all five laws of chemical combination with NCERT examples."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a kirana store owner sorts items into pulses, spices, and mixed snacks, chemists sort matter into pure substances and mixtures. Think of converting Celsius to Kelvin like adjusting your watch when crossing time zones—it is just shifting the zero mark!",
+            "simple_rule_of_thumb": "Pure substances have fixed composition; mixtures have variable composition.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classification of matter into pure substances (elements, compounds) and mixtures (homogeneous, heterogeneous)",
+              "diagram_title": "Matter Classification Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  M[\"Matter\"]\n  M --> P[\"Pure Substances\"]\n  M --> Mix[\"Mixtures\"]\n  P --> E[\"Elements\"]\n  P --> C[\"Compounds\"]\n  Mix --> Hom[\"Homogeneous\"]\n  Mix --> Het[\"Heterogeneous\"]",
+              "what_to_explain": "We branch matter into pure forms and variable mixtures right here on the chalkboard.",
+              "timing_and_cue": "Step 1: Draw flowchart before discussing properties.",
+              "easy_analogy": "Like segregating raw grains from multi-grain breakfast packs.",
+              "search_image_query": "classification of matter chart",
+              "search_video_query": "animated short video classification of matter"
+            },
+            {
+              "concept_title": "Seven SI base units, mass vs. weight, volume, density, and temperature conversions (°C, °F, K)",
+              "diagram_title": "Temperature Conversion Comparison",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot Celsius vs Kelvin scale relation",
+              "what_to_explain": "Notice how the Kelvin line is simply shifted up by 273.15 units from the Celsius line.",
+              "timing_and_cue": "Step 2: Show graph when explaining K = °C + 273.15.",
+              "easy_analogy": "Like shifting the starting point on a measuring tape.",
+              "search_image_query": "temperature conversion graph celsius kelvin",
+              "search_video_query": "animated short video SI units and temperature conversion",
+              "mafs_graph_config": {
+                "domain": [
+                  -273,
+                  100
+                ],
+                "range": [
+                  0,
+                  373
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -273,
+                      0
+                    ],
+                    "to": [
+                      100,
+                      373
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Precision vs. accuracy, scientific notation (N × 10ⁿ), significant figures rules, and rounding off",
+              "diagram_title": "Dartboard Precision vs Accuracy",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "schematic",
+              "what_to_make": "Draw target dartboards illustrating high precision vs high accuracy.",
+              "what_to_explain": "Hitting the bullseye is accuracy; hitting the exact same tight corner repeatedly is precision.",
+              "timing_and_cue": "Step 1: Sketch dartboards to contrast the two terms instantly.",
+              "easy_analogy": "Like an archer missing the bullseye closely together versus hitting all over the place.",
+              "search_image_query": "accuracy vs precision dartboard",
+              "search_video_query": "animated short video accuracy and precision chemistry"
+            },
+            {
+              "concept_title": "Factor-label method (dimensional analysis) for unit conversions",
+              "diagram_title": "Dimensional Analysis Chain",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Given Unit\"]\n  B[\"Conversion Factor 1\"]\n  C[\"Conversion Factor 2\"]\n  D[\"Desired Unit\"]\n  A --> B --> C --> D",
+              "what_to_explain": "We multiply by conversion factors like canceling out train tickets until we reach our destination unit.",
+              "timing_and_cue": "Step 3: Solve a sample km to mm conversion using unit cancellation.",
+              "easy_analogy": "Like converting currency from rupees to dollars and then to euros.",
+              "search_image_query": "dimensional analysis factor label method",
+              "search_video_query": "animated short video dimensional analysis chemistry"
+            },
+            {
+              "concept_title": "Five laws of chemical combination: Conservation of Mass, Definite Proportions, Multiple Proportions, Gay-Lussac's Law, and Avogadro's Law",
+              "diagram_title": "Laws of Chemical Combination Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Law Name, Scientist, Core Statement, Example. Rows for Lavoisier, Proust, Dalton, Gay-Lussac, Avogadro.",
+              "what_to_explain": "This summary table ties all five fundamental chemical laws together.",
+              "timing_and_cue": "Step 2: Reference this table when solving numericals on proportions.",
+              "easy_analogy": "Like baking recipes where ingredient proportions are always fixed.",
+              "search_image_query": "laws of chemical combination summary table",
+              "search_video_query": "animated short video laws of chemical combination"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Dalton's Theory, Atomic & Molecular Masses, Mole Concept & Empirical Formula",
+          "description": "This session bridges Dalton's Atomic Theory with modern atomic mass standards (¹²C = 12 u), average atomic mass from isotopes, molecular mass, and formula mass. It then builds mastery of the mole concept, percentage composition, and deriving empirical and molecular formulas.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Four postulates of Dalton's Atomic Theory (1808) and its limitation regarding gaseous volumes",
+            "Unified atomic mass unit (1 u = 1/12 of mass of one ¹²C atom = 1.66056 × 10⁻²⁴ g) and average atomic mass",
+            "Molecular mass vs. formula mass (for ionic solids like NaCl)",
+            "Mole concept, Avogadro constant (NA = 6.022 × 10²³ mol⁻¹), and molar mass (g mol⁻¹)",
+            "Mass percentage composition and 5-step determination of empirical and molecular formulas"
+          ],
+          "subtopics": [
+            "1.6 Dalton's Atomic Theory",
+            "1.7 Atomic and Molecular Masses: Atomic Mass, Average Atomic Mass, Molecular Mass, Formula Mass",
+            "1.8 Mole Concept and Molar Masses",
+            "1.9 Percentage Composition, Empirical Formula and Molecular Formula"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Atomic Mass Unit (amu / u)",
+              "definition": "A mass exactly equal to one-twelfth of the mass of one carbon-12 (¹²C) atom; 1 amu = 1.66056 × 10⁻²⁴ g (now denoted by 'u', unified mass).",
+              "si_units": "u (1 u ≈ 1.66056 × 10⁻²⁷ kg)"
+            },
+            {
+              "concept": "Average Atomic Mass",
+              "definition": "The weighted average of the atomic masses of all naturally occurring isotopes of an element, taking into account their relative fractional abundances.",
+              "si_units": "u"
+            },
+            {
+              "concept": "Molecular Mass",
+              "definition": "The sum of atomic masses of all the elements present in a molecule, obtained by multiplying each element's atomic mass by the number of its atoms and adding them.",
+              "si_units": "u"
+            },
+            {
+              "concept": "Formula Mass",
+              "definition": "The sum of atomic masses of the ions/atoms represented by the formula unit of an ionic solid (such as NaCl) that does not exist as discrete molecules.",
+              "si_units": "u"
+            },
+            {
+              "concept": "Mole (mol)",
+              "definition": "The SI base unit of amount of substance; one mole contains exactly 6.02214076 × 10²³ elementary entities (atoms, molecules, ions, electrons, or formula units).",
+              "si_units": "mol"
+            },
+            {
+              "concept": "Molar Mass",
+              "definition": "The mass of one mole of a substance in grams; numerically equal to its atomic, molecular, or formula mass in u.",
+              "si_units": "g mol⁻¹ (SI: kg mol⁻¹)"
+            },
+            {
+              "concept": "Empirical Formula",
+              "definition": "The chemical formula that represents the simplest whole-number ratio of various atoms present in a compound.",
+              "si_units": "Dimensionless formula"
+            },
+            {
+              "concept": "Molecular Formula",
+              "definition": "The chemical formula that shows the exact number of different types of atoms present in a molecule of a compound.",
+              "si_units": "Dimensionless formula"
+            }
+          ],
+          "common_misconceptions": [
+            "Using molecular mass for ionic solids like NaCl: in the solid state NaCl forms a 3D crystal lattice (each Na⁺ surrounded by six Cl⁻), so formula mass (58.5 u) is used instead of molecular mass.",
+            "Confusing molar mass (in g mol⁻¹) with the mass of a single molecule (in u): 18.02 u is the mass of one H₂O molecule, whereas 18.02 g mol⁻¹ is the mass of 6.022 × 10²³ H₂O molecules.",
+            "Forgetting to multiply by atomicity when counting atoms in 1 g of a diatomic element like Cl₂: 1 mol of Cl₂ contains 2 mol of Cl atoms.",
+            "Rounding fractional mole ratios prematurely (like 1.5) to the nearest integer instead of multiplying all ratios by a small integer (× 2) to get whole numbers (as in Fe₂O₃)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.1",
+              "pdf_page": 18,
+              "exact_heading": "Problem 1.1",
+              "problem": "Calculate the molecular mass of glucose (C₆H₁₂O₆) molecule.",
+              "given": "Formula = C₆H₁₂O₆; Atomic masses: C = 12.011 u, H = 1.008 u, O = 16.00 u",
+              "formula": "Molecular mass = 6 × (Atomic mass of C) + 12 × (Atomic mass of H) + 6 × (Atomic mass of O)",
+              "substitution": "Molecular mass = 6(12.011 u) + 12(1.008 u) + 6(16.00 u)",
+              "calculation": "= 72.066 u + 12.096 u + 96.00 u = 180.162 u",
+              "finalAnswer": "180.162",
+              "unit": "u",
+              "visual_cue": "Break into three element rows (6 C, 12 H, 6 O) and sum vertically."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.2",
+              "pdf_page": 19,
+              "exact_heading": "Problem 1.2",
+              "problem": "A compound contains 4.07% hydrogen, 24.27% carbon and 71.65% chlorine. Its molar mass is 98.96 g. What are its empirical and molecular formulas?",
+              "given": "H = 4.07%, C = 24.27%, Cl = 71.65%; Molar mass = 98.96 g mol⁻¹; Atomic masses: H = 1.008, C = 12.01, Cl = 35.453",
+              "formula": "Moles = Mass in 100 g ÷ Atomic mass; n = Molar mass ÷ Empirical formula mass; Molecular formula = n × Empirical formula",
+              "substitution": "Moles in 100 g: H = 4.07 ÷ 1.008 = 4.04; C = 24.27 ÷ 12.01 = 2.021; Cl = 71.65 ÷ 35.453 = 2.021",
+              "calculation": "Divide by smallest (2.021): H : C : Cl = 2 : 1 : 1 → Empirical formula = CH₂Cl. Empirical formula mass = 12.01 + 2(1.008) + 35.453 = 49.48 g. n = 98.96 ÷ 49.48 = 2. Molecular formula = 2 × (CH₂Cl) = C₂H₄Cl₂.",
+              "finalAnswer": "Empirical formula: CH₂Cl; Molecular formula: C₂H₄Cl₂",
+              "unit": "dimensionless",
+              "visual_cue": "5-step NCERT table: % → Mass (100 g) → Moles → Simple ratio → Empirical → n × Empirical."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.2",
+              "pdf_page": 25,
+              "exact_heading": "EXERCISES — 1.2",
+              "problem": "Calculate the mass per cent of different elements present in sodium sulphate (Na₂SO₄).",
+              "given": "Formula = Na₂SO₄; Atomic masses: Na = 23.0 u, S = 32.0 u, O = 16.0 u",
+              "formula": "Mass % of element = (Mass of element in 1 mol compound ÷ Molar mass of compound) × 100",
+              "substitution": "Molar mass of Na₂SO₄ = 2(23.0) + 32.0 + 4(16.0) = 46.0 + 32.0 + 64.0 = 142.0 g mol⁻¹",
+              "calculation": "Mass % of Na = (46.0 ÷ 142.0) × 100 = 32.39%; Mass % of S = (32.0 ÷ 142.0) × 100 = 22.54%; Mass % of O = (64.0 ÷ 142.0) × 100 = 45.07%",
+              "finalAnswer": "Na: 32.39%, S: 22.54%, O: 45.07%",
+              "unit": "%",
+              "visual_cue": "Verify that 32.39% + 22.54% + 45.07% = 100.00%."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.3",
+              "pdf_page": 25,
+              "exact_heading": "EXERCISES — 1.3",
+              "problem": "Determine the empirical formula of an oxide of iron, which has 69.9% iron and 30.1% dioxygen by mass.",
+              "given": "Fe = 69.9%, O = 30.1%; Atomic masses: Fe = 55.85 u, O = 16.00 u",
+              "formula": "Relative moles = % mass ÷ Atomic mass; divide by smallest mole value and convert to whole numbers",
+              "substitution": "Moles of Fe = 69.9 ÷ 55.85 = 1.25; Moles of O = 30.1 ÷ 16.00 = 1.88",
+              "calculation": "Divide by 1.25: Fe = 1.25 ÷ 1.25 = 1; O = 1.88 ÷ 1.25 = 1.5. Multiply both by 2 to get whole numbers: Fe = 2, O = 3.",
+              "finalAnswer": "Fe₂O₃",
+              "unit": "dimensionless",
+              "visual_cue": "Show the × 2 multiplier step clearly: (1 : 1.5) × 2 → (2 : 3)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.9",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.9",
+              "problem": "Calculate the atomic mass (average) of chlorine using the following data: ³⁵Cl (75.77%, 34.9689 u) and ³⁷Cl (24.23%, 36.9659 u).",
+              "given": "Isotope ³⁵Cl: abundance = 75.77%, mass = 34.9689 u; Isotope ³⁷Cl: abundance = 24.23%, mass = 36.9659 u",
+              "formula": "Average atomic mass = (f₁ × m₁) + (f₂ × m₂), where f is fractional abundance (% ÷ 100)",
+              "substitution": "Average atomic mass = (0.7577 × 34.9689 u) + (0.2423 × 36.9659 u)",
+              "calculation": "= 26.4959 u + 8.9568 u = 35.4527 u",
+              "finalAnswer": "35.45",
+              "unit": "u",
+              "visual_cue": "Show fractional conversion 75.77% → 0.7577 and 24.23% → 0.2423 before multiplying."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.10",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.10",
+              "problem": "In three moles of ethane (C₂H₆), calculate: (i) Number of moles of carbon atoms, (ii) Number of moles of hydrogen atoms, (iii) Number of molecules of ethane.",
+              "given": "Moles of C₂H₆ = 3 mol; NA = 6.022 × 10²³ mol⁻¹",
+              "formula": "1 mol C₂H₆ contains 2 mol C atoms, 6 mol H atoms, and 6.022 × 10²³ molecules",
+              "substitution": "(i) Moles of C = 3 × 2; (ii) Moles of H = 3 × 6; (iii) Molecules = 3 × 6.022 × 10²³",
+              "calculation": "(i) 6 moles of C atoms; (ii) 18 moles of H atoms; (iii) 18.066 × 10²³ = 1.8066 × 10²⁴ molecules of C₂H₆",
+              "finalAnswer": "(i) 6 mol, (ii) 18 mol, (iii) 1.807 × 10²⁴ molecules",
+              "unit": "mol / molecules",
+              "visual_cue": "Branching diagram from 3 mol C₂H₆ to 6 mol C, 18 mol H, and 1.807 × 10²⁴ molecules."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.28",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.28",
+              "problem": "Which one of the following will have the largest number of atoms? (i) 1 g Au(s), (ii) 1 g Na(s), (iii) 1 g Li(s), (iv) 1 g of Cl₂(g).",
+              "given": "Mass of each = 1 g; Molar masses: Au = 197 g mol⁻¹, Na = 23 g mol⁻¹, Li = 7 g mol⁻¹, Cl₂ = 71 g mol⁻¹",
+              "formula": "Number of atoms = (Mass ÷ Molar mass) × Atomicity × NA",
+              "substitution": "(i) Au: (1 ÷ 197) × NA; (ii) Na: (1 ÷ 23) × NA; (iii) Li: (1 ÷ 7) × NA; (iv) Cl₂: (1 ÷ 71) × 2 × NA = (1 ÷ 35.5) × NA",
+              "calculation": "Comparing denominators (197, 23, 7, 35.5): the smallest denominator gives the largest fraction. 1 ÷ 7 is the largest, so 1 g Li has 0.143 NA atoms.",
+              "finalAnswer": "(iii) 1 g Li(s)",
+              "unit": "atoms",
+              "visual_cue": "Rank fractions without multiplying NA: 1/7 > 1/23 > 2/71 > 1/197."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.34",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.34",
+              "problem": "A welding fuel gas contains carbon and hydrogen only. Burning a small sample of it in oxygen gives 3.38 g CO₂, 0.690 g H₂O and no other products. A volume of 10.0 L (measured at STP) weighs 11.6 g. Calculate (i) empirical formula, (ii) molar mass of the gas, and (iii) molecular formula.",
+              "given": "m(CO₂) = 3.38 g; m(H₂O) = 0.690 g; 10.0 L at STP = 11.6 g; Molar volume at STP = 22.4 L",
+              "formula": "m(C) = (12 ÷ 44) × m(CO₂); m(H) = (2 ÷ 18) × m(H₂O); Molar mass = (11.6 g ÷ 10.0 L) × 22.4 L mol⁻¹",
+              "substitution": "m(C) = (12 ÷ 44) × 3.38 = 0.9218 g; m(H) = (2 ÷ 18) × 0.690 = 0.0767 g. Moles: n(C) = 0.9218 ÷ 12 = 0.0768; n(H) = 0.0767 ÷ 1 = 0.0767.",
+              "calculation": "(i) Ratio C : H = 0.0768 : 0.0767 = 1 : 1 → Empirical formula = CH (empirical mass = 13 g mol⁻¹). (ii) Molar mass = (11.6 ÷ 10.0) × 22.4 = 25.984 ≈ 26.0 g mol⁻¹. (iii) n = 26 ÷ 13 = 2 → Molecular formula = C₂H₂.",
+              "finalAnswer": "(i) CH, (ii) 26.0 g mol⁻¹, (iii) C₂H₂",
+              "unit": "g mol⁻¹",
+              "visual_cue": "Flowchart: Combustion products → masses of C & H → mole ratio (CH) → STP density → molar mass (26) → C₂H₂."
+            }
+          ],
+          "concept_questions": [
+            "State the four postulates of Dalton's Atomic Theory and identify the one limitation noted in NCERT.",
+            "Why is ¹²C chosen as the modern standard for atomic mass, and what is the value of 1 u in grams?",
+            "Calculate the mass of one ¹²C atom in grams using the Avogadro constant (6.022 × 10²³ mol⁻¹).",
+            "Explain why NaCl is assigned a formula mass of 58.5 u rather than a molecular mass.",
+            "Given that empirical formula mass of a compound is 49.48 g mol⁻¹ and its molar mass is 98.96 g mol⁻¹, how do you obtain its molecular formula?"
+          ],
+          "success_criteria": [
+            "Compute average atomic mass from isotopic abundances and masses.",
+            "Interconvert between mass, moles, and number of atoms/molecules using NA and molar mass.",
+            "Calculate mass percentage composition of every element in a given compound.",
+            "Derive empirical and molecular formulas from percentage composition or combustion data."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying wholesale eggs by the crate—a 'dozen' is just a shorthand bundle for 12 items. Similarly, a 'mole' is chemistry's wholesale bundle of 6.022 × 10²³ particles, making it easy to count invisible atoms!",
+            "simple_rule_of_thumb": "One mole equals molar mass in grams and contains 6.022 × 10²³ particles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four postulates of Dalton's Atomic Theory (1808) and its limitation regarding gaseous volumes",
+              "diagram_title": "Dalton's Atomic Theory Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((\"Dalton's Theory\"))\n    Indivisible((\"Atoms indivisible\"))\n    Identical((\"Identical mass per element\"))\n    Compounds((\"Fixed ratio compounds\"))\n    Limitation((\"Gaseous volume limitation\"))",
+              "what_to_explain": "Dalton viewed atoms as hard billiard balls, though modern science found subatomic particles.",
+              "timing_and_cue": "Step 1: Outline Dalton's core points before discussing isotopes.",
+              "easy_analogy": "Like Lego bricks that combine in fixed ratios to build toys.",
+              "search_image_query": "daltons atomic theory postulates",
+              "search_video_query": "animated short video daltons atomic theory"
+            },
+            {
+              "concept_title": "Unified atomic mass unit (1 u = 1/12 of mass of one ¹²C atom = 1.66056 × 10⁻²⁴ g) and average atomic mass",
+              "diagram_title": "Average Atomic Mass Calculation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Isotope, Relative Abundance (%), Isotopic Mass (u). Rows for Chlorine-35 and Chlorine-37.",
+              "what_to_explain": "Average atomic mass is the weighted average of all natural isotopes.",
+              "timing_and_cue": "Step 2: Use the table to demonstrate the fractional atomic mass calculation for Chlorine.",
+              "easy_analogy": "Like calculating your overall class percentage from test scores and weights.",
+              "search_image_query": "average atomic mass formula table",
+              "search_video_query": "animated short video average atomic mass"
+            },
+            {
+              "concept_title": "Molecular mass vs. formula mass (for ionic solids like NaCl)",
+              "diagram_title": "Molecular vs Formula Mass Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Feature, Molecular Mass, Formula Mass. Rows for covalent H₂O vs ionic NaCl.",
+              "what_to_explain": "Covalent substances have discrete molecules; ionic compounds use formula units instead.",
+              "timing_and_cue": "Step 3: Compare water molecules with sodium chloride crystal units.",
+              "easy_analogy": "Like counting individual ice cubes versus a continuous crystal salt block.",
+              "search_image_query": "molecular mass vs formula mass",
+              "search_video_query": "animated short video molecular and formula mass"
+            },
+            {
+              "concept_title": "Mole concept, Avogadro constant (NA = 6.022 × 10²³ mol⁻¹), and molar mass (g mol⁻¹)",
+              "diagram_title": "Mole Conversion Triangle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  M[\"Mass in grams\"]\n  N[\"Number of Particles\"]\n  V[\"Volume of Gas at STP\"]\n  Mol[\"Moles (n)\"]\n  M -- \"÷ Molar Mass\" --> Mol\n  Mol -- \"× Molar Mass\" --> M\n  N -- \"÷ Nₐ\" --> Mol\n  Mol -- \"× Nₐ\" --> N",
+              "what_to_explain": "This conversion map helps you glide smoothly between mass, particles, and moles.",
+              "timing_and_cue": "Step 2: Keep this mole bridge on the board for all numerical problems.",
+              "easy_analogy": "Like converting weight to count of items in a wholesale market box.",
+              "search_image_query": "mole concept conversion flowchart",
+              "search_video_query": "animated short video mole concept molar mass"
+            },
+            {
+              "concept_title": "Mass percentage composition and 5-step determination of empirical and molecular formulas",
+              "diagram_title": "Empirical Formula Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  S1[\"1. Mass Percent\"]\n  S2[\"2. Grams per 100g\"]\n  S3[\"3. Moles of each element\"]\n  S4[\"4. Mole Ratio (Divide by smallest)\"]\n  S5[\"5. Empirical Formula\"]\n  S1 --> S2 --> S3 --> S4 --> S5",
+              "what_to_explain": "Follow these five clear steps to crack any complex combustion analysis problem.",
+              "timing_and_cue": "Step 1: Write out the 5-step checklist before diving into calculations.",
+              "easy_analogy": "Like working backward from a dish's ingredient percentages to find the recipe ratio.",
+              "search_image_query": "empirical and molecular formula steps",
+              "search_video_query": "animated short video empirical formula calculation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Stoichiometry, Limiting Reagent & Concentration Terms in Solutions",
+          "description": "This session focuses on balancing chemical equations, performing stoichiometric mass-mole-volume calculations, and identifying the limiting reagent. It concludes with the four solution concentration measures—mass per cent, mole fraction, molarity, and molality—including dilution and density-based conversions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Balancing chemical equations by conserving atoms of each element without altering subscripts",
+            "Stoichiometric coefficients representing molar, molecular, and gaseous volume ratios",
+            "Identifying the limiting reagent and calculating maximum product yield and excess reactant left",
+            "Solution concentration expressions: Mass per cent (w/w %), Mole fraction (x), Molarity (M), and Molality (m)",
+            "Dilution equation (M₁V₁ = M₂V₂) and converting between molarity and molality using solution density"
+          ],
+          "subtopics": [
+            "1.10 Stoichiometry and Stoichiometric Calculations",
+            "1.10.1 Limiting Reagent",
+            "1.10.2 Reactions in Solutions: Mass Per Cent, Mole Fraction, Molarity, Dilution (M₁V₁ = M₂V₂), and Molality"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stoichiometry",
+              "definition": "The quantitative study and calculation of masses (and sometimes volumes) of reactants and products involved in a balanced chemical reaction.",
+              "si_units": "mol, g, kg, L, or m³"
+            },
+            {
+              "concept": "Limiting Reagent",
+              "definition": "The reactant that is present in a smaller amount than required by the balanced chemical equation, gets consumed first, and limits the amount of product formed.",
+              "si_units": "mol or g"
+            },
+            {
+              "concept": "Mass Per Cent (w/w %)",
+              "definition": "The mass of solute divided by the total mass of the solution, multiplied by 100.",
+              "si_units": "Dimensionless (%)"
+            },
+            {
+              "concept": "Mole Fraction (x)",
+              "definition": "The ratio of the number of moles of a particular component to the total number of moles of all components in the solution: xA = nA ÷ (nA + nB).",
+              "si_units": "Dimensionless (sum of all mole fractions = 1)"
+            },
+            {
+              "concept": "Molarity (M)",
+              "definition": "The number of moles of solute present in 1 litre of the solution. It depends on temperature because solution volume is temperature-dependent.",
+              "si_units": "mol L⁻¹ (or mol dm⁻³)"
+            },
+            {
+              "concept": "Molality (m)",
+              "definition": "The number of moles of solute present in 1 kg of solvent. It does not change with temperature because mass is temperature-independent.",
+              "si_units": "mol kg⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming the reactant with the smaller given mass is automatically the limiting reagent: you must always compare moles divided by stoichiometric coefficients.",
+            "Using volume of solvent instead of volume of solution in molarity, or mass of solution instead of mass of solvent in molality.",
+            "Assuming molarity is independent of temperature: molarity decreases slightly when temperature rises because solution volume expands, whereas molality and mole fraction remain constant.",
+            "Changing chemical subscripts while balancing an equation (e.g., turning H₂O into H₂O₂) instead of adjusting stoichiometric coefficients."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.3",
+              "pdf_page": 22,
+              "exact_heading": "Problem 1.3",
+              "problem": "Calculate the amount of water (g) produced by the combustion of 16 g of methane.",
+              "given": "Mass of CH₄ = 16 g; Molar mass of CH₄ = 16 g mol⁻¹; Molar mass of H₂O = 18 g mol⁻¹",
+              "formula": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g); 1 mol CH₄ produces 2 mol H₂O",
+              "substitution": "Moles of CH₄ = 16 g ÷ 16 g mol⁻¹ = 1 mol; Moles of H₂O produced = 2 × 1 = 2 mol",
+              "calculation": "Mass of H₂O = 2 mol × 18 g mol⁻¹ = 36 g",
+              "finalAnswer": "36",
+              "unit": "g",
+              "visual_cue": "Stoichiometric bridge: 16 g CH₄ → 1 mol CH₄ → 2 mol H₂O → 36 g H₂O."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.4",
+              "pdf_page": 22,
+              "exact_heading": "Problem 1.4",
+              "problem": "How many moles of methane are required to produce 22 g CO₂(g) after combustion?",
+              "given": "Mass of CO₂ = 22 g; Molar mass of CO₂ = 44 g mol⁻¹",
+              "formula": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g); 1 mol CO₂ is obtained from 1 mol CH₄",
+              "substitution": "Moles of CO₂ = 22 g ÷ 44 g mol⁻¹ = 0.5 mol",
+              "calculation": "Since molar ratio CH₄ : CO₂ is 1 : 1, moles of CH₄ required = 0.5 mol",
+              "finalAnswer": "0.5",
+              "unit": "mol",
+              "visual_cue": "1 : 1 molar correspondence between CH₄ consumed and CO₂ formed."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.5",
+              "pdf_page": 22,
+              "exact_heading": "Problem 1.5",
+              "problem": "50.0 kg of N₂(g) and 10.0 kg of H₂(g) are mixed to produce NH₃(g). Calculate the amount of NH₃(g) formed. Identify the limiting reagent in the production of NH₃ in this situation.",
+              "given": "m(N₂) = 50.0 kg = 5.00 × 10⁴ g; m(H₂) = 10.0 kg = 1.00 × 10⁴ g; Molar masses: N₂ = 28.0 g mol⁻¹, H₂ = 2.016 g mol⁻¹, NH₃ = 17.0 g mol⁻¹",
+              "formula": "N₂(g) + 3H₂(g) → 2NH₃(g); 1 mol N₂ requires 3 mol H₂ and 3 mol H₂ gives 2 mol NH₃",
+              "substitution": "n(N₂) = 50000 ÷ 28.0 = 17.86 × 10² mol; n(H₂) = 10000 ÷ 2.016 = 4.96 × 10³ mol. H₂ required for N₂ = 3 × 17.86 × 10² = 5.36 × 10³ mol",
+              "calculation": "Available H₂ (4.96 × 10³ mol) < required H₂ (5.36 × 10³ mol), so H₂ is the limiting reagent. Moles of NH₃ = (2 ÷ 3) × 4.96 × 10³ = 3.30 × 10³ mol. Mass of NH₃ = 3.30 × 10³ × 17.0 g = 56.1 × 10³ g = 56.1 kg",
+              "finalAnswer": "56.1 kg NH₃ (Limiting reagent: H₂)",
+              "unit": "kg",
+              "visual_cue": "Compare required vs. available H₂: 5.36 × 10³ mol needed vs. 4.96 × 10³ mol available."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.6",
+              "pdf_page": 23,
+              "exact_heading": "Problem 1.6",
+              "problem": "A solution is prepared by adding 2 g of a substance A to 18 g of water. Calculate the mass per cent of the solute.",
+              "given": "Mass of solute A = 2 g; Mass of water = 18 g",
+              "formula": "Mass per cent of A = (Mass of A ÷ Mass of solution) × 100",
+              "substitution": "Mass of solution = 2 g + 18 g = 20 g; Mass per cent of A = (2 g ÷ 20 g) × 100",
+              "calculation": "= 0.1 × 100 = 10%",
+              "finalAnswer": "10",
+              "unit": "%",
+              "visual_cue": "Total solution mass in denominator = solute + solvent = 2 + 18 = 20 g."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.7",
+              "pdf_page": 24,
+              "exact_heading": "Problem 1.7",
+              "problem": "Calculate the molarity of NaOH in the solution prepared by dissolving its 4 g in enough water to form 250 mL of the solution.",
+              "given": "Mass of NaOH = 4 g; Molar mass of NaOH = 40 g mol⁻¹; Volume of solution = 250 mL = 0.250 L",
+              "formula": "Molarity (M) = No. of moles of solute ÷ Volume of solution in litres",
+              "substitution": "Moles of NaOH = 4 g ÷ 40 g mol⁻¹ = 0.1 mol; Molarity = 0.1 mol ÷ 0.250 L",
+              "calculation": "Molarity = 0.4 mol L⁻¹ = 0.4 M",
+              "finalAnswer": "0.4",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "Convert 250 mL to 0.250 L first before dividing moles (0.1 mol)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Problem 1.8",
+              "pdf_page": 24,
+              "exact_heading": "Problem 1.8",
+              "problem": "The density of 3 M solution of NaCl is 1.25 g mL⁻¹. Calculate the molality of the solution.",
+              "given": "Molarity (M) = 3 mol L⁻¹; Density = 1.25 g mL⁻¹; Molar mass of NaCl = 58.5 g mol⁻¹",
+              "formula": "Molality (m) = Moles of solute ÷ Mass of solvent in kg",
+              "substitution": "In 1 L (1000 mL) solution: moles of NaCl = 3 mol; Mass of NaCl = 3 × 58.5 = 175.5 g; Mass of 1 L solution = 1000 mL × 1.25 g mL⁻¹ = 1250 g",
+              "calculation": "Mass of water (solvent) = 1250 g − 175.5 g = 1074.5 g = 1.0745 kg. Molality = 3 mol ÷ 1.0745 kg = 2.79 m",
+              "finalAnswer": "2.79",
+              "unit": "m (mol kg⁻¹)",
+              "visual_cue": "1 L solution mass (1250 g) − solute mass (175.5 g) = solvent mass (1074.5 g)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.4",
+              "pdf_page": 25,
+              "exact_heading": "EXERCISES — 1.4",
+              "problem": "Calculate the amount of carbon dioxide that could be produced when (i) 1 mole of carbon is burnt in air, (ii) 1 mole of carbon is burnt in 16 g of dioxygen, (iii) 2 moles of carbon are burnt in 16 g of dioxygen.",
+              "given": "C(s) + O₂(g) → CO₂(g); Molar mass of O₂ = 32 g mol⁻¹, CO₂ = 44 g mol⁻¹",
+              "formula": "1 mol C reacts with 1 mol O₂ (32 g) to give 1 mol CO₂ (44 g)",
+              "substitution": "(i) Excess O₂ in air → 1 mol C gives 1 mol CO₂; (ii) 16 g O₂ = 0.5 mol O₂ (limiting reagent); (iii) 2 mol C with 0.5 mol O₂ (limiting reagent)",
+              "calculation": "(i) 1 mol CO₂ = 44 g; (ii) 0.5 mol O₂ limits reaction to 0.5 mol CO₂ = 22 g; (iii) 0.5 mol O₂ again limits reaction to 0.5 mol CO₂ = 22 g",
+              "finalAnswer": "(i) 44 g, (ii) 22 g, (iii) 22 g",
+              "unit": "g",
+              "visual_cue": "Compare (ii) and (iii): doubling C does not increase CO₂ when O₂ is limiting."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.6",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.6",
+              "problem": "Calculate the concentration of nitric acid in moles per litre in a sample which has a density, 1.41 g mL⁻¹ and the mass per cent of nitric acid in it being 69%.",
+              "given": "Density = 1.41 g mL⁻¹; Mass % of HNO₃ = 69%; Molar mass of HNO₃ = 1 + 14 + 48 = 63 g mol⁻¹",
+              "formula": "Molarity (M) = (Mass % × Density × 10) ÷ Molar mass of solute",
+              "substitution": "In 100 g solution: mass of HNO₃ = 69 g (69 ÷ 63 = 1.095 mol); Volume of 100 g solution = 100 g ÷ 1.41 g mL⁻¹ = 70.92 mL = 0.07092 L",
+              "calculation": "Molarity = 1.095 mol ÷ 0.07092 L = 15.44 mol L⁻¹",
+              "finalAnswer": "15.44",
+              "unit": "mol L⁻¹ (M)",
+              "visual_cue": "Take 100 g solution basis → find moles of HNO₃ and volume in L → divide."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.17",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — 1.17",
+              "problem": "A sample of drinking water was found to be severely contaminated with chloroform, CHCl₃. The level of contamination was 15 ppm (by mass). (i) Express this in per cent by mass. (ii) Determine the molality of chloroform in the water sample.",
+              "given": "15 ppm = 15 g CHCl₃ in 10⁶ g solution; Molar mass of CHCl₃ = 12 + 1 + 3(35.5) = 119.5 g mol⁻¹",
+              "formula": "(i) Mass % = (Mass of solute ÷ Mass of solution) × 100; (ii) Molality = Moles of solute ÷ Mass of solvent in kg",
+              "substitution": "(i) Mass % = (15 ÷ 10⁶) × 100; (ii) Moles of CHCl₃ = 15 ÷ 119.5 = 0.1255 mol; Mass of water ≈ 10⁶ g = 10³ kg",
+              "calculation": "(i) Mass % = 1.5 × 10⁻³ %; (ii) Molality = 0.1255 mol ÷ 10³ kg = 1.255 × 10⁻⁴ m",
+              "finalAnswer": "(i) 1.5 × 10⁻³ %, (ii) 1.255 × 10⁻⁴ m",
+              "unit": "% and m",
+              "visual_cue": "15 ppm means 15 g solute per 10⁶ g water (10³ kg)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.29",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.29",
+              "problem": "Calculate the molarity of a solution of ethanol in water, in which the mole fraction of ethanol is 0.040 (assume the density of water to be one).",
+              "given": "Mole fraction of ethanol (x₂) = 0.040; Density of water = 1 g mL⁻¹; Molar mass of H₂O = 18 g mol⁻¹",
+              "formula": "x₂ = n₂ ÷ (n₁ + n₂); Molarity ≈ n₂ in 1 L solution",
+              "substitution": "In 1 L (1000 g) water: n₁ = 1000 ÷ 18 = 55.55 mol. Thus 0.040 = n₂ ÷ (55.55 + n₂)",
+              "calculation": "0.040(55.55) + 0.040 n₂ = n₂ → 2.222 = 0.960 n₂ → n₂ = 2.222 ÷ 0.960 = 2.315 mol. Since 1 L water ≈ 1 L dilute solution, Molarity = 2.315 M",
+              "finalAnswer": "2.315",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "Use 55.55 mol for 1 L water and solve 0.040 = n₂ ÷ (55.55 + n₂)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.35",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.35",
+              "problem": "Calcium carbonate reacts with aqueous HCl to give CaCl₂ and CO₂: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l). What mass of CaCO₃ is required to react completely with 25 mL of 0.75 M HCl?",
+              "given": "V(HCl) = 25 mL = 0.025 L; M(HCl) = 0.75 mol L⁻¹; Molar mass of CaCO₃ = 40 + 12 + 48 = 100 g mol⁻¹",
+              "formula": "Moles of HCl = M × V(L); 2 mol HCl reacts with 1 mol CaCO₃",
+              "substitution": "Moles of HCl = 0.75 mol L⁻¹ × 0.025 L = 0.01875 mol; Moles of CaCO₃ = 0.01875 ÷ 2 = 0.009375 mol",
+              "calculation": "Mass of CaCO₃ = 0.009375 mol × 100 g mol⁻¹ = 0.9375 g ≈ 0.94 g",
+              "finalAnswer": "0.9375",
+              "unit": "g",
+              "visual_cue": "HCl moles (0.01875) → divide by 2 (stoichiometry) → multiply by 100 g mol⁻¹."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Chapter 1, Exercise 1.36",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES — 1.36",
+              "problem": "Chlorine is prepared in the laboratory by treating manganese dioxide (MnO₂) with aqueous hydrochloric acid: 4HCl(aq) + MnO₂(s) → 2H₂O(l) + MnCl₂(aq) + Cl₂(g). How many grams of HCl react with 5.0 g of manganese dioxide?",
+              "given": "Mass of MnO₂ = 5.0 g; Molar mass of MnO₂ = 55 + 32 = 87 g mol⁻¹; Molar mass of HCl = 1 + 35.5 = 36.5 g mol⁻¹",
+              "formula": "1 mol MnO₂ (87 g) reacts with 4 mol HCl (4 × 36.5 g = 146 g)",
+              "substitution": "Mass of HCl = (146 g HCl ÷ 87 g MnO₂) × 5.0 g MnO₂",
+              "calculation": "Mass of HCl = 730 ÷ 87 = 8.39 g ≈ 8.4 g",
+              "finalAnswer": "8.39",
+              "unit": "g",
+              "visual_cue": "Direct mass-mass ratio from balanced equation: 87 g MnO₂ ↔ 146 g HCl."
+            }
+          ],
+          "concept_questions": [
+            "Why can we not change the subscripts in a chemical formula when balancing a chemical equation?",
+            "In the reaction N₂(g) + 3H₂(g) → 2NH₃(g), 2.00 × 10³ g of N₂ reacts with 1.00 × 10³ g of H₂. Explain how to identify which reactant remains unreacted.",
+            "How much volume of 1 M NaOH stock solution is needed to prepare 1 L of 0.2 M NaOH solution?",
+            "Explain why the sum of mole fractions of all components in a solution is always equal to 1.",
+            "Differentiate between molarity and molality with respect to their units and temperature dependence."
+          ],
+          "success_criteria": [
+            "Balance chemical equations systematically and interpret molar, mass, and volume relationships.",
+            "Identify the limiting reagent and compute theoretical yield and excess reactant remaining.",
+            "Calculate mass per cent, mole fraction, molarity, and molality of solutions.",
+            "Solve dilution problems using M₁V₁ = M₂V₂ and convert molarity to molality using density."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "In a kitchen, if you have 4 slices of bread and only 2 slices of cheese, cheese limits how many sandwiches you can make—leaving extra bread behind! That is exactly how a limiting reagent works in a chemical reaction.",
+            "simple_rule_of_thumb": "The limiting reagent is consumed first and determines the maximum product yield.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Balancing chemical equations by conserving atoms of each element without altering subscripts",
+              "diagram_title": "Balanced Equation Inspection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Element, Reactant Atom Count, Product Atom Count. Rows for C, H, O in combustion of methane.",
+              "what_to_explain": "We adjust stoichiometric coefficients until reactant and product atoms balance perfectly.",
+              "timing_and_cue": "Step 1: Create the atom tally table before balancing any equation.",
+              "easy_analogy": "Like balancing debit and credit entries in a ledger book.",
+              "search_image_query": "balancing chemical equations table",
+              "search_video_query": "animated short video balancing chemical equations"
+            },
+            {
+              "concept_title": "Stoichiometric coefficients representing molar, molecular, and gaseous volume ratios",
+              "diagram_title": "Stoichiometry Ratio Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Balanced Equation\"]\n  B[\"Mole Ratio\"]\n  C[\"Mass Calculation\"]\n  A --> B --> C",
+              "what_to_explain": "Coefficients act as exchange rates between reactants and products.",
+              "timing_and_cue": "Step 2: Highlight coefficients as the recipe ratio for chemical reactions.",
+              "easy_analogy": "Like following a recipe that calls for 2 cups of flour for every 1 cup of sugar.",
+              "search_image_query": "stoichiometry flowchart calculations",
+              "search_video_query": "animated short video stoichiometry basics"
+            },
+            {
+              "concept_title": "Identifying the limiting reagent and calculating maximum product yield and excess reactant left",
+              "diagram_title": "Limiting Reagent Bar Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing initial moles vs moles consumed for reactants A and B.",
+              "what_to_explain": "Reactant A hits zero first, making it our limiting reagent while B remains in excess.",
+              "timing_and_cue": "Step 3: Plot consumption levels to show why one reactant runs out early.",
+              "easy_analogy": "Like running out of burger buns before burger patties at a party.",
+              "search_image_query": "limiting reactant bar chart graph",
+              "search_video_query": "animated short video limiting reagent chemistry",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Solution concentration expressions: Mass per cent (w/w %), Mole fraction (x), Molarity (M), and Molality (m)",
+              "diagram_title": "Concentration Terms Formula Sheet",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Concentration Term, Symbol, Formula, Temperature Dependence. Rows for Molarity, Molality, Mole Fraction, Mass Percentage.",
+              "what_to_explain": "Notice how molarity depends on volume and changes with temperature, whereas molality uses mass and remains constant.",
+              "timing_and_cue": "Step 2: Summarize all four solution formulas clearly on the board.",
+              "easy_analogy": "Like measuring tea sweetness using sugar cubes per cup versus sugar weight per kilogram of tea.",
+              "search_image_query": "solution concentration formulas table",
+              "search_video_query": "animated short video molarity vs molality"
+            },
+            {
+              "concept_title": "Dilution equation (M₁V₁ = M₂V₂) and converting between molarity and molality using solution density",
+              "diagram_title": "Dilution Principle Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Stock Solution (M₁, V₁)\"]\n  B[\"Add Solvent (Water)\"]\n  C[\"Diluted Solution (M₂, V₂)\"]\n  A --> B --> C",
+              "what_to_explain": "Moles of solute stay constant before and after dilution, letting us use M₁V₁ = M₂V₂.",
+              "timing_and_cue": "Step 3: Apply the dilution formula to solve laboratory stock solution problems.",
+              "easy_analogy": "Like adding water to concentrated squash syrup to make a glass of juice.",
+              "search_image_query": "dilution equation molarity formula",
+              "search_video_query": "animated short video dilution formula chemistry"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

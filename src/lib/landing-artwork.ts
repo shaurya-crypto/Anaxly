@@ -1,3 +1,5 @@
+import { cdnAssetUrl } from '@/lib/cdnUrl'
+
 export interface ArtworkSlot {
   id: string
   src: string
@@ -23,7 +25,7 @@ export type ArtworkSlotKey =
 export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   heroArtwork: {
     id: 'heroArtwork',
-    src: '/landing_images/hero-final.jpg',
+    src: cdnAssetUrl('/landing_images/hero-final.jpg'),
     alt: 'Classical oil painting of monumental clouds and atmospheric light over an open landscape',
     title: 'Monumental Skies & Atmospheric Light',
     caption: 'Archival study in oil on canvas',
@@ -34,7 +36,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   featureArtwork: {
     id: 'featureArtwork',
-    src: '/landing_images/scholer-desk.jpg',
+    src: cdnAssetUrl('/landing_images/scholer-desk.jpg'),
     alt: 'Classical scholar examining an open mathematical and astronomical manuscript by candlelight',
     title: 'The Scholar at the Desk',
     caption: 'Disciplined inquiry and mathematical rigor',
@@ -45,7 +47,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   featureLibraryArtwork: {
     id: 'featureLibraryArtwork',
-    src: '/landing_images/lybrary.jpg',
+    src: cdnAssetUrl('/landing_images/lybrary.jpg'),
     alt: 'Grand classical library with arched windows and towering bookshelves',
     title: 'The Great Reading Hall',
     caption: 'First-principles inquiry and classical rigor',
@@ -56,7 +58,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   learningArtwork: {
     id: 'learningArtwork',
-    src: '/landing_images/ladders.jpg',
+    src: cdnAssetUrl('/landing_images/ladders.jpg'),
     alt: 'Classical oil painting of grand stone steps ascending into a sunlit sky',
     title: 'The Ascending Path',
     caption: 'The three-stage ascent to genuine mastery',
@@ -67,7 +69,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   closingArtwork: {
     id: 'closingArtwork',
-    src: '/landing_images/footer_final.jpg',
+    src: cdnAssetUrl('/landing_images/footer_final.jpg'),
     alt: 'Three monumental neoclassical stone arches framing misty mountain summits and morning skies',
     title: 'Arches to Understanding',
     caption: 'Clarity, intuition, and intellectual depth',
@@ -78,7 +80,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   philosopherArtwork: {
     id: 'philosopherArtwork',
-    src: '/landing_images/footer.jpg',
+    src: cdnAssetUrl('/landing_images/footer.jpg'),
     alt: 'Classical stone statue of Socrates seated in an ancient colonnade overlooking the sea',
     title: 'The Socratic Presence',
     caption: 'The art of inquiry, reflection, and reasoned deduction',
@@ -89,7 +91,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   handsArtwork: {
     id: 'handsArtwork',
-    src: '/landing_images/HANDs.jpg',
+    src: cdnAssetUrl('/landing_images/HANDs.jpg'),
     alt: 'Classical oil study of hands in thoughtful gesture with ruffled cuffs',
     title: 'The Guiding Hand',
     caption: 'Step-by-step whiteboard derivations and handwritten proofs',
@@ -100,7 +102,7 @@ export const LANDING_ARTWORK: Record<ArtworkSlotKey, ArtworkSlot> = {
   },
   paperTexture: {
     id: 'paperTexture',
-    src: '/landing_images/bg.jpg',
+    src: cdnAssetUrl('/landing_images/bg.jpg'),
     alt: 'Subtle archival paper texture',
     title: 'Ivory Archival Canvas',
     width: 1000,

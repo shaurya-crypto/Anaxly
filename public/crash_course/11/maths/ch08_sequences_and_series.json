@@ -125,7 +125,8 @@
               "Solve 3ⁿ = 81 → n = 4"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Sequences and Series\"] --> B[\"Session 1: Sequences, Series, Recurrence & GP\"]\n  A --> C[\"Session 2: GP Sum, Infinite GP & Repdigits\"]\n  A --> D[\"Session 3: Geometric Mean, AM-GM & Proofs\"]\n  B --> B1[\"Explicit vs Recursive Sequences\"]\n  B --> B2[\"GP General Term an = arⁿ⁻¹\"]\n  C --> C1[\"Sum of n terms Sₙ & S_∞\"]\n  C --> C2[\"Repdigit Series Factorization\"]\n  D --> D1[\"Inserting n Geometric Means\"]\n  D --> D2[\"AM ≥ GM Inequality\"]"
       },
       "modules": [
         {
@@ -187,14 +188,99 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Explicit vs Recursive Sequences (Fibonacci) & Sigma Notation",
+              "diagram_title": "Fibonacci Box-Building Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Start: a₁ = 1, a₂ = 1\"] --> B[\"Add previous two terms: aₙ = aₙ₋₁ + aₙ₋₂\"]\n  B --> C[\"Compute a₃ = 1 + 1 = 2\"]\n  C --> D[\"Compute a₄ = 2 + 1 = 3\"]\n  D --> E[\"Sigma Notation: ∑ₖ₌₁ⁿ aₖ = a₁ + a₂ + ... + aₙ\"]",
+              "what_to_explain": "Notice how the recurrence relation looks backwards to build the future, exactly like stacking chai glasses where each new level depends on the two below it.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like stepping up a staircase where each step height is the sum of the previous two steps.",
+              "search_image_query": "Fibonacci sequence natural spirals",
+              "search_video_query": "animated short video Fibonacci sequence recursive formula"
+            },
+            {
               "concept_title": "G.P. General Term aₙ = arⁿ⁻¹ & Ratio Elimination",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "exponential growth and decay geometric progression graph",
               "search_video_query": "geometric progression general term and sum class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Discrete point plot contrasting exponential growth G.P. (aₙ = 2·2ⁿ⁻¹, r > 1) vs converging decay G.P. (aₙ = 8·(1/2)ⁿ⁻¹, 0 < r < 1) vs oscillating G.P. (aₙ = 3·(−2)ⁿ⁻¹, r < 0) for n = 1..5."
+              "what_to_make": "Discrete point plot contrasting exponential growth G.P. (aₙ = 2·2ⁿ⁻¹, r > 1) vs converging decay G.P. (aₙ = 8·(1/2)ⁿ⁻¹, 0 < r < 1) vs oscillating G.P. (aₙ = 3·(−2)ⁿ⁻¹, r < 0) for n = 1..5.",
+              "diagram_title": "Exponential Growth vs Decay Curves",
+              "what_to_explain": "Look at how rapidly the red growth curve shoots up compared to the gentle decay of the blue curve when r is a fraction.",
+              "timing_and_cue": "Step 1: Plot points for n = 1, 2, 3, 4, 5 to see the exponential curve take shape.",
+              "easy_analogy": "Like virus transmission or compound interest in a fixed deposit account.",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  32
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      4
+                    ],
+                    "to": [
+                      3,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      8
+                    ],
+                    "to": [
+                      4,
+                      16
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      16
+                    ],
+                    "to": [
+                      5,
+                      32
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Equally Spaced G.P. Terms & Power-Matching Equations",
+              "diagram_title": "Index Jump Number Line",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Term aₖ\"] -->||\"Multiply rᵐ\"|| B[\"Term aₖ₊ₘ\"]\n  B -->||\"Multiply rⁿ\"|| C[\"Term aₖ₊ₘ₊ₙ\"]",
+              "what_to_explain": "Indices in G.P. add up when terms are multiplied, just like powers of 10 in scientific notation.",
+              "timing_and_cue": "Step 2: Show prime factorization matching for index equations.",
+              "easy_analogy": "Like stepping stone hops across a river where each hop multiplies your distance by r.",
+              "search_image_query": "number line index mapping",
+              "search_video_query": "animated short video geometric progression index rules"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a Kirana shop ledger where every month your savings grow by a fixed multiplier like 2x, just like a family investing in a scheme where money doubles. When you need to find how much you will have after n months, you do not add one by one; you jump straight to the general term formula like checking a UPI transaction history summary.",
+            "simple_rule_of_thumb": "Multiply by the common ratio r repeatedly to leap to any term: aₙ = arⁿ⁻¹.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -256,14 +342,89 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "G.P. Sum Formula Sₙ, Block-Ratio Trick & Infinite G.P. S_∞",
+              "diagram_title": "Infinite Sum Convergence Area",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot",
+              "what_to_make": "Plot shrinking bar heights representing terms of infinite GP converging to S_∞ = a / (1 - r).",
+              "what_to_explain": "Even though you add infinite terms, the total area caps out completely because each new slice is a fraction of the previous one.",
+              "timing_and_cue": "Step 1: Sketch decreasing bar segments.",
+              "easy_analogy": "Slicing a roti into halves, quarters, eighths—the pieces get infinitely small, but the total roti remains one whole.",
+              "search_image_query": "infinite series geometric convergence",
+              "search_video_query": "animated short video infinite geometric series sum",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      2,
+                      0.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0.5
+                    ],
+                    "to": [
+                      3,
+                      0.25
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0.25
+                    ],
+                    "to": [
+                      4,
+                      0.125
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Symmetric 3-Term Selection (a/r, a, ar)",
+              "diagram_title": "Symmetric Triplet Balance Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Problem Type, Standard Choice (a, ar, ar²), Symmetric Choice (a/r, a, ar), Why It Works. Row 1: Product given, Standard leads to cubic r³, Symmetric leads to r cancelling instantly yielding a. Row 2: Sum & Product given, Standard gives 3 unknowns, Symmetric gives immediate a and then r.",
+              "what_to_explain": "Selecting symmetric terms is like balancing a seesaw right at the fulcrum so the variables cancel out instantly when multiplied.",
+              "timing_and_cue": "Step 2: Compare standard vs symmetric assumptions side by side.",
+              "easy_analogy": "Weighing gold coins by placing the unknown in the exact middle so multipliers cancel out.",
+              "search_image_query": "algebraic balance scale math",
+              "search_video_query": "animated short video symmetric terms in geometric progression"
+            },
+            {
               "concept_title": "Repdigit Series Conversion to (10ᵏ − 1) / (1 − 10⁻ᵏ) G.P.",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "sum of series 7 77 777 GP trick flowchart",
               "search_video_query": "sum of n terms of 7 77 777 GP series class 11",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step transformation pipeline: [d + dd + ddd + ...] → [Factor d/9 → 9 + 99 + 999 + ...] → [Split (10 − 1) + (10² − 1) + ...] → [G.P. sum 10(10ⁿ − 1)/9 minus n]."
+              "what_to_make": "4-step transformation pipeline: [d + dd + ddd + ...] → [Factor d/9 → 9 + 99 + 999 + ...] → [Split (10 − 1) + (10² − 1) + ...] → [G.P. sum 10(10ⁿ − 1)/9 minus n].",
+              "diagram_title": "4-Step Repdigit Transformation Pipeline",
+              "what_to_explain": "This clever factoring trick turns a messy repeating digit problem into a neat subtraction of a geometric progression and a constant n.",
+              "timing_and_cue": "Step 1: Walk through each conversion box sequentially.",
+              "easy_analogy": "Like rounding off prices to the nearest 10 rupees (99, 999) and adjusting with a minus one rupee coin."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine paying your electricity bill in installments that double every month; calculating the total is tedious unless you use the secret G.P. sum formula. For repeating digits like 7 + 77 + 777, factoring out 7/9 transforms a messy calculation into clean powers of 10 minus 1.",
+            "simple_rule_of_thumb": "For repdigits, factor out d/9 to reveal a clean sum of (10ᵏ − 1) terms.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -323,14 +484,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Inserting n Geometric Means Between a and b",
+              "diagram_title": "Geometric Mean Staircase Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Start: a\"] --> B[\"Insert G₁ = ar\"]\n  B --> C[\"Insert G₂ = ar²\"]\n  C --> D[\"...\"]\n  D --> E[\"End: b = arⁿ⁺¹\"]",
+              "what_to_explain": "Inserting n means creates a new G.P. of (n + 2) terms where the common ratio is calculated as r = (b/a)¹/⁽ⁿ⁺¹⁾.",
+              "timing_and_cue": "Step 1: Show how the total number of terms shifts from n to n + 2.",
+              "easy_analogy": "Placing evenly spaced stepping stones across a river of width b starting from bank a.",
+              "search_image_query": "stepping stones river crossing diagram",
+              "search_video_query": "animated short video inserting geometric means"
+            },
+            {
               "concept_title": "A.M. ≥ G.M. Inequality & Quadratic Reconstruction (x² − 2Ax + G² = 0)",
               "preferred_tool": "draw_shape",
               "search_image_query": "AM GM inequality semicircle geometric proof",
               "search_video_query": "AM GM inequality relation and problems class 11",
               "diagram_type": "shape",
-              "what_to_make": "Semicircle of diameter (a + b) showing vertical radius A = (a + b)/2 at centre vs perpendicular altitude G = √(ab) at the join of segments a and b, visually proving A ≥ G with equality only at the midpoint a = b."
+              "what_to_make": "Semicircle of diameter (a + b) showing vertical radius A = (a + b)/2 at centre vs perpendicular altitude G = √(ab) at the join of segments a and b, visually proving A ≥ G with equality only at the midpoint a = b.",
+              "diagram_title": "Semicircle AM-GM Geometric Proof",
+              "what_to_explain": "Notice how the vertical line G is never longer than the radius A, proving visually that the geometric mean is at most the arithmetic mean.",
+              "timing_and_cue": "Step 2: Highlight right triangle inside the semicircle.",
+              "easy_analogy": "Comparing the average speed of a car on two highway legs versus its geometric average rate."
+            },
+            {
+              "concept_title": "Componendo–Dividendo & Sum-of-Squares Proofs (Example 14, Misc. Q10)",
+              "diagram_title": "Algebraic Ratio Transformation Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Operation, Algebraic Form, Purpose in Proof. Row 1: Componendo (a+b)/b, Adding denominator to numerator. Row 2: Dividendo (a-b)/b, Subtracting denominator from numerator. Row 3: Componendo & Dividendo (a+b)/(a-b), Eliminating common constants to isolate r.",
+              "what_to_explain": "Using Componendo and Dividendo is like adjusting both pans of a balance scale simultaneously to simplify complex fraction equations.",
+              "timing_and_cue": "Step 3: Apply transformation steps to simplify high-level G.P. proofs.",
+              "easy_analogy": "Scaling recipe proportions up and down simultaneously without altering the ingredient ratio.",
+              "search_image_query": "ratio proportion algebra table",
+              "search_video_query": "animated short video componendo and dividendo proofs"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When mixing two different grades of milk and water, the geometric mean gives the balanced proportional bridge, and the Arithmetic-Mean Geometric-Mean inequality guarantees that average is always greater than or equal to the geometric multiplier.",
+            "simple_rule_of_thumb": "Arithmetic Mean is always greater than or equal to Geometric Mean (A ≥ G).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

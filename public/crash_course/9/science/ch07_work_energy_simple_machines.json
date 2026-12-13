@@ -121,7 +121,8 @@
               "L = 1 m (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Work, Energy & Machines\"] --> B[\"Session 1: Work & KE\"]\n  A --> C[\"Session 2: PE, Energy Conservation & Power\"]\n  A --> D[\"Session 3: Simple Machines\"]\n  B --> B1[\"Scientific Work W = F × s\"]\n  B --> B2[\"Work-Energy Theorem\"]\n  B --> B3[\"Kinetic Energy K = (1 ÷ 2)mv²\"]\n  C --> C1[\"Gravitational PE U = mgh\"]\n  C --> C2[\"Conservation of Mechanical Energy\"]\n  C --> C3[\"Power P = W ÷ t\"]\n  D --> D1[\"Mechanical Advantage of Pulleys & Ramps\"]\n  D --> D2[\"Lever Classes I, II, III\"]\n  D --> D3[\"Energy Conservation & Machines\"]"
       },
       "modules": [
         {
@@ -175,10 +176,35 @@
                 "purpose": "Plot stopping force vs displacement (367.5 kN over 100 m) illustrating Work-Energy braking area F × s = (1÷2)mv² solving to v = 70 m s⁻¹.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [100, 0], [100, 36.75], [0, 36.75]], "color": "#ef4444", "label": "Work = −3.675 × 10⁷ J (100 m × 367.5 kN)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          100,
+                          0
+                        ],
+                        [
+                          100,
+                          36.75
+                        ],
+                        [
+                          0,
+                          36.75
+                        ]
+                      ],
+                      "color": "#ef4444",
+                      "label": "Work = −3.675 × 10⁷ J (100 m × 367.5 kN)"
+                    }
                   ],
                   "texts": [
-                    { "x": 50, "y": 42, "text": "ΔK = −(1÷2)(15000)v² → v = 70 m s⁻¹" }
+                    {
+                      "x": 50,
+                      "y": 42,
+                      "text": "ΔK = −(1÷2)(15000)v² → v = 70 m s⁻¹"
+                    }
                   ]
                 }
               }
@@ -199,10 +225,35 @@
                 "purpose": "Plot exact NCERT Fig. 7.37 F–s trapezium (0→50 N on 0–1 m, flat 50 N on 1–3 m, 50→0 N on 3–4 m) with shaded area W = 150 J.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [4, 0], [3, 50], [1, 50]], "color": "#22c55e", "label": "Work Area = 150 J (K₀ 180 J → K₄ 330 J)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          3,
+                          50
+                        ],
+                        [
+                          1,
+                          50
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Work Area = 150 J (K₀ 180 J → K₄ 330 J)"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 55, "text": "F ≥ 0 throughout → a ≥ 0 everywhere (v₄ ≈ 8.12 m s⁻¹)" }
+                    {
+                      "x": 2,
+                      "y": 55,
+                      "text": "F ≥ 0 throughout → a ≥ 0 everywhere (v₄ ≈ 8.12 m s⁻¹)"
+                    }
                   ]
                 }
               }
@@ -253,7 +304,33 @@
               "search_image_query": "force displacement graph area equals work",
               "search_video_query": "animated short video work done force displacement graph",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 7.4 (constant F = 10 N from s = 0 to 1 m, shaded 10 J rectangle) beside Fig. 7.37 (variable trapezium 0→50 N→50 N→0 N on [0, 4] m, shaded area = 150 J)."
+              "what_to_make": "Plot Fig. 7.4 (constant F = 10 N from s = 0 to 1 m, shaded 10 J rectangle) beside Fig. 7.37 (variable trapezium 0→50 N→50 N→0 N on [0, 4] m, shaded area = 150 J).",
+              "diagram_title": "Force vs Displacement Graph and Work Areas",
+              "what_to_explain": "Notice how the shaded rectangular area under this force-displacement graph directly gives us the total joules of work done.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like calculating total water filled in a tank by multiplying tap flow rate by time elapsed.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      10
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Work-Energy Theorem (W = ΔE) & Energy Interconversions",
@@ -261,7 +338,11 @@
               "search_image_query": "forms of energy interconversion cycle flowchart",
               "search_video_query": "animated short video work energy theorem forms energy",
               "diagram_type": "flowchart",
-              "what_to_make": "Energy-conversion web (Fig. 7.10) connecting Chemical (food/fuel) → Mechanical (motion/height) → Electrical → Light/Thermal/Sound, anchored on W_net = ΔE."
+              "what_to_make": "Energy-conversion web (Fig. 7.10) connecting Chemical (food/fuel) → Mechanical (motion/height) → Electrical → Light/Thermal/Sound, anchored on W_net = ΔE.",
+              "diagram_title": "Energy Conversion Web",
+              "what_to_explain": "This web proves that every joule of net work done on a system directly changes its total internal energy.",
+              "timing_and_cue": "Step 2: Connect work input with energy output",
+              "easy_analogy": "Like depositing money in a bank account where net savings equal total deposits minus withdrawals."
             },
             {
               "concept_title": "Kinetic Energy K = (1 ÷ 2)mv² Derivation & Applications",
@@ -269,9 +350,40 @@
               "search_image_query": "kinetic energy versus velocity squared parabola",
               "search_video_query": "animated short video kinetic energy half m v squared",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot K = (1 ÷ 2)(2 kg)v² = v² for v ∈ [0, 10] m s⁻¹, highlighting points (2, 4 J), (4, 16 J), and (8, 64 J) to show 2× speed → 4× kinetic energy."
+              "what_to_make": "Plot K = (1 ÷ 2)(2 kg)v² = v² for v ∈ [0, 10] m s⁻¹, highlighting points (2, 4 J), (4, 16 J), and (8, 64 J) to show 2× speed → 4× kinetic energy.",
+              "diagram_title": "Kinetic Energy Quadratic Curve",
+              "what_to_explain": "See how doubling the speed from 2 to 4 meters per second shoots the kinetic energy up four times due to the square term!",
+              "timing_and_cue": "Step 3: Emphasize the quadratic velocity dependence",
+              "easy_analogy": "Like braking distance of a speeding car on a highway; going twice as fast requires four times the stopping distance.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine pushing a heavy grocery cart across a supermarket floor; if the cart actually moves forward, you have done scientific work! If you push with all your might against a rigid concrete wall and it doesn't budge, your muscles ache, but scientifically the work done is absolute zero.",
+            "simple_rule_of_thumb": "Work happens only when force successfully moves an object along its direction.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -324,10 +436,31 @@
                 "purpose": "Plot ramp incline angle/height (10 m rise at d = 20 m) balancing initial 2.0 MJ truck kinetic energy against mg(d÷2) + f_sand × d.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [17.32, 0], [17.32, 10]], "color": "#f59e0b", "label": "Runaway Ramp (d = 20 m, h = 10 m)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          17.32,
+                          0
+                        ],
+                        [
+                          17.32,
+                          10
+                        ]
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Runaway Ramp (d = 20 m, h = 10 m)"
+                    }
                   ],
                   "texts": [
-                    { "x": 8, "y": 6.5, "text": "d = 20 m" }
+                    {
+                      "x": 8,
+                      "y": 6.5,
+                      "text": "d = 20 m"
+                    }
                   ]
                 }
               }
@@ -348,11 +481,23 @@
                 "purpose": "Plot free-fall mechanical energy trade-off (U = 150 J at h = 10 m converting completely to K = 150 J at h = 0) and sand stopping work 3000 × 0.05 = 150 J.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Potential Energy Top (J)", "value": 150, "color": "#38bdf8" },
-                    { "label": "Kinetic Impact (J)", "value": 150, "color": "#22c55e" }
+                    {
+                      "label": "Potential Energy Top (J)",
+                      "value": 150,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Kinetic Impact (J)",
+                      "value": 150,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 165, "text": "v = 14.14 m s⁻¹; Sand depth d = 150 ÷ 3000 = 0.05 m" }
+                    {
+                      "x": 1.5,
+                      "y": 165,
+                      "text": "v = 14.14 m s⁻¹; Sand depth d = 150 ÷ 3000 = 0.05 m"
+                    }
                   ]
                 }
               }
@@ -374,8 +519,16 @@
                 "mafs_graph_config": {
                   "formula": "20*x",
                   "points": [
-                    { "x": 0, "y": 0, "label": "0 s (0 kJ)" },
-                    { "x": 10, "y": 200, "label": "10 s (200 kJ → P = 20 kW)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "0 s (0 kJ)"
+                    },
+                    {
+                      "x": 10,
+                      "y": 200,
+                      "label": "10 s (200 kJ → P = 20 kW)"
+                    }
                   ]
                 }
               }
@@ -426,7 +579,33 @@
               "search_image_query": "mechanical energy conservation free fall graph",
               "search_video_query": "animated short video potential kinetic energy free fall",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Energy vs Height h' during free fall: U = mgh' rising linearly from 0 to mgh, K = mg(h − h') falling linearly from mgh to 0, and flat horizontal sum E = K + U = mgh."
+              "what_to_make": "Plot Energy vs Height h' during free fall: U = mgh' rising linearly from 0 to mgh, K = mg(h − h') falling linearly from mgh to 0, and flat horizontal sum E = K + U = mgh.",
+              "diagram_title": "Energy Interconversion During Free Fall",
+              "what_to_explain": "As an object falls, potential energy decreases linearly while kinetic energy increases, keeping the total mechanical energy completely constant.",
+              "timing_and_cue": "Step 1: Highlight conservation sum line",
+              "easy_analogy": "Like pouring water between two connected vessels where total liquid volume remains constant.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Conservation of Mechanical Energy (Free Fall, Pendulum & Escape Ramp)",
@@ -434,7 +613,11 @@
               "search_image_query": "simple pendulum potential kinetic energy extremes",
               "search_video_query": "animated short video pendulum energy conservation class 9",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 7.20 pendulum swinging P → Q → R: Extreme P & R labeled (K = 0, U = mgh max); Lowest point Q labeled (U = 0, K = ½mv² max), plus Fig. 7.39 potential-energy curve showing forbidden region above E = 30 J."
+              "what_to_make": "Draw Fig. 7.20 pendulum swinging P → Q → R: Extreme P & R labeled (K = 0, U = mgh max); Lowest point Q labeled (U = 0, K = ½mv² max), plus Fig. 7.39 potential-energy curve showing forbidden region above E = 30 J.",
+              "diagram_title": "Simple Pendulum Energy States",
+              "what_to_explain": "At the extreme ends, the bob stops momentarily with maximum potential energy, transforming entirely into kinetic energy at the bottom swing.",
+              "timing_and_cue": "Step 2: Trace energy transformation points",
+              "easy_analogy": "Like a child on a playground swing trading height for speed back and forth endlessly."
             },
             {
               "concept_title": "Power P = W ÷ t, Watt & Horsepower Calculations",
@@ -442,9 +625,18 @@
               "search_image_query": "work energy power units formulas comparison",
               "search_video_query": "animated short video power watt horsepower class 9",
               "diagram_type": "table",
-              "what_to_make": "Summary card contrasting Work (W = F×s, J), Kinetic Energy (½mv², J), Potential Energy (mgh, J), and Power (P = W ÷ t, W = J s⁻¹, 1 hp = 746 W) with Example 7.10 & 7.11 benchmarks."
+              "what_to_make": "Summary card contrasting Work (W = F×s, J), Kinetic Energy (½mv², J), Potential Energy (mgh, J), and Power (P = W ÷ t, W = J s⁻¹, 1 hp = 746 W) with Example 7.10 & 7.11 benchmarks.",
+              "diagram_title": "Energy and Power Benchmarks",
+              "what_to_explain": "This summary table contrasts work, energy forms, and power so you never mix up joules with watts.",
+              "timing_and_cue": "Step 3: Review unit distinctions",
+              "easy_analogy": "Work is total distance walked, while power is how fast you sprinted that distance."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you wind up an old-fashioned mechanical clock or stretch a rubber slingshot, you are storing invisible potential energy ready to be unleashed into motion.",
+            "simple_rule_of_thumb": "Potential energy depends purely on final vertical height, regardless of how winding the path was.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -492,12 +684,41 @@
                 "purpose": "Plot 30–40–50 cm right-triangle inclined plane illustrating Mechanical Advantage L ÷ h = 50 ÷ 30 = 1.67.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [40, 0], [40, 30]], "color": "#38bdf8", "label": "Inclined Plane (L = 50 cm, MA = 1.67)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          40,
+                          0
+                        ],
+                        [
+                          40,
+                          30
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Inclined Plane (L = 50 cm, MA = 1.67)"
+                    }
                   ],
                   "texts": [
-                    { "x": 20, "y": -3, "text": "b = 40 cm" },
-                    { "x": 42, "y": 15, "text": "h = 30 cm" },
-                    { "x": 18, "y": 18, "text": "L = 50 cm" }
+                    {
+                      "x": 20,
+                      "y": -3,
+                      "text": "b = 40 cm"
+                    },
+                    {
+                      "x": 42,
+                      "y": 15,
+                      "text": "h = 30 cm"
+                    },
+                    {
+                      "x": 18,
+                      "y": 18,
+                      "text": "L = 50 cm"
+                    }
                   ]
                 }
               }
@@ -518,16 +739,61 @@
                 "purpose": "Plot seesaw beam centered at fulcrum C(0, 0) with 15 kg child at A(−2, 0) balanced by 30 kg child at D(+1, 0) via m₁L₁ = m₂L₂.",
                 "mafs_graph_config": {
                   "segments": [
-                    { "from": [-2.2, 0], "to": [2.2, 0], "color": "#38bdf8", "label": "Seesaw Beam" }
+                    {
+                      "from": [
+                        -2.2,
+                        0
+                      ],
+                      "to": [
+                        2.2,
+                        0
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Seesaw Beam"
+                    }
                   ],
                   "vectors": [
-                    { "from": [-2, 0], "to": [-2, -1.5], "color": "#22c55e", "label": "15 kg at A (2 m)" },
-                    { "from": [1, 0], "to": [1, -3.0], "color": "#ef4444", "label": "30 kg at D (1 m)" }
+                    {
+                      "from": [
+                        -2,
+                        0
+                      ],
+                      "to": [
+                        -2,
+                        -1.5
+                      ],
+                      "color": "#22c55e",
+                      "label": "15 kg at A (2 m)"
+                    },
+                    {
+                      "from": [
+                        1,
+                        0
+                      ],
+                      "to": [
+                        1,
+                        -3
+                      ],
+                      "color": "#ef4444",
+                      "label": "30 kg at D (1 m)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "Fulcrum C" },
-                    { "x": -2, "y": 0, "label": "A" },
-                    { "x": 1, "y": 0, "label": "D" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "Fulcrum C"
+                    },
+                    {
+                      "x": -2,
+                      "y": 0,
+                      "label": "A"
+                    },
+                    {
+                      "x": 1,
+                      "y": 0,
+                      "label": "D"
+                    }
                   ]
                 }
               }
@@ -548,9 +814,21 @@
                 "purpose": "Compare initial kinetic energy (400 J) vs peak potential energy (388 J at 19.4 m) visually isolating −12 J air-drag loss.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Launch K_i (400 J)", "value": 400, "color": "#38bdf8" },
-                    { "label": "Peak U_f (388 J)", "value": 388, "color": "#22c55e" },
-                    { "label": "Air Drag Loss (12 J)", "value": 12, "color": "#ef4444" }
+                    {
+                      "label": "Launch K_i (400 J)",
+                      "value": 400,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Peak U_f (388 J)",
+                      "value": 388,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Air Drag Loss (12 J)",
+                      "value": 12,
+                      "color": "#ef4444"
+                    }
                   ]
                 }
               }
@@ -601,7 +879,11 @@
               "search_image_query": "fixed pulley inclined plane mechanical advantage",
               "search_video_query": "animated short video pulley inclined plane mechanical advantage",
               "diagram_type": "shape",
-              "what_to_make": "Side-by-side diagrams (Figs. 7.24, 7.25, 7.28): Fixed pulley (MA = 1, downward pull), Fixed+Movable pulley system (MA > 1), and 30–40–50 cm right-triangle ramp showing F' × L = mg × h → MA = L ÷ h = 1.67."
+              "what_to_make": "Side-by-side diagrams (Figs. 7.24, 7.25, 7.28): Fixed pulley (MA = 1, downward pull), Fixed+Movable pulley system (MA > 1), and 30–40–50 cm right-triangle ramp showing F' × L = mg × h → MA = L ÷ h = 1.67.",
+              "diagram_title": "Inclined Plane and Pulley Mechanical Advantage",
+              "what_to_explain": "By pushing a load up a gentle slope instead of vertical lift, we reduce required effort force by the ratio of ramp length to height.",
+              "timing_and_cue": "Step 1: Explain force multiplication ratio",
+              "easy_analogy": "Like walking up a zig-zag mountain trail instead of scaling a sheer cliff face."
             },
             {
               "concept_title": "Lever Principle (Effort × Effort Arm = Load × Load Arm) & Three Lever Classes",
@@ -609,7 +891,11 @@
               "search_image_query": "three classes of levers fulcrum load",
               "search_video_query": "animated short video class 1 2 3 levers",
               "diagram_type": "table",
-              "what_to_make": "Reproduce NCERT Table 7.2: 3 columns for Class I (Fulcrum middle — scissors, seesaw, crowbar), Class II (Load middle — lemon squeezer, wheelbarrow, bottle opener), Class III (Effort middle — tweezers, broom, tongs) with fulcrum triangles and arrows."
+              "what_to_make": "Reproduce NCERT Table 7.2: 3 columns for Class I (Fulcrum middle — scissors, seesaw, crowbar), Class II (Load middle — lemon squeezer, wheelbarrow, bottle opener), Class III (Effort middle — tweezers, broom, tongs) with fulcrum triangles and arrows.",
+              "diagram_title": "NCERT Lever Classes Table",
+              "what_to_explain": "Classifying levers depends entirely on which component—fulcrum, load, or effort—sits precisely in the middle.",
+              "timing_and_cue": "Step 2: Memorize the FLE-123 rule",
+              "easy_analogy": "A seesaw is Class I, a wheelbarrow is Class II, and holding a fishing rod is Class III."
             },
             {
               "concept_title": "Energy Conservation in Machines & Why Perpetual Motion Is Impossible",
@@ -617,9 +903,18 @@
               "search_image_query": "simple machine energy conservation friction losses",
               "search_video_query": "animated short video why perpetual motion machines fail",
               "diagram_type": "flowchart",
-              "what_to_make": "Energy balance flow: Input Work (F_effort × d_effort) → Splits into Useful Output Work (Load × h) + Friction Heat Loss, explaining why real machines always slow down without continuous energy supply."
+              "what_to_make": "Energy balance flow: Input Work (F_effort × d_effort) → Splits into Useful Output Work (Load × h) + Friction Heat Loss, explaining why real machines always slow down without continuous energy supply.",
+              "diagram_title": "Real Machine Energy Balance Flow",
+              "what_to_explain": "Because friction always converts some input work into unrecoverable heat, 100 percent efficient perpetual motion machines are physically impossible.",
+              "timing_and_cue": "Step 3: Conclude with energy conservation law",
+              "easy_analogy": "Like a bouncing basketball that eventually stops because air resistance and floor friction bleed away its bounce energy."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Using a long metal crowbar to easily flip a heavy boulder that ten people couldn't lift is the pure magic of simple machines!",
+            "simple_rule_of_thumb": "Simple machines trade distance for force, multiplying effort without creating free energy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

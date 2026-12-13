@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react'
 import { motion, useScroll, useTransform, MotionValue } from 'motion/react'
 import { preload } from 'react-dom'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 const TOTAL_FRAMES = 144
 
@@ -120,7 +121,7 @@ export function EditorialHero() {
   const lastDrawnRef = useRef<HTMLImageElement | null>(null)
   const wakeRef = useRef<() => void>(() => {})
   // LCP: get the first hero frame into the <head> as a high-priority preload.
-  preload('/hero-frames/frame_001.webp', { as: 'image', fetchPriority: 'high' })
+  preload(cdnAssetUrl('/hero-frames/frame_001.webp'), { as: 'image', fetchPriority: 'high' })
   const [firstFrameLoaded, setFirstFrameLoaded] = useState(false)
 
   const { scrollYProgress } = useScroll({
@@ -223,7 +224,7 @@ export function EditorialHero() {
           else ready()
         }
         img.onerror = () => resolve()
-        img.src = `/hero-frames/frame_${String(idx + 1).padStart(3, '0')}.webp`
+        img.src = cdnAssetUrl(`/hero-frames/frame_${String(idx + 1).padStart(3, '0')}.webp`)
       })
 
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
@@ -347,7 +348,7 @@ export function EditorialHero() {
         {!firstFrameLoaded && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src="/hero-frames/frame_001.webp"
+            src={cdnAssetUrl('/hero-frames/frame_001.webp')}
             alt=""
             fetchPriority="high"
             className="absolute inset-0 z-0 h-full w-full object-cover pointer-events-none"

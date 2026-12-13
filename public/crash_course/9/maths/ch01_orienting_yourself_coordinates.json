@@ -115,7 +115,8 @@
               "Missing corner pairs x = 8 with y = 7 → (8, 7) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 1: Orienting Yourself: The Use of Coordinates\"] --> B[\"Session 1: Cartesian Plane & Quadrants\"]\nB --> C[\"Cartesian Axes & Origin\"]\nB --> D[\"Four Quadrants & Reflections\"]\nB --> E[\"Floor Plans & Axis-Parallel Distances\"]\nA --> F[\"Session 2: Distance Formula & Applications\"]\nF --> G[\"Distance Formula & Pythagoras\"]\nF --> H[\"Reflections & Distance Preservation\"]\nF --> I[\"Collinearity & Shape Verification\"]\nF --> J[\"Midpoint & Endpoint Problems\"]"
       },
       "modules": [
         {
@@ -259,7 +260,43 @@
               "search_image_query": "cartesian plane axes origin points labeled",
               "search_video_query": "cartesian coordinate plane axes origin class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw x-axis from −7 to 7 and y-axis from −5 to 5 with origin O(0, 0). Plot and label E(−2.9, 0), B(4.5, 0), H(0, 4), and G(0, −4.5) reproducing Fig. 1.2."
+              "what_to_make": "Draw x-axis from −7 to 7 and y-axis from −5 to 5 with origin O(0, 0). Plot and label E(−2.9, 0), B(4.5, 0), H(0, 4), and G(0, −4.5) reproducing Fig. 1.2.",
+              "diagram_title": "Cartesian Axes and Points on Axes",
+              "what_to_explain": "Notice how points lying directly on the x-axis have a y-coordinate of zero, while points on the y-axis have an x-coordinate of zero.",
+              "timing_and_cue": "Step 1: Draw the axes before plotting any points to establish the reference frame.",
+              "easy_analogy": "Like milestones placed precisely on a straight highway where the toll booth is the zero origin.",
+              "mafs_graph_config": {
+                "domain": [
+                  -7,
+                  7
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -7,
+                      0
+                    ],
+                    "to": [
+                      7,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      -5
+                    ],
+                    "to": [
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Four Quadrants, Ordered Pairs & Axis Reflections",
@@ -267,7 +304,43 @@
               "search_image_query": "four quadrants cartesian coordinate signs diagram",
               "search_video_query": "four quadrants coordinates plotting class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw 4-quadrant coordinate plane (x: −8 to 7, y: −5 to 5), label Quadrants I (+,+), II (−,+), III (−,−), IV (+,−), plot Q(−5, 3) and S(3, −5) from Fig. 1.4, and show dashed perpendicular drops to both axes."
+              "what_to_make": "Draw 4-quadrant coordinate plane (x: −8 to 7, y: −5 to 5), label Quadrants I (+,+), II (−,+), III (−,−), IV (+,−), plot Q(−5, 3) and S(3, −5) from Fig. 1.4, and show dashed perpendicular drops to both axes.",
+              "diagram_title": "Four Quadrant Plane and Point Reflections",
+              "what_to_explain": "The signs of the coordinates tell us immediately which quadrant the house or point is located in.",
+              "timing_and_cue": "Step 2: Use quadrant sign rules to quickly check if a plotted point makes sense.",
+              "easy_analogy": "Like four distinct rooms in a grand courtyard house facing different cardinal directions.",
+              "mafs_graph_config": {
+                "domain": [
+                  -8,
+                  8
+                ],
+                "range": [
+                  -6,
+                  6
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -8,
+                      0
+                    ],
+                    "to": [
+                      8,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      -6
+                    ],
+                    "to": [
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Modelling Floor Plans & Axis-Parallel Distances on a Grid",
@@ -275,9 +348,70 @@
               "search_image_query": "room floor plan coordinate grid layout",
               "search_video_query": "floor plan coordinate geometry application class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Reiaan's room rectangle O(0, 0), A(12, 0), B(12, 10), C(0, 10) and bathroom O(0, 0), F(0, 9), R(−6, 9), P(−6, 0); mark study table rectangle with vertices (8, 9), (11, 9), (11, 7), (8, 7) and door segment D₁(8, 0) to R₁(11.5, 0)."
+              "what_to_make": "Plot Reiaan's room rectangle O(0, 0), A(12, 0), B(12, 10), C(0, 10) and bathroom O(0, 0), F(0, 9), R(−6, 9), P(−6, 0); mark study table rectangle with vertices (8, 9), (11, 9), (11, 7), (8, 7) and door segment D₁(8, 0) to R₁(11.5, 0).",
+              "diagram_title": "Room Layout on Coordinate Grid",
+              "what_to_explain": "We can calculate the exact dimensions of rooms by finding the absolute difference between their parallel boundary coordinates.",
+              "timing_and_cue": "Step 3: Translate architectural room layouts into coordinate geometry vertices.",
+              "easy_analogy": "Like plotting a kitchen layout on graph paper before placing modular furniture.",
+              "mafs_graph_config": {
+                "domain": [
+                  -8,
+                  14
+                ],
+                "range": [
+                  -2,
+                  12
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      12,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      12,
+                      0
+                    ],
+                    "to": [
+                      12,
+                      10
+                    ]
+                  },
+                  {
+                    "from": [
+                      12,
+                      10
+                    ],
+                    "to": [
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like finding a specific seat in a crowded train compartment using your Coach letter and Berth number, we use coordinates (x, y) to pinpoint any exact location on a map.",
+            "simple_rule_of_thumb": "Always walk horizontally along the x-axis first, then move vertically along the y-axis (X before Y, like climbing stairs after walking to the door).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -477,7 +611,53 @@
               "search_image_query": "distance formula right triangle coordinate plane",
               "search_video_query": "distance formula derivation pythagoras theorem class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot △ADM with A(3, 4), D(7, 1), M(9, 6); add dashed legs AC from (3, 4) to C(3, 1) (length 3) and CD from (3, 1) to (7, 1) (length 4) showing right angle at C and hypotenuse AD = 5."
+              "what_to_make": "Plot △ADM with A(3, 4), D(7, 1), M(9, 6); add dashed legs AC from (3, 4) to C(3, 1) (length 3) and CD from (3, 1) to (7, 1) (length 4) showing right angle at C and hypotenuse AD = 5.",
+              "diagram_title": "Pythagoras Theorem in Coordinate Plane",
+              "what_to_explain": "The distance formula is simply the Baudhāyana-Pythagoras theorem disguised in coordinate notation.",
+              "timing_and_cue": "Step 1: Construct the right-angled triangle legs parallel to the axes to see the hypotenuse clearly.",
+              "easy_analogy": "Like measuring the shortest diagonal wire needed across a rectangular window frame.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      7,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      1
+                    ],
+                    "to": [
+                      7,
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Reflections & Distance Preservation Across Quadrants",
@@ -485,7 +665,43 @@
               "search_image_query": "triangle reflection across y axis coordinates",
               "search_video_query": "reflection of triangle across axes coordinate geometry",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot △ADM at A(3, 4), D(7, 1), M(9, 6) in Q1 and its y-axis mirror image △A′D′M′ at A′(−3, 4), D′(−7, 1), M′(−9, 6) in Q2 with dashed right-triangle legs C(3, 1) and C′(−3, 1), matching Fig. 1.9."
+              "what_to_make": "Plot △ADM at A(3, 4), D(7, 1), M(9, 6) in Q1 and its y-axis mirror image △A′D′M′ at A′(−3, 4), D′(−7, 1), M′(−9, 6) in Q2 with dashed right-triangle legs C(3, 1) and C′(−3, 1), matching Fig. 1.9.",
+              "diagram_title": "Mirror Image Triangle Across Axis",
+              "what_to_explain": "Reflecting a geometric figure across an axis flips its coordinates but preserves all internal side lengths and distances.",
+              "timing_and_cue": "Step 2: Observe how lengths remain identical even when signs of coordinates invert.",
+              "easy_analogy": "Like looking at an object in a mirror where the shape and size remain identical.",
+              "mafs_graph_config": {
+                "domain": [
+                  -10,
+                  10
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      7,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      -3,
+                      4
+                    ],
+                    "to": [
+                      -7,
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Collinearity Test & Shape Verification (Triangles, Squares, Circles)",
@@ -493,7 +709,63 @@
               "search_image_query": "square vertices coordinate plane diagonals equal",
               "search_video_query": "proving square using distance formula class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot polygon ABCD with vertices A(2, 1), B(−1, 2), C(−2, −1), D(1, −2), label each side √10, and draw dashed diagonals AC and BD intersecting at origin O(0, 0)."
+              "what_to_make": "Plot polygon ABCD with vertices A(2, 1), B(−1, 2), C(−2, −1), D(1, −2), label each side √10, and draw dashed diagonals AC and BD intersecting at origin O(0, 0).",
+              "diagram_title": "Polygon Sides and Diagonals Verification",
+              "what_to_explain": "By checking if opposite sides and diagonals are equal using the distance formula, we can verify geometric shapes.",
+              "timing_and_cue": "Step 3: Calculate all side lengths to prove whether a quadrilateral is a square or rhombus.",
+              "easy_analogy": "Like verifying that a newly built tennis court has perfectly equal opposite boundaries and diagonals.",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  4
+                ],
+                "range": [
+                  -4,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      1
+                    ],
+                    "to": [
+                      -1,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      -1,
+                      2
+                    ],
+                    "to": [
+                      -2,
+                      -1
+                    ]
+                  },
+                  {
+                    "from": [
+                      -2,
+                      -1
+                    ],
+                    "to": [
+                      1,
+                      -2
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      -2
+                    ],
+                    "to": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Midpoint Formula & Reverse Endpoint Problems",
@@ -501,9 +773,18 @@
               "search_image_query": "midpoint formula coordinate geometry table examples",
               "search_video_query": "midpoint formula coordinate geometry class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create 5-column verification table from p. 13 with columns [Point S, Point M, Point T, Is M Midpoint?, Check ((x₁+x₂)÷2, (y₁+y₂)÷2)] for rows (−3,0)|(0,0)|(3,0), (2,3)|(3,4)|(4,5), (0,0)|(0,5)|(0,−10), (−8,7)|(0,−2)|(6,−3)."
+              "what_to_make": "Create 5-column verification table from p. 13 with columns [Point S, Point M, Point T, Is M Midpoint?, Check ((x₁+x₂)÷2, (y₁+y₂)÷2)] for rows (−3,0)|(0,0)|(3,0), (2,3)|(3,4)|(4,5), (0,0)|(0,5)|(0,−10), (−8,7)|(0,−2)|(6,−3).",
+              "diagram_title": "Midpoint Verification Table",
+              "what_to_explain": "The midpoint is simply the average of the x-coordinates and the average of the y-coordinates of the two endpoints.",
+              "timing_and_cue": "Step 4: Use the midpoint formula to check if a point lies exactly halfway between two endpoints.",
+              "easy_analogy": "Like meeting a friend at the exact halfway tea stall between your house and school."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Finding the straight-line distance between two GPS locations on Google Maps is just like using the Pythagorean theorem when walking diagonally across a square park instead of taking the pavement edges.",
+            "simple_rule_of_thumb": "Distance squared is the sum of horizontal distance squared and vertical distance squared.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

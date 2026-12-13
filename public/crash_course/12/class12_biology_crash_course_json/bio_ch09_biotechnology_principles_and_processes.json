@@ -1,0 +1,917 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Biotechnology : Principles and Processes",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo109.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-20",
+          "2026-12-21",
+          "2026-12-22"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Restriction Endonucleases & Palindromes",
+          "Gel Electrophoresis & Elution",
+          "pBR322 & Insertional Inactivation",
+          "Ti Plasmid & Competent Host",
+          "PCR Amplification (Taq Polymerase)",
+          "Stirred-Tank Bioreactors & Downstream Processing"
+        ],
+        "summary_60s": [
+          "• Modern biotechnology rests on two core pillars: genetic engineering (altering DNA/RNA chemistry and introducing into hosts) and bioprocess engineering (maintaining sterile conditions for large-scale growth).",
+          "• Restriction endonucleases (molecular scissors) inspect DNA, recognise specific 4–8 bp palindromic sequences (e.g., EcoRI recognises 5'→3' GAATTC and cuts between G and A), and generate sticky ends for DNA ligase.",
+          "• Gel electrophoresis separates negatively charged DNA fragments by size through an agarose matrix toward the anode; bands stained with ethidium bromide glow bright orange under UV light and are extracted by elution.",
+          "• Cloning vectors (like pBR322 or disarmed Ti plasmid) require an origin of replication (ori), selectable markers (ampᴿ, tetᴿ, or β-galactosidase insertional inactivation), and single cloning sites.",
+          "• Competent bacterial hosts take up rDNA via Ca²⁺ treatment and 42°C heat shock; plant cells use biolistics (gene gun) or Ti plasmid, while animal cells use micro-injection or disarmed retroviruses.",
+          "• rDNA processes follow a strict sequence: DNA isolation (lysozyme/cellulase/chitinase + chilled ethanol spooling) → restriction digestion → PCR amplification (Taq polymerase) → host insertion → bioreactor culturing (100–1000 L) → downstream processing."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the palindromic nucleotide sequence recognised by EcoRI and mark the exact site where it cuts both strands.",
+            "answer": "5'→3': G↓AATTC and 3'→5': CTTAA↑G. EcoRI cuts between G and A on both strands, producing overhanging single-stranded sticky ends.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct 5'→3' and 3'→5' GAATTC/CTTAAG sequence; 1 mark for showing cleavage between G and A."
+          },
+          {
+            "question": "Why do DNA fragments move toward the anode during agarose gel electrophoresis, and how are they visualised?",
+            "answer": "DNA is negatively charged due to phosphate groups, so it migrates toward the positive electrode (anode) under an electric field. Fragments are stained with ethidium bromide and exposed to UV radiation to appear as bright orange bands.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for negative charge → anode; 1 mark for ethidium bromide + UV light → bright orange bands."
+          },
+          {
+            "question": "How does insertional inactivation of the β-galactosidase gene help distinguish recombinant colonies from non-recombinant colonies?",
+            "answer": "Insertion of foreign DNA into the β-galactosidase coding sequence inactivates the enzyme. In the presence of a chromogenic substrate, non-recombinants (intact enzyme) form blue colonies, whereas recombinants produce no colour (white colonies).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for inactivation of β-galactosidase; 1 mark for blue (non-recombinant) vs colourless/white (recombinant)."
+          },
+          {
+            "question": "Name the bacterium from which Taq polymerase is isolated and state why it is essential for PCR.",
+            "answer": "Taq polymerase is isolated from the thermophilic bacterium Thermus aquaticus. It remains active at high temperatures (about 94°C) required for denaturation of double-stranded DNA during PCR cycles.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Thermus aquaticus; 1 mark for thermostability during high-temperature denaturation."
+          },
+          {
+            "question": "State the role of (a) lysozyme, (b) chitinase, and (c) chilled ethanol in DNA isolation.",
+            "answer": "(a) Lysozyme digests bacterial cell walls, (b) chitinase digests fungal cell walls, and (c) chilled ethanol precipitates purified DNA out of solution as fine threads for spooling.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for lysozyme (bacteria) and chitinase (fungi); 1 mark for chilled ethanol precipitation."
+          },
+          {
+            "question": "How does a sparged stirred-tank bioreactor improve oxygen availability compared to a simple stirred-tank bioreactor?",
+            "answer": "In a sparged stirred-tank bioreactor, sterile air is bubbled directly through the culture medium, dramatically increasing the surface area for oxygen transfer.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for bubbling sterile air; 1 mark for increased surface area for oxygen transfer."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nBiotech[\"Biotechnology Principles and Processes\"]\nBiotech --> Mod1[\"Module 1: Principles, Restriction Enzymes & Gel Electrophoresis\"]\nBiotech --> Mod2[\"Module 2: Cloning Vectors, Selectable Markers & Host\"]\nBiotech --> Mod3[\"Module 3: rDNA Workflow, PCR, Bioreactors & Downstream Processing\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Principles of Biotechnology, Restriction Enzymes & Gel Electrophoresis",
+          "description": "Core principles of genetic and bioprocess engineering, Cohen-Boyer 1972 rDNA milestone, nomenclature and action of restriction endonucleases, palindromic sequences, and separation of DNA fragments by agarose gel electrophoresis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "EFB definition and two core techniques: Genetic engineering and Bioprocess engineering",
+            "Origin of replication (ori) and Cohen-Boyer (1972) first recombinant DNA",
+            "Restriction endonucleases: naming convention (EcoRI), Hind II, exonucleases vs endonucleases",
+            "Palindromic DNA sequences and sticky-end ligation via DNA ligase",
+            "Agarose gel electrophoresis, ethidium bromide staining, UV visualisation, and elution"
+          ],
+          "subtopics": [
+            "9.1 Principles of Biotechnology: Genetic engineering vs Bioprocess engineering",
+            "Advantages of rDNA over traditional hybridisation; three basic steps of GMO creation",
+            "9.2.1 Restriction Enzymes: Discovery (1963, Hind II) and naming rules (EcoRI)",
+            "Action of restriction endonucleases on palindromic sequences and sticky end formation",
+            "Separation and isolation of DNA fragments: Gel electrophoresis and elution"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biotechnology (EFB Definition)",
+              "definition": "The integration of natural science and organisms, cells, parts thereof, and molecular analogues for products and services.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Genetic Engineering",
+              "definition": "Techniques to alter the chemistry of genetic material (DNA and RNA), to introduce these into host organisms and thus change the phenotype of the host organism.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Bioprocess Engineering",
+              "definition": "Maintenance of sterile (microbial contamination-free) ambience in chemical engineering processes to enable growth of only the desired microbe or eukaryotic cell in large quantities for manufacturing products like antibiotics, vaccines, and enzymes.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Palindrome in DNA",
+              "definition": "A sequence of base pairs that reads the same on the two strands when orientation of reading is kept the same (e.g., 5'→3' GAATTC on both strands).",
+              "si_units": "bp (base pairs)"
+            },
+            {
+              "concept": "Elution",
+              "definition": "The step in which separated bands of DNA are cut out from the agarose gel and extracted from the gel piece for constructing recombinant DNA.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Traditional hybridisation introduces only the desired gene → Correction: Traditional hybridisation often includes undesirable genes along with desired genes; genetic engineering isolates and transfers only desirable genes.",
+            "Misconception: Word palindromes (like MALAYALAM) and DNA palindromes are read on a single strand → Correction: DNA palindromes read the same on opposite complementary strands when orientation (5'→3' or 3'→5') is kept the same.",
+            "Misconception: Restriction enzymes cut at the exact centre of the palindrome → Correction: Most restriction endonucleases cut a little away from the centre of the palindrome site, between the same two bases on opposite strands, leaving sticky ends.",
+            "Misconception: Pure DNA bands are directly visible in agarose gel under normal light → Correction: DNA fragments require staining with ethidium bromide and exposure to UV radiation to appear as bright orange bands."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q2",
+              "problem": "Make a chart (with diagrammatic representation) showing a restriction enzyme, the substrate DNA on which it acts, the site at which it cuts DNA and the product it produces.",
+              "given": "Restriction enzyme: EcoRI (from Escherichia coli RY 13); Substrate DNA: double-stranded DNA containing the 6 bp recognition sequence 5'→3' GAATTC.",
+              "formula": "EcoRI cleaves the phosphodiester bond between G and A on both strands within the 5'→3' GAATTC palindrome.",
+              "substitution": "Top strand: 5'-G|AATTC-3' and Bottom strand: 3'-CTTAA|G-5'.",
+              "calculation": "Cleavage produces two fragments with complementary single-stranded 4-base overhangs (5'-AATT-3').",
+              "finalAnswer": "EcoRI cuts between G and A on both strands of 5'-GAATTC-3' / 3'-CTTAAG-5', yielding sticky ends (5'-AATT-3' overhangs) that can hydrogen-bond and be joined by DNA ligase.",
+              "unit": "bp",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram showing EcoRI recognition site 5'-GAATTC-3' / 3'-CTTAAG-5' with vertical arrows between G and A on both strands, separating into two fragments with 5'-AATT-3' sticky ends."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q3",
+              "problem": "From what you have learnt, can you tell whether enzymes are bigger or DNA is bigger in molecular size? How did you know?",
+              "given": "DNA is the macromolecular genetic material containing thousands of genes, whereas enzymes are protein catalysts encoded by individual genes.",
+              "formula": "Central Dogma relationship: One gene (a segment of DNA) codes for one polypeptide/enzyme.",
+              "substitution": "A single DNA molecule contains numerous genes, each typically hundreds to thousands of base pairs long, coding for much shorter polypeptide chains.",
+              "calculation": "Since an entire chromosome/DNA molecule houses many genes and each enzyme is synthesised from only a small specific segment (gene) of DNA, DNA has a far larger molecular size.",
+              "finalAnswer": "DNA is bigger in molecular size than enzymes, because a single DNA molecule contains many genes, whereas each enzyme is a protein encoded by just one specific gene segment of DNA.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column comparison table contrasting DNA (entire genome, millions of bp, megadaltons) vs Enzyme (single gene product, folded polypeptide, kilodaltons)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q5",
+              "problem": "Do eukaryotic cells have restriction endonucleases? Justify your answer.",
+              "given": "Restriction endonucleases are part of the prokaryotic defence mechanism (restriction-modification system) against bacteriophages.",
+              "formula": "Prokaryotes protect their own DNA via methylation and cleave foreign phage DNA using restriction endonucleases.",
+              "substitution": "Eukaryotic cells possess nuclear membranes and different defence mechanisms (such as RNA interference and immune systems) and do not naturally synthesise restriction endonucleases.",
+              "calculation": "All known restriction endonucleases (over 900) have been isolated exclusively from over 230 strains of bacteria.",
+              "finalAnswer": "No, eukaryotic cells do not have restriction endonucleases. These enzymes occur naturally only in prokaryotes (bacteria) as a defence mechanism to restrict bacteriophage growth.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Prokaryotes vs Eukaryotes for presence of restriction endonucleases, methylation protection, and viral defence mechanism."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q7",
+              "problem": "Collect 5 examples of palindromic DNA sequences by consulting your teacher. Better try to create a palindromic sequence by following base-pair rules.",
+              "given": "Base-pairing rules: A pairs with T, and G pairs with C; palindrome reads identically in 5'→3' direction on both strands.",
+              "formula": "If strand 1 (5'→3') is X₁X₂X₃Y₃Y₂Y₁, then Y₁ must be complementary to X₁, Y₂ to X₂, and Y₃ to X₃.",
+              "substitution": "Applying complementarity: (1) 5'-GAATTC-3', (2) 5'-GGATCC-3', (3) 5'-AAGCTT-3', (4) 5'-CTGCAG-3', (5) 5'-GTCGAC-3'.",
+              "calculation": "Verifying EcoRI: 5'-GAATTC-3' pairs with 3'-CTTAAG-5', which read 5'→3' is also GAATTC.",
+              "finalAnswer": "Five palindromic sequences (5'→3' / 3'→5'): 1. GAATTC / CTTAAG (EcoRI), 2. GGATCC / CCTAGG (BamHI), 3. AAGCTT / TTCGAA (HindIII), 4. CTGCAG / GACGTC (PstI), 5. GTCGAC / CAGCTG (SalI).",
+              "unit": "bp",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table listing 5 palindromic 6-bp sequences with their 5'→3' top strand, 3'→5' bottom strand, and corresponding restriction enzyme."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "NCERT Exercise Q12",
+              "problem": "Discuss with your teacher and find out how to distinguish between (a) Plasmid DNA and Chromosomal DNA, (b) RNA and DNA, (c) Exonuclease and Endonuclease.",
+              "given": "Three pairs of molecular biology entities from Chapter 9.",
+              "formula": "Structural and functional comparison across size, location, sugar/bases, and cleavage site.",
+              "substitution": "(a) Plasmid: circular, extra-chromosomal, autonomously replicating; Chromosomal DNA: linear/large, main genome. (b) RNA: ribose sugar, uracil, single-stranded; DNA: deoxyribose, thymine, double-stranded. (c) Exonuclease: removes nucleotides from ends; Endonuclease: cuts at specific internal sites.",
+              "calculation": "Each pair is distinguished by clear structural and functional criteria.",
+              "finalAnswer": "(a) Plasmid DNA is small, circular, extra-chromosomal and replicates autonomously; chromosomal DNA is large and carries essential genomic genes. (b) RNA has ribose sugar and uracil (usually ss); DNA has deoxyribose and thymine (usually ds). (c) Exonucleases remove nucleotides from DNA ends; endonucleases cut at specific internal positions.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three-part comparison table contrasting Plasmid vs Chromosomal DNA, RNA vs DNA, and Exonuclease vs Endonuclease."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Explain the naming convention of the restriction enzyme EcoRI.",
+              "answer": "'E' comes from the genus Escherichia, 'co' from the species coli, 'R' from the strain RY 13, and Roman numeral 'I' indicates the order in which the enzyme was isolated from that strain.",
+              "marks": 2
+            },
+            {
+              "question": "Why is it necessary to cut both the vector DNA and the source DNA with the same restriction enzyme?",
+              "answer": "Cutting both with the same restriction enzyme generates complementary sticky ends with identical overhanging sequences, allowing them to hydrogen-bond and be joined by DNA ligase to form recombinant DNA.",
+              "marks": 2
+            },
+            {
+              "question": "In an agarose gel electrophoresis run (Figure 9.3), lane 1 shows one band near the well while lanes 2–4 show multiple bands farther down. Which lane contains undigested DNA and why?",
+              "answer": "Lane 1 contains undigested DNA because intact plasmid/genomic DNA is large and moves very slowly through the agarose pores, remaining near the wells, whereas digested smaller fragments migrate farther toward the anode.",
+              "marks": 2
+            },
+            {
+              "question": "Who constructed the first artificial recombinant DNA molecule in 1972 and which organism's plasmid was used?",
+              "answer": "Stanley Cohen and Herbert Boyer constructed the first artificial recombinant DNA in 1972 by linking an antibiotic resistance gene with a native plasmid of Salmonella typhimurium and transferring it into E. coli.",
+              "marks": 2
+            },
+            {
+              "question": "Why can an alien piece of DNA not multiply on its own inside a host cell unless linked to a vector or chromosome?",
+              "answer": "Multiplication requires an origin of replication (ori) sequence to initiate DNA replication; an unlinked alien DNA lacks ori and therefore cannot replicate in host progeny cells.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Can state the EFB definition of biotechnology and contrast genetic engineering with bioprocess engineering.",
+            "Can decode any restriction enzyme name (e.g., EcoRI, Hind II) and identify palindromic cleavage sites.",
+            "Can explain why DNA moves toward the anode, how agarose sieving resolves fragments by size, and how ethidium bromide + UV + elution work."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a Master Chef uses precise kitchen knives to chop vegetables into perfect curry pieces and stitching needles to join them, molecular biologists use restriction enzymes to cut DNA and DNA ligase to stitch them together. Think of gel electrophoresis as a security screening conveyor belt where smaller baggage moves faster than bulky suitcases.",
+            "simple_rule_of_thumb": "Restriction enzymes cut palindromes to leave sticky ends, and electric fields push smaller DNA fragments further through agarose gel.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "EFB definition and two core techniques: Genetic engineering and Bioprocess engineering",
+              "diagram_title": "Two Pillars of Biotechnology",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nEFB[\"European Federation of Biotechnology\"]\nEFB --> GE[\"Genetic Engineering: Altering DNA/RNA chemistry\"]\nEFB --> BE[\"Bioprocess Engineering: Sterile maintenance for microbes\"]",
+              "what_to_explain": "We see the dual pillars proposed by the EFB that govern all modern industrial biotechnology.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like mixing the right software code (genetic engineering) and running it on a secure cloud server farm (bioprocess engineering).",
+              "search_image_query": "genetic engineering bioprocess engineering",
+              "search_video_query": "animated short video biotechnology principles and processes"
+            },
+            {
+              "concept_title": "Origin of replication (ori) and Cohen-Boyer (1972) first recombinant DNA",
+              "diagram_title": "Cohen-Boyer Experiment Milestone",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nAntibioticResist[\"Antibiotic Resistance Gene\"]\nPlasmid[\"Native Plasmid\"]\nCB[\"Cohen-Boyer 1972\"]\nAntibioticResist --> CB\nPlasmid --> CB\nCB --> Recomb[\"First Recombinant DNA molecule\"]",
+              "what_to_explain": "This shows how antibiotic resistance genes were first spliced into plasmids by Stanley Cohen and Herbert Boyer in 1972.",
+              "timing_and_cue": "Step 1: Highlight the origin of replication site",
+              "easy_analogy": "Like plugging a foreign SIM card into a smartphone and making it work seamlessly.",
+              "search_image_query": "cohen boyer recombinant dna experiment",
+              "search_video_query": "animated short video cohen boyer experiment"
+            },
+            {
+              "concept_title": "Restriction endonucleases: naming convention (EcoRI), Hind II, exonucleases vs endonucleases",
+              "diagram_title": "Action of Nucleases",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Exonucleases | Endonucleases\nPosition | Cuts at DNA ends | Cuts at specific internal sites\nSpecificity | Non-specific degradation | Highly sequence-specific recognition\nExample | Bal31 | EcoRI, HindII",
+              "what_to_explain": "Notice how exonucleases chew from the edges, whereas endonucleases act like precision laser cutters inside the DNA strand.",
+              "timing_and_cue": "Step 2: Contrast internal cutting vs edge trimming",
+              "easy_analogy": "Exonucleases trim the frayed edges of a paper sheet, while endonucleases punch out a precise star stamp from the middle.",
+              "search_image_query": "restriction endonuclease mechanism",
+              "search_video_query": "animated short video restriction enzymes"
+            },
+            {
+              "concept_title": "Palindromic DNA sequences and sticky-end ligation via DNA ligase",
+              "diagram_title": "EcoRI Palindrome and Sticky Ends",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nDNA5[\"5' -- GAATTC -- 3'\"]\nDNA3[\"3' -- CTTAAG -- 5'\"]\nCut[\"EcoRI cuts between G and A\"]\nDNA5 --> Cut\nDNA3 --> Cut\nCut --> Sticky[\"Sticky Ends: AATT overhangs generated\"]",
+              "what_to_explain": "Observe how the 5' to 3' sequence reads identical on both strands, creating sticky overhangs ready for ligation.",
+              "timing_and_cue": "Step 3: Point out the symmetrical palindrome spelling",
+              "easy_analogy": "Like a puzzle piece with matching interlocking tabs that fit only with its exact counterpart.",
+              "search_image_query": "palindromic DNA sequence EcoRI",
+              "search_video_query": "animated short video palindromic sequences sticky ends"
+            },
+            {
+              "concept_title": "Agarose gel electrophoresis, ethidium bromide staining, UV visualisation, and elution",
+              "diagram_title": "Gel Electrophoresis Separation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nWells[\"DNA loaded at Cathode (-)\"]\nField[\"Electric Field Applied\"]\nAgarose[\"Agarose Gel Matrix\"]\nAnode[\"Smaller fragments run faster to Anode (+)\"]\nWells --> Field\nField --> Agarose\nAgarose --> Anode",
+              "what_to_explain": "Here negative DNA runs toward the positive terminal, separating by size so smaller pieces outrun larger ones.",
+              "timing_and_cue": "Step 1: Trace the migration from negative cathode to positive anode",
+              "easy_analogy": "Like a crowded obstacle race where small kids slip through quickly while adults get stuck behind barriers.",
+              "search_image_query": "agarose gel electrophoresis setup",
+              "search_video_query": "animated short video gel electrophoresis"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Cloning Vectors, Selectable Markers & Competent Host",
+          "description": "Features of cloning vectors (ori, selectable markers, cloning sites), detailed map of pBR322, antibiotic selection vs insertional inactivation of β-galactosidase, Ti plasmid and retroviral vectors, and methods of introducing rDNA into bacterial, plant, and animal hosts.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Essential features of a cloning vector: ori, selectable marker, and single cloning sites",
+            "pBR322 architecture: ampᴿ, tetᴿ, rop, and restriction sites (BamHI, SalI, PstI, PvuI, EcoRI, ClaI, HindIII, PvuII)",
+            "Insertional inactivation of β-galactosidase (blue-white screening)",
+            "Disarmed Ti plasmid of Agrobacterium tumifaciens and disarmed retroviruses",
+            "Competent host preparation (Ca²⁺ + 42°C heat shock), micro-injection, and biolistics (gene gun)"
+          ],
+          "subtopics": [
+            "9.2.2 Cloning Vectors: Plasmids, bacteriophages, and copy number control",
+            "Structure and working of E. coli cloning vector pBR322",
+            "Alternative selectable markers: Insertional inactivation of β-galactosidase",
+            "Vectors for cloning genes in plants (Ti plasmid) and animals (retroviruses)",
+            "9.2.3 Competent Host: Chemical competence, heat shock, micro-injection, and gene gun"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Origin of Replication (ori)",
+              "definition": "A specific DNA sequence from where replication starts; any piece of DNA linked to it can replicate within host cells, and it also controls the copy number of the linked DNA.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Selectable Marker",
+              "definition": "A gene on a cloning vector that helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Transformation",
+              "definition": "A procedure through which a piece of DNA is introduced into a host bacterium.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Insertional Inactivation",
+              "definition": "Inactivation of a gene (such as the β-galactosidase coding sequence) caused by insertion of recombinant DNA within its coding region, used to differentiate recombinants (colourless colonies) from non-recombinants (blue colonies).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Biolistics (Gene Gun)",
+              "definition": "A vectorless gene transfer method suitable for plants in which cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: A vector should have multiple recognition sites for the same restriction enzyme → Correction: A vector should have very few, preferably a single recognition site for commonly used restriction enzymes; multiple sites fragment the vector and complicate cloning.",
+            "Misconception: In pBR322, inserting foreign DNA at BamHI destroys ampicillin resistance → Correction: BamHI and SalI lie inside the tetracycline resistance gene (tetᴿ), so recombinants lose tetracycline resistance while retaining ampicillin resistance (ampᴿ).",
+            "Misconception: Blue colonies on chromogenic substrate contain the recombinant plasmid → Correction: Blue colonies have intact β-galactosidase (no insert = non-recombinant); recombinant colonies have an inactivated gene and remain colourless/white.",
+            "Misconception: DNA easily crosses the bacterial plasma membrane on its own → Correction: DNA is hydrophilic and cannot pass through hydrophobic cell membranes without making cells competent using divalent cations (Ca²⁺) and heat shock at 42°C."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q8",
+              "problem": "Can you recall meiosis and indicate at what stage a recombinant DNA is made?",
+              "given": "In nature, genetic recombination (crossing over) occurs during meiosis in sexually reproducing eukaryotes.",
+              "formula": "Crossing over between non-sister chromatids of homologous chromosomes occurs during pachytene of Prophase I.",
+              "substitution": "During pachytene, the enzyme recombinase mediates exchange of genetic segments between homologous chromosomes, forming natural recombinant DNA.",
+              "calculation": "Meiosis I → Prophase I → Pachytene stage.",
+              "finalAnswer": "Natural recombinant DNA is formed during the pachytene stage of Prophase I of Meiosis I via crossing over mediated by recombinase.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Meiosis I → Prophase I → Leptotene → Zygotene (synapsis) → Pachytene (crossing over / recombinant DNA formation) → Diplotene → Diakinesis."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q9",
+              "problem": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker?",
+              "given": "Dual-antibiotic plating (e.g., ampicillin + tetracycline on pBR322) is cumbersome; an alternative uses a reporter enzyme such as β-galactosidase.",
+              "formula": "Insertional inactivation: Foreign DNA inserted into the reporter gene abolishes enzyme activity.",
+              "substitution": "When plated on medium with a chromogenic substrate, non-recombinants (active β-galactosidase) produce blue colonies; recombinants (inactivated β-galactosidase) produce colourless colonies.",
+              "calculation": "Thus, antibiotic resistance selects transformants while the reporter enzyme differentiates recombinants from non-recombinants in a single step.",
+              "finalAnswer": "A reporter enzyme gene (like lacZ coding for β-galactosidase) acts as an insertional inactivation marker: foreign DNA insertion disrupts enzyme synthesis, yielding colourless recombinant colonies against blue non-recombinant colonies on a chromogenic substrate.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Decision flowchart for β-galactosidase screening: Plasmid without insert → active enzyme → blue colony (non-recombinant); Plasmid with insert → insertional inactivation → white/colourless colony (recombinant)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "NCERT Exercise Q10(a)",
+              "problem": "Describe briefly: (a) Origin of replication.",
+              "given": "Feature (i) of cloning vectors on NCERT page 169 (PDF page 9).",
+              "formula": "ori = initiation site for DNA replication + copy number regulator.",
+              "substitution": "Any alien DNA linked to ori replicates inside the host cell; high-copy-number ori yields many copies of target DNA.",
+              "calculation": "Essential for cloning and maintaining foreign DNA across cell divisions.",
+              "finalAnswer": "Origin of replication (ori) is a specific DNA sequence where replication begins. Any alien DNA linked to ori can replicate inside the host cell, and ori also controls the copy number of the linked DNA.",
+              "unit": "N/A",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Circular map of pBR322 highlighting ori, rop, ampᴿ (PstI, PvuI), tetᴿ (BamHI, SalI), and EcoRI/ClaI/HindIII/PvuII sites."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "If a foreign DNA is ligated at the BamHI site of pBR322, how will you distinguish recombinant transformants from non-recombinant transformants?",
+              "answer": "First plate all cells on ampicillin-containing medium to select transformants. Then replica-plate onto tetracycline-containing medium: recombinants grow only on ampicillin (tetᴿ inactivated), whereas non-recombinants grow on both ampicillin and tetracycline.",
+              "marks": 3
+            },
+            {
+              "question": "What is the role of the 'rop' gene in the cloning vector pBR322?",
+              "answer": "The 'rop' gene codes for the proteins involved in the replication of the pBR322 plasmid.",
+              "marks": 1
+            },
+            {
+              "question": "How has the Ti plasmid of Agrobacterium tumifaciens been modified for use in plant genetic engineering?",
+              "answer": "The tumor-inducing (Ti) plasmid has been disarmed so it is no longer pathogenic (does not cause crown gall tumors) to plants, while retaining its T-DNA transfer mechanism to deliver genes of interest into plant cells.",
+              "marks": 2
+            },
+            {
+              "question": "Describe the steps to make E. coli cells competent to take up recombinant DNA.",
+              "answer": "Treat E. coli cells with a specific concentration of a divalent cation such as calcium (Ca²⁺) to increase cell-wall pore permeability, incubate cells with rDNA on ice, apply a brief heat shock at 42°C, and place them back on ice.",
+              "marks": 3
+            },
+            {
+              "question": "Name one vectorless method each for introducing alien DNA into (a) plant cells and (b) animal cells.",
+              "answer": "(a) Plant cells: Biolistics (gene gun) using DNA-coated gold or tungsten microparticles. (b) Animal cells: Micro-injection directly into the nucleus.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Can draw and label pBR322 with ori, rop, ampᴿ, tetᴿ, and all 8 restriction sites.",
+            "Can explain both antibiotic replica-plating and β-galactosidase insertional inactivation.",
+            "Can match host types (bacteria, plants, animals) to their appropriate gene delivery methods."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a cloning vector as a reliable auto-rickshaw that ferries a foreign passenger (gene of interest) safely into a host cell colony. Selectable markers act like color-coded security badges that instantly tell you who has paid the entry fee and who hasn't.",
+            "simple_rule_of_thumb": "A vector must have an ori, a selectable marker, and unique cloning sites to successfully breed recombinant DNA.",
+            "board_flow": "Step 1 Vector Blueprint -> Step 2 Selection Rules -> Step 3 Host Integration"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Essential features of a cloning vector: ori, selectable marker, and single cloning sites",
+              "diagram_title": "Core Vector Requirements",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nVec[\"Cloning Vector\"]\nVec --> Ori[\"1. Origin of Replication (ori): Controls copy number\"]\nVec --> Mark[\"2. Selectable Marker: Identifies transformants\"]\nVec --> Site[\"3. Unique Cloning Sites: Where foreign DNA inserts\"]",
+              "what_to_explain": "These three pillars make any plasmid a successful molecular delivery vehicle.",
+              "timing_and_cue": "Step 1: Enumerate the triad of vector design",
+              "easy_analogy": "Like a delivery truck requiring an engine ignition (ori), an ID badge (selectable marker), and a cargo hold (cloning site).",
+              "search_image_query": "essential features cloning vector",
+              "search_video_query": "animated short video cloning vectors"
+            },
+            {
+              "concept_title": "pBR322 architecture: ampᴿ, tetᴿ, rop, and restriction sites (BamHI, SalI, PstI, PvuI, EcoRI, ClaI, HindIII, PvuII)",
+              "diagram_title": "pBR322 Plasmid Map",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "svg_pBR322_map",
+              "what_to_explain": "This circular map of pBR322 details antibiotic resistance genes ampR and tetR along with strategic restriction enzyme cleavage sites.",
+              "timing_and_cue": "Step 2: Inspect the antibiotic resistance zones",
+              "easy_analogy": "Like a well-zoned housing society with specific designated parking slots for different vehicles.",
+              "search_image_query": "pBR322 plasmid map detailed",
+              "search_video_query": "animated short video pbr322 structure"
+            },
+            {
+              "concept_title": "Insertional inactivation of β-galactosidase (blue-white screening)",
+              "diagram_title": "Blue-White Colony Selection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Colony Type | Insert Present? | Enzyme Status | Chromogenic Substrate Reaction\nBlue Colony | No Insert (Non-recombinant) | Active beta-galactosidase | Converts X-gal to blue dye\nWhite Colony | Yes Insert (Recombinant) | Inactivated beta-galactosidase | Cannot convert X-gal, remains colorless",
+              "what_to_explain": "Notice how successful gene insertion disrupts the enzyme, turning potential blue colonies into clear white survivors.",
+              "timing_and_cue": "Step 3: Compare color outputs to verify recombinant success",
+              "easy_analogy": "Like a traffic light turning red when a blockage occurs in the pipeline.",
+              "search_image_query": "blue white screening mechanism",
+              "search_video_query": "animated short video insertional inactivation"
+            },
+            {
+              "concept_title": "Disarmed Ti plasmid of Agrobacterium tumifaciens and disarmed retroviruses",
+              "diagram_title": "Natural Genetic Engineers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nAgro[\"Agrobacterium tumifaciens\"]\nTi[\"Ti Plasmid\"]\nDisarm[\"Remove oncogenes/tumor genes\"]\nCargo[\"Insert foreign gene of interest\"]\nAgro --> Ti --> Disarm --> Cargo",
+              "what_to_explain": "We convert plant pathogens into safe delivery couriers by stripping away their disease-causing genes.",
+              "timing_and_cue": "Step 1: Show the transformation from pathogen to peaceful courier",
+              "easy_analogy": "Like stripping weapons from a tank and converting it into a peaceful tractor for farming.",
+              "search_image_query": "disarmed Ti plasmid agrobacterium",
+              "search_video_query": "animated short video ti plasmid vector"
+            },
+            {
+              "concept_title": "Competent host preparation (Ca²⁺ + 42°C heat shock), micro-injection, and biolistics (gene gun)",
+              "diagram_title": "Host Delivery Techniques",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Target Cell Type | Mechanism of Entry\nHeat Shock (Ca²⁺) | Bacterial cells | Divalent calcium ions neutralize repulsion; 42°C creates thermal imbalance\nMicro-injection | Animal cells | Direct glass needle injection into nucleus\nBiolistics (Gene Gun) | Plant cells | High-velocity gold/tungsten micro-particles coated with DNA",
+              "what_to_explain": "Different cells need different keys; bacteria take up DNA through thermal shocks while plant walls require high-speed bullet bombardment.",
+              "timing_and_cue": "Step 2: Contrast chemical vs physical gene transfer",
+              "easy_analogy": "Like slipping a letter under a cracked door vs firing a message capsule through a window with a slingshot.",
+              "search_image_query": "biolistics gene gun microinjection",
+              "search_video_query": "animated short video gene gun microinjection"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Processes of rDNA Technology: Isolation, PCR, Bioreactors & Downstream Processing",
+          "description": "End-to-end workflow of recombinant DNA technology: pure DNA isolation and spooling, PCR amplification cycles with Taq polymerase, heterologous protein expression, continuous culture and stirred-tank bioreactors, and downstream processing.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Stepwise DNA isolation: lysozyme, cellulase, chitinase, RNase, protease, and chilled ethanol spooling",
+            "PCR amplification: Denaturation, Annealing, Extension using primers and Taq polymerase (approx. 10⁹ copies)",
+            "Recombinant protein expression and continuous culture system (log/exponential phase)",
+            "Simple vs Sparged stirred-tank bioreactors (100–1000 L) and control systems",
+            "Downstream processing: separation, purification, formulation, clinical trials, and quality control"
+          ],
+          "subtopics": [
+            "9.3.1 Isolation of Genetic Material (DNA) and Spooling",
+            "9.3.2 Cutting of DNA at Specific Locations & Ligation",
+            "9.3.3 Amplification of Gene of Interest using PCR (30 cycles → ~1 billion copies)",
+            "9.3.4 Insertion of rDNA into Host & 9.3.5 Obtaining Foreign Gene Product (Bioreactors)",
+            "9.3.6 Downstream Processing and Quality Control"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Polymerase Chain Reaction (PCR)",
+              "definition": "An in vitro technique to synthesise multiple copies of a gene or DNA of interest using two sets of primers and a thermostable DNA polymerase (Taq polymerase) through repeated cycles of denaturation, annealing, and extension.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Recombinant Protein",
+              "definition": "Any protein-encoding gene expressed in a heterologous host organism.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Bioreactor",
+              "definition": "A large vessel (100–1000 litres) in which raw materials are biologically converted into specific products, individual enzymes, etc., using microbial, plant, animal, or human cells under optimal growth conditions.",
+              "si_units": "L (litres)"
+            },
+            {
+              "concept": "Downstream Processing",
+              "definition": "The collective series of processes—including separation, purification, formulation with preservatives, clinical trials, and strict quality control testing—that a biosynthetic product undergoes before marketing.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Spooling",
+              "definition": "The removal of purified DNA threads precipitated after adding chilled ethanol to the suspension.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Misconception: Normal E. coli DNA polymerase can be used in PCR → Correction: Normal DNA polymerase denatures at high temperatures (~94°C); PCR requires thermostable Taq polymerase from Thermus aquaticus.",
+            "Misconception: In DNA isolation, chilled ethanol dissolves DNA → Correction: DNA is insoluble in chilled ethanol, so adding chilled ethanol precipitates purified DNA out of solution as fine threads.",
+            "Misconception: Bioreactors only maintain temperature and pH → Correction: A stirred-tank bioreactor integrates agitator, oxygen delivery, foam control, temperature control, pH control systems, and sampling ports.",
+            "Misconception: Once protein is produced in a bioreactor, it is ready for sale → Correction: Downstream processing (separation, purification, preservative formulation, clinical trials, and QC testing) is mandatory before marketing."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q6",
+              "problem": "Besides better aeration and mixing properties, what other advantages do stirred tank bioreactors have over shake flasks?",
+              "given": "Shake flasks are small-volume laboratory vessels, whereas stirred-tank bioreactors process 100–1000 L cultures.",
+              "formula": "Bioreactor advantages = large scale + automated control systems + periodic sampling.",
+              "substitution": "Stirred-tank bioreactors include (1) temperature control system, (2) pH control system, (3) foam control system, (4) oxygen delivery system, (5) steam sterilisation, and (6) sampling ports for periodic withdrawal.",
+              "calculation": "These systems keep cells in their physiologically most active log/exponential phase for higher yield.",
+              "finalAnswer": "Beyond better aeration and mixing, stirred-tank bioreactors provide large-volume capacity (100–1000 L), automated temperature, pH, and foam control systems, steam sterilisation, and sampling ports to withdraw small culture volumes periodically.",
+              "unit": "L",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram of simple stirred-tank bioreactor showing motor, acid/base pH control, steam sterilisation inlet, foam breaker, flat-bladed impeller, culture broth, and sterile air sparger."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "NCERT Exercise Q10(b) & (c)",
+              "problem": "Describe briefly: (b) Bioreactors, (c) Downstream processing.",
+              "given": "Large-scale production and post-biosynthetic purification stages of rDNA technology (NCERT page 174–175, PDF pages 14–15).",
+              "formula": "Bioreactor (100–1000 L optimal biosynthesis) → Downstream processing (separation + purification + formulation + clinical trials + QC).",
+              "substitution": "Bioreactors convert raw materials biologically into specific proteins/enzymes; downstream processing purifies and tests the product before marketing.",
+              "calculation": "Both steps vary by product and are essential for commercial biopharmaceuticals.",
+              "finalAnswer": "(b) Bioreactors are 100–1000 L vessels providing optimal temperature, pH, substrate, salts, vitamins, and oxygen for large-scale conversion of raw materials into desired products. (c) Downstream processing comprises separation, purification, formulation with preservatives, clinical trials, and quality control testing before marketing.",
+              "unit": "L",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Bioreactor biosynthesis → Separation → Purification → Formulation with preservatives → Clinical trials → Quality control testing → Marketed product."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "NCERT Exercise Q11(a), (b) & (c)",
+              "problem": "Explain briefly: (a) PCR, (b) Restriction enzymes and DNA, (c) Chitinase.",
+              "given": "Three core terms from rDNA tools and processes.",
+              "formula": "(a) PCR amplification N = N₀ × 2ⁿ for n = 30 cycles → ~10⁹ copies; (b) Restriction enzymes cut dsDNA at palindromes; (c) Chitinase hydrolyses fungal cell wall chitin.",
+              "substitution": "For n = 30 cycles starting from 1 dsDNA copy: 2³⁰ = 1,073,741,824 ≈ 1 billion copies.",
+              "calculation": "2³⁰ ≈ 1.07 × 10⁹ copies.",
+              "finalAnswer": "(a) PCR amplifies a gene of interest in vitro up to ~1 billion copies in 30 cycles via denaturation, primer annealing, and extension using Taq polymerase. (b) Restriction enzymes cut dsDNA at specific palindromic sites to create sticky ends for rDNA. (c) Chitinase is an enzyme used to digest fungal cell walls to release DNA during isolation.",
+              "unit": "copies",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "PCR cycle diagram showing 1. Denaturation (heat separates 5'→3' and 3'→5' strands), 2. Annealing (primers bind), 3. Extension (Taq polymerase + dNTPs), repeating 30 cycles to ~1 billion copies."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "NCERT Exercise Q1 & Q4",
+              "problem": "Q1: List recombinant proteins used in medical practice. Q4: What would be the molar concentration of human DNA in a human cell?",
+              "given": "Human diploid cell contains 2n chromosomes (~6.6 × 10⁹ bp, mass ~6.6 pg); Avogadro's number = 6.022 × 10²³ mol⁻¹.",
+              "formula": "Molar concentration = (Number of DNA molecules ÷ Avogadro's number) ÷ Cell volume (approx. 10⁻¹² L), or total moles of DNA in 46 chromosomes.",
+              "substitution": "46 chromosomes (46 dsDNA molecules) ÷ (6.022 × 10²³ molecules mol⁻¹) ≈ 7.64 × 10⁻²³ mol per cell; in a typical cell volume of ~1 pL (10⁻¹² L), concentration ≈ 7.6 × 10⁻¹¹ M (or ~2 mg/mL depending on nuclear volume).",
+              "calculation": "46 ÷ (6.022 × 10²³) = 7.64 × 10⁻²³ mol; dividing by 10⁻¹² L gives ~7.6 × 10⁻¹¹ mol L⁻¹.",
+              "finalAnswer": "Q1: Recombinant therapeutics include Human insulin, Hepatitis B vaccine, α-interferon, Tissue plasminogen activator (tPA), Factor VIII, Factor IX, Erythropoietin, Human growth hormone, Streptokinase, and DNase. Q4: With 46 DNA molecules in a diploid human cell of ~10⁻¹² L, the molar concentration is ~7.6 × 10⁻¹¹ mol L⁻¹ (about 2 mg mL⁻¹ in mass concentration).",
+              "unit": "mol L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table of 10 recombinant proteins used in medicine (protein name vs therapeutic application)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Arrange the following steps of rDNA technology in correct sequence: Ligation into vector, Isolation of DNA, PCR amplification, Culturing in bioreactor, Restriction digestion, Downstream processing.",
+              "answer": "Isolation of DNA → Restriction digestion → PCR amplification → Ligation into vector → Culturing in bioreactor → Downstream processing.",
+              "marks": 2
+            },
+            {
+              "question": "Why are RNase and protease added during DNA isolation?",
+              "answer": "RNase removes contaminating RNA and protease removes proteins (such as histones) intertwined with DNA, yielding pure DNA for restriction digestion.",
+              "marks": 2
+            },
+            {
+              "question": "Name the three steps of each PCR cycle in exact order and mention the role of primers.",
+              "answer": "(i) Denaturation, (ii) Primer annealing, (iii) Extension of primers. Primers are short chemically synthesised oligonucleotides complementary to the flanking regions of the target DNA that provide a free 3'-OH end for Taq polymerase.",
+              "marks": 3
+            },
+            {
+              "question": "What is a continuous culture system and why does it produce higher yields?",
+              "answer": "In a continuous culture system, used medium is drained out from one side while fresh medium is added from the other, maintaining cells in their physiologically most active log/exponential phase to produce larger biomass and higher protein yields.",
+              "marks": 2
+            },
+            {
+              "question": "Why does downstream processing vary from product to product?",
+              "answer": "Different products (e.g., intracellular vs extracellular proteins, vaccines, enzymes) require specific separation, purification, preservative formulation, and clinical/quality control testing protocols.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Can list the exact enzymes for lysing bacterial, plant, and fungal cells and removing RNA/proteins.",
+            "Can sketch and explain the 3 steps of PCR and calculate amplification (~1 billion copies in 30 cycles).",
+            "Can distinguish simple vs sparged stirred-tank bioreactors and list all stages of downstream processing."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine extracting DNA as squeezing juice from fruit pulp using enzymes and spooling it out like cotton candy on a stick. PCR is like an automatic photocopy machine that multiplies a single single-page document into a billion copies in minutes.",
+            "simple_rule_of_thumb": "Isolate cleanly, amplify exponentially with Taq polymerase, grow cultures in bioreactors, and purify in downstream processing.",
+            "board_flow": "Step 1 Isolation & PCR -> Step 2 Bioreactor Growth -> Step 3 Downstream Polish"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Stepwise DNA isolation: lysozyme, cellulase, chitinase, RNase, protease, and chilled ethanol spooling",
+              "diagram_title": "Cell Wall Digestion & DNA Precipitation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nCell[\"Plant/Bacterial Cell\"]\nEnzymes[\"Lysozyme / Cellulase / Chitinase digest wall\"]\nProt[\"Protease & RNase remove proteins and RNA\"]\nEthanol[\"Chilled Ethanol precipitates pure DNA strands\"]\nCell --> Enzymes --> Prot --> Ethanol",
+              "what_to_explain": "We peel away each outer cell layer sequentially until pure DNA precipitates out upon adding ice-cold ethanol.",
+              "timing_and_cue": "Step 1: Follow the enzymatic breakdown of layers",
+              "easy_analogy": "Like peeling an onion layer by layer until you reach its pure inner core.",
+              "search_image_query": "dna extraction spooling ethanol precipitation",
+              "search_video_query": "animated short video dna isolation and spooling"
+            },
+            {
+              "concept_title": "PCR amplification: Denaturation, Annealing, Extension using primers and Taq polymerase (approx. 10⁹ copies)",
+              "diagram_title": "Polymerase Chain Reaction Cycles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "PCR Exponential Growth Curve",
+              "what_to_explain": "This exponential curve shows how 30 thermal cycles of PCR rapidly multiply DNA templates up to one billion copies.",
+              "timing_and_cue": "Step 2: Track the rapid upward spike in copy number",
+              "easy_analogy": "Like compound interest in a savings bank account doubling with every cycle.",
+              "search_image_query": "pcr amplification curve stages",
+              "search_video_query": "animated short video pcr steps"
+            },
+            {
+              "concept_title": "Recombinant protein expression and continuous culture system (log/exponential phase)",
+              "diagram_title": "Continuous Culture Fermentation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nFresh[\"Fresh Medium Added\"]\nReactor[\"Bioreactor Growth Chamber\"]\nWaste[\"Used Medium & Cells Harvested\"]\nFresh --> Reactor --> Waste",
+              "what_to_explain": "By continuously adding fresh nutrients and draining old waste, cells are kept permanently in their peak exponential growth phase.",
+              "timing_and_cue": "Step 1: Observe the continuous flow inlet and outlet",
+              "easy_analogy": "Like a running water fountain where fresh clean water flows in as old water drains out.",
+              "search_image_query": "continuous culture bioreactor system",
+              "search_video_query": "animated short video continuous culture"
+            },
+            {
+              "concept_title": "Simple vs Sparged stirred-tank bioreactors (100–1000 L) and control systems",
+              "diagram_title": "Stirred-Tank Bioreactor Setup",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "svg_bioreactor_diagram",
+              "what_to_explain": "This industrial vessel mixes media and sparges sterile air bubbles to maximize oxygen transfer for heavy microbial loads.",
+              "timing_and_cue": "Step 3: Point out the agitator blades and sterile air sparger",
+              "easy_analogy": "Like a giant kitchen pressure cooker equipped with built-in mixers and oxygen pumps.",
+              "search_image_query": "stirred tank bioreactor diagram",
+              "search_video_query": "animated short video bioreactors working"
+            },
+            {
+              "concept_title": "Downstream processing: separation, purification, formulation, clinical trials, and quality control",
+              "diagram_title": "Downstream Processing Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRaw[\"Raw Fermentation Broth\"]\nSep[\"Separation & Purification\"]\nForm[\"Formulation with Preservatives\"]\nTest[\"Clinical Trials & Quality Control\"]\nRaw --> Sep --> Form --> Test",
+              "what_to_explain": "The final stage ensures the bioproduct is purified, stabilized, and rigorously tested before reaching patients.",
+              "timing_and_cue": "Step 2: Trace the path from crude broth to clinical medicine",
+              "easy_analogy": "Like refining crude petroleum oil into high-grade aviation fuel and testing its purity.",
+              "search_image_query": "downstream processing biotechnology steps",
+              "search_video_query": "animated short video downstream processing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

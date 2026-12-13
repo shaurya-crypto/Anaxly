@@ -1,0 +1,621 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Magnetism and Matter",
+      "session_count": 2,
+      "ncert_pdf_filename": "leph105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Bar Magnet as Equivalent Solenoid & Axial/Equatorial Fields",
+          "Magnetic Dipole Torque (τ = m × B) & Potential Energy (U = -m·B)",
+          "Gauss's Law for Magnetism (∮ B·ΔS = 0) & Magnetic Field Lines",
+          "Magnetisation (M), Magnetic Intensity (H), Susceptibility (χ) & μᵣ = 1 + χ",
+          "Diamagnetic, Paramagnetic & Ferromagnetic Materials (Properties & Temperature Effect)"
+        ],
+        "summary_60s": [
+          "Isolated magnetic monopoles do not exist; magnetic field lines always form continuous closed loops and never intersect.",
+          "A bar magnet of magnetic moment m behaves like a finite solenoid: far axial field B_A = (μ₀ ÷ 4π) × (2m ÷ r³) and equatorial field B_E = -(μ₀ ÷ 4π) × (m ÷ r³).",
+          "In a uniform magnetic field B, a dipole experiences zero net force, torque τ = mB sinθ, and potential energy Uₘ = -mB cosθ (minimum -mB at θ = 0° stable; maximum +mB at θ = 180° unstable).",
+          "Gauss's law for magnetism: net magnetic flux through any closed surface is zero (Σ B·ΔS = 0).",
+          "Inside a material: B = μ₀(H + M), M = χH, B = μ₀(1 + χ)H = μ₀μᵣH = μH, where μᵣ = 1 + χ and μ = μ₀μᵣ.",
+          "Diamagnetic (-1 ≤ χ < 0, 0 ≤ μᵣ < 1, repelled), paramagnetic (0 < χ < ε, 1 < μᵣ < 1 + ε, weakly attracted), ferromagnetic (χ >> 1, μᵣ >> 1, strongly attracted, forms domains; becomes paramagnetic at high temperature)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why do magnetic field lines form continuous closed loops while electrostatic field lines do not?",
+            "answer": "Because isolated magnetic monopoles (north or south poles) do not exist; every magnet is a dipole whose field lines emerge from the north pole outside and continue from south to north inside the magnet. Electrostatic field lines originate on positive charges and terminate on negative charges.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Absence of magnetic monopoles (simplest magnetic element is a dipole); continuous closed loops vs originating/terminating on isolated electric charges."
+          },
+          {
+            "question": "What happens to the magnetic dipole moment of a bar magnet if it is cut into two equal pieces (i) transverse to its length, and (ii) along its length?",
+            "answer": "In both cases, each piece becomes a complete magnet with a north and south pole and half the original magnetic moment (m ÷ 2), because either the length is halved (transverse cut) or the pole strength/cross-sectional area is halved (longitudinal cut).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Two complete magnets formed in both cases, each with N and S poles and magnetic moment m ÷ 2."
+          },
+          {
+            "question": "Write the mathematical statement of Gauss's law for magnetism and state what physical fact it reflects.",
+            "answer": "Gauss's law for magnetism states that the net magnetic flux through any closed surface S is zero: φ_B = Σ B·ΔS = 0. It reflects the fact that isolated magnetic poles (magnetic monopoles) do not exist.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Correct statement/equation Σ B·ΔS = 0; 1 mark: Non-existence of magnetic monopoles."
+          },
+          {
+            "question": "For a superconductor, what are the values of magnetic susceptibility χ and relative magnetic permeability μᵣ? Name the phenomenon.",
+            "answer": "For a superconductor (perfect diamagnet), χ = -1 and μᵣ = 0 (so μ = 0 and external magnetic field lines are completely expelled). This phenomenon is called the Meissner effect.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: χ = -1 and μᵣ = 0; 1 mark: Meissner effect."
+          },
+          {
+            "question": "How does the magnetic susceptibility of (a) a paramagnetic material and (b) a ferromagnetic material change with increasing temperature?",
+            "answer": "(a) For a paramagnetic material, thermal agitation opposes alignment of atomic dipoles, so magnetisation and susceptibility χ decrease as temperature increases. (b) For a ferromagnetic material, the domain structure gradually disintegrates with increasing temperature, and at high enough temperature it becomes paramagnetic.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Paramagnetic χ decreases with temperature increase due to random thermal motion; 1 mark: Ferromagnetic domains disintegrate and it becomes paramagnetic at high temperature."
+          },
+          {
+            "question": "Distinguish between soft ferromagnetic and hard ferromagnetic materials with one NCERT example and one use of each.",
+            "answer": "Soft ferromagnetic materials (e.g., soft iron) lose their magnetisation when the external field is removed; used in electromagnets and transformer cores. Hard ferromagnetic materials (e.g., Alnico or lodestone) retain magnetisation even after the external field is removed; used to make permanent magnets and compass needles.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Retention vs loss of magnetisation on field removal; 1 mark: Correct NCERT examples (soft iron vs Alnico/lodestone) and uses."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 5: Magnetism and Matter\"] --> B[\"Bar Magnet and Dipole\"]\nB --> B1[\"Properties of Field Lines\"]\nB --> B2[\"Equivalent Solenoid & Fields\"]\nB --> B3[\"Torque and Potential Energy\"]\nB --> B4[\"Electrostatic Analog\"]\nB --> B5[\"Gauss's Law for Magnetism\"]\nA --> C[\"Magnetic Materials\"]\nC --> C1[\"M, H, and B Relationships\"]\nC --> C2[\"Diamagnetism\"]\nC --> C3[\"Paramagnetism\"]\nC --> C4[\"Ferromagnetism & Domains\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Bar Magnet, Dipole in a Uniform Field & Gauss's Law for Magnetism",
+          "description": "Covers the bar magnet as an equivalent solenoid, properties of magnetic field lines, torque and potential energy of a magnetic dipole in a uniform magnetic field, the electrostatic analog for axial and equatorial fields, and Gauss's law for magnetism.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Properties of magnetic field lines: continuous closed loops, tangent gives B, density gives strength, never intersect",
+            "Bar magnet as an equivalent solenoid: m = NIA; far axial field B_A = (μ₀ ÷ 4π) × (2m ÷ r³)",
+            "Dipole in uniform field: τ = m × B (τ = mB sinθ), Uₘ = -m·B = -mB cosθ",
+            "Electrostatic analog: E → B, p → m, 1 ÷ 4πε₀ → μ₀ ÷ 4π; equatorial field B_E = -(μ₀ ÷ 4π) × (m ÷ r³)",
+            "Gauss's law for magnetism: net magnetic flux through any closed surface is zero (Σ B·ΔS = 0)"
+          ],
+          "subtopics": [
+            "5.1 Introduction & 5.2 The Bar Magnet (5.2.1 Field Lines, 5.2.2 Equivalent Solenoid)",
+            "5.2.3 The Dipole in a Uniform Magnetic Field & 5.2.4 The Electrostatic Analog",
+            "5.3 Magnetism and Gauss's Law"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Magnetic Field Lines",
+              "definition": "Continuous closed loops representing a magnetic field visually such that the tangent at any point gives the direction of net magnetic field B, their density indicates field strength, and no two lines intersect.",
+              "si_units": "N/A (graphical representation of B in tesla, T)"
+            },
+            {
+              "concept": "Magnetic Dipole Moment (m)",
+              "definition": "A vector quantity characterizing a bar magnet or current-carrying solenoid (m = NIA for a solenoid of N turns, current I, and area A), directed from south pole to north pole inside the magnet.",
+              "si_units": "A m² or J T⁻¹"
+            },
+            {
+              "concept": "Magnetic Potential Energy (Uₘ)",
+              "definition": "The energy of a magnetic dipole of moment m in a uniform magnetic field B, given by Uₘ = -m·B = -mB cosθ, taking zero potential energy at θ = 90°.",
+              "si_units": "joule (J)"
+            },
+            {
+              "concept": "Magnetic Flux (φ_B)",
+              "definition": "The scalar product of magnetic field B and area vector ΔS summed over a surface: φ_B = Σ B·ΔS.",
+              "si_units": "weber (Wb) = T m²"
+            },
+            {
+              "concept": "Gauss's Law for Magnetism",
+              "definition": "The net magnetic flux through any closed surface is always zero (φ_B = Σ B·ΔS = 0), reflecting the non-existence of isolated magnetic monopoles.",
+              "si_units": "weber (Wb)"
+            }
+          ],
+          "common_misconceptions": [
+            "Calling magnetic field lines 'lines of force': magnetic force on a moving charge qv × B is perpendicular to B, not along the field line.",
+            "Thinking magnetic field lines start at N-pole and end at S-pole: outside the magnet they go from N to S, but inside they continue from S to N to form closed loops.",
+            "Assuming a magnetised needle experiences a net force in a uniform magnetic field: net force is zero in a uniform field, only torque acts; net force arises only in a non-uniform field.",
+            "Confusing minimum potential energy with θ = 90°: Uₘ = 0 at θ = 90°, whereas minimum Uₘ = -mB occurs at θ = 0° (stable equilibrium)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 5.1",
+              "pdf_page": 4,
+              "exact_heading": "5.2.3 The dipole in a uniform magnetic field",
+              "problem": "(a) What happens if a bar magnet is cut into two pieces: (i) transverse to its length, (ii) along its length? (b) A magnetised needle in a uniform magnetic field experiences a torque but no net force. An iron nail near a bar magnet, however, experiences a force of attraction in addition to a torque. Why? (c) Must every magnetic configuration have a north pole and a south pole? What about the field due to a toroid? (d) Two identical looking iron bars A and B are given, one of which is definitely known to be magnetised (we do not know which one). How would one ascertain whether or not both are magnetised? If only one is magnetised, how does one ascertain which one using nothing else?",
+              "given": "Bar magnet cutting cases (transverse and longitudinal); magnetised needle in uniform B vs iron nail near bar magnet; toroid magnetic field; two identical iron bars A and B (at least one magnetised).",
+              "formula": "F_net = 0 and τ = m × B in uniform B; magnetic monopoles do not exist; bar magnet field is strongest at poles and weakest at centre.",
+              "substitution": "Apply dipole properties, induced magnetisation in non-uniform field, Ampere's circular symmetry for a toroid, and pole-vs-centre attraction test.",
+              "calculation": "(a) In both (i) and (ii), two smaller magnets are obtained, each with a north and a south pole. (b) In a uniform field, forces on N and S poles are equal and opposite, so net force is zero. Near a bar magnet, the field is non-uniform; the nail acquires an induced magnetic moment with its induced S-pole closer to the magnet's N-pole than its induced N-pole, giving a net attractive force and torque. (c) No; N and S poles exist only if the source has a net non-zero magnetic moment. A toroid (or infinite straight wire) has zero net magnetic moment and closed circular field lines without poles. (d) Bring different ends of A and B together: repulsion in any orientation proves both are magnetised; attraction in all orientations means only one is magnetised. To identify which one, touch an end of A to an end of B and then to the middle of B. If A experiences no force at the middle of B, then B is the magnet; if there is no change in force from end to middle of B, then A is the magnet.",
+              "finalAnswer": "(a) Two magnets each with N and S poles; (b) Non-uniform field induces dipole in nail causing net attraction + torque; (c) Not necessarily (toroid has no poles); (d) Repulsion tests if both are magnetised; middle-of-bar test identifies which one is magnetised.",
+              "unit": "Conceptual",
+              "visual_cue": "A bar magnet's field intensity is strongest at the two ends (poles) and zero/weakest at its central neutral region."
+            },
+            {
+              "source": "NCERT Example 5.2",
+              "pdf_page": 6,
+              "exact_heading": "5.2.4 The electrostatic analog",
+              "problem": "A small magnetised needle P is placed at a point O with its magnetic moment directed vertically upwards. Another identical magnetised needle Q is placed at six positions (Q1, Q2 above/below or at axial/equatorial sites with specified orientations in Fig. 5.4: Q1 and Q2 perpendicular to local B_P; Q3 and Q4 on the normal bisector with Q3 parallel and Q4 anti-parallel to B_P; Q5 and Q6 on the axis with Q5 anti-parallel and Q6 parallel to B_P). (a) In which configuration is the system not in equilibrium? (b) In which configuration is the system in (i) stable, and (ii) unstable equilibrium? (c) Which configuration corresponds to the lowest potential energy among all?",
+              "given": "Dipole P at origin O with moment m_P. Equatorial field B_P(equatorial) = -(μ₀ ÷ 4π) × (m_P ÷ r³) (anti-parallel to m_P); Axial field B_P(axial) = +(μ₀ ÷ 4π) × (2m_P ÷ r³) (parallel to m_P).",
+              "formula": "τ = m_Q × B_P; U = -m_Q·B_P = -m_Q B_P cosθ.",
+              "substitution": "Equilibrium requires τ = 0 (θ = 0° or 180°). Stable equilibrium: θ = 0° (m_Q parallel to B_P, U = -m_Q B_P). Unstable equilibrium: θ = 180° (m_Q anti-parallel to B_P, U = +m_Q B_P).",
+              "calculation": "At Q1 and Q2, m_Q is perpendicular to B_P (θ = 90°), so τ ≠ 0 → not in equilibrium. At Q3 (equatorial) and Q6 (axial), m_Q is parallel to B_P (θ = 0°) → stable equilibrium. At Q4 (equatorial) and Q5 (axial), m_Q is anti-parallel to B_P (θ = 180°) → unstable equilibrium. Since B_P(axial) = 2 × B_P(equatorial) at the same distance r, U(Q6) = -m_Q × B_P(axial) is lower (more negative) than U(Q3).",
+              "finalAnswer": "(a) PQ1 and PQ2; (b) (i) PQ3, PQ6 (stable), (ii) PQ5, PQ4 (unstable); (c) PQ6",
+              "unit": "Conceptual",
+              "visual_cue": "On the equatorial line, B_P points opposite to m_P; on the axial line, B_P points along m_P and is twice as strong."
+            },
+            {
+              "source": "NCERT Example 5.3",
+              "pdf_page": 8,
+              "exact_heading": "5.3 Magnetism and Gauss's Law",
+              "problem": "Many of the diagrams given in Fig. 5.6 show magnetic field lines wrongly: (a) lines radiating radially outward from a straight line, (b) intersecting closed loops in empty space, (c) closed circular loops confined inside a toroid, (d) completely straight parallel lines inside a finite solenoid with sharp cutoffs at ends, (e) continuous closed loops passing through a bar magnet from S to N inside and N to S outside, (f) straight lines emerging normally from an upper shaded plate to a lower plate, (g) straight parallel lines between two magnetic pole pieces with no fringing at edges. Point out what is wrong with them and which ones describe electrostatic field lines correctly.",
+              "given": "Seven field line configurations (a) through (g) from Fig. 5.6.",
+              "formula": "Gauss's law for magnetism: Σ B·ΔS = 0; Ampere's law; field lines never intersect.",
+              "substitution": "Check each diagram against: (1) zero net flux through any closed surface, (2) closed loops must enclose current, (3) uniqueness of field direction, (4) fringing at boundaries.",
+              "calculation": "(a) Wrong for B (non-zero outward flux violates Gauss's law); correctly represents electric field of a long positively charged wire. (b) Wrong (field lines cannot cross, and magnetostatic loops cannot enclose empty space without current; electrostatic lines never form closed loops). (c) Right for B (closed loops inside a toroid enclose current-carrying windings). (d) Wrong for B (cannot be completely straight at ends without curving out; violates Ampere's law). (e) Right for B (continuous closed loops outside and inside a bar magnet, zero net flux around N and S poles). (f) Wrong for B (lines emanate from upper plate giving non-zero flux); correctly represents electrostatic field between positively charged upper plate and negatively charged lower plate. (g) Wrong for B (no fringing at edges violates Ampere's law; also wrong for E).",
+              "finalAnswer": "Right for magnetic field: (c) and (e). Wrong for magnetic field: (a), (b), (d), (f), (g). Correctly represent electrostatic field lines: (a) and (f).",
+              "unit": "Conceptual",
+              "visual_cue": "Always check a closed Gaussian surface around any pole or plate: magnetic flux must cancel to zero."
+            },
+            {
+              "source": "NCERT Example 5.4",
+              "pdf_page": 9,
+              "exact_heading": "5.3 Magnetism and Gauss's Law",
+              "problem": "(a) Magnetic field lines show the direction (at every point) along which a small magnetised needle aligns (at the point). Do the magnetic field lines also represent the lines of force on a moving charged particle at every point? (b) If magnetic monopoles existed, how would Gauss's law of magnetism be modified? (c) Does a bar magnet exert a torque on itself due to its own field? Does one element of a current-carrying wire exert a force on another element of the same wire? (d) Magnetic field arises due to charges in motion. Can a system have magnetic moments even though its net charge is zero?",
+              "given": "Four conceptual questions on magnetic force, Gauss's law modification, self-torque/self-force, and neutral systems with magnetic moment.",
+              "formula": "F = q(v × B); Σ B·ΔS = 0 (or μ₀ q_m if monopoles existed).",
+              "substitution": "Apply Lorentz magnetic force direction, electrostatic-magnetostatic analogy for monopole charge q_m, internal action-reaction cancellation, and vector sum of atomic current loops.",
+              "calculation": "(a) No. Magnetic force q(v × B) is always perpendicular to B, so field lines do not indicate the direction of force on a moving charge. (b) Gauss's law would become Σ B·ΔS = μ₀ q_m, where q_m is the net monopole magnetic charge enclosed by closed surface S. (c) No, a bar magnet cannot exert a force or torque on itself due to its own field. However, one element of a current-carrying wire can exert a force on another element of the same wire (zero only if the wire is straight). (d) Yes. Even when net charge is zero (equal positive and negative charges), the mean of magnetic moments from circulating currents may be non-zero, as in paramagnetic atoms.",
+              "finalAnswer": "(a) No (force is normal to B); (b) Σ B·ΔS = μ₀ q_m; (c) No self-torque on bar magnet; yes, one wire element exerts force on another (except straight wire); (d) Yes (e.g., paramagnetic atoms).",
+              "unit": "Conceptual",
+              "visual_cue": "Distinguish carefully: a rigid body exerts zero net torque on itself, but distinct elements of a flexible current loop repel/attract each other."
+            },
+            {
+              "source": "NCERT Exercise 5.1",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "A short bar magnet placed with its axis at 30° with a uniform external magnetic field of 0.25 T experiences a torque of magnitude equal to 4.5 × 10⁻² J. What is the magnitude of magnetic moment of the magnet?",
+              "given": "Angle θ = 30°; external magnetic field B = 0.25 T; torque τ = 4.5 × 10⁻² J.",
+              "formula": "τ = m B sinθ → m = τ ÷ (B sinθ)",
+              "substitution": "m = (4.5 × 10⁻²) ÷ (0.25 × sin30°) = (4.5 × 10⁻²) ÷ (0.25 × 0.5)",
+              "calculation": "0.25 × 0.5 = 0.125; m = 0.045 ÷ 0.125 = 0.36 J T⁻¹",
+              "finalAnswer": "m = 0.36 J T⁻¹ (or A m²)",
+              "unit": "J T⁻¹",
+              "visual_cue": "Since sin30° = 0.5, dividing by (0.25 × 0.5 = 1/8) simply multiplies τ by 8: 8 × 0.045 = 0.36."
+            },
+            {
+              "source": "NCERT Exercise 5.2",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "A short bar magnet of magnetic moment m = 0.32 J T⁻¹ is placed in a uniform magnetic field of 0.15 T. If the bar is free to rotate in the plane of the field, which orientation would correspond to its (a) stable, and (b) unstable equilibrium? What is the potential energy of the magnet in each case?",
+              "given": "Magnetic moment m = 0.32 J T⁻¹; magnetic field B = 0.15 T.",
+              "formula": "Uₘ = -m B cosθ; τ = m B sinθ",
+              "substitution": "(a) Stable equilibrium: θ = 0° (m parallel to B), U_min = -0.32 × 0.15 × cos0°; (b) Unstable equilibrium: θ = 180° (m anti-parallel to B), U_max = -0.32 × 0.15 × cos180°",
+              "calculation": "mB = 0.32 × 0.15 = 0.048 J = 4.8 × 10⁻² J. (a) U_min = -4.8 × 10⁻² J; (b) U_max = +4.8 × 10⁻² J.",
+              "finalAnswer": "(a) θ = 0° (parallel to B), U = -4.8 × 10⁻² J; (b) θ = 180° (anti-parallel to B), U = +4.8 × 10⁻² J",
+              "unit": "J",
+              "visual_cue": "In both θ = 0° and θ = 180°, torque is zero, but only θ = 0° has minimum energy."
+            },
+            {
+              "source": "NCERT Exercise 5.3",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "A closely wound solenoid of 800 turns and area of cross section 2.5 × 10⁻⁴ m² carries a current of 3.0 A. Explain the sense in which the solenoid acts like a bar magnet. What is its associated magnetic moment?",
+              "given": "Number of turns N = 800; cross-sectional area A = 2.5 × 10⁻⁴ m²; current I = 3.0 A.",
+              "formula": "m = N I A",
+              "substitution": "m = 800 × 3.0 × 2.5 × 10⁻⁴",
+              "calculation": "800 × 3.0 = 2400; 2400 × 2.5 × 10⁻⁴ = 6000 × 10⁻⁴ = 0.60 J T⁻¹. The solenoid acts like a bar magnet because its magnetic field lines form continuous closed loops emerging from one face (north pole, where current appears anticlockwise) and entering the opposite face (south pole, where current appears clockwise), directed along the axis.",
+              "finalAnswer": "m = 0.60 J T⁻¹ (or A m²), directed along the axis of the solenoid",
+              "unit": "J T⁻¹",
+              "visual_cue": "Use the right-hand curl rule: curled fingers along current give the thumb pointing toward the North-pole face."
+            },
+            {
+              "source": "NCERT Exercise 5.4",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "If the solenoid in Exercise 5.3 (printed as 5.5 in NCERT text) is free to turn about the vertical direction and a uniform horizontal magnetic field of 0.25 T is applied, what is the magnitude of torque on the solenoid when its axis makes an angle of 30° with the direction of applied field?",
+              "given": "Magnetic moment of solenoid from Exercise 5.3: m = 0.60 J T⁻¹; magnetic field B = 0.25 T; angle θ = 30°.",
+              "formula": "τ = m B sinθ",
+              "substitution": "τ = 0.60 × 0.25 × sin30° = 0.60 × 0.25 × 0.5",
+              "calculation": "0.60 × 0.25 = 0.15; 0.15 × 0.5 = 0.075 N m (or 7.5 × 10⁻² J)",
+              "finalAnswer": "τ = 0.075 N m (or 7.5 × 10⁻² J)",
+              "unit": "N m (or J)",
+              "visual_cue": "Note: NCERT prints 'Exercise 5.5' as a typographical reference to the solenoid in Exercise 5.3."
+            },
+            {
+              "source": "NCERT Exercise 5.5",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "A bar magnet of magnetic moment 1.5 J T⁻¹ lies aligned with the direction of a uniform magnetic field of 0.22 T. (a) What is the amount of work required by an external torque to turn the magnet so as to align its magnetic moment: (i) normal to the field direction, (ii) opposite to the field direction? (b) What is the torque on the magnet in cases (i) and (ii)?",
+              "given": "m = 1.5 J T⁻¹; B = 0.22 T; initial angle θ₁ = 0°.",
+              "formula": "W = U₂ - U₁ = m B (cosθ₁ - cosθ₂); τ = m B sinθ",
+              "substitution": "(a)(i) θ₂ = 90°: W₁ = 1.5 × 0.22 × (cos0° - cos90°); (a)(ii) θ₂ = 180°: W₂ = 1.5 × 0.22 × (cos0° - cos180°); (b)(i) τ₁ = 1.5 × 0.22 × sin90°; (b)(ii) τ₂ = 1.5 × 0.22 × sin180°",
+              "calculation": "mB = 1.5 × 0.22 = 0.33 J. (a)(i) W₁ = 0.33 × (1 - 0) = 0.33 J; (a)(ii) W₂ = 0.33 × (1 - (-1)) = 0.66 J. (b)(i) τ₁ = 0.33 × 1 = 0.33 N m; (b)(ii) τ₂ = 0.33 × 0 = 0 N m.",
+              "finalAnswer": "(a)(i) 0.33 J, (ii) 0.66 J; (b)(i) 0.33 N m, (ii) 0",
+              "unit": "J and N m",
+              "visual_cue": "Turning from 0° to 180° takes twice the work of turning from 0° to 90°, yet the torque at 180° drops to zero."
+            },
+            {
+              "source": "NCERT Exercise 5.6",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "A closely wound solenoid of 2000 turns and area of cross-section 1.6 × 10⁻⁴ m², carrying a current of 4.0 A, is suspended through its centre allowing it to turn in a horizontal plane. (a) What is the magnetic moment associated with the solenoid? (b) What is the force and torque on the solenoid if a uniform horizontal magnetic field of 7.5 × 10⁻² T is set up at an angle of 30° with the axis of the solenoid?",
+              "given": "N = 2000; A = 1.6 × 10⁻⁴ m²; I = 4.0 A; B = 7.5 × 10⁻² T; θ = 30°.",
+              "formula": "(a) m = N I A; (b) F_net = 0 (uniform field), τ = m B sinθ",
+              "substitution": "(a) m = 2000 × 4.0 × 1.6 × 10⁻⁴; (b) τ = m × 7.5 × 10⁻² × sin30°",
+              "calculation": "(a) m = 8000 × 1.6 × 10⁻⁴ = 1.28 A m² (or J T⁻¹). (b) Net force F = 0 because the magnetic field is uniform. τ = 1.28 × 7.5 × 10⁻² × 0.5 = 1.28 × 0.0375 = 0.048 N m (or 4.8 × 10⁻² J).",
+              "finalAnswer": "(a) m = 1.28 A m²; (b) Net force = 0, torque τ = 4.8 × 10⁻² N m",
+              "unit": "A m² and N m",
+              "visual_cue": "Always state F = 0 explicitly when the field is uniform—even if the question asks for both force and torque."
+            },
+            {
+              "source": "NCERT Exercise 5.7",
+              "pdf_page": 18,
+              "exact_heading": "EXERCISES",
+              "problem": "A short bar magnet has a magnetic moment of 0.48 J T⁻¹. Give the direction and magnitude of the magnetic field produced by the magnet at a distance of 10 cm from the centre of the magnet on (a) the axis, (b) the equatorial lines (normal bisector) of the magnet.",
+              "given": "m = 0.48 J T⁻¹; r = 10 cm = 0.10 m = 10⁻¹ m; μ₀ ÷ 4π = 10⁻⁷ T m A⁻¹.",
+              "formula": "(a) B_A = (μ₀ ÷ 4π) × (2m ÷ r³) along S→N; (b) B_E = (μ₀ ÷ 4π) × (m ÷ r³) opposite to m (N→S)",
+              "substitution": "r³ = (0.10)³ = 10⁻³ m³. (a) B_A = 10⁻⁷ × (2 × 0.48) ÷ 10⁻³; (b) B_E = 10⁻⁷ × 0.48 ÷ 10⁻³",
+              "calculation": "(a) B_A = 10⁻⁷ × 0.96 ÷ 10⁻³ = 0.96 × 10⁻⁴ T = 0.96 G, along the S-N direction (same as m). (b) B_E = 10⁻⁷ × 0.48 ÷ 10⁻³ = 0.48 × 10⁻⁴ T = 0.48 G, along the N-S direction (opposite to m).",
+              "finalAnswer": "(a) 0.96 × 10⁻⁴ T (0.96 G) along S-N direction; (b) 0.48 × 10⁻⁴ T (0.48 G) along N-S direction",
+              "unit": "T (or G)",
+              "visual_cue": "Note that B_A = 2 × B_E at equal distance r from a short bar magnet, and 1 G = 10⁻⁴ T."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why can two magnetic field lines never intersect each other?",
+              "answer": "If two magnetic field lines intersected at a point, there would be two tangents at that point, indicating two different directions of the magnetic field B at the same point, which is physically impossible.",
+              "marking_key": "1 mark: Two directions of magnetic field at one point is impossible."
+            },
+            {
+              "question": "Write the expression for the far axial magnetic field of a bar magnet of magnetic moment m at distance r (r >> l) and state its electrostatic analog.",
+              "answer": "B_A = (μ₀ ÷ 4π) × (2m ÷ r³). Its electrostatic analog for an electric dipole of moment p is E_A = (1 ÷ 4πε₀) × (2p ÷ r³).",
+              "marking_key": "1 mark: Correct axial magnetic field formula; 1 mark: Correct electrostatic analog."
+            },
+            {
+              "question": "At what angle θ between m and B is the potential energy of a magnetic dipole (i) zero, (ii) minimum (most stable), and (iii) maximum (most unstable)?",
+              "answer": "(i) Zero at θ = 90° (perpendicular to B), (ii) minimum (-mB) at θ = 0° (parallel to B), and (iii) maximum (+mB) at θ = 180° (anti-parallel to B).",
+              "marking_key": "1 mark: All three angles and equilibrium states identified correctly."
+            },
+            {
+              "question": "State Gauss's law for magnetism and explain why it differs from Gauss's law for electrostatics.",
+              "answer": "Gauss's law for magnetism states that the net magnetic flux through any closed surface is zero (Σ B·ΔS = 0), whereas in electrostatics it equals q ÷ ε₀. This difference arises because isolated electric charges exist, while isolated magnetic monopoles do not exist.",
+              "marking_key": "1 mark: Σ B·ΔS = 0 vs q ÷ ε₀; 1 mark: Absence of magnetic monopoles."
+            }
+          ],
+          "success_criteria": [
+            "List all four properties of magnetic field lines and identify invalid field line diagrams using Gauss's law and Ampere's law.",
+            "Compute magnetic moment m = NIA of a solenoid and torque τ = mB sinθ and work/potential energy Uₘ = -mB cosθ for a dipole in a uniform magnetic field.",
+            "Calculate axial and equatorial magnetic fields of a short bar magnet with correct vector directions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like water in a closed pipe system must continuously circulate without ever leaking or vanishing into nowhere, magnetic field lines always form unbreakable continuous loops. If you slice a bar magnet into two pieces like a bar of chocolate, you never get an isolated north or south pole; you instantly get two brand new complete magnets!",
+            "simple_rule_of_thumb": "Magnetic field lines never intersect and always loop from North to South outside, and South to North inside.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Properties of magnetic field lines: continuous closed loops, tangent gives B, density gives strength, never intersect",
+              "diagram_title": "Magnetic Field Lines of a Bar Magnet",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nN[\"North Pole\"] -->|\"Loops Out\"| S[\"South Pole\"]\nS -->|\"Closed Path Inside\"| N\nI[\"Field Lines Never Intersect\"] --> C[\"Tangent = Direction of B\"]",
+              "what_to_explain": "Notice how the arrows form uninterrupted closed loops, passing right through the interior of the magnet from South to North.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a race track where cars must complete closed laps continuously.",
+              "search_image_query": "bar magnet field lines",
+              "search_video_query": "animated short video magnetic field lines",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Bar magnet as an equivalent solenoid: m = NIA; far axial field B_A = (μ₀ ÷ 4π) × (2m ÷ r³)",
+              "diagram_title": "Bar Magnet vs Solenoid Field Plot",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plotting axial magnetic field inverse cube decay",
+              "what_to_explain": "As distance r increases from the center, the magnetic field drops off rapidly following an inverse-cube law.",
+              "timing_and_cue": "Step 2: Show mathematical decay curve",
+              "easy_analogy": "Like sound fading away quickly as you walk away from a loudspeaker.",
+              "search_image_query": "solenoid magnetic field graph",
+              "search_video_query": "animated short video bar magnet equivalent solenoid",
+              "mafs_graph_config": {
+                "domain": [
+                  0.5,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "plot_mathematical_graph"
+            },
+            {
+              "concept_title": "Dipole in uniform field: τ = m × B (τ = mB sinθ), Uₘ = -m·B = -mB cosθ",
+              "diagram_title": "Torque on Magnetic Dipole",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nMF[\"Uniform Field B\"] -->|Exerts Force| D[\"Dipole Moment m\"]\nD -->|Produces Torque| T[\"τ = mB sinθ\"]\nT -->|Potential Energy| U[\"Uₘ = -mB cosθ\"]",
+              "what_to_explain": "The uniform field creates a pure turning effect (torque) trying to align the dipole parallel to the magnetic field lines.",
+              "timing_and_cue": "Step 3: Connect torque to potential energy minimum",
+              "easy_analogy": "Like a compass needle snapping back to point North.",
+              "search_image_query": "magnetic dipole in uniform field torque",
+              "search_video_query": "animated short video magnetic dipole torque",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Electrostatic analog: E → B, p → m, 1 ÷ 4πε₀ → μ₀ ÷ 4π; equatorial field B_E = -(μ₀ ÷ 4π) × (m ÷ r³)",
+              "diagram_title": "Electrostatic vs Magnetostatic Analog Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of electrostatic and magnetic analogs",
+              "what_to_explain": "Notice the direct dictionary-like translation from electric dipole formulas to magnetic dipole formulas.",
+              "timing_and_cue": "Step 1: Compare electric and magnetic equations side by side",
+              "easy_analogy": "Like translating from Hindi to Sanskrit using a fixed grammar dictionary.",
+              "search_image_query": "electrostatic magnetostatic analogy comparison",
+              "search_video_query": "animated short video electrostatic magnetostatic analogy"
+            },
+            {
+              "concept_title": "Gauss's law for magnetism: net magnetic flux through any closed surface is zero (Σ B·ΔS = 0)",
+              "diagram_title": "Gauss Law for Magnetism Flux",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nCS[\"Closed Surface\"] -->|Entering Lines = Leaving Lines| FL[\"Net Magnetic Flux = 0\"]\nFL -->|Proves| IM[\"No Isolated Monopoles Exist\"]",
+              "what_to_explain": "Whatever magnetic lines enter a closed balloon surface must exit it, guaranteeing zero net flux.",
+              "timing_and_cue": "Step 2: Emphasize the vital difference from Gauss's Law in electrostatics",
+              "easy_analogy": "Like a closed room with equal number of doors opening in and out.",
+              "search_image_query": "gauss law for magnetism surface flux",
+              "search_video_query": "animated short video gauss law for magnetism",
+              "mermaid_kind": "flowchart TD"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Magnetisation, Magnetic Intensity & Magnetic Properties of Materials",
+          "description": "Covers magnetisation M, magnetic intensity H, magnetic susceptibility χ, relative permeability μᵣ, and the classification, microscopic origin, examples, and temperature dependence of diamagnetic, paramagnetic, and ferromagnetic materials.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Magnetisation M = m_net ÷ V (A m⁻¹) and Magnetic Intensity H = (B ÷ μ₀) - M (A m⁻¹)",
+            "Total magnetic field inside a material: B = μ₀(H + M) = μ₀(1 + χ)H = μ₀μᵣH = μH",
+            "Relations among χ, μᵣ, and μ: M = χH, μᵣ = 1 + χ, μ = μ₀μᵣ",
+            "Diamagnetism (-1 ≤ χ < 0, 0 ≤ μᵣ < 1): repelled by magnets, moves strong → weak field; Meissner effect in superconductors (χ = -1, μᵣ = 0)",
+            "Paramagnetism (0 < χ < ε, 1 < μᵣ < 1 + ε): weakly attracted, moves weak → strong field; χ decreases with temperature",
+            "Ferromagnetism (χ >> 1, μᵣ >> 1): strongly attracted, domain formation, hard vs soft ferromagnets; becomes paramagnetic at high temperature"
+          ],
+          "subtopics": [
+            "5.4 Magnetisation and Magnetic Intensity",
+            "5.5 Magnetic Properties of Materials (5.5.1 Diamagnetism, 5.5.2 Paramagnetism, 5.5.3 Ferromagnetism)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Magnetisation (M)",
+              "definition": "The net magnetic dipole moment per unit volume of a material sample: M = m_net ÷ V.",
+              "si_units": "A m⁻¹ (dimensions: L⁻¹ A)"
+            },
+            {
+              "concept": "Magnetic Intensity (H)",
+              "definition": "A vector field representing the external magnetising contribution (such as current in a solenoid), defined by H = (B ÷ μ₀) - M, so that B = μ₀(H + M).",
+              "si_units": "A m⁻¹ (dimensions: L⁻¹ A)"
+            },
+            {
+              "concept": "Magnetic Susceptibility (χ)",
+              "definition": "A dimensionless measure of how a magnetic material responds to an external magnetising field, defined for linear materials by M = χH.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Relative Magnetic Permeability (μᵣ)",
+              "definition": "The ratio of the magnetic permeability of a substance to the permeability of free space: μᵣ = μ ÷ μ₀ = 1 + χ.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Meissner Effect",
+              "definition": "The phenomenon of perfect diamagnetism in superconductors cooled to very low temperatures, where magnetic field lines are completely expelled (χ = -1, μᵣ = 0).",
+              "si_units": "Conceptual phenomenon"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking magnetic intensity H depends on the core material of a solenoid: H = nI depends only on the external free current and turns per unit length, not on the core.",
+            "Confusing the direction of M and H in diamagnetic materials: χ is negative, so M is opposite to H.",
+            "Assuming diamagnetism is absent in paramagnetic or ferromagnetic materials: diamagnetism is universal and present in all substances, though masked by stronger para- or ferromagnetism.",
+            "Thinking soft iron retains magnetisation permanently: soft iron is a soft ferromagnet whose magnetisation disappears when the external field is removed; Alnico and lodestone are hard ferromagnets."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 5.5",
+              "pdf_page": 11,
+              "exact_heading": "5.4 Magnetisation and Magnetic Intensity",
+              "problem": "A solenoid has a core of a material with relative permeability 400. The windings of the solenoid are insulated from the core and carry a current of 2 A. If the number of turns is 1000 per metre, calculate (a) H, (b) B, (c) M and (d) the magnetising current I_M.",
+              "given": "μᵣ = 400; I = 2.0 A; n = 1000 m⁻¹; μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "(a) H = nI; (b) B = μᵣ μ₀ H; (c) M = (B - μ₀H) ÷ μ₀ = (μᵣ - 1)H; (d) B = μ₀ n(I + I_M)",
+              "substitution": "(a) H = 1000 × 2.0; (b) B = 400 × 4π × 10⁻⁷ × 2 × 10³; (c) M = (400 - 1) × 2 × 10³; (d) 1.0 = 4π × 10⁻⁷ × 1000 × (2 + I_M) or directly I_M = M ÷ n = (μᵣ - 1)I",
+              "calculation": "(a) H = 2 × 10³ A m⁻¹. (b) B = 400 × 12.566 × 10⁻⁷ × 2000 ≈ 1.0 T. (c) M = 399 × 2 × 10³ = 7.98 × 10⁵ ≈ 8 × 10⁵ A m⁻¹. (d) From B = μ₀ n(I + I_M), I + I_M = B ÷ (μ₀ n) = (μᵣ μ₀ nI) ÷ (μ₀ n) = μᵣ I = 400 × 2 = 800 A, so I_M = 800 - 2 = 798 A (or using B = 1.0 T rounded: 1.0 ÷ (4π × 10⁻⁴) - 2 ≈ 794 A, as given in NCERT).",
+              "finalAnswer": "(a) H = 2 × 10³ A m⁻¹; (b) B = 1.0 T; (c) M ≈ 8 × 10⁵ A m⁻¹; (d) I_M = 794 A (with rounded B = 1.0 T)",
+              "unit": "A m⁻¹, T, A",
+              "visual_cue": "H = nI is independent of the core material; the core multiplies B by μᵣ = 400."
+            },
+            {
+              "source": "NCERT Section 5.4 Concept Problem",
+              "pdf_page": 11,
+              "exact_heading": "5.4 Magnetisation and Magnetic Intensity",
+              "problem": "A material sample has magnetic susceptibility χ = 2.5 × 10⁻⁵. Identify the type of magnetic material, and calculate its relative magnetic permeability μᵣ and magnetic permeability μ.",
+              "given": "χ = +2.5 × 10⁻⁵; μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "μᵣ = 1 + χ; μ = μ₀ μᵣ",
+              "substitution": "μᵣ = 1 + 2.5 × 10⁻⁵ = 1.000025; μ = 4π × 10⁻⁷ × 1.000025",
+              "calculation": "Since χ is small and positive (0 < χ < ε), the material is paramagnetic. μᵣ = 1.000025; μ ≈ 1.257 × 10⁻⁶ T m A⁻¹.",
+              "finalAnswer": "Paramagnetic; μᵣ = 1.000025; μ = 1.257 × 10⁻⁶ T m A⁻¹",
+              "unit": "Dimensionless and T m A⁻¹",
+              "visual_cue": "Check Table 5.2: 0 < χ < ε and 1 < μᵣ < 1 + ε uniquely identifies a paramagnetic substance."
+            },
+            {
+              "source": "NCERT Section 5.5 Concept Problem",
+              "pdf_page": 12,
+              "exact_heading": "5.5 Magnetic Properties of Materials",
+              "problem": "Classify the following NCERT substances into diamagnetic, paramagnetic, and ferromagnetic materials, and state the direction each moves in a non-uniform magnetic field: bismuth, aluminium, soft iron, copper, oxygen (at STP), nickel, water, sodium.",
+              "given": "Eight substances listed in NCERT Sections 5.5.1, 5.5.2, and 5.5.3.",
+              "formula": "Diamagnetic: -1 ≤ χ < 0 (strong → weak field); Paramagnetic: 0 < χ < ε (weak → strong field); Ferromagnetic: χ >> 1 (weak → strong field strongly).",
+              "substitution": "Match each substance to NCERT Sections 5.5.1–5.5.3.",
+              "calculation": "Diamagnetic (move from stronger to weaker part of field): bismuth, copper, water. Paramagnetic (move weakly from weaker to stronger part of field): aluminium, oxygen (at STP), sodium. Ferromagnetic (move strongly from weaker to stronger part of field): soft iron, nickel.",
+              "finalAnswer": "Diamagnetic: bismuth, copper, water (strong → weak); Paramagnetic: aluminium, oxygen (at STP), sodium (weak → strong); Ferromagnetic: soft iron, nickel (weak → strong, strongly)",
+              "unit": "Conceptual",
+              "visual_cue": "In Fig. 5.7, field lines are expelled/reduced inside a diamagnetic bar and concentrated/enhanced inside a paramagnetic bar."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Define magnetisation M and magnetic intensity H, and state their SI units.",
+              "answer": "Magnetisation M is the net magnetic dipole moment per unit volume (M = m_net ÷ V). Magnetic intensity H is defined as H = (B ÷ μ₀) - M, representing the external magnetising field contribution. Both have SI unit A m⁻¹.",
+              "marking_key": "1 mark: Correct definitions of M and H; 1 mark: Common SI unit A m⁻¹."
+            },
+            {
+              "question": "Derive the relation μᵣ = 1 + χ starting from B = μ₀(H + M).",
+              "answer": "For a linear material, M = χH. Substituting into B = μ₀(H + M) gives B = μ₀(H + χH) = μ₀(1 + χ)H. Comparing with B = μ₀ μᵣ H yields μᵣ = 1 + χ.",
+              "marking_key": "1 mark: Substituting M = χH into B = μ₀(H + M); 1 mark: Comparing with B = μ₀ μᵣ H to obtain μᵣ = 1 + χ."
+            },
+            {
+              "question": "Explain the microscopic origin of diamagnetism.",
+              "answer": "In diamagnetic atoms, the resultant magnetic moment is zero. When an external magnetic field is applied, orbiting electrons whose orbital magnetic moment is in the same direction as the field slow down, while those in the opposite direction speed up (by Lenz's law). This induces a net magnetic moment opposite to the applied field, causing repulsion.",
+              "marking_key": "1 mark: Zero net atomic moment initially; 1 mark: Induced opposite magnetic moment via Lenz's law causing repulsion."
+            },
+            {
+              "question": "What are magnetic domains in a ferromagnetic material, and what happens to them when an external magnetic field is applied?",
+              "answer": "Domains are macroscopic regions (typical size ~1 mm, ~10¹¹ atoms) within a ferromagnetic material where atomic dipole moments spontaneously align in a common direction. On applying an external field B₀, domains oriented along B₀ grow in size and others rotate to align with B₀, creating strong bulk magnetisation.",
+              "marking_key": "1 mark: Spontaneous alignment in macroscopic domains; 1 mark: Domain alignment and growth along applied B₀."
+            }
+          ],
+          "success_criteria": [
+            "Calculate H, B, M, χ, μᵣ, and magnetising current I_M for a solenoid with a magnetic core.",
+            "Compare diamagnetic, paramagnetic, and ferromagnetic materials using χ, μᵣ, μ, field-line behaviour, examples, and temperature dependence.",
+            "Distinguish hard and soft ferromagnetic materials with NCERT examples and applications."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of sorting materials at an airport security scanner: diamagnetic objects try to dodge the magnetic field completely, paramagnetic objects feel a slight polite tug, and ferromagnetic items like iron tools stick aggressively like magnets to a fridge door!",
+            "simple_rule_of_thumb": "Dia = repelled (-1 to 0), Para = weakly attracted (0 to small positive), Ferro = strongly attracted (very large positive).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Magnetisation M = m_net ÷ V (A m⁻¹) and Magnetic Intensity H = (B ÷ μ₀) - M (A m⁻¹)",
+              "diagram_title": "Magnetisation and Intensity Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nEXT[\"External Field H\"] -->|Applied to Material| MAT[\"Material Response M\"]\nMAT -->|Combined Effect| TOT[\"Total Field B = μ₀(H + M)\"]",
+              "what_to_explain": "Magnetic Intensity H is the external driving force, while Magnetisation M is the internal atomic reaction.",
+              "timing_and_cue": "Step 1: Define M and H clearly before combining them",
+              "easy_analogy": "Like crowd push (H) causing people to line up in a specific direction (M).",
+              "search_image_query": "magnetisation and magnetic intensity",
+              "search_video_query": "animated short video magnetisation magnetic intensity",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Total magnetic field inside a material: B = μ₀(H + M) = μ₀(1 + χ)H = μ₀μᵣH = μH",
+              "diagram_title": "Magnetic Material Parameters Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "property_table",
+              "what_to_make": "Table of magnetic terms χ, μᵣ, and μ",
+              "what_to_explain": "These three constants link susceptibility, relative permeability, and absolute permeability into one unified equation.",
+              "timing_and_cue": "Step 2: List formula inter-relations",
+              "easy_analogy": "Like currency exchange rates converting USD to INR.",
+              "search_image_query": "relative permeability magnetic susceptibility table",
+              "search_video_query": "animated short video magnetic permeability susceptibility"
+            },
+            {
+              "concept_title": "Relations among χ, μᵣ, and μ: M = χH, μᵣ = 1 + χ, μ = μ₀μᵣ",
+              "diagram_title": "Susceptibility and Permeability Relations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nCHI[\"χ Susceptibility\"] -->|Add 1| MUR[\"μᵣ Relative Permeability\"]\nMUR -->|Multiply μ₀| MU[\"μ Absolute Permeability\"]",
+              "what_to_explain": "Magnetic susceptibility is the master switch that determines both relative and absolute permeability.",
+              "timing_and_cue": "Step 3: Quick formula check",
+              "easy_analogy": "Like steps in calculating total bill including taxes.",
+              "search_image_query": "magnetic susceptibility relation flowchart",
+              "search_video_query": "animated short video magnetic susceptibility relations",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Diamagnetism (-1 ≤ χ < 0, 0 ≤ μᵣ < 1): repelled by magnets, moves strong → weak field; Meissner effect in superconductors (χ = -1, μᵣ = 0)",
+              "diagram_title": "Diamagnetic Behavior and Meissner Effect",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nDIA[\"Diamagnetic Material\"] -->|Negative Susceptibility| REP[\"Repelled by Magnets\"]\nREP -->|Superconductor State| MEI[\"Meissner Effect: χ = -1, B = 0\"]",
+              "what_to_explain": "Diamagnetic substances create induced currents opposing the external field, pushing themselves away from strong magnetic regions.",
+              "timing_and_cue": "Step 1: Highlight the negative sign of susceptibility",
+              "easy_analogy": "Like oil drops refusing to mix with water.",
+              "search_image_query": "diamagnetism Meissner effect levitation",
+              "search_video_query": "animated short video diamagnetism superconductors",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Paramagnetism (0 < χ < ε, 1 < μᵣ < 1 + ε): weakly attracted, moves weak → strong field; χ decreases with temperature",
+              "diagram_title": "Paramagnetic Temperature Dependence Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Curie Law inverse temperature graph for paramagnets",
+              "what_to_explain": "Thermal agitation rattles atomic dipoles randomly, causing magnetic susceptibility to drop as temperature rises.",
+              "timing_and_cue": "Step 2: Plot Curie's Law graph",
+              "easy_analogy": "Like students getting restless and scattering when a classroom gets too hot.",
+              "search_image_query": "curie law paramagnetism graph",
+              "search_video_query": "animated short video paramagnetism curie law",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      5,
+                      0.8
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "plot_mathematical_graph"
+            },
+            {
+              "concept_title": "Ferromagnetism (χ >> 1, μᵣ >> 1): strongly attracted, domain formation, hard vs soft ferromagnets; becomes paramagnetic at high temperature",
+              "diagram_title": "Ferromagnetic Domains and Curie Temperature",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nDOM[\"Magnetic Domains\"] -->|External Field Applied| ALN[\"Domains Align Strongly\"]\nALN -->|Heat Above Curie Temp T_c| PAR[\"Converts to Paramagnetic State\"]",
+              "what_to_explain": "Millions of atoms form microscopic aligned kingdoms called domains; heat destroys this coordination, turning iron paramagnetic.",
+              "timing_and_cue": "Step 3: Explain domain alignment and Curie temperature transition",
+              "easy_analogy": "Like soldiers marching in disciplined unison until a sudden riot breaks their formation.",
+              "search_image_query": "ferromagnetic domain walls hysteresis",
+              "search_video_query": "animated short video ferromagnetism domains curie temperature",
+              "mermaid_kind": "flowchart TD"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

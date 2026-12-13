@@ -1,0 +1,524 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Financial Statements of a Company",
+      "session_count": 3,
+      "ncert_pdf_filename": "leac203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Schedule III Balance Sheet",
+          "Major Heads & Sub-heads",
+          "Statement of Profit & Loss",
+          "Current vs Non-Current Rules",
+          "Share Capital & Reserves Disclosure",
+          "Limitations of Financial Statements"
+        ],
+        "summary_60s": [
+          "Financial statements are formal annual reports (Balance Sheet, Statement of Profit and Loss, Cash Flow Statement, and Notes to Accounts) prepared per Schedule III of the Companies Act, 2013.",
+          "Nature of financial statements combines four pillars: Recorded Facts (historical cost), Accounting Conventions (conservatism, materiality), Postulates (going concern, money measurement, realisation), and Personal Judgements.",
+          "Schedule III Balance Sheet uses a vertical format bifurcating Equity & Liabilities (Shareholders' Funds, Share Application Money Pending Allotment, Non-Current Liabilities, Current Liabilities) and Assets (Non-Current Assets, Current Assets).",
+          "An asset or liability is Current if it is part of the operating cycle, expected to be realised or settled within 12 months, held for trading, or Cash & Cash Equivalents; Deferred Tax Assets/Liabilities are always Non-Current.",
+          "Proposed Dividend of the current year is a Contingent Liability disclosed in Notes to Accounts (AS-4); previous year's proposed dividend is accounted only after shareholder approval at the AGM.",
+          "Statement of Profit and Loss (Schedule III Part II) computes Profit Before Tax as Total Revenue (Revenue from Operations + Other Income) minus 7 specified expense heads."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Under which Major Head and Sub-head are 'Loose Tools' and 'Stores and Spares' classified in a company's Balance Sheet?",
+            "answer": "Major Head: Current Assets; Sub-head: Inventories.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Major Head (Current Assets) + 0.5 mark for Sub-head (Inventories)."
+          },
+          {
+            "question": "How is a debit balance in the Statement of Profit and Loss disclosed in the Balance Sheet as per Schedule III?",
+            "answer": "It is shown as a negative figure under the Major Head 'Shareholders' Funds' and Sub-head 'Reserves and Surplus' (under Surplus).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for negative figure presentation + 0.5 mark for Shareholders' Funds → Reserves and Surplus."
+          },
+          {
+            "question": "Where are 'Current Maturities of Long-Term Debt' and 'Interest Accrued and Due on Debentures' shown in the Balance Sheet?",
+            "answer": "Both are classified under Major Head: Current Liabilities; Sub-head: Other Current Liabilities.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Current Liabilities + 0.5 mark for Other Current Liabilities."
+          },
+          {
+            "question": "State the treatment of 'Proposed Dividend' for the current year as per AS-4 and Schedule III.",
+            "answer": "Proposed dividend for the current year is contingent upon shareholders' approval at the AGM, so it is disclosed as a Contingent Liability in Notes to Accounts and not recorded as a liability in the Balance Sheet.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Contingent Liability in Notes to Accounts + 0.5 mark for reason (subject to AGM approval per AS-4)."
+          },
+          {
+            "question": "Distinguish between 'Finance Costs' and 'Bank Charges' in the Statement of Profit and Loss.",
+            "answer": "Only interest charges on borrowings are shown under 'Finance Costs', whereas other financial expenses like bank charges are shown under 'Other Expenses'.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Finance Costs (interest on borrowings only) + 0.5 mark for Other Expenses (bank charges)."
+          },
+          {
+            "question": "What is the Rounding-off Rule for reporting figures in financial statements under Schedule III?",
+            "answer": "If Turnover is less than ₹ 100 crore: nearest hundreds, thousands, lakhs, or millions (or decimal thereof). If Turnover is more than ₹ 100 crore: nearest lakhs or millions (or decimal thereof).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Turnover < ₹ 100 crore rule + 0.5 mark for Turnover > ₹ 100 crore rule."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Financial Statements of a Company\"] --> B[\"Module 1: Meaning, Nature & Shareholders Funds\"]\nA --> C[\"Module 2: Schedule III Balance Sheet & Classifications\"]\nA --> D[\"Module 3: Statement of Profit & Loss, Uses & Limitations\"]\nB --> B1[\"Meaning & Constituents\"]\nB --> B2[\"Nature & 4 Pillars\"]\nB --> B3[\"Objectives\"]\nB --> B4[\"Shareholders Funds\"]\nC --> C1[\"Vertical Format\"]\nC --> C2[\"Current vs Non-Current\"]\nC --> C3[\"Borrowings & Contingent Liabilities\"]\nC --> C4[\"Item Classification Table\"]\nD --> D1[\"Statement of P&L Format\"]\nD --> D2[\"Revenue & 7 Expense Heads\"]\nD --> D3[\"Uses & Importance\"]\nD --> D4[\"Limitations\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Meaning, Nature, Objectives & Shareholders' Funds (Schedule III Part I)",
+          "description": "Covers Meaning, Nature, Objectives & Shareholders' Funds (Schedule III Part I) from the CBSE Class 12 NCERT Accountancy textbook. Students master Define financial statements and identify the four core pillars explaining their nature.; State the specific objectives of financial statements for internal and external users. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning & Constituents of Financial Statements (Section 3.1): Financial statements are basic and formal annual reports through which corporate management communicates financial information to owners and external parties (investors, tax authorities, government, employees). They comprise the Balance Sheet (position statement), Statement of Profit and Loss, Cash Flow Statement, and Notes to Accounts.",
+            "Nature of Financial Statements (Section 3.2): Per AICPA, financial statements reflect a combination of: (1) Recorded Facts (historical cost data in books, not market prices), (2) Accounting Conventions (valuing inventory at lower of cost or market price, materiality for stationery, cost less depreciation), (3) Postulates (Going Concern, Money Measurement, Realisation), and (4) Personal Judgements (estimates for useful life of assets, provision for doubtful debts).",
+            "Objectives of Financial Statements (Section 3.3): Primary objective is assisting users in economic decision-making. Specific objectives: (1) Information about economic resources and obligations, (2) Earning capacity of the business, (3) Predicting amount, timing, and uncertainty of cash flows, (4) Judging management effectiveness, (5) Activities affecting society, and (6) Disclosing significant accounting policies.",
+            "Shareholders' Funds: Share Capital, Reserves & Surplus, Share Warrants (Section 3.4): Under I. Equity and Liabilities → 1. Shareholders' Funds: (a) Share Capital (disclosed in Notes to Accounts showing Authorised, Issued, Subscribed & fully paid, Subscribed but not fully paid less Calls-in-Arrears plus Share Forfeiture A/c), (b) Reserves and Surplus (Capital Reserve, CRR, Securities Premium Reserve, DRR, Revaluation Reserve, Share Options Outstanding A/c, Other Reserves, and Surplus; debit balance of P&L is shown as negative; earmarked reserve with investments is termed 'Fund'), and (c) Money received against share warrants."
+          ],
+          "subtopics": [
+            "Define financial statements and identify the four core pillars explaining their nature.",
+            "State the specific objectives of financial statements for internal and external users.",
+            "Present Share Capital (Authorised, Issued, Subscribed, Calls-in-Arrears, Share Forfeiture) in the Balance Sheet and Notes to Accounts.",
+            "Classify and compute Reserves and Surplus, including negative Surplus adjustments and Money Received against Share Warrants."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Meaning & Constituents of Financial Statements (Section 3.1)",
+              "definition": "Financial statements are basic and formal annual reports through which corporate management communicates financial information to owners and external parties (investors, tax authorities, government, employees). They comprise the Balance Sheet (position statement), Statement of Profit and Loss, Cash Flow Statement, and Notes to Accounts.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Nature of Financial Statements (Section 3.2)",
+              "definition": "Per AICPA, financial statements reflect a combination of: (1) Recorded Facts (historical cost data in books, not market prices), (2) Accounting Conventions (valuing inventory at lower of cost or market price, materiality for stationery, cost less depreciation), (3) Postulates (Going Concern, Money Measurement, Realisation), and (4) Personal Judgements (estimates for useful life of assets, provision for doubtful debts).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Objectives of Financial Statements (Section 3.3)",
+              "definition": "Primary objective is assisting users in economic decision-making. Specific objectives: (1) Information about economic resources and obligations, (2) Earning capacity of the business, (3) Predicting amount, timing, and uncertainty of cash flows, (4) Judging management effectiveness, (5) Activities affecting society, and (6) Disclosing significant accounting policies.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Shareholders' Funds: Share Capital, Reserves & Surplus, Share Warrants (Section 3.4)",
+              "definition": "Under I. Equity and Liabilities → 1. Shareholders' Funds: (a) Share Capital (disclosed in Notes to Accounts showing Authorised, Issued, Subscribed & fully paid, Subscribed but not fully paid less Calls-in-Arrears plus Share Forfeiture A/c), (b) Reserves and Surplus (Capital Reserve, CRR, Securities Premium Reserve, DRR, Revaluation Reserve, Share Options Outstanding A/c, Other Reserves, and Surplus; debit balance of P&L is shown as negative; earmarked reserve with investments is termed 'Fund'), and (c) Money received against share warrants.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Omitting narration, proper ledger/format headings, or working notes in Meaning, Nature, Objectives & Shareholders' Funds (Schedule III Part I) problems.",
+            "Sign, ratio, or debit/credit reversal errors during journal and account preparation."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 1",
+              "pdf_page": 9,
+              "exact_heading": "Illustration 1",
+              "problem": "Dinkar Ltd. has an authorised capital of ₹ 50,00,000 divided into equity shares of ₹ 100 each. The company invited applications for 40,000 shares; applications for 36,000 shares were received. All calls were made and duly received except for 500 shares on which the final call of ₹ 20 was not received. The company forfeited 200 shares on which final call was not received. Show how share capital will appear in the balance sheet of the company and prepare Notes to Accounts.",
+              "given": "Authorised Capital = 50,000 shares × ₹ 100 = ₹ 50,00,000; Issued Capital = 40,000 shares × ₹ 100 = ₹ 40,00,000; Subscribed shares = 36,000; Unpaid final call (₹ 20) on 500 shares; Forfeited = 200 shares (paid ₹ 80 per share); Remaining unpaid shares = 500 − 200 = 300 shares.",
+              "formula": "Share Capital = Subscribed & Fully Paid Capital + (Subscribed but Not Fully Paid Capital − Calls-in-Arrears) + Share Forfeiture A/c",
+              "substitution": "Subscribed & Fully Paid = (36,000 − 500) × ₹ 100; Subscribed Not Fully Paid = 300 × ₹ 100 − (300 × ₹ 20); Share Forfeiture = 200 × ₹ 80",
+              "calculation": "Subscribed & Fully Paid = 35,500 × ₹ 100 = ₹ 35,50,000. Subscribed Not Fully Paid = ₹ 30,000 − ₹ 6,000 = ₹ 24,000. Share Forfeiture A/c = 200 × ₹ 80 = ₹ 16,000. Total Share Capital = ₹ 35,50,000 + ₹ 24,000 + ₹ 16,000 = ₹ 35,90,000.",
+              "finalAnswer": "₹ 35,90,000 (shown under Equity and Liabilities → Shareholders' Funds → Share Capital, Note 1)",
+              "unit": "₹",
+              "visual_cue": "In Notes to Accounts, show Authorised and Issued Capital above a double underline; only Subscribed Capital + Share Forfeiture carries to the Balance Sheet face."
+            },
+            {
+              "source": "NCERT Illustration 3",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 3",
+              "problem": "Show the following items in the Balance Sheet of Sunfill Ltd. as at March 31, 2017: General Reserve (since 31 March 2012) ₹ 5,00,000; Statement of Profit & Loss (debit balance) for 2016–17 (₹ 3,00,000).",
+              "given": "General Reserve = ₹ 5,00,000; Statement of Profit & Loss (Dr. balance) = −₹ 3,00,000.",
+              "formula": "Reserves and Surplus = General Reserve + Surplus (or − Debit balance of Statement of P&L)",
+              "substitution": "Reserves and Surplus = ₹ 5,00,000 − ₹ 3,00,000",
+              "calculation": "₹ 5,00,000 − ₹ 3,00,000 = ₹ 2,00,000 (with comparative 31st March 2016 figure ₹ 5,00,000).",
+              "finalAnswer": "₹ 2,00,000 under Shareholders' Funds → Reserves and Surplus (Note 1)",
+              "unit": "₹",
+              "visual_cue": "Debit balance of Statement of P&L is deducted inside Note 1 (Reserves and Surplus) and is never shown on the Assets side."
+            },
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 4",
+              "problem": "Show the following items in the Balance Sheet of Avalon Ltd. as at March 31, 2017: General Reserve (since 31 March 2016) ₹ 5 lakh; Statement of Profit & Loss (Debit Balance) for 2016–17 (₹ 8) lakh.",
+              "given": "General Reserve = ₹ 5,00,000; Statement of Profit & Loss (Debit balance) = −₹ 8,00,000.",
+              "formula": "Reserves and Surplus = General Reserve − Debit balance of Statement of P&L",
+              "substitution": "Reserves and Surplus = ₹ 5,00,000 − ₹ 8,00,000",
+              "calculation": "₹ 5,00,000 − ₹ 8,00,000 = −₹ 3,00,000, shown as (3,00,000).",
+              "finalAnswer": "(₹ 3,00,000) under Shareholders' Funds → Reserves and Surplus (Note 1)",
+              "unit": "₹",
+              "visual_cue": "Even when the resulting net figure of Reserves and Surplus is negative, Schedule III requires it to be shown in brackets under Shareholders' Funds → Reserves and Surplus."
+            }
+          ],
+          "concept_questions": [
+            "Which accounting postulate assumes that the enterprise will exist for a long period of time, justifying historical cost valuation of fixed assets? (Answer: Going Concern Postulate)",
+            "Under Schedule III of the Companies Act, 2013, 'Share Options Outstanding Account' is shown under: (Answer: Reserves and Surplus)",
+            "A reserve specifically represented by earmarked investments is termed as: (Answer: Fund)",
+            "Forfeited shares (amount originally paid up before reissue) are added in Notes to Accounts under: (Answer: Subscribed Capital)"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Meaning, Nature, Objectives & Shareholders' Funds (Schedule III Part I) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of financial statements like the annual fitness report card of a family-run kirana store handed over to investors and banks. Just like a monthly grocery ledger shows your exact cash balance and spending, Schedule III ensures every company speaks the same financial language.",
+            "simple_rule_of_thumb": "Financial statements are historical fact-sheets built on accounting conventions and personal judgments.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning & Constituents of Financial Statements (Section 3.1): Financial statements are basic and formal annual reports through which corporate management communicates financial information to owners and external parties (investors, tax authorities, government, employees). They comprise the Balance Sheet (position statement), Statement of Profit and Loss, Cash Flow Statement, and Notes to Accounts.",
+              "diagram_title": "Constituents of Financial Statements",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Financial Statements\"] --> B[\"Balance Sheet Position Statement\"]\nA --> C[\"Statement of Profit & Loss\"]\nA --> D[\"Cash Flow Statement\"]\nA --> E[\"Notes to Accounts\"]",
+              "what_to_explain": "Notice how the four reports together form the complete financial package required under Schedule III.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like the four core subjects in a report card giving a complete picture of academic health.",
+              "search_image_query": "financial statements components",
+              "search_video_query": "animated short video financial statements constituents"
+            },
+            {
+              "concept_title": "Nature of Financial Statements (Section 3.2): Per AICPA, financial statements reflect a combination of: (1) Recorded Facts (historical cost data in books, not market prices), (2) Accounting Conventions (valuing inventory at lower of cost or market price, materiality for stationery, cost less depreciation), (3) Postulates (Going Concern, Money Measurement, Realisation), and (4) Personal Judgements (estimates for useful life of assets, provision for doubtful debts).",
+              "diagram_title": "Four Pillars of Nature of Financial Statements",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Nature of Financial Statements\"] --> B[\"Recorded Facts\"]\nA --> C[\"Accounting Conventions\"]\nA --> D[\"Postulates\"]\nA --> E[\"Personal Judgements\"]",
+              "what_to_explain": "We combine historical purchase bills with accountant estimates and standard rules to build these statements.",
+              "timing_and_cue": "Step 2: Highlight personal judgements and historical costs.",
+              "easy_analogy": "Like baking a cake using fixed recipe rules adjusted by the baker's personal touch and taste.",
+              "search_image_query": "nature of financial statements pillars",
+              "search_video_query": "animated short video nature of financial statements"
+            },
+            {
+              "concept_title": "Objectives of Financial Statements (Section 3.3): Primary objective is assisting users in economic decision-making. Specific objectives: (1) Information about economic resources and obligations, (2) Earning capacity of the business, (3) Predicting amount, timing, and uncertainty of cash flows, (4) Judging management effectiveness, (5) Activities affecting society, and (6) Disclosing significant accounting policies.",
+              "diagram_title": "Objectives Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Primary Objective: Economic Decision Making\"] --> B[\"Economic Resources & Obligations\"]\nA --> C[\"Earning Capacity\"]\nA --> D[\"Cash Flow Prediction\"]\nA --> E[\"Management Effectiveness\"]\nA --> F[\"Social Impact & Policies\"]",
+              "what_to_explain": "Every number reported helps external stakeholders decide whether to lend money or invest capital.",
+              "timing_and_cue": "Step 3: Connect each objective back to stakeholder decisions.",
+              "easy_analogy": "Like checking a cricket player's batting average before picking them for the national team.",
+              "search_image_query": "objectives of financial statements",
+              "search_video_query": "animated short video objectives of financial statements"
+            },
+            {
+              "concept_title": "Shareholders' Funds: Share Capital, Reserves & Surplus, Share Warrants (Section 3.4): Under I. Equity and Liabilities → 1. Shareholders' Funds: (a) Share Capital (disclosed in Notes to Accounts showing Authorised, Issued, Subscribed & fully paid, Subscribed but not fully paid less Calls-in-Arrears plus Share Forfeiture A/c), (b) Reserves and Surplus (Capital Reserve, CRR, Securities Premium Reserve, DRR, Revaluation Reserve, Share Options Outstanding A/c, Other Reserves, and Surplus; debit balance of P&L is shown as negative; earmarked reserve with investments is termed 'Fund'), and (c) Money received against share warrants.",
+              "diagram_title": "Shareholders Funds Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Shareholders Funds\"] --> B[\"Share Capital\"]\nA --> C[\"Reserves & Surplus\"]\nA --> D[\"Money Received Against Share Warrants\"]\nB --> B1[\"Authorised → Issued → Subscribed\"]\nC --> C1[\"Capital Reserve & Securities Premium\"]\nC --> C2[\"Surplus P&L Balance\"]",
+              "what_to_explain": "Shareholders funds represent the total net worth belonging to equity and preference owners.",
+              "timing_and_cue": "Step 4: Detail the sub-heads under share capital notes.",
+              "easy_analogy": "Like total pooled money collected by friends to start a restaurant plus accumulated tips and savings.",
+              "search_image_query": "shareholders funds balance sheet",
+              "search_video_query": "animated short video shareholders funds schedule 3"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Schedule III Part I: Balance Sheet Format, Current/Non-Current Rules & Classification",
+          "description": "Covers Schedule III Part I: Balance Sheet Format, Current/Non-Current Rules & Classification from the CBSE Class 12 NCERT Accountancy textbook. Students master Reproduce the vertical format of the Balance Sheet as per Schedule III to the Companies Act, 2013.; Apply the 5-point Current vs Non-Current classification criteria to assets and liabilities. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Schedule III Balance Sheet Format & Important Features (Exhibit 3.1): Vertical format with two main sections: I. EQUITY AND LIABILITIES (1. Shareholders' Funds, 2. Share Application Money Pending Allotment, 3. Non-Current Liabilities, 4. Current Liabilities) and II. ASSETS (1. Non-Current Assets, 2. Current Assets). Accounting Standards prevail over Schedule III; does not apply to Banking/Insurance companies; 'Sundry Debtors' and 'Sundry Creditors' are replaced by 'Trade Receivables' and 'Trade Payables'.",
+            "Current vs Non-Current Distinction & Special Items: An item is Current if: (a) involved in operating cycle, (b) expected to be realised/settled within 12 months, (c) held primarily for trading, (d) Cash & Cash Equivalents, or (e) entity lacks unconditional right to defer settlement for at least 12 months. Deferred Tax Assets/Liabilities and Fixed Assets (even if useful life < 12 months) are ALWAYS Non-Current. Inventories and Cash & Cash Equivalents are ALWAYS Current.",
+            "Borrowings, Proposed Dividend & Contingent Liabilities: Borrowings split into: Long-Term Borrowings (repayable > 12 months/operating cycle), Short-Term Borrowings (repayable on demand or original tenure ≤ 12 months), and Current Maturities of Long-Term Debt (under Other Current Liabilities). Proposed Dividend for current year is a Contingent Liability in Notes to Accounts per AS-4 (along with Arrears of fixed cumulative preference dividend and Claims against the company not acknowledged as debt).",
+            "High-Frequency Major Head & Sub-head Classification Table ('Do it yourself'): Key NCERT items: Goodwill, Patents/Trademarks/Design → Non-Current Assets (Fixed Assets: Intangible Assets); Capital WIP → Non-Current Assets (Fixed Assets: Capital Work-in-Progress); Loose Tools, Stores & Spares → Current Assets (Inventories); Prepaid Insurance, Advances to Suppliers, Interest Accrued on Investments → Current Assets (Other Current Assets / Short-term Loans & Advances); Unclaimed Dividend, Calls-in-Advance, Advances from Customers, Interest Accrued & Due/Not Due on Loans → Current Liabilities (Other Current Liabilities); Provision for Taxation → Current Liabilities (Short-term Provisions); Public Deposits → Non-Current Liabilities (Long-term Borrowings); Premium on Redemption of Debentures → Non-Current Liabilities (Other Long-term Liabilities)."
+          ],
+          "subtopics": [
+            "Reproduce the vertical format of the Balance Sheet as per Schedule III to the Companies Act, 2013.",
+            "Apply the 5-point Current vs Non-Current classification criteria to assets and liabilities.",
+            "Classify tricky items (Loose Tools, Proposed Dividend, Calls-in-Advance, Unclaimed Dividend, Current Maturities, Preliminary Expenses, Arrears of Cumulative Dividend) under exact Major Heads and Sub-heads.",
+            "Prepare complete Schedule III Balance Sheets with Notes to Accounts from trial balance particulars."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Schedule III Balance Sheet Format & Important Features (Exhibit 3.1)",
+              "definition": "Vertical format with two main sections: I. EQUITY AND LIABILITIES (1. Shareholders' Funds, 2. Share Application Money Pending Allotment, 3. Non-Current Liabilities, 4. Current Liabilities) and II. ASSETS (1. Non-Current Assets, 2. Current Assets). Accounting Standards prevail over Schedule III; does not apply to Banking/Insurance companies; 'Sundry Debtors' and 'Sundry Creditors' are replaced by 'Trade Receivables' and 'Trade Payables'.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Current vs Non-Current Distinction & Special Items",
+              "definition": "An item is Current if: (a) involved in operating cycle, (b) expected to be realised/settled within 12 months, (c) held primarily for trading, (d) Cash & Cash Equivalents, or (e) entity lacks unconditional right to defer settlement for at least 12 months. Deferred Tax Assets/Liabilities and Fixed Assets (even if useful life < 12 months) are ALWAYS Non-Current. Inventories and Cash & Cash Equivalents are ALWAYS Current.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Borrowings, Proposed Dividend & Contingent Liabilities",
+              "definition": "Borrowings split into: Long-Term Borrowings (repayable > 12 months/operating cycle), Short-Term Borrowings (repayable on demand or original tenure ≤ 12 months), and Current Maturities of Long-Term Debt (under Other Current Liabilities). Proposed Dividend for current year is a Contingent Liability in Notes to Accounts per AS-4 (along with Arrears of fixed cumulative preference dividend and Claims against the company not acknowledged as debt).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "High-Frequency Major Head & Sub-head Classification Table ('Do it yourself')",
+              "definition": "Key NCERT items: Goodwill, Patents/Trademarks/Design → Non-Current Assets (Fixed Assets: Intangible Assets); Capital WIP → Non-Current Assets (Fixed Assets: Capital Work-in-Progress); Loose Tools, Stores & Spares → Current Assets (Inventories); Prepaid Insurance, Advances to Suppliers, Interest Accrued on Investments → Current Assets (Other Current Assets / Short-term Loans & Advances); Unclaimed Dividend, Calls-in-Advance, Advances from Customers, Interest Accrued & Due/Not Due on Loans → Current Liabilities (Other Current Liabilities); Provision for Taxation → Current Liabilities (Short-term Provisions); Public Deposits → Non-Current Liabilities (Long-term Borrowings); Premium on Redemption of Debentures → Non-Current Liabilities (Other Long-term Liabilities).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Omitting narration, proper ledger/format headings, or working notes in Schedule III Part I: Balance Sheet Format, Current/Non-Current Rules & Classification problems.",
+            "Sign, ratio, or debit/credit reversal errors during journal and account preparation."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 2",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 2",
+              "problem": "Show the following items in the Balance Sheet of Amba Ltd. as on March 31, 2017: 8% Debentures ₹ 10,00,000; Equity Share Capital ₹ 50,00,000; Securities Premium ₹ 20,000; Preliminary Expenses ₹ 40,000; Statement of Profit & Loss (Cr.) ₹ 1,50,000; Loose Tools ₹ 20,000; Bank Balance ₹ 60,000; Cash in Hand ₹ 38,000. (Plus Discount on issue of 8% debentures ₹ 40,000 mentioned in Note 5).",
+              "given": "8% Debentures = ₹ 10,00,000; Equity Share Capital = ₹ 50,00,000; Securities Premium = ₹ 20,000; Preliminary Expenses = ₹ 40,000; Statement of P&L (Cr.) = ₹ 1,50,000; Loose Tools = ₹ 20,000; Bank Balance = ₹ 60,000; Cash in Hand = ₹ 38,000.",
+              "formula": "Reserves & Surplus = (Securities Premium − Preliminary Expenses) + Statement of P&L; Cash & Cash Equivalents = Bank Balance + Cash in Hand",
+              "substitution": "Reserves & Surplus = (₹ 20,000 − ₹ 40,000) + ₹ 1,50,000; Cash & Cash Equivalents = ₹ 60,000 + ₹ 38,000",
+              "calculation": "Note 1 Reserves & Surplus: ₹ 20,000 − ₹ 40,000 = −₹ 20,000; −₹ 20,000 + ₹ 1,50,000 = ₹ 1,30,000. Note 2 Long-term borrowings: ₹ 10,00,000. Note 3 Inventories (Loose tools): ₹ 20,000. Note 4 Cash & cash equivalents: ₹ 60,000 + ₹ 38,000 = ₹ 98,000. Note 5 Other current assets (1/4 of ₹ 40,000 discount on issue of debentures): ₹ 10,000.",
+              "finalAnswer": "Share Capital ₹ 50,00,000; Reserves & Surplus ₹ 1,30,000; Long-term Borrowings ₹ 10,00,000; Inventories ₹ 20,000; Cash & Cash Equivalents ₹ 98,000; Other Current Assets ₹ 10,000",
+              "unit": "₹",
+              "visual_cue": "Preliminary expenses are written off first against Securities Premium (₹ 20,000) and the remaining ₹ 20,000 against Statement of Profit & Loss."
+            },
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 5",
+              "problem": "Arushi Ltd. issued 5,000, 10% debentures of ₹ 100 each at par but redeemable at a premium of 5% after 5 years. Show these items in the Balance Sheet of the company.",
+              "given": "Number of 10% Debentures = 5,000; Face value = ₹ 100 each; Issue price = par (₹ 100); Redemption premium = 5% after 5 years.",
+              "formula": "Debenture Liability = 5,000 × ₹ 100; Premium on Redemption = 5% × Debenture Liability; Loss on Issue = Premium on Redemption",
+              "substitution": "Debenture Liability = 5,000 × ₹ 100; Premium on Redemption = 5 ÷ 100 × ₹ 5,00,000",
+              "calculation": "10% Debentures (Long-term borrowings) = ₹ 5,00,000. Premium on Redemption of Debentures (Other long-term liabilities) = ₹ 25,000. Loss on issue written off to Statement of P&L (Reserves and Surplus) = (₹ 25,000). Cash at bank (Cash & cash equivalents) = ₹ 5,00,000. Total Equity & Liabilities = −₹ 25,000 + ₹ 5,00,000 + ₹ 25,000 = ₹ 5,00,000.",
+              "finalAnswer": "Balance Sheet Total = ₹ 5,00,000 (Reserves & Surplus (₹ 25,000); Long-term Borrowings ₹ 5,00,000; Other Long-term Liabilities ₹ 25,000; Cash & Cash Equivalents ₹ 5,00,000)",
+              "unit": "₹",
+              "visual_cue": "Premium payable on redemption of debentures is a non-current liability until the year of redemption, shown under Other Long-term Liabilities."
+            },
+            {
+              "source": "NCERT Numerical Question 4",
+              "pdf_page": 26,
+              "exact_heading": "Numerical Questions — Q4 (Jam Ltd.)",
+              "problem": "Prepare the Balance Sheet of Jam Ltd. from the following: Inventories ₹ 7,00,000; Equity Share Capital ₹ 16,00,000; Plant & Machinery ₹ 8,00,000; 8% Preference Share Capital ₹ 6,00,000; General Reserves ₹ 6,00,000; Bills Payable ₹ 1,50,000; Provision for Taxation ₹ 2,50,000; Land & Building ₹ 16,00,000; Non-current Investments ₹ 10,00,000; Cash at Bank ₹ 5,00,000; Creditors ₹ 2,00,000; 12% Debentures ₹ 12,00,000.",
+              "given": "Equity Capital = ₹ 16,00,000; 8% Pref Capital = ₹ 6,00,000; General Reserve = ₹ 6,00,000; 12% Debentures = ₹ 12,00,000; Bills Payable = ₹ 1,50,000; Creditors = ₹ 2,00,000; Provision for Tax = ₹ 2,50,000; Land & Building = ₹ 16,00,000; Plant & Machinery = ₹ 8,00,000; Non-current Investments = ₹ 10,00,000; Inventories = ₹ 7,00,000; Cash at Bank = ₹ 5,00,000.",
+              "formula": "Total Equity & Liabilities = Share Capital + Reserves & Surplus + Non-Current Liabilities + Current Liabilities; Total Assets = Non-Current Assets + Current Assets",
+              "substitution": "Share Capital = ₹ 16,00,000 + ₹ 6,00,000; Trade Payables = ₹ 1,50,000 + ₹ 2,00,000; Tangible Assets = ₹ 16,00,000 + ₹ 8,00,000",
+              "calculation": "Equity & Liabilities: Share Capital ₹ 22,00,000 + Reserves & Surplus ₹ 6,00,000 + Long-term Borrowings (12% Debentures) ₹ 12,00,000 + Trade Payables ₹ 3,50,000 + Short-term Provisions ₹ 2,50,000 = ₹ 46,00,000. Assets: Tangible Fixed Assets ₹ 24,00,000 + Non-current Investments ₹ 10,00,000 + Inventories ₹ 7,00,000 + Cash & Cash Equivalents ₹ 5,00,000 = ₹ 46,00,000.",
+              "finalAnswer": "Balance Sheet Total = ₹ 46,00,000 (both Equity & Liabilities and Assets tally exactly)",
+              "unit": "₹",
+              "visual_cue": "Group Bills Payable and Creditors together in a Note to Accounts for 'Trade Payables' rather than listing them separately on the face."
+            },
+            {
+              "source": "NCERT Numerical Question 6",
+              "pdf_page": 26,
+              "exact_heading": "Numerical Questions — Q6 (Brinda Ltd.)",
+              "problem": "Brinda Ltd. has furnished the following information: (a) 25,000, 10% debentures of ₹ 100 each; (b) Bank Loan of ₹ 10,00,000 repayable after 5 years; (c) Interest on debentures is yet to be paid. Show the above items in the Balance Sheet of the company as at March 31, 2017.",
+              "given": "10% Debentures = 25,000 × ₹ 100 = ₹ 25,00,000; Bank Loan (5 years) = ₹ 10,00,000; Unpaid interest on debentures = 10% of ₹ 25,00,000.",
+              "formula": "Long-term Borrowings = Debentures + Long-term Bank Loan; Interest Accrued & Due = Face Value × Coupon Rate",
+              "substitution": "Long-term Borrowings = ₹ 25,00,000 + ₹ 10,00,000; Unpaid Interest = 10 ÷ 100 × ₹ 25,00,000",
+              "calculation": "Long-term Borrowings (Non-Current Liabilities) = ₹ 35,00,000. Other Current Liabilities (Current Liabilities → Interest accrued and due on debentures) = ₹ 2,50,000.",
+              "finalAnswer": "Long-term Borrowings: ₹ 35,00,000; Other Current Liabilities: ₹ 2,50,000",
+              "unit": "₹",
+              "visual_cue": "Always separate unpaid debenture interest from the principal debenture balance: principal goes to Long-term Borrowings, unpaid interest goes to Other Current Liabilities."
+            }
+          ],
+          "concept_questions": [
+            "Under Schedule III, 'Bills Receivable' and 'Sundry Debtors' are grouped under which Sub-head of Current Assets? (Answer: Trade Receivables)",
+            "Deferred Tax Liabilities (Net) are always classified in the Balance Sheet under: (Answer: Non-Current Liabilities)",
+            "Under which head is 'Arrears of Fixed Cumulative Preference Dividend' disclosed? (Answer: Notes to Accounts as Contingent Liability)",
+            "If a fixed asset has a remaining useful life of 8 months from the Balance Sheet date, it is classified as: (Answer: Non-Current Asset)"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Schedule III Part I: Balance Sheet Format, Current/Non-Current Rules & Classification with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine sorting items in a large supermarket warehouse into fast-moving daily groceries (Current Assets) versus heavy machinery and delivery trucks (Non-Current Assets). Schedule III sets strict legal boundaries so auditors never confuse a 10-year factory building with cash in the till.",
+            "simple_rule_of_thumb": "If it settles within 12 months or the operating cycle, it is Current; otherwise, it is Non-Current.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Schedule III Balance Sheet Format & Important Features (Exhibit 3.1): Vertical format with two main sections: I. EQUITY AND LIABILITIES (1. Shareholders' Funds, 2. Share Application Money Pending Allotment, 3. Non-Current Liabilities, 4. Current Liabilities) and II. ASSETS (1. Non-Current Assets, 2. Current Assets). Accounting Standards prevail over Schedule III; does not apply to Banking/Insurance companies; 'Sundry Debtors' and 'Sundry Creditors' are replaced by 'Trade Receivables' and 'Trade Payables'.",
+              "diagram_title": "Schedule III Vertical Balance Sheet Skeleton",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Balance Sheet Schedule III Vertical Format\"] --> B[\"I. Equity and Liabilities\"]\nA --> C[\"II. Assets\"]\nB --> B1[\"1. Shareholders Funds\"]\nB --> B2[\"2. Share Application Money Pending Allotment\"]\nB --> B3[\"3. Non-Current Liabilities\"]\nB --> B4[\"4. Current Liabilities\"]\nC --> C1[\"1. Non-Current Assets\"]\nC --> C2[\"2. Current Assets\"]",
+              "what_to_explain": "Notice the strict top-to-bottom vertical progression mandated by the Companies Act 2013.",
+              "timing_and_cue": "Step 1: Draw the vertical skeleton on the board.",
+              "easy_analogy": "Like a multi-storey apartment building where each floor has fixed designated tenants.",
+              "search_image_query": "schedule 3 balance sheet format",
+              "search_video_query": "animated short video schedule 3 balance sheet"
+            },
+            {
+              "concept_title": "Current vs Non-Current Distinction & Special Items: An item is Current if: (a) involved in operating cycle, (b) expected to be realised/settled within 12 months, (c) held primarily for trading, (d) Cash & Cash Equivalents, or (e) entity lacks unconditional right to defer settlement for at least 12 months. Deferred Tax Assets/Liabilities and Fixed Assets (even if useful life < 12 months) are ALWAYS Non-Current. Inventories and Cash & Cash Equivalents are ALWAYS Current.",
+              "diagram_title": "Current vs Non-Current Decision Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Asset or Liability Classification\"] --> B{\"Operating cycle or 12 months?\"}\nB -->|Yes| C[\"Current Item\"]\nB -->|No| D[\"Non-Current Item\"]\nE[\"Deferred Tax & Fixed Assets\"] --> D\nF[\"Cash & Inventories\"] --> C",
+              "what_to_explain": "Apply the 5-point test to test whether any asset or liability sits in current or non-current buckets.",
+              "timing_and_cue": "Step 2: Emphasize exceptions like inventories and deferred taxes.",
+              "easy_analogy": "Like sorting pocket change for today's snacks versus fixed FD savings locked for five years.",
+              "search_image_query": "current vs non current assets classification",
+              "search_video_query": "animated short video current non current distinction"
+            },
+            {
+              "concept_title": "Borrowings, Proposed Dividend & Contingent Liabilities: Borrowings split into: Long-Term Borrowings (repayable > 12 months/operating cycle), Short-Term Borrowings (repayable on demand or original tenure ≤ 12 months), and Current Maturities of Long-Term Debt (under Other Current Liabilities). Proposed Dividend for current year is a Contingent Liability in Notes to Accounts per AS-4 (along with Arrears of fixed cumulative preference dividend and Claims against the company not acknowledged as debt).",
+              "diagram_title": "Borrowings and Contingent Items",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item Name | Balance Sheet Head | Sub-Head / Note\nLong-term Loan | Non-Current Liabilities | Long-term Borrowings\nBank Overdraft | Current Liabilities | Short-term Borrowings\nCurrent Maturities of Long-term Debt | Current Liabilities | Other Current Liabilities\nProposed Dividend | Contingent Liability | Notes to Accounts",
+              "what_to_explain": "Notice how loans split across long-term, short-term, and current maturities based on repayment dates.",
+              "timing_and_cue": "Step 3: Discuss proposed dividend accounting treatment under AS-4.",
+              "easy_analogy": "Like dividing home loan EMIs due this month versus loan principal due after ten years.",
+              "search_image_query": "contingent liabilities proposed dividend balance sheet",
+              "search_video_query": "animated short video contingent liabilities accounting"
+            },
+            {
+              "concept_title": "High-Frequency Major Head & Sub-head Classification Table ('Do it yourself'): Key NCERT items: Goodwill, Patents/Trademarks/Design → Non-Current Assets (Fixed Assets: Intangible Assets); Capital WIP → Non-Current Assets (Fixed Assets: Capital Work-in-Progress); Loose Tools, Stores & Spares → Current Assets (Inventories); Prepaid Insurance, Advances to Suppliers, Interest Accrued on Investments → Current Assets (Other Current Assets / Short-term Loans & Advances); Unclaimed Dividend, Calls-in-Advance, Advances from Customers, Interest Accrued & Due/Not Due on Loans → Current Liabilities (Other Current Liabilities); Provision for Taxation → Current Liabilities (Short-term Provisions); Public Deposits → Non-Current Liabilities (Long-term Borrowings); Premium on Redemption of Debentures → Non-Current Liabilities (Other Long-term Liabilities).",
+              "diagram_title": "NCERT Master Classification Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item Name | Major Head | Sub-Head\nGoodwill | Non-Current Assets | Fixed Assets: Intangible Assets\nLoose Tools | Current Assets | Inventories\nPrepaid Insurance | Current Assets | Other Current Assets\nUnclaimed Dividend | Current Liabilities | Other Current Liabilities\nPublic Deposits | Non-Current Liabilities | Long-term Borrowings",
+              "what_to_explain": "Memorize these high-frequency exam items for quick scoring in board numericals.",
+              "timing_and_cue": "Step 4: Go through loose tools and unclaimed dividend examples.",
+              "easy_analogy": "Like labeling storage boxes in a warehouse so you find the spare parts instantly.",
+              "search_image_query": "balance sheet major heads sub heads table",
+              "search_video_query": "animated short video balance sheet items classification"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Schedule III Part II: Statement of Profit & Loss, Uses and Limitations",
+          "description": "Covers Schedule III Part II: Statement of Profit & Loss, Uses and Limitations from the CBSE Class 12 NCERT Accountancy textbook. Students master Construct the vertical Statement of Profit and Loss up to Profit After Tax as per Schedule III Part II.; Distinguish between Revenue from Operations (non-finance vs finance company) and Other Income. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Form of Statement of Profit and Loss (Exhibit 3.2, Section 3.4.2): Vertical format: I. Revenue from Operations + II. Other Income = III. Total Revenue. IV. Expenses (7 heads: Cost of materials consumed, Purchases of stock-in-trade, Changes in inventories of FG/WIP/stock-in-trade, Employee benefits expense, Finance costs, Depreciation & amortisation expense, Other expenses). V. Profit before exceptional & extraordinary items and tax (III − IV) → VI. Exceptional items → VII. Profit before extraordinary items and tax → VIII. Extraordinary items → IX. Profit before tax → X. Tax expense (Current + Deferred) → XI. Profit/(Loss) from continuing operations → XII–XIV. Discontinuing operations → XV. Profit/(Loss) for the period → XVI. EPS (Basic & Diluted).",
+            "Revenue from Operations vs Other Income & 7 Expense Heads: For a non-finance company, Revenue from Operations includes Sale of products, Sale of services, and Other operating revenues; Interest and Dividend income go to Other Income. For a finance company, Interest, Dividend, and income from financial services are Revenue from Operations. Changes in inventories = Opening Inventory − Closing Inventory (FG, WIP, Stock-in-trade). Finance Costs include ONLY interest on borrowings (bank charges go to Other Expenses). Depreciation is for tangible fixed assets; Amortisation is for intangible assets.",
+            "Uses and Importance of Financial Statements (Section 3.5): Seven key uses: (1) Report on stewardship function of management to shareholders, (2) Basis for government fiscal & taxation policies, (3) Basis for granting credit by banks/institutions, (4) Basis for prospective investors (solvency & profitability), (5) Guide to value of investment already made, (6) Aids trade associations in designing uniform accounts/ratios, and (7) Helps stock exchanges ensure transparency and price discovery.",
+            "Limitations of Financial Statements (Section 3.6): Seven major limitations: (1) Do not reflect current market situation (historical cost ignores inflation), (2) Assets may not realise stated values on forced liquidation, (3) Bias due to personal judgements and estimates, (4) Show only aggregate information, not detailed breakdowns, (5) Vital non-financial events missing (loss of markets, cessation of agreements), (6) No qualitative information (labour relations, industrial climate, quality of work), and (7) Only interim reports (do not guarantee future earning capacity)."
+          ],
+          "subtopics": [
+            "Construct the vertical Statement of Profit and Loss up to Profit After Tax as per Schedule III Part II.",
+            "Distinguish between Revenue from Operations (non-finance vs finance company) and Other Income.",
+            "Classify all 7 expense heads accurately, including Changes in Inventories and Finance Costs.",
+            "Explain the uses/importance to stakeholders and the 7 key limitations of financial statements."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Form of Statement of Profit and Loss (Exhibit 3.2, Section 3.4.2)",
+              "definition": "Vertical format: I. Revenue from Operations + II. Other Income = III. Total Revenue. IV. Expenses (7 heads: Cost of materials consumed, Purchases of stock-in-trade, Changes in inventories of FG/WIP/stock-in-trade, Employee benefits expense, Finance costs, Depreciation & amortisation expense, Other expenses). V. Profit before exceptional & extraordinary items and tax (III − IV) → VI. Exceptional items → VII. Profit before extraordinary items and tax → VIII. Extraordinary items → IX. Profit before tax → X. Tax expense (Current + Deferred) → XI. Profit/(Loss) from continuing operations → XII–XIV. Discontinuing operations → XV. Profit/(Loss) for the period → XVI. EPS (Basic & Diluted).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Revenue from Operations vs Other Income & 7 Expense Heads",
+              "definition": "For a non-finance company, Revenue from Operations includes Sale of products, Sale of services, and Other operating revenues; Interest and Dividend income go to Other Income. For a finance company, Interest, Dividend, and income from financial services are Revenue from Operations. Changes in inventories = Opening Inventory − Closing Inventory (FG, WIP, Stock-in-trade). Finance Costs include ONLY interest on borrowings (bank charges go to Other Expenses). Depreciation is for tangible fixed assets; Amortisation is for intangible assets.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Uses and Importance of Financial Statements (Section 3.5)",
+              "definition": "Seven key uses: (1) Report on stewardship function of management to shareholders, (2) Basis for government fiscal & taxation policies, (3) Basis for granting credit by banks/institutions, (4) Basis for prospective investors (solvency & profitability), (5) Guide to value of investment already made, (6) Aids trade associations in designing uniform accounts/ratios, and (7) Helps stock exchanges ensure transparency and price discovery.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Limitations of Financial Statements (Section 3.6)",
+              "definition": "Seven major limitations: (1) Do not reflect current market situation (historical cost ignores inflation), (2) Assets may not realise stated values on forced liquidation, (3) Bias due to personal judgements and estimates, (4) Show only aggregate information, not detailed breakdowns, (5) Vital non-financial events missing (loss of markets, cessation of agreements), (6) No qualitative information (labour relations, industrial climate, quality of work), and (7) Only interim reports (do not guarantee future earning capacity).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Omitting narration, proper ledger/format headings, or working notes in Schedule III Part II: Statement of Profit & Loss, Uses and Limitations problems.",
+            "Sign, ratio, or debit/credit reversal errors during journal and account preparation."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 8",
+              "pdf_page": 20,
+              "exact_heading": "Illustration 8",
+              "problem": "From the following particulars, prepare Statement of Profit and Loss for the year ending March 31, 2017, showing Profit Before Tax as per Schedule III: Plant and Machinery ₹ 1,60,000; Land ₹ 6,74,000; Depreciation on Plant and Machinery ₹ 16,000; Purchases (Adjusted) ₹ 4,00,000; Closing Stock ₹ 1,50,000; Wages ₹ 1,20,000; Sales (Net) ₹ 10,00,000; Salaries ₹ 80,000; Bank Overdraft ₹ 2,00,000; 10% Debentures (issued on 1st April, 2016) ₹ 1,00,000; Equity Share Capital ₹ 2,00,000; 6% Preference Share Capital ₹ 1,00,000.",
+              "given": "Net Sales = ₹ 10,00,000; Adjusted Purchases = ₹ 4,00,000; Wages = ₹ 1,20,000; Salaries = ₹ 80,000; 10% Debentures (issued 1st April 2016) = ₹ 1,00,000; Depreciation on Plant & Machinery = ₹ 16,000. (Note: Land, Plant & Machinery, Closing Stock, Bank Overdraft, and Share Capital are Balance Sheet items and excluded from P&L).",
+              "formula": "Profit Before Tax = Total Revenue − Total Expenses; Finance Cost = 10% × ₹ 1,00,000; Employee Benefit Expenses = Wages + Salaries",
+              "substitution": "Total Revenue = ₹ 10,00,000; Cost of Materials Consumed = ₹ 4,00,000; Employee Benefit Expenses = ₹ 1,20,000 + ₹ 80,000; Finance Cost = 10 ÷ 100 × ₹ 1,00,000; Depreciation = ₹ 16,000",
+              "calculation": "Employee Benefit Expenses = ₹ 2,00,000. Finance Cost = ₹ 10,000. Total Expenses = ₹ 4,00,000 + ₹ 2,00,000 + ₹ 10,000 + ₹ 16,000 = ₹ 6,26,000. Profit Before Tax = ₹ 10,00,000 − ₹ 6,26,000 = ₹ 3,74,000.",
+              "finalAnswer": "Profit Before Tax = ₹ 3,74,000",
+              "unit": "₹",
+              "visual_cue": "Adjusted Purchases already accounts for Closing Stock, so Closing Stock (₹ 1,50,000) is NOT subtracted again; also remember to calculate hidden interest on 10% Debentures (₹ 10,000) as Finance Cost."
+            },
+            {
+              "source": "NCERT Numerical Question 7",
+              "pdf_page": 27,
+              "exact_heading": "Numerical Questions — Q7 (Black Swan Ltd.)",
+              "problem": "Prepare a Balance Sheet of Black Swan Ltd. as at March 31, 2017 from the following information: General Reserve ₹ 3,000; 10% Debentures ₹ 3,000; Balance in Statement of Profit and Loss ₹ 1,200; Depreciation on fixed assets ₹ 700; Gross Block ₹ 9,000; Current Liabilities ₹ 2,500; Preliminary Expenses ₹ 300; 6% Preference Share Capital ₹ 5,000; Cash & Cash Equivalents ₹ 6,100.",
+              "given": "6% Preference Share Capital = ₹ 5,000; General Reserve = ₹ 3,000; Statement of P&L = ₹ 1,200; Preliminary Expenses = ₹ 300; 10% Debentures = ₹ 3,000; Current Liabilities = ₹ 2,500; Gross Block = ₹ 9,000; Depreciation = ₹ 700; Cash & Cash Equivalents = ₹ 6,100.",
+              "formula": "Reserves & Surplus = General Reserve + Statement of P&L − Preliminary Expenses written off; Net Fixed Assets = Gross Block − Depreciation",
+              "substitution": "Reserves & Surplus = ₹ 3,000 + ₹ 1,200 − ₹ 300; Net Fixed Assets = ₹ 9,000 − ₹ 700",
+              "calculation": "Equity & Liabilities: Share Capital ₹ 5,000 + Reserves & Surplus (₹ 3,000 + ₹ 1,200 − ₹ 300 = ₹ 3,900) + Long-term Borrowings (10% Debentures) ₹ 3,000 + Current Liabilities ₹ 2,500 = ₹ 14,400. Assets: Net Tangible Fixed Assets (₹ 9,000 − ₹ 700 = ₹ 8,300) + Cash & Cash Equivalents ₹ 6,100 = ₹ 14,400.",
+              "finalAnswer": "Balance Sheet Total = ₹ 14,400 (both Equity & Liabilities and Assets tally at ₹ 14,400)",
+              "unit": "₹",
+              "visual_cue": "Write off Preliminary Expenses (₹ 300) against Statement of P&L / General Reserve inside Reserves & Surplus so Net Worth is ₹ 8,900 and Assets tally at ₹ 14,400."
+            }
+          ],
+          "concept_questions": [
+            "For a non-finance manufacturing company, dividend received on shares held as investment is shown in the Statement of Profit and Loss under: (Answer: Other Income)",
+            "In the Statement of Profit and Loss, 'Changes in Inventories of Finished Goods, WIP and Stock-in-Trade' is calculated as: (Answer: Opening Inventory − Closing Inventory)",
+            "Which of the following is NOT shown under 'Finance Costs' in the Statement of Profit and Loss? (Answer: Bank Charges)",
+            "Which of the following is a limitation of financial statements? (Answer: They ignore qualitative factors like industrial relations and employee morale)"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Schedule III Part II: Statement of Profit & Loss, Uses and Limitations with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the Statement of Profit and Loss like a monthly restaurant income statement: starting from total food sales (Revenue from Operations), subtracting raw ingredients, salary bills, and electricity bills step-by-step until you reach net profit taking home to the owners.",
+            "simple_rule_of_thumb": "Total Revenue minus 7 specific expense heads equals Net Profit before tax.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Form of Statement of Profit and Loss (Exhibit 3.2, Section 3.4.2): Vertical format: I. Revenue from Operations + II. Other Income = III. Total Revenue. IV. Expenses (7 heads: Cost of materials consumed, Purchases of stock-in-trade, Changes in inventories of FG/WIP/stock-in-trade, Employee benefits expense, Finance costs, Depreciation & amortisation expense, Other expenses). V. Profit before exceptional & extraordinary items and tax (III − IV) → VI. Exceptional items → VII. Profit before extraordinary items and tax → VIII. Extraordinary items → IX. Profit before tax → X. Tax expense (Current + Deferred) → XI. Profit/(Loss) from continuing operations → XII–XIV. Discontinuing operations → XV. Profit/(Loss) for the period → XVI. EPS (Basic & Diluted).",
+              "diagram_title": "Vertical Statement of Profit and Loss Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"I. Revenue from Operations + II. Other Income\"] --> B[\"III. Total Revenue\"]\nB --> C[\"IV. Less 7 Expense Heads\"]\nC --> D[\"V. Profit Before Exceptional Items & Tax\"]\nD --> E[\"IX. Profit Before Tax\"]\nE --> F[\"X. Less Tax Expense\"]\nF --> G[\"XV. Profit for the Period\"]\nG --> H[\"XVI. Earnings Per Share EPS\"]",
+              "what_to_explain": "Trace the step-by-step downward deduction from gross sales down to net earnings per share.",
+              "timing_and_cue": "Step 1: Draw the P&L vertical waterfall flow.",
+              "easy_analogy": "Like an elevator moving down from penthouse sales revenue to basement tax payments.",
+              "search_image_query": "statement of profit and loss format schedule 3",
+              "search_video_query": "animated short video statement of profit and loss"
+            },
+            {
+              "concept_title": "Revenue from Operations vs Other Income & 7 Expense Heads: For a non-finance company, Revenue from Operations includes Sale of products, Sale of services, and Other operating revenues; Interest and Dividend income go to Other Income. For a finance company, Interest, Dividend, and income from financial services are Revenue from Operations. Changes in inventories = Opening Inventory − Closing Inventory (FG, WIP, Stock-in-trade). Finance Costs include ONLY interest on borrowings (bank charges go to Other Expenses). Depreciation is for tangible fixed assets; Amortisation is for intangible assets.",
+              "diagram_title": "Revenue and Expense Breakdown",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Company Type | Sale of Goods/Services | Interest & Dividends\nNon-Finance Company | Revenue from Operations | Other Income\nFinance Company | Revenue from Operations | Revenue from Operations\nExpense Head | Includes | Excludes\nFinance Costs | Interest on Borrowings | Bank Charges (Other Expenses)",
+              "what_to_explain": "Note how interest income shifts between Revenue from Operations and Other Income depending on the company type.",
+              "timing_and_cue": "Step 2: Compare finance versus non-finance company rules.",
+              "easy_analogy": "Like a car showroom earning from car sales (core) versus bank interest on surplus cash (other).",
+              "search_image_query": "revenue from operations vs other income",
+              "search_video_query": "animated short video revenue from operations finance company"
+            },
+            {
+              "concept_title": "Uses and Importance of Financial Statements (Section 3.5): Seven key uses: (1) Report on stewardship function of management to shareholders, (2) Basis for government fiscal & taxation policies, (3) Basis for granting credit by banks/institutions, (4) Basis for prospective investors (solvency & profitability), (5) Guide to value of investment already made, (6) Aids trade associations in designing uniform accounts/ratios, and (7) Helps stock exchanges ensure transparency and price discovery.",
+              "diagram_title": "Uses of Financial Statements for Stakeholders",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Financial Statement Uses\"] --> B[\"Management Stewardship\"]\nA --> C[\"Government Taxation\"]\nA --> D[\"Banks & Credit Approval\"]\nA --> E[\"Investors & Valuation\"]\nA --> F[\"Stock Exchange Transparency\"]",
+              "what_to_explain": "See how multiple external agencies rely on these published numbers for economic decisions.",
+              "timing_and_cue": "Step 3: Connect users to their specific requirement.",
+              "easy_analogy": "Like a health dashboard consulted by doctors, trainers, and family members simultaneously.",
+              "search_image_query": "uses and importance of financial statements",
+              "search_video_query": "animated short video uses of financial statements"
+            },
+            {
+              "concept_title": "Limitations of Financial Statements (Section 3.6): Seven major limitations: (1) Do not reflect current market situation (historical cost ignores inflation), (2) Assets may not realise stated values on forced liquidation, (3) Bias due to personal judgements and estimates, (4) Show only aggregate information, not detailed breakdowns, (5) Vital non-financial events missing (loss of markets, cessation of agreements), (6) No qualitative information (labour relations, industrial climate, quality of work), and (7) Only interim reports (do not guarantee future earning capacity).",
+              "diagram_title": "Limitations of Financial Statements",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Limitations\"] --> B[\"Historical Costs Ignore Inflation\"]\nA --> C[\"Personal Judgement Bias\"]\nA --> D[\"Missing Qualitative Factors\"]\nA --> E[\"Aggregated Data Only\"]\nA --> F[\"Interim Reports Not Future Guarantees\"]",
+              "what_to_explain": "Remember that financial statements show past historical records, not crystal-ball future guarantees.",
+              "timing_and_cue": "Step 4: Highlight inflation and qualitative missing factors.",
+              "easy_analogy": "Like looking at last year's passport photo to judge someone's current fitness today.",
+              "search_image_query": "limitations of financial statements",
+              "search_video_query": "animated short video limitations of financial statements"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

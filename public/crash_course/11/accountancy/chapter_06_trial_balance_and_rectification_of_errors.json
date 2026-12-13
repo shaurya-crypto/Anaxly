@@ -71,7 +71,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for debiting Suspense A/c ₹14,000; 1 mark for crediting Purchases A/c ₹7,000 and Sales A/c ₹7,000."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nTB[\"Trial Balance & Rectification\"] --> M1[\"Module 1: Trial Balance\"]\nTB --> M2[\"Module 2: Two-Sided Errors\"]\nTB --> M3[\"Module 3: One-Sided Errors & Suspense\"]\nM1 --> M1_C[\"Meaning, Objectives, Methods, Normal Balances\"]\nM2 --> M2_C[\"4 Types of Errors & Two-Sided Rectification\"]\nM3 --> M3_C[\"Suspense Account & P&L Adjustment\"]"
       },
       "modules": [
         {
@@ -192,6 +193,73 @@
             "Prepare a Trial Balance using Totals, Balances, and Totals-cum-Balances methods from ledger accounts.",
             "Explain why a tallied Trial Balance is not conclusive proof of accounting accuracy.",
             "Apply the ÷ 2 and ÷ 9 rules and step-by-step verification to locate Trial Balance discrepancies."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like matching your monthly UPI wallet passbook with your bank statement to make sure no transaction went missing, a Trial Balance acts as a checkpoint to verify if all debits equal credits before preparing final accounts. If your totals don't match, you know an error is hiding somewhere in your ledger accounts.",
+            "simple_rule_of_thumb": "Assets, Expenses, Drawings = Debit balance; Liabilities, Revenues, Capital = Credit balance.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning and role of Trial Balance as a connecting link between Ledger and Financial Statements",
+              "diagram_title": "Connecting Link Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Ledger Accounts\"] --> B[\"Trial Balance\"] --> C[\"Financial Statements\"]",
+              "what_to_explain": "Notice how the Trial Balance acts as a bridge, collecting balances from all individual ledger accounts and neatly presenting them for final accounts.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a summary sheet compiled from individual grocery store item receipts.",
+              "search_image_query": "trial balance ledger link",
+              "search_video_query": "animated short video trial balance meaning"
+            },
+            {
+              "concept_title": "Three objectives: arithmetical accuracy, locating errors, and facilitating final accounts",
+              "diagram_title": "Objectives of Trial Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nO[\"Objectives of Trial Balance\"] --> O1[\"Check Arithmetical Accuracy\"]\nO --> O2[\"Locate Errors\"]\nO --> O3[\"Facilitate Final Accounts\"]",
+              "what_to_explain": "We prepare a Trial Balance primarily to prove our math is correct, hunt down missing entries, and prepare our Trading and P&L accounts faster.",
+              "timing_and_cue": "Step 2: Core rule identification",
+              "easy_analogy": "Like verifying trial balance in a cricket scoreboard before innings end.",
+              "search_image_query": "trial balance objectives flowchart",
+              "search_video_query": "animated short video trial balance objectives"
+            },
+            {
+              "concept_title": "Normal balance rules: Assets, Expenses, Receivables, Drawings → Debit; Liabilities, Revenues, Payables, Capital → Credit",
+              "diagram_title": "Normal Balances Rule Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Category, Normal Balance, Example | Row 1: Assets & Expenses, Debit, Machinery & Rent | Row 2: Liabilities & Capital, Credit, Creditors & Capital | Row 3: Drawings & Revenues, Drawings=Dr / Revenues=Cr, Personal use & Sales",
+              "what_to_explain": "Keep this rule of thumb etched in your memory: things you own or spend are Debits; things you owe or earn are Credits.",
+              "timing_and_cue": "Step 3: Example check on normal balances",
+              "easy_analogy": "Like wallet inflow vs outflow.",
+              "search_image_query": "debit credit rules table",
+              "search_video_query": "animated short video debit credit rules accountancy"
+            },
+            {
+              "concept_title": "Three methods of preparation: Totals Method, Balances Method (most widely used), and Totals-cum-Balances Method",
+              "diagram_title": "Preparation Methods",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nM[\"Methods of Trial Balance\"] --> M1[\"Totals Method\"]\nM --> M2[\"Balances Method\"]\nM --> M3[\"Totals-cum-Balances Method\"]",
+              "what_to_explain": "While we can list total debits/credits or both, the Balances Method is universally used because it keeps our final sheets clean and clutter-free.",
+              "timing_and_cue": "Step 1: Visualizing methods",
+              "easy_analogy": "Like choosing between gross salary vs net salary statements.",
+              "search_image_query": "trial balance preparation methods",
+              "search_video_query": "animated short video methods of trial balance"
+            },
+            {
+              "concept_title": "Limitations of Trial Balance agreement and systematic error-detection techniques (÷ 2 rule and ÷ 9 transposition rule)",
+              "diagram_title": "Error Search Shortcuts",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Error Symptom, Detection Rule, Action | Row 1: Difference is even number, Divide difference by 2 (÷ 2), Look for posted amount on wrong side | Row 2: Difference is divisible by 9, Divide by 9 (÷ 9), Look for transposed digits (e.g. 54 written as 45)",
+              "what_to_explain": "Even if the Trial Balance tallies, errors can still exist. When it doesn't tally, use these math shortcuts to instantly spot transposition or wrong-side posting errors!",
+              "timing_and_cue": "Step 3: Pro tips for exam numericals",
+              "easy_analogy": "Like troubleshooting a math calculation error using remainder checks.",
+              "search_image_query": "trial balance error detection rules",
+              "search_video_query": "animated short video trial balance error detection"
+            }
           ]
         },
         {
@@ -324,6 +392,73 @@
             "Identify immediately whether an error affects the Trial Balance or not.",
             "Write Wrong Effect, Correct Effect, and Rectifying Journal Entry for any two-sided error without errors in direction or amount.",
             "Apply capital vs revenue distinction accurately for asset purchases, installation wages, and secondhand machinery overhauling."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine making a split-bill entry incorrectly with your friends: if both of you recorded the wrong amount or forgot to enter it entirely, the total split remains balanced even though it's wrong. Two-sided errors cancel out in the Trial Balance just like that, whereas one-sided errors break the math instantly.",
+            "simple_rule_of_thumb": "Two-sided errors need a complete Journal entry correction; one-sided errors affect the Trial Balance tally.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four categories of errors: Errors of Commission, Errors of Omission (complete & partial), Errors of Principle, and Compensating Errors",
+              "diagram_title": "Classification of Errors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nE[\"Classification of Errors\"] --> E1[\"Commission\"]\nE --> E2[\"Omission\"]\nE --> E3[\"Principle\"]\nE --> E4[\"Compensating\"]",
+              "what_to_explain": "Accountancy errors are neatly bucketed into four types depending on whether we miscalculated, forgot to record, broke GAAP rules, or had errors cancel each other out.",
+              "timing_and_cue": "Step 1: Flowchart overview of error types",
+              "easy_analogy": "Like categorizing kitchen mistakes into wrong measurements, missing ingredients, breaking recipes, or counterbalancing flavors.",
+              "search_image_query": "classification of accounting errors",
+              "search_video_query": "animated short video classification of errors accountancy"
+            },
+            {
+              "concept_title": "Two-sided errors (do not affect Trial Balance) vs One-sided errors (affect Trial Balance)",
+              "diagram_title": "Error Impact Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Error Type, Affects Trial Balance?, Rectification Method | Row 1: Two-Sided Error, No, Rectifying Journal Entry | Row 2: One-Sided Error, Yes, Explanatory note or Suspense Account",
+              "what_to_explain": "Notice the watershed rule: if both debit and credit aspects are equally disturbed, the Trial Balance stays quiet. If only one aspect is touched, the Trial Balance screams with a difference!",
+              "timing_and_cue": "Step 2: Core rule differentiation",
+              "easy_analogy": "Like a seesaw balanced incorrectly vs broken on one side.",
+              "search_image_query": "two sided vs one sided errors",
+              "search_video_query": "animated short video types of errors suspense account"
+            },
+            {
+              "concept_title": "Three-step rectification method: Wrong Effect → Correct Effect → Rectifying Journal Entry",
+              "diagram_title": "Three-Step Rectification Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nS1[\"1. Wrong Effect\"] --> S2[\"2. Correct Effect\"]\nS2 --> S3[\"3. Rectifying Journal Entry\"]",
+              "what_to_explain": "Never panic over rectification entries. Always write down what was wrongly done, what should have been done, and bridge them with your rectifying journal entry!",
+              "timing_and_cue": "Step 3: Process check for numericals",
+              "easy_analogy": "Like correcting a wrong GPS route by finding where you went vs where you should have turned.",
+              "search_image_query": "rectification of errors steps",
+              "search_video_query": "animated short video rectification of errors steps"
+            },
+            {
+              "concept_title": "Box 1 Guiding Principles: assumptions when recording in books of original entry vs posting stage",
+              "diagram_title": "Box 1 Guiding Principles",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Stage of Error, Assumption Rule, Example | Row 1: Subsidiary Book, If entry is recorded with wrong amount, Entire book total & posting is affected | Row 2: Posting Stage, If individual account posting is wrong, Only that specific account is affected",
+              "what_to_explain": "Box 1 principles are your golden rules for interpreting ambiguous exam questions regarding whether an error occurred in subsidiary books or ledger posting.",
+              "timing_and_cue": "Step 1: Detailed guidelines breakdown",
+              "easy_analogy": "Like auditing a ledger vs checking individual bills.",
+              "search_image_query": "guiding principles rectification of errors",
+              "search_video_query": "animated short video accounting guiding principles"
+            },
+            {
+              "concept_title": "Short debit/credit and excess debit/credit rectification rules",
+              "diagram_title": "Two-Sided Errors Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Error Scenario, Wrong Entry Made, Rectifying Entry | Row 1: Complete Omission, No entry made, Record original entry normally | Row 2: Wrong Account on Correct Side, Posted to Ram instead of Shyam, Shyam Dr To Ram | Row 3: Wrong Amount in Subsidiary Book, Recorded 500 instead of 50, Account Dr 450 To Cash 450",
+              "what_to_explain": "Here are standard two-sided errors and how a single rectifying journal entry completely fixes both debit and credit sides without needing a Suspense account.",
+              "timing_and_cue": "Step 3: Example solving pattern",
+              "easy_analogy": "Like correcting a misspelled name in two columns of a ledger.",
+              "search_image_query": "two sided errors examples rectification",
+              "search_video_query": "animated short video two sided errors accountancy"
+            }
           ]
         },
         {
@@ -495,6 +630,73 @@
             "Handle compound errors involving both wrong subsidiary books and wrong ledger postings accurately.",
             "Prepare a complete Suspense Account to either close it out or ascertain the original Trial Balance difference.",
             "Identify whether an ascertained difference represents excess debit or excess credit in the Trial Balance."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When your pocket money accounts don't tally at the end of the month and you are running out of time, you temporarily drop the missing mismatch into an 'Unknown / Miscellaneous' jar so you can balance the book immediately, and investigate it later. That temporary jar is exactly what a Suspense Account is in accounting!",
+            "simple_rule_of_thumb": "Suspense Account is opened to temporarily tally a mismatched Trial Balance until all errors are hunted down and cleared.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "One-sided errors: casting (overcasting/undercasting), carry-forward errors, balancing, posting to wrong side or wrong amount, omitting an account",
+              "diagram_title": "One-Sided Errors Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nOSE[\"One-Sided Errors\"] --> O1[\"Casting / Totaling\"]\nOSE --> O2[\"Posting to Wrong Side\"]\nOSE --> O3[\"Single Account Omission\"]",
+              "what_to_explain": "These errors only disturb one account or total, directly creating the discrepancy in our Trial Balance.",
+              "timing_and_cue": "Step 1: Identifying one-sided errors",
+              "easy_analogy": "Like tipping a weighing scale on only one tray.",
+              "search_image_query": "one sided errors accountancy flowchart",
+              "search_video_query": "animated short video one sided errors suspense account"
+            },
+            {
+              "concept_title": "Rectification before Trial Balance: crossing out and initialling (before posting) or explanatory note in the affected ledger account (never erasing or overwriting)",
+              "diagram_title": "Pre-Trial Balance Rectification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Timing, Permitted Method, Rule | Row 1: Before Posting, Crossing out and initialling, Never erase or overwrite | Row 2: After Posting before TB, Explanatory note in affected ledger account, Pass correcting note without journal entry",
+              "what_to_explain": "Notice that before preparing the Trial Balance, we do not pass formal journal entries for one-sided errors; we simply add explanatory notes or fix the ledger directly.",
+              "timing_and_cue": "Step 2: Rule check before closing books",
+              "easy_analogy": "Like correcting a pencil note in your notebook before submission.",
+              "search_image_query": "rectification before trial balance",
+              "search_video_query": "animated short video rectification before trial balance"
+            },
+            {
+              "concept_title": "Suspense Account: temporary account opened by placing Trial Balance difference on the shorter side",
+              "diagram_title": "Suspense Account Placement",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Trial Balance Side Shorter, Suspense Account Placement, Balance Nature | Row 1: Debit Side Shorter, Posted on Debit side of Suspense A/c, Debit Balance | Row 2: Credit Side Shorter, Posted on Credit side of Suspense A/c, Credit Balance",
+              "what_to_explain": "When the Trial Balance fails to tally after exhausting our searches, we plug the difference into a temporary Suspense Account on the shorter side to make it match.",
+              "timing_and_cue": "Step 1: Visualizing Suspense placement",
+              "easy_analogy": "Like adding a temporary weight to a lighter scale pan.",
+              "search_image_query": "suspense account format debit credit",
+              "search_video_query": "animated short video suspense account creation"
+            },
+            {
+              "concept_title": "Five-step rectification using Suspense Account (debit for excess credit/short debit; credit for excess debit/short credit; complete with Suspense A/c)",
+              "diagram_title": "Suspense 5-Step Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nP1[\"1. Identify Error\"] --> P2[\"2. Determine Short/Excess\"]\nP2 --> P3[\"3. Apply Normal/Abnormal Rule\"]\nP3 --> P4[\"4. Route via Suspense A/c\"]\nP4 --> P5[\"5. Account Automatically Zeroes Out\"]",
+              "what_to_explain": "Follow these five steps when using Suspense: once all errors are rectified, the Suspense account automatically hits a zero balance and closes!",
+              "timing_and_cue": "Step 3: Solving numerical problems",
+              "easy_analogy": "Like balancing a chemical equation until all variables cancel out.",
+              "search_image_query": "suspense account rectification steps",
+              "search_video_query": "animated short video suspense account numerical solving"
+            },
+            {
+              "concept_title": "Next accounting year rectification using Profit and Loss Adjustment Account for nominal accounts",
+              "diagram_title": "Next Year P&L Adjustment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nNY[\"Next Accounting Year\"] --> NY1[\"Nominal Accounts Closed?\"]\nNY1 -->|Yes| NY2[\"Route via P&L Adjustment Account\"]\nNY1 -->|No| NY3[\"Personal / Real Accounts Rectified Normally\"]",
+              "what_to_explain": "Because last year's nominal accounts (like wages or rent) are already closed into the Trading and P&L account, we route current corrections through the P&L Adjustment Account.",
+              "timing_and_cue": "Step 3: Advanced exam case study",
+              "easy_analogy": "Like adjusting last year's tax returns through a special carry-forward ledger.",
+              "search_image_query": "profit and loss adjustment account rectification",
+              "search_video_query": "animated short video rectification in next accounting year"
+            }
           ]
         }
       ]

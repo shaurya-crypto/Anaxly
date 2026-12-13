@@ -124,7 +124,8 @@
               "Subtract consecutive cumulative frequencies 29 − 11 = 18"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 13: Statistics\"] --> B[\"Session 1: Mean\"]\n  A --> C[\"Session 2: Mode\"]\n  A --> D[\"Session 3: Median & Empirical Relation\"]\n  B --> B1[\"Class Marks & Direct\"]\n  B --> B2[\"Assumed & Step-Deviation\"]\n  B --> B3[\"Missing Frequency\"]\n  C --> C1[\"Modal Class\"]\n  C --> C2[\"Zero Adjacent Edge Cases\"]\n  C --> C3[\"Contextual Mean vs Mode\"]\n  D --> D1[\"Cumulative Frequency\"]\n  D --> D2[\"Less-Than Conversions\"]\n  D --> D3[\"Two-Missing (x,y) & Empirical Relation\"]"
       },
       "modules": [
         {
@@ -211,14 +212,89 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Class Marks & Direct Method",
+              "diagram_title": "Class Mark Midpoint Principle",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot class midpoint representative points on an interval number line.",
+              "what_to_explain": "Notice how the class mark xᵢ acts as the exact balancing center point representing the entire class interval.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Finding the exact middle seat of a crowded train compartment.",
+              "search_image_query": "class mark midpoint math",
+              "search_video_query": "animated short video direct mean grouped data class 10",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      8,
+                      0
+                    ],
+                    "to": [
+                      8,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      3
+                    ],
+                    "to": [
+                      8,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "concept_title": "Assumed Mean & Step-Deviation Simplification",
               "preferred_tool": "draw_table",
               "search_image_query": "mean direct assumed mean step deviation comparison table",
               "search_video_query": "mean of grouped data three methods class 10",
               "diagram_type": "table",
-              "what_to_make": "Comparison table contrasting Direct, Assumed Mean, and Step-Deviation across Formula, Auxiliary Columns, Best Use Case, and Worked Output on Example 2 (all giving 39.71)."
+              "what_to_make": "Comparison table contrasting Direct, Assumed Mean, and Step-Deviation across Formula, Auxiliary Columns, Best Use Case, and Worked Output on Example 2 (all giving 39.71).",
+              "diagram_title": "Comparison of Mean Methods",
+              "what_to_explain": "Observe how auxiliary columns dᵢ and uᵢ transform large numbers into small integers.",
+              "timing_and_cue": "Step 2: Compare auxiliary columns side-by-side",
+              "easy_analogy": "Subtracting a fixed offset from all weights on a weighing scale to read only the difference."
+            },
+            {
+              "concept_title": "Solving Missing-Frequency Mean Equations",
+              "diagram_title": "Missing Frequency Balance Beam",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. List Given Table & Given Mean x̄\"] --> B[\"2. Express fᵢxᵢ containing unknown f\"]\n  B --> C[\"3. Form Total Sum ∑fᵢ and ∑fᵢxᵢ\"]\n  C --> D[\"4. Apply Direct Mean Formula Equal to Given Mean\"]\n  D --> E[\"5. Solve Linear Equation for f\"]",
+              "what_to_explain": "Treat the unknown frequency f just like any algebraic variable x and solve the linear equation.",
+              "timing_and_cue": "Step 3: Solve linear equation step-by-step",
+              "easy_analogy": "Finding an unrecorded transaction in a ledger when you already know the final bank balance.",
+              "search_image_query": "missing frequency mean math class 10",
+              "search_video_query": "animated short video missing frequency statistics"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine calculating your monthly kirana store expenses where items have different quantities and prices, just like calculating a weighted average. Instead of multiplying huge numbers directly, we temporarily shift our baseline to an assumed average to save time, exactly like adjusting your monthly budget around a round figure like ₹10,000.",
+            "simple_rule_of_thumb": "All three mean methods give the exact same answer; choose step-deviation to shrink large numbers into tiny, easy single-digit integers!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -291,9 +367,74 @@
               "search_image_query": "histogram modal class f0 f1 f2 mode visualization",
               "search_video_query": "mode of grouped data class 10 maths",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw histogram bars for Example 5 family sizes [1–3: 7, 3–5: 8, 5–7: 2, 7–9: 2, 9–11: 1], highlighting the tallest modal bar (3–5, f₁ = 8) flanked by f₀ = 7 and f₂ = 2, marking Mode = 3.286 inside [3, 5]."
+              "what_to_make": "Draw histogram bars for Example 5 family sizes [1–3: 7, 3–5: 8, 5–7: 2, 7–9: 2, 9–11: 1], highlighting the tallest modal bar (3–5, f₁ = 8) flanked by f₀ = 7 and f₂ = 2, marking Mode = 3.286 inside [3, 5].",
+              "diagram_title": "Histogram Modal Peak & Interpolation",
+              "what_to_explain": "See how the diagonal cross-lines from adjacent bar corners pinpoint the exact mode value inside the modal class interval.",
+              "timing_and_cue": "Step 1: Point to the tallest bar peak on the board",
+              "easy_analogy": "Finding the highest peak of a mountain range by looking at the adjacent slopes.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  11
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      7
+                    ],
+                    "to": [
+                      3,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      8
+                    ],
+                    "to": [
+                      5,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Handling Zero Adjacent Frequencies & Decimal Rounding",
+              "diagram_title": "Edge Case Boundary Handling",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Identify Modal Class f₁\"] --> B{\"Is preceding frequency f₀ = 0?\"}\n  B -- Yes --> C[\"Set f₀ = 0 in formula\"]\n  B -- No --> D[\"Use standard f₀\"]\n  C --> E[\"Compute l + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h\"]\n  D --> E",
+              "what_to_explain": "When the modal class sits at the very edge of the table, treat missing side frequencies as zero safely.",
+              "timing_and_cue": "Step 2: Highlight boundary safety checks",
+              "easy_analogy": "Walking on the edge of a balcony where one side has a wall and the other is open air (zero).",
+              "search_image_query": "edge case mode grouped data",
+              "search_video_query": "animated short video mode edge cases statistics"
+            },
+            {
+              "concept_title": "Contextual Comparison of Mode vs Mean",
+              "diagram_title": "Mean vs Mode Metric Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Comparison table contrasting Mean and Mode across Definition, Sensitivity to Outliers, Business Decision Use Case, and Calculation Complexity.",
+              "what_to_explain": "Compare how management uses Mean for total resource planning and Mode for best-seller stocking.",
+              "timing_and_cue": "Step 3: Contrast business applications",
+              "easy_analogy": "Average daily temperature vs the most common afternoon weather condition.",
+              "search_image_query": "mean vs mode real world comparison",
+              "search_video_query": "animated short video difference between mean median mode"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the Mode as the most popular shirt size sold in a clothing store—the size that needs to be restocked the most frequently because everyone is wearing it. Unlike the mean, which gets dragged down by extreme outliers, the mode points straight to the crowd's favorite choice.",
+            "simple_rule_of_thumb": "Find the tallest bar in your frequency distribution first; that modal class holds your key to peak popularity!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -385,14 +526,79 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Cumulative Frequency & Median Class Interpolation",
+              "diagram_title": "Cumulative Frequency Ogive Step-Up",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot cumulative frequency step-up curve with n/2 horizontal projection cutting the median point.",
+              "what_to_explain": "Follow the horizontal line from n÷2 across to the curve and drop down to find the exact median value.",
+              "timing_and_cue": "Step 1: Trace the n÷2 projection across to the curve",
+              "easy_analogy": "Climbing a staircase where each step represents accumulated marks up to that point.",
+              "search_image_query": "cumulative frequency curve median graph",
+              "search_video_query": "animated short video median of grouped data class 10",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      25
+                    ],
+                    "to": [
+                      6,
+                      25
+                    ]
+                  },
+                  {
+                    "from": [
+                      6,
+                      25
+                    ],
+                    "to": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Less-Than Conversion & Continuous Boundary Adjustment",
+              "diagram_title": "Less-Than Table Conversion Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Read Less-Than Cumulative Table\"] --> B[\"2. Subtract Consecutive cf to Get Class Frequencies fᵢ\"]\n  B --> C[\"3. Convert Less-Than Marks into Class Intervals [l₁, l₂]\"]\n  C --> D[\"4. Ready for Standard Median Formula Table\"]",
+              "what_to_explain": "Peel back the cumulative layers one by one to recover individual frequency brackets.",
+              "timing_and_cue": "Step 2: Show subtraction of cumulative values",
+              "easy_analogy": "Unwrapping nested gift boxes to find the individual items inside.",
+              "search_image_query": "less than cumulative frequency table conversion",
+              "search_video_query": "animated short video convert less than to continuous classes"
+            },
+            {
               "concept_title": "Two-Missing-Frequency (x, y) Problems & 3 Median = Mode + 2 Mean",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "median grouped data missing frequency x y steps",
               "search_video_query": "median missing frequency x and y class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "5-step flowchart: [1. Verify continuous classes & frequencies] → [2. Build cf column containing x, y] → [3. Equation 1 from total cf = n] → [4. Locate median class directly from GIVEN Median value] → [5. Plug into Median formula to solve x, then substitute into Eq 1 for y]."
+              "what_to_make": "5-step flowchart: [1. Verify continuous classes & frequencies] → [2. Build cf column containing x, y] → [3. Equation 1 from total cf = n] → [4. Locate median class directly from GIVEN Median value] → [5. Plug into Median formula to solve x, then substitute into Eq 1 for y].",
+              "diagram_title": "Two-Missing Frequency & Empirical Relation Roadmap",
+              "what_to_explain": "Use total frequency for Equation 1 and the median class formula for Equation 2 to solve for both unknowns x and y.",
+              "timing_and_cue": "Step 3: Outline the two-equation simultaneous solution",
+              "easy_analogy": "Solving a balancing puzzle with two missing weights on a dual-pan scale."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine standing a queue of students in order of their heights from shortest to tallest; the student standing exactly in the middle is your Median. If someone gives you a 'less than' cumulative report card, you are simply stacking the marks progressively like adding layers in a multi-tier wedding cake!",
+            "simple_rule_of_thumb": "Always check cumulative frequency cf just greater than n÷2 to spot your median class instantly.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

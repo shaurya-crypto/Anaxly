@@ -122,7 +122,8 @@
               "d²y/dx² = 1 ÷ (x + 1)² = (dy/dx)² (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Continuity & Differentiability\"] --> B[\"Session 1: Continuity\"]\nA --> C[\"Session 2: Differentiability\"]\nA --> D[\"Session 3: Exponential & Log\"]\nA --> E[\"Session 4: Parametric & 2nd Order\"]\nB --> B1[\"LHL = RHL = f(\"c\")\"]\nB --> B2[\"Unknown Constants\"]\nB --> B3[\"Composition & Algebra\"]\nC --> C1[\"LHD = RHD & Theorem 3\"]\nC --> C2[\"Chain Rule & Implicit\"]\nC --> C3[\"Inverse Trig Substitution\"]\nD --> D1[\"eˣ, aˣ, log x Graphs\"]\nD --> D2[\"Logarithmic Diff [u(\"x\")]ᵛ⁽ˣ⁾\"]\nD --> D3[\"Sums u + v Strategy\"]\nE --> E1[\"Parametric Derivatives\"]\nE --> E2[\"Second-Order Identities\"]\nE --> E3[\"Board Proofs\"]"
       },
       "modules": [
         {
@@ -225,7 +226,43 @@
               "search_image_query": "jump discontinuity removable hole greatest integer",
               "search_video_query": "animated short video continuity discontinuity types graphs",
               "diagram_type": "mafs_graph",
-              "what_to_make": "3-panel visual (Figs. 5.1, 5.2, 5.8): Jump discontinuity (LHL = 1 ≠ RHL = 2), Removable hole (LHL = RHL = 1 ≠ f(0) = 2), and Greatest Integer staircase [x] jumping at every integer."
+              "what_to_make": "3-panel visual (Figs. 5.1, 5.2, 5.8): Jump discontinuity (LHL = 1 ≠ RHL = 2), Removable hole (LHL = RHL = 1 ≠ f(0) = 2), and Greatest Integer staircase [x] jumping at every integer.",
+              "diagram_title": "Discontinuity Types Visualized",
+              "what_to_explain": "Notice how the left limit and right limit miss each other or miss the filled dot f(c), breaking continuity.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A metro train track with a broken rail gap where passengers cannot cross.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  -2,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      1
+                    ],
+                    "to": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Solving Unknown-Parameter Continuity Problems (Ex 5.1 Q26–Q30)",
@@ -233,7 +270,53 @@
               "search_image_query": "piecewise linear function matching endpoints continuity",
               "search_video_query": "finding k a b for continuity class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Ex 5.1 Q30: flat y = 5 for x ≤ 2, connecting ramp y = 2x + 1 on (2, 10) hitting (2, 5) and (10, 21), and flat y = 21 for x ≥ 10 — zero gaps!"
+              "what_to_make": "Plot Ex 5.1 Q30: flat y = 5 for x ≤ 2, connecting ramp y = 2x + 1 on (2, 10) hitting (2, 5) and (10, 21), and flat y = 21 for x ≥ 10 — zero gaps!",
+              "diagram_title": "Parameter Matching Ramp Graph",
+              "what_to_explain": "We force the left boundary value to smoothly lock with the middle line, and the middle to lock with the right.",
+              "timing_and_cue": "Step 1: Highlight boundary matching points x = 2 and x = 10",
+              "easy_analogy": "Joining three pipes of different diameters using exact rubber gasket adapters.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  12
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      2,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      5
+                    ],
+                    "to": [
+                      10,
+                      21
+                    ]
+                  },
+                  {
+                    "from": [
+                      10,
+                      21
+                    ],
+                    "to": [
+                      12,
+                      21
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Continuity of Composite & Modulus Functions (Theorems 1–2, sin(x²), |cos x|)",
@@ -241,9 +324,18 @@
               "search_image_query": "algebra composition continuous functions building blocks",
               "search_video_query": "composition of continuous functions theorem class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Building-block flow: Continuous primitives (polynomials, sin/cos, |x|, eˣ, log x) → Combine via +, −, ×, ÷ (denom ≠ 0) & Composition f(g(x)) → Guaranteed Continuous!"
+              "what_to_make": "Building-block flow: Continuous primitives (polynomials, sin/cos, |x|, eˣ, log x) → Combine via +, −, ×, ÷ (denom ≠ 0) & Composition f(g(x)) → Guaranteed Continuous!",
+              "diagram_title": "Building Block Flowchart",
+              "what_to_explain": "We plug safe continuous building blocks inside each other to instantly guarantee the whole composite is continuous.",
+              "timing_and_cue": "Step 2: Trace composite nesting from inside out",
+              "easy_analogy": "Building a Lego fortress using pre-molded certified bricks."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking on a rope bridge across a valley; if there is a sudden snap or gap, you fall, just like a discontinuous function at a broken point. In a kirana shop ledger, your running stock total must flow smoothly without sudden unexplained teleportation of items.",
+            "simple_rule_of_thumb": "For true continuity, approach from the left (LHL), approach from the right (RHL), and stand firmly on the exact spot f(c)—all three must match perfectly without lifting your chalk!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -345,7 +437,43 @@
               "search_image_query": "modulus function sharp corner left right",
               "search_video_query": "animated short video differentiability vs continuity corner",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = |x − 1| showing left tangent slope −1 (x < 1) colliding with right tangent slope +1 (x > 1) at the sharp corner (1, 0), alongside smooth y = x² (unique tangent)."
+              "what_to_make": "Plot y = |x − 1| showing left tangent slope −1 (x < 1) colliding with right tangent slope +1 (x > 1) at the sharp corner (1, 0), alongside smooth y = x² (unique tangent).",
+              "diagram_title": "Modulus Sharp Corner vs Smooth Parabola",
+              "what_to_explain": "At x = 1, the slope suddenly jumps from negative one to positive one, creating a sharp vertex where derivative fails.",
+              "timing_and_cue": "Step 1: Point at the sharp vertex on chalkboard",
+              "easy_analogy": "A mountain peak where walking up has a different steepness than walking straight down the other face.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  3
+                ],
+                "range": [
+                  -1,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -1,
+                      2
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      2
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Chain Rule & Implicit Differentiation (Ex 5.2 & Ex 5.3 Q1–Q8)",
@@ -353,7 +481,11 @@
               "search_image_query": "chain rule onion layers outer inner",
               "search_video_query": "animated short video chain rule implicit differentiation",
               "diagram_type": "flowchart",
-              "what_to_make": "Peeling-layers chain diagram for sec(tan √x): Outer sec(·) → sec(·)tan(·) × Middle tan(·) → sec²(·) × Inner √x → 1 ÷ (2√x)."
+              "what_to_make": "Peeling-layers chain diagram for sec(tan √x): Outer sec(·) → sec(·)tan(·) × Middle tan(·) → sec²(·) × Inner √x → 1 ÷ (2√x).",
+              "diagram_title": "Peeling Layers Chain Diagram",
+              "what_to_explain": "We peel the function layer by layer like an onion, multiplying each derivative on the way out.",
+              "timing_and_cue": "Step 2: Follow arrows from outer shell to core",
+              "easy_analogy": "Matryoshka nesting dolls where each doll opens to reveal a smaller one inside."
             },
             {
               "concept_title": "Inverse Trigonometric Derivatives via Smart Substitution (Ex 5.3 Q9–Q15)",
@@ -361,9 +493,18 @@
               "search_image_query": "inverse trig derivatives substitution shortcut table",
               "search_video_query": "differentiation of inverse trigonometric functions class 12",
               "diagram_type": "table",
-              "what_to_make": "Table mapping Ex 5.3 Q9–Q15 forms (2x÷(1+x²), (1−x²)÷(1+x²), (3x−x³)÷(1−3x²), 2x√(1−x²), 1÷(2x²−1)) → Substitution → Simplified Function → 1-Line Derivative."
+              "what_to_make": "Table mapping Ex 5.3 Q9–Q15 forms (2x÷(1+x²), (1−x²)÷(1+x²), (3x−x³)÷(1−3x²), 2x√(1−x²), 1÷(2x²−1)) → Substitution → Simplified Function → 1-Line Derivative.",
+              "diagram_title": "Inverse Trig Substitution Master Table",
+              "what_to_explain": "Instead of painful direct differentiation, we use smart trigonometric substitutions to collapse messy inverse expressions into simple linear terms.",
+              "timing_and_cue": "Step 3: Memorize the substitution substitution triggers",
+              "easy_analogy": "Unzipping a heavy winter jacket to reveal a light t-shirt underneath."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Differentiability is like sliding down a smooth curved slide versus hitting a sharp corner on a plastic children's slide where your elbow scrapes. If there's a sharp bend, you cannot measure a single clean tangent slope.",
+            "simple_rule_of_thumb": "Smooth curve = Differentiable; Sharp corner or kink = Not differentiable (even if continuous!).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -465,7 +606,33 @@
               "search_image_query": "exponential e to x and logarithm",
               "search_video_query": "animated short video graphs of e to x log x",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 5.11: Plot y = eˣ through (0, 1) (asymptotic to negative x-axis), dashed mirror y = x, and y = log_e x through (1, 0) (asymptotic to negative y-axis)."
+              "what_to_make": "Reproduce Fig. 5.11: Plot y = eˣ through (0, 1) (asymptotic to negative x-axis), dashed mirror y = x, and y = log_e x through (1, 0) (asymptotic to negative y-axis).",
+              "diagram_title": "Exponential and Logarithmic Mirror Curves",
+              "what_to_explain": "Notice how exponential growth explodes upwards while the logarithmic curve climbs gently, mirroring across the diagonal line y = x.",
+              "timing_and_cue": "Step 1: Show the line of symmetry y = x",
+              "easy_analogy": "Looking at your reflection in a dressing room mirror.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  4
+                ],
+                "range": [
+                  -2,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      0.13
+                    ],
+                    "to": [
+                      2,
+                      7.38
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Logarithmic Differentiation of [u(x)]ᵛ⁽ˣ⁾ & Complex Products/Radicals",
@@ -473,7 +640,11 @@
               "search_image_query": "four exponent types derivative comparison table",
               "search_video_query": "logarithmic differentiation u to power v class 12",
               "diagram_type": "table",
-              "what_to_make": "4-Case Exponent Survival Table (Misc Ex Q10): Constant raised to Constant (aᵃ → 0), Variable raised to Constant (xᵃ → a xᵃ⁻¹), Constant raised to Variable (aˣ → aˣ log a), Variable raised to Variable (xˣ → xˣ(1 + log x))."
+              "what_to_make": "4-Case Exponent Survival Table (Misc Ex Q10): Constant raised to Constant (aᵃ → 0), Variable raised to Constant (xᵃ → a xᵃ⁻¹), Constant raised to Variable (aˣ → aˣ log a), Variable raised to Variable (xˣ → xˣ(1 + log x)).",
+              "diagram_title": "4-Case Exponent Survival Table",
+              "what_to_explain": "Always check whether your base and exponent are constants or variables before choosing your derivative weapon.",
+              "timing_and_cue": "Step 2: Check base and exponent status first",
+              "easy_analogy": "Choosing a staircase vs elevator based on how many floors you need to climb."
             },
             {
               "concept_title": "Separate u + v Logarithmic Differentiation for Sums & Implicit Power Equations",
@@ -481,9 +652,18 @@
               "search_image_query": "logarithmic differentiation sum u plus v",
               "search_video_query": "how to differentiate sum of variable power functions",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision split: Is y a SINGLE product/power? (YES → take log y directly) | Is y a SUM u + v? (YES → STOP! Do NOT take log y! Differentiate log u & log v separately, then dy/dx = du/dx + dv/dx)."
+              "what_to_make": "Decision split: Is y a SINGLE product/power? (YES → take log y directly) | Is y a SUM u + v? (YES → STOP! Do NOT take log y! Differentiate log u & log v separately, then dy/dx = du/dx + dv/dx).",
+              "diagram_title": "Sum vs Product Decision Split",
+              "what_to_explain": "Never take log of a sum directly! Split sums into separate variables u and v, differentiate independently, then add.",
+              "timing_and_cue": "Step 3: Big warning box on chalkboard for sum rule trap",
+              "easy_analogy": "Mixing two different chemical solutions in separate test tubes before combining them."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Compound interest in a bank account grows exponentially like eˣ, while logarithms act like financial decoders that let you find out how many years it took to reach that balance. When variables sit in both base and exponent like xˣ, standard rules break and we must take log protection!",
+            "simple_rule_of_thumb": "Variable in exponent [u(x)]ᵛ⁽ˣ⁾ or giant product? Drop a log ln on both sides to pull powers down to earth!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -585,7 +765,43 @@
               "search_image_query": "astroid cycloid parametric curve tangent slope",
               "search_video_query": "animated short video parametric differentiation second derivative",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot parametric astroid x = cos³θ, y = sin³θ (Example 34) with tangent slope −tan θ = −(y ÷ x)¹⁄³ and warning box highlighting d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt)."
+              "what_to_make": "Plot parametric astroid x = cos³θ, y = sin³θ (Example 34) with tangent slope −tan θ = −(y ÷ x)¹⁄³ and warning box highlighting d²y/dx² = [d/dt(dy/dx)] ÷ (dx/dt).",
+              "diagram_title": "Parametric Curve Astroid with Tangent",
+              "what_to_explain": "Here x and y share a secret parameter t, so we bridge them through time before finding slopes and curvatures.",
+              "timing_and_cue": "Step 1: Draw parameter mapping axes",
+              "easy_analogy": "GPS coordinates updating latitude and longitude based on elapsed travel time.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  1
+                ],
+                "range": [
+                  -1,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -1,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Second-Order Differential Identities via Clearing Denominators (Ex 5.7 Q11–Q17)",
@@ -593,7 +809,11 @@
               "search_image_query": "second order derivative differential identity proof",
               "search_video_query": "second order derivatives prove that class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Golden 4-step board strategy: Compute y₁ → Clear denominator/radical by cross-multiplying (and square if needed) → Differentiate once more using Product Rule → Divide common 2y₁ factor to match target identity."
+              "what_to_make": "Golden 4-step board strategy: Compute y₁ → Clear denominator/radical by cross-multiplying (and square if needed) → Differentiate once more using Product Rule → Divide common 2y₁ factor to match target identity.",
+              "diagram_title": "Golden 4-Step Board Strategy",
+              "what_to_explain": "Clearing denominators before taking the second derivative saves you from nightmarish fraction quotients in board exams.",
+              "timing_and_cue": "Step 2: Highlight denominator clearing step in bright chalk",
+              "easy_analogy": "Clearing obstacles off a highway before speeding up for the final lap."
             },
             {
               "concept_title": "High-Yield Board Proofs: cos y = x cos(a + y) & y = eᵃ ᶜᵒˢ⁻¹ˣ (Misc Q16, Q22)",
@@ -601,9 +821,18 @@
               "search_image_query": "top board exam differentiation tricks summary",
               "search_video_query": "miscellaneous exercise chapter 5 class 12 maths",
               "diagram_type": "table",
-              "what_to_make": "Board-exam cheat table matching 4 iconic Misc questions to their winning first move: Q11 (Ex 5.6) multiply xy = const; Misc Q14 square & factor (x − y); Misc Q16 isolate x = cos y ÷ cos(a + y); Misc Q22 square (1 − x²)y₁² = a²y²."
+              "what_to_make": "Board-exam cheat table matching 4 iconic Misc questions to their winning first move: Q11 (Ex 5.6) multiply xy = const; Misc Q14 square & factor (x − y); Misc Q16 isolate x = cos y ÷ cos(a + y); Misc Q22 square (1 − x²)y₁² = a²y².",
+              "diagram_title": "Board Exam Winning Move Cheat Table",
+              "what_to_explain": "Memorize these opening algebraic maneuvers; they turn 10-minute blind alleys into 3-line board proofs.",
+              "timing_and_cue": "Step 3: Copy this cheat sheet into your revision notebook",
+              "easy_analogy": "Opening chess moves that secure victory in master tournaments."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Parametric differentiation is like tracking a rocket launched from Earth where both horizontal x and vertical y positions are controlled independently by time t. Second-order derivatives are simply the acceleration check on top of your velocity!",
+            "simple_rule_of_thumb": "Parametric dy/dx = (dy/dt) ÷ (dx/dt); for second-order, remember to differentiate dy/dx with respect to t and divide by dx/dt again!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

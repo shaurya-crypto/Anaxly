@@ -122,7 +122,8 @@
               "(2√2, 4) (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Application of Derivatives\"] --> B[\"Rate of Change & Related Rates\"]\n  A --> C[\"Monotonicity & Sign Chart\"]\n  A --> D[\"Local & Absolute Extrema\"]\n  A --> E[\"5-Mark Optimisation Problems\"]\n  B --> B1[\"Geometric Rates\"]\n  B --> B2[\"Marginal Economics\"]\n  C --> C1[\"Theorem 1: f'(x) > 0 or < 0\"]\n  C --> C2[\"Trig & Log Intervals\"]\n  D --> D1[\"1st & 2nd Derivative Tests\"]\n  D --> D2[\"Closed-Interval [a,b] Extrema\"]\n  E --> E1[\"2D Open Box & Norman Window\"]\n  E --> E2[\"3D Inscribed Cylinders & Cones\"]"
       },
       "modules": [
         {
@@ -224,7 +225,11 @@
               "search_image_query": "related rates chain rule four step",
               "search_video_query": "animated short video rate of change derivatives class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step Related Rates protocol: Identify Given & Target Rates → Write Geometric Formula (eliminate extra variables first!) → Differentiate w.r.t. t (Chain Rule) → Plug Instant Value LAST & Write Units."
+              "what_to_make": "4-step Related Rates protocol: Identify Given & Target Rates → Write Geometric Formula (eliminate extra variables first!) → Differentiate w.r.t. t (Chain Rule) → Plug Instant Value LAST & Write Units.",
+              "diagram_title": "4-Step Related Rates Protocol",
+              "what_to_explain": "Notice how we substitute the instant value only after differentiation, never before!",
+              "timing_and_cue": "Step 1: Draw flowchart before equations to build protocol intuition.",
+              "easy_analogy": "Like checking your speedometer speed at an exact instant during a car journey."
             },
             {
               "concept_title": "Constrained-Geometry Related Rates (Sand Cone, Sliding Ladder, Lamp-Post Shadow)",
@@ -232,7 +237,11 @@
               "search_image_query": "inverted cone water level lamp post",
               "search_video_query": "related rates cone ladder shadow problem class 12",
               "diagram_type": "shape",
-              "what_to_make": "Side-by-side labelled diagrams (Figs. 6.20–6.21): Inverted cone with r ÷ h = tan α = 0.5, and lamp-post right triangle △ASB ~ △MSN showing AB = 6 m, MN = 2 m, AM = l, MS = s."
+              "what_to_make": "Side-by-side labelled diagrams (Figs. 6.20–6.21): Inverted cone with r ÷ h = tan α = 0.5, and lamp-post right triangle △ASB ~ △MSN showing AB = 6 m, MN = 2 m, AM = l, MS = s.",
+              "diagram_title": "Similar Triangles & Ladder Geometry",
+              "what_to_explain": "We use similar triangles to eliminate extra variables before taking the derivative with respect to time.",
+              "timing_and_cue": "Step 2: Point to similar triangles ratio during shadow problems.",
+              "easy_analogy": "Like casting a shadow on a classroom wall using a torch."
             },
             {
               "concept_title": "Marginal Cost (dC/dx) & Marginal Revenue (dR/dx) Applications",
@@ -240,9 +249,40 @@
               "search_image_query": "total cost curve tangent slope marginal",
               "search_video_query": "marginal cost marginal revenue calculus class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot R(x) = 3x² + 36x + 5 on [0, 16] with tangent line at x = 5 (slope MR = 66) illustrating marginal rate as instantaneous tangent slope."
+              "what_to_make": "Plot R(x) = 3x² + 36x + 5 on [0, 16] with tangent line at x = 5 (slope MR = 66) illustrating marginal rate as instantaneous tangent slope.",
+              "diagram_title": "Marginal Cost and Revenue Tangent Slope",
+              "what_to_explain": "The derivative represents the exact slope of the revenue curve at any production quantity x.",
+              "timing_and_cue": "Step 3: Show tangent line slope matching marginal revenue.",
+              "easy_analogy": "Wholesale price discount for buying one extra bulk item.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  16
+                ],
+                "range": [
+                  0,
+                  1000
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      16,
+                      1333.2
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like your UPI wallet balance changes every second when you buy chai and samosas, a geometric shape changes its area and volume with time. Marginal cost is simply the extra ₹50 you spend to make the 100th samosa in your canteen.",
+            "simple_rule_of_thumb": "Related rates mean differentiating w.r.t time using the Chain Rule, while marginal economics means taking the first derivative w.r.t quantity.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -344,7 +384,43 @@
               "search_image_query": "cubic polynomial turning points increasing decreasing",
               "search_video_query": "animated short video increasing decreasing functions first derivative",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot f(x) = 4x³ − 6x² − 72x + 30 (Example 11) with vertical dashed cuts at x = −2 and x = 3, green rising branches on (−∞, −2) & (3, ∞) and red falling branch on (−2, 3), aligned over number-line sign chart (Fig. 6.4)."
+              "what_to_make": "Plot f(x) = 4x³ − 6x² − 72x + 30 (Example 11) with vertical dashed cuts at x = −2 and x = 3, green rising branches on (−∞, −2) & (3, ∞) and red falling branch on (−2, 3), aligned over number-line sign chart (Fig. 6.4).",
+              "diagram_title": "Polynomial Sign Chart & Intervals",
+              "what_to_explain": "We partition the number line using critical points where the derivative equals zero.",
+              "timing_and_cue": "Step 1: Draw vertical dashed cuts on the number line.",
+              "easy_analogy": "Checkpoint gates on a highway measuring speed intervals.",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  6
+                ],
+                "range": [
+                  -200,
+                  200
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      -200
+                    ],
+                    "to": [
+                      -2,
+                      200
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      -200
+                    ],
+                    "to": [
+                      3,
+                      200
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Trigonometric Intervals of Increase & Decrease (sin 3x, sin x + cos x, 4 sin θ ÷ (2 + cos θ) − θ)",
@@ -352,7 +428,33 @@
               "search_image_query": "sin x plus cos x wave",
               "search_video_query": "increasing decreasing trigonometric functions class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = sin x + cos x on [0, 2π] marking peak (π ÷ 4, √2) and trough (5π ÷ 4, −√2), showing positive slope before π ÷ 4 & after 5π ÷ 4 and negative slope in between."
+              "what_to_make": "Plot y = sin x + cos x on [0, 2π] marking peak (π ÷ 4, √2) and trough (5π ÷ 4, −√2), showing positive slope before π ÷ 4 & after 5π ÷ 4 and negative slope in between.",
+              "diagram_title": "Trig Function Wave Monotonicity",
+              "what_to_explain": "Trig waves oscillate between climbing and falling based on sine and cosine angle quadrants.",
+              "timing_and_cue": "Step 2: Highlight peak and trough quadrants.",
+              "easy_analogy": "Riding Ferris wheel seats going up and down in loops.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6.28
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.785,
+                      1.414
+                    ],
+                    "to": [
+                      0.785,
+                      1.414
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Proving Global Monotonicity on Restricted Domains (log, Rational & Exponential Forms)",
@@ -360,9 +462,40 @@
               "search_image_query": "x squared e minus x increasing",
               "search_video_query": "monotonicity of exponential and logarithmic functions",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x² e⁻ˣ (Ex 6.2 Q19) on [−1, 5] highlighting local minimum at (0, 0), strictly rising arch across (0, 2) to peak (2, 4 ÷ e²), and falling tail for x > 2."
+              "what_to_make": "Plot y = x² e⁻ˣ (Ex 6.2 Q19) on [−1, 5] highlighting local minimum at (0, 0), strictly rising arch across (0, 2) to peak (2, 4 ÷ e²), and falling tail for x > 2.",
+              "diagram_title": "Exponential and Logarithmic Monotonicity",
+              "what_to_explain": "Exponential decay eventually overpowers polynomial growth, causing the curve to fall for large x.",
+              "timing_and_cue": "Step 3: Point to the peak and falling tail.",
+              "easy_analogy": "Spilling hot chai that initially surges and then cools down steadily.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  5
+                ],
+                "range": [
+                  -1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      4
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine driving your car up a hill and down a valley on the Mumbai-Pune Expressway; the slope of the road tells you whether your altitude is increasing or decreasing.",
+            "simple_rule_of_thumb": "Positive derivative means rising uphill, negative derivative means sliding downhill.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -464,7 +597,33 @@
               "search_image_query": "local maxima minima point of inflection",
               "search_video_query": "animated short video first second derivative test maxima",
               "diagram_type": "mafs_graph",
-              "what_to_make": "3-panel visual (Figs. 6.12–6.13): Concave-down hill (f′: + → −, f″ < 0, Local Max), Concave-up valley (f′: − → +, f″ > 0, Local Min), and y = x³ flat terrace at (0, 0) (f′: + → +, Point of Inflection)."
+              "what_to_make": "3-panel visual (Figs. 6.12–6.13): Concave-down hill (f′: + → −, f″ < 0, Local Max), Concave-up valley (f′: − → +, f″ > 0, Local Min), and y = x³ flat terrace at (0, 0) (f′: + → +, Point of Inflection).",
+              "diagram_title": "Local Max, Min & Point of Inflection",
+              "what_to_explain": "A point of inflection happens when the curve changes concavity without turning around.",
+              "timing_and_cue": "Step 1: Compare hill top versus flat terrace.",
+              "easy_analogy": "Bending a plastic scale: upward bend vs downward bend.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  -10,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Local Extrema of Algebraic, Trigonometric & Modulus Functions (Ex 6.3 Q1–Q4)",
@@ -472,7 +631,33 @@
               "search_image_query": "non differentiable sharp cusp local minimum",
               "search_video_query": "critical points non differentiable local extrema",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 6.14–6.15 showing smooth hill/valley at f′ = 0 alongside V-shaped minimum y = 3 + |x| at (0, 3) where f′ does not exist yet First Derivative Test catches the minimum."
+              "what_to_make": "Plot Fig. 6.14–6.15 showing smooth hill/valley at f′ = 0 alongside V-shaped minimum y = 3 + |x| at (0, 3) where f′ does not exist yet First Derivative Test catches the minimum.",
+              "diagram_title": "Modulus V-Shape Corner Extremum",
+              "what_to_explain": "At a sharp V-corner, the derivative does not exist, but we still have an absolute minimum!",
+              "timing_and_cue": "Step 2: Point to the sharp vertex where derivative fails.",
+              "easy_analogy": "The sharp corner of a triangular gable roof.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      0,
+                      3
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Closed-Interval Working Rule for Absolute Maxima & Minima (Examples 27–28, Ex 6.3 Q5–Q12)",
@@ -480,9 +665,40 @@
               "search_image_query": "absolute maximum at endpoint closed interval",
               "search_video_query": "absolute maxima and minima closed interval class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 6.19 on [a, d]: local min at b, local max at c, yet highest point is left endpoint (a, f(a)) and lowest is right endpoint (d, f(d)) — proving endpoint evaluation is mandatory."
+              "what_to_make": "Reproduce Fig. 6.19 on [a, d]: local min at b, local max at c, yet highest point is left endpoint (a, f(a)) and lowest is right endpoint (d, f(d)) — proving endpoint evaluation is mandatory.",
+              "diagram_title": "Endpoint Absolute Extrema on Closed Interval",
+              "what_to_explain": "Always check critical points AND endpoints because boundaries can reach higher than local hills.",
+              "timing_and_cue": "Step 3: Emphasize endpoint checking on closed intervals.",
+              "easy_analogy": "Checking both boundary gates of a cricket stadium alongside the pavilion roof.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      5,
+                      1
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of reaching the peak of a temple dome (local maximum) or the bottom of a bowl of dal makhani (local minimum); at the exact bottom or top, your vertical height stops changing for a fraction of a moment.",
+            "simple_rule_of_thumb": "First derivative test checks sign flip (+ to - for max), while second derivative test checks concavity (negative concavity means max).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -596,7 +812,11 @@
               "search_image_query": "open box corner squares trapezium norman",
               "search_video_query": "animated short video box and window optimisation calculus",
               "diagram_type": "shape",
-              "what_to_make": "3-panel geometry card (Figs. 6.17 & 6.23): 3 × 8 m sheet with corner x × x cutouts folded into box; 10-10-10 cm trapezium with base 10 + 2x and height √(100 − x²); rectangle surmounted by semicircle (Norman window)."
+              "what_to_make": "3-panel geometry card (Figs. 6.17 & 6.23): 3 × 8 m sheet with corner x × x cutouts folded into box; 10-10-10 cm trapezium with base 10 + 2x and height √(100 − x²); rectangle surmounted by semicircle (Norman window).",
+              "diagram_title": "Open-Top Box & Norman Window Geometry",
+              "what_to_explain": "We cut equal squares x from each corner of the sheet to fold up the open box walls.",
+              "timing_and_cue": "Step 1: Shade the four cut corners of the sheet.",
+              "easy_analogy": "Folding cardboard boxes for Diwali sweets packing."
             },
             {
               "concept_title": "3D Inscribed-Solid Optimisation: Cylinder/Cone in Cone & Sphere",
@@ -604,7 +824,11 @@
               "search_image_query": "cylinder inscribed in cone cone in",
               "search_video_query": "animated short video inscribed cone in sphere maxima",
               "diagram_type": "shape",
-              "what_to_make": "Paired cross-sections (Fig. 6.18 & sphere-cone): Left shows cylinder (x, y) inside cone (r, h) highlighting similar triangles △QEC ~ △AOC; Right shows cone (h = R + x, r = √(R² − x²)) inside sphere of radius R."
+              "what_to_make": "Paired cross-sections (Fig. 6.18 & sphere-cone): Left shows cylinder (x, y) inside cone (r, h) highlighting similar triangles △QEC ~ △AOC; Right shows cone (h = R + x, r = √(R² − x²)) inside sphere of radius R.",
+              "diagram_title": "Cylinder Inscribed in Cone Cross-Section",
+              "what_to_explain": "Similar triangles inside the cone give us the linear relation between radius r and height h of the cylinder.",
+              "timing_and_cue": "Step 2: Outline the similar triangles inside the cone.",
+              "easy_analogy": "Fitting a cold drink glass inside an ice cream waffle cone."
             },
             {
               "concept_title": "Fixed-Surface/Fixed-Volume Duals & Real-Life Profit/Cost Models",
@@ -612,9 +836,40 @@
               "search_image_query": "profit function parabola maximum value calculus",
               "search_video_query": "maximising profit minimising cost derivatives class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Example 37 profit parabola P(x) = (24 ÷ 5)x − x² ÷ 100 − 500 on [0, 480], marking horizontal tangent peak at x = 240 items (P_max = ₹76)."
+              "what_to_make": "Plot Example 37 profit parabola P(x) = (24 ÷ 5)x − x² ÷ 100 − 500 on [0, 480], marking horizontal tangent peak at x = 240 items (P_max = ₹76).",
+              "diagram_title": "Profit Maximisation Parabola Peak",
+              "what_to_explain": "The peak of the profit curve gives the exact quantity to manufacture for maximum business profit.",
+              "timing_and_cue": "Step 3: Point to the horizontal tangent peak at x = 240.",
+              "easy_analogy": "Finding the exact number of cricket bats to manufacture for peak profit.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  480
+                ],
+                "range": [
+                  -100,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      240,
+                      76
+                    ],
+                    "to": [
+                      240,
+                      76
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When tailor uncle cuts a cloth piece to make the biggest possible kurta without wasting fabric, or when a sweet shop owner designs a mithai box with maximum volume using minimum cardboard, they are solving CBSE 5-mark optimization problems!",
+            "simple_rule_of_thumb": "Express the target variable in terms of a single independent variable, differentiate, set to zero, and verify second derivative is negative for maximum.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

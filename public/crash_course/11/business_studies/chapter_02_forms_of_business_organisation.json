@@ -35,7 +35,16 @@
           "Private vs Public Company Privileges (Companies Act 2013)",
           "Factors Determining Choice of Form of Business Organisation"
         ],
-        "summary_60s": "Chapter 2 compares the five forms of business organisation: Sole Proprietorship, Joint Hindu Family Business (HUF), Partnership, Cooperative Society, and Joint Stock Company. Sole proprietorship is the easiest to form and offers quick decisions and direct profit incentives, but suffers from unlimited liability, limited resources, and lack of continuity. Joint Hindu Family business is governed by Hindu Law, where membership is by birth, the eldest member (Karta) has unlimited liability and sole control, while coparceners have limited liability (with daughters having equal coparcenary rights under the Hindu Succession (Amendment) Act, 2005). Partnership (Indian Partnership Act, 1932; 2 to 50 partners under Rule 10 of Companies (Miscellaneous) Rules, 2014) is based on mutual agency—every partner is both agent and principal—with unlimited joint and several liability; registration is optional, though unregistered firms cannot sue third parties or partners. Cooperative societies focus on member welfare under the 'one man one vote' democratic principle, compulsory registration, and limited liability. A Joint Stock Company (Companies Act, 2013) is an artificial person with separate legal entity, perpetual succession, limited liability, and separation of ownership (shareholders) and management (Board of Directors). Private companies (2 to 200 members, minimum 2 directors) enjoy key privileges over public companies (minimum 7 members, no maximum, minimum 3 directors). Choosing the right form depends on cost, liability, continuity, management ability, capital needs, degree of control, and nature of business.",
+        "summary_60s": [
+          "Chapter 2 compares the five forms of business organisation: Sole Proprietorship, Joint Hindu Family Business (HUF), Partnership, Cooperative Society, and Joint Stock Company.",
+          "Sole proprietorship is the easiest to form and offers quick decisions and direct profit incentives, but suffers from unlimited liability, limited resources, and lack of continuity.",
+          "Joint Hindu Family business is governed by Hindu Law, where membership is by birth, the eldest member (Karta) has unlimited liability and sole control, while coparceners have limited liability (with daughters having equal coparcenary rights under the Hindu Succession (Amendment) Act, 2005).",
+          "Partnership (Indian Partnership Act, 1932; 2 to 50 partners under Rule 10 of Companies (Miscellaneous) Rules, 2014) is based on mutual agency—every partner is both agent and principal—with unlimited joint and several liability; registration is optional, though unregistered firms cannot sue third parties or partners.",
+          "Cooperative societies focus on member welfare under the 'one man one vote' democratic principle, compulsory registration, and limited liability.",
+          "A Joint Stock Company (Companies Act, 2013) is an artificial person with separate legal entity, perpetual succession, limited liability, and separation of ownership (shareholders) and management (Board of Directors).",
+          "Private companies (2 to 200 members, minimum 2 directors) enjoy key privileges over public companies (minimum 7 members, no maximum, minimum 3 directors).",
+          "Choosing the right form depends on cost, liability, continuity, management ability, capital needs, degree of control, and nature of business."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Why is a partnership firm considered to have 'mutual agency'?",
@@ -73,7 +82,8 @@
             "answer": "If the minor fails to give public notice within six months of attaining majority, they are treated as a full-fledged partner and become liable to the debts of the firm to an unlimited extent, just like other active partners.",
             "pdf_page": 12
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Forms of Business Organisation\"] --> B[\"Sole Proprietorship\"]\n  A --> C[\"Joint Hindu Family Business\"]\n  A --> D[\"Partnership\"]\n  A --> E[\"Cooperative Society\"]\n  A --> F[\"Joint Stock Company\"]\n  F --> G[\"Private Company\"]\n  F --> H[\"Public Company\"]"
       },
       "modules": [
         {
@@ -215,6 +225,109 @@
             "Can compute personal liability shortfall in a sole proprietorship dissolution problem.",
             "Can distinguish Karta and coparceners in an HUF business, including the 2005 Amendment on gender equality.",
             "Can compare the status of a minor in an HUF business versus a partnership firm."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine your local kirana store run by uncle ji alone—he takes all profits but bears all losses if a customer defaults. Contrast this with a joint family sweet shop where ancestral property secures capital and the eldest member calls all the shots.",
+            "simple_rule_of_thumb": "One owner means total speed and total risk; family business means shared roots with Karta at the helm.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Five Forms of Business Organisation",
+              "diagram_title": "Overview of Five Forms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Forms of Organisation\"] --> B[\"Sole Proprietorship\"]\n  A --> C[\"Joint Hindu Family Business\"]\n  A --> D[\"Partnership\"]\n  A --> E[\"Cooperative Society\"]\n  A --> F[\"Joint Stock Company\"]",
+              "what_to_explain": "Notice how each organizational form scales up in complexity, capital requirements, and legal regulation.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Choosing a vehicle: bicycle for solo, auto-rickshaw for family, bus for partnership, metro for company.",
+              "search_image_query": "business structures flowchart",
+              "search_video_query": "animated short video forms of business organisation"
+            },
+            {
+              "concept_title": "Sole Proprietorship: Sole Risk Bearer & Profit Recipient",
+              "diagram_title": "Sole Proprietorship Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Sole Owner\"] --> B[\"Bears All Risk\"]\n  A --> C[\"Keeps All Profit\"]",
+              "what_to_explain": "The sole proprietor enjoys the sweet taste of total profit but single-handedly absorbs every rupee of loss.",
+              "timing_and_cue": "Step 2: Connect risk and reward directly",
+              "easy_analogy": "A roadside coconut water seller keeping every coin earned after buying raw coconuts.",
+              "search_image_query": "sole proprietorship business",
+              "search_video_query": "animated short video sole proprietorship"
+            },
+            {
+              "concept_title": "Unlimited Liability & No Separate Legal Entity",
+              "diagram_title": "Liability Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Sole Proprietorship | Joint Stock Company\nLegal Status | None (Owner is Business) | Separate Legal Entity\nLiability | Unlimited (Personal Assets at Risk) | Limited to Share Face Value\nContinuity | Lacks Continuity | Perpetual Succession",
+              "what_to_explain": "If business debts pile up, personal savings and home can be attached to clear dues in a sole proprietorship.",
+              "timing_and_cue": "Step 3: Emphasize personal asset vulnerability",
+              "easy_analogy": "Borrowing money as an individual where lenders can seize your personal scooter if unpaid.",
+              "search_image_query": "unlimited liability business",
+              "search_video_query": "animated short video unlimited liability"
+            },
+            {
+              "concept_title": "Quick Decision Making & Confidentiality of Information",
+              "diagram_title": "Decision Making Speed",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Market Opportunity Spotted\"] --> B[\"Owner Decides Instantly\"]\n  B --> C[\"Zero Bureaucracy & Total Secrecy\"]",
+              "what_to_explain": "No board meetings or partner approvals needed; decisions happen in seconds behind closed doors.",
+              "timing_and_cue": "Step 1: Highlight the speed advantage",
+              "easy_analogy": "Deciding to stock mangoes in summer instantly without asking anyone.",
+              "search_image_query": "quick business decision",
+              "search_video_query": "animated short video sole proprietorship merits"
+            },
+            {
+              "concept_title": "Joint Hindu Family (HUF) Business governed by Hindu Law",
+              "diagram_title": "HUF Legal Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Hindu Succession Act\"] --> B[\"Ancestral Property Pool\"]\n  B --> C[\"Membership by Birth\"]\n  C --> D[\"Governed by Hindu Law\"]",
+              "what_to_explain": "Membership does not require contracts; you enter the business simply by taking birth in the family.",
+              "timing_and_cue": "Step 2: Contrast contract-based vs birth-based entry",
+              "easy_analogy": "Inheriting ancestral agricultural land automatically upon birth.",
+              "search_image_query": "joint hindu family business",
+              "search_video_query": "animated short video joint hindu family business"
+            },
+            {
+              "concept_title": "Karta (Eldest Member, Unlimited Liability) vs Coparceners (Limited Liability)",
+              "diagram_title": "Karta vs Coparceners",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Role | Karta | Coparcener\nPosition | Eldest Member | Family Members by Birth\nLiability | Unlimited | Limited to share in business\nControl | Absolute Management Rights | Right to question accounts",
+              "what_to_explain": "The Karta manages everything and bears ultimate liability, while coparceners enjoy limited liability.",
+              "timing_and_cue": "Step 3: Point out the power asymmetry",
+              "easy_analogy": "Grandfather steering the family ship while children help row.",
+              "search_image_query": "karta coparceners huf",
+              "search_video_query": "animated short video karta and coparcener"
+            },
+            {
+              "concept_title": "Hindu Succession (Amendment) Act, 2005: Daughter as Coparcener & Karta",
+              "diagram_title": "2005 Amendment Impact",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Hindu Succession Amendment Act 2005\"] --> B[\"Daughters get Equal Coparcenary Rights\"]\n  B --> C[\"Daughter can become Karta\"]",
+              "what_to_explain": "The 2005 reform brought gender equality, granting daughters equal birthrights in ancestral property.",
+              "timing_and_cue": "Step 1: Highlight progressive legal evolution",
+              "easy_analogy": "Equal share in the family kitchen regardless of gender.",
+              "search_image_query": "hindu succession amendment act 2005",
+              "search_video_query": "animated short video hindu succession amendment 2005"
+            },
+            {
+              "concept_title": "Minor Membership by Birth in HUF",
+              "diagram_title": "Minor Membership Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Child Born in Family\"] --> B[\"Becomes Member Instantly\"]\n  B --> C[\"Enjoys Rights from Day One\"]",
+              "what_to_explain": "Unlike partnerships where minors cannot enter full contracts, HUF welcomes a newborn as a member immediately.",
+              "timing_and_cue": "Step 2: Contrast with partnership minor rules",
+              "easy_analogy": "A newborn baby automatically getting an insurance policy bonus assigned by family.",
+              "search_image_query": "minor member huf business",
+              "search_video_query": "animated short video minor in huf"
+            }
           ]
         },
         {
@@ -369,6 +482,109 @@
             "Can accurately reproduce Table 2.1 comparing all 6 types of partners across capital, management, profit share, and liability.",
             "Can explain the status of a minor in a partnership and the 6-month rule upon attaining majority.",
             "Can list the 12 clauses of a partnership deed, the 3-step registration procedure, and the 3 consequences of non-registration."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of two friends starting a cloud kitchen on WhatsApp—if one runs off with customer advance money, both are legally on the hook because of mutual agency.",
+            "simple_rule_of_thumb": "Every partner is both a principal and an agent for others.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Indian Partnership Act, 1932 & Mutual Agency",
+              "diagram_title": "Mutual Agency Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Partner A Acts\"] --> B[\"Binds Partner B & C\"]\n  B --> C[\"Mutual Agency Principle\"]",
+              "what_to_explain": "One partner's business contract legally binds all other partners, highlighting why trust is vital.",
+              "timing_and_cue": "Step 1: Emphasize the binding nature of agency",
+              "easy_analogy": "Joint bank account where any holder can withdraw or commit funds.",
+              "search_image_query": "partnership mutual agency",
+              "search_video_query": "animated short video indian partnership act 1932"
+            },
+            {
+              "concept_title": "Minimum 2 and Maximum 50 Partners (Companies Act 2013 Sec 464 & Rule 10)",
+              "diagram_title": "Partner Limits Rule",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Minimum Limit | Maximum Limit | Governing Act\nPartnership Firm | 2 | 50 | Companies Rules 2014\nBanking Business | 2 | 10 | Partnership Act 1932",
+              "what_to_explain": "Crossing 50 partners turns an ordinary partnership into an illegal association under corporate law.",
+              "timing_and_cue": "Step 2: Check statutory partner ceilings",
+              "easy_analogy": "A club restricted to a maximum seating capacity of 50 members.",
+              "search_image_query": "maximum partners limit",
+              "search_video_query": "animated short video maximum partners in partnership"
+            },
+            {
+              "concept_title": "Joint and Several Unlimited Liability",
+              "diagram_title": "Joint Liability Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Firm Debt Unpaid\"] --> B[\"Creditor Can Sue Any Single Partner\"]\n  B --> C[\"Partner Pays Full Debt & Recovers from Others\"]",
+              "what_to_explain": "Creditors can recover 100 percent of debt from the wealthiest partner, who must then collect from peers.",
+              "timing_and_cue": "Step 3: Show creditor recovery options",
+              "easy_analogy": "Guarantor friends where one person pays the entire restaurant bill if others flee.",
+              "search_image_query": "joint and several liability partnership",
+              "search_video_query": "animated short video partnership liability"
+            },
+            {
+              "concept_title": "6 Types of Partners: Active, Sleeping, Secret, Nominal, Estoppel, Holding Out",
+              "diagram_title": "Types of Partners Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Type | Capital Contribution | Management Role | Liability\nActive | Yes | Active | Unlimited\nSleeping | Yes | None | Unlimited\nNominal | No | None | Unlimited\nEstoppel | No | None (by representation) | Unlimited",
+              "what_to_explain": "Partners enter with different roles: some invest and manage, others lend only their good name.",
+              "timing_and_cue": "Step 1: Categorize partner subtypes",
+              "easy_analogy": "Cricket team: playing XI, coach, celebrity brand ambassador.",
+              "search_image_query": "types of partners in business",
+              "search_video_query": "animated short video types of partners"
+            },
+            {
+              "concept_title": "Minor as a Partner: Profits Only, 6-Month Public Notice Rule",
+              "diagram_title": "Minor Partner Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Minor Admitted to Profits\"] --> B[\"Attains Majority Age\"]\n  B --> C[\"6 Months Public Notice Given\"]\n  C --> D[\"Decides to Stay or Leave\"]",
+              "what_to_explain": "A minor can share profits but never personal losses, and must declare status within 6 months of turning 18.",
+              "timing_and_cue": "Step 2: Outline minor safeguards",
+              "easy_analogy": "A kid receiving pocket money share without sharing household loan burdens.",
+              "search_image_query": "minor partner in partnership",
+              "search_video_query": "animated short video minor partner"
+            },
+            {
+              "concept_title": "Types of Partnerships: At Will, Particular, General, Limited (1991 Policy)",
+              "diagram_title": "Partnership Classifications",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Type A | Type B\nDuration | Partnership at Will | Particular Partnership\nLiability | General Partnership | Limited Partnership (LP)",
+              "what_to_explain": "Partnerships can dissolve at will or terminate automatically upon completing a specific project.",
+              "timing_and_cue": "Step 3: Differentiate duration and liability types",
+              "easy_analogy": "Temporary project team vs lifelong roommates.",
+              "search_image_query": "types of partnerships",
+              "search_video_query": "animated short video types of partnerships"
+            },
+            {
+              "concept_title": "Partnership Deed Clauses",
+              "diagram_title": "Partnership Deed Contents",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Partnership Deed\"] --> B[\"Firm Name & Address\"]\n  A --> C[\"Capital Contribution\"]\n  A --> D[\"Profit Sharing Ratio\"]\n  A --> E[\"Interest on Capital & Drawings\"]",
+              "what_to_explain": "The partnership deed acts as the written constitution preventing future disputes among partners.",
+              "timing_and_cue": "Step 1: List essential agreement clauses",
+              "easy_analogy": "Flatmate agreement specifying who pays electricity and who cleans the kitchen.",
+              "search_image_query": "partnership deed document",
+              "search_video_query": "animated short video partnership deed"
+            },
+            {
+              "concept_title": "Optional Registration & 3 Consequences of Non-Registration",
+              "diagram_title": "Non-Registration Penalties",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Unregistered Firm\"] --> B[\"Cannot Sue Third Parties\"]\n  A --> C[\"Partner Cannot Sue Firm\"]\n  A --> D[\"Firm Cannot Sue Partners\"]",
+              "what_to_explain": "Registration is voluntary, but failing to register strips the firm of legal muscle in court.",
+              "timing_and_cue": "Step 2: Highlight legal handicaps",
+              "easy_analogy": "Driving a car without a license—you can drive, but police will penalize you when stopped.",
+              "search_image_query": "consequences of non-registration of partnership",
+              "search_video_query": "animated short video non registration of partnership"
+            }
           ]
         },
         {
@@ -504,6 +720,109 @@
             "Can distinguish among all 6 types of cooperative societies with their specific member groups and aims.",
             "Can calculate a shareholder's maximum liability from unpaid share capital.",
             "Can explain all 7 features, 5 merits, and 7 limitations of a Joint Stock Company."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of Amul—millions of dairy farmers pooling milk together for mutual welfare rather than profit extraction, guided by 'one member, one vote'.",
+            "simple_rule_of_thumb": "Cooperative means each for all and all for each; company means separation of owners and managers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Cooperative Society: Voluntary Association & Service Motive",
+              "diagram_title": "Cooperative Core Principles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cooperative Society\"] --> B[\"Voluntary Joining\"]\n  A --> C[\"Service Motive over Profit\"]\n  A --> D[\"Mutual Self-Help\"]",
+              "what_to_explain": "Cooperatives exist to protect economically weaker sections from middleman exploitation through mutual aid.",
+              "timing_and_cue": "Step 1: Emphasize welfare over profit",
+              "easy_analogy": "Neighborhood community welfare society buying bulk groceries together at wholesale prices.",
+              "search_image_query": "cooperative society structure",
+              "search_video_query": "animated short video cooperative society"
+            },
+            {
+              "concept_title": "One Man One Vote Democratic Principle",
+              "diagram_title": "Democratic Voting Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Share Capital Size\"] --> B[\"Irrelevant for Voting\"]\n  C[\"Every Member\"] --> D[\"Exactly One Vote\"]",
+              "what_to_explain": "Unlike companies where 10,000 shares equal 10,000 votes, cooperatives give one vote per member regardless of capital.",
+              "timing_and_cue": "Step 2: Contrast voting with joint stock companies",
+              "easy_analogy": "General election where a billionaire and a daily wage worker both cast one vote each.",
+              "search_image_query": "one man one vote cooperative",
+              "search_video_query": "animated short video cooperative voting"
+            },
+            {
+              "concept_title": "Compulsory Registration & Separate Legal Status",
+              "diagram_title": "Cooperative Legal Setup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cooperative Societies Act 1912\"] --> B[\"Compulsory Registration\"]\n  B --> C[\"Separate Legal Entity Established\"]",
+              "what_to_explain": "Registration under the Cooperative Societies Act grants the society independent legal identity and limited liability.",
+              "timing_and_cue": "Step 3: Point out mandatory registration",
+              "easy_analogy": "Getting a registered society stamp for your apartment welfare board.",
+              "search_image_query": "cooperative registration certificate",
+              "search_video_query": "animated short video cooperative registration"
+            },
+            {
+              "concept_title": "6 Types of Cooperative Societies (Consumer, Producer, Marketing, Farmer, Credit, Housing)",
+              "diagram_title": "Types of Cooperatives",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Type | Primary Objective | Beneficiary Group\nConsumers | Protect against high prices | Retail buyers\nProducers | Supply raw materials | Small producers\nMarketing | Secure good sale price | Farmers and artisans\nCredit | Provide easy loans | Members needing finance",
+              "what_to_explain": "Different cooperatives target specific socio-economic challenges, from housing to agricultural credit.",
+              "timing_and_cue": "Step 1: Categorize cooperative variants",
+              "easy_analogy": "Different specialist counters at a cooperative bazaar.",
+              "search_image_query": "types of cooperative societies",
+              "search_video_query": "animated short video types of cooperatives"
+            },
+            {
+              "concept_title": "Joint Stock Company: Companies Act, 2013 Section 2(20)",
+              "diagram_title": "Company Definition Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Companies Act 2013 Sec 2(\"20\")\"] --> B[\"Company Incorporated under Act\"]\n  B --> C[\"Artificial Legal Person\"]",
+              "what_to_explain": "A company is an artificial legal creation brought into existence by law with perpetual succession.",
+              "timing_and_cue": "Step 2: Introduce corporate legal definition",
+              "easy_analogy": "A corporate giant acting like an invisible person signing contracts in courts.",
+              "search_image_query": "joint stock company definition",
+              "search_video_query": "animated short video joint stock company"
+            },
+            {
+              "concept_title": "Artificial Person, Separate Legal Entity & Perpetual Succession",
+              "diagram_title": "Company Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Artificial Person\"] --> B[\"Can Sue & Be Sued\"]\n  C[\"Separate Legal Entity\"] --> D[\"Distinct from Shareholders\"]\n  E[\"Perpetual Succession\"] --> F[\"Members May Come & Go, Company Goes On\"]",
+              "what_to_explain": "Even if all shareholders pass away, the company survives unaffected because it has perpetual life.",
+              "timing_and_cue": "Step 3: Highlight perpetual existence",
+              "easy_analogy": "River flowing continuously while water drops change every second.",
+              "search_image_query": "perpetual succession company",
+              "search_video_query": "animated short video perpetual succession"
+            },
+            {
+              "concept_title": "Separation of Ownership (Shareholders) & Management (Board of Directors)",
+              "diagram_title": "Ownership vs Management",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Shareholders (Owners)\"] --> B[\"Elect Board of Directors\"]\n  B --> C[\"Board Manages Daily Business Operations\"]",
+              "what_to_explain": "Shareholders own the company but leave day-to-day management to elected professional directors.",
+              "timing_and_cue": "Step 1: Differentiate owners from managers",
+              "easy_analogy": "Plane passengers owning shares while trained pilots fly the aircraft.",
+              "search_image_query": "shareholders and board of directors",
+              "search_video_query": "animated short video ownership and management separation"
+            },
+            {
+              "concept_title": "Oligarchic Management & Conflict of Interests",
+              "diagram_title": "Oligarchic Control Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Widespread Shareholders\"] --> B[\"Apathetic & Disorganised\"]\n  B --> C[\"Small Group Controls Board\"]\n  C --> D[\"Oligarchic Management Emerges\"]",
+              "what_to_explain": "Though democratic in theory, proxy voting often leads to small dominant cliques controlling company affairs.",
+              "timing_and_cue": "Step 2: Caution about management centralization",
+              "easy_analogy": "A large housing society where only three vocal residents make all decisions for five hundred flats.",
+              "search_image_query": "oligarchic management company",
+              "search_video_query": "animated short video limitations of company"
+            }
           ]
         },
         {
@@ -625,6 +944,97 @@
             "Can explain all 7 factors determining the choice of form of business organisation (Section 2.7).",
             "Can compare all 5 forms of organisation across Formation, Members, Capital, Liability, Control, and Continuity (Table 2.5).",
             "Can solve multi-part CBSE case-study questions recommending and justifying a form of business organisation."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Comparing a private family-run restaurant with strict entry rules to a massive public stock exchange listed hotel chain accessible to anyone.",
+            "simple_rule_of_thumb": "Private company restricts share transfers; public company invites everyone to invest.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Private Company: 2 to 200 Members, Share Transfer Restriction, No Public Issue",
+              "diagram_title": "Private Company Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Private Company | Public Company\nMinimum Members | 2 | 7\nMaximum Members | 200 | Unlimited\nPublic Subscription | Prohibited | Invited via Prospectus\nTransfer of Shares | Restricted | Freely Transferable",
+              "what_to_explain": "Private companies keep membership tight and cannot invite the general public to buy shares.",
+              "timing_and_cue": "Step 1: Contrast private vs public parameters",
+              "easy_analogy": "Private club with guest list vs public amusement park open to all ticket holders.",
+              "search_image_query": "private company features",
+              "search_video_query": "animated short video private company"
+            },
+            {
+              "concept_title": "5 Privileges of a Private Company over a Public Company",
+              "diagram_title": "Private Company Privileges",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Private Company Privileges\"] --> B[\"Only 2 Members Needed\"]\n  A --> C[\"No Prospectus Needed\"]\n  A --> D[\"Allotment Without Minimum Subscription\"]\n  A --> E[\"Only 2 Directors Required\"]",
+              "what_to_explain": "Private companies enjoy numerous exemptions from strict statutory compliance under company law.",
+              "timing_and_cue": "Step 2: Review compliance exemptions",
+              "easy_analogy": "VIP lounge access bypassing long public security queues at an airport.",
+              "search_image_query": "privileges of private company",
+              "search_video_query": "animated short video privileges of private company"
+            },
+            {
+              "concept_title": "Public Company: Minimum 7 Members, Unlimited Max, Free Transferability",
+              "diagram_title": "Public Company Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Public Company\"] --> B[\"Minimum 7 Members\"]\n  A --> C[\"Unlimited Maximum Members\"]\n  A --> D[\"Shares Traded Freely on Stock Exchange\"]",
+              "what_to_explain": "Public companies raise capital from millions of citizens and allow effortless share trading.",
+              "timing_and_cue": "Step 3: Highlight public capital raising",
+              "easy_analogy": "National highway open for any vehicle to travel freely.",
+              "search_image_query": "public company stock exchange",
+              "search_video_query": "animated short video public company"
+            },
+            {
+              "concept_title": "Private Company as Subsidiary of a Public Company",
+              "diagram_title": "Subsidiary Company Link",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Public Company Parent\"] --> B[\"Holds Majority Shares\"]\n  B --> C[\"Private Company Subsidiary Deemed Public\"]",
+              "what_to_explain": "Even if legally private, a subsidiary controlled by a public company is treated as public for compliance.",
+              "timing_and_cue": "Step 1: Explain holding and subsidiary linkage",
+              "easy_analogy": "A private school managed directly by a large public university board.",
+              "search_image_query": "subsidiary company structure",
+              "search_video_query": "animated short video subsidiary company"
+            },
+            {
+              "concept_title": "Maximum 15 Directors for Both Private and Public Companies",
+              "diagram_title": "Director Limits",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Company Type | Min Directors | Max Directors (without special resolution)\nPrivate Company | 2 | 15\nPublic Company | 3 | 15",
+              "what_to_explain": "Both private and public companies face a statutory cap of 15 directors unless shareholders pass a special resolution.",
+              "timing_and_cue": "Step 2: Check board size ceiling",
+              "easy_analogy": "Maximum committee seating capacity in a boardroom.",
+              "search_image_query": "maximum directors in company",
+              "search_video_query": "animated short video board of directors company"
+            },
+            {
+              "concept_title": "7 Factors Determining Choice of Form of Organisation (Table 2.4)",
+              "diagram_title": "Choice Factors Decision Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Choosing Business Form\"] --> B[\"Cost & Ease of Formation\"]\n  A --> C[\"Liability & Risk\"]\n  A --> D[\"Capital Required\"]\n  A --> E[\"Control & Secrecy\"]\n  A --> F[\"Scope of Operations\"]",
+              "what_to_explain": "Choosing the right structure requires balancing capital needs, liability risks, and regulatory costs.",
+              "timing_and_cue": "Step 3: Synthesize decision criteria",
+              "easy_analogy": "Selecting shoes based on terrain: slippers for home, running shoes for marathon, boots for trekking.",
+              "search_image_query": "choice of form of business organisation",
+              "search_video_query": "animated short video choice of form of business organisation"
+            },
+            {
+              "concept_title": "Comparative Evaluation Across All 5 Forms (Table 2.5)",
+              "diagram_title": "Comprehensive Forms Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Form | Formation | Liability | Continuity | Management\nSole Proprietorship | Easy | Unlimited | Lacks Continuity | Owner\nHUF | Simple | Unlimited (Karta) | Perpetual | Karta\nPartnership | Moderate | Unlimited | Lacks Continuity | Partners\nCooperative | Compulsory | Limited | Perpetual | Managing Committee\nCompany | Complex | Limited | Perpetual | Board of Directors",
+              "what_to_explain": "This master comparative table encapsulates all five business forms across formation, liability, and control.",
+              "timing_and_cue": "Step 1: Master summary table review",
+              "easy_analogy": "Comprehensive specification sheet comparing five different smartphones before purchase.",
+              "search_image_query": "comparison of forms of business organisation",
+              "search_video_query": "animated short video comparative evaluation business forms"
+            }
           ]
         }
       ]

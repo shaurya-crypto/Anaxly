@@ -123,7 +123,8 @@
               "Cancel 7 with 21 and 6 with 6 → 22 cm"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Areas Related to Circles\"] --> B[\"Session 1: Arc Length & Sectors\"]\n  A --> C[\"Session 2: Segments & Combined Areas\"]\n  B --> B1[\"Arc Length Formula\"]\n  B --> B2[\"Sector Areas\"]\n  B --> B3[\"Contextual Problems\"]\n  C --> C1[\"Segment Subtraction\"]\n  C --> C2[\"Triangle Areas for 60°, 90°, 120°\"]\n  C --> C3[\"Complex Design Costing\"]"
       },
       "modules": [
         {
@@ -209,9 +210,42 @@
               "search_image_query": "minor major sector arc length circle diagram",
               "search_video_query": "area of sector and arc length class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 11.3: circle of radius r with minor sector OAPB shaded for angle θ, major sector OAQB labeled (360° − θ), arc APB highlighted along rim, with side callouts for Arc Length = (θ/360) × 2πr and Sector Area = (θ/360) × πr²."
+              "what_to_make": "Draw Fig. 11.3: circle of radius r with minor sector OAPB shaded for angle θ, major sector OAQB labeled (360° − θ), arc APB highlighted along rim, with side callouts for Arc Length = (θ/360) × 2πr and Sector Area = (θ/360) × πr².",
+              "diagram_title": "Circle Sector and Arc Length Layout",
+              "what_to_explain": "Notice how the arc length is just a fractional piece of the full circumference 2πr, determined entirely by the central angle θ.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Cutting a slice of pizza or slicing a circular cake into degrees."
+            },
+            {
+              "concept_title": "Major Sector & Quadrant Area Shortcuts",
+              "diagram_title": "Quadrant and Major Sector Divisions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Full Circle Area: πr²\"] --> B[\"Quadrant (90°): (1÷4)πr²\"]\n  A --> C[\"Minor Sector (θ): (θ ÷ 360) × πr²\"]\n  C --> D[\"Major Sector (360° − θ): πr² − Area(\"Minor Sector\")\"]",
+              "what_to_explain": "When you need the major sector, you can either use the remaining angle (360° − θ) or simply subtract the minor sector from the total circle area.",
+              "timing_and_cue": "Step 2: Show shortcut calculation after basic sector.",
+              "easy_analogy": "Subtracting a eaten slice of pie from the whole pie to find what remains.",
+              "search_image_query": "major sector minor sector circle formulas",
+              "search_video_query": "animated short video major and minor sector"
+            },
+            {
+              "concept_title": "Contextual Sector Modelling (Clocks, Wipers, Brooches & Grazing)",
+              "diagram_title": "Clock Hand and Windshield Wiper Applications",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot a circular sector representing a clock sweep or wiper sweep area.",
+              "what_to_explain": "We use the exact same sector formula whether it is a horse grazing in a circular tether or two car windshield wipers sweeping rain.",
+              "timing_and_cue": "Step 3: Apply formulas to word problems.",
+              "easy_analogy": "A car windshield wiper clearing a clean sector on a dusty windshield.",
+              "search_image_query": "clock hand angle sector math problem",
+              "search_video_query": "animated short video clock hands sector area"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine slicing a round birthday pizza into unequal portions using a plastic protractor just like sharing pieces with friends at a birthday party. Just as the price of a ribbon depends on what fraction of the whole spool you cut, arc length and sector area are simply fractional shares of the whole circle's perimeter and area!",
+            "simple_rule_of_thumb": "Always multiply the full circle formula by the angle fraction (θ ÷ 360°).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -290,14 +324,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Segment Subtraction Formula (Sector − △OAB)",
+              "diagram_title": "Segment vs Sector Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Minor Segment Area\"] --> B[\"Area of Minor Sector OAPB\"]\n  A --> C[\"Minus Area of Triangle △OAB\"]\n  B --> D[\"Formula: (θ ÷ 360) × πr²\"]\n  C --> E[\"Depends on angle θ (60°, 90°, 120°)\"]",
+              "what_to_explain": "The segment is always smaller than the sector because we subtract out the triangle formed by the two radii and the chord.",
+              "timing_and_cue": "Step 1: Present segment as subtraction of shapes.",
+              "easy_analogy": "Biting off the triangular crust edge from a slice of circular sandwich bread.",
+              "search_image_query": "area of segment of a circle formula diagram",
+              "search_video_query": "animated short video area of circle segment"
+            },
+            {
               "concept_title": "Exact Triangle Area Derivations for 60°, 90°, and 120°",
               "preferred_tool": "draw_shape",
               "search_image_query": "circle segment 120 degree triangle OM perpendicular diagram",
               "search_video_query": "area of segment 120 degrees class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Figs. 11.6–11.7 side-by-side: circle with r = 21 cm, shaded minor segment AYB, triangle △OAB split by perpendicular OM ⊥ AB into two 30°-60°-90° right triangles with OM = 21/2 cm and AM = (21√3)/2 cm."
+              "what_to_make": "Draw Figs. 11.6–11.7 side-by-side: circle with r = 21 cm, shaded minor segment AYB, triangle △OAB split by perpendicular OM ⊥ AB into two 30°-60°-90° right triangles with OM = 21/2 cm and AM = (21√3)/2 cm.",
+              "diagram_title": "Triangle Geometries for Standard Angles",
+              "what_to_explain": "Depending on whether the central angle is 90°, 60°, or 120°, we drop a perpendicular from the center to find the height and base of △OAB.",
+              "timing_and_cue": "Step 2: Derive triangle areas step by step for trigonometric angles.",
+              "easy_analogy": "Splitting a roof truss symmetrically down the middle into right-angled triangles."
+            },
+            {
+              "concept_title": "Major Segment & Multi-Segment Costing Problems",
+              "diagram_title": "Multi-Segment Design and Costing",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Design Type, Central Angle θ, Core Calculation, Cost Application. Rows: Round Table Cover (6 equal segments, θ = 60°), Window Design (4 segments, θ = 90°), Circular Greening Patch (θ = 120°).",
+              "what_to_explain": "For multi-segment embroidery or table designs, calculate one segment area and multiply by the total number of identical segments before computing manufacturing cost.",
+              "timing_and_cue": "Step 3: Solve complete NCERT cost exercises.",
+              "easy_analogy": "Calculating the total cost of tiles for a circular mosaic floor pattern.",
+              "search_image_query": "design table cover circle segments ncert problem",
+              "search_video_query": "animated short video design problems circles segments"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Picture cutting off a slice of a circular watermelon where you want both the curved crust arc and the straight triangular wedge chord. The segment is simply the region trapped between the chord string and the curved crust arc—calculated easily by taking the total pie sector and subtracting the inner triangle!",
+            "simple_rule_of_thumb": "Area of Minor Segment = Area of Minor Sector − Area of Triangle △OAB.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

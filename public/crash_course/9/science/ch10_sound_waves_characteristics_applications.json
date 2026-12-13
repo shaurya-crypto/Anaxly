@@ -121,7 +121,8 @@
               "Ratio 2 : 9 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Sound Waves\"] --> B[\"Session 1: Production & Propagation\"]\nA --> C[\"Session 2: Characteristics & Speed\"]\nA --> D[\"Session 3: Reflection & SONAR\"]\nB --> B1[\"Vibrations & Vacuum Bell\"]\nB --> B2[\"Longitudinal Waves (C & R)\"]\nB --> B3[\"Energy Transfer\"]\nC --> C1[\"Wavelength & Frequency\"]\nC --> C2[\"Speed v = λν\"]\nC --> C3[\"Human Perception\"]\nD --> D1[\"Echo & Reverberation\"]\nD --> D2[\"Ultrasound & Infrasound\"]\nD --> D3[\"SONAR & Echolocation\"]"
       },
       "modules": [
         {
@@ -222,7 +223,11 @@
               "search_image_query": "vacuum bell jar experiment sound medium",
               "search_video_query": "animated short video bell jar sound vacuum experiment",
               "diagram_type": "image",
-              "what_to_make": "Labeled bell jar setup (Fig. 10.7: glass dome, hanging electric bell, power supply, vacuum pump hose) showing sound fading to silence as air is pumped out while hammer visibly keeps striking."
+              "what_to_make": "Labeled bell jar setup (Fig. 10.7: glass dome, hanging electric bell, power supply, vacuum pump hose) showing sound fading to silence as air is pumped out while hammer visibly keeps striking.",
+              "diagram_title": "Vacuum Bell Jar Experiment",
+              "what_to_explain": "Notice how the ringing hammer stays active, but as air is pumped out, the sound disappears because there is no gas medium left to carry it.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "A radio playing inside a glass box where turning off the air pump is like shutting off the phone connection."
             },
             {
               "concept_title": "Longitudinal Mechanical Waves: Compressions (C) & Rarefactions (R)",
@@ -230,7 +235,11 @@
               "search_image_query": "longitudinal sound wave compressions rarefactions density",
               "search_video_query": "animated short video longitudinal wave compressions rarefactions",
               "diagram_type": "shape",
-              "what_to_make": "Aligned two-tier diagram (Fig. 10.16): Top dot-density strip showing alternating crowded C and sparse R bands; Bottom smooth sine curve of Density vs Distance aligning Crests with C and Troughs with R."
+              "what_to_make": "Aligned two-tier diagram (Fig. 10.16): Top dot-density strip showing alternating crowded C and sparse R bands; Bottom smooth sine curve of Density vs Distance aligning Crests with C and Troughs with R.",
+              "diagram_title": "Compressions and Rarefactions in Slinky",
+              "what_to_explain": "Look at how crowded particle zones form Compressions, while spread-out zones form Rarefactions, perfectly matching the crests and troughs of our density graph.",
+              "timing_and_cue": "Step 2: Connect dot density directly to pressure waves.",
+              "easy_analogy": "People in a crowded local train station pushing together and stepping apart in queues."
             },
             {
               "concept_title": "Energy Transfer Without Particle Flow & Transducers (Mic/Speaker)",
@@ -238,9 +247,18 @@
               "search_image_query": "microphone speaker sound electrical energy conversion",
               "search_video_query": "animated short video how microphone and speaker work",
               "diagram_type": "flowchart",
-              "what_to_make": "Bidirectional transducer diagram: Sound Wave → Vibrating Mic Diaphragm → Electrical Signal → Speaker Coil/Cone Vibration → Reconstructed Sound Wave."
+              "what_to_make": "Bidirectional transducer diagram: Sound Wave → Vibrating Mic Diaphragm → Electrical Signal → Speaker Coil/Cone Vibration → Reconstructed Sound Wave.",
+              "diagram_title": "Microphone and Speaker Energy Chain",
+              "what_to_explain": "Energy converts back and forth between acoustic waves and electrical pulses without any air particles traveling from the speaker all the way to your ear.",
+              "timing_and_cue": "Step 3: Trace energy conversion step by step.",
+              "easy_analogy": "Passing a bucket of water down a human chain where the people stay in place but water reaches the end."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like tapping a metal water tap makes the entire pipe hum, sound travels through solid objects by bumping neighboring particles forward like a line of dominoes. In outer space, there are no particles to bump, which is why astronauts floating in a vacuum cannot hear each other speak directly without radio waves!",
+            "simple_rule_of_thumb": "Sound needs a medium to travel; particles oscillate back and forth, but only energy moves forward.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -294,12 +312,28 @@
                 "purpose": "Plot inverse frequency-wavelength curve λ = 344 ÷ ν highlighting audible limits (20 Hz → 17.2 m down to 20,000 Hz → 0.0172 m).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "20 Hz λ (m)", "value": 17.2, "color": "#38bdf8" },
-                    { "label": "200 Hz λ (m)", "value": 1.72, "color": "#22c55e" },
-                    { "label": "20 kHz λ (cm)", "value": 1.72, "color": "#f59e0b" }
+                    {
+                      "label": "20 Hz λ (m)",
+                      "value": 17.2,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "200 Hz λ (m)",
+                      "value": 1.72,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "20 kHz λ (cm)",
+                      "value": 1.72,
+                      "color": "#f59e0b"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 18, "text": "v = 344 m s⁻¹ constant → λ shrinks 1000× as ν rises 1000×" }
+                    {
+                      "x": 2,
+                      "y": 18,
+                      "text": "v = 344 m s⁻¹ constant → λ shrinks 1000× as ν rises 1000×"
+                    }
                   ]
                 }
               }
@@ -320,9 +354,21 @@
                 "purpose": "Compare arrival times over 340 m steel fence (0.068 s) versus air (1.000 s), leaving gap Δt = 0.932 s > 0.1 s echo resolution threshold.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Through Steel (0.068 s)", "value": 0.068, "color": "#22c55e" },
-                    { "label": "Time Gap Δt (0.932 s)", "value": 0.932, "color": "#f59e0b" },
-                    { "label": "Through Air (1.000 s)", "value": 1.0, "color": "#38bdf8" }
+                    {
+                      "label": "Through Steel (0.068 s)",
+                      "value": 0.068,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Time Gap Δt (0.932 s)",
+                      "value": 0.932,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Through Air (1.000 s)",
+                      "value": 1,
+                      "color": "#38bdf8"
+                    }
                   ]
                 }
               }
@@ -344,11 +390,23 @@
                 "mafs_graph_config": {
                   "formula": "2 * sin((2 * pi / 2.5) * x)",
                   "points": [
-                    { "x": 0.625, "y": 2, "label": "Wave A Crest 1" },
-                    { "x": 3.125, "y": 2, "label": "Wave A Crest 2 (λ_A = 2.5 cm)" }
+                    {
+                      "x": 0.625,
+                      "y": 2,
+                      "label": "Wave A Crest 1"
+                    },
+                    {
+                      "x": 3.125,
+                      "y": 2,
+                      "label": "Wave A Crest 2 (λ_A = 2.5 cm)"
+                    }
                   ],
                   "texts": [
-                    { "x": 4.2, "y": -2.4, "text": "Compare λ_A = 2.5 cm vs λ_B = 5.0 cm → ν_A = 2ν_B" }
+                    {
+                      "x": 4.2,
+                      "y": -2.4,
+                      "text": "Compare λ_A = 2.5 cm vs λ_B = 5.0 cm → ν_A = 2ν_B"
+                    }
                   ]
                 }
               }
@@ -395,11 +453,15 @@
           "concept_visuals": [
             {
               "concept_title": "Wavelength (λ), Frequency (ν), Time Period (T) & Graph Reading",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "sound wave amplitude wavelength frequency graph",
               "search_video_query": "animated short video wavelength frequency amplitude sound",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 10.33: Wave A = 2 sin(2πx ÷ 2.5) (short λ = 2.5 cm, higher amplitude/loudness, higher pitch) and Wave B = 1 sin(2πx ÷ 5.0) (long λ = 5.0 cm, softer, lower pitch) on x ∈ [0, 7.5] cm."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Wave A and Wave B to compare wavelength and amplitude.",
+              "diagram_title": "Density Distance Wave Graphs",
+              "what_to_explain": "Observe how Wave A has a shorter wavelength and higher peak than Wave B, corresponding directly to higher pitch and louder volume.",
+              "timing_and_cue": "Step 1: Read axis values for distance and density.",
+              "easy_analogy": "Walking in short rapid baby steps versus long sweeping adult strides."
             },
             {
               "concept_title": "Wave Speed Equation v = λν & Medium/Temperature Dependence",
@@ -407,7 +469,11 @@
               "search_image_query": "speed of sound steel water air",
               "search_video_query": "animated short video speed of sound different media",
               "diagram_type": "table",
-              "what_to_make": "Reproduce Table 10.1 with ratios: Steel 5000 m s⁻¹ (~15× air), Water 1500 m s⁻¹ (~4.4× air, ratio 75:17), Air 331 m s⁻¹ (0°C) → 340 m s⁻¹ (15°C) → 344 m s⁻¹ (22°C)."
+              "what_to_make": "Reproduce Table 10.1 with ratios: Steel 5000 m s⁻¹ (~15× air), Water 1500 m s⁻¹ (~4.4× air, ratio 75:17), Air 331 m s⁻¹ (0°C) → 340 m s⁻¹ (15°C) → 344 m s⁻¹ (22°C).",
+              "diagram_title": "Speed of Sound in Media Table",
+              "what_to_explain": "Notice how tightly packed particles in steel allow sound to travel nearly fifteen times faster than in air.",
+              "timing_and_cue": "Step 2: Compare solid vs liquid vs gas speeds.",
+              "easy_analogy": "Whispering through a tight iron railing versus shouting across an open playground."
             },
             {
               "concept_title": "Pitch, Loudness (dB), Timbre, Audible Range & Human Ear",
@@ -415,9 +481,18 @@
               "search_image_query": "human ear eardrum cochlea labeled diagram",
               "search_video_query": "animated short video how human ear hears sound",
               "diagram_type": "image",
-              "what_to_make": "Labeled human ear cutaway (Fig. 10.24: outer canal → eardrum → ossicles amplifier → cochlea electrical nerve signals) paired with tuning-fork pure sine tone vs complex voice note waveform (Fig. 10.25)."
+              "what_to_make": "Labeled human ear cutaway (Fig. 10.24: outer canal → eardrum → ossicles amplifier → cochlea electrical nerve signals) paired with tuning-fork pure sine tone vs complex voice note waveform (Fig. 10.25).",
+              "diagram_title": "Human Ear Anatomy and Complex Waveform",
+              "what_to_explain": "The outer ear funnels pressure waves to the eardrum, where tiny bones amplify vibrations before the cochlea turns them into nerve signals.",
+              "timing_and_cue": "Step 3: Trace biological signal processing.",
+              "easy_analogy": "A funnel catching rainwater and routing it into a precise measuring tube."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of how a heavy bass beat from a neighborhood wedding reaches your window with long, deep thuds, while a whistle cuts through with quick, short bursts. The speed in air stays almost constant, but shorter wavelengths mean higher frequencies hitting your ear drums!",
+            "simple_rule_of_thumb": "Wave speed equals wavelength multiplied by frequency (v = λ × ν).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -470,12 +545,42 @@
                 "purpose": "Plot naval SONAR round-trip acoustic depth ray down to y = −688.5 m and back (2d = 1530 × 0.90 = 1377 m; one-way d = 688.5 m).",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [-0.5, 0], "to": [0, -6.885], "color": "#38bdf8", "label": "Ping down (0.45 s)" },
-                    { "from": [0, -6.885], "to": [0.5, 0], "color": "#22c55e", "label": "Echo up (0.45 s)" }
+                    {
+                      "from": [
+                        -0.5,
+                        0
+                      ],
+                      "to": [
+                        0,
+                        -6.885
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Ping down (0.45 s)"
+                    },
+                    {
+                      "from": [
+                        0,
+                        -6.885
+                      ],
+                      "to": [
+                        0.5,
+                        0
+                      ],
+                      "color": "#22c55e",
+                      "label": "Echo up (0.45 s)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "Ship SONAR" },
-                    { "x": 0, "y": -6.885, "label": "Target (Depth = 688.5 m)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "Ship SONAR"
+                    },
+                    {
+                      "x": 0,
+                      "y": -6.885,
+                      "label": "Target (Depth = 688.5 m)"
+                    }
                   ]
                 }
               }
@@ -496,12 +601,42 @@
                 "purpose": "Plot ultrasonic parking pulse travel across d = 1.2 m (total round-trip path 2d = 2.4 m at 345 m s⁻¹ = 7 ms).",
                 "mafs_graph_config": {
                   "vectors": [
-                    { "from": [0, 0.3], "to": [1.2, 0.3], "color": "#38bdf8", "label": "Outgoing d = 1.2 m" },
-                    { "from": [1.2, -0.3], "to": [0, -0.3], "color": "#22c55e", "label": "Reflected d = 1.2 m (total 7 ms)" }
+                    {
+                      "from": [
+                        0,
+                        0.3
+                      ],
+                      "to": [
+                        1.2,
+                        0.3
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Outgoing d = 1.2 m"
+                    },
+                    {
+                      "from": [
+                        1.2,
+                        -0.3
+                      ],
+                      "to": [
+                        0,
+                        -0.3
+                      ],
+                      "color": "#22c55e",
+                      "label": "Reflected d = 1.2 m (total 7 ms)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "Bumper Sensor" },
-                    { "x": 1.2, "y": 0, "label": "Wall (1.2 m)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "Bumper Sensor"
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 0,
+                      "label": "Wall (1.2 m)"
+                    }
                   ]
                 }
               }
@@ -522,11 +657,23 @@
                 "purpose": "Compare normalized echo return time in Air (4.5×) vs Water (1.0×) across identical cliff distance giving inverse speed ratio v_air : v_water = 2 : 9.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Relative t_air (4.5)", "value": 4.5, "color": "#38bdf8" },
-                    { "label": "Relative t_water (1.0)", "value": 1.0, "color": "#22c55e" }
+                    {
+                      "label": "Relative t_air (4.5)",
+                      "value": 4.5,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Relative t_water (1.0)",
+                      "value": 1,
+                      "color": "#22c55e"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 5.0, "text": "Equal distance → v_air : v_water = 1 : 4.5 = 2 : 9" }
+                    {
+                      "x": 1.5,
+                      "y": 5,
+                      "text": "Equal distance → v_air : v_water = 1 : 4.5 = 2 : 9"
+                    }
                   ]
                 }
               }
@@ -577,7 +724,11 @@
               "search_image_query": "echo reflection minimum distance 17 metres",
               "search_video_query": "animated short video echo vs reverberation acoustics",
               "diagram_type": "shape",
-              "what_to_make": "Two-panel acoustics diagram: Left shows person shouting 17 m from cliff (round trip 34 m ÷ 340 m s⁻¹ = 0.1 s → distinct Echo); Right shows hall with multiple < 0.05 s bounces absorbed by curtains & porous panels (Reverberation control)."
+              "what_to_make": "Two-panel acoustics diagram: Left shows person shouting 17 m from cliff (round trip 34 m ÷ 340 m s⁻¹ = 0.1 s → distinct Echo); Right shows hall with multiple < 0.05 s bounces absorbed by curtains & porous panels (Reverberation control).",
+              "diagram_title": "Echo Distance and Hall Reverberation Control",
+              "what_to_explain": "Sound travels out and back covering 34 meters total; acoustic panels trap lingering bounces to prevent messy reverberation.",
+              "timing_and_cue": "Step 1: Calculate total round-trip distance for echoes.",
+              "easy_analogy": "A tennis ball bouncing off a concrete wall right back to your hands."
             },
             {
               "concept_title": "Infrasonic vs Ultrasonic Frequency Spectrum & Real-World Applications",
@@ -585,7 +736,11 @@
               "search_image_query": "infrasonic audible ultrasonic frequency spectrum applications",
               "search_video_query": "animated short video ultrasound infrasound applications class 9",
               "diagram_type": "flowchart",
-              "what_to_make": "Reproduce page 202 branching chart: Sound Waves → Infrasonic (< 20 Hz: earthquakes, volcanoes, storms, elephants) | Audible (20 Hz–20 kHz) | Ultrasonic (> 20 kHz: ultrasonography, kidney stones, welding/cleaning, metal cracks, bats/SONAR)."
+              "what_to_make": "Reproduce page 202 branching chart: Sound Waves → Infrasonic (< 20 Hz: earthquakes, volcanoes, storms, elephants) | Audible (20 Hz–20 kHz) | Ultrasonic (> 20 kHz: ultrasonography, kidney stones, welding/cleaning, metal cracks, bats/SONAR).",
+              "diagram_title": "Sound Frequency Spectrum Classification",
+              "what_to_explain": "We classify waves by frequency ranges; humans only hear a small middle window while high-frequency ultrasound handles medical scanning and flaw detection.",
+              "timing_and_cue": "Step 2: Map out frequency thresholds clearly.",
+              "easy_analogy": "Radio station dial tuning into AM, FM, and ultra-high frequency bands."
             },
             {
               "concept_title": "Echolocation, SONAR & Round-Trip Distance Numericals",
@@ -593,9 +748,18 @@
               "search_image_query": "bat echolocation ship sonar underwater diagram",
               "search_video_query": "animated short video how sonar and echolocation work",
               "diagram_type": "image",
-              "what_to_make": "Paired diagrams (Figs. 10.27–10.28): Bat emitting ultrasonic arcs to moth & receiving reflected echo; Naval ship sending ultrasonic beam down to submarine & receiving reflection with d = (v × t) ÷ 2 callout."
+              "what_to_make": "Paired diagrams (Figs. 10.27–10.28): Bat emitting ultrasonic arcs to moth & receiving reflected echo; Naval ship sending ultrasonic beam down to submarine & receiving reflection with d = (v × t) ÷ 2 callout.",
+              "diagram_title": "Bat Echolocation and Naval SONAR Ship",
+              "what_to_explain": "Using distance equals speed multiplied by time divided by two, ships and marine animals map out hidden underwater obstacles.",
+              "timing_and_cue": "Step 3: Apply the round-trip distance division formula.",
+              "easy_analogy": "Throwing a ball against a dark wall and guessing how far it is by counting how fast it returns."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you shout inside an empty hall in your apartment building and hear your voice bounce back a moment later, that is an echo! Because our brain retains sound for 0.1 seconds, you need to stand at least 17 meters away from a wall so your echo doesn't clash with what you are currently saying.",
+            "simple_rule_of_thumb": "For a distinct echo, minimum distance is 17 meters and time delay must be at least 0.1 seconds.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

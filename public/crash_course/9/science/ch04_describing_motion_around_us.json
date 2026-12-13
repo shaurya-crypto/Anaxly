@@ -116,7 +116,8 @@
               "25 m < 30 m → Yes, stops safely (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 9 Science: Describing Motion Around Us\"] --> B[\"Session 1: Kinematic Quantities\"]\nB --> B1[\"Reference Point, Distance & Displacement\"]\nB --> B2[\"Speed vs Velocity & Conversions\"]\nB --> B3[\"Acceleration & Free Fall\"]\nA --> C[\"Session 2: Motion Graphs\"]\nC --> C1[\"Position-Time Graphs & Slope\"]\nC --> C2[\"Velocity-Time Graphs & Slope\"]\nC --> C3[\"Area Under v-t Graph = Displacement\"]\nA --> D[\"Session 3: Equations & Circular Motion\"]\nD --> D1[\"Graphical Derivations\"]\nD --> D2[\"Braking & Multi-Stage Numericals\"]\nD --> D3[\"Uniform Circular Motion\"]"
       },
       "modules": [
         {
@@ -171,13 +172,47 @@
                 "purpose": "Plot round-trip position-time triangle showing total path 20 m (speed = 1 m s⁻¹) versus zero net displacement (velocity = 0).",
                 "mafs_graph_config": {
                   "segments": [
-                    { "from": [0, 0], "to": [10, 10], "color": "#38bdf8", "label": "Outward +10 m" },
-                    { "from": [10, 10], "to": [20, 0], "color": "#f59e0b", "label": "Return −10 m" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        10,
+                        10
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Outward +10 m"
+                    },
+                    {
+                      "from": [
+                        10,
+                        10
+                      ],
+                      "to": [
+                        20,
+                        0
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Return −10 m"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "Start (0,0)" },
-                    { "x": 10, "y": 10, "label": "Turn (10s, 10m)" },
-                    { "x": 20, "y": 0, "label": "Back (20s, 0m)" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "Start (0,0)"
+                    },
+                    {
+                      "x": 10,
+                      "y": 10,
+                      "label": "Turn (10s, 10m)"
+                    },
+                    {
+                      "x": 20,
+                      "y": 0,
+                      "label": "Back (20s, 0m)"
+                    }
                   ]
                 }
               }
@@ -198,8 +233,30 @@
                 "purpose": "Plot velocity-time slopes showing (i) positive acceleration +0.5 m s⁻² and (ii) braking deceleration −3 m s⁻².",
                 "mafs_graph_config": {
                   "segments": [
-                    { "from": [0, 0], "to": [10, 5], "color": "#22c55e", "label": "Slope = +0.5 m s⁻²" },
-                    { "from": [10, 6], "to": [12, 0], "color": "#ef4444", "label": "Braking Slope = −3 m s⁻²" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        10,
+                        5
+                      ],
+                      "color": "#22c55e",
+                      "label": "Slope = +0.5 m s⁻²"
+                    },
+                    {
+                      "from": [
+                        10,
+                        6
+                      ],
+                      "to": [
+                        12,
+                        0
+                      ],
+                      "color": "#ef4444",
+                      "label": "Braking Slope = −3 m s⁻²"
+                    }
                   ]
                 }
               }
@@ -250,7 +307,11 @@
               "search_image_query": "distance versus displacement number line track",
               "search_video_query": "animated short video distance vs displacement class 9",
               "diagram_type": "shape",
-              "what_to_make": "1D track (Fig. 4.4): Origin O (0 m) → B (40 m) → A (100 m) and back to B (40 m), showing upper curved path arrow Total Distance = 160 m vs lower straight arrow Net Displacement = +40 m."
+              "what_to_make": "1D track (Fig. 4.4): Origin O (0 m) → B (40 m) → A (100 m) and back to B (40 m), showing upper curved path arrow Total Distance = 160 m vs lower straight arrow Net Displacement = +40 m.",
+              "diagram_title": "1D Motion Track with Origin and Turning Points",
+              "what_to_explain": "Notice how the total path adds up to 160 meters, but your final position measured from the origin is only 40 meters away.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Walking around a running track versus walking straight across the football field."
             },
             {
               "concept_title": "Average Speed vs Average Velocity & Unit Conversions",
@@ -258,7 +319,11 @@
               "search_image_query": "speed versus velocity scalar vector comparison",
               "search_video_query": "animated short video average speed vs average velocity",
               "diagram_type": "table",
-              "what_to_make": "Comparison table of Distance/Displacement and Average Speed/Average Velocity (Formula, Direction Needed?, Can be Zero/Negative?, SI Unit, When Magnitudes Are Equal)."
+              "what_to_make": "Comparison table of Distance/Displacement and Average Speed/Average Velocity (Formula, Direction Needed?, Can be Zero/Negative?, SI Unit, When Magnitudes Are Equal).",
+              "diagram_title": "Distance, Speed vs Displacement, Velocity Comparison Table",
+              "what_to_explain": "Look at how speed can never be negative for forward movement, but velocity carries a positive or negative sign depending on direction.",
+              "timing_and_cue": "Step 2: Present comparison table right after numerical definitions",
+              "easy_analogy": "Speedometer reading in a car versus your GPS telling you your net progress towards your destination."
             },
             {
               "concept_title": "Average Acceleration, Deceleration & Free Fall (g = 9.8 m s⁻²)",
@@ -266,9 +331,18 @@
               "search_image_query": "acceleration direction speeding up slowing down",
               "search_video_query": "animated short video positive negative acceleration free fall",
               "diagram_type": "shape",
-              "what_to_make": "Two-panel car diagram (Fig. 4.8): Left shows Velocity → and Acceleration → (same direction, speeding up); Right shows Velocity → and Acceleration ← (opposite direction, slowing down)."
+              "what_to_make": "Two-panel car diagram (Fig. 4.8): Left shows Velocity → and Acceleration → (same direction, speeding up); Right shows Velocity → and Acceleration ← (opposite direction, slowing down).",
+              "diagram_title": "Two-Panel Car Acceleration and Deceleration Diagram",
+              "what_to_explain": "When acceleration points in the same direction as velocity, the vehicle speeds up. When it points backward, the vehicle brakes and decelerates.",
+              "timing_and_cue": "Step 3: Sketch arrow directions clearly to explain positive and negative acceleration signs",
+              "easy_analogy": "Pushing a bicycle pedal forward to speed up versus applying brakes to slow down."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of taking an auto-rickshaw through crowded market lanes: your odometer reads 5 km total distance traveled, but you only ended up 2 km away straight-line from your starting point (your displacement)! Just like a UPI transaction log records every single zig-zag step, but your net bank balance change only cares about the final settlement.",
+            "simple_rule_of_thumb": "Distance is the total path walked; displacement is the straight arrow from start to finish.",
+            "board_flow": "Step 1 Visual: Draw the 1D path with origin and turning points -> Step 2 Core Rule: Distinguish scalar vs vector -> Step 3 Example Check: Compute total odometer reading vs straight-line change."
+          }
         },
         {
           "order_index": 2,
@@ -317,10 +391,35 @@
                 "purpose": "Plot v–t graph where slope = 0.5 m s⁻² and shaded area under curve equals 75 m displacement.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [10, 0], [10, 10], [0, 5]], "color": "#38bdf8", "label": "Area = Displacement = 75 m" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          10,
+                          0
+                        ],
+                        [
+                          10,
+                          10
+                        ],
+                        [
+                          0,
+                          5
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Area = Displacement = 75 m"
+                    }
                   ],
                   "texts": [
-                    { "x": 5, "y": 9, "text": "Slope a = (10 − 5) ÷ 10 = 0.5 m s⁻²" }
+                    {
+                      "x": 5,
+                      "y": 9,
+                      "text": "Slope a = (10 − 5) ÷ 10 = 0.5 m s⁻²"
+                    }
                   ]
                 }
               }
@@ -341,10 +440,31 @@
                 "purpose": "Plot area under piecewise velocity-time graph yielding 320 m displacement.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [20, 0], [20, 16]], "color": "#22c55e", "label": "Area under v–t curve" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          20,
+                          0
+                        ],
+                        [
+                          20,
+                          16
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Area under v–t curve"
+                    }
                   ],
                   "texts": [
-                    { "x": 10, "y": 10, "text": "Total Area = 320 m" }
+                    {
+                      "x": 10,
+                      "y": 10,
+                      "text": "Total Area = 320 m"
+                    }
                   ]
                 }
               }
@@ -391,29 +511,46 @@
           "concept_visuals": [
             {
               "concept_title": "Position-Time Graphs: Rest, Uniform Motion & Slope = Velocity",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "position time graph rest constant velocity",
               "search_video_query": "animated short video position time graph slope",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot three x-t curves (Figs. 4.13 & 4.15): horizontal line x = 40 m (rest), straight line x = 20t (constant v = 20 m s⁻¹ with slope triangle A(2, 40) to B(4, 80)), and parabola x = 0.25t² (accelerated motion, Table 4.4)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot three x-t curves (Figs. 4.13 & 4.15): horizontal line x = 40 m (rest), straight line x = 20*t (constant v = 20 m s⁻¹ with slope triangle), and parabola x = 0.25*t*t (accelerated motion).",
+              "diagram_title": "Position-Time Graphs for Rest, Uniform and Accelerated Motion",
+              "what_to_explain": "A flat horizontal line means zero speed, a straight slanted line means constant speed, and a curving upward parabola means speeding up over time.",
+              "timing_and_cue": "Step 1: Plot curves step by step on grid axes",
+              "easy_analogy": "Tracking your position on a highway milestone marker chart over time."
             },
             {
               "concept_title": "Velocity-Time Graphs: Shape Interpretation & Slope = Acceleration",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "velocity time graph constant positive negative",
               "search_video_query": "animated short video velocity time graph acceleration",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 4.17(a–c): horizontal v = 20 m s⁻¹ (a = 0), rising v = 0.5t (a = +0.5 m s⁻²), and falling v = 15 − 0.5t (a = −0.5 m s⁻²) on t ∈ [0, 30] s."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot Fig. 4.17(a-c): horizontal v = 20 (a = 0), rising v = 0.5*t (a = +0.5), and falling v = 15 - 0.5*t (a = -0.5) on t in [0, 30].",
+              "diagram_title": "Velocity-Time Graphs Showing Constant and Changing Acceleration",
+              "what_to_explain": "The steepness of this velocity line directly reveals the acceleration rate of the object.",
+              "timing_and_cue": "Step 2: Contrast rising and falling slopes",
+              "easy_analogy": "Watching the speedometer needle climb steadily when stepping on the gas pedal."
             },
             {
               "concept_title": "Area Under Velocity-Time Graph = Displacement (Rectangles & Trapezia)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "area under velocity time graph shaded",
               "search_video_query": "animated short video area under velocity time graph",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 4.30 (cyclist v-t graph: (0,0)→(20,3)→(100,3)→(120,2)) with 3 colour-coded shaded regions showing 30 m (triangle) + 240 m (rectangle) + 50 m (trapezium) = 320 m."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot cyclist v-t graph with 3 colour-coded shaded regions showing triangular, rectangular, and trapezoidal areas summing to total displacement.",
+              "diagram_title": "Cyclist Velocity-Time Graph with Shaded Displacement Areas",
+              "what_to_explain": "Multiplying velocity (y-axis) by time (x-axis) gives area, which equals the total displacement covered.",
+              "timing_and_cue": "Step 3: Shade regions under graph to compute total area",
+              "easy_analogy": "Calculating total water collected in a tank by multiplying tap flow rate by running time."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine plotting a metro train's journey on graph paper: the steepness of the line tells you how fast the train is rushing past stations. Just like a cricket run-rate graph shows how fast runs accumulate over overs, motion graphs translate time and space into picture language.",
+            "simple_rule_of_thumb": "Slope of position-time gives velocity; slope of velocity-time gives acceleration.",
+            "board_flow": "Step 1 Visual: Plot sample curves -> Step 2 Core Rule: Connect steepness to physical rates -> Step 3 Example Check: Extract values from grid points."
+          }
         },
         {
           "order_index": 3,
@@ -460,11 +597,23 @@
                 "purpose": "Compare stopping distance bars at speed v (28.1 m) versus 2v (112.5 m = 4× braking distance).",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Speed v (1×)", "value": 28.1, "color": "#38bdf8" },
-                    { "label": "Speed 2v (4× distance!)", "value": 112.5, "color": "#ef4444" }
+                    {
+                      "label": "Speed v (1×)",
+                      "value": 28.1,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Speed 2v (4× distance!)",
+                      "value": 112.5,
+                      "color": "#ef4444"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 122, "text": "s ∝ u² → Doubling speed quadruples stopping distance" }
+                    {
+                      "x": 1.5,
+                      "y": 122,
+                      "text": "s ∝ u² → Doubling speed quadruples stopping distance"
+                    }
                   ]
                 }
               }
@@ -485,12 +634,45 @@
                 "purpose": "Plot the 3-stage velocity-time trapezoid (0→20 m s⁻¹ in 5 s, steady 20 m s⁻¹ for 10 s, 20→0 in 6 s) whose total shaded area equals 50 + 200 + 60 = 310 m.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 20], [15, 20], [21, 0]], "color": "#38bdf8", "label": "3-Stage v–t Area = 310 m" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          20
+                        ],
+                        [
+                          15,
+                          20
+                        ],
+                        [
+                          21,
+                          0
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "3-Stage v–t Area = 310 m"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.5, "y": 6, "text": "s₁ = 50 m" },
-                    { "x": 10, "y": 10, "text": "s₂ = 200 m" },
-                    { "x": 17.5, "y": 6, "text": "s₃ = 60 m" }
+                    {
+                      "x": 2.5,
+                      "y": 6,
+                      "text": "s₁ = 50 m"
+                    },
+                    {
+                      "x": 10,
+                      "y": 10,
+                      "text": "s₂ = 200 m"
+                    },
+                    {
+                      "x": 17.5,
+                      "y": 6,
+                      "text": "s₃ = 60 m"
+                    }
                   ]
                 }
               }
@@ -511,14 +693,41 @@
                 "purpose": "Plot circular clock path (r = 7 cm) comparing curved arc distance 66 cm against straight vertical diameter displacement vector −14 cm.",
                 "mafs_graph_config": {
                   "circles": [
-                    { "center": [0, 0], "radius": 7, "color": "#38bdf8", "label": "Clock Tip Path (r = 7 cm)" }
+                    {
+                      "center": [
+                        0,
+                        0
+                      ],
+                      "radius": 7,
+                      "color": "#38bdf8",
+                      "label": "Clock Tip Path (r = 7 cm)"
+                    }
                   ],
                   "vectors": [
-                    { "from": [0, 7], "to": [0, -7], "color": "#ef4444", "label": "Displacement = 14 cm downward" }
+                    {
+                      "from": [
+                        0,
+                        7
+                      ],
+                      "to": [
+                        0,
+                        -7
+                      ],
+                      "color": "#ef4444",
+                      "label": "Displacement = 14 cm downward"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 7, "label": "Start (12)" },
-                    { "x": 0, "y": -7, "label": "End (6)" }
+                    {
+                      "x": 0,
+                      "y": 7,
+                      "label": "Start (12)"
+                    },
+                    {
+                      "x": 0,
+                      "y": -7,
+                      "label": "End (6)"
+                    }
                   ]
                 }
               }
@@ -565,19 +774,27 @@
           "concept_visuals": [
             {
               "concept_title": "Graphical Derivation of the Three Kinematic Equations",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "velocity time graph kinematic equations derivation",
               "search_video_query": "animated short video graphical derivation equations motion",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Draw Fig. 4.19: Line from A(0, u) to B(t, v) showing rectangle OACD (area = ut) + triangle ABC (base t, height v − u = at, area = ½at²), deriving all three kinematic equations."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Draw Fig. 4.19: Line from A(0, u) to B(t, v) showing rectangle OACD (area = ut) + triangle ABC (area = 0.5*at²), deriving all three kinematic equations.",
+              "diagram_title": "Velocity-Time Graph for Deriving Kinematic Equations",
+              "what_to_explain": "We split the total area under the v-t graph into a rectangle and a triangle to algebraically prove all three equations of motion.",
+              "timing_and_cue": "Step 1: Construct geometric shapes on chalkboard graph",
+              "easy_analogy": "Splitting a plot of land into a rectangle and triangle to find total area."
             },
             {
               "concept_title": "Braking Distance, Reaction Time & Multi-Stage Kinematics Numericals",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "stopping distance versus initial speed parabola",
               "search_video_query": "animated short video braking distance reaction time",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot stopping distance s = u² ÷ 8 vs initial speed u on [0, 35] m s⁻¹, marking Example 4.8 points (15, 28.1) and (30, 112.5) showing quadratic growth."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot stopping distance s = u*u / 8 vs initial speed u on [0, 35], marking Example 4.8 points showing quadratic growth.",
+              "diagram_title": "Stopping Distance versus Initial Speed Quadratic Curve",
+              "what_to_explain": "Notice how doubling your initial speed quadruples your braking distance due to the squared velocity term.",
+              "timing_and_cue": "Step 2: Plot quadratic curve to highlight safety warnings on high speed",
+              "easy_analogy": "Stopping a speeding express train versus a bicycle."
             },
             {
               "concept_title": "Uniform Circular Motion (v = 2πR ÷ T & Tangential Direction)",
@@ -585,9 +802,18 @@
               "search_image_query": "uniform circular motion tangential velocity vectors",
               "search_video_query": "animated short video uniform circular motion tangent",
               "diagram_type": "shape",
-              "what_to_make": "Draw Figs. 4.23 & 4.25: Square track (4 turns) → Hexagon track (6 turns) → Circle of radius R with equal-length tangential velocity arrows at 6 points showing continuous direction change."
+              "what_to_make": "Draw Figs. 4.23 & 4.25: Square track (4 turns) → Hexagon track (6 turns) → Circle of radius R with equal-length tangential velocity arrows at 6 points showing continuous direction change.",
+              "diagram_title": "Polygon to Circular Track Transition with Tangential Velocities",
+              "what_to_explain": "Even if speed stays constant on a circular track, the direction keeps changing every instant, which means there is continuous acceleration towards the center.",
+              "timing_and_cue": "Step 3: Draw polygon corners turning into a smooth circle",
+              "easy_analogy": "Whirling a stone tied to a string in a circle above your head."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of driving a car and braking sharply when a stray cow crosses the road: your total stopping distance depends both on your reaction time and your braking deceleration. Similarly, the three equations of motion act like master cheat-codes that let you predict any future position or speed instantly.",
+            "simple_rule_of_thumb": "Combine initial velocity, acceleration, and time to calculate any missing motion variable.",
+            "board_flow": "Step 1 Visual: Build geometric shapes on v-t graph -> Step 2 Core Rule: Derive kinematic formulas -> Step 3 Example Check: Solve braking and circular motion problems."
+          }
         }
       ]
     }

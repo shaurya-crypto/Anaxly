@@ -89,7 +89,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((SI System))\n    7 Base Quantities\n      Length metre m\n      Mass kilogram kg\n      Time second s\n      Electric Current ampere A\n      Temperature kelvin K\n      Amount of Substance mole mol\n      Luminous Intensity candela cd\n    2 Supplementary Units\n      Plane Angle dθ = ds ÷ r rad\n      Solid Angle dΩ = dA ÷ r² sr\n    Retained Non-SI Units\n      Litre 10⁻³ m³\n      Tonne 10³ kg\n      Bar 10⁵ Pa and atm 1.013 × 10⁵ Pa",
               "what_to_explain": "Walk through the 7 base units first, then emphasize that radian and steradian are dimensionless ratios.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like building blocks in a Lego set where every complex toy is made from standard basic pieces.",
+              "search_image_query": "SI base units chart",
+              "search_video_query": "animated short video SI base units international system"
             },
             {
               "concept_title": "Rules for Counting Significant Figures & Scientific Notation",
@@ -99,7 +103,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  S[\"Inspect Measured Number\"] --> NZ[\"All Non-Zero Digits: ALWAYS Significant\"]\n  S --> Z{\"Where is the Zero?\"}\n  Z -->|\"Between non-zero digits\"| T[\"Trapped Zero: SIGNIFICANT\"]\n  Z -->|\"Left of first non-zero digit\"| L[\"Leading Zero: NEVER Significant\"]\n  Z -->|\"Right end of number\"| D{\"Decimal Point Present?\"}\n  D -->|\"Yes e.g. 3.500\"| TY[\"Trailing Zero with Decimal: SIGNIFICANT\"]\n  D -->|\"No e.g. 12300\"| TN[\"Trailing Zero without Decimal: NOT Significant\"]\n  TY --> SN[\"Best Practice: Write as a × 10ᵇ\"]\n  TN --> SN",
               "what_to_explain": "Trace each type of zero using this decision tree and show why scientific notation a × 10ᵇ eliminates trailing-zero ambiguity.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Walk through zero cases using student examples",
+              "easy_analogy": "Like counting currency notes where leading zeros before a rupee don't change its value, but trailing zeros do!",
+              "search_image_query": "significant figures rules flowchart",
+              "search_video_query": "animated short video significant figures rules"
             },
             {
               "concept_title": "Arithmetic Operations & Rounding Off Uncertain Digits",
@@ -109,7 +117,11 @@
               "mermaid_kind": "quadrantChart",
               "what_to_make": "quadrantChart\n  title Arithmetic Precision and Rounding Matrix\n  x-axis \"Addition or Subtraction\" --> \"Multiplication or Division\"\n  y-axis \"Preceding Digit Even\" --> \"Preceding Digit Odd\"\n  quadrant-1 \"Least Sig Figs + Raise by 1 if digit = 5\"\n  quadrant-2 \"Least Decimal Places + Raise by 1 if digit = 5\"\n  quadrant-3 \"Least Decimal Places + Drop 5 unchanged\"\n  quadrant-4 \"Least Sig Figs + Drop 5 unchanged\"",
               "what_to_explain": "Contrast decimal-place locking in addition/subtraction against significant-figure locking in multiplication/division, alongside the even-odd rule for dropping 5.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Compare addition and multiplication rounding rules",
+              "easy_analogy": "A chain is only as strong as its weakest link; your final answer is only as precise as your crudest measurement.",
+              "search_image_query": "significant figures arithmetic rules table",
+              "search_video_query": "animated short video rounding significant figures"
             }
           ],
           "textbook_definitions": [
@@ -283,7 +295,12 @@
             "Why is scientific notation preferred over standard decimal notation when reporting 4.700 m in millimetres?",
             "Explain why 0.307 m − 0.304 m is reported as 3 × 10⁻³ m rather than 3.00 × 10⁻³ m."
           ],
-          "success_criteria": "Student accurately counts significant figures, converts non-SI units, and applies distinct decimal-place and significant-figure rounding rules in board numericals."
+          "success_criteria": "Student accurately counts significant figures, converts non-SI units, and applies distinct decimal-place and significant-figure rounding rules in board numericals.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a kirana store where you measure items in both kilograms and grams. If you misplace a single decimal point on your bill, your customer either gets charged for ten times more sugar or you run out of stock completely!",
+            "simple_rule_of_thumb": "Preserve precision by keeping only the digits you are absolutely certain of.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -312,7 +329,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  M[\"[M] Mass\"] --> F[\"Force [M¹L¹T⁻²]\"]\n  L[\"[L] Length\"] --> V[\"Velocity [L¹T⁻¹]\"]\n  T[\"[T] Time\"] --> V\n  V --> A[\"Acceleration [L¹T⁻²]\"]\n  A --> F\n  F --> W[\"Work / Energy [M¹L²T⁻²]\"]\n  W --> P[\"Power [M¹L²T⁻³]\"]\n  F --> PR[\"Pressure / Stress [M¹L⁻¹T⁻²]\"]",
               "what_to_explain": "Trace how mechanics dimensions cascade systematically from [M], [L], and [T] to force, energy, power, and pressure.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Trace arrows from base dimensions to derived quantities",
+              "easy_analogy": "Like alphabets combining to form words, base dimensions combine to form physical quantities.",
+              "search_image_query": "dimensional formula chart physics",
+              "search_video_query": "animated short video dimensional analysis physics"
             },
             {
               "concept_title": "Principle of Homogeneity & Consistency Verification",
@@ -322,7 +343,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> CheckTerms: Write dimensions of every additive term\n  CheckTerms --> CompareDims: Compare LHS and each RHS term\n  CompareDims --> Inconsistent: Any term differs in [MᵃLᵇTᶜ]\n  CompareDims --> Consistent: All terms match & function arguments dimensionless\n  Inconsistent --> DefinitelyWrong: Equation is 100% INCORRECT\n  Consistent --> Plausible: Dimensionally valid (check numerical constants separately)",
               "what_to_explain": "Emphasize the asymmetric logic: failing dimensional homogeneity proves an equation wrong, whereas passing does not guarantee numerical constants are right.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Apply homogeneity step-by-step on a sample equation",
+              "easy_analogy": "Like checking if both sides of an accounting balance sheet use the same currency.",
+              "search_image_query": "principle of homogeneity dimensional analysis",
+              "search_video_query": "animated short video principle of homogeneity physics"
             },
             {
               "concept_title": "Deducing Relations & Limitations of Dimensional Analysis",
@@ -332,7 +357,11 @@
               "mermaid_kind": "sequenceDiagram",
               "what_to_make": "sequenceDiagram\n  participant Q as Target Quantity Q\n  participant V as Variables A, B, C\n  participant E as Exponent Solver\n  Q->>V: Assume Q = k × Aˣ × Bʸ × Cᶻ\n  V->>E: Substitute [M], [L], [T] on both sides\n  E->>E: Equate powers of M, L, T to get 3 linear equations\n  E-->>Q: Solve x, y, z (note k remains undetermined)",
               "what_to_explain": "Walk through the 4-step interaction between the target quantity, independent variables, and exponent equations, highlighting why k cannot be found.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Highlight the limitation regarding dimensionless constants",
+              "easy_analogy": "Like guessing the ingredients of a recipe by tasting the final dish, though exact quantities need a master chef.",
+              "search_image_query": "limitations of dimensional analysis",
+              "search_video_query": "animated short video limitations of dimensional analysis"
             }
           ],
           "textbook_definitions": [
@@ -535,7 +564,12 @@
             "How do we verify that the argument inside sin(ωt − kx) is dimensionless?",
             "Identify two pairs of distinct physical quantities that share the same dimensional formula."
           ],
-          "success_criteria": "Student derives dimensional formulas, validates equations using homogeneity, converts units across systems, and derives power-law expressions in board exams."
+          "success_criteria": "Student derives dimensional formulas, validates equations using homogeneity, converts units across systems, and derives power-law expressions in board exams.",
+          "easy_intuition": {
+            "everyday_hook": "If you try to add 2 kilograms of potatoes and 3 meters of rope, your kitchen scale throws an error because dimensions don't match. Physics equations must obey this exact common-sense rule.",
+            "simple_rule_of_thumb": "Only quantities with identical dimensions can ever be added or equated.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

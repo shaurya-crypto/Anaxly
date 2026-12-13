@@ -131,7 +131,8 @@
               "Simplify to 2 sec x tan x / (sec x + 1)²"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Limits and Derivatives\"] --> B[\"Session 1: LHL vs RHL & Algebraic Limits\"]\n  A --> C[\"Session 2: Sandwich Theorem & Trig Limits\"]\n  A --> D[\"Session 3: First Principle of Derivatives\"]\n  A --> E[\"Session 4: Product & Quotient Rules\"]\n  B --> B1[\"LHL = RHL Existence\"]\n  B --> B2[\"0/0 Factorisation\"]\n  B --> B3[\"Theorem 2: Power Limits\"]\n  C --> C1[\"Sandwich Theorem proof\"]\n  C --> C2[\"Trig & Exp/Log Limits\"]\n  D --> D1[\"Secant to Tangent Slope\"]\n  D --> D2[\"First Principle Formulas\"]\n  E --> E1[\"Power Rule\"]\n  E --> E2[\"Product Rule (uv)'\"]\n  E --> E3[\"Quotient Rule (u/v)'\"]"
       },
       "modules": [
         {
@@ -199,9 +200,76 @@
               "search_image_query": "left hand limit right hand limit jump discontinuity hole NCERT fig 12.6 12.7",
               "search_video_query": "left hand limit and right hand limit class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Side-by-side graphs of Fig. 12.6 (jump at x = 0: LHL = −2, RHL = +2, f(0) = 0 → limit DNE) vs Fig. 12.7 (removable hole at x = 1: LHL = RHL = 3, f(1) = 0 → limit EXISTS = 3!)."
+              "what_to_make": "Side-by-side graphs of Fig. 12.6 (jump at x = 0: LHL = −2, RHL = +2, f(0) = 0 → limit DNE) vs Fig. 12.7 (removable hole at x = 1: LHL = RHL = 3, f(1) = 0 → limit EXISTS = 3!).",
+              "diagram_title": "Jump Discontinuity vs Removable Hole",
+              "what_to_explain": "Notice how the left path and right path meet at the same height for the hole graph, making the limit exist, whereas they land at different heights for the jump graph.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A train coming from Delhi (LHL) and a train coming from Mumbai (RHL) must arrive at the exact same platform number for the connection to be valid.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  -3,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      -2
+                    ],
+                    "to": [
+                      0,
+                      -2
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Eliminating 0/0 Indeterminacy via Factorisation & Common Denominators",
+              "diagram_title": "Indeterminacy Resolver Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  A[\"Plug x = a in limit\"] --> B{\"Is it 0/0 or ∞/∞?\"}\n  B -->|Yes| C[\"Factorise numerator and denominator\"]\n  B -->|No| D[\"Direct value is the limit!\"]\n  C --> E[\"Cancel out common (x - a) term\"]\n  E --> F[\"Substitute x = a safely\"]",
+              "what_to_explain": "When direct substitution gives 0/0, we unmask the hidden common factor causing the zero and cancel it out.",
+              "timing_and_cue": "Step 2: Show algebraic simplification playbook",
+              "easy_analogy": "It is like cleaning rusted lock tumblers so the key can finally turn smoothly.",
+              "search_image_query": "algebraic limits 0 by 0 factorisation",
+              "search_video_query": "animated short video evaluating 0 over 0 limits",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Theorem 2 Power-Limit Identity & Change of Variable (y = 1 + x)",
+              "diagram_title": "Theorem 2 Formula structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((\"Theorem 2 Power Limit\"))\n    Formula\n      lim x to a of (xⁿ - aⁿ) / (x - a)\n      Equals n times a raised to n minus 1\n    Conditions\n      n is any rational number\n      a is strictly positive\n    Substitutions\n      Change of variable y = x - a\n      Shifting limits to zero",
+              "what_to_explain": "This formula lets us bypass painful binomial expansions when dealing with high powers like x¹⁰ minus 1.",
+              "timing_and_cue": "Step 3: Highlight the power-drop rule",
+              "easy_analogy": "A shortcut formula like a magic lift that takes you directly to the top floor without climbing stairs.",
+              "search_image_query": "limit formula xn minus an over x minus a",
+              "search_video_query": "animated short video theorem 2 limits proof",
+              "mermaid_kind": "mindmap"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking towards a broken bridge over a river; your left and right footsteps must land on the exact same bridge edge, otherwise you fall into the gap! Similarly, for a limit to exist at a point, your Left-Hand Limit and Right-Hand Limit must land on the exact same value, even if the actual point is missing or filled elsewhere.",
+            "simple_rule_of_thumb": "Limit exists if and only if LHL equals RHL, and we never care about the exact function value at that precise point!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -268,9 +336,44 @@
               "search_image_query": "unit circle area proof sin x less than x less than tan x NCERT fig 12.10",
               "search_video_query": "sandwich theorem proof limit sin x by x equals 1 class 11",
               "diagram_type": "shape",
-              "what_to_make": "Unit circle (Fig. 12.10) showing nested areas: inner △OAC (area = (1/2) sin x) < circular sector OAC (area = (1/2) x) < outer right △OAB (area = (1/2) tan x), visually sandwiching cos x < (sin x)/x < 1."
+              "what_to_make": "Unit circle (Fig. 12.10) showing nested areas: inner △OAC (area = (1/2) sin x) < circular sector OAC (area = (1/2) x) < outer right △OAB (area = (1/2) tan x), visually sandwiching cos x < (sin x)/x < 1.",
+              "diagram_title": "Unit Circle Area Squeezing",
+              "what_to_explain": "Area of inner triangle is less than sector area, which is less than outer triangle area, locking sin x over x between cos x and 1.",
+              "timing_and_cue": "Step 1: Draw unit circle geometry clearly",
+              "easy_analogy": "A sandwich filling of potato patty pressed tightly between two butter slices of bread."
+            },
+            {
+              "concept_title": "Argument-Matching Technique for sin(kx) & Half-Angle (1 − cos x)",
+              "diagram_title": "Trig Limit Adjustments",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  A[\"Spot limit x to 0 of sin(\"5x\") / x\"] --> B[\"Match denominator argument\"]\n  B --> C[\"Multiply and divide by 5\"]\n  C --> D[\"Rewrite as 5 times limit of sin(\"5x\") over (5x)\"]\n  D --> E[\"Standard limit value becomes 5 times 1 = 5\"]",
+              "what_to_explain": "Whatever argument is inside the sine function must perfectly match the denominator before applying standard limits.",
+              "timing_and_cue": "Step 2: Show balance adjustment technique",
+              "easy_analogy": "Adding weights to both pans of a kitchen weighing scale to keep it perfectly balanced.",
+              "search_image_query": "trigonometric limits standard formulas",
+              "search_video_query": "animated short video trigonometric limits tricks",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Variable-Shift Trick (x → a ⇒ h = x − a → 0) & Exp/Log Standard Limits",
+              "diagram_title": "Shift to Zero Substitution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  A[\"Limit has x approaching non-zero number a\"] --> B[\"Substitute x = a + h where h approaches 0\"]\n  B --> C[\"Expand exponential or logarithmic expression in terms of h\"]\n  C --> D[\"Apply standard formulas like (eʰ - 1)/h = 1\"]\n  D --> E[\"Extract final numerical answer\"]",
+              "what_to_explain": "Whenever the limit approaches something other than zero, shift the origin so it approaches zero instead.",
+              "timing_and_cue": "Step 3: Explain origin shifting substitution",
+              "easy_analogy": "Resetting the trip meter on your bike to zero before starting a new leg of the journey.",
+              "search_image_query": "exponential and logarithmic limits formulas",
+              "search_video_query": "animated short video exponential limits standard formulas",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a skinny circus acrobat walking on a tightrope stretched tightly between two sturdy pillars; even if the acrobat sways slightly, the two pillars firmly trap and sandwich their position.",
+            "simple_rule_of_thumb": "If two bounding functions squeeze to the exact same limit from above and below, the trapped middle function has no choice but to equal that limit!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -335,9 +438,66 @@
               "search_image_query": "derivative slope of tangent secant line PQ limit h to 0 NCERT fig 12.11",
               "search_video_query": "first principle of derivatives geometric meaning class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Curve y = f(x) showing fixed point P(a, f(a)), movable point Q(a + h, f(a + h)), right triangle PQR with base h and height f(a + h) − f(a), secant PQ rotating toward tangent line at angle ψ as h → 0."
+              "what_to_make": "Curve y = f(x) showing fixed point P(a, f(a)), movable point Q(a + h, f(a + h)), right triangle PQR with base h and height f(a + h) − f(a), secant PQ rotating toward tangent line at angle ψ as h → 0.",
+              "diagram_title": "Secant Rotating to Tangent",
+              "what_to_explain": "As h approaches zero, point Q slides along the curve right on top of P, turning the secant chord into the unique tangent line.",
+              "timing_and_cue": "Step 1: Sketch curve and sliding chord",
+              "easy_analogy": "A camera zooming in so close that a curved road looks completely straight.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      3,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Algebraic First-Principle Playbook (LCD Combine & Cancel h)",
+              "diagram_title": "Algebraic First Principles Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  A[\"Write f(\"x + h\") - f(\"x\") over h\"] --> B[\"Take Lowest Common Denominator if fractional\"]\n  B --> C[\"Expand and simplify numerator terms\"]\n  C --> D[\"Factor out h from numerator safely\"]\n  D --> E[\"Cancel h with denominator and take limit as h to 0\"]",
+              "what_to_explain": "This systematic recipe guarantees you eliminate h from the denominator every single time without getting stuck.",
+              "timing_and_cue": "Step 2: List algebraic steps on board",
+              "easy_analogy": "Solving a Rubik's cube using a fixed sequence of finger twists.",
+              "search_image_query": "derivative from first principles algebraic functions",
+              "search_video_query": "animated short video first principle derivative algebra",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Trigonometric First-Principle Playbook (C–D Formulae + lim (sin h)/h = 1)",
+              "diagram_title": "Trig First Principle Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  A[\"Substitute sin(\"x + h\") - sin x over h\"] --> B[\"Apply C-D transformation formula for difference of sines\"]\n  B --> C[\"Separate into product of two limit parts\"]\n  C --> D[\"Apply standard limit sin(\"h/2\") over (h/2) = 1\"]\n  D --> E[\"Obtain final derivative cos x\"]",
+              "what_to_explain": "We use sum-to-product trigonometric identities to split the numerator so we can isolate our standard sine limit.",
+              "timing_and_cue": "Step 3: Show C-D formula application",
+              "easy_analogy": "Unfolding a tightly packed umbrella into its individual ribbed components.",
+              "search_image_query": "derivative of sin x from first principles",
+              "search_video_query": "animated short video derivative of sine first principles",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine driving a car and checking your speedometer at one exact second; that instantaneous needle reading is your derivative, found by watching your average speed over smaller and smaller time intervals until the time gap shrinks to zero.",
+            "simple_rule_of_thumb": "Derivative from first principles is simply the slope of the secant line as the two points merge into one tangent point.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -398,14 +558,58 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Power Rule for Negative/Fractional Powers & Series Evaluation",
+              "diagram_title": "Power Rule Quick Reference",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table showing function, applied power rule, and simplified derivative for various exponents.",
+              "what_to_explain": "Bring the exponent down to the front as a multiplier, and subtract one from the power index above.",
+              "timing_and_cue": "Step 1: Present power rule table",
+              "easy_analogy": "Like shaking a coconut tree so the fruit drops down while the remaining height decreases by one foot.",
+              "search_image_query": "power rule of derivatives table",
+              "search_video_query": "animated short video power rule calculus",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "concept_title": "Leibnitz Product Rule (uv)′ = u′v + uv′",
+              "diagram_title": "Product Rule Box Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n  A[\"Product u times v\"] --> B[\"Differentiate first u prime times v\"]\n  A --> C[\"Differentiate second v prime times u\"]\n  B --> D[\"Add both parts together\"]\n  C --> D",
+              "what_to_explain": "Never just multiply the individual derivatives; always apply the partner-sharing product rule.",
+              "timing_and_cue": "Step 2: Draw product rule pairing arrows",
+              "easy_analogy": "A double relay race where each runner takes turns sprinting while the other paces.",
+              "search_image_query": "product rule derivative formula flowchart",
+              "search_video_query": "animated short video product rule calculus proof",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
               "concept_title": "Quotient Rule (u/v)′ = (u′v − uv′)/v² & Trig Simplification",
               "preferred_tool": "draw_table",
               "search_image_query": "standard derivatives rules power product quotient trig table class 11",
               "search_video_query": "product rule quotient rule derivatives of trigonometric functions class 11",
               "diagram_type": "table",
-              "what_to_make": "2-column Exam Cheat Table: Left = Algebra Rules (Constant, Power xⁿ, Sum/Diff, Product, Quotient); Right = All 6 Trig Derivatives color-coding the 3 positive (+: sin, tan, sec) vs 3 negative (−: cos, cot, cosec)."
+              "what_to_make": "2-column Exam Cheat Table: Left = Algebra Rules (Constant, Power xⁿ, Sum/Diff, Product, Quotient); Right = All 6 Trig Derivatives color-coding the 3 positive (+: sin, tan, sec) vs 3 negative (−: cos, cot, cosec).",
+              "diagram_title": "Exam Cheat Table for Derivatives",
+              "what_to_explain": "Notice how all co-functions like cosine, cotangent, and cosecant carry a negative sign in their derivative results.",
+              "timing_and_cue": "Step 3: Review complete formula cheat sheet",
+              "easy_analogy": "A complete toolkit where each specialized spanner fits a specific trigonometric nut."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of managing a multi-item bill at a supermarket: when buying items in combination, you calculate the price change of the first item while holding the second constant, and then add it to the price change of the second item.",
+            "simple_rule_of_thumb": "Product rule says derivative of product is first derivative times second plus first times second derivative!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

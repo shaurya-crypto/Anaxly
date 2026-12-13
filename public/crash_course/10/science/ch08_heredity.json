@@ -124,7 +124,8 @@
               "50% XX girl, 50% XY boy"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 10 Science: Heredity\"] --> B[\"Session 1: Variations & Mendel\"]\nB --> C[\"Dominant vs Recessive\"]\nB --> D[\"Independent Assortment\"]\nB --> E[\"Reverse-Genotype Deduction\"]\nA --> F[\"Session 2: Expression & Sex Determination\"]\nF --> G[\"Gene to Enzyme Chain\"]\nF --> H[\"Chromosomal Segregation\"]\nF --> I[\"Human Sex Determination\"]"
       },
       "modules": [
         {
@@ -191,14 +192,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Dominant vs Recessive Inheritance (Monohybrid 3:1 & 1:2:1)",
+              "diagram_title": "Mendel Monohybrid Cross Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Parents: TT (Tall) × tt (Short)\"] --> B[\"F₁ Generation: 100% Tt (Tall)\"]\nB --> C[\"F₁ Self-Pollination: Tt × Tt\"]\nC --> D[\"F₂ Phenotype: 3 Tall : 1 Short\"]\nC --> E[\"F₂ Genotype: 1 TT : 2 Tt : 1 tt\"]",
+              "what_to_explain": "Notice how the medium height never appears because the Tall allele completely dominates over the short one in the F₁ generation.",
+              "timing_and_cue": "Step 1: Draw parent crosses before filling the F₂ grid to build intuition.",
+              "easy_analogy": "Like a boss wearing a loud neon jacket (Dominant allele) that hides everyone else wearing plain clothes (Recessive allele) in a room.",
+              "search_image_query": "mendel monohybrid cross punnett square",
+              "search_video_query": "animated short video mendel monohybrid cross"
+            },
+            {
               "concept_title": "Independent Assortment via Dihybrid 16-Box Punnett Square (9:3:3:1)",
               "preferred_tool": "draw_table",
               "search_image_query": "mendel dihybrid cross 9:3:3:1 punnett square NCERT figure 8.5",
               "search_video_query": "mendel monohybrid and dihybrid cross class 10 animation",
               "diagram_type": "table",
-              "what_to_make": "Complete 4×4 Punnett square (Fig. 8.5) with headers RY, Ry, rY, ry across top and left, filling all 16 genotypes color-coded into 9 Round Yellow, 3 Round Green, 3 Wrinkled Yellow, and 1 Wrinkled Green."
+              "what_to_make": "Complete 4×4 Punnett square (Fig. 8.5) with headers RY, Ry, rY, ry across top and left, filling all 16 genotypes color-coded into 9 Round Yellow, 3 Round Green, 3 Wrinkled Yellow, and 1 Wrinkled Green.",
+              "diagram_title": "Dihybrid Cross Table",
+              "what_to_explain": "This 4 by 4 grid shows that seed shape and seed color are inherited independently of each other, creating the classic 9:3:3:1 ratio.",
+              "timing_and_cue": "Step 1: Build rows and columns of gametes first, then combine them cell by cell.",
+              "easy_analogy": "Like ordering a pizza where choosing the crust type does not restrict your choice of toppings at all."
+            },
+            {
+              "concept_title": "Reverse-Genotype Deduction Problems (Exercise Q1 & Blood-Group Logic)",
+              "diagram_title": "Blood Group Logic Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Child Phenotype O\"] --> B[\"Must have genotype ii\"]\nB --> C[\"One i allele from Mother\"]\nB --> D[\"One i allele from Father\"]\nC & D --> E[\"Deduces Parent Genotypes IAi and IBi\"]",
+              "what_to_explain": "We work backwards from the child's hidden homozygous condition to uncover what genes the parents must have been carrying secretly.",
+              "timing_and_cue": "Step 1: Start with the final observed trait and trace backwards to parents.",
+              "easy_analogy": "Like finding the missing ingredients of a sweet dish simply by tasting the final dessert.",
+              "search_image_query": "blood group inheritance punnett square",
+              "search_video_query": "animated short video blood group genetics inheritance"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like photocopying a handwritten family recipe multiple times causes minor ink smudges to accumulate over generations, copying DNA also creates small variations. In sexual reproduction, mixing two recipes from mother and father creates entirely new delicious dishes every single time!",
+            "simple_rule_of_thumb": "Dominant masks recessive in F₁; independent traits sort out separately in F₂.",
+            "board_flow": "Step 1 Visual Punnett Square -> Step 2 Core Rule 9:3:3:1 or 3:1 -> Step 3 Example Check on Board"
+          }
         },
         {
           "order_index": 2,
@@ -264,14 +298,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Gene → Enzyme → Hormone → Trait Expression Chain",
+              "diagram_title": "Gene Expression Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"DNA Segment (Gene)\"] --> B[\"Efficient Enzyme\"]\nB --> C[\"Abundant Growth Hormone\"]\nC --> D[\"Tall Plant Phenotype\"]\nA2[\"Altered Gene\"]\nB2[\"Less Efficient Enzyme\"]\nC2[\"Less Hormone\"]\nD2[\"Short Plant Phenotype\"]",
+              "what_to_explain": "A gene changes its physical expression by producing more or less active chemical enzymes that alter hormone levels in the body.",
+              "timing_and_cue": "Step 1: Draw the sequential chain from DNA to final tall or short plant height.",
+              "easy_analogy": "Like a factory baking supervisor who produces either a mountain of biscuits or very few depending on machine speed.",
+              "search_image_query": "gene expression enzyme hormone trait flowchart",
+              "search_video_query": "animated short video gene to protein expression"
+            },
+            {
+              "concept_title": "Chromosomal Segregation & Equal Parental Contribution",
+              "diagram_title": "Meiosis and Segregation",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "svg diagram showing homologous chromosome pairs separating equally during gamete formation",
+              "what_to_explain": "Separate chromosomes ensure that every parent contributes exactly half of their genetic material without dilution.",
+              "timing_and_cue": "Step 1: Show paired chromosomes separating cleanly into individual gametes.",
+              "easy_analogy": "Like splitting a deck of 52 cards equally between two players before a game.",
+              "search_image_query": "chromosomal segregation meiosis gametes",
+              "search_video_query": "animated short video chromosomal segregation meiosis"
+            },
+            {
               "concept_title": "Human XX/XY Sex Determination Cross (50:50 Probability)",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "sex determination in human beings XX XY NCERT figure 8.6",
               "search_video_query": "sex determination in humans class 10 animation",
               "diagram_type": "flowchart",
-              "what_to_make": "Clean cross flowchart of Fig. 8.6: Parents [Male XY] × [Female XX] → Gametes [Sperms: X, Y] × [Egg: X] → Zygotes [XX → Female 50%] and [XY → Male 50%]."
+              "what_to_make": "Clean cross flowchart of Fig. 8.6: Parents [Male XY] × [Female XX] → Gametes [Sperms: X, Y] × [Egg: X] → Zygotes [XX → Female 50%] and [XY → Male 50%].",
+              "diagram_title": "Human Sex Determination Cross",
+              "what_to_explain": "The father's sperm cell determines whether the baby inherits an X or a Y chromosome, giving a strict 50:50 chance for a boy or a girl.",
+              "timing_and_cue": "Step 1: Trace the split of male XY sperms versus female X eggs.",
+              "easy_analogy": "Like tossing a fair coin where heads and tails represent boy and girl outcomes."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of DNA as a master blueprint book kept in the library office, where a photocopy page (mRNA) is sent to the factory floor (ribosomes) to manufacture specific worker machines (enzymes) that build your physical body parts.",
+            "simple_rule_of_thumb": "DNA codes for enzymes, and enzymes build the final physical traits of an organism.",
+            "board_flow": "Step 1 Visual Chain -> Step 2 Core Rule Gene to Hormone -> Step 3 Example Check on Gender Cross"
+          }
         }
       ]
     }

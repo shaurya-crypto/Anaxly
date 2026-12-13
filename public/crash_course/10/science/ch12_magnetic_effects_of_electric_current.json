@@ -129,7 +129,8 @@
               "Two valid domestic precautions"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Class 10 Magnetic Effects\"] --> B[\"Session 1: Fields & Solenoids\"]\n  A --> C[\"Session 2: Force & Domestic Circuits\"]\n  B --> B1[\"Bar Magnet & Non-Intersection\"]\n  B --> B2[\"Right-Hand Thumb Rule\"]\n  B --> B3[\"Solenoid & Electromagnet\"]\n  C --> C1[\"Fleming's Left-Hand Rule\"]\n  C --> C2[\"Charged Particle Deflection\"]\n  C --> C3[\"Domestic Circuit & Safety\"]"
       },
       "modules": [
         {
@@ -197,14 +198,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Bar Magnet Field Lines & Non-Intersection Proof",
+              "diagram_title": "Bar Magnet Field Lines & Non-Intersection",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"North Pole\"] -->|\"N to S Outside\"| B[\"South Pole\"]\n  B -->|\"S to N Inside\"| A\n  C[\"Two Field Lines Crossing\"] --> D[\"Two Tangents at One Point\"]\n  D --> E[\"Two Compass Directions at Once\"]\n  E --> F[\"Impossible! Hence Never Intersect\"]",
+              "what_to_explain": "Notice how magnetic field lines form continuous closed loops and never intersect because a compass can only point in one direction.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Railway tracks never intersect, just like magnetic field lines never cross.",
+              "search_image_query": "bar magnet magnetic field lines",
+              "search_video_query": "animated short video magnetic field lines bar magnet"
+            },
+            {
+              "concept_title": "Right-Hand Thumb Rule for Straight Conductors & Circular Loops",
+              "diagram_title": "Right-Hand Thumb Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Right Hand Thumb\"] -->|\"Points along\"| B[\"Current Direction (I)\"]\n  C[\"Curled Fingers\"] -->|\"Indicate\"| D[\"Magnetic Field Circles (B)\"]\n  B --> E[\"Concentric Circles\"]\n  D --> E",
+              "what_to_explain": "Point your right thumb upward along the wire, and your fingers curl in the exact direction of the circular magnetic field.",
+              "timing_and_cue": "Step 2: Demonstrate live with your right hand in front of the board",
+              "easy_analogy": "Holding a water bottle with your thumb pointing up while fingers wrap around the body.",
+              "search_image_query": "right hand thumb rule wire",
+              "search_video_query": "animated short video right hand thumb rule"
+            },
+            {
               "concept_title": "Solenoid Field Pattern & Electromagnet Construction",
               "preferred_tool": "search_and_show_image",
               "search_image_query": "magnetic field lines solenoid and bar magnet NCERT figure 12.4 12.10",
               "search_video_query": "magnetic field due to straight wire loop solenoid animation",
               "diagram_type": "image",
-              "what_to_make": "Side-by-side comparison of Fig. 12.4 (Bar magnet) and Fig. 12.10 (Current-carrying solenoid) showing identical closed external loops (N → S) and parallel uniform straight lines inside the solenoid."
+              "what_to_make": "Side-by-side comparison of Fig. 12.4 (Bar magnet) and Fig. 12.10 (Current-carrying solenoid) showing identical closed external loops (N → S) and parallel uniform straight lines inside the solenoid.",
+              "diagram_title": "Solenoid and Electromagnet",
+              "what_to_explain": "Look at the inside of the solenoid where parallel equidistant lines show a uniform magnetic field, acting just like a bar magnet.",
+              "timing_and_cue": "Step 3: Compare solenoid pattern directly with bar magnet pattern",
+              "easy_analogy": "A coiled spring creating a uniform tunnel of magnetic force."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like how a snake charmer's flute creates invisible musical waves that make cobras dance, an electric current running through a wire creates an invisible magnetic magic field around it! Two magnetic field lines can never cross each other, exactly like two railway tracks can never cross without causing a train crash.",
+            "simple_rule_of_thumb": "Thumb points in current direction, curled fingers show magnetic field circles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -289,7 +323,23 @@
               "search_image_query": "Fleming left hand rule magnetic force NCERT figure 12.13",
               "search_video_query": "Fleming left hand rule class 10 physics tricks",
               "diagram_type": "image",
-              "what_to_make": "Labeled diagram of Fig. 12.13 showing mutually perpendicular left-hand Thumb (Force/Motion), Forefinger (Field B), and Middle finger (Current I) alongside 3D orthogonal axes."
+              "what_to_make": "Labeled diagram of Fig. 12.13 showing mutually perpendicular left-hand Thumb (Force/Motion), Forefinger (Field B), and Middle finger (Current I) alongside 3D orthogonal axes.",
+              "diagram_title": "Fleming's Left-Hand Rule",
+              "what_to_explain": "Stretch your thumb, forefinger, and middle finger mutually perpendicular. Forefinger is Field, Middle is Current, Thumb is Force.",
+              "timing_and_cue": "Step 1: Use left hand explicitly and check 90-degree angles",
+              "easy_analogy": "Three axes of a room corner meeting at a single point."
+            },
+            {
+              "concept_title": "Charged Particle Deflection (Electron Opposite to I; Proton Along I)",
+              "diagram_title": "Charged Particle Deflection",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Proton Motion\"] -->|\"Current I\"| B[\"Same Direction as Proton\"]\n  C[\"Electron Motion\"] -->|\"Current I\"| D[\"Opposite Direction to Electron\"]\n  B --> E[\"Apply Left-Hand Rule\"]\n  D --> E\n  E --> F[\"Deflection Force (F)\"]",
+              "what_to_explain": "Remember current is the flow of positive charge. If an electron moves right, conventional current flows left!",
+              "timing_and_cue": "Step 2: Emphasize that electron current direction is reversed",
+              "easy_analogy": "Swimmers moving upstream versus downstream against water flow.",
+              "search_image_query": "charged particle magnetic field deflection",
+              "search_video_query": "animated short video magnetic force on charged particle"
             },
             {
               "concept_title": "Domestic Circuit Wiring (220 V, 50 Hz AC), Earthing & Fuse Safety",
@@ -297,9 +347,18 @@
               "search_image_query": "domestic electric circuit schematic diagram NCERT figure 12.15",
               "search_video_query": "domestic electric circuits earthing fuse overloading class 10",
               "diagram_type": "image",
-              "what_to_make": "Clean schematic of Fig. 12.15 tracing Red Live wire, Black Neutral wire, and Green Earth wire through Electricity Board fuse, Meter, Distribution box (main switch + fuses), into parallel 220 V sockets."
+              "what_to_make": "Clean schematic of Fig. 12.15 tracing Red Live wire, Black Neutral wire, and Green Earth wire through Electricity Board fuse, Meter, Distribution box (main switch + fuses), into parallel 220 V sockets.",
+              "diagram_title": "Domestic Circuit Wiring & Safety",
+              "what_to_explain": "Here is our home wiring table showing Live, Neutral, and Earth wires alongside fuse ratings for complete safety.",
+              "timing_and_cue": "Step 3: Relate wire colors directly to home switchboards and appliances",
+              "easy_analogy": "The plumbing system with clean water input, drainage, and overflow safety pipe."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine pushing a shopping cart across a slippery supermarket aisle where your push is sideways to the aisle; the cart swerves in a brand new direction! Similarly, when electricity flows inside a magnetic field, it feels a sideways kick.",
+            "simple_rule_of_thumb": "Father, Mother, Child = Force, Field, Current (Left Hand).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

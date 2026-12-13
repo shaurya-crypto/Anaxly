@@ -52,12 +52,29 @@ function toArray(val) {
   return []
 }
 
+function formatMisconception(m) {
+  if (typeof m === 'string') return cleanUnicodeMath(m)
+  if (m && typeof m === 'object') {
+    const trap = cleanUnicodeMath(String(m.misconception || '').trim())
+    const fix = cleanUnicodeMath(String(m.correction || '').trim())
+    if (trap && fix) return `${trap} → Fix: ${fix}`
+    return trap || fix || ''
+  }
+  return ''
+}
+
 function cleanUnicodeMath(text) {
   if (typeof text !== 'string') return text
   return text
     .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\^-1\b/g, '⁻¹')
+    .replace(/\^-2\b/g, '⁻²')
+    .replace(/\^-3\b/g, '⁻³')
+    .replace(/\^0\b/g, '⁰')
+    .replace(/\^1\b/g, '¹')
     .replace(/\^2\b/g, '²')
     .replace(/\^3\b/g, '³')
+    .replace(/\^n\b/g, 'ⁿ')
     .trim()
 }
 
@@ -71,7 +88,7 @@ function walkJsonFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.json') &&
-      !/all_chapters|Complete_CrashCourse|combined/i.test(entry.name)
+      !/all_chapters|all_\d+_chapters|Complete_CrashCourse|combined/i.test(entry.name)
     ) {
       out.push(full)
     }
@@ -80,18 +97,28 @@ function walkJsonFiles(dir) {
 }
 
 function buildModulePromptContext(ch, mod) {
-  const misconceptions = (mod.common_misconceptions || []).map(cleanUnicodeMath).join('\n- ')
+  const misconceptions = (mod.common_misconceptions || []).map(formatMisconception).filter(Boolean).join('\n- ')
   const defs = (mod.textbook_definitions || [])
     .map((d) => `${d.concept}: ${cleanUnicodeMath(d.definition)}${d.si_units ? ` (SI unit: ${d.si_units})` : ''}`)
     .join('\n- ')
   const subtopics = (mod.subtopics || []).map(cleanUnicodeMath).join('\n- ')
   const concepts = (mod.key_concepts || []).map(cleanUnicodeMath).join('\n- ')
+  const easyHook = mod.easy_intuition
+    ? [
+        mod.easy_intuition.everyday_hook ? `Everyday Analogy: ${cleanUnicodeMath(mod.easy_intuition.everyday_hook)}` : '',
+        mod.easy_intuition.simple_rule_of_thumb ? `Golden Rule: ${cleanUnicodeMath(mod.easy_intuition.simple_rule_of_thumb)}` : '',
+        mod.easy_intuition.board_flow ? `Board Flow: ${cleanUnicodeMath(mod.easy_intuition.board_flow)}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : ''
 
   return [
     `CBSE ${ch.class_level} ${normalizeCategory(ch.subject)} Crash Course (${ch.term || 'Full Syllabus'})`,
     `Chapter ${ch.chapter_number}: ${ch.chapter_title} (${mod.session_label || `Session ${mod.order_index}`}${mod.scheduled_date ? `, Scheduled: ${mod.scheduled_date}` : ''})`,
     ch.ncert_pdf_filename ? `NCERT Reference PDF: ${ch.ncert_pdf_filename}` : '',
     `Single-Class Module Focus: ${cleanUnicodeMath(mod.description)}`,
+    easyHook ? `Easy Teaching Intuition:\n${easyHook}` : '',
     subtopics ? `Module Subtopics:\n- ${subtopics}` : '',
     concepts ? `Module Key Concepts:\n- ${concepts}` : '',
     defs ? `Module Definitions / Laws:\n- ${defs}` : '',
@@ -122,14 +149,15 @@ function buildChapterNotes(ch, mod) {
   if (mod.common_misconceptions?.length) {
     lines.push('## Exam Traps & Common Misconceptions')
     for (const m of mod.common_misconceptions) {
-      lines.push(`- ${cleanUnicodeMath(m)}`)
+      const cleanM = formatMisconception(m)
+      if (cleanM) lines.push(`- ${cleanM}`)
     }
     lines.push('')
   }
 
-  if (ch.crash_course_meta?.summary_60s?.length) {
+  if (toArray(ch.crash_course_meta?.summary_60s).length) {
     lines.push('## 60-Second Revision Summary')
-    for (const s of ch.crash_course_meta.summary_60s) {
+    for (const s of toArray(ch.crash_course_meta?.summary_60s)) {
       lines.push(`- ${cleanUnicodeMath(s)}`)
     }
   }
@@ -139,7 +167,7 @@ function buildChapterNotes(ch, mod) {
 
 async function main() {
   const classes = process.argv.slice(2)
-  const targetClasses = classes.length > 0 ? classes : ['10', '11']
+  const targetClasses = classes.length > 0 ? classes : ['9', '10', '11', '12']
 
   let upsertedCurriculums = 0
   let upsertedModules = 0
@@ -239,6 +267,9 @@ async function main() {
             crash_course_meta: ch.crash_course_meta || null,
             textbook_definitions: mod.textbook_definitions || [],
             concept_questions: mod.concept_questions || [],
+            concept_visuals: mod.concept_visuals || [],
+            easy_intuition: mod.easy_intuition || null,
+            chapter_mermaid_overview: ch.crash_course_meta?.chapter_mermaid_overview || null,
           }
 
           const modPayload = {
@@ -251,7 +282,7 @@ async function main() {
             ai_system_prompt_context: buildModulePromptContext(ch, mod),
             subtopics: (mod.subtopics || []).map(cleanUnicodeMath),
             worked_examples: mod.worked_examples || [],
-            common_misconceptions: (mod.common_misconceptions || []).map(cleanUnicodeMath),
+            common_misconceptions: (mod.common_misconceptions || []).map(formatMisconception).filter(Boolean),
             visual_lesson_plan: visualLessonPlan,
             chapter_notes: buildChapterNotes(ch, mod),
           }

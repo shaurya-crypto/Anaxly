@@ -11,7 +11,10 @@
       "session_count": 2,
       "ncert_pdf_filename": "keec105.pdf",
       "crash_course_meta": {
-        "scheduled_dates": ["2027-01-13", "2027-01-14"],
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14"
+        ],
         "board_weightage_marks": 5,
         "high_yield_tags": [
           "Rural Credit & NABARD",
@@ -32,33 +35,48 @@
             "question": "When was NABARD established and what is its primary role?",
             "answer": "Established in 1982 as the apex body to coordinate the activities of all institutions involved in the rural financing system.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m year 1982", "0.5m apex coordinator for rural credit"]
+            "marking_key": [
+              "0.5m year 1982",
+              "0.5m apex coordinator for rural credit"
+            ]
           },
           {
             "question": "Distinguish between Green Revolution and Golden Revolution.",
             "answer": "Green Revolution refers to rapid rise in foodgrain (wheat/rice) production via HYV seeds, whereas Golden Revolution (1991–2003) refers to rapid growth in horticulture (fruits, vegetables, honey).",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m Green = foodgrains", "0.5m Golden = horticulture"]
+            "marking_key": [
+              "0.5m Green = foodgrains",
+              "0.5m Golden = horticulture"
+            ]
           },
           {
             "question": "Name two farmer-to-consumer direct agricultural marketing channels in India.",
             "answer": "Apni Mandi (Punjab/Haryana/Rajasthan) and Rythu Bazars (Andhra Pradesh/Telangana) [or Hadaspar Mandi / Uzhavar Sandies].",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m first channel", "0.5m second channel"]
+            "marking_key": [
+              "0.5m first channel",
+              "0.5m second channel"
+            ]
           },
           {
             "question": "Why are Self-Help Groups (SHGs) effective in providing micro-credit to the rural poor?",
             "answer": "SHGs pool small savings among members and lend at reasonable interest rates without requiring physical collateral.",
             "time_limit_sec": 45,
-            "marking_key": ["0.5m thrift/pooled savings", "0.5m collateral-free micro-credit"]
+            "marking_key": [
+              "0.5m thrift/pooled savings",
+              "0.5m collateral-free micro-credit"
+            ]
           },
           {
             "question": "State one major limitation of organic farming in India.",
             "answer": "Initial yields are lower than modern chemical farming, and organic produce often has a shorter shelf life with limited marketing infrastructure.",
             "time_limit_sec": 45,
-            "marking_key": ["1m lower initial yield / shorter shelf life / marketing constraint"]
+            "marking_key": [
+              "1m lower initial yield / shorter shelf life / marketing constraint"
+            ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nRD[\"Rural Development\"] --> HR[\"Human Resources & Health\"]\nRD --> CR[\"Credit & Microfinance\"]\nRD --> AM[\"Agricultural Marketing & Mandis\"]\nRD --> DV[\"Diversification & Non-Farm\"]\nRD --> OF[\"Organic Farming & Sustainability\"]\nCR --> NB[\"NABARD (Apex Bank)\"]\nCR --> SH[\"SHGs & Kudumbashree\"]\nAM --> MS[\"MSP, FCI & Buffer Stocks\"]\nAM --> AC[\"Alternate Channels (Rythu Bazars)\"]\nDV --> AH[\"Animal Husbandry & Horticulture\"]\nDV --> IT[\"IT in Rural Areas\"]"
       },
       "modules": [
         {
@@ -116,7 +134,21 @@
               "unit": "Institutional evaluation",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Two-column scorecard for Rural Banking: Achievements (Branch expansion, NABARD 1982, Green Revolution credit) vs Failures (High defaults, Collateral barrier, Low deposit culture)."
               }
             },
@@ -133,7 +165,21 @@
               "unit": "Marketing structure",
               "visual_cue": {
                 "preferred_tool": "draw_flowchart",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Flowchart comparing Traditional Mandi (Farmer → Middlemen → Consumer) vs Alternate Channels (Farmer → Apni Mandi / Rythu Bazar / Cooperative → Consumer)."
               }
             }
@@ -144,7 +190,62 @@
             "Give two examples of non-institutional credit sources in rural India.",
             "What is the difference between Minimum Support Price (MSP) and Public Distribution System (PDS)?"
           ],
-          "success_criteria": "Students can explain rural credit reforms (NABARD, SHGs) and list all four government measures plus alternate channels for agricultural marketing."
+          "success_criteria": "Students can explain rural credit reforms (NABARD, SHGs) and list all four government measures plus alternate channels for agricultural marketing.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a corner kirana shop where you have to borrow money from a local goon at 100% interest because banks won't give loans without collateral. Institutional credit and SHGs act like a trusted UPI wallet and neighborhood cooperative group that saves you from this debt trap.",
+            "simple_rule_of_thumb": "Institutional credit + fair marketing channels = liberated rural farmer.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Key Issues in Rural Development",
+              "diagram_title": "Core Dimensions of Rural Development",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRD[\"Rural Development\"] --> HR[\"Human Resources (Education & Health)\"]\nRD --> LR[\"Land Reforms\"]\nRD --> IF[\"Infrastructure (Electricity & Irrigation)\"]\nRD --> PA[\"Poverty Alleviation & Employment\"]",
+              "what_to_explain": "Notice how rural development is not just about farming; it spans human capital, infrastructure, and poverty eradication.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like building the entire foundation of a house before painting the walls.",
+              "search_image_query": "rural development infrastructure india",
+              "search_video_query": "animated short video rural development india"
+            },
+            {
+              "concept_title": "Institutional vs Non-Institutional Rural Credit & NABARD",
+              "diagram_title": "Rural Credit Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nRC[\"Rural Credit Sources\"] --> NI[\"Non-Institutional (Moneylenders, Traders)\"]\nRC --> IN[\"Institutional (Commercial Banks, RRBs, Cooperatives)\"]\nIN --> NB[\"NABARD (Apex Bank established 1982)\"]",
+              "what_to_explain": "We see the shift from exploitative moneylenders to regulated institutional credit monitored by NABARD.",
+              "timing_and_cue": "Step 2: Contrast informal debt traps with institutional support",
+              "easy_analogy": "Switching from a loan shark to a registered nationalized bank.",
+              "search_image_query": "nabard rural banking india",
+              "search_video_query": "animated short video rural creditnabard"
+            },
+            {
+              "concept_title": "Self-Help Groups (SHGs) & Kudumbashree",
+              "diagram_title": "Microfinance via SHGs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nSHG[\"Self-Help Groups\"] --> SV[\"Small Regular Savings\"]\nSV --> CF[\"Collateral-Free Micro Credit\"]\nCF --> EM[\"Women Empowerment & Livelihood\"]\nEM --> KD[\"Example: Kudumbashree Kerala\"]",
+              "what_to_explain": "SHGs pool small savings to offer collateral-free loans, transforming women into micro-entrepreneurs.",
+              "timing_and_cue": "Step 3: Highlight community pooling mechanism",
+              "easy_analogy": "Like a kitty party that actually funds small business startups.",
+              "search_image_query": "self help groups women india",
+              "search_video_query": "animated short video self help groups"
+            },
+            {
+              "concept_title": "Agricultural Marketing Reforms & Emerging Channels",
+              "diagram_title": "Traditional Mandis vs Direct Channels",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Feature | Regulated Markets | Emerging Channels (Rythu Bazars/Apni Mandi)\nMiddlemen | High presence (commission agents) | Eliminated or minimized\nPrice Discovery | Often manipulated by traders | Transparent and direct\nInfrastructure | Storage, grading, weighbridges | Direct consumer interface\nExamples | APMC Mandis | Uzhavar Sandies, Rythu Bazars",
+              "what_to_explain": "Direct markets bypass middlemen, ensuring better price realization for farmers.",
+              "timing_and_cue": "Step 4: Compare traditional bottleneck with direct benefits",
+              "easy_analogy": "Selling veggies straight from your rooftop garden to neighbors instead of a wholesale broker.",
+              "search_image_query": "agricultural marketing mandi india",
+              "search_video_query": "animated short video agricultural marketing"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -200,7 +301,21 @@
               "unit": "Sectoral contribution",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Table of Rural Diversification Pillars: Animal Husbandry (Operation Flood), Fisheries (65% inland / 35% marine), Horticulture (Golden Revolution, 6% GDP), and IT."
               }
             },
@@ -217,7 +332,21 @@
               "unit": "Sustainability analysis",
               "visual_cue": {
                 "preferred_tool": "draw_table",
-                "mafs_graph_config": { "domain": [-5, 5], "range": [-5, 5], "formulas": [], "points": [], "segments": [], "vectors": [], "bars": [] },
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
                 "svg_spec": "Pros vs Cons table for Organic Farming covering input costs, export potential, nutrition, initial yields, shelf life, and marketing."
               }
             }
@@ -228,7 +357,62 @@
             "How can Information Technology help prevent food insecurity in rural India?",
             "Why is there a need to balance lower initial organic yields with long-term soil health?"
           ],
-          "success_criteria": "Students can explain rural diversification (animal husbandry, fisheries, horticulture, IT) and evaluate organic farming's benefits and limitations."
+          "success_criteria": "Students can explain rural diversification (animal husbandry, fisheries, horticulture, IT) and evaluate organic farming's benefits and limitations.",
+          "easy_intuition": {
+            "everyday_hook": "Depending solely on monsoon-fed paddy farming is like depending on a single exam paper to clear your degree. Diversifying into poultry, dairy, and organic farming is like having multiple elective subjects to secure a distinction.",
+            "simple_rule_of_thumb": "Diversification and organic practices secure long-term rural income and soil health.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Crop vs Non-Farm Diversification",
+              "diagram_title": "Diversification Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nDIV[\"Rural Diversification\"] --> CD[\"Crop Diversification (Mixed cropping, cash crops)\"]\nDIV --> NFD[\"Non-Farm Diversification\"]\nNFD --> AH[\"Animal Husbandry & Fisheries\"]\nNFD --> HP[\"Horticulture\"]\nNFD --> IT[\"IT & Rural Services\"]",
+              "what_to_explain": "Moving away from sole crop dependency cushions farmers against seasonal agricultural failure.",
+              "timing_and_cue": "Step 1: Map out non-farm avenues",
+              "easy_analogy": "Not putting all your eggs in one basket.",
+              "search_image_query": "rural diversification india agriculture",
+              "search_video_query": "animated short video rural diversification"
+            },
+            {
+              "concept_title": "Animal Husbandry (Operation Flood), Fisheries & Horticulture",
+              "diagram_title": "Golden Revolution & Dairy Sectors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nALL[\"Allied Activities\"] --> AH[\"Animal Husbandry (Operation Flood / White Revolution)\"]\nALL --> FS[\"Fisheries (Marine & Inland)\"]\nALL --> HR[\"Horticulture (Fruits, Vegetables, Flowers - Golden Revolution)\"]",
+              "what_to_explain": "Dairy and horticulture provide stable subsidiary income throughout the year.",
+              "timing_and_cue": "Step 2: Connect allied sectors to steady income",
+              "easy_analogy": "Having a side hustle that pays weekly while the main crop grows annually.",
+              "search_image_query": "operation flood dairy india",
+              "search_video_query": "animated short video operation flood"
+            },
+            {
+              "concept_title": "Role of Information Technology in Rural Development",
+              "diagram_title": "IT Interventions in Villages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nITR[\"Information Technology\"] --> AG[\"Agricultural Advisory & Weather Forecasts\"]\nITR --> MK[\"Real-time Mandi Prices\"]\nITR --> EG[\"E-Governance & Land Records\"]\nITR --> EM[\"Employment Generation in Rural BPOs\"]",
+              "what_to_explain": "IT bridges the information gap, connecting remote villages to global markets and government schemes.",
+              "timing_and_cue": "Step 3: Show digital bridge to villages",
+              "easy_analogy": "Using a smartphone app to check weather and crop prices before heading out.",
+              "search_image_query": "ict in rural development india",
+              "search_video_query": "animated short video IT rural development"
+            },
+            {
+              "concept_title": "Organic Farming: Benefits & Limitations",
+              "diagram_title": "Organic Farming Trade-off",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Parameter | Organic Farming | Conventional Chemical Farming\nSoil Health | Restores fertility and microbes | Depletes nutrients over time\nInitial Yield | Lower during transition phase | High immediate yields\nCost of Inputs | Low (uses local organic manure) | High (synthetic fertilizers & pesticides)\nMarket Demand | High export and health-market value | Standard mass market pricing",
+              "what_to_explain": "Organic farming preserves long-term ecological balance, though initial yields can be lower.",
+              "timing_and_cue": "Step 4: Balance benefits with transition challenges",
+              "easy_analogy": "Switching from junk food to a healthy organic diet—takes adjustment but pays off long term.",
+              "search_image_query": "organic farming india",
+              "search_video_query": "animated short video organic farming"
+            }
+          ]
         }
       ]
     }

@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { TalkingHead, TalkingHeadAvatarConfig } from '@met4citizen/talkinghead'
 import type { HeadAudio } from '@met4citizen/headaudio/modules/headaudio.mjs'
 import { resolveAvatarIdForVoice } from '@/lib/voiceAndLanguageConfig'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 export type TalkingHeadStatus = 'idle' | 'loading' | 'ready' | 'fallback' | 'error'
 
@@ -22,7 +23,7 @@ export const TALKING_HEAD_AVATARS: Record<string, TalkingHeadPreset> = {
   '80459b57-2d66-4ca7-8682-59e1c649bc53': {
     id: '80459b57-2d66-4ca7-8682-59e1c649bc53',
     name: 'Prof. Vikram Raman',
-    url: '/avatars/teacher-male-realistic.glb',
+    url: cdnAssetUrl('/avatars/teacher-male-realistic.glb'),
     body: 'M',
     avatarMood: 'neutral',
     cleanShirtMaterial: true,
@@ -52,7 +53,7 @@ export const TALKING_HEAD_AVATARS: Record<string, TalkingHeadPreset> = {
   'a6d08e06-038a-4b32-84ae-b02e0f0f1140': {
     id: 'a6d08e06-038a-4b32-84ae-b02e0f0f1140',
     name: 'Prof. Marcus Chen',
-    url: '/avatars/teacher-male-professor.glb',
+    url: cdnAssetUrl('/avatars/teacher-male-professor.glb'),
     body: 'M',
     avatarMood: 'neutral',
     cleanShirtMaterial: false,
@@ -73,7 +74,7 @@ export const TALKING_HEAD_AVATARS: Record<string, TalkingHeadPreset> = {
   '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf': {
     id: '20cfe7d7-cfd7-43ee-9301-72a7c7056eaf',
     name: 'Dr. Elena Rostova',
-    url: '/avatars/teacher-female-realistic.glb',
+    url: cdnAssetUrl('/avatars/teacher-female-realistic.glb'),
     body: 'F',
     avatarMood: 'neutral',
     cleanShirtMaterial: false,
@@ -104,7 +105,7 @@ export const TALKING_HEAD_AVATARS: Record<string, TalkingHeadPreset> = {
   'd9c96b08-b2ca-48ef-b458-5c4471d9fe09': {
     id: 'd9c96b08-b2ca-48ef-b458-5c4471d9fe09',
     name: 'Prof. Sarah Jenkins',
-    url: '/avatars/teacher-female-realistic.glb',
+    url: cdnAssetUrl('/avatars/teacher-female-realistic.glb'),
     body: 'F',
     avatarMood: 'neutral',
     cleanShirtMaterial: false,

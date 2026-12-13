@@ -122,7 +122,8 @@
               "= 2√(49 − 36) = 2√13 cm (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 5: I'm Up and Down, and Round and Round\"]\n  A --> B[\"Session 1: Circle Geometry & Symmetry\"]\n  A --> C[\"Session 2: Chords & Perpendicular Distances\"]\n  A --> D[\"Session 3: Arcs, Inscribed Angles & Cyclic Quads\"]\n  B --> B1[\"Circle Locus & Terms\"]\n  B --> B2[\"Symmetries & Reflection\"]\n  B --> B3[\"Theorem 1: Unique Circumcircle\"]\n  C --> C1[\"Theorems 2-3: Equal Chords\"]\n  C --> C2[\"Theorems 4-5: Perpendicular Bisector\"]\n  C --> C3[\"Theorems 6-8: Chord Distance\"]\n  D --> D1[\"Theorem 9: Central vs Inscribed\"]\n  D --> D2[\"Semicircle 90° & Same Segment\"]\n  D --> D3[\"Theorems 10-12: Cyclic Quads\"]"
       },
       "modules": [
         {
@@ -240,7 +241,11 @@
               "search_image_query": "circle parts chord diameter radius arc labeled",
               "search_video_query": "circle definitions chord diameter radius arc class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre A (Fig. 5.3), radii AB and AC, chord BC, diameter EAD through A, and highlight central angle ∠BAC subtended by chord BC."
+              "what_to_make": "Draw circle with centre A (Fig. 5.3), radii AB and AC, chord BC, diameter EAD through A, and highlight central angle ∠BAC subtended by chord BC.",
+              "diagram_title": "Circle Locus and Basic Terms",
+              "what_to_explain": "Notice how every point on the rim stays equidistant from the central point A, exactly like spokes on a bicycle wheel.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A bicycle wheel where the axle is the centre and spokes are radii."
             },
             {
               "concept_title": "Complete Rotational & Reflection Symmetries of a Circle",
@@ -248,7 +253,11 @@
               "search_image_query": "circle reflection symmetry diameters rotational symmetry",
               "search_video_query": "rotational and reflection symmetry of circle class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with 4 dashed diameter crease lines intersecting at centre O and a curved rotation arrow showing invariance under any rotation angle θ."
+              "what_to_make": "Draw circle with 4 dashed diameter crease lines intersecting at centre O and a curved rotation arrow showing invariance under any rotation angle θ.",
+              "diagram_title": "Circle Symmetries",
+              "what_to_explain": "Fold a paper circle along any diameter and it overlaps perfectly; rotate it by any random angle θ and it looks completely unchanged.",
+              "timing_and_cue": "Step 1: Use symmetry folding intuition",
+              "easy_analogy": "A perfectly round roti that looks identical no matter how you turn it on the pan."
             },
             {
               "concept_title": "Unique Circumcircle Through Three Non-Collinear Points (Theorem 1) & Circumcentre Location",
@@ -256,9 +265,18 @@
               "search_image_query": "circumcentre acute obtuse right triangle positions",
               "search_video_query": "circumcircle and circumcentre of triangle class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw 3 side-by-side circumcircles matching Figs. 5.5, 5.6, 5.7: (1) Acute △ABC with O inside, (2) Obtuse △ABC with O outside, (3) Right △ABC with O at exact midpoint of hypotenuse AB."
+              "what_to_make": "Draw 3 side-by-side circumcircles matching Figs. 5.5, 5.6, 5.7: (1) Acute △ABC with O inside, (2) Obtuse △ABC with O outside, (3) Right △ABC with O at exact midpoint of hypotenuse AB.",
+              "diagram_title": "Theorem 1: Circumcircles in Triangles",
+              "what_to_explain": "Depending on whether our triangle is acute, obtuse, or right-angled, the circumcentre O shifts inside, outside, or right onto the hypotenuse.",
+              "timing_and_cue": "Step 1: Compare the three triangle types side by side",
+              "easy_analogy": "Three friends standing in a park forming a triangle, with a circular tent enclosing all three."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine standing in the exact centre of a huge circular village square while playing tetherball; no matter which direction you throw the ball, the rope's length remains fixed like a rigid radius. Just like fixing three peg points on a cricket boundary lets the groundsman paint one unique curved rope boundary line, three points lock down a single circle.",
+            "simple_rule_of_thumb": "Three non-collinear points act like a tripod, uniquely fixing one and only one circumcircle.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -423,7 +441,11 @@
               "search_image_query": "equal chords subtend equal angles at centre",
               "search_video_query": "equal chords subtend equal angles at centre class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre C and two congruent triangles △CAB ≅ △CDE (Fig. 5.9–5.10) with tick marks on radii r and chords AB = DE, marking ∠ACB = ∠DCE = 54°."
+              "what_to_make": "Draw circle with centre C and two congruent triangles △CAB ≅ △CDE (Fig. 5.9–5.10) with tick marks on radii r and chords AB = DE, marking ∠ACB = ∠DCE = 54°.",
+              "diagram_title": "Equal Chords and Central Angles",
+              "what_to_explain": "By Side-Side-Side congruence, if the chord lengths AB and DE are identical, their corresponding central angles must match perfectly.",
+              "timing_and_cue": "Step 1: Apply triangle congruence rules",
+              "easy_analogy": "Twin slices of cake cut from the same round tin."
             },
             {
               "concept_title": "Perpendicular from Centre Bisects Chord & Converse (Theorems 4 & 5)",
@@ -431,7 +453,11 @@
               "search_image_query": "perpendicular from centre bisects chord right triangle",
               "search_video_query": "perpendicular from centre to chord bisects it class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre C, chord AB, midpoint M, segment CM ⊥ AB with 90° box at M, equal ticks on AM = BM, and radii CA = CB = r (Fig. 5.12)."
+              "what_to_make": "Draw circle with centre C, chord AB, midpoint M, segment CM ⊥ AB with 90° box at M, equal ticks on AM = BM, and radii CA = CB = r (Fig. 5.12).",
+              "diagram_title": "Perpendicular Bisector of Chord",
+              "what_to_explain": "Dropping a plumb line straight down from the centre to a chord cuts that chord into two exact mirror-image halves.",
+              "timing_and_cue": "Step 1: Draw the 90 degree perpendicular line",
+              "easy_analogy": "Folding a dupatta right down the middle so both ends match up."
             },
             {
               "concept_title": "Equidistant Equal Chords & Longer Chord Closer to Centre (Theorems 6, 7, 8)",
@@ -439,7 +465,11 @@
               "search_image_query": "unequal chords distance from centre circle theorem",
               "search_video_query": "longer chord is closer to centre proof class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre C (Fig. 5.16) showing longer chord AB closer to C (perpendicular CF) and shorter chord DE farther from C (perpendicular CG), with right triangles △CFA and △CGD."
+              "what_to_make": "Draw circle with centre C (Fig. 5.16) showing longer chord AB closer to C (perpendicular CF) and shorter chord DE farther from C (perpendicular CG), with right triangles △CFA and △CGD.",
+              "diagram_title": "Chord Distance Properties",
+              "what_to_explain": "Just like a heavy beam lowered closer to the floor covers more ground, a chord closer to the centre is always longer.",
+              "timing_and_cue": "Step 1: Compare perpendicular distances",
+              "easy_analogy": "Placing sticks across a bucket; the stick passing right through the widest middle part is longest."
             },
             {
               "concept_title": "Parallel Chords & Chord-Distance Numericals via 2√(r² − d²)",
@@ -447,9 +477,18 @@
               "search_image_query": "two parallel chords same side of centre radius",
               "search_video_query": "parallel chords distance numericals circles class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle of radius 13 cm with centre O and two horizontal parallel chords AB = 10 cm (at y = 12) and CD = 24 cm (at y = 5) on the same side of O, labeling MN = 7 cm and right triangles 5-12-13."
+              "what_to_make": "Draw circle of radius 13 cm with centre O and two horizontal parallel chords AB = 10 cm (at y = 12) and CD = 24 cm (at y = 5) on the same side of O, labeling MN = 7 cm and right triangles 5-12-13.",
+              "diagram_title": "Parallel Chords Calculation",
+              "what_to_explain": "We use Pythagoras theorem in right triangles formed by radius, perpendicular distance d, and half-chord length to solve numericals.",
+              "timing_and_cue": "Step 1: Set up right triangle in coordinate plane",
+              "easy_analogy": "Measuring parallel iron bars across a circular manhole cover."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of cutting two equal slices of pizza from a large round pie; if the crust lengths are equal, the angle your knife cuts at the centre must also be equal. Similarly, if you push two wooden logs of equal length across a circular courtyard, the log closer to your storage shed is longer.",
+            "simple_rule_of_thumb": "Equal chords subtend equal angles at the centre, and the longer chord is always closer to the centre.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -597,7 +636,11 @@
               "search_image_query": "central angle double inscribed angle circle proof",
               "search_video_query": "angle subtended by arc at centre theorem class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre C, arc AFB, inscribed point D, dashed diameter ray D–C–E (Fig. 5.21), showing ∠BCA = 2∠BDA with exterior angles ∠BCE = 2∠BDC and ∠ACE = 2∠CDA."
+              "what_to_make": "Draw circle with centre C, arc AFB, inscribed point D, dashed diameter ray D–C–E (Fig. 5.21), showing ∠BCA = 2∠BDA with exterior angles ∠BCE = 2∠BDC and ∠ACE = 2∠CDA.",
+              "diagram_title": "Theorem 9: Central vs Inscribed Angle",
+              "what_to_explain": "An angle formed at the circumference is always half the angle subtended by the same arc at the centre.",
+              "timing_and_cue": "Step 1: Trace the angle from arc to centre versus circumference",
+              "easy_analogy": "Looking at a stage spotlight from the front row versus sitting in the balcony."
             },
             {
               "concept_title": "Angles in the Same Segment & Angle in a Semicircle (90°)",
@@ -605,7 +648,11 @@
               "search_image_query": "angles in same segment and semicircle right angle",
               "search_video_query": "angle in a semicircle is 90 degrees proof class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw two circles side by side: (1) Fig. 5.23 showing arc AXB subtending equal angles ∠AEB = ∠ADB = ∠AFB; (2) Fig. 5.24 showing diameter AB with ∠ADB = 90° right-angle symbol."
+              "what_to_make": "Draw two circles side by side: (1) Fig. 5.23 showing arc AXB subtending equal angles ∠AEB = ∠ADB = ∠AFB; (2) Fig. 5.24 showing diameter AB with ∠ADB = 90° right-angle symbol.",
+              "diagram_title": "Semicircle and Same Segment Angles",
+              "what_to_explain": "No matter where you stand on the upper arc of a semicircle, your line of sight to the diameter ends always forms a perfect 90-degree right angle.",
+              "timing_and_cue": "Step 1: Emphasize the 90 degree right angle symbol",
+              "easy_analogy": "Standing anywhere along a semicircular balcony looking at the ends of a stage."
             },
             {
               "concept_title": "Concyclicity Test & Cyclic Quadrilaterals (Theorems 10, 11 & 12)",
@@ -613,7 +660,11 @@
               "search_image_query": "cyclic quadrilateral opposite angles 180 degrees proof",
               "search_video_query": "cyclic quadrilateral theorem proof class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw circle with centre O and inscribed quadrilateral ABCD (Fig. 5.28), radii OB and OD, highlighting interior ∠BOD and dashed reflex ∠BOD summing to 360° → ∠A + ∠C = 180°."
+              "what_to_make": "Draw circle with centre O and inscribed quadrilateral ABCD (Fig. 5.28), radii OB and OD, highlighting interior ∠BOD and dashed reflex ∠BOD summing to 360° → ∠A + ∠C = 180°.",
+              "diagram_title": "Cyclic Quadrilateral Properties",
+              "what_to_explain": "In any four-sided shape inscribed inside a circle, opposite interior angles always add up straight to supplementary 180°.",
+              "timing_and_cue": "Step 1: Add opposite angle pairs to check 180 degrees",
+              "easy_analogy": "Four pillars tightly fitted inside a round stone courtyard wall."
             },
             {
               "concept_title": "Cyclic Quadrilateral Proofs & Angle-Chasing Numericals",
@@ -621,9 +672,18 @@
               "search_image_query": "circle theorems summary chart class 9",
               "search_video_query": "all circle theorems revision class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create 3-column Master Theorem Reference Table [Theorem #, Statement, Proof Tool Used] summarising Theorems 1 to 12 across Ch 5."
+              "what_to_make": "Create 3-column Master Theorem Reference Table [Theorem #, Statement, Proof Tool Used] summarising Theorems 1 to 12 across Ch 5.",
+              "diagram_title": "Master Theorem Reference Table",
+              "what_to_explain": "Here is our quick revision checklist summarising all 12 circle geometry theorems for board exam angle-chasing problems.",
+              "timing_and_cue": "Step 1: Review table before solving numericals",
+              "easy_analogy": "A cheat-sheet formula card before entering the examination hall."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of sitting in a giant giant-wheel at an amusement park; the angle your eyes make looking at two friends on the ground is always exactly double the angle they see looking up from another cabin. And if all four corners of a carrom board touch a circular frame, opposite angles must balance out to 180° like a balanced seesaw.",
+            "simple_rule_of_thumb": "The central angle is always double the inscribed angle, and opposite angles of a cyclic quadrilateral sum to 180°.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

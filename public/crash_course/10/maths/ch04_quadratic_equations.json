@@ -127,7 +127,8 @@
               "State no real roots"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nQE[\"Quadratic Equations\"]\nSF[\"Standard Form ax² + bx + c = 0\"]\nFAC[\"Factorisation Method\"]\nQF[\"Quadratic Formula & Discriminant\"]\nQE --> SF\nQE --> FAC\nQE --> QF"
       },
       "modules": [
         {
@@ -213,14 +214,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Standard Form & Non-Zero Leading Coefficient (a ≠ 0)",
+              "diagram_title": "Standard Form Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Equation Given\"] --> B[\"Expand Brackets\"]\nB --> C[\"Collect Terms on LHS\"]\nC --> D[\"Check Highest Power = 2\"]\nD --> E[\"Verify a ≠ 0\"]",
+              "what_to_explain": "We follow these exact steps to ensure our equation reduces to the pure standard form.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Sorting items into correct ledger rows.",
+              "search_image_query": "algebraic equation standard form",
+              "search_video_query": "animated short video quadratic equation standard form"
+            },
+            {
+              "concept_title": "Full Simplification Before Classifying Degree",
+              "diagram_title": "Degree Trap Warning",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Given Equation | After Expansion | Is Quadratic? \n (x+1)² = 2(x-3) | x² + 2x + 1 = 2x - 6 | Yes, x² + 7 = 0 \n x(x+1) + 8 = (x+2)(x-2) | x² + x + 8 = x² - 4 | No, reduces to linear x + 12 = 0",
+              "what_to_explain": "Never judge the degree of an equation until all terms are fully expanded and simplified.",
+              "timing_and_cue": "Step 2: Show common student traps on the board.",
+              "easy_analogy": "Unwrapping a gift box to see what item is truly inside.",
+              "search_image_query": "simplifying algebraic equations table",
+              "search_video_query": "animated short video algebraic simplification degree"
+            },
+            {
               "concept_title": "Translating Real-Life Constraints into Quadratic Equations",
               "preferred_tool": "draw_shape",
               "search_image_query": "rectangular prayer hall quadratic equation diagram",
               "search_video_query": "quadratic equations introduction class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw rectangle Fig. 4.1 with breadth x m, length (2x + 1) m, area 300 m², showing x(2x + 1) = 300 → 2x² + x − 300 = 0."
+              "what_to_make": "Draw rectangle Fig. 4.1 with breadth x m, length (2x + 1) m, area 300 m², showing x(2x + 1) = 300 → 2x² + x − 300 = 0.",
+              "diagram_title": "Rectangle Word Problem Setup",
+              "what_to_explain": "We translate area constraints directly into algebraic side lengths.",
+              "timing_and_cue": "Step 3: Sketch word problems before solving.",
+              "easy_analogy": "Laying out tiles for a rectangular floor in your room."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a kirana shop where buying x boxes of tea packets costs double the square of boxes plus an extra rupee, exactly totalling ₹300. Just like balancing your UPI wallet entries, we simplify both sides before figuring out our exact profit degree.",
+            "simple_rule_of_thumb": "Always expand and simplify completely; if the highest power remaining is 2 and a is not 0, it is a quadratic equation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -307,14 +341,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Zero-Product Property",
+              "diagram_title": "Zero-Product Logic",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"A × B = 0\"] --> B{\"Is A = 0?\"}\nB -->|Yes| C[\"Solution Found\"]\nB -->|No| D{\"Is B = 0?\"}\nD -->|Yes| E[\"Solution Found\"]",
+              "what_to_explain": "If the product of two brackets is zero, at least one bracket must be zero.",
+              "timing_and_cue": "Step 1: Explain the fundamental logic behind equating factors.",
+              "easy_analogy": "Two switches controlling a bulb; either can turn it off.",
+              "search_image_query": "zero product property flowchart",
+              "search_video_query": "animated short video zero product property"
+            },
+            {
               "concept_title": "Middle-Term Splitting for Integer, Fraction & Radical Quadratics",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "splitting middle term quadratic factorisation steps",
               "search_video_query": "factorisation method quadratic equations class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "5-step flowchart: Clear fractions → Compute ac → Prime-factorise |ac| to find p + q = b → Group 2+2 → Equate each factor to 0."
+              "what_to_make": "5-step flowchart: Clear fractions → Compute ac → Prime-factorise |ac| to find p + q = b → Group 2+2 → Equate each factor to 0.",
+              "diagram_title": "Middle Term Splitting Flow",
+              "what_to_explain": "Follow this 5-step roadmap to factor any quadratic expression cleanly.",
+              "timing_and_cue": "Step 2: Walk through each block systematically.",
+              "easy_analogy": "Breaking down a large currency note into exact smaller denominations."
+            },
+            {
+              "concept_title": "Repeated Roots & Physical Rejection in Word Problems",
+              "diagram_title": "Valid vs Rejected Roots Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Equation / Problem | Calculated Roots | Action Taken \n Speed problem: x² + 5x - 300 = 0 | x = 15, x = -20 | Reject x = -20 because speed cannot be negative \n Age problem: x² - 10x + 25 = 0 | x = 5, x = 5 | Accept repeated root (equal ages)",
+              "what_to_explain": "Always check physical constraints to discard impossible mathematical roots.",
+              "timing_and_cue": "Step 3: Emphasize physical reasoning in word problems.",
+              "easy_analogy": "Checking shoe sizes; negative sizes do not exist.",
+              "search_image_query": "rejecting negative roots word problems",
+              "search_video_query": "animated short video quadratic roots physical rejection"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Splitting the middle term is like splitting a bill among friends where two sub-amounts must add up to the total check and multiply to the product of extremes. When either friend pays their share completely, the bill is settled to zero.",
+            "simple_rule_of_thumb": "Find two numbers p and q whose sum is b and product is ac, then split the middle term and factor by grouping.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -411,12 +478,51 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Quadratic Formula Execution & Radical Simplification",
+              "diagram_title": "Formula Execution Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Identify a, b, c\"] --> B[\"Calculate Discriminant D = b² - 4ac\"]\nB --> C[\"Substitute into x = (-b ± √D) / 2a\"]\nC --> D[\"Simplify surds / radicals\"]",
+              "what_to_explain": "Use the formula as a foolproof engine when factorization gets complicated.",
+              "timing_and_cue": "Step 1: Write formula clearly on top of the board.",
+              "easy_analogy": "Using a calculator formula button for instant results.",
+              "search_image_query": "quadratic formula flowchart steps",
+              "search_video_query": "animated short video quadratic formula derivation"
+            },
+            {
               "concept_title": "Discriminant Regimes (D > 0, D = 0, D < 0)",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "discriminant nature of roots parabola graph",
               "search_video_query": "nature of roots discriminant class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = 2x² − 6x + 3 (D > 0, 2 roots), y = 3x² − 2x + 1/3 (D = 0, tangent at 1/3), and y = 2x² − 4x + 3 (D < 0, above x-axis)."
+              "what_to_make": "Plot y = 2x² − 6x + 3 (D > 0, 2 roots), y = 3x² − 2x + 1/3 (D = 0, tangent at 1/3), and y = 2x² − 4x + 3 (D < 0, above x-axis).",
+              "diagram_title": "Parabolas and Discriminant Regimes",
+              "what_to_explain": "Notice how the parabola cuts, touches, or floats completely above the x-axis.",
+              "timing_and_cue": "Step 2: Plot graphs to visualize the three regimes of discriminant.",
+              "easy_analogy": "A cricket ball bouncing twice, just grazing the grass, or flying completely over the stumps.",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  5
+                ],
+                "range": [
+                  -2,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      0
+                    ],
+                    "label": "X-Axis",
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Parameter-k Equal-Root Problems & Feasibility Checks",
@@ -424,9 +530,18 @@
               "search_image_query": "semicircle right triangle diameter 13 pole",
               "search_video_query": "quadratic equations example 8 circular park",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 4.2 circle with diameter AB = 13 m, boundary point P, ∠APB = 90°, sides x and x + 7."
+              "what_to_make": "Draw Fig. 4.2 circle with diameter AB = 13 m, boundary point P, ∠APB = 90°, sides x and x + 7.",
+              "diagram_title": "Circle and Tangent Feasibility Check",
+              "what_to_explain": "We apply Pythagoras theorem and test discriminant condition D = 0 for equal roots.",
+              "timing_and_cue": "Step 3: Solve parameter k problem using geometric properties.",
+              "easy_analogy": "Adjusting a guitar string tension until it produces a single clear pitch."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "The quadratic formula is like a universal master key that opens any lock when middle-term splitting fails. The discriminant tells you beforehand whether the lock has two keys, one duplicate key, or no real key at all.",
+            "simple_rule_of_thumb": "Compute D = b² − 4ac first; if D ≥ 0, plug straight into x = [−b ± √D] ÷ (2a).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

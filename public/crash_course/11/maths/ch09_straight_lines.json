@@ -125,7 +125,8 @@
               "Both points (8, 0) and (−2, 0)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Straight Lines\"] --> B[\"Module 1: Slope & Angle between Lines\"]\nA --> C[\"Module 2: Five Forms of Line Equations\"]\nA --> D[\"Module 3: Distance, Foot of Perpendicular & Reflections\"]\nB --> B1[\"Slope m = tan θ = (y₂ - y₁)/(x₂ - x₁)\"]\nB --> B2[\"Parallel m₁ = m₂ & Perpendicular m₁m₂ = -1\"]\nB --> B3[\"Angle between lines with Modulus Branches\"]\nC --> C1[\"Horizontal & Vertical lines\"]\nC --> C2[\"Point-slope & Two-point forms\"]\nC --> C3[\"Slope-intercept & Intercept forms\"]\nC --> C4[\"General form Ax + By + C = 0\"]\nD --> D1[\"Point-to-Line Distance\"]\nD --> D2[\"Distance between Parallel Lines\"]\nD --> D3[\"Foot of Perpendicular & Mirror Image\"]"
       },
       "modules": [
         {
@@ -187,14 +188,104 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Slope from Inclination vs Two Points & Collinearity Test",
+              "diagram_title": "Inclination Angle and Slope Triangle",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot a line rising through two points with a right-angled triangle showing Δy and Δx.",
+              "what_to_explain": "Notice how the vertical height divided by the horizontal base gives the exact steepness metric.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Like finding the gradient of a stair staircase step by step.",
+              "search_image_query": "line slope inclination graph",
+              "search_video_query": "animated short video line slope inclination",
+              "interactive_math_formula": "2*x + 1",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      -3
+                    ],
+                    "to": [
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Slope Proofs of Right Triangles & Parallelograms",
+              "diagram_title": "Parallel and Perpendicular Slopes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Line 1 (m₁)\"] --> B{\"Relationship?\"}\nB -->|Parallel| C[\"m₁ = m₂\"]\nB -->|Perpendicular| D[\"m₁ × m₂ = -1\"]",
+              "what_to_explain": "We summarize how parallel tracks never meet because their slopes match, while perpendicular roads cross at right angles.",
+              "timing_and_cue": "Step 2: Core rule verification on board.",
+              "easy_analogy": "Like railway tracks running parallel versus cross roads meeting at a right angle.",
+              "search_image_query": "parallel and perpendicular lines slope",
+              "search_video_query": "animated short video parallel perpendicular slopes",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
               "concept_title": "Angle-Between-Lines Formula & Both Modulus Branches",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "two lines making 45 degree angle with given line NCERT fig 9.7",
               "search_video_query": "slope and angle between two lines class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Fig. 9.7 showing base line L (m = 1/2) intersected at 45° by BOTH L₂ (m = 3) and L₁ (m = −1/3), visually proving why the modulus equation produces two perpendicular solutions."
+              "what_to_make": "Plot Fig. 9.7 showing base line L (m = 1/2) intersected at 45° by BOTH L₂ (m = 3) and L₁ (m = −1/3), visually proving why the modulus equation produces two perpendicular solutions.",
+              "diagram_title": "Acute Angle Between Two Lines Graph",
+              "what_to_explain": "Because of the absolute value bars, we account for both the acute and obtuse intersecting directions.",
+              "timing_and_cue": "Step 3: Example check for dual modulus solutions.",
+              "easy_analogy": "Like opening a pair of scissors where two blades form two different angular openings.",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      -1.5
+                    ],
+                    "to": [
+                      3,
+                      1.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      -1,
+                      -3
+                    ],
+                    "to": [
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a mountain trekking trail where slope is how steeply the path rises for every step forward. Just like calculating the gradient of a flyover on a highway, slope tells us the steepness and direction of any straight line.",
+            "simple_rule_of_thumb": "Slope is rise over run, parallel lines share identical slopes, and perpendicular slopes multiply to give minus one.",
+            "board_flow": "Step 1 Visual inclination angle triangle -> Step 2 Core rule m = tan θ = (y₂ - y₁)/(x₂ - x₁) -> Step 3 Example check for collinearity."
+          }
         },
         {
           "order_index": 2,
@@ -261,9 +352,67 @@
               "search_image_query": "five forms of equation of straight line summary table class 11",
               "search_video_query": "various forms of equation of a straight line class 11",
               "diagram_type": "table",
-              "what_to_make": "5-row Quick-Select Table (Axes-Parallel, Point-Slope, Two-Point, Slope-Intercept, Intercept Form) listing Given Data, Formula, Slope Extraction, and Ideal NCERT Use Case."
+              "what_to_make": "5-row Quick-Select Table (Axes-Parallel, Point-Slope, Two-Point, Slope-Intercept, Intercept Form) listing Given Data, Formula, Slope Extraction, and Ideal NCERT Use Case.",
+              "diagram_title": "Line Equation Forms Quick-Select Table",
+              "what_to_explain": "Scan this master checklist to instantly pick the correct equation formula for your exam problem.",
+              "timing_and_cue": "Step 1: Display reference table on board.",
+              "easy_analogy": "Like choosing the right tool from a mechanic's toolkit for a specific bolt."
+            },
+            {
+              "concept_title": "Intercept-Form Puzzles (Sum/Product of Intercepts & Axis-Segment Ratios)",
+              "diagram_title": "Intercept Form on Axes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot intercept form x/a + y/b = 1 cutting across X and Y axes.",
+              "what_to_explain": "The line intercepts lengths 'a' and 'b' directly on the coordinate axes.",
+              "timing_and_cue": "Step 2: Draw intercepts on axes.",
+              "easy_analogy": "Like a wooden plank resting against a vertical wall and flat floor.",
+              "search_image_query": "intercept form of line graph",
+              "search_video_query": "animated short video intercept form",
+              "interactive_math_formula": "5 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  6
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Perpendicular-Bisector, Median & Parallel/Perpendicular Family Tricks",
+              "diagram_title": "General Form Conversion Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Ax + By + C = 0\"] --> B[\"Slope m = -A/B\"]\nA --> C[\"y-intercept = -C/B\"]\nA --> D[\"x-intercept = -C/A\"]",
+              "what_to_explain": "Any general equation can be instantly converted to find slopes and intercepts without long algebra.",
+              "timing_and_cue": "Step 3: Family tricks and coefficient swaps.",
+              "easy_analogy": "Like changing currency denominations from rupees to paise while keeping total value same.",
+              "search_image_query": "general equation of line slope",
+              "search_video_query": "animated short video general form of line",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When buying a custom suit, the tailor needs specific measurements like chest size and height. Similarly, writing a line's equation requires choosing the right formula depending on what clues are provided.",
+            "simple_rule_of_thumb": "Match your given puzzle clues—point, slope, or intercepts—to the correct standard equation template.",
+            "board_flow": "Step 1 Quick-Select Table -> Step 2 Form Derivation -> Step 3 General Form Reduction."
+          }
         },
         {
           "order_index": 3,
@@ -325,14 +474,114 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Point-to-Line & Parallel-Line Distance Formulae (Coefficient-Matching Rule)",
+              "diagram_title": "Perpendicular Distance from Point to Line",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Plot point P(x₁, y₁) and line Ax + By + C = 0 with perpendicular drop d.",
+              "what_to_explain": "The shortest path from any house to a straight road is always the perpendicular drop.",
+              "timing_and_cue": "Step 1: Derive distance formula visually.",
+              "easy_analogy": "Like throwing a measuring tape straight down from your balcony to the street.",
+              "search_image_query": "perpendicular distance from point to line graph",
+              "search_video_query": "animated short video point to line distance",
+              "interactive_math_formula": "2*x - 3",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  6
+                ],
+                "range": [
+                  -2,
+                  6
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      -3
+                    ],
+                    "to": [
+                      5,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      3
+                    ],
+                    "to": [
+                      3,
+                      1
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
               "concept_title": "Foot of Perpendicular & Mirror Image Two-Equation Method",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "image of a point in a straight line NCERT fig 9.17",
               "search_video_query": "foot of perpendicular and image of a point in a line class 11",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Coordinate plot of Fig. 9.17 graphing mirror line x − 3y + 4 = 0, point P(1, 2), perpendicular segment PQ crossing line at right angle at midpoint M(11/10, 17/10), and reflected image Q(6/5, 7/5)."
+              "what_to_make": "Coordinate plot of Fig. 9.17 graphing mirror line x − 3y + 4 = 0, point P(1, 2), perpendicular segment PQ crossing line at right angle at midpoint M(11/10, 17/10), and reflected image Q(6/5, 7/5).",
+              "diagram_title": "Coordinate Plot of Mirror Image and Perpendicular",
+              "what_to_explain": "The mirror line acts as a perpendicular bisector connecting the object point to its reflected image.",
+              "timing_and_cue": "Step 2: Trace mirror reflection geometry.",
+              "easy_analogy": "Like looking into a dressing table mirror where your reflection appears exactly opposite at the same distance.",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  3
+                ],
+                "range": [
+                  -1,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1.33
+                    ],
+                    "to": [
+                      3,
+                      2.33
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      1.2,
+                      1.4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Concurrency, Inclined Distance & Locus/Reflection Applications",
+              "diagram_title": "Concurrency and Reflection Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Three Lines Intersecting\"] --> B{\"Concurrent?\"}\nB -->|Yes| C[\"Determinant = 0 or Point of Intersection lies on 3rd line\"]\nB -->|No| D[\"Forms Triangle Area\"]",
+              "what_to_explain": "Concurrent lines pass through a single common meeting point just like three roads meeting at a single roundabout.",
+              "timing_and_cue": "Step 3: Concurrency check and locus applications.",
+              "easy_analogy": "Like three railway tracks crossing at one central junction station.",
+              "search_image_query": "concurrent lines triangle area graph",
+              "search_video_query": "animated short video concurrency of lines",
+              "mermaid_kind": "flowchart TD"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine dropping a plumb line straight down from a ceiling to measure the shortest distance to the floor. That shortest perpendicular drop is exactly how we measure point-to-line distances in coordinate geometry.",
+            "simple_rule_of_thumb": "Substitute the point coordinates into the line expression, take the absolute value, and divide by the square root of A squared plus B squared.",
+            "board_flow": "Step 1 Perpendicular Distance Formula -> Step 2 Parallel Line Distance -> Step 3 Mirror Image & Foot of Perpendicular."
+          }
         }
       ]
     }

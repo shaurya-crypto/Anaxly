@@ -120,7 +120,8 @@
               "R Protista & T acellular Virus outside 5 kingdoms (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Living Organisms\"] --> B[\"Biodiversity Hotspots & India\"]\n  A --> C[\"Evolution of Classification\"]\n  C --> D[\"Whittaker 5 Kingdoms\"]\n  C --> E[\"Woese 3 Domains\"]\n  D --> F[\"Monera & Protista & Fungi\"]\n  D --> G[\"Kingdom Plantae\"]\n  D --> H[\"Kingdom Animalia\"]\n  H --> I[\"Invertebrate Phyla\"]\n  H --> J[\"Vertebrate Classes\"]\n  A --> K[\"Taxonomy & Conservation\"]"
       },
       "modules": [
         {
@@ -222,7 +223,11 @@
               "search_image_query": "whittaker five kingdom classification concept map",
               "search_video_query": "animated short video five kingdom classification whittaker",
               "diagram_type": "flowchart",
-              "what_to_make": "Reproduce Fig. 12.5 decision tree: Living Organisms → Prokaryotes (Monera) vs Eukaryotes → Unicellular (Protista) vs Multicellular → With Cell Wall (Chitin/Decomposers = Fungi; Cellulose/Producers = Plantae) vs Without Cell Wall (Consumers = Animalia)."
+              "what_to_make": "Reproduce Fig. 12.5 decision tree: Living Organisms → Prokaryotes (Monera) vs Eukaryotes → Unicellular (Protista) vs Multicellular → With Cell Wall (Chitin/Decomposers = Fungi; Cellulose/Producers = Plantae) vs Without Cell Wall (Consumers = Animalia).",
+              "diagram_title": "Whittaker's 5 Kingdoms Decision Tree",
+              "what_to_explain": "Notice how organisms branch out based on cell type, cellular count, and cell wall presence from Monera all the way to Animalia.",
+              "timing_and_cue": "Step 1: Draw the classification tree on the board before listing individual traits.",
+              "easy_analogy": "Sorting items in a large department store by floor and section."
             },
             {
               "concept_title": "Kingdoms Monera, Protista & Fungi (Criteria & Ecological Roles)",
@@ -230,7 +235,11 @@
               "search_image_query": "monera protista fungi comparison cell wall",
               "search_video_query": "animated short video monera protista fungi differences",
               "diagram_type": "table",
-              "what_to_make": "3-column comparison of Monera (prokaryotic, bacteria/cyanobacteria), Protista (unicellular eukaryotic, Amoeba/Paramecium/Euglena), and Fungi (chitin wall, saprophytic mycelium, yeast/Aspergillus/mushrooms)."
+              "what_to_make": "3-column comparison of Monera (prokaryotic, bacteria/cyanobacteria), Protista (unicellular eukaryotic, Amoeba/Paramecium/Euglena), and Fungi (chitin wall, saprophytic mycelium, yeast/Aspergillus/mushrooms).",
+              "diagram_title": "Microbial & Fungal Kingdoms Comparison",
+              "what_to_explain": "Compare how Monera lacks a true nucleus, Protista contains single-celled eukaryotes, and Fungi act as nature's recyclers with chitin walls.",
+              "timing_and_cue": "Step 2: Compare cell walls and nutritional modes side by side.",
+              "easy_analogy": "Monera are raw factory workers, Protista are independent mini-units, and Fungi are recycling sanitation crews."
             },
             {
               "concept_title": "Five Classes of Kingdom Plantae: Evolutionary Conquest of Land (Table 12.3)",
@@ -238,9 +247,18 @@
               "search_image_query": "five classes plantae thallophyta bryophyta angiosperms",
               "search_video_query": "animated short video classification of plants class 9",
               "diagram_type": "table",
-              "what_to_make": "Progressive evolutionary table (Table 12.3) across Thallophyta, Bryophyta, Pteridophyta, Gymnosperms, and Angiosperms showing Body Differentiation, Vascular Tissue (Xylem/Phloem), Water Needed for Fertilisation?, Seeds/Fruits, and Example."
+              "what_to_make": "Progressive evolutionary table (Table 12.3) across Thallophyta, Bryophyta, Pteridophyta, Gymnosperms, and Angiosperms showing Body Differentiation, Vascular Tissue (Xylem/Phloem), Water Needed for Fertilisation?, Seeds/Fruits, and Example.",
+              "diagram_title": "Plantae Evolutionary Progression Table",
+              "what_to_explain": "Trace how plants gradually conquered land by developing vascular tissue, roots, and eventually seeds protected inside fruits.",
+              "timing_and_cue": "Step 3: Walk through the table columns from algae to flowering plants.",
+              "easy_analogy": "Upgrading a transport network from walking paths to bullet trains and express highways."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a massive kirana store sorts items into distinct shelves for pulses, spices, and soaps instead of throwing everything in one pile, scientists sort living organisms into kingdoms to make sense of Earth's massive biodiversity. Without this sorting, studying millions of species would feel like searching for a single grain of rice in a giant godown!",
+            "simple_rule_of_thumb": "From single-celled bacteria to towering trees, classification follows evolutionary complexity and cell structure.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -340,7 +358,11 @@
               "search_image_query": "invertebrate phyla porifera to echinodermata table",
               "search_video_query": "animated short video animal kingdom invertebrate phyla",
               "diagram_type": "table",
-              "what_to_make": "Master Fig. 12.16 table across all 8 invertebrate phyla: Habitat, Organisation (Cellular → Tissue → Organ → Organ System), Key Hallmark (pores, tentacles, flat bilateral, 2 openings, segments, jointed legs+exoskeleton, soft+shell, spiny CaCO₃ endoskeleton), and Example."
+              "what_to_make": "Master Fig. 12.16 table across all 8 invertebrate phyla: Habitat, Organisation (Cellular → Tissue → Organ → Organ System), Key Hallmark (pores, tentacles, flat bilateral, 2 openings, segments, jointed legs+exoskeleton, soft+shell, spiny CaCO₃ endoskeleton), and Example.",
+              "diagram_title": "Invertebrate Phyla Complexity Matrix",
+              "what_to_explain": "Notice how organization shifts from simple cells to complete organ systems across the eight invertebrate phyla.",
+              "timing_and_cue": "Step 1: List out the 8 phyla in evolutionary sequence.",
+              "easy_analogy": "Building a skyscraper floor by floor, adding plumbing, electrical wiring, and advanced security."
             },
             {
               "concept_title": "Protochordates, Five Vertebrate Classes & Structural Adaptations",
@@ -348,7 +370,11 @@
               "search_image_query": "chordata protochordata five vertebrate classes chart",
               "search_video_query": "animated short video vertebrates fish amphibians reptiles birds mammals",
               "diagram_type": "flowchart",
-              "what_to_make": "Chordata branching tree: Notochord Present → Protochordata (Amphioxus) vs Vertebrata (backbone) → Fish (gills/fins) | Amphibians | Reptiles | Birds (feathers/hollow bones) | Mammals (mammary glands)."
+              "what_to_make": "Chordata branching tree: Notochord Present → Protochordata (Amphioxus) vs Vertebrata (backbone) → Fish (gills/fins) | Amphibians | Reptiles | Birds (feathers/hollow bones) | Mammals (mammary glands).",
+              "diagram_title": "Chordata Branching Tree",
+              "what_to_explain": "See how chordates split into primitive protochordates and vertebrates, which further diversify into five major classes.",
+              "timing_and_cue": "Step 2: Draw the branching vertebrate tree and discuss respiratory adaptations.",
+              "easy_analogy": "Branching family tree of transportation from simple carts to modern airplanes and electric cars."
             },
             {
               "concept_title": "Taxonomic Hierarchy, Binomial Nomenclature, Fossils & Biodiversity Conservation",
@@ -356,9 +382,18 @@
               "search_image_query": "taxonomic hierarchy pyramid kingdom to species",
               "search_video_query": "animated short video taxonomic hierarchy binomial nomenclature",
               "diagram_type": "shape",
-              "what_to_make": "Inverted taxonomic pyramid (Fig. 12.17) narrowing from Kingdom (broadest) → Phylum → Class → Order → Family → Genus → Species (most specific) for Panthera tigris and Pisum sativum, plus binomial formatting checklist."
+              "what_to_make": "Inverted taxonomic pyramid (Fig. 12.17) narrowing from Kingdom (broadest) → Phylum → Class → Order → Family → Genus → Species (most specific) for Panthera tigris and Pisum sativum, plus binomial formatting checklist.",
+              "diagram_title": "Inverted Taxonomic Pyramid",
+              "what_to_explain": "Watch how the pyramid narrows from the broad kingdom down to the precise species level for Tiger and Pea.",
+              "timing_and_cue": "Step 3: Sketch the inverted taxonomic pyramid and write out binomial naming rules.",
+              "easy_analogy": "Locating a person by Country -> State -> City -> Street -> House Number."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a metro network maps out every single station from small local stops to massive interchange hubs, Kingdom Animalia arranges all creatures from simple sea sponges up to complex mammals.",
+            "simple_rule_of_thumb": "Animal complexity advances from simple pore-bearers to backboned vertebrates, organized neatly via binomial nomenclature.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

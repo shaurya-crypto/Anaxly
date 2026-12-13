@@ -24,7 +24,14 @@
           "Foreign Trade: Suez Canal (1869), Export Surplus & Drain of Wealth",
           "Demographic Profile (1881 Census, 1921 Transition) & Occupational Structure (70–75% Agri)"
         ],
-        "summary_60s": "Before British rule, India had an independent economy renowned for agriculture and world-famous handicrafts like Daccai Muslin. Two centuries of colonial rule transformed India into a supplier of raw materials and a consumer of British finished goods, yielding less than 2% annual growth in aggregate real output and just 0.5% in per capita output during the first half of the twentieth century. Agriculture (employing 85% of the population and 70–75% of the workforce) stagnated under the zamindari system, low technology, and commercialisation. Systematic de-industrialisation ruined handicrafts while modern industry (cotton in Maharashtra/Gujarat, jute in Bengal, TISCO in 1907) lacked a capital goods base. Foreign trade generated a large export surplus—intensified by the Suez Canal (1869)—that drained Indian wealth without bringing gold or silver. Social indicators were grim (literacy < 16%, female literacy ~7%, IMR 218 per thousand, life expectancy 32 years), and infrastructure like railways (1850) primarily served colonial military and trade interests.",
+        "summary_60s": [
+          "Before British rule, India had an independent economy renowned for agriculture and world-famous handicrafts like Daccai Muslin.",
+          "Two centuries of colonial rule transformed India into a supplier of raw materials and a consumer of British finished goods, yielding less than 2% annual growth in aggregate real output and just 0.5% in per capita output during the first half of the twentieth century.",
+          "Agriculture (employing 85% of the population and 70–75% of the workforce) stagnated under the zamindari system, low technology, and commercialisation.",
+          "Systematic de-industrialisation ruined handicrafts while modern industry (cotton in Maharashtra/Gujarat, jute in Bengal, TISCO in 1907) lacked a capital goods base.",
+          "Foreign trade generated a large export surplus—intensified by the Suez Canal (1869)—that drained Indian wealth without bringing gold or silver.",
+          "Social indicators were grim (literacy < 16%, female literacy ~7%, IMR 218 per thousand, life expectancy 32 years), and infrastructure like railways (1850) primarily served colonial military and trade interests."
+        ],
         "exam_blitz_questions": [
           {
             "question": "What was the sole purpose of British colonial rule in India, and how did it affect India's real output growth in the first half of the twentieth century?",
@@ -74,7 +81,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for long-distance travel/breaking barriers; 1 mark for commercialisation of agriculture and loss of village self-sufficiency."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Indian Economy on Eve of Independence\"] --> B[\"Module 1: Colonial Exploitation & Agriculture/Industry\"]\nA --> C[\"Module 2: Foreign Trade, Demographics & Infrastructure\"]\nB --> B1[\"Pre-British Independent Economy\"]\nB --> B2[\"Colonial Policies & National Income (< 2% growth)\"]\nB --> B3[\"Agricultural Stagnation & Zamindari\"]\nB --> B4[\"De-industrialisation & TISCO (1907)\"]\nC --> C1[\"Foreign Trade & Suez Canal (1869)\"]\nC --> C2[\"Drain of Indian Wealth\"]\nC --> C3[\"Demographics (1821 Year of Great Divide)\"]\nC --> C4[\"Occupational Structure & Infrastructure\"]"
       },
       "modules": [
         {
@@ -258,6 +266,108 @@
             "Name all five national income estimators and identify V.K.R.V. Rao as the most significant.",
             "Analyse the causes of agricultural stagnation (zamindari system, low technology, lack of irrigation/fertilisers, commercialisation).",
             "State the two-fold motive of de-industrialisation and trace the rise and shortfalls of modern industries (cotton, jute, TISCO 1907, missing capital goods)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a local kirana shop owner who was forced by a big corporate wholesaler to sell raw wheat dirt-cheap and buy back expensive machine-made biscuits. That is exactly how Britain squeezed pre-independent India's rich economy.",
+            "simple_rule_of_thumb": "Raw material supplier out, finished British goods in: growth under 2%!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Before British rule, India had an independent agrarian economy complemented by globally renowned handicraft industries (cotton and silk textiles, metal, and precious stone works), exemplified by Daccai Muslin (malmal shahi / malmal khas).",
+              "diagram_title": "Pre-British Indian Economy & Handicrafts",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Self-Sustaining Village Economy\"] --> B[\"Agriculture: Food & Cash Crops\"]\nA --> C[\"World-Renowned Handicrafts\"]\nC --> D[\"Daccai Muslin (Malmal Khas)\"]\nC --> E[\"Silk, Metal & Precious Stones\"]",
+              "what_to_explain": "Notice how India was completely self-reliant, famous globally for luxury textiles like Daccai Muslin before colonial interference.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a master artisan family selling handmade luxury sarees directly to global kings.",
+              "search_image_query": "Daccai Muslin Indian handicrafts historical textile",
+              "search_video_query": "animated short video Indian traditional handicrafts history"
+            },
+            {
+              "concept_title": "British colonial policies transformed India into a supplier of raw materials for British industries and a consumer of British finished goods, keeping aggregate real output growth below 2% and per capita output growth at 0.5% per year during the first half of the twentieth century.",
+              "diagram_title": "Colonial Exploitation & Slow Growth Rate",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing growth rates",
+              "what_to_explain": "Observe the flat, crawling national output growth line hovering stubbornly below 2% per annum.",
+              "timing_and_cue": "Step 1: Plot the stagnant output line on the board.",
+              "easy_analogy": "Like a car running on emergency reserve fuel, barely crawling at 10 kmph.",
+              "search_image_query": "economic growth chart stagnant trend line",
+              "search_video_query": "animated short video colonial economic exploitation India",
+              "interactive_math_formula": "y = 1.5",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1.5
+                    ],
+                    "to": [
+                      10,
+                      1.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "About 85% of India's population lived in villages and depended directly or indirectly on agriculture, yet the sector suffered stagnation and deterioration due to the zamindari system, low technology, lack of irrigation, and negligible fertiliser use.",
+              "diagram_title": "Agricultural Stagnation Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Agricultural Stagnation (85% Population)\"] --> B[\"Zamindari System (Intermediaries)\"]\nA --> C[\"Low Technology & No Fertilisers\"]\nA --> D[\"Lack of Irrigation Facilities\"]",
+              "what_to_explain": "See how the zamindari system extracted high revenues without investing anything back into the soil.",
+              "timing_and_cue": "Step 1: Map the vicious cycle of rural poverty.",
+              "easy_analogy": "Like a landlord taking heavy rent from a shop but never fixing the leaking roof.",
+              "search_image_query": "zamindari system agrarian distress colonial India",
+              "search_video_query": "animated short video agriculture stagnation British era"
+            },
+            {
+              "concept_title": "Commercialisation of agriculture shifted some farmers from food crops to cash crops used by British industries, failing to improve farmers' economic conditions while agriculture remained starved of investment in terracing, flood-control, drainage, and soil desalinisation.",
+              "diagram_title": "Commercialisation vs Food Crops",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table comparing Food Crops vs Cash Crops",
+              "what_to_explain": "Notice how cash crops fed British mills instead of putting food on Indian villagers' plates.",
+              "timing_and_cue": "Step 1: Draw the two-column comparison table.",
+              "easy_analogy": "Growing export coffee beans while your own children starve for milk.",
+              "search_image_query": "commercialisation of agriculture cash crops India",
+              "search_video_query": "animated short video commercial farming British India"
+            },
+            {
+              "concept_title": "The colonial government pursued a two-fold policy of systematic de-industrialisation: turning India into a raw material exporter and a captive market for cheap British manufactured goods, creating massive unemployment among artisans.",
+              "diagram_title": "Two-Fold De-Industrialisation Policy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Raw Materials from India\"] --> B[\"British Factories\"]\nB --> C[\"Cheap Machine-Made Goods\"]\nC --> D[\"Captive Indian Market\"]",
+              "what_to_explain": "Trace this loop: Indian raw materials went out, and cheap British goods flooded in, destroying local artisans.",
+              "timing_and_cue": "Step 1: Draw the trade loop on the board.",
+              "easy_analogy": "Replacing a local tailor with a giant automated clothing warehouse.",
+              "search_image_query": "deindustrialisation colonial India handicrafts ruin",
+              "search_video_query": "animated short video deindustrialisation in British India"
+            },
+            {
+              "concept_title": "Modern industry began slowly in the second half of the 19th century—cotton mills (Indians, Maharashtra & Gujarat) and jute mills (foreigners, Bengal)—followed by TISCO in 1907 and sugar, cement, and paper after WWII, but lacked a capital goods industry and had a very limited public sector.",
+              "diagram_title": "Emergence of Modern Industries",
+              "preferred_tool": "draw_table",
+              "diagram_type": "industry_table",
+              "what_to_make": "Table of Early Modern Industries",
+              "what_to_explain": "Review early industrial milestones like cotton, jute, and TISCO (1907), noting the complete absence of capital goods.",
+              "timing_and_cue": "Step 1: List the key industries and locations.",
+              "easy_analogy": "Building fancy consumer electronics stores without any factories to make microchips.",
+              "search_image_query": "TISCO Jamshedpur 1907 historic steel plant",
+              "search_video_query": "animated short video growth of modern industries British India"
+            }
           ]
         },
         {
@@ -442,6 +552,110 @@
             "State the 1881 census, 1921 demographic transition, and exact colonial social indicators (literacy < 16%, female literacy ~7%, IMR 218, life expectancy 32).",
             "Explain India's pre-independence occupational structure (70–75% agriculture, 10% manufacturing, 15–20% services) and its regional variations.",
             "Evaluate colonial infrastructure (railways 1850, roads, Coast Canal, telegraph, Tata Airlines 1932) and summarise India's economic challenges in 1947."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a bustling tea stall where you export all your best milk and tea leaves abroad, but your own family gets left with empty cups and massive repair bills for the delivery trucks.",
+            "simple_rule_of_thumb": "Massive export surplus built on domestic starvation and a drained treasury!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Restrictive colonial trade and tariff policies turned India into an exporter of primary products (raw silk, cotton, wool, sugar, indigo, jute) and an importer of finished consumer goods and light machinery from Britain.",
+              "diagram_title": "Composition of Foreign Trade",
+              "preferred_tool": "draw_table",
+              "diagram_type": "trade_table",
+              "what_to_make": "Table of Exports vs Imports under British Rule",
+              "what_to_explain": "See how India exported raw wealth and imported manufactured consumer products.",
+              "timing_and_cue": "Step 1: Structure the trade balance columns.",
+              "easy_analogy": "Selling raw gold bars to buy plastic toys.",
+              "search_image_query": "colonial foreign trade exports imports India",
+              "search_video_query": "animated short video foreign trade under British rule"
+            },
+            {
+              "concept_title": "Britain held monopoly control over more than half of India's foreign trade (the rest with China, Ceylon/Sri Lanka, and Persia/Iran), intensified by the opening of the Suez Canal in 1869.",
+              "diagram_title": "Direction of Trade & Suez Canal (1869)",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "image",
+              "what_to_make": "Suez Canal trade route map",
+              "what_to_explain": "Notice how the Suez Canal cut travel time between Britain and India, tightening colonial trade grip.",
+              "timing_and_cue": "Step 1: Display route map.",
+              "easy_analogy": "Like building a dedicated express highway straight from your locker to the thief's house.",
+              "search_image_query": "Suez Canal map historic trade route 1869",
+              "search_video_query": "animated short video Suez Canal impact on Indian trade"
+            },
+            {
+              "concept_title": "Colonial India generated a large export surplus, but it caused acute domestic scarcity of essential goods (food grains, clothes, kerosene), brought no gold or silver inflow, and financed British colonial office expenses, war expenses, and invisible imports—causing a drain of Indian wealth.",
+              "diagram_title": "The Drain of Wealth",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Export Surplus Generated\"] --> B[\"No Gold/Silver Inflow\"]\nB --> C[\"Used for British War & Admin Expenses\"]\nC --> D[\"Drain of Indian Wealth\"]",
+              "what_to_explain": "Trace how our export earnings never benefited India, instead funding British wars and bureaucracy.",
+              "timing_and_cue": "Step 1: Draw the wealth drain flowchart.",
+              "easy_analogy": "Earning a high salary but having all of it taken away as tax by an outside ruler.",
+              "search_image_query": "drain of wealth Dadabhai Naoroji colonial India",
+              "search_video_query": "animated short video drain of wealth theory India"
+            },
+            {
+              "concept_title": "India's first official census was held in 1881 (then every 10 years); 1921 marked the transition from the first to the second stage of demographic transition, with dismal social indicators (literacy < 16%, female literacy ~7%, IMR 218 per thousand, life expectancy 32 years).",
+              "diagram_title": "Demographic Profile & 1921 Milestone",
+              "preferred_tool": "draw_table",
+              "diagram_type": "demographic_table",
+              "what_to_make": "Table of Social Indicators around 1921",
+              "what_to_explain": "Observe the grim social indicators: life expectancy of just 32 years and infant mortality at 218.",
+              "timing_and_cue": "Step 1: Present the demographic indicators table.",
+              "easy_analogy": "A health report card showing extreme vulnerability and failing vital stats.",
+              "search_image_query": "demographic transition 1921 census India",
+              "search_video_query": "animated short video demographic profile colonial India"
+            },
+            {
+              "concept_title": "Occupational structure remained stagnant with 70–75% of the workforce in agriculture, 10% in manufacturing, and 15–20% in services, though Madras Presidency, Bombay, and Bengal saw a shift away from agriculture while Orissa, Rajasthan, and Punjab saw agricultural share rise.",
+              "diagram_title": "Occupational Structure Breakdown",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart of sectoral workforce distribution",
+              "what_to_explain": "Look at the overwhelming majority stuck in agriculture at 75%, showing zero structural transformation.",
+              "timing_and_cue": "Step 1: Draw the sectoral percentage bars.",
+              "easy_analogy": "A cricket team where 10 players are all opening batsmen and nobody handles bowling.",
+              "search_image_query": "occupational structure colonial India pie chart",
+              "search_video_query": "animated short video occupational structure British India",
+              "interactive_math_formula": "y = x",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Agriculture",
+                    "value": 73
+                  },
+                  {
+                    "label": "Services",
+                    "value": 17
+                  },
+                  {
+                    "label": "Manufacturing",
+                    "value": 10
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  100
+                ]
+              }
+            },
+            {
+              "concept_title": "Infrastructure (roads, railways in 1850, waterways, electric telegraph, ports, Tata Airlines in 1932) was built to serve colonial military and commercial interests; railways enabled long-distance travel but fostered agricultural commercialisation and broke village self-sufficiency.",
+              "diagram_title": "Colonial Infrastructure & Railways (1850)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Colonial Infrastructure (Railways 1850)\"] --> B[\"Military Mobility\"]\nA --> C[\"Raw Material Transport\"]\nA --> D[\"Broke Village Self-Sufficiency\"]",
+              "what_to_explain": "Understand that railways weren't built for public welfare, but to extract resources faster and move troops.",
+              "timing_and_cue": "Step 1: Map the dual motives of railway expansion.",
+              "easy_analogy": "Laying high-speed tracks directly from a diamond mine to the port.",
+              "search_image_query": "historic Indian railways colonial period 1850",
+              "search_video_query": "animated short video railways and infrastructure British India"
+            }
           ]
         }
       ]

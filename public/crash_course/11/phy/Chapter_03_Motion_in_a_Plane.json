@@ -89,7 +89,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Physical Quantities))\n    Scalars\n      Magnitude and Unit Only\n      Ordinary Algebra Rules\n      Distance Speed Mass Temperature Work\n    Vectors\n      Magnitude and Direction\n      Obey Triangle Law of Addition\n      Displacement Velocity Acceleration Force\n      Equal Vectors Same Magnitude & Direction\n      Null Vector Zero Magnitude Arbitrary Direction",
               "what_to_explain": "Contrast ordinary algebraic rules for scalars against geometric/component rules required for vectors.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Mass is like your body weight (scalar), while wind velocity tells you both how fast and which way the breeze blows (vector).",
+              "search_image_query": "scalars and vectors comparison physics",
+              "search_video_query": "animated short video scalars and vectors"
             },
             {
               "concept_title": "Graphical Addition & Subtraction (Triangle & Parallelogram Laws)",
@@ -99,7 +103,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  V[\"Given Vectors A and B\"] --> M1[\"Triangle Method: Place Tail of B at Head of A\"]\n  V --> M2[\"Parallelogram Method: Place Tails of A and B at Origin O\"]\n  M1 --> R[\"Resultant R = A + B\"]\n  M2 --> R\n  V --> SUB[\"Subtraction: Reverse B to -B, then R₂ = A + (-B)\"]",
               "what_to_explain": "Show that both graphical constructions yield the exact same resultant vector R, and subtraction is simply adding the reversed vector −B.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Show head-to-tail assembly clearly",
+              "easy_analogy": "Walking two legs of a journey: walking 3 km North then 4 km East is equivalent to one direct diagonal walk.",
+              "search_image_query": "triangle and parallelogram law of vectors",
+              "search_video_query": "animated short video vector addition graphical"
             },
             {
               "concept_title": "Rectangular Resolution & Analytical Vector Addition (Law of Cosines)",
@@ -109,7 +117,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  A[\"Vector A (A, θ₁) and Vector B (B, θ₂)\"] --> C[\"Resolve: Aₓ = A cos θ₁, Aᵧ = A sin θ₁\"]\n  C --> S[\"Sum Components: Rₓ = Aₓ + Bₓ, Rᵧ = Aᵧ + Bᵧ\"]\n  S --> M[\"Magnitude: R = √(Rₓ² + Rᵧ²) = √(A² + B² + 2AB cos θ)\"]\n  S --> D[\"Direction: tan α = Rᵧ ÷ Rₓ = (B sin θ) ÷ (A + B cos θ)\"]",
               "what_to_explain": "Connect rectangular component summation directly to the Law of Cosines magnitude and direction formulas.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Break down into orthogonal components",
+              "easy_analogy": "Resolving a vector into components is like splitting your travel distance into direct North and East road grids.",
+              "search_image_query": "rectangular resolution of vectors",
+              "search_video_query": "animated short video vector resolution components"
             }
           ],
           "textbook_definitions": [
@@ -210,7 +222,12 @@
             "How do you prove that vector addition is commutative using the parallelogram method?",
             "What are the rectangular components of a vector of magnitude 10 units making an angle of 30° with the positive x-axis?"
           ],
-          "success_criteria": "Student resolves vectors into î, ĵ, k̂ components and computes resultant magnitude and angle using the Law of Cosines and Sines."
+          "success_criteria": "Student resolves vectors into î, ĵ, k̂ components and computes resultant magnitude and angle using the Law of Cosines and Sines.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking diagonally across a square courtyard instead of taking two sides; your net displacement cuts straight through like a shortcut across a chai shop terrace. Just like a UPI transaction requires both the amount and the recipient's UPI ID, a vector needs both magnitude and direction to make complete physical sense.",
+            "simple_rule_of_thumb": "Scalars have size only, vectors have both size and direction.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -235,9 +252,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  P[\"2D Motion: r(t) = x(t)î + y(t)ĵ\"] --> X[\"Horizontal Axis (x): x = x₀ + v₀ₓt + ½aₓt²\"]\n  P --> Y[\"Vertical Axis (y): y = y₀ + v₀ᵧt + ½aᵧt²\"]\n  X --> T[\"Shared Parameter: Time t links x and y\"]\n  Y --> T\n  T --> V[\"Speed v = √(vₓ² + vᵧ²), Angle tan θ = vᵧ ÷ vₓ\"]",
+              "what_to_make": "flowchart TD\n  P[\"2D Motion: r(\"t\") = x(\"t\")î + y(\"t\")ĵ\"] --> X[\"Horizontal Axis (x): x = x₀ + v₀ₓt + ½aₓt²\"]\n  P --> Y[\"Vertical Axis (y): y = y₀ + v₀ᵧt + ½aᵧt²\"]\n  X --> T[\"Shared Parameter: Time t links x and y\"]\n  Y --> T\n  T --> V[\"Speed v = √(vₓ² + vᵧ²), Angle tan θ = vᵧ ÷ vₓ\"]",
               "what_to_explain": "Show how any 2D constant-acceleration problem splits into two independent 1D equations coupled solely by time t.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Emphasize time as the common thread",
+              "easy_analogy": "Dropping a coin inside a moving train: it falls straight down relative to you while moving forward with the train.",
+              "search_image_query": "independence of horizontal and vertical motion",
+              "search_video_query": "animated short video 2d kinematics motion in plane"
             },
             {
               "concept_title": "Projectile Motion: Parabolic Trajectory Proof",
@@ -294,7 +315,11 @@
                   }
                 ],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 2: Plot the parabola and mark key peak points",
+              "easy_analogy": "Water spraying from a garden hose forms the exact same graceful parabolic curve.",
+              "search_image_query": "projectile motion parabolic path graph",
+              "search_video_query": "animated short video projectile motion trajectory"
             },
             {
               "concept_title": "Time of Flight, Maximum Height & Horizontal Range (Complementary Angles)",
@@ -304,7 +329,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Projectile Formula Matrix))\n    Time of Max Height\n      t_m = v₀ sin θ₀ ÷ g (where vᵧ = 0)\n    Total Time of Flight\n      T_f = 2v₀ sin θ₀ ÷ g = 2 t_m\n    Maximum Height\n      h_m = v₀² sin² θ₀ ÷ (2g) (Max at 90°)\n    Horizontal Range\n      R = v₀² sin 2θ₀ ÷ g (Max at 45°)\n      Equal Range for Complementary Angles (45° ± α)",
               "what_to_explain": "Compare the four projectile formulas side by side, highlighting why complementary angles (45° + α) and (45° − α) give identical ranges.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Summarize formula shortcuts for competitive exams",
+              "easy_analogy": "Throwing a javelin at different angles to maximize your throw distance.",
+              "search_image_query": "projectile range complementary angles",
+              "search_video_query": "animated short video projectile time of flight range"
             }
           ],
           "textbook_definitions": [
@@ -472,7 +501,12 @@
             "A cricketer throws a ball to a maximum horizontal distance of 100 m. How high above the ground can he throw the same ball?",
             "At what angle between velocity and acceleration vectors does a projectile move at its highest point?"
           ],
-          "success_criteria": "Student derives parabolic trajectory, T_f, h_m, and R and solves constrained projectile problems accurately."
+          "success_criteria": "Student derives parabolic trajectory, T_f, h_m, and R and solves constrained projectile problems accurately.",
+          "easy_intuition": {
+            "everyday_hook": "When a batsman hits a six at the cricket stadium, the ball travels forward horizontally while rising and falling vertically under gravity. These two motions happen independently at the same time, exactly like playing two video game inputs simultaneously on your joystick.",
+            "simple_rule_of_thumb": "Horizontal and vertical motions in a projectile are completely independent.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -499,7 +533,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Uniform Circular Motion))\n    Angular Quantities\n      Angular Speed ω = Δθ ÷ Δt (rad s⁻¹)\n      Time Period T = 2π ÷ ω (s)\n      Frequency ν = 1 ÷ T = ω ÷ (2π) (Hz)\n    Linear Relations\n      Linear Speed v = ωR = 2πRν (m s⁻¹)\n      Direction Tangential to Circle\n    Centripetal Acceleration\n      a_c = v² ÷ R = ω²R = 4π²ν²R\n      Direction Always Radially Inward",
               "what_to_explain": "Connect angular frequency ω and frequency ν directly to linear speed v and centripetal acceleration a_c.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Link angular speed omega with linear speed v",
+              "easy_analogy": "A ceiling fan blade: points near the hub move slowly while tips move fast, but both complete one rotation in the exact same time.",
+              "search_image_query": "uniform circular motion angular velocity",
+              "search_video_query": "animated short video uniform circular motion kinematics"
             },
             {
               "concept_title": "Derivation of Centripetal Acceleration a_c = v² ÷ R = ω²R",
@@ -507,9 +545,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  G[\"Position Triangle CPP' (sides R, R, Δr) & Velocity Triangle GHI (sides v, v, Δv)\"] --> S[\"Both isosceles triangles share angle Δθ -> Similar Triangles\"]\n  S --> R[\"|Δv| ÷ v = |Δr| ÷ R -> |Δv| = (v ÷ R)|Δr|\"]\n  R --> L[\"Divide by Δt and take limit Δt -> 0: |a| = (v ÷ R) lim(|Δr| ÷ Δt)\"]\n  L --> F[\"Since lim(|Δr| ÷ Δt) = v, a_c = v² ÷ R = ω²R (directed towards centre)\"]",
+              "what_to_make": "flowchart TD\n  G[\"Position Triangle CPP' (sides R, R, Δr) & Velocity Triangle GHI (sides v, v, Δv)\"] --> S[\"Both isosceles triangles share angle Δθ -> Similar Triangles\"]\n  S --> R[\"|Δv| ÷ v = |Δr| ÷ R -> |Δv| = (v ÷ R)|Δr|\"]\n  R --> L[\"Divide by Δt and take limit Δt -> 0: |a| = (v ÷ R) lim(\"|Δr| ÷ Δt\")\"]\n  L --> F[\"Since lim(\"|Δr| ÷ Δt\") = v, a_c = v² ÷ R = ω²R (directed towards centre)\"]",
               "what_to_explain": "Walk through the similarity of position triangle CPP' and velocity triangle GHI to derive a_c = v² ÷ R without calculus.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Walk through similar triangle ratios step by step",
+              "easy_analogy": "Swirling a stone tied to a string in a circle: your hand pulls inward continuously to bend the stone's path.",
+              "search_image_query": "derivation of centripetal acceleration",
+              "search_video_query": "animated short video centripetal acceleration derivation"
             },
             {
               "concept_title": "Vector Nature of Velocity and Centripetal Acceleration in UCM",
@@ -519,7 +561,11 @@
               "mermaid_kind": "quadrantChart",
               "what_to_make": "quadrantChart\n  title Magnitude vs Direction Behaviour in Uniform Circular Motion\n  x-axis \"Direction Changes Continuously\" --> \"Direction Fixed\"\n  y-axis \"Magnitude Varies\" --> \"Magnitude Constant\"\n  quadrant-1 \"Speed v & Angular Velocity ω (Constant Scalar / Axial Vector)\"\n  quadrant-2 \"Velocity v & Centripetal Accel a_c (Changing Vectors)\"\n  quadrant-3 \"Non-Uniform Circular Tangential Accel\"\n  quadrant-4 \"Rectilinear Uniform Acceleration\"",
               "what_to_explain": "Clarify why uniform circular motion is accelerated motion even though speed is constant, and why kinematic equations for constant acceleration do NOT apply.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Contrast constant speed with changing velocity vectors",
+              "easy_analogy": "Driving a car around a smooth roundabout at a steady 40 km/h: your speedometer doesn't move, but the steering wheel is constantly turned.",
+              "search_image_query": "velocity and acceleration in circular motion",
+              "search_video_query": "animated short video vector nature of circular motion"
             }
           ],
           "textbook_definitions": [
@@ -619,7 +665,12 @@
             "If the radius of a circular path is doubled while keeping angular speed constant, how does centripetal acceleration change?",
             "Why do the kinematic equations of uniform acceleration fail for uniform circular motion?"
           ],
-          "success_criteria": "Student derives a_c = v² ÷ R and computes ω, v, and a_c in uniform circular motion problems."
+          "success_criteria": "Student derives a_c = v² ÷ R and computes ω, v, and a_c in uniform circular motion problems.",
+          "easy_intuition": {
+            "everyday_hook": "When riding a merry-go-round at an amusement park, your speedometer might read a constant value, but you feel pushed outward because your direction is constantly changing. That pull toward the center is centripetal acceleration keeping you on track.",
+            "simple_rule_of_thumb": "Constant speed in a circle still requires an inward acceleration.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

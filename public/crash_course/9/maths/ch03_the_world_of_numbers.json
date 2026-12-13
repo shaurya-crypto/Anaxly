@@ -122,7 +122,8 @@
               "Denominator 10³ = 1000 gives exactly 3 decimal places (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Real Numbers ℝ\"] --> B[\"Rational Numbers ℚ\"]\n  A --> C[\"Irrational Numbers I\"]\n  B --> D[\"Integers ℤ\"]\n  D --> E[\"Natural Numbers ℕ\"]\n  B --> F[\"Fractions p ÷ q\"]\n  C --> G[\"Square Root Spiral & Pi\"]"
       },
       "modules": [
         {
@@ -255,7 +256,11 @@
               "search_image_query": "brahmagupta integer rules zero fortune debt",
               "search_video_query": "brahmagupta rules of zero and negative numbers",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw 3-column table [Brahmagupta's Law, Symbolic Form, Example] covering Dhana + Dhana, Riṇa + Riṇa, Subtracting Zero, Riṇa × Dhana, and Riṇa × Riṇa = Dhana ((−3) × (−4) = +12)."
+              "what_to_make": "Draw 3-column table [Brahmagupta's Law, Symbolic Form, Example] covering Dhana + Dhana, Riṇa + Riṇa, Subtracting Zero, Riṇa × Dhana, and Riṇa × Riṇa = Dhana ((−3) × (−4) = +12).",
+              "diagram_title": "Brahmagupta's Operations Table",
+              "what_to_explain": "We summarize Brahmagupta's ancient rules where debt times debt turns into a positive fortune.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Clearing two separate debts leaves you richer."
             },
             {
               "concept_title": "Rational Number Laws, Co-Prime Form & Number Line Plotting",
@@ -263,7 +268,33 @@
               "search_image_query": "rational numbers plotted on number line fractions",
               "search_video_query": "representing rational numbers on number line class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw horizontal number line from −2 to 3 divided into quarters; mark and label −5 ÷ 4, −3 ÷ 4, 0, 1 ÷ 4, 1 ÷ 2, 3 ÷ 4, 1, 3 ÷ 2, and 9 ÷ 4 = 2¼ matching Fig. 3.6."
+              "what_to_make": "Draw horizontal number line from −2 to 3 divided into quarters; mark and label −5 ÷ 4, −3 ÷ 4, 0, 1 ÷ 4, 1 ÷ 2, 3 ÷ 4, 1, 3 ÷ 2, and 9 ÷ 4 = 2¼ matching Fig. 3.6.",
+              "diagram_title": "Rational Number Line",
+              "what_to_explain": "Notice how fractions sit snugly between integers on our continuous number line.",
+              "timing_and_cue": "Step 2: Plot fractions carefully on the chalkboard ruler.",
+              "easy_analogy": "Dividing a single chocolate bar equally among friends.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  3
+                ],
+                "range": [
+                  -1,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Absolute Value & Density of Rational Numbers",
@@ -271,9 +302,40 @@
               "search_image_query": "density of rational numbers average midpoint number line",
               "search_video_query": "finding rational numbers between two rational numbers class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw zoomed number line from 1 to 2 showing midpoint 3 ÷ 2 = (1 + 2) ÷ 2, then midpoint 5 ÷ 4 = (1 + 3 ÷ 2) ÷ 2, plus a separate distance bracket from −4 to 3 labeled |−4 − 3| = 7 (Figs. 3.8 & 3.9)."
+              "what_to_make": "Draw zoomed number line from 1 to 2 showing midpoint 3 ÷ 2 = (1 + 2) ÷ 2, then midpoint 5 ÷ 4 = (1 + 3 ÷ 2) ÷ 2, plus a separate distance bracket from −4 to 3 labeled |−4 − 3| = 7 (Figs. 3.8 & 3.9).",
+              "diagram_title": "Zoomed Midpoint Density Graph",
+              "what_to_explain": "Between any two fractions, we can always find another fraction right in the middle!",
+              "timing_and_cue": "Step 3: Zoom into the gap between 1 and 2.",
+              "easy_analogy": "Zooming into Google Maps where every street splits into smaller lanes.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  -1,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine your kirana shop ledger where credit is like a negative sign (riṇa) and cash in hand is positive (dhana). Paying off your debt is just like multiplying two negatives to get a positive fortune!",
+            "simple_rule_of_thumb": "Like signs give positive, unlike signs give negative.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -427,7 +489,11 @@
               "search_image_query": "unit square diagonal root 2 pythagoras",
               "search_video_query": "irrational numbers unit square diagonal class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw unit square of side 1 × 1 (Fig. 3.10) with diagonal labeled d = √(1² + 1²) = √2, right-angle mark at bottom-right corner."
+              "what_to_make": "Draw unit square of side 1 × 1 (Fig. 3.10) with diagonal labeled d = √(1² + 1²) = √2, right-angle mark at bottom-right corner.",
+              "diagram_title": "Baudhāyana Unit Square",
+              "what_to_explain": "Using Pythagoras theorem, the diagonal of a unit square gives us our very first irrational length.",
+              "timing_and_cue": "Step 1: Sketch the 1 by 1 square on the grid.",
+              "easy_analogy": "The straight-line distance cutting across a square courtyard."
             },
             {
               "concept_title": "Proof by Contradiction for √2, √3, and √5",
@@ -435,7 +501,11 @@
               "search_image_query": "proof by contradiction root 2 flowchart",
               "search_video_query": "proof that root 2 is irrational class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw 6-step vertical flowchart matching p. 55 chalkboard: [Assume √2 is rational] → [√2 = p ÷ q, co-prime] → [p² = 2q²] → [p is even, p = 2k] → [q² = 2k², q is even] → [Common factor 2: Contradiction!]."
+              "what_to_make": "Draw 6-step vertical flowchart matching p. 55 chalkboard: [Assume √2 is rational] → [√2 = p ÷ q, co-prime] → [p² = 2q²] → [p is even, p = 2k] → [q² = 2k², q is even] → [Common factor 2: Contradiction!].",
+              "diagram_title": "Contradiction Proof Flowchart",
+              "what_to_explain": "We assume it is rational, follow the logic until it breaks, proving it must be irrational!",
+              "timing_and_cue": "Step 2: Step through the contradiction argument line by line.",
+              "easy_analogy": "Catching a liar by showing their story traps them in a logical loop."
             },
             {
               "concept_title": "Compass Construction of √n & The Square Root Spiral",
@@ -443,7 +513,43 @@
               "search_image_query": "square root spiral construction number line",
               "search_video_query": "constructing square root spiral and root 2 class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot number line construction (Fig. 3.11) with O(0, 0), A(1, 0), B(1, 1), segment OB = √2, and circular arc from B(1, 1) to P(1.414, 0), plus next perpendicular leg of length 1 at B to show √3."
+              "what_to_make": "Plot number line construction (Fig. 3.11) with O(0, 0), A(1, 0), B(1, 1), segment OB = √2, and circular arc from B(1, 1) to P(1.414, 0), plus next perpendicular leg of length 1 at B to show √3.",
+              "diagram_title": "Square Root Spiral Graph",
+              "what_to_explain": "Watch how stacking right triangles builds a beautiful spiral shell of square roots.",
+              "timing_and_cue": "Step 3: Swing the compass arc down to the number line.",
+              "easy_analogy": "A snail shell growing outward step by geometric step.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Irrationality of π & Mādhava's Infinite Series",
@@ -451,9 +557,18 @@
               "search_image_query": "real number line rational irrational pi",
               "search_video_query": "madhava infinite series for pi history",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create 3-column table [Partial Sum of Mādhava Series 4(1 − 1÷3 + ...), Exact Fraction, Decimal Approximation] for 1, 2, 3, 4 terms comparing convergence toward π ≈ 3.14159."
+              "what_to_make": "Create 3-column table [Partial Sum of Mādhava Series 4(1 − 1÷3 + ...), Exact Fraction, Decimal Approximation] for 1, 2, 3, 4 terms comparing convergence toward π ≈ 3.14159.",
+              "diagram_title": "Madhava Pi Convergence Table",
+              "what_to_explain": "Ancient Indian astronomer Madhava used endless sums to pin down the elusive value of pi.",
+              "timing_and_cue": "Step 4: Examine how each extra term closes in on 3.14159.",
+              "easy_analogy": "Dropping pebbles closer and closer to the center of a target."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of cutting a square floor tiles diagonally; the diagonal refuses to be measured with a neat whole-number scale, stretching on forever like an unbreakable thread.",
+            "simple_rule_of_thumb": "Not every length can be written as a simple fraction.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -539,7 +654,7 @@
               "visual_cue": {
                 "tool": "plot_mathematical_graph",
                 "title": "Prime-Factor Scaling (18÷125 = 144÷1000) & Sum of Squares x² + y² + z² = 0",
-                "formula": "x^2",
+                "formula": "x²",
                 "points": "Origin(0, 0)",
                 "what": "Plot y = x² ≥ 0 highlighting minimum (0, 0) showing why x² + y² + z² = 0 forces x = y = z = 0."
               }
@@ -602,7 +717,11 @@
               "search_image_query": "terminating repeating decimal decision flowchart",
               "search_video_query": "predicting terminating and repeating decimals class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw decision flowchart: [Reduce p ÷ q to lowest terms] → [Prime factorise q] → [Only 2s and/or 5s?] → Yes: [Terminating, max(m,n) decimal places] | No: [Non-terminating Repeating]."
+              "what_to_make": "Draw decision flowchart: [Reduce p ÷ q to lowest terms] → [Prime factorise q] → [Only 2s and/or 5s?] → Yes: [Terminating, max(m,n) decimal places] | No: [Non-terminating Repeating].",
+              "diagram_title": "Decimal Classification Flowchart",
+              "what_to_explain": "We inspect the bottom number's prime factors to predict its decimal future instantly.",
+              "timing_and_cue": "Step 1: Check prime factors before doing long division.",
+              "easy_analogy": "Checking ticket gates at a metro station to see who passes and who loops back."
             },
             {
               "concept_title": "Converting Pure & General Repeating Decimals to p ÷ q",
@@ -610,7 +729,11 @@
               "search_image_query": "converting repeating decimals to fractions table",
               "search_video_query": "convert repeating decimals to p by q form class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create Summary Conversion Table from pp. 60–61 with columns [Decimal Type, Multiplier Strategy, Subtraction Step, Worked Example] covering Pure Repeating (0.45̄ → 5÷11) and General Repeating (2.357̄ → 1061÷450)."
+              "what_to_make": "Create Summary Conversion Table from pp. 60–61 with columns [Decimal Type, Multiplier Strategy, Subtraction Step, Worked Example] covering Pure Repeating (0.45̄ → 5÷11) and General Repeating (2.357̄ → 1061÷450).",
+              "diagram_title": "Decimal Conversion Summary Table",
+              "what_to_explain": "Multiply by powers of 10 and subtract to wash away the repeating tail.",
+              "timing_and_cue": "Step 2: Line up the decimal places so the tails cancel out.",
+              "easy_analogy": "Flushing away recurring echoes in a hollow tunnel."
             },
             {
               "concept_title": "Cyclic Numbers (1 ÷ 7) & Non-Uniqueness (0.9̄ = 1)",
@@ -618,7 +741,11 @@
               "search_image_query": "cyclic number 142857 multiples pattern chart",
               "search_video_query": "magic of cyclic number 142857 fraction one seventh",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw 2-column table showing 142857 × 1 = 142857 through 142857 × 6 = 857142, highlighting the circular digit shift (1 → 4 → 2 → 8 → 5 → 7)."
+              "what_to_make": "Draw 2-column table showing 142857 × 1 = 142857 through 142857 × 6 = 857142, highlighting the circular digit shift (1 → 4 → 2 → 8 → 5 → 7).",
+              "diagram_title": "Cyclic Numbers Table",
+              "what_to_explain": "The digits rotate in a magical circle when multiplied, never losing their sequence.",
+              "timing_and_cue": "Step 3: Watch the same six digits dance around in a circle.",
+              "easy_analogy": "A merry-go-round where people change seats but stay in the same order."
             },
             {
               "concept_title": "Real Numbers Hierarchy (ℕ, ℤ, ℚ, I, ℝ) & Classifying Decimals",
@@ -626,9 +753,18 @@
               "search_image_query": "real numbers nested diagram rational irrational",
               "search_video_query": "classification of real numbers venn diagram class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw nested box diagram matching Fig. 3.13: Outer box Real Numbers (ℝ) split into left box Irrationals (−√17, √2, √3, π, e) and right box Rationals (ℚ: −5÷6, 2÷3, 7.92) containing Integers (ℤ: −15, 0, −99) containing Natural Numbers (ℕ: 1, 2, 4, 5)."
+              "what_to_make": "Draw nested box diagram matching Fig. 3.13: Outer box Real Numbers (ℝ) split into left box Irrationals (−√17, √2, √3, π, e) and right box Rationals (ℚ: −5÷6, 2÷3, 7.92) containing Integers (ℤ: −15, 0, −99) containing Natural Numbers (ℕ: 1, 2, 4, 5).",
+              "diagram_title": "Real Number Hierarchy Nested Boxes",
+              "what_to_explain": "Every number we have ever used fits snugly inside this grand Russian doll of real numbers.",
+              "timing_and_cue": "Step 4: Draw the big real numbers house enclosing all smaller families.",
+              "easy_analogy": "Russian nesting dolls where each smaller toy fits completely inside the next."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you divide a 10 rupee note among 3 friends, your calculator screen shows an endless parade of 3s repeating forever like a looped song.",
+            "simple_rule_of_thumb": "If the denominator's prime factors are only 2 or 5, the decimal stops; otherwise, it loops forever.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -89,7 +89,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Rigid Body Motion))\n    Not Pivoted or Fixed\n      Pure Translation (All particles have same velocity v)\n      Combination of Translation + Rotation (e.g. Rolling cylinder)\n    Pivoted or Fixed\n      Fixed Axis Rotation (e.g. Ceiling fan, potter's wheel)\n      Fixed Point Rotation (e.g. Spinning top precession)",
               "what_to_explain": "Use this taxonomy to distinguish pure translation (equal velocity for every particle) from fixed-axis rotation (equal angular velocity ω).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A bicycle wheel moving down the road combines linear motion and rotation.",
+              "search_image_query": "rigid body motion types diagram",
+              "search_video_query": "animated short video rigid body motion translation rotation"
             },
             {
               "concept_title": "Position of Centre of Mass (Two-Particle, Multi-Particle & Laminae)",
@@ -99,7 +103,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  O[\"Choose Convenient Origin (0, 0)\"] --> S[\"Subdivide Composite Body into Symmetric Parts\"]\n  S --> C[\"Locate Individual CMs (xᵢ, yᵢ) & Masses mᵢ\"]\n  C --> F[\"X = ∑mᵢxᵢ ÷ ∑mᵢ, Y = ∑mᵢyᵢ ÷ ∑mᵢ\"]",
               "what_to_explain": "Show how composite laminae like an L-shaped plate reduce to three point masses at the geometric centres of constituent squares.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Walk through coordinate splitting",
+              "easy_analogy": "Balancing a seesaw with multiple kids sitting at different distances from the pivot.",
+              "search_image_query": "centre of mass calculation formula",
+              "search_video_query": "animated short video centre of mass derivation"
             },
             {
               "concept_title": "Motion of Centre of Mass (M A = F_ext) & Momentum Conservation",
@@ -109,7 +117,11 @@
               "mermaid_kind": "sequenceDiagram",
               "what_to_make": "sequenceDiagram\n  participant P1 as Particle 1 (m₁)\n  participant P2 as Particle 2 (m₂)\n  participant CM as Centre of Mass (M = m₁ + m₂)\n  P1->>P2: Internal force F₂₁\n  P2->>P1: Equal & opposite F₁₂ = -F₂₁ (Cancels in sum!)\n  Note over CM: Only External Forces Survive: M A_CM = F_ext\n  Note over CM: If F_ext = 0 -> P = M V_CM = Constant",
               "what_to_explain": "Illustrate why internal forces cancel pairwise by Newton's third law, leaving CM motion governed strictly by F_ext.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Show force cancellation clearly",
+              "easy_analogy": "People pushing each other inside a stationary bus cannot make the bus move forward.",
+              "search_image_query": "motion of centre of mass external force",
+              "search_video_query": "animated short video motion of centre of mass physics"
             }
           ],
           "textbook_definitions": [
@@ -238,7 +250,12 @@
             "A child runs back and forth on a trolley moving uniformly on a frictionless floor. Does the speed of the CM of the (trolley + child) system change? Why?",
             "Locate the centre of mass of a uniform triangular lamina."
           ],
-          "success_criteria": "Student locates the CM of discrete and composite bodies and applies M A_CM = F_ext to isolated systems."
+          "success_criteria": "Student locates the CM of discrete and composite bodies and applies M A_CM = F_ext to isolated systems.",
+          "easy_intuition": {
+            "everyday_hook": "When you spin a cricket bat in the air, all its parts move differently, but one special point inside it travels in a smooth, predictable parabolic arc just like a single stone thrown in the air. That special point is the Centre of Mass, where we can pretend the entire bat's weight is packed!",
+            "simple_rule_of_thumb": "Treat the whole system's mass as concentrated at the Centre of Mass obeying M A_CM = F_ext.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -266,7 +283,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Vector Product c = a × b))\n    Magnitude & Direction\n      |c| = ab sin θ (0° ≤ θ ≤ 180°)\n      Perpendicular to plane of a and b (Right-Hand Screw Rule)\n    Algebraic Properties\n      Anti-Commutative: a × b = -b × a\n      Distributive: a × (b + c) = a × b + a × c\n      Parallel Vectors: a × a = 0\n    Unit Vectors\n      î × î = ĵ × ĵ = k̂ × k̂ = 0\n      Cyclic Positive: î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ\n      Anti-Cyclic Negative: ĵ × î = -k̂",
               "what_to_explain": "Highlight anti-commutativity and the cyclic î → ĵ → k̂ wheel used in 3×3 determinant expansion.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Explain right-hand thumb rule",
+              "easy_analogy": "Rotating a screw clockwise drives it straight down into the wood.",
+              "search_image_query": "vector cross product right hand rule",
+              "search_video_query": "animated short video vector cross product physics"
             },
             {
               "concept_title": "Angular Velocity (v = ω × r) & Angular Acceleration (α = dω ÷ dt)",
@@ -276,7 +297,11 @@
               "mermaid_kind": "classDiagram",
               "what_to_make": "classDiagram\n  class LinearVectors {\n    +Displacement dr\n    +Velocity v = dr ÷ dt\n    +Acceleration a = dv ÷ dt\n    +Force F = dp ÷ dt\n    +Momentum p = m v\n  }\n  class RotationalVectors {\n    +Angular Displacement dθ\n    +Angular Velocity ω (v = ω × r)\n    +Angular Acceleration α = dω ÷ dt\n    +Torque τ = r × F\n    +Angular Momentum l = r × p\n  }\n  LinearVectors <|-- RotationalVectors : Cross-Product Mapping (r ×)",
               "what_to_explain": "Map every linear vector quantity to its rotational cross-product counterpart.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Map linear terms to rotational terms",
+              "easy_analogy": "Comparing a runner sprinting in a straight line to an athlete running on a running track curve.",
+              "search_image_query": "angular velocity and linear velocity relation",
+              "search_video_query": "animated short video angular velocity and acceleration"
             },
             {
               "concept_title": "Torque (τ = r × F), Angular Momentum (l = r × p) & dL ÷ dt = τ_ext",
@@ -286,7 +311,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  L[\"Define l = r × p\"] -->|\"Differentiate w.r.t. t\"| P[\"dl ÷ dt = (dr ÷ dt) × p + r × (dp ÷ dt)\"]\n  P --> Z[\"Since dr ÷ dt = v and p = mv, v × (mv) = 0\"]\n  P --> F[\"Since dp ÷ dt = F, second term = r × F = τ\"]\n  Z --> R[\"Result: dl ÷ dt = τ (and ∑ dL ÷ dt = τ_ext)\"]\n  F --> R",
               "what_to_explain": "Walk through the product-rule differentiation of r × p showing why (dr ÷ dt) × p vanishes identically.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Step through the derivative steps",
+              "easy_analogy": "Applying extra force on a spinning merry-go-round increases its spin rate.",
+              "search_image_query": "torque and angular momentum relation proof",
+              "search_video_query": "animated short video torque and angular momentum"
             }
           ],
           "textbook_definitions": [
@@ -420,7 +449,12 @@
             "How do you find the area of a triangle formed by two vectors a and b using the vector product?",
             "Verify that (î × ĵ) · k̂ = 1."
           ],
-          "success_criteria": "Student computes vector cross products, evaluates torque and angular momentum, and proves dL ÷ dt = τ_ext."
+          "success_criteria": "Student computes vector cross products, evaluates torque and angular momentum, and proves dL ÷ dt = τ_ext.",
+          "easy_intuition": {
+            "everyday_hook": "When you turn a tight bottle cap or open a heavy door, your push creates a turning effect that depends on both how hard you push and how far your hand is from the hinge.",
+            "simple_rule_of_thumb": "Torque is force times perpendicular distance: τ = rF sin θ.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -447,7 +481,11 @@
               "mermaid_kind": "quadrantChart",
               "what_to_make": "quadrantChart\n  title Translational vs Rotational Equilibrium States\n  x-axis \"∑F ≠ 0 (Translational Accel)\" --> \"∑F = 0 (Translational Equil)\"\n  y-axis \"∑τ ≠ 0 (Rotational Accel)\" --> \"∑τ = 0 (Rotational Equil)\"\n  quadrant-1 \"Full Mechanical Equilibrium (a = 0, α = 0)\"\n  quadrant-2 \"Partial Equil: Pure Translation (∑F ≠ 0, ∑τ = 0)\"\n  quadrant-3 \"General Accelerated Motion (∑F ≠ 0, ∑τ ≠ 0)\"\n  quadrant-4 \"Partial Equil: Pure Rotation / Couple (∑F = 0, ∑τ ≠ 0)\"",
               "what_to_explain": "Use this 2×2 matrix to show how a couple achieves translational equilibrium (∑F = 0) while causing pure rotation (∑τ ≠ 0).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Explain the four quadrants of equilibrium",
+              "easy_analogy": "A book resting flat on a table is in full mechanical equilibrium.",
+              "search_image_query": "mechanical equilibrium conditions quadrant chart",
+              "search_video_query": "animated short video conditions for mechanical equilibrium"
             },
             {
               "concept_title": "Principle of Moments for an Ideal Lever & Mechanical Advantage",
@@ -457,7 +495,11 @@
               "mermaid_kind": null,
               "what_to_make": "Horizontal light rod AB pivoted at fulcrum O with upward reaction R; downward load F₁ at distance d₁ (load arm) on left producing anticlockwise moment d₁F₁; downward effort F₂ at distance d₂ (effort arm) on right producing clockwise moment d₂F₂; equilibrium condition d₁F₁ = d₂F₂ and M.A. = F₁ ÷ F₂ = d₂ ÷ d₁.",
               "what_to_explain": "Walk through taking moments about the fulcrum so unknown reaction R drops out immediately.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Demonstrate lever moment balance",
+              "easy_analogy": "Using a crowbar to easily lift a heavy stone slab off the ground.",
+              "search_image_query": "principle of moments lever mechanical advantage",
+              "search_video_query": "animated short video principle of moments lever"
             },
             {
               "concept_title": "Centre of Gravity vs Centre of Mass",
@@ -467,7 +509,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Feature | Centre of Mass (CM) | Centre of Gravity (CG) |\n|---|---|---|\n| Defining Concept | Mass-weighted average position (∑ mᵢrᵢ = 0) | Point where net gravitational torque is zero (∑ rᵢ × mᵢg = 0) |\n| Dependence on Gravity | Independent of gravity (exists in zero-g) | Depends on gravitational field g across the body |\n| When Do They Coincide? | Always coincide in uniform g (small bodies) | Differ if body is huge so g varies from part to part |",
               "what_to_explain": "Explain why CM and CG coincide for everyday objects on Earth but differ for mountain-sized or planetary structures.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Contrast CM and CG using the table",
+              "easy_analogy": "A skyscraper is small enough that its CM and CG are at the exact same spot, but a mountain-sized object might differ slightly.",
+              "search_image_query": "centre of mass vs centre of gravity table",
+              "search_video_query": "animated short video centre of mass vs centre of gravity"
             }
           ],
           "textbook_definitions": [
@@ -606,7 +652,12 @@
             "Why is it advantageous to take moments about a point where an unknown support reaction acts?",
             "How can you locate the centre of gravity of an irregularly shaped cardboard sheet experimentally?"
           ],
-          "success_criteria": "Student sets up force and torque equilibrium equations to solve beam, ladder, and suspended-bar problems."
+          "success_criteria": "Student sets up force and torque equilibrium equations to solve beam, ladder, and suspended-bar problems.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a seeaw in a park: for two kids of different weights to balance perfectly, the heavier child must sit closer to the middle fulcrum than the lighter child.",
+            "simple_rule_of_thumb": "For static equilibrium, net force must be zero and net torque must be zero.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -634,7 +685,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Standard Moments of Inertia))\n    Ring & Hollow Cylinder (Radius R)\n      Central Axis: I = MR² (k = R)\n      Ring Diameter: I = MR² ÷ 2 (k = R ÷ √2)\n    Disc & Solid Cylinder (Radius R)\n      Central Axis: I = MR² ÷ 2 (k = R ÷ √2)\n      Disc Diameter: I = MR² ÷ 4 (k = R ÷ 2)\n    Thin Rod (Length L)\n      Midpoint Perpendicular: I = ML² ÷ 12 (k = L ÷ √12)\n    Solid Sphere (Radius R)\n      Diameter: I = (2 ÷ 5)MR² (k = √(2÷5) R)",
               "what_to_explain": "Drill these 8 exact NCERT Table 6.1 expressions and emphasize that I depends on mass distribution and axis choice.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Review standard body formulas",
+              "easy_analogy": "Spinning a baton with weights at the ends is much harder than spinning it with weights near your fingers.",
+              "search_image_query": "moment of inertia standard bodies ncert table",
+              "search_video_query": "animated short video moment of inertia formulas"
             },
             {
               "concept_title": "Kinematics & Dynamics of Fixed-Axis Rotation (τ = Iα, K_rot = ½Iω², P = τω)",
@@ -644,7 +699,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  subgraph Linear_Mechanics\n    L1[\"F = Ma\"] --- L2[\"W = ∫F ds\"] --- L3[\"K = ½Mv²\"] --- L4[\"P = Fv\"] --- L5[\"p = Mv\"]\n  end\n  subgraph Fixed_Axis_Rotation\n    R1[\"τ = Iα\"] --- R2[\"W = ∫τ dθ\"] --- R3[\"K = ½Iω²\"] --- R4[\"P = τω\"] --- R5[\"L = Iω\"]\n  end\n  Linear_Mechanics ==>|\"M -> I, v -> ω, a -> α, F -> τ\"| Fixed_Axis_Rotation",
               "what_to_explain": "Show students that knowing linear mechanics immediately unlocks all 10 fixed-axis rotational equations via direct symbol substitution.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Compare linear and rotational formulas side by side",
+              "easy_analogy": "Translating English words directly into Hindi word-for-word.",
+              "search_image_query": "rotation translation analogy formulas physics",
+              "search_video_query": "animated short video rotational dynamics vs linear dynamics"
             },
             {
               "concept_title": "Conservation of Angular Momentum in Fixed-Axis Rotation (I₁ω₁ = I₂ω₂)",
@@ -654,7 +713,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> ArmsOut: Arms Outstretched: Large I₁, Small ω₁ (L = I₁ω₁)\n  ArmsOut --> ArmsIn: Pull Arms In (τ_ext = 0 -> L Constant)\n  ArmsIn --> FastSpin: Small I₂ < I₁ -> Large ω₂ = (I₁ ÷ I₂)ω₁\n  FastSpin --> KEIncrease: K₂ = L² ÷ (2I₂) > K₁ (Internal muscular work adds KE)",
               "what_to_explain": "Highlight the classic board conceptual question: L stays constant when arms fold in, while rotational KE increases because internal muscular work is performed.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Explain the skater spinning demonstration",
+              "easy_analogy": "An office chair spinning faster when you tuck your legs and arms close to your body.",
+              "search_image_query": "conservation of angular momentum ice skater physics",
+              "search_video_query": "animated short video conservation of angular momentum"
             }
           ],
           "textbook_definitions": [
@@ -788,7 +851,12 @@
             "In Exercise 6.12, where does the extra kinetic energy come from when the child folds his arms?",
             "Write the rotational analogue of Newton's Second Law and derive τ = Iα using rate of work."
           ],
-          "success_criteria": "Student recalls standard moments of inertia, applies τ = Iα and rotational kinematics, and solves I₁ω₁ = I₂ω₂ conservation problems."
+          "success_criteria": "Student recalls standard moments of inertia, applies τ = Iα and rotational kinematics, and solves I₁ω₁ = I₂ω₂ conservation problems.",
+          "easy_intuition": {
+            "everyday_hook": "When an ice skater pulls her arms inward while spinning, she suddenly starts spinning much faster like magic without pushing off anything!",
+            "simple_rule_of_thumb": "When external torque is zero, angular momentum is conserved: I₁ω₁ = I₂ω₂.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

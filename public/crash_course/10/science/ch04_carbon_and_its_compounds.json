@@ -131,7 +131,8 @@
               "Incomplete combustion producing soot"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n    A[\"Carbon and Its Compounds\"] --> B[\"Covalent Bonding & Versatility\"]\n    A --> C[\"Chemical Reactions of Carbon\"]\n    A --> D[\"Important Compounds & Soaps\"]\n    B --> B1[\"Electron Sharing & Valency 4\"]\n    B --> B2[\"Catenation & Isomerism\"]\n    B --> B3[\"Homologous Series & IUPAC\"]\n    C --> C1[\"Combustion & Oxidation\"]\n    C --> C2[\"Addition & Substitution\"]\n    D --> D1[\"Ethanol & Ethanoic Acid\"]\n    D --> D2[\"Esterification & Saponification\"]\n    D --> D3[\"Micelles & Detergents\"]"
       },
       "modules": [
         {
@@ -229,22 +230,48 @@
           ],
           "concept_visuals": [
             {
-              "concept_title": "Functional Groups, Homologous Series & IUPAC Nomenclature",
-              "preferred_tool": "draw_table",
-              "search_image_query": "functional groups IUPAC nomenclature table 4.3 4.4 class 10",
-              "search_video_query": "IUPAC nomenclature carbon compounds class 10",
-              "diagram_type": "table",
-              "what_to_make": "Master Table combining Tables 4.3 & 4.4: Class (Haloalkane, Alcohol, Aldehyde, Ketone, Carboxylic Acid, Alkene, Alkyne), Functional Group Formula, Prefix/Suffix, 3-Carbon Example Name & Structure."
-            },
-            {
               "concept_title": "Covalent Bonding & Electron-Dot Structures (Single, Double, Triple)",
               "preferred_tool": "search_and_show_image",
               "search_image_query": "allotropes of carbon diamond graphite fullerene NCERT",
               "search_video_query": "covalent bonding and allotropes of carbon class 10",
               "diagram_type": "image",
-              "what_to_make": "3-panel structural comparison of Diamond (3D tetrahedral), Graphite (stacked 2D hexagonal sheets), and C-60 Fullerene (football geodesic cage)."
+              "what_to_make": "3-panel structural comparison of Diamond (3D tetrahedral), Graphite (stacked 2D hexagonal sheets), and C-60 Fullerene (football geodesic cage).",
+              "diagram_title": "Electron Sharing & Dot Structures",
+              "what_to_explain": "Notice how valence electrons pair up in overlapping regions so each atom completes its stable noble gas octet or duplet.",
+              "timing_and_cue": "Step 1: Display before structural formulas to build clear electron-sharing intuition.",
+              "easy_analogy": "Like flatmates pooling money to buy a shared TV so everyone gets full access to all channels."
+            },
+            {
+              "concept_title": "Catenation, Tetravalency, Isomers & Cyclic Hydrocarbons",
+              "diagram_title": "Carbon Structural Diversity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Structural Classification Tree",
+              "what_to_make": "flowchart TD; A[\"Carbon Frameworks\"] --> B[\"Straight Chains (e.g., n-Butane C₄H₁₀)\"]; A --> C[\"Branched Chains (e.g., Isobutane C₄H₁₀)\"]; A --> D[\"Cyclic Rings (e.g., Cyclohexane C₆H₁₂)\"]; A --> E[\"Aromatic Rings (e.g., Benzene C₆H₆)\"]",
+              "what_to_explain": "Carbon self-links into stable chains and rings because its small atomic size forms very strong C-C bonds.",
+              "timing_and_cue": "Step 2: Use when showing why carbon forms millions of organic compounds.",
+              "easy_analogy": "Like flexible Lego blocks that snap together to build straight tracks, branches, or closed loops.",
+              "search_image_query": "catenation tetravalency structural isomers butane",
+              "search_video_query": "animated short video catenation and structural isomers carbon",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Functional Groups, Homologous Series & IUPAC Nomenclature",
+              "preferred_tool": "draw_table",
+              "search_image_query": "functional groups IUPAC nomenclature table 4.3 4.4 class 10",
+              "search_video_query": "IUPAC nomenclature carbon compounds class 10",
+              "diagram_type": "table",
+              "what_to_make": "Master Table combining Tables 4.3 & 4.4: Class (Haloalkane, Alcohol, Aldehyde, Ketone, Carboxylic Acid, Alkene, Alkyne), Functional Group Formula, Prefix/Suffix, 3-Carbon Example Name & Structure.",
+              "diagram_title": "Functional Group Master Chart",
+              "what_to_explain": "Each functional group gives the molecule specific chemical properties, while the carbon chain prefix indicates the number of carbons.",
+              "timing_and_cue": "Step 3: Point to table columns while practicing sample IUPAC naming exercises.",
+              "easy_analogy": "Like adding different attachments to a electric screwdriver—the base handle stays the same, but the attachment decides the job."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine four friends sharing their lunchboxes so everyone gets a full thali; carbon does the exact same thing by sharing 4 electrons instead of taking or giving away whole boxes. This friendly electron-sharing handshake is why carbon can build endless chains, just like a long human chain during school break!",
+            "simple_rule_of_thumb": "Carbon always shares 4 electrons to complete its octet, forming strong, versatile covalent bonds.",
+            "board_flow": "Step 1 Visual: Draw electron dot sharing for H₂O and CH₄ -> Step 2 Core Rule: Explain Catenation & Tetravalency -> Step 3 Example Check: Construct isomers of butane (C₄H₁₀)."
+          }
         },
         {
           "order_index": 2,
@@ -327,14 +354,48 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Combustion Flames & Complete vs Incomplete Burning",
+              "diagram_title": "Flame Types & Combustion Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Combustion Comparison Table",
+              "what_to_make": "| Characteristic | Saturated Hydrocarbons (e.g. CH₄) | Unsaturated Hydrocarbons (e.g. C₂H₄) | Limited Air Supply |\n| --- | --- | --- | --- |\n| Flame Colour | Clean Blue Flame | Yellow Sooty Flame | Yellow Sooty Flame |\n| Smoke / Soot | No Soot / Clean Burn | Black Carbon Residue | Unburnt Carbon Residue |\n| Carbon Percentage | Lower Carbon % | Higher Carbon % | Unburnt Carbon Particles |\n| Main Products | CO₂ + H₂O + Heat + Light | CO₂ + H₂O + C (soot) | CO + C + H₂O + Heat |",
+              "what_to_explain": "Blue flame indicates complete oxidation to carbon dioxide, whereas yellow sooty flame shows unburnt carbon particles glowing due to incomplete burning.",
+              "timing_and_cue": "Step 1: Present during burner vent activity discussion.",
+              "easy_analogy": "Like a fireplace with open vents versus blocked chimney holes creating thick smoke.",
+              "search_image_query": "complete incomplete combustion blue yellow flame soot",
+              "search_video_query": "animated short video complete incomplete combustion flame carbon"
+            },
+            {
+              "concept_title": "Oxidising Agents & Controlled Oxidation of Alcohols",
+              "diagram_title": "Controlled Oxidation Pathway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Chemical Reaction Flowchart",
+              "what_to_make": "flowchart LR; A[\"Ethanol CH₃CH₂OH\"] --> B{\"Oxidising Agent: Alk. KMnO₄ or Acid. K₂Cr₂O₇\"}; B --> C[\"Ethanoic Acid CH₃COOH + H₂O\"]",
+              "what_to_explain": "Oxidising agents supply oxygen to turn ethanol into ethanoic acid without completely destroying the carbon backbone.",
+              "timing_and_cue": "Step 2: Draw while explaining Activity 4.5 color change of potassium permanganate.",
+              "easy_analogy": "Like a controlled fruit ripener gently converting raw green mangoes into sweet yellow ones rather than burning them.",
+              "search_image_query": "ethanol oxidation ethanoic acid kmno4 k2cr2o7",
+              "search_video_query": "animated short video oxidation ethanol ethanoic acid kmno4",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
               "concept_title": "Addition (Hydrogenation) vs Photochemical Substitution",
               "preferred_tool": "draw_flowchart",
               "search_image_query": "carbon compounds four chemical reactions summary flowchart",
               "search_video_query": "chemical properties of carbon compounds class 10",
               "diagram_type": "flowchart",
-              "what_to_make": "4-pathway reaction chart: Saturated Alkane → [O₂: blue flame combustion] + [Cl₂/sunlight: substitution]; Unsaturated Alkene → [H₂/Ni: addition to alkane] + [O₂: yellow sooty flame]; Ethanol → [alk. KMnO₄: ethanoic acid]."
+              "what_to_make": "4-pathway reaction chart: Saturated Alkane → [O₂: blue flame combustion] + [Cl₂/sunlight: substitution]; Unsaturated Alkene → [H₂/Ni: addition to alkane] + [O₂: yellow sooty flame]; Ethanol → [alk. KMnO₄: ethanoic acid].",
+              "diagram_title": "Addition vs Substitution Decision Tree",
+              "what_to_explain": "Unsaturated compounds open up double bonds to add atoms, while saturated compounds must swap hydrogen atoms one by one.",
+              "timing_and_cue": "Step 3: Draw side-by-side to contrast vegetable oil hydrogenation with methane chlorination.",
+              "easy_analogy": "Addition is opening an extra seat on a bench; substitution is replacing a passenger in a full auto-rickshaw."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you turn on a blue LPG stove gas flame versus burning a yellow smoky candle, you are witnessing complete vs incomplete carbon combustion. Carbon compounds burn cleanly when oxygen is abundant, but leave black soot when oxygen is limited or double bonds are present!",
+            "simple_rule_of_thumb": "Saturated hydrocarbons burn with a clean blue flame, while unsaturated or oxygen-starved compounds give a yellow sooty flame.",
+            "board_flow": "Step 1 Visual: Compare LPG blue flame vs smoky yellow candle flame -> Step 2 Core Rule: Differentiate Addition (unsaturated) vs Substitution (saturated) -> Step 3 Example Check: Trace ethanol oxidation with alkaline KMnO₄."
+          }
         },
         {
           "order_index": 3,
@@ -426,22 +487,48 @@
           ],
           "concept_visuals": [
             {
-              "concept_title": "Micelle Emulsification & Soap Scum vs Detergents in Hard Water",
-              "preferred_tool": "search_and_show_image",
-              "search_image_query": "soap micelle formation oil droplet NCERT figure 4.12",
-              "search_video_query": "cleansing action of soap micelle formation class 10",
-              "diagram_type": "image",
-              "what_to_make": "Labeled diagram of Figs. 4.12 & 4.13 showing central yellow oil droplet surrounded radially by wavy hydrophobic hydrocarbon tails pointing inward and circular Na⁺/ionic hydrophilic heads facing outward into water."
-            },
-            {
               "concept_title": "Ethanol Reactions (Sodium & 443 K Dehydration) vs Ethanoic Acid Reactions",
               "preferred_tool": "draw_table",
               "search_image_query": "ethanol vs ethanoic acid tests comparison table",
               "search_video_query": "esterification and saponification class 10",
               "diagram_type": "table",
-              "what_to_make": "Comparison table of Ethanol vs Ethanoic Acid across Physical State/MP/Odour, Litmus Test, NaHCO₃ Test, Na Metal Test, Conc. H₂SO₄ Reaction, and Industrial Uses."
+              "what_to_make": "Comparison table of Ethanol vs Ethanoic Acid across Physical State/MP/Odour, Litmus Test, NaHCO₃ Test, Na Metal Test, Conc. H₂SO₄ Reaction, and Industrial Uses.",
+              "diagram_title": "Ethanol vs Ethanoic Acid Matrix",
+              "what_to_explain": "Sodium hydrogen carbonate test clearly distinguishes ethanoic acid from ethanol by producing brisk carbon dioxide bubbles.",
+              "timing_and_cue": "Step 1: Point to bicarbonate test row to solve distinction questions.",
+              "easy_analogy": "Ethanol behaves like neutral water in litmus tests, while ethanoic acid acts like a typical sour acid."
+            },
+            {
+              "concept_title": "Esterification vs Saponification Pathways",
+              "diagram_title": "Esterification & Saponification Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Reaction Loop Flowchart",
+              "what_to_make": "flowchart LR; A[\"Ethanol + Ethanoic Acid\"] -- \"Acid Catalyst (Conc. H₂SO₄)\" --> B[\"Ethyl Ethanoate (Sweet Smell Ester)\"]; B -- \"Alkaline Hydrolysis (NaOH)\" --> C[\"Sodium Ethanoate (Soap) + Ethanol (Saponification)\"]",
+              "what_to_explain": "Esterification joins alcohol and acid to form sweet-smelling esters, while saponification breaks esters down using base to form soap.",
+              "timing_and_cue": "Step 2: Draw standard forward-reverse arrows during perfume and soap chemistry explanation.",
+              "easy_analogy": "Esterification is zipping two jackets together into a sweet perfume; saponification is unzipping them with alkali to yield soap.",
+              "search_image_query": "esterification saponification reaction pathway ethyl ethanoate",
+              "search_video_query": "animated short video esterification saponification mechanism",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Micelle Emulsification & Soap Scum vs Detergents in Hard Water",
+              "preferred_tool": "search_and_show_image",
+              "search_image_query": "soap micelle formation oil droplet NCERT figure 4.12",
+              "search_video_query": "cleansing action of soap micelle formation class 10",
+              "diagram_type": "image",
+              "what_to_make": "Labeled diagram of Figs. 4.12 & 4.13 showing central yellow oil droplet surrounded radially by wavy hydrophobic hydrocarbon tails pointing inward and circular Na⁺/ionic hydrophilic heads facing outward into water.",
+              "diagram_title": "Soap Micelle & Scum Formation",
+              "what_to_explain": "The non-polar hydrophobic tails dissolve in grease, while ionic heads stay in water, pulling grease off cloth into suspension.",
+              "timing_and_cue": "Step 3: Show before explaining why hard water calcium and magnesium ions form insoluble scum with soaps.",
+              "easy_analogy": "Like a ring of security guards holding hands facing outward around a thief in the middle to pull him away."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of washing oil-stained grease off a thali: plain water slips right off, but soap acts like a two-handed helper grabbing grease with one hand and water with the other! That secret dual-nature forms tiny spherical clusters called micelles to rinse dirt away.",
+            "simple_rule_of_thumb": "Soap has an oil-loving hydrophobic tail and a water-loving hydrophilic head that trap grease inside micelles.",
+            "board_flow": "Step 1 Visual: Draw hydrophobic tail & hydrophilic head around an oil droplet -> Step 2 Core Rule: Compare Esterification vs Saponification -> Step 3 Example Check: Contrast soap scum in hard water with detergent action."
+          }
         }
       ]
     }

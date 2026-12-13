@@ -1,0 +1,769 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Wave Optics",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Huygens Principle & Wavefronts",
+          "Proof of Laws of Reflection & Refraction",
+          "Coherent Sources & Interference (I = 4 I₀ cos²(φ ÷ 2))",
+          "Young's Double-Slit Experiment & Fringe Width (β = λD ÷ d)",
+          "Single-Slit Diffraction & Malus' Law (I = I₀ cos²θ)"
+        ],
+        "summary_60s": [
+          "Wavefront is a surface of constant phase; energy propagates perpendicular to the wavefront along rays. Every point on a wavefront acts as a source of secondary wavelets spreading at wave speed v, and their forward tangent envelope gives the new wavefront.",
+          "Using Huygens' principle: angle of incidence equals angle of reflection (i = r), and Snell's law holds: n₁ sin i = n₂ sin r, with v₁ ÷ v₂ = λ₁ ÷ λ₂. During refraction, frequency ν remains unchanged while speed and wavelength change.",
+          "Two sources are coherent if they maintain a constant phase difference with time (same frequency). Resultant intensity for two equal-amplitude coherent waves is I = 4 I₀ cos²(φ ÷ 2); for incoherent sources, intensities simply add: I = 2 I₀.",
+          "In Young's double-slit experiment (YDSE), constructive interference occurs at xₙ = nλD ÷ d and destructive at xₙ = (n + 1 ÷ 2)λD ÷ d. All bright and dark fringes are equally spaced with fringe width β = λD ÷ d.",
+          "In single-slit diffraction (slit width a), central maximum is at θ = 0, minima (zero intensity) occur at θ ≈ nλ ÷ a (n = ±1, ±2, ...), and weaker secondary maxima at θ ≈ (n + 1 ÷ 2)λ ÷ a. Angular width of central maximum is 2λ ÷ a.",
+          "Light waves are transverse electromagnetic waves. Unpolarised light passing through a single polaroid has its intensity halved (I₀ ÷ 2). When linearly polarised light passes through a second polaroid at angle θ, Malus' law gives I = I₀ cos²θ."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Define a wavefront. What is the shape of the wavefront emerging from a convex lens when a point source is placed at its focus?",
+            "answer": "A wavefront is defined as a surface of constant phase. When a point source is placed at the focus of a convex lens, the emerging wavefront is a plane wavefront.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Definition of wavefront (surface of constant phase); 1 mark: Plane wavefront."
+          },
+          {
+            "question": "When light travels from a rarer to a denser medium, its speed decreases. Does this imply a reduction in the energy carried by the light wave? Also state what happens to its frequency and wavelength.",
+            "answer": "No, the energy carried by a wave depends on its amplitude, not on the speed of wave propagation. On entering a denser medium, the frequency ν remains unchanged, while both speed v and wavelength λ decrease.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: No reduction in energy (depends on amplitude); 1 mark: Frequency remains constant, wavelength decreases."
+          },
+          {
+            "question": "Why do two independent sodium lamps illuminating two pinholes not produce a sustained interference pattern?",
+            "answer": "Light emitted from an ordinary source like a sodium lamp undergoes abrupt phase changes in times of the order of 10⁻¹⁰ s. Hence two independent sources do not maintain a fixed phase relationship (they are incoherent), so their intensities simply add up without producing a stable interference pattern.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Abrupt phase changes (~10⁻¹⁰ s) in independent sources; 1 mark: Sources are incoherent so intensities add without stable fringes."
+          },
+          {
+            "question": "Write the conditions for constructive and destructive interference in terms of path difference and phase difference for two coherent sources vibrating in phase.",
+            "answer": "Constructive interference (I = 4 I₀): path difference Δx = nλ and phase difference φ = 2nπ (n = 0, 1, 2, ...). Destructive interference (I = 0): path difference Δx = (n + 1 ÷ 2)λ and phase difference φ = (2n + 1)π (n = 0, 1, 2, ...).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Constructive conditions (path & phase difference); 1 mark: Destructive conditions (path & phase difference)."
+          },
+          {
+            "question": "State two key differences between the interference pattern (YDSE) and the single-slit diffraction pattern.",
+            "answer": "1. In interference, all bright fringes have the same maximum intensity (4 I₀) and equal fringe width (β = λD ÷ d); in diffraction, the central maximum is brightest and twice as wide as secondary maxima, whose intensity decreases rapidly away from the centre. 2. Interference minima have zero intensity (for equal amplitudes) at path difference (n + 1 ÷ 2)λ, whereas diffraction minima occur at θ ≈ nλ ÷ a (n = ±1, ±2, ...).",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Intensity & width distribution difference; 1 mark: Angular/path condition difference."
+          },
+          {
+            "question": "Unpolarised light of intensity I₀ passes through two polaroids P₁ and P₂ whose pass-axes are inclined at 60° to each other. Find the intensity of light emerging from P₂.",
+            "answer": "After passing through P₁, unpolarised light becomes linearly polarised with intensity I₁ = I₀ ÷ 2. By Malus' law, intensity emerging from P₂ is I₂ = I₁ cos²(60°) = (I₀ ÷ 2) × (1 ÷ 2)² = I₀ ÷ 8.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark: Intensity after first polaroid I₁ = I₀ ÷ 2; 1 mark: Applying Malus' law I₂ = I₁ cos²θ = I₀ ÷ 8."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Wave Optics Class 12\"] --> B[\"Huygens Principle & Wavefronts\"]\n  A --> C[\"Interference & YDSE\"]\n  A --> D[\"Diffraction & Polarisation\"]\n  B --> B1[\"Spherical & Plane Wavefronts\"]\n  B --> B2[\"Huygens Secondary Wavelets\"]\n  B --> B3[\"Refraction Snell Law v₂ < v₁\"]\n  B --> B4[\"Reflection i = r\"]\n  C --> C1[\"Superposition Principle\"]\n  C --> C2[\"Coherent vs Incoherent Sources\"]\n  C --> C3[\"Intensity Formula 4 I₀ cos²(φ ÷ 2)\"]\n  C --> C4[\"YDSE Fringe Width β = λD ÷ d\"]\n  D --> D1[\"Single Slit Diffraction Minima\"]\n  D --> D2[\"Central Maximum Angular Width\"]\n  D --> D3[\"Resolving Power & Limits\"]\n  D --> D4[\"Polarisation & Malus Law I₀ cos²θ\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Huygens' Principle, Wavefronts & Laws of Reflection and Refraction",
+          "description": "Covers the wave model of light, definition and types of wavefronts, Huygens' geometrical construction of secondary wavelets, proofs of Snell's law of refraction and the law of reflection, critical angle, and behaviour of plane wavefronts through prisms, lenses, and mirrors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Wavefront types: spherical wavefront from a point source and plane wavefront at large distances",
+            "Huygens' principle: each point on a wavefront acts as a source of secondary wavelets; the forward common tangent envelope gives the new wavefront",
+            "Huygens' proof of Snell's law (n₁ sin i = n₂ sin r) and prediction that v₂ < v₁ when a wave bends towards the normal",
+            "Huygens' proof of law of reflection (i = r) and constant travel time along any ray from object to image"
+          ],
+          "subtopics": [
+            "10.1 Introduction: Corpuscular vs Wave Model",
+            "10.2 Huygens Principle & Wavefronts",
+            "10.3 Refraction and Reflection of Plane Waves Using Huygens Principle"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Wavefront",
+              "definition": "A locus of points which oscillate in phase; equivalently, a surface of constant phase. The energy of the wave travels in a direction perpendicular to the wavefront.",
+              "si_units": "Geometric surface (wave speed in m s⁻¹)"
+            },
+            {
+              "concept": "Huygens Principle",
+              "definition": "Each point of a wavefront is the source of a secondary disturbance, and the secondary wavelets emanating from these points spread out in all directions with the speed of the wave. The common forward tangent to all these spheres gives the new position of the wavefront at a later time.",
+              "si_units": "Geometrical principle"
+            },
+            {
+              "concept": "Refractive Index (n)",
+              "definition": "The ratio of the speed of light in vacuum (c) to the speed of light in the medium (v): n = c ÷ v.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Critical Angle (i_c)",
+              "definition": "The angle of incidence in a denser medium (n₁) for which the angle of refraction in the rarer medium (n₂) is 90°, given by sin i_c = n₂ ÷ n₁. For i > i_c, total internal reflection occurs.",
+              "si_units": "degree (°) or radian (rad)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Light travels faster in a denser medium like water or glass than in air.",
+              "correction": "That was the incorrect prediction of Descartes/Newton's corpuscular model. Huygens' wave theory predicted v₂ < v₁ when bending towards the normal, which Foucault confirmed experimentally in 1850."
+            },
+            {
+              "misconception": "Frequency of light changes when light enters a medium of different refractive index.",
+              "correction": "Frequency ν (= v ÷ λ) remains unchanged during refraction because atomic oscillators in the medium are forced to oscillate at the incident frequency. Only speed v and wavelength λ change in the same ratio (v₁ ÷ λ₁ = v₂ ÷ λ₂)."
+            },
+            {
+              "misconception": "Rays passing through the thicker centre of a convex lens take more time to reach the focus than edge rays.",
+              "correction": "The total time taken from a point on the object to the corresponding image point is the same along any ray. Although the central ray travels a shorter geometric path, it spends more distance in glass where speed is slower, so travel times match."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Section 10.3.1 (Derivation)",
+              "pdf_page": 5,
+              "exact_heading": "10.3.1 Refraction of a plane wave",
+              "problem": "Using Huygens' principle, derive Snell's law of refraction for a plane wavefront incident on a plane interface separating two media of refractive indices n₁ and n₂ (with v₂ < v₁).",
+              "given": "Plane wavefront AB incident at angle i on interface PP' separating medium 1 (speed v₁, refractive index n₁) and medium 2 (speed v₂, refractive index n₂). Time taken by wavefront to travel BC in medium 1 is τ.",
+              "formula": "BC = v₁ τ; AE = v₂ τ; sin i = BC ÷ AC; sin r = AE ÷ AC; n₁ = c ÷ v₁; n₂ = c ÷ v₂",
+              "substitution": "sin i = v₁ τ ÷ AC and sin r = v₂ τ ÷ AC. Dividing the two equations: sin i ÷ sin r = v₁ ÷ v₂.",
+              "calculation": "Since v₁ = c ÷ n₁ and v₂ = c ÷ n₂, we get sin i ÷ sin r = (c ÷ n₁) ÷ (c ÷ n₂) = n₂ ÷ n₁, which rearranges to n₁ sin i = n₂ sin r.",
+              "finalAnswer": "n₁ sin i = n₂ sin r (Snell's law of refraction)",
+              "unit": "Dimensionless",
+              "visual_cue": "In Fig. 10.4, triangles ABC and AEC are right-angled at B and E respectively, sharing hypotenuse AC; since v₂ < v₁, AE < BC so r < i (bends towards normal)."
+            },
+            {
+              "source": "NCERT Section 10.3.3 (Derivation)",
+              "pdf_page": 6,
+              "exact_heading": "10.3.3 Reflection of a plane wave by a plane surface",
+              "problem": "Using Huygens' principle, prove the law of reflection (angle of incidence equals angle of reflection) for a plane wave incident on a plane reflecting surface MN.",
+              "given": "Plane wavefront AB incident at angle i on plane reflecting surface MN in a medium where wave speed is v. Time taken for disturbance to travel from B to C is τ.",
+              "formula": "BC = v τ; AE = v τ; triangle EAC and triangle BAC congruence",
+              "substitution": "Draw a sphere of radius v τ from A and tangent plane CE from C to this sphere, so AE = BC = v τ.",
+              "calculation": "In right-angled triangles EAC and BAC: AE = BC = v τ, hypotenuse AC is common, and ∠AEC = ∠ABC = 90°. Thus △EAC ≅ △BAC (RHS congruence), giving ∠ECA = ∠BAC, i.e., r = i.",
+              "finalAnswer": "Angle of incidence i = Angle of reflection r",
+              "unit": "degree (°) or radian (rad)",
+              "visual_cue": "In Fig. 10.6, AB is the incident wavefront and CE is the reflected wavefront; both lie in the same plane perpendicular to the reflecting surface MN."
+            },
+            {
+              "source": "NCERT Exercise 10.1",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "Monochromatic light of wavelength 589 nm is incident from air on a water surface. What are the wavelength, frequency and speed of (a) reflected, and (b) refracted light? Refractive index of water is 1.33.",
+              "given": "λ_air = 589 nm = 589 × 10⁻⁹ m = 5.89 × 10⁻⁷ m; c = 3 × 10⁸ m s⁻¹; refractive index of water n = 1.33.",
+              "formula": "ν = c ÷ λ_air; v_water = c ÷ n; λ_water = λ_air ÷ n",
+              "substitution": "(a) Reflected light stays in air: v = c = 3 × 10⁸ m s⁻¹, λ = 589 nm, ν = (3 × 10⁸ m s⁻¹) ÷ (5.89 × 10⁻⁷ m). (b) Refracted light enters water: ν remains unchanged; v_water = (3 × 10⁸) ÷ 1.33; λ_water = 589 nm ÷ 1.33.",
+              "calculation": "ν = 5.09 × 10¹⁴ Hz. For refracted light: v_water = 2.26 × 10⁸ m s⁻¹; λ_water = 442.86 nm ≈ 443 nm.",
+              "finalAnswer": "(a) Reflected: λ = 589 nm, ν = 5.09 × 10¹⁴ Hz, v = 3 × 10⁸ m s⁻¹; (b) Refracted: λ = 443 nm, ν = 5.09 × 10¹⁴ Hz, v = 2.26 × 10⁸ m s⁻¹",
+              "unit": "nm, Hz, m s⁻¹",
+              "visual_cue": "Frequency never changes on reflection or refraction; speed and wavelength scale down by factor n = 1.33 in water."
+            },
+            {
+              "source": "NCERT Exercise 10.2",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "What is the shape of the wavefront in each of the following cases: (a) Light diverging from a point source. (b) Light emerging out of a convex lens when a point source is placed at its focus. (c) The portion of the wavefront of light from a distant star intercepted by the Earth.",
+              "given": "Three optical configurations from NCERT Exercise 10.2.",
+              "formula": "Wavefront = locus of points oscillating in the same phase.",
+              "substitution": "(a) All points equidistant from a point source in an isotropic medium are in phase, forming spheres. (b) Rays emerging from a convex lens with a source at F are parallel. (c) At very large distances, a small portion of a huge spherical wavefront has negligible curvature.",
+              "calculation": "(a) Spherical wavefront (diverging); (b) Plane wavefront; (c) Plane wavefront.",
+              "finalAnswer": "(a) Spherical wavefront; (b) Plane wavefront; (c) Plane wavefront",
+              "unit": "Geometric shape",
+              "visual_cue": "Rays are always normal to wavefronts: diverging rays ↔ spherical wavefront; parallel rays ↔ plane wavefront."
+            },
+            {
+              "source": "NCERT Exercise 10.3",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "(a) The refractive index of glass is 1.5. What is the speed of light in glass? (Speed of light in vacuum is 3.0 × 10⁸ m s⁻¹) (b) Is the speed of light in glass independent of the colour of light? If not, which of the two colours red and violet travels slower in a glass prism?",
+              "given": "n = 1.5; c = 3.0 × 10⁸ m s⁻¹.",
+              "formula": "v = c ÷ n",
+              "substitution": "(a) v = (3.0 × 10⁸ m s⁻¹) ÷ 1.5. (b) Refractive index of glass depends on wavelength (dispersion): n_violet > n_red.",
+              "calculation": "(a) v = 2.0 × 10⁸ m s⁻¹. (b) Since v = c ÷ n and n_violet > n_red, v_violet < v_red.",
+              "finalAnswer": "(a) 2.0 × 10⁸ m s⁻¹; (b) No, speed depends on colour; violet travels slower than red in glass.",
+              "unit": "m s⁻¹",
+              "visual_cue": "Higher refractive index for violet means greater bending towards the normal and lower speed in glass."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "How does a plane wavefront behave when it passes through (a) a thin prism, and (b) a thin convex lens?",
+              "answer": "(a) Since light travels slower in glass, the lower thicker portion of the prism delays the wavefront more, tilting the emerging plane wavefront. (b) The central thickest part of the convex lens delays the wavefront the most, creating a depression at the centre so the emerging wavefront becomes spherical and converges to the focus F.",
+              "marking_key": "1 mark: Delay in thicker glass region tilts wavefront in prism; 1 mark: Central delay converts plane wavefront to converging spherical wavefront in convex lens."
+            },
+            {
+              "question": "What was the ad-hoc assumption made by Huygens to explain the absence of a backwave?",
+              "answer": "Huygens assumed that the amplitude of secondary wavelets is maximum in the forward direction and zero in the backward direction, thereby ruling out the backwave D₁D₂.",
+              "marking_key": "1 mark: Amplitude of secondary wavelets is maximum in forward direction and zero in backward direction."
+            },
+            {
+              "question": "Write the relation between speeds and wavelengths of light in two media during refraction, and state whether frequency changes.",
+              "answer": "The relation is v₁ ÷ λ₁ = v₂ ÷ λ₂. The frequency ν (= v ÷ λ) remains unchanged during refraction.",
+              "marking_key": "1 mark: v₁ ÷ λ₁ = v₂ ÷ λ₂; 1 mark: Frequency remains constant."
+            },
+            {
+              "question": "Why can light be assumed to travel in straight lines in geometrical optics?",
+              "answer": "Because the wavelength of visible light (around 0.6 μm for yellow light) is extremely small compared to the dimensions of typical mirrors, lenses, and everyday objects, so diffraction effects are negligible and light propagates approximately along straight rays.",
+              "marking_key": "1 mark: Wavelength of visible light is much smaller than dimensions of optical instruments/obstacles."
+            }
+          ],
+          "success_criteria": [
+            "Can state Huygens' principle and sketch spherical and plane wavefronts for point sources, lenses, prisms, and mirrors.",
+            "Can derive Snell's law (n₁ sin i = n₂ sin r) and the law of reflection (i = r) using Huygens' geometrical construction.",
+            "Can calculate speed, wavelength, and frequency of reflected and refracted light across media interfaces."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine marching in a massive wedding procession where everyone steps forward together in a single straight line, just like a wave front moving through a crowded street. When light travels from air into denser water, it bends like a running sprinter slowing down on a muddy cricket pitch.",
+            "simple_rule_of_thumb": "Every point on a wavefront acts as a fresh baby wavelet source marching forward together.",
+            "board_flow": "Step 1 Visual wavefront diagram -> Step 2 Huygens envelope rule -> Step 3 Snell law proof check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Wavefront types: spherical wavefront from a point source and plane wavefront at large distances",
+              "diagram_title": "Spherical vs Plane Wavefronts",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Point Source S\"] --> B[\"Spherical Wavefronts (Expanding Radii r)\"]\n  B --> C[\"Large Distance R → ∞\"]\n  C --> D[\"Plane Wavefronts (Parallel Rays Perpendicular)\"]",
+              "what_to_explain": "Notice how expanding curved spherical ripples flatten out into parallel plane wavefronts when viewed from very far away.",
+              "timing_and_cue": "Step 1: Draw before equations to build geometry intuition",
+              "easy_analogy": "Like stone ripples in a pond spreading out into straight beach waves far from the splash.",
+              "search_image_query": "spherical and plane wavefronts",
+              "search_video_query": "animated short video wavefront types physics",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Huygens' principle: each point on a wavefront acts as a source of secondary wavelets; the forward common tangent envelope gives the new wavefront",
+              "diagram_title": "Huygens Secondary Wavelet Construction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\n  A[\"Original Wavefront AB\"] --> B[\"Points P₁, P₂, P₃ Emit Wavelets\"]\n  B --> C[\"Secondary Spheres of Radius vt\"]\n  C --> D[\"Forward Tangent Envelope A'B'\"]",
+              "what_to_explain": "Each point on wavefront AB creates secondary hemisphere ripples whose forward common tangent A'B' forms the next wavefront.",
+              "timing_and_cue": "Step 2: Trace common tangent envelope carefully",
+              "easy_analogy": "Like a row of runners holding hands across a field taking synchronized steps forward.",
+              "search_image_query": "huygens principle wavelets construction",
+              "search_video_query": "animated short video huygens principle wave propagation",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Huygens' proof of Snell's law (n₁ sin i = n₂ sin r) and prediction that v₂ < v₁ when a wave bends towards the normal",
+              "diagram_title": "Refraction Wavefront Geometry & Snell Law",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Snell law verification graph",
+              "what_to_explain": "We plot sin(r) versus sin(i) to show the constant refractive index ratio n₁ ÷ n₂.",
+              "timing_and_cue": "Step 3: Connect geometry to refractive index ratios",
+              "easy_analogy": "Like a car wheel hitting mud and slowing down, forcing the axle to pivot towards the normal.",
+              "search_image_query": "refraction of plane waves huygens principle",
+              "search_video_query": "animated short video snell law huygens proof",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      0.666
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Huygens' proof of law of reflection (i = r) and constant travel time along any ray from object to image",
+              "diagram_title": "Law of Reflection via Wavefronts",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "reflection wavefront geometry schematic",
+              "what_to_explain": "The incident angle i equals the reflected angle r because secondary wavelets travel equal distances in equal times.",
+              "timing_and_cue": "Step 3: Verify congruent triangles for angle equality",
+              "easy_analogy": "Like a bouncing tennis ball hitting a concrete wall at the exact angle it approached.",
+              "search_image_query": "reflection of plane wave huygens principle",
+              "search_video_query": "animated short video law of reflection wave optics",
+              "mermaid_kind": ""
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Coherent Sources, Interference & Young's Double-Slit Experiment",
+          "description": "Covers the superposition principle, coherent and incoherent addition of waves, conditions for constructive and destructive interference, resultant intensity formula I = 4 I₀ cos²(φ ÷ 2), Thomas Young's double-slit arrangement, positions of bright and dark fringes, and equal fringe width β = λD ÷ d.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Superposition principle: resultant displacement y = y₁ + y₂ at any point",
+            "Coherent sources maintain a constant phase difference with time; incoherent sources have rapidly changing phase difference so intensities add (I = 2 I₀)",
+            "Resultant intensity for two equal-amplitude coherent sources: I = 4 I₀ cos²(φ ÷ 2)",
+            "Young's Double-Slit Experiment (YDSE): bright fringes at xₙ = nλD ÷ d, dark fringes at xₙ = (n + 1 ÷ 2)λD ÷ d, and fringe width β = λD ÷ d"
+          ],
+          "subtopics": [
+            "10.4 Coherent and Incoherent Addition of Waves",
+            "10.5 Interference of Light Waves and Young's Experiment"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Superposition Principle",
+              "definition": "At a particular point in the medium, the resultant displacement produced by a number of waves is the vector sum of the displacements produced by each of the waves.",
+              "si_units": "Displacement in metre (m)"
+            },
+            {
+              "concept": "Coherent Sources",
+              "definition": "Two sources are said to be coherent if the phase difference between the displacements produced by each of the waves at any point does not change with time (they must have the same frequency and a stable phase relationship).",
+              "si_units": "Phase difference in radian (rad)"
+            },
+            {
+              "concept": "Constructive and Destructive Interference",
+              "definition": "When two coherent waves in phase arrive at a point with path difference S₁P ~ S₂P = nλ (n = 0, 1, 2, ...), they interfere constructively giving intensity 4 I₀. When path difference is (n + 1 ÷ 2)λ, they interfere destructively giving zero intensity.",
+              "si_units": "Path difference in metre (m); Intensity in W m⁻²"
+            },
+            {
+              "concept": "Fringe Width (β)",
+              "definition": "The distance between two consecutive bright fringes or two consecutive dark fringes on the screen in Young's double-slit experiment: β = λD ÷ d.",
+              "si_units": "metre (m)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Two identical independent sodium lamps placed side by side can produce an interference pattern.",
+              "correction": "Independent ordinary light sources emit wave trains that undergo abrupt random phase changes in ~10⁻¹⁰ s, making them incoherent. Only intensities add (I = 2 I₀) with no fringes. Young locked phases by illuminating two slits S₁, S₂ from a single parent slit S."
+            },
+            {
+              "misconception": "Dark fringes violate conservation of energy because light energy disappears there.",
+              "correction": "Energy is neither created nor destroyed; it is merely redistributed from dark fringes (I = 0) to bright fringes (I = 4 I₀). The average intensity over the screen remains 2 I₀, equal to the sum of individual intensities."
+            },
+            {
+              "misconception": "Bright fringes are wider than dark fringes in Young's double-slit experiment.",
+              "correction": "Equations xₙ = nλD ÷ d (bright) and xₙ = (n + 1 ÷ 2)λD ÷ d (dark) show that all bright and dark fringes are equally spaced with the same fringe width β = λD ÷ d."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 10.1",
+              "pdf_page": 8,
+              "exact_heading": "10.4 COHERENT AND INCOHERENT ADDITION OF WAVES",
+              "problem": "(a) When monochromatic light is incident on a surface separating two media, the reflected and refracted light both have the same frequency as the incident frequency. Explain why? (b) When light travels from a rarer to a denser medium, the speed decreases. Does the reduction in speed imply a reduction in the energy carried by the light wave? (c) In the wave picture of light, intensity of light is determined by the square of the amplitude of the wave. What determines the intensity of light in the photon picture of light.",
+              "given": "Monochromatic light incident on an interface separating two media.",
+              "formula": "Wave picture: I ∝ a²; Photon picture: I = (number of photons per unit area per unit time) × hν",
+              "substitution": "(a) Reflection and refraction arise through interaction of incident light with atomic oscillators of matter. (b) Energy of a wave depends on its amplitude, not propagation speed. (c) For a fixed frequency ν, each photon has energy hν.",
+              "calculation": "(a) Atomic oscillators undergo forced oscillations at the incident frequency and re-emit light of the same frequency. (b) No reduction in energy. (c) Intensity is determined by the number of photons crossing a unit area per unit time.",
+              "finalAnswer": "(a) Forced atomic oscillations match incident frequency; (b) No, energy depends on amplitude; (c) Number of photons crossing unit area per unit time",
+              "unit": "Conceptual",
+              "visual_cue": "Links wave optics (amplitude²) with quantum optics (photon flux) for a given frequency."
+            },
+            {
+              "source": "NCERT Section 10.4 (Derivation)",
+              "pdf_page": 10,
+              "exact_heading": "10.4 COHERENT AND INCOHERENT ADDITION OF WAVES",
+              "problem": "Derive the expression for the resultant intensity I at a point where two coherent light waves of equal amplitude a and phase difference φ superpose.",
+              "given": "y₁ = a cos(ωt) and y₂ = a cos(ωt + φ), with individual intensity I₀ ∝ a².",
+              "formula": "y = y₁ + y₂; cos A + cos B = 2 cos((A + B) ÷ 2) cos((A - B) ÷ 2); I ∝ (resultant amplitude)²",
+              "substitution": "y = a [cos(ωt) + cos(ωt + φ)] = 2a cos(φ ÷ 2) cos(ωt + φ ÷ 2).",
+              "calculation": "Resultant amplitude A = 2a cos(φ ÷ 2). Therefore I ∝ A² = 4a² cos²(φ ÷ 2), giving I = 4 I₀ cos²(φ ÷ 2).",
+              "finalAnswer": "I = 4 I₀ cos²(φ ÷ 2)",
+              "unit": "W m⁻²",
+              "visual_cue": "For φ = 0, ±2π, ±4π, I = 4 I₀ (maxima); for φ = ±π, ±3π, ±5π, I = 0 (minima); average over rapid random φ gives I_avg = 2 I₀."
+            },
+            {
+              "source": "NCERT Exercise 10.4",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "In a Young's double-slit experiment, the slits are separated by 0.28 mm and the screen is placed 1.4 m away. The distance between the central bright fringe and the fourth bright fringe is measured to be 1.2 cm. Determine the wavelength of light used in the experiment.",
+              "given": "d = 0.28 mm = 0.28 × 10⁻³ m; D = 1.4 m; distance of 4th bright fringe x₄ = 1.2 cm = 1.2 × 10⁻² m; n = 4.",
+              "formula": "xₙ = nλD ÷ d ⇒ λ = (xₙ × d) ÷ (n × D)",
+              "substitution": "λ = (1.2 × 10⁻² m × 0.28 × 10⁻³ m) ÷ (4 × 1.4 m)",
+              "calculation": "Numerator = 3.36 × 10⁻⁶ m²; Denominator = 5.6 m. λ = 3.36 × 10⁻⁶ ÷ 5.6 = 0.6 × 10⁻⁶ m = 600 × 10⁻⁹ m = 600 nm.",
+              "finalAnswer": "λ = 6 × 10⁻⁷ m (600 nm)",
+              "unit": "m (or nm)",
+              "visual_cue": "Convert all lengths to metres before substituting: mm → 10⁻³ m, cm → 10⁻² m."
+            },
+            {
+              "source": "NCERT Exercise 10.5",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "In Young's double-slit experiment using monochromatic light of wavelength λ, the intensity of light at a point on the screen where path difference is λ, is K units. What is the intensity of light at a point where path difference is λ ÷ 3?",
+              "given": "At path difference Δx₁ = λ, intensity I₁ = K units. Required: intensity I₂ at Δx₂ = λ ÷ 3.",
+              "formula": "φ = (2π ÷ λ) × Δx; I = 4 I₀ cos²(φ ÷ 2)",
+              "substitution": "For Δx₁ = λ: φ₁ = 2π, so I₁ = 4 I₀ cos²(π) = 4 I₀ = K. For Δx₂ = λ ÷ 3: φ₂ = (2π ÷ λ) × (λ ÷ 3) = 2π ÷ 3.",
+              "calculation": "I₂ = 4 I₀ cos²(φ₂ ÷ 2) = K cos²(π ÷ 3) = K × (1 ÷ 2)² = K ÷ 4.",
+              "finalAnswer": "K ÷ 4 units",
+              "unit": "units (same as K)",
+              "visual_cue": "Path difference λ corresponds to phase difference 2π (bright fringe, maximum intensity K = 4 I₀)."
+            },
+            {
+              "source": "NCERT Exercise 10.6",
+              "pdf_page": 19,
+              "exact_heading": "EXERCISES",
+              "problem": "A beam of light consisting of two wavelengths, 650 nm and 520 nm, is used to obtain interference fringes in a Young's double-slit experiment. (a) Find the distance of the third bright fringe on the screen from the central maximum for wavelength 650 nm. (b) What is the least distance from the central maximum where the bright fringes due to both the wavelengths coincide?",
+              "given": "λ₁ = 650 nm = 650 × 10⁻⁹ m; λ₂ = 520 nm = 520 × 10⁻⁹ m; slit separation = d; screen distance = D.",
+              "formula": "xₙ = nλD ÷ d; Coincidence condition: n₁ λ₁ = n₂ λ₂",
+              "substitution": "(a) For n = 3 and λ₁ = 650 nm: x₃ = 3 × (650 × 10⁻⁹ m) × D ÷ d. (b) n₁ × 650 = n₂ × 520 ⇒ n₁ ÷ n₂ = 520 ÷ 650 = 4 ÷ 5.",
+              "calculation": "(a) x₃ = 1.95 × 10⁻⁶ × (D ÷ d) m. (b) Least integer values are n₁ = 4 and n₂ = 5, so x = 4 × (650 × 10⁻⁹ m) × D ÷ d = 2.6 × 10⁻⁶ × (D ÷ d) m.",
+              "finalAnswer": "(a) 1.95 × 10⁻⁶ (D ÷ d) m; (b) 2.6 × 10⁻⁶ (D ÷ d) m",
+              "unit": "m (in terms of D ÷ d)",
+              "visual_cue": "Since d and D are not specified in the problem statement, express the distances cleanly in terms of D ÷ d."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "How did Thomas Young overcome the problem of incoherence to obtain a stable interference pattern?",
+              "answer": "Young illuminated a single narrow pinhole S with a bright source and allowed light from S to fall on two closely spaced pinholes S₁ and S₂. Because S₁ and S₂ derive waves from the same original source S, any abrupt phase change in S produces identical phase changes in S₁ and S₂, locking them in phase as coherent sources.",
+              "marking_key": "1 mark: Two slits S₁, S₂ illuminated by a single parent slit S; 1 mark: Phase changes in S appear identically in S₁ and S₂, keeping phase difference constant."
+            },
+            {
+              "question": "How does the fringe width β change in Young's double-slit experiment if (a) the separation d between the slits is halved, and (b) the whole apparatus is immersed in water of refractive index n?",
+              "answer": "(a) Since β = λD ÷ d, halving d doubles the fringe width β. (b) In water, wavelength becomes λ' = λ ÷ n, so the fringe width decreases to β' = β ÷ n.",
+              "marking_key": "1 mark: β doubles when d is halved; 1 mark: β decreases by factor n in water."
+            },
+            {
+              "question": "What happens to the interference pattern in YDSE if one of the two slits is closed?",
+              "answer": "The interference fringes disappear, and instead a single-slit diffraction pattern (with a broad central bright maximum and weaker secondary maxima on both sides) is observed on the screen.",
+              "marking_key": "1 mark: Interference pattern disappears; 1 mark: Single-slit diffraction pattern is observed."
+            },
+            {
+              "question": "Calculate the ratio of maximum intensity to minimum intensity when two coherent waves of equal amplitude superpose.",
+              "answer": "For equal amplitudes, I_max = 4 I₀ and I_min = 0, so the ratio I_max : I_min is infinite (∞ : 1), giving completely dark minima and bright maxima of 4 I₀.",
+              "marking_key": "1 mark: I_max = 4 I₀ and I_min = 0."
+            }
+          ],
+          "success_criteria": [
+            "Can derive I = 4 I₀ cos²(φ ÷ 2) and explain why incoherent sources give uniform intensity 2 I₀.",
+            "Can write and apply path difference and phase difference conditions for constructive and destructive interference.",
+            "Can solve YDSE numericals involving fringe position xₙ, fringe width β = λD ÷ d, intensity at a given path difference, and coincidence of fringes for two wavelengths."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When two musical speakers play the exact same tune in a room, you get loud spots where sounds reinforce and silent dead zones where they cancel out. That exact magical meeting of waves is optical interference in Young's double-slit experiment.",
+            "simple_rule_of_thumb": "In-phase peaks add up to loud bright fringes; peak meets trough to create dark silence.",
+            "board_flow": "Step 1 Wave superposition diagram -> Step 2 Intensity formula breakdown -> Step 3 YDSE fringe width calculation"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Superposition principle: resultant displacement y = y₁ + y₂ at any point",
+              "diagram_title": "Wave Superposition Addition",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Superposition of two sine waves",
+              "what_to_explain": "Adding displacement y₁ and y₂ point-by-point yields the combined resultant wave profile.",
+              "timing_and_cue": "Step 1: Show individual sine waves summing up",
+              "easy_analogy": "Like two water ripples meeting in a pool and combining heights.",
+              "search_image_query": "superposition of waves constructive destructive",
+              "search_video_query": "animated short video wave superposition principle",
+              "mafs_graph_config": {
+                "domain": [
+                  -3.14,
+                  3.14
+                ],
+                "range": [
+                  -3,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3.14,
+                      0
+                    ],
+                    "to": [
+                      3.14,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Coherent sources maintain a constant phase difference with time; incoherent sources have rapidly changing phase difference so intensities add (I = 2 I₀)",
+              "diagram_title": "Coherent vs Incoherent Wave Sources",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Coherent vs Incoherent Comparison Table\nProperty | Coherent Sources | Incoherent Sources\nPhase Difference | Constant with time | Random & rapidly changing\nInterference Pattern | Stable & observable | Blurry average intensity (I = 2 I₀)\nExamples | Laser beam | Two separate incandescent bulbs",
+              "what_to_explain": "Coherent sources maintain steady phase relation for clean interference, whereas independent bulbs wash out into uniform brightness.",
+              "timing_and_cue": "Step 2: Compare stable phase vs random phase jump",
+              "easy_analogy": "Like marching soldiers in unison versus a chaotic crowd walking randomly.",
+              "search_image_query": "coherent and incoherent sources interference",
+              "search_video_query": "animated short video coherent sources physics",
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Resultant intensity for two equal-amplitude coherent sources: I = 4 I₀ cos²(φ ÷ 2)",
+              "diagram_title": "Intensity Distribution Curve in Interference",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Interference intensity curve 4 I₀ cos²(φ ÷ 2)",
+              "what_to_explain": "Notice how intensity oscillates between 4 I₀ and 0 depending on phase difference φ.",
+              "timing_and_cue": "Step 2: Highlight maximum 4 I₀ peaks and zero minima",
+              "easy_analogy": "Like radio signal strength fluctuating as you walk across interference zones.",
+              "search_image_query": "interference intensity distribution graph",
+              "search_video_query": "animated short video intensity formula interference",
+              "mafs_graph_config": {
+                "domain": [
+                  -6.28,
+                  6.28
+                ],
+                "range": [
+                  0,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -6.28,
+                      4
+                    ],
+                    "to": [
+                      6.28,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Young's Double-Slit Experiment (YDSE): bright fringes at xₙ = nλD ÷ d, dark fringes at xₙ = (n + 1 ÷ 2)λD ÷ d, and fringe width β = λD ÷ d",
+              "diagram_title": "YDSE Experimental Setup & Fringe Spacing",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Monochromatic Source S\"] --> B[\"Double Slits S₁ and S₂ (Separation d)\"]\n<div></div>  B --> C[\"Screen at Distance D\"]\n  C --> D[\"Bright Fringes xₙ = nλD ÷ d\"]\n  C --> E[\"Dark Fringes xₙ = (n + 1 ÷ 2)λD ÷ d\"]",
+              "what_to_explain": "Light from slits S₁ and S₂ overlap on screen creating alternating equally spaced bright and dark fringes of width β = λD ÷ d.",
+              "timing_and_cue": "Step 3: Derive fringe width β formula step by step",
+              "easy_analogy": "Like looking at zebra stripes projected through two window blinds onto a wall.",
+              "search_image_query": "youngs double slit experiment setup",
+              "search_video_query": "animated short video ydse fringe width derivation",
+              "mermaid_kind": "flowchart TD"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Diffraction at a Single Slit & Polarisation of Light",
+          "description": "Covers single-slit diffraction based on the Huygens-Fresnel principle, conditions for minima and secondary maxima, angular and linear width of the central maximum, comparison of interference and diffraction, and polarisation of light including polaroids and Malus' law.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Single-slit diffraction (slit width a): central maximum at θ = 0, minima at θ ≈ nλ ÷ a (n = ±1, ±2, ...), secondary maxima at θ ≈ (n + 1 ÷ 2)λ ÷ a",
+            "Angular width of central maximum = 2λ ÷ a; linear width on screen at distance D = 2λD ÷ a",
+            "Diffraction limits the resolving power of the eye, microscopes, and telescopes; energy is redistributed (conserved)",
+            "Polarisation proves light is a transverse electromagnetic wave; Malus' law I = I₀ cos²θ governs intensity through an analyser"
+          ],
+          "subtopics": [
+            "10.6 Diffraction: 10.6.1 The Single Slit & 10.6.2 Seeing the Pattern",
+            "10.7 Polarisation & Malus' Law"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Diffraction",
+              "definition": "The bending or spreading out of waves around corners of obstacles or apertures into the region of geometrical shadow, producing alternate dark and bright regions.",
+              "si_units": "Angular position θ in radian (rad)"
+            },
+            {
+              "concept": "Linearly (Plane) Polarised Wave",
+              "definition": "A transverse wave in which the displacement (or electric field vector for light) is confined to a single plane perpendicular to the direction of wave propagation.",
+              "si_units": "Electric field in N C⁻¹ or V m⁻¹"
+            },
+            {
+              "concept": "Pass-axis of a Polaroid",
+              "definition": "The direction perpendicular to the aligned long-chain molecules in a polaroid along which the electric field component of incident light is transmitted without absorption.",
+              "si_units": "Direction (angle θ in degree or rad)"
+            },
+            {
+              "concept": "Malus' Law",
+              "definition": "When linearly polarised light of intensity I₀ passes through a polaroid whose pass-axis makes an angle θ with the plane of polarisation of the incident light, the transmitted intensity is I = I₀ cos²θ.",
+              "si_units": "W m⁻²"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "The condition θ = nλ ÷ a gives bright maxima in single-slit diffraction, just like xd ÷ D = nλ gives bright fringes in YDSE.",
+              "correction": "In single-slit diffraction, θ ≈ nλ ÷ a (n = ±1, ±2, ...) gives MINIMA (zero intensity), because the slit divides into 2n equal parts that cancel in pairs. Secondary maxima occur at θ ≈ (n + 1 ÷ 2)λ ÷ a."
+            },
+            {
+              "misconception": "Sound waves can be polarised just like light waves.",
+              "correction": "Sound waves in air are longitudinal waves and cannot be polarised. Polarisation is exclusive to transverse waves such as electromagnetic (light) waves."
+            },
+            {
+              "misconception": "Rotating a single polaroid in front of an unpolarised light source varies the transmitted intensity.",
+              "correction": "Unpolarised light has electric vectors oscillating randomly in all transverse directions, so a single polaroid always transmits half the incident intensity (I₀ ÷ 2) regardless of its orientation."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Section 10.6.1 (Concept & Formula Application)",
+              "pdf_page": 13,
+              "exact_heading": "10.6.1 The single slit",
+              "problem": "A parallel beam of monochromatic light of wavelength 600 nm falls normally on a single slit of width 0.3 mm. Find (a) the angular position of the first minimum, and (b) the angular width and linear width of the central maximum on a screen placed 1.5 m away.",
+              "given": "λ = 600 nm = 6 × 10⁻⁷ m; slit width a = 0.3 mm = 3 × 10⁻⁴ m; screen distance D = 1.5 m.",
+              "formula": "First minimum: θ₁ = λ ÷ a; Angular width of central maximum = 2θ₁ = 2λ ÷ a; Linear width = (2λD) ÷ a",
+              "substitution": "(a) θ₁ = (6 × 10⁻⁷ m) ÷ (3 × 10⁻⁴ m). (b) Angular width = 2 × θ₁; Linear width = 2 × θ₁ × 1.5 m.",
+              "calculation": "(a) θ₁ = 2 × 10⁻³ rad. (b) Angular width = 4 × 10⁻³ rad; Linear width = 4 × 10⁻³ × 1.5 = 6 × 10⁻³ m = 6 mm.",
+              "finalAnswer": "(a) θ₁ = 2 × 10⁻³ rad; (b) Angular width = 4 × 10⁻³ rad, Linear width = 6 mm",
+              "unit": "rad, mm",
+              "visual_cue": "In single-slit diffraction, the central maximum spans between the first minima on either side (-λ ÷ a to +λ ÷ a), giving total angular width 2λ ÷ a."
+            },
+            {
+              "source": "NCERT Example 10.2",
+              "pdf_page": 17,
+              "exact_heading": "10.7 POLARISATION",
+              "problem": "Discuss the intensity of transmitted light when a polaroid sheet is rotated between two crossed polaroids?",
+              "given": "Polarisers P₁ and P₃ are crossed (angle between their pass-axes = 90° = π ÷ 2). A third polaroid P₂ is placed between them with its pass-axis at angle θ to P₁. Intensity of polarised light emerging from P₁ is I₀.",
+              "formula": "Malus' law: I = I_incident cos²(angle between pass-axes)",
+              "substitution": "Intensity after P₂: I₂ = I₀ cos²θ. Angle between pass-axes of P₂ and P₃ is (π ÷ 2 - θ). Intensity emerging from P₃: I = I₂ cos²(π ÷ 2 - θ).",
+              "calculation": "I = I₀ cos²θ cos²(π ÷ 2 - θ) = I₀ cos²θ sin²θ = (I₀ ÷ 4) (2 sinθ cosθ)² = (I₀ ÷ 4) sin²(2θ). Intensity is maximum when sin(2θ) = ±1, i.e., 2θ = π ÷ 2 or θ = π ÷ 4 (45°), giving I_max = I₀ ÷ 4; intensity is zero when θ = 0° or 90°.",
+              "finalAnswer": "I = (I₀ ÷ 4) sin²(2θ); maximum intensity I₀ ÷ 4 occurs at θ = π ÷ 4 (45°)",
+              "unit": "W m⁻²",
+              "visual_cue": "Without P₂, crossed polaroids P₁ and P₃ transmit zero light; inserting P₂ at 45° rotates the polarisation component and restores up to I₀ ÷ 4."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "In a single-slit diffraction experiment, what happens to the angular width of the central maximum if (a) the slit width a is reduced, and (b) red light is used instead of blue light?",
+              "answer": "Angular width of the central maximum is 2λ ÷ a. (a) Reducing slit width a increases the angular width (light spreads more). (b) Since λ_red > λ_blue, red light produces wider diffraction fringes than blue light.",
+              "marking_key": "1 mark: Narrower slit widens central maximum; 1 mark: Red light (larger λ) gives wider fringes than blue light."
+            },
+            {
+              "question": "What is the relationship between interference and diffraction in Young's double-slit experiment?",
+              "answer": "In a double-slit experiment, the pattern observed on the screen is actually a superposition of the single-slit diffraction pattern from each slit and the double-slit interference pattern.",
+              "marking_key": "1 mark: Observed pattern is a superposition of single-slit diffraction and double-slit interference."
+            },
+            {
+              "question": "Why does direct sunlight not produce diffraction fringes when viewed through a narrow slit, and why is it dangerous?",
+              "answer": "Direct sunlight can damage the retina of the eye, and it will not produce clear fringes because the Sun is an extended source subtending an angle of (1 ÷ 2)° at the eye.",
+              "marking_key": "1 mark: Damages the eye; 1 mark: Extended source subtending (1 ÷ 2)° washes out fringes."
+            },
+            {
+              "question": "Why do polaroids find application in sunglasses and 3D movie cameras?",
+              "answer": "Polaroids absorb electric field components along their aligned molecules and transmit only the component along the pass-axis, allowing controlled reduction of glare and intensity (from 50% down to zero with a second polaroid) and separation of orthogonal polarisations for 3D viewing.",
+              "marking_key": "1 mark: Selective absorption of one electric vector component; 1 mark: Glare/intensity control and orthogonal polarisation."
+            }
+          ],
+          "success_criteria": [
+            "Can state the angular positions of minima (nλ ÷ a) and secondary maxima ((n + 1 ÷ 2)λ ÷ a) for single-slit diffraction and compute central maximum width.",
+            "Can distinguish interference and diffraction patterns clearly in terms of fringe width, intensity distribution, and energy conservation.",
+            "Can apply Malus' law (I = I₀ cos²θ) to systems of two or three polaroids, including crossed polaroids."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When light squeezes through a tiny doorway gap or keyhole, it bends around corners and fans out into a wide fuzzy pattern on the opposite wall, just like ocean waves bending past a harbor breakwater opening.",
+            "simple_rule_of_thumb": "Single-slit aperture width a dictates how wide the central maximum diffraction pattern spreads.",
+            "board_flow": "Step 1 Single slit setup -> Step 2 Minima condition formula -> Step 3 Polarisation and Malus law check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Single-slit diffraction (slit width a): central maximum at θ = 0, minima at θ ≈ nλ ÷ a (n = ±1, ±2, ...), secondary maxima at θ ≈ (n + 1 ÷ 2)λ ÷ a",
+              "diagram_title": "Single Slit Diffraction Pattern & Minima",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Single slit diffraction intensity envelope",
+              "what_to_explain": "The central maximum is twice as wide as secondary fringes, with minima occurring at sin θ = nλ ÷ a.",
+              "timing_and_cue": "Step 1: Plot diffraction envelope curve",
+              "easy_analogy": "Like sound waves spreading out when passing through an open room door.",
+              "search_image_query": "single slit diffraction intensity pattern graph",
+              "search_video_query": "animated short video single slit diffraction physics",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -5,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            },
+            {
+              "concept_title": "Angular width of central maximum = 2λ ÷ a; linear width on screen at distance D = 2λD ÷ a",
+              "diagram_title": "Angular & Linear Width of Central Maximum",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\n  A[\"Slit Width a\"] --> B[\"Angular Width 2λ ÷ a\"]\n  B --> C[\"Screen Distance D\"]\n  C --> D[\"Linear Width 2λD ÷ a\"]",
+              "what_to_explain": "Multiplying angular width 2λ ÷ a by screen distance D gives the total linear width 2λD ÷ a of the central bright patch.",
+              "timing_and_cue": "Step 2: Calculate central maxima breadth",
+              "easy_analogy": "Like a flashlight beam widening as it moves further away from a wall slit.",
+              "search_image_query": "angular width of central maximum diffraction",
+              "search_video_query": "animated short video diffraction width formula",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Diffraction limits the resolving power of the eye, microscopes, and telescopes; energy is redistributed (conserved)",
+              "diagram_title": "Rayleigh Criterion for Optical Resolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Two Point Objects\"] --> B[\"Telescope / Microscope Aperture\"]\n  B --> C[\"Rayleigh Criterion: Central Max Overlaps First Minimum\"]\n  C --> D[\"Minimum Resolvable Angle θ = 1.22λ ÷ D\"]",
+              "what_to_explain": "Diffraction fringes limit how closely two distant stars or microscope specimens can be separated and still resolved as distinct objects.",
+              "timing_and_cue": "Step 2: Explain telescope resolution limit",
+              "easy_analogy": "Like car headlights merging into a single glow from far away due to eye resolution limits.",
+              "search_image_query": "rayleigh criterion resolution diffraction",
+              "search_video_query": "animated short video resolving power microscope telescope",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Polarisation proves light is a transverse electromagnetic wave; Malus' law I = I₀ cos²θ governs intensity through an analyser",
+              "diagram_title": "Malus Law Polarisation Setup",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Malus law intensity cosine squared graph",
+              "what_to_explain": "As analyser angle θ changes relative to polariser, transmitted intensity follows I = I₀ cos²θ.",
+              "timing_and_cue": "Step 3: Demonstrate polaroid sunglasses action using Malus law",
+              "easy_analogy": "Like passing vertical window blinds through rotated picket fence slats.",
+              "search_image_query": "malus law polarisation graph",
+              "search_video_query": "animated short video polarisation malus law physics",
+              "mafs_graph_config": {
+                "domain": [
+                  -1.57,
+                  1.57
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -1.57,
+                      0
+                    ],
+                    "to": [
+                      1.57,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 'use client'
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { findCitedFigures } from '@/lib/textbookFigures'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'motion/react'
@@ -144,30 +143,6 @@ function buildCrashCourseChapterCatalog(
   return list
 }
 
-/** Class + subject of the open tool, so question views can show the textbook figures they cite. */
-const FigureScopeContext = createContext<{ classLevel?: string | null; subject?: string | null }>({})
-
-/** Authentic textbook figure(s) for a question that cites one ("In Fig. 6.3 …"); renders nothing otherwise. */
-function QuestionFigures({ text, subject }: { text?: string | null; subject?: string | null }) {
-  const scope = useContext(FigureScopeContext)
-  const figures = useMemo(
-    () => findCitedFigures(text, scope.classLevel, subject === undefined ? scope.subject : subject),
-    [text, scope.classLevel, scope.subject, subject]
-  )
-  if (figures.length === 0) return null
-  return (
-    <div className="mt-3 flex flex-wrap gap-3">
-      {figures.map((fig) => (
-        <figure key={fig.src} className="max-w-sm rounded-lg border border-border-subtle bg-white p-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={fig.src} alt={fig.caption || fig.id} loading="lazy" className="max-h-64 w-full object-contain" />
-          <figcaption className="mt-1 text-xs text-ink-secondary">{fig.id} · from your textbook</figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
-
 export function ToolWorkspaceClient({
   userId,
   toolSlug,
@@ -257,6 +232,36 @@ export function ToolWorkspaceClient({
     initialQuery.preset || null
   )
   const [activeSketchPaper, setActiveSketchPaper] = useState<string>('grid')
+  const [notifBadge, setNotifBadge] = useState<{ unreadCount: number; hasFocusDrop: boolean }>({
+    unreadCount: 0,
+    hasFocusDrop: false,
+  })
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/notifications', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (cancelled || !j?.ok || !Array.isArray(j.items)) return
+        let readSet = new Set<string>()
+        try {
+          const raw = window.localStorage.getItem(`anaxly_notif_read_${userId}`)
+          if (raw) {
+            const parsed = JSON.parse(raw)
+            if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
+          }
+        } catch {}
+        const unread = j.items.filter((it: any) => !readSet.has(it.id))
+        setNotifBadge({
+          unreadCount: unread.length,
+          hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
+        })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [userId])
 
   const refreshSavedList = useCallback(() => {
     const localItems = listPersistedToolArtifacts(userId, toolSlug)
@@ -522,7 +527,6 @@ export function ToolWorkspaceClient({
   )
 
   return (
-    <FigureScopeContext.Provider value={{ classLevel: classLevel || 'Class 9', subject: selectedSubject }}>
     <div className="min-h-screen bg-canvas botanical-pattern text-ink-primary">
       <AppSideNav userId={userId} activeId="tools" mobileOpen={navOpen} onMobileClose={() => setNavOpen(false)} />
       <div className="md:pl-64">
@@ -554,6 +558,25 @@ export function ToolWorkspaceClient({
 
           <div className="flex w-full min-w-0 flex-wrap items-center gap-2.5 sm:w-auto">
             <TokenBalancePill userId={userId} initialBalance={initialTokenBalance} />
+            <Link
+              href={`/dashboard/${userId}/notifications`}
+              aria-label={
+                notifBadge.unreadCount > 0
+                  ? `Notifications, ${notifBadge.unreadCount} unread`
+                  : 'Notifications'
+              }
+              className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-xl">notifications</span>
+              {notifBadge.unreadCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full ring-2 ring-canvas ${
+                    notifBadge.hasFocusDrop ? 'bg-red-600' : 'bg-primary'
+                  }`}
+                />
+              )}
+            </Link>
             {/* Sketch pad & coming soon tools do not show Explain live */}
             {toolSlug === 'sketch-pad' || tool.comingSoon ? null : (
               <Link
@@ -1058,7 +1081,6 @@ export function ToolWorkspaceClient({
       </main>
       </div>
     </div>
-    </FigureScopeContext.Provider>
   )
 }
 
@@ -1255,7 +1277,6 @@ function MockTestArena({
                         {q.marks} {q.marks === 1 ? 'mark' : 'marks'}
                       </span>
                     </div>
-                    <QuestionFigures text={q.question} subject={q.subject || sec.subject || null} />
 
                     {q.kind === 'mcq' && Array.isArray(q.options) ? (
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -2286,7 +2307,6 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
         </div>
 
         <p className="font-editorial text-2xl leading-snug text-ink-primary">{current.question}</p>
-        <QuestionFigures text={current.question} />
 
         {!revealed ? (
           <button type="button" onClick={() => setRevealed(true)} className={btnPrimary}>

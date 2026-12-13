@@ -169,6 +169,100 @@ export async function chargeUserTokens(opts: {
   }
 }
 
+/**
+ * Idempotently grants daily streak reward tokens into `waitlist_token_grants` + `waitlist_token_transactions`
+ * and updates `profiles.token_balance`. Safe to call multiple times for the same `sourceKey`.
+ */
+export async function grantDailyStreakTokens(opts: {
+  userId: string
+  email: string
+  tokens: number
+  sourceKey: string
+  metadata?: Record<string, any>
+}): Promise<{ granted: boolean; balance: number }> {
+  const email = (opts.email || '').trim().toLowerCase()
+  const tokens = Math.max(1, Math.floor(opts.tokens))
+  const admin = createAdminClient()
+
+  if (!email) {
+    return { granted: false, balance: 0 }
+  }
+
+  // Ensure wallet baseline exists before adding a daily reward grant
+  await ensureAndGetUserWallet({ id: opts.userId, email })
+
+  const { data: existing } = await admin
+    .from('waitlist_token_grants')
+    .select('id')
+    .eq('source_key', opts.sourceKey)
+    .maybeSingle()
+
+  if (existing) {
+    const { data: prof } = await admin
+      .from('profiles')
+      .select('token_balance')
+      .eq('id', opts.userId)
+      .maybeSingle()
+    return { granted: false, balance: Number(prof?.token_balance ?? 0) }
+  }
+
+  const nowIso = new Date().toISOString()
+  const { data: grantRow, error: grantErr } = await admin
+    .from('waitlist_token_grants')
+    .insert({
+      user_id: opts.userId,
+      email,
+      source_type: 'admin_grant',
+      source_key: opts.sourceKey,
+      tokens_total: tokens,
+      tokens_remaining: tokens,
+      available_at: nowIso,
+      status: 'available',
+    })
+    .select('id')
+    .single()
+
+  if (grantErr || !grantRow) {
+    const { data: prof } = await admin
+      .from('profiles')
+      .select('token_balance')
+      .eq('id', opts.userId)
+      .maybeSingle()
+    return { granted: false, balance: Number(prof?.token_balance ?? 0) }
+  }
+
+  await admin.from('waitlist_token_transactions').insert({
+    user_id: opts.userId,
+    email,
+    grant_id: grantRow.id,
+    transaction_type: 'grant',
+    token_delta: tokens,
+    metadata: { reason: 'daily_streak_reward', ...(opts.metadata || {}) },
+  })
+
+  // Recompute active balance from available grants so token_balance stays 100% consistent
+  const { data: grants } = await admin
+    .from('waitlist_token_grants')
+    .select('tokens_remaining, expires_at')
+    .eq('email', email)
+    .eq('status', 'available')
+    .gt('tokens_remaining', 0)
+
+  const nowMs = Date.now()
+  const nextBalance = (grants || []).reduce((sum: number, g: any) => {
+    if (g.expires_at && new Date(g.expires_at).getTime() <= nowMs) return sum
+    return sum + Number(g.tokens_remaining || 0)
+  }, 0)
+
+  await admin
+    .from('profiles')
+    .update({ token_balance: nextBalance, updated_at: nowIso })
+    .eq('id', opts.userId)
+
+  invalidateUserProfileCache(opts.userId)
+  return { granted: true, balance: nextBalance }
+}
+
 export function getRazorpayCredentials(): { keyId: string; keySecret: string; publicKeyId: string } {
   const keyId = (process.env.RAZORPAY_KEY_ID || '').trim()
   const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim()

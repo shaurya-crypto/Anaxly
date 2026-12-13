@@ -1,0 +1,1426 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Equilibrium",
+      "session_count": 4,
+      "ncert_pdf_filename": "kech106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-03",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Kp = Kc(RT)Δⁿ & Equilibrium Expressions",
+          "Le Chatelier's Principle & Industrial Conditions",
+          "Qc vs Kc & ΔG° = −RT ln K",
+          "pH Calculations, Ka, Kb & Kw = Ka × Kb",
+          "Common Ion Effect, Buffer Solutions & Ksp"
+        ],
+        "summary_60s": [
+          "Equilibrium in physical and chemical processes is dynamic: forward and reverse rates are equal, and macroscopic properties remain constant in a closed system.",
+          "For aA + bB ⇌ cC + dD, Kc = [C]ᶜ[D]ᵈ ÷ ([A]ᵃ[B]ᵇ) and Kp = Kc(RT)Δⁿ, where Δn = gaseous product moles − gaseous reactant moles; pure solids and liquids are omitted.",
+          "Reaction quotient Qc predicts direction (Qc < Kc forward, Qc > Kc reverse, Qc = Kc equilibrium), and ΔG° = −RT ln K links thermodynamics to K.",
+          "Le Chatelier's principle states that a system at equilibrium shifts to counteract changes in concentration, pressure, or temperature; a catalyst speeds up attainment without shifting equilibrium.",
+          "Brönsted-Lowry acids donate H⁺ and bases accept H⁺ (forming conjugate pairs); Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴ at 298 K, pH + pOH = 14, and Ka × Kb = Kw.",
+          "Buffer solutions resist pH change (Henderson-Hasselbalch: pH = pKa + log([Salt] ÷ [Acid])), and sparingly soluble salts precipitate when Qsp > Ksp."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the relationship between Kp and Kc for the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g) and state the value of Δn.",
+            "answer": "Δn = 2 − (1 + 3) = −2, so Kp = Kc(RT)⁻².",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Δn = −2; 0.5 mark for Kp = Kc(RT)⁻²."
+          },
+          {
+            "question": "State the effect of increasing pressure and adding an inert gas at constant volume on the equilibrium C(s) + CO₂(g) ⇌ 2CO(g).",
+            "answer": "Increasing pressure shifts equilibrium in the reverse direction (fewer gaseous moles: 1 mol CO₂ vs 2 mol CO). Adding an inert gas at constant volume has no effect.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for reverse shift on pressure increase; 0.5 mark for no effect on inert gas addition at constant volume."
+          },
+          {
+            "question": "Write the conjugate acid and conjugate base of HCO₃⁻.",
+            "answer": "Conjugate acid: H₂CO₃; Conjugate base: CO₃²⁻.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for H₂CO₃; 0.5 mark for CO₃²⁻."
+          },
+          {
+            "question": "Calculate the pH of a 1.0 × 10⁻⁸ M HCl solution at 298 K (considering water ionization).",
+            "answer": "Total [H₃O⁺] = 10⁻⁸ + x, with (10⁻⁸ + x)x = 10⁻¹⁴ giving x = [OH⁻] = 9.5 × 10⁻⁸ M, pOH = 7.02, and pH = 6.98.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for including water contribution; 0.5 mark for pH = 6.98."
+          },
+          {
+            "question": "Define common ion effect and state the condition for precipitation of a sparingly soluble salt in terms of Qsp and Ksp.",
+            "answer": "Common ion effect is the shift in equilibrium caused by adding a substance providing an ion already present in the equilibrium. Precipitation occurs when Qsp > Ksp.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for definition of common ion effect; 0.5 mark for Qsp > Ksp."
+          },
+          {
+            "question": "How does a catalyst affect the equilibrium constant Kc and the time taken to reach equilibrium?",
+            "answer": "A catalyst does not change Kc or equilibrium composition; it lowers activation energy equally for forward and reverse reactions so equilibrium is attained faster.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for no change in Kc/composition; 0.5 mark for faster attainment via equal lowering of activation energy."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 6: Equilibrium\"] --> B[\"Module 1: Physical & Chemical Eq, Kp & Kc\"]\n  A --> C[\"Module 2: Apps of K, Gibbs Energy & Le Chatelier\"]\n  A --> D[\"Module 3: Ionic Eq, pH Scale, Kw & Ka/Kb\"]\n  A --> E[\"Module 4: Salt Hydrolysis, Buffers & Ksp\"]\n  B --> B1[\"Physical Processes\"]\n  B --> B2[\"Chemical Equilibrium\"]\n  B --> B3[\"Law of Chemical Eq\"]\n  B --> B4[\"Homogeneous & Gaseous Eq\"]\n  B --> B5[\"Heterogeneous Eq\"]\n  C --> C1[\"Extent of Reaction\"]\n  C --> C2[\"Reaction Quotient Qc\"]\n  C --> C3[\"Gibbs Energy ΔG° = −RT ln K\"]\n  C --> C4[\"Le Chatelier's Principle\"]\n  D --> D1[\"Electrolytes & Arrhenius/Bronsted/Lewis\"]\n  D --> D2[\"Ionic Product of Water Kw\"]\n  D --> D3[\"pH Scale\"]\n  D --> D4[\"Ionization Constants Ka & Kb\"]\n  E --> E1[\"Acid Strength Trends\"]\n  E --> E2[\"Common Ion Effect\"]\n  E --> E3[\"Salt Hydrolysis\"]\n  E --> E4[\"Buffer Solutions\"]\n  E --> E5[\"Solubility Product Ksp\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Physical & Chemical Equilibrium, Law of Mass Action, Kp & Kc",
+          "description": "This session establishes the dynamic nature of physical and chemical equilibria in closed systems and introduces the law of chemical equilibrium. You will master writing Kc and Kp expressions for homogeneous and heterogeneous systems and converting between them using Kp = Kc(RT)Δⁿ.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dynamic nature of physical equilibria (solid-liquid, liquid-vapour, solid-vapour, and dissolution)",
+            "Dynamic chemical equilibrium and attainment from either direction",
+            "Law of Chemical Equilibrium (Kc) and transformations on reversing or multiplying equations",
+            "Gaseous equilibria Kp and relation Kp = Kc(RT)Δⁿ",
+            "Heterogeneous equilibria and omission of pure solids and liquids"
+          ],
+          "subtopics": [
+            {
+              "code": "6.1",
+              "title": "Equilibrium in Physical Processes",
+              "pdf_page": 2,
+              "key_points": [
+                "Solid-liquid equilibrium occurs at the normal melting/freezing point (e.g., 273 K at 1 atm for ice-water) where rate of melting equals rate of freezing.",
+                "Liquid-vapour equilibrium occurs in a closed vessel when rate of evaporation equals rate of condensation, establishing a constant equilibrium vapour pressure.",
+                "Solid-vapour equilibrium occurs in subliming solids such as I₂(s) ⇌ I₂(vap), camphor, and NH₄Cl.",
+                "Dissolution of solids in liquids reaches saturation when rate of dissolution equals rate of crystallisation; dissolution of gases in liquids follows Henry's law."
+              ]
+            },
+            {
+              "code": "6.2",
+              "title": "Equilibrium in Chemical Processes – Dynamic Equilibrium",
+              "pdf_page": 5,
+              "key_points": [
+                "At dynamic chemical equilibrium, forward and reverse reaction rates are equal and concentrations remain constant.",
+                "Equilibrium can be attained starting from either pure reactants or pure products, demonstrated by Haber's ammonia synthesis using D₂ isotope scrambling."
+              ]
+            },
+            {
+              "code": "6.3",
+              "title": "Law of Chemical Equilibrium and Equilibrium Constant",
+              "pdf_page": 7,
+              "key_points": [
+                "For aA + bB ⇌ cC + dD, Kc = [C]ᶜ[D]ᵈ ÷ ([A]ᵃ[B]ᵇ) at a fixed temperature.",
+                "Reversing an equation inverts K (K′c = 1 ÷ Kc); multiplying an equation by n raises K to power n (K″c = Kcⁿ)."
+              ]
+            },
+            {
+              "code": "6.4",
+              "title": "Homogeneous Equilibria & Equilibrium Constant in Gaseous Systems",
+              "pdf_page": 10,
+              "key_points": [
+                "All reactants and products are in the same phase.",
+                "Using ideal gas law p = cRT (R = 0.0831 bar L mol⁻¹ K⁻¹), Kp = Kc(RT)Δⁿ where Δn = (moles of gaseous products) − (moles of gaseous reactants)."
+              ]
+            },
+            {
+              "code": "6.5",
+              "title": "Heterogeneous Equilibria",
+              "pdf_page": 12,
+              "key_points": [
+                "Equilibrium involving more than one phase; pure solids and pure liquids have constant molar concentrations and are omitted from Kc and Kp expressions.",
+                "For CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂(g)] and Kp = p(CO₂)."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dynamic Equilibrium",
+              "definition": "The stage of a reversible physical or chemical process in a closed system at a given temperature where the rates of the forward and reverse processes become equal and there is no net change in macroscopic composition.",
+              "si_units": "Dimensionless state (rates in mol L⁻¹ s⁻¹)"
+            },
+            {
+              "concept": "Henry's Law",
+              "definition": "The mass of a gas dissolved in a given mass of a solvent at any temperature is proportional to the pressure of the gas above the solvent.",
+              "si_units": "Pressure in Pa or bar"
+            },
+            {
+              "concept": "Law of Chemical Equilibrium",
+              "definition": "At a given temperature, the product of concentrations of the reaction products raised to their respective stoichiometric coefficients in the balanced chemical equation divided by the product of concentrations of the reactants raised to their individual stoichiometric coefficients has a constant value.",
+              "si_units": "Dimensionless (with standard state 1 M or 1 bar), or (mol L⁻¹)Δⁿ"
+            },
+            {
+              "concept": "Homogeneous Equilibrium",
+              "definition": "An equilibrium system in which all the reactants and products are present in the same phase.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Heterogeneous Equilibrium",
+              "definition": "An equilibrium in a system having more than one phase, where pure solids and pure liquids are omitted from the equilibrium constant expression because their molar concentrations remain constant.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking reaction stops at equilibrium: both forward and reverse reactions continue at equal rates (dynamic equilibrium).",
+            "Including pure solids [CaCO₃(s)] or pure liquids [H₂O(l)] in Kc expressions: their molar concentrations are constant and omitted.",
+            "Including solid/liquid moles when calculating Δn in Kp = Kc(RT)Δⁿ: Δn counts ONLY gaseous product moles minus gaseous reactant moles.",
+            "Using R = 8.314 J mol⁻¹ K⁻¹ with bar pressures in Kp = Kc(RT)Δⁿ: when pressure is in bar and concentration in mol L⁻¹, use R = 0.0831 bar L mol⁻¹ K⁻¹."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 6.1",
+              "pdf_page": 10,
+              "exact_heading": "Problem 6.1",
+              "problem": "The following concentrations were obtained for the formation of NH₃ from N₂ and H₂ at equilibrium at 500 K: [N₂] = 1.5 × 10⁻² M, [H₂] = 3.0 × 10⁻² M and [NH₃] = 1.2 × 10⁻² M. Calculate equilibrium constant.",
+              "given": "[N₂] = 1.5 × 10⁻² M, [H₂] = 3.0 × 10⁻² M, [NH₃] = 1.2 × 10⁻² M, T = 500 K",
+              "formula": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kc = [NH₃]² ÷ ([N₂][H₂]³)",
+              "substitution": "Kc = (1.2 × 10⁻²)² ÷ [(1.5 × 10⁻²) × (3.0 × 10⁻²)³]",
+              "calculation": "Kc = (1.44 × 10⁻⁴) ÷ [(1.5 × 10⁻²) × (2.7 × 10⁻⁵)] = (1.44 × 10⁻⁴) ÷ (4.05 × 10⁻⁷) = 0.355 × 10³",
+              "finalAnswer": "3.55 × 10²",
+              "unit": "M⁻² (or L² mol⁻²)",
+              "visual_cue": "Square [NH₃] and cube [H₂] according to stoichiometric coefficients."
+            },
+            {
+              "source": "NCERT In-text Problem 6.2",
+              "pdf_page": 10,
+              "exact_heading": "Problem 6.2",
+              "problem": "At equilibrium, the concentrations of N₂ = 3.0 × 10⁻³ M, O₂ = 4.2 × 10⁻³ M and NO = 2.8 × 10⁻³ M in a sealed vessel at 800 K. What will be Kc for the reaction N₂(g) + O₂(g) ⇌ 2NO(g)?",
+              "given": "[N₂] = 3.0 × 10⁻³ M, [O₂] = 4.2 × 10⁻³ M, [NO] = 2.8 × 10⁻³ M, T = 800 K",
+              "formula": "Kc = [NO]² ÷ ([N₂][O₂])",
+              "substitution": "Kc = (2.8 × 10⁻³)² ÷ [(3.0 × 10⁻³) × (4.2 × 10⁻³)]",
+              "calculation": "Kc = (7.84 × 10⁻⁶) ÷ (12.6 × 10⁻⁶) = 0.622",
+              "finalAnswer": "0.622",
+              "unit": "Dimensionless",
+              "visual_cue": "Equal total powers in numerator and denominator cancel units."
+            },
+            {
+              "source": "NCERT In-text Problem 6.3",
+              "pdf_page": 11,
+              "exact_heading": "Problem 6.3",
+              "problem": "PCl₅, PCl₃ and Cl₂ are at equilibrium at 500 K and having concentration 1.59 M PCl₃, 1.59 M Cl₂ and 1.41 M PCl₅. Calculate Kc for the reaction, PCl₅ ⇌ PCl₃ + Cl₂.",
+              "given": "[PCl₃] = 1.59 M, [Cl₂] = 1.59 M, [PCl₅] = 1.41 M",
+              "formula": "Kc = [PCl₃][Cl₂] ÷ [PCl₅]",
+              "substitution": "Kc = (1.59 × 1.59) ÷ 1.41",
+              "calculation": "Kc = 2.5281 ÷ 1.41 = 1.793",
+              "finalAnswer": "1.79",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "1:1:1 stoichiometry means all exponents equal 1."
+            },
+            {
+              "source": "NCERT In-text Problem 6.4",
+              "pdf_page": 12,
+              "exact_heading": "Problem 6.4",
+              "problem": "The value of Kc = 4.24 at 800 K for the reaction, CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g). Calculate equilibrium concentrations of CO₂, H₂, CO and H₂O at 800 K, if only CO and H₂O are present initially at concentrations of 0.10 M each.",
+              "given": "Kc = 4.24, T = 800 K, [CO]₀ = 0.10 M, [H₂O]₀ = 0.10 M, [CO₂]₀ = [H₂]₀ = 0",
+              "formula": "Kc = [CO₂][H₂] ÷ ([CO][H₂O]) = x² ÷ (0.10 − x)²",
+              "substitution": "x² ÷ (0.10 − x)² = 4.24",
+              "calculation": "3.24x² − 0.848x + 0.0424 = 0; x = [0.848 ± √(0.848² − 4 × 3.24 × 0.0424)] ÷ (2 × 3.24) = (0.848 ± 0.4118) ÷ 6.48. Taking x = 0.067 M (rejecting 0.194 M > 0.10 M), [CO] = [H₂O] = 0.10 − 0.067 = 0.033 M.",
+              "finalAnswer": "[CO₂] = [H₂] = 0.067 M; [CO] = [H₂O] = 0.033 M",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "ICE table: Initial (0.10, 0.10, 0, 0) → Equilibrium (0.10−x, 0.10−x, x, x)."
+            },
+            {
+              "source": "NCERT In-text Problem 6.5",
+              "pdf_page": 12,
+              "exact_heading": "Problem 6.5",
+              "problem": "For the equilibrium, 2NOCl(g) ⇌ 2NO(g) + Cl₂(g), the value of the equilibrium constant, Kc is 3.75 × 10⁻⁶ at 1069 K. Calculate the Kp for the reaction at this temperature.",
+              "given": "Kc = 3.75 × 10⁻⁶, T = 1069 K, R = 0.0831 bar L mol⁻¹ K⁻¹",
+              "formula": "Kp = Kc(RT)Δⁿ, where Δn = n(products, g) − n(reactants, g)",
+              "substitution": "Δn = (2 + 1) − 2 = 1; Kp = 3.75 × 10⁻⁶ × (0.0831 × 1069)¹",
+              "calculation": "Kp = 3.75 × 10⁻⁶ × 88.83 = 0.0333",
+              "finalAnswer": "0.033",
+              "unit": "bar",
+              "visual_cue": "Count only gaseous moles: 3 mol products − 2 mol reactants = +1."
+            },
+            {
+              "source": "NCERT In-text Problem 6.6",
+              "pdf_page": 13,
+              "exact_heading": "Problem 6.6",
+              "problem": "The value of Kp for the reaction, CO₂(g) + C(s) ⇌ 2CO(g) is 3.0 at 1000 K. If initially p(CO₂) = 0.48 bar and p(CO) = 0 bar and pure graphite is present, calculate the equilibrium partial pressures of CO and CO₂.",
+              "given": "Kp = 3.0, T = 1000 K, p₀(CO₂) = 0.48 bar, p₀(CO) = 0 bar, C(s) present",
+              "formula": "Kp = p(CO)² ÷ p(CO₂)",
+              "substitution": "At equilibrium, p(CO₂) = 0.48 − x and p(CO) = 2x; (2x)² ÷ (0.48 − x) = 3.0",
+              "calculation": "4x² + 3x − 1.44 = 0; x = [−3 + √(9 + 23.04)] ÷ 8 = (−3 + 5.66) ÷ 8 = 0.33 bar. p(CO) = 2 × 0.33 = 0.66 bar; p(CO₂) = 0.48 − 0.33 = 0.15 bar.",
+              "finalAnswer": "p(CO) = 0.66 bar, p(CO₂) = 0.15 bar",
+              "unit": "bar",
+              "visual_cue": "Omit C(s) from Kp expression; 1 mol CO₂ forms 2 mol CO."
+            },
+            {
+              "source": "NCERT Exercise 6.2",
+              "pdf_page": 41,
+              "exact_heading": "EXERCISES 6.2",
+              "problem": "What is Kc for the equilibrium 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) when [SO₂] = 0.60 M, [O₂] = 0.82 M and [SO₃] = 1.90 M?",
+              "given": "[SO₂] = 0.60 M, [O₂] = 0.82 M, [SO₃] = 1.90 M",
+              "formula": "Kc = [SO₃]² ÷ ([SO₂]²[O₂])",
+              "substitution": "Kc = (1.90)² ÷ [(0.60)² × 0.82]",
+              "calculation": "Kc = 3.61 ÷ (0.36 × 0.82) = 3.61 ÷ 0.2952 = 12.229",
+              "finalAnswer": "12.23",
+              "unit": "L mol⁻¹",
+              "visual_cue": "Raise each concentration to its balanced stoichiometric power."
+            },
+            {
+              "source": "NCERT Exercise 6.5",
+              "pdf_page": 41,
+              "exact_heading": "EXERCISES 6.5",
+              "problem": "Find out the value of Kc for each of the following equilibria from the value of Kp: (i) 2NOCl(g) ⇌ 2NO(g) + Cl₂(g); Kp = 1.8 × 10⁻² at 500 K (ii) CaCO₃(s) ⇌ CaO(s) + CO₂(g); Kp = 167 at 1073 K.",
+              "given": "(i) Kp = 1.8 × 10⁻², T = 500 K, Δn = 1; (ii) Kp = 167, T = 1073 K, Δn = 1; R = 0.0831 bar L mol⁻¹ K⁻¹",
+              "formula": "Kc = Kp ÷ (RT)Δⁿ",
+              "substitution": "(i) Kc = (1.8 × 10⁻²) ÷ (0.0831 × 500)¹; (ii) Kc = 167 ÷ (0.0831 × 1073)¹",
+              "calculation": "(i) Kc = 0.018 ÷ 41.55 = 4.33 × 10⁻⁴; (ii) Kc = 167 ÷ 89.166 = 1.873",
+              "finalAnswer": "(i) 4.33 × 10⁻⁴ M; (ii) 1.87 M",
+              "unit": "mol L⁻¹",
+              "visual_cue": "In (ii), CaCO₃(s) and CaO(s) are solids, so Δn = 1 − 0 = 1."
+            },
+            {
+              "source": "NCERT Exercise 6.6",
+              "pdf_page": 42,
+              "exact_heading": "EXERCISES 6.6",
+              "problem": "For NO(g) + O₃(g) ⇌ NO₂(g) + O₂(g), Kc = 6.3 × 10¹⁴ at 1000 K. What is Kc for the reverse reaction?",
+              "given": "Kc(forward) = 6.3 × 10¹⁴ at 1000 K",
+              "formula": "Kc(reverse) = 1 ÷ Kc(forward)",
+              "substitution": "Kc(reverse) = 1 ÷ (6.3 × 10¹⁴)",
+              "calculation": "Kc(reverse) = 0.1587 × 10⁻¹⁴ = 1.59 × 10⁻¹⁵",
+              "finalAnswer": "1.59 × 10⁻¹⁵",
+              "unit": "Dimensionless",
+              "visual_cue": "Reversing a reaction inverts its equilibrium constant."
+            },
+            {
+              "source": "NCERT Exercise 6.9",
+              "pdf_page": 42,
+              "exact_heading": "EXERCISES 6.9",
+              "problem": "For 2NO(g) + Br₂(g) ⇌ 2NOBr(g), when 0.087 mol of NO and 0.0437 mol of Br₂ are mixed in a closed container at constant temperature, 0.0518 mol of NOBr is obtained at equilibrium. Calculate equilibrium amount of NO and Br₂.",
+              "given": "Initial n(NO) = 0.087 mol, n(Br₂) = 0.0437 mol; Equilibrium n(NOBr) = 0.0518 mol",
+              "formula": "2 mol NO + 1 mol Br₂ → 2 mol NOBr; Δn(NO) = −n(NOBr), Δn(Br₂) = −0.5 × n(NOBr)",
+              "substitution": "n(NO)eq = 0.087 − 0.0518; n(Br₂)eq = 0.0437 − (0.0518 ÷ 2)",
+              "calculation": "n(NO)eq = 0.0352 mol; n(Br₂)eq = 0.0437 − 0.0259 = 0.0178 mol",
+              "finalAnswer": "NO = 0.0352 mol, Br₂ = 0.0178 mol",
+              "unit": "mol",
+              "visual_cue": "Stoichiometric mole table: 2x = 0.0518 mol → x = 0.0259 mol."
+            }
+          ],
+          "concept_questions": [
+            "Why is equilibrium possible only in a closed system and not in an open vessel?",
+            "How did Haber's isotope experiment using D₂ prove that chemical equilibrium is dynamic?",
+            "Write the Kc expression for 2Cu(NO₃)₂(s) ⇌ 2CuO(s) + 4NO₂(g) + O₂(g) and explain why solids are omitted.",
+            "Under what condition is Kp equal to Kc for a gaseous equilibrium?",
+            "If Kc for H₂(g) + I₂(g) ⇌ 2HI(g) is 57.0, what is Kc for ½H₂(g) + ½I₂(g) ⇌ HI(g) at the same temperature?"
+          ],
+          "success_criteria": [
+            "I can explain the dynamic nature of physical and chemical equilibria and identify equilibrium parameters.",
+            "I can write balanced Kc and Kp expressions for homogeneous and heterogeneous reactions, omitting pure solids and liquids.",
+            "I can convert between Kp and Kc using Kp = Kc(RT)Δⁿ and solve ICE-table equilibrium problems."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine a busy UPI wallet where money sent out equals money received back every second, keeping your net balance totally constant. Chemical equilibrium works exactly like this dynamic underground bazaar where transactions never sleep, yet the total cash in the market remains rock solid.",
+            "simple_rule_of_thumb": "Forward rate equals reverse rate in a closed loop, and pure solids or liquids stay out of the equilibrium expression.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Dynamic nature of physical equilibria (solid-liquid, liquid-vapour, solid-vapour, and dissolution)",
+              "diagram_title": "Physical Equilibrium Rates",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Solid Ice\"] -->|Melting Rate| B[\"Liquid Water\"]\n  B -->|Freezing Rate| A\n  C[\"Closed Vessel Liquid\"] -->|Evaporation| D[\"Vapour\"]\n  D -->|Condensation| C",
+              "what_to_explain": "Notice how melting and freezing speeds match perfectly in ice-water mixtures at 273 Kelvin.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like people walking in and out of a crowded lift at the exact same speed so total passenger count stays constant.",
+              "search_image_query": "phase equilibrium ice water",
+              "search_video_query": "animated short video physical equilibrium phase change"
+            },
+            {
+              "concept_title": "Dynamic chemical equilibrium and attainment from either direction",
+              "diagram_title": "Haber Process Isotope Scrambling",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Pure Reactants N₂ + 3H₂\"] -->|Forward Rate| C[\"Equilibrium Mix\"]\n  B[\"Pure Products 2NH₃\"] -->|Reverse Rate| C",
+              "what_to_explain": "Whether you start with pure reactants or pure products, the system settles at the exact same dynamic balance.",
+              "timing_and_cue": "Point out that rates match even though molecules keep reacting endlessly.",
+              "easy_analogy": "Like two queues at a ticket counter moving at identical speeds.",
+              "search_image_query": "chemical equilibrium dynamic forward reverse",
+              "search_video_query": "animated short video dynamic chemical equilibrium"
+            },
+            {
+              "concept_title": "Law of Chemical Equilibrium (Kc) and transformations on reversing or multiplying equations",
+              "diagram_title": "Law of Mass Action Expression",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Operation | Equilibrium Constant Expression\nOriginal Equation aA + bB ⇌ cC + dD | Kc = [C]ᶜ[D]ᵈ ÷ ([A]ᵃ[B]ᵇ)\nReversed Equation cC + dD ⇌ aA + bB | K'c = 1 ÷ Kc\nMultiplied by n nA + nB ⇌ nC + nD | K''c = Kcⁿ",
+              "what_to_explain": "See how inverting a reaction flips the equilibrium constant upside down.",
+              "timing_and_cue": "Highlight the exponent rule when multiplying equations.",
+              "easy_analogy": "Like flipping a fraction or scaling recipe proportions.",
+              "search_image_query": "law of chemical equilibrium kc expression",
+              "search_video_query": "animated short video equilibrium constant rules"
+            },
+            {
+              "concept_title": "Gaseous equilibria Kp and relation Kp = Kc(RT)Δⁿ",
+              "diagram_title": "Pressure vs Concentration Equilibrium",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "function_plot",
+              "what_to_make": "Plot showing ideal gas relation curve",
+              "what_to_explain": "We substitute molar concentration with partial pressures using the ideal gas law.",
+              "timing_and_cue": "Show how Delta n changes the power of RT.",
+              "easy_analogy": "Converting currency exchange rates based on market pressure.",
+              "search_image_query": "gaseous equilibrium kp kc relation",
+              "search_video_query": "animated short video kp and kc relation derivation",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Heterogeneous equilibria and omission of pure solids and liquids",
+              "diagram_title": "CaCO3 Decomposition System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"CaCO₃ (Solid)\"] -->|Omitted in Kc| B[\"CaO (Solid)\"]\n  A -->|Active Mass = 1| C[\"CO₂ (Gas Pressure pCO2)\"]",
+              "what_to_explain": "Pure solids and liquids maintain constant molar density, so they drop out of our Kc and Kp formulas.",
+              "timing_and_cue": "Emphasize why only gases and aqueous species survive in the expression.",
+              "easy_analogy": "Like ignoring furniture weight when measuring air pressure inside a room.",
+              "search_image_query": "heterogeneous equilibrium caco3 decomposition",
+              "search_video_query": "animated short video heterogeneous equilibria"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Applications of Equilibrium Constant, ΔG° = −RT ln K & Le Chatelier's Principle",
+          "description": "This session covers how K predicts reaction extent, how reaction quotient Qc predicts reaction direction, and how standard Gibbs energy relates to K via ΔG° = −RT ln K. You will also apply Le Chatelier's principle to predict shifts caused by concentration, pressure, inert gas, temperature, and catalysts.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Predicting extent of reaction from magnitude of Kc (Kc > 10³, 10⁻³ ≤ Kc ≤ 10³, Kc < 10⁻³)",
+            "Predicting direction of reaction using Reaction Quotient (Qc vs Kc)",
+            "Thermodynamic relation: ΔG = ΔG° + RT ln Q and ΔG° = −RT ln K",
+            "Le Chatelier's Principle: concentration, pressure/volume, and inert gas addition",
+            "Effect of temperature (exothermic vs endothermic) and catalyst on equilibrium"
+          ],
+          "subtopics": [
+            {
+              "code": "6.6.1",
+              "title": "Predicting the Extent of a Reaction",
+              "pdf_page": 14,
+              "key_points": [
+                "Kc > 10³: products predominate, reaction proceeds nearly to completion.",
+                "Kc < 10⁻³: reactants predominate, reaction proceeds rarely.",
+                "10⁻³ ≤ Kc ≤ 10³: appreciable concentrations of both reactants and products."
+              ]
+            },
+            {
+              "code": "6.6.2",
+              "title": "Predicting the Direction of the Reaction",
+              "pdf_page": 15,
+              "key_points": [
+                "Qc = [C]ᶜ[D]ᵈ ÷ ([A]ᵃ[B]ᵇ) evaluated at arbitrary time t.",
+                "If Qc < Kc, forward reaction proceeds; if Qc > Kc, reverse reaction proceeds; if Qc = Kc, system is at equilibrium."
+              ]
+            },
+            {
+              "code": "6.6.3",
+              "title": "Calculating Equilibrium Concentrations",
+              "pdf_page": 16,
+              "key_points": [
+                "Follow the 5-step ICE table method: balanced equation, initial/change/equilibrium concentrations in terms of x, solve for x, compute concentrations, and verify."
+              ]
+            },
+            {
+              "code": "6.7",
+              "title": "Relationship Between Equilibrium Constant K, Reaction Quotient Q and Gibbs Energy G",
+              "pdf_page": 17,
+              "key_points": [
+                "ΔG = ΔG° + RT ln Q; at equilibrium ΔG = 0 and Q = K, so ΔG° = −RT ln K and K = exp(−ΔG° ÷ RT).",
+                "If ΔG° < 0, K > 1 (spontaneous forward); if ΔG° > 0, K < 1 (non-spontaneous forward)."
+              ]
+            },
+            {
+              "code": "6.8",
+              "title": "Factors Affecting Equilibria (Le Chatelier's Principle)",
+              "pdf_page": 17,
+              "key_points": [
+                "Concentration change: adding reactant/product shifts equilibrium away from the added species; removing a species shifts equilibrium toward it.",
+                "Pressure change: increasing pressure (decreasing volume) shifts gaseous equilibrium toward fewer moles of gas.",
+                "Inert gas at constant volume: no change in partial pressures or concentrations, so equilibrium is undisturbed.",
+                "Temperature change: alters K; K decreases with rising T for exothermic reactions (ΔH < 0) and increases with rising T for endothermic reactions (ΔH > 0).",
+                "Catalyst: lowers activation energy equally for forward and reverse paths; speeds attainment without altering K or equilibrium composition."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Reaction Quotient (Qc)",
+              "definition": "The ratio of product of concentrations of products raised to their stoichiometric coefficients to that of reactants raised to their stoichiometric coefficients at any arbitrary stage of the reaction, not necessarily at equilibrium.",
+              "si_units": "Same as Kc"
+            },
+            {
+              "concept": "Le Chatelier's Principle",
+              "definition": "A change in any of the factors that determine the equilibrium conditions of a system will cause the system to change in such a manner so as to reduce or to counteract the effect of the change.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Catalyst Effect on Equilibrium",
+              "definition": "A substance that increases the rate of forward and reverse reactions equally by providing a new lower-energy pathway without affecting the equilibrium composition or the equilibrium constant.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a catalyst increases the equilibrium yield or Kc: a catalyst only helps reach equilibrium faster.",
+            "Thinking pressure/concentration changes alter Kc or Kp: ONLY temperature changes the numerical value of K.",
+            "Confusing adding an inert gas at constant volume with changing volume: at constant volume, partial pressures of reacting gases do not change, so equilibrium does not shift.",
+            "Using ΔG instead of ΔG° in ΔG° = −RT ln K: at equilibrium ΔG = 0, while ΔG° determines K."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 6.7",
+              "pdf_page": 15,
+              "exact_heading": "Problem 6.7",
+              "problem": "The value of Kc for the reaction 2A ⇌ B + C is 2 × 10⁻³. At a given time, the composition of reaction mixture is [A] = [B] = [C] = 3 × 10⁻⁴ M. In which direction will the reaction proceed?",
+              "given": "Kc = 2 × 10⁻³, [A] = [B] = [C] = 3 × 10⁻⁴ M",
+              "formula": "Qc = [B][C] ÷ [A]²",
+              "substitution": "Qc = (3 × 10⁻⁴)(3 × 10⁻⁴) ÷ (3 × 10⁻⁴)²",
+              "calculation": "Qc = 1. Since Qc (1) > Kc (2 × 10⁻³), the reaction proceeds in the reverse direction.",
+              "finalAnswer": "Reverse direction (towards reactants)",
+              "unit": "Dimensionless",
+              "visual_cue": "Compare Qc against Kc on a number line: Qc > Kc shifts left."
+            },
+            {
+              "source": "NCERT In-text Problem 6.8",
+              "pdf_page": 16,
+              "exact_heading": "Problem 6.8",
+              "problem": "13.8 g of N₂O₄ was placed in a 1 L reaction vessel at 400 K and allowed to attain equilibrium: N₂O₄(g) ⇌ 2NO₂(g). The total pressure at equilibrium was found to be 9.15 bar. Calculate Kc, Kp and partial pressure at equilibrium.",
+              "given": "m(N₂O₄) = 13.8 g, M(N₂O₄) = 92 g mol⁻¹, V = 1 L, T = 400 K, p(total) = 9.15 bar, R = 0.083 bar L mol⁻¹ K⁻¹",
+              "formula": "pV = nRT; Kp = p(NO₂)² ÷ p(N₂O₄); Kp = Kc(RT)Δⁿ",
+              "substitution": "n = 13.8 ÷ 92 = 0.15 mol; p₀(N₂O₄) = 0.15 × 0.083 × 400 ÷ 1 = 4.98 bar; p(total) = (4.98 − x) + 2x = 9.15 bar",
+              "calculation": "x = 9.15 − 4.98 = 4.17 bar; p(N₂O₄) = 4.98 − 4.17 = 0.81 bar; p(NO₂) = 2 × 4.17 = 8.34 bar; Kp = (8.34)² ÷ 0.81 = 85.87 bar; Kc = 85.87 ÷ (0.083 × 400) = 2.586 ≈ 2.6 M",
+              "finalAnswer": "p(N₂O₄) = 0.81 bar, p(NO₂) = 8.34 bar, Kp = 85.87 bar, Kc = 2.6 M",
+              "unit": "bar and mol L⁻¹",
+              "visual_cue": "Convert initial mass to initial pressure via pV = nRT before ICE table."
+            },
+            {
+              "source": "NCERT In-text Problem 6.9",
+              "pdf_page": 16,
+              "exact_heading": "Problem 6.9",
+              "problem": "3.00 mol of PCl₅ kept in 1 L closed reaction vessel was allowed to attain equilibrium at 380 K. Calculate composition of the mixture at equilibrium. Kc = 1.80.",
+              "given": "[PCl₅]₀ = 3.00 M, Kc = 1.80, T = 380 K",
+              "formula": "Kc = [PCl₃][Cl₂] ÷ [PCl₅] = x² ÷ (3 − x)",
+              "substitution": "1.80 = x² ÷ (3 − x)",
+              "calculation": "x² + 1.8x − 5.4 = 0; x = [−1.8 + √(3.24 + 21.6)] ÷ 2 = (−1.8 + 4.98) ÷ 2 = 1.59 M; [PCl₅] = 3.0 − 1.59 = 1.41 M.",
+              "finalAnswer": "[PCl₅] = 1.41 M, [PCl₃] = [Cl₂] = 1.59 M",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "Positive root only since concentration cannot be negative."
+            },
+            {
+              "source": "NCERT In-text Problem 6.10",
+              "pdf_page": 17,
+              "exact_heading": "Problem 6.10",
+              "problem": "The value of ΔG° for the phosphorylation of glucose in glycolysis is 13.8 kJ/mol. Find the value of Kc at 298 K.",
+              "given": "ΔG° = 13.8 kJ mol⁻¹ = 13.8 × 10³ J mol⁻¹, T = 298 K, R = 8.314 J mol⁻¹ K⁻¹",
+              "formula": "ΔG° = −RT ln Kc → ln Kc = −ΔG° ÷ (RT)",
+              "substitution": "ln Kc = −(13.8 × 10³) ÷ (8.314 × 298)",
+              "calculation": "ln Kc = −5.569 → Kc = e⁻⁵·⁵⁶⁹ = 3.81 × 10⁻³",
+              "finalAnswer": "3.81 × 10⁻³",
+              "unit": "Dimensionless",
+              "visual_cue": "Convert ΔG° from kJ mol⁻¹ to J mol⁻¹ to match R = 8.314 J mol⁻¹ K⁻¹."
+            },
+            {
+              "source": "NCERT In-text Problem 6.11",
+              "pdf_page": 17,
+              "exact_heading": "Problem 6.11",
+              "problem": "Hydrolysis of sucrose gives: Sucrose + H₂O ⇌ Glucose + Fructose. Equilibrium constant Kc for the reaction is 2 × 10¹³ at 300 K. Calculate ΔG° at 300 K.",
+              "given": "Kc = 2 × 10¹³, T = 300 K, R = 8.314 J mol⁻¹ K⁻¹",
+              "formula": "ΔG° = −RT ln Kc",
+              "substitution": "ΔG° = −8.314 × 300 × ln(2 × 10¹³)",
+              "calculation": "ln(2 × 10¹³) = 30.627; ΔG° = −2494.2 × 30.627 = −7.64 × 10⁴ J mol⁻¹",
+              "finalAnswer": "−7.64 × 10⁴ J mol⁻¹ (or −76.4 kJ mol⁻¹)",
+              "unit": "J mol⁻¹",
+              "visual_cue": "Large K > 1 corresponds to negative ΔG°."
+            },
+            {
+              "source": "NCERT Exercise 6.12",
+              "pdf_page": 42,
+              "exact_heading": "EXERCISES 6.12",
+              "problem": "A mixture of 1.57 mol of N₂, 1.92 mol of H₂ and 8.13 mol of NH₃ is introduced into a 20 L reaction vessel at 500 K. At this temperature, Kc for N₂(g) + 3H₂(g) ⇌ 2NH₃(g) is 1.7 × 10². Is the reaction mixture at equilibrium? If not, what is the direction of the net reaction?",
+              "given": "V = 20 L, [N₂] = 1.57 ÷ 20 = 0.0785 M, [H₂] = 1.92 ÷ 20 = 0.096 M, [NH₃] = 8.13 ÷ 20 = 0.4065 M, Kc = 1.7 × 10²",
+              "formula": "Qc = [NH₃]² ÷ ([N₂][H₂]³)",
+              "substitution": "Qc = (0.4065)² ÷ [(0.0785) × (0.096)³]",
+              "calculation": "Qc = 0.1652 ÷ (0.0785 × 8.847 × 10⁻⁴) = 2379.24 = 2.38 × 10³. Since Qc (2.38 × 10³) > Kc (1.7 × 10²), it is not at equilibrium.",
+              "finalAnswer": "Not at equilibrium; net reaction proceeds in the reverse direction (towards N₂ and H₂).",
+              "unit": "Dimensionless",
+              "visual_cue": "Always divide moles by vessel volume (20 L) to get molarity before computing Qc."
+            },
+            {
+              "source": "NCERT Exercise 6.24",
+              "pdf_page": 44,
+              "exact_heading": "EXERCISES 6.24",
+              "problem": "Calculate (a) ΔG° and (b) the equilibrium constant for NO(g) + ½O₂(g) ⇌ NO₂(g) at 298 K, given ΔfG°(NO₂) = 52.0 kJ/mol, ΔfG°(NO) = 87.0 kJ/mol, ΔfG°(O₂) = 0 kJ/mol.",
+              "given": "T = 298 K, ΔfG°(NO₂) = 52.0 kJ mol⁻¹, ΔfG°(NO) = 87.0 kJ mol⁻¹, ΔfG°(O₂) = 0 kJ mol⁻¹",
+              "formula": "ΔrG° = ΣΔfG°(products) − ΣΔfG°(reactants); ΔG° = −RT ln K",
+              "substitution": "ΔrG° = 52.0 − (87.0 + 0) = −35.0 kJ mol⁻¹ = −35000 J mol⁻¹; ln K = 35000 ÷ (8.314 × 298)",
+              "calculation": "ln K = 14.127 → K = e¹⁴·¹²⁷ = 1.365 × 10⁶",
+              "finalAnswer": "(a) ΔG° = −35.0 kJ mol⁻¹; (b) K = 1.365 × 10⁶",
+              "unit": "kJ mol⁻¹ and dimensionless",
+              "visual_cue": "Negative ΔG° yields K ≫ 1."
+            },
+            {
+              "source": "NCERT Exercise 6.26",
+              "pdf_page": 44,
+              "exact_heading": "EXERCISES 6.26",
+              "problem": "Which of the following reactions will get affected by increasing the pressure? Also mention whether change will cause the reaction to go into forward or backward direction: (i) COCl₂(g) ⇌ CO(g) + Cl₂(g), (ii) CH₄(g) + 2S₂(g) ⇌ CS₂(g) + 2H₂S(g), (iii) CO₂(g) + C(s) ⇌ 2CO(g), (iv) 2H₂(g) + CO(g) ⇌ CH₃OH(g), (v) CaCO₃(s) ⇌ CaO(s) + CO₂(g), (vi) 4NH₃(g) + 5O₂(g) ⇌ 4NO(g) + 6H₂O(g).",
+              "given": "Six equilibria with gaseous reactants/products",
+              "formula": "Increasing pressure shifts equilibrium toward the side with fewer moles of gas (Δn < 0 forward, Δn > 0 backward, Δn = 0 unaffected).",
+              "substitution": "(i) Δn = 2 − 1 = +1; (ii) Δn = 3 − 3 = 0; (iii) Δn = 2 − 1 = +1; (iv) Δn = 1 − 3 = −2; (v) Δn = 1 − 0 = +1; (vi) Δn = 10 − 9 = +1",
+              "calculation": "Reactions (i), (iii), (v), (vi) have Δn > 0 so they shift backward; (iv) has Δn < 0 so it shifts forward; (ii) has Δn = 0 so it is unaffected.",
+              "finalAnswer": "Affected: (i), (iii), (v), (vi) shift backward; (iv) shifts forward. Unaffected: (ii).",
+              "unit": "Qualitative",
+              "visual_cue": "Ignore solids when counting gaseous moles."
+            },
+            {
+              "source": "NCERT Exercise 6.29",
+              "pdf_page": 44,
+              "exact_heading": "EXERCISES 6.29",
+              "problem": "Describe the effect of: (a) addition of H₂, (b) addition of CH₃OH, (c) removal of CO, (d) removal of CH₃OH on the equilibrium 2H₂(g) + CO(g) ⇌ CH₃OH(g).",
+              "given": "Reaction: 2H₂(g) + CO(g) ⇌ CH₃OH(g)",
+              "formula": "Le Chatelier's Principle: system shifts to counteract concentration stress.",
+              "substitution": "(a) +H₂ (reactant) → consume H₂; (b) +CH₃OH (product) → consume CH₃OH; (c) −CO (reactant) → replenish CO; (d) −CH₃OH (product) → replenish CH₃OH",
+              "calculation": "(a) Forward; (b) Reverse; (c) Reverse; (d) Forward.",
+              "finalAnswer": "(a) Forward, (b) Reverse, (c) Reverse, (d) Forward",
+              "unit": "Qualitative",
+              "visual_cue": "Adding shifts away; removing shifts toward."
+            },
+            {
+              "source": "NCERT Exercise 6.30",
+              "pdf_page": 44,
+              "exact_heading": "EXERCISES 6.30",
+              "problem": "At 473 K, Kc for PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) is 8.3 × 10⁻³ (ΔrH° = 124.0 kJ mol⁻¹). (a) Write Kc expression. (b) Find Kc for reverse reaction. (c) Effect on Kc if (i) more PCl₅ added, (ii) pressure increased, (iii) temperature increased.",
+              "given": "Kc = 8.3 × 10⁻³, ΔrH° = +124.0 kJ mol⁻¹ (endothermic)",
+              "formula": "Kc = [PCl₃][Cl₂] ÷ [PCl₅]; K′c = 1 ÷ Kc",
+              "substitution": "K′c = 1 ÷ (8.3 × 10⁻³)",
+              "calculation": "K′c = 120.48. Kc depends only on temperature: (i) and (ii) do not change Kc; (iii) increasing T increases Kc because ΔrH° > 0 (endothermic).",
+              "finalAnswer": "(a) Kc = [PCl₃][Cl₂] ÷ [PCl₅]; (b) 120.5; (c) (i) no change, (ii) no change, (iii) Kc increases",
+              "unit": "M and M⁻¹",
+              "visual_cue": "Kc changes ONLY with temperature."
+            }
+          ],
+          "concept_questions": [
+            "How can you predict whether a reaction is nearly complete, barely proceeds, or has comparable reactants and products from Kc?",
+            "Distinguish between reaction quotient Qc and equilibrium constant Kc.",
+            "Why does increasing temperature decrease the yield of NH₃ in Haber's process (ΔH = −92.38 kJ mol⁻¹), yet an optimum temperature around 500°C is used?",
+            "Explain what happens to the brown colour of NO₂(g) ⇌ N₂O₄(g) (ΔH = −57.2 kJ mol⁻¹) when cooled in a freezing mixture versus heated in hot water.",
+            "What is the sign of ΔG° when Kc > 1 and when Kc < 1?"
+          ],
+          "success_criteria": [
+            "I can predict reaction extent using Kc and reaction direction by comparing Qc and Kc.",
+            "I can calculate ΔG° from K and K from ΔG° using ΔG° = −RT ln K.",
+            "I can apply Le Chatelier's principle to predict equilibrium shifts and distinguish factors that change K (only temperature) from those that do not."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of Le Chatelier's principle like adjusting a pressure cooker whistle: whenever steam builds up too fast, the system shifts automatically to blow off pressure and restore calm.",
+            "simple_rule_of_thumb": "Qc tells you where you are, Kc tells you where home is, and Le Chatelier pushes the system back home when disturbed.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Predicting extent of reaction from magnitude of Kc (Kc > 10³, 10⁻³ ≤ Kc ≤ 10³, Kc < 10⁻³)",
+              "diagram_title": "Extent of Reaction Spectrum",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Magnitude of Kc | Reaction Extent | Predominant Species\nKc > 10³ | Nearly to completion | Products dominate\n10⁻³ ≤ Kc ≤ 10³ | Appreciable amounts | Both reactants & products\nKc < 10⁻³ | Scarcely proceeds | Reactants dominate",
+              "what_to_explain": "A massive Kc value means the reaction practically goes to 100% completion.",
+              "timing_and_cue": "Point across the three zones on the board table.",
+              "easy_analogy": "Like exam scores where above 90% means distinction and below 35% means failure.",
+              "search_image_query": "equilibrium constant magnitude extent reaction",
+              "search_video_query": "animated short video predicting extent of reaction kc"
+            },
+            {
+              "concept_title": "Predicting direction of reaction using Reaction Quotient (Qc vs Kc)",
+              "diagram_title": "Qc vs Kc Direction Scale",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "function_plot",
+              "what_to_make": "Number line showing Qc < Kc moving forward and Qc > Kc moving backward",
+              "what_to_explain": "Compare instantaneous Qc with equilibrium Kc to know which way the reaction wheel turns.",
+              "timing_and_cue": "Draw arrows pointing toward Kc from left and right.",
+              "easy_analogy": "Like adjusting GPS route when you are off-track compared to destination.",
+              "search_image_query": "reaction quotient qc vs kc",
+              "search_video_query": "animated short video reaction quotient and equilibrium constant",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Thermodynamic relation: ΔG = ΔG° + RT ln Q and ΔG° = −RT ln K",
+              "diagram_title": "Gibbs Energy and Equilibrium",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "function_plot",
+              "what_to_make": "Plot of delta G versus reaction progress",
+              "what_to_explain": "At equilibrium, Delta G drops to zero and links standard free energy directly with log K.",
+              "timing_and_cue": "Show the minimum curve point where Delta G equals zero.",
+              "easy_analogy": "Like a rolling ball settling at the bottom of a bowl.",
+              "search_image_query": "gibbs energy equilibrium constant graph",
+              "search_video_query": "animated short video gibbs free energy and equilibrium constant",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  -5,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      9
+                    ],
+                    "to": [
+                      3,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Le Chatelier's Principle: concentration, pressure/volume, and inert gas addition",
+              "diagram_title": "Le Chatelier Shift Mechanisms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Disturbance Applied\"] --> B{\"Type of Stress\"}\n  B -->|Add Reactant| C[\"Shift Forward to Consume\"]\n  B -->|Increase Pressure| D[\"Shift to Fewer Gas Moles\"]\n  B -->|Add Inert Gas at Constant V| E[\"No Effect\"]",
+              "what_to_explain": "The system fights back against any stress you apply to concentration or pressure.",
+              "timing_and_cue": "Walk through each branch of stress and system response.",
+              "easy_analogy": "Like leaning away when someone pushes your shoulder in a crowded bus.",
+              "search_image_query": "le chateliers principle pressure concentration shift",
+              "search_video_query": "animated short video le chateliers principle stress shifts"
+            },
+            {
+              "concept_title": "Effect of temperature (exothermic vs endothermic) and catalyst on equilibrium",
+              "diagram_title": "Temperature and Catalyst Effect",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Temperature Rise\"] --> B[\"Exothermic: K decreases\"]\n  A --> C[\"Endothermic: K increases\"]\n  D[\"Catalyst Added\"] --> E[\"Speeds both rates equally, no shift in K\"]",
+              "what_to_explain": "Temperature alters the equilibrium constant K itself, whereas a catalyst only accelerates the journey without changing the destination.",
+              "timing_and_cue": "Contrast temperature changing K versus catalyst leaving K untouched.",
+              "easy_analogy": "Like a catalyst being a smooth highway shortcut that gets you there faster without changing your final destination.",
+              "search_image_query": "effect of temperature catalyst equilibrium",
+              "search_video_query": "animated short video temperature and catalyst effect on equilibrium"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Ionic Equilibrium: Acids, Bases, pH Scale, Kw & Ka/Kb Relations",
+          "description": "This session transitions to ionic equilibria in aqueous solutions, covering Arrhenius, Brönsted-Lowry, and Lewis concepts of acids and bases. You will master the ionic product of water Kw, pH calculations (including very dilute strong acids), weak acid/base ionization constants Ka and Kb, and the conjugate relation Ka × Kb = Kw.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Strong vs weak electrolytes and ionic equilibrium",
+            "Arrhenius, Brönsted-Lowry (conjugate acid-base pairs), and Lewis acid-base definitions",
+            "Ionic product of water Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴ at 298 K and pH + pOH = 14",
+            "Ionization constants Ka and Kb, degree of ionization α, and percent dissociation",
+            "Relation between Ka and Kb for conjugate pairs (Ka × Kb = Kw) and polybasic acids (Ka1 > Ka2 > Ka3)"
+          ],
+          "subtopics": [
+            {
+              "code": "6.9",
+              "title": "Ionic Equilibrium in Solution",
+              "pdf_page": 21,
+              "key_points": [
+                "Strong electrolytes ionize almost completely (~100%), whereas weak electrolytes ionize partially (< 5%), establishing equilibrium between ions and unionized molecules."
+              ]
+            },
+            {
+              "code": "6.10",
+              "title": "Acids, Bases and Salts (Arrhenius, Brönsted-Lowry, Lewis)",
+              "pdf_page": 22,
+              "key_points": [
+                "Arrhenius: acids produce H⁺(aq) [or H₃O⁺(aq)] and bases produce OH⁻(aq) in water.",
+                "Brönsted-Lowry: acid is a proton donor, base is a proton acceptor; conjugate acid-base pairs differ by one H⁺.",
+                "Lewis: acid is an electron-pair acceptor (e.g., BF₃, AlCl₃, H⁺); base is an electron-pair donor (e.g., NH₃, H₂O, OH⁻)."
+              ]
+            },
+            {
+              "code": "6.11.1",
+              "title": "The Ionization Constant of Water and its Ionic Product",
+              "pdf_page": 26,
+              "key_points": [
+                "Water is amphoteric: H₂O(l) + H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq).",
+                "At 298 K, Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ M², and [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M in pure water."
+              ]
+            },
+            {
+              "code": "6.11.2",
+              "title": "The pH Scale",
+              "pdf_page": 26,
+              "key_points": [
+                "pH = −log([H⁺] ÷ mol L⁻¹); acidic pH < 7, neutral pH = 7, basic pH > 7 at 298 K.",
+                "pKw = pH + pOH = 14 at 298 K; a 1-unit pH change corresponds to a 10-fold change in [H⁺]."
+              ]
+            },
+            {
+              "code": "6.11.3–6.11.6",
+              "title": "Ionization Constants of Weak Acids/Bases, Ka × Kb = Kw & Polybasic Acids",
+              "pdf_page": 28,
+              "key_points": [
+                "For weak acid HX: Ka = cα² ÷ (1 − α) ≈ cα² when α ≪ 1; pKa = −log Ka.",
+                "For weak base MOH: Kb = cα² ÷ (1 − α) ≈ cα²; pKb = −log Kb.",
+                "For a conjugate acid-base pair: Ka × Kb = Kw and pKa + pKb = pKw = 14 at 298 K.",
+                "For polyprotic acids (e.g., H₂CO₃, H₃PO₄), Ka1 > Ka2 > Ka3 because removing H⁺ from a negatively charged ion is harder."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Brönsted-Lowry Acid and Base",
+              "definition": "An acid is a substance that is capable of donating a hydrogen ion H⁺, and a base is a substance capable of accepting a hydrogen ion H⁺.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Conjugate Acid-Base Pair",
+              "definition": "An acid-base pair that differs only by one proton (H⁺); a strong acid has a weak conjugate base and vice versa.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Lewis Acid and Base",
+              "definition": "A Lewis acid is a species which accepts an electron pair and a Lewis base is a species which donates an electron pair.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Ionic Product of Water (Kw)",
+              "definition": "The product of molar concentrations of hydronium ions and hydroxyl ions in pure water or an aqueous solution at a given temperature: Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ M² at 298 K.",
+              "si_units": "M² (mol² L⁻²) or dimensionless in standard state"
+            },
+            {
+              "concept": "pH of a Solution",
+              "definition": "The negative logarithm to base 10 of the activity (or molar concentration in dilute solutions < 0.01 M) of hydrogen ions: pH = −log a(H⁺) = −log([H⁺] ÷ mol L⁻¹).",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying pH of 10⁻⁸ M HCl is 8: an acidic solution cannot have pH > 7 at 298 K; water's 10⁻⁷ M H₃O⁺ contribution must be included, giving pH = 6.98.",
+            "Confusing conjugate base of H₂SO₄ as SO₄²⁻: removing one proton gives HSO₄⁻ (SO₄²⁻ is the conjugate base of HSO₄⁻).",
+            "Assuming all Lewis acids must contain H⁺: electron-deficient species like BF₃ and BCl₃ are Lewis acids without protons.",
+            "Using Ka × Kb = Kw for any random acid and base: this relation holds ONLY for a conjugate acid-base pair."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 6.12",
+              "pdf_page": 24,
+              "exact_heading": "Problem 6.12",
+              "problem": "What will be the conjugate bases for the following Brönsted acids: HF, H₂SO₄ and HCO₃⁻?",
+              "given": "Brönsted acids: HF, H₂SO₄, HCO₃⁻",
+              "formula": "Conjugate base = Acid − H⁺",
+              "substitution": "Remove one H⁺ from each species",
+              "calculation": "HF − H⁺ → F⁻; H₂SO₄ − H⁺ → HSO₄⁻; HCO₃⁻ − H⁺ → CO₃²⁻",
+              "finalAnswer": "F⁻, HSO₄⁻, and CO₃²⁻",
+              "unit": "Chemical species",
+              "visual_cue": "Subtract 1 H and reduce charge by 1."
+            },
+            {
+              "source": "NCERT In-text Problem 6.13",
+              "pdf_page": 24,
+              "exact_heading": "Problem 6.13",
+              "problem": "Write the conjugate acids for the following Brönsted bases: NH₂⁻, NH₃ and HCOO⁻.",
+              "given": "Brönsted bases: NH₂⁻, NH₃, HCOO⁻",
+              "formula": "Conjugate acid = Base + H⁺",
+              "substitution": "Add one H⁺ to each species",
+              "calculation": "NH₂⁻ + H⁺ → NH₃; NH₃ + H⁺ → NH₄⁺; HCOO⁻ + H⁺ → HCOOH",
+              "finalAnswer": "NH₃, NH₄⁺, and HCOOH",
+              "unit": "Chemical species",
+              "visual_cue": "Add 1 H and increase charge by +1."
+            },
+            {
+              "source": "NCERT In-text Problem 6.14",
+              "pdf_page": 24,
+              "exact_heading": "Problem 6.14",
+              "problem": "The species H₂O, HCO₃⁻, HSO₄⁻ and NH₃ can act both as Brönsted acids and bases. For each case give the corresponding conjugate acid and conjugate base.",
+              "given": "Amphiprotic species: H₂O, HCO₃⁻, HSO₄⁻, NH₃",
+              "formula": "Conjugate acid = Species + H⁺; Conjugate base = Species − H⁺",
+              "substitution": "Apply +H⁺ and −H⁺ to each species",
+              "calculation": "H₂O: H₃O⁺ / OH⁻; HCO₃⁻: H₂CO₃ / CO₃²⁻; HSO₄⁻: H₂SO₄ / SO₄²⁻; NH₃: NH₄⁺ / NH₂⁻",
+              "finalAnswer": "H₂O (H₃O⁺, OH⁻); HCO₃⁻ (H₂CO₃, CO₃²⁻); HSO₄⁻ (H₂SO₄, SO₄²⁻); NH₃ (NH₄⁺, NH₂⁻)",
+              "unit": "Chemical species",
+              "visual_cue": "Amphiprotic species sit in the middle of a two-step proton transfer."
+            },
+            {
+              "source": "NCERT In-text Problem 6.15",
+              "pdf_page": 25,
+              "exact_heading": "Problem 6.15",
+              "problem": "Classify the following species into Lewis acids and Lewis bases and show how these act as such: (a) HO⁻ (b) F⁻ (c) H⁺ (d) BCl₃.",
+              "given": "Species: HO⁻, F⁻, H⁺, BCl₃",
+              "formula": "Lewis acid = electron-pair acceptor; Lewis base = electron-pair donor",
+              "substitution": "Check lone pairs vs vacant orbitals/positive charge",
+              "calculation": "(a) HO⁻ donates lone pair → Lewis base; (b) F⁻ donates lone pair → Lewis base; (c) H⁺ accepts lone pair → Lewis acid; (d) BCl₃ (electron-deficient) accepts lone pair → Lewis acid",
+              "finalAnswer": "Lewis bases: HO⁻, F⁻; Lewis acids: H⁺, BCl₃",
+              "unit": "Classification",
+              "visual_cue": "Lone-pair donors are Lewis bases; electron-deficient/positive species are Lewis acids."
+            },
+            {
+              "source": "NCERT In-text Problem 6.16",
+              "pdf_page": 27,
+              "exact_heading": "Problem 6.16",
+              "problem": "The concentration of hydrogen ion in a sample of soft drink is 3.8 × 10⁻³ M. What is its pH?",
+              "given": "[H⁺] = 3.8 × 10⁻³ M",
+              "formula": "pH = −log[H⁺]",
+              "substitution": "pH = −log(3.8 × 10⁻³) = −(log 3.8 + log 10⁻³)",
+              "calculation": "pH = −(0.58 − 3.0) = −(−2.42) = 2.42",
+              "finalAnswer": "2.42 (acidic)",
+              "unit": "Dimensionless",
+              "visual_cue": "Split log(a × 10⁻ⁿ) into log a − n."
+            },
+            {
+              "source": "NCERT In-text Problem 6.17",
+              "pdf_page": 27,
+              "exact_heading": "Problem 6.17",
+              "problem": "Calculate pH of a 1.0 × 10⁻⁸ M solution of HCl.",
+              "given": "[HCl] = 1.0 × 10⁻⁸ M, Kw = 1.0 × 10⁻¹⁴",
+              "formula": "[H₃O⁺] = 10⁻⁸ + x, [OH⁻] = x; Kw = (10⁻⁸ + x)x = 10⁻¹⁴",
+              "substitution": "x² + 10⁻⁸x − 10⁻¹⁴ = 0",
+              "calculation": "x = [OH⁻] = 9.5 × 10⁻⁸ M → pOH = −log(9.5 × 10⁻⁸) = 7.02 → pH = 14 − 7.02 = 6.98",
+              "finalAnswer": "6.98",
+              "unit": "Dimensionless",
+              "visual_cue": "For [HCl] < 10⁻⁶ M, water auto-ionization cannot be neglected."
+            },
+            {
+              "source": "NCERT In-text Problem 6.18",
+              "pdf_page": 29,
+              "exact_heading": "Problem 6.18",
+              "problem": "The ionization constant of HF is 3.2 × 10⁻⁴. Calculate the degree of dissociation of HF in its 0.02 M solution. Calculate the concentration of all species present (H₃O⁺, F⁻ and HF) in the solution and its pH.",
+              "given": "Ka = 3.2 × 10⁻⁴, c = 0.02 M",
+              "formula": "Ka = cα² ÷ (1 − α)",
+              "substitution": "0.02α² ÷ (1 − α) = 3.2 × 10⁻⁴",
+              "calculation": "α² + 1.6 × 10⁻²α − 1.6 × 10⁻² = 0 → α = 0.12; [H₃O⁺] = [F⁻] = cα = 0.02 × 0.12 = 2.4 × 10⁻³ M; [HF] = c(1 − α) = 0.02 × 0.88 = 17.6 × 10⁻³ M; pH = −log(2.4 × 10⁻³) = 2.62.",
+              "finalAnswer": "α = 0.12; [H₃O⁺] = [F⁻] = 2.4 × 10⁻³ M; [HF] = 1.76 × 10⁻² M; pH = 2.62",
+              "unit": "M and dimensionless",
+              "visual_cue": "Since α = 0.12 (> 5%), solve the quadratic without neglecting α in (1 − α)."
+            },
+            {
+              "source": "NCERT In-text Problem 6.19",
+              "pdf_page": 29,
+              "exact_heading": "Problem 6.19",
+              "problem": "The pH of 0.1 M monobasic acid is 4.50. Calculate the concentration of species H⁺, A⁻ and HA at equilibrium. Also, determine the value of Ka and pKa of the monobasic acid.",
+              "given": "c = 0.1 M, pH = 4.50",
+              "formula": "[H⁺] = 10⁻ᵖᴴ; Ka = [H⁺][A⁻] ÷ [HA]; pKa = −log Ka",
+              "substitution": "[H⁺] = [A⁻] = 10⁻⁴·⁵⁰ = 3.16 × 10⁻⁵ M; [HA] ≈ 0.1 M",
+              "calculation": "Ka = (3.16 × 10⁻⁵)² ÷ 0.1 = 1.0 × 10⁻⁸; pKa = −log(1.0 × 10⁻⁸) = 8",
+              "finalAnswer": "[H⁺] = [A⁻] = 3.16 × 10⁻⁵ M, [HA] = 0.1 M, Ka = 1.0 × 10⁻⁸, pKa = 8",
+              "unit": "M and dimensionless",
+              "visual_cue": "10⁻⁴·⁵⁰ = 10⁰·⁵⁰ × 10⁻⁵ = 3.16 × 10⁻⁵."
+            },
+            {
+              "source": "NCERT In-text Problem 6.20",
+              "pdf_page": 30,
+              "exact_heading": "Problem 6.20",
+              "problem": "Calculate the pH of 0.08 M solution of hypochlorous acid, HOCl. The ionization constant of the acid is 2.5 × 10⁻⁵. Determine the percent dissociation of HOCl.",
+              "given": "c = 0.08 M, Ka = 2.5 × 10⁻⁵",
+              "formula": "Ka = x² ÷ (c − x) ≈ x² ÷ c; % dissociation = ([H⁺] ÷ c) × 100",
+              "substitution": "x² ÷ 0.08 = 2.5 × 10⁻⁵",
+              "calculation": "x² = 2.0 × 10⁻⁶ → x = [H⁺] = 1.41 × 10⁻³ M; % dissociation = (1.41 × 10⁻³ ÷ 0.08) × 100 = 1.76%; pH = −log(1.41 × 10⁻³) = 2.85.",
+              "finalAnswer": "pH = 2.85, Percent dissociation = 1.76%",
+              "unit": "% and dimensionless",
+              "visual_cue": "x ≪ 0.08 justifies 0.08 − x ≈ 0.08."
+            },
+            {
+              "source": "NCERT In-text Problem 6.21",
+              "pdf_page": 31,
+              "exact_heading": "Problem 6.21",
+              "problem": "The pH of 0.004 M hydrazine solution is 9.7. Calculate its ionization constant Kb and pKb.",
+              "given": "c = 0.004 M, pH = 9.7",
+              "formula": "[H⁺] = antilog(−pH); [OH⁻] = Kw ÷ [H⁺]; Kb = [NH₂NH₃⁺][OH⁻] ÷ [NH₂NH₂]; pKb = −log Kb",
+              "substitution": "[H⁺] = 10⁻⁹·⁷ = 1.995 × 10⁻¹⁰ M (NCERT uses 1.67 × 10⁻¹⁰ M); [OH⁻] = 10⁻¹⁴ ÷ (1.67 × 10⁻¹⁰) = 5.98 × 10⁻⁵ M",
+              "calculation": "Kb = (5.98 × 10⁻⁵)² ÷ 0.004 = 8.96 × 10⁻⁷; pKb = −log(8.96 × 10⁻⁷) = 6.04",
+              "finalAnswer": "Kb = 8.96 × 10⁻⁷, pKb = 6.04",
+              "unit": "M and dimensionless",
+              "visual_cue": "For bases, convert pH → [H⁺] → [OH⁻] (or pOH = 14 − pH) first."
+            },
+            {
+              "source": "NCERT In-text Problem 6.22",
+              "pdf_page": 31,
+              "exact_heading": "Problem 6.22",
+              "problem": "Calculate the pH of the solution in which 0.2 M NH₄Cl and 0.1 M NH₃ are present. The pKb of ammonia solution is 4.75.",
+              "given": "[NH₄⁺] = 0.20 M, [NH₃] = 0.10 M, pKb = 4.75",
+              "formula": "Kb = 10⁻ᵖᴷᵇ; Kb = [NH₄⁺][OH⁻] ÷ [NH₃]",
+              "substitution": "Kb = 10⁻⁴·⁷⁵ = 1.77 × 10⁻⁵; (0.20 + x)x ÷ (0.10 − x) ≈ 0.20x ÷ 0.10 = 1.77 × 10⁻⁵",
+              "calculation": "[OH⁻] = x = 0.885 × 10⁻⁵ M; [H⁺] = 10⁻¹⁴ ÷ (0.885 × 10⁻⁵) = 1.13 × 10⁻⁹ M; pH = −log(1.13 × 10⁻⁹) = 8.95.",
+              "finalAnswer": "pH = 8.95",
+              "unit": "Dimensionless",
+              "visual_cue": "NH₄Cl provides common ion NH₄⁺, suppressing NH₃ ionization."
+            },
+            {
+              "source": "NCERT In-text Problem 6.23",
+              "pdf_page": 32,
+              "exact_heading": "Problem 6.23",
+              "problem": "Determine the degree of ionization and pH of a 0.05 M ammonia solution (Kb = 1.77 × 10⁻⁵ from Table 6.7). Also calculate the ionization constant of the conjugate acid of ammonia.",
+              "given": "c = 0.05 M, Kb = 1.77 × 10⁻⁵, Kw = 1.0 × 10⁻¹⁴",
+              "formula": "α = √(Kb ÷ c); [OH⁻] = cα; Ka(NH₄⁺) = Kw ÷ Kb",
+              "substitution": "α = √(1.77 × 10⁻⁵ ÷ 0.05); Ka = 10⁻¹⁴ ÷ (1.77 × 10⁻⁵)",
+              "calculation": "α = 0.0188 (0.018); [OH⁻] = 0.05 × 0.0188 = 9.4 × 10⁻⁴ M; [H⁺] = 10⁻¹⁴ ÷ (9.4 × 10⁻⁴) = 1.06 × 10⁻¹¹ M → pH = 10.97; Ka(NH₄⁺) = 5.65 × 10⁻¹⁰.",
+              "finalAnswer": "α = 0.018, pH = 10.97, Ka(NH₄⁺) = 5.64 × 10⁻¹⁰",
+              "unit": "Dimensionless and M",
+              "visual_cue": "Use Ka × Kb = Kw to find Ka of the conjugate acid NH₄⁺."
+            },
+            {
+              "source": "NCERT Exercise 6.43",
+              "pdf_page": 45,
+              "exact_heading": "EXERCISES 6.43",
+              "problem": "The ionization constants of HF, HCOOH and HCN at 298 K are 6.8 × 10⁻⁴, 1.8 × 10⁻⁴ and 4.8 × 10⁻⁹ respectively. Calculate the ionization constants of the corresponding conjugate bases.",
+              "given": "Ka(HF) = 6.8 × 10⁻⁴, Ka(HCOOH) = 1.8 × 10⁻⁴, Ka(HCN) = 4.8 × 10⁻⁹, Kw = 1.0 × 10⁻¹⁴",
+              "formula": "Kb = Kw ÷ Ka",
+              "substitution": "Kb(F⁻) = 10⁻¹⁴ ÷ (6.8 × 10⁻⁴); Kb(HCOO⁻) = 10⁻¹⁴ ÷ (1.8 × 10⁻⁴); Kb(CN⁻) = 10⁻¹⁴ ÷ (4.8 × 10⁻⁹)",
+              "calculation": "Kb(F⁻) = 1.47 × 10⁻¹¹; Kb(HCOO⁻) = 5.56 × 10⁻¹¹; Kb(CN⁻) = 2.08 × 10⁻⁶",
+              "finalAnswer": "Kb(F⁻) = 1.47 × 10⁻¹¹, Kb(HCOO⁻) = 5.56 × 10⁻¹¹, Kb(CN⁻) = 2.08 × 10⁻⁶",
+              "unit": "Dimensionless",
+              "visual_cue": "Weaker the acid (smaller Ka), stronger its conjugate base (larger Kb)."
+            },
+            {
+              "source": "NCERT Exercise 6.46",
+              "pdf_page": 46,
+              "exact_heading": "EXERCISES 6.46",
+              "problem": "The ionization constant of acetic acid is 1.74 × 10⁻⁵. Calculate the degree of dissociation of acetic acid in its 0.05 M solution. Calculate the concentration of acetate ion in the solution and its pH.",
+              "given": "Ka = 1.74 × 10⁻⁵, c = 0.05 M",
+              "formula": "α = √(Ka ÷ c); [CH₃COO⁻] = [H⁺] = cα; pH = −log[H⁺]",
+              "substitution": "α = √(1.74 × 10⁻⁵ ÷ 0.05)",
+              "calculation": "α = √(3.48 × 10⁻⁴) = 0.0187; [CH₃COO⁻] = [H⁺] = 0.05 × 0.0187 = 9.33 × 10⁻⁴ M; pH = −log(9.33 × 10⁻⁴) = 3.03.",
+              "finalAnswer": "α = 0.0187, [CH₃COO⁻] = 9.33 × 10⁻⁴ M, pH = 3.03",
+              "unit": "M and dimensionless",
+              "visual_cue": "Since α ≈ 1.87% (< 5%), the approximation α = √(Ka ÷ c) is valid."
+            },
+            {
+              "source": "NCERT Exercise 6.48",
+              "pdf_page": 46,
+              "exact_heading": "EXERCISES 6.48",
+              "problem": "Assuming complete dissociation, calculate the pH of: (a) 0.003 M HCl (b) 0.005 M NaOH (c) 0.002 M HBr (d) 0.002 M KOH.",
+              "given": "(a) [HCl] = 3 × 10⁻³ M, (b) [NaOH] = 5 × 10⁻³ M, (c) [HBr] = 2 × 10⁻³ M, (d) [KOH] = 2 × 10⁻³ M",
+              "formula": "pH = −log[H⁺]; pOH = −log[OH⁻]; pH = 14 − pOH",
+              "substitution": "(a) −log(3 × 10⁻³); (b) 14 − (−log(5 × 10⁻³)); (c) −log(2 × 10⁻³); (d) 14 − (−log(2 × 10⁻³))",
+              "calculation": "(a) 3 − 0.477 = 2.52; (b) pOH = 2.30 → pH = 11.70; (c) 3 − 0.301 = 2.70; (d) pOH = 2.70 → pH = 11.30",
+              "finalAnswer": "(a) 2.52, (b) 11.70, (c) 2.70, (d) 11.30",
+              "unit": "Dimensionless",
+              "visual_cue": "Strong acids give [H⁺] directly; strong bases give [OH⁻] → pOH → pH = 14 − pOH."
+            }
+          ],
+          "concept_questions": [
+            "Why does H₂O act as both a Brönsted acid and a Brönsted base? Illustrate with HCl and NH₃.",
+            "Why are Ka2 and Ka3 of a polyprotic acid like H₃PO₄ much smaller than Ka1?",
+            "What happens to the pH of a neutral aqueous solution if Kw increases with temperature?",
+            "Why is BF₃ a Lewis acid even though it has no ionizable proton?",
+            "Arrange the conjugate bases of HF (Ka = 6.8 × 10⁻⁴), HCOOH (Ka = 1.8 × 10⁻⁴), and HCN (Ka = 4.8 × 10⁻⁹) in increasing order of base strength."
+          ],
+          "success_criteria": [
+            "I can classify species as Arrhenius, Brönsted-Lowry, or Lewis acids/bases and write conjugate acid-base pairs.",
+            "I can calculate pH and pOH for strong acids/bases (including very dilute 10⁻⁸ M HCl) and weak acids/bases using Ka and Kb.",
+            "I can relate Ka and Kb of conjugate pairs using Ka × Kb = Kw and pKa + pKb = 14."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the pH scale like a sharp thermometer for acidity, where every single unit drop packs a massive 10-fold punch of hydronium ions, just like the Richter scale for earthquakes.",
+            "simple_rule_of_thumb": "pH plus pOH always equals 14 at room temperature, and Ka times Kb equals Kw for conjugate pairs.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Strong vs weak electrolytes and ionic equilibrium",
+              "diagram_title": "Electrolyte Dissociation Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Strong Electrolytes | Weak Electrolytes\nIonization Degree (α) | ~100% complete | < 5% partial\nParticle State | Only ions present | Ions + unionized molecules\nConductivity | High bulb glow | Dim bulb glow",
+              "what_to_explain": "Strong acids and salts ionize fully, while weak organic acids establish a delicate ionic balance.",
+              "timing_and_cue": "Compare the 100% arrow versus the double equilibrium arrow.",
+              "easy_analogy": "Like tap water conducting current instantly versus pure sugar water staying silent.",
+              "search_image_query": "strong vs weak electrolytes dissociation",
+              "search_video_query": "animated short video strong and weak electrolytes"
+            },
+            {
+              "concept_title": "Arrhenius, Brönsted-Lowry (conjugate acid-base pairs), and Lewis acid-base definitions",
+              "diagram_title": "Acid Base Theories Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Acids & Bases\"] --> B[\"Arrhenius: H⁺ & OH⁻ ions\"]\n  A --> C[\"Bronsted-Lowry: Proton Donor & Acceptor\"]\n  A --> D[\"Lewis: Electron Pair Acceptor & Donor\"]",
+              "what_to_explain": "Lewis expanded acid-base theory from protons all the way to lone electron pairs.",
+              "timing_and_cue": "Trace how definitions grew broader from Arrhenius to Lewis.",
+              "easy_analogy": "Like upgrading phone chargers from pin chargers to universal USB-C ports.",
+              "search_image_query": "bronsted lowry lewis acid base definitions",
+              "search_video_query": "animated short video arrhenius bronsted lewis acids bases"
+            },
+            {
+              "concept_title": "Ionic product of water Kw = [H₃O⁺][OH⁻] = 10⁻¹⁴ at 298 K and pH + pOH = 14",
+              "diagram_title": "Water Autoprotolysis Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"2 H₂O (l)\"] -->|Autoprotolysis| B[\"H₃O⁺ (aq) + OH⁻ (aq)\"]\n  B -->|Kw = 10⁻¹⁴ at 298K| C[\"Neutral Point [H⁺] = [OH⁻]\"]",
+              "what_to_explain": "Pure water self-ionizes slightly to maintain the constant product Kw equal to 10 to the power minus 14.",
+              "timing_and_cue": "Show how hydronium and hydroxide concentrations multiply to give 10⁻¹⁴.",
+              "easy_analogy": "Like a seesaw where one ion goes up only if the other balances it.",
+              "search_image_query": "ionic product of water kw self ionization",
+              "search_video_query": "animated short video autoionization of water kw"
+            },
+            {
+              "concept_title": "Ionization constants Ka and Kb, degree of ionization α, and percent dissociation",
+              "diagram_title": "Weak Acid Ionization Setup",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formula / Expression\nAcid Dissociation Constant | Ka = [H⁺][A⁻] ÷ [HA]\nDegree of Ionization | α = √(Ka ÷ c)\npKa Value | pKa = −log(Ka)\nConjugate Pair Relation | Ka × Kb = Kw",
+              "what_to_explain": "For weak acids, we use approximation formulas when alpha is much smaller than 1.",
+              "timing_and_cue": "Highlight the square root formula for weak acid hydrogen ion concentration.",
+              "easy_analogy": "Like measuring how much sugar actually dissolves in cold tea versus hot tea.",
+              "search_image_query": "acid ionization constant ka alpha formula",
+              "search_video_query": "animated short video weak acid ionization ka kb"
+            },
+            {
+              "concept_title": "Relation between Ka and Kb for conjugate pairs (Ka × Kb = Kw) and polybasic acids (Ka1 > Ka2 > Ka3)",
+              "diagram_title": "Weak Acid Ionization Setup",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formula / Expression\nAcid Dissociation Constant | Ka = [H⁺][A⁻] ÷ [HA]\nDegree of Ionization | α = √(Ka ÷ c)\npKa Value | pKa = −log(Ka)\nConjugate Pair Relation | Ka × Kb = Kw",
+              "what_to_explain": "For weak acids, we use approximation formulas when alpha is much smaller than 1.",
+              "timing_and_cue": "Highlight the square root formula for weak acid hydrogen ion concentration.",
+              "easy_analogy": "Like measuring how much sugar actually dissolves in cold tea versus hot tea.",
+              "search_image_query": "acid ionization constant ka alpha formula",
+              "search_video_query": "animated short video weak acid ionization ka kb"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Acid Strength, Salt Hydrolysis, Buffer Solutions & Solubility Product (Ksp)",
+          "description": "This final session covers periodic trends in acid strength, the common ion effect on ionization, hydrolysis of salts, and designing acidic/basic buffer solutions using the Henderson-Hasselbalch equation. You will also master solubility product Ksp calculations, precipitation conditions (Qsp vs Ksp), and the common ion effect on solubility.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Factors affecting acid strength (H−A bond strength down a group vs H−A polarity across a period)",
+            "Common ion effect on weak acid/base ionization",
+            "Hydrolysis of salts and pH of salt solutions (pH = 7 + ½(pKa − pKb) for weak acid + weak base)",
+            "Buffer solutions and Henderson-Hasselbalch equation",
+            "Solubility product constant (Ksp), molar solubility S, precipitation condition, and common ion effect on solubility"
+          ],
+          "subtopics": [
+            {
+              "code": "6.11.7",
+              "title": "Factors Affecting Acid Strength",
+              "pdf_page": 33,
+              "key_points": [
+                "Down a group, H−A bond strength decreases as size of A increases, so acidity increases: HF ≪ HCl ≪ HBr ≪ HI.",
+                "Across a period (row), H−A bond polarity increases with electronegativity of A, so acidity increases: CH₄ < NH₃ < H₂O < HF."
+              ]
+            },
+            {
+              "code": "6.11.8",
+              "title": "Common Ion Effect in the Ionization of Acids and Bases",
+              "pdf_page": 33,
+              "key_points": [
+                "Adding a salt containing a common ion (e.g., CH₃COONa to CH₃COOH) shifts the dissociation equilibrium backward (Le Chatelier's principle), suppressing α and [H⁺]."
+              ]
+            },
+            {
+              "code": "6.11.9",
+              "title": "Hydrolysis of Salts and the pH of their Solutions",
+              "pdf_page": 34,
+              "key_points": [
+                "Strong acid + strong base salts (e.g., NaCl): do not hydrolyse, pH = 7.",
+                "Weak acid + strong base salts (e.g., CH₃COONa): anionic hydrolysis gives OH⁻, pH > 7.",
+                "Strong acid + weak base salts (e.g., NH₄Cl): cationic hydrolysis gives H⁺, pH < 7.",
+                "Weak acid + weak base salts (e.g., CH₃COONH₄): pH = 7 + ½(pKa − pKb), independent of concentration."
+              ]
+            },
+            {
+              "code": "6.12",
+              "title": "Buffer Solutions",
+              "pdf_page": 35,
+              "key_points": [
+                "Buffers resist change in pH on dilution or small additions of acid or alkali.",
+                "Acidic buffer (weak acid + salt with strong base): pH = pKa + log([Salt] ÷ [Acid]).",
+                "Basic buffer (weak base + salt with strong acid): pOH = pKb + log([Conjugate acid] ÷ [Base]) or pH = pKa + log([Conjugate acid] ÷ [Base])."
+              ]
+            },
+            {
+              "code": "6.13",
+              "title": "Solubility Equilibria of Sparingly Soluble Salts & Common Ion Effect",
+              "pdf_page": 37,
+              "key_points": [
+                "For MₓXᵧ(s) ⇌ xMᵖ⁺(aq) + yXᵍ⁻(aq), Ksp = (xS)ˣ(yS)ʸ = xˣ yʸ Sˣ⁺ʸ (e.g., S² for AB, 4S³ for AB₂/A₂B, 108S⁵ for A₂B₃).",
+                "Precipitation occurs if ionic product Qsp > Ksp; dissolution continues if Qsp < Ksp.",
+                "Adding a common ion decreases solubility of a sparingly soluble salt; lowering pH increases solubility of salts of weak acids."
+              ]
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Common Ion Effect",
+              "definition": "A shift in equilibrium on adding a substance that provides more of an ionic species already present in the dissociation equilibrium, based on Le Chatelier's principle.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Hydrolysis of Salts",
+              "definition": "The process of interaction between water and cations, anions, or both of salts formed from weak acids and/or weak bases to reform the corresponding acids or bases, thereby affecting the pH of the solution.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Buffer Solution",
+              "definition": "A solution which resists change in pH on dilution or with the addition of small amounts of acid or alkali.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Solubility Product Constant (Ksp)",
+              "definition": "The equilibrium constant for a sparingly soluble ionic salt in equilibrium with its saturated aqueous solution, equal to the product of molar concentrations of its ions each raised to the power of its stoichiometric coefficient.",
+              "si_units": "Mˣ⁺ʸ or dimensionless in standard state"
+            }
+          ],
+          "common_misconceptions": [
+            "Using bond polarity instead of bond strength down a group: down Group 17, HF is the weakest acid and HI is the strongest because H−I bond strength is lowest.",
+            "Forgetting stoichiometric coefficients in Ksp: for A₂X₃, Ksp = (2S)²(3S)³ = 108S⁵, not S⁵.",
+            "Thinking diluting a buffer changes its pH: dilution does not change the ratio [Salt] ÷ [Acid], so pH remains unchanged.",
+            "Thinking NaCl solution has pH ≠ 7: Na⁺ and Cl⁻ from strong base/acid only hydrate and do not hydrolyse, so pH = 7."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-text Problem 6.24",
+              "pdf_page": 34,
+              "exact_heading": "Problem 6.24",
+              "problem": "Calculate the pH of a 0.10 M ammonia solution. Calculate the pH after 50.0 mL of this solution is treated with 25.0 mL of 0.10 M HCl. (Kb = 1.77 × 10⁻⁵)",
+              "given": "[NH₃]₀ = 0.10 M, Kb = 1.77 × 10⁻⁵; 50.0 mL of 0.10 M NH₃ + 25.0 mL of 0.10 M HCl",
+              "formula": "Before neutralization: [OH⁻] = √(Kb × c). After neutralization: Kb = [NH₄⁺][OH⁻] ÷ [NH₄OH]",
+              "substitution": "Before: x = √(1.77 × 10⁻⁵ × 0.10) = 1.33 × 10⁻³ M. After: 2.5 mmol HCl neutralizes 2.5 mmol NH₃ → 2.5 mmol NH₃ and 2.5 mmol NH₄⁺ in 75 mL (0.033 M each).",
+              "calculation": "Before: [H⁺] = 10⁻¹⁴ ÷ (1.33 × 10⁻³) = 7.51 × 10⁻¹² M → pH = 11.12. After: [OH⁻] = Kb × ([NH₃] ÷ [NH₄⁺]) = 1.77 × 10⁻⁵ × (0.033 ÷ 0.033) = 1.77 × 10⁻⁵ M → [H⁺] = 10⁻¹⁴ ÷ (1.77 × 10⁻⁵) = 5.65 × 10⁻¹⁰ M → pH = 9.25 (NCERT: 9.24).",
+              "finalAnswer": "Initial pH = 11.12; pH after HCl addition = 9.24",
+              "unit": "Dimensionless",
+              "visual_cue": "Half-neutralization of a weak base creates an equimolar basic buffer where [OH⁻] = Kb."
+            },
+            {
+              "source": "NCERT In-text Problem 6.25",
+              "pdf_page": 35,
+              "exact_heading": "Problem 6.25",
+              "problem": "The pKa of acetic acid and pKb of ammonium hydroxide are 4.76 and 4.75 respectively. Calculate the pH of ammonium acetate solution.",
+              "given": "pKa(CH₃COOH) = 4.76, pKb(NH₄OH) = 4.75",
+              "formula": "pH = 7 + ½(pKa − pKb)",
+              "substitution": "pH = 7 + ½(4.76 − 4.75)",
+              "calculation": "pH = 7 + ½(0.01) = 7 + 0.005 = 7.005",
+              "finalAnswer": "7.005",
+              "unit": "Dimensionless",
+              "visual_cue": "Salt of weak acid and weak base: pH depends only on pKa and pKb, not concentration."
+            },
+            {
+              "source": "NCERT In-text Problem 6.26",
+              "pdf_page": 38,
+              "exact_heading": "Problem 6.26",
+              "problem": "Calculate the solubility of A₂X₃ in pure water, assuming that neither kind of ion reacts with water. The solubility product of A₂X₃, Ksp = 1.1 × 10⁻²³.",
+              "given": "Ksp(A₂X₃) = 1.1 × 10⁻²³",
+              "formula": "A₂X₃(s) ⇌ 2A³⁺ + 3X²⁻; Ksp = (2S)²(3S)³ = 108S⁵",
+              "substitution": "108S⁵ = 1.1 × 10⁻²³",
+              "calculation": "S⁵ = (1.1 × 10⁻²³) ÷ 108 ≈ 1.0 × 10⁻²⁵ → S = 1.0 × 10⁻⁵ mol L⁻¹",
+              "finalAnswer": "1.0 × 10⁻⁵ mol L⁻¹",
+              "unit": "mol L⁻¹",
+              "visual_cue": "2² × 3³ = 4 × 27 = 108."
+            },
+            {
+              "source": "NCERT In-text Problem 6.27",
+              "pdf_page": 38,
+              "exact_heading": "Problem 6.27",
+              "problem": "The values of Ksp of two sparingly soluble salts Ni(OH)₂ and AgCN are 2.0 × 10⁻¹⁵ and 6 × 10⁻¹⁷ respectively. Which salt is more soluble? Explain.",
+              "given": "Ksp(Ni(OH)₂) = 2.0 × 10⁻¹⁵, Ksp(AgCN) = 6 × 10⁻¹⁷",
+              "formula": "AgCN: Ksp = S₁²; Ni(OH)₂: Ksp = S₂(2S₂)² = 4S₂³",
+              "substitution": "S₁ = √(6 × 10⁻¹⁷); 4S₂³ = 2.0 × 10⁻¹⁵",
+              "calculation": "S₁ = 7.8 × 10⁻⁹ M; S₂ = ³√(0.5 × 10⁻¹⁵) = 0.58 × 10⁻⁴ M = 5.8 × 10⁻⁵ M. Since S₂ > S₁, Ni(OH)₂ is more soluble.",
+              "finalAnswer": "Ni(OH)₂ is more soluble (5.8 × 10⁻⁵ M vs 7.8 × 10⁻⁹ M)",
+              "unit": "mol L⁻¹",
+              "visual_cue": "Always compare molar solubility S, not raw Ksp values, when salt stoichiometries differ."
+            },
+            {
+              "source": "NCERT In-text Problem 6.28",
+              "pdf_page": 39,
+              "exact_heading": "Problem 6.28",
+              "problem": "Calculate the molar solubility of Ni(OH)₂ in 0.10 M NaOH. The ionic product of Ni(OH)₂ is 2.0 × 10⁻¹⁵.",
+              "given": "Ksp(Ni(OH)₂) = 2.0 × 10⁻¹⁵, [OH⁻] from NaOH = 0.10 M",
+              "formula": "Ksp = [Ni²⁺][OH⁻]² = S(0.10 + 2S)²",
+              "substitution": "2.0 × 10⁻¹⁵ = S(0.10 + 2S)² ≈ S(0.10)² (since 2S ≪ 0.10)",
+              "calculation": "S = (2.0 × 10⁻¹⁵) ÷ 0.01 = 2.0 × 10⁻¹³ M",
+              "finalAnswer": "2.0 × 10⁻¹³ M",
+              "unit": "mol L⁻¹",
+              "visual_cue": "Common OH⁻ from strong base NaOH suppresses Ni(OH)₂ solubility dramatically."
+            },
+            {
+              "source": "NCERT Exercise 6.61",
+              "pdf_page": 47,
+              "exact_heading": "EXERCISES 6.61",
+              "problem": "The ionization constant of nitrous acid is 4.5 × 10⁻⁴. Calculate the pH of 0.04 M sodium nitrite solution and also its degree of hydrolysis.",
+              "given": "Ka(HNO₂) = 4.5 × 10⁻⁴, c(NaNO₂) = 0.04 M, Kw = 1.0 × 10⁻¹⁴",
+              "formula": "Kh = Kw ÷ Ka; h = √(Kh ÷ c); [OH⁻] = c × h; pH = 14 − (−log[OH⁻])",
+              "substitution": "Kh = 10⁻¹⁴ ÷ (4.5 × 10⁻⁴) = 2.22 × 10⁻¹¹; h = √(2.22 × 10⁻¹¹ ÷ 0.04)",
+              "calculation": "h = √(5.56 × 10⁻¹⁰) = 2.36 × 10⁻⁵; [OH⁻] = 0.04 × 2.36 × 10⁻⁵ = 9.43 × 10⁻⁷ M; pOH = 6.03 → pH = 14 − 6.03 = 7.97.",
+              "finalAnswer": "pH = 7.97, Degree of hydrolysis (h) = 2.36 × 10⁻⁵",
+              "unit": "Dimensionless",
+              "visual_cue": "NaNO₂ is a salt of weak acid (HNO₂) and strong base (NaOH), so pH > 7."
+            },
+            {
+              "source": "NCERT Exercise 6.63",
+              "pdf_page": 47,
+              "exact_heading": "EXERCISES 6.63",
+              "problem": "Predict if the solutions of the following salts are neutral, acidic or basic: NaCl, KBr, NaCN, NH₄NO₃, NaNO₂ and KF.",
+              "given": "Salts: NaCl, KBr, NaCN, NH₄NO₃, NaNO₂, KF",
+              "formula": "Strong acid + Strong base → Neutral; Weak acid + Strong base → Basic; Strong acid + Weak base → Acidic",
+              "substitution": "Identify parent acid and base of each salt",
+              "calculation": "NaCl (HCl+NaOH): neutral; KBr (HBr+KOH): neutral; NaCN (HCN+NaOH): basic; NH₄NO₃ (HNO₃+NH₄OH): acidic; NaNO₂ (HNO₂+NaOH): basic; KF (HF+KOH): basic.",
+              "finalAnswer": "Neutral: NaCl, KBr; Acidic: NH₄NO₃; Basic: NaCN, NaNO₂, KF",
+              "unit": "Qualitative",
+              "visual_cue": "The stronger parent (acid or base) dictates the nature of the salt solution."
+            },
+            {
+              "source": "NCERT Exercise 6.68",
+              "pdf_page": 47,
+              "exact_heading": "EXERCISES 6.68",
+              "problem": "The solubility product constant of Ag₂CrO₄ and AgBr are 1.1 × 10⁻¹² and 5.0 × 10⁻¹³ respectively. Calculate the ratio of the molarities of their saturated solutions.",
+              "given": "Ksp(Ag₂CrO₄) = 1.1 × 10⁻¹², Ksp(AgBr) = 5.0 × 10⁻¹³",
+              "formula": "Ag₂CrO₄: Ksp = 4S₁³; AgBr: Ksp = S₂²",
+              "substitution": "S₁ = ³√(1.1 × 10⁻¹² ÷ 4); S₂ = √(5.0 × 10⁻¹³)",
+              "calculation": "S₁ = ³√(2.75 × 10⁻¹³) = 6.50 × 10⁻⁵ M; S₂ = 7.07 × 10⁻⁷ M; Ratio S₁ ÷ S₂ = (6.50 × 10⁻⁵) ÷ (7.07 × 10⁻⁷) = 91.97 ≈ 92.",
+              "finalAnswer": "91.97 : 1 (approx. 92 : 1)",
+              "unit": "Dimensionless ratio",
+              "visual_cue": "Cube root for 1:2 salt Ag₂CrO₄ vs square root for 1:1 salt AgBr."
+            },
+            {
+              "source": "NCERT Exercise 6.69",
+              "pdf_page": 47,
+              "exact_heading": "EXERCISES 6.69",
+              "problem": "Equal volumes of 0.002 M solutions of sodium iodate and cupric chlorate are mixed together. Will it lead to precipitation of copper iodate? (For cupric iodate, Ksp = 7.4 × 10⁻⁸).",
+              "given": "[NaIO₃]₀ = 0.002 M, [Cu(ClO₃)₂]₀ = 0.002 M, equal volumes mixed, Ksp(Cu(IO₃)₂) = 7.4 × 10⁻⁸",
+              "formula": "After mixing equal volumes, concentrations halve; Qsp = [Cu²⁺][IO₃⁻]²",
+              "substitution": "[Cu²⁺] = 0.001 M, [IO₃⁻] = 0.001 M; Qsp = (0.001)(0.001)²",
+              "calculation": "Qsp = 1.0 × 10⁻⁹. Since Qsp (1.0 × 10⁻⁹) < Ksp (7.4 × 10⁻⁸), no precipitation occurs.",
+              "finalAnswer": "No precipitation occurs (Qsp = 1.0 × 10⁻⁹ < Ksp)",
+              "unit": "M³",
+              "visual_cue": "Mixing equal volumes doubles total volume, so halve both concentrations first."
+            },
+            {
+              "source": "NCERT Exercise 6.71",
+              "pdf_page": 47,
+              "exact_heading": "EXERCISES 6.71",
+              "problem": "What is the maximum concentration of equimolar solutions of ferrous sulphate and sodium sulphide so that when mixed in equal volumes, there is no precipitation of iron sulphide? (For FeS, Ksp = 6.3 × 10⁻¹⁸).",
+              "given": "Ksp(FeS) = 6.3 × 10⁻¹⁸, equal volumes of equimolar solutions (initial concentration C)",
+              "formula": "After mixing equal volumes, [Fe²⁺] = [S²⁻] = C ÷ 2; no precipitation when [Fe²⁺][S²⁻] ≤ Ksp",
+              "substitution": "(C ÷ 2)² = 6.3 × 10⁻¹⁸",
+              "calculation": "C ÷ 2 = √(6.3 × 10⁻¹⁸) = 2.51 × 10⁻⁹ M → C = 2 × 2.51 × 10⁻⁹ = 5.02 × 10⁻⁹ M",
+              "finalAnswer": "5.02 × 10⁻⁹ M",
+              "unit": "M (mol L⁻¹)",
+              "visual_cue": "Remember factor of ½ from equal-volume dilution before squaring."
+            }
+          ],
+          "concept_questions": [
+            "Why is HI a stronger acid than HF even though fluorine is more electronegative than iodine?",
+            "Explain why an aqueous solution of CH₃COONa is basic while an aqueous solution of NH₄Cl is acidic.",
+            "How does passing HCl gas through a saturated NaCl solution precipitate pure NaCl?",
+            "Why does the solubility of salts of weak acids (such as phosphates) increase at lower pH?",
+            "Write the Henderson-Hasselbalch equation for an acidic buffer and explain why pH = pKa when [Salt] = [Acid]."
+          ],
+          "success_criteria": [
+            "I can predict acid strength trends across a period and down a group using bond polarity and bond strength.",
+            "I can predict whether a salt solution is neutral, acidic, or basic and calculate pH using salt hydrolysis or Henderson-Hasselbalch equations.",
+            "I can calculate molar solubility from Ksp, predict precipitation by comparing Qsp with Ksp, and compute solubility under the common ion effect."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a buffer solution like a chemical sponge that absorbs extra acid or alkali drops without letting the overall pH budge an inch, protecting living blood just like our kidneys do.",
+            "simple_rule_of_thumb": "Common ions suppress dissociation, salt hydrolysis decides if the salt solution is acidic or basic, and Ksp predicts precipitation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Factors affecting acid strength (H−A bond strength down a group vs H−A polarity across a period)",
+              "diagram_title": "Periodic Acid Strength Trends",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Acid Strength Factors\"] --> B[\"Down Group: Bond Length increases, Acidity increases (HF << HI)\"]\n  A --> C[\"Across Period: Electronegativity increases, Polarity increases (CH₄ < HF)\"]",
+              "what_to_explain": "Down a group, bigger atoms mean weaker bonds that release protons easily.",
+              "timing_and_cue": "Contrast bond strength down the halogen group versus electronegativity across the row.",
+              "easy_analogy": "Like a long wooden stick snapping easily compared to a short thick twig.",
+              "search_image_query": "factors affecting acid strength periodic table",
+              "search_video_query": "animated short video periodic trends in acid strength"
+            },
+            {
+              "concept_title": "Common ion effect on weak acid/base ionization",
+              "diagram_title": "Common Ion Suppression",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Add CH₃COONa\"] -->|Produces CH₃COO⁻| B[\"Shifts Equilibrium Backward\"]\n  B -->|Suppresses Alpha| C[\"Lower [H⁺], Higher pH\"]",
+              "what_to_explain": "Adding acetate ions from sodium acetate forces acetic acid dissociation backward.",
+              "timing_and_cue": "Show the Le Chatelier backward shift caused by flooding product ions.",
+              "easy_analogy": "Like adding extra salt to soup making it harder for more salt crystals to dissolve.",
+              "search_image_query": "common ion effect weak acid dissociation",
+              "search_video_query": "animated short video common ion effect chemistry"
+            },
+            {
+              "concept_title": "Hydrolysis of salts and pH of salt solutions (pH = 7 + ½(pKa − pKb) for weak acid + weak base)",
+              "diagram_title": "Salt Hydrolysis Categories",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Salt Type | Example | Hydrolysis Nature | Solution pH\nStrong Acid + Strong Base | NaCl | None | pH = 7\nWeak Acid + Strong Base | CH₃COONa | Anionic hydrolysis | pH > 7\nStrong Acid + Weak Base | NH₄Cl | Cationic hydrolysis | pH < 7\nWeak Acid + Weak Base | CH₃COONH₄ | Both ions hydrolyze | pH = 7 + ½(pKa − pKb)",
+              "what_to_explain": "Salts of weak acids and strong bases react with water to produce alkaline hydroxide ions.",
+              "timing_and_cue": "Walk through each salt combination and its resulting pH nature.",
+              "easy_analogy": "Like different fabric types reacting differently when soaked in water.",
+              "search_image_query": "salt hydrolysis table ph weak acid strong base",
+              "search_video_query": "animated short video salt hydrolysis and pH"
+            },
+            {
+              "concept_title": "Buffer solutions and Henderson-Hasselbalch equation",
+              "diagram_title": "Buffer Action Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Acidic Buffer (CH₃COOH + CH₃COONa)\"] -->|Add H⁺| B[\"Consumed by Acetate Anions\"]\n  A -->|Add OH⁻| C[\"Neutralized by Acetic Acid\"]\n  D[\"Henderson-Hasselbalch Equation\"] --> E[\"pH = pKa + log(\"[Salt] ÷ [Acid]\")\"]",
+              "what_to_explain": "The buffer maintains stable pH by keeping conjugate acid and salt reservoirs ready to neutralize incoming stress.",
+              "timing_and_cue": "Write the Henderson-Hasselbalch equation clearly on the board.",
+              "easy_analogy": "Like a shock absorber on a car smoothing out road bumps.",
+              "search_image_query": "buffer solution henderson hasselbalch equation",
+              "search_video_query": "animated short video buffer solutions mechanism"
+            },
+            {
+              "concept_title": "Solubility product constant (Ksp), molar solubility S, precipitation condition, and common ion effect on solubility",
+              "diagram_title": "Solubility Product and Qsp vs Ksp",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Salt Type Formula | Ksp Expression in terms of S | Precipitation Condition\nAB (e.g. AgCl) | Ksp = S² | Qsp > Ksp (Precipitates)\nAB₂ (e.g. CaF₂) | Ksp = 4S³ | Qsp = Ksp (Saturation)\nA₂B₃ (e.g. As₂S₃) | Ksp = 108S⁵ | Qsp < Ksp (Dissolution)",
+              "what_to_explain": "If the ionic product Qsp exceeds Ksp, precipitation occurs instantly.",
+              "timing_and_cue": "Compare Qsp and Ksp inequality conditions for precipitation.",
+              "easy_analogy": "Like a parking lot reaching full capacity so extra cars have to wait outside.",
+              "search_image_query": "solubility product constant ksp qsp precipitation",
+              "search_video_query": "animated short video solubility product ksp calculations"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -27,7 +27,9 @@ function extractSafeFilename(rawParam: string): string | null {
       const isAllowedHost =
         host === 'ncert.nic.in' ||
         host.endsWith('.ncert.nic.in') ||
-        host.endsWith('.supabase.co')
+        host.endsWith('.supabase.co') ||
+        host.endsWith('.r2.dev') ||
+        host === 'cdn.anaxly.in'
       if (!isAllowedHost) {
         return null
       }
@@ -282,8 +284,18 @@ async function handlePdfRequest(req: NextRequest, isHead: boolean): Promise<Next
     return new NextResponse('Forbidden: Invalid or disallowed textbook PDF path.', { status: 403 })
   }
 
-  // 1. Local public/ disk (fastest, zero-latency HTTP 206 Range streaming)
+  // 0. Cloudflare R2 / CDN 302 redirect (zero origin bandwidth on Voroa)
+  const cdnBase = (process.env.PDF_CDN_BASE_URL || '').trim().replace(/\/+$/, '')
   const localPath = getLocalPdfPath(filename)
+  if (cdnBase && (process.env.NODE_ENV === 'production' || !localPath)) {
+    const cdnUrl = `${cdnBase}/${encodeURIComponent(filename)}`
+    const res = NextResponse.redirect(cdnUrl, 302)
+    res.headers.set('Cache-Control', 'public, max-age=86400')
+    res.headers.set('X-PDF-Source', 'cloudflare-r2-redirect')
+    return res
+  }
+
+  // 1. Local public/ disk (fastest local dev HTTP 206 Range streaming)
   if (localPath) {
     return serveLocalFile(localPath, filename, req, isHead)
   }

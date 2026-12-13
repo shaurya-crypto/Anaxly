@@ -1,0 +1,1245 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Ray Optics and Optical Instruments",
+      "session_count": 4,
+      "ncert_pdf_filename": "leph201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Mirror Equation & Cartesian Sign Convention",
+          "Total Internal Reflection & Optical Fibres",
+          "Refraction at Spherical Surface & Lens Maker's Formula",
+          "Combination of Thin Lenses in Contact & Power",
+          "Prism Formula & Optical Instruments (Microscope & Telescope)"
+        ],
+        "summary_60s": [
+          "Cartesian sign convention: All distances are measured from the pole or optical centre; distances along incident light are positive (+), opposite are negative (−); upward heights are positive (+), downward are negative (−).",
+          "Spherical mirrors: f = R ÷ 2 (for paraxial rays), mirror equation (1 ÷ v) + (1 ÷ u) = (1 ÷ f), and linear magnification m = h' ÷ h = −v ÷ u.",
+          "Refraction & TIR: Snell's law n₂₁ = sin i ÷ sin r; apparent depth h₁ = h₂ ÷ n; total internal reflection occurs when light travels from denser to rarer medium with i > i_c, where sin i_c = 1 ÷ n₁₂.",
+          "Spherical surface & Thin lenses: (n₂ ÷ v) − (n₁ ÷ u) = (n₂ − n₁) ÷ R; Lens maker's formula (1 ÷ f) = (n₂₁ − 1)[(1 ÷ R₁) − (1 ÷ R₂)]; Thin lens formula (1 ÷ v) − (1 ÷ u) = (1 ÷ f) and m = v ÷ u.",
+          "Lens power & contact combination: Power P = 1 ÷ f (in metres), SI unit dioptre (D); for thin lenses in contact, (1 ÷ f) = (1 ÷ f₁) + (1 ÷ f₂) + ..., P = P₁ + P₂ + ..., and m = m₁ × m₂ × ...",
+          "Prism & Optical instruments: Prism refractive index n₂₁ = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2); Simple microscope m = 1 + (D ÷ f) or D ÷ f; Compound microscope m = (L ÷ f_o) × (D ÷ f_e); Astronomical telescope m = f_o ÷ f_e and tube length L = f_o + f_e."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "State the two necessary conditions for total internal reflection of light to occur.",
+            "answer": "(1) Light must travel from an optically denser medium to an optically rarer medium. (2) The angle of incidence in the denser medium must be greater than the critical angle (i > i_c) for the given pair of media.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: denser to rarer medium; 1 mark: angle of incidence i > critical angle i_c."
+          },
+          {
+            "question": "A biconvex lens made of glass (n = 1.5) is immersed in a liquid of refractive index 1.5. What happens to its focal length and power?",
+            "answer": "By the lens maker's formula, 1 ÷ f = (n₂ ÷ n₁ − 1)(1 ÷ R₁ − 1 ÷ R₂). Since n₂ = n₁ = 1.5, n₂ ÷ n₁ − 1 = 0, so 1 ÷ f = 0, meaning focal length f → ∞ and power P = 0. The lens becomes invisible and behaves like a plane glass plate.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: lens maker's formula; 1 mark: f → ∞ (behaves as plane glass sheet) and P = 0."
+          },
+          {
+            "question": "Why must both the objective and the eyepiece of a compound microscope have short focal lengths?",
+            "answer": "The angular magnification of a compound microscope is m = (L ÷ f_o) × (D ÷ f_e) for final image at infinity (or m ≈ (L ÷ f_o) × (1 + D ÷ f_e) at near point). Since m is inversely proportional to both f_o and f_e, small focal lengths produce large magnification.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: magnification formula m = (L ÷ f_o) × (D ÷ f_e); 1 mark: inverse dependence on f_o and f_e."
+          },
+          {
+            "question": "Write two advantages of a reflecting telescope (Cassegrain) over a refracting telescope.",
+            "answer": "(1) There is no chromatic aberration in a mirror objective. (2) A mirror weighs much less than a lens of equivalent optical quality and can be supported over its entire back surface rather than just its rim.",
+            "time_limit_sec": 40,
+            "marking_key": "1 mark: no chromatic aberration; 1 mark: lighter weight and full back-surface mechanical support."
+          },
+          {
+            "question": "How does the angle of minimum deviation of a glass prism vary if the incident violet light is replaced with red light?",
+            "answer": "The refractive index of glass is smaller for red light than for violet light (n_red < n_violet). From n = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2), a smaller refractive index yields a smaller angle of minimum deviation D_m.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: n_red < n_violet; 1 mark: D_m decreases."
+          },
+          {
+            "question": "What happens to the image formed by a concave mirror if the lower half of its reflecting surface is covered with an opaque material?",
+            "answer": "The full image of the entire object is still formed because laws of reflection hold at every point of the remaining upper half; however, the brightness (intensity) of the image is reduced to half due to the halved reflecting area.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: complete image formed; 1 mark: intensity reduced to half."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Ray Optics and Optical Instruments\"] --> B[\"Module 1: Reflection & Mirrors\"]\n  A --> C[\"Module 2: Refraction & TIR\"]\n  A --> D[\"Module 3: Spherical Surfaces & Lenses\"]\n  A --> E[\"Module 4: Prisms & Optical Instruments\"]\n  B --> B1[\"Mirror Equation\"]\n  C --> C1[\"Snell's Law & TIR\"]\n  D --> D1[\"Lens Maker Formula\"]\n  E --> E1[\"Microscopes & Telescopes\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Reflection of Light by Spherical Mirrors & Mirror Equation",
+          "description": "Covers the ray picture of light, laws of reflection at spherical surfaces, the New Cartesian Sign Convention, the relation f = R ÷ 2 for paraxial rays, the mirror equation, and linear magnification with all NCERT mirror examples and key exercises.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ray picture of light (visible wavelength 400 nm to 750 nm, c = 3 × 10⁸ m s⁻¹ in vacuum) and laws of reflection",
+            "Cartesian sign convention: distances from pole P along incident light (+), opposite (−); heights upward (+), downward (−)",
+            "Paraxial approximation and focal length relation f = R ÷ 2",
+            "Mirror equation (1 ÷ v) + (1 ÷ u) = (1 ÷ f) and linear magnification m = h' ÷ h = −v ÷ u"
+          ],
+          "subtopics": [
+            "9.1 Introduction",
+            "9.2 Reflection of Light by Spherical Mirrors",
+            "9.2.1 Sign convention",
+            "9.2.2 Focal length of spherical mirrors",
+            "9.2.3 The mirror equation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ray and Beam of Light",
+              "definition": "A straight-line path along which light travels between two points (valid when wavelength is very small compared to ordinary object sizes) is called a ray of light, and a bundle of such rays constitutes a beam of light.",
+              "si_units": "Geometric path (m)"
+            },
+            {
+              "concept": "Pole and Principal Axis",
+              "definition": "The geometric centre of a spherical mirror is called its pole (P), and the line joining the pole and the centre of curvature (C) of the spherical mirror is known as the principal axis.",
+              "si_units": "Geometric point / line"
+            },
+            {
+              "concept": "Principal Focus and Focal Length",
+              "definition": "The point F on the principal axis where paraxial rays parallel to the principal axis converge (concave mirror) or appear to diverge from (convex mirror) after reflection is the principal focus; the distance between F and pole P is the focal length f.",
+              "si_units": "metre (m)"
+            },
+            {
+              "concept": "Real and Virtual Image",
+              "definition": "An image is real if rays emanating from a point actually converge to the point after reflection or refraction; it is virtual if the rays do not actually meet but appear to diverge from the point when produced backwards.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Linear Magnification (Mirror)",
+              "definition": "The ratio of the height of the image (h') to the height of the object (h), given by m = h' ÷ h = −v ÷ u under the Cartesian sign convention.",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to assign negative signs to u, f, and R for a concave mirror (f < 0 for concave, f > 0 for convex) when substituting into the mirror equation.",
+            "Thinking that covering half of a spherical mirror cuts off half of the image; in reality, the complete image is formed at reduced (half) intensity.",
+            "Assuming mirror magnification m = v ÷ u instead of m = −v ÷ u (confusing mirror magnification with thin lens magnification).",
+            "Assuming the image of an object moving at constant speed in a convex mirror also moves at constant speed; in fact, image speed increases rapidly as the object approaches the mirror."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 9.1",
+              "pdf_page": 6,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "Suppose that the lower half of the concave mirror's reflecting surface in Fig. 9.6 is covered with an opaque (non-reflective) material. What effect will this have on the image of an object placed in front of the mirror?",
+              "given": "Lower half of a concave mirror's reflecting surface is covered with an opaque non-reflective material.",
+              "formula": "Laws of reflection hold at every point of the remaining reflecting surface; Image intensity ∝ Reflecting area.",
+              "substitution": "Upper half of the mirror remains unobstructed; reflecting area becomes half of the original area.",
+              "calculation": "Rays from every point on the object still reflect from the upper half to form the complete image; reflecting area is halved → intensity is halved.",
+              "finalAnswer": "The complete image of the whole object is formed, but its intensity (brightness) is reduced to half.",
+              "unit": "Qualitative",
+              "visual_cue": "Every part of a mirror forms a complete image; reducing aperture only reduces brightness."
+            },
+            {
+              "source": "NCERT Example 9.2",
+              "pdf_page": 6,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "A mobile phone lies along the principal axis of a concave mirror, as shown in Fig. 9.7. Show by suitable diagram, the formation of its image. Explain why the magnification is not uniform. Will the distortion of image depend on the location of the phone with respect to the mirror?",
+              "given": "A mobile phone lies horizontally along the principal axis of a concave mirror with one end at C (radius of curvature) and the other end closer to F.",
+              "formula": "m = −v ÷ u = f ÷ (f − u), which depends on object distance u.",
+              "substitution": "The part at C (u = −2f) has v = −2f and m = −1 (same size, B'C = BC). Parts closer to F have different u values.",
+              "calculation": "Since magnification m varies with u along the length of the phone, different sections are magnified differently, causing non-uniform magnification and longitudinal distortion.",
+              "finalAnswer": "Magnification is not uniform because different parts of the phone are at different distances u from the mirror; yes, distortion depends on the location of the phone relative to the mirror.",
+              "unit": "Qualitative",
+              "visual_cue": "The plane perpendicular to the principal axis at C forms an image of equal size (B'C = BC), while points closer to F are magnified more."
+            },
+            {
+              "source": "NCERT Example 9.3",
+              "pdf_page": 7,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "An object is placed at (i) 10 cm, (ii) 5 cm in front of a concave mirror of radius of curvature 15 cm. Find the position, nature, and magnification of the image in each case.",
+              "given": "Concave mirror: R = −15 cm → f = R ÷ 2 = −7.5 cm. Case (i): u = −10 cm. Case (ii): u = −5 cm.",
+              "formula": "(1 ÷ v) + (1 ÷ u) = (1 ÷ f); m = −v ÷ u",
+              "substitution": "(i) (1 ÷ v) + (1 ÷ −10) = (1 ÷ −7.5). (ii) (1 ÷ v) + (1 ÷ −5) = (1 ÷ −7.5).",
+              "calculation": "(i) v = (−10 × −7.5) ÷ (−10 − (−7.5)) = −30 cm; m = −(−30) ÷ (−10) = −3. (ii) v = (−5 × −7.5) ÷ (−5 − (−7.5)) = +15 cm; m = −(15) ÷ (−5) = +3.",
+              "finalAnswer": "(i) v = −30 cm (30 cm in front of mirror), real, inverted, magnified (m = −3). (ii) v = +15 cm (15 cm behind mirror), virtual, erect, magnified (m = +3).",
+              "unit": "cm",
+              "visual_cue": "In case (i) object is between F and C; in case (ii) object is between P and F."
+            },
+            {
+              "source": "NCERT Example 9.4",
+              "pdf_page": 7,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "Suppose while sitting in a parked car, you notice a jogger approaching towards you in the side view mirror of R = 2 m. If the jogger is running at a speed of 5 m s⁻¹, how fast the image of the jogger appear to move when the jogger is (a) 39 m, (b) 29 m, (c) 19 m, and (d) 9 m away.",
+              "given": "Convex mirror: R = +2 m → f = +1 m; jogger speed = 5 m s⁻¹ towards mirror; u = −39 m, −29 m, −19 m, −9 m.",
+              "formula": "v = (f × u) ÷ (u − f); average image speed in 1 s = Δv ÷ 1 s.",
+              "substitution": "For (a) at u = −39 m: v₁ = (−39 × 1) ÷ (−39 − 1) = 39 ÷ 40 m. After 1 s, u = −34 m: v₂ = 34 ÷ 35 m.",
+              "calculation": "(a) Δv = (34 ÷ 35) − (39 ÷ 40) = (1360 − 1365) ÷ 1400 → magnitude 5 ÷ 1400 = 1 ÷ 280 m s⁻¹. Similarly: (b) between −29 m and −24 m: (24 ÷ 25) − (29 ÷ 30) = 1 ÷ 150 m s⁻¹; (c) between −19 m and −14 m: 1 ÷ 60 m s⁻¹; (d) between −9 m and −4 m: 1 ÷ 10 m s⁻¹.",
+              "finalAnswer": "Average image speeds: (a) 1 ÷ 280 m s⁻¹, (b) 1 ÷ 150 m s⁻¹, (c) 1 ÷ 60 m s⁻¹, (d) 1 ÷ 10 m s⁻¹.",
+              "unit": "m s⁻¹",
+              "visual_cue": "Although the jogger moves at a constant 5 m s⁻¹, the image appears to speed up substantially as the jogger gets closer."
+            },
+            {
+              "source": "NCERT Exercise 9.1",
+              "pdf_page": 29,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "A small candle, 2.5 cm in size is placed at 27 cm in front of a concave mirror of radius of curvature 36 cm. At what distance from the mirror should a screen be placed in order to obtain a sharp image? Describe the nature and size of the image. If the candle is moved closer to the mirror, how would the screen have to be moved?",
+              "given": "h = +2.5 cm, u = −27 cm, R = −36 cm → f = R ÷ 2 = −18 cm.",
+              "formula": "(1 ÷ v) + (1 ÷ u) = (1 ÷ f); m = h' ÷ h = −v ÷ u",
+              "substitution": "(1 ÷ v) + (1 ÷ −27) = (1 ÷ −18) → 1 ÷ v = −(1 ÷ 18) + (1 ÷ 27)",
+              "calculation": "1 ÷ v = (−3 + 2) ÷ 54 = −1 ÷ 54 → v = −54 cm. m = −(−54) ÷ (−27) = −2. h' = m × h = −2 × 2.5 = −5.0 cm.",
+              "finalAnswer": "Screen at 54 cm in front of the mirror; image is real, inverted, and 5.0 cm in size. As candle moves closer (towards F), screen must be moved farther away from the mirror (beyond 54 cm); when u < 18 cm, image becomes virtual and cannot be obtained on a screen.",
+              "unit": "cm",
+              "visual_cue": "Object is between F (18 cm) and C (36 cm), so real inverted magnified image forms beyond C."
+            },
+            {
+              "source": "NCERT Exercise 9.2",
+              "pdf_page": 29,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "A 4.5 cm needle is placed 12 cm away from a convex mirror of focal length 15 cm. Give the location of the image and the magnification. Describe what happens as the needle is moved farther from the mirror.",
+              "given": "h = +4.5 cm, u = −12 cm, f = +15 cm (convex mirror).",
+              "formula": "(1 ÷ v) + (1 ÷ u) = (1 ÷ f); m = −v ÷ u = h' ÷ h",
+              "substitution": "(1 ÷ v) + (1 ÷ −12) = (1 ÷ 15) → 1 ÷ v = (1 ÷ 15) + (1 ÷ 12)",
+              "calculation": "1 ÷ v = (4 + 5) ÷ 60 = 9 ÷ 60 = 3 ÷ 20 → v = +20 ÷ 3 = +6.67 cm. m = −(20 ÷ 3) ÷ (−12) = +5 ÷ 9 ≈ +0.556. h' = (5 ÷ 9) × 4.5 = +2.5 cm.",
+              "finalAnswer": "Image is at +6.67 cm behind the mirror (virtual and erect, height 2.5 cm), magnification m = +0.556. As the needle moves farther away, the image shifts closer to the focus (f = 15 cm) and keeps diminishing in size.",
+              "unit": "cm",
+              "visual_cue": "Convex mirror always forms a virtual, erect, diminished image between P and F."
+            },
+            {
+              "source": "NCERT Exercise 9.15",
+              "pdf_page": 30,
+              "exact_heading": "9.2.3 The mirror equation",
+              "problem": "Use the mirror equation to deduce that: (a) an object placed between f and 2f of a concave mirror produces a real image beyond 2f. (b) a convex mirror always produces a virtual image independent of the location of the object. (c) the virtual image produced by a convex mirror is always diminished in size and is located between the focus and the pole. (d) an object placed between the pole and focus of a concave mirror produces a virtual and enlarged image.",
+              "given": "Mirror equation: (1 ÷ v) + (1 ÷ u) = (1 ÷ f); m = −v ÷ u.",
+              "formula": "1 ÷ v = (1 ÷ f) − (1 ÷ u); m = −v ÷ u",
+              "substitution": "Apply sign convention: for real object u < 0; concave mirror f < 0; convex mirror f > 0.",
+              "calculation": "(a) Concave (f < 0) with 2f < u < f (i.e. |f| < |u| < 2|f|): 1 ÷ v = 1 ÷ f − 1 ÷ u; since 1 ÷ |u| > 1 ÷ (2|f|), 1 ÷ v < −1 ÷ (2|f|)? Careful: −1 ÷ |f| + 1 ÷ |u| lies between −1 ÷ (2|f|) and 0, so v is negative and |v| > 2|f| (real image beyond 2f). (b) Convex (f > 0, u < 0): 1 ÷ v = 1 ÷ f + 1 ÷ |u| > 0 → v > 0 always (virtual). (c) Since 1 ÷ v = 1 ÷ f + 1 ÷ |u| > 1 ÷ f, 0 < v < f (between P and F), and m = −v ÷ u = v ÷ |u| = f ÷ (f + |u|) < 1 (diminished). (d) Concave (f < 0, u < 0) with |u| < |f|: 1 ÷ v = −1 ÷ |f| + 1 ÷ |u| > 0 → v > 0 (virtual), and v > |u| so m = v ÷ |u| > 1 (enlarged).",
+              "finalAnswer": "All four image-formation properties follow directly from (1 ÷ v) + (1 ÷ u) = (1 ÷ f) and m = −v ÷ u with Cartesian signs.",
+              "unit": "Algebraic proof",
+              "visual_cue": "Checking the sign of v determines real (v < 0) vs virtual (v > 0), and |m| > 1 or < 1 determines magnification."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is a convex mirror used as a side-view (rear-view) mirror in vehicles?",
+              "answer": "A convex mirror always forms an erect, virtual, and diminished image of distant objects, giving a much wider field of view than a plane mirror of the same size.",
+              "marking_key": "1 mark: erect diminished image; 1 mark: wider field of view."
+            },
+            {
+              "question": "Write the relationship between focal length f and radius of curvature R for a spherical mirror. Under what condition is it valid?",
+              "answer": "f = R ÷ 2. It is valid for paraxial rays, i.e., rays incident close to the pole P making small angles with the principal axis.",
+              "marking_key": "1 mark: f = R ÷ 2; 1 mark: paraxial ray condition."
+            },
+            {
+              "question": "What is the focal plane of a spherical mirror?",
+              "answer": "A plane passing through the principal focus F and normal to the principal axis is called the focal plane; parallel paraxial rays inclined at an angle to the principal axis converge (or appear to diverge) at a point on this plane.",
+              "marking_key": "1 mark: plane through F perpendicular to principal axis."
+            },
+            {
+              "question": "Distinguish between a real image and a virtual image.",
+              "answer": "A real image is formed when reflected or refracted rays actually converge at a point and can be obtained on a screen, whereas a virtual image is formed when rays only appear to diverge from a point when produced backwards and cannot be caught on a screen.",
+              "marking_key": "1 mark: actual convergence vs apparent divergence; 1 mark: screen vs no screen."
+            }
+          ],
+          "success_criteria": [
+            "Apply the Cartesian sign convention accurately to concave and convex mirrors.",
+            "Derive and use f = R ÷ 2, the mirror equation (1 ÷ v) + (1 ÷ u) = (1 ÷ f), and m = −v ÷ u.",
+            "Solve numerical and conceptual mirror problems including moving objects and partial mirror obstruction."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like checking your reflection in a shiny steel spoon before stepping out, spherical mirrors flip and resize images based on how curved they are. Think of the pole as your home coordinate, where all distances begin their journey!",
+            "simple_rule_of_thumb": "All distances in the direction of incident light are positive (+), and opposite are negative (−).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ray picture of light (visible wavelength 400 nm to 750 nm, c = 3 × 10⁸ m s⁻¹ in vacuum) and laws of reflection",
+              "diagram_title": "Laws of Reflection",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Incident Ray\"] --> B[\"Mirror Surface\"]\n  B --> C[\"Reflected Ray\"]\n  D[\"Angle i = Angle r\"]",
+              "what_to_explain": "Notice how the angle of incidence always equals the angle of reflection, exactly like bouncing a tennis ball off a wall.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Bouncing a cricket ball off a brick wall at the same angle.",
+              "search_image_query": "laws of reflection ray diagram",
+              "search_video_query": "animated short video laws of reflection"
+            },
+            {
+              "concept_title": "Cartesian sign convention: distances from pole P along incident light (+), opposite (−); heights upward (+), downward (−)",
+              "diagram_title": "New Cartesian Sign Convention",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Pole P as Origin\"] --> B[\"Along Incident Light: Positive (+)\"]\n  A --> C[\"Opposite to Incident Light: Negative (−)\"]\n  A --> D[\"Heights Upward: Positive (+)\"]\n  A --> E[\"Heights Downward: Negative (−)\"]",
+              "what_to_explain": "Treat the pole like a graph origin; everything moving right with the light is positive, everything left is negative.",
+              "timing_and_cue": "Step 2: Connect sign convention to coordinate geometry",
+              "easy_analogy": "A number line where zero is at the mirror pole.",
+              "search_image_query": "cartesian sign convention spherical mirrors",
+              "search_video_query": "animated short video cartesian sign convention optics"
+            },
+            {
+              "concept_title": "Paraxial approximation and focal length relation f = R ÷ 2",
+              "diagram_title": "Focal Length and Radius of Curvature",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "parabola",
+              "what_to_make": "Graph showing parabolic mirror focusing paraxial rays to focal point f = R ÷ 2.",
+              "what_to_explain": "Paraxial rays close to the principal axis converge precisely at the focus, exactly halfway to the center of curvature.",
+              "timing_and_cue": "Step 3: Graph radius versus focal length",
+              "easy_analogy": "A satellite dish collecting signals right at its focal center.",
+              "search_image_query": "f focal length R radius spherical mirror",
+              "search_video_query": "animated short video focal length spherical mirrors",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -4,
+                      4
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Mirror equation (1 ÷ v) + (1 ÷ u) = (1 ÷ f) and linear magnification m = h' ÷ h = −v ÷ u",
+              "diagram_title": "Mirror Equation Relationship",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "inverse curve",
+              "what_to_make": "Graph of object distance versus image distance using mirror formula.",
+              "what_to_explain": "As the object moves closer, the image distance shifts non-linearly according to the reciprocal sum rule.",
+              "timing_and_cue": "Step 4: Plot the mirror formula curve",
+              "easy_analogy": "Balancing a see-saw where object and image distances reciprocally adjust.",
+              "search_image_query": "mirror equation graph magnification",
+              "search_video_query": "animated short video mirror equation derivation",
+              "mafs_graph_config": {
+                "domain": [
+                  0.5,
+                  5
+                ],
+                "range": [
+                  0.5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Refraction, Snell's Law & Total Internal Reflection",
+          "description": "Covers Snell's laws of refraction, relative refractive index, optical density vs mass density, lateral shift in a glass slab, apparent depth, and total internal reflection (TIR) with applications to totally reflecting prisms and optical fibres.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Snell's law of refraction: sin i ÷ sin r = n₂₁ and n₁₂ = 1 ÷ n₂₁, n₃₂ = n₃₁ × n₁₂",
+            "Optical density vs mass density (e.g., turpentine has lower mass density than water but higher optical density)",
+            "Apparent depth for near-normal viewing: h₁ = h₂ ÷ n, and normal shift Δt = t(1 − 1 ÷ n)",
+            "Total internal reflection (TIR): denser to rarer medium with i > i_c, where sin i_c = n₂₁ = 1 ÷ n₁₂",
+            "Applications of TIR: 90° and 180° totally reflecting prisms (i_c < 45°) and optical fibres (core n_core > cladding n_clad)"
+          ],
+          "subtopics": [
+            "9.3 Refraction",
+            "9.4 Total Internal Reflection",
+            "9.4.1 Total internal reflection in nature and its technological applications"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Refraction of Light",
+              "definition": "The change in the direction of propagation of an obliquely incident (0° < i < 90°) ray of light at the interface of two transparent media when it passes from one medium to the other.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Snell's Law of Refraction",
+              "definition": "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media and wavelength: sin i ÷ sin r = n₂₁.",
+              "si_units": "n₂₁ is dimensionless"
+            },
+            {
+              "concept": "Critical Angle (i_c)",
+              "definition": "The angle of incidence in the optically denser medium for which the angle of refraction in the optically rarer medium is 90° (π ÷ 2 rad), given by sin i_c = 1 ÷ n₁₂.",
+              "si_units": "degree (°) or radian (rad)"
+            },
+            {
+              "concept": "Total Internal Reflection (TIR)",
+              "definition": "The complete reflection of light back into the optically denser medium when a ray travelling from denser to rarer medium strikes the interface at an angle of incidence greater than the critical angle (i > i_c), with zero transmission.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Optical Fibre",
+              "definition": "A thin, flexible, high-quality glass or quartz fibre consisting of a high-refractive-index core surrounded by a lower-refractive-index cladding that guides light signals over long distances via repeated total internal reflections.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing optical density with mass density; turpentine is less dense in mass than water, yet has a higher refractive index (higher optical density).",
+            "Applying TIR when light goes from a rarer medium to a denser medium; TIR can ONLY occur when light travels from denser to rarer medium.",
+            "Thinking the normal shift through a parallel-sided glass slab depends on where the slab is placed between the object and observer; the shift Δt = t(1 − 1 ÷ n) is independent of slab location.",
+            "In optical fibres, thinking the cladding has a higher refractive index than the core; the core MUST have a higher refractive index than the cladding (n_core > n_clad)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise 9.3",
+              "pdf_page": 29,
+              "exact_heading": "9.3 Refraction",
+              "problem": "A tank is filled with water to a height of 12.5 cm. The apparent depth of a needle lying at the bottom of the tank is measured by a microscope to be 9.4 cm. What is the refractive index of water? If water is replaced by a liquid of refractive index 1.63 up to the same height, by what distance would the microscope have to be moved to focus on the needle again?",
+              "given": "Real depth h₂ = 12.5 cm, apparent depth in water h₁ = 9.4 cm; new liquid n' = 1.63 with same real depth 12.5 cm.",
+              "formula": "n = Real depth ÷ Apparent depth = h₂ ÷ h₁",
+              "substitution": "n_water = 12.5 ÷ 9.4; new apparent depth h₁' = 12.5 ÷ 1.63.",
+              "calculation": "n_water = 12.5 ÷ 9.4 = 1.33. New apparent depth h₁' = 12.5 ÷ 1.63 = 7.67 cm. Distance microscope must move = 9.4 − 7.67 = 1.73 cm (downwards).",
+              "finalAnswer": "Refractive index of water = 1.33; the microscope must be moved 1.73 cm downwards to focus again.",
+              "unit": "cm",
+              "visual_cue": "Higher refractive index raises the apparent position more, so the apparent depth decreases from 9.4 cm to 7.67 cm."
+            },
+            {
+              "source": "NCERT Exercise 9.4",
+              "pdf_page": 29,
+              "exact_heading": "9.3 Refraction",
+              "problem": "Figures 9.27(a) and (b) show refraction of a ray in air incident at 60° with the normal to a glass-air and water-air interface, respectively. Predict the angle of refraction in glass when the angle of incidence in water is 45° with the normal to a water-glass interface [Fig. 9.27(c)].",
+              "given": "From Fig. 9.27(a) air-glass: i = 60°, r = 35°; from Fig. 9.27(b) air-water: i = 60°, r = 47° (or using standard n_wa ≈ 1.32–1.33; using NCERT Fig. 9.27 values r_glass = 35°, r_water = 47°). Water-glass interface: i = 45°.",
+              "formula": "n_ga = sin i ÷ sin r; n_gw = n_ga ÷ n_wa = sin i_w ÷ sin r_g",
+              "substitution": "n_ga = sin 60° ÷ sin 35° = 0.8660 ÷ 0.5736 = 1.51; n_wa = sin 60° ÷ sin 47° = 0.8660 ÷ 0.7314 = 1.184 (note: NCERT Fig. 9.27 prints 47°). Then sin 45° ÷ sin r = n_ga ÷ n_wa.",
+              "calculation": "n_gw = 1.51 ÷ 1.184 = 1.275 → sin r = sin 45° ÷ 1.275 = 0.7071 ÷ 1.275 = 0.5546 → r ≈ 33.7° (if n_wa = 1.33, r ≈ 38.5°).",
+              "finalAnswer": "Angle of refraction in glass is approximately 33.7° (using NCERT Fig. 9.27 diagram values) or 38.5° (using standard n_water = 1.33).",
+              "unit": "degree (°)",
+              "visual_cue": "Use the chain rule of refractive indices: n_gw = n_ga ÷ n_wa."
+            },
+            {
+              "source": "NCERT Exercise 9.5",
+              "pdf_page": 29,
+              "exact_heading": "9.4 Total Internal Reflection",
+              "problem": "A small bulb is placed at the bottom of a tank containing water to a depth of 80 cm. What is the area of the surface of water through which light from the bulb can emerge out? Refractive index of water is 1.33. (Consider the bulb to be a point source.)",
+              "given": "Depth h = 80 cm = 0.80 m, refractive index of water n = 1.33.",
+              "formula": "sin i_c = 1 ÷ n; R = h × tan i_c = h ÷ √(n² − 1); Area = π × R² = π × h² ÷ (n² − 1)",
+              "substitution": "Area = 3.1416 × (0.80)² ÷ (1.33² − 1)",
+              "calculation": "1.33² − 1 = 1.7689 − 1 = 0.7689. Area = 3.1416 × 0.64 ÷ 0.7689 = 2.0106 ÷ 0.7689 = 2.615 m² ≈ 2.6 m².",
+              "finalAnswer": "2.6 m²",
+              "unit": "m²",
+              "visual_cue": "Light emerges through a circular patch of radius R = h × tan i_c; rays beyond i_c undergo total internal reflection."
+            },
+            {
+              "source": "NCERT Exercise 9.16",
+              "pdf_page": 30,
+              "exact_heading": "9.3 Refraction",
+              "problem": "A small pin fixed on a table top is viewed from above from a distance of 50 cm. By what distance would the pin appear to be raised if it is viewed from the same point through a 15 cm thick glass slab held parallel to the table? Refractive index of glass = 1.5. Does the answer depend on the location of the slab?",
+              "given": "Thickness of glass slab t = 15 cm, refractive index n = 1.5, viewing distance = 50 cm.",
+              "formula": "Apparent shift Δt = t × (1 − 1 ÷ n)",
+              "substitution": "Δt = 15 × (1 − 1 ÷ 1.5)",
+              "calculation": "Δt = 15 × (1 − 2 ÷ 3) = 15 × (1 ÷ 3) = 5.0 cm.",
+              "finalAnswer": "The pin appears to be raised by 5.0 cm. No, the answer does not depend on the location of the slab (for small angles of incidence).",
+              "unit": "cm",
+              "visual_cue": "The shift depends only on slab thickness t and refractive index n, not on the distance between the pin and the slab."
+            },
+            {
+              "source": "NCERT Exercise 9.17",
+              "pdf_page": 30,
+              "exact_heading": "9.4.1 Total internal reflection in nature and its technological applications",
+              "problem": "(a) Figure 9.28 shows a cross-section of a 'light pipe' made of a glass fibre of refractive index 1.68. The outer covering of the pipe is made of a material of refractive index 1.44. What is the range of the angles of the incident rays with the axis of the pipe for which total reflections inside the pipe take place, as shown in the figure. (b) What is the answer if there is no outer covering of the pipe?",
+              "given": "n_core = 1.68, n_clad = 1.44; air outside (n_air = 1).",
+              "formula": "sin i_c = n_clad ÷ n_core; r_max = 90° − i_c; sin i_max = n_core × sin r_max",
+              "substitution": "(a) sin i_c = 1.44 ÷ 1.68 = 0.8571 → i_c = 59.0°. r_max = 90° − 59.0° = 31.0°. sin i_max = 1.68 × sin 31.0°.",
+              "calculation": "(a) sin i_max = 1.68 × 0.5150 = 0.8653 → i_max = 59.9° ≈ 60°. Thus 0° < i < 60°. (b) With no outer covering (air, n = 1): sin i_c' = 1 ÷ 1.68 = 0.5952 → i_c' = 36.5°. Then r_max' = 90° − 36.5° = 53.5°. For any i ≤ 90° in air, sin r ≤ 1 ÷ 1.68 = 0.5952 → r ≤ 36.5° < 53.5°, so angle at wall (90° − r) ≥ 53.5° > 36.5°.",
+              "finalAnswer": "(a) 0° < i < 60° with the axis of the pipe. (b) All incident rays from 0° to 90° undergo total internal reflection inside the pipe.",
+              "unit": "degree (°)",
+              "visual_cue": "Smaller incident angle i with the axis means larger angle of incidence at the core-cladding wall."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why does a diamond sparkle brilliantly (critical angle i_c ≈ 24.4°)?",
+              "answer": "Diamond has a very high refractive index (n = 2.42) and hence a very small critical angle (24.4°). Light entering a properly cut diamond undergoes multiple total internal reflections before emerging, making it sparkle.",
+              "marking_key": "1 mark: high refractive index / small critical angle; 1 mark: multiple total internal reflections."
+            },
+            {
+              "question": "Why must a prism used to bend light by 90° or 180° have a critical angle less than 45°?",
+              "answer": "In a 45°-90°-45° right-angled prism, light strikes the hypotenuse or side faces at 45°. For total internal reflection to occur at 45°, we require 45° > i_c, i.e., i_c < 45° (satisfied by crown glass 41.1° and flint glass 37.3°).",
+              "marking_key": "1 mark: angle of incidence on prism face is 45°; 1 mark: TIR requires i > i_c, so i_c < 45°."
+            },
+            {
+              "question": "What is the basic requirement in fabricating silica glass optical fibres for long-distance communication?",
+              "answer": "There should be very little absorption of light as it travels long distances inside the fibre, achieved by purification and special preparation of quartz/silica glass (transmitting > 95% light over 1 km).",
+              "marking_key": "1 mark: minimal absorption of light; 1 mark: high-purity silica/quartz glass."
+            },
+            {
+              "question": "What happens to the speed and wavelength of light when it enters from air into glass (n = 1.5)?",
+              "answer": "Both speed and wavelength decrease by a factor of n = 1.5 (v = c ÷ n, λ' = λ ÷ n), while the frequency of light remains unchanged.",
+              "marking_key": "1 mark: speed and wavelength decrease; 1 mark: frequency stays constant."
+            }
+          ],
+          "success_criteria": [
+            "Apply Snell's law and the chain rule of refractive indices across multiple media.",
+            "Calculate apparent depth, normal shift, and critical angle for a given medium pair.",
+            "Explain and solve problems on total internal reflection, circular patch of illumination, and optical fibres."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you dip a pencil into a glass of water, it looks bent as if by magic. That is refraction at play, changing speeds between air and water like running from a paved road into thick sand!",
+            "simple_rule_of_thumb": "Light bends towards the normal when entering a denser medium, and away when entering a rarer medium.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Snell's law of refraction: sin i ÷ sin r = n₂₁ and n₁₂ = 1 ÷ n₂₁, n₃₂ = n₃₁ × n₁₂",
+              "diagram_title": "Snell's Law Refraction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Medium 1 (n₁)\"] -->|i| B[\"Interface\"]\n  B -->|r| C[\"Medium 2 (n₂)\"]\n  D[\"sin i ÷ sin r = n₂ ÷ n₁\"]",
+              "what_to_explain": "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is always constant for two given media.",
+              "timing_and_cue": "Step 1: Draw interface and normal line",
+              "easy_analogy": "Marching band tilting formation as they step from concrete to mud.",
+              "search_image_query": "snells law refraction diagram",
+              "search_video_query": "animated short video snells law"
+            },
+            {
+              "concept_title": "Optical density vs mass density (e.g., turpentine has lower mass density than water but higher optical density)",
+              "diagram_title": "Optical vs Mass Density",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Medium, Mass Density, Optical Density (Refractive Index). Rows: Water vs Turpentine, Kerosene vs Water.",
+              "what_to_explain": "Remember that floating on water does not mean lower optical density; turpentine floats on water yet slows light down more!",
+              "timing_and_cue": "Step 2: Contrast mass and optical density in a table",
+              "easy_analogy": "A crowded market slowing you down even if you weigh less than someone else.",
+              "search_image_query": "optical density vs mass density",
+              "search_video_query": "animated short video optical density vs mass density"
+            },
+            {
+              "concept_title": "Apparent depth for near-normal viewing: h₁ = h₂ ÷ n, and normal shift Δt = t(1 − 1 ÷ n)",
+              "diagram_title": "Apparent Depth in Water",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "linear",
+              "what_to_make": "Graph showing apparent depth versus real depth scaled by refractive index.",
+              "what_to_explain": "Pools always look shallower than they actually are because bending rays trick our brain into tracing straight lines.",
+              "timing_and_cue": "Step 3: Plot apparent vs real depth",
+              "easy_analogy": "A coin resting at the bottom of a bucket looking closer to the surface.",
+              "search_image_query": "apparent depth refractive index diagram",
+              "search_video_query": "animated short video apparent depth",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Total internal reflection (TIR): denser to rarer medium with i > i_c, where sin i_c = n₂₁ = 1 ÷ n₁₂",
+              "diagram_title": "Total Internal Reflection",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Denser Medium\"] -->|i = i_c| B[\"Grazing Emergence (r = 90°)\"]\n  A -->|i > i_c| C[\"Total Internal Reflection\"]\n  D[\"sin i_c = 1 ÷ n\"]",
+              "what_to_explain": "When the angle exceeds the critical angle, light refuses to leave and bounces completely back inside.",
+              "timing_and_cue": "Step 4: Show critical angle boundary condition",
+              "easy_analogy": "Mirages shimmering on a hot asphalt highway.",
+              "search_image_query": "total internal reflection critical angle",
+              "search_video_query": "animated short video total internal reflection"
+            },
+            {
+              "concept_title": "Applications of TIR: 90° and 180° totally reflecting prisms (i_c < 45°) and optical fibres (core n_core > cladding n_clad)",
+              "diagram_title": "Optical Fibre TIR Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Core (High n)\"] --> B[\"Cladding (Low n)\"]\n  B --> C[\"Continuous TIR Bounce\"]\n  C --> D[\"Signal Transmission at Speed of Light\"]",
+              "what_to_explain": "High refractive index core surrounded by low index cladding bounces light forward without loss over thousands of kilometers.",
+              "timing_and_cue": "Step 5: Illustrate fiber optic cable core-cladding",
+              "easy_analogy": "High-speed broadband internet traveling through flexible glass wires.",
+              "search_image_query": "optical fibre core cladding TIR",
+              "search_video_query": "animated short video optical fibre working"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Refraction at Spherical Surfaces, Thin Lenses & Lens Combinations",
+          "description": "Covers refraction at a single spherical surface, derivation and application of the lens maker's formula and thin lens formula, magnification, power of a lens (dioptre), and combination of thin lenses in contact and separated.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Refraction at a spherical surface: (n₂ ÷ v) − (n₁ ÷ u) = (n₂ − n₁) ÷ R",
+            "Lens maker's formula: (1 ÷ f) = (n₂₁ − 1) × [(1 ÷ R₁) − (1 ÷ R₂)] where n₂₁ = n₂ ÷ n₁",
+            "Thin lens formula: (1 ÷ v) − (1 ÷ u) = (1 ÷ f) and linear magnification m = h' ÷ h = v ÷ u",
+            "Power of a lens: P = 1 ÷ f (in metres), SI unit dioptre (1 D = 1 m⁻¹); P > 0 for converging, P < 0 for diverging",
+            "Thin lenses in contact: (1 ÷ f) = (1 ÷ f₁) + (1 ÷ f₂) + ..., P = P₁ + P₂ + ..., m = m₁ × m₂ × ..."
+          ],
+          "subtopics": [
+            "9.5 Refraction at Spherical Surfaces and by Lenses",
+            "9.5.1 Refraction at a spherical surface",
+            "9.5.2 Refraction by a lens",
+            "9.5.3 Power of a lens",
+            "9.5.4 Combination of thin lenses in contact"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Thin Lens",
+              "definition": "A transparent optical medium bounded by two surfaces, at least one of which is spherical, whose thickness is negligible compared to the radii of curvature and object/image distances.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Optical Centre",
+              "definition": "The geometric centre of a thin lens through which a ray of light passes without any deviation after refraction.",
+              "si_units": "Geometric point"
+            },
+            {
+              "concept": "Power of a Lens (P)",
+              "definition": "A measure of the convergence or divergence introduced by a lens, defined as the tangent of the angle by which it converges or diverges a beam of light parallel to the principal axis falling at unit distance from the optical centre: P = 1 ÷ f.",
+              "si_units": "dioptre (D = m⁻¹)"
+            },
+            {
+              "concept": "First and Second Focal Points of a Lens",
+              "definition": "The focus on the side of the original source of light is the first focal point (F), whereas the point on the other side where parallel rays converge (or appear to diverge from) is the second focal point (F').",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Linear Magnification (Lens)",
+              "definition": "The ratio of the size of the image (h') to the size of the object (h), given by m = h' ÷ h = v ÷ u (positive for erect/virtual images, negative for inverted/real images).",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "Using the same sign for R₁ and R₂ in a double-convex lens; by Cartesian sign convention, R₁ > 0 and R₂ < 0 for a double-convex lens, whereas R₁ < 0 and R₂ > 0 for a double-concave lens.",
+            "Using f in centimetres when calculating power P = 1 ÷ f in dioptres; f MUST be converted to metres (or use P = 100 ÷ f_cm).",
+            "Confusing the thin lens formula (1 ÷ v − 1 ÷ u = 1 ÷ f) with the mirror equation (1 ÷ v + 1 ÷ u = 1 ÷ f).",
+            "Forgetting that when a glass lens is immersed in a liquid of higher refractive index than glass (n_liquid > n_glass), its nature reverses (a convex lens behaves as a diverging lens)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 9.5",
+              "pdf_page": 13,
+              "exact_heading": "9.5.1 Refraction at a spherical surface",
+              "problem": "Light from a point source in air falls on a spherical glass surface (n = 1.5 and radius of curvature = 20 cm). The distance of the light source from the glass surface is 100 cm. At what position the image is formed?",
+              "given": "u = −100 cm, R = +20 cm, n₁ = 1, n₂ = 1.5.",
+              "formula": "(n₂ ÷ v) − (n₁ ÷ u) = (n₂ − n₁) ÷ R",
+              "substitution": "(1.5 ÷ v) − (1 ÷ −100) = (1.5 − 1) ÷ 20",
+              "calculation": "(1.5 ÷ v) + (1 ÷ 100) = 0.5 ÷ 20 = 1 ÷ 40 → 1.5 ÷ v = (1 ÷ 40) − (1 ÷ 100) = (5 − 2) ÷ 200 = 3 ÷ 200 → v = (1.5 × 200) ÷ 3 = +100 cm.",
+              "finalAnswer": "v = +100 cm (100 cm from the glass surface in the direction of incident light).",
+              "unit": "cm",
+              "visual_cue": "Positive v indicates the image is formed inside the glass medium in the direction of incident light."
+            },
+            {
+              "source": "NCERT Example 9.6",
+              "pdf_page": 16,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "A magician during a show makes a glass lens with n = 1.47 disappear in a trough of liquid. What is the refractive index of the liquid? Could the liquid be water?",
+              "given": "n_glass = 1.47; lens disappears in liquid.",
+              "formula": "1 ÷ f = (n₂ ÷ n₁ − 1)[(1 ÷ R₁) − (1 ÷ R₂)]",
+              "substitution": "For the lens to disappear, there must be no refraction at its surfaces, i.e., n₁ = n₂ = 1.47.",
+              "calculation": "1 ÷ f = (1.47 ÷ 1.47 − 1)[(1 ÷ R₁) − (1 ÷ R₂)] = 0 → f → ∞.",
+              "finalAnswer": "Refractive index of the liquid is 1.47. No, the liquid cannot be water (n_water = 1.33); it could be glycerine.",
+              "unit": "Dimensionless",
+              "visual_cue": "When n_liquid = n_lens, the lens acts like a plane sheet of glass and becomes invisible."
+            },
+            {
+              "source": "NCERT Example 9.7",
+              "pdf_page": 16,
+              "exact_heading": "9.5.3 Power of a lens",
+              "problem": "(i) If f = 0.5 m for a glass lens, what is the power of the lens? (ii) The radii of curvature of the faces of a double convex lens are 10 cm and 15 cm. Its focal length is 12 cm. What is the refractive index of glass? (iii) A convex lens has 20 cm focal length in air. What is focal length in water? (Refractive index of air-water = 1.33, refractive index for air-glass = 1.5.)",
+              "given": "(i) f = +0.5 m. (ii) f = +12 cm, R₁ = +10 cm, R₂ = −15 cm, n₁ = 1. (iii) f_air = +20 cm, n_w = 1.33, n_g = 1.5.",
+              "formula": "(i) P = 1 ÷ f; (ii)-(iii) 1 ÷ f = (n₂ ÷ n₁ − 1)[(1 ÷ R₁) − (1 ÷ R₂)]",
+              "substitution": "(i) P = 1 ÷ 0.5. (ii) 1 ÷ 12 = (n − 1)[(1 ÷ 10) − (1 ÷ −15)]. (iii) In air: 1 ÷ 20 = (1.5 − 1)K; in water: 1 ÷ f_w = (1.5 ÷ 1.33 − 1)K.",
+              "calculation": "(i) P = +2 D. (ii) 1 ÷ 12 = (n − 1)(5 ÷ 30) = (n − 1) ÷ 6 → n − 1 = 0.5 → n = 1.5. (iii) Dividing air equation by water equation: f_w ÷ 20 = 0.5 ÷ (0.17 ÷ 1.33) = 0.5 × 1.33 ÷ 0.17 → f_w = 20 × 0.665 ÷ 0.17 = +78.2 cm.",
+              "finalAnswer": "(i) +2 dioptre, (ii) n = 1.5, (iii) f_water = +78.2 cm.",
+              "unit": "D, dimensionless, cm",
+              "visual_cue": "Focal length of a glass lens increases nearly four times when immersed in water."
+            },
+            {
+              "source": "NCERT Example 9.8",
+              "pdf_page": 18,
+              "exact_heading": "9.5.4 Combination of thin lenses in contact",
+              "problem": "Find the position of the image formed by the lens combination given in Fig. 9.20 (Lens 1: convex, f₁ = +10 cm, u₁ = −30 cm; Lens 2: concave, f₂ = −10 cm, 5 cm right of Lens 1; Lens 3: convex, f₃ = +30 cm, 10 cm right of Lens 2).",
+              "given": "u₁ = −30 cm, f₁ = +10 cm; d₁₂ = 5 cm, f₂ = −10 cm; d₂₃ = 10 cm, f₃ = +30 cm.",
+              "formula": "(1 ÷ v) − (1 ÷ u) = (1 ÷ f) applied sequentially to each lens.",
+              "substitution": "Lens 1: (1 ÷ v₁) − (1 ÷ −30) = 1 ÷ 10. Lens 2: u₂ = v₁ − 5. Lens 3: u₃ = v₂ − 10.",
+              "calculation": "Lens 1: 1 ÷ v₁ = 1 ÷ 10 − 1 ÷ 30 = 2 ÷ 30 → v₁ = +15 cm. Lens 2: u₂ = 15 − 5 = +10 cm (virtual object); (1 ÷ v₂) − (1 ÷ 10) = 1 ÷ (−10) → 1 ÷ v₂ = 0 → v₂ = ∞. Lens 3: u₃ = ∞; 1 ÷ v₃ = 1 ÷ 30 + 1 ÷ ∞ → v₃ = +30 cm.",
+              "finalAnswer": "The final image is formed 30 cm to the right of the third lens.",
+              "unit": "cm",
+              "visual_cue": "The real image from Lens 1 lies 10 cm behind Lens 2 and acts as a virtual object at its focus, making rays parallel into Lens 3."
+            },
+            {
+              "source": "NCERT Exercise 9.7",
+              "pdf_page": 29,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "Double-convex lenses are to be manufactured from a glass of refractive index 1.55, with both faces of the same radius of curvature. What is the radius of curvature required if the focal length is to be 20 cm?",
+              "given": "n = 1.55, f = +20 cm, R₁ = +R, R₂ = −R.",
+              "formula": "1 ÷ f = (n − 1)[(1 ÷ R₁) − (1 ÷ R₂)]",
+              "substitution": "1 ÷ 20 = (1.55 − 1)[(1 ÷ R) − (1 ÷ −R)] = 0.55 × (2 ÷ R)",
+              "calculation": "1 ÷ 20 = 1.1 ÷ R → R = 20 × 1.1 = 22 cm.",
+              "finalAnswer": "22 cm",
+              "unit": "cm",
+              "visual_cue": "For an equiconvex lens, (1 ÷ R₁) − (1 ÷ R₂) = 2 ÷ R."
+            },
+            {
+              "source": "NCERT Exercise 9.8",
+              "pdf_page": 29,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "A beam of light converges at a point P. Now a lens is placed in the path of the convergent beam 12 cm from P. At what point does the beam converge if the lens is (a) a convex lens of focal length 20 cm, and (b) a concave lens of focal length 16 cm?",
+              "given": "Virtual object distance u = +12 cm (in the direction of incident light). (a) f = +20 cm. (b) f = −16 cm.",
+              "formula": "(1 ÷ v) − (1 ÷ u) = (1 ÷ f)",
+              "substitution": "(a) (1 ÷ v) − (1 ÷ 12) = (1 ÷ 20). (b) (1 ÷ v) − (1 ÷ 12) = (1 ÷ −16).",
+              "calculation": "(a) 1 ÷ v = (1 ÷ 20) + (1 ÷ 12) = (3 + 5) ÷ 60 = 8 ÷ 60 = 2 ÷ 15 → v = +7.5 cm. (b) 1 ÷ v = −(1 ÷ 16) + (1 ÷ 12) = (−3 + 4) ÷ 48 = 1 ÷ 48 → v = +48 cm.",
+              "finalAnswer": "(a) Beam converges 7.5 cm to the right of the convex lens. (b) Beam converges 48 cm to the right of the concave lens.",
+              "unit": "cm",
+              "visual_cue": "A converging beam meeting behind the lens acts as a virtual object (u > 0)."
+            },
+            {
+              "source": "NCERT Exercise 9.9",
+              "pdf_page": 29,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "An object of size 3.0 cm is placed 14 cm in front of a concave lens of focal length 21 cm. Describe the image produced by the lens. What happens if the object is moved further away from the lens?",
+              "given": "h = +3.0 cm, u = −14 cm, f = −21 cm.",
+              "formula": "(1 ÷ v) − (1 ÷ u) = (1 ÷ f); m = v ÷ u = h' ÷ h",
+              "substitution": "(1 ÷ v) − (1 ÷ −14) = (1 ÷ −21) → 1 ÷ v = −(1 ÷ 21) − (1 ÷ 14)",
+              "calculation": "1 ÷ v = (−2 − 3) ÷ 42 = −5 ÷ 42 → v = −8.4 cm. m = (−8.4) ÷ (−14) = +0.60 → h' = 0.60 × 3.0 = +1.8 cm.",
+              "finalAnswer": "Virtual, erect image of size 1.8 cm formed at 8.4 cm in front of the lens (on the same side as the object). As the object moves further away, the image shifts towards the focus (21 cm) and diminishes further in size.",
+              "unit": "cm",
+              "visual_cue": "A concave lens always produces a virtual, erect, diminished image between O and F."
+            },
+            {
+              "source": "NCERT Exercise 9.10",
+              "pdf_page": 30,
+              "exact_heading": "9.5.4 Combination of thin lenses in contact",
+              "problem": "What is the focal length of a convex lens of focal length 30 cm in contact with a concave lens of focal length 20 cm? Is the system a converging or a diverging lens? Ignore thickness of the lenses.",
+              "given": "f₁ = +30 cm, f₂ = −20 cm.",
+              "formula": "(1 ÷ f) = (1 ÷ f₁) + (1 ÷ f₂)",
+              "substitution": "1 ÷ f = (1 ÷ 30) + (1 ÷ −20)",
+              "calculation": "1 ÷ f = (2 − 3) ÷ 60 = −1 ÷ 60 → f = −60 cm.",
+              "finalAnswer": "Effective focal length is −60 cm; since f < 0, the combination behaves as a diverging lens.",
+              "unit": "cm",
+              "visual_cue": "The lens with smaller magnitude of focal length (higher power) dominates the sign of the combination."
+            },
+            {
+              "source": "NCERT Exercise 9.18",
+              "pdf_page": 31,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "The image of a small electric bulb fixed on the wall of a room is to be obtained on the opposite wall 3 m away by means of a large convex lens. What is the maximum possible focal length of the lens required for the purpose?",
+              "given": "Distance between object (wall 1) and screen (wall 2), D = 3 m.",
+              "formula": "For a real image on a screen at separation D, D ≥ 4f → f_max = D ÷ 4.",
+              "substitution": "f_max = 3 ÷ 4",
+              "calculation": "f_max = 0.75 m.",
+              "finalAnswer": "0.75 m",
+              "unit": "m",
+              "visual_cue": "Derived from u + v = D and 1 ÷ v − 1 ÷ (−u) = 1 ÷ f giving u² − Du + Df = 0, which has real roots only if D² − 4Df ≥ 0."
+            },
+            {
+              "source": "NCERT Exercise 9.19",
+              "pdf_page": 31,
+              "exact_heading": "9.5.2 Refraction by a lens",
+              "problem": "A screen is placed 90 cm from an object. The image of the object on the screen is formed by a convex lens at two different locations separated by 20 cm. Determine the focal length of the lens.",
+              "given": "Separation between object and screen D = 90 cm, shift between two lens positions d = 20 cm.",
+              "formula": "By displacement method: f = (D² − d²) ÷ (4 × D)",
+              "substitution": "f = (90² − 20²) ÷ (4 × 90)",
+              "calculation": "f = (8100 − 400) ÷ 360 = 7700 ÷ 360 = 21.39 cm ≈ 21.4 cm.",
+              "finalAnswer": "21.4 cm",
+              "unit": "cm",
+              "visual_cue": "The two conjugate positions are u₁ = (D − d) ÷ 2 = 35 cm and u₂ = (D + d) ÷ 2 = 55 cm."
+            },
+            {
+              "source": "NCERT Exercise 9.31",
+              "pdf_page": 33,
+              "exact_heading": "9.5.4 Combination of thin lenses in contact",
+              "problem": "Figure 9.30 shows an equiconvex lens (of refractive index 1.50) in contact with a liquid layer on top of a plane mirror. A small needle with its tip on the principal axis is moved along the axis until its inverted image is found at the position of the needle. The distance of the needle from the lens is measured to be 45.0 cm. The liquid is removed and the experiment is repeated. The new distance is measured to be 30.0 cm. What is the refractive index of the liquid?",
+              "given": "n_glass = 1.50; focal length of lens + liquid combination f = +45.0 cm; focal length of glass lens alone f₁ = +30.0 cm.",
+              "formula": "(1 ÷ f) = (1 ÷ f₁) + (1 ÷ f₂); 1 ÷ f_lens = (n − 1)(2 ÷ R); 1 ÷ f₂ = (n_l − 1)(−1 ÷ R)",
+              "substitution": "1 ÷ 45 = (1 ÷ 30) + (1 ÷ f₂). From glass lens: 1 ÷ 30 = (1.50 − 1)(2 ÷ R) = 1 ÷ R → R = 30 cm.",
+              "calculation": "1 ÷ f₂ = (1 ÷ 45) − (1 ÷ 30) = (2 − 3) ÷ 90 = −1 ÷ 90 → f₂ = −90 cm. Liquid lens is plano-concave (R₁ = −30 cm, R₂ = ∞): −1 ÷ 90 = (n_l − 1)(−1 ÷ 30) → n_l − 1 = 1 ÷ 3 → n_l = 4 ÷ 3 = 1.33.",
+              "finalAnswer": "1.33",
+              "unit": "Dimensionless",
+              "visual_cue": "When an inverted image coincides with the needle above a plane mirror, rays hit the mirror normally, so the needle is at the focal point of the lens system."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Define one dioptre.",
+              "answer": "One dioptre is the power of a lens whose focal length is 1 metre (1 D = 1 m⁻¹).",
+              "marking_key": "1 mark: P = 1 ÷ f with f = 1 m."
+            },
+            {
+              "question": "Why are thin lenses combined in contact in optical instruments like cameras and microscopes?",
+              "answer": "Combining lenses in contact helps obtain a desired net focal length (converging or diverging) and magnification, and improves the sharpness of the image by reducing optical aberrations.",
+              "marking_key": "1 mark: desired magnification/focal length; 1 mark: enhanced sharpness / reduced aberrations."
+            },
+            {
+              "question": "What is the sign of the focal length of a convex lens and a concave lens?",
+              "answer": "Focal length f is positive (+) for a converging (convex) lens and negative (−) for a diverging (concave) lens.",
+              "marking_key": "1 mark: f > 0 convex, f < 0 concave."
+            },
+            {
+              "question": "If the lower half of a convex lens is painted black, what happens to the image of an object?",
+              "answer": "A complete image of the whole object is still formed at the same position, but its brightness (intensity) decreases because less light passes through the lens.",
+              "marking_key": "1 mark: complete image at same position; 1 mark: reduced intensity."
+            }
+          ],
+          "success_criteria": [
+            "Apply (n₂ ÷ v) − (n₁ ÷ u) = (n₂ − n₁) ÷ R for refraction at curved spherical interfaces.",
+            "Use the lens maker's formula to find focal length, refractive index, or radii of curvature, including immersion in liquids.",
+            "Compute equivalent focal length, net power, and total magnification for lenses in contact and multi-lens systems."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Spectacles resting on your nose combine multiple lens surfaces to correct your vision seamlessly. Think of each curved boundary as a tiny refractive turn guiding rays onto your retina.",
+            "simple_rule_of_thumb": "Convex lenses converge light like a magnifying glass burning paper in the sun; concave lenses diverge it.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Refraction at a spherical surface: (n₂ ÷ v) − (n₁ ÷ u) = (n₂ − n₁) ÷ R",
+              "diagram_title": "Refraction at Single Spherical Surface",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve",
+              "what_to_make": "Graph relating object distance u and image distance v across a curved refractive boundary.",
+              "what_to_explain": "Curved boundaries refract parallel bundles into focused points based on refractive index contrast.",
+              "timing_and_cue": "Step 1: Plot refraction curve for spherical surface",
+              "easy_analogy": "Looking through a glass paperweight at a printed page.",
+              "search_image_query": "refraction at spherical surface diagram",
+              "search_video_query": "animated short video refraction at spherical surface",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Lens maker's formula: (1 ÷ f) = (n₂₁ − 1) × [(1 ÷ R₁) − (1 ÷ R₂)] where n₂₁ = n₂ ÷ n₁",
+              "diagram_title": "Lens Maker Formula Parameters",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Lens Curvatures R₁ and R₂\"] --> B[\"Refractive Index n₂₁ = n₂ ÷ n₁\"]\n  B --> C[\"Focal Length f Computed\"]\n  D[\"Grinding glass to exact curvature spec\"]",
+              "what_to_explain": "Lens makers use this exact formula to grind glass curvatures R₁ and R₂ to achieve your prescription power f.",
+              "timing_and_cue": "Step 2: Flowchart for lens manufacturing steps",
+              "easy_analogy": "An optician grinding spectacle lenses to match your eye power.",
+              "search_image_query": "lens makers formula diagram",
+              "search_video_query": "animated short video lens makers formula derivation"
+            },
+            {
+              "concept_title": "Thin lens formula: (1 ÷ v) − (1 ÷ u) = (1 ÷ f) and linear magnification m = h' ÷ h = v ÷ u",
+              "diagram_title": "Thin Lens Equation Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "hyperbola",
+              "what_to_make": "Hyperbolic plot of image distance v against object distance u for a thin convex lens.",
+              "what_to_explain": "The thin lens formula connects object and image positions reliably without accounting for lens thickness.",
+              "timing_and_cue": "Step 3: Plot thin lens hyperbola",
+              "easy_analogy": "Projecting a movie slide onto a classroom wall.",
+              "search_image_query": "thin lens formula graph",
+              "search_video_query": "animated short video thin lens equation",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  1,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Power of a lens: P = 1 ÷ f (in metres), SI unit dioptre (1 D = 1 m⁻¹); P > 0 for converging, P < 0 for diverging",
+              "diagram_title": "Lens Power in Dioptres",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Lens Type, Focal Length (m), Power (Dioptre). Rows: Convex (+0.5m, +2D), Concave (-0.2m, -5D), Flat lens (Infinity, 0D).",
+              "what_to_explain": "Shorter focal lengths bend light more sharply, giving a much higher dioptre prescription power.",
+              "timing_and_cue": "Step 4: Present power table for spectacles",
+              "easy_analogy": "Reading glasses prescription card from your eye doctor.",
+              "search_image_query": "power of lens dioptre table",
+              "search_video_query": "animated short video power of lens"
+            },
+            {
+              "concept_title": "Thin lenses in contact: (1 ÷ f) = (1 ÷ f₁) + (1 ÷ f₂) + ..., P = P₁ + P₂ + ..., m = m₁ × m₂ × ...",
+              "diagram_title": "Combination of Lenses",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Lens 1 (P₁)\"] -->|Combined| C[\"Total Power P = P₁ + P₂\"]\n  B[\"Lens 2 (P₂)\"] -->|Combined| C",
+              "what_to_explain": "When lenses are glued in contact, their optical powers simply add up algebraically like stacking weights.",
+              "timing_and_cue": "Step 5: Combine lenses in contact",
+              "easy_analogy": "Stacking two magnifying glasses together for extra zoom.",
+              "search_image_query": "combination of thin lenses in contact",
+              "search_video_query": "animated short video combination of lenses"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Refraction Through a Prism & Optical Instruments",
+          "description": "Covers refraction through a triangular glass prism, derivation of the prism formula at minimum deviation, thin-prism deviation, and construction, ray diagrams, and magnifying power of the simple microscope, compound microscope, refracting astronomical telescope, and Cassegrain reflecting telescope.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Prism relations: r₁ + r₂ = A, δ = i + e − A; at minimum deviation δ = D_m, i = e and r₁ = r₂ = A ÷ 2",
+            "Prism formula: n₂₁ = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2); thin prism D_m = (n₂₁ − 1)A",
+            "Simple microscope: m = 1 + (D ÷ f) (image at near point D = 25 cm) and m = D ÷ f (image at infinity)",
+            "Compound microscope: m = m_o × m_e ≈ (L ÷ f_o) × (D ÷ f_e) at infinity, or (v_o ÷ |u_o|) × (1 + D ÷ f_e) at near point",
+            "Astronomical telescope: m = f_o ÷ f_e (normal adjustment, L = f_o + f_e) and m = (f_o ÷ f_e)(1 + f_e ÷ D) at near point; Cassegrain reflecting telescope advantages"
+          ],
+          "subtopics": [
+            "9.6 Refraction through a prism",
+            "9.7 Optical Instruments",
+            "9.7.1 The microscope",
+            "9.7.2 Telescope"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Angle of Deviation (δ) in a Prism",
+              "definition": "The angle between the emergent ray and the direction of the incident ray when light passes through a triangular prism, given by δ = i + e − A.",
+              "si_units": "degree (°)"
+            },
+            {
+              "concept": "Angle of Minimum Deviation (D_m)",
+              "definition": "The minimum value of the angle of deviation of a ray passing through a prism, occurring when i = e and r₁ = r₂ = A ÷ 2 so that the refracted ray inside the prism is parallel to its base.",
+              "si_units": "degree (°)"
+            },
+            {
+              "concept": "Tube Length (L) of a Compound Microscope",
+              "definition": "The distance between the second focal point of the objective and the first focal point of the eyepiece in a compound microscope.",
+              "si_units": "metre (m) or cm"
+            },
+            {
+              "concept": "Magnifying Power of a Telescope",
+              "definition": "The ratio of the angle β subtended at the eye by the final image to the angle α subtended at the objective lens or eye by the distant object: m = β ÷ α = f_o ÷ f_e (for normal adjustment).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Reflecting Telescope (Cassegrain)",
+              "definition": "A telescope that uses a large concave parabolic primary mirror as the objective and a convex secondary mirror to reflect converging light through a central hole in the primary mirror to the eyepiece, avoiding chromatic aberration.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing tube length L (distance between second focus of objective and first focus of eyepiece) with the physical separation between the objective and eyepiece (v_o + |u_e|).",
+            "Thinking a telescope objective should have a small focal length like a microscope; a telescope objective has a LARGE focal length and LARGE aperture (f_o ≫ f_e) to maximise angular magnification and light-gathering power.",
+            "Forgetting that in normal adjustment of an astronomical telescope (final image at infinity), the separation between objective and eyepiece is f_o + f_e.",
+            "Using m = D ÷ f for a simple microscope when the image is at the near point D; at the near point, m = 1 + (D ÷ f)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise 9.6",
+              "pdf_page": 29,
+              "exact_heading": "9.6 Refraction through a prism",
+              "problem": "A prism is made of glass of unknown refractive index. A parallel beam of light is incident on a face of the prism. The angle of minimum deviation is measured to be 40°. What is the refractive index of the material of the prism? The refracting angle of the prism is 60°. If the prism is placed in water (refractive index 1.33), predict the new angle of minimum deviation of a parallel beam of light.",
+              "given": "A = 60°, D_m = 40° (in air); n_water = 1.33.",
+              "formula": "n₂₁ = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2)",
+              "substitution": "In air: n_g = sin[(60° + 40°) ÷ 2] ÷ sin(60° ÷ 2) = sin 50° ÷ sin 30°. In water: n_gw = n_g ÷ 1.33 = sin[(60° + D_m') ÷ 2] ÷ sin 30°.",
+              "calculation": "n_g = 0.7660 ÷ 0.5 = 1.532. In water: sin[(60° + D_m') ÷ 2] = (1.532 ÷ 1.33) × 0.5 = 1.152 × 0.5 = 0.576 → (60° + D_m') ÷ 2 = 35.17° → D_m' = 70.34° − 60° = 10.3°.",
+              "finalAnswer": "Refractive index of glass = 1.532; new angle of minimum deviation in water = 10.3°.",
+              "unit": "Dimensionless, degree (°)",
+              "visual_cue": "When immersed in water, relative refractive index drops from 1.532 to 1.152, reducing minimum deviation sharply."
+            },
+            {
+              "source": "NCERT Exercise 9.21",
+              "pdf_page": 31,
+              "exact_heading": "9.6 Refraction through a prism",
+              "problem": "At what angle should a ray of light be incident on the face of a prism of refracting angle 60° so that it just suffers total internal reflection at the other face? The refractive index of the material of the prism is 1.524.",
+              "given": "A = 60°, n = 1.524; ray just suffers TIR at second face → r₂ = i_c.",
+              "formula": "sin i_c = 1 ÷ n; r₁ + r₂ = A; n = sin i₁ ÷ sin r₁",
+              "substitution": "sin i_c = 1 ÷ 1.524 = 0.6562 → i_c = 41.0°; r₁ = 60° − 41.0° = 19.0°.",
+              "calculation": "sin i₁ = 1.524 × sin 19.0° = 1.524 × 0.3256 = 0.4962 → i₁ = 29.75° ≈ 29.8°.",
+              "finalAnswer": "29.8° (or 29°45')",
+              "unit": "degree (°)",
+              "visual_cue": "Grazing emergence at the second face sets r₂ = i_c, which fixes r₁ = A − i_c."
+            },
+            {
+              "source": "NCERT Exercise 9.11",
+              "pdf_page": 30,
+              "exact_heading": "9.7.1 The microscope",
+              "problem": "A compound microscope consists of an objective lens of focal length 2.0 cm and an eyepiece of focal length 6.25 cm separated by a distance of 15 cm. How far from the objective should an object be placed in order to obtain the final image at (a) the least distance of distinct vision (25 cm), and (b) at infinity? What is the magnifying power of the microscope in each case?",
+              "given": "f_o = 2.0 cm, f_e = 6.25 cm, separation d = 15 cm, D = 25 cm.",
+              "formula": "(1 ÷ v_e) − (1 ÷ u_e) = (1 ÷ f_e); v_o = d − |u_e|; (1 ÷ v_o) − (1 ÷ u_o) = (1 ÷ f_o); m = (v_o ÷ |u_o|) × m_e",
+              "substitution": "(a) v_e = −25 cm: 1 ÷ u_e = (1 ÷ −25) − (1 ÷ 6.25). (b) v_e = ∞: u_e = −f_e = −6.25 cm.",
+              "calculation": "(a) 1 ÷ u_e = −5 ÷ 25 = −1 ÷ 5 → u_e = −5.0 cm. v_o = 15 − 5.0 = 10 cm. 1 ÷ u_o = (1 ÷ 10) − (1 ÷ 2.0) = −4 ÷ 10 → u_o = −2.5 cm. m = (10 ÷ 2.5) × (1 + 25 ÷ 6.25) = 4 × 5 = 20. (b) v_o = 15 − 6.25 = 8.75 cm. 1 ÷ u_o = (1 ÷ 8.75) − (1 ÷ 2.0) = −6.75 ÷ 17.5 → u_o = −2.59 cm. m = (8.75 ÷ 2.59) × (25 ÷ 6.25) = 3.38 × 4 = 13.5.",
+              "finalAnswer": "(a) u_o = −2.5 cm, m = 20. (b) u_o = −2.59 cm, m = 13.5.",
+              "unit": "cm",
+              "visual_cue": "Work backwards from the eyepiece to find u_e, then v_o = d − |u_e|, then u_o."
+            },
+            {
+              "source": "NCERT Exercise 9.12",
+              "pdf_page": 30,
+              "exact_heading": "9.7.1 The microscope",
+              "problem": "A person with a normal near point (25 cm) using a compound microscope with objective of focal length 8.0 mm and an eyepiece of focal length 2.5 cm can bring an object placed at 9.0 mm from the objective in sharp focus. What is the separation between the two lenses? Calculate the magnifying power of the microscope.",
+              "given": "f_o = 0.80 cm, f_e = 2.5 cm, u_o = −0.90 cm, v_e = −25 cm, D = 25 cm.",
+              "formula": "(1 ÷ v_o) − (1 ÷ u_o) = (1 ÷ f_o); (1 ÷ v_e) − (1 ÷ u_e) = (1 ÷ f_e); separation = v_o + |u_e|; m = (v_o ÷ |u_o|) × (1 + D ÷ f_e)",
+              "substitution": "1 ÷ v_o = (1 ÷ 0.80) + (1 ÷ −0.90); 1 ÷ u_e = (1 ÷ −25) − (1 ÷ 2.5).",
+              "calculation": "1 ÷ v_o = (0.90 − 0.80) ÷ 0.72 = 0.10 ÷ 0.72 → v_o = 7.20 cm. 1 ÷ u_e = −11 ÷ 25 → |u_e| = 25 ÷ 11 = 2.27 cm. Separation = 7.20 + 2.27 = 9.47 cm. m = (7.20 ÷ 0.90) × (1 + 25 ÷ 2.5) = 8 × 11 = 88.",
+              "finalAnswer": "Separation = 9.47 cm; magnifying power = 88.",
+              "unit": "cm",
+              "visual_cue": "Convert 8.0 mm and 9.0 mm to cm first so all lengths share the same unit."
+            },
+            {
+              "source": "NCERT Exercise 9.13",
+              "pdf_page": 30,
+              "exact_heading": "9.7.2 Telescope",
+              "problem": "A small telescope has an objective lens of focal length 144 cm and an eyepiece of focal length 6.0 cm. What is the magnifying power of the telescope? What is the separation between the objective and the eyepiece?",
+              "given": "f_o = 144 cm, f_e = 6.0 cm (normal adjustment).",
+              "formula": "m = f_o ÷ f_e; L = f_o + f_e",
+              "substitution": "m = 144 ÷ 6.0; L = 144 + 6.0",
+              "calculation": "m = 24; L = 150 cm.",
+              "finalAnswer": "Magnifying power = 24; separation between objective and eyepiece = 150 cm (1.5 m).",
+              "unit": "cm",
+              "visual_cue": "In normal adjustment (final image at infinity), the telescope tube length equals f_o + f_e."
+            },
+            {
+              "source": "NCERT Exercise 9.14",
+              "pdf_page": 30,
+              "exact_heading": "9.7.2 Telescope",
+              "problem": "(a) A giant refracting telescope at an observatory has an objective lens of focal length 15 m. If an eyepiece of focal length 1.0 cm is used, what is the angular magnification of the telescope? (b) If this telescope is used to view the moon, what is the diameter of the image of the moon formed by the objective lens? The diameter of the moon is 3.48 × 10⁶ m, and the radius of lunar orbit is 3.8 × 10⁸ m.",
+              "given": "f_o = 15 m = 1500 cm, f_e = 1.0 cm, D_moon = 3.48 × 10⁶ m, R_orbit = 3.8 × 10⁸ m.",
+              "formula": "(a) m = f_o ÷ f_e; (b) α = D_moon ÷ R_orbit = d_image ÷ f_o",
+              "substitution": "(a) m = 1500 ÷ 1.0; (b) d_image = f_o × (D_moon ÷ R_orbit) = 15 × (3.48 × 10⁶ ÷ 3.8 × 10⁸).",
+              "calculation": "(a) m = 1500. (b) d_image = 15 × 0.009158 = 0.1374 m = 13.7 cm.",
+              "finalAnswer": "(a) Angular magnification = 1500; (b) Diameter of moon's image = 13.7 cm.",
+              "unit": "cm",
+              "visual_cue": "The angle subtended by the moon at the objective equals the angle subtended by its real image at the objective's focus."
+            },
+            {
+              "source": "NCERT Exercise 9.26",
+              "pdf_page": 32,
+              "exact_heading": "9.7.1 The microscope",
+              "problem": "An angular magnification (magnifying power) of 30X is desired using an objective of focal length 1.25 cm and an eyepiece of focal length 5 cm. How will you set up the compound microscope?",
+              "given": "m = 30, f_o = 1.25 cm, f_e = 5 cm, D = 25 cm (final image at near point for standard setup).",
+              "formula": "m = m_o × m_e where m_e = 1 + (D ÷ f_e) and m_o = v_o ÷ |u_o|; (1 ÷ v_o) − (1 ÷ u_o) = (1 ÷ f_o)",
+              "substitution": "m_e = 1 + (25 ÷ 5) = 6 → m_o = 30 ÷ 6 = 5 → v_o = 5 × |u_o|.",
+              "calculation": "Using u_o = −x and v_o = +5x: (1 ÷ 5x) + (1 ÷ x) = 1 ÷ 1.25 → 6 ÷ (5x) = 4 ÷ 5 → x = 1.5 cm. Thus |u_o| = 1.5 cm, v_o = 7.5 cm. For eyepiece (v_e = −25 cm): 1 ÷ u_e = −(1 ÷ 25) − (1 ÷ 5) = −6 ÷ 25 → |u_e| = 4.17 cm. Separation = v_o + |u_e| = 7.5 + 4.17 = 11.67 cm.",
+              "finalAnswer": "Place object at 1.5 cm from the objective and keep the separation between objective and eyepiece at 11.67 cm.",
+              "unit": "cm",
+              "visual_cue": "Splitting total magnification m = m_o × m_e gives m_o directly once m_e is found."
+            },
+            {
+              "source": "NCERT Exercise 9.27",
+              "pdf_page": 32,
+              "exact_heading": "9.7.2 Telescope",
+              "problem": "A small telescope has an objective lens of focal length 140 cm and an eyepiece of focal length 5.0 cm. What is the magnifying power of the telescope for viewing distant objects when (a) the telescope is in normal adjustment (i.e., when the final image is at infinity)? (b) the final image is formed at the least distance of distinct vision (25 cm)?",
+              "given": "f_o = 140 cm, f_e = 5.0 cm, D = 25 cm.",
+              "formula": "(a) m = f_o ÷ f_e; (b) m = (f_o ÷ f_e) × (1 + f_e ÷ D)",
+              "substitution": "(a) m = 140 ÷ 5.0; (b) m = (140 ÷ 5.0) × (1 + 5.0 ÷ 25)",
+              "calculation": "(a) m = 28. (b) m = 28 × (1 + 0.2) = 28 × 1.2 = 33.6.",
+              "finalAnswer": "(a) 28, (b) 33.6",
+              "unit": "Dimensionless",
+              "visual_cue": "Magnifying power is slightly higher when the final image is formed at the near point D than at infinity."
+            },
+            {
+              "source": "NCERT Exercise 9.28",
+              "pdf_page": 32,
+              "exact_heading": "9.7.2 Telescope",
+              "problem": "(a) For the telescope described in Exercise 9.27(a), what is the separation between the objective lens and the eyepiece? (b) If this telescope is used to view a 100 m tall tower 3 km away, what is the height of the image of the tower formed by the objective lens? (c) What is the height of the final image of the tower if it is formed at 25 cm?",
+              "given": "f_o = 140 cm = 1.40 m, f_e = 5.0 cm, H = 100 m, u = 3 km = 3000 m, D = 25 cm.",
+              "formula": "(a) L = f_o + f_e; (b) α = H ÷ u = h' ÷ f_o; (c) h'' = m_e × h' = (1 + D ÷ f_e) × h'",
+              "substitution": "(a) L = 140 + 5.0. (b) h' = 1.40 × (100 ÷ 3000). (c) h'' = (1 + 25 ÷ 5.0) × h'.",
+              "calculation": "(a) L = 145 cm. (b) h' = 140 ÷ 3000 m = 0.0467 m = 4.67 cm. (c) h'' = 6 × 4.67 = 28.0 cm.",
+              "finalAnswer": "(a) 145 cm, (b) 4.67 cm, (c) 28.0 cm.",
+              "unit": "cm",
+              "visual_cue": "The eyepiece acts as a simple magnifier on the intermediate image formed by the objective."
+            },
+            {
+              "source": "NCERT Exercise 9.29",
+              "pdf_page": 32,
+              "exact_heading": "9.7.2 Telescope",
+              "problem": "A Cassegrain telescope uses two mirrors as shown in Fig. 9.26. Such a telescope is built with the mirrors 20 mm apart. If the radius of curvature of the large mirror is 220 mm and the small mirror is 140 mm, where will the final image of an object at infinity be?",
+              "given": "Mirror separation d = 20 mm; primary concave mirror R₁ = 220 mm → f₁ = 110 mm; secondary convex mirror R₂ = 140 mm → f₂ = +70 mm.",
+              "formula": "(1 ÷ v₂) + (1 ÷ u₂) = (1 ÷ f₂)",
+              "substitution": "Parallel rays from infinity focus at F₁ (110 mm in front of primary mirror). This acts as a virtual object for the secondary mirror at distance u₂ = +(110 − 20) = +90 mm.",
+              "calculation": "(1 ÷ v₂) + (1 ÷ 90) = (1 ÷ 70) → 1 ÷ v₂ = (1 ÷ 70) − (1 ÷ 90) = 20 ÷ 6300 = 1 ÷ 315 → v₂ = +315 mm.",
+              "finalAnswer": "315 mm from the secondary mirror (on the side away from the incident light, i.e., 295 mm behind the primary mirror).",
+              "unit": "mm",
+              "visual_cue": "The focus of the primary mirror lies behind the convex secondary mirror, acting as a virtual object (u₂ = +90 mm)."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why does a ray passing through a thin prism suffer very small deviation?",
+              "answer": "For a small-angle (thin) prism, D_m = (n₂₁ − 1)A. Since the prism angle A is very small, the angle of minimum deviation D_m is also very small.",
+              "marking_key": "1 mark: formula D_m = (n₂₁ − 1)A; 1 mark: small A implies small D_m."
+            },
+            {
+              "question": "In a simple microscope, why is viewing an image at infinity often preferred over viewing at the near point (25 cm)?",
+              "answer": "Viewing an image at the near point causes strain on the eye, whereas viewing an image formed at infinity keeps the eye completely relaxed (with only a small loss of 1 in magnifying power).",
+              "marking_key": "1 mark: relaxed eye at infinity vs eye strain at near point."
+            },
+            {
+              "question": "Why should the objective of an astronomical telescope have a large diameter (aperture)?",
+              "answer": "A large aperture increases both the light-gathering power (allowing fainter astronomical objects to be seen) and the resolving power (ability to distinguish two closely spaced objects).",
+              "marking_key": "1 mark: light-gathering power; 1 mark: resolving power."
+            },
+            {
+              "question": "What happens to the angular magnification of a magnifying glass if the eye is moved back from the lens?",
+              "answer": "Angular magnification decreases slightly because the angle subtended by the image at the eye becomes smaller than the angle subtended at the lens.",
+              "marking_key": "1 mark: decreases; 1 mark: smaller angle subtended at the eye."
+            }
+          ],
+          "success_criteria": [
+            "Derive and apply the prism formula n₂₁ = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2) and δ = i + e − A.",
+            "Draw neat labelled ray diagrams and compute magnification and tube length for simple and compound microscopes.",
+            "Distinguish refracting and Cassegrain reflecting telescopes and solve telescope magnification and image-size problems."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Looking through a telescope makes distant stars pop into view, while prisms split white sunlight into a vibrant rainbow. We are stacking optical tricks to explore both the cosmos and microscopic cells!",
+            "simple_rule_of_thumb": "A microscope zooms into tiny close-up objects, while a telescope brings distant galaxies into focus.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Prism relations: r₁ + r₂ = A, δ = i + e − A; at minimum deviation δ = D_m, i = e and r₁ = r₂ = A ÷ 2",
+              "diagram_title": "Refraction Through Glass Prism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Incident Ray (i)\"] --> B[\"Glass Prism (Angle A)\"]\n  B --> C[\"Emergent Ray (e)\"]\n  D[\"Deviation Angle δ = i + e − A\"]",
+              "what_to_explain": "As light passes through a triangular prism, it bends twice, creating a net angle of deviation.",
+              "timing_and_cue": "Step 1: Draw triangular prism ray path",
+              "easy_analogy": "Bending a railway track smoothly through a triangular junction.",
+              "search_image_query": "prism refraction angle of deviation ray diagram",
+              "search_video_query": "animated short video refraction through prism"
+            },
+            {
+              "concept_title": "Prism formula: n₂₁ = sin[(A + D_m) ÷ 2] ÷ sin(A ÷ 2); thin prism D_m = (n₂₁ − 1)A",
+              "diagram_title": "Minimum Deviation Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "quadratic",
+              "what_to_make": "Graph of angle of deviation against angle of incidence showing minimum deviation dip.",
+              "what_to_explain": "At minimum deviation, the ray passes symmetrically through the prism, allowing us to measure refractive index precisely.",
+              "timing_and_cue": "Step 2: Plot deviation vs angle of incidence",
+              "easy_analogy": "Finding the lowest energy resting point on a curved slope.",
+              "search_image_query": "minimum deviation prism graph",
+              "search_video_query": "animated short video prism formula minimum deviation",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      2.5,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      2.5,
+                      1
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Simple microscope: m = 1 + (D ÷ f) (image at near point D = 25 cm) and m = D ÷ f (image at infinity)",
+              "diagram_title": "Simple Microscope Ray Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Convex Lens\"] --> B[\"Virtual Erect Magnified Image\"]\n  B --> C[\"Placed at Near Point D = 25 cm\"]",
+              "what_to_explain": "A simple magnifying glass produces a virtual, upright, magnified image right at your eye's comfortable near point.",
+              "timing_and_cue": "Step 3: Draw simple magnifying glass setup",
+              "easy_analogy": "Reading tiny postage stamp fine print with a magnifying glass.",
+              "search_image_query": "simple microscope ray diagram",
+              "search_video_query": "animated short video simple microscope working"
+            },
+            {
+              "concept_title": "Compound microscope: m = m_o × m_e ≈ (L ÷ f_o) × (D ÷ f_e) at infinity, or (v_o ÷ |u_o|) × (1 + D ÷ f_e) at near point",
+              "diagram_title": "Compound Microscope System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Objective Lens (Short f_o)\"] --> B[\"Real Intermediate Image\"]\n  B --> C[\"Eyepiece Lens (Short f_e)\"]\n  C --> D[\"Final Magnified Virtual Image\"]",
+              "what_to_explain": "Two lenses team up: the objective creates a real enlarged image, which the eyepiece magnifies further like a microscope.",
+              "timing_and_cue": "Step 4: Show objective and eyepiece lens cascade",
+              "easy_analogy": "Zooming in twice with a high-powered laboratory microscope.",
+              "search_image_query": "compound microscope ray diagram",
+              "search_video_query": "animated short video compound microscope"
+            },
+            {
+              "concept_title": "Astronomical telescope: m = f_o ÷ f_e (normal adjustment, L = f_o + f_e) and m = (f_o ÷ f_e)(1 + f_e ÷ D) at near point; Cassegrain reflecting telescope advantages",
+              "diagram_title": "Astronomical Telescope Setup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Large Objective (Long f_o)\"] --> B[\"Distant Star Light Collected\"]\n  B --> C[\"Eyepiece (Short f_e)\"]\n  C --> D[\"Magnified Angular View m = f_o ÷ f_e\"]",
+              "what_to_explain": "A massive objective lens collects faint starlight, while the eyepiece magnifies the angle so distant craters look close.",
+              "timing_and_cue": "Step 5: Illustrate astronomical telescope ray path",
+              "easy_analogy": "Peering through a backyard stargazing telescope at the moon.",
+              "search_image_query": "astronomical telescope ray diagram",
+              "search_video_query": "animated short video astronomical telescope"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

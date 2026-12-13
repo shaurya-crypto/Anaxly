@@ -131,7 +131,8 @@
               "Rationalise to 2 − √3"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Trigonometric Functions\"] --> B[\"Session 1: Angle Measurement & Arc Length\"]\nA --> C[\"Session 2: Unit Circle, Graphs & Reduction\"]\nA --> D[\"Session 3: Compound & Allied Angles\"]\nA --> E[\"Session 4: Multiple & Sub-Multiple Angles\"]"
       },
       "modules": [
         {
@@ -193,14 +194,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "DMS ↔ Radian Exact & Approximate Conversions (π = 22/7)",
+              "diagram_title": "Degree Minute Second Conversion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Degrees (D)\"] -->|\"Multiply 60\"| B[\"Minutes (M)\"]\nB -->|\"Multiply 60\"| C[\"Seconds (S)\"]\nC -->|\"Divide 60\"| B\nB -->|\"Divide 60\"| A\nA -->|\"Multiply π/180\"| D[\"Radians\"]",
+              "what_to_explain": "Notice how each subdivision breaks down by factors of 60, similar to hours and minutes on your wall clock.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Clock hands dividing hours into minutes and seconds.",
+              "search_image_query": "degree minute second angle conversion",
+              "search_video_query": "animated short video angle conversion radians degrees"
+            },
+            {
               "concept_title": "Arc-Length Equation l = rθ (Strict Radian Requirement)",
               "preferred_tool": "draw_shape",
               "search_image_query": "unit circle radian measure arc length l = r theta NCERT fig 3.4",
               "search_video_query": "radian measure and degree conversion class 11",
               "diagram_type": "shape",
-              "what_to_make": "Unit circle and general circle of radius r showing initial side OA, terminal side OB, anticlockwise positive angle +θ = l/r, clockwise negative angle −θ, and real-number tangent line wrapping (Fig. 3.5)."
+              "what_to_make": "Unit circle and general circle of radius r showing initial side OA, terminal side OB, anticlockwise positive angle +θ = l/r, clockwise negative angle −θ, and real-number tangent line wrapping (Fig. 3.5).",
+              "diagram_title": "Arc Length on Circle",
+              "what_to_explain": "The arc length l is simply the radius scaled by the angle theta, provided theta is measured in radians.",
+              "timing_and_cue": "Step 1: Draw circle with highlighted arc l.",
+              "easy_analogy": "Wrapping a string around a circular bangle."
+            },
+            {
+              "concept_title": "Clock-Hand, Pendulum & Chord-Arc Geometry Problems",
+              "diagram_title": "Clock Hand Angle Sweep",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "image_search",
+              "what_to_make": "Clock face showing hour and minute hands sweeping an angle.",
+              "what_to_explain": "Clock hands sweep specific angles per minute, allowing us to compute distance travelled easily.",
+              "timing_and_cue": "Step 2: Show real clock face application.",
+              "easy_analogy": "A wall clock sweeping angles every minute.",
+              "search_image_query": "analog clock angles math problem",
+              "search_video_query": "animated short video clock angle problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a car steering wheel turning clockwise for reverse (negative) and anticlockwise for drive (positive). Just like measuring tape around a lassi glass, arc length l = rθ requires θ to be in clean radians.",
+            "simple_rule_of_thumb": "Always convert degrees to radians using π/180 before plugging into l = rθ.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -262,14 +296,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Unit Circle Definition, Parity & ASTC Quadrant Signs",
+              "diagram_title": "ASTC Unit Circle Quadrants",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\ntitle ASTC Quadrant Signs\nQuadrant 1 (All Positive): [0.75, 0.75]\nQuadrant 2 (Sin/Cosec +): [0.25, 0.75]\nQuadrant 3 (Tan/Cot +): [0.25, 0.25]\nQuadrant 4 (Cos/Sec +): [0.75, 0.25]",
+              "what_to_explain": "We use ASTC to quickly determine the sign of trigonometric ratios in each quadrant.",
+              "timing_and_cue": "Step 1: Draw unit circle axes and label quadrants Q1 to Q4.",
+              "easy_analogy": "Four quadrants of a city map with different zones.",
+              "search_image_query": "ASTC quadrant rule unit circle",
+              "search_video_query": "animated short video unit circle ASTC signs"
+            },
+            {
               "concept_title": "Domain, Range, Period & Graphs of All Six Trig Functions",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "graphs of sin x cos x tan x NCERT fig 3.8 3.9 3.10",
               "search_video_query": "graphs domain and range of trigonometric functions class 11",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Stacked plots on [−2π, 2π] of y = sin x (zeros at nπ, amplitude ±1), y = cos x (zeros at (2n+1)π/2, amplitude ±1), and y = tan x (dashed vertical asymptotes at ±π/2, ±3π/2, period π)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot of sine and cosine waves across 2 pi.",
+              "diagram_title": "Sine and Cosine Waves",
+              "what_to_explain": "Observe how sine and cosine oscillate smoothly between -1 and +1 with a period of 2 pi.",
+              "timing_and_cue": "Step 2: Plot sine wave on chalkboard coordinate axes.",
+              "easy_analogy": "Ripples spreading across a calm pond surface."
+            },
+            {
+              "concept_title": "Pythagorean Evaluation in Any Quadrant & Large-Angle Reduction",
+              "diagram_title": "Pythagorean Triangle in Unit Circle",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "triangle_schematic",
+              "what_to_make": "Right-angled triangle inside unit circle with base cos x and height sin x.",
+              "what_to_explain": "Pythagoras theorem on the unit circle instantly gives cos²x + sin²x = 1.",
+              "timing_and_cue": "Step 3: Derive identity using right triangle.",
+              "easy_analogy": "A ladder leaning against a vertical wall forming a right triangle.",
+              "search_image_query": "pythagorean trigonometric identity unit circle",
+              "search_video_query": "animated short video pythagorean trig identity"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine an ASTC multiplex cinema hall where different auditoriums screen different movies: All positive in Q1, Sin positive in Q2, Tan positive in Q3, and Cos positive in Q4. It tells you instantly who is positive where!",
+            "simple_rule_of_thumb": "All Silver Tea Cups (ASTC) goes counterclockwise from Q1 to Q4.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -335,9 +402,42 @@
               "search_image_query": "allied angles trigonometry chart ASTC table class 11",
               "search_video_query": "allied angles and compound angle formulas class 11",
               "diagram_type": "table",
-              "what_to_make": "8-row Allied-Angle Lookup Table for (−x), (π/2 − x), (π/2 + x), (π − x), (π + x), (3π/2 − x), (3π/2 + x), (2π − x) across sin, cos, tan, clearly flagging which rows FLIP function vs KEEP function."
+              "what_to_make": "8-row Allied-Angle Lookup Table for (−x), (π/2 − x), (π/2 + x), (π − x), (π + x), (3π/2 − x), (3π/2 + x), (2π − x) across sin, cos, tan, clearly flagging which rows FLIP function vs KEEP function.",
+              "diagram_title": "Allied Angle Conversion Table",
+              "what_to_explain": "This lookup table tells you at a glance whether the function changes its name and what sign to attach.",
+              "timing_and_cue": "Step 1: Draw reference table on board.",
+              "easy_analogy": "A railway switch yard directing trains to different tracks."
+            },
+            {
+              "concept_title": "Compound Angle Formulae for sin, cos, tan & cot",
+              "diagram_title": "Compound Angle Expansion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"cos(\"x+y\")\"] --> B[\"cos x cos y - sin x sin y\"]\nC[\"sin(\"x+y\")\"] --> D[\"sin x cos y + cos x sin y\"]",
+              "what_to_explain": "Compound angle formulas break down combined angles into simpler individual components.",
+              "timing_and_cue": "Step 2: Write expansion formulas clearly.",
+              "easy_analogy": "Breaking a complex recipe down into basic individual ingredients.",
+              "search_image_query": "compound angle formulas trigonometry",
+              "search_video_query": "animated short video compound angle proofs"
+            },
+            {
+              "concept_title": "Quadrant Compound Calculations & tan 3x / cot 3x Identity Proofs",
+              "diagram_title": "Identity Proof Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Start LHS\"] --> B[\"Apply Compound Formula\"] --> C[\"Simplify Terms\"] --> D[\"Reach RHS\"]",
+              "what_to_explain": "Follow this step-by-step roadmap to conquer tough trigonometric proofs effortlessly.",
+              "timing_and_cue": "Step 3: Solve sample proof problem.",
+              "easy_analogy": "Solving a Rubik's cube step-by-step.",
+              "search_image_query": "trigonometric identity proof steps",
+              "search_video_query": "animated short video solving trig identities"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When mixing two different tea blends (x and y) in a kettle, allied angles act like standard measuring cups that simplify complex fractions instantly. They either keep the base flavor or flip it completely!",
+            "simple_rule_of_thumb": "Odd multiples of π/2 flip the function (sin↔cos), even multiples keep it same.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -403,9 +503,42 @@
               "search_image_query": "trigonometric identities formula map 2x 3x C D class 11",
               "search_video_query": "multiple submultiple and C D trigonometric identities class 11",
               "diagram_type": "flowchart",
-              "what_to_make": "Identity derivation tree rooted at cos(x ± y) and sin(x ± y) branching right into: (1) Set y = x → 2x & half-angle x/2; (2) Set y = 2x → 3x; (3) Add/Subtract → Product-to-Sum → Substitute C, D → Sum-to-Product."
+              "what_to_make": "Identity derivation tree rooted at cos(x ± y) and sin(x ± y) branching right into: (1) Set y = x → 2x & half-angle x/2; (2) Set y = 2x → 3x; (3) Add/Subtract → Product-to-Sum → Substitute C, D → Sum-to-Product.",
+              "diagram_title": "Multiple Angle Derivation Tree",
+              "what_to_explain": "By setting y equal to x in our compound formulas, we generate all double-angle variations instantly.",
+              "timing_and_cue": "Step 1: Draw derivation tree from compound angles.",
+              "easy_analogy": "A family tree branching out into children and grandchildren."
+            },
+            {
+              "concept_title": "Half-Angle Quadrant Division & Sign Selection (x → x/2)",
+              "diagram_title": "Half Angle Sign Selection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table | Angle x/2 Quadrant | Sign for sin(x/2) | Sign for cos(x/2)\nQuadrant 1 | Positive | Positive\nQuadrant 2 | Positive | Negative\nQuadrant 3 | Negative | Negative\nQuadrant 4 | Negative | Positive",
+              "what_to_explain": "Always check the quadrant of half-angle x/2 before assigning plus or minus square root signs.",
+              "timing_and_cue": "Step 2: Highlight quadrant check for half angles.",
+              "easy_analogy": "Adjusting a camera lens focus to get the right sign and clarity.",
+              "search_image_query": "half angle formulas trigonometry quadrants",
+              "search_video_query": "animated short video half angle identities"
+            },
+            {
+              "concept_title": "Sum ↔ Product (C–D) Grouping Tricks for Multi-Term Proofs",
+              "diagram_title": "Sum to Product Transformations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Sum C + D\"] --> B[\"Transform to Product\"] --> C[\"Factorise Expression\"] --> D[\"Cancel Common Terms\"]",
+              "what_to_explain": "Transforming sums into products allows us to factor out common terms and simplify complex numerators and denominators.",
+              "timing_and_cue": "Step 3: Apply C-D formula on board problem.",
+              "easy_analogy": "Packing loose clothes into neat compressed bundles for travel.",
+              "search_image_query": "sum to product trigonometric formulas",
+              "search_video_query": "animated short video sum product identities"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of compound interest doubling your money over time; double and half-angle formulas scale angles up or down while keeping the core trigonometric structure intact.",
+            "simple_rule_of_thumb": "Replace 2x with x and x with x/2 when converting double angles to half angles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

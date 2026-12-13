@@ -1,0 +1,870 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Ecosystem",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo112.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "GPP − R = NPP Numericals",
+          "Decomposition Steps & Factors",
+          "10% Energy Transfer Law",
+          "GFC vs DFC Conduits",
+          "Inverted Pyramid of Biomass (Sea)",
+          "Upright Pyramid of Energy"
+        ],
+        "summary_60s": [
+          "• Ecosystem structure rests on species composition and vertical stratification (trees → shrubs → herbs and grasses), functioning via productivity, decomposition, energy flow, and nutrient cycling.",
+          "• Primary productivity obeys GPP − R = NPP (in g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹); total biosphere NPP is ~170 billion tons (oceans contribute only 55 billion tons despite 70% surface area).",
+          "• Decomposition operates simultaneously on detritus through five steps: fragmentation (detritivores), leaching, catabolism (bacterial and fungal enzymes), humification, and mineralisation.",
+          "• Less than 50% of incident solar radiation is PAR, and plants capture only 2–10% of PAR; energy flows unidirectionally and follows the 10% law across trophic levels.",
+          "• Grazing Food Chain (GFC) dominates aquatic ecosystems, whereas Detritus Food Chain (DFC) carries a larger energy fraction in terrestrial ecosystems.",
+          "• Ecological pyramids of number and biomass can be inverted (e.g., tree ecosystem number pyramid; marine biomass pyramid where fish exceed phytoplankton), but the pyramid of energy is always upright."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the mathematical relationship between Gross Primary Productivity (GPP) and Net Primary Productivity (NPP) and state what R represents.",
+            "answer": "GPP − R = NPP, where R represents respiratory losses by plants. NPP is the available biomass for consumption by heterotrophs.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for GPP − R = NPP; 0.5 mark for identifying R as respiration losses."
+          },
+          {
+            "question": "Why is the pyramid of biomass inverted in a marine or sea ecosystem?",
+            "answer": "In the sea, the standing crop biomass of phytoplankton (4 kg m⁻²) is much smaller than that of zooplankton and fishes (21 kg m⁻²) at any given time, because phytoplankton have a rapid turnover and reproduction rate.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for small phytoplankton standing crop vs large fish/zooplankton biomass; 0.5 mark for high turnover rate."
+          },
+          {
+            "question": "If 1,000,000 J of sunlight falls on a grassland ecosystem, how much energy reaches the tertiary consumer (fourth trophic level)?",
+            "answer": "Primary producers capture 1% of incident sunlight (10,000 J). Applying the 10% law: primary consumer gets 1,000 J, secondary consumer gets 100 J, and tertiary consumer receives 10 J.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 10,000 J at producer level (1% of sunlight); 0.5 mark for 10 J at tertiary consumer via 10% law."
+          },
+          {
+            "question": "Name the five steps of decomposition in sequence and state which climatic conditions favour faster decomposition.",
+            "answer": "The five steps are fragmentation, leaching, catabolism, humification, and mineralisation. Warm and moist environments favour faster decomposition, whereas low temperature and anaerobiosis inhibit it.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for all five steps; 0.5 mark for warm and moist environment."
+          },
+          {
+            "question": "Give two reasons why the pyramid of energy is always upright and can never be inverted.",
+            "answer": "Energy flow is unidirectional from lower to higher trophic levels, and at every transfer step some energy is inevitably lost as heat to the environment, so energy at a lower trophic level is always greater than at a higher level.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for unidirectional flow; 0.5 mark for heat loss at each trophic transfer."
+          },
+          {
+            "question": "State two major limitations of ecological pyramids.",
+            "answer": "Ecological pyramids do not account for the same species occupying two or more trophic levels simultaneously (e.g., sparrow), assume a simple food chain rather than a food web, and exclude saprophytes despite their vital role.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark each for any two valid limitations (multiple trophic levels, food web exclusion, saprophytes omitted)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Ecosystem Chapter 12\"] --> B[\"Structure, Function & Productivity\"]\n  A --> C[\"Decomposition & Energy Flow\"]\n  A --> D[\"Ecological Pyramids\"]\n  B --> B1[\"Vertical Stratification\"]\n  B --> B2[\"GPP minus R equals NPP\"]\n  C --> C1[\"Five Steps of Decomposition\"]\n  C --> C2[\"Lindemans 10 Percent Law\"]\n  D --> D1[\"Pyramid of Numbers\"]\n  D --> D2[\"Pyramid of Biomass\"]\n  D --> D3[\"Pyramid of Energy\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Ecosystem Structure, Function & Productivity",
+          "description": "Covers Section 12.1 (Ecosystem – Structure and Function) and Section 12.2 (Productivity), including terrestrial and aquatic ecosystems, vertical stratification, pond ecosystem functioning, GPP − R = NPP, secondary productivity, and global biosphere vs ocean productivity.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ecosystem as a functional unit of nature with abiotic and biotic components",
+            "Species composition and vertical stratification in forests",
+            "Four functional aspects: productivity, decomposition, energy flow, nutrient cycling",
+            "Gross Primary Productivity (GPP), Respiration (R), and Net Primary Productivity (NPP)",
+            "Secondary productivity and biosphere vs ocean productivity contrast"
+          ],
+          "subtopics": [
+            "12.1 Ecosystem – Structure and Function: Terrestrial, Aquatic, and Man-made Ecosystems",
+            "Species Composition and Vertical Stratification",
+            "Pond Ecosystem as a Self-Sustainable Functional Model",
+            "12.2 Productivity: Primary Production vs Productivity Units",
+            "GPP − R = NPP and Secondary Productivity",
+            "Factors Affecting Primary Productivity & Global Biosphere Output (170 vs 55 Billion Tons)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ecosystem",
+              "definition": "A functional unit of nature where living organisms interact among themselves and also with the surrounding physical environment.",
+              "si_units": "Dimensionless system unit"
+            },
+            {
+              "concept": "Stratification",
+              "definition": "Vertical distribution of different species occupying different levels in an ecosystem (e.g., trees at top, shrubs in middle, herbs and grasses at bottom).",
+              "si_units": "m (vertical height strata)"
+            },
+            {
+              "concept": "Primary Production",
+              "definition": "The amount of biomass or organic matter produced per unit area over a time period by plants during photosynthesis.",
+              "si_units": "g m⁻² or kcal m⁻²"
+            },
+            {
+              "concept": "Productivity",
+              "definition": "The rate of biomass production in an ecosystem, used to compare productivity across different ecosystems.",
+              "si_units": "g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+            },
+            {
+              "concept": "Gross Primary Productivity (GPP)",
+              "definition": "The rate of production of organic matter during photosynthesis in an ecosystem.",
+              "si_units": "g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+            },
+            {
+              "concept": "Net Primary Productivity (NPP)",
+              "definition": "Gross primary productivity minus respiration losses (GPP − R = NPP); it is the available biomass for consumption to heterotrophs (herbivores and decomposers).",
+              "si_units": "g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+            },
+            {
+              "concept": "Secondary Productivity",
+              "definition": "The rate of formation of new organic matter by consumers.",
+              "si_units": "g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing primary production (total biomass per unit area, g m⁻²) with productivity (rate per unit time, g m⁻² yr⁻¹).",
+            "Assuming oceans have higher total NPP than land because they cover 70% of Earth's surface; oceans contribute only 55 billion tons out of 170 billion tons total.",
+            "Thinking secondary productivity is the biomass left in plants; secondary productivity is specifically the rate of new organic matter formation by consumers."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "12.2 Productivity (GPP − R = NPP Numerical)",
+              "problem": "In a forest ecosystem, plants fix organic matter at a Gross Primary Productivity (GPP) of 1,800 g m⁻² yr⁻¹. If 40% of GPP is utilised by plants in respiration (R), calculate the Net Primary Productivity (NPP) available to heterotrophs.",
+              "given": "GPP = 1,800 g m⁻² yr⁻¹; Respiration loss (R) = 40% of GPP",
+              "formula": "NPP = GPP − R",
+              "substitution": "R = (40 ÷ 100) × 1,800 = 720 g m⁻² yr⁻¹; NPP = 1,800 − 720",
+              "calculation": "1,800 − 720 = 1,080",
+              "finalAnswer": "1,080",
+              "unit": "g m⁻² yr⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column productivity partition bar showing total GPP (1,800 g m⁻² yr⁻¹) split into Respiration R (40%, 720 g m⁻² yr⁻¹) and available NPP (60%, 1,080 g m⁻² yr⁻¹)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "12.2 Productivity (Biosphere vs Ocean Share — NCERT Exercise Q9 Link)",
+              "problem": "The annual net primary productivity of the whole biosphere is approximately 170 billion tons (dry weight) of organic matter, of which oceans contribute 55 billion tons despite occupying about 70% of Earth's surface. Calculate the terrestrial (land) NPP and the percentage share of oceans in global NPP.",
+              "given": "Total biosphere NPP = 170 billion tons; Ocean NPP = 55 billion tons",
+              "formula": "Land NPP = Total NPP − Ocean NPP; Ocean Share (%) = (Ocean NPP ÷ Total NPP) × 100",
+              "substitution": "Land NPP = 170 − 55; Ocean Share (%) = (55 ÷ 170) × 100",
+              "calculation": "Land NPP = 115 billion tons; Ocean Share = 0.3235 × 100 = 32.35%",
+              "finalAnswer": "115 billion tons on land; 32.35% ocean share",
+              "unit": "billion tons yr⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table contrasting Earth surface area (Land 30% vs Ocean 70%) against annual NPP contribution (Land 115 billion tons vs Ocean 55 billion tons)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercises Q7 & Q9 (Components of Ecosystem & Factors Affecting Primary Productivity)",
+              "problem": "Using the pond ecosystem example (Section 12.1) and Exercises Q7 & Q9, identify the four functional components of an ecosystem and explain how abiotic and biotic factors regulate primary productivity.",
+              "given": "Pond ecosystem components: water with dissolved inorganic/organic substances, solar input, phytoplankton/algae, zooplankton, fungi/bacteria/flagellates",
+              "formula": "Ecosystem Function = Productivity + Decomposition + Energy Flow + Nutrient Cycling",
+              "substitution": "Autotrophs (phytoplankton) convert inorganic matter → organic matter using solar energy; Heterotrophs (zooplankton) consume autotrophs; Decomposers (fungi, bacteria) mineralise dead matter",
+              "calculation": "Primary productivity depends on: (1) plant species inhabiting the area, (2) environmental factors (solar radiation, temperature), (3) nutrient availability, and (4) photosynthetic capacity of plants",
+              "finalAnswer": "Productivity, decomposition, unidirectional energy flow, and nutrient cycling operate as an integrated unit regulated by species, nutrients, sunlight, and photosynthetic capacity",
+              "unit": "Conceptual synthesis",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Circular pond ecosystem flowchart connecting Solar Input → Autotrophs (Phytoplankton) → Consumers (Zooplankton) → Decomposers (Fungi/Bacteria) → Inorganic Nutrients back to Autotrophs, with Heat loss arrows."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Give two examples each of terrestrial, aquatic, and man-made ecosystems from NCERT.",
+              "answer": "Terrestrial: forest, grassland, desert. Aquatic: pond, lake, wetland, river, estuary. Man-made: crop fields and aquarium."
+            },
+            {
+              "question": "Define stratification with a forest example.",
+              "answer": "Stratification is the vertical distribution of different species occupying different levels: trees occupy the top vertical layer, shrubs the second, and herbs and grasses the bottom layers."
+            },
+            {
+              "question": "Why is oceanic primary productivity low (55 billion tons) despite oceans covering 70% of Earth's surface?",
+              "answer": "In aquatic ecosystems, light penetration decreases rapidly with depth and essential mineral nutrients (such as nitrogen and phosphorus) are often limiting in the photic zone."
+            },
+            {
+              "question": "Distinguish between primary productivity and secondary productivity (NCERT Exercise Q6f).",
+              "answer": "Primary productivity is the rate of biomass or organic matter production by autotrophs (plants) during photosynthesis, whereas secondary productivity is the rate of formation of new organic matter by consumers."
+            }
+          ],
+          "success_criteria": [
+            "Can list the 2 structural features (species composition, stratification) and 4 functional aspects of an ecosystem.",
+            "Can write GPP − R = NPP, state its SI units (g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹), and solve numerical problems.",
+            "Can explain why a pond is a complete self-sustainable ecosystem and why ocean NPP is lower than terrestrial NPP."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a multi-storey shopping mall where the grocery store is on the ground floor and the cinema is on the top floor, a forest has grasses at the bottom and tall trees at the roof! Every bit of energy is strictly accounted for, exactly like your monthly family budget book.",
+            "simple_rule_of_thumb": "Gross output minus expenses leaves your net profit: GPP minus R equals NPP.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ecosystem as a functional unit of nature with abiotic and biotic components",
+              "diagram_title": "Biotic and Abiotic Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Abiotic Components: Sunlight, Water, Soil\"] --> B[\"Biotic Producers: Plants\"]\n  B --> C[\"Biotic Consumers: Herbivores and Carnivores\"]\n  C --> D[\"Decomposers: Fungi and Bacteria\"]\n  D --> A",
+              "what_to_explain": "Notice how energy and nutrients continuously cycle between living biotic organisms and non-living abiotic factors.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A kitchen where raw ingredients abiotic components are cooked by the chef biotic to feed the family.",
+              "search_image_query": "ecosystem biotic abiotic components",
+              "search_video_query": "animated short video ecosystem components"
+            },
+            {
+              "concept_title": "Species composition and vertical stratification in forests",
+              "diagram_title": "Forest Vertical Stratification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Top Canopy: Tall Trees\"] --> B[\"Understorey: Shrubs\"]\n  B --> C[\"Bottom Layer: Herbs and Grasses\"]\n  C --> D[\"Forest Floor: Litter and Decomposers\"]",
+              "what_to_explain": "Different plant species occupy different vertical heights to maximize sunlight absorption without overcrowding.",
+              "timing_and_cue": "Step 2: Show layer by layer from top to bottom.",
+              "easy_analogy": "An apartment building where different families live on different floors based on their sunlight preference.",
+              "search_image_query": "forest vertical stratification biology",
+              "search_video_query": "animated short video forest stratification"
+            },
+            {
+              "concept_title": "Four functional aspects: productivity, decomposition, energy flow, nutrient cycling",
+              "diagram_title": "Four Pillars of Ecosystem Function",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Productivity\"] --> B[\"Decomposition\"]\n  B --> C[\"Energy Flow\"]\n  C --> D[\"Nutrient Cycling\"]\n  D --> A",
+              "what_to_explain": "These four interconnected processes keep the ecosystem running smoothly like the four wheels of a car.",
+              "timing_and_cue": "Step 3: Connect all four boxes in a continuous loop.",
+              "easy_analogy": "The four main departments of a manufacturing factory: production, waste management, power supply, and raw material recycling.",
+              "search_image_query": "ecosystem functions four pillars",
+              "search_video_query": "animated short video ecosystem functions"
+            },
+            {
+              "concept_title": "Gross Primary Productivity (GPP), Respiration (R), and Net Primary Productivity (NPP)",
+              "diagram_title": "GPP, R and NPP Equation Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Plot showing total biomass generation minus respiratory loss equals net biomass available.",
+              "what_to_explain": "GPP is total earnings, R is tax/expenses, and NPP is your actual savings ready for herbivores.",
+              "timing_and_cue": "Step 4: Draw the mathematical subtraction clearly.",
+              "easy_analogy": "Your monthly salary minus rent and food expenses equals your net savings.",
+              "search_image_query": "GPP minus R equals NPP graph",
+              "search_video_query": "animated short video primary productivity GPP NPP",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      10,
+                      80
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Secondary productivity and biosphere vs ocean productivity contrast",
+              "diagram_title": "Biosphere vs Ocean Productivity Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Land vs Ocean surface area and total NPP contribution.",
+              "what_to_explain": "Oceans cover 70 percent of Earth but contribute only 55 billion tons because of nutrient limitations in deep waters.",
+              "timing_and_cue": "Step 5: Compare land and ocean numbers directly.",
+              "easy_analogy": "A giant open desert versus a small fertile greenhouse.",
+              "search_image_query": "ocean vs land primary productivity table",
+              "search_video_query": "animated short video ocean vs land productivity"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Decomposition & Energy Flow (10% Law)",
+          "description": "Covers Section 12.3 (Decomposition) and Section 12.4 (Energy Flow), including detritus, the five decomposition processes, chemical and climatic regulators, PAR capture (2–10%), GFC vs DFC, food webs, trophic levels, standing crop, and 10% law calculations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Detritus and the five simultaneous steps of decomposition",
+            "Humus properties (dark, amorphous, colloidal, slow microbial degradation) and mineralisation",
+            "Regulation of decomposition rate by detritus chemistry (lignin/chitin vs nitrogen/sugars) and climate",
+            "Photosynthetically Active Radiation (PAR < 50% of sunlight; plants capture 2–10% of PAR)",
+            "Unidirectional energy flow, GFC vs DFC, standing crop, and Lindeman's 10% law"
+          ],
+          "subtopics": [
+            "12.3 Decomposition: Detritus, Fragmentation, Leaching, Catabolism",
+            "Humification & Mineralisation in Soil",
+            "Factors Controlling Rate of Decomposition (Oxygen, Chemical Composition, Temperature, Moisture)",
+            "12.4 Energy Flow: PAR, Thermodynamics (First & Second Law), Producers & Consumers",
+            "Grazing Food Chain (GFC) vs Detritus Food Chain (DFC) and Food Web",
+            "Trophic Levels, Standing Crop (Dry vs Fresh Weight), and 10% Law"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Detritus",
+              "definition": "Dead plant remains such as leaves, bark, flowers and dead remains of animals, including fecal matter, which constitute the raw material for decomposition.",
+              "si_units": "g m⁻² or kg m⁻²"
+            },
+            {
+              "concept": "Fragmentation",
+              "definition": "The breakdown of detritus into smaller particles by detritivores such as earthworms.",
+              "si_units": "Process step (no unit)"
+            },
+            {
+              "concept": "Leaching",
+              "definition": "The process by which water-soluble inorganic nutrients go down into the soil horizon and get precipitated as unavailable salts.",
+              "si_units": "Process step (no unit)"
+            },
+            {
+              "concept": "Catabolism",
+              "definition": "The degradation of detritus into simpler inorganic substances by bacterial and fungal enzymes.",
+              "si_units": "Process step (no unit)"
+            },
+            {
+              "concept": "Humification",
+              "definition": "Accumulation of a dark-coloured amorphous substance called humus that is highly resistant to microbial action, undergoes decomposition at an extremely slow rate, and serves as a colloidal reservoir of nutrients.",
+              "si_units": "Process step (no unit)"
+            },
+            {
+              "concept": "Mineralisation",
+              "definition": "The further degradation of humus by some microbes resulting in the release of inorganic nutrients.",
+              "si_units": "Process step (no unit)"
+            },
+            {
+              "concept": "Photosynthetically Active Radiation (PAR)",
+              "definition": "The portion of incident solar radiation (< 50% of total incident solar radiation) used by plants and photosynthetic bacteria; plants capture only 2–10% of PAR.",
+              "si_units": "% or kcal m⁻² yr⁻¹"
+            },
+            {
+              "concept": "Standing Crop",
+              "definition": "The certain mass of living material (biomass) or number of organisms present at each trophic level in a unit area at a particular time.",
+              "si_units": "g m⁻² or kg m⁻² (dry weight)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking decomposition steps happen strictly one after another in isolation; NCERT emphasises that fragmentation, leaching, and catabolism operate simultaneously on detritus.",
+            "Believing plants capture 2–10% of total incident solar radiation; plants capture 2–10% of PAR, and PAR itself is less than 50% of incident solar radiation (so ~1–5% of total sunlight).",
+            "Assuming GFC carries more energy than DFC in all ecosystems; GFC is the major conduit in aquatic ecosystems, whereas in terrestrial ecosystems a much larger fraction of energy flows through DFC.",
+            "Measuring standing crop in fresh weight rather than dry weight; dry weight is more accurate because fresh weight fluctuates with water content."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "12.4 Energy Flow (PAR Capture Calculation — NCERT Exercise Q5 Link)",
+              "problem": "If total incident solar radiation falling on a terrestrial plant community is 2,000,000 kcal m⁻² yr⁻¹, and PAR constitutes 45% of it while plants capture 5% of PAR, calculate the energy fixed by producers.",
+              "given": "Incident solar radiation = 2,000,000 kcal m⁻² yr⁻¹; PAR = 45% of incident radiation; Plant capture = 5% of PAR",
+              "formula": "PAR = 0.45 × Incident Radiation; Energy fixed = 0.05 × PAR",
+              "substitution": "PAR = 0.45 × 2,000,000 = 900,000 kcal m⁻² yr⁻¹; Energy fixed = 0.05 × 900,000",
+              "calculation": "0.05 × 900,000 = 45,000",
+              "finalAnswer": "45,000",
+              "unit": "kcal m⁻² yr⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Horizontal energy funnel: Total Sunlight (2,000,000 kcal) → PAR < 50% (900,000 kcal) → Captured by Plants 5% of PAR (45,000 kcal)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "12.4 Energy Flow (10% Law Across Trophic Levels — NCERT Exercise Q11)",
+              "problem": "In a grazing food chain (Grass → Goat → Man → Lion), if producers (Grass) have 50,000 J of energy, calculate the energy available at each successive trophic level up to the fourth trophic level using the 10% law.",
+              "given": "Trophic Level 1 (Producer, Grass) = 50,000 J; Transfer efficiency = 10% per trophic step",
+              "formula": "Eₙ = 0.10 × Eₙ₋₁",
+              "substitution": "T2 (Primary consumer, Goat) = 0.10 × 50,000; T3 (Secondary consumer, Man) = 0.10 × 5,000; T4 (Tertiary consumer, Lion) = 0.10 × 500",
+              "calculation": "T2 = 5,000 J; T3 = 500 J; T4 = 50 J",
+              "finalAnswer": "T2 = 5,000 J, T3 = 500 J, T4 = 50 J",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Four-row trophic transfer table showing T1 (50,000 J) → T2 (5,000 J) → T3 (500 J) → T4 (50 J) with 90% heat/respiration loss at each arrow."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercises Q10 (Decomposition Processes and Controlling Factors)",
+              "problem": "Explain why decomposition is faster in a tropical rainforest with sugar-rich leaf litter than in a cold, waterlogged peat bog with lignin-rich litter (NCERT Exercise Q10).",
+              "given": "Decomposition requires O₂; controlled by detritus chemical composition and climatic factors (temperature, soil moisture)",
+              "formula": "Decomposition Rate ∝ (Nitrogen & Sugar content, Warmth, Moisture, O₂) ÷ (Lignin & Chitin content, Cold, Anaerobiosis)",
+              "substitution": "Tropical rainforest: warm + moist + aerobic + water-soluble sugars → rapid microbial enzyme activity. Cold peat bog: low temperature + anaerobiosis + high lignin → microbial inhibition",
+              "calculation": "Faster catabolism and mineralisation in tropical forest; slow build-up of organic matter in cold anaerobic bog",
+              "finalAnswer": "Warm, moist, aerobic conditions and nitrogen/sugar-rich detritus accelerate decomposition, whereas low temperature, anaerobiosis, and lignin/chitin slow it down",
+              "unit": "Process comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Five-step decomposition cycle diagram: Detritus → Fragmentation (earthworm) + Leaching + Catabolism (enzymes) → Humification (humus) → Mineralisation (inorganic nutrients)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Distinguish between Grazing Food Chain (GFC) and Detritus Food Chain (DFC) (NCERT Exercise Q6a).",
+              "answer": "GFC begins with living green plants (producers) and dominates aquatic ecosystems, whereas DFC begins with dead organic matter (detritus) acted upon by saprotrophic decomposers and carries a larger energy fraction in terrestrial ecosystems."
+            },
+            {
+              "question": "Why is the number of trophic levels in a grazing food chain restricted?",
+              "answer": "Because energy transfer follows the 10% law—only 10% of energy is transferred to each successive trophic level while 90% is lost, leaving too little energy to support higher levels."
+            },
+            {
+              "question": "Why is measurement of biomass in terms of dry weight more accurate than fresh weight?",
+              "answer": "Fresh weight varies with seasonal and environmental fluctuations in water content, whereas dry weight measures the actual organic matter independent of moisture."
+            },
+            {
+              "question": "Distinguish between litter and detritus (NCERT Exercise Q6e).",
+              "answer": "Litter consists of freshly fallen dead plant parts (leaves, bark, twigs) on the soil surface, whereas detritus includes all dead plant remains plus dead animal remains and fecal matter undergoing decomposition."
+            },
+            {
+              "question": "How are ecosystems subject to the First and Second Laws of Thermodynamics?",
+              "answer": "First law: solar energy is converted into chemical energy by producers and flows unidirectionally (energy is neither created nor destroyed). Second law: ecosystems need a constant supply of energy to synthesise molecules and counteract increasing disorderliness."
+            }
+          ],
+          "success_criteria": [
+            "Can sequence and define all 5 steps of decomposition and explain humus characteristics.",
+            "Can predict how lignin/chitin vs nitrogen/sugars and temperature/moisture/oxygen alter decomposition rate.",
+            "Can compute energy at any trophic level using the 10% law and contrast GFC vs DFC conduits."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When dry autumn leaves fall in your garden, earthworms and fungi chop them up and dissolve them into rich dark compost just like kitchen organic waste turning into plant fertilizer.",
+            "simple_rule_of_thumb": "Energy flows in one direction only, obeying the 10 percent transfer tax at every level.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Detritus and the five simultaneous steps of decomposition",
+              "diagram_title": "Five Steps of Decomposition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Detritus\"] --> B[\"1. Fragmentation\"]\n  B --> C[\"2. Leaching\"]\n  C --> D[\"3. Catabolism\"]\n  D --> E[\"4. Humification\"]\n  E --> F[\"5. Mineralisation\"]",
+              "what_to_explain": "Decomposition breaks down dead organic matter step-by-step into inorganic minerals that plants can reuse.",
+              "timing_and_cue": "Step 1: List the 5 sequential processes.",
+              "easy_analogy": "Digesting food in stages: chewing, dissolving, enzymatic breakdown, absorption, and excretion.",
+              "search_image_query": "five steps of decomposition flowchart",
+              "search_video_query": "animated short video decomposition steps"
+            },
+            {
+              "concept_title": "Humus properties (dark, amorphous, colloidal, slow microbial degradation) and mineralisation",
+              "diagram_title": "Humus Formation and Mineralisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Humus Accumulation\"] --> B[\"Colloidal Dark Amorphous Layer\"]\n  B --> C[\"Extremely Slow Microbial Action\"]\n  C --> D[\"Mineralisation releases Inorganic Nutrients\"]",
+              "what_to_explain": "Humus acts as a nutrient reservoir in the soil, releasing inorganic ions very slowly over time.",
+              "timing_and_cue": "Step 2: Highlight the colloidal nature of humus.",
+              "easy_analogy": "A slow-release medicine capsule that provides vitamins over several weeks.",
+              "search_image_query": "humus properties soil biology",
+              "search_video_query": "animated short video humification and mineralisation"
+            },
+            {
+              "concept_title": "Regulation of decomposition rate by detritus chemistry (lignin/chitin vs nitrogen/sugars) and climate",
+              "diagram_title": "Factors Affecting Decomposition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"High Lignin and Chitin\"] --> B[\"Slow Decomposition\"]\n  C[\"High Nitrogen and Sugars\"] --> D[\"Fast Decomposition\"]\n  E[\"Warm and Moist Climate\"] --> F[\"Rapid Breakdown\"]\n  G[\"Dry and Cold Climate\"] --> H[\"Delayed Breakdown\"]",
+              "what_to_explain": "Just like wood takes longer to rot than fruit, high lignin content slows down microbial attack.",
+              "timing_and_cue": "Step 3: Contrast chemical inhibitors and climatic boosters.",
+              "easy_analogy": "Stale dry bread versus fresh juicy fruit in summer versus winter.",
+              "search_image_query": "factors affecting decomposition rate",
+              "search_video_query": "animated short video decomposition rate factors"
+            },
+            {
+              "concept_title": "Photosynthetically Active Radiation (PAR < 50% of sunlight; plants capture 2–10% of PAR)",
+              "diagram_title": "Solar Radiation and PAR Capture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Total Sunlight 100 Percent\"] --> B[\"PAR Less than 50 Percent\"]\n  B --> C[\"Plant Capture 2 to 10 Percent of PAR\"]\n  C --> D[\"Gross Primary Productivity\"]",
+              "what_to_explain": "Only a tiny fraction of total incoming sunlight is actually converted into chemical energy by green plants.",
+              "timing_and_cue": "Step 4: Show energy filtering down from total sunlight to PAR.",
+              "easy_analogy": "Earning 100 rupees pocket money but only getting to keep 5 rupees after taxes and expenses.",
+              "search_image_query": "photosynthetically active radiation PAR plants",
+              "search_video_query": "animated short video PAR energy capture"
+            },
+            {
+              "concept_title": "Unidirectional energy flow, GFC vs DFC, standing crop, and Lindeman's 10% law",
+              "diagram_title": "Grazing vs Detritus Food Chain",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Producer Plant\"] --> B[\"Herbivore GFC\"]\n  B --> C[\"Carnivore\"]\n  D[\"Dead Organic Matter\"] --> E[\"Decomposer DFC\"]\n  E --> F[\"Detritivore Predators\"]",
+              "what_to_explain": "Energy flows strictly in one direction from sun to producers to consumers, losing 90 percent at each step.",
+              "timing_and_cue": "Step 5: Draw both GFC and DFC pathways side by side.",
+              "easy_analogy": "A waterfall flowing down mountains; water never flows back up to the peak.",
+              "search_image_query": "grazing food chain vs detritus food chain",
+              "search_video_query": "animated short video lindeman 10 percent law"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Ecological Pyramids & NCERT Exercise Mastery",
+          "description": "Covers Section 12.5 (Ecological Pyramids: Number, Biomass, Energy, Inverted cases, Limitations) and consolidates NCERT Exercises Q1–Q11 with board-level quantitative and conceptual problems.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three types of ecological pyramids: number, biomass, and energy",
+            "Upright vs inverted pyramids (tree number pyramid; marine biomass paradox)",
+            "Ideal pyramid of energy: 1% sunlight → NPP and 10% trophic transfer",
+            "Why the pyramid of energy is always upright and never inverted",
+            "Limitations of ecological pyramids (multiple trophic levels, food web, saprophytes)"
+          ],
+          "subtopics": [
+            "12.5 Ecological Pyramids: Base (Producers) to Apex (Tertiary Consumers)",
+            "Pyramid of Numbers (Grassland Upright vs Single Big Tree Exception)",
+            "Pyramid of Biomass (Terrestrial Upright vs Sea Inverted)",
+            "Pyramid of Energy (Always Upright, 1,000,000 J → 10 J Model)",
+            "Limitations of Ecological Pyramids & Multiple Trophic Levels (Sparrow, Humans)",
+            "Complete Walkthrough of NCERT Exercises Q1–Q11"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ecological Pyramid",
+              "definition": "A graphical representation of food or energy relationships between organisms at different trophic levels, with producers at the broad base and tertiary or top-level consumers at the apex.",
+              "si_units": "Individuals m⁻², kg m⁻², or J m⁻² yr⁻¹"
+            },
+            {
+              "concept": "Pyramid of Numbers",
+              "definition": "An ecological pyramid expressing the number of individual organisms at each trophic level (e.g., ~5,842,000 producers supporting 3 top carnivores in a grassland).",
+              "si_units": "Number of individuals (per unit area)"
+            },
+            {
+              "concept": "Pyramid of Biomass",
+              "definition": "An ecological pyramid representing the total dry weight (standing crop) of organisms at each trophic level.",
+              "si_units": "kg m⁻² or g m⁻² (dry weight)"
+            },
+            {
+              "concept": "Pyramid of Energy",
+              "definition": "An ecological pyramid showing the amount of energy present at each trophic level in a given time or annually per unit area; it is always upright.",
+              "si_units": "J m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking all ecological pyramids are always upright; pyramids of number (big tree supporting many insects) and biomass (sea phytoplankton vs fishes) can be inverted or spindle-shaped.",
+            "Believing a species can belong to only one trophic level; a sparrow is a primary consumer when eating seeds/peas and a secondary consumer when eating insects/worms.",
+            "Assuming saprophytes (decomposers) are shown at the base or top of ecological pyramids; NCERT notes that saprophytes are not given any place in ecological pyramids."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Figure 12.4 (d) Ideal Pyramid of Energy",
+              "problem": "In the ideal pyramid of energy shown in Figure 12.4(d), 1,000,000 J of sunlight is available to primary producers, which convert 1% into NPP. Calculate the energy at each trophic level (P, PC, SC, TC) and the percentage of energy lost at each trophic transfer.",
+              "given": "Incident sunlight = 1,000,000 J; Producer conversion = 1% of sunlight; Trophic transfer = 10% per step",
+              "formula": "P = 0.01 × Sunlight; Next trophic level = 0.10 × Previous trophic level; Loss (%) = [(Eₙ − Eₙ₊₁) ÷ Eₙ] × 100",
+              "substitution": "P = 0.01 × 1,000,000 = 10,000 J; PC = 0.10 × 10,000 = 1,000 J; SC = 0.10 × 1,000 = 100 J; TC = 0.10 × 100 = 10 J",
+              "calculation": "P = 10,000 J; PC = 1,000 J; SC = 100 J; TC = 10 J; Loss at each step = 90%",
+              "finalAnswer": "P = 10,000 J, PC = 1,000 J, SC = 100 J, TC = 10 J (90% lost per transfer)",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Upright 4-tier pyramid of energy: base P = 10,000 J (above 1,000,000 J sunlight label), PC = 1,000 J, SC = 100 J, apex TC = 10 J."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Figure 12.4 (b) & (c) Upright Terrestrial vs Inverted Marine Pyramid of Biomass (NCERT Exercise Q8)",
+              "problem": "Compare the grassland pyramid of biomass (P = 809, PC = 37, SC = 11, TC = 1.5 kg m⁻²) with the sea pyramid of biomass (P = 4, PC = 21 kg m⁻²) and calculate the biomass ratio PC ÷ P in both ecosystems.",
+              "given": "Terrestrial: P = 809 kg m⁻², PC = 37 kg m⁻²; Marine: P = 4 kg m⁻², PC = 21 kg m⁻²",
+              "formula": "Ratio = PC ÷ P",
+              "substitution": "Terrestrial ratio = 37 ÷ 809; Marine ratio = 21 ÷ 4",
+              "calculation": "Terrestrial = 0.0457 (4.57%); Marine = 5.25 (525%, inverted)",
+              "finalAnswer": "Terrestrial PC ÷ P = 0.046 (upright); Marine PC ÷ P = 5.25 (inverted)",
+              "unit": "dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side comparison: left upright biomass pyramid (809 → 37 → 11 → 1.5 kg m⁻²); right inverted marine biomass pyramid (narrow base P = 4 kg m⁻² supporting wide PC = 21 kg m⁻²)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercises Q1–Q5 (NCERT Objective & Short-Answer Drill)",
+              "problem": "Solve NCERT Exercises Q1(a)–(e) and MCQs Q2–Q5 accurately using NCERT Chapter 12 concepts.",
+              "given": "NCERT Exercise Q1 fill-in-the-blanks and Q2–Q5 multiple-choice questions on trophic levels, secondary producers, and PAR",
+              "formula": "Direct NCERT concept mapping",
+              "substitution": "Q1(a) producers/autotrophs; Q1(b) inverted (or spindle-shaped); Q1(c) light/solar radiation (and nutrients); Q1(d) earthworms (and millipedes/woodlice); Q1(e) oceans (hydrosphere); Q2 → (a) Producers; Q3 → (b) Zooplankton; Q4 → (a) Herbivores (or primary consumers); Q5 → (b) 50% (less than 50%)",
+              "calculation": "Verified against Sections 12.1–12.5 of lebo112.pdf",
+              "finalAnswer": "Q1: producers, inverted, light, earthworms, oceans; Q2: (a); Q3: (b); Q4: (a); Q5: (b)",
+              "unit": "NCERT Exercise Key",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Compact two-column reference table mapping NCERT Exercise Q1(a)–(e) and Q2–Q5 to their exact NCERT answers and PDF page references."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "In an ecosystem dominated by a single large tree, what shape does the pyramid of numbers take?",
+              "answer": "It is inverted (or spindle-shaped if large predatory birds are fewer than small insect-eating birds), because one tree supports a large number of herbivorous insects."
+            },
+            {
+              "question": "Why are producers always placed at the base and tertiary consumers at the apex of an ecological pyramid?",
+              "answer": "Producers form the first trophic level (converting solar energy into chemical energy), while tertiary consumers occupy the highest trophic level depending on lower levels for energy."
+            },
+            {
+              "question": "Why does a sparrow represent a limitation of ecological pyramids?",
+              "answer": "A sparrow occupies more than one trophic level simultaneously—primary consumer when eating seeds/fruits/peas and secondary consumer when eating insects/worms—which ecological pyramids cannot represent."
+            },
+            {
+              "question": "Which organisms are omitted from ecological pyramids despite their vital ecological role?",
+              "answer": "Saprophytes (decomposers such as fungi and bacteria) are not given any place in ecological pyramids."
+            },
+            {
+              "question": "In a lake ecosystem, which organisms occupy the first and second trophic levels (NCERT Exercise Q3)?",
+              "answer": "Phytoplankton occupy the first trophic level (producers), and zooplankton occupy the second trophic level (primary consumers)."
+            }
+          ],
+          "success_criteria": [
+            "Can draw and explain upright and inverted pyramids of number and biomass with NCERT data.",
+            "Can justify why the pyramid of energy is always upright and calculate values from sunlight (1% NPP) and 10% law.",
+            "Can state all three NCERT limitations of ecological pyramids and answer Exercises Q1–Q11."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a food pyramid like a wedding cake: massive base at the bottom for guests, narrower middle for family, and a tiny cherry right at the very top for the bride and groom!",
+            "simple_rule_of_thumb": "Energy pyramids are always upright because heat is lost at every single step.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three types of ecological pyramids: number, biomass, and energy",
+              "diagram_title": "Three Ecological Pyramids Overview",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table of Pyramid Types with Unit of Measurement and Upright/Inverted status.",
+              "what_to_explain": "Ecological pyramids can represent number of individuals, total dry biomass, or total energy content.",
+              "timing_and_cue": "Step 1: Summarize the three pyramid categories in a table.",
+              "easy_analogy": "Measuring a cricket team by head count, total body weight, or total match salary.",
+              "search_image_query": "three types of ecological pyramids table",
+              "search_video_query": "animated short video ecological pyramids overview"
+            },
+            {
+              "concept_title": "Upright vs inverted pyramids (tree number pyramid; marine biomass paradox)",
+              "diagram_title": "Inverted Pyramids of Number and Biomass",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Single Tree Base\"] --> B[\n    \"Many Birds\"\n  ]\n  B --> C[\"Parasites on Birds\"]\n  D[\"Small Phytoplankton Biomass\"] --> E[\"Large Zooplankton and Fish Biomass\"]",
+              "what_to_explain": "A single giant tree can support thousands of bird parasites, making the pyramid of numbers inverted!",
+              "timing_and_cue": "Step 2: Illustrate the tree exception and aquatic biomass inversion.",
+              "easy_analogy": "One massive billionaire CEO supporting thousands of company employees.",
+              "search_image_query": "inverted pyramid of biomass phytoplankton zooplankton",
+              "search_video_query": "animated short video inverted ecological pyramids"
+            },
+            {
+              "concept_title": "Ideal pyramid of energy: 1% sunlight → NPP and 10% trophic transfer",
+              "diagram_title": "Pyramid of Energy Flow 1000000J to 10J",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar",
+              "what_to_make": "Bar graph showing exponential energy drop from 1,000,000 J sunlight to 10 J tertiary consumer.",
+              "what_to_explain": "Only 10 percent of energy is passed to the next trophic level while 90 percent is lost as heat during respiration.",
+              "timing_and_cue": "Step 3: Plot the stark drop in energy across four trophic tiers.",
+              "easy_analogy": "Withdrawing money from an ATM where 90 percent tax is deducted at every single window.",
+              "search_image_query": "pyramid of energy 1 million joules",
+              "search_video_query": "animated short video pyramid of energy 10 percent law",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      10
+                    ],
+                    "to": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Why the pyramid of energy is always upright and never inverted",
+              "diagram_title": "Why Energy Pyramid is Always Upright",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Solar Energy Input\"] --> B[\"First Law of Thermodynamics\"]\n  B --> C[\"Second Law: Heat Loss at Every Step\"]\n  C --> D[\"Energy Pyramid is Always Upright\"]",
+              "what_to_explain": "Because energy is irrevocably lost as heat at every transfer, an inverted energy pyramid violates physical laws.",
+              "timing_and_cue": "Step 4: Connect thermodynamics to biological pyramids.",
+              "easy_analogy": "You cannot spend more money than your total income plus savings without going bankrupt.",
+              "search_image_query": "why pyramid of energy is always upright",
+              "search_video_query": "animated short video thermodynamic laws in ecosystem"
+            },
+            {
+              "concept_title": "Limitations of ecological pyramids (multiple trophic levels, food web, saprophytes)",
+              "diagram_title": "Limitations of Ecological Pyramids",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Simple Linear Assumption\"] --> B[\"Ignores Complex Food Webs\"]\n  B --> C[\"Assumes Simple Trophic Levels\"]\n  C --> D[\"Saprophytes and Decomposers Not Given Place\"]",
+              "what_to_explain": "Pyramids fail to accommodate organisms feeding at multiple trophic levels like omnivorous humans or sparrows.",
+              "timing_and_cue": "Step 5: Highlight missing elements like food webs and decomposers.",
+              "easy_analogy": "A strict organization chart that fails when employees work in multiple cross-departmental teams.",
+              "search_image_query": "limitations of ecological pyramids biology",
+              "search_video_query": "animated short video limitations of ecological pyramids"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

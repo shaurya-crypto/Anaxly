@@ -36,6 +36,16 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse
   }
 
+  const rawHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
+    .split(',')[0]
+    .split(':')[0]
+    .trim()
+    .toLowerCase()
+  const appHost = (process.env.NEXT_PUBLIC_APP_HOST || 'app.anaxly.in').trim().toLowerCase()
+  const marketingHost = (process.env.NEXT_PUBLIC_MARKETING_HOST || 'anaxly.in').trim().toLowerCase()
+  const isMarketingHost = rawHost === marketingHost || rawHost === `www.${marketingHost}`
+  const isAppHost = rawHost === appHost
+
   // 2. Bypass API, Auth callbacks, and Admin routes
   if (
     pathname.startsWith('/api') || 
@@ -45,9 +55,17 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse
   }
 
+  // Split marketing landing host (anaxly.in) from app host (app.anaxly.in) in production
+  if (
+    isMarketingHost &&
+    (pathname === '/login' || pathname.startsWith('/onboarding') || pathname.startsWith('/dashboard'))
+  ) {
+    return NextResponse.redirect(new URL(`https://${appHost}${pathname}${request.nextUrl.search}`))
+  }
+
   // 2b. Public marketing pages never redirect based on auth state, so skip the
-  // Supabase round trips entirely (they ran on every visit and every prefetch).
-  if (PUBLIC_PATHS.has(pathname)) {
+  // Supabase round trips entirely (except `/` on app.anaxly.in, which routes to login/dashboard).
+  if (PUBLIC_PATHS.has(pathname) && !(isAppHost && pathname === '/')) {
     return supabaseResponse
   }
 
@@ -123,10 +141,12 @@ export async function updateSession(request: NextRequest) {
   const isOnboardingPage = pathname.startsWith('/onboarding')
   const isDashboardPage = pathname.startsWith('/dashboard')
 
+  const isLandingRootOnAppHost = isAppHost && pathname === '/'
+
   // CASE A: User is NOT authenticated (Not logged in / hasn't signed up)
   if (!user) {
-    // Block /onboarding and /dashboard for unauthenticated users -> redirect to /login
-    if (isOnboardingPage || isDashboardPage) {
+    // Block /onboarding, /dashboard, and app-host `/` for unauthenticated users -> redirect to /login
+    if (isOnboardingPage || isDashboardPage || isLandingRootOnAppHost) {
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       return NextResponse.redirect(url)
@@ -159,16 +179,22 @@ export async function updateSession(request: NextRequest) {
 
   if (isOnboarded) {
     // If sign in is done & already completed onboarding:
-    // Block /onboarding and /login -> redirect to student dashboard
-    if (isOnboardingPage || isLoginPage || pathname === '/dashboard' || pathname === '/dashboard/') {
+    // Block /onboarding, /login, /dashboard, and app-host `/` -> redirect to student dashboard
+    if (
+      isOnboardingPage ||
+      isLoginPage ||
+      isLandingRootOnAppHost ||
+      pathname === '/dashboard' ||
+      pathname === '/dashboard/'
+    ) {
       const url = request.nextUrl.clone()
       url.pathname = `/dashboard/${user.id}`
       return NextResponse.redirect(url)
     }
   } else {
     // User is logged in but hasn't completed onboarding yet:
-    // Block /dashboard and /login -> redirect to /onboarding to finish setup
-    if (isDashboardPage || isLoginPage) {
+    // Block /dashboard, /login, and app-host `/` -> redirect to /onboarding to finish setup
+    if (isDashboardPage || isLoginPage || isLandingRootOnAppHost) {
       const url = request.nextUrl.clone()
       url.pathname = '/onboarding'
       return NextResponse.redirect(url)

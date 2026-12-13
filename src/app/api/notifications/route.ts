@@ -1,0 +1,34 @@
+import { NextResponse } from 'next/server'
+import { createClient } from '@/utils/supabase/server'
+import { buildNotificationsFeed } from '@/lib/notifications/buildNotificationsFeed'
+
+export const dynamic = 'force-dynamic'
+
+export async function GET() {
+  try {
+    const supabase = await createClient()
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser()
+
+    if (error || !user) {
+      return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const payload = await buildNotificationsFeed({
+      id: user.id,
+      email: user.email,
+    })
+
+    return NextResponse.json(payload, {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  } catch (err: any) {
+    console.warn('[Notifications API] Error:', err?.message || err)
+    return NextResponse.json(
+      { ok: false, error: 'Unable to load notifications right now.' },
+      { status: 500 }
+    )
+  }
+}

@@ -86,7 +86,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Ideal Gas Relations))\n    Molar Form\n      PV = μRT (R = 8.314 J mol⁻¹ K⁻¹)\n      Density Form P = ρRT ÷ M₀\n    Molecular Form\n      PV = k_B NT or P = k_B n T\n      k_B = R ÷ N_A = 1.38 × 10⁻²³ J K⁻¹\n    Gas Mixture\n      Dalton's Law: P = P₁ + P₂ + ... = (n₁ + n₂ + ...)k_B T\n    Real Gas Limit\n      Approaches ideal gas at Low Pressure & High Temperature",
               "what_to_explain": "Connect molar R to molecular Boltzmann constant k_B and highlight the low-P, high-T condition for ideal gas behaviour.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a kirana shop ledger tracking total items versus individual loose candies.",
+              "search_image_query": "ideal gas law molecule container",
+              "search_video_query": "animated short video ideal gas equation"
             },
             {
               "concept_title": "Derivation of Kinetic Pressure P = ⅓ n m v̄²",
@@ -96,7 +100,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  C[\"Elastic Wall Hit: Δp_molecule = -2mvₓ -> Momentum to Wall = +2mvₓ\"] --> N[\"Molecules Hitting Area A in Δt = ½ n A vₓ Δt\"]\n  N --> F[\"Total Momentum Q = (2mvₓ)(½ n A vₓ Δt) = n m A vₓ² Δt\"]\n  F --> P[\"Pressure P = Q ÷ (A Δt) = n m v̄ₓ²\"]\n  P -->|\"Isotropic Motion v̄ₓ² = v̄ᵧ² = v̄_z² = ⅓ v̄²\"| R[\"P = ⅓ n m v̄²\"]",
               "what_to_explain": "Walk through the four kinetic-theory steps from a single elastic wall rebound to P = ⅓ n m v̄².",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Trace the collision momentum step by step",
+              "easy_analogy": "Like tennis balls continuously slamming against a practice wall.",
+              "search_image_query": "gas molecule wall collision physics",
+              "search_video_query": "animated short video kinetic pressure derivation"
             },
             {
               "concept_title": "Kinetic Interpretation of Temperature & RMS Speed v_rms",
@@ -106,7 +114,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  K[\"Combine PV = ⅓ N m v̄² and PV = k_B N T\"] --> E[\"Average Translational KE: ½ m v̄² = (3 ÷ 2) k_B T\"]\n  E --> V[\"RMS Speed: v_rms = √(3k_B T ÷ m) = √(3RT ÷ M₀)\"]\n  V --> M[\"At fixed T: Lighter gas moves faster (v_rms ∝ 1 ÷ √M₀)\"]",
               "what_to_explain": "Emphasize that absolute temperature T directly measures average molecular translational KE, while lighter molecules have higher v_rms.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Connect rms speed formula to molar mass",
+              "easy_analogy": "Lighter cricket balls fly faster than heavy medicine balls when thrown with the same energy.",
+              "search_image_query": "root mean square speed temperature graph",
+              "search_video_query": "animated short video rms speed temperature"
             }
           ],
           "textbook_definitions": [
@@ -206,7 +218,12 @@
             "Explain kinetically why pushing a piston inward to compress a gas raises its temperature.",
             "Estimate the average thermal energy of a helium atom at room temperature (27 °C)."
           ],
-          "success_criteria": "Student derives P = ⅓ n m v̄² and computes average thermal energy and v_rms ratios across gases."
+          "success_criteria": "Student derives P = ⅓ n m v̄² and computes average thermal energy and v_rms ratios across gases.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a crowded Delhi metro coach during rush hour, where passengers constantly bounce off the walls and each other. The total shove felt on the doors is like gas pressure in a cylinder, and the frantic speed of people running around represents the temperature!",
+            "simple_rule_of_thumb": "Temperature is just average molecular hustle; pressure is the relentless wall-bashing bombardment.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -233,7 +250,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Equipartition Specific Heats))\n    Monatomic Gas (f = 3)\n      U = (3÷2)RT, C_v = (3÷2)R, C_p = (5÷2)R, γ = 5÷3 = 1.67\n    Rigid Diatomic Gas (f = 5)\n      U = (5÷2)RT, C_v = (5÷2)R, C_p = (7÷2)R, γ = 7÷5 = 1.40\n    Polyatomic Gas (f_vib modes)\n      C_v = (3 + f_vib)R, C_p = (4 + f_vib)R, γ = (4+f_vib)÷(3+f_vib)\n    Crystalline Solid (1 mol)\n      U = 3RT -> Molar Specific Heat C = 3R",
               "what_to_explain": "Drill every row of this equipartition table, emphasizing how each vibrational frequency adds 2 quadratic terms (k_B T) to U.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: List out degrees of freedom for each molecular shape",
+              "easy_analogy": "Sharing a box of sweets equally among family members based on how many rooms they occupy.",
+              "search_image_query": "degrees of freedom equipartition energy",
+              "search_video_query": "animated short video equipartition of energy"
             },
             {
               "concept_title": "Specific Heat Capacities of Monatomic, Diatomic, Polyatomic Gases & Solids",
@@ -243,7 +264,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Diatomic Degrees of Freedom))\n    3 Translational Modes\n      Motion along x, y, z axes (½mvₓ², ½mvᵧ², ½mv_z²)\n    2 Rotational Modes\n      Two axes perpendicular to bond line (½I₁ω₁², ½I₂ω₂²)\n      Rotation along bond axis has negligible I (quantum excluded)\n    Vibrational Mode (High T / CO, Cl₂)\n      Oscillation along bond: KE ½m(dy÷dt)² + PE ½ky² = k_B T",
               "what_to_explain": "Clarify why rotation along the internuclear axis is excluded and why chlorine (Cl₂) has higher C_v than N₂ or O₂ at room temperature.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Contrast translational and rotational axes",
+              "easy_analogy": "Spinning a dumbbell like a baton versus trying to spin it along its handle.",
+              "search_image_query": "diatomic molecule rotation axes physics",
+              "search_video_query": "animated short video diatomic specific heat"
             },
             {
               "concept_title": "Mean Free Path (l = 1 ÷ √2 n π d²) & Collision Frequency",
@@ -253,7 +278,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  M[\"Molecule of Diameter d Moves at Speed v̄\"] --> V[\"Collision Cylinder Volume in Δt = π d² v̄ Δt\"]\n  V --> C[\"Collisions in Δt = n π d² v̄ Δt (n = N ÷ V)\"]\n  C --> T[\"Mean Collision Time τ = 1 ÷ (n π d² v̄)\"]\n  T -->|\"Account for Relative Speed √2 v̄\"| L[\"Mean Free Path l = 1 ÷ (√2 n π d²)\"]",
               "what_to_explain": "Walk through the swept cylinder volume πd²v̄Δt and note the √2 factor from relative molecular velocities.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Trace cylinder sweep volume for free path calculation",
+              "easy_analogy": "Walking blindfolded through a crowded local bazaar without bumping into anyone for a few meters.",
+              "search_image_query": "mean free path collision cylinder gas",
+              "search_video_query": "animated short video mean free path physics"
             }
           ],
           "textbook_definitions": [
@@ -348,7 +377,12 @@
             "How does the mean free path of a gas change if pressure is doubled at constant temperature?",
             "Explain why gas leaking from a cylinder in a kitchen takes noticeable time to reach the other corner of the room despite molecular speeds of ~500 m s⁻¹."
           ],
-          "success_criteria": "Student applies equipartition of energy to calculate C_v, C_p, γ and computes mean free path and collision frequency."
+          "success_criteria": "Student applies equipartition of energy to calculate C_v, C_p, γ and computes mean free path and collision frequency.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a multi-storey hostel room where students can sleep on beds (translational motion), spin around on swivel chairs (rotational motion), or vibrate nervously before exams (vibrational modes). Energy must get distributed equally among all active hobbies!",
+            "simple_rule_of_thumb": "Every independent way energy can be stored gets an equal share of half k_B T.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

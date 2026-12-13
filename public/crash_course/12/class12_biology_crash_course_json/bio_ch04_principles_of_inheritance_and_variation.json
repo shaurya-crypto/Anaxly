@@ -1,0 +1,1222 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Principles of Inheritance and Variation",
+      "session_count": 4,
+      "ncert_pdf_filename": "lebo104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24",
+          "2026-12-25"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Mendelian Crosses & Test Cross",
+          "Incomplete Dominance & Co-dominance",
+          "Dihybrid Cross & Linkage",
+          "Sex Determination Mechanisms",
+          "Pedigree Analysis & Mendelian Disorders",
+          "Chromosomal Disorders (Aneuploidy)"
+        ],
+        "summary_60s": [
+          "Mendel studied 7 contrasting traits in garden pea (14 true-breeding varieties) and formulated the Law of Dominance, Law of Segregation (monohybrid 3:1 phenotypic, 1:2:1 genotypic), and Law of Independent Assortment (dihybrid 9:3:3:1 phenotypic).",
+          "Deviations from simple Mendelian dominance include Incomplete Dominance in Snapdragon (1:2:1 phenotypic and genotypic ratio), Co-dominance and Multiple Alleles in human ABO blood groups (gene I with alleles Iᴬ, Iᴮ, i giving 6 genotypes and 4 phenotypes), Pleiotropy (phenylketonuria, pea starch synthesis), and Polygenic Inheritance (human skin colour, height).",
+          "Sutton and Boveri proposed the Chromosomal Theory of Inheritance, experimentally verified by T.H. Morgan in Drosophila melanogaster, who discovered Linkage (1.3% recombination between y and w; 37.2% between w and m) and whose student Alfred Sturtevant created genetic maps.",
+          "Chromosomal sex determination operates via male heterogamety (XO in grasshopper; XY in humans and Drosophila) or female heterogamety (ZW in birds), while honey bees follow a haplodiploid system (diploid females 32, haploid males 16 by parthenogenesis).",
+          "Mendelian disorders arise from single-gene mutations (X-linked recessive: colour blindness, haemophilia; autosomal recessive: sickle-cell anaemia GAG → GUG, phenylketonuria, thalassemia; autosomal dominant: myotonic dystrophy) and are traced using Pedigree Analysis.",
+          "Chromosomal disorders arise from aneuploidy (gain or loss of chromosomes due to non-disjunction): Down's syndrome (trisomy 21, 47 chromosomes), Klinefelter's syndrome (47, XXY), and Turner's syndrome (45, X0)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A child has blood group O. If the father has blood group A and the mother has blood group B, determine the genotypes of the parents and all possible genotypes and phenotypes of the other offspring.",
+            "answer": "Since the child has blood group O (genotype ii), both parents must contribute one i allele. Therefore, father's genotype is Iᴬi and mother's genotype is Iᴮi. A cross between Iᴬi × Iᴮi produces offspring with genotypes IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), and ii (O) in equal 1:1:1:1 proportion.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for parental genotypes (Iᴬi and Iᴮi); 1 mark for Punnett square or cross; 1 mark for other offspring genotypes (IᴬIᴮ, Iᴬi, Iᴮi)."
+          },
+          {
+            "question": "How does a test cross help determine the genotype of a tall pea plant? Write the expected phenotypic ratios for both possible genotypes.",
+            "answer": "In a test cross, the organism showing a dominant phenotype (tall: TT or Tt) is crossed with a homozygous recessive parent (dwarf: tt). If all F1 progeny are tall, the unknown tall parent is homozygous dominant (TT). If tall and dwarf progeny appear in a 1:1 ratio, the unknown parent is heterozygous (Tt).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for definition of test cross (dominant phenotype × homozygous recessive); 1 mark for TT × tt → 100% tall; 1 mark for Tt × tt → 1:1 tall : dwarf."
+          },
+          {
+            "question": "Distinguish between Thalassemia and Sickle-cell anaemia on the basis of their genetic cause and nature of defect.",
+            "answer": "Sickle-cell anaemia is a qualitative problem of synthesising an incorrectly functioning globin due to a single base substitution (GAG → GUG) at the 6th codon of the β-globin gene (Glu replaced by Val). Thalassemia is a quantitative problem of synthesising too few globin molecules (α-thalassemia by HBA1/HBA2 on chromosome 16; β-thalassemia by HBB on chromosome 11).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for qualitative vs quantitative distinction; 1 mark for molecular defect in sickle-cell anaemia (Glu → Val / GAG → GUG); 1 mark for α/β chain genes in thalassemia."
+          },
+          {
+            "question": "Why did T.H. Morgan observe a deviation from the expected 9:3:3:1 dihybrid F2 ratio in Drosophila crosses? Compare Cross A (y and w) and Cross B (w and m).",
+            "answer": "The genes were located on the same X chromosome and showed physical association called linkage, so parental combinations occurred at much higher frequency than non-parental (recombinant) combinations. In Cross A, y and w were tightly linked with only 1.3% recombination (98.7% parental); in Cross B, w and m were loosely linked with 37.2% recombination (62.8% parental).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for linkage on the same X chromosome; 1 mark for Cross A (y, w: 1.3% recombinant); 1 mark for Cross B (w, m: 37.2% recombinant)."
+          },
+          {
+            "question": "Explain why a male honey bee (drone) has no father and cannot have sons, yet has a grandfather and can have grandsons.",
+            "answer": "Honey bees follow haplodiploid sex determination: unfertilised eggs develop into haploid males (n = 16) by parthenogenesis, so drones have no father. Drones produce sperms by mitosis and fertilise eggs to produce diploid females (2n = 32, queens/workers), not sons. Their daughters can lay unfertilised eggs that develop into haploid grandsons.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for parthenogenesis from unfertilised egg (n = 16, no father); 1 mark for mitotic sperm production yielding only diploid daughters (2n = 32); 1 mark for daughters producing haploid grandsons."
+          },
+          {
+            "question": "State the karyotype and three characteristic symptoms each of Down's syndrome and Klinefelter's syndrome.",
+            "answer": "Down's syndrome (trisomy of chromosome 21, 47 chromosomes): short statured with small round head, furrowed tongue and partially open mouth, broad palm with characteristic palm crease, and retarded physical, psychomotor, and mental development. Klinefelter's syndrome (47, XXY): overall masculine development with feminine development (gynaecomastia), tall stature, and sterility.",
+            "time_limit_sec": 45,
+            "marking_key": "1.5 marks for Down's syndrome (trisomy 21 + symptoms); 1.5 marks for Klinefelter's syndrome (47, XXY + gynaecomastia and sterility)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Principles of Inheritance and Variation\"] --> B[\"Mendel's Laws & Monohybrid Cross\"]\n  A --> C[\"Incomplete Dominance, Co-dominance & Pleiotropy\"]\n  A --> D[\"Dihybrid Cross, Linkage & Polygenic Inheritance\"]\n  A --> E[\"Sex Determination, Pedigree & Genetic Disorders\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Mendel's Laws of Inheritance, Monohybrid Cross & Test Cross",
+          "description": "Covers the foundations of genetics, Mendel's 7 pairs of contrasting traits in Pisum sativum, monohybrid inheritance, Punnett square probability, Law of Dominance, Law of Segregation, and the diagnostic test cross.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Genetics, Inheritance, and Variation (Sahiwal cows as an example of artificial selection)",
+            "Mendel's 7 contrasting characters in garden pea (14 true-breeding varieties studied from 1856 to 1863)",
+            "Factors (genes), alleles, homozygous vs heterozygous, genotype vs phenotype",
+            "Monohybrid cross (TT × tt) yielding 100% Tt tall in F1 and 3:1 phenotypic (1:2:1 genotypic) ratio in F2",
+            "Punnett Square (Reginald C. Punnett) and binomial expansion (1/2 T + 1/2 t)²",
+            "Test cross (dominant phenotype × homozygous recessive parent) to determine unknown genotype",
+            "Law of Dominance and Law of Segregation (purity of gametes)"
+          ],
+          "subtopics": [
+            "4.1 Mendel's Laws of Inheritance",
+            "4.2 Inheritance of One Gene",
+            "4.2.1 Law of Dominance",
+            "4.2.2 Law of Segregation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Inheritance",
+              "definition": "The process by which characters are passed on from parent to progeny; it is the basis of heredity (PDF Page 3).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Variation",
+              "definition": "The degree by which progeny differ from their parents (PDF Page 3).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "True-breeding line",
+              "definition": "A line that, having undergone continuous self-pollination, shows stable trait inheritance and expression for several generations (PDF Page 4).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Genes",
+              "definition": "The units of inheritance (called 'factors' by Mendel) that contain the information required to express a particular trait in an organism (PDF Page 6).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Alleles",
+              "definition": "Genes which code for a pair of contrasting traits, i.e., slightly different forms of the same gene (PDF Page 6).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Test cross",
+              "definition": "A cross in which an organism showing a dominant phenotype (whose genotype is to be determined) is crossed with the homozygous recessive parent instead of self-crossing (PDF Page 8).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Law of Segregation",
+              "definition": "During gamete formation, the factors or alleles of a pair segregate from each other such that a gamete receives only one of the two factors without any blending (PDF Page 9).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Using different letters like T for tall and d for dwarf to represent alleles of the same gene.",
+              "correction": "NCERT explicitly advises using the capital and lower-case of the same alphabetical symbol (T for tall, t for dwarf) so it remains clear that they are alleles of the same gene/character."
+            },
+            {
+              "misconception": "Assuming a 3:1 ratio in F2 means only 4 offspring are produced or that the genotypic ratio is also 3:1.",
+              "correction": "3:1 is the phenotypic ratio (3/4 tall : 1/4 dwarf), whereas the underlying genotypic ratio is 1:2:1 (1/4 TT : 2/4 Tt : 1/4 tt), observable across a large sampling size."
+            },
+            {
+              "misconception": "Thinking the Law of Dominance is universally applicable to all traits.",
+              "correction": "The Law of Dominance explains simple Mendelian traits, but exceptions like incomplete dominance (Snapdragon) and co-dominance (ABO blood groups) occur."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 4.2, Figure 4.4",
+              "pdf_page": 7,
+              "exact_heading": "4.2 INHERITANCE OF ONE GENE",
+              "problem": "Work out Mendel's monohybrid cross between a true-breeding tall pea plant (TT) and a true-breeding dwarf pea plant (tt) up to the F2 generation using a Punnett square and binomial expansion.",
+              "given": "Parental genotypes: Tall = TT (homozygous dominant), Dwarf = tt (homozygous recessive).",
+              "formula": "Binomial expansion for F2 selfing of Tt: (1/2 T + 1/2 t)² = 1/4 TT + 1/2 Tt + 1/4 tt",
+              "substitution": "P gametes: T from TT and t from tt → F1 hybrid = Tt (all Tall). F1 gametes on selfing: 1/2 T and 1/2 t from both pollen and egg.",
+              "calculation": "Punnett square combinations: T × T = TT (1/4); T × t = Tt (1/4); t × T = Tt (1/4); t × t = tt (1/4). Tall plants = 1/4 TT + 2/4 Tt = 3/4. Dwarf plants = 1/4 tt.",
+              "finalAnswer": "F1: 100% Tall (Tt). F2 Phenotypic ratio = 3 Tall : 1 Dwarf; F2 Genotypic ratio = 1 TT : 2 Tt : 1 tt.",
+              "unit": "phenotypic and genotypic ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2 × 2 Punnett square with gametes T and t along top row and left column, yielding boxes TT, Tt, Tt, tt."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 4.2, Figure 4.5 & In-text Question (Page 58)",
+              "pdf_page": 9,
+              "exact_heading": "Figure 4.5 Diagrammatic representation of a test cross",
+              "problem": "Using a Punnett square, find out the nature of offspring of a test cross where violet flower colour (W) is dominant over white flower colour (w). State the ratio obtained and give a general definition of a test cross.",
+              "given": "Dominant phenotype (violet flower) with unknown genotype (WW or Ww) crossed with homozygous recessive parent (white flower, ww).",
+              "formula": "Test cross = Unknown dominant phenotype × Homozygous recessive parent (ww)",
+              "substitution": "Case 1 (WW × ww): Gametes W (from unknown) and w (from recessive). Case 2 (Ww × ww): Gametes W, w (from unknown) and w (from recessive).",
+              "calculation": "Case 1: All 4 boxes in Punnett square = Ww (100% violet). Case 2: 2 boxes = Ww (violet) and 2 boxes = ww (white), giving 1/2 Ww : 1/2 ww.",
+              "finalAnswer": "If all flowers are violet, unknown is homozygous dominant (WW). If half are violet and half are white (1:1 ratio), unknown is heterozygous (Ww).",
+              "unit": "phenotypic and genotypic ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Dual Punnett squares (Figure 4.5) branching from the unknown violet flower '?' to WW (all Ww violet) on the left and Ww (2 Ww violet : 2 ww white) on the right."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q6",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "Using a Punnett Square, workout the distribution of phenotypic features in the first filial generation after a cross between a homozygous female and a heterozygous male for a single locus.",
+              "given": "Female = homozygous (e.g., tt recessive or TT dominant); Male = heterozygous (Tt) for stem height.",
+              "formula": "Cross: Homozygous female (tt or TT) × Heterozygous male (Tt)",
+              "substitution": "Subcase A (tt × Tt): Female gametes = t; Male gametes = T, t. Subcase B (TT × Tt): Female gametes = T; Male gametes = T, t.",
+              "calculation": "Subcase A: Tt (50% Tall) and tt (50% Dwarf) → 1:1 phenotypic and genotypic ratio. Subcase B: TT (50% Tall) and Tt (50% Tall) → 100% Tall phenotype (1 TT : 1 Tt genotypic ratio).",
+              "finalAnswer": "If the female is homozygous recessive (tt), F1 shows 50% dominant (Tall) and 50% recessive (Dwarf) in a 1:1 ratio. If the female is homozygous dominant (TT), 100% of F1 shows the dominant phenotype (50% TT, 50% Tt).",
+              "unit": "phenotypic distribution",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2 × 2 Punnett square comparing tt × Tt (1:1 tall to dwarf) and TT × Tt (all tall)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Mention the advantages of selecting the pea plant (Pisum sativum) for experiments by Mendel (Exercise Q1).",
+              "answer": "Garden pea has distinct, easily observable contrasting traits (e.g., tall/dwarf, round/wrinkled), naturally self-pollinates to produce true-breeding lines, can be easily cross-pollinated artificially (emasculation and transfer of pollen), has a short life cycle, and produces a large number of seeds/progeny in one generation.",
+              "marking_key": "0.5 mark each for 4 valid points: contrasting traits, natural self-pollination/true-breeding, easy artificial hybridisation, short life cycle/large sample size."
+            },
+            {
+              "question": "What would Mendel have got had he self-pollinated a tall F2 plant? (In-text Question, Page 58).",
+              "answer": "If the tall F2 plant was homozygous (TT), self-pollination would produce only tall plants in F3. If the tall F2 plant was heterozygous (Tt), self-pollination would produce tall and dwarf plants in a 3:1 phenotypic ratio (1 TT : 2 Tt : 1 tt).",
+              "marking_key": "1 mark for TT giving 100% tall; 1 mark for Tt giving 3:1 tall to dwarf."
+            },
+            {
+              "question": "Differentiate between (a) Dominance and Recessive, and (b) Homozygous and Heterozygous (Exercise Q2a, b).",
+              "answer": "(a) A dominant allele expresses itself in both homozygous (TT) and heterozygous (Tt) conditions, whereas a recessive allele expresses itself only in the homozygous condition (tt). (b) Homozygous organisms have identical alleles for a gene pair (TT or tt) and produce one type of gamete, whereas heterozygous organisms have dissimilar alleles (Tt) and produce two types of gametes in equal proportion.",
+              "marking_key": "1 mark for dominance vs recessive; 1 mark for homozygous vs heterozygous."
+            }
+          ],
+          "success_criteria": [
+            "List all 7 contrasting traits studied by Mendel in Pisum sativum with their dominant and recessive forms.",
+            "Construct a monohybrid Punnett square and derive the 3:1 phenotypic and 1:2:1 genotypic ratios.",
+            "Design and interpret a test cross to distinguish homozygous dominant from heterozygous individuals.",
+            "State the Law of Dominance and Law of Segregation accurately as per NCERT."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of alleles like two batsmen in a cricket crease where the aggressive captain (dominant allele) takes all the strike while the quiet partner (recessive allele) stands silently at the non-striker end. Only when two quiet partners are left together does the recessive trait finally hit a boundary on the scoreboard.",
+            "simple_rule_of_thumb": "Dominant masks recessive in heterozygous condition; alleles segregate purely during gamete formation.",
+            "board_flow": "Step 1 Visual Punnett Square -> Step 2 Core Rule of Segregation -> Step 3 Example Check on Pea Plant Height"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Genetics, Inheritance, and Variation (Sahiwal cows as an example of artificial selection)",
+              "diagram_title": "Artificial Selection in Sahiwal Cows",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Wild Ancestor Cattle\"] --> B[\"Selective Breeding by Farmers\"]\n  B --> C[\"High Milk Yield Sahiwal Cows\"]",
+              "what_to_explain": "Notice how human selection over generations accumulates desirable traits like high milk yield in Sahiwal cows.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Like breeding the fastest racehorses from champion stables over decades.",
+              "search_image_query": "Sahiwal cow cattle breed",
+              "search_video_query": "animated short video artificial selection genetics"
+            },
+            {
+              "concept_title": "Mendel's 7 contrasting characters in garden pea (14 true-breeding varieties studied from 1856 to 1863)",
+              "diagram_title": "Mendel's Seven Contrasting Pea Traits",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Character | Dominant Trait | Recessive Trait\nStem height | Tall | Dwarf\nFlower color | Violet | White\nSeed shape | Round | Wrinkled",
+              "what_to_explain": "Mendel carefully picked seven distinct pairs of contrasting traits in the garden pea.",
+              "timing_and_cue": "Step 1: Present table to show clear contrasting characters.",
+              "easy_analogy": "Like categorizing smartphones by screen size, battery capacity, and camera megapixel count.",
+              "search_image_query": "Mendel 7 contrasting traits garden pea",
+              "search_video_query": "animated short video Mendels pea plant experiments"
+            },
+            {
+              "concept_title": "Factors (genes), alleles, homozygous vs heterozygous, genotype vs phenotype",
+              "diagram_title": "Genotype vs Phenotype Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Genotype Tt\"] --> B[\"Expression in Environment\"]\n  B --> C[\"Phenotype Tall Plant\"]",
+              "what_to_explain": "Genotype is the internal genetic recipe, whereas phenotype is what you actually see outside.",
+              "timing_and_cue": "Step 1: Contrast internal blueprint with external appearance.",
+              "easy_analogy": "Genotype is the software code, phenotype is the app screen you touch.",
+              "search_image_query": "genotype vs phenotype diagram",
+              "search_video_query": "animated short video genotype and phenotype difference"
+            },
+            {
+              "concept_title": "Monohybrid cross (TT × tt) yielding 100% Tt tall in F1 and 3:1 phenotypic (1:2:1 genotypic) ratio in F2",
+              "diagram_title": "Monohybrid Cross Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Parent Generation: TT x tt\"] --> B[\"F1 Generation: 100% Tt Tall\"]\n  B --> C[\"F2 Generation: 3 Tall : 1 Dwarf\"]",
+              "what_to_explain": "The recessive dwarf trait hides in F1 but reappears neatly in the F2 generation.",
+              "timing_and_cue": "Step 1: Trace gametes down to F2 generation.",
+              "easy_analogy": "Like mixing blue and yellow paints to get green, then separating them back out.",
+              "search_image_query": "monohybrid cross Punnett square",
+              "search_video_query": "animated short video monohybrid cross"
+            },
+            {
+              "concept_title": "Punnett Square (Reginald C. Punnett) and binomial expansion (1/2 T + 1/2 t)²",
+              "diagram_title": "Punnett Square Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Gametes | 1/2 T | 1/2 t\n1/2 T | TT (1/4) | Tt (1/4)\n1/2 t | Tt (1/4) | tt (1/4)",
+              "what_to_explain": "The Punnett square acts like a multiplication grid to calculate all possible fertilization outcomes.",
+              "timing_and_cue": "Step 1: Fill grid row by column.",
+              "easy_analogy": "Like calculating coin toss probability heads and tails grid.",
+              "search_image_query": "Punnett square calculation grid",
+              "search_video_query": "animated short video Punnett square probability"
+            },
+            {
+              "concept_title": "Test cross (dominant phenotype × homozygous recessive parent) to determine unknown genotype",
+              "diagram_title": "Test Cross Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Unknown Tall (TT or Tt)\"] --> B[\"Cross with homozygous recessive (tt)\"]\n  B --> C[\"All Tall = TT\"] \n  B --> D[\"1 Tall : 1 Dwarf = Tt\"]",
+              "what_to_explain": "We cross the mystery plant with a pure recessive tester to reveal its hidden genetic makeup.",
+              "timing_and_cue": "Step 1: Show both possible outcomes of the test cross.",
+              "easy_analogy": "Like checking a suspect's fingerprint against a known criminal database.",
+              "search_image_query": "test cross genetics diagram",
+              "search_video_query": "animated short video test cross genetics"
+            },
+            {
+              "concept_title": "Law of Dominance and Law of Segregation (purity of gametes)",
+              "diagram_title": "Law of Segregation Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Heterozygote Tt\"] --> B[\"Meiosis occurs\"]\n  B --> C[\"Gamete T (50%)\"]\n  B --> D[\"Gamete t (50%)\"]",
+              "what_to_explain": "Alleles never blend; they separate cleanly during gamete formation so each gamete gets only one allele.",
+              "timing_and_cue": "Step 1: Emphasize purity of gametes during meiosis.",
+              "easy_analogy": "Like sorting mixed marbles back into separate bags before playing.",
+              "search_image_query": "law of segregation meiosis diagram",
+              "search_video_query": "animated short video law of segregation"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Incomplete Dominance, Co-dominance, Multiple Alleles & Pleiotropy",
+          "description": "Examines non-Mendelian single-gene inheritance patterns: incomplete dominance in Snapdragon, the enzymatic basis of dominance, co-dominance and multiple alleles in human ABO blood groups, and pleiotropy in pea starch synthesis and phenylketonuria.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Incomplete dominance in Snapdragon (Antirrhinum sp.): F1 pink (Rr) and F2 1 Red (RR) : 2 Pink (Rr) : 1 White (rr)",
+            "Concept of dominance: normal allele produces functional enzyme; modified allele produces normal/less efficient, non-functional, or no enzyme",
+            "Co-dominance in ABO blood groups: both Iᴬ and Iᴮ express their own surface sugar polymers when present together (IᴬIᴮ)",
+            "Multiple alleles: 3 alleles (Iᴬ, Iᴮ, i) in a population yielding 6 genotypes and 4 phenotypes (A, B, AB, O)",
+            "Single gene producing multiple effects (Pleiotropy): starch synthesis in pea seeds (B/b alleles) and phenylketonuria (phenylalanine hydroxylase mutation)"
+          ],
+          "subtopics": [
+            "4.2.2.1 Incomplete Dominance",
+            "Explanation of the Concept of Dominance",
+            "4.2.2.2 Co-dominance and Multiple Alleles",
+            "4.5 Pleiotropy"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Incomplete dominance",
+              "definition": "A phenomenon where the F1 heterozygote has a phenotype that does not resemble either of the two parents and is in between the two, changing the F2 phenotypic ratio from 3:1 to 1:2:1 (PDF Page 10).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Co-dominance",
+              "definition": "A phenomenon in which the F1 generation resembles both parents because both alleles express themselves fully and independently when present together (PDF Page 11).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Multiple alleles",
+              "definition": "The presence of more than two alleles governing the same character in a population, even though an individual diploid organism possesses only two alleles (PDF Page 12).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Pleiotropy",
+              "definition": "The phenomenon in which a single gene exhibits multiple phenotypic expressions, usually due to its effect on metabolic pathways contributing to different phenotypes (PDF Page 19).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "In incomplete dominance, the alleles blend permanently so parental phenotypes cannot be recovered in F2.",
+              "correction": "Alleles never blend; only the F1 phenotype is intermediate (pink). In F2, parental red (RR) and white (rr) phenotypes are recovered in a 1:2:1 ratio."
+            },
+            {
+              "misconception": "A single individual can carry all three alleles of the ABO blood group gene I.",
+              "correction": "Because humans are diploid, an individual carries any two of the three alleles (Iᴬ, Iᴮ, i). Multiple alleles are observed only in population studies."
+            },
+            {
+              "misconception": "The B/b gene in pea seeds shows complete dominance for every phenotype it controls.",
+              "correction": "While B is completely dominant over b for seed shape (BB and Bb are round, bb is wrinkled), Bb produces intermediate-sized starch grains, showing incomplete dominance for starch grain size."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 4.2.2.1, Figure 4.6 & Exercise Q13(b)",
+              "pdf_page": 10,
+              "exact_heading": "4.2.2.1 Incomplete Dominance",
+              "problem": "Trace the inheritance of flower colour in Snapdragon (Antirrhinum sp.) when a true-breeding red-flowered plant (RR) is crossed with a true-breeding white-flowered plant (rr) up to the F2 generation.",
+              "given": "P1: Red-flowered (RR); P2: White-flowered (rr). R is incompletely dominant over r.",
+              "formula": "F1 = Rr (Pink); F2 selfing (Rr × Rr) → 1 RR : 2 Rr : 1 rr",
+              "substitution": "P gametes: R and r → F1 = Rr (all Pink). F1 gametes on self-pollination: R, r (female) × R, r (male).",
+              "calculation": "F2 Punnett square: R × R = RR (1/4 Red); R × r = Rr (1/4 Pink); r × R = Rr (1/4 Pink); r × r = rr (1/4 White).",
+              "finalAnswer": "F1: All Pink (Rr). F2 Phenotypic ratio = 1 Red : 2 Pink : 1 White; F2 Genotypic ratio = 1 RR : 2 Rr : 1 rr.",
+              "unit": "phenotypic and genotypic ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2 × 2 Punnett square for Rr × Rr showing 1 RR (Red), 2 Rr (Pink), and 1 rr (White)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q12 & Table 4.2",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "A child has blood group O. If the father has blood group A and mother blood group B, work out the genotypes of the parents and the possible genotypes of the other offsprings.",
+              "given": "Father's phenotype = Blood group A; Mother's phenotype = Blood group B; Child's phenotype = Blood group O (genotype ii).",
+              "formula": "ABO gene I has alleles Iᴬ, Iᴮ (co-dominant) and i (recessive).",
+              "substitution": "Since the child is ii, each parent must contribute one i allele. Hence Father = Iᴬi and Mother = Iᴮi.",
+              "calculation": "Punnett square of Iᴬi × Iᴮi: Father's gametes (Iᴬ, i) × Mother's gametes (Iᴮ, i) → IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O) in 1:1:1:1 ratio.",
+              "finalAnswer": "Parental genotypes: Father Iᴬi, Mother Iᴮi. Possible genotypes of other offspring: IᴬIᴮ (group AB), Iᴬi (group A), and Iᴮi (group B).",
+              "unit": "genotypes and blood group phenotypes",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2 × 2 Punnett square with gametes Iᴬ, i on top and Iᴮ, i on the side, yielding IᴬIᴮ, Iᴬi, Iᴮi, ii."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 4.2.2.2, In-text Question (Page 61)",
+              "pdf_page": 11,
+              "exact_heading": "4.2.2.2 Co-dominance",
+              "problem": "Since there are three different alleles (Iᴬ, Iᴮ, and i) of gene I in the human population, there are six different genotypes. How many phenotypes are possible?",
+              "given": "Six genotypes: IᴬIᴬ, Iᴬi, IᴮIᴮ, Iᴮi, IᴬIᴮ, ii. Dominance: Iᴬ and Iᴮ are completely dominant over i, and co-dominant with each other.",
+              "formula": "Phenotypic grouping based on sugar polymers on RBC plasma membrane.",
+              "substitution": "IᴬIᴬ and Iᴬi → Sugar A; IᴮIᴮ and Iᴮi → Sugar B; IᴬIᴮ → Both Sugar A and B; ii → No sugar.",
+              "calculation": "Count of distinct phenotypes = 4 (Blood groups A, B, AB, and O).",
+              "finalAnswer": "4 phenotypes are possible (Blood groups A, B, AB, and O) from the 6 genotypes.",
+              "unit": "phenotypes",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Mapping table linking 6 genotypes (IᴬIᴬ, Iᴬi → A; IᴮIᴮ, Iᴮi → B; IᴬIᴮ → AB; ii → O) to 4 phenotypes."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Explain the concept of dominance on the basis of enzyme production by unmodified and modified alleles.",
+              "answer": "An unmodified (normal) allele produces a functional enzyme needed to transform substrate S. A modified allele may produce (i) a normal/less efficient enzyme (equivalent to unmodified, same phenotype), (ii) a non-functional enzyme, or (iii) no enzyme at all. In cases (ii) and (iii), the phenotype depends solely on the unmodified dominant allele, while the modified allele acts as recessive.",
+              "marking_key": "1 mark for unmodified allele function; 1 mark for the 3 theoretical outcomes of the modified allele; 1 mark for why modified allele is recessive in (ii) and (iii)."
+            },
+            {
+              "question": "How does starch synthesis in pea seeds demonstrate that dominance is not an autonomous feature of a gene?",
+              "answer": "Starch synthesis in pea seeds is controlled by one gene with alleles B and b. BB homozygotes produce large starch grains and round seeds; bb homozygotes produce small starch grains and wrinkled seeds. Heterozygotes (Bb) produce round seeds (so B appears dominant for seed shape) but intermediate-sized starch grains (showing incomplete dominance for grain size). Thus, dominance depends on the phenotype examined.",
+              "marking_key": "1 mark for BB/bb phenotypes; 1 mark for Bb showing round seeds (dominance) vs intermediate starch grains (incomplete dominance); 1 mark for conclusion."
+            },
+            {
+              "question": "Why is phenylketonuria cited as an example of pleiotropy?",
+              "answer": "Phenylketonuria is caused by a mutation in a single gene coding for the enzyme phenylalanine hydroxylase. This single-gene defect disrupts the metabolic pathway, resulting in multiple phenotypic expressions: mental retardation and reduced hair and skin pigmentation.",
+              "marking_key": "1 mark for single gene/enzyme (phenylalanine hydroxylase); 1 mark for multiple phenotypic effects (mental retardation + reduced pigmentation)."
+            }
+          ],
+          "success_criteria": [
+            "Explain incomplete dominance using Snapdragon (Antirrhinum sp.) with exact F1 and F2 ratios.",
+            "Explain co-dominance and multiple allelism using human ABO blood grouping (6 genotypes, 4 phenotypes).",
+            "Account for dominance/recessiveness using the enzyme-transformation model.",
+            "Distinguish pleiotropy from single-trait inheritance using pea starch synthesis and phenylketonuria."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine mixing red and white paint in a bucket to get soft pink instead of red overpowering white—that is incomplete dominance, where neither allele can fully boss the other around.",
+            "simple_rule_of_thumb": "Incomplete dominance gives blended phenotype; co-dominance expresses both alleles fully side-by-side.",
+            "board_flow": "Step 1 Snapdragon Visual -> Step 2 Enzyme Activity Rule -> Step 3 Blood Group Co-dominance Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Incomplete dominance in Snapdragon (Antirrhinum sp.): F1 pink (Rr) and F2 1 Red (RR) : 2 Pink (Rr) : 1 White (rr)",
+              "diagram_title": "Incomplete Dominance in Snapdragon",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Red RR x White rr\"] --> B[\"F1 Pink Rr\"]\n  B --> C[\"F2: 1 Red (RR) : 2 Pink (Rr) : 1 White (rr)\"]",
+              "what_to_explain": "Notice how the heterozygous flower turns pink because red pigment production is halved.",
+              "timing_and_cue": "Step 1: Highlight intermediate pink phenotype in F1.",
+              "easy_analogy": "Mixing black and white coffee creamer to get light brown.",
+              "search_image_query": "incomplete dominance snapdragon flower",
+              "search_video_query": "animated short video incomplete dominance"
+            },
+            {
+              "concept_title": "Concept of dominance: normal allele produces functional enzyme; modified allele produces normal/less efficient, non-functional, or no enzyme",
+              "diagram_title": "Enzymatic Basis of Dominance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Normal Allele\"] --> B[\"Functional Enzyme -> Substrate Converted\"]\n  C[\"Modified Allele\"] --> D[\"Non-functional Enzyme -> No Product\"]",
+              "what_to_explain": "Dominance is all about molecular efficiency—whether the enzyme successfully manufactures the trait substrate.",
+              "timing_and_cue": "Step 1: Contrast functional vs non-functional enzyme production.",
+              "easy_analogy": "Like a master chef baking a perfect cake versus a broken oven burning the batter.",
+              "search_image_query": "enzyme basis of dominance flowchart",
+              "search_video_query": "animated short video enzyme basis of dominance"
+            },
+            {
+              "concept_title": "Co-dominance in ABO blood groups: both Iᴬ and Iᴮ express their own surface sugar polymers when present together (IᴬIᴮ)",
+              "diagram_title": "Co-dominance in ABO Blood Groups",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Genotype | RBC Surface Antigen | Blood Type\nIᴬIᴬ or Iᴬi | Antigen A | A\nIᴮIᴮ or Iᴮi | Antigen B | B\nIᴬIᴮ | Antigens A and B | AB",
+              "what_to_explain": "In AB blood type, both sugar polymers sit proudly on the red blood cell surface without hiding each other.",
+              "timing_and_cue": "Step 1: Show dual antigen expression on RBC membrane.",
+              "easy_analogy": "Wearing a striped jersey with both team colors instead of one.",
+              "search_image_query": "codominance ABO blood group red blood cell",
+              "search_video_query": "animated short video codominance blood groups"
+            },
+            {
+              "concept_title": "Multiple alleles: 3 alleles (Iᴬ, Iᴮ, i) in a population yielding 6 genotypes and 4 phenotypes (A, B, AB, O)",
+              "diagram_title": "Multiple Alleles Combinations",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Allele Pair 1 | Allele Pair 2 | Resulting Genotype | Phenotype\nIᴬ | Iᴬ | IᴬIᴬ | Type A\nIᴬ | Iᴮ | IᴬIᴮ | Type AB\ni | i | ii | Type O",
+              "what_to_explain": "While an individual carries only two alleles, the wider human population hosts three distinct alleles for this gene.",
+              "timing_and_cue": "Step 1: List out population allele variations.",
+              "easy_analogy": "Like an ice cream parlor offering three syrup flavors that combine in various shakes.",
+              "search_image_query": "multiple alleles human blood types table",
+              "search_video_query": "animated short video multiple alleles"
+            },
+            {
+              "concept_title": "Single gene producing multiple effects (Pleiotropy): starch synthesis in pea seeds (B/b alleles) and phenylketonuria (phenylalanine hydroxylase mutation)",
+              "diagram_title": "Pleiotropic Effects in Starch Synthesis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Gene B allele\"] --> B[\"Large Starch Grain Formation\"]\n  A --> C[\"Round Seed Phenotype\"]\n  D[\"Gene b allele\"] --> E[\"Smaller Starch Grains\"]\n  D --> F[\"Wrinkled Seed Phenotype\"]",
+              "what_to_explain": "One master gene controls starch grain size, which cascades into determining both seed shape and starch content.",
+              "timing_and_cue": "Step 1: Trace single gene divergence into multiple phenotypic results.",
+              "easy_analogy": "Like a master electrical switch in a home that controls both fan speed and lights.",
+              "search_image_query": "pleiotropy starch synthesis pea seeds",
+              "search_video_query": "animated short video pleiotropy genetics"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Dihybrid Cross, Chromosomal Theory, Linkage & Polygenic Inheritance",
+          "description": "Covers two-gene inheritance, Law of Independent Assortment, Chromosomal Theory of Inheritance (Sutton & Boveri), T.H. Morgan's Drosophila linkage and recombination experiments, Alfred Sturtevant's gene mapping, and polygenic inheritance.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dihybrid cross (RRYY × rryy → F1 RrYy) yielding F2 9:3:3:1 phenotypic ratio and 1:2:1:2:4:2:1:2:1 genotypic ratio",
+            "Law of Independent Assortment: segregation of one pair of characters is independent of the other",
+            "Reasons Mendel's work remained unrecognised until 1900; rediscovery by de Vries, Correns, and von Tschermak",
+            "Chromosomal Theory of Inheritance (Walter Sutton & Theodore Boveri, 1902): parallelism between chromosomes and genes",
+            "T.H. Morgan's Drosophila melanogaster experiments: linkage (physical association) vs recombination (non-parental combinations)",
+            "Tightly linked genes (y and w: 1.3% recombination) vs loosely linked genes (w and m: 37.2% recombination); Alfred Sturtevant's genetic mapping",
+            "Polygenic inheritance: traits controlled by 3 or more genes with additive allelic effects and environmental influence (human height, skin colour AABBCC to aabbcc)"
+          ],
+          "subtopics": [
+            "4.3 Inheritance of Two Genes & 4.3.1 Law of Independent Assortment",
+            "4.3.2 Chromosomal Theory of Inheritance",
+            "4.3.3 Linkage and Recombination",
+            "4.4 Polygenic Inheritance"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dihybrid cross",
+              "definition": "A cross between two parents differing in two pairs of contrasting traits, such as round yellow (RRYY) and wrinkled green (rryy) pea seeds (PDF Page 12, 14).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Law of Independent Assortment",
+              "definition": "When two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair of characters (PDF Page 14).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Chromosomal Theory of Inheritance",
+              "definition": "The synthesis by Walter Sutton and Theodore Boveri uniting the knowledge of chromosomal segregation during meiosis with Mendelian principles of inheritance (PDF Page 15, 17).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Linkage",
+              "definition": "The physical association of two or more genes located on the same chromosome, resulting in a higher proportion of parental gene combinations (PDF Page 17).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Recombination",
+              "definition": "The generation of non-parental gene combinations during sexual reproduction (PDF Page 17).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Polygenic traits",
+              "definition": "Traits controlled by three or more genes where the phenotype reflects the additive contribution of each allele and is also influenced by the environment (PDF Page 19).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "The F2 genotypic ratio of a dihybrid cross is 9:3:3:1.",
+              "correction": "9:3:3:1 is the F2 phenotypic ratio (4 phenotypes). The F2 genotypic ratio across the 16 Punnett square boxes has 9 distinct genotypes in the ratio 1:2:1:2:4:2:1:2:1."
+            },
+            {
+              "misconception": "Independent assortment applies even to genes located close together on the same chromosome.",
+              "correction": "Independent assortment holds true for genes on different chromosomes or far apart on the same chromosome; linked genes on the same chromosome deviate from 9:3:3:1."
+            },
+            {
+              "misconception": "Higher recombination frequency means genes are closer together on a chromosome.",
+              "correction": "Recombination frequency is directly proportional to the distance between genes: tightly linked (close) genes show low recombination (e.g., y and w = 1.3%), while loosely linked (distant) genes show higher recombination (e.g., w and m = 37.2%)."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 4.3.1, In-text Question (Page 64)",
+              "pdf_page": 14,
+              "exact_heading": "4.3.1 Law of Independent Assortment",
+              "problem": "From the F2 dihybrid cross (RrYy × RrYy) Punnett square of 16 squares, work out the number of different genotypes and phenotypes, their genotypic ratio, and state whether the genotypic ratio is also 9:3:3:1.",
+              "given": "F1 dihybrid = RrYy producing 4 equal gamete types: RY, Ry, rY, ry (1/4 each).",
+              "formula": "(1 RR : 2 Rr : 1 rr) × (1 YY : 2 Yy : 1 yy)",
+              "substitution": "Multiply the two independent monohybrid genotypic ratios across the 16 squares.",
+              "calculation": "Round Yellow (9): 1 RRYY, 2 RRYy, 2 RrYY, 4 RrYy. Round Green (3): 1 RRyy, 2 Rryy. Wrinkled Yellow (3): 1 rrYY, 2 rrYy. Wrinkled Green (1): 1 rryy.",
+              "finalAnswer": "9 different genotypes and 4 different phenotypes are formed. Genotypic ratio = 1:2:1:2:4:2:1:2:1, which is NOT 9:3:3:1.",
+              "unit": "genotypic and phenotypic count and ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4 × 4 Punnett square (Figure 4.7) grouping the 16 squares into 9 distinct genotypes and 4 phenotypes."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q3",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "A diploid organism is heterozygous for 4 loci, how many types of gametes can be produced?",
+              "given": "Number of heterozygous loci, n = 4 (assuming independent assortment).",
+              "formula": "Number of types of gametes = 2ⁿ",
+              "substitution": "n = 4 → 2⁴",
+              "calculation": "2 × 2 × 2 × 2 = 16",
+              "finalAnswer": "16 types of gametes can be produced.",
+              "unit": "types of gametes",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Forked-line branching diagram doubling at each of the 4 heterozygous loci (2 × 2 × 2 × 2 = 16)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q7",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "When a cross is made between tall plant with yellow seeds (TtYy) and tall plant with green seed (Ttyy), what proportions of phenotype in the offspring could be expected to be (a) tall and green, and (b) dwarf and green?",
+              "given": "Parent 1 = TtYy (Tall, Yellow); Parent 2 = Ttyy (Tall, Green). Tall (T) is dominant over dwarf (t); Yellow (Y) is dominant over green (y).",
+              "formula": "Combine independent monohybrid probabilities: P(Tall, Green) = P(Tall) × P(Green); P(Dwarf, Green) = P(Dwarf) × P(Green).",
+              "substitution": "For height (Tt × Tt): 3/4 Tall (TT, Tt, Tt) and 1/4 Dwarf (tt). For seed colour (Yy × yy): 1/2 Yellow (Yy) and 1/2 Green (yy).",
+              "calculation": "(a) Tall and green = 3/4 × 1/2 = 3/8 (37.5%). (b) Dwarf and green = 1/4 × 1/2 = 1/8 (12.5%). Alternatively, 4 gametes (TY, Ty, tY, ty) × 2 gametes (Ty, ty) = 8 boxes: 3 Tall Green (TTyy, Ttyy, Ttyy) and 1 Dwarf Green (ttyy).",
+              "finalAnswer": "(a) Tall and green = 3/8; (b) Dwarf and green = 1/8.",
+              "unit": "proportion of offspring",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4 × 2 Punnett square (8 boxes) with TY, Ty, tY, ty across top and Ty, ty down the side."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q8",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "Two heterozygous parents are crossed. If the two loci are linked what would be the distribution of phenotypic features in F1 generation for a dihybrid cross?",
+              "given": "Two dihybrid heterozygous parents (e.g., AaBb × AaBb) where loci A and B are linked on the same chromosome.",
+              "formula": "Linked genes deviate from independent assortment (9:3:3:1) and favour parental combinations.",
+              "substitution": "If completely linked, only parental gametes (e.g., AB and ab) are formed, mimicking a monohybrid cross (3:1). If incompletely linked (with crossing over), parental phenotypes appear in much higher proportion than recombinant (non-parental) phenotypes.",
+              "calculation": "Parental combinations >> Non-parental (recombinant) combinations; the exact ratio depends on the strength of linkage (distance between the two loci).",
+              "finalAnswer": "The phenotypic distribution deviates significantly from 9:3:3:1: parental phenotypes will be produced in a much higher proportion than non-parental (recombinant) phenotypes (or 3:1 if completely linked).",
+              "unit": "phenotypic distribution",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison of expected 9:3:3:1 independent ratio versus Morgan's linkage bars showing high parental vs low recombinant frequencies."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why did Mendel's work on inheritance remain unrecognised until 1900?",
+              "answer": "(i) Communication was difficult so his work was not widely publicised; (ii) his concept of discrete, non-blending factors (genes) was not accepted as an explanation for continuous natural variation; (iii) his use of mathematics and statistical analysis in biology was new and unacceptable to contemporaries; (iv) he could not provide physical proof of the existence or composition of factors.",
+              "marking_key": "0.5 mark for each of the 4 NCERT reasons."
+            },
+            {
+              "question": "Why did T.H. Morgan select Drosophila melanogaster for his genetic experiments? (Exercise Q9).",
+              "answer": "Drosophila melanogaster can be grown on simple synthetic medium in the laboratory, completes its life cycle in about two weeks, produces a large number of progeny from a single mating, shows clear sexual dimorphism (males and females are easily distinguishable), and has many hereditary variations visible under low-power microscopes.",
+              "marking_key": "0.5 mark each for 4 valid NCERT points (simple medium, 2-week life cycle, large progeny, clear sex differentiation/visible variations)."
+            },
+            {
+              "question": "Explain polygenic inheritance with the example of human skin colour.",
+              "answer": "Human skin colour is controlled by three genes A, B, and C, where dominant alleles (A, B, C) produce dark skin and recessive alleles (a, b, c) produce light skin. Each allele has an additive effect: AABBCC gives the darkest skin, aabbcc gives the lightest skin, and a genotype with 3 dominant and 3 recessive alleles (e.g., AaBbCc) gives intermediate skin colour, along with environmental influence.",
+              "marking_key": "1 mark for 3-gene control and additive effect; 1 mark for AABBCC, aabbcc, and intermediate genotypes."
+            }
+          ],
+          "success_criteria": [
+            "Derive the 9:3:3:1 phenotypic ratio and 1:2:1:2:4:2:1:2:1 genotypic ratio of a dihybrid cross.",
+            "Calculate gamete types using 2ⁿ and solve modified dihybrid crosses like TtYy × Ttyy.",
+            "Explain the Chromosomal Theory of Inheritance and how Morgan's Drosophila crosses proved linkage and recombination.",
+            "Distinguish polygenic inheritance (additive alleles, continuous gradient) from Mendelian traits."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Picture two friends holding hands tightly on a roller coaster (linked genes) versus two strangers sitting in different rows who can swap seats easily (unlinked genes crossing over).",
+            "simple_rule_of_thumb": "Genes close together on a chromosome stay linked; genes far apart recombine frequently.",
+            "board_flow": "Step 1 Dihybrid Matrix -> Step 2 Crossing Over Visual -> Step 3 Polygenic Additive Scale"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Dihybrid cross (RRYY × rryy → F1 RrYy) yielding F2 9:3:3:1 phenotypic ratio and 1:2:1:2:4:2:1:2:1 genotypic ratio",
+              "diagram_title": "Dihybrid Cross 9:3:3:1 Ratio",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Phenotype Category | Proportion | Description\nRound Yellow | 9/16 | Dominant for both traits\nRound Green | 3/16 | Round seed, green pod color\nWrinkled Yellow | 3/16 | Wrinkled seed, yellow color\nWrinkled Green | 1/16 | Recessive for both traits",
+              "what_to_explain": "Independent assortment of two gene pairs produces the classic 9:3:3:1 ratio in the F2 generation.",
+              "timing_and_cue": "Step 1: Break down the four phenotypic groups.",
+              "easy_analogy": "Like sorting a deck of cards by suit and color simultaneously.",
+              "search_image_query": "dihybrid cross 9:3:3:1 ratio Punnett square",
+              "search_video_query": "animated short video dihybrid cross"
+            },
+            {
+              "concept_title": "Law of Independent Assortment: segregation of one pair of characters is independent of the other",
+              "diagram_title": "Independent Assortment Principle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Parent Cell RrYy\"] --> B[\"Chromosome Assortment at Metaphase I\"]\n  B --> C[\"Gamete RY\"]\n  B --> D[\"Gamete Ry\"]\n  B --> E[\"Gamete rY\"]\n  B --> F[\"Gamete ry\"]",
+              "what_to_explain": "The way seed shape sorts out does not restrict how seed color sorts out during meiosis.",
+              "timing_and_cue": "Step 1: Illustrate independent chromosome alignment.",
+              "easy_analogy": "Like shuffling two separate packs of cards together and dealing random pairs.",
+              "search_image_query": "law of independent assortment meiosis",
+              "search_video_query": "animated short video independent assortment"
+            },
+            {
+              "concept_title": "Reasons Mendel's work remained unrecognised until 1900; rediscovery by de Vries, Correns, and von Tschermak",
+              "diagram_title": "Rediscovery of Mendel's Work",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Mendel's Paper (1865)\"] --> B[\"Ignored for 35 Years due to Math/Communication Gaps\"]\n  B --> C[\"Rediscovered in 1900 by de Vries, Correns, Tschermak\"]",
+              "what_to_explain": "Mendel was ahead of his time; biologists only appreciated his mathematical approach decades later.",
+              "timing_and_cue": "Step 1: Outline timeline from 1865 to 1900 rediscovery.",
+              "easy_analogy": "Like a brilliant scientific patent locked in a drawer until future technology catches up.",
+              "search_image_query": "rediscovery of Mendel laws 1900",
+              "search_video_query": "animated short video history of genetics Mendel"
+            },
+            {
+              "concept_title": "Chromosomal Theory of Inheritance (Walter Sutton & Theodore Boveri, 1902): parallelism between chromosomes and genes",
+              "diagram_title": "Chromosomal Theory Parallelism",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Property | Chromosomes | Genes (Factors)\nOccurence | In pairs | In pairs\nSegregation | Separate during meiosis | Separate during gamete formation\nAssortment | Independent assortment | Independent assortment",
+              "what_to_explain": "Sutton and Boveri noticed chromosomes and genes dance to the exact same behavioral rhythm during meiosis.",
+              "timing_and_cue": "Step 1: Compare chromosomal pairing side-by-side with Mendelian factors.",
+              "easy_analogy": "Like realizing two musical tracks match beat for beat because they are played by the same band.",
+              "search_image_query": "chromosomal theory of inheritance Sutton Boveri",
+              "search_video_query": "animated short video chromosomal theory of inheritance"
+            },
+            {
+              "concept_title": "T.H. Morgan's Drosophila melanogaster experiments: linkage (physical association) vs recombination (non-parental combinations)",
+              "diagram_title": "Linkage and Recombination in Drosophila",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Linked Genes on Same Chromosome\"] --> B[\"High Parental Combinations (Linkage)\"]\n  A --> C[\"Low Non-Parental Combinations (Recombination)\"]",
+              "what_to_explain": "Morgan proved that genes located close on the same chromosome tend to stick together during inheritance.",
+              "timing_and_cue": "Step 1: Contrast parental linkage versus crossover recombination.",
+              "easy_analogy": "Like train bogies permanently coupled together versus passengers changing compartments.",
+              "search_image_query": "Morgan Drosophila linkage recombination diagram",
+              "search_video_query": "animated short video Morgan linkage Drosophila"
+            },
+            {
+              "concept_title": "Tightly linked genes (y and w: 1.3% recombination) vs loosely linked genes (w and m: 37.2% recombination); Alfred Sturtevant's genetic mapping",
+              "diagram_title": "Genetic Distance and Recombination",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter_plot",
+              "what_to_make": "Graph of recombination frequency vs physical distance on chromosome",
+              "what_to_explain": "Recombination frequency is directly proportional to the physical distance between genes on a chromosome.",
+              "timing_and_cue": "Step 1: Plot linear correlation between distance and recombination percentage.",
+              "easy_analogy": "Like measuring highway milestone distances between cities.",
+              "search_image_query": "genetic map recombination frequency Sturtevant",
+              "search_video_query": "animated short video genetic mapping",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  40
+                ],
+                "range": [
+                  0,
+                  40
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1.3,
+                      1.3
+                    ],
+                    "to": [
+                      37.2,
+                      37.2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Polygenic inheritance: traits controlled by 3 or more genes with additive allelic effects and environmental influence (human height, skin colour AABBCC to aabbcc)",
+              "diagram_title": "Polygenic Skin Color Bell Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Normal distribution bell curve showing phenotypic frequency for polygenic traits",
+              "what_to_explain": "Multiple genes working additively create a smooth bell-shaped distribution of skin tones or heights in human populations.",
+              "timing_and_cue": "Step 1: Sketch bell curve showing intermediate frequency peaks.",
+              "easy_analogy": "Like combining multiple paint drops to get a smooth gradient of skin shades.",
+              "search_image_query": "polygenic inheritance skin color bell curve",
+              "search_video_query": "animated short video polygenic inheritance",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": []
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Sex Determination, Mutation, Pedigree Analysis & Genetic Disorders",
+          "description": "Covers chromosomal sex determination systems (XO, XY, ZW, Honeybee haplodiploidy), mutations and mutagens, human pedigree symbols and analysis, Mendelian disorders (colour blindness, haemophilia, sickle-cell anaemia, PKU, thalassemia), and chromosomal disorders (Down's, Klinefelter's, Turner's syndromes).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sex determination: Male heterogamety (XO in grasshopper; XY in humans and Drosophila) vs Female heterogamety (ZW in birds)",
+            "Human sex determination: 22 pairs autosomes + XX (female) or XY (male); sperm determines the sex of the child (50% probability)",
+            "Honeybee haplodiploid system: fertilised egg → diploid female (32); unfertilised egg by parthenogenesis → haploid male/drone (16) producing sperms by mitosis",
+            "Mutation: chromosomal aberrations (deletions/insertions/duplications, common in cancer cells), point mutation (sickle-cell anaemia), frameshift mutations, mutagens (e.g., UV radiation)",
+            "Pedigree analysis: standard symbols (Figure 4.13) to trace autosomal dominant (myotonic dystrophy), autosomal recessive (sickle-cell anaemia), and X-linked recessive traits",
+            "Mendelian disorders: Colour blindness (8% males, 0.4% females), Haemophilia (clotting protein defect, Queen Victoria pedigree), Sickle-cell anaemia (Hbᴬ/Hbˢ, Glu → Val, GAG → GUG), Phenylketonuria, Thalassemia (α: HBA1/HBA2 on chr 16; β: HBB on chr 11)",
+            "Chromosomal disorders: Aneuploidy (trisomy/monosomy) vs Polyploidy; Down's syndrome (trisomy 21), Klinefelter's syndrome (47, XXY), Turner's syndrome (45, X0)"
+          ],
+          "subtopics": [
+            "4.6 Sex Determination (XO, XY, ZW, Humans, Honey Bee)",
+            "4.7 Mutation",
+            "4.8.1 Pedigree Analysis",
+            "4.8.2 Mendelian Disorders & 4.8.3 Chromosomal Disorders"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mutation",
+              "definition": "A phenomenon which results in alteration of DNA sequences and consequently results in changes in the genotype and the phenotype of an organism (PDF Page 22).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Point mutation",
+              "definition": "A mutation arising due to a change in a single base pair of DNA, such as sickle-cell anaemia (PDF Page 22).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Mutagens",
+              "definition": "Chemical and physical factors (such as UV radiations) that induce mutations in organisms (PDF Page 22).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Pedigree analysis",
+              "definition": "The analysis of inheritance of a particular trait, abnormality, or disease across several generations of a family represented in a family tree (PDF Page 22).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Aneuploidy",
+              "definition": "The gain or loss of one or more chromosomes caused by the failure of segregation of chromatids during the cell division cycle (PDF Page 25).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Polyploidy",
+              "definition": "An increase in a whole set of chromosomes in an organism caused by the failure of cytokinesis after the telophase stage of cell division, often seen in plants (PDF Page 25).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "The mother is responsible for the sex of the child in humans, or birds also have male heterogamety.",
+              "correction": "In humans (XY system), females produce only X-bearing ova while males produce 50% X and 50% Y sperms, so the sperm determines the child's sex. In birds (ZW system), females are heterogametic (ZW) and males are homogametic (ZZ), so the egg determines the sex of the chick."
+            },
+            {
+              "misconception": "Sickle-cell anaemia and Thalassemia are both caused by the same type of defect.",
+              "correction": "Sickle-cell anaemia is a qualitative defect (producing an abnormally functioning β-globin where Glu is replaced by Val), whereas thalassemia is a quantitative defect (synthesising too few α or β globin chains)."
+            },
+            {
+              "misconception": "A carrier female for haemophilia or colour blindness expresses the disease.",
+              "correction": "Both are X-linked recessive disorders; a heterozygous carrier female (XᴴXʰ or XᶜX) has a matching normal dominant allele and is phenotypically normal, though she has a 50% chance of transmitting the mutant allele to her sons."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 4.6.1 & 4.6.2, In-text Questions (Page 71) & Exercise Q11",
+              "pdf_page": 21,
+              "exact_heading": "4.6.1 Sex Determination in Humans & 4.6.2 Sex Determination in Honey Bee",
+              "problem": "How is sex determined in human beings? Also explain how the sex-determination mechanism in birds differs from humans, and identify whether the sperm or the egg is responsible for the sex of chicks.",
+              "given": "Humans: Male = XY (44 + XY), Female = XX (44 + XX). Birds: Male = ZZ, Female = ZW.",
+              "formula": "Humans show male heterogamety (50% X sperm, 50% Y sperm); Birds show female heterogamety (50% Z egg, 50% W egg).",
+              "substitution": "Humans: X ovum + X sperm → XX (female); X ovum + Y sperm → XY (male). Birds: Z sperm + Z egg → ZZ (male); Z sperm + W egg → ZW (female).",
+              "calculation": "In each human pregnancy, probability of female (XX) = 50% and male (XY) = 50%. In birds, all sperms carry Z, while eggs carry either Z or W in 1:1 ratio.",
+              "finalAnswer": "In humans, the genetic makeup of the sperm (X or Y) determines the sex of the child (50% probability each). In birds, females are heterogametic (ZW) and males are homogametic (ZZ), so the egg (Z or W) is responsible for the sex of the chicks.",
+              "unit": "sex chromosome karyotype and probability",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison diagram (Figure 4.12 a, c) showing XY male / XX female in humans vs ZZ male / ZW female in birds."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 4.8.2, Figure 4.15 & Exercise Q14",
+              "pdf_page": 25,
+              "exact_heading": "4.8.2 Mendelian Disorders - Sickle-cell anaemia",
+              "problem": "Explain point mutation using the molecular basis of sickle-cell anaemia, and determine the probability of an affected child when two heterozygous carriers (HbᴬHbˢ) marry.",
+              "given": "Parents: Both heterozygous carriers (HbᴬHbˢ × HbᴬHbˢ). Defect: single base substitution at 6th codon of β-globin gene.",
+              "formula": "Normal 6th codon mRNA: GAG (Glutamic acid, Glu) → Mutant 6th codon mRNA: GUG (Valine, Val).",
+              "substitution": "Cross: HbᴬHbˢ × HbᴬHbˢ; Gametes: Hbᴬ and Hbˢ from each parent.",
+              "calculation": "Punnett square: 1/4 HbᴬHbᴬ (normal), 2/4 HbᴬHbˢ (apparently unaffected carriers, sickle-cell trait), 1/4 HbˢHbˢ (diseased, RBCs become sickle-shaped under low O₂ tension).",
+              "finalAnswer": "Sickle-cell anaemia arises from a single base substitution (GAG → GUG) replacing Glu with Val at the 6th position of the β-globin chain. From HbᴬHbˢ × HbᴬHbˢ, 25% (1/4) of offspring are diseased (HbˢHbˢ), 50% are carriers (HbᴬHbˢ), and 25% are normal (HbᴬHbᴬ).",
+              "unit": "codon change and offspring probability",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 4.15 showing normal GAG → Glu vs mutant GUG → Val at position 6 of the β-globin peptide and biconcave vs sickle RBC."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 4.8.2 (Colour Blindness)",
+              "pdf_page": 23,
+              "exact_heading": "4.8.2 Mendelian Disorders - Colour Blindness",
+              "problem": "A woman who is a carrier for red-green colour blindness marries a normal-vision man. Calculate the probability of their son being colour blind and explain why a daughter is not normally colour blind unless her father is colour blind.",
+              "given": "Mother = carrier female (XᶜX); Father = normal male (XY).",
+              "formula": "X-linked recessive inheritance: Mother's gametes = Xᶜ, X; Father's gametes = X, Y.",
+              "substitution": "Punnett square combinations: XᶜX (carrier daughter), XX (normal daughter), XᶜY (colour-blind son), XY (normal son).",
+              "calculation": "Among sons (XᶜY and XY), 1 out of 2 (50%) is colour blind. Among daughters (XᶜX and XX), 0% are colour blind because the normal X allele from the father suppresses the recessive Xᶜ allele.",
+              "finalAnswer": "The son has a 50% chance of being colour blind. A daughter needs two recessive alleles (XᶜXᶜ) to be colour blind, which requires both a carrier/affected mother and a colour-blind father.",
+              "unit": "probability percentage",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2 × 2 Punnett square with Xᶜ, X on one axis and X, Y on the other."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is pedigree analysis? Suggest how such an analysis can be useful (Exercise Q10).",
+              "answer": "Pedigree analysis is the study of the family history of inheritance of a particular trait across several generations in a family tree using standard symbols. Since controlled crosses cannot be performed in humans, it is a strong tool to trace the inheritance of specific traits, abnormalities, or genetic disorders and determine whether a trait is dominant or recessive, autosomal or sex-linked.",
+              "marking_key": "1 mark for definition; 1 mark for usefulness (traces Mendelian disorders, identifies dominant/recessive and autosomal/sex-linked patterns where control crosses are impossible)."
+            },
+            {
+              "question": "Mention any two autosomal genetic disorders with their symptoms (Exercise Q16).",
+              "answer": "(1) Sickle-cell anaemia (autosomal recessive): RBCs change from biconcave disc to elongated sickle shape under low oxygen tension due to polymerisation of mutant haemoglobin, causing anaemia. (2) Down's syndrome (autosomal aneuploidy, trisomy 21): short statured, small round head, furrowed tongue, partially open mouth, broad palm with characteristic palm crease, and retarded physical, psychomotor, and mental development. (Phenylketonuria or Thalassemia are also valid autosomal Mendelian disorders.)",
+              "marking_key": "1.5 marks each for any two autosomal disorders with accurate NCERT symptoms."
+            },
+            {
+              "question": "Compare the karyotype and phenotype of Klinefelter's syndrome and Turner's syndrome.",
+              "answer": "Klinefelter's syndrome is caused by an extra X chromosome (karyotype 47, XXY), resulting in overall masculine development with feminine features such as breast development (gynaecomastia) and sterility. Turner's syndrome is caused by the absence of one X chromosome (karyotype 45, X0), resulting in sterile females with rudimentary ovaries and lack of secondary sexual characters.",
+              "marking_key": "1 mark for Klinefelter's (47, XXY + gynaecomastia + sterile); 1 mark for Turner's (45, X0 + rudimentary ovaries + sterile)."
+            }
+          ],
+          "success_criteria": [
+            "Compare XO, XY, ZW, and honeybee haplodiploid sex-determination mechanisms.",
+            "Distinguish point mutations, frameshift mutations, and chromosomal aberrations.",
+            "Interpret standard pedigree symbols to classify autosomal dominant, autosomal recessive, and X-linked recessive disorders.",
+            "Recall the genetic basis, affected chromosomes/genes, and symptoms of all 5 Mendelian disorders and 3 chromosomal disorders in NCERT."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of human sex determination like a lottery ticket where the father's sperm holds either an X or Y ticket while the mother always contributes an X ticket—deciding the child's genetic gender instantly.",
+            "simple_rule_of_thumb": "Male heterogamety produces two types of gametes; pedigree charts trace family genetic trails like a detective map.",
+            "board_flow": "Step 1 Sex Determination Tree -> Step 2 Pedigree Symbols -> Step 3 Disorder Analysis Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Sex determination: Male heterogamety (XO in grasshopper; XY in humans and Drosophila) vs Female heterogamety (ZW in birds)",
+              "diagram_title": "Sex Determination Systems Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "System | Example Organism | Male Sex Chromosomes | Female Sex Chromosomes\nXY | Humans, Drosophila | XY | XX\nXO | Grasshopper | XO | XX\nZW | Birds | ZZ | ZW",
+              "what_to_explain": "Different animal kingdoms use clever chromosomal variations—sometimes males decide sex, sometimes females do.",
+              "timing_and_cue": "Step 1: Compare XO, XY, and ZW systems clearly.",
+              "easy_analogy": "Like different countries using different ballot systems for elections.",
+              "search_image_query": "sex determination XO XY ZW systems",
+              "search_video_query": "animated short video sex determination systems"
+            },
+            {
+              "concept_title": "Human sex determination: 22 pairs autosomes + XX (female) or XY (male); sperm determines the sex of the child (50% probability)",
+              "diagram_title": "Human Sex Determination Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Mother (44+XX) x Father (44+XY)\"] --> B[\"Sperm X + Egg X -> Female (44+XX)\"]\n  A --> C[\"Sperm Y + Egg X -> Male (44+XY)\"]",
+              "what_to_explain": "The father's sperm chromosome payload determines whether a baby boy or girl is born.",
+              "timing_and_cue": "Step 1: Trace paternal sperm contribution.",
+              "easy_analogy": "Like flipping a fair coin where heads is boy and tails is girl.",
+              "search_image_query": "human sex determination Punnett square",
+              "search_video_query": "animated short video human sex determination"
+            },
+            {
+              "concept_title": "Honeybee haplodiploid system: fertilised egg → diploid female (32); unfertilised egg by parthenogenesis → haploid male/drone (16) producing sperms by mitosis",
+              "diagram_title": "Honeybee Haplodiploidy Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Queen Bee Egg\"] --> B[\"Fertilized -> Diploid Female (32 chromosomes)\"]\n  A --> C[\"Unfertilized (Parthenogenesis) -> Haploid Male (16 chromosomes)\"]",
+              "what_to_explain": "In honeybees, males have no fathers and develop from unfertilized eggs through parthenogenesis!",
+              "timing_and_cue": "Step 1: Contrast fertilized female vs unfertilized male pathways.",
+              "easy_analogy": "Like a digital photocopy machine making clones without needing two inputs.",
+              "search_image_query": "honey bee haplodiploidy sex determination",
+              "search_video_query": "animated short video honeybee haplodiploidy"
+            },
+            {
+              "concept_title": "Mutation: chromosomal aberrations (deletions/insertions/duplications, common in cancer cells), point mutation (sickle-cell anaemia), frameshift mutations, mutagens (e.g., UV radiation)",
+              "diagram_title": "Point vs Frameshift Mutation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Original: THE CAT SAT\"]\n  B[\"Point Mutation: THE RAT SAT\"]\n  C[\"Frameshift Deletion: THC ATS AT\"]",
+              "what_to_explain": "A single letter substitution alters one word, while an insertion or deletion scrambles the entire reading frame.",
+              "timing_and_cue": "Step 1: Show sentence analogy for DNA sequence changes.",
+              "easy_analogy": "Like a typo in a recipe changing salt amount or shifting all ingredient steps.",
+              "search_image_query": "point mutation vs frameshift mutation",
+              "search_video_query": "animated short video types of mutations DNA"
+            },
+            {
+              "concept_title": "Pedigree analysis: standard symbols (Figure 4.13) to trace autosomal dominant (myotonic dystrophy), autosomal recessive (sickle-cell anaemia), and X-linked recessive traits",
+              "diagram_title": "Pedigree Chart Symbols",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Symbol Shape | Meaning\nSquare | Normal Male\nCircle | Normal Female\nFilled Square | Affected Male\nDiamond | Sex Unspecified",
+              "what_to_explain": "Pedigree charts let geneticists trace disease inheritance through generations like a family tree detective.",
+              "timing_and_cue": "Step 1: Explain standard shapes used in medical pedigree charts.",
+              "easy_analogy": "Like tracing royal lineage crowns across centuries in a history book.",
+              "search_image_query": "pedigree analysis symbols chart",
+              "search_video_query": "animated short video pedigree analysis genetics"
+            },
+            {
+              "concept_title": "Mendelian disorders: Colour blindness (8% males, 0.4% females), Haemophilia (clotting protein defect, Queen Victoria pedigree), Sickle-cell anaemia (Hbᴬ/Hbˢ, Glu → Val, GAG → GUG), Phenylketonuria, Thalassemia (α: HBA1/HBA2 on chr 16; β: HBB on chr 11)",
+              "diagram_title": "Sickle-Cell Anemia Amino Acid Change",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Normal HbA Gene (GAG -> Glutamic Acid)\"] --> B[\"Normal Red Blood Cell\"]\n  C[\"Mutant HbS Gene (GUG -> Valine)\"] --> D[\"Sickle-Shaped Red Blood Cell\"]",
+              "what_to_explain": "A single nucleotide substitution changes glutamic acid to valine, deforming hemoglobin into sickle shapes.",
+              "timing_and_cue": "Step 1: Trace codon change from GAG to GUG.",
+              "easy_analogy": "Like a single misplaced brick causing a whole archway to warp.",
+              "search_image_query": "sickle cell anemia mutation codon diagram",
+              "search_video_query": "animated short video sickle cell anemia genetics"
+            },
+            {
+              "concept_title": "Chromosomal disorders: Aneuploidy (trisomy/monosomy) vs Polyploidy; Down's syndrome (trisomy 21), Klinefelter's syndrome (47, XXY), Turner's syndrome (45, X0)",
+              "diagram_title": "Aneuploidy Syndromes Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Syndrome | Chromosomal Condition | Characteristic Features\nDown's Syndrome | Trisomy 21 | Short stature, furrowed tongue, mental retardation\nKlinefelter's | 47, XXY | Tall stature, feminine development, sterile male\nTurner's | 45, X0 | Sterile female, stunted growth, rudimentary ovaries",
+              "what_to_explain": "Aneuploidy happens when chromosomes fail to separate during meiosis, resulting in missing or extra chromosomes.",
+              "timing_and_cue": "Step 1: Review clinical presentation of chromosomal syndromes.",
+              "easy_analogy": "Like packing an extra book or losing a chapter in a printed textbook set.",
+              "search_image_query": "Down syndrome Klinefelter Turner syndrome karyotype",
+              "search_video_query": "animated short video chromosomal disorders Down Klinefelter Turner"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

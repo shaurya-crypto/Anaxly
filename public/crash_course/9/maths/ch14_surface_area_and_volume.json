@@ -130,7 +130,8 @@
               "Divides by (4 ÷ 3)π → 48 marbles (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 9 Math Chapter 14: Surface Area and Volume\"] --> B[\"Session 1: Cuboids, Cubes & Cylinders\"]\nA --> C[\"Session 2: Cones, Pyramids, Spheres\"]\nA --> D[\"Session 3: Guesstimates & Board Numericals\"]\nB --> B1[\"Cuboid & Cube Nets, TSA, Volume\"]\nB --> B2[\"Painted-Cube Slicing & Comparison\"]\nB --> B3[\"Cylinder CSA & Open/Closed TSA\"]\nB --> B4[\"Cylinder Volume Ratios & Recasting\"]\nC --> C1[\"Right Circular Cone & Sector CSA\"]\nC --> C2[\"Pyramidal Shapes 1/3 Formula\"]\nC --> C3[\"Sphere Surface Area & Volume\"]\nC --> C4[\"Hemisphere TSA & Dome Problems\"]\nD --> D1[\"Structured Guesstimate Modelling\"]\nD --> D2[\"Sphere-Packing Gaps\"]\nD --> D3[\"Multi-Solid & Liquid Displacement\"]\nD --> D4[\"Algebraic Scaling & Challenges\"]"
       },
       "modules": [
         {
@@ -279,7 +280,11 @@
               "search_image_query": "cuboid 3d net faces dimensions diagram",
               "search_video_query": "surface area and volume of cuboid net class 9",
               "diagram_type": "3d_net_diagram",
-              "what_to_make": "Draw Fig. 14.1C–14.2: 3D cuboid labeled l, w, h next to its unfolded 6-rectangle net (two lw, two lh, two wh faces) and stacked-cards illustration showing V = (l × w) × h."
+              "what_to_make": "Draw Fig. 14.1C–14.2: 3D cuboid labeled l, w, h next to its unfolded 6-rectangle net (two lw, two lh, two wh faces) and stacked-cards illustration showing V = (l × w) × h.",
+              "diagram_title": "Cuboid 3D Net and Stacking Model",
+              "what_to_explain": "Notice how folding the 6 paper rectangles together wraps the exact total surface area (TSA = 2lw + 2lh + 2hw) around our 3D space.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Unfolding a gift box wrapping paper into a flat cardboard sheet."
             },
             {
               "concept_title": "Painted-Cube Slicing & Equal-Volume Surface Area Comparison",
@@ -287,7 +292,11 @@
               "search_image_query": "5x5x5 painted cube sliced corners edges",
               "search_video_query": "painted cube problem corners edges faces class 9",
               "diagram_type": "3d_solid_diagram",
-              "what_to_make": "Draw 5×5×5 red cube grid highlighting 8 corners (3 faces painted), 12 × 3 = 36 edge-middle cubes (2 faces), 6 × 9 = 54 face-centre cubes (1 face), and inner 3³ = 27 unpainted core cubes (total 125)."
+              "what_to_make": "Draw 5×5×5 red cube grid highlighting 8 corners (3 faces painted), 12 × 3 = 36 edge-middle cubes (2 faces), 6 × 9 = 54 face-centre cubes (1 face), and inner 3³ = 27 unpainted core cubes (total 125).",
+              "diagram_title": "5x5x5 Painted Cube Grid Breakdown",
+              "what_to_explain": "Dipping a large cube in paint only stains the outer skin; the inner core remains completely dry and unpainted!",
+              "timing_and_cue": "Step 1: Highlight outer skin versus inner volume layers",
+              "easy_analogy": "A gulab jamun dipped in sugar syrup where only the outer crust gets soaked."
             },
             {
               "concept_title": "Right Circular Cylinder Cross-Sections, CSA & Open/Closed TSA",
@@ -295,7 +304,11 @@
               "search_image_query": "unrolled cylinder curved surface rectangle diagram",
               "search_video_query": "curved surface area of cylinder derivation class 9",
               "diagram_type": "3d_unroll_diagram",
-              "what_to_make": "Draw Fig. 14.5A: Right circular cylinder (radius r, height h) cut vertically and unrolled into a rectangle of width 2πr and height h (CSA = 2πrh) alongside 2 circular end caps (area πr² each)."
+              "what_to_make": "Draw Fig. 14.5A: Right circular cylinder (radius r, height h) cut vertically and unrolled into a rectangle of width 2πr and height h (CSA = 2πrh) alongside 2 circular end caps (area πr² each).",
+              "diagram_title": "Cylinder Unrolled Sheet and End Caps",
+              "what_to_explain": "Curved surface area is simply a rectangle of length 2πr and height h wrapped around circular lids of area πr².",
+              "timing_and_cue": "Step 1: Show how rolling a rectangular paper sheet forms a pipe",
+              "easy_analogy": "A steel pipe made by rolling a flat rectangular metal sheet into a tube."
             },
             {
               "concept_title": "Cylinder Volume Ratios, Recasting & Percentage Changes",
@@ -303,9 +316,18 @@
               "search_image_query": "largest cylinder cut from cube diagram",
               "search_video_query": "melting recasting cube into cylinder volume class 9",
               "diagram_type": "3d_comparison_diagram",
-              "what_to_make": "Show cube of edge r enclosing largest right circular cylinder (diameter = r → radius = r ÷ 2, height = r, volume = πr³ ÷ 4) and conservation-of-volume arrow from 12 cm cube to 11 rods."
+              "what_to_make": "Show cube of edge r enclosing largest right circular cylinder (diameter = r → radius = r ÷ 2, height = r, volume = πr³ ÷ 4) and conservation-of-volume arrow from 12 cm cube to 11 rods.",
+              "diagram_title": "Inscribed Cylinder and Rod Recasting",
+              "what_to_explain": "When reshaping clay from one solid shape to another, total volume stays constant while dimensions scale.",
+              "timing_and_cue": "Step 1: Equate initial volume to final volume",
+              "easy_analogy": "Reshaping a clay ball into long cylindrical incense sticks (agarbatti)."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a cardboard shoebox: unfolding it gives you a 2D flat cross-net of 6 rectangles, just like slicing a loaf of bread into thin stacking khakhras to find its total volume. If you pack sweets in a box, a cube uses the least wrapping paper for maximum storage compared to a long flat tray.",
+            "simple_rule_of_thumb": "Volume is base area times height (V = Bh); Surface area is simply the sum of all flat faces or unrolled sheets.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -360,11 +382,49 @@
                 "purpose": "Plot generating right triangle legs (5 cm, 12 cm, 13 cm) rotated around the 12 cm axis to sweep out a cone of r = 5 cm, h = 12 cm.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [5, 0], [0, 12]], "color": "#38bdf8", "label": "Rotated Right Triangle (r=5, h=12)" },
-                    { "points": [[0, 0], [-5, 0], [0, 12]], "color": "#22c55e", "label": "Symmetric Cone Cross-section" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          5,
+                          0
+                        ],
+                        [
+                          0,
+                          12
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Rotated Right Triangle (r=5, h=12)"
+                    },
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          -5,
+                          0
+                        ],
+                        [
+                          0,
+                          12
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Symmetric Cone Cross-section"
+                    }
                   ],
                   "texts": [
-                    { "x": 3, "y": 6, "text": "Volume = (1÷3)π(5²)(12) = 100π cm³" }
+                    {
+                      "x": 3,
+                      "y": 6,
+                      "text": "Volume = (1÷3)π(5²)(12) = 100π cm³"
+                    }
                   ]
                 }
               }
@@ -461,7 +521,11 @@
               "search_image_query": "right circular cone unrolled sector diagram",
               "search_video_query": "curved surface area of cone sector derivation",
               "diagram_type": "3d_unroll_diagram",
-              "what_to_make": "Draw Fig. 14.8–14.9: 3D cone showing right triangle (h, r, l) next to unrolled circular sector of radius l, arc length s = 2πr, central angle θ, sliced into narrow triangles giving CSA = (1÷2)(2πr)l = πrl."
+              "what_to_make": "Draw Fig. 14.8–14.9: 3D cone showing right triangle (h, r, l) next to unrolled circular sector of radius l, arc length s = 2πr, central angle θ, sliced into narrow triangles giving CSA = (1÷2)(2πr)l = πrl.",
+              "diagram_title": "Cone Slant Height and Sector Unrolling",
+              "what_to_explain": "By Pythagoras theorem, slant height l² = h² + r², and unrolling the curved surface gives a sector of a circle.",
+              "timing_and_cue": "Step 1: Connect right triangle height and radius to slant height l",
+              "easy_analogy": "A birthday party paper cap made by cutting and rolling a circular sector."
             },
             {
               "concept_title": "Pyramidal Shapes: General 1/3 Volume Formula & Face-Sum SA",
@@ -469,7 +533,11 @@
               "search_image_query": "square pyramid inside cylinder base diagram",
               "search_video_query": "volume of pyramid formula relation to cone",
               "diagram_type": "3d_solid_diagram",
-              "what_to_make": "Draw triangular pyramid, square pyramid, and circular cone side-by-side sharing identical height h, unified under V = (1÷3) × Base Area × h, plus top-down view of square inscribed in circle (diagonal = 2r → side = r√2 → base area = 2r²)."
+              "what_to_make": "Draw triangular pyramid, square pyramid, and circular cone side-by-side sharing identical height h, unified under V = (1÷3) × Base Area × h, plus top-down view of square inscribed in circle (diagonal = 2r → side = r√2 → base area = 2r²).",
+              "diagram_title": "Pyramid and Cone Unified Volume Comparison",
+              "what_to_explain": "All pointy shapes with a flat base share the same 1/3 multiplier because their cross-section tapers linearly to a single apex point.",
+              "timing_and_cue": "Step 1: Compare straight cylinder/prism with tapering cone/pyramid",
+              "easy_analogy": "A stack of square wooden plates shrinking in size as you reach the top of a temple spire."
             },
             {
               "concept_title": "Sphere Surface Area (4πr²) & Volume ((4÷3)πr³) — Archimedes' Intuition",
@@ -477,7 +545,11 @@
               "search_image_query": "sphere inscribed in cylinder archimedes diagram",
               "search_video_query": "archimedes sphere surface area volume derivation",
               "diagram_type": "3d_derivation_diagram",
-              "what_to_make": "Two-panel visual: Left shows Fig. 14.12 (sphere of radius r tightly inside cylinder of radius r, height 2r → SA = 2πr(2r) = 4πr²); Right shows sphere surface partitioned into tiny patches forming thin centre-apex cones of height r → V = (r÷3)(4πr²) = (4÷3)πr³."
+              "what_to_make": "Two-panel visual: Left shows Fig. 14.12 (sphere of radius r tightly inside cylinder of radius r, height 2r → SA = 2πr(2r) = 4πr²); Right shows sphere surface partitioned into tiny patches forming thin centre-apex cones of height r → V = (r÷3)(4πr²) = (4÷3)πr³.",
+              "diagram_title": "Archimedes Sphere in Cylinder & Pyramid Decomposition",
+              "what_to_explain": "Archimedes proved that a sphere snugly packed inside a cylinder projects its surface area equal to the cylinder's curved area!",
+              "timing_and_cue": "Step 1: Show sphere snugly fitting inside cylindrical container",
+              "easy_analogy": "An orange peel perfectly fitting onto the inner walls of a cylindrical container."
             },
             {
               "concept_title": "Hemisphere CSA (2πr²), TSA (3πr²), Volume ((2÷3)πr³) & Dome/Packing Problems",
@@ -485,9 +557,18 @@
               "search_image_query": "hemisphere curved surface flat base diagram",
               "search_video_query": "surface area volume hemisphere class 9 ncert",
               "diagram_type": "3d_solid_diagram",
-              "what_to_make": "Draw solid hemisphere of radius r clearly shading curved dome (2πr²) in blue and flat circular base (πr²) in amber so TSA = 3πr² stands out visually, alongside 4×2×2 packing grid of 16 spheres inside 16×8×8 cm box."
+              "what_to_make": "Draw solid hemisphere of radius r clearly shading curved dome (2πr²) in blue and flat circular base (πr²) in amber so TSA = 3πr² stands out visually, alongside 4×2×2 packing grid of 16 spheres inside 16×8×8 cm box.",
+              "diagram_title": "Solid Hemisphere Dome and Base Shading",
+              "what_to_explain": "A solid bowl has two parts: the outer curved dome (2πr²) and the flat circular lid on top (πr²), making Total Surface Area equal to 3πr².",
+              "timing_and_cue": "Step 1: Color code curved dome versus flat circular base",
+              "easy_analogy": "A steel bowl (katori) filled to the brim with halwa."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine eating an ice cream cone: the crispy waffle cone is just a rolled-up circular sector of paper, and its volume is magically exactly one-third of a full cylindrical cup of the same base and height.",
+            "simple_rule_of_thumb": "Cone/Pyramid volume is always exactly (1 ÷ 3) × Base Area × height compared to a straight prism or cylinder.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -554,14 +635,57 @@
                 "purpose": "Plot axial cross-section of cone inside sphere/cylinder showing radius r = 4 cm, height h = 3 cm, slant l = 5 cm (3-4-5 right triangle).",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[-4, 0], [4, 0], [0, 3]], "color": "#38bdf8", "label": "Cone Cross-Section (r = 4, h = 3, l = 5)" }
+                    {
+                      "points": [
+                        [
+                          -4,
+                          0
+                        ],
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          0,
+                          3
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Cone Cross-Section (r = 4, h = 3, l = 5)"
+                    }
                   ],
                   "segments": [
-                    { "from": [0, 0], "to": [0, 3], "color": "#f59e0b", "label": "h = 3 cm" },
-                    { "from": [0, 0], "to": [4, 0], "color": "#22c55e", "label": "r = 4 cm" }
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        0,
+                        3
+                      ],
+                      "color": "#f59e0b",
+                      "label": "h = 3 cm"
+                    },
+                    {
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        4,
+                        0
+                      ],
+                      "color": "#22c55e",
+                      "label": "r = 4 cm"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.4, "y": 2, "text": "l = 5 cm" }
+                    {
+                      "x": 2.4,
+                      "y": 2,
+                      "text": "l = 5 cm"
+                    }
                   ]
                 }
               }
@@ -641,7 +765,11 @@
               "search_image_query": "guesstimate problem solving assumptions model flowchart",
               "search_video_query": "how to solve volume guesstimate problems class 9",
               "diagram_type": "modelling_flowchart",
-              "what_to_make": "5-step guesstimate workflow for Example 5: Intuitive Guess → Cylindrical Pani Volume (5000π cm³) → Assume Golgappa Radius & Fill % → Compute Single Serving Volume → Divide & Compare to Guess."
+              "what_to_make": "5-step guesstimate workflow for Example 5: Intuitive Guess → Cylindrical Pani Volume (5000π cm³) → Assume Golgappa Radius & Fill % → Compute Single Serving Volume → Divide & Compare to Guess.",
+              "diagram_title": "Guesstimate 5-Step Workflow Flowchart",
+              "what_to_explain": "Fermi guesstimates break down complex real-world estimation into logical, Fermi-style estimation steps with clear assumptions.",
+              "timing_and_cue": "Step 1: Outline estimation steps before calculating numbers",
+              "easy_analogy": "Estimating how many cups of chai a tea stall sells in a single rainy afternoon."
             },
             {
               "concept_title": "Sphere-Packing Gaps vs Naive Volume Division",
@@ -649,7 +777,11 @@
               "search_image_query": "sphere packing grid voids cube diagram",
               "search_video_query": "why spheres leave gaps when packed volume",
               "diagram_type": "3d_packing_diagram",
-              "what_to_make": "Draw Fig. 14.17 showing Configuration A (cubic grid packing of blue spheres with visible air voids) vs tightly packed Configurations B and C, annotated with packing fraction ≈ 52.4% (π ÷ 6) for simple cubic."
+              "what_to_make": "Draw Fig. 14.17 showing Configuration A (cubic grid packing of blue spheres with visible air voids) vs tightly packed Configurations B and C, annotated with packing fraction ≈ 52.4% (π ÷ 6) for simple cubic.",
+              "diagram_title": "Sphere Packing Air Voids vs Cubic Grid",
+              "what_to_explain": "You cannot pack round spheres 100% efficiently into a box; empty air gaps always consume roughly half the container's volume!",
+              "timing_and_cue": "Step 1: Point out wasted air corners in box packing",
+              "easy_analogy": "Packing round oranges in a square cardboard carton leaving empty corner gaps."
             },
             {
               "concept_title": "Multi-Solid Equations & Liquid Displacement Problems",
@@ -657,7 +789,11 @@
               "search_image_query": "water displacement marbles cylindrical glass diagram",
               "search_video_query": "archimedes water displacement cylinder marbles numerical",
               "diagram_type": "3d_displacement_diagram",
-              "what_to_make": "Side-by-side cylindrical glass (r = 4 cm, H = 25 cm): Left with water level at 16 cm; Right with 48 marbles (r = 1 cm) submerged raising water by Δh = 4 cm to 20 cm, showing π(4²)(4) = 48 × (4÷3)π(1³)."
+              "what_to_make": "Side-by-side cylindrical glass (r = 4 cm, H = 25 cm): Left with water level at 16 cm; Right with 48 marbles (r = 1 cm) submerged raising water by Δh = 4 cm to 20 cm, showing π(4²)(4) = 48 × (4÷3)π(1³).",
+              "diagram_title": "Archimedes Water Displacement Glass Cylinder",
+              "what_to_explain": "The volume of water pushed upward equals the exact volume of all submerged marbles combined.",
+              "timing_and_cue": "Step 1: Equate rise in water cylinder volume to submerged solid volume",
+              "easy_analogy": "Dropping pebbles into a half-filled glass of water to raise the water level so a thirsty crow can drink."
             },
             {
               "concept_title": "Algebraic Scaling & High-Yield End-of-Chapter Challenges",
@@ -665,9 +801,18 @@
               "search_image_query": "concentric circles earth equator string gap",
               "search_video_query": "string around earth 1 meter longer puzzle",
               "diagram_type": "geometry_puzzle_diagram",
-              "what_to_make": "Concentric circles of radius R (Earth) and R + h (string) illustrating 2π(R + h) − 2πR = 1 m → 2πh = 1 m → h = 1 ÷ (2π) ≈ 15.9 cm, highlighting that R cancels completely."
+              "what_to_make": "Concentric circles of radius R (Earth) and R + h (string) illustrating 2π(R + h) − 2πR = 1 m → 2πh = 1 m → h = 1 ÷ (2π) ≈ 15.9 cm, highlighting that R cancels completely.",
+              "diagram_title": "Concentric Earth Equator String Stretch",
+              "what_to_explain": "Notice how the giant radius R of the Earth completely cancels out algebraically, leaving the gap height independent of planet size!",
+              "timing_and_cue": "Step 1: Write equation 2π(R + h) minus 2πR equals extra length",
+              "easy_analogy": "Loosening a tight belt around your waist by exactly 1 meter leaves the same gap all around whether you are thin or bulky."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When buying pani puri from a local street vendor, you estimate the total volume of spicy water in the pot by treating it like a cylinder and dividing by individual hollow sphere volumes—while accounting for the air gaps left between stacked round objects!",
+            "simple_rule_of_thumb": "Always check units (cm³ vs litres), account for liquid displacement heights (Δh), and subtract packing air gaps for real-world items.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

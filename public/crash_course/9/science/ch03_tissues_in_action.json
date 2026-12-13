@@ -120,7 +120,8 @@
               "Neck & skull correct (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Tissues in Action\"] --> B[\"Plant Tissues\"]\n  A --> C[\"Animal Tissues\"]\n  B --> D[\"Meristematic Tissues\"]\n  B --> E[\"Simple Permanent Tissues\"]\n  B --> F[\"Complex Conducting Tissues\"]\n  C --> G[\"Epithelial & Connective\"]\n  C --> H[\"Muscular & Nervous\"]\n  C --> I[\"Musculoskeletal & Joints\"]"
       },
       "modules": [
         {
@@ -174,16 +175,68 @@
                 "purpose": "Plot onion root length vs Day 1–5 comparing Jar A (intact apical meristem growing linearly) against Jar B (excised tip halting at 1.6 cm).",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 1.0, "label": "Day 1" },
-                    { "x": 3, "y": 3.0, "label": "Jar A: 3.0 cm" },
-                    { "x": 5, "y": 5.0, "label": "Jar A: 5.0 cm" },
-                    { "x": 3, "y": 1.6, "label": "Jar B tip cut" },
-                    { "x": 5, "y": 1.6, "label": "Jar B halts at 1.6 cm" }
+                    {
+                      "x": 1,
+                      "y": 1,
+                      "label": "Day 1"
+                    },
+                    {
+                      "x": 3,
+                      "y": 3,
+                      "label": "Jar A: 3.0 cm"
+                    },
+                    {
+                      "x": 5,
+                      "y": 5,
+                      "label": "Jar A: 5.0 cm"
+                    },
+                    {
+                      "x": 3,
+                      "y": 1.6,
+                      "label": "Jar B tip cut"
+                    },
+                    {
+                      "x": 5,
+                      "y": 1.6,
+                      "label": "Jar B halts at 1.6 cm"
+                    }
                   ],
                   "segments": [
-                    { "from": [1, 1.0], "to": [5, 5.0], "color": "#22c55e", "label": "Jar A (Intact Apical Meristem)" },
-                    { "from": [1, 1.0], "to": [3, 1.6], "color": "#ef4444" },
-                    { "from": [3, 1.6], "to": [5, 1.6], "color": "#ef4444", "label": "Jar B (Apical Meristem Removed)" }
+                    {
+                      "from": [
+                        1,
+                        1
+                      ],
+                      "to": [
+                        5,
+                        5
+                      ],
+                      "color": "#22c55e",
+                      "label": "Jar A (Intact Apical Meristem)"
+                    },
+                    {
+                      "from": [
+                        1,
+                        1
+                      ],
+                      "to": [
+                        3,
+                        1.6
+                      ],
+                      "color": "#ef4444"
+                    },
+                    {
+                      "from": [
+                        3,
+                        1.6
+                      ],
+                      "to": [
+                        5,
+                        1.6
+                      ],
+                      "color": "#ef4444",
+                      "label": "Jar B (Apical Meristem Removed)"
+                    }
                   ]
                 }
               }
@@ -204,12 +257,28 @@
                 "purpose": "Plot tree trunk DBH growth rate across age bands peaking at 1.6 cm/yr during years 10–20 due to lateral meristem activity.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Yrs 5–10 (0.8)", "value": 0.8, "color": "#38bdf8" },
-                    { "label": "Yrs 10–20 (1.6 Peak)", "value": 1.6, "color": "#22c55e" },
-                    { "label": "Yrs 20–40 (0.8)", "value": 0.8, "color": "#f59e0b" }
+                    {
+                      "label": "Yrs 5–10 (0.8)",
+                      "value": 0.8,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "label": "Yrs 10–20 (1.6 Peak)",
+                      "value": 1.6,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": "Yrs 20–40 (0.8)",
+                      "value": 0.8,
+                      "color": "#f59e0b"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 1.85, "text": "Secondary girth driven by Lateral Meristem" }
+                    {
+                      "x": 2,
+                      "y": 1.85,
+                      "text": "Secondary girth driven by Lateral Meristem"
+                    }
                   ]
                 }
               }
@@ -260,7 +329,63 @@
               "search_image_query": "onion root growth graph apical meristem",
               "search_video_query": "animated short video plant meristematic tissues types",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 3.2: Plot Jar A rising linearly from (1, 0.2) to (7, 5.8) cm and Jar B rising to (4, 2.6), dropping vertically to (4, 1.6) upon tip cut, and staying horizontal to (7, 1.6) cm."
+              "what_to_make": "Reproduce Fig. 3.2: Plot Jar A rising linearly from (1, 0.2) to (7, 5.8) cm and Jar B rising to (4, 2.6), dropping vertically to (4, 1.6) upon tip cut, and staying horizontal to (7, 1.6) cm.",
+              "diagram_title": "Onion Root Growth Graph (Activity 3.1)",
+              "what_to_explain": "Notice how cutting the root tip stops vertical growth immediately because apical meristems are removed.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Cutting a plant tip is like cutting the lead off a pencil; it stops growing longer from the top.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  7
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0.2
+                    ],
+                    "to": [
+                      7,
+                      5.8
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      0.2
+                    ],
+                    "to": [
+                      4,
+                      2.6
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      2.6
+                    ],
+                    "to": [
+                      4,
+                      1.6
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      1.6
+                    ],
+                    "to": [
+                      7,
+                      1.6
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Protective Epidermis & Simple Permanent Tissues (Parenchyma, Collenchyma, Sclerenchyma)",
@@ -268,7 +393,11 @@
               "search_image_query": "parenchyma collenchyma sclerenchyma structure comparison table",
               "search_video_query": "animated short video simple permanent tissues plants",
               "diagram_type": "table",
-              "what_to_make": "Comparison table for Parenchyma, Collenchyma, and Sclerenchyma covering Living/Dead status, Wall Material (cellulose vs pectin corners vs lignin), Intercellular Spaces, Function, and Examples (coriander stalk vs coconut husk)."
+              "what_to_make": "Comparison table for Parenchyma, Collenchyma, and Sclerenchyma covering Living/Dead status, Wall Material (cellulose vs pectin corners vs lignin), Intercellular Spaces, Function, and Examples (coriander stalk vs coconut husk).",
+              "diagram_title": "Simple Permanent Tissues Matrix",
+              "what_to_explain": "Compare how cell wall thickness dictates whether a tissue stores food, gives flexible bending, or provides hard armor.",
+              "timing_and_cue": "Step 2: Compare cell wall adaptations",
+              "easy_analogy": "Parenchyma is a sponge, collenchyma is a rubber band, and sclerenchyma is concrete armor."
             },
             {
               "concept_title": "Complex Conducting Tissues (Xylem vs Phloem) & Plant Tissue Systems",
@@ -276,9 +405,18 @@
               "search_image_query": "xylem phloem vascular bundle labeled diagram",
               "search_video_query": "animated short video xylem and phloem transport",
               "diagram_type": "image",
-              "what_to_make": "Paired cutaway diagram (Fig. 3.9): Xylem (tracheids, vessels, xylem fibres, xylem parenchyma — upward water arrow) vs Phloem (sieve tubes with sieve pores, companion cells, phloem parenchyma, phloem fibres — bidirectional food arrows)."
+              "what_to_make": "Paired cutaway diagram (Fig. 3.9): Xylem (tracheids, vessels, xylem fibres, xylem parenchyma — upward water arrow) vs Phloem (sieve tubes with sieve pores, companion cells, phloem parenchyma, phloem fibres — bidirectional food arrows).",
+              "diagram_title": "Xylem and Phloem Cutaway",
+              "what_to_explain": "Observe how xylem moves water upward unilaterally while phloem transports food both upwards and downwards.",
+              "timing_and_cue": "Step 3: Trace transport pipes in stems",
+              "easy_analogy": "Xylem is the overhead water tank pipe; phloem is the two-way grocery delivery service."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a multi-storey brick building needs foundation bricks, pillars, and water pipes, a plant uses meristematic cells for new construction and xylem-phloem pipes for water and food supply.",
+            "simple_rule_of_thumb": "Meristems build and divide; permanent tissues specialize and survive.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -332,8 +470,16 @@
                 "purpose": "Compare connective skeleton bone mass (7.2–9.0 kg) versus muscular tissue mass (24–30 kg) in a 60 kg student.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Bones (12–15%)", "value": 8.1, "color": "#94a3b8" },
-                    { "label": "Muscles (40–50%)", "value": 27, "color": "#ef4444" }
+                    {
+                      "label": "Bones (12–15%)",
+                      "value": 8.1,
+                      "color": "#94a3b8"
+                    },
+                    {
+                      "label": "Muscles (40–50%)",
+                      "value": 27,
+                      "color": "#ef4444"
+                    }
                   ]
                 }
               }
@@ -384,7 +530,11 @@
               "search_image_query": "epithelial connective tissues human body table",
               "search_video_query": "animated short video epithelial and connective tissues",
               "diagram_type": "table",
-              "what_to_make": "Compact 2-part table: Top summarises Table 3.2 (5 epithelial functions, structure, organ sites); Bottom summarises connective tissues (Blood 55% plasma/45% cells, Bone Ca/P, Cartilage cushioning, Tendon muscle→bone, Ligament bone→bone)."
+              "what_to_make": "Compact 2-part table: Top summarises Table 3.2 (5 epithelial functions, structure, organ sites); Bottom summarises connective tissues (Blood 55% plasma/45% cells, Bone Ca/P, Cartilage cushioning, Tendon muscle→bone, Ligament bone→bone).",
+              "diagram_title": "Epithelial and Connective Summary",
+              "what_to_explain": "Review how epithelial sheets line body surfaces while connective tissues bind and support internal structures.",
+              "timing_and_cue": "Step 1: Tabulate structural roles",
+              "easy_analogy": "Epithelium is wallpaper protection; connective tissue is cement and rebar framework."
             },
             {
               "concept_title": "Three Muscular Tissues & Neuron Impulse Pathway",
@@ -392,7 +542,11 @@
               "search_image_query": "skeletal smooth cardiac muscle neuron labeled",
               "search_video_query": "animated short video muscle tissues and neuron",
               "diagram_type": "image",
-              "what_to_make": "Labeled 4-panel anatomy card (Figs. 3.13–3.14): Skeletal (striated multinucleate), Smooth (spindle uninucleate), Cardiac (branched intercalated faint striations), and Neuron with signal arrows Dendrites → Cell Body → Axon → Axon Terminals."
+              "what_to_make": "Labeled 4-panel anatomy card (Figs. 3.13–3.14): Skeletal (striated multinucleate), Smooth (spindle uninucleate), Cardiac (branched intercalated faint striations), and Neuron with signal arrows Dendrites → Cell Body → Axon → Axon Terminals.",
+              "diagram_title": "Muscle Types and Neuron Panel",
+              "what_to_explain": "Trace how electrical signals flow from dendrites through axons in neurons, and contrast striated, smooth, and cardiac muscle structures.",
+              "timing_and_cue": "Step 2: Diagram signal transmission and muscle striations",
+              "easy_analogy": "Neurons are electrical telephone wires; cardiac muscle is an engine that never stops pumping."
             },
             {
               "concept_title": "Musculoskeletal System, Four Joint Types & Rib-Cage Mechanics",
@@ -400,9 +554,18 @@
               "search_image_query": "human skeleton ball socket hinge pivot",
               "search_video_query": "animated short video types of joints skeleton",
               "diagram_type": "image",
-              "what_to_make": "Human skeleton diagram (Fig. 3.16) calling out 4 mechanical analogies: Fixed Joint (interlocking puzzle skull), Pivot Joint (doorknob neck), Hinge Joint (door hinge elbow/knee), Ball-and-Socket Joint (shoulder/hip)."
+              "what_to_make": "Human skeleton diagram (Fig. 3.16) calling out 4 mechanical analogies: Fixed Joint (interlocking puzzle skull), Pivot Joint (doorknob neck), Hinge Joint (door hinge elbow/knee), Ball-and-Socket Joint (shoulder/hip).",
+              "diagram_title": "Skeletal Joints Mechanical Analogies",
+              "what_to_explain": "Identify joint types by checking their range of motion: ball-and-socket rotates freely while hinges move in one plane.",
+              "timing_and_cue": "Step 3: Correlate joint structure with body movement",
+              "easy_analogy": "Your shoulder is a joystick ball-and-socket; your elbow is a door hinge."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a bustling office needs receptionists (epithelial), security guards (connective), heavy machinery (muscular), and internet cables (nervous), our body relies on specialized tissue coordination.",
+            "simple_rule_of_thumb": "Form fits function across every tissue layer in the body.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -1,0 +1,616 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Cash Flow Statement",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-15",
+          "2027-01-16",
+          "2027-01-17",
+          "2027-01-18"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "AS-3 (Revised) Indirect Method",
+          "Cash & Cash Equivalents",
+          "Operating, Investing & Financing Classification",
+          "Machinery & Accumulated Depreciation A/c",
+          "Provision for Tax & Proposed Dividend (AS-4)",
+          "Full-Fledged Cash Flow Statement (6-Mark Question)"
+        ],
+        "summary_60s": [
+          "Cash Flow Statement (AS-3 Revised) records historical inflows and outflows of Cash and Cash Equivalents across three activities: Operating, Investing, and Financing.",
+          "Cash Equivalents are short-term, highly liquid investments with maturity of 3 months or less from the date of acquisition (e.g., marketable securities, short-term deposits); movement between Cash and Cash Equivalents is excluded.",
+          "Under the Indirect Method (CBSE syllabus), Operating Cash Flow starts from Net Profit before Tax and Extraordinary Items, adjusts for non-cash/non-operating items, then adjusts for Working Capital changes, and finally deducts Income Tax Paid.",
+          "Non-financial enterprises classify Interest/Dividend Paid as Financing Outflows and Interest/Dividend Received as Investing Inflows; financial enterprises classify Interest Paid/Received and Dividend Received as Operating.",
+          "Proposed Dividend of the previous year is added back to Net Profit under Operating Activities and shown as an outflow under Financing Activities (AS-4); current year Proposed Dividend is a contingent liability in Notes to Accounts and ignored.",
+          "Always prepare Ledger Accounts (Fixed Asset A/c, Accumulated Depreciation A/c, Provision for Taxation A/c) when adjustments are given, and verify that (A + B + C) + Opening Cash & Cash Equivalents = Closing Cash & Cash Equivalents."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "How is 'Bank Overdraft' or 'Cash Credit' treated in a Cash Flow Statement as per CBSE NCERT?",
+            "answer": "In NCERT (Test your Understanding - I, Q29), Bank Overdraft is classified under Financing Activities (short-term borrowings), while Cash Credit (Q30) and Marketable Securities (Q32) are treated under Cash Equivalents.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Financing Activity (Bank Overdraft) / Cash Equivalents distinction per NCERT."
+          },
+          {
+            "question": "State the treatment of Previous Year's Proposed Dividend vs Current Year's Proposed Dividend while preparing a Cash Flow Statement.",
+            "answer": "Previous year's Proposed Dividend is declared in the AGM and paid in the current year: add it to Net Profit to compute Net Profit before Tax & Extraordinary Items (Operating) and deduct it as Dividend Paid (Financing). Current year's Proposed Dividend is a contingent liability (AS-4) and is ignored.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Operating addition + 0.5 mark for Financing outflow of previous year; 0.5 mark for ignoring current year."
+          },
+          {
+            "question": "A company acquired machinery worth ₹2,50,000 by paying 20% through cheque and executing a bond for the balance. What is the cash flow?",
+            "answer": "Only ₹50,000 (20% of ₹2,50,000) paid by cheque is an Investing Cash Outflow. The ₹2,00,000 bond issue is a non-cash transaction excluded from the Cash Flow Statement.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for ₹50,000 Investing Outflow; 0.5 mark for excluding ₹2,00,000 non-cash transaction."
+          },
+          {
+            "question": "How are Interest Received and Interest Paid classified for (a) a non-financial enterprise and (b) a financial enterprise?",
+            "answer": "(a) Non-financial enterprise: Interest Received → Investing Inflow; Interest Paid → Financing Outflow. (b) Financial enterprise: Both Interest Received and Interest Paid → Operating Activities.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark each for non-financial and financial classification."
+          },
+          {
+            "question": "If Opening Provision for Taxation is ₹10,000, Closing is ₹13,000, and Provision made during the year is ₹8,000, calculate Income Tax Paid.",
+            "answer": "Tax Paid = Opening Provision + Provision Made − Closing Provision = ₹10,000 + ₹8,000 − ₹13,000 = ₹5,000 (deducted at the end of Operating Activities).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for ₹5,000 calculation via Provision for Taxation A/c."
+          },
+          {
+            "question": "What is the treatment of 'Machinery costing ₹80,000 (Accumulated Depreciation ₹50,000) sold for ₹20,000' in Cash Flow Statement?",
+            "answer": "Book Value = ₹80,000 − ₹50,000 = ₹30,000. Loss on Sale = ₹30,000 − ₹20,000 = ₹10,000 (added back under Operating Activities). Sale proceeds ₹20,000 is shown as Investing Cash Inflow.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for ₹10,000 Loss added in Operating; 0.5 mark for ₹20,000 Investing Inflow."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Class 12 Cash Flow Statement\"] --> B[\"Module 1: Objectives & Activities\"]\nA --> C[\"Module 2: Operating Activities\"]\nA --> D[\"Module 3: Investing & Financing\"]\nA --> E[\"Module 4: Full-Fledged Statement\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Objectives, Cash & Cash Equivalents, and Classification of Activities (AS-3)",
+          "description": "Covers Objectives, Cash & Cash Equivalents, and Classification of Activities (AS-3) from the CBSE Class 12 NCERT Accountancy textbook. Students master Explain the meaning, objectives, and benefits of preparing a Cash Flow Statement under Section 2(40) of the Companies Act, 2013 and AS-3 (Revised).; Identify what constitutes Cash and Cash Equivalents and why movements between them are excluded from Cash Flow Statement. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning, Objectives & Benefits of Cash Flow Statement — A Cash Flow Statement shows historical inflows and outflows of Cash and Cash Equivalents from Operating, Investing, and Financing activities during an accounting period. Prepared under AS-3 (Revised), notified under Section 133 of the Companies Act, 2013. Primary objective: provide users a basis to assess the enterprise's ability to generate cash and cash equivalents and its needs to utilise them. Benefits include evaluating changes in net assets, liquidity, solvency, comparing present value of future cash flows across enterprises, and checking accuracy of past cash assessments. — Sections 6.1 & 6.2 — 2 — Always cite AS-3 (Revised) when asked for the governing Accounting Standard.",
+            "Cash, Cash Equivalents & Cash Flows — Cash comprises cash in hand and demand deposits with banks. Cash Equivalents are short-term, highly liquid investments readily convertible into known amounts of cash and subject to insignificant risk of changes in value (maturity of 3 months or less from date of acquisition, e.g., treasury bills, commercial paper, short-term marketable securities, preference shares acquired shortly before redemption). Investment in equity shares is normally excluded. Cash management (investing excess cash in cash equivalents, e.g., buying marketable securities) is NOT a cash flow. — Sections 6.3 & 6.4 — 3 — Current Investments (Marketable Securities) are clubbed with Cash & Bank Balances as Opening/Closing Cash & Cash Equivalents (see Illustration 10) and are NOT treated as Working Capital or Investing Activity.",
+            "Operating, Investing & Financing Activities — 1. Operating Activities: Principal revenue-generating activities (cash sales, collections from trade receivables, royalties/fees/commissions, payments to suppliers, employees, operating expenses, income tax on operating profit). For financial enterprises, dealing/trading securities and loans/advances are Operating. 2. Investing Activities: Acquisition and disposal of long-term assets (fixed assets, intangibles) and non-current investments not included in cash equivalents, plus interest and dividends received (for non-financial enterprises). 3. Financing Activities: Activities changing the size and composition of owners' capital (equity/preference share capital) and borrowings (debentures, bank loans), plus interest and dividends paid. — Sections 6.5.1, 6.5.2 & 6.5.3 — 4 — Same transaction can differ by enterprise type: purchase/sale of shares is Operating for a share brokerage/financial firm, but Investing for a manufacturing company.",
+            "Treatment of Peculiar Items (AS-3) — 1. Extraordinary Items (e.g., loss due to earthquake/flood, insurance claim received): Disclosed separately under Operating, Investing, or Financing as applicable. 2. Interest & Dividend: Financial enterprise → interest paid, interest received, dividend received are Operating; dividend paid is Financing. Non-financial enterprise → interest & dividend paid are Financing; interest & dividend received are Investing. 3. Taxes: Income tax on operating profit → Operating; Capital gains tax on sale of fixed assets → Investing; Dividend tax (DDT) → Financing. 4. Non-Cash Transactions (e.g., purchase of machinery by issuing equity shares, conversion of debentures into shares): Excluded from Cash Flow Statement and disclosed in Notes. — Section 6.5.4 — 7 — Watch out for deferred payment instalments on fixed assets: principal/loan repayment is Investing, while interest element is Financing."
+          ],
+          "subtopics": [
+            "Explain the meaning, objectives, and benefits of preparing a Cash Flow Statement under Section 2(40) of the Companies Act, 2013 and AS-3 (Revised).",
+            "Identify what constitutes Cash and Cash Equivalents and why movements between them are excluded from Cash Flow Statement.",
+            "Classify business transactions accurately into Operating, Investing, and Financing Activities for both non-financial and financial enterprises.",
+            "Apply AS-3 rules for peculiar items: Extraordinary items, Interest & Dividends, Taxes on Income & Gains, and Non-Cash Transactions."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Specimen Cash Flow Statement (Main Heads)",
+              "definition": "{'name': 'Specimen Cash Flow Statement (Main Heads)', 'expression': 'Net Increase/(Decrease) in Cash & Cash Equivalents = (A) Operating + (B) Investing + (C) Financing; Closing Cash & CE = Opening Cash & CE + (A + B + C)', 'notes': 'Exhibit 6.2, PDF Page 8'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Cash & Cash Equivalents (CCE)",
+              "definition": "{'name': 'Cash & Cash Equivalents (CCE)', 'expression': 'CCE = Cash in Hand + Demand Deposits with Banks + Short-term Marketable Securities (maturity ≤ 3 months)', 'notes': 'Section 6.3, PDF Page 3'}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating purchase/sale of Marketable Securities (Current Investments) as an Investing Activity instead of Cash & Cash Equivalents.",
+            "Including Non-Cash Transactions (e.g., issue of shares for machinery, conversion of debentures into shares) in the Cash Flow Statement.",
+            "Classifying Interest Received or Dividend Received as Operating Activity for a manufacturing/trading company (it is Investing for non-financial enterprises).",
+            "Ignoring that Tax on Capital Gains (sale of fixed asset) is Investing, and Dividend Tax is Financing, while normal Income Tax is Operating."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Test your Understanding - I (Selected Key Items)",
+              "pdf_page": 8,
+              "exact_heading": "Test your Understanding - I",
+              "problem": "Classify the following items into Operating Activities, Investing Activities, Financing Activities, and Cash Equivalents (for a non-financial enterprise): (a) Cash revenue from operations, (b) Purchase of goodwill, (c) Redemption of preference shares, (d) Interim dividend paid on equity shares, (e) Interest received on debentures held as investments, (f) Interest paid on long-term borrowings, (g) Underwriting commission paid, (h) Brokerage paid on purchase of non-current investment, (i) Bank overdraft, (j) Marketable securities, (k) Refund of income-tax received.",
+              "given": "11 transactions from NCERT Test your Understanding - I (PDF page 8) and Answers (PDF page 46).",
+              "formula": "AS-3 Classification Rules: Principal revenue → Operating; Long-term assets/investments & returns → Investing; Capital/borrowings & cost of capital → Financing; Short-term highly liquid (≤ 3 months) → Cash Equivalents.",
+              "substitution": "Map each item to its AS-3 category.",
+              "calculation": "(a) Cash revenue from operations → Operating Activity (item 3).\n(b) Purchase of goodwill → Investing Activity (item 12).\n(c) Redemption of preference shares → Financing Activity (item 9).\n(d) Interim dividend paid on equity shares → Financing Activity (item 14).\n(e) Interest received on debentures held as investments → Investing Activity (item 17).\n(f) Interest paid on long-term borrowings → Financing Activity (item 18).\n(g) Underwriting commission paid → Financing Activity (item 26).\n(h) Brokerage paid on purchase of non-current investment → Financing/Investing? Note: NCERT Answer Key (PDF p. 46) lists item 28 under Financing Activities, whereas conceptually brokerage on investment is part of asset cost; follow NCERT answer key where applicable.\n(i) Bank overdraft → Financing Activity (item 29).\n(j) Marketable securities → Cash Equivalents (item 32).\n(k) Refund of income-tax received → Operating Activity (unless specifically linked to Investing/Financing; note NCERT p. 46 prints 33 under Cash Equivalents by typo, while Illustration 3 p. 14 treats Income Tax Refund under Operating Activities).",
+              "finalAnswer": "Operating: (a), (k); Investing: (b), (e); Financing: (c), (d), (f), (g), (h), (i); Cash Equivalents: (j).",
+              "unit": "Activity Classification",
+              "visual_cue": "Four-column classification matrix: Operating | Investing | Financing | Cash Equivalents."
+            },
+            {
+              "source": "NCERT Short Answer Q7 & Q8 (Enterprise-Specific Classification)",
+              "pdf_page": 36,
+              "exact_heading": "Questions for Practice - Short Answer Questions",
+              "problem": "State what constitutes Operating Activities for: (i) Hotel, (ii) Film production house, (iii) Financial enterprise, (iv) Steel manufacturing unit. Also illustrate whether the nature of enterprise changes the category of an activity.",
+              "given": "Four enterprise types from Short Answer Q7 & Q8.",
+              "formula": "Operating Activities = Principal revenue-generating activities of that specific enterprise.",
+              "substitution": "Identify main revenue & cost drivers for each business model.",
+              "calculation": "(i) Hotel: Receipts from room rent, catering, conference hall bookings; payments for provisions, staff salaries, maintenance.\n(ii) Film production house: Receipts from sale of distribution/theatrical/OTT rights; payments to artists, technicians, studio hire.\n(iii) Financial enterprise: Cash advances/loans given and repaid, purchase/sale of dealing securities, interest paid, interest received, dividend received.\n(iv) Steel manufacturing unit: Sale of steel products; purchase of iron ore/coal, manufacturing wages, factory overheads.\nYes, enterprise nature changes classification: e.g., purchase of shares or grant of loans is Operating for a financial enterprise/share broker, but Investing for a steel manufacturing unit.",
+              "finalAnswer": "Operating activity depends on the principal revenue-generating business of the enterprise.",
+              "unit": "Conceptual Classification",
+              "visual_cue": "Comparison table: Transaction vs Non-Financial Enterprise vs Financial Enterprise."
+            }
+          ],
+          "concept_questions": [
+            "Classify 'Dividend paid by a financial enterprise' under AS-3. (Answer: Financing Activity (even for a financial enterprise, dividend paid is always Financing, though interest paid/received and dividend received are Operating).)",
+            "Why is 'Cash deposited into Bank' not shown in a Cash Flow Statement? (Answer: Because both Cash in Hand and Cash at Bank are components of Cash & Cash Equivalents; movement between them does not change total Cash & Cash Equivalents.)",
+            "Explain the NCERT accounting rule and board-exam application for: Meaning, Objectives & Benefits of Cash Flow Statement — A Cash Flow Statement shows historical inflows and outflows of Cash and Cash Equivalents from Operating, Investing, and Financing activities during an accounting period. Prepared under AS-3 (Revised), notified under Section 133 of the Companies Act, 2013. Primary objective: provide users a basis to assess the enterprise's ability to generate cash and cash equivalents and its needs to utilise them. Benefits include evaluating changes in net assets, liquidity, solvency, comparing present value of future cash flows across enterprises, and checking accuracy of past cash assessments. — Sections 6.1 & 6.2 — 2 — Always cite AS-3 (Revised) when asked for the governing Accounting Standard.",
+            "Explain the NCERT accounting rule and board-exam application for: Cash, Cash Equivalents & Cash Flows — Cash comprises cash in hand and demand deposits with banks. Cash Equivalents are short-term, highly liquid investments readily convertible into known amounts of cash and subject to insignificant risk of changes in value (maturity of 3 months or less from date of acquisition, e.g., treasury bills, commercial paper, short-term marketable securities, preference shares acquired shortly before redemption). Investment in equity shares is normally excluded. Cash management (investing excess cash in cash equivalents, e.g., buying marketable securities) is NOT a cash flow. — Sections 6.3 & 6.4 — 3 — Current Investments (Marketable Securities) are clubbed with Cash & Bank Balances as Opening/Closing Cash & Cash Equivalents (see Illustration 10) and are NOT treated as Working Capital or Investing Activity.",
+            "Explain the NCERT accounting rule and board-exam application for: Operating, Investing & Financing Activities — 1. Operating Activities: Principal revenue-generating activities (cash sales, collections from trade receivables, royalties/fees/commissions, payments to suppliers, employees, operating expenses, income tax on operating profit). For financial enterprises, dealing/trading securities and loans/advances are Operating. 2. Investing Activities: Acquisition and disposal of long-term assets (fixed assets, intangibles) and non-current investments not included in cash equivalents, plus interest and dividends received (for non-financial enterprises). 3. Financing Activities: Activities changing the size and composition of owners' capital (equity/preference share capital) and borrowings (debentures, bank loans), plus interest and dividends paid. — Sections 6.5.1, 6.5.2 & 6.5.3 — 4 — Same transaction can differ by enterprise type: purchase/sale of shares is Operating for a share brokerage/financial firm, but Investing for a manufacturing company."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Objectives, Cash & Cash Equivalents, and Classification of Activities (AS-3) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Just like your UPI app shows a clear passbook of money sent to friends, money added from your bank, and rewards earned, a Cash Flow Statement records historical inflows and outflows of cash across three distinct pockets of a business.",
+            "simple_rule_of_thumb": "Cash is king: Profit is an opinion, but actual cash movement is absolute fact.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning, Objectives & Benefits of Cash Flow Statement — A Cash Flow Statement shows historical inflows and outflows of Cash and Cash Equivalents from Operating, Investing, and Financing activities during an accounting period. Prepared under AS-3 (Revised), notified under Section 133 of the Companies Act, 2013. Primary objective: provide users a basis to assess the enterprise's ability to generate cash and cash equivalents and its needs to utilise them. Benefits include evaluating changes in net assets, liquidity, solvency, comparing present value of future cash flows across enterprises, and checking accuracy of past cash assessments. — Sections 6.1 & 6.2 — 2 — Always cite AS-3 (Revised) when asked for the governing Accounting Standard.",
+              "diagram_title": "AS-3 Framework & Objectives",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Cash Flow Statement\"] --> B[\"Operating Activities\"]\nA --> C[\"Investing Activities\"]\nA --> D[\"Financing Activities\"]\nB --> E[\"Governed by AS-3 Revised\"]",
+              "what_to_explain": "Notice how every business transaction is filtered into one of three buckets under AS-3.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Sorting your household expenses into grocery bills, buying a new fridge, and taking a bank loan.",
+              "search_image_query": "cash flow statement structure",
+              "search_video_query": "animated short video cash flow statement basics"
+            },
+            {
+              "concept_title": "Cash, Cash Equivalents & Cash Flows — Cash comprises cash in hand and demand deposits with banks. Cash Equivalents are short-term, highly liquid investments readily convertible into known amounts of cash and subject to insignificant risk of changes in value (maturity of 3 months or less from date of acquisition, e.g., treasury bills, commercial paper, short-term marketable securities, preference shares acquired shortly before redemption). Investment in equity shares is normally excluded. Cash management (investing excess cash in cash equivalents, e.g., buying marketable securities) is NOT a cash flow. — Sections 6.3 & 6.4 — 3 — Current Investments (Marketable Securities) are clubbed with Cash & Bank Balances as Opening/Closing Cash & Cash Equivalents (see Illustration 10) and are NOT treated as Working Capital or Investing Activity.",
+              "diagram_title": "What is Included in Cash Equivalents",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item | Treatment | Reason\nCash in Hand | Cash & Cash Equivalents | Immediate liquidity\nMarketable Securities | Cash & Cash Equivalents | Maturity under 3 months\nEquity Shares | Non-Current Investment | Subject to market risk",
+              "what_to_explain": "We club short-term marketable securities right with bank balances as cash equivalents.",
+              "timing_and_cue": "Step 2: Table breakdown for quick classification",
+              "easy_analogy": "Keeping loose coins in your pocket versus keeping money in a 24-hour ATM card.",
+              "search_image_query": "cash and cash equivalents table",
+              "search_video_query": "animated short video cash equivalents AS-3"
+            },
+            {
+              "concept_title": "Operating, Investing & Financing Activities — 1. Operating Activities: Principal revenue-generating activities (cash sales, collections from trade receivables, royalties/fees/commissions, payments to suppliers, employees, operating expenses, income tax on operating profit). For financial enterprises, dealing/trading securities and loans/advances are Operating. 2. Investing Activities: Acquisition and disposal of long-term assets (fixed assets, intangibles) and non-current investments not included in cash equivalents, plus interest and dividends received (for non-financial enterprises). 3. Financing Activities: Activities changing the size and composition of owners' capital (equity/preference share capital) and borrowings (debentures, bank loans), plus interest and dividends paid. — Sections 6.5.1, 6.5.2 & 6.5.3 — 4 — Same transaction can differ by enterprise type: purchase/sale of shares is Operating for a share brokerage/financial firm, but Investing for a manufacturing company.",
+              "diagram_title": "Three Pillars of Cash Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Operating\"] --> B[\"Core Revenue\"]\nC[\"Investing\"] --> D[\"Fixed Assets\"]\nE[\"Financing\"] --> F[\"Capital & Loans\"]",
+              "what_to_explain": "Always check if the company is a normal manufacturing firm or a financial enterprise before classifying interest and shares.",
+              "timing_and_cue": "Step 3: Categorization rule check",
+              "easy_analogy": "Running a restaurant kitchen (Operating), buying delivery bikes (Investing), and taking a loan from a partner (Financing).",
+              "search_image_query": "operating investing financing activities",
+              "search_video_query": "animated short video classification of activities AS-3"
+            },
+            {
+              "concept_title": "Treatment of Peculiar Items (AS-3) — 1. Extraordinary Items (e.g., loss due to earthquake/flood, insurance claim received): Disclosed separately under Operating, Investing, or Financing as applicable. 2. Interest & Dividend: Financial enterprise → interest paid, interest received, dividend received are Operating; dividend paid is Financing. Non-financial enterprise → interest & dividend paid are Financing; interest & dividend received are Investing. 3. Taxes: Income tax on operating profit → Operating; Capital gains tax on sale of fixed assets → Investing; Dividend tax (DDT) → Financing. 4. Non-Cash Transactions (e.g., purchase of machinery by issuing equity shares, conversion of debentures into shares): Excluded from Cash Flow Statement and disclosed in Notes. — Section 6.5.4 — 7 — Watch out for deferred payment instalments on fixed assets: principal/loan repayment is Investing, while interest element is Financing.",
+              "diagram_title": "Peculiar Items Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item | Non-Financial Enterprise | Financial Enterprise\nInterest Paid | Financing Outflow | Operating Outflow\nDividend Received | Investing Inflow | Operating Inflow\nNon-Cash Issue | Excluded from CFS | Excluded from CFS",
+              "what_to_explain": "Financial institutions treat interest differently because borrowing and lending is their core stock-in-trade.",
+              "timing_and_cue": "Step 4: Board exam exception alert",
+              "easy_analogy": "A bank selling loans is like a shoe shop selling shoes—it's their main operating activity.",
+              "search_image_query": "peculiar items cash flow statement",
+              "search_video_query": "animated short video AS3 peculiar items"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Cash Flow from Operating Activities (Indirect Method)",
+          "description": "Covers Cash Flow from Operating Activities (Indirect Method) from the CBSE Class 12 NCERT Accountancy textbook. Students master Compute Net Profit before Taxation and Extraordinary Items starting from Statement of Profit & Loss or Comparative Balance Sheet Surplus.; Adjust Net Profit for Non-Cash items (Depreciation, Goodwill/Patents amortised, Provision for Doubtful Debts) and Non-Operating items (Finance costs, Loss/Gain on sale of fixed assets, Interest/Dividend income). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Step 1: Net Profit before Taxation & Extraordinary Items — Indirect Method begins with Net Profit before Tax and Extraordinary Items. If Surplus (Balance in Statement of Profit & Loss) is given for two years: Net Profit for the year = Closing Surplus − Opening Surplus. To this, ADD: (1) Transfer to General Reserve / other reserves, (2) Proposed Dividend of Previous Year (declared & paid in current year), (3) Interim Dividend paid during the year, (4) Provision for Taxation made during the year, (5) Extraordinary loss debited to P&L (e.g., loss due to earthquake). DEDUCT: Extraordinary income/refund credited to P&L (e.g., Income tax refund, insurance claim). — Sections 6.6 & 6.6.1, Working Note 4 of Ill. 7 & Ill. 3 — 15 — Always show Step 1 as a neat Working Note titled 'Calculation of Net Profit before Tax and Extraordinary Items' — it carries 1 to 1.5 marks in CBSE board exams.",
+            "Step 2: Non-Cash & Non-Operating Adjustments — Add back non-cash expenses debited to P&L: Depreciation, Goodwill/Patents/Trademarks amortised, Provision for Doubtful Debts, Preliminary expenses/Discount on issue written off. Add back non-operating expenses/losses: Interest on borrowings/debentures (Finance Costs), Loss on sale of fixed assets/investments. Deduct non-operating incomes credited to P&L: Profit/Gain on sale of fixed assets/investments, Interest received, Dividend received, Rent received (on investment property). Result = Operating Profit before Working Capital Changes. — Section 6.6.1 & Exhibit 6.4 — 11 — Remember the logic: P&L was reduced by non-cash/non-operating expenses (so add back) and increased by non-operating incomes (so subtract).",
+            "Step 3: Working Capital Changes & Income Tax Paid — From Operating Profit before Working Capital Changes: ADD Decrease in Current Assets and Increase in Current Liabilities (cash inflow/saved). DEDUCT Increase in Current Assets and Decrease in Current Liabilities (cash outflow/tied up). Note: Exclude Cash & Cash Equivalents, Marketable Securities, Short-term Borrowings (Bank Overdraft), and Provision for Tax from Working Capital changes! Result = Cash Generated from Operations. Finally, DEDUCT Income Tax Paid (net of tax refund, or show refund separately) and adjust Extraordinary cash flows (+/−) to get Net Cash from Operating Activities. — Exhibit 6.4 & Illustrations 2–4 — 12 — Provision for Doubtful Debts: an increase is added back (like a non-cash charge) or Trade Receivables can be taken net of provision—check Illustration 5/Numerical Q5 carefully.",
+            "Proposed Dividend (AS-4) & Provision for Taxation — As per AS-4, Proposed Dividend of the previous year is approved in the AGM during the current year, debited to Surplus, and paid within 30 days: hence, it is added to Net Profit (Step 1) and shown as an outflow in Financing Activities. Current year's Proposed Dividend is a Contingent Liability in Notes to Accounts and is ignored. For Provision for Taxation: if no adjustment is given, Previous Year's provision = Tax Paid (deducted at end of Operating) and Current Year's provision = Provision Made (added in Step 1). If Tax Paid or Provision Made is given in Additional Information, prepare Provision for Taxation A/c to find the missing figure. — Section 6.6 (Proposed Dividend) & Illustration 3 — 9 — Never put Current Year's Proposed Dividend anywhere in the Cash Flow Statement!"
+          ],
+          "subtopics": [
+            "Compute Net Profit before Taxation and Extraordinary Items starting from Statement of Profit & Loss or Comparative Balance Sheet Surplus.",
+            "Adjust Net Profit for Non-Cash items (Depreciation, Goodwill/Patents amortised, Provision for Doubtful Debts) and Non-Operating items (Finance costs, Loss/Gain on sale of fixed assets, Interest/Dividend income).",
+            "Apply Working Capital adjustment rules for Current Assets and Current Liabilities (excluding Cash & Cash Equivalents and Short-term Borrowings).",
+            "Treat Income Tax Paid, Income Tax Refund, Transfer to General Reserve, and Proposed Dividend (AS-4) accurately."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Net Profit before Tax & Extraordinary Items (NPBT)",
+              "definition": "{'name': 'Net Profit before Tax & Extraordinary Items (NPBT)', 'expression': 'NPBT = (Closing Surplus − Opening Surplus) + Transfer to Reserves + Provision for Tax Made + Previous Year Proposed Dividend + Interim Dividend + Extraordinary Loss − Extraordinary Income', 'notes': 'PDF Pages 9, 15, 24, 30'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Operating Profit before Working Capital Changes",
+              "definition": "{'name': 'Operating Profit before Working Capital Changes', 'expression': 'Operating Profit = NPBT + Depreciation + Amortisation + Loss on Sale of FA + Finance Cost − Gain on Sale of FA − Interest/Dividend Income', 'notes': 'Exhibit 6.4, PDF Pages 11–12'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Net Cash from Operating Activities",
+              "definition": "{'name': 'Net Cash from Operating Activities', 'expression': 'Net Cash from Operating = Operating Profit + Decrease in CA + Increase in CL − Increase in CA − Decrease in CL − Income Tax Paid ± Extraordinary Cash Flows', 'notes': 'Exhibit 6.4, PDF Page 12'}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to add back Transfer to General Reserve when computing Net Profit before Tax.",
+            "Adding Increase in Current Assets instead of deducting it (remember: CA and Cash move in opposite directions; CL and Cash move in the same direction).",
+            "Including Bank Overdraft or Provision for Taxation inside Working Capital changes.",
+            "Deducting Provision for Taxation made during the year instead of Income Tax actually paid."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 3",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 3",
+              "problem": "Calculate cash flows from operating activities for the year ended March 31, 2020 from the Statement of Profit & Loss (Profit before tax ₹20,000; Provision for tax ₹8,000; Profit after tax ₹12,000) and Notes: Profit on sale of machinery ₹2,000; Income tax refund ₹3,000; Depreciation ₹5,000; Goodwill amortised ₹2,000; Loss on sale of equipment ₹3,000. Additional Information (2019 → 2020): Provision for tax ₹10,000 → ₹13,000; Rent payable ₹2,000 → ₹2,500; Trade payable ₹21,000 → ₹25,000; Trade receivables ₹15,000 → ₹21,000; Inventories ₹25,000 → ₹22,000.",
+              "given": "PAT = ₹12,000; Provision for tax = ₹8,000; Income tax refund = ₹3,000; Dep = ₹5,000; Goodwill amortised = ₹2,000; Loss on sale = ₹3,000; Profit on sale = ₹2,000; WC changes & Tax balances.",
+              "formula": "NPBT = PAT + Provision for Tax − Income Tax Refund; Tax Paid = Opening Provision + Provision Made − Closing Provision.",
+              "substitution": "NPBT = ₹12,000 + ₹8,000 − ₹3,000 = ₹17,000. Tax Paid = ₹10,000 + ₹8,000 − ₹13,000 = ₹5,000.",
+              "calculation": "1. Net Profit before Tax & Extraordinary items = ₹17,000.\n2. Add Non-cash/Non-operating: Depreciation ₹5,000 + Goodwill amortised ₹2,000 + Loss on sale ₹3,000 = ₹10,000 → Subtotal ₹27,000.\n3. Less: Profit on sale of machinery (₹2,000) → Operating Profit before WC changes = ₹25,000.\n4. WC changes: Add Decrease in Inventories ₹3,000 + Increase in Rent Payable ₹500 + Increase in Trade Payable ₹4,000 = ₹7,500 → Subtotal ₹32,500. Less Increase in Trade Receivables (₹6,000) → Cash generated from Operations = ₹26,500.\n5. Less Income Tax Paid (₹5,000) + Income Tax Refund ₹3,000 = ₹24,500.",
+              "finalAnswer": "₹24,500",
+              "unit": "Net Cash Inflow from Operating Activities",
+              "visual_cue": "Provision for Taxation A/c T-ledger showing Tax Paid ₹5,000 as balancing figure."
+            },
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 15,
+              "exact_heading": "Illustration 4",
+              "problem": "Charles Ltd. made a profit of ₹1,00,000 after charging depreciation of ₹20,000 on assets and a transfer to general reserve of ₹30,000. Goodwill amortised was ₹7,000 and gain on sale of machinery was ₹3,000. Changes in current assets and current liabilities: Trade receivables increased by ₹3,000; Trade payables increased by ₹6,000; Prepaid expenses increased by ₹200; Outstanding expenses decreased by ₹2,000. Ascertain cash flow from operating activities.",
+              "given": "Profit after transfer to reserve = ₹1,00,000; Transfer to General Reserve = ₹30,000; Depreciation = ₹20,000; Goodwill amortised = ₹7,000; Gain on sale = ₹3,000; WC changes.",
+              "formula": "NPBT = Profit + Transfer to General Reserve.",
+              "substitution": "NPBT = ₹1,00,000 + ₹30,000 = ₹1,30,000.",
+              "calculation": "1. Net Profit before Tax = ₹1,30,000.\n2. Add: Depreciation ₹20,000 + Goodwill amortised ₹7,000 = ₹27,000.\n3. Less: Gain on sale of machinery (₹3,000) → Operating Profit before WC changes = ₹1,54,000.\n4. WC changes: Less Increase in Trade Receivables (₹3,000) + Increase in Trade Payables ₹6,000 − Increase in Prepaid Expenses (₹200) − Decrease in Outstanding Expenses (₹2,000) = +₹800.\n5. Net Cash from Operating Activities = ₹1,54,000 + ₹800 = ₹1,54,800.",
+              "finalAnswer": "₹1,54,800",
+              "unit": "Net Cash from Operating Activities",
+              "visual_cue": "Step-by-step waterfall from ₹1,00,000 → ₹1,30,000 → ₹1,54,000 → ₹1,54,800."
+            },
+            {
+              "source": "NCERT Numerical Question 5",
+              "pdf_page": 38,
+              "exact_heading": "Numerical Questions - Q5",
+              "problem": "Compute cash from operations: (i) Profit for 2016-17 is ₹10,000 after providing depreciation of ₹2,000. (ii) Balances on March 31, 2016 → March 31, 2017: Trade Receivables ₹14,000 → ₹15,000; Provision for Doubtful Debts ₹1,000 → ₹1,200; Trade Payables ₹13,000 → ₹15,000; Inventories ₹5,000 → ₹8,000; Other Current Assets ₹10,000 → ₹12,000; Expenses payable ₹1,000 → ₹1,500; Prepaid Expenses ₹2,000 → ₹1,000; Accrued Income ₹3,000 → ₹4,000; Income received in advance ₹2,000 → ₹1,000.",
+              "given": "Net Profit = ₹10,000; Depreciation = ₹2,000; 9 Current Asset/Liability/Provision items.",
+              "formula": "Cash from Operations = NP + Non-cash items + Dec in CA + Inc in CL − Inc in CA − Dec in CL.",
+              "substitution": "Include Increase in Provision for Doubtful Debts (+₹200) as non-cash charge.",
+              "calculation": "1. Net Profit = ₹10,000.\n2. Add Non-cash: Depreciation ₹2,000 + Increase in Provision for Doubtful Debts ₹200 = ₹2,200 → Operating Profit before WC changes = ₹12,200.\n3. Add (Dec in CA / Inc in CL): Increase in Trade Payables ₹2,000 + Increase in Expenses Payable ₹500 + Decrease in Prepaid Expenses ₹1,000 = +₹3,500 → ₹15,700.\n4. Less (Inc in CA / Dec in CL): Increase in Trade Receivables (₹1,000) + Increase in Inventories (₹3,000) + Increase in Other Current Assets (₹2,000) + Increase in Accrued Income (₹1,000) + Decrease in Income Received in Advance (₹1,000) = −₹8,000.\n5. Cash from Operations = ₹15,700 − ₹8,000 = ₹7,700.",
+              "finalAnswer": "₹7,700",
+              "unit": "Cash from Operations",
+              "visual_cue": "Two-column WC sign table: Add (+₹3,500) vs Less (−₹8,000)."
+            }
+          ],
+          "concept_questions": [
+            "If Net Income is ₹5,00,000, Depreciation ₹2,00,000, Profit on sale of asset ₹50,000, Trade Receivables increased by ₹40,000, and Trade Payables increased by ₹60,000, find Cash Flow from Operating Activities (NCERT Q1). (Answer: ₹5,00,000 + ₹2,00,000 − ₹50,000 − ₹40,000 + ₹60,000 = ₹6,70,000.)",
+            "What is the treatment of 'Increase in Accrued Income' and 'Decrease in Income Received in Advance' under Operating Activities? (Answer: Both are deducted: Accrued Income is a Current Asset (increase → deduct), and Income Received in Advance is a Current Liability (decrease → deduct).)",
+            "Explain the NCERT accounting rule and board-exam application for: Step 1: Net Profit before Taxation & Extraordinary Items — Indirect Method begins with Net Profit before Tax and Extraordinary Items. If Surplus (Balance in Statement of Profit & Loss) is given for two years: Net Profit for the year = Closing Surplus − Opening Surplus. To this, ADD: (1) Transfer to General Reserve / other reserves, (2) Proposed Dividend of Previous Year (declared & paid in current year), (3) Interim Dividend paid during the year, (4) Provision for Taxation made during the year, (5) Extraordinary loss debited to P&L (e.g., loss due to earthquake). DEDUCT: Extraordinary income/refund credited to P&L (e.g., Income tax refund, insurance claim). — Sections 6.6 & 6.6.1, Working Note 4 of Ill. 7 & Ill. 3 — 15 — Always show Step 1 as a neat Working Note titled 'Calculation of Net Profit before Tax and Extraordinary Items' — it carries 1 to 1.5 marks in CBSE board exams.",
+            "Explain the NCERT accounting rule and board-exam application for: Step 2: Non-Cash & Non-Operating Adjustments — Add back non-cash expenses debited to P&L: Depreciation, Goodwill/Patents/Trademarks amortised, Provision for Doubtful Debts, Preliminary expenses/Discount on issue written off. Add back non-operating expenses/losses: Interest on borrowings/debentures (Finance Costs), Loss on sale of fixed assets/investments. Deduct non-operating incomes credited to P&L: Profit/Gain on sale of fixed assets/investments, Interest received, Dividend received, Rent received (on investment property). Result = Operating Profit before Working Capital Changes. — Section 6.6.1 & Exhibit 6.4 — 11 — Remember the logic: P&L was reduced by non-cash/non-operating expenses (so add back) and increased by non-operating incomes (so subtract).",
+            "Explain the NCERT accounting rule and board-exam application for: Step 3: Working Capital Changes & Income Tax Paid — From Operating Profit before Working Capital Changes: ADD Decrease in Current Assets and Increase in Current Liabilities (cash inflow/saved). DEDUCT Increase in Current Assets and Decrease in Current Liabilities (cash outflow/tied up). Note: Exclude Cash & Cash Equivalents, Marketable Securities, Short-term Borrowings (Bank Overdraft), and Provision for Tax from Working Capital changes! Result = Cash Generated from Operations. Finally, DEDUCT Income Tax Paid (net of tax refund, or show refund separately) and adjust Extraordinary cash flows (+/−) to get Net Cash from Operating Activities. — Exhibit 6.4 & Illustrations 2–4 — 12 — Provision for Doubtful Debts: an increase is added back (like a non-cash charge) or Trade Receivables can be taken net of provision—check Illustration 5/Numerical Q5 carefully."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Cash Flow from Operating Activities (Indirect Method) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "When calculating your net savings for the month, you start with your gross salary, add back non-monetary adjustments like depreciation on your phone, and adjust for money stuck in pending UPI transfers.",
+            "simple_rule_of_thumb": "Indirect Method: Start with net profit, add back paper expenses, subtract paper incomes, and adjust working capital.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Step 1: Net Profit before Taxation & Extraordinary Items — Indirect Method begins with Net Profit before Tax and Extraordinary Items. If Surplus (Balance in Statement of Profit & Loss) is given for two years: Net Profit for the year = Closing Surplus − Opening Surplus. To this, ADD: (1) Transfer to General Reserve / other reserves, (2) Proposed Dividend of Previous Year (declared & paid in current year), (3) Interim Dividend paid during the year, (4) Provision for Taxation made during the year, (5) Extraordinary loss debited to P&L (e.g., loss due to earthquake). DEDUCT: Extraordinary income/refund credited to P&L (e.g., Income tax refund, insurance claim). — Sections 6.6 & 6.6.1, Working Note 4 of Ill. 7 & Ill. 3 — 15 — Always show Step 1 as a neat Working Note titled 'Calculation of Net Profit before Tax and Extraordinary Items' — it carries 1 to 1.5 marks in CBSE board exams.",
+              "diagram_title": "Working Note 1: NPBT Calculation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Net Profit as per P&L Surplus\"] --> B[\"Add: Reserves & Dividends\"]\nB --> C[\"Add: Provision for Tax Made\"]\nC --> D[\"Net Profit Before Tax (NPBT)\"]",
+              "what_to_explain": "Always construct this as a separate working note first to secure full board marks.",
+              "timing_and_cue": "Step 1: Establishing the base profit",
+              "easy_analogy": "Finding your true take-home salary before your employer deducts taxes and provident fund.",
+              "search_image_query": "net profit before tax calculation",
+              "search_video_query": "animated short video net profit before tax indirect method"
+            },
+            {
+              "concept_title": "Step 2: Non-Cash & Non-Operating Adjustments — Add back non-cash expenses debited to P&L: Depreciation, Goodwill/Patents/Trademarks amortised, Provision for Doubtful Debts, Preliminary expenses/Discount on issue written off. Add back non-operating expenses/losses: Interest on borrowings/debentures (Finance Costs), Loss on sale of fixed assets/investments. Deduct non-operating incomes credited to P&L: Profit/Gain on sale of fixed assets/investments, Interest received, Dividend received, Rent received (on investment property). Result = Operating Profit before Working Capital Changes. — Section 6.6.1 & Exhibit 6.4 — 11 — Remember the logic: P&L was reduced by non-cash/non-operating expenses (so add back) and increased by non-operating incomes (so subtract).",
+              "diagram_title": "Non-Cash & Non-Operating Adjustments",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Adjustment Type | Examples | Treatment in Operating Activity\nNon-Cash Expense | Depreciation, Goodwill Amortised | ADD BACK\nNon-Operating Loss | Loss on Sale of Machinery | ADD BACK\nNon-Operating Income | Interest/Dividend Received | DEDUCT",
+              "what_to_explain": "Since depreciation didn't drain actual cash from the bank, we add it right back to profit.",
+              "timing_and_cue": "Step 2: Reversing paper write-offs",
+              "easy_analogy": "Adding back paper deductions on your payslip that didn't actually reduce your bank balance.",
+              "search_image_query": "non cash adjustments operating activities",
+              "search_video_query": "animated short video depreciation adjustment cash flow"
+            },
+            {
+              "concept_title": "Step 3: Working Capital Changes & Income Tax Paid — From Operating Profit before Working Capital Changes: ADD Decrease in Current Assets and Increase in Current Liabilities (cash inflow/saved). DEDUCT Increase in Current Assets and Decrease in Current Liabilities (cash outflow/tied up). Note: Exclude Cash & Cash Equivalents, Marketable Securities, Short-term Borrowings (Bank Overdraft), and Provision for Tax from Working Capital changes! Result = Cash Generated from Operations. Finally, DEDUCT Income Tax Paid (net of tax refund, or show refund separately) and adjust Extraordinary cash flows (+/−) to get Net Cash from Operating Activities. — Exhibit 6.4 & Illustrations 2–4 — 12 — Provision for Doubtful Debts: an increase is added back (like a non-cash charge) or Trade Receivables can be taken net of provision—check Illustration 5/Numerical Q5 carefully.",
+              "diagram_title": "Working Capital Rule Grid",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Current Item Change | Direction | Cash Flow Effect\nDecrease in Current Asset | Going Down | ADD (Cash released)\nIncrease in Current Asset | Going Up | DEDUCT (Cash blocked)\nIncrease in Current Liability | Going Up | ADD (Cash retained)\nDecrease in Current Liability | Going Down | DEDUCT (Cash paid)",
+              "what_to_explain": "If your stock of goods goes up, you bought inventory, meaning cash went out.",
+              "timing_and_cue": "Step 3: Current asset and liability adjustments",
+              "easy_analogy": "Buying extra stock at the kirana shop locks up your cash in unsold goods.",
+              "search_image_query": "working capital changes cash flow",
+              "search_video_query": "animated short video working capital adjustments cash flow"
+            },
+            {
+              "concept_title": "Proposed Dividend (AS-4) & Provision for Taxation — As per AS-4, Proposed Dividend of the previous year is approved in the AGM during the current year, debited to Surplus, and paid within 30 days: hence, it is added to Net Profit (Step 1) and shown as an outflow in Financing Activities. Current year's Proposed Dividend is a Contingent Liability in Notes to Accounts and is ignored. For Provision for Taxation: if no adjustment is given, Previous Year's provision = Tax Paid (deducted at end of Operating) and Current Year's provision = Provision Made (added in Step 1). If Tax Paid or Provision Made is given in Additional Information, prepare Provision for Taxation A/c to find the missing figure. — Section 6.6 (Proposed Dividend) & Illustration 3 — 9 — Never put Current Year's Proposed Dividend anywhere in the Cash Flow Statement!",
+              "diagram_title": "Proposed Dividend & Tax Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Previous Year Proposed Dividend\"] --> B[\"Add in Step 1 (NPBT)\"]\nB --> C[\"Show as Outflow in Financing\"]\nD[\"Current Year Proposed Dividend\"] --> E[\"Ignore in CFS (Contingent Liability)\"]",
+              "what_to_explain": "Remember: Previous year dividend is paid now, current year dividend is just a proposal.",
+              "timing_and_cue": "Step 4: AS-4 rules masterclass",
+              "easy_analogy": "Paying last year's promised bonus to employees while only discussing this year's bonus.",
+              "search_image_query": "proposed dividend AS4 cash flow",
+              "search_video_query": "animated short video proposed dividend treatment CBSE"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Cash Flow from Investing & Financing Activities (Ledger Accounts & Adjustments)",
+          "description": "Covers Cash Flow from Investing & Financing Activities (Ledger Accounts & Adjustments) from the CBSE Class 12 NCERT Accountancy textbook. Students master Prepare Fixed Asset Account (at WDV and at Original Cost) along with Accumulated Depreciation Account to find hidden Purchases, Sales, or Depreciation.; Compute Cash Flow from Investing Activities involving Tangible Assets, Intangible Assets (Goodwill, Patents), Non-Current Investments, Interest/Dividend Received, and Rent Received. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Fixed Asset A/c & Accumulated Depreciation A/c (Cost Basis) — When Accumulated Depreciation is given separately, Fixed Assets are shown at Original Cost. Always prepare TWO accounts: (1) Fixed Asset A/c: Opening Balance b/d (Dr.), Profit on Sale (Dr.), Purchase of Asset (Dr., balancing figure), Sale proceeds (Cr.), Accumulated Depreciation on asset sold (Cr.), Loss on Sale (Cr.), Closing Balance c/d (Cr.). (2) Accumulated Depreciation A/c: Accumulated Depreciation on asset sold (Dr., transferred to Asset A/c), Closing Balance c/d (Dr.), Opening Balance b/d (Cr.), Current Year Depreciation charged to P&L (Cr., balancing figure). — Section 6.7 & Illustration 5 — 19 — Never transfer Current Year Depreciation directly to the Fixed Asset A/c when an Accumulated Depreciation A/c is maintained!",
+            "Intangible Assets (Goodwill & Patents) Rules — If Goodwill/Patents decrease from opening to closing (with no sale info), the decrease is Amortisation/Written-off → added back under Operating Activities (non-cash), NOT Investing. If Goodwill/Patents increase from opening to closing, it represents Purchase of Goodwill/Patents → Investing Cash Outflow! If Patents are both written off and sold at a profit/loss, prepare a Patents A/c to find sale proceeds or purchase. — Illustration 7, Illustration 8 & Numerical Q6 — 39 — Increase in Goodwill = Purchase (Investing Outflow); Decrease in Goodwill = Written-off (Operating Add-back).",
+            "Cash Flow from Financing Activities & Interest Dates — Financing inflows: Proceeds from issue of Equity/Preference Shares (including Securities Premium if any), Proceeds from Debentures/Long-term Loans, Increase in Bank Overdraft. Financing outflows: Redemption of Preference Shares/Debentures (including premium on redemption), Repayment of Loans, Decrease in Bank Overdraft, Interest Paid on Debentures/Loans, Dividend Paid (Interim + Previous Year Proposed Dividend) and Dividend Tax. Watch loan/debenture dates: if redeemed/issued at year-end (March 31), calculate interest on Opening Balance; if at year-beginning (April 1), calculate on Closing Balance. — Section 6.7, Illustration 6, Illustration 8 & Numerical Q7 — 20 — Always add the same Interest Expense (paid/accrued) back in Operating Activities and show Interest Paid as an outflow in Financing Activities."
+          ],
+          "subtopics": [
+            "Prepare Fixed Asset Account (at WDV and at Original Cost) along with Accumulated Depreciation Account to find hidden Purchases, Sales, or Depreciation.",
+            "Compute Cash Flow from Investing Activities involving Tangible Assets, Intangible Assets (Goodwill, Patents), Non-Current Investments, Interest/Dividend Received, and Rent Received.",
+            "Prepare Long-Term Loan/Debenture Accounts and compute Cash Flow from Financing Activities including Share Capital, Borrowings, Interest Paid, and Dividends Paid.",
+            "Handle percentage-based interest calculations on opening vs closing debentures/loans based on redemption or issue dates."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Book Value (WDV) & Profit/Loss on Sale of Asset",
+              "definition": "{'name': 'Book Value (WDV) & Profit/Loss on Sale of Asset', 'expression': 'WDV = Original Cost − Accumulated Depreciation; Gain/(Loss) on Sale = Sale Proceeds − WDV', 'notes': 'Illustration 5 & Numerical Q3, Q6, Q7'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Asset Purchase from Cost & Acc. Dep. Accounts",
+              "definition": "{'name': 'Asset Purchase from Cost & Acc. Dep. Accounts', 'expression': 'Purchase = Closing Cost + Sale Proceeds + Acc. Dep. on Sold Asset + Loss on Sale − Opening Cost − Profit on Sale', 'notes': 'Illustration 5, PDF Page 19'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "New Loan Raised / Borrowed",
+              "definition": "{'name': 'New Loan Raised / Borrowed', 'expression': 'New Loan Raised = Closing Loan + Loan Repaid − Opening Loan', 'notes': 'Illustration 6, PDF Page 20'}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Showing Loss or Profit on sale of fixed assets inside Investing Activities (only actual Sale Proceeds appear in Investing; Profit/Loss is adjusted in Operating).",
+            "Forgetting to treat an increase in Goodwill as a Purchase (Investing Outflow).",
+            "Mixing up Current Year Depreciation (added in Operating) with Accumulated Depreciation on the sold asset (transferred to Asset A/c).",
+            "Omitting Rent Received on property held as investment from Investing Inflows."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 5",
+              "problem": "Welprint Ltd. provides: Machinery on April 01, 2016 = ₹50,000; March 31, 2017 = ₹60,000. Accumulated Depreciation on April 01, 2016 = ₹25,000; March 31, 2017 = ₹15,000. During the year, a machine costing ₹25,000 with accumulated depreciation of ₹15,000 was sold for ₹13,000. Calculate cash flow from Investing Activities.",
+              "given": "Opening Machinery = ₹50,000; Closing = ₹60,000; Opening Acc Dep = ₹25,000; Closing = ₹15,000; Sold machine: Cost ₹25,000, Acc Dep ₹15,000, Sale ₹13,000.",
+              "formula": "WDV = Cost − Acc Dep; Profit = Sale − WDV; Purchase = Closing Cost + Sale + Acc Dep on sold − Opening Cost − Profit.",
+              "substitution": "WDV = ₹25,000 − ₹15,000 = ₹10,000; Profit = ₹13,000 − ₹10,000 = ₹3,000.",
+              "calculation": "1. Machinery A/c: Cr. side = Sale ₹13,000 + Acc Dep on sold ₹15,000 + Closing ₹60,000 = ₹88,000. Dr. side = Opening ₹50,000 + Profit on sale ₹3,000 = ₹53,000. Balancing figure (Purchase of Machinery) = ₹88,000 − ₹53,000 = ₹35,000.\n2. Accumulated Depreciation A/c: Dr. side = Machinery (sold) ₹15,000 + Closing ₹15,000 = ₹30,000. Cr. side = Opening ₹25,000 → Current year Depreciation (bal. fig.) = ₹5,000.\n3. Investing Cash Flows: Sale of Machinery +₹13,000 − Purchase of Machinery ₹35,000 = −₹22,000.",
+              "finalAnswer": "−₹22,000 (Net Cash Used in Investing Activities)",
+              "unit": "₹",
+              "visual_cue": "Twin T-accounts: Machinery A/c (Purchase ₹35,000) and Accumulated Depreciation A/c (Current Dep ₹5,000)."
+            },
+            {
+              "source": "NCERT Illustration 6",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 6",
+              "problem": "Long-term Loans: April 1, 2016 = ₹2,00,000; March 31, 2017 = ₹2,50,000. During the year, the company repaid a loan of ₹1,00,000. Calculate cash flows from financing activities.",
+              "given": "Opening Loan = ₹2,00,000; Closing Loan = ₹2,50,000; Loan Repaid = ₹1,00,000.",
+              "formula": "New Loan Raised = Closing Loan + Loan Repaid − Opening Loan.",
+              "substitution": "New Loan Raised = ₹2,50,000 + ₹1,00,000 − ₹2,00,000 = ₹1,50,000.",
+              "calculation": "1. Long-term Loan A/c: Dr. Loan Repaid ₹1,00,000 + Closing ₹2,50,000 = ₹3,50,000. Less Opening Cr. ₹2,00,000 → New Loan Raised = ₹1,50,000.\n2. Financing Activities: Proceeds from long-term borrowings +₹1,50,000; Repayment of long-term borrowings (₹1,00,000) → Net Cash Inflow = ₹50,000.",
+              "finalAnswer": "₹50,000 (Net Cash Inflow from Financing Activities)",
+              "unit": "₹",
+              "visual_cue": "Long-term Loan A/c showing ₹1,50,000 inflow vs ₹1,00,000 outflow."
+            },
+            {
+              "source": "NCERT Numerical Question 6 (Bharat Gas Ltd.)",
+              "pdf_page": 38,
+              "exact_heading": "Numerical Questions - Q6",
+              "problem": "Calculate Cash Flows from Investing Activities for Bharat Gas Ltd. (2016 → 2017): Machinery ₹10,20,000 → ₹12,40,000; Goodwill ₹1,00,000 → ₹3,00,000; Patents ₹2,80,000 → ₹1,60,000; 10% Long-term Investments ₹60,000 → ₹1,60,000; Investment in Land ₹1,00,000 → ₹1,00,000; Shares of Amartex Ltd. ₹1,00,000 → ₹1,00,000. Adjustments: (a) Patents written off ₹40,000 and some sold at profit ₹20,000; (b) Machine costing ₹1,40,000 (Dep ₹60,000) sold for ₹50,000, total Dep ₹1,40,000; (c) 10% Investments purchased ₹1,80,000 and some sold at profit ₹20,000, interest received on March 31, 2017; (d) Amartex Ltd. paid 10% dividend; (e) Rent received on land ₹30,000.",
+              "given": "Asset balances 2016 & 2017 + 5 adjustments (a)–(e).",
+              "formula": "Prepare Machinery A/c, Patents A/c, and 10% Investments A/c to find cash inflows/outflows.",
+              "substitution": "Machine sold WDV = ₹1,40,000 − ₹60,000 = ₹80,000; Loss = ₹80,000 − ₹50,000 = ₹30,000.",
+              "calculation": "1. Machinery A/c: Purchase = ₹12,40,000 + Sale ₹50,000 + Loss ₹30,000 + Dep ₹1,40,000 − Opening ₹10,20,000 = ₹4,40,000 (Outflow).\n2. Goodwill: Increase ₹3,00,000 − ₹1,00,000 = ₹2,00,000 Purchase (Outflow).\n3. Patents A/c: Sale proceeds = Opening ₹2,80,000 + Profit ₹20,000 − Written off ₹40,000 − Closing ₹1,60,000 = ₹1,00,000 (Inflow).\n4. 10% Investments A/c: Sale proceeds = Opening ₹60,000 + Purchase ₹1,80,000 + Profit ₹20,000 − Closing ₹1,60,000 = ₹1,00,000 (Inflow); Purchase = ₹1,80,000 (Outflow).\n5. Interest on 10% Investments (on opening ₹60,000 per NCERT answer key) = ₹6,000 (Inflow); Dividend on Amartex shares (10% of ₹1,00,000) = ₹10,000 (Inflow); Rent received = ₹30,000 (Inflow).\n6. Net Cash Used = (₹50,000 + ₹1,00,000 + ₹1,00,000 + ₹6,000 + ₹10,000 + ₹30,000) − (₹4,40,000 + ₹2,00,000 + ₹1,80,000) = ₹2,96,000 − ₹8,20,000 = −₹5,24,000.",
+              "finalAnswer": "−₹5,24,000 (Net Cash Used in Investing Activities)",
+              "unit": "₹",
+              "visual_cue": "Three working ledger accounts (Machinery, Patents, 10% Investments) feeding Investing Inflows vs Outflows."
+            }
+          ],
+          "concept_questions": [
+            "Calculate cash flow from: Sold machinery of original cost ₹2,00,000 with accumulated depreciation of ₹1,60,000 for ₹60,000 (NCERT Q3c). (Answer: Investing Cash Inflow = ₹60,000 (sale proceeds). WDV = ₹40,000, so Profit on sale = ₹20,000 (deducted under Operating Activities).)",
+            "If 10% Debentures are ₹2,00,000 in 2016 and Nil in 2017, redeemed on March 31, 2017, what is the interest paid? (Answer: 10% on ₹2,00,000 for full year = ₹20,000 (Financing Outflow, and added back in Operating).)",
+            "Explain the NCERT accounting rule and board-exam application for: Fixed Asset A/c & Accumulated Depreciation A/c (Cost Basis) — When Accumulated Depreciation is given separately, Fixed Assets are shown at Original Cost. Always prepare TWO accounts: (1) Fixed Asset A/c: Opening Balance b/d (Dr.), Profit on Sale (Dr.), Purchase of Asset (Dr., balancing figure), Sale proceeds (Cr.), Accumulated Depreciation on asset sold (Cr.), Loss on Sale (Cr.), Closing Balance c/d (Cr.). (2) Accumulated Depreciation A/c: Accumulated Depreciation on asset sold (Dr., transferred to Asset A/c), Closing Balance c/d (Dr.), Opening Balance b/d (Cr.), Current Year Depreciation charged to P&L (Cr., balancing figure). — Section 6.7 & Illustration 5 — 19 — Never transfer Current Year Depreciation directly to the Fixed Asset A/c when an Accumulated Depreciation A/c is maintained!",
+            "Explain the NCERT accounting rule and board-exam application for: Intangible Assets (Goodwill & Patents) Rules — If Goodwill/Patents decrease from opening to closing (with no sale info), the decrease is Amortisation/Written-off → added back under Operating Activities (non-cash), NOT Investing. If Goodwill/Patents increase from opening to closing, it represents Purchase of Goodwill/Patents → Investing Cash Outflow! If Patents are both written off and sold at a profit/loss, prepare a Patents A/c to find sale proceeds or purchase. — Illustration 7, Illustration 8 & Numerical Q6 — 39 — Increase in Goodwill = Purchase (Investing Outflow); Decrease in Goodwill = Written-off (Operating Add-back).",
+            "Explain the NCERT accounting rule and board-exam application for: Cash Flow from Financing Activities & Interest Dates — Financing inflows: Proceeds from issue of Equity/Preference Shares (including Securities Premium if any), Proceeds from Debentures/Long-term Loans, Increase in Bank Overdraft. Financing outflows: Redemption of Preference Shares/Debentures (including premium on redemption), Repayment of Loans, Decrease in Bank Overdraft, Interest Paid on Debentures/Loans, Dividend Paid (Interim + Previous Year Proposed Dividend) and Dividend Tax. Watch loan/debenture dates: if redeemed/issued at year-end (March 31), calculate interest on Opening Balance; if at year-beginning (April 1), calculate on Closing Balance. — Section 6.7, Illustration 6, Illustration 8 & Numerical Q7 — 20 — Always add the same Interest Expense (paid/accrued) back in Operating Activities and show Interest Paid as an outflow in Financing Activities."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Cash Flow from Investing & Financing Activities (Ledger Accounts & Adjustments) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "When tracking your family car's worth, you look at the original purchase receipt, subtract total wear-and-tear depreciation over the years, and see how much cash you actually got when selling it.",
+            "simple_rule_of_thumb": "When accumulated depreciation is given, keep fixed assets at original cost and maintain two separate ledger accounts.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Fixed Asset A/c & Accumulated Depreciation A/c (Cost Basis) — When Accumulated Depreciation is given separately, Fixed Assets are shown at Original Cost. Always prepare TWO accounts: (1) Fixed Asset A/c: Opening Balance b/d (Dr.), Profit on Sale (Dr.), Purchase of Asset (Dr., balancing figure), Sale proceeds (Cr.), Accumulated Depreciation on asset sold (Cr.), Loss on Sale (Cr.), Closing Balance c/d (Cr.). (2) Accumulated Depreciation A/c: Accumulated Depreciation on asset sold (Dr., transferred to Asset A/c), Closing Balance c/d (Dr.), Opening Balance b/d (Cr.), Current Year Depreciation charged to P&L (Cr., balancing figure). — Section 6.7 & Illustration 5 — 19 — Never transfer Current Year Depreciation directly to the Fixed Asset A/c when an Accumulated Depreciation A/c is maintained!",
+              "diagram_title": "Ledger Structure: Cost vs Depreciation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Account Name | Debit Side (Dr.) | Credit Side (Cr.)\nFixed Asset A/c | Opening Bal, Purchases, Profit on Sale | Sales, Accum. Dep on Sold, Closing Bal\nAccumulated Depreciation A/c | Dep on Sold Asset, Closing Bal | Opening Bal, Current Year Dep (P&L)",
+              "what_to_explain": "Maintaining two separate ledgers prevents mixing up original cost with accumulated wear and tear.",
+              "timing_and_cue": "Step 1: Ledger preparation for hidden figures",
+              "easy_analogy": "Maintaining one ledger for your scooter's purchase price and another for total petrol and repair expenses.",
+              "search_image_query": "fixed asset and accumulated depreciation account",
+              "search_video_query": "animated short video fixed asset ledger account cash flow"
+            },
+            {
+              "concept_title": "Intangible Assets (Goodwill & Patents) Rules — If Goodwill/Patents decrease from opening to closing (with no sale info), the decrease is Amortisation/Written-off → added back under Operating Activities (non-cash), NOT Investing. If Goodwill/Patents increase from opening to closing, it represents Purchase of Goodwill/Patents → Investing Cash Outflow! If Patents are both written off and sold at a profit/loss, prepare a Patents A/c to find sale proceeds or purchase. — Illustration 7, Illustration 8 & Numerical Q6 — 39 — Increase in Goodwill = Purchase (Investing Outflow); Decrease in Goodwill = Written-off (Operating Add-back).",
+              "diagram_title": "Goodwill Movement Rules",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Goodwill Movement\"] --> B[\"Decrease from Open to Close\"]\nB --> C[\"Amortisation -> Operating Add-back\"]\nA --> D[\"Increase from Open to Close\"]\nD --> E[\"Purchase -> Investing Outflow\"]",
+              "what_to_explain": "Watch out: Goodwill going down means write-off, going up means new purchase.",
+              "timing_and_cue": "Step 2: Intangible asset rule check",
+              "easy_analogy": "Writing off a brand name's value over time like a subscription fee.",
+              "search_image_query": "goodwill amortization cash flow",
+              "search_video_query": "animated short video goodwill and patents in cash flow"
+            },
+            {
+              "concept_title": "Cash Flow from Financing Activities & Interest Dates — Financing inflows: Proceeds from issue of Equity/Preference Shares (including Securities Premium if any), Proceeds from Debentures/Long-term Loans, Increase in Bank Overdraft. Financing outflows: Redemption of Preference Shares/Debentures (including premium on redemption), Repayment of Loans, Decrease in Bank Overdraft, Interest Paid on Debentures/Loans, Dividend Paid (Interim + Previous Year Proposed Dividend) and Dividend Tax. Watch loan/debenture dates: if redeemed/issued at year-end (March 31), calculate interest on Opening Balance; if at year-beginning (April 1), calculate on Closing Balance. — Section 6.7, Illustration 6, Illustration 8 & Numerical Q7 — 20 — Always add the same Interest Expense (paid/accrued) back in Operating Activities and show Interest Paid as an outflow in Financing Activities.",
+              "diagram_title": "Financing Activities & Interest Timing",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Transaction Timing | Interest Calculation Base | Financing Activity Treatment\nIssued/Redeemed on March 31 | Opening Balance | Outflow in Financing\nIssued/Redeemed on April 1 | Closing Balance | Outflow in Financing\nBank Overdraft Increase | Net Movement | Financing Inflow",
+              "what_to_explain": "Always match the date of loan issue or redemption to correctly compute interest percentage.",
+              "timing_and_cue": "Step 3: Financing activity date adjustments",
+              "easy_analogy": "Paying interest on a bank loan depending on whether you took the loan on Day 1 or Day 365.",
+              "search_image_query": "financing activities cash flow interest calculation",
+              "search_video_query": "animated short video financing cash flow debentures interest"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Full-Fledged Cash Flow Statement (6-Mark Board Exam Mastery)",
+          "description": "Covers Full-Fledged Cash Flow Statement (6-Mark Board Exam Mastery) from the CBSE Class 12 NCERT Accountancy textbook. Students master Construct a complete, properly formatted Cash Flow Statement combining Operating (A), Investing (B), and Financing (C) activities.; Reconcile Net Increase/(Decrease) in Cash & Cash Equivalents (A + B + C) with Opening and Closing Cash & Cash Equivalents (including Marketable Securities). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Complete Cash Flow Statement Format & Reconciliation — A full-fledged Cash Flow Statement has three sections: (I) Cash Flows from Operating Activities (A), (II) Cash Flows from Investing Activities (B), (III) Cash Flows from Financing Activities (C). Then compute Net Increase/(Decrease) in Cash & Cash Equivalents = A + B + C. Add Opening Cash & Cash Equivalents (Cash in Hand + Bank Balance + Current/Marketable Investments). The result MUST equal Closing Cash & Cash Equivalents from the Balance Sheet. — Section 6.8 & Exhibit 6.2 — 21 — This self-verifying check (A + B + C + Opening CCE = Closing CCE) guarantees whether your entire 6-mark question is 100% balanced!",
+            "Handling Dividend Distribution Tax (DDT) & Income Tax Split — As seen in Illustration 8 (Xerox Ltd.), if Income Tax Paid during the year includes Dividend Distribution Tax (e.g., ₹15,000 out of ₹80,000 total tax paid), split it strictly: Income Tax Paid on operating profit (₹65,000) is deducted at the end of Operating Activities, while Dividend Distribution Tax (₹15,000) is shown as an outflow under Financing Activities alongside Dividend Paid. — Section 6.5.4 & Illustration 8 — 26 — When splitting total tax paid into Operating Tax and DDT, make sure the Provision for Taxation A/c uses the TOTAL tax paid (₹80,000) to find Provision Made!",
+            "Handling Extraordinary Items & Marketable Securities — In Illustration 9 (Oswal Mills) and Illustration 10 (Banjara Ltd.), extraordinary items such as Loss due to earthquake (₹1,100 lakhs) or Insurance proceeds from earthquake settlement (₹140 thousand) are first reversed when calculating NPBT, and then shown separately after 'Cash flow before Extraordinary Items' at the bottom of Operating Activities. Current Investments (Marketable) are excluded from Working Capital and added to Cash & Bank in Opening/Closing CCE. — Illustrations 9 & 10 — 33 — Check Notes to Accounts for Short-term Investments/Marketable Securities—if present, include them in Opening and Closing Cash & Cash Equivalents."
+          ],
+          "subtopics": [
+            "Construct a complete, properly formatted Cash Flow Statement combining Operating (A), Investing (B), and Financing (C) activities.",
+            "Reconcile Net Increase/(Decrease) in Cash & Cash Equivalents (A + B + C) with Opening and Closing Cash & Cash Equivalents (including Marketable Securities).",
+            "Solve multi-adjustment board-level problems involving Equipment/Machinery A/c, Proposed Dividend, Dividend Distribution Tax, Extraordinary Items, and Bank Overdraft.",
+            "Verify accuracy in under 60 seconds using the Balance Sheet Cash & Cash Equivalents check."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Master Reconciliation Identity",
+              "definition": "{'name': 'Master Reconciliation Identity', 'expression': 'A (Operating) + B (Investing) + C (Financing) = Closing CCE − Opening CCE', 'notes': 'Section 6.8, PDF Page 21'}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Operating Tax vs Dividend Distribution Tax (DDT)",
+              "definition": "{'name': 'Operating Tax vs Dividend Distribution Tax (DDT)', 'expression': 'Operating Tax Paid = Total Tax Paid (from Provision for Tax A/c) − Dividend Distribution Tax Paid (shown in Financing)', 'notes': 'Illustration 8, PDF Page 26'}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating interest on the closing loan balance when the loan was repaid on March 31 (always use Opening Balance when repayment is at year-end).",
+            "Forgetting to add back Previous Year's Proposed Dividend to Surplus when computing Net Profit before Tax.",
+            "Ignoring the final Cash & Cash Equivalents reconciliation check — if A + B + C + Opening CCE does not equal Closing CCE, re-check signs and adjustments immediately.",
+            "Treating Current Year's Proposed Dividend as an outflow instead of ignoring it as a contingent liability."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 7 (Pioneer Ltd.)",
+              "pdf_page": 21,
+              "exact_heading": "Illustration 7",
+              "problem": "Prepare Cash Flow Statement for Pioneer Ltd. (2016 → 2017): Share Capital ₹5,00,000 → ₹7,00,000; Surplus ₹2,50,000 → ₹4,20,000; 10% Bank Loan ₹1,00,000 → ₹50,000; Trade Payables ₹50,000 → ₹45,000; O/S Rent ₹5,000 → ₹7,000; Provision for Tax ₹30,000 → ₹50,000; Equipments ₹2,00,000 → ₹2,30,000; Furniture ₹3,00,000 → ₹2,70,000; Patents ₹1,00,000 → ₹95,000; Non-current Investments Nil → ₹1,00,000; Inventories ₹50,000 → ₹1,30,000; Trade Receivables ₹80,000 → ₹1,20,000; Cash & CE ₹2,05,000 → ₹3,27,000. Adjustments: Equipment costing ₹80,000 purchased; Loss on sale of equipment ₹5,000; Dep on equipment ₹15,000 and furniture ₹30,000; Loan ₹50,000 repaid on 31.03.2017; Proposed dividend for 2015-16 = ₹50,000.",
+              "given": "Balance Sheet 2016 & 2017 + 5 adjustments.",
+              "formula": "NPBT = (₹4,20,000 − ₹2,50,000) + Provision for Tax ₹50,000 + Proposed Dividend ₹50,000 = ₹2,70,000; Interest on 10% Loan (repaid 31.03.2017) = 10% of ₹1,00,000 = ₹10,000.",
+              "substitution": "Equipment A/c Sale Proceeds = Opening ₹2,00,000 + Purchase ₹80,000 − Dep ₹15,000 − Loss ₹5,000 − Closing ₹2,30,000 = ₹30,000.",
+              "calculation": "(A) Operating: NPBT ₹2,70,000 + Dep (Eq ₹15,000 + Furn ₹30,000) + Patents w/o ₹5,000 + Loss on sale ₹5,000 + Interest on loan ₹10,000 = ₹3,35,000 (Op Profit before WC). WC: −Dec TP ₹5,000 + Inc O/S Rent ₹2,000 − Inc TR ₹40,000 − Inc Inv ₹80,000 = −₹1,23,000 → Cash generated ₹2,12,000 − Tax paid ₹30,000 = ₹1,82,000.\n(B) Investing: Sale of Equipment +₹30,000 − Purchase of Equipment ₹80,000 − Purchase of Investments ₹1,00,000 = −₹1,50,000.\n(C) Financing: Issue of Share Capital +₹2,00,000 − Loan Repaid ₹50,000 − Dividend Paid ₹50,000 − Interest Paid ₹10,000 = ₹90,000.\nNet Increase = ₹1,82,000 − ₹1,50,000 + ₹90,000 = ₹1,22,000. Add Opening CCE ₹2,05,000 = Closing CCE ₹3,27,000.",
+              "finalAnswer": "Operating: ₹1,82,000; Investing: −₹1,50,000; Financing: ₹90,000; Closing CCE: ₹3,27,000",
+              "unit": "₹",
+              "visual_cue": "Complete 3-section Cash Flow Statement + Equipment A/c showing ₹30,000 sale proceeds."
+            },
+            {
+              "source": "NCERT Illustration 8 (Xerox Ltd.)",
+              "pdf_page": 24,
+              "exact_heading": "Illustration 8",
+              "problem": "Prepare Cash Flow Statement for Xerox Ltd. (2016 → 2017): Share Capital ₹10,00,000 → ₹15,00,000; Surplus ₹6,00,000 → ₹7,50,000; 9% Debentures ₹2,00,000 → Nil (redeemed April 2016/start of year); 5% Bank Loan Nil → ₹1,00,000 (taken March 31, 2017); Trade Payables ₹1,10,000 → ₹1,00,000; Provision for Tax ₹80,000 → ₹95,000; Land & Building ₹8,00,000 → ₹6,50,000; Plant & Machinery ₹4,00,000 → ₹3,60,000; Goodwill ₹2,00,000 → ₹1,80,000; Non-current Investment Nil → ₹6,00,000; Inventories ₹1,00,000 → ₹1,80,000; Trade Receivables ₹1,50,000 → ₹2,00,000; Cash & CE ₹3,40,000 → ₹3,75,000. Adjustments: Proposed dividend 2016-17 ₹2,25,000 and 2015-16 ₹1,50,000; Tax paid includes ₹15,000 dividend tax; Land & building book value ₹1,50,000 sold at 10% profit; Dep on Plant 10%.",
+              "given": "Balance Sheet 2016 & 2017 + 5 adjustments.",
+              "formula": "NPBT = (₹7,50,000 − ₹6,00,000) + Provision for Tax ₹95,000 + Prev Yr Proposed Dividend ₹1,50,000 = ₹3,95,000; Operating Tax Paid = Total Tax Paid ₹80,000 − DDT ₹15,000 = ₹65,000.",
+              "substitution": "Land sold = ₹1,50,000 + 10% (₹15,000) = ₹1,65,000; Dep on Plant = 10% of ₹4,00,000 = ₹40,000; Goodwill w/o = ₹20,000.",
+              "calculation": "(A) Operating: NPBT ₹3,95,000 + Dep ₹40,000 + Goodwill w/o ₹20,000 − Profit on Sale of Land ₹15,000 = ₹4,40,000. WC: −Dec TP ₹10,000 − Inc TR ₹50,000 − Inc Inv ₹80,000 = −₹1,40,000 → Cash generated ₹3,00,000 − Operating Tax paid ₹65,000 = ₹2,35,000.\n(B) Investing: Sale of Land & Building +₹1,65,000 − Purchase of Investment ₹6,00,000 = −₹4,35,000.\n(C) Financing: Issue of Equity Shares +₹5,00,000 − Redemption of Debentures ₹2,00,000 + Bank Loan raised ₹1,00,000 − Dividend Paid ₹1,50,000 − Dividend Distribution Tax ₹15,000 = ₹2,35,000.\nNet Increase = ₹2,35,000 − ₹4,35,000 + ₹2,35,000 = ₹35,000. Add Opening CCE ₹3,40,000 = Closing CCE ₹3,75,000.",
+              "finalAnswer": "Operating: ₹2,35,000; Investing: −₹4,35,000; Financing: ₹2,35,000; Closing CCE: ₹3,75,000",
+              "unit": "₹",
+              "visual_cue": "Tax split box: Total Tax Paid ₹80,000 → Operating Tax ₹65,000 + DDT (Financing) ₹15,000."
+            },
+            {
+              "source": "NCERT Numerical Question 7 (Mohan Ltd.)",
+              "pdf_page": 39,
+              "exact_heading": "Numerical Questions - Q7",
+              "problem": "Prepare Cash Flow Statement for Mohan Ltd. (2016 → 2017): Equity Share Capital ₹2,00,000 → ₹3,00,000; Reserves & Surplus ₹2,20,000 → ₹2,70,000; 9% Bank Loan ₹1,00,000 → ₹80,000; Trade Payables ₹1,40,000 → ₹1,20,000; Fixed Assets (Gross) ₹4,00,000 → ₹6,00,000; Acc. Dep ₹80,000 → ₹1,00,000; Inventories ₹1,30,000 → ₹1,50,000; Debtors ₹1,00,000 → ₹60,000; Bills Receivables ₹20,000 → ₹30,000; Bank ₹90,000 → ₹30,000. Adjustments: Machine costing ₹80,000 (Acc. Dep ₹50,000) sold for ₹20,000; 9% Bank Loan ₹20,000 repaid on March 31, 2017; Proposed dividend for 2015-16 = ₹60,000.",
+              "given": "Balance Sheet 2016 & 2017 + 3 adjustments.",
+              "formula": "NPBT = (₹2,70,000 − ₹2,20,000) + Proposed Dividend ₹60,000 = ₹1,10,000; Interest on 9% Loan (repaid 31.03.2017) = 9% of ₹1,00,000 = ₹9,000.",
+              "substitution": "Sold machine WDV = ₹80,000 − ₹50,000 = ₹30,000; Loss on sale = ₹30,000 − ₹20,000 = ₹10,000.",
+              "calculation": "1. Acc. Dep A/c: Current Year Dep = Closing ₹1,00,000 + Sold ₹50,000 − Opening ₹80,000 = ₹70,000.\n2. Fixed Assets A/c: Purchase = Closing ₹6,00,000 + Sale ₹20,000 + Acc. Dep ₹50,000 + Loss ₹10,000 − Opening ₹4,00,000 = ₹2,80,000.\n3. (A) Operating: NPBT ₹1,10,000 + Dep ₹70,000 + Loss on sale ₹10,000 + Interest ₹9,000 = ₹1,99,000. WC: −Dec TP ₹20,000 − Inc Inv ₹20,000 + Dec Debtors ₹40,000 − Inc BR ₹10,000 = −₹10,000 → ₹1,89,000.\n4. (B) Investing: Sale of Machine +₹20,000 − Purchase of Fixed Assets ₹2,80,000 = −₹2,60,000.\n5. (C) Financing: Issue of Shares +₹1,00,000 − Loan Repaid ₹20,000 − Dividend Paid ₹60,000 − Interest Paid ₹9,000 = ₹11,000.\nNet Decrease = ₹1,89,000 − ₹2,60,000 + ₹11,000 = −₹60,000. Add Opening Bank ₹90,000 = Closing Bank ₹30,000.",
+              "finalAnswer": "Operating: ₹1,89,000; Investing: −₹2,60,000; Financing: ₹11,000; Closing Cash: ₹30,000",
+              "unit": "₹",
+              "visual_cue": "Complete Cash Flow Statement + Fixed Assets A/c & Accumulated Depreciation A/c."
+            }
+          ],
+          "concept_questions": [
+            "In NCERT Numerical Q8 (Tiger Super Steel Ltd.), if Operating = ₹56,000, Investing = −₹60,400, Financing = ₹8,800, and Opening Cash = ₹6,800, verify Closing Cash. (Answer: Net Increase = ₹56,000 − ₹60,400 + ₹8,800 = ₹4,400. Closing Cash = ₹6,800 + ₹4,400 = ₹11,200 (matches Balance Sheet).)",
+            "In NCERT Numerical Q9, 8% Debentures dropped from ₹6,00,000 (2014) to ₹4,00,000 (2015) with no date of redemption given. On which amount is interest calculated in the NCERT answer? (Answer: On the opening balance of ₹6,00,000 (8% × ₹6,00,000 = ₹48,000), assuming redemption at year-end, giving Operating ₹4,28,000, Investing −₹2,80,000, and Financing −₹2,48,000 (Wait: NCERT prints Financing 48,000? Note: −2,00,000 − 48,000 = −2,48,000; check: 4,28,000 − 2,80,000 − 48,000 = 1,00,000, which matches Cash increase 3,00,000 → 4,00,000 only if Share Capital +2,00,000 offsets Debentures −2,00,000! Yes: +2,00,000 − 2,00,000 − 48,000 = −₹48,000!).)",
+            "Explain the NCERT accounting rule and board-exam application for: Complete Cash Flow Statement Format & Reconciliation — A full-fledged Cash Flow Statement has three sections: (I) Cash Flows from Operating Activities (A), (II) Cash Flows from Investing Activities (B), (III) Cash Flows from Financing Activities (C). Then compute Net Increase/(Decrease) in Cash & Cash Equivalents = A + B + C. Add Opening Cash & Cash Equivalents (Cash in Hand + Bank Balance + Current/Marketable Investments). The result MUST equal Closing Cash & Cash Equivalents from the Balance Sheet. — Section 6.8 & Exhibit 6.2 — 21 — This self-verifying check (A + B + C + Opening CCE = Closing CCE) guarantees whether your entire 6-mark question is 100% balanced!",
+            "Explain the NCERT accounting rule and board-exam application for: Handling Dividend Distribution Tax (DDT) & Income Tax Split — As seen in Illustration 8 (Xerox Ltd.), if Income Tax Paid during the year includes Dividend Distribution Tax (e.g., ₹15,000 out of ₹80,000 total tax paid), split it strictly: Income Tax Paid on operating profit (₹65,000) is deducted at the end of Operating Activities, while Dividend Distribution Tax (₹15,000) is shown as an outflow under Financing Activities alongside Dividend Paid. — Section 6.5.4 & Illustration 8 — 26 — When splitting total tax paid into Operating Tax and DDT, make sure the Provision for Taxation A/c uses the TOTAL tax paid (₹80,000) to find Provision Made!",
+            "Explain the NCERT accounting rule and board-exam application for: Handling Extraordinary Items & Marketable Securities — In Illustration 9 (Oswal Mills) and Illustration 10 (Banjara Ltd.), extraordinary items such as Loss due to earthquake (₹1,100 lakhs) or Insurance proceeds from earthquake settlement (₹140 thousand) are first reversed when calculating NPBT, and then shown separately after 'Cash flow before Extraordinary Items' at the bottom of Operating Activities. Current Investments (Marketable) are excluded from Working Capital and added to Cash & Bank in Opening/Closing CCE. — Illustrations 9 & 10 — 33 — Check Notes to Accounts for Short-term Investments/Marketable Securities—if present, include them in Opening and Closing Cash & Cash Equivalents."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Full-Fledged Cash Flow Statement (6-Mark Board Exam Mastery) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Just like matching your monthly bank statement closing balance with your pocket diary receipts, a complete Cash Flow Statement verifies that all three activity inflows and outflows tie out perfectly to the balance sheet cash change.",
+            "simple_rule_of_thumb": "Net Increase in CCE (A + B + C) + Opening CCE must exactly equal Closing CCE.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Complete Cash Flow Statement Format & Reconciliation — A full-fledged Cash Flow Statement has three sections: (I) Cash Flows from Operating Activities (A), (II) Cash Flows from Investing Activities (B), (III) Cash Flows from Financing Activities (C). Then compute Net Increase/(Decrease) in Cash & Cash Equivalents = A + B + C. Add Opening Cash & Cash Equivalents (Cash in Hand + Bank Balance + Current/Marketable Investments). The result MUST equal Closing Cash & Cash Equivalents from the Balance Sheet. — Section 6.8 & Exhibit 6.2 — 21 — This self-verifying check (A + B + C + Opening CCE = Closing CCE) guarantees whether your entire 6-mark question is 100% balanced!",
+              "diagram_title": "6-Mark Master Structure & Reconciliation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Operating Cash Flow (A)\"] --> D[\"A + B + C = Net Increase\"]\nB[\"Investing Cash Flow (B)\"] --> D\nC[\"Financing Cash Flow (C)\"] --> D\nD --> E[\"Add Opening Cash & Equivalents\"]\nE --> F[\"Equals Closing Cash & Equivalents\"]",
+              "what_to_explain": "This final check is your self-verification tool in the board exam to guarantee full marks.",
+              "timing_and_cue": "Step 1: Full format synthesis",
+              "easy_analogy": "Reconciling your annual wallet balance with all money earned, spent, and invested during the year.",
+              "search_image_query": "complete cash flow statement format",
+              "search_video_query": "animated short video full cash flow statement problem solution"
+            },
+            {
+              "concept_title": "Handling Dividend Distribution Tax (DDT) & Income Tax Split — As seen in Illustration 8 (Xerox Ltd.), if Income Tax Paid during the year includes Dividend Distribution Tax (e.g., ₹15,000 out of ₹80,000 total tax paid), split it strictly: Income Tax Paid on operating profit (₹65,000) is deducted at the end of Operating Activities, while Dividend Distribution Tax (₹15,000) is shown as an outflow under Financing Activities alongside Dividend Paid. — Section 6.5.4 & Illustration 8 — 26 — When splitting total tax paid into Operating Tax and DDT, make sure the Provision for Taxation A/c uses the TOTAL tax paid (₹80,000) to find Provision Made!",
+              "diagram_title": "Tax vs DDT Split Rule",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Tax Component | Amount Example | Where to Record in CFS\nOperating Income Tax | ₹65,000 | Deducted at end of Operating Activities\nDividend Distribution Tax (DDT) | ₹15,000 | Shown as outflow in Financing Activities\nTotal Tax Paid Ledger Entry | ₹80,000 | Used in Provision for Taxation A/c",
+              "what_to_explain": "Never mix up DDT with operating income tax; send DDT directly to financing activities.",
+              "timing_and_cue": "Step 2: Special tax split adjustment",
+              "easy_analogy": "Separating your income tax from vehicle toll tax before filing annual accounts.",
+              "search_image_query": "dividend distribution tax cash flow statement",
+              "search_video_query": "animated short video dividend distribution tax adjustment"
+            },
+            {
+              "concept_title": "Handling Extraordinary Items & Marketable Securities — In Illustration 9 (Oswal Mills) and Illustration 10 (Banjara Ltd.), extraordinary items such as Loss due to earthquake (₹1,100 lakhs) or Insurance proceeds from earthquake settlement (₹140 thousand) are first reversed when calculating NPBT, and then shown separately after 'Cash flow before Extraordinary Items' at the bottom of Operating Activities. Current Investments (Marketable) are excluded from Working Capital and added to Cash & Bank in Opening/Closing CCE. — Illustrations 9 & 10 — 33 — Check Notes to Accounts for Short-term Investments/Marketable Securities—if present, include them in Opening and Closing Cash & Cash Equivalents.",
+              "diagram_title": "Extraordinary Items & Marketable Securities",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Extraordinary Loss/Gain\"] --> B[\"Reverse in NPBT Calculation\"]\nB --> C[\"Report Separately at Bottom of Operating\"]\nD[\"Marketable Securities\"] --> E[\"Exclude from Working Capital\"]\nE --> F[\"Include in Opening/Closing CCE\"]",
+              "what_to_explain": "Marketable securities bypass working capital entirely and sit safely inside cash equivalents.",
+              "timing_and_cue": "Step 3: Advanced board adjustments",
+              "easy_analogy": "Treating lottery winnings or flood insurance separately from your regular monthly salary.",
+              "search_image_query": "extraordinary items cash flow statement",
+              "search_video_query": "animated short video extraordinary items marketable securities cash flow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -88,7 +88,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  K[\"Kelvin Scale: 0 K (Abs Zero) | 273.15 K (Ice) | 273.16 K (Triple Pt) | 373.15 K (Steam)\"] <-->|\"T = t_C + 273.15\"| C[\"Celsius Scale: -273.15 °C | 0 °C | 0.01 °C | 100 °C\"]\n  C <-->|\"t_F = (9÷5)t_C + 32\"| F[\"Fahrenheit Scale: -459.69 °F | 32 °F | 32.02 °F | 212 °F\"]",
               "what_to_explain": "Highlight why the triple point of water (273.16 K) is the unique modern thermometric fixed point.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build scale intuition.",
+              "easy_analogy": "Converting currency between USD, INR, and EUR using fixed exchange points like freezing and boiling.",
+              "search_image_query": "temperature scale comparison celsius fahrenheit kelvin",
+              "search_video_query": "animated short video temperature scales conversion"
             },
             {
               "concept_title": "Linear, Area & Volume Thermal Expansion (α_v = 3α_l) & Thermal Stress",
@@ -98,7 +102,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  L[\"Linear: Δl ÷ l = α_l ΔT\"] --> A[\"Area: ΔA ÷ A = β ΔT = 2α_l ΔT\"]\n  L --> V[\"Volume: ΔV ÷ V = γ ΔT = 3α_l ΔT\"]\n  V --> G[\"Ideal Gas (const P): α_v = 1 ÷ T\"]\n  L -->|\"Ends Rigidly Clamped\"| S[\"Thermal Stress = Y (Δl ÷ l) = Y α_l ΔT\"]",
               "what_to_explain": "Show how α_v = 3α_l arises by dropping higher-order (Δl)² terms and how clamping ends converts free strain into compressive stress.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect linear coefficient to area and volume derivations.",
+              "easy_analogy": "A photocopy machine enlarging an image in 1D length, 2D area, or 3D block model.",
+              "search_image_query": "thermal expansion linear area volume",
+              "search_video_query": "animated short video thermal expansion coefficients"
             },
             {
               "concept_title": "Anomalous Expansion of Water & Ecological Impact",
@@ -108,7 +116,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> Cooling10to4: Water cools from 10 °C to 4 °C\n  Cooling10to4 --> MaxDensity4: Volume shrinks -> Density peaks at 1.000 g cm⁻³ at 4 °C (sinks)\n  MaxDensity4 --> Cooling4to0: Water cools from 4 °C to 0 °C\n  Cooling4to0 --> SurfaceFreeze: Volume EXPANDS -> Density drops -> Stays at top & freezes at 0 °C",
               "what_to_explain": "Trace the density inversion at 4 °C that protects aquatic life beneath surface ice.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Highlight why ice floats and lakes don't freeze solid from the bottom.",
+              "easy_analogy": "Baking bread that rises and becomes less dense in the oven instead of shrinking.",
+              "search_image_query": "anomalous expansion of water density curve",
+              "search_video_query": "animated short video anomalous expansion of water"
             }
           ],
           "textbook_definitions": [
@@ -208,7 +220,12 @@
             "At what temperature do the Celsius and Fahrenheit scales give the exact same numerical reading?",
             "Why are small gaps left between consecutive sections of railway tracks?"
           ],
-          "success_criteria": "Student converts temperatures across K/°C/°F scales and solves linear/volume expansion and thermal stress problems."
+          "success_criteria": "Student converts temperatures across K/°C/°F scales and solves linear/volume expansion and thermal stress problems.",
+          "easy_intuition": {
+            "everyday_hook": "Just like how a mercury thermometer climbs when you have a fever or railway tracks leave small gaps to survive scorching summers, matter expands and changes scale predictably with heat. Think of it like a metal rod stretching its legs on a hot day!",
+            "simple_rule_of_thumb": "Volume expansion is triple the linear expansion (α_v = 3α_l), and water plays by its own unique rules below 4 °C.",
+            "board_flow": "Step 1 Visual: Draw the three thermometer scales side-by-side -> Step 2 Core Rule: Apply conversion formulas and α_v = 3α_l -> Step 3 Example Check: Solve thermal stress in a clamped rod."
+          }
         },
         {
           "order_index": 2,
@@ -236,7 +253,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  H[\"Hot Body (m₁, s₁, T₁)\"] -->|\"Loses Heat m₁s₁(T₁ - T_f)\"| EQ{\"Isolated System Equilibrium T_f\"}\n  C[\"Cold Water + Calorimeter\"] -->|\"Gains Heat (m_w s_w + m_c s_c)(T_f - T₂)\"| EQ\n  EQ --> S[\"Equate: Heat Lost = Heat Gained\"]",
               "what_to_explain": "Remind students to always include the heat absorbed by the copper/aluminium calorimeter vessel alongside the water.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Set up the conservation of thermal energy equation.",
+              "easy_analogy": "Splitting a bill evenly among friends where total money paid equals total money received.",
+              "search_image_query": "principle of calorimetry heat exchange",
+              "search_video_query": "animated short video calorimetry specific heat capacity"
             },
             {
               "concept_title": "Change of State, Regelation & Triple Point Phase Diagram",
@@ -326,7 +347,11 @@
                 ],
                 "vectors": [],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 2: Contrast sensible heat slopes with latent heat flat plateaus.",
+              "easy_analogy": "Melting ghee in a pan: solid turns to liquid at a fixed melting point before temperature rises again.",
+              "search_image_query": "heating curve of water phase change graph",
+              "search_video_query": "animated short video phase change heating curve"
             },
             {
               "concept_title": "Latent Heat of Fusion (L_f) and Vaporisation (L_v)",
@@ -336,7 +361,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Phase Transitions))\n    Solid <-> Liquid\n      Melting / Fusion (Q = mL_f)\n      Regelation: Pressure lowers melting point of ice\n    Liquid <-> Vapour\n      Vaporisation / Boiling (Q = mL_v)\n      Higher pressure raises boiling point (Pressure cooker)\n      Lower pressure lowers boiling point (High altitude)\n    Solid <-> Vapour\n      Sublimation (Dry ice, Iodine)\n    Triple Point\n      Solid, Liquid & Vapour coexist in equilibrium\n      Water: 273.16 K and 6.11 × 10⁻³ Pa",
               "what_to_explain": "Connect pressure dependence of melting point (regelation) and boiling point (pressure cookers vs mountains) to everyday phenomena.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Explain why steam causes worse burns than boiling water due to L_v.",
+              "easy_analogy": "Unlocking a door requires effort (energy) without changing your position in the room.",
+              "search_image_query": "latent heat fusion vaporization phase diagram",
+              "search_video_query": "animated short video latent heat of vaporization"
             }
           ],
           "textbook_definitions": [
@@ -441,7 +470,12 @@
             "Describe the wire-and-ice-slab experiment demonstrating regelation.",
             "How does a weighted copper calorimeter with a wooden insulating jacket minimize heat loss?"
           ],
-          "success_criteria": "Student sets up multi-stage calorimetry equations incorporating both sensible and latent heats."
+          "success_criteria": "Student sets up multi-stage calorimetry equations incorporating both sensible and latent heats.",
+          "easy_intuition": {
+            "everyday_hook": "When you mix hot milk with cold water in a steel tumbler, the final lukewarm temperature settles right in the middle because heat lost equals heat gained. Calorimetry is just accounting for thermal cash flows!",
+            "simple_rule_of_thumb": "Heat lost by hot bodies equals heat gained by cold bodies in an isolated system, and phase changes happen at constant temperature.",
+            "board_flow": "Step 1 Visual: Plot the heating curve of water with sloped sensible heats and flat latent plateaus -> Step 2 Core Rule: Apply Q = msΔT and Q = mL -> Step 3 Example Check: Solve mixture temperature problems."
+          }
         },
         {
           "order_index": 3,
@@ -469,7 +503,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Mode | Medium Required? | Mechanism | Key Law / Examples |\n|---|---|---|---|\n| Conduction | Yes (mainly solids) | Molecular vibration & free-electron collisions (no bulk flow) | H = KA(T_C − T_D) ÷ L; series H₁ = H₂ |\n| Convection | Yes (fluids only) | Bulk fluid movement due to buoyancy (natural) or pump (forced) | Sea/land breeze, trade winds, blood circulation |\n| Radiation | No (travels in vacuum at c) | Electromagnetic thermal waves | H = eσA(T⁴ − T_s⁴); Solar heat reaching Earth |",
               "what_to_explain": "Compare medium requirements and transport mechanisms across all three modes, plus how a thermos flask blocks all three.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Walk through the table comparing medium requirements and governing laws.",
+              "easy_analogy": "Passing a bucket of water hand-to-hand (conduction) vs carrying it in a truck (convection) vs throwing water balloons through the air (radiation).",
+              "search_image_query": "three modes of heat transfer conduction convection radiation",
+              "search_video_query": "animated short video modes of heat transfer"
             },
             {
               "concept_title": "Blackbody Radiation: Wien's Displacement Law & Stefan-Boltzmann Law",
@@ -479,7 +517,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Blackbody Radiation))\n    Wien's Displacement Law\n      λ_m × T = 2.9 × 10⁻³ m K\n      Higher T -> Shorter peak wavelength λ_m\n      Explains red -> yellow -> white hot iron & Sun surface ~6060 K\n    Stefan-Boltzmann Law\n      Emitted Power H = e σ A T⁴\n      Net Loss to Surroundings H = e σ A (T⁴ - T_s⁴)\n      σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴, emissivity e ∈ [0, 1]",
               "what_to_explain": "Show how Wien's law locates the peak wavelength λ_m while Stefan's law integrates total radiated power across all wavelengths.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect star colors and temperatures to Wien's constant product.",
+              "easy_analogy": "A blacksmith's iron rod glowing dull red when warm and blinding white when extremely hot.",
+              "search_image_query": "wiens displacement law blackbody radiation spectrum",
+              "search_video_query": "animated short video wiens law stefan boltzmann"
             },
             {
               "concept_title": "Newton's Law of Cooling & Experimental Verification",
@@ -487,9 +529,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  L[\"Differential Law: -dQ ÷ dt = k(T₂ - T₁)\"] --> E[\"Exact Exponential: ln(T₂ - T₁) = -Kt + c (K = k ÷ ms)\"]\n  L --> A[\"Exam Shortcut (Small ΔT): (T_i - T_f) ÷ t = K [(T_i + T_f)÷2 - T₁]\"]",
+              "what_to_make": "flowchart LR\n  L[\"Differential Law: -dQ ÷ dt = k(\"T₂ - T₁\")\"] --> E[\"Exact Exponential: ln(\"T₂ - T₁\") = -Kt + c (K = k ÷ ms)\"]\n  L --> A[\"Exam Shortcut (Small ΔT): (T_i - T_f) ÷ t = K [(T_i + T_f)÷2 - T₁]\"]",
               "what_to_explain": "Show both the exact logarithmic plot ln(T₂ − T₁) vs t and the standard NCERT average-excess-temperature formula used in numericals.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Show how the exponential decay curve linearizes for quick exam calculations.",
+              "easy_analogy": "Your smartphone battery draining extremely fast from 100% to 90%, but lasting longer as it nears lower percentages.",
+              "search_image_query": "newtons law of cooling exponential graph",
+              "search_video_query": "animated short video newtons law of cooling derivation"
             }
           ],
           "textbook_definitions": [
@@ -594,7 +640,12 @@
             "How are sea breezes and land breezes generated by natural convection?",
             "Derive the equivalent thermal conductivity K' = 2K₁K₂ ÷ (K₁ + K₂) for two identical-length rods joined end to end."
           ],
-          "success_criteria": "Student solves steady-state series conduction, radiation laws, and Newton's cooling problems accurately."
+          "success_criteria": "Student solves steady-state series conduction, radiation laws, and Newton's cooling problems accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Stirring a hot metal spoon in a cup of chai uses conduction, feeling warmth above a boiling pot uses convection, and soaking in winter sun warmth uses radiation. Heat always finds a way to travel!",
+            "simple_rule_of_thumb": "Conduction needs direct contact, convection needs fluid motion, and radiation travels effortlessly through empty space.",
+            "board_flow": "Step 1 Visual: Compare conduction, convection, and radiation in a comparison table -> Step 2 Core Rule: Apply Fourier's law, Wien's law, and Stefan's law -> Step 3 Example Check: Solve Newton's law of cooling problems."
+          }
         }
       ]
     }

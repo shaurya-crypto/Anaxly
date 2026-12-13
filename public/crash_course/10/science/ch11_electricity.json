@@ -130,7 +130,8 @@
               "n = 1100 / 10 = 110 lamps"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 11: Electricity\"] --> B[\"Session 1: Current, Potential Difference, Ohm's Law & Resistivity\"]\nB --> C[\"Session 2: Series, Parallel & Mixed Resistor Networks\"]\nC --> D[\"Session 3: Joule's Law of Heating & Commercial Energy Billing\"]"
       },
       "modules": [
         {
@@ -210,14 +211,69 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "I = Q/t and V = W/Q with Circuit Measurement Rules",
+              "diagram_title": "Circuit Meters Setup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Battery Source\"] --> B[\"Ammeter in Series\"] --> C[\"Resistor Component\"]\nC --> D[\"Voltmeter in Parallel\"]",
+              "what_to_explain": "Notice how the ammeter sits directly inline in series to feel all the current, while the voltmeter bridges across in parallel just to check the pressure drop.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Ammeter is like a toll-gate counter counting every passing car; Voltmeter is like checking the water pressure drop across a valve.",
+              "search_image_query": "ammeter series voltmeter parallel circuit",
+              "search_video_query": "animated short video electric current and potential difference"
+            },
+            {
               "concept_title": "Ohm's Law (V = IR) & Extracting R from V–I Graph Slope",
               "preferred_tool": "plot_mathematical_graph",
               "search_image_query": "Ohm law V-I straight line graph slope resistance NCERT figure 11.3",
               "search_video_query": "Ohm's law experiment V-I graph class 10",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Exercise Q7 V–I data points (0.5, 1.6), (1.0, 3.4), (2.0, 6.7), (3.0, 10.2), (4.0, 13.2) with best-fit straight line through (0, 0), marking ΔV/ΔI ≈ 3.3 Ω slope triangle."
+              "what_to_make": "Plot Exercise Q7 V–I data points (0.5, 1.6), (1.0, 3.4), (2.0, 6.7), (3.0, 10.2), (4.0, 13.2) with best-fit straight line through (0, 0), marking ΔV/ΔI ≈ 3.3 Ω slope triangle.",
+              "diagram_title": "V-I Graph for Ohm's Law",
+              "what_to_explain": "Here we plot voltage on the y-axis and current on the x-axis. The straight line tells us they are directly proportional, and the steepness of the line gives us the resistance R.",
+              "timing_and_cue": "Step 2: Show slope calculation from graph",
+              "easy_analogy": "Just like a steep mountain road means higher resistance to climbing, a steep V-I line means higher resistance!",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      13.2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Resistance & Resistivity Formula R = ρ(l/A) with mm → m Conversions",
+              "diagram_title": "Factors Affecting Resistance",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "schematic",
+              "what_to_make": "Wire length l and cross sectional area A diagram",
+              "what_to_explain": "Longer wires offer more resistance like a long highway with tolls, while thicker wires offer less resistance like a wide multi-lane road.",
+              "timing_and_cue": "Step 3: Connect wire dimensions to formula",
+              "easy_analogy": "Drinking soda through a long thin straw is hard; a short fat straw is easy!",
+              "search_image_query": "factors affecting resistance wire length area",
+              "search_video_query": "animated short video electrical resistivity formula"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of electric current like water flowing through a pipe from a water tank overhead. The water pressure (potential difference) pushes the water (charge) through the narrow pipes (resistance).",
+            "simple_rule_of_thumb": "Voltage pushes, resistance blocks, and current flows!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -285,14 +341,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Series Rules (Same I, V Divides, Rₛ Maximises Resistance)",
+              "diagram_title": "Resistors in Series",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Battery V\"] --> B[\"R₁\"]\nB --> C[\"R₂\"]\nC --> D[\"R₃\"]\nD --> A",
+              "what_to_explain": "In series, the same current flows through every resistor one after the other, but the total voltage shares itself among them.",
+              "timing_and_cue": "Step 1: Trace current path in series circuit",
+              "easy_analogy": "Like a single chain of holiday fairy lights where current has only one single path.",
+              "search_image_query": "resistors in series circuit diagram",
+              "search_video_query": "animated short video resistors in series"
+            },
+            {
+              "concept_title": "Parallel Rules (Same V, I Divides, Rₚ Minimises Resistance)",
+              "diagram_title": "Resistors in Parallel",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Main Line\"] --> B1[\"R₁\"]\nA --> B2[\"R₂\"]\nA --> B3[\"R₃\"]\nB1 --> C[\"Return Line\"]\nB2 --> C\nB3 --> C",
+              "what_to_explain": "In parallel, each branch gets the full voltage directly from the source, while the total current splits into separate branches.",
+              "timing_and_cue": "Step 2: Trace branch currents in parallel setup",
+              "easy_analogy": "Like rooms in a house wired independently so turning off one fan doesn't turn off the lights.",
+              "search_image_query": "resistors in parallel circuit diagram",
+              "search_video_query": "animated short video resistors in parallel"
+            },
+            {
               "concept_title": "Step-by-Step Reduction of Mixed Series–Parallel Circuits",
               "preferred_tool": "draw_shape",
               "search_image_query": "mixed series parallel resistors circuit diagram NCERT figure 11.12",
               "search_video_query": "series and parallel combination of resistors numericals class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 11.12 circuit showing 12 V battery, key K, ammeter A, Block 1 (10 Ω ∥ 40 Ω → 8 Ω) in series with Block 2 (30 Ω ∥ 20 Ω ∥ 60 Ω → 10 Ω), plus reduction arrow to single 18 Ω resistor carrying 0.67 A."
+              "what_to_make": "Draw Fig. 11.12 circuit showing 12 V battery, key K, ammeter A, Block 1 (10 Ω ∥ 40 Ω → 8 Ω) in series with Block 2 (30 Ω ∥ 20 Ω ∥ 60 Ω → 10 Ω), plus reduction arrow to single 18 Ω resistor carrying 0.67 A.",
+              "diagram_title": "Circuit Reduction Block Diagram",
+              "what_to_explain": "We break down complex networks piece by piece, solving parallel branches first and then adding series blocks.",
+              "timing_and_cue": "Step 3: Step-by-step reduction technique",
+              "easy_analogy": "Solving a Rubik's cube section by section until the whole puzzle is solved."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Series resistors are like people standing in a single narrow corridor where everyone must wait in turn. Parallel resistors are like multiple toll booths open at a toll plaza, easing the traffic flow.",
+            "simple_rule_of_thumb": "Series adds resistance up; Parallel gives alternate paths and lowers total resistance.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -387,9 +476,42 @@
               "search_image_query": "electricity formulas summary wheel P V I R H class 10",
               "search_video_query": "Joule law of heating and electric power class 10",
               "diagram_type": "table",
-              "what_to_make": "Formula Decision Matrix mapping Given Pair → Optimal Formula for Power (P) & Heat (H): (V, I) → VI & VIt; (I, R — Series!) → I²R & I²Rt; (V, R — Parallel!) → V²/R & (V²/R)t."
+              "what_to_make": "Formula Decision Matrix mapping Given Pair → Optimal Formula for Power (P) & Heat (H): (V, I) → VI & VIt; (I, R — Series!) → I²R & I²Rt; (V, R — Parallel!) → V²/R & (V²/R)t.",
+              "diagram_title": "Formula Decision Matrix",
+              "what_to_explain": "Always pick your formula based on what is constant or given in the question—series circuits keep current I constant, while parallel circuits keep voltage V constant.",
+              "timing_and_cue": "Step 1: Introduce Joule heating decision matrix",
+              "easy_analogy": "Choosing the right tool from a toolbox depending on whether you have a bolt or a screw."
+            },
+            {
+              "concept_title": "Incandescent Bulb Filament & Fuse-Rating Safety Calculations",
+              "diagram_title": "Fuse and Bulb Safety Mechanism",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Safety fuse wire melting under high current overload",
+              "what_to_explain": "The fuse wire has a low melting point so it sacrifices itself by melting first, protecting costly home appliances from short circuit surges.",
+              "timing_and_cue": "Step 2: Explain fuse safety action",
+              "easy_analogy": "A safety fuse is like a wooden bridge designed to break under an overweight truck before the whole highway collapses.",
+              "search_image_query": "electric fuse safety device working",
+              "search_video_query": "animated short video how electric fuse works"
+            },
+            {
+              "concept_title": "Electric Power & kWh Electricity Bill Numericals",
+              "diagram_title": "Commercial Energy Calculation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Wattage (W)\"] --> B[\"Convert to Kilowatts (kW)\"]\nB --> C[\"Multiply by Hours Used (h)\"]\nC --> D[\"Energy in kWh (Units)\"]\nD --> E[\"Multiply by Rate per Unit\"]",
+              "what_to_explain": "To calculate monthly electricity bills, convert watts to kilowatts, multiply by operating hours, and find total kilowatt-hours or units consumed.",
+              "timing_and_cue": "Step 3: Step-by-step electricity bill numerical",
+              "easy_analogy": "Calculating your monthly mobile data consumption in gigabytes.",
+              "search_image_query": "electric power commercial unit kilowatt hour",
+              "search_video_query": "animated short video electric power and energy numericals"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When electricity forces its way through a thin wire like inside an electric iron or bulb heater, friction causes heat. Too much current in a weak wire causes it to melt like a fuse safety valve.",
+            "simple_rule_of_thumb": "Power is energy rate; Joule heating converts electrical energy directly to thermal heat.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

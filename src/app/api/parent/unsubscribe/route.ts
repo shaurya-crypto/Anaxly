@@ -43,7 +43,11 @@ export async function POST(req: Request) {
   if (!valid) return page('Link not valid', 'This link is broken or has expired.', 400)
   const { error } = await createAdminClient()
     .from('profiles')
-    .update({ parent_alert_mode: 'off', updated_at: new Date().toISOString() })
+    .update({
+      parent_alert_mode: 'off',
+      daily_digest_enabled: false,
+      updated_at: new Date().toISOString(),
+    })
     .eq('id', userId)
   if (error) return page('Something went wrong', 'Please try the link again in a minute.', 500)
   invalidateUserProfileCache(userId)

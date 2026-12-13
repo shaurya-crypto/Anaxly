@@ -24,11 +24,12 @@ import { evaluateMathExpression } from '@/lib/mathEvaluator'
 import { isLegitimateGraphTopic, isValidGraphPayload } from '@/lib/graphGating'
 import { BOARD_FONT_FAMILY, getTitleBottomY, getRightDockedBounds, computeImagePlacement } from './boardLayout'
 import { renderMermaidToSvg } from '@/lib/mermaidRenderer'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 
-// Configure Excalidraw to serve local font subsets from public/excalidraw-assets/
-// so full Unicode math/handwriting subsets load deterministically without CDN latency or missing glyphs.
+// Configure Excalidraw to serve font subsets from CDN (prod) or public/excalidraw-assets/ (local)
+// so full Unicode math/handwriting subsets load deterministically without missing glyphs.
 if (typeof window !== 'undefined' && !(window as any).EXCALIDRAW_ASSET_PATH) {
-  ;(window as any).EXCALIDRAW_ASSET_PATH = '/excalidraw-assets/'
+  ;(window as any).EXCALIDRAW_ASSET_PATH = `${cdnAssetUrl('/excalidraw-assets')}/`
 }
 
 // Keep the same handwritten Excalifont for prose and equations. The previous
@@ -6868,7 +6869,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     }))
 
     return (
-      <div className="whiteboard-container relative w-full h-full flex flex-col rounded-2xl overflow-hidden border border-[#E5E3DB] shadow-[0_10px_30px_-10px_rgba(23,24,23,0.06)]" style={{ backgroundColor: "#FAF8F4", backgroundImage: "url('/landing_images/bg.jpg')", backgroundRepeat: "repeat", backgroundSize: "1000px auto" }}>
+      <div className="whiteboard-container relative w-full h-full flex flex-col rounded-2xl overflow-hidden border border-[#E5E3DB] shadow-[0_10px_30px_-10px_rgba(23,24,23,0.06)]" style={{ backgroundColor: "#FAF8F4", backgroundImage: `url('${cdnAssetUrl('/landing_images/bg.jpg')}')`, backgroundRepeat: "repeat", backgroundSize: "1000px auto" }}>
         {/* Excalidraw Light Engine - 100% Uninterrupted Vertical Height */}
         <div
           ref={containerRef}

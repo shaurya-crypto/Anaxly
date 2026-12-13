@@ -28,7 +28,12 @@
           "Postal & Telecom Services",
           "Types & Functions of Warehouses"
         ],
-        "summary_60s": "Business services are intangible, heterogeneous, inseparable, non-storable activities involving customer participation (the 5 I's: Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement) that support trade and industry. Commercial banks (governed by the Indian Banking Regulation Act, 1949) accept Current, Savings, and Fixed deposits, lend via overdrafts, cash credits, and term loans, clear bearer/crossed cheques, remit funds, and deliver 24 × 365 e-banking through ATMs, PoS, EDI, NEFT, and RTGS. Insurance pools risk against uncertain losses through a written policy and rests on 7 core principles—Utmost Good Faith (uberrimae fidei), Insurable Interest, Indemnity (not applicable to Life Insurance), Proximate Cause, Subrogation, Contribution, and Mitigation—across Life (Whole Life, Endowment, Joint Life, Annuity, Children's Endowment), Fire (strict indemnity; insurable interest at both inception and loss), and Marine (ship/hull, cargo, freight; insurable interest at time of loss). Communication services span India Post's 22 postal circles (financial, mail, and allied services like Speed Post and e-bill post) and telecom networks (Cellular, Fixed line, Cable, VSAT, DTH), while Transportation removes the hindrance of place and modern automated Warehouses (Private, Public, Bonded, Government, Cooperative) perform consolidation, break-the-bulk, stock piling, value-added services, price stabilisation, and financing.",
+        "summary_60s": [
+          "Business services are intangible, heterogeneous, inseparable, non-storable activities involving customer participation (the 5 I's: Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement) that support trade and industry.",
+          "Commercial banks (governed by the Indian Banking Regulation Act, 1949) accept Current, Savings, and Fixed deposits, lend via overdrafts, cash credits, and term loans, clear bearer/crossed cheques, remit funds, and deliver 24 × 365 e-banking through ATMs, PoS, EDI, NEFT, and RTGS.",
+          "Insurance pools risk against uncertain losses through a written policy and rests on 7 core principles—Utmost Good Faith (uberrimae fidei), Insurable Interest, Indemnity (not applicable to Life Insurance), Proximate Cause, Subrogation, Contribution, and Mitigation—across Life (Whole Life, Endowment, Joint Life, Annuity, Children's Endowment), Fire (strict indemnity; insurable interest at both inception and loss), and Marine (ship/hull, cargo, freight; insurable interest at time of loss).",
+          "Communication services span India Post's 22 postal circles (financial, mail, and allied services like Speed Post and e-bill post) and telecom networks (Cellular, Fixed line, Cable, VSAT, DTH), while Transportation removes the hindrance of place and modern automated Warehouses (Private, Public, Bonded, Government, Cooperative) perform consolidation, break-the-bulk, stock piling, value-added services, price stabilisation, and financing."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Identify the principle of insurance violated if a factory owner conceals the presence of hazardous chemicals in a godown while taking a fire insurance policy, and state its legal consequence.",
@@ -60,7 +65,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for Bonded warehouses; 1 mark for duty-free re-export / entrepot trade explanation."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 4: Business Services\"] --> B[\"Module 1: Nature of Services\"]\nA --> C[\"Module 2: Banking Services\"]\nA --> D[\"Module 3: Insurance\"]\nA --> E[\"Module 4: Communication, Transport & Warehousing\"]"
       },
       "modules": [
         {
@@ -209,6 +215,73 @@
             "Explain all Five I's of services (Intangibility, Inconsistency, Inseparability, Inventory-less, Involvement) with NCERT examples.",
             "Construct the 7-basis comparison table between Services and Goods.",
             "Classify any real-world example into Business, Social, or Personal service."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When you buy a crispy samosa from the local halwai, you take it home in a paper bag, but when you get a haircut at the salon, the styling happens right in front of your eyes and vanishes the moment you walk out. Services are like that haircut—you cannot store them in your fridge for tomorrow!",
+            "simple_rule_of_thumb": "Remember the 5 I's: Intangible, Inconsistent, Inseparable, Inventory-less, and Involvement!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning of Services & Goods",
+              "diagram_title": "Goods vs Services Spectrum",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Characteristics | Physical Goods | Business Services\nTangibility | Tangible and touchable | Intangible experience\nOwnership | Transferred to buyer | Not transferred, only access\nStorage | Can be stored in inventory | Cannot be stored or stocked",
+              "what_to_explain": "Notice how goods sit on a shelf while services happen live between provider and customer.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Buying a packet of biscuits versus consulting a family doctor.",
+              "search_image_query": "goods and services comparison",
+              "search_video_query": "animated short video difference between goods and services"
+            },
+            {
+              "concept_title": "Five I's of Services: Intangibility, Inconsistency, Inseparability, Inventory (Less), Involvement",
+              "diagram_title": "The Five I's of Services",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"The Five I's of Services\"] --> B[\"Intangibility\"]\nA --> C[\"Inconsistency\"]\nA --> D[\"Inseparability\"]\nA --> E[\"Inventory-less\"]\nA --> F[\"Customer Involvement\"]",
+              "what_to_explain": "Watch how every service relies on these five distinct pillars during delivery.",
+              "timing_and_cue": "Step 2: Core Rule mapping",
+              "easy_analogy": "Ordering a custom pizza at a live counter in a mall.",
+              "search_image_query": "five characteristics of services",
+              "search_video_query": "animated short video 5 is of services business studies"
+            },
+            {
+              "concept_title": "Difference between Services and Goods",
+              "diagram_title": "Comparative Breakdown",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Goods | Services\nNature | Material object | Activity or process\nConsistency | Standardized | Heterogeneous\nSeparability | Separable from seller | Inseparable from provider",
+              "what_to_explain": "Observe how physical products and intangible activities differ across core business dimensions.",
+              "timing_and_cue": "Step 3: Example Check",
+              "easy_analogy": "A readymade shirt from a retail store versus a bespoke suit stitched live by a tailor.",
+              "search_image_query": "goods versus services differences",
+              "search_video_query": "animated short video goods and services comparison"
+            },
+            {
+              "concept_title": "Types of Services: Business, Social, and Personal Services",
+              "diagram_title": "Classification of Services",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Types of Services\"] --> B[\"Business Services\"]\nA --> C[\"Social Services\"]\nA --> D[\"Personal Services\"]\nB --> B1[\"Banking, Insurance, Transport\"]\nC --> C1[\"Free Health, Education for Needy\"]\nD --> D1[\"Tourism, Restaurants, Tailoring\"]",
+              "what_to_explain": "See how commercial enterprises, social welfare groups, and individual lifestyles all depend on specialized service categories.",
+              "timing_and_cue": "Step 1: Categorization mapping",
+              "easy_analogy": "A commercial cargo truck, a community NGO health camp, and a personal fitness trainer.",
+              "search_image_query": "types of business social personal services",
+              "search_video_query": "animated short video types of services business studies"
+            },
+            {
+              "concept_title": "Role of Business Services in Modern Enterprises",
+              "diagram_title": "Business Services as Backbone",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Modern Enterprise\"] --> B[\"Banking & Finance\"]\nA --> C[\"Insurance & Risk Cover\"]\nA --> D[\"Warehousing & Storage\"]\nA --> E[\"Communication & Telecom\"]\nB --> F[\"Smooth Commerce & Trade\"]",
+              "what_to_explain": "Notice how trade and industry cannot survive a single day without these supporting service pillars.",
+              "timing_and_cue": "Step 2: Enterprise support flow",
+              "easy_analogy": "The skeleton and nervous system inside a human body supporting everyday movement.",
+              "search_image_query": "role of business services commerce",
+              "search_video_query": "animated short video importance of business services"
+            }
           ]
         },
         {
@@ -358,6 +431,85 @@
             "Classify banks into Commercial (Public/Private), Cooperative, Specialised, and Central Bank (RBI).",
             "Explain all 5 functions of commercial banks with examples (including bearer vs crossed cheques).",
             "Differentiate all 7 bank account types from NCERT Activity 3 and explain e-banking (NEFT/RTGS) benefits."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When your parents transfer money instantly via UPI or keep their savings safe in a bank locker, the bank acts like a trusted financial traffic cop between people who have extra cash and entrepreneurs who need loans.",
+            "simple_rule_of_thumb": "Banks take deposits at lower interest and lend at higher interest, making profit on the spread!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Definition of Banking (Indian Banking Regulation Act, 1949)",
+              "diagram_title": "Banking Regulation Act Core",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Banking Regulation Act, 1949\"] --> B[\"Accepting Deposits\"]\nB --> C[\"For Purpose of Lending or Investment\"]\nC --> D[\"Repayable on Demand or Otherwise\"]",
+              "what_to_explain": "Look at the twin statutory pillars required under Indian law to legally operate as a bank.",
+              "timing_and_cue": "Step 1: Statutory definition breakdown",
+              "easy_analogy": "A community piggy bank authorized by the government to handle public savings securely.",
+              "search_image_query": "banking regulation act 1949 india",
+              "search_video_query": "animated short video definition of banking class 11"
+            },
+            {
+              "concept_title": "Types of Banks: Commercial (Public & Private), Cooperative, Specialised, Central Bank (RBI)",
+              "diagram_title": "Banking Structure in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Indian Banking System\"] --> B[\"Central Bank: RBI\"]\nA --> C[\"Commercial Banks\"]\nA --> D[\"Cooperative Banks\"]\nA --> E[\"Specialised Banks\"]\nC --> C1[\"Public Sector: SBI, PNB\"]\nC --> C2[\"Private Sector: HDFC, ICICI\"]",
+              "what_to_explain": "Observe how RBI sits at the apex controlling all commercial, cooperative, and specialized institutions.",
+              "timing_and_cue": "Step 2: Hierarchy mapping",
+              "easy_analogy": "The Reserve Bank is the captain of the ship, while commercial banks are the crew members managing daily tasks.",
+              "search_image_query": "types of banks in india flowchart",
+              "search_video_query": "animated short video types of commercial banks"
+            },
+            {
+              "concept_title": "Functions of Commercial Banks: Deposits, Lending, Cheque Facility, Remittance, Allied Services",
+              "diagram_title": "Commercial Bank Operations",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Primary Function | Secondary & Allied Function | Description\nAccepting Deposits | Remittance of Funds | Savings/Current accounts & NEFT/RTGS transfers\nGranting Loans | Locker Facilities | Overdrafts, cash credit & safe custody of valuables\nCheque Clearing | Underwriting Shares | Honoring bearer/crossed instruments & IPO support",
+              "what_to_explain": "See how banks collect idle public savings and channel them into profitable commercial loans.",
+              "timing_and_cue": "Step 3: Operations check",
+              "easy_analogy": "A grocery wholesaler buying bulk grains from farmers and retailing them to hungry households.",
+              "search_image_query": "functions of commercial banks table",
+              "search_video_query": "animated short video functions of commercial banks"
+            },
+            {
+              "concept_title": "e-Banking: ATM, PoS, EDI, Credit Cards, Digital Cash, EFT (NEFT & RTGS)",
+              "diagram_title": "Electronic Banking Suite",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"e-Banking Channels\"] --> B[\"ATMs & PoS Terminals\"]\nA --> C[\"NEFT & RTGS Transfers\"]\nA --> D[\"Credit & Debit Cards\"]\nA --> E[\"Electronic Data Interchange (EDI)\"]",
+              "what_to_explain": "Notice how physical bank branches have expanded into 24x7 digital screens in our pockets.",
+              "timing_and_cue": "Step 1: Digital channel mapping",
+              "easy_analogy": "Switching from mailing physical letters to sending instant WhatsApp messages.",
+              "search_image_query": "electronic banking services atm neft rtgs",
+              "search_video_query": "animated short video e-banking services"
+            },
+            {
+              "concept_title": "Benefits of e-Banking to Customers and Banks",
+              "diagram_title": "Win-Win of Digital Banking",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Stakeholder | Key Benefit 1 | Key Benefit 2\nFor Customers | 24 x 365 access from anywhere | Lower risk of carrying cash\nFor Banks | Reduced operational transaction cost | Unlimited reach without physical branches",
+              "what_to_explain": "Compare how digital convenience rewards both the account holder and the financial institution.",
+              "timing_and_cue": "Step 2: Benefit matrix analysis",
+              "easy_analogy": "Ordering food via Zomato app instead of walking down to the restaurant in the rain.",
+              "search_image_query": "benefits of e-banking for customers and banks",
+              "search_video_query": "animated short video benefits of electronic banking"
+            },
+            {
+              "concept_title": "Special Bank Accounts: Multiple Option Deposit, Recurring Deposit, Demat, Escrow",
+              "diagram_title": "Specialised Account Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Account Type | Core Feature | Primary Use Case\nRecurring Deposit (RD) | Fixed monthly savings for tenure | Goal-based savings for middle class\nDemat Account | Holds shares in electronic form | Stock market trading and investing\nEscrow Account | Third-party conditional fund holding | Safe corporate mergers and property deals",
+              "what_to_explain": "Review how customized accounts cater to specific trading, investment, and savings needs.",
+              "timing_and_cue": "Step 3: Account comparison",
+              "easy_analogy": "Having different compartments in a wallet for daily cash, credit cards, and parking tokens.",
+              "search_image_query": "demat escrow recurring deposit accounts",
+              "search_video_query": "animated short video special bank accounts class 11"
+            }
           ]
         },
         {
@@ -511,6 +663,97 @@
             "Explain and apply all 7 Principles of Insurance to case scenarios.",
             "Reproduce the 9-basis comparison of Life, Fire, and Marine insurance.",
             "Recall the 5 Life Insurance policy types, 8 general insurance policies (including Health/Mediclaim, Burglary, Crop, Sports), and 4 Social Security Schemes."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When millions of car owners pay a small annual premium to an insurance company, that common pool of money instantly repairs the unfortunate few whose cars meet with an accident on the highway.",
+            "simple_rule_of_thumb": "Insurance spreads individual risk across a large group so sudden disaster doesn't bankrupt one family!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Fundamental Principle & 4 Functions of Insurance",
+              "diagram_title": "Insurance Fundamentals",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Insurance Core\"] --> B[\"Pooling of Risk\"]\nA --> C[\"Function 1: Providing Certainty\"]\nA --> D[\"Function 2: Protection from Loss\"]\nA --> E[\"Function 3: Risk Sharing\"]\nA --> F[\"Function 4: Capital Generation\"]",
+              "what_to_explain": "Look at how collective risk-sharing transforms uncertainty into financial peace of mind.",
+              "timing_and_cue": "Step 1: Functional mapping",
+              "easy_analogy": "Neighbors contributing to a community disaster relief fund in case a storm damages a roof.",
+              "search_image_query": "functions of insurance principles",
+              "search_video_query": "animated short video functions of insurance business studies"
+            },
+            {
+              "concept_title": "7 Principles of Insurance: Utmost Good Faith, Insurable Interest, Indemnity, Proximate Cause, Subrogation, Contribution, Mitigation",
+              "diagram_title": "The Seven Golden Principles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"7 Principles of Insurance\"] --> B[\"1. Utmost Good Faith\"]\nA --> C[\"2. Insurable Interest\"]\nA --> D[\"3. Indemnity\"]\nA --> E[\"4. Proximate Cause\"]\nA --> F[\"5. Subrogation\"]\nA --> G[\"6. Contribution\"]\nA --> H[\"7. Mitigation\"]",
+              "what_to_explain": "Study these seven legal cornerstones that govern every valid insurance contract in India.",
+              "timing_and_cue": "Step 2: Legal principles breakdown",
+              "easy_analogy": "The referee's rulebook in a cricket match ensuring fair play between batsman and bowler.",
+              "search_image_query": "seven principles of insurance flowchart",
+              "search_video_query": "animated short video 7 principles of insurance"
+            },
+            {
+              "concept_title": "Life Insurance: Elements & 5 Policy Types (Whole Life, Endowment, Joint Life, Annuity, Children's Endowment)",
+              "diagram_title": "Life Insurance Portfolio",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Life Insurance Policies\"] --> B[\"Whole Life Policy\"]\nA --> C[\"Endowment Policy\"]\nA --> D[\"Joint Life Policy\"]\nA --> E[\"Annuity Policy\"]\nA --> F[\"Children's Endowment Policy\"]",
+              "what_to_explain": "Observe how different policy structures protect family members against untimely death or old age poverty.",
+              "timing_and_cue": "Step 3: Policy variety check",
+              "easy_analogy": "Planting a mango tree today so your children can enjoy the sweet fruits decades later.",
+              "search_image_query": "types of life insurance policies india",
+              "search_video_query": "animated short video life insurance types class 11"
+            },
+            {
+              "concept_title": "Fire Insurance: Conditions, Elements & Strict Indemnity",
+              "diagram_title": "Fire Insurance Mechanics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fire Insurance\"] --> B[\"Insurable Interest at Inception & Loss\"]\nA --> C[\"Strict Indemnity Principle\"]\nA --> D[\"Proximate Cause of Fire Must Apply\"]\nA --> E[\"Compensation Limited to Actual Loss\"]",
+              "what_to_explain": "Notice how fire insurance strictly restores the insured to their exact pre-loss financial position without making a profit.",
+              "timing_and_cue": "Step 1: Fire policy rules",
+              "easy_analogy": "Restoring a burnt-down kitchen bakery to its exact working condition, not upgrading it into a five-star hotel.",
+              "search_image_query": "fire insurance principles indemnity",
+              "search_video_query": "animated short video fire insurance class 11"
+            },
+            {
+              "concept_title": "Marine Insurance: Hull, Cargo, Freight & Commercial Indemnity",
+              "diagram_title": "Marine Insurance Branches",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Marine Insurance\"] --> B[\"Hull Insurance: The Ship\"]\nA --> C[\"Cargo Insurance: Goods Aboard\"]\nA --> D[\"Freight Insurance: Shipping Charges\"]\nB --> E[\"Insurable Interest at Time of Loss\"]",
+              "what_to_explain": "See how maritime risks are divided across the vessel, the goods inside, and the shipping earnings.",
+              "timing_and_cue": "Step 2: Marine branches map",
+              "easy_analogy": "Protecting a cargo truck, the fragile electronics inside it, and the transport fee earned on delivery.",
+              "search_image_query": "marine insurance hull cargo freight",
+              "search_video_query": "animated short video marine insurance business studies"
+            },
+            {
+              "concept_title": "9-Basis Comparison: Life vs Fire vs Marine Insurance",
+              "diagram_title": "Comprehensive Insurance Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis of Comparison | Life Insurance | Fire Insurance | Marine Insurance\nSubject Matter | Human life | Physical property against fire | Ship, cargo or freight\nIndemnity Principle | Not applicable (assurance) | Strictly applicable | Strictly applicable\nInsurable Interest | Present at contract inception | Present at both inception and loss | Present only at time of loss",
+              "what_to_explain": "Compare how life, fire, and marine policies differ fundamentally in legal terms and payout rules.",
+              "timing_and_cue": "Step 3: Comparative summary table",
+              "easy_analogy": "Comparing health checkups, car insurance, and travel insurance side by side.",
+              "search_image_query": "life fire marine insurance comparison table",
+              "search_video_query": "animated short video difference between life fire marine insurance"
+            },
+            {
+              "concept_title": "Other Insurance Types & Social Security Schemes (APY, PMSBY, PMJDY, PMJJBY)",
+              "diagram_title": "Government Social Security",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Scheme Name | Full Form & Focus | Benefit Provided\nPMSBY | Pradhan Mantri Suraksha Bima Yojana | Accidental death and disability insurance\nPMJJBY | Pradhan Mantri Jeevan Jyoti Bima Yojana | Life insurance cover for natural/accidental death\nAPY | Atal Pension Yojana | Guaranteed monthly pension for unorganized sector workers",
+              "what_to_explain": "Look at how government welfare schemes bring low-cost financial security to millions of Indian families.",
+              "timing_and_cue": "Step 1: Welfare schemes overview",
+              "easy_analogy": "A government umbrella shielding roadside vendors and daily wage earners from sudden downpours.",
+              "search_image_query": "pmjjby pmsby atal pension yojana india",
+              "search_video_query": "animated short video government social security insurance schemes india"
+            }
           ]
         },
         {
@@ -650,6 +893,85 @@
             "Differentiate all 5 Telecom services (Cellular, Fixed line, Cable, VSAT, DTH) with business use cases.",
             "Explain how Transportation removes the hindrance of place and cite NHAI's Golden Quadrilateral and Corridors.",
             "Compare all 5 Types of Warehouses and explain all 6 Functions of Warehousing."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When a farmer in Punjab grows wheat, warehouses store it safely across seasons, postal vans deliver letters to remote mountain villages, and trucks zoom across highways to bring fresh rotis to your plate in Mumbai.",
+            "simple_rule_of_thumb": "Communication removes distance, transport removes place hindrance, and warehousing removes time hindrance!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Postal Services: 22 Postal Circles, Financial, Mail & 7 Allied Facilities",
+              "diagram_title": "India Post Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"India Post Services\"] --> B[\"22 Postal Circles\"]\nB --> C[\"Financial Services: Savings & PPF\"]\nB --> D[\"Mail Services: Letters & Parcels\"]\nB --> E[\"Allied Services: Speed Post & Bill Post\"]",
+              "what_to_explain": "Observe how India Post reaches every remote village with financial, mail, and allied citizen services.",
+              "timing_and_cue": "Step 1: Postal network mapping",
+              "easy_analogy": "The trusted village postman delivering both festival greeting cards and monthly pension money.",
+              "search_image_query": "india post services network",
+              "search_video_query": "animated short video postal services in india business studies"
+            },
+            {
+              "concept_title": "Telecom Services: Cellular, Fixed Line, Cable, VSAT, DTH",
+              "diagram_title": "Telecom Infrastructure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Telecom Services\"] --> B[\"Cellular Mobile Services\"]\nA --> C[\"Fixed Line Telephony\"]\nA --> D[\"Cable & Broadband Services\"]\nA --> E[\"VSAT Satellite Communication\"]\nA --> F[\"DTH Direct-to-Home TV\"]",
+              "what_to_explain": "See how modern fiber optic and satellite networks connect businesses and families across borders instantly.",
+              "timing_and_cue": "Step 2: Telecom modalities",
+              "easy_analogy": "Switching on your smartphone to make video calls, watch satellite TV, and surf high-speed internet.",
+              "search_image_query": "telecom services types cellular vsat dth",
+              "search_video_query": "animated short video telecom services business studies"
+            },
+            {
+              "concept_title": "Transportation: Modes, Hindrance of Place, Golden Quadrilateral & Corridors",
+              "diagram_title": "Transportation Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Transportation System\"] --> B[\"Roadways: Golden Quadrilateral\"]\nA --> C[\"Railways: Bulk Freight Transport\"]\nA --> D[\"Airways: High-Value Quick Transit\"]\nA --> E[\"Waterways: Economical Bulk Trade\"]\nB --> F[\"Removes Hindrance of Place\"]",
+              "what_to_explain": "Notice how trucks, trains, ships, and planes physically bridge the gap between factories and consumers.",
+              "timing_and_cue": "Step 3: Transport corridors check",
+              "easy_analogy": "A fleet of delivery vans rushing tea leaves from Assam gardens to teacups in Delhi.",
+              "search_image_query": "modes of transport golden quadrilateral india",
+              "search_video_query": "animated short video transportation services business studies"
+            },
+            {
+              "concept_title": "Warehousing: Evolution from Static Storage to Logistical Service Provider",
+              "diagram_title": "Evolution of Warehouses",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Traditional Warehouses\"] --> B[\"Static Godowns for Storage\"]\nB --> C[\"Modern Warehousing Hubs\"]\nC --> D[\"Logistical Service Providers\"]\nD --> E[\"Value-Added & Order Fulfillment\"]",
+              "what_to_explain": "Watch how dark dusty godowns have evolved into high-tech automated fulfillment hubs.",
+              "timing_and_cue": "Step 1: Warehousing evolution",
+              "easy_analogy": "Upgrading a damp garage godown into an Amazon robotic sorting fulfillment center.",
+              "search_image_query": "modern warehousing logistics fulfillment",
+              "search_video_query": "animated short video evolution of warehousing"
+            },
+            {
+              "concept_title": "5 Types of Warehouses: Private, Public, Bonded, Government, Cooperative",
+              "diagram_title": "Classification of Warehouses",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Warehouse Type | Owned / Managed By | Primary Purpose\nPrivate Warehouses | Wholesalers or large manufacturers | Storing exclusive company stock\nPublic Warehouses | Independent service agencies | Open for general public storage for a fee\nBonded Warehouses | Dock authorities / private agencies | Storing imported goods pending custom duty payment",
+              "what_to_explain": "Compare how private, public, bonded, government, and cooperative storage units serve different trading needs.",
+              "timing_and_cue": "Step 2: Warehouse types matrix",
+              "easy_analogy": "Keeping personal clothes in your wardrobe, renting a public locker at the station, or keeping duty-free items at airport customs.",
+              "search_image_query": "types of warehouses private public bonded",
+              "search_video_query": "animated short video types of warehouses class 11"
+            },
+            {
+              "concept_title": "6 Functions of Warehousing: Consolidation, Break the Bulk, Stock Piling, Value Added Services, Price Stabilisation, Financing",
+              "diagram_title": "Core Functions of Warehousing",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Warehousing Functions\"] --> B[\"Consolidation & Break Bulk\"]\nA --> C[\"Stock Piling for Seasons\"]\nA --> D[\"Value-Added Packaging\"]\nA --> E[\"Price Stabilisation\"]\nA --> F[\"Financing via Warehouse Receipts\"]",
+              "what_to_explain": "Review these six critical operations that ensure smooth inventory flow and stable market prices.",
+              "timing_and_cue": "Step 3: Functions workflow check",
+              "easy_analogy": "A cold storage unit holding bumper crop potatoes during winter so prices don't crash or skyrocket in summer.",
+              "search_image_query": "functions of warehousing business studies",
+              "search_video_query": "animated short video functions of warehousing"
+            }
           ]
         }
       ]

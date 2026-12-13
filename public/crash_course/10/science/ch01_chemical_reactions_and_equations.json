@@ -129,7 +129,8 @@
               "CuO reduced / oxidising agent"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 1: Chemical Reactions and Equations\"] --> B[\"Session 1: Equations, Balancing & Decomposition\"]\nA --> C[\"Session 2: Displacement, Redox, Corrosion & Rancidity\"]\nB --> B1[\"Hit-and-Trial Balancing\"]\nB --> B2[\"Combination & Exothermic\"]\nB --> B3[\"Three Modes of Decomposition\"]\nC --> C1[\"Single & Double Displacement\"]\nC --> C2[\"Redox Reactions\"]\nC --> C3[\"Corrosion & Rancidity\"]"
       },
       "modules": [
         {
@@ -263,12 +264,16 @@
           ],
           "concept_visuals": [
             {
-              "concept_title": "Three Modes of Decomposition (Heat, Electricity, Sunlight) & Diagnostic Observations",
-              "preferred_tool": "draw_table",
-              "search_image_query": "types of decomposition reactions class 10 table",
-              "search_video_query": "thermal electrolytic photolytic decomposition class 10",
-              "diagram_type": "table",
-              "what_to_make": "4-row master comparison table: Mode (Thermal / Thermal / Electrolytic / Photolytic), Reactant, Balanced Equation, Colour & Gas Observation, Industrial/Daily Use (FeSO₄, Pb(NO₃)₂, CaCO₃, H₂O, AgCl/AgBr)."
+              "concept_title": "Hit-and-Trial Balancing Without Altering Subscripts",
+              "diagram_title": "Hit-and-Trial Balancing Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Write Skeletal Equation\"] --> B[\"Count Atoms on Both Sides\"]\nB --> C[\"Pick Element with Maximum Atoms\"]\nD[\"Adjust Coefficients Only\"]\nC --> D\nD --> E[\"Verify All Elements Balance\"]",
+              "what_to_explain": "Notice how we draw boxes around formulas so subscripts remain untouched, and we only change numbers in front.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like packing identical tiffin boxes where the number of rotis on the left must equal the rotis packed on the right.",
+              "search_image_query": "chemical balancing scale",
+              "search_video_query": "animated short video chemical equation balancing"
             },
             {
               "concept_title": "Combination vs Decomposition & Exothermic vs Endothermic Energy Flow",
@@ -276,9 +281,30 @@
               "search_image_query": "electrolysis of water apparatus NCERT figure 1.6",
               "search_video_query": "electrolysis of water activity 1.7 class 10",
               "diagram_type": "image",
-              "what_to_make": "Labeled diagram of Activity 1.7 plastic mug setup showing 6 V battery, switch, graphite anode (O₂, 1 volume) and cathode (H₂, 2 volumes) inside inverted test tubes over acidified water."
+              "what_to_make": "Labeled diagram of Activity 1.7 plastic mug setup showing 6 V battery, switch, graphite anode (O₂, 1 volume) and cathode (H₂, 2 volumes) inside inverted test tubes over acidified water.",
+              "diagram_title": "Energy Flow in Combination and Decomposition",
+              "what_to_explain": "See how combining two friends releases positive energy, whereas breaking a bond requires external energy input.",
+              "timing_and_cue": "Step 2: Compare energy flow side-by-side",
+              "easy_analogy": "Building a Lego house together feels warm and easy, but tearing it apart needs extra force."
+            },
+            {
+              "concept_title": "Three Modes of Decomposition (Heat, Electricity, Sunlight) & Diagnostic Observations",
+              "preferred_tool": "draw_table",
+              "search_image_query": "types of decomposition reactions class 10 table",
+              "search_video_query": "thermal electrolytic photolytic decomposition class 10",
+              "diagram_type": "table",
+              "what_to_make": "4-row master comparison table: Mode (Thermal / Thermal / Electrolytic / Photolytic), Reactant, Balanced Equation, Colour & Gas Observation, Industrial/Daily Use (FeSO₄, Pb(NO₃)₂, CaCO₃, H₂O, AgCl/AgBr).",
+              "diagram_title": "Master Table of Decomposition Reactions",
+              "what_to_explain": "Look at these three triggers—heat, electricity, and sunlight—breaking down single compounds into multiple products with distinct color changes.",
+              "timing_and_cue": "Step 3: Memorize key color changes for board exams",
+              "easy_analogy": "Like unzipping a bag using three different methods: heat, electric scissors, or leaving it under bright sunlight."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like weighing vegetables on a kirana shop scale where both sides must match perfectly, a chemical equation must balance its atoms. When you mix quicklime with water for whitewashing, heat releases instantly like a warm cup of chai on a winter morning.",
+            "simple_rule_of_thumb": "Never touch subscripts; only adjust coefficients, and remember mass can neither be created nor destroyed.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -392,22 +418,47 @@
           ],
           "concept_visuals": [
             {
-              "concept_title": "Redox Reactions & Identifying Oxidising vs Reducing Agents",
-              "preferred_tool": "draw_flowchart",
-              "search_image_query": "CuO plus H2 redox arrows oxidation reduction",
-              "search_video_query": "oxidation and reduction redox reactions class 10",
-              "diagram_type": "flowchart",
-              "what_to_make": "Dual-arrow redox diagram for CuO + H₂ → Cu + H₂O: top arc from H₂ → H₂O labeled '+O: Oxidation (H₂ = Reducing Agent)'; bottom arc from CuO → Cu labeled '−O: Reduction (CuO = Oxidising Agent)'."
-            },
-            {
               "concept_title": "Single Displacement vs Double Displacement (Ion Exchange & Precipitation)",
               "preferred_tool": "draw_table",
               "search_image_query": "displacement vs double displacement precipitate colours table",
               "search_video_query": "displacement and double displacement reactions class 10",
               "diagram_type": "table",
-              "what_to_make": "Side-by-side comparison table contrasting Single Displacement (Fe + CuSO₄, Zn + CuSO₄, Cu + 2AgNO₃) vs Double Displacement/Precipitation (Na₂SO₄ + BaCl₂ white BaSO₄; Pb(NO₃)₂ + 2KI yellow PbI₂) with mechanism, observations, and balanced equations."
+              "what_to_make": "Side-by-side comparison table contrasting Single Displacement (Fe + CuSO₄, Zn + CuSO₄, Cu + 2AgNO₃) vs Double Displacement/Precipitation (Na₂SO₄ + BaCl₂ white BaSO₄; Pb(NO₃)₂ + 2KI yellow PbI₂) with mechanism, observations, and balanced equations.",
+              "diagram_title": "Displacement Reaction Comparison",
+              "what_to_explain": "Observe how single displacement relies on reactivity series, whereas double displacement results in a solid precipitate forming instantly.",
+              "timing_and_cue": "Step 1: Tabulate differences to avoid confusion",
+              "easy_analogy": "Single displacement is a stronger captain benching a weaker player; double displacement is two pairs swapping partners on the dance floor."
+            },
+            {
+              "concept_title": "Redox Reactions & Identifying Oxidising vs Reducing Agents",
+              "preferred_tool": "draw_flowchart",
+              "search_image_query": "CuO plus H2 redox arrows oxidation reduction",
+              "search_video_query": "oxidation and reduction redox reactions class 10",
+              "diagram_type": "flowchart",
+              "what_to_make": "Dual-arrow redox diagram for CuO + H₂ → Cu + H₂O: top arc from H₂ → H₂O labeled '+O: Oxidation (H₂ = Reducing Agent)'; bottom arc from CuO → Cu labeled '−O: Reduction (CuO = Oxidising Agent)'.",
+              "diagram_title": "Dual-Arrow Redox Mechanism",
+              "what_to_explain": "Follow the top arrow showing hydrogen gaining oxygen, and the bottom arrow showing copper oxide losing oxygen simultaneously.",
+              "timing_and_cue": "Step 2: Trace arrows carefully from reactant to product",
+              "easy_analogy": "Like a relay race baton pass: one runner gives away oxygen while the other eagerly catches it."
+            },
+            {
+              "concept_title": "Everyday Oxidation: Corrosion of Metals & Rancidity of Food",
+              "diagram_title": "Prevention of Corrosion and Rancidity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Oxidation in Everyday Life\"]\nB[\"Corrosion (Metals)\"]\nC[\"Rancidity (Fats & Oils)\"]\nA --> B\nA --> C\nB --> D[\"Prevention: Painting, Galvanisation, Oiling\"]\nC --> E[\"Prevention: Antioxidants, Nitrogen Flushing, Airtight Containers\"]",
+              "what_to_explain": "Notice how exposure to moist air ruins both iron gates through rusting and potato chips through foul smell.",
+              "timing_and_cue": "Step 3: Connect chemical theory to real life protection methods",
+              "easy_analogy": "Like wrapping leftover food in foil or applying oil on bicycle chains to save them from monsoon moisture.",
+              "search_image_query": "metal corrosion and rancidity food packaging",
+              "search_video_query": "animated short video corrosion and rancidity prevention"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a single displacement as a more active batsman coming in to replace a weaker player on the cricket crease. Meanwhile, double displacement is like a dance partner swap at a school function.",
+            "simple_rule_of_thumb": "Oxidation is loss of electrons or gain of oxygen; reduction is gain of electrons or loss of oxygen.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -27,7 +27,14 @@
           "Contractual vs Equity-Based Joint Ventures & Benefits",
           "Public Private Partnership (PPP) Model"
         ],
-        "summary_60s": "India is a mixed economy where private sector enterprises (sole proprietorship, partnership, HUF, cooperative, company) and public sector enterprises coexist alongside global enterprises (MNCs). Public enterprises take three forms: (1) Departmental Undertakings (oldest form, part of a ministry, funded from government treasury, e.g., Railways, Post and Telegraph); (2) Statutory Corporations (created by a Special Act of Parliament, body corporate with financial independence, e.g., LIC, RBI); and (3) Government Companies (registered under the Companies Act, 2013 with ≥ 51% paid-up capital held by central and/or state government, shares held in the name of the President of India). Before 1991, the public sector focused on infrastructure, regional balance, economies of scale, checking concentration of economic power, and import substitution. Under the 1991 Industrial Policy, reserved industries fell from 17 → 8 → 3 (atomic energy, arms, rail transport), non-strategic PSUs were targeted for disinvestment (bringing government equity down to 26% or lower), sick units were referred to BIFR with the National Renewal Fund for workers, and MoUs granted autonomy with accountability. Global Enterprises (MNCs) bring huge capital, foreign collaboration, advanced technology, product innovation, aggressive marketing, market expansion, and centralised control. Businesses also form Joint Ventures (Contractual or Equity-based) for shared resources, markets, technology, innovation, lower cost, and brand goodwill, while Public Private Partnerships (PPPs) combine public social responsibility and capital with private operational efficiency (e.g., Kundli Manesar Expressway Ltd.).",
+        "summary_60s": [
+          "India is a mixed economy where private sector enterprises (sole proprietorship, partnership, HUF, cooperative, company) and public sector enterprises coexist alongside global enterprises (MNCs).",
+          "Public enterprises take three forms: (1) Departmental Undertakings (oldest form, part of a ministry, funded from government treasury, e.g., Railways, Post and Telegraph); (2) Statutory Corporations (created by a Special Act of Parliament, body corporate with financial independence, e.g., LIC, RBI); and (3) Government Companies (registered under the Companies Act, 2013 with ≥ 51% paid-up capital held by central and/or state government, shares held in the name of the President of India).",
+          "Before 1991, the public sector focused on infrastructure, regional balance, economies of scale, checking concentration of economic power, and import substitution.",
+          "Under the 1991 Industrial Policy, reserved industries fell from 17 → 8 → 3 (atomic energy, arms, rail transport), non-strategic PSUs were targeted for disinvestment (bringing government equity down to 26% or lower), sick units were referred to BIFR with the National Renewal Fund for workers, and MoUs granted autonomy with accountability.",
+          "Global Enterprises (MNCs) bring huge capital, foreign collaboration, advanced technology, product innovation, aggressive marketing, market expansion, and centralised control.",
+          "Businesses also form Joint Ventures (Contractual or Equity-based) for shared resources, markets, technology, innovation, lower cost, and brand goodwill, while Public Private Partnerships (PPPs) combine public social responsibility and capital with private operational efficiency (e.g., Kundli Manesar Expressway Ltd.)."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Define a Government Company as per Section 2(45) of the Companies Act, 2013, and state in whose name its shares are purchased.",
@@ -65,7 +72,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for PPP definition and optimal risk/task allocation; 1 mark for Kundli Manesar Expressway Ltd. example."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 3: Private, Public and Global Enterprises\"] --> B[\"Private Sector Forms\"]\nA --> C[\"Public Sector Enterprises\"]\nA --> D[\"Global Enterprises & Joint Ventures\"]\nC --> C1[\"Departmental Undertakings\"]\nC --> C2[\"Statutory Corporations\"]\nC --> C3[\"Government Companies\"]\nD --> D1[\"MNCs\"]\nD --> D2[\"Joint Ventures\"]\nD --> D3[\"Public Private Partnership PPP\"]"
       },
       "modules": [
         {
@@ -184,6 +192,85 @@
             "Distinguish clearly between Private Sector and Public Sector within India's mixed economy.",
             "Explain the 5 features, 4 merits, and 6 limitations of Departmental Undertakings with examples (Railways, Post & Telegraph).",
             "Explain the 6 features, 4 merits, and 4 limitations of Statutory Corporations and contrast their legal/financial status with Departmental Undertakings."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of India's economy like a bustling Indian thali where the private sector provides the spicy curries run by individual chefs, while the public sector acts as the steady rice and dal supplied by the government. Together, they make a complete, balanced meal for 1.4 billion citizens.",
+            "simple_rule_of_thumb": "Private sector chases profit, while public sector serves public welfare with government backing.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Mixed Economy (Private Sector + Public Sector)",
+              "diagram_title": "Mixed Economy Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Indian Economy\"] --> B[\"Private Sector\"]\nA --> C[\"Public Sector\"]\nB --> B1[\"Profit Motive & Sole Prop/Partnership\"]\nC --> C1[\"Social Welfare & State Ownership\"]",
+              "what_to_explain": "Notice how both private enterprises and government undertakings operate side-by-side to drive our national economy.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A highway where both private taxis and public buses run on the same road.",
+              "search_image_query": "Indian mixed economy sectors",
+              "search_video_query": "animated short video mixed economy India"
+            },
+            {
+              "concept_title": "Private Sector Forms (Sole Proprietorship, Partnership, Joint Hindu Family, Cooperative, Company)",
+              "diagram_title": "Forms of Private Enterprises",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Form | Liability | Control\nSole Proprietorship | Unlimited | Single Owner\nPartnership | Unlimited | Shared\nJoint Hindu Family | Unlimited (Karta) | Karta\nCooperative | Limited | Democratic",
+              "what_to_explain": "Let us compare how liability and control shift across different private business structures.",
+              "timing_and_cue": "Step 1: Present table during structural comparison",
+              "easy_analogy": "Choosing between riding a cycle alone versus booking a bus with friends.",
+              "search_image_query": "forms of business organisation table",
+              "search_video_query": "animated short video forms of business organisation"
+            },
+            {
+              "concept_title": "Public Sector Organisations (Partly or Wholly Owned by Central/State Government)",
+              "diagram_title": "Public Sector Spectrum",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Public Sector Organisation\"] --> B[\"Departmental Undertaking\"]\nA --> C[\"Statutory Corporation\"]\nA --> D[\"Government Company\"]",
+              "what_to_explain": "Public sector enterprises take three distinct legal forms depending on their funding and autonomy.",
+              "timing_and_cue": "Step 1: Draw classification tree on board",
+              "easy_analogy": "Departments inside a ministry versus autonomous public hospitals.",
+              "search_image_query": "public sector enterprises classification",
+              "search_video_query": "animated short video public enterprises forms"
+            },
+            {
+              "concept_title": "Industrial Policy Resolutions (1948, 1956, 1991)",
+              "diagram_title": "Evolution of Industrial Policy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Industrial Policy Evolution\"] --> B[\"1948 Resolution: Foundation\"]\nA --> C[\"1956 Resolution: Commanding Heights\"]\nA --> D[\"1991 Policy: Liberalisation & Privatisation\"]",
+              "what_to_explain": "Trace how India shifted from state-led heavy industrialisation to a liberalised market economy.",
+              "timing_and_cue": "Step 1: Chronological timeline on board",
+              "easy_analogy": "Updating a smartphone operating system from version 1 to version 3 over decades.",
+              "search_image_query": "industrial policy resolution india timeline",
+              "search_video_query": "animated short video industrial policy 1991"
+            },
+            {
+              "concept_title": "Departmental Undertakings (Ministry Extension, Treasury Funding, IAS/Civil Servants)",
+              "diagram_title": "Departmental Undertaking Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Ministry/Government\"] --> B[\"Departmental Undertaking\"]\nB --> C[\"Direct Budget Funding\"]\nB --> D[\"Civil Servants Staffing\"]\nB --> E[\"Direct Parliamentary Control\"]",
+              "what_to_explain": "Notice how Indian Railways acts directly under the Ministry of Railways like a government department.",
+              "timing_and_cue": "Step 1: Draw flowchart showing direct ministry link",
+              "easy_analogy": "The school principal's office directly managing the school canteen.",
+              "search_image_query": "Indian railways departmental undertaking",
+              "search_video_query": "animated short video departmental undertakings"
+            },
+            {
+              "concept_title": "Statutory Corporations (Special Act of Parliament, Body Corporate, Financial Independence)",
+              "diagram_title": "Statutory Corporation Model",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Parliament Special Act\"] --> B[\"Statutory Corporation e.g. LIC\"]\nB --> C[\"Body Corporate Status\"]\nB --> D[\"Financial Autonomy & Revenue Retention\"]\nB --> E[\"Exempt from Budgetary Accounting\"]",
+              "what_to_explain": "Statutory corporations are created by an act of Parliament, giving them independent corporate legal status.",
+              "timing_and_cue": "Step 1: Highlight legislative creation process",
+              "easy_analogy": "Setting up a autonomous university by a special legislative act.",
+              "search_image_query": "LIC statutory corporation India",
+              "search_video_query": "animated short video statutory corporations"
+            }
           ]
         },
         {
@@ -310,6 +397,139 @@
             "State the Section 2(45) Companies Act, 2013 definition of a Government Company (≥ 51% paid-up capital, shares in the name of the President of India) and its features, merits, and limitations.",
             "Explain all 5 pre-1991 roles of the public sector (infrastructure, regional balance, economies of scale, concentration check, import substitution).",
             "Detail the 4 post-1991 reforms: dereservation (17 → 8 → 3), disinvestment objectives, BIFR/NRF for sick units, and MoU."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Selling a government stake in a loss-making PSU is like auctioning off old family gold to pay off debts and modernise the farm.",
+            "simple_rule_of_thumb": "Government companies need 51 percent shareholding, and 1991 reforms opened doors to global competition.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Government Company — Section 2(45) of Companies Act, 2013 (≥ 51% Paid-up Capital)",
+              "diagram_title": "Government Company Capital Split",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing 51% government capital vs 49% private capital",
+              "what_to_explain": "The government must hold at least 51 percent of the paid-up capital to classify it as a Government Company.",
+              "timing_and_cue": "Step 1: Plot ownership percentage split",
+              "easy_analogy": "Owning majority shares in a family partnership company.",
+              "search_image_query": "government company shareholding pattern",
+              "search_video_query": "animated short video government companies class 11",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      51
+                    ],
+                    "to": [
+                      100,
+                      51
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Shares Purchased in the Name of the President of India",
+              "diagram_title": "Presidential Shareholding",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Government Funds\"] --> B[\"Shares Purchased\"]\nB --> C[\"Held in Name of President of India\"]",
+              "what_to_explain": "All equity shares of a government company are formally held in the name of the President of India.",
+              "timing_and_cue": "Step 1: Draw legal ownership transfer loop",
+              "easy_analogy": "A property registered under the head of the family's name.",
+              "search_image_query": "President of India shareholding public sector",
+              "search_video_query": "animated short video government company shares"
+            },
+            {
+              "concept_title": "Pre-1991 Public Sector Role (Infrastructure, Regional Balance, Economies of Scale, Concentration Check, Import Substitution)",
+              "diagram_title": "Pre-1991 PSUs Objectives",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pre-1991 Public Sector\"] --> B[\"Build Heavy Infrastructure\"]\nA --> C[\"Ensure Regional Balance\"]\nA --> D[\"Achieve Economies of Scale\"]\nA --> E[\"Prevent Economic Concentration\"]\nA --> F[\"Promote Import Substitution\"]",
+              "what_to_explain": "Before 1991, the public sector was assigned the primary responsibility of building the nation's industrial foundation.",
+              "timing_and_cue": "Step 1: Mindmap core socio-economic goals",
+              "easy_analogy": "Laying down trunk water pipelines across every district before private taps can be fitted.",
+              "search_image_query": "pre 1991 public sector role india",
+              "search_video_query": "animated short video role of public sector pre 1991"
+            },
+            {
+              "concept_title": "1991 Industrial Policy Reforms (17 → 8 → 3 Reserved Industries)",
+              "diagram_title": "Dereservation Journey",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing reduction of reserved industries from 17 to 8 and finally to 3",
+              "what_to_explain": "The 1991 policy drastically shrank reserved sectors to encourage private sector participation.",
+              "timing_and_cue": "Step 1: Bar chart comparison of reserved sectors",
+              "easy_analogy": "Opening up locked gates in a park for public entry.",
+              "search_image_query": "1991 industrial policy reforms reserved industries",
+              "search_video_query": "animated short video 1991 industrial policy",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      17
+                    ],
+                    "to": [
+                      2,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      8
+                    ],
+                    "to": [
+                      3,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Disinvestment & Objectives of Privatisation (Equity ≤ 26% in Non-Strategic PSUs)",
+              "diagram_title": "Disinvestment Strategy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Government Equity in PSU\"] --> B[\"Disinvestment\"]\nB --> C[\"Reduce Government Stake to 26% or Less\"]\nB --> D[\"Transfer Management to Private Sector\"]",
+              "what_to_explain": "Disinvestment involves selling government equity shares to private investors to improve efficiency.",
+              "timing_and_cue": "Step 1: Draw equity reduction flowchart",
+              "easy_analogy": "Selling part of your family business shares to bring in professional partners.",
+              "search_image_query": "disinvestment of public sector undertakings",
+              "search_video_query": "animated short video disinvestment and privatisation"
+            },
+            {
+              "concept_title": "Sick Units (BIFR), National Renewal Fund (VRS/VSS) & Memorandum of Understanding (MoU)",
+              "diagram_title": "Rehabilitation & Autonomy Tools",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Post-1991 Reforms\"] --> B[\"BIFR for Sick Units\"]\nA --> C[\"National Renewal Fund for VRS\"]\nA --> D[\"MoU for Autonomy with Accountability\"]",
+              "what_to_explain": "Sick units were evaluated by BIFR, workers supported via National Renewal Fund, and PSUs granted MoUs for operational freedom.",
+              "timing_and_cue": "Step 1: Outline safety net and MoU mechanisms",
+              "easy_analogy": "Giving a struggling sports team a coach, a recovery fund, and clear performance targets.",
+              "search_image_query": "BIFR national renewal fund MoU public sector",
+              "search_video_query": "animated short video BIFR and National Renewal Fund"
+            }
           ]
         },
         {
@@ -428,6 +648,85 @@
             "Explain all 7 features of Global Enterprises (MNCs) and distinguish between centralised policy control and local day-to-day operations.",
             "Differentiate Contractual Joint Ventures (CJV) from Equity-based Joint Ventures (EJV) and explain all 6 benefits of Joint Ventures.",
             "Define Public Private Partnership (PPP), identify public vs. private roles, and explain the PPP Model box including Kundli Manesar Expressway Ltd."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Joining hands with a global giant is like two cricket teams merging their star players to win the World Cup championship together.",
+            "simple_rule_of_thumb": "MNCs operate globally with massive capital, while Joint Ventures and PPPs pool local and international strengths.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Global Enterprises / Multinational Corporations (MNCs)",
+              "diagram_title": "Global Enterprise Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"MNC Headquarters in Home Country\"] --> B[\"Branch in Country X\"]\nA --> C[\"Subsidiary in Country Y\"]\nA --> D[\"Affiliate in Country Z\"]",
+              "what_to_explain": "MNCs operate through a vast network of branches and subsidiaries spread across multiple countries.",
+              "timing_and_cue": "Step 1: Map global branch network",
+              "easy_analogy": "A multinational coffee chain operating outlets in every major world city.",
+              "search_image_query": "multinational corporation global structure",
+              "search_video_query": "animated short video global enterprises MNCs"
+            },
+            {
+              "concept_title": "7 Features of MNCs (Capital, Foreign Collaboration, Technology, Innovation, Marketing, Market Territory, Centralised Control)",
+              "diagram_title": "Seven Pillars of MNCs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((MNC Features))\n  Capital\n  Foreign Collaboration\n  Advanced Technology\n  R&D Innovation\n  Aggressive Marketing\n  Wide Market Territory\n  Centralised Control",
+              "what_to_explain": "MNCs are characterised by enormous capital resources, advanced technology, and centralized headquarters control.",
+              "timing_and_cue": "Step 1: Draw mindmap of 7 key features",
+              "easy_analogy": "A tech giant with trillion-dollar reserves operating worldwide.",
+              "search_image_query": "features of multinational corporations",
+              "search_video_query": "animated short video features of MNCs"
+            },
+            {
+              "concept_title": "Joint Ventures (Pooling Resources & Sharing Risks/Rewards)",
+              "diagram_title": "Joint Venture Synergy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Company A (Local Strength)\"] --> C[\"Joint Venture Partnership\"]\nB[\"Company B (Global Tech)\"] --> C\nC --> D[\"Shared Risks & Shared Profits\"]",
+              "what_to_explain": "Two businesses join hands to form a shared entity, combining local market knowledge with advanced technology.",
+              "timing_and_cue": "Step 1: Draw partnership combination arrows",
+              "easy_analogy": "Two friends opening a restaurant where one brings the secret recipe and the other brings the capital.",
+              "search_image_query": "joint ventures business model india",
+              "search_video_query": "animated short video joint ventures class 11"
+            },
+            {
+              "concept_title": "Contractual Joint Venture (CJV — e.g., Franchisee) vs. Equity-Based Joint Venture (EJV — Separate Entity)",
+              "diagram_title": "CJV vs EJV Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Basis | Contractual JV (CJV) | Equity-Based JV (EJV)\nSeparate Entity | Not Created | Created as New Company\nOwnership | No Joint Ownership | Joint Equity Ownership\nAgreement | Based on Contract | Based on Shareholding",
+              "what_to_explain": "Understand the structural difference between a contractual agreement and an equity-backed separate corporate entity.",
+              "timing_and_cue": "Step 1: Present comparison table",
+              "easy_analogy": "Signing a rental agreement versus buying a joint property deed.",
+              "search_image_query": "contractual vs equity joint venture table",
+              "search_video_query": "animated short video types of joint ventures"
+            },
+            {
+              "concept_title": "6 Benefits of Joint Ventures",
+              "diagram_title": "Benefits of Joint Ventures",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Joint Venture Benefits\"] --> B[\"Access to New Markets\"]\nA --> C[\"Advanced Technology\"]\nA --> D[\"Cost Savings\"]\nA --> E[\"Innovation & Brand Value\"]",
+              "what_to_explain": "Joint ventures offer mutual advantages by leveraging each partner's unique strengths.",
+              "timing_and_cue": "Step 1: Draw benefit nodes on board",
+              "easy_analogy": "Teaming up with an expert runner to win a marathon relay race.",
+              "search_image_query": "benefits of joint ventures business studies",
+              "search_video_query": "animated short video benefits of joint ventures"
+            },
+            {
+              "concept_title": "Public Private Partnership (PPP) & Kundli Manesar Expressway Ltd. (135 km)",
+              "diagram_title": "PPP Model & Expressway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Government Sector\"] --> C[\"Public Private Partnership PPP\"]\nB[\"Private Developer\"] --> C\nC --> D[\"Example: Kundli Manesar Expressway 135 km\"]",
+              "what_to_explain": "PPP combines government backing with private sector efficiency for mega infrastructure projects like highways.",
+              "timing_and_cue": "Step 1: Draw public-private collaboration bridge",
+              "easy_analogy": "Government providing the land while a private builder constructs and operates the toll highway.",
+              "search_image_query": "public private partnership expressway india",
+              "search_video_query": "animated short video public private partnership PPP"
+            }
           ]
         }
       ]

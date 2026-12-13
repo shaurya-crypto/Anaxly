@@ -1,0 +1,790 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Accounting for Share Capital",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 16,
+        "high_yield_tags": [
+          "Schedule III Share Capital Disclosure",
+          "Issue at Par, Premium & Other Than Cash",
+          "Oversubscription & Pro-rata Allotment",
+          "Calls-in-Arrears & Calls-in-Advance (Table F)",
+          "Forfeiture with Unpaid Securities Premium",
+          "Reissue & Proportionate Capital Reserve"
+        ],
+        "summary_60s": [
+          "Share Capital in Balance Sheet Notes to Accounts is divided into Authorised, Issued, and Subscribed (Subscribed & fully paid-up vs Subscribed but not fully paid-up, deducting Calls-in-Arrears and adding Share Forfeiture A/c).",
+          "Table F defaults when Articles are silent: Calls-in-Arrears interest up to 10% p.a., Calls-in-Advance interest up to 12% p.a., max call 25% of face value, min 1-month gap between calls, min 14 days notice.",
+          "Minimum subscription under SEBI Guidelines is 90% of issued amount; failure requires full refund (15% p.a. interest if delayed beyond 8 days after issue closure).",
+          "Securities Premium u/s 52(2) has 5 statutory uses; on forfeiture, debit Securities Premium Reserve A/c ONLY if the premium on forfeited shares was NOT received.",
+          "Maximum discount on reissue of forfeited shares cannot exceed the amount already forfeited (paid-up excluding unpaid/received premium) on those reissued shares.",
+          "Capital Reserve transfer applies ONLY to reissued shares: Capital Reserve = (Forfeited amount on reissued shares) − (Discount allowed on reissue); balance for unreissued shares stays in Share Forfeiture A/c."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A company forfeited 400 equity shares of ₹10 each (₹8 called up) on which ₹6 per share was paid. What is the maximum discount per share allowed on their reissue, and at what minimum price can they be reissued as fully paid up?",
+            "answer": "Maximum discount allowed = ₹6 per share (amount already forfeited). Minimum reissue price as fully paid up = ₹10 − ₹6 = ₹4 per share.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for identifying ₹6 as max discount (amount received); 0.5 mark for minimum reissue price ₹4."
+          },
+          {
+            "question": "What are the maximum rates of interest on Calls-in-Arrears and Calls-in-Advance under Table F of Schedule I to the Companies Act, 2013?",
+            "answer": "Under Table F, maximum interest on Calls-in-Arrears is 10% p.a. and maximum interest on Calls-in-Advance is 12% p.a.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 10% p.a. (Calls-in-Arrears); 0.5 mark for 12% p.a. (Calls-in-Advance)."
+          },
+          {
+            "question": "State the treatment of Securities Premium Reserve A/c at the time of forfeiture of shares in two cases: (a) when premium has been received, and (b) when premium has not been received.",
+            "answer": "(a) If premium has been received, Securities Premium Reserve A/c is NOT debited on forfeiture. (b) If premium has not been received (wholly or partly), Securities Premium Reserve A/c is debited with the unpaid premium amount.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for not debiting when received; 0.5 mark for debiting unpaid premium when not received."
+          },
+          {
+            "question": "How is the balance of Share Forfeiture A/c (before reissue) and Calls-in-Advance A/c shown in the Company's Balance Sheet?",
+            "answer": "Share Forfeiture A/c is added to Subscribed Capital under 'Share Capital' (Shareholders' Funds). Calls-in-Advance is shown under 'Current Liabilities' as 'Other Current Liabilities' (never added to paid-up capital).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Share Capital addition; 0.5 mark for Other Current Liabilities."
+          },
+          {
+            "question": "Bansal Heavy Machine Ltd. purchased a machine worth ₹3,80,000, paid ₹50,000 in cash, and issued equity shares of ₹100 each at ₹110 for the balance. Calculate the number of shares issued.",
+            "answer": "Balance payable = ₹3,80,000 − ₹50,000 = ₹3,30,000. Number of shares issued = ₹3,30,000 ÷ ₹110 = 3,000 equity shares.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for balance ₹3,30,000; 0.5 mark for 3,000 shares."
+          },
+          {
+            "question": "What is Reserve Capital, and how does it differ from Capital Reserve?",
+            "answer": "Reserve Capital is the portion of uncalled share capital reserved by special resolution to be called up ONLY in the event of winding up. Capital Reserve is a reserve created out of capital profits (such as profit on reissue of forfeited shares) and is shown under Reserves and Surplus.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Reserve Capital (uncalled capital for winding up); 0.5 mark for Capital Reserve (capital profit)."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Accounting for Share Capital\"] --> B[\"Module 1: Company & Share Capital Categories\"]\n  A --> C[\"Module 2: Issue of Shares & Consideration\"]\n  A --> D[\"Module 3: Oversubscription & Pro-rata\"]\n  A --> E[\"Module 4: Forfeiture & Reissue\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Company, Share Capital Categories & Balance Sheet Presentation",
+          "description": "Covers Company, Share Capital Categories & Balance Sheet Presentation from the CBSE Class 12 NCERT Accountancy textbook. Students master Explain the features of a joint stock company and classify companies by liability and number of members (Public, Private, OPC).; Distinguish between Equity Shares and Preference Shares under Section 43 of the Companies Act, 2013. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Company & Its Essential Features (PDF pp. 1–2) — A company is an artificial legal person incorporated under the Companies Act, 2013 (or earlier Acts). Key features: Body Corporate, Separate Legal Entity, Limited Liability (unpaid nominal value or guarantee), Perpetual Succession, Common Seal, Transferability of Shares (freely transferable in public company), and Capacity to Sue or be Sued.",
+            "Kinds of Companies (PDF pp. 2–3) — By liability: (i) Companies Limited by Shares, (ii) Companies Limited by Guarantee, (iii) Unlimited Companies. By number of members: (i) Public Company (not private, not subsidiary of private), (ii) Private Company (restricts share transfer, min 2 members except OPC, max 200 members excluding employees), (iii) One Person Company (OPC, Sec. 2(62): 1 natural Indian citizen/resident member; paid-up capital ≤ ₹50 Lakhs; 3-year average turnover ≤ ₹2 Crores).",
+            "Categories of Share Capital (PDF pp. 4–5) — Authorised/Nominal/Registered Capital (max in Memorandum) → Issued Capital (offered to public, vendors, signatories; rest is Unissued Capital) → Subscribed Capital (actually subscribed; split into 'Subscribed and fully paid-up' and 'Subscribed but not fully paid-up') → Called-up Capital → Paid-up Capital (Called-up minus Calls-in-Arrears) → Uncalled Capital → Reserve Capital (uncalled portion reserved solely for winding up).",
+            "Classes of Shares — Preference vs Equity (PDF pp. 6–7) — Under Sec. 43: Preference Shares carry preferential right to (a) fixed dividend before equity shareholders, and (b) repayment of capital on winding up (types: cumulative/non-cumulative, participating/non-participating, redeemable/irredeemable). Equity Shares are shares that are not preference shares, carrying voting/differential rights and variable dividend from residual profits."
+          ],
+          "subtopics": [
+            "Explain the features of a joint stock company and classify companies by liability and number of members (Public, Private, OPC).",
+            "Distinguish between Equity Shares and Preference Shares under Section 43 of the Companies Act, 2013.",
+            "Classify Share Capital into Authorised, Issued, Subscribed, Called-up, Paid-up, Uncalled, and Reserve Capital.",
+            "Prepare the Share Capital Note to Accounts and Balance Sheet extract as per Schedule III."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Paid-up Capital = Called-up Capital − Calls-in-Arrears",
+              "definition": "Paid-up Capital = Called-up Capital − Calls-in-Arrears",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Subscribed Capital in Balance Sheet = (Subscribed & Fully Pa",
+              "definition": "Subscribed Capital in Balance Sheet = (Subscribed & Fully Paid-up) + (Subscribed but Not Fully Paid-up − Calls-in-Arrears) + Share Forfeiture A/c",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "OPC Limits (Rule 3, Companies Incorporation Rules 2014)",
+              "definition": "Paid-up Capital ≤ ₹50,00,000; Average 3-year Turnover ≤ ₹2,00,00,000",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Oversubscription is NEVER shown in Subscribed Capital; maxim",
+              "definition": "Oversubscription is NEVER shown in Subscribed Capital; maximum Subscribed Capital ≤ Issued Capital.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Reserve Capital (uncalled capital for winding up) with Capital Reserve (created out of capital profits).",
+            "Adding Calls-in-Advance to Paid-up Share Capital instead of showing it under Current Liabilities (Other Current Liabilities).",
+            "Forgetting to split Subscribed Capital into 'Subscribed and fully paid-up' and 'Subscribed but not fully paid-up' when some shares have calls-in-arrears or uncalled amounts."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Section 1.3.1 Example (Sunrise Company Ltd.)",
+              "pdf_page": 5,
+              "exact_heading": "1.3.1 Categories of Share Capital",
+              "problem": "Sunrise Company Ltd., New Delhi, has registered capital of ₹40,00,000 divided into 4,00,000 shares of ₹10 each. It offered 2,00,000 shares of ₹10 each payable as ₹2 on application, ₹3 on allotment, ₹3 on first call, and balance on final call. Applications were received for 2,50,000 shares; 2,00,000 shares were allotted and 50,000 rejected. Final call was not made. All amounts were received except call money on 2,000 shares. Show Share Capital in Notes to Accounts.",
+              "given": "Authorised: 4,00,000 shares × ₹10 = ₹40,00,000; Issued: 2,00,000 shares × ₹10 = ₹20,00,000; Applied: 2,50,000 (50,000 rejected); Called up: ₹2 + ₹3 + ₹3 = ₹8 per share; Calls-in-Arrears: 2,000 shares × ₹3 = ₹6,000.",
+              "formula": "Subscribed Capital = (Subscribed shares × Called-up per share) − Calls-in-Arrears",
+              "substitution": "Subscribed but not fully paid-up = (2,00,000 × ₹8) − (2,000 × ₹3)",
+              "calculation": "Called-up = ₹16,00,000; Less Calls-in-Arrears = ₹6,000 → Net Subscribed Capital = ₹15,94,000.",
+              "finalAnswer": "Authorised Capital: ₹40,00,000; Issued Capital: ₹20,00,000; Subscribed Capital (Subscribed but not fully paid-up): ₹15,94,000.",
+              "unit": "₹",
+              "visual_cue": "In Notes to Accounts, show Authorised and Issued lines double-underlined (informational only); only Subscribed Capital (₹15,94,000) carries to the Balance Sheet main face."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Do it Yourself Q2 (Harsha Ltd.)",
+              "pdf_page": 15,
+              "exact_heading": "Do it Yourself",
+              "problem": "Harsha Ltd. was registered with authorised capital of ₹25,00,000 divided into 2,50,000 Equity Shares of ₹10 each. Promoters undertook to subscribe 25,000 Equity Shares of ₹10 each on incorporation and paid the amount. Later, the company issued 2,00,000 shares at par to the public and received applications for 1,80,000 Equity Shares (all allotted). Determine Authorised, Issued, and Subscribed Share Capital.",
+              "given": "Authorised: 2,50,000 shares × ₹10; Promoters' shares: 25,000 × ₹10; Public issue: 2,00,000 × ₹10; Public subscribed: 1,80,000 × ₹10.",
+              "formula": "Issued Capital = Shares to Promoters + Shares offered to Public; Subscribed Capital = Shares subscribed by Promoters + Shares subscribed by Public",
+              "substitution": "Issued = (25,000 + 2,00,000) × ₹10; Subscribed = (25,000 + 1,80,000) × ₹10",
+              "calculation": "Authorised = 2,50,000 × ₹10 = ₹25,00,000; Issued = 2,25,000 × ₹10 = ₹22,50,000; Subscribed = 2,05,000 × ₹10 = ₹20,50,000.",
+              "finalAnswer": "Authorised Capital: ₹25,00,000; Issued Capital: ₹22,50,000; Subscribed Capital: ₹20,50,000.",
+              "unit": "₹",
+              "visual_cue": "Always include shares allotted to promoters/signatories to Memorandum and vendors inside Issued and Subscribed Capital."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 5 (Unique Pictures Limited)",
+              "pdf_page": 20,
+              "exact_heading": "Illustration 5",
+              "problem": "Unique Pictures Ltd. has authorised capital of ₹5,00,000 (20,000 5% Preference Shares of ₹10 each and 30,000 Equity Shares of ₹10 each). It issued 10,000 Preference and 15,000 Equity shares payable as ₹2 App, ₹3 Allot, ₹2.50 1st Call, ₹2.50 Final Call. All dues were received except Final Call on 100 Equity shares and 200 Preference shares. Prepare Balance Sheet and Notes to Accounts.",
+              "given": "Equity: 14,900 fully paid + 100 with ₹2.50 arrear (₹250); 5% Pref: 9,800 fully paid + 200 with ₹2.50 arrear (₹500).",
+              "formula": "Share Capital = Subscribed & Fully Paid-up + (Subscribed but not Fully Paid-up − Calls-in-Arrears)",
+              "substitution": "Fully paid = (14,900 × ₹10) + (9,800 × ₹10); Not fully paid = (100 × ₹10 − ₹250) + (200 × ₹10 − ₹500)",
+              "calculation": "Fully paid = ₹1,49,000 + ₹98,000 = ₹2,47,000; Not fully paid = ₹750 + ₹1,500 = ₹2,250; Total Share Capital = ₹2,49,250 = Cash at Bank.",
+              "finalAnswer": "Balance Sheet Total: ₹2,49,250 (Share Capital: ₹2,49,250; Cash and Cash Equivalents: ₹2,49,250).",
+              "unit": "₹",
+              "visual_cue": "Split Subscribed Capital into two sub-headings: 'Subscribed and fully paid-up' (14,900 Eq + 9,800 Pref) and 'Subscribed but not fully paid-up' (100 Eq + 200 Pref)."
+            }
+          ],
+          "concept_questions": [
+            "A company has Authorised Capital of ₹10,00,000 (1,00,000 shares of ₹10 each). It issues 60,000 shares and receives applications for 70,000 shares. What is the Issued Capital and Subscribed Capital? (Answer: Issued Capital = ₹6,00,000; Subscribed Capital = ₹6,00,000 (oversubscription is not reflected in books).)",
+            "True or False: Paid-up capital can exceed called-up capital. (Answer: False (Test your Understanding I(g), PDF p. 7). Calls-in-Advance is a liability and is never added to paid-up capital.)",
+            "Explain the NCERT accounting rule and board-exam application for: Company & Its Essential Features (PDF pp. 1–2) — A company is an artificial legal person incorporated under the Companies Act, 2013 (or earlier Acts). Key features: Body Corporate, Separate Legal Entity, Limited Liability (unpaid nominal value or guarantee), Perpetual Succession, Common Seal, Transferability of Shares (freely transferable in public company), and Capacity to Sue or be Sued.",
+            "Explain the NCERT accounting rule and board-exam application for: Kinds of Companies (PDF pp. 2–3) — By liability: (i) Companies Limited by Shares, (ii) Companies Limited by Guarantee, (iii) Unlimited Companies. By number of members: (i) Public Company (not private, not subsidiary of private), (ii) Private Company (restricts share transfer, min 2 members except OPC, max 200 members excluding employees), (iii) One Person Company (OPC, Sec. 2(62): 1 natural Indian citizen/resident member; paid-up capital ≤ ₹50 Lakhs; 3-year average turnover ≤ ₹2 Crores).",
+            "Explain the NCERT accounting rule and board-exam application for: Categories of Share Capital (PDF pp. 4–5) — Authorised/Nominal/Registered Capital (max in Memorandum) → Issued Capital (offered to public, vendors, signatories; rest is Unissued Capital) → Subscribed Capital (actually subscribed; split into 'Subscribed and fully paid-up' and 'Subscribed but not fully paid-up') → Called-up Capital → Paid-up Capital (Called-up minus Calls-in-Arrears) → Uncalled Capital → Reserve Capital (uncalled portion reserved solely for winding up)."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Company, Share Capital Categories & Balance Sheet Presentation with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of setting up a public company like organizing a massive community pandal: you need permission from the local municipal authority (Authorised Capital), print entry passes for families (Issued Capital), and count how many families actually paid their contribution (Subscribed Capital). If people pay extra for VIP seats, that extra collection is like a special festival fund!",
+            "simple_rule_of_thumb": "Authorised is the ceiling limit printed on the Memorandum, Issued is what you offer, and Subscribed is what people actually bite.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Company & Its Essential Features (PDF pp. 1–2) — A company is an artificial legal person incorporated under the Companies Act, 2013 (or earlier Acts). Key features: Body Corporate, Separate Legal Entity, Limited Liability (unpaid nominal value or guarantee), Perpetual Succession, Common Seal, Transferability of Shares (freely transferable in public company), and Capacity to Sue or be Sued.",
+              "diagram_title": "Features of a Company",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Company\"] --> B[\"Separate Legal Entity\"]\n  A --> C[\"Perpetual Succession\"]\n  A --> D[\"Limited Liability\"]\n  A --> E[\"Transferable Shares\"]",
+              "what_to_explain": "Notice how the company stands apart from its owners, holding its own property and enduring even if members change.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a registered cooperative grocery store that continues running even if the shopkeeper changes.",
+              "search_image_query": "joint stock company features",
+              "search_video_query": "animated short video company features legal entity"
+            },
+            {
+              "concept_title": "Kinds of Companies (PDF pp. 2–3) — By liability: (i) Companies Limited by Shares, (ii) Companies Limited by Guarantee, (iii) Unlimited Companies. By number of members: (i) Public Company (not private, not subsidiary of private), (ii) Private Company (restricts share transfer, min 2 members except OPC, max 200 members excluding employees), (iii) One Person Company (OPC, Sec. 2(62): 1 natural Indian citizen/resident member; paid-up capital ≤ ₹50 Lakhs; 3-year average turnover ≤ ₹2 Crores).",
+              "diagram_title": "Classification of Companies",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Classification\"] --> B[\"Public Company\"]\n  A --> C[\"Private Company\"]\n  A --> D[\"One Person Company\"]",
+              "what_to_explain": "We split companies by member limits and liability rules set under the Companies Act 2013.",
+              "timing_and_cue": "Step 2: Compare limits side by side",
+              "easy_analogy": "Public company is like an open railway compartment, while private company is like a reserved AC coupe.",
+              "search_image_query": "types of companies public private opc",
+              "search_video_query": "animated short video public and private company"
+            },
+            {
+              "concept_title": "Categories of Share Capital (PDF pp. 4–5) — Authorised/Nominal/Registered Capital (max in Memorandum) → Issued Capital (offered to public, vendors, signatories; rest is Unissued Capital) → Subscribed Capital (actually subscribed; split into 'Subscribed and fully paid-up' and 'Subscribed but not fully paid-up') → Called-up Capital → Paid-up Capital (Called-up minus Calls-in-Arrears) → Uncalled Capital → Reserve Capital (uncalled portion reserved solely for winding up).",
+              "diagram_title": "Hierarchy of Share Capital",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Authorised Capital\"] --> B[\"Issued Capital\"]\n  B --> C[\"Subscribed Capital\"]\n  C --> D[\"Called-up Capital\"]\n  D --> E[\"Paid-up Capital\"]",
+              "what_to_explain": "This cascade shows how total registered capital shrinks as we narrow down to what is actually paid by investors.",
+              "timing_and_cue": "Step 3: Trace the flow downwards",
+              "easy_analogy": "Like a water reservoir where Authorised is total capacity, Issued is released water, and Paid-up is what reaches the tap.",
+              "search_image_query": "categories of share capital balance sheet",
+              "search_video_query": "animated short video share capital categories schedule iii"
+            },
+            {
+              "concept_title": "Classes of Shares — Preference vs Equity (PDF pp. 6–7) — Under Sec. 43: Preference Shares carry preferential right to (a) fixed dividend before equity shareholders, and (b) repayment of capital on winding up (types: cumulative/non-cumulative, participating/non-participating, redeemable/irredeemable). Equity Shares are shares that are not preference shares, carrying voting/differential rights and variable dividend from residual profits.",
+              "diagram_title": "Equity vs Preference Shares",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "| Feature | Equity Shares | Preference Shares |\n|---|---|---|\n| Dividend | Variable rate | Fixed rate |\n| Voting Rights | Yes, full voting | Generally none |\n| Repayment | Paid last | Paid first |",
+              "what_to_explain": "Preference shares get fixed priority dividends, whereas equity shares take the high risk and high reward of remaining profits.",
+              "timing_and_cue": "Step 4: Contrast voting and dividend rights",
+              "easy_analogy": "Preference shares are like senior citizens getting fixed pension, equity shares are business owners sharing profit or loss.",
+              "search_image_query": "equity vs preference shares difference",
+              "search_video_query": "animated short video equity and preference shares"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Issue of Shares at Par, Premium & Consideration Other Than Cash",
+          "description": "Covers Issue of Shares at Par, Premium & Consideration Other Than Cash from the CBSE Class 12 NCERT Accountancy textbook. Students master Apply SEBI Minimum Subscription (90%), ASBA, and Table F rules for calls on shares.; Pass journal entries for shares issued at par (both separate and combined Application & Allotment accounts). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Procedure, Minimum Subscription & ASBA (PDF pp. 7–11) — Steps: Issue of Prospectus → Receipt of Applications → Allotment of Shares. Minimum subscription is 90% of issued amount (SEBI Guidelines); must be received within 120 days of prospectus issue, else refund within 130 days (15% p.a. interest if delayed beyond 8 days from closure). Under ASBA (Applications Supported by Blocked Amount), bank blocks application money and debits only for allotted shares.",
+            "Table F Rules for Calls & Instalments (PDF pp. 12–13) — Application money must be at least 5% of face value. Where Articles are silent, Table F applies: (a) 1 month interval between two calls, (b) each call ≤ 25% of face value, (c) minimum 14 days notice to shareholders, (d) uniform basis within the same class. Prefix 'Equity' or 'Preference' to each instalment account.",
+            "Issue at Premium & 5 Uses of Securities Premium (PDF pp. 30–31) — Issue price > face value creates Securities Premium Reserve A/c (shown under Reserves and Surplus). Allowed uses: (a) issuing fully paid bonus shares, (b) writing off preliminary expenses, (c) writing off issue expenses/commission/discount on securities, (d) paying premium on redemption of preference shares/debentures, (e) buy-back of own shares.",
+            "Issue at Discount & Consideration Other Than Cash (PDF pp. 33–36) — Companies cannot ordinarily issue shares at a discount except Sweat Equity Shares and Reissue of Forfeited Shares. When purchasing assets/business from vendors and paying in shares, shares may be issued at par or premium; number of shares = Amount Payable ÷ Issue Price. Also note Private Placement (Sec. 42) and ESOP terms (Grant, Vesting, Exercise, Value of Option)."
+          ],
+          "subtopics": [
+            "Apply SEBI Minimum Subscription (90%), ASBA, and Table F rules for calls on shares.",
+            "Pass journal entries for shares issued at par (both separate and combined Application & Allotment accounts).",
+            "Record issue of shares at a premium and state the 5 statutory uses of Securities Premium Reserve.",
+            "Compute number of shares issued and pass journal entries for Consideration Other Than Cash (at par and at premium)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Minimum Subscription ≥ 90% of Issued Amount (interest @ 15% ",
+              "definition": "Minimum Subscription ≥ 90% of Issued Amount (interest @ 15% p.a. on refund delay > 8 days)",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Number of Shares to Vendor = Amount Payable ÷ Issue Price pe",
+              "definition": "Number of Shares to Vendor = Amount Payable ÷ Issue Price per Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Issue Price at Premium = Face Value + Premium per Share",
+              "definition": "Issue Price at Premium = Face Value + Premium per Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Combined Account",
+              "definition": "Share Application and Allotment A/c replaces separate Application and Allotment accounts.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Dividing the vendor payable by Face Value (₹100) instead of Issue Price (₹120 or ₹110) when shares are issued at a premium.",
+            "Crediting Securities Premium Reserve A/c on cash receipt instead of the allotment/call due entry.",
+            "Confusing Sweat Equity / Reissue discount with ordinary public issue (ordinary public issue at discount is prohibited)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 1 (Mona Earth Mover Limited)",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 1",
+              "problem": "Mona Earth Mover Limited issued 12,000 shares of ₹100 each payable at ₹30 on application, ₹40 on allotment, ₹20 on first call, and ₹10 on second and final call. Applications were received for 13,000 shares; 1,000 applications were rejected and refunded. Allotment was received in full, and both calls were received except on 100 shares. Record journal entries.",
+              "given": "Issued: 12,000 shares @ ₹100; Applied: 13,000; Rejected: 1,000; Unpaid on 1st & 2nd call: 100 shares.",
+              "formula": "Bank Receipt = Allotted (or Subscribed − Unpaid) Shares × Instalment Rate",
+              "substitution": "App = 13,000 × ₹30; Refund = 1,000 × ₹30; Allot = 12,000 × ₹40; 1st Call recd = 11,900 × ₹20; 2nd Call recd = 11,900 × ₹10",
+              "calculation": "App recd ₹3,90,000 (₹3,60,000 to Share Capital, ₹30,000 refunded); Allot ₹4,80,000; 1st Call due ₹2,40,000, recd ₹2,38,000; 2nd Call due ₹1,20,000, recd ₹1,19,000.",
+              "finalAnswer": "Total cash collected = ₹3,90,000 − ₹30,000 + ₹4,80,000 + ₹2,38,000 + ₹1,19,000 = ₹11,97,000.",
+              "unit": "₹",
+              "visual_cue": "Without opening Calls-in-Arrears A/c, simply credit Share First Call (₹2,38,000) and Share Second & Final Call (₹1,19,000) with actual cash received."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 8 (Jupiter Company Limited)",
+              "pdf_page": 32,
+              "exact_heading": "Illustration 8",
+              "problem": "Jupiter Company Limited issued 35,000 equity shares of ₹10 each at a premium of ₹2 payable as: ₹3 on Application, ₹5 on Allotment (including premium), and balance on First and Final Call. The issue was fully subscribed and all money was duly received. Record journal entries.",
+              "given": "Shares: 35,000; Face Value: ₹10; Premium: ₹2; App: ₹3; Allot: ₹5 (₹3 Capital + ₹2 Premium); Call: ₹12 − ₹3 − ₹5 = ₹4.",
+              "formula": "Share Allotment A/c Dr. (Total) → To Equity Share Capital A/c (Capital part) + To Securities Premium Reserve A/c (Premium part)",
+              "substitution": "App = 35,000 × ₹3; Allot = 35,000 × ₹5 (₹1,05,000 SC + ₹70,000 SPR); Call = 35,000 × ₹4",
+              "calculation": "App = ₹1,05,000; Allot Capital = ₹1,05,000, Securities Premium = ₹70,000 (Total ₹1,75,000); First & Final Call = ₹1,40,000.",
+              "finalAnswer": "Equity Share Capital credited = ₹3,50,000; Securities Premium Reserve credited = ₹70,000; Total Bank received = ₹4,20,000.",
+              "unit": "₹",
+              "visual_cue": "Always credit Securities Premium Reserve A/c at the allotment 'due' entry, not the receipt entry."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 9 (Jindal and Company)",
+              "pdf_page": 34,
+              "exact_heading": "Illustration 9",
+              "problem": "Jindal and Company purchased a machine from High Life Machine Limited for ₹3,80,000. ₹20,000 was paid in cash and the balance by issue of shares of ₹100 each. Pass journal entries if shares are issued: (a) at par, (b) at 20% premium.",
+              "given": "Machine cost = ₹3,80,000; Cash paid = ₹20,000; Balance to Vendor = ₹3,60,000; Face Value = ₹100.",
+              "formula": "Number of Shares = Amount Payable ÷ Issue Price",
+              "substitution": "(a) ₹3,60,000 ÷ ₹100; (b) ₹3,60,000 ÷ (₹100 + ₹20)",
+              "calculation": "(a) 3,600 shares → Share Capital ₹3,60,000; (b) 3,000 shares → Share Capital ₹3,00,000 + Securities Premium Reserve ₹60,000.",
+              "finalAnswer": "(a) 3,600 shares at par; (b) 3,000 shares at 20% premium (₹3,00,000 Capital + ₹60,000 Premium).",
+              "unit": "shares",
+              "visual_cue": "First entry: Machine A/c Dr. ₹3,80,000 → To Bank A/c ₹20,000, To High Life Machine Ltd. ₹3,60,000; then settle ₹3,60,000 by share issue."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Numerical Question 10 (Bansal Heavy Machine Ltd.)",
+              "pdf_page": 69,
+              "exact_heading": "Numerical Questions",
+              "problem": "Bansal Heavy Machine Ltd. purchased a machine worth ₹3,80,000 from Handa Trader. Payment was made as ₹50,000 cash and remaining amount by issue of equity shares of face value ₹100 each fully paid at an issue price of ₹110 each. Give journal entries.",
+              "given": "Machine = ₹3,80,000; Cash = ₹50,000; Balance = ₹3,30,000; Issue price = ₹110 (₹100 + ₹10 premium).",
+              "formula": "Number of Shares = Balance Payable ÷ Issue Price",
+              "substitution": "Number of Shares = ₹3,30,000 ÷ ₹110",
+              "calculation": "3,000 shares; Share Capital = 3,000 × ₹100 = ₹3,00,000; Securities Premium Reserve = 3,000 × ₹10 = ₹30,000.",
+              "finalAnswer": "3,000 equity shares issued (Share Capital ₹3,00,000; Securities Premium Reserve ₹30,000).",
+              "unit": "shares",
+              "visual_cue": "Verify: ₹3,00,000 + ₹30,000 = ₹3,30,000 (exact vendor credit)."
+            }
+          ],
+          "concept_questions": [
+            "Kumar Ltd. purchased assets of ₹6,30,000 from Bhanu Oil Ltd. and issued equity shares of ₹100 each at 20% premium. How many shares are issued? (Q9, PDF p. 69) (Answer: Issue price = ₹120; Shares issued = ₹6,30,000 ÷ ₹120 = 5,250 shares (₹5,25,000 Share Capital + ₹1,05,000 Securities Premium).)",
+            "What is the minimum application money as a percentage of face value of a share under the Companies Act / NCERT guidelines? (Answer: At least 5% of the face value of the share (PDF p. 12).)",
+            "Explain the NCERT accounting rule and board-exam application for: Procedure, Minimum Subscription & ASBA (PDF pp. 7–11) — Steps: Issue of Prospectus → Receipt of Applications → Allotment of Shares. Minimum subscription is 90% of issued amount (SEBI Guidelines); must be received within 120 days of prospectus issue, else refund within 130 days (15% p.a. interest if delayed beyond 8 days from closure). Under ASBA (Applications Supported by Blocked Amount), bank blocks application money and debits only for allotted shares.",
+            "Explain the NCERT accounting rule and board-exam application for: Table F Rules for Calls & Instalments (PDF pp. 12–13) — Application money must be at least 5% of face value. Where Articles are silent, Table F applies: (a) 1 month interval between two calls, (b) each call ≤ 25% of face value, (c) minimum 14 days notice to shareholders, (d) uniform basis within the same class. Prefix 'Equity' or 'Preference' to each instalment account.",
+            "Explain the NCERT accounting rule and board-exam application for: Issue at Premium & 5 Uses of Securities Premium (PDF pp. 30–31) — Issue price > face value creates Securities Premium Reserve A/c (shown under Reserves and Surplus). Allowed uses: (a) issuing fully paid bonus shares, (b) writing off preliminary expenses, (c) writing off issue expenses/commission/discount on securities, (d) paying premium on redemption of preference shares/debentures, (e) buy-back of own shares."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Issue of Shares at Par, Premium & Consideration Other Than Cash with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "When you buy items on an installment plan for a new smartphone, you pay a booking token first, then delivery payment. If the shop is very popular, they might charge an extra goodwill fee (premium) over the printed MRP!",
+            "simple_rule_of_thumb": "Securities premium is a capital receipt sitting safely in Reserves and Surplus, usable only for 5 specific statutory purposes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Procedure, Minimum Subscription & ASBA (PDF pp. 7–11) — Steps: Issue of Prospectus → Receipt of Applications → Allotment of Shares. Minimum subscription is 90% of issued amount (SEBI Guidelines); must be received within 120 days of prospectus issue, else refund within 130 days (15% p.a. interest if delayed beyond 8 days from closure). Under ASBA (Applications Supported by Blocked Amount), bank blocks application money and debits only for allotted shares.",
+              "diagram_title": "ASBA & Minimum Subscription Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Issue Prospectus\"] --> B[\"Apply via ASBA (90% Rule)\"]\n  B --> C{\"Achieved 90%?\"}\n  C -->|Yes| D[\"Allotment of Shares\"]\n  C -->|No| E[\"Refund within 130 Days\"]",
+              "what_to_explain": "SEBI mandates 90% collection; if subscriptions fall short, money must be promptly unblocked or refunded.",
+              "timing_and_cue": "Step 1: Flow of public issue process",
+              "easy_analogy": "Like booking tickets for a concert; seats are only confirmed if enough people book before the deadline.",
+              "search_image_query": "asba process minimum subscription sebi",
+              "search_video_query": "animated short video minimum subscription and asba"
+            },
+            {
+              "concept_title": "Table F Rules for Calls & Instalments (PDF pp. 12–13) — Application money must be at least 5% of face value. Where Articles are silent, Table F applies: (a) 1 month interval between two calls, (b) each call ≤ 25% of face value, (c) minimum 14 days notice to shareholders, (d) uniform basis within the same class. Prefix 'Equity' or 'Preference' to each instalment account.",
+              "diagram_title": "Table F Rules Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Rule Parameter | Table F Standard Limit |\n|---|---|\n| Min Application Money | 5% of face value |\n| Gap Between Calls | Minimum 1 month |\n| Max Call Amount | Up to 25% of face value |\n| Notice Period | Minimum 14 days |",
+              "what_to_explain": "These default rules protect investors from sudden hefty cash demands by company directors.",
+              "timing_and_cue": "Step 2: Memorize Table F parameters",
+              "easy_analogy": "Like paying EMI in fixed monthly intervals rather than demanding full payment overnight.",
+              "search_image_query": "table f rules calls shares",
+              "search_video_query": "animated short video table f calls on shares"
+            },
+            {
+              "concept_title": "Issue at Premium & 5 Uses of Securities Premium (PDF pp. 30–31) — Issue price > face value creates Securities Premium Reserve A/c (shown under Reserves and Surplus). Allowed uses: (a) issuing fully paid bonus shares, (b) writing off preliminary expenses, (c) writing off issue expenses/commission/discount on securities, (d) paying premium on redemption of preference shares/debentures, (e) buy-back of own shares.",
+              "diagram_title": "5 Uses of Securities Premium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Securities Premium Reserve\"] --> B[\"Bonus Shares\"]\n  A --> C[\"Preliminary Expenses\"]\n  A --> D[\"Issue Expenses\"]\n  A --> E[\"Redemption Premium\"]\n  A --> F[\"Buy-back of Shares\"]",
+              "what_to_explain": "Securities premium is a special piggybank restricted by Section 52(2) to exactly five statutory uses.",
+              "timing_and_cue": "Step 3: List the 5 authorized uses clearly",
+              "easy_analogy": "Like a festival bonus fund that can only be spent on specific approved community expenses.",
+              "search_image_query": "securities premium reserve uses",
+              "search_video_query": "animated short video securities premium 5 uses"
+            },
+            {
+              "concept_title": "Issue at Discount & Consideration Other Than Cash (PDF pp. 33–36) — Companies cannot ordinarily issue shares at a discount except Sweat Equity Shares and Reissue of Forfeited Shares. When purchasing assets/business from vendors and paying in shares, shares may be issued at par or premium; number of shares = Amount Payable ÷ Issue Price. Also note Private Placement (Sec. 42) and ESOP terms (Grant, Vesting, Exercise, Value of Option).",
+              "diagram_title": "Consideration Other Than Cash Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "math graph",
+              "what_to_make": "Graph showing shares computation against purchase price",
+              "what_to_explain": "We divide the net purchase price by the issue price per share to find how many shares must be allotted to the vendor.",
+              "timing_and_cue": "Step 4: Apply formula for vendor shares",
+              "easy_analogy": "Like buying land by giving the farmer a calculated number of gold coins based on the coin price.",
+              "search_image_query": "issue of shares for consideration other than cash",
+              "search_video_query": "animated short video shares issued to vendors",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Oversubscription, Pro-rata Allotment, Calls-in-Arrears & Calls-in-Advance",
+          "description": "Covers Oversubscription, Pro-rata Allotment, Calls-in-Arrears & Calls-in-Advance from the CBSE Class 12 NCERT Accountancy textbook. Students master Account for Calls-in-Arrears (with/without separate account) and Calls-in-Advance including Table F interest provisions.; Handle Oversubscription under all 3 alternatives: full acceptance + rejection, pro-rata to all, and combined categories. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Calls-in-Arrears & Interest (PDF pp. 16–17) — Unpaid allotment or call money is Calls-in-Arrears (debit balance). Maintaining a separate Calls-in-Arrears A/c is optional; if opened, it is debited on non-payment and credited when received. Under Table F, interest up to 10% p.a. may be charged for the period from due date to actual payment.",
+            "Calls-in-Advance & Interest (PDF pp. 18–19) — Money paid by shareholders for calls not yet made is credited to Calls-in-Advance A/c (shown under Current Liabilities → Other Current Liabilities). It is debited and adjusted when the respective call becomes due. Under Table F, interest up to 12% p.a. is payable from receipt date to call due date.",
+            "Oversubscription — 3 Allotment Alternatives (PDF pp. 24–26) — Alternative 1: Accept some in full, reject others outright (refund via Bank A/c). Alternative 2: Pro-rata allotment to all applicants (excess application money adjusted to Share Allotment A/c; surplus refunded or credited to Calls-in-Advance if instructed). Alternative 3: Combination (reject some, full to some, pro-rata to remaining).",
+            "Pro-rata Default Calculation Formula (PDF pp. 45, 48–49) — When a pro-rata allottee fails to pay allotment: (1) Find Shares Applied = Shares Allotted × (Category Applied ÷ Category Allotted), (2) Excess Application Money = (Applied − Allotted) × Application Rate, (3) Net Allotment Unpaid = (Allotted × Allotment Rate) − Excess Application Money."
+          ],
+          "subtopics": [
+            "Account for Calls-in-Arrears (with/without separate account) and Calls-in-Advance including Table F interest provisions.",
+            "Handle Oversubscription under all 3 alternatives: full acceptance + rejection, pro-rata to all, and combined categories.",
+            "Adjust excess application money toward allotment and calls-in-advance, and refund surplus.",
+            "Compute net allotment money due and received when a pro-rata allottee defaults on allotment."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Table F Interest",
+              "definition": "Calls-in-Arrears ≤ 10% p.a. (Income); Calls-in-Advance ≤ 12% p.a. (Expense)",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pro-rata Applied Shares = Allotted Shares × (Total Category ",
+              "definition": "Pro-rata Applied Shares = Allotted Shares × (Total Category Applied ÷ Total Category Allotted)",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Excess Application Money = (Applied Shares − Allotted Shares",
+              "definition": "Excess Application Money = (Applied Shares − Allotted Shares) × Application Money per Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Net Allotment Arrear of Pro-rata Defaulter = Gross Allotment",
+              "definition": "Net Allotment Arrear of Pro-rata Defaulter = Gross Allotment Due − Excess Application Money Adjusted",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying pro-rata excess across ALL categories pooled together instead of checking each category's excess against that category's allotment due.",
+            "Adjusting excess application money to Calls-in-Advance when the question only states 'excess adjusted towards allotment' (in that case, surplus beyond allotment must be refunded).",
+            "Forgetting to subtract excess application money already received before computing a pro-rata defaulter's allotment arrears."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 3 (Cronic Limited)",
+              "pdf_page": 16,
+              "exact_heading": "Illustration 3",
+              "problem": "Cronic Limited issued 10,000 equity shares of ₹10 each payable ₹2.50 on application, ₹3 on allotment, ₹2 on first call, and ₹2.50 on second and final call. All shares were subscribed and paid except 100 shares on second and final call. Pass journal entries using Calls-in-Arrears A/c.",
+              "given": "10,000 shares @ ₹10; Final call = ₹2.50; Defaulter = 100 shares.",
+              "formula": "Calls-in-Arrears = Unpaid Shares × Call Rate; Bank = Total Due − Calls-in-Arrears",
+              "substitution": "Arrears = 100 × ₹2.50; Bank on Final Call = (10,000 × ₹2.50) − (100 × ₹2.50)",
+              "calculation": "App ₹25,000; Allot ₹30,000; 1st Call ₹20,000; Final Call due ₹25,000; Bank Dr. ₹24,750, Calls-in-Arrears Dr. ₹250 → To Final Call ₹25,000.",
+              "finalAnswer": "Calls-in-Arrears = ₹250; Final call cash received = ₹24,750.",
+              "unit": "₹",
+              "visual_cue": "Bank Dr. ₹24,750 + Calls-in-Arrears Dr. ₹250 = Equity Share Second & Final Call Cr. ₹25,000."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 4 (Konica Limited)",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 4",
+              "problem": "Konica Limited issued 1,000 equity shares of ₹100 each payable ₹25 on application, ₹30 on allotment, ₹20 on first call, and balance ₹25 as and when required. Application and allotment were received in full. On first call, one shareholder failed to pay on 100 shares and another shareholder with 50 shares paid the entire balance. Pass journal entries.",
+              "given": "Issued: 1,000 shares @ ₹100; Uncalled balance = ₹25; 1st Call = ₹20; Arrears = 100 shares; Advance = 50 shares.",
+              "formula": "Bank = First Call Due − Calls-in-Arrears + Calls-in-Advance",
+              "substitution": "Bank = (1,000 × ₹20) − (100 × ₹20) + (50 × ₹25)",
+              "calculation": "First Call Due = ₹20,000; Calls-in-Arrears = ₹2,000; Calls-in-Advance = ₹1,250; Bank = ₹20,000 − ₹2,000 + ₹1,250 = ₹19,250.",
+              "finalAnswer": "Bank Dr. ₹19,250, Calls-in-Arrears Dr. ₹2,000 → To First Call ₹20,000, To Calls-in-Advance ₹1,250.",
+              "unit": "₹",
+              "visual_cue": "Both Arrears (Dr. ₹2,000) and Advance (Cr. ₹1,250) can be recorded in a single combined First Call receipt entry."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 7 (Janta Papers Limited)",
+              "pdf_page": 26,
+              "exact_heading": "Illustration 7",
+              "problem": "Janta Papers Ltd. invited applications for 1,00,000 equity shares of ₹25 each (App ₹5, Allot ₹7.50, 1st Call ₹7.50, Final Call ₹5). Applications were received for 4,00,000 shares. Show application adjustment entries under: (1) 1,00,000 full, 3,00,000 rejected; (2) 25% pro-rata to all, excess to allotment & balance refunded; (3) 2,00,000 rejected, 80,000 full, 20,000 pro-rata to remaining 1,20,000 with excess adjusted to allotment and calls.",
+              "given": "App received = 4,00,000 × ₹5 = ₹20,00,000; Required on 1,00,000 shares = ₹5,00,000.",
+              "formula": "Excess Adjusted = min(Excess in Pro-rata Category, Amount Due on Allotment/Calls); Balance = Refund to Bank",
+              "substitution": "Alt 1: Refund = 3,00,000 × ₹5; Alt 2: Allot = 1,00,000 × ₹7.50, Refund = ₹15,00,000 − ₹7,50,000; Alt 3: Rejected = 2,00,000 × ₹5, Pro-rata excess = (1,20,000 − 20,000) × ₹5 = ₹5,00,000 → Allot 20,000 × ₹7.50, Calls-in-Adv 20,000 × ₹12.50, Refund remaining ₹1,00,000.",
+              "calculation": "Alt 1: Capital ₹5,00,000, Bank ₹15,00,000; Alt 2: Capital ₹5,00,000, Allot ₹7,50,000, Bank ₹7,50,000; Alt 3: Capital ₹5,00,000, Allot ₹1,50,000, Calls-in-Advance ₹2,50,000, Bank ₹11,00,000.",
+              "finalAnswer": "Alt 1 Refund: ₹15,00,000; Alt 2 Refund: ₹7,50,000; Alt 3 Total Refund: ₹11,00,000 (₹10,00,000 rejected + ₹1,00,000 pro-rata surplus).",
+              "unit": "₹",
+              "visual_cue": "In Alt 3, cap adjustment per pro-rata share at ₹7.50 (Allotment) + ₹12.50 (Calls) = ₹20; excess beyond ₹20/share must be refunded."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Numerical Question 7 (Eastern Company Limited)",
+              "pdf_page": 69,
+              "exact_heading": "Numerical Questions",
+              "problem": "Eastern Co. Ltd. (Authorised ₹10,00,000) issued 50,000 equity shares of ₹10 at ₹3 premium (App ₹3, Allot ₹5 incl. premium, 1st Call ₹3, balance as required). Applications for 60,000 shares were allotted as: (a) 40,000 in full; (b) 15,000 → 8,000 (excess to allotment); (c) 5,000 → 2,000 (excess returned). All allotment due was received; 1st call received except on 100 shares. Give Journal, Cash Book & Balance Sheet.",
+              "given": "Issued: 50,000 shares; App received: 60,000 × ₹3 = ₹1,80,000; Cat (b) excess: 7,000 × ₹3 = ₹21,000; Cat (c) refund: 3,000 × ₹3 = ₹9,000; 1st Call arrear: 100 × ₹3 = ₹300.",
+              "formula": "Cash at Bank = Share Capital Paid-up + Securities Premium Received",
+              "substitution": "Called-up Capital = 50,000 × ₹8 = ₹4,00,000; Arrears = ₹300; SPR = 50,000 × ₹3 = ₹1,50,000",
+              "calculation": "App = ₹1,80,000 (₹1,50,000 Capital, ₹21,000 Allot, ₹9,000 Bank); Allot due = ₹2,50,000 (₹1,00,000 Cap + ₹1,50,000 SPR), Bank = ₹2,29,000; 1st Call due = ₹1,50,000, Bank = ₹1,49,700. Balance Sheet Total = ₹5,49,700.",
+              "finalAnswer": "Balance Sheet Total: ₹5,49,700 (Share Capital: ₹3,99,700; Reserves & Surplus: ₹1,50,000; Cash at Bank: ₹5,49,700).",
+              "unit": "₹",
+              "visual_cue": "In Balance Sheet Notes, show 50,000 shares of ₹10 each, ₹8 called-up = ₹4,00,000 less Calls-in-Arrears ₹300 = ₹3,99,700."
+            }
+          ],
+          "concept_questions": [
+            "Software Solution India Ltd. invited 20,000 shares (App ₹40, Allot ₹30, Call ₹30) and received 32,000 applications: 2,000 rejected, 10,000 full, 20,000 allotted 10,000. How much cash is received on Allotment? (Q3, PDF p. 68) (Answer: Allotment due = 20,000 × ₹30 = ₹6,00,000; Excess adjusted = 10,000 × ₹40 = ₹4,00,000 (wait: pro-rata allotment due on 10,000 shares is ₹3,00,000, so ₹3,00,000 is adjusted to Allotment and ₹1,00,000 is refunded!). Net cash received on Allotment = ₹3,00,000.)",
+            "What is the maximum rate of interest on Calls-in-Advance if the Articles of Association are silent? (Answer: 12% per annum under Table F (PDF p. 18).)",
+            "Explain the NCERT accounting rule and board-exam application for: Calls-in-Arrears & Interest (PDF pp. 16–17) — Unpaid allotment or call money is Calls-in-Arrears (debit balance). Maintaining a separate Calls-in-Arrears A/c is optional; if opened, it is debited on non-payment and credited when received. Under Table F, interest up to 10% p.a. may be charged for the period from due date to actual payment.",
+            "Explain the NCERT accounting rule and board-exam application for: Calls-in-Advance & Interest (PDF pp. 18–19) — Money paid by shareholders for calls not yet made is credited to Calls-in-Advance A/c (shown under Current Liabilities → Other Current Liabilities). It is debited and adjusted when the respective call becomes due. Under Table F, interest up to 12% p.a. is payable from receipt date to call due date.",
+            "Explain the NCERT accounting rule and board-exam application for: Oversubscription — 3 Allotment Alternatives (PDF pp. 24–26) — Alternative 1: Accept some in full, reject others outright (refund via Bank A/c). Alternative 2: Pro-rata allotment to all applicants (excess application money adjusted to Share Allotment A/c; surplus refunded or credited to Calls-in-Advance if instructed). Alternative 3: Combination (reject some, full to some, pro-rata to remaining)."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Oversubscription, Pro-rata Allotment, Calls-in-Arrears & Calls-in-Advance with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine 150 people applying for 100 Tatkal railway tickets (oversubscription). You either reject 50 outright and refund them, or give everyone fewer tickets proportionally (pro-rata), adjusting their extra money towards the next travel booking!",
+            "simple_rule_of_thumb": "Pro-rata means excess application money is not returned immediately; it sits as an advance adjusted against future allotment dues.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Calls-in-Arrears & Interest (PDF pp. 16–17) — Unpaid allotment or call money is Calls-in-Arrears (debit balance). Maintaining a separate Calls-in-Arrears A/c is optional; if opened, it is debited on non-payment and credited when received. Under Table F, interest up to 10% p.a. may be charged for the period from due date to actual payment.",
+              "diagram_title": "Calls-in-Arrears Accounting Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Call Due Date\"] --> B{\"Did shareholder pay?\"}\n  B -->|No| C[\"Debit Calls-in-Arrears A/c\"]\n  C --> D[\"Charge Interest up to 10% p.a. (Table F)\"]",
+              "what_to_explain": "When a member fails to pay on time, we log it as Calls-in-Arrears and can charge penal interest up to 10% p.a.",
+              "timing_and_cue": "Step 1: Track unpaid calls",
+              "easy_analogy": "Like paying a late fee on your electricity bill if you miss the due date.",
+              "search_image_query": "calls in arrears accounting entry",
+              "search_video_query": "animated short video calls in arrears interest table f"
+            },
+            {
+              "concept_title": "Calls-in-Advance & Interest (PDF pp. 18–19) — Money paid by shareholders for calls not yet made is credited to Calls-in-Advance A/c (shown under Current Liabilities → Other Current Liabilities). It is debited and adjusted when the respective call becomes due. Under Table F, interest up to 12% p.a. is payable from receipt date to call due date.",
+              "diagram_title": "Calls-in-Advance Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Advance Money Received\"] --> B[\"Credit Calls-in-Advance A/c\"]\n  B --> C[\"Pay Interest up to 12% p.a. (Table F)\"]\n  C --> D[\"Adjust when Call Becomes Due\"]",
+              "what_to_explain": "Advance money is a liability for the company, and the company rewards the investor with interest up to 12% p.a.",
+              "timing_and_cue": "Step 2: Show liability and interest reward",
+              "easy_analogy": "Like paying rent in advance and getting a small discount or interest credit from the landlord.",
+              "search_image_query": "calls in advance accounting entry",
+              "search_video_query": "animated short video calls in advance interest"
+            },
+            {
+              "concept_title": "Oversubscription — 3 Allotment Alternatives (PDF pp. 24–26) — Alternative 1: Accept some in full, reject others outright (refund via Bank A/c). Alternative 2: Pro-rata allotment to all applicants (excess application money adjusted to Share Allotment A/c; surplus refunded or credited to Calls-in-Advance if instructed). Alternative 3: Combination (reject some, full to some, pro-rata to remaining).",
+              "diagram_title": "Oversubscription 3 Alternatives",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Alternative | Action on Excess Applications |\n|---|---|\n| Alt 1: Full + Rejection | Refund rejected applicants via Bank A/c |\n| Alt 2: Pro-rata to All | Adjust excess money towards Share Allotment A/c |\n| Alt 3: Combination | Mix of rejection, full allotment, and pro-rata |",
+              "what_to_explain": "Companies handle excess public applications using one of these three standard structural methods.",
+              "timing_and_cue": "Step 3: Compare oversubscription alternatives",
+              "easy_analogy": "Like sorting festival sweet box orders when demand exceeds the kitchen supply.",
+              "search_image_query": "oversubscription alternatives pro rata",
+              "search_video_query": "animated short video oversubscription of shares"
+            },
+            {
+              "concept_title": "Pro-rata Default Calculation Formula (PDF pp. 45, 48–49) — When a pro-rata allottee fails to pay allotment: (1) Find Shares Applied = Shares Allotted × (Category Applied ÷ Category Allotted), (2) Excess Application Money = (Applied − Allotted) × Application Rate, (3) Net Allotment Unpaid = (Allotted × Allotment Rate) − Excess Application Money.",
+              "diagram_title": "Pro-rata Default Calculation Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Calculate Shares Applied\"] --> B[\"2. Calculate Excess Application Money\"]\n  B --> C[\"3. Compute Net Allotment Unpaid\"]",
+              "what_to_explain": "This three-step formula is critical for finding the exact defaulted allotment amount when a pro-rata investor misses payment.",
+              "timing_and_cue": "Step 4: Master the pro-rata default calculation steps",
+              "easy_analogy": "Like calculating exact remaining bus fare after adjusting your advance ticket token.",
+              "search_image_query": "pro rata allotment default calculation",
+              "search_video_query": "animated short video pro rata default calls in arrears"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Forfeiture, Reissue of Shares & Capital Reserve Transfer",
+          "description": "Covers Forfeiture, Reissue of Shares & Capital Reserve Transfer from the CBSE Class 12 NCERT Accountancy textbook. Students master Pass forfeiture entries for shares issued at par and at premium (distinguishing received vs unpaid premium).; Record reissue of forfeited shares at par, premium, and discount within the maximum permissible discount limit. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Forfeiture of Shares — Par vs Premium (PDF pp. 37–40) — Forfeiture cancels allotment for non-payment of allotment/calls. Debit Share Capital A/c with CALLED-UP face value (excluding premium). Credit Share Forfeiture A/c with amount received (excluding premium). Credit unpaid calls (or Calls-in-Arrears A/c). CRITICAL: Debit Securities Premium Reserve A/c ONLY if premium on those forfeited shares was NOT received.",
+            "Reissue of Forfeited Shares (PDF pp. 49–50) — Forfeited shares can be reissued at par, premium, or discount. Maximum discount on reissue ≤ amount already forfeited (credited to Share Forfeiture A/c) on the shares being reissued. Discount on reissue is debited to Share Forfeiture A/c; reissue at premium credits Securities Premium Reserve A/c.",
+            "Transfer to Capital Reserve & Partial Reissue (PDF pp. 50–51) — Capital profit arises ONLY on forfeited shares that are reissued. Formula: Capital Reserve = (Proportionate Forfeited Amount on Reissued Shares) − (Discount Allowed on Reissue). The forfeited amount relating to shares NOT yet reissued remains in Share Forfeiture A/c and is added to Paid-up Share Capital in the Balance Sheet.",
+            "Buy-back of Shares — Sec. 68 (PDF p. 55) — A company may buy back its own fully paid-up shares from free reserves, securities premium, or fresh issue proceeds (transferring nominal value to Capital Redemption Reserve if out of free reserves). Key limits: authorised by Articles, special resolution, ≤ 25% of paid-up capital + free reserves in a FY, post-buy-back debt-equity ≤ 2:1, completed within 12 months."
+          ],
+          "subtopics": [
+            "Pass forfeiture entries for shares issued at par and at premium (distinguishing received vs unpaid premium).",
+            "Record reissue of forfeited shares at par, premium, and discount within the maximum permissible discount limit.",
+            "Calculate the exact proportionate transfer from Share Forfeiture A/c to Capital Reserve A/c on partial or multi-lot reissues.",
+            "Present Share Forfeiture A/c balance for unreissued shares in the Balance Sheet and understand Buy-back of Shares (Sec. 68)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Share Capital Dr. (on Forfeiture) = Number of Forfeited Shar",
+              "definition": "Share Capital Dr. (on Forfeiture) = Number of Forfeited Shares × Called-up Face Value per Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Maximum Discount on Reissue = Total Amount Forfeited on the ",
+              "definition": "Maximum Discount on Reissue = Total Amount Forfeited on the Reissued Shares (excluding premium)",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Capital Reserve = (Forfeited Amount per Share × Reissued Sha",
+              "definition": "Capital Reserve = (Forfeited Amount per Share × Reissued Shares) − Discount on Reissue",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Closing Share Forfeiture A/c Balance = Forfeited Amount on U",
+              "definition": "Closing Share Forfeiture A/c Balance = Forfeited Amount on Unreissued Shares",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Debiting Share Capital with the full face value instead of the CALLED-UP face value when shares are forfeited before final call.",
+            "Debiting Securities Premium Reserve A/c on forfeiture even when the shareholder had already paid the allotment/premium instalment.",
+            "Transferring the entire Share Forfeiture A/c balance to Capital Reserve when only a fraction of forfeited shares are reissued."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 12 (Sunena)",
+              "pdf_page": 40,
+              "exact_heading": "Illustration 12",
+              "problem": "Sunena, holding 500 shares of ₹10 each, did not pay allotment money of ₹4 per share (including ₹2 premium) and first and final call of ₹3. Her shares were forfeited after the first and final call. Give the journal entry for forfeiture.",
+              "given": "Shares: 500; Face value: ₹10 (fully called); Unpaid: Allotment ₹4 (incl. ₹2 premium) + Call ₹3; Paid: ₹12 − ₹4 − ₹3 = ₹5/share.",
+              "formula": "Share Capital Dr. (Called-up) + Securities Premium Dr. (Unpaid Premium) = Unpaid Calls + Share Forfeiture Cr.",
+              "substitution": "SC Dr. = 500 × ₹10; SPR Dr. = 500 × ₹2; Allot Cr. = 500 × ₹4; Call Cr. = 500 × ₹3; Forfeiture Cr. = 500 × ₹5",
+              "calculation": "Dr: Share Capital ₹5,000, Securities Premium ₹1,000 (Total ₹6,000); Cr: Share Allotment ₹2,000, Share 1st & Final Call ₹1,500, Share Forfeiture ₹2,500.",
+              "finalAnswer": "Share Capital Dr. ₹5,000, Securities Premium Dr. ₹1,000 → To Share Allotment ₹2,000, To Share First & Final Call ₹1,500, To Share Forfeiture ₹2,500.",
+              "unit": "₹",
+              "visual_cue": "Because allotment (including ₹2 premium) was unpaid, Securities Premium A/c is debited with ₹1,000."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 14 (High Light India Ltd.)",
+              "pdf_page": 43,
+              "exact_heading": "Illustration 14",
+              "problem": "High Light India Ltd. invited 30,000 shares of ₹100 at ₹20 premium (App ₹40 incl. ₹10 prem, Allot ₹30 incl. ₹10 prem, 1st Call ₹30, 2nd Call ₹20). Applications for 40,000 shares: 5,000 rejected, 35,000 allotted 30,000 pro-rata. Rohan (allotted 600) failed allotment and was forfeited immediately. Aman (applied 1,050) failed 1st call and was forfeited immediately. 2nd call was received. 1,000 forfeited shares (including all of Aman's) were reissued at ₹80 fully paid. Pass forfeiture, reissue & Capital Reserve entries.",
+              "given": "Rohan: allotted 600 → applied 700 (excess ₹4,000, Allot due ₹18,000 − ₹4,000 = ₹14,000 unpaid); Aman: applied 1,050 → allotted 900 (paid ₹60/share capital + ₹20 prem); Reissued: 1,000 shares (900 Aman + 100 Rohan) @ ₹80.",
+              "formula": "Capital Reserve = (Aman Forfeited + 100 ÷ 600 × Rohan Forfeited) − Reissue Discount",
+              "substitution": "Rohan Forfeited = (700 × ₹40) − (600 × ₹10 App prem) = ₹22,000; Aman Forfeited = 900 × ₹50 = ₹45,000; Discount = 1,000 × ₹20",
+              "calculation": "Gain on 100 Rohan shares = ₹22,000 × (100 ÷ 600) = ₹3,667; Gain on 900 Aman shares = ₹45,000; Total = ₹48,667 − Discount ₹20,000 = ₹28,667.",
+              "finalAnswer": "Capital Reserve = ₹28,667; Balance left in Share Forfeiture A/c (500 Rohan shares) = ₹18,333.",
+              "unit": "₹",
+              "visual_cue": "On Rohan's forfeiture, debit Share Capital ₹30,000 (₹50 called-up) and Securities Premium ₹6,000 (unpaid allotment premium only; ₹6,000 application premium was received!)."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Illustration 16 (Poly Plastic Limited)",
+              "pdf_page": 50,
+              "exact_heading": "Illustration 16",
+              "problem": "Directors of Poly Plastic Limited forfeited 200 equity shares of ₹100 each for non-payment of second and final call of ₹30 per share. Out of these, 150 shares were reissued at ₹60 per share to Mohit as fully paid. Show journal entries.",
+              "given": "Forfeited: 200 shares @ ₹100; Unpaid: ₹30; Paid: ₹70/share; Reissued: 150 shares @ ₹60 (Discount ₹40/share).",
+              "formula": "Capital Reserve = (Reissued Shares × Forfeited per Share) − (Reissued Shares × Discount per Share)",
+              "substitution": "Capital Reserve = (150 × ₹70) − (150 × ₹40)",
+              "calculation": "Total forfeited = ₹14,000; Forfeited on 150 shares = ₹10,500; Discount = ₹6,000; Capital Reserve = ₹4,500; Balance for 50 unreissued shares = ₹3,500.",
+              "finalAnswer": "Capital Reserve = ₹4,500; Closing Share Forfeiture A/c = ₹3,500.",
+              "unit": "₹",
+              "visual_cue": "Check: ₹14,000 − ₹6,000 − ₹4,500 = ₹3,500 = 50 unreissued shares × ₹70."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Numerical Question 20 (Ashoka Limited Company)",
+              "pdf_page": 73,
+              "exact_heading": "Numerical Questions",
+              "problem": "Ashoka Limited Company had issued equity shares of ₹20 each at ₹4 premium. It forfeited 1,000 shares for non-payment of final call of ₹2 per share. 400 of the forfeited shares were reissued at ₹14 per share and 200 shares at ₹20 per share. Give journal entries and show Capital Reserve and Share Forfeiture A/c balance.",
+              "given": "Face value: ₹20 (premium ₹4 received); Final call unpaid: ₹2; Paid on capital: ₹18/share; Reissued: 400 @ ₹14 (disc ₹6) + 200 @ ₹20 (disc ₹0).",
+              "formula": "Capital Reserve = (Lot 1 Forfeited − Lot 1 Discount) + (Lot 2 Forfeited − Lot 2 Discount)",
+              "substitution": "Lot 1 = (400 × ₹18) − (400 × ₹6); Lot 2 = (200 × ₹18) − ₹0",
+              "calculation": "Lot 1 = ₹7,200 − ₹2,400 = ₹4,800; Lot 2 = ₹3,600; Total Capital Reserve = ₹8,400; Unreissued (400 shares × ₹18) = ₹7,200.",
+              "finalAnswer": "Capital Reserve = ₹8,400; Balance in Share Forfeiture A/c = ₹7,200.",
+              "unit": "₹",
+              "visual_cue": "Do not debit Securities Premium on forfeiture because the ₹4 premium was already received prior to the final call."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Numerical Question 23 (Bhushan Oil Ltd.)",
+              "pdf_page": 73,
+              "exact_heading": "Numerical Questions",
+              "problem": "Journalise forfeiture and reissue for Bhushan Oil Ltd.: (a) 200 shares of ₹100 at ₹10 prem forfeited for non-payment of allotment ₹60 (call ₹20 not made), reissued at ₹70 fully paid; (b) 150 shares of ₹10 at ₹4 prem (with allotment) forfeited for non-payment of allotment ₹8 incl. prem (call ₹4 not made), reissued at ₹15 fully paid; (c) 400 shares of ₹50 at par forfeited for final call ₹10, reissued at ₹45 fully paid.",
+              "given": "(a) Called-up ₹80, Paid ₹30; (b) Called-up ₹6, Paid ₹2; (c) Called-up ₹50, Paid ₹40.",
+              "formula": "Capital Reserve = Amount Forfeited − Discount on Reissue",
+              "substitution": "(a) (200 × ₹30) − (200 × ₹30); (b) (150 × ₹2) − ₹0; (c) (400 × ₹40) − (400 × ₹5)",
+              "calculation": "(a) ₹6,000 − ₹6,000 = NIL; (b) ₹300 − ₹0 = ₹300 (reissue at ₹5 premium credits SPR ₹750); (c) ₹16,000 − ₹2,000 = ₹14,000.",
+              "finalAnswer": "Capital Reserve: (a) NIL, (b) ₹300, (c) ₹14,000.",
+              "unit": "₹",
+              "visual_cue": "When shares are not fully called up, debit Share Capital ONLY with the called-up amount (₹80 in case a, ₹6 in case b)."
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part II, Ch 1, Numerical Question 24 (Amisha Ltd.)",
+              "pdf_page": 74,
+              "exact_heading": "Numerical Questions",
+              "problem": "Amisha Ltd. invited 40,000 shares of ₹100 at ₹20 premium (App ₹40, Allot ₹40 incl. ₹20 prem, 1st Call ₹25, Final Call ₹15). Applied 50,000 (pro-rata). Rohit (allotted 600) failed allotment and was forfeited after allotment. Ashmita (applied 1,000) failed both calls and was forfeited after 2nd call. 1,200 shares (all of Rohit's) were reissued to Kapil at ₹85 fully paid. Pass journal entries.",
+              "given": "Pro-rata 5:4; Rohit: allotted 600 → applied 750 (paid ₹30,000, Allot due ₹24,000 − ₹6,000 = ₹18,000 unpaid); Ashmita: applied 1,000 → allotted 800 (paid ₹40 App + ₹20 Allot capital = ₹60/share = ₹48,000); Reissued: 1,200 (600 Rohit + 600 Ashmita) @ ₹85 (disc ₹15).",
+              "formula": "Capital Reserve = (Rohit Forfeited + 600 ÷ 800 × Ashmita Forfeited) − Reissue Discount",
+              "substitution": "Capital Reserve = (₹30,000 + ₹36,000) − (1,200 × ₹15)",
+              "calculation": "Total forfeited on 1,200 reissued shares = ₹30,000 + ₹36,000 = ₹66,000; Less Reissue Discount = ₹18,000 → Capital Reserve = ₹48,000; Balance for 200 Ashmita shares = ₹12,000.",
+              "finalAnswer": "Capital Reserve = ₹48,000; Balance in Share Forfeiture A/c = ₹12,000.",
+              "unit": "₹",
+              "visual_cue": "On Rohit's forfeiture, debit Share Capital ₹36,000 (600 × ₹60) and Securities Premium ₹12,000 (600 × ₹20 unpaid); credit Allotment ₹18,000 and Share Forfeiture ₹30,000."
+            }
+          ],
+          "concept_questions": [
+            "If a share of ₹10 on which ₹6 has been paid is forfeited, what is the minimum price at which it can be reissued as fully paid? (Test your Understanding III(b), PDF p. 58) (Answer: ₹4 per share (maximum discount = ₹6 already paid).)",
+            "Raunak Cotton Ltd. (Q14, PDF p. 70): 6,000 shares @ ₹100 + ₹20 prem (App ₹20, Allot ₹50 incl. prem, 1st ₹30, Final ₹20). Pro-rata 8,000 → 6,000. Rohit (allotted 300) failed allotment & calls; Itika (applied 600) failed both calls. All forfeited shares reissued @ ₹80. Find Capital Reserve. (Answer: Rohit (applied 400): paid ₹8,000; Itika (allotted 450): paid ₹22,500 (excluding prem). Total forfeited = ₹30,500; Reissue discount on 750 shares @ ₹20 = ₹15,000; Capital Reserve = ₹15,500.)",
+            "Explain the NCERT accounting rule and board-exam application for: Forfeiture of Shares — Par vs Premium (PDF pp. 37–40) — Forfeiture cancels allotment for non-payment of allotment/calls. Debit Share Capital A/c with CALLED-UP face value (excluding premium). Credit Share Forfeiture A/c with amount received (excluding premium). Credit unpaid calls (or Calls-in-Arrears A/c). CRITICAL: Debit Securities Premium Reserve A/c ONLY if premium on those forfeited shares was NOT received.",
+            "Explain the NCERT accounting rule and board-exam application for: Reissue of Forfeited Shares (PDF pp. 49–50) — Forfeited shares can be reissued at par, premium, or discount. Maximum discount on reissue ≤ amount already forfeited (credited to Share Forfeiture A/c) on the shares being reissued. Discount on reissue is debited to Share Forfeiture A/c; reissue at premium credits Securities Premium Reserve A/c.",
+            "Explain the NCERT accounting rule and board-exam application for: Transfer to Capital Reserve & Partial Reissue (PDF pp. 50–51) — Capital profit arises ONLY on forfeited shares that are reissued. Formula: Capital Reserve = (Proportionate Forfeited Amount on Reissued Shares) − (Discount Allowed on Reissue). The forfeited amount relating to shares NOT yet reissued remains in Share Forfeiture A/c and is added to Paid-up Share Capital in the Balance Sheet."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Forfeiture, Reissue of Shares & Capital Reserve Transfer with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "If someone books a club membership on installments but stops paying halfway, the club cancels their membership and keeps the deposit already paid (Forfeiture). Later, the club resells that membership to someone new at a discount up to that forfeited deposit!",
+            "simple_rule_of_thumb": "On forfeiture, debit Share Capital with called-up face value, credit what was actually received to Share Forfeiture, and watch out for unpaid premium.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Forfeiture of Shares — Par vs Premium (PDF pp. 37–40) — Forfeiture cancels allotment for non-payment of allotment/calls. Debit Share Capital A/c with CALLED-UP face value (excluding premium). Credit Share Forfeiture A/c with amount received (excluding premium). Credit unpaid calls (or Calls-in-Arrears A/c). CRITICAL: Debit Securities Premium Reserve A/c ONLY if premium on those forfeited shares was NOT received.",
+              "diagram_title": "Share Forfeiture Journal Logic",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cancel Called-up Capital (Debit)\"] --> B[\"Credit Forfeited Amount Received\"]\n  B --> C[\"Credit Unpaid Calls\"]\n  C --> D{\"Was Premium Received?\"}\n  D -->|No| E[\"Debit Securities Premium Reserve\"]",
+              "what_to_explain": "When shares are forfeited, we reverse called capital and specifically check if the premium was received before touching the premium reserve.",
+              "timing_and_cue": "Step 1: Trace debit and credit entries for forfeiture",
+              "easy_analogy": "Like cancelling a booking contract and settling accounts by withholding the deposit already paid.",
+              "search_image_query": "forfeiture of shares journal entries",
+              "search_video_query": "animated short video forfeiture of shares at premium"
+            },
+            {
+              "concept_title": "Reissue of Forfeited Shares (PDF pp. 49–50) — Forfeited shares can be reissued at par, premium, or discount. Maximum discount on reissue ≤ amount already forfeited (credited to Share Forfeiture A/c) on the shares being reissued. Discount on reissue is debited to Share Forfeiture A/c; reissue at premium credits Securities Premium Reserve A/c.",
+              "diagram_title": "Reissue Limit & Discount Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Forfeited Shares Reissue\"] --> B[\"Max Discount = Amount Forfeited on those Shares\"]\n  B --> C[\"Debit Share Forfeiture for Discount\"]\n  B --> D[\"Credit Securities Premium if Issued above Par\"]",
+              "what_to_explain": "We can resell forfeited shares at a discount, but that discount cannot exceed the profit earned from the original forfeiture.",
+              "timing_and_cue": "Step 2: Check reissue discount ceiling",
+              "easy_analogy": "Like selling a defaulted gym membership to a new member at a discount funded by the previous member's forfeited deposit.",
+              "search_image_query": "reissue of forfeited shares maximum discount",
+              "search_video_query": "animated short video reissue of forfeited shares"
+            },
+            {
+              "concept_title": "Transfer to Capital Reserve & Partial Reissue (PDF pp. 50–51) — Capital profit arises ONLY on forfeited shares that are reissued. Formula: Capital Reserve = (Proportionate Forfeited Amount on Reissued Shares) − (Discount Allowed on Reissue). The forfeited amount relating to shares NOT yet reissued remains in Share Forfeiture A/c and is added to Paid-up Share Capital in the Balance Sheet.",
+              "diagram_title": "Capital Reserve Transfer Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "math graph",
+              "what_to_make": "Graph illustrating proportionate forfeiture profit transfer to capital reserve",
+              "what_to_explain": "Net remaining forfeiture profit on reissued shares is transferred permanently to Capital Reserve.",
+              "timing_and_cue": "Step 3: Calculate capital reserve transfer",
+              "easy_analogy": "Like transferring net auction profit into your permanent savings account after settling default accounts.",
+              "search_image_query": "capital reserve transfer forfeiture shares",
+              "search_video_query": "animated short video capital reserve partial reissue",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Buy-back of Shares — Sec. 68 (PDF p. 55) — A company may buy back its own fully paid-up shares from free reserves, securities premium, or fresh issue proceeds (transferring nominal value to Capital Redemption Reserve if out of free reserves). Key limits: authorised by Articles, special resolution, ≤ 25% of paid-up capital + free reserves in a FY, post-buy-back debt-equity ≤ 2:1, completed within 12 months.",
+              "diagram_title": "Buy-back of Shares Conditions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Condition / Limit | Statutory Requirement under Sec. 68 |\n|---|---|\n| Authorization | Authorized by Articles & Special Resolution |\n| Maximum Limit | Up to 25% of paid-up capital + free reserves |\n| Debt-Equity Ratio | Post buy-back ratio must not exceed 2:1 |\n| Completion Period | Must be completed within 12 months |",
+              "what_to_explain": "Section 68 allows companies to buy back their own shares subject to strict reserve limits and debt-equity safeguards.",
+              "timing_and_cue": "Step 4: Review buy-back limits and conditions",
+              "easy_analogy": "Like a shopkeeper buying back gold coins from customers using surplus festival savings.",
+              "search_image_query": "buy back of shares section 68",
+              "search_video_query": "animated short video buy back of shares companies act"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

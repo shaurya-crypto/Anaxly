@@ -127,7 +127,8 @@
               "Shows 2047 = 23 × 89 is composite (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Propositions and Converses\"] --> B[\"Session 1: Statements & Converses\"]\n  A --> C[\"Session 2: Geometric & Algebraic Proofs\"]\n  B --> B1[\"Propositions & Phrasings\"]\n  B --> B2[\"Constructing Converses\"]\n  B --> B3[\"Counterexamples\"]\n  B --> B4[\"Factor-Partner Pairs\"]\n  C --> C1[\"Baudhāyana-Pythagoras Converse\"]\n  C --> C2[\"Algebraic Converses\"]\n  C --> C3[\"Divisibility Converses\"]\n  C --> C4[\"Geometric Converses\"]"
       },
       "modules": [
         {
@@ -222,12 +223,54 @@
                 "purpose": "Plot two non-congruent right triangles (legs 4×6 and 3×8) sharing equal area 12 cm² to provide a visual geometric counterexample.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [4, 0], [0, 6]], "color": "#38bdf8", "label": "△₁ (4 × 6, Area = 12)" },
-                    { "points": [[6, 0], [9, 0], [6, 8]], "color": "#f59e0b", "label": "△₂ (3 × 8, Area = 12)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          0,
+                          6
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "△₁ (4 × 6, Area = 12)"
+                    },
+                    {
+                      "points": [
+                        [
+                          6,
+                          0
+                        ],
+                        [
+                          9,
+                          0
+                        ],
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "color": "#f59e0b",
+                      "label": "△₂ (3 × 8, Area = 12)"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": -0.8, "text": "Equal Area = 12 cm²" },
-                    { "x": 7.5, "y": -0.8, "text": "Not Congruent!" }
+                    {
+                      "x": 2,
+                      "y": -0.8,
+                      "text": "Equal Area = 12 cm²"
+                    },
+                    {
+                      "x": 7.5,
+                      "y": -0.8,
+                      "text": "Not Congruent!"
+                    }
                   ]
                 }
               }
@@ -290,7 +333,11 @@
               "search_image_query": "if then mathematical proposition converse flowchart",
               "search_video_query": "class 9 propositions and converses logic explained",
               "diagram_type": "logic_flowchart",
-              "what_to_make": "Two-lane implication arrow diagram showing Proposition (X → Y: 'If X then Y', 'Y when X') on top and Converse (Y → X: 'If Y then X') below, with a 2×2 truth-outcome matrix (T/T, T/F, F/T, F/F)."
+              "what_to_make": "Two-lane implication arrow diagram showing Proposition (X → Y: 'If X then Y', 'Y when X') on top and Converse (Y → X: 'If Y then X') below, with a 2×2 truth-outcome matrix (T/T, T/F, F/T, F/F).",
+              "diagram_title": "Implication and Truth Matrix Flow",
+              "what_to_explain": "Notice how swapping the arrow direction switches the premise and conclusion, changing the truth value.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like switching 'If it rains, road gets wet' to 'If road gets wet, it rained' (false, could be a water tanker!)."
             },
             {
               "concept_title": "Constructing Converses and Testing Truth Values",
@@ -298,7 +345,11 @@
               "search_image_query": "proposition converse truth table math examples",
               "search_video_query": "how to write converse of statement geometry",
               "diagram_type": "comparison_table",
-              "what_to_make": "Comparison table with columns: Proposition P, Converse Q, P Truth, Q Truth, and Counterexample covering Rain/Wet Road, Multiples of 6 & 3, Equal-Area/Congruent Triangles, and Square/Equal Angles."
+              "what_to_make": "Comparison table with columns: Proposition P, Converse Q, P Truth, Q Truth, and Counterexample covering Rain/Wet Road, Multiples of 6 & 3, Equal-Area/Congruent Triangles, and Square/Equal Angles.",
+              "diagram_title": "Proposition vs Converse Truth Table",
+              "what_to_explain": "We compare various statements and their swapped converses to prove truth values are independent.",
+              "timing_and_cue": "Step 2: Walk through each row with student participation.",
+              "easy_analogy": "Like checking if wearing a school uniform means it is Monday—it could be a Saturday exam!"
             },
             {
               "concept_title": "Disproving False Claims with Counterexamples",
@@ -306,7 +357,11 @@
               "search_image_query": "counterexample disproving prime number formula table",
               "search_video_query": "counterexamples in mathematics class 9",
               "diagram_type": "verification_table",
-              "what_to_make": "Value table testing n = 1, 2, 3, 4 for 4n² + 1 (5, 17, 37, 65 = 5 × 13 highlighted red) and Fermat numbers for n = 0..3 (3, 5, 17, 257) vs Euler's n = 5 composite counterexample 2³² + 1."
+              "what_to_make": "Value table testing n = 1, 2, 3, 4 for 4n² + 1 (5, 17, 37, 65 = 5 × 13 highlighted red) and Fermat numbers for n = 0..3 (3, 5, 17, 257) vs Euler's n = 5 composite counterexample 2³² + 1.",
+              "diagram_title": "Counterexample Testing Table",
+              "what_to_explain": "A single counterexample is like a single dirty plate in an otherwise clean kitchen—it ruins the universal claim instantly.",
+              "timing_and_cue": "Step 3: Highlight row 4 as the killer counterexample.",
+              "easy_analogy": "Finding one black sheep disproves the rule 'all sheep are white'."
             },
             {
               "concept_title": "Factor-Partner Pairs Proof (Perfect Square ↔ Odd Factors)",
@@ -314,9 +369,18 @@
               "search_image_query": "factor partner pairs perfect square diagram",
               "search_video_query": "why perfect squares have odd number of factors",
               "diagram_type": "pairing_arc_diagram",
-              "what_to_make": "Side-by-side rainbow factor-arc diagrams: n = 12 showing 3 complete pairs (1,12), (2,6), (3,4) → 6 (even) factors vs n = 25 showing pair (1,25) and solo self-partner 5 → 3 (odd) factors."
+              "what_to_make": "Side-by-side rainbow factor-arc diagrams: n = 12 showing 3 complete pairs (1,12), (2,6), (3,4) → 6 (even) factors vs n = 25 showing pair (1,25) and solo self-partner 5 → 3 (odd) factors.",
+              "diagram_title": "Rainbow Factor Arcs for n=12 vs n=25",
+              "what_to_explain": "Notice how only numbers with an identical factor multiplied by itself leave an unpaired solo factor.",
+              "timing_and_cue": "Step 1: Draw arches connecting complementary factor pairs.",
+              "easy_analogy": "Pairing up students for a dance: if everyone has a partner, total count is even; if one person dances solo, total count is odd."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of an online food delivery app order statement: 'If the restaurant accepts, then your UPI money is debited.' The converse is 'If your UPI money is debited, then the restaurant accepts'—which isn't always true if the server crashes! In math, swapping condition and result can completely change the truth.",
+            "simple_rule_of_thumb": "To make a converse, swap the hypothesis and conclusion, but never change what they state.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -366,15 +430,48 @@
                 "purpose": "Plot right triangle ABC at (0,0), (4,0), (0,3) demonstrating the Converse of Pythagoras Theorem at ∠C = 90°.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [4, 0], [0, 3]], "color": "#22c55e", "label": "△ABC (∠C = 90°)" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          4,
+                          0
+                        ],
+                        [
+                          0,
+                          3
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "△ABC (∠C = 90°)"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "C (90°)" },
-                    { "x": 4, "y": 0, "label": "B" },
-                    { "x": 0, "y": 3, "label": "A" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "C (90°)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 0,
+                      "label": "B"
+                    },
+                    {
+                      "x": 0,
+                      "y": 3,
+                      "label": "A"
+                    }
                   ],
                   "texts": [
-                    { "x": 2.3, "y": 2, "text": "AC² + BC² = AB²" }
+                    {
+                      "x": 2.3,
+                      "y": 2,
+                      "text": "AC² + BC² = AB²"
+                    }
                   ]
                 }
               }
@@ -412,14 +509,61 @@
                 "purpose": "Plot intersecting diagonal sticks showing when equal bisecting sticks force rectangle symmetry regardless of orientation.",
                 "mafs_graph_config": {
                   "segments": [
-                    { "from": [-3, -2], "to": [3, 2], "color": "#38bdf8", "label": "Stick 1" },
-                    { "from": [-3, 2], "to": [3, -2], "color": "#f59e0b", "label": "Stick 2" }
+                    {
+                      "from": [
+                        -3,
+                        -2
+                      ],
+                      "to": [
+                        3,
+                        2
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Stick 1"
+                    },
+                    {
+                      "from": [
+                        -3,
+                        2
+                      ],
+                      "to": [
+                        3,
+                        -2
+                      ],
+                      "color": "#f59e0b",
+                      "label": "Stick 2"
+                    }
                   ],
                   "polygons": [
-                    { "points": [[-3, -2], [3, -2], [3, 2], [-3, 2]], "color": "#22c55e", "label": "Induced Quadrilateral" }
+                    {
+                      "points": [
+                        [
+                          -3,
+                          -2
+                        ],
+                        [
+                          3,
+                          -2
+                        ],
+                        [
+                          3,
+                          2
+                        ],
+                        [
+                          -3,
+                          2
+                        ]
+                      ],
+                      "color": "#22c55e",
+                      "label": "Induced Quadrilateral"
+                    }
                   ],
                   "points": [
-                    { "x": 0, "y": 0, "label": "Midpoint O" }
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "Midpoint O"
+                    }
                   ]
                 }
               }
@@ -482,7 +626,11 @@
               "search_image_query": "converse pythagoras theorem triangle sss proof",
               "search_video_query": "proof of converse of pythagoras theorem class 9",
               "diagram_type": "geometry_proof_diagram",
-              "what_to_make": "Side-by-side triangles: △ABC with sides a, b, c (unmarked ∠C = ?) and constructed △XYZ with right-angle box at Z, legs YZ = a, XZ = b, and hypotenuse XY = √(a² + b²) = c, connected by an SSS congruence arrow showing ∠C = ∠Z = 90°."
+              "what_to_make": "Side-by-side triangles: △ABC with sides a, b, c (unmarked ∠C = ?) and constructed △XYZ with right-angle box at Z, legs YZ = a, XZ = b, and hypotenuse XY = √(a² + b²) = c, connected by an SSS congruence arrow showing ∠C = ∠Z = 90°.",
+              "diagram_title": "Triangle SSS Construction Proof",
+              "what_to_explain": "By constructing a fresh right triangle with the exact same side lengths, SSS congruence forces the angles to match.",
+              "timing_and_cue": "Step 1: Construct the helper triangle carefully on the board.",
+              "easy_analogy": "Like building a duplicate wooden roof truss to prove the original angle must be 90 degrees."
             },
             {
               "concept_title": "Algebraic & Equation-Solving Converses (Squares vs Cubes)",
@@ -490,7 +638,33 @@
               "search_image_query": "parabola versus cubic graph comparison",
               "search_video_query": "why x squared equal does not imply x equal",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot y = x² with horizontal line y = 9 intersecting at (−3, 9) and (3, 9) (two x-values → converse fails) beside y = x³ with y = 8 intersecting uniquely at (2, 8) (one-to-one → converse holds)."
+              "what_to_make": "Plot y = x² with horizontal line y = 9 intersecting at (−3, 9) and (3, 9) (two x-values → converse fails) beside y = x³ with y = 8 intersecting uniquely at (2, 8) (one-to-one → converse holds).",
+              "diagram_title": "Graphs of y = x² and y = x³",
+              "what_to_explain": "Even powers break uniqueness because both positive and negative inputs give the same output!",
+              "timing_and_cue": "Step 2: Trace horizontal line intersections across both curves.",
+              "easy_analogy": "Stepping on a weighing scale: two different people could weigh 50kg (square), but height has a unique mapping (cube).",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  4
+                ],
+                "range": [
+                  -10,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -4,
+                      9
+                    ],
+                    "to": [
+                      4,
+                      9
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Divisibility Converses and Coprime Factors",
@@ -498,7 +672,11 @@
               "search_image_query": "venn diagram multiples 4 6 12",
               "search_video_query": "divisibility rules coprime factors class 9",
               "diagram_type": "venn_diagram",
-              "what_to_make": "Two Venn diagrams: Left shows Multiples of 4 ∩ Multiples of 6 = Multiples of 12, with Multiples of 24 strictly inside and counterexample 12 in the gap; Right shows Multiples of 5 ∩ Multiples of 12 = Multiples of 60 exactly."
+              "what_to_make": "Two Venn diagrams: Left shows Multiples of 4 ∩ Multiples of 6 = Multiples of 12, with Multiples of 24 strictly inside and counterexample 12 in the gap; Right shows Multiples of 5 ∩ Multiples of 12 = Multiples of 60 exactly.",
+              "diagram_title": "Venn Diagrams of Multiples and Coprimes",
+              "what_to_explain": "Non-coprime numbers share hidden common factors that create gaps in simple multiplication rules.",
+              "timing_and_cue": "Step 1: Sketch Venn overlaps for divisibility sets.",
+              "easy_analogy": "Like gears in a bicycle clock: coprime teeth mesh cleanly without skipping beats."
             },
             {
               "concept_title": "Geometric Converses in Triangles & Quadrilaterals (Ex 9.1)",
@@ -506,9 +684,18 @@
               "search_image_query": "quadrilateral equal length sticks diagonals diagram",
               "search_video_query": "diagonals of quadrilaterals properties class 9",
               "diagram_type": "geometry_diagram",
-              "what_to_make": "Draw Fig. 9.2 showing two equal-length wooden diagonal sticks crossing off-centre to form a general equidiagonal quadrilateral vs crossing at midpoints at 90° (square) or non-90° (rectangle)."
+              "what_to_make": "Draw Fig. 9.2 showing two equal-length wooden diagonal sticks crossing off-centre to form a general equidiagonal quadrilateral vs crossing at midpoints at 90° (square) or non-90° (rectangle).",
+              "diagram_title": "Quadrilateral Diagonal Configurations",
+              "what_to_explain": "The way diagonals intersect dictates whether the quadrilateral is a square, rectangle, or general rhombus.",
+              "timing_and_cue": "Step 3: Compare diagonal intersection angles visually.",
+              "easy_analogy": "Adjusting the wooden sticks of a kite frame to make sure it is perfectly symmetrical."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine reading a metro line map forwards from Station A to Station B, and then checking if the reverse journey works seamlessly without missing any tracks or platforms.",
+            "simple_rule_of_thumb": "Geometric converses turn theorem conclusions back into new starting hypotheses.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

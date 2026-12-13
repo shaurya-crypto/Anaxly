@@ -1,0 +1,513 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Electromagnetic Waves",
+      "session_count": 2,
+      "ncert_pdf_filename": "leph108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Displacement Current & Ampere-Maxwell Law",
+          "Maxwell's Four Equations in Vacuum",
+          "Transverse Nature & E₀ ÷ B₀ = c",
+          "Speed of EM Waves: c = 1 ÷ √(μ₀ε₀)",
+          "Sinusoidal Wave Equations E_x & B_y",
+          "Electromagnetic Spectrum: Production, Detection & Uses"
+        ],
+        "summary_60s": [
+          "Maxwell removed the inconsistency in Ampere's circuital law during capacitor charging by introducing displacement current i_d = ε₀ (dΦ_E ÷ dt), making total current i = i_c + i_d continuous across any surface.",
+          "The Ampere-Maxwell law ∮ B·dl = μ₀ i_c + μ₀ ε₀ (dΦ_E ÷ dt) shows that a time-varying electric field produces a magnetic field, complementing Faraday's law where a time-varying magnetic field produces an electric field.",
+          "Accelerated or oscillating charges radiate electromagnetic waves whose frequency ν equals the oscillation frequency of the charge; stationary charges and steady currents do not radiate EM waves.",
+          "In a plane EM wave, E and B oscillate sinusoidally in phase, perpendicular to each other and to the direction of propagation (given by E × B), with amplitudes related by E₀ ÷ B₀ = c.",
+          "All EM waves travel in vacuum at c = 1 ÷ √(μ₀ε₀) ≈ 3 × 10⁸ m s⁻¹ (independent of wavelength) and in a material medium at v = 1 ÷ √(με), carrying equal average electric and magnetic energy densities.",
+          "The EM spectrum in order of decreasing wavelength (increasing frequency) spans Radio waves, Microwaves, Infrared, Visible light, Ultraviolet, X-rays, and Gamma rays—differing in production, detection, and matter interaction."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why did Maxwell introduce the concept of displacement current? Write its mathematical expression.",
+            "answer": "Maxwell introduced displacement current to resolve the inconsistency in Ampere's circuital law when applied to surfaces passing between the plates of a charging capacitor, where conduction current is zero yet a magnetic field exists. Expression: i_d = ε₀ (dΦ_E ÷ dt).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for inconsistency in Ampere's law across capacitor plates; 1 mark for i_d = ε₀ (dΦ_E ÷ dt)."
+          },
+          {
+            "question": "What is the source of electromagnetic waves? Can a charge moving with constant velocity produce EM waves?",
+            "answer": "An accelerating (or oscillating) electric charge is the source of electromagnetic waves. No, a charge moving with constant velocity (steady current) produces a constant magnetic field that does not vary with time, so it cannot radiate EM waves.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for accelerated or oscillating charge; 1 mark for reasoning why steady current produces no EM waves."
+          },
+          {
+            "question": "A plane EM wave travels along the positive x-axis with its electric field along the y-axis. What is the direction of its magnetic field? State the relation between E₀ and B₀.",
+            "answer": "The direction of propagation is given by E × B. Since E is along +y (ĵ) and propagation is along +x (î), B must be along +z (k̂) because ĵ × k̂ = î. The amplitude relation is E₀ ÷ B₀ = c (or B₀ = E₀ ÷ c).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for +z direction using E × B; 1 mark for E₀ ÷ B₀ = c."
+          },
+          {
+            "question": "Identify the part of the electromagnetic spectrum used in: (a) radar systems for aircraft navigation, (b) water purifiers to kill germs, (c) remote switches of TV sets.",
+            "answer": "(a) Microwaves (short wavelength, produced by klystrons/magnetrons), (b) Ultraviolet (UV) rays, (c) Infrared waves (emitted by LEDs in remote controls).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for Microwaves, Ultraviolet rays, and Infrared waves."
+          },
+          {
+            "question": "How is the speed of electromagnetic waves in vacuum related to μ₀ and ε₀, and in a material medium to μ and ε?",
+            "answer": "In vacuum, c = 1 ÷ √(μ₀ε₀) ≈ 3 × 10⁸ m s⁻¹. In a material medium of permeability μ and permittivity ε, v = 1 ÷ √(με).",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark for c = 1 ÷ √(μ₀ε₀); 1 mark for v = 1 ÷ √(με)."
+          },
+          {
+            "question": "Arrange the following EM waves in increasing order of frequency: X-rays, Microwaves, Visible light, Radio waves, Gamma rays.",
+            "answer": "Increasing order of frequency: Radio waves < Microwaves < Visible light < X-rays < Gamma rays.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark for complete correct sequence."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 8: Electromagnetic Waves\"] --> B[\"Module 1: Displacement Current & Maxwell's Equations\"]\nA --> C[\"Module 2: Nature of EM Waves & EM Spectrum\"]\nB --> B1[\"Charging Capacitor Paradox\"]\nB --> B2[\"Displacement Current (id = ε₀ dΦ_E ÷ dt)\"]\nB --> B3[\"Ampere-Maxwell Law\"]\nB --> B4[\"Maxwell's Four Equations\"]\nC --> C1[\"Sources: Accelerated Charges\"]\nC --> C2[\"Transverse Nature (E ⊥ B ⊥ k)\"]\nC --> C3[\"Wave Speed c = 1 ÷ √(μ₀ε₀)\"]\nC --> C4[\"Complete EM Spectrum\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Displacement Current, Ampere-Maxwell Law & Maxwell's Equations",
+          "description": "Understand the inconsistency in Ampere's circuital law during capacitor charging, derive Maxwell's displacement current, and master the Ampere-Maxwell law and Maxwell's four equations in vacuum.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Inconsistency in Ampere's Circuital Law",
+            "Maxwell's Displacement Current (i_d = ε₀ dΦ_E ÷ dt)",
+            "Ampere-Maxwell Law & Continuity of Total Current",
+            "Maxwell's Four Equations in Vacuum & Symmetry of E and B"
+          ],
+          "subtopics": [
+            "8.1 Introduction: Unification of Electricity, Magnetism & Light",
+            "8.2 Displacement Current: Charging Capacitor Paradox",
+            "Conduction Current vs Displacement Current",
+            "Ampere-Maxwell Law & Experimental Verification",
+            "Maxwell's Equations in Vacuum"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Displacement Current (i_d)",
+              "definition": "The current arising due to a time-varying electric field (changing electric flux), given by i_d = ε₀ (dΦ_E ÷ dt), which produces a magnetic field in the same way as a conduction current.",
+              "si_units": "ampere (A)"
+            },
+            {
+              "concept": "Conduction Current (i_c)",
+              "definition": "The electric current carried by conductors due to the actual flow of electric charges (i_c = dQ ÷ dt).",
+              "si_units": "ampere (A)"
+            },
+            {
+              "concept": "Ampere-Maxwell Law",
+              "definition": "The generalised Ampere's circuital law stating that the line integral of magnetic field around any closed loop equals μ₀ times the sum of conduction current and displacement current passing through any surface bounded by that loop: ∮ B·dl = μ₀ i_c + μ₀ ε₀ (dΦ_E ÷ dt).",
+              "si_units": "T·m (tesla-metre)"
+            },
+            {
+              "concept": "Maxwell's Equations in Vacuum",
+              "definition": "The four fundamental equations of electromagnetism: (1) Gauss's law for electricity: ∮ E·dA = Q ÷ ε₀; (2) Gauss's law for magnetism: ∮ B·dA = 0; (3) Faraday's law: ∮ E·dl = −dΦ_B ÷ dt; (4) Ampere-Maxwell law: ∮ B·dl = μ₀ i_c + μ₀ ε₀ (dΦ_E ÷ dt).",
+              "si_units": "N·m² C⁻¹ (1), Wb (2), V (3), T·m (4)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking displacement current involves actual flow of charges across the vacuum between capacitor plates: in vacuum between plates, conduction current i_c = 0 and only displacement current i_d exists due to changing electric flux.",
+            "Assuming Kirchhoff's first rule (junction rule) fails at capacitor plates: it remains valid when total current i = i_c + i_d is considered, because i_c entering a plate equals i_d leaving it into the gap.",
+            "Believing electricity and magnetism are perfectly symmetrical in Maxwell's equations: they are not perfectly symmetrical because magnetic monopoles do not exist (∮ B·dA = 0), unlike isolated electric charges (∮ E·dA = Q ÷ ε₀).",
+            "Forgetting that inside a circular parallel plate capacitor of radius R, the displacement current enclosed by a concentric loop of radius r < R is (r² ÷ R²) i_d, not the full i_d."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Exercise 8.1",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES 8.1",
+              "problem": "Figure 8.5 shows a capacitor made of two circular plates each of radius 12 cm, and separated by 5.0 cm. The capacitor is being charged by an external source. The charging current is constant and equal to 0.15 A. (a) Calculate the capacitance and the rate of change of potential difference between the plates. (b) Obtain the displacement current across the plates. (c) Is Kirchhoff's first rule (junction rule) valid at each plate of the capacitor? Explain.",
+              "given": "Radius of each circular plate, r = 12 cm = 0.12 m; plate separation, d = 5.0 cm = 0.05 m; constant charging current, i = 0.15 A; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "(a) C = ε₀ A ÷ d, where A = π r²; and i = C (dV ÷ dt) → dV ÷ dt = i ÷ C. (b) i_d = ε₀ (dΦ_E ÷ dt) = i.",
+              "substitution": "A = π × (0.12)² = 4.524 × 10⁻² m²; C = (8.854 × 10⁻¹² × 4.524 × 10⁻²) ÷ 0.05; dV ÷ dt = 0.15 ÷ C.",
+              "calculation": "(a) C = 8.01 × 10⁻¹² F = 8.01 pF; dV ÷ dt = 0.15 ÷ (8.01 × 10⁻¹²) = 1.87 × 10¹⁰ V s⁻¹. (b) Since i_d = ε₀ (dΦ_E ÷ dt) = ε₀ (d ÷ dt)(E A) = ε₀ (A ÷ d)(dV ÷ dt) = C (dV ÷ dt) = i, we get i_d = 0.15 A. (c) Yes, Kirchhoff's first rule is valid at each plate provided we take the sum of conduction current and displacement current (i_c + i_d).",
+              "finalAnswer": "(a) C = 8.01 pF, dV ÷ dt = 1.87 × 10¹⁰ V s⁻¹; (b) i_d = 0.15 A; (c) Yes, valid when total current (i_c + i_d) is considered.",
+              "unit": "F (or pF), V s⁻¹, A",
+              "visual_cue": "Fig. 8.5: Circular parallel plate capacitor of radius 12 cm and separation 5.0 cm with charging current 0.15 A."
+            },
+            {
+              "source": "NCERT Exercise 8.2",
+              "pdf_page": 13,
+              "exact_heading": "EXERCISES 8.2",
+              "problem": "A parallel plate capacitor (Fig. 8.6) made of circular plates each of radius R = 6.0 cm has a capacitance C = 100 pF. The capacitor is connected to a 230 V ac supply with an angular frequency of 300 rad s⁻¹. (a) What is the rms value of the conduction current? (b) Is the conduction current equal to the displacement current? (c) Determine the amplitude of B at a point 3.0 cm from the axis between the plates.",
+              "given": "R = 6.0 cm = 0.06 m; C = 100 pF = 100 × 10⁻¹² F = 10⁻¹⁰ F; V_rms = 230 V; ω = 300 rad s⁻¹; r = 3.0 cm = 0.03 m; μ₀ = 4π × 10⁻⁷ T·m A⁻¹.",
+              "formula": "(a) I_rms = V_rms ÷ X_C = V_rms ω C. (b) i_c = i_d. (c) B = μ₀ r i ÷ (2π R²), where peak current i₀ = √2 I_rms gives amplitude B₀.",
+              "substitution": "(a) I_rms = 230 × 300 × 10⁻¹⁰; (c) i₀ = √2 × 6.9 × 10⁻⁶ A = 9.76 × 10⁻⁶ A; B₀ = (4π × 10⁻⁷ × 0.03 × 9.76 × 10⁻⁶) ÷ (2π × (0.06)²).",
+              "calculation": "(a) I_rms = 6.9 × 10⁻⁶ A = 6.9 μA. (b) Yes, the conduction current in the connecting wires is equal to the displacement current between the plates at every instant (even for ac). (c) B₀ = (2 × 10⁻⁷ × 0.03 × 9.76 × 10⁻⁶) ÷ 0.0036 = 1.63 × 10⁻¹¹ T.",
+              "finalAnswer": "(a) I_rms = 6.9 μA; (b) Yes, i_c = i_d; (c) B₀ = 1.63 × 10⁻¹¹ T.",
+              "unit": "A (or μA), T",
+              "visual_cue": "Fig. 8.6: Circular plates of radius R = 6.0 cm with point P at distance r = 3.0 cm from the central axis."
+            }
+          ],
+          "concept_questions": [
+            "Explain why Ampere's circuital law gave contradictory values of magnetic field at a point outside a charging capacitor when applied to a flat circular surface versus a pot-shaped surface.",
+            "Write the expression for displacement current i_d. Under what condition is displacement current zero in a conducting wire?",
+            "State the four Maxwell's equations in vacuum and identify which two equations express the symmetry that time-varying electric and magnetic fields generate each other.",
+            "A parallel plate capacitor is charged by a steady current i. What is the ratio of conduction current to displacement current (a) outside the capacitor, and (b) inside the gap between the plates?",
+            "How was the existence of displacement current experimentally verified according to NCERT?"
+          ],
+          "success_criteria": [
+            "Derive i_d = ε₀ (dΦ_E ÷ dt) from electric flux Φ_E = Q ÷ ε₀ inside a parallel plate capacitor.",
+            "Apply the Ampere-Maxwell law to compute magnetic field B both outside and inside a charging parallel plate capacitor.",
+            "Write all four Maxwell's equations in vacuum accurately and explain the physical significance of each."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine trying to calculate money entering a locked kirana shop safe through a slit while missing the air current swirling inside. Maxwell fixed Ampere's broken law during capacitor charging by adding a virtual displacement current so total current flows continuously even across empty space!",
+            "simple_rule_of_thumb": "A changing electric field creates a magnetic field, just as a changing magnetic field creates an electric field.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Inconsistency in Ampere's Circuital Law",
+              "diagram_title": "Capacitor Charging Loop Paradox",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Charging Capacitor\"] --> B[\"Surface S₁ passing through wire\"]\nB --> C[\"Contains conduction current i_c\"]\nB --> D[\"∮ B·dl = μ₀ i_c (Valid)\"]\nA --> E[\"Surface S₂ passing between plates\"]\nE --> F[\"No physical wire, i_c = 0\"]\nE --> G[\"∮ B·dl = 0 (Contradiction!)\"]",
+              "what_to_explain": "Notice how choosing a surface between capacitor plates gives zero magnetic field using standard Ampere's law, which completely contradicts reality.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like checking water flow in a pipe but missing the gap inside the water tank.",
+              "search_image_query": "charging capacitor ampere law paradox",
+              "search_video_query": "animated short video displacement current capacitor charging"
+            },
+            {
+              "concept_title": "Maxwell's Displacement Current (i_d = ε₀ dΦ_E ÷ dt)",
+              "diagram_title": "Displacement Current Definition",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot showing electric flux rate vs displacement current",
+              "what_to_explain": "We plot the electric flux change between plates over time which directly gives rise to the displacement current.",
+              "timing_and_cue": "Step 2: Show mathematical proportionality",
+              "easy_analogy": "Like an invisible bridge of displacement current crossing the air gap between plates.",
+              "search_image_query": "displacement current formula graph",
+              "search_video_query": "animated short video maxwell displacement current",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Ampere-Maxwell Law & Continuity of Total Current",
+              "diagram_title": "Total Current Continuity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Conduction Current (i_c)\"] --> B[\"Enters Plate\"]\nB --> C[\"Displacement Current (i_d)\"]\nC --> D[\"Crosses Air Gap\"]\nD --> E[\"Total Current i = i_c + i_d\"]\nE --> F[\"Continuous Circuit\"]",
+              "what_to_explain": "The total current remains continuous across any arbitrary surface by combining conduction and displacement currents.",
+              "timing_and_cue": "Step 3: Connect the circuit continuity",
+              "easy_analogy": "Like a relay race baton passing seamlessly from runner to air throw to runner.",
+              "search_image_query": "ampere maxwell law total current",
+              "search_video_query": "animated short video ampere maxwell equation"
+            },
+            {
+              "concept_title": "Maxwell's Four Equations in Vacuum & Symmetry of E and B",
+              "diagram_title": "Maxwell's Equations Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Gauss Law for Electricity, Gauss Law for Magnetism, Faraday Law, and Ampere-Maxwell Law with equations and physical significance",
+              "what_to_explain": "These four fundamental equations unify all classical electricity, magnetism, and optics.",
+              "timing_and_cue": "Step 4: Summarize the master equations",
+              "easy_analogy": "Like the four fundamental rules of a board game governing all electromagnetic phenomena.",
+              "search_image_query": "maxwell four equations vacuum",
+              "search_video_query": "animated short video maxwell equations summary"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Nature of Electromagnetic Waves & The Electromagnetic Spectrum",
+          "description": "Master the sources, transverse nature, sinusoidal wave equations, speed and energy relations of electromagnetic waves, and the complete electromagnetic spectrum with production, detection, and applications.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sources of EM Waves (Accelerated / Oscillating Charges)",
+            "Transverse Nature & Mutual Perpendicularity (E ⊥ B ⊥ propagation)",
+            "Wave Equations, c = 1 ÷ √(μ₀ε₀) & E₀ ÷ B₀ = c",
+            "Electromagnetic Spectrum: Wavelength/Frequency, Production, Detection & Uses"
+          ],
+          "subtopics": [
+            "8.3.1 Sources of Electromagnetic Waves & Hertz's Experiment",
+            "8.3.2 Nature of Electromagnetic Waves: E_x, B_y, ω, k, c, v",
+            "Energy Transport & Equal Average Energy Densities (u_E = u_B)",
+            "8.4 Electromagnetic Spectrum: Radio, Microwave, Infrared, Visible, UV, X-rays, Gamma rays",
+            "Table 8.1: Production & Detection Summary"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electromagnetic Waves",
+              "definition": "Coupled, self-sustaining time-varying electric and magnetic fields oscillating sinusoidally in space and time, perpendicular to each other and to the direction of propagation, requiring no material medium.",
+              "si_units": "Speed in vacuum: c ≈ 3 × 10⁸ m s⁻¹"
+            },
+            {
+              "concept": "Wave Number / Propagation Constant (k)",
+              "definition": "The magnitude of the propagation vector k, related to wavelength λ by k = 2π ÷ λ, with its direction giving the direction of wave propagation.",
+              "si_units": "rad m⁻¹ (or m⁻¹)"
+            },
+            {
+              "concept": "Electromagnetic Spectrum",
+              "definition": "The orderly classification of electromagnetic waves according to frequency or wavelength, spanning from gamma rays (λ ~ 10⁻¹² m or less) to long radio waves (λ ~ 10⁶ m) with no sharp boundaries between regions.",
+              "si_units": "Wavelength in m (or nm, Å); Frequency in Hz"
+            },
+            {
+              "concept": "Greenhouse Effect (Infrared Role)",
+              "definition": "The trapping of longer-wavelength infrared radiation (re-radiated by Earth's surface after absorbing incoming visible sunlight) by greenhouse gases such as CO₂ and water vapour, maintaining Earth's warmth.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the direction of propagation: propagation direction is given by E × B, NOT B × E. Always check the right-hand rule for E × B.",
+            "Thinking electromagnetic waves require a material medium like sound waves: EM waves are self-sustaining oscillations of E and B fields and travel fastest in vacuum at c = 1 ÷ √(μ₀ε₀).",
+            "Assuming E and B are out of phase by 90°: in a plane EM wave in vacuum, E and B oscillate in the SAME phase (both reach maxima and zero simultaneously).",
+            "Thinking different EM waves travel at different speeds in vacuum: all EM waves (radio to gamma rays) travel at the exact same speed c ≈ 3 × 10⁸ m s⁻¹ in vacuum; they differ only in frequency/wavelength and mode of interaction with matter."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 8.1",
+              "pdf_page": 8,
+              "exact_heading": "Example 8.1",
+              "problem": "A plane electromagnetic wave of frequency 25 MHz travels in free space along the x-direction. At a particular point in space and time, E = 6.3 ĵ V m⁻¹. What is B at this point?",
+              "given": "Frequency ν = 25 MHz; direction of propagation = +x (î); electric field E = 6.3 ĵ V m⁻¹; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "B = E ÷ c, and direction of propagation is along E × B.",
+              "substitution": "B = 6.3 ÷ (3 × 10⁸); E is along +y (ĵ) and propagation is along +x (î), so (+ĵ) × (+k̂) = +î.",
+              "calculation": "B = 2.1 × 10⁻⁸ T along +z direction (k̂).",
+              "finalAnswer": "B = 2.1 × 10⁻⁸ k̂ T",
+              "unit": "T (tesla)",
+              "visual_cue": "Fig. 8.3: Right-handed orthogonal triad (E, B, direction of propagation)."
+            },
+            {
+              "source": "NCERT Example 8.2",
+              "pdf_page": 8,
+              "exact_heading": "Example 8.2",
+              "problem": "The magnetic field in a plane electromagnetic wave is given by B_y = (2 × 10⁻⁷) T sin(0.5 × 10³ x + 1.5 × 10¹¹ t). (a) What is the wavelength and frequency of the wave? (b) Write an expression for the electric field.",
+              "given": "B_y = (2 × 10⁻⁷) T sin(0.5 × 10³ x + 1.5 × 10¹¹ t), so B₀ = 2 × 10⁻⁷ T, k = 0.5 × 10³ m⁻¹, ω = 1.5 × 10¹¹ rad s⁻¹; wave propagates along −x direction.",
+              "formula": "(a) λ = 2π ÷ k and ν = ω ÷ (2π); (b) E₀ = B₀ c, with E perpendicular to both B (y-axis) and propagation (x-axis).",
+              "substitution": "(a) λ = 2π ÷ (0.5 × 10³), ν = (1.5 × 10¹¹) ÷ (2π); (b) E₀ = 2 × 10⁻⁷ × 3 × 10⁸.",
+              "calculation": "(a) λ = 1.26 × 10⁻² m = 1.26 cm; ν = 2.39 × 10¹⁰ Hz = 23.9 GHz. (b) E₀ = 60 V m⁻¹; since B is along y-axis and propagation is along −x, E is along z-axis: E_z = 60 sin(0.5 × 10³ x + 1.5 × 10¹¹ t) V m⁻¹.",
+              "finalAnswer": "(a) λ = 1.26 cm, ν = 23.9 GHz; (b) E_z = 60 sin(0.5 × 10³ x + 1.5 × 10¹¹ t) V m⁻¹.",
+              "unit": "cm (or m), GHz (or Hz), V m⁻¹",
+              "visual_cue": "Standard wave form B_y = B₀ sin[(2π ÷ λ)x + (2π ÷ T)t]."
+            },
+            {
+              "source": "NCERT Exercise 8.3",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.3",
+              "problem": "What physical quantity is the same for X-rays of wavelength 10⁻¹⁰ m, red light of wavelength 6800 Å and radiowaves of wavelength 500 m?",
+              "given": "Three electromagnetic waves in vacuum: X-rays (λ = 10⁻¹⁰ m), red light (λ = 6800 Å), radiowaves (λ = 500 m).",
+              "formula": "Speed of all electromagnetic waves in vacuum: c = 1 ÷ √(μ₀ε₀) = 3 × 10⁸ m s⁻¹ (independent of wavelength).",
+              "substitution": "No numerical substitution needed; all belong to the electromagnetic spectrum.",
+              "calculation": "The speed in vacuum (c ≈ 3 × 10⁸ m s⁻¹) is identical for all wavelengths.",
+              "finalAnswer": "The speed of propagation in vacuum (c = 3 × 10⁸ m s⁻¹) is the same for all three.",
+              "unit": "m s⁻¹",
+              "visual_cue": "EM waves of all wavelengths travel at c in free space."
+            },
+            {
+              "source": "NCERT Exercise 8.4",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.4",
+              "problem": "A plane electromagnetic wave travels in vacuum along z-direction. What can you say about the directions of its electric and magnetic field vectors? If the frequency of the wave is 30 MHz, what is its wavelength?",
+              "given": "Direction of propagation = +z axis; frequency ν = 30 MHz = 30 × 10⁶ Hz = 3 × 10⁷ Hz; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "E and B are mutually perpendicular and lie in the x-y plane (perpendicular to z-axis); λ = c ÷ ν.",
+              "substitution": "λ = (3 × 10⁸) ÷ (30 × 10⁶).",
+              "calculation": "λ = 10 m. E and B lie in the x-y plane and are perpendicular to each other.",
+              "finalAnswer": "E and B vectors lie in the x-y plane, mutually perpendicular to each other; λ = 10 m.",
+              "unit": "m",
+              "visual_cue": "Fig. 8.3: Wave along z-axis with E in x-y plane and B perpendicular to E in x-y plane."
+            },
+            {
+              "source": "NCERT Exercise 8.5",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.5",
+              "problem": "A radio can tune in to any station in the 7.5 MHz to 12 MHz band. What is the corresponding wavelength band?",
+              "given": "ν₁ = 7.5 MHz = 7.5 × 10⁶ Hz; ν₂ = 12 MHz = 12 × 10⁶ Hz; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "λ = c ÷ ν",
+              "substitution": "λ₁ = (3 × 10⁸) ÷ (7.5 × 10⁶); λ₂ = (3 × 10⁸) ÷ (12 × 10⁶).",
+              "calculation": "λ₁ = 40 m; λ₂ = 25 m.",
+              "finalAnswer": "The corresponding wavelength band is 25 m to 40 m.",
+              "unit": "m",
+              "visual_cue": "Inverse relation between frequency ν and wavelength λ."
+            },
+            {
+              "source": "NCERT Exercise 8.6",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.6",
+              "problem": "A charged particle oscillates about its mean equilibrium position with a frequency of 10⁹ Hz. What is the frequency of the electromagnetic waves produced by the oscillator?",
+              "given": "Frequency of oscillation of the charged particle, ν_osc = 10⁹ Hz.",
+              "formula": "Frequency of emitted EM wave = Frequency of oscillation of the accelerating charge.",
+              "substitution": "ν_EM = ν_osc = 10⁹ Hz.",
+              "calculation": "ν_EM = 10⁹ Hz (1 GHz).",
+              "finalAnswer": "10⁹ Hz",
+              "unit": "Hz",
+              "visual_cue": "Oscillating charge radiates EM waves at its own oscillation frequency."
+            },
+            {
+              "source": "NCERT Exercise 8.7",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.7",
+              "problem": "The amplitude of the magnetic field part of a harmonic electromagnetic wave in vacuum is B₀ = 510 nT. What is the amplitude of the electric field part of the wave?",
+              "given": "B₀ = 510 nT = 510 × 10⁻⁹ T; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "E₀ = B₀ c",
+              "substitution": "E₀ = 510 × 10⁻⁹ × 3 × 10⁸",
+              "calculation": "E₀ = 153 N C⁻¹ (or V m⁻¹).",
+              "finalAnswer": "153 N C⁻¹",
+              "unit": "N C⁻¹ (or V m⁻¹)",
+              "visual_cue": "Direct application of E₀ ÷ B₀ = c."
+            },
+            {
+              "source": "NCERT Exercise 8.8",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.8",
+              "problem": "Suppose that the electric field amplitude of an electromagnetic wave is E₀ = 120 N C⁻¹ and that its frequency is ν = 50.0 MHz. (a) Determine B₀, ω, k, and λ. (b) Find expressions for E and B.",
+              "given": "E₀ = 120 N C⁻¹; ν = 50.0 MHz = 50.0 × 10⁶ Hz; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "(a) B₀ = E₀ ÷ c; ω = 2πν; k = ω ÷ c; λ = c ÷ ν. (b) Assuming propagation along +x, E along +y, and B along +z: E_y = E₀ sin(kx − ωt) and B_z = B₀ sin(kx − ωt).",
+              "substitution": "B₀ = 120 ÷ (3 × 10⁸); ω = 2π × 50.0 × 10⁶; k = (3.14 × 10⁸) ÷ (3 × 10⁸); λ = (3 × 10⁸) ÷ (50.0 × 10⁶).",
+              "calculation": "(a) B₀ = 4.00 × 10⁻⁷ T; ω = 3.14 × 10⁸ rad s⁻¹; k = 1.05 rad m⁻¹; λ = 6.00 m. (b) E = [120 sin(1.05 x − 3.14 × 10⁸ t)] ĵ N C⁻¹; B = [4.00 × 10⁻⁷ sin(1.05 x − 3.14 × 10⁸ t)] k̂ T.",
+              "finalAnswer": "(a) B₀ = 4.00 × 10⁻⁷ T, ω = 3.14 × 10⁸ rad s⁻¹, k = 1.05 rad m⁻¹, λ = 6.00 m; (b) E = 120 sin(1.05 x − 3.14 × 10⁸ t) ĵ N C⁻¹, B = 4.00 × 10⁻⁷ sin(1.05 x − 3.14 × 10⁸ t) k̂ T.",
+              "unit": "T, rad s⁻¹, rad m⁻¹, m, N C⁻¹",
+              "visual_cue": "Standard plane wave equations along +x axis with E along y and B along z."
+            },
+            {
+              "source": "NCERT Exercise 8.9",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.9",
+              "problem": "The terminology of different parts of the electromagnetic spectrum is given in the text. Use the formula E = hν (for energy of a quantum of radiation: photon) and obtain the photon energy in units of eV for different parts of the electromagnetic spectrum. In what way are the different scales of photon energies that you obtain related to the sources of electromagnetic radiation?",
+              "given": "h = 6.626 × 10⁻³⁴ J·s; c = 3 × 10⁸ m s⁻¹; 1 eV = 1.6 × 10⁻¹⁹ J.",
+              "formula": "E = hν = hc ÷ λ; E (in eV) = (hc ÷ λ) ÷ (1.6 × 10⁻¹⁹).",
+              "substitution": "Representative wavelengths: Radio (λ = 300 m), Microwave (λ = 10⁻² m), Infrared (λ = 10⁻⁵ m), Visible (λ = 6 × 10⁻⁷ m), UV (λ = 10⁻⁷ m), X-ray (λ = 10⁻⁹ m), Gamma ray (λ = 10⁻¹² m).",
+              "calculation": "Radio: ~4.1 × 10⁻⁹ eV; Microwave: ~1.2 × 10⁻⁴ eV; Infrared: ~0.12 eV; Visible: ~2.1 eV; UV: ~12.4 eV; X-rays: ~1.24 × 10³ eV (keV range); Gamma rays: ~1.24 × 10⁶ eV (MeV range). Relation to sources: Photon energy reflects the characteristic energy level spacings of the emitting system—nuclear transitions (MeV) emit gamma rays, inner-shell atomic transitions (keV) emit X-rays, outer-shell electronic transitions (few eV) emit visible/UV, molecular vibrations/rotations emit IR/microwaves, and oscillating circuit currents emit radio waves.",
+              "finalAnswer": "Photon energies span from ~10⁻⁹ eV (radio) to ~10⁶ eV (gamma rays), directly matching the characteristic energy spacings of their respective sources.",
+              "unit": "eV",
+              "visual_cue": "Points to Ponder 2 & Table 8.1: Wavelength and photon energy correlate with source size and energy scale."
+            },
+            {
+              "source": "NCERT Exercise 8.10",
+              "pdf_page": 14,
+              "exact_heading": "EXERCISES 8.10",
+              "problem": "In a plane electromagnetic wave, the electric field oscillates sinusoidally at a frequency of 2.0 × 10¹⁰ Hz and amplitude 48 V m⁻¹. (a) What is the wavelength of the wave? (b) What is the amplitude of the oscillating magnetic field? (c) Show that the average energy density of the E field equals the average energy density of the B field. [c = 3 × 10⁸ m s⁻¹.]",
+              "given": "ν = 2.0 × 10¹⁰ Hz; E₀ = 48 V m⁻¹; c = 3 × 10⁸ m s⁻¹.",
+              "formula": "(a) λ = c ÷ ν; (b) B₀ = E₀ ÷ c; (c) u_E(avg) = (1 ÷ 4) ε₀ E₀², u_B(avg) = B₀² ÷ (4 μ₀), and c² = 1 ÷ (μ₀ ε₀).",
+              "substitution": "(a) λ = (3 × 10⁸) ÷ (2.0 × 10¹⁰); (b) B₀ = 48 ÷ (3 × 10⁸); (c) Substitute B₀ = E₀ ÷ c and 1 ÷ μ₀ = ε₀ c² into u_B(avg).",
+              "calculation": "(a) λ = 1.5 × 10⁻² m = 1.5 cm. (b) B₀ = 1.6 × 10⁻⁷ T. (c) u_B(avg) = B₀² ÷ (4 μ₀) = (E₀² ÷ c²) ÷ (4 μ₀) = (E₀² ÷ 4)(ε₀ c² ÷ c²) = (1 ÷ 4) ε₀ E₀² = u_E(avg). Hence proved.",
+              "finalAnswer": "(a) λ = 1.5 cm; (b) B₀ = 1.6 × 10⁻⁷ T; (c) u_E(avg) = u_B(avg) = (1 ÷ 4) ε₀ E₀².",
+              "unit": "cm (or m), T, J m⁻³",
+              "visual_cue": "Equal partition of energy between electric and magnetic fields in an EM wave."
+            }
+          ],
+          "concept_questions": [
+            "Give two reasons why infrared waves are often called heat waves.",
+            "Why are microwaves suitable for radar systems used in aircraft navigation and how do microwave ovens heat food?",
+            "Why can a person not get tanned or sunburned through ordinary glass windows? Name the layer in the atmosphere that protects us from solar UV radiation.",
+            "How are X-rays and gamma rays produced and detected? State one medical application of each.",
+            "Explain why the centre of sensitivity of the human eye coincides with the centre of the wavelength distribution of sunlight."
+          ],
+          "success_criteria": [
+            "Determine the direction of E, B, or wave propagation using E × B and convert between E₀ and B₀ via E₀ ÷ B₀ = c.",
+            "Extract wavelength, frequency, wave number, angular frequency, and field equations from a given sinusoidal EM wave expression.",
+            "Identify all seven regions of the electromagnetic spectrum in order, stating their production, detection methods, and key CBSE textbook applications."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of shaking a wet hand rapidly to spray water droplets outward in waves. Similarly, shaking an electric charge back and forth radiates transverse electromagnetic waves across the universe like light and radio signals!",
+            "simple_rule_of_thumb": "Oscillating charges produce mutually perpendicular, in-phase electric and magnetic fields traveling at speed c.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Sources of EM Waves (Accelerated / Oscillating Charges)",
+              "diagram_title": "Accelerating Charge Radiation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Stationary Charge\"] --> B[\"Only Electric Field (No EM Waves)\"]\nC[\"Uniformly Moving Charge\"] --> D[\"Constant E and B (No EM Waves)\"]\nE[\"Accelerated / Oscillating Charge\"] --> F[\"Time-varying E and B Radiates EM Waves\"]",
+              "what_to_explain": "Only accelerated or oscillating charges radiate energy in the form of electromagnetic waves.",
+              "timing_and_cue": "Step 1: Contrast charge motion types",
+              "easy_analogy": "Like a stationary person singing quietly versus a runner shouting across a stadium.",
+              "search_image_query": "accelerated charge electromagnetic wave source",
+              "search_video_query": "animated short video source of em waves"
+            },
+            {
+              "concept_title": "Transverse Nature & Mutual Perpendicularity (E ⊥ B ⊥ propagation)",
+              "diagram_title": "EM Wave 3D Propagation",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "3D orthogonal coordinate system with sinusoidal electric field along y-axis and magnetic field along z-axis propagating along x-axis with vector E x B pointing forward",
+              "what_to_explain": "Electric and magnetic fields oscillate perpendicular to each other and to the direction of wave travel.",
+              "timing_and_cue": "Step 2: Visualize the 3D wave axes",
+              "easy_analogy": "Like two dancers moving perpendicular to each other while moving forward down a ramp.",
+              "search_image_query": "transverse nature electromagnetic wave e and b",
+              "search_video_query": "animated short video transverse nature of em waves"
+            },
+            {
+              "concept_title": "Wave Equations, c = 1 ÷ √(μ₀ε₀) & E₀ ÷ B₀ = c",
+              "diagram_title": "Wave Amplitude Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Sinusoidal wave plot showing electric field amplitude E₀ and relation with speed c",
+              "what_to_explain": "The ratio of peak electric field to peak magnetic field exactly equals the speed of light c in vacuum.",
+              "timing_and_cue": "Step 3: Plot sinusoidal variations",
+              "easy_analogy": "Like gear ratios in a bicycle connecting pedal speed to wheel speed.",
+              "search_image_query": "electromagnetic wave equation sine graph",
+              "search_video_query": "animated short video speed of em waves",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6.28
+                ],
+                "range": [
+                  -2,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      6.28,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Electromagnetic Spectrum: Wavelength/Frequency, Production, Detection & Uses",
+              "diagram_title": "Complete EM Spectrum Chart",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table of EM spectrum listing Radio waves, Microwaves, Infrared, Visible, Ultraviolet, X-rays, Gamma rays with frequency range, wavelength range, production method, and detection use",
+              "what_to_explain": "The complete electromagnetic spectrum spans from low-frequency radio waves to high-frequency gamma rays.",
+              "timing_and_cue": "Step 4: Review spectrum ranges",
+              "easy_analogy": "Like the musical scale spanning from deep bass notes to high soprano pitches.",
+              "search_image_query": "electromagnetic spectrum table class 12 physics",
+              "search_video_query": "animated short video electromagnetic spectrum summary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

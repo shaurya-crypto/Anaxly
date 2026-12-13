@@ -24,7 +24,12 @@
           "Profit vs Gain & Trade Discount vs Cash Discount",
           "Classification of Assets, Liabilities, Debtors, Creditors, Goods, Drawings, Stock"
         ],
-        "summary_60s": "Accounting is the systematic process of identifying, measuring (in monetary terms), recording (chronologically), and communicating economic events of an organisation to interested internal and external users. To be decision-useful, accounting information must be reliable, relevant, understandable, and comparable. Its primary objectives are maintaining systematic records, calculating profit or loss (Total Revenue − Total Expenses), depicting financial position (Assets and Liabilities in a Balance Sheet), and communicating information to users. Mastering the 20 basic accounting terms—especially distinguishing Capital vs Revenue Expenditure, Profit vs Gain, Trade vs Cash Discount, Goods vs Assets, and Current vs Non-Current items—is essential for solving Class 11 CBSE numericals and classification questions.",
+        "summary_60s": [
+          "Accounting is the systematic process of identifying, measuring (in monetary terms), recording (chronologically), and communicating economic events of an organisation to interested internal and external users.",
+          "To be decision-useful, accounting information must be reliable, relevant, understandable, and comparable.",
+          "Its primary objectives are maintaining systematic records, calculating profit or loss (Total Revenue − Total Expenses), depicting financial position (Assets and Liabilities in a Balance Sheet), and communicating information to users.",
+          "Mastering the 20 basic accounting terms—especially distinguishing Capital vs Revenue Expenditure, Profit vs Gain, Trade vs Cash Discount, Goods vs Assets, and Current vs Non-Current items—is essential for solving Class 11 CBSE numericals and classification questions."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Define Accounting and state its four sequential attributes.",
@@ -74,7 +79,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for Debtors (owe to enterprise, Asset side); 1 mark for Creditors (enterprise owes them, Liabilities side)."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Introduction to Accounting\"] --> B[\"Module 1: Meaning, Process & Users\"]\nA --> C[\"Module 2: Basic Accounting Terms\"]\nB --> B1[\"Economic Events & Process\"]\nB --> B2[\"Book-keeping vs Accounting\"]\nB --> B3[\"Users & Qualitative Characteristics\"]\nB --> B4[\"Objectives & Role\"]\nC --> C1[\"Entity, Assets, Liabilities, Capital\"]\nC --> C2[\"Revenues, Expenses, Profit, Gain\"]\nC --> C3[\"Discounts, Vouchers, Goods\"]\nC --> C4[\"Debtors, Creditors & Stock\"]"
       },
       "modules": [
         {
@@ -228,6 +234,97 @@
             "Classify any given event as an External Event, Internal Event, or Non-Accounting (non-monetary) Event.",
             "Differentiate Book-keeping from Accounting and identify Financial, Cost, and Management Accounting.",
             "Map information needs of Internal Users and External Users accurately and identify all four Qualitative Characteristics."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a local kirana shop where you note every single sale in a register just like your family's monthly grocery ledger. Accounting is that exact systematic ledger system that tells you whether your shop made a profit or loss at the end of the month.",
+            "simple_rule_of_thumb": "Accounting identifies, measures, records, and communicates financial reality to decision-makers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Accounting is the process of identifying, measuring, recording, and communicating economic events of an organisation to interested users.",
+              "diagram_title": "The 4-Step Accounting Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1. Identifying Economic Events\"] --> B[\"2. Measuring in Monetary Terms\"]\nB --> C[\"3. Recording in Chronological Order\"]\nD[\"4. Communicating to Users\"] <-- C",
+              "what_to_explain": "Notice how every business transaction flows from a raw event into a financial report for stakeholders.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition.",
+              "easy_analogy": "Like preparing a monthly household budget from grocery receipts.",
+              "search_image_query": "accounting cycle flowchart",
+              "search_video_query": "animated short video accounting process definition"
+            },
+            {
+              "concept_title": "Economic events are happenings of consequence measurable in monetary terms: External events (involving outsiders, e.g., sale to customers, purchase from suppliers, rent to landlord) and Internal events (within internal wings, e.g., raw material supply from stores to manufacturing, wages to employees).",
+              "diagram_title": "External vs Internal Economic Events",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Feature | External Events | Internal Events\nInvolves Outsiders | Yes (Customers/Suppliers) | No (Within departments)\nExample | Sale of goods for cash | Issuing raw materials to factory\nRecording | Recorded directly | Recorded for internal costing",
+              "what_to_explain": "We split events based on whether money crosses organizational boundaries with outsiders or stays inside departments.",
+              "timing_and_cue": "Step 2: Compare event types using the table.",
+              "easy_analogy": "Buying milk from a dairy shop vs pouring milk from your own fridge into your tea pot.",
+              "search_image_query": "internal and external business transactions",
+              "search_video_query": "animated short video economic events accounting"
+            },
+            {
+              "concept_title": "Book-keeping focuses on routine recording and classifying of financial transactions, whereas Accounting is broader—encompassing summarising, analysing, interpreting, and communicating information; its three branches are Financial Accounting, Cost Accounting, and Management Accounting.",
+              "diagram_title": "Book-keeping vs Accounting Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Book-keeping: Recording & Classifying\"] --> B[\"Accounting: Summarising, Analysing & Interpreting\"]\nB --> C[\"Reporting to Users\"]",
+              "what_to_explain": "Book-keeping is the foundation, while accounting is the complete skyscraper.",
+              "timing_and_cue": "Step 3: Show scope hierarchy on board.",
+              "easy_analogy": "Book-keeping is like collecting cricket match scores, while accounting is analyzing the batsman's strike rate and win probability.",
+              "search_image_query": "bookkeeping vs accounting difference",
+              "search_video_query": "animated short video branches of accounting"
+            },
+            {
+              "concept_title": "Users are divided into Internal Users (management: CEO, CFO, plant/store managers, supervisors) and External Users (investors, creditors/lenders, tax authorities, regulators like SEBI/RBI/ROC, labour unions, customers, environmental groups, competitors).",
+              "diagram_title": "Users of Accounting Information",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Users of Accounting))\n    Internal Users\n      CEO & CFO\n      Managers & Supervisors\n    External Users\n      Investors & Lenders\n      Tax Authorities & Regulators",
+              "what_to_explain": "Different people need different financial answers from the exact same business records.",
+              "timing_and_cue": "Step 4: Categorize stakeholders into internal and external.",
+              "easy_analogy": "Like a restaurant kitchen team checking recipes vs health inspectors and hungry customers outside.",
+              "search_image_query": "users of accounting information mindmap",
+              "search_video_query": "animated short video internal and external users accounting"
+            },
+            {
+              "concept_title": "Four Qualitative Characteristics make accounting information decision-useful: Reliability (verifiable, faithful, neutral), Relevance (timely, predictive value, feedback value), Understandability, and Comparability (common period, common unit, common format).",
+              "diagram_title": "Qualitative Characteristics Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Qualitative Characteristics\"] --> B[\"Reliability\"]\nA --> C[\"Relevance\"]\nA --> D[\"Understandability\"]\nA --> E[\"Comparability\"]",
+              "what_to_explain": "These four pillars ensure financial reports are trustworthy and useful for decision making.",
+              "timing_and_cue": "Step 5: List the four golden characteristics.",
+              "easy_analogy": "Like checking a thermometer reading: it must be accurate, timely, easy to read, and comparable with yesterday's temperature.",
+              "search_image_query": "qualitative characteristics of accounting information",
+              "search_video_query": "animated short video qualitative characteristics accounting"
+            },
+            {
+              "concept_title": "Primary Objectives: (1) Maintenance of systematic records, (2) Calculation of Profit or Loss (Total Revenue − Total Expenses), (3) Depiction of Financial Position (Assets and Liabilities in Balance Sheet), and (4) Providing accounting information to users.",
+              "diagram_title": "Four Primary Objectives",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Objective | Purpose | Output\nSystematic Records | Prevent omissions and errors | Journal and Ledger\nProfit or Loss Calculation | Measure business performance | Income Statement\nFinancial Position | Show what is owned and owed | Balance Sheet\nInformation Delivery | Aid stakeholder decisions | Annual Reports",
+              "what_to_explain": "Every objective targets a specific question that business owners and tax authorities ask.",
+              "timing_and_cue": "Step 6: Summarize objectives in table format.",
+              "easy_analogy": "Like a car dashboard showing speed, fuel, engine health, and distance traveled.",
+              "search_image_query": "objectives of accounting table",
+              "search_video_query": "animated short video objectives of accounting"
+            },
+            {
+              "concept_title": "Role & Limitations: Accounting acts as the language of business, historical record, current economic reality, information system, and service/commodity; however, it records only past, quantitative, and monetary transactions and omits qualitative or non-financial aspects.",
+              "diagram_title": "Role vs Limitations of Accounting",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Aspect | Feature | Detail\nRole | Business Language & Record | Translates transactions into financial insights\nLimitation 1 | Past & Monetary Only | Ignores future events and non-monetary facts\nLimitation 2 | Qualitative Omission | Cannot measure staff morale or brand loyalty directly",
+              "what_to_explain": "Accounting is powerful, but it speaks only in money and ignores emotional or qualitative factors.",
+              "timing_and_cue": "Step 7: Balance the roles with inherent limitations.",
+              "easy_analogy": "Like a weighing machine that tells your weight accurately in kilograms but cannot measure your happiness or intelligence.",
+              "search_image_query": "limitations of accounting",
+              "search_video_query": "animated short video limitations of accounting"
+            }
           ]
         },
         {
@@ -389,6 +486,144 @@
             "Distinguish Revenue Expenditure from Capital Expenditure, Profit from Gain, and Trade Discount from Cash Discount.",
             "Correctly classify items into Current Assets, Non-Current Assets, Current Liabilities, Non-Current Liabilities, Revenues, and Expenses.",
             "Solve case-based numericals like Mr. Sunrise's stationery business (Test Your Understanding - V) with zero errors."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of basic accounting terms like the vocabulary of cricket—words like 'run-rate', 'wide', and 'duck' have precise meanings. If you don't know them, the scorecard makes no sense!",
+            "simple_rule_of_thumb": "Assets are what you own, Liabilities are what you owe, and Capital is what you invested.",
+            "board_flow": "Step 1 Terminology Visual -> Step 2 Core Formula -> Step 3 Numerical Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Entity is a specifically identifiable business enterprise for which an accounting system is devised; Transaction is an event involving value between two or more entities (cash or credit).",
+              "diagram_title": "Entity & Transaction Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Entity (e.g., Sharma Stores)\"] <-->|\"Transaction: Cash/Credit Exchange\"| B[\"Customer / Supplier\"]",
+              "what_to_explain": "An entity is the distinct boundary of our business, and a transaction is any transfer of value across that boundary.",
+              "timing_and_cue": "Step 1: Define entity and transaction.",
+              "easy_analogy": "Your personal piggy bank is one entity; your school canteen is a separate entity.",
+              "search_image_query": "business entity and transaction accounting",
+              "search_video_query": "animated short video basic accounting terms entity transaction"
+            },
+            {
+              "concept_title": "Assets are economic resources expressed in monetary terms (Current vs Non-Current); Liabilities are obligations/debts representing creditors' claims (Current vs Non-Current).",
+              "diagram_title": "Assets vs Liabilities Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Non-Current (Long-Term) | Current (Short-Term)\nAssets | Machinery, Land, Building | Cash, Debtors, Stock\nLiabilities | Long-Term Bank Loan | Creditors, Outstanding Expenses",
+              "what_to_explain": "We divide what we own and owe based on whether they stay longer or shorter than 12 months.",
+              "timing_and_cue": "Step 2: Contrast current and non-current items.",
+              "easy_analogy": "Your house (non-current asset) vs the loose change in your pocket (current asset).",
+              "search_image_query": "assets and liabilities current non current table",
+              "search_video_query": "animated short video assets and liabilities accounting"
+            },
+            {
+              "concept_title": "Current items are involved in the operating cycle, realised/settled within 12 months, held primarily for trading, or are cash/cash equivalents (Box 5).",
+              "diagram_title": "Operating Cycle & Current Items",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Cash\"] --> B[\"Buy Goods\"] --> C[\"Sell on Credit\"] --> D[\"Collect Debt / Cash\"]",
+              "what_to_explain": "This circular flow of cash to goods and back to cash defines our operating cycle.",
+              "timing_and_cue": "Step 3: Show the operating cycle loop.",
+              "easy_analogy": "Buying raw thread, weaving a shirt, selling it, and buying more thread.",
+              "search_image_query": "operating cycle in accounting flowchart",
+              "search_video_query": "animated short video operating cycle accounting"
+            },
+            {
+              "concept_title": "Capital is the owner's investment in the firm (shown on the Liabilities side as a claim on business assets); Drawings are withdrawals of cash and/or goods by the owner for personal use, reducing capital.",
+              "diagram_title": "Capital & Drawings Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Owner's Investment (Capital)\"] --> B[\"Business Assets\"]\nC[\"Personal Withdrawal (Drawings)\"] -->|Reduces| A",
+              "what_to_explain": "Capital feeds the business assets, while drawings take value back out for personal use.",
+              "timing_and_cue": "Step 4: Illustrate capital vs drawings.",
+              "easy_analogy": "Pouring water into a bucket (capital) and taking out a mug for watering garden plants (drawings).",
+              "search_image_query": "capital and drawings accounting",
+              "search_video_query": "animated short video capital vs drawings"
+            },
+            {
+              "concept_title": "Expenditure is spending money or incurring a liability for a benefit: if exhausted within a year, it is Revenue Expenditure (Expense); if lasting more than a year, it is Capital Expenditure (Asset).",
+              "diagram_title": "Capital vs Revenue Expenditure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Capital Expenditure | Revenue Expenditure\nBenefit Period | Long-term (More than 1 year) | Short-term (Within 1 year)\nEffect | Creates an Asset | Treated as Expense / Cost\nExample | Purchasing a Delivery Van | Paying monthly electricity bill",
+              "what_to_explain": "The time span of the benefit decides whether money spent becomes an asset or an expense.",
+              "timing_and_cue": "Step 5: Compare capital and revenue expenditure.",
+              "easy_analogy": "Buying a brand new motorcycle (capital expenditure) vs paying for petrol every week (revenue expenditure).",
+              "search_image_query": "capital expenditure vs revenue expenditure table",
+              "search_video_query": "animated short video capital and revenue expenditure"
+            },
+            {
+              "concept_title": "Sales are total revenues from goods/services sold; Revenues include sales plus commission, interest, dividends, royalties, and rent received; Expenses are costs incurred in earning revenue.",
+              "diagram_title": "Revenues vs Expenses Equation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Profit calculation graph",
+              "what_to_explain": "Profit is simply the vertical gap where total revenues rise above total expenses.",
+              "timing_and_cue": "Step 6: Plot revenue and expense lines.",
+              "easy_analogy": "Ticket collections from a movie show minus electricity and actor salaries equals theater profit.",
+              "search_image_query": "revenues and expenses bar chart",
+              "search_video_query": "animated short video revenues and expenses accounting",
+              "interactive_math_formula": "y = 5 * x - 2 * x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Profit is regular operating surplus (Revenues − Expenses); Gain is incidental profit (e.g., selling a fixed asset above cost); Loss is excess of expenses over revenues OR money/goods lost without benefit (fire, theft, loss on asset sale).",
+              "diagram_title": "Profit, Gain & Loss Breakdown",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Term | Origin / Source | Nature\nProfit | Core operating activities | Regular surplus\nGain | Incidental transactions (e.g., selling old machinery) | Accidental bonus\nLoss | Expenses exceeding revenue or mishaps like fire | Deficit or damage",
+              "what_to_explain": "Regular business operations give profit, occasional lucky sales give gain, and mishaps give loss.",
+              "timing_and_cue": "Step 7: Distinguish profit, gain, and loss.",
+              "easy_analogy": "Salary from your job (profit), finding a currency note on the road (gain), and dropping your wallet (loss).",
+              "search_image_query": "profit gain and loss accounting",
+              "search_video_query": "animated short video profit gain loss accounting terms"
+            },
+            {
+              "concept_title": "Trade Discount is deducted from list price at the time of sale; Cash Discount is deducted from the amount payable to encourage prompt payment by debtors.",
+              "diagram_title": "Trade Discount vs Cash Discount",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Trade Discount | Cash Discount\nObjective | Encourage bulk sales | Encourage prompt payment\nWhen Given | At the time of purchase/catalog price | At the time of cash settlement\nAccounting Entry | Not recorded separately in books | Recorded in books as discount allowed/received",
+              "what_to_explain": "Trade discount lowers the catalog price for everyone, while cash discount rewards fast payers.",
+              "timing_and_cue": "Step 8: Compare trade and cash discounts.",
+              "easy_analogy": "Festival sale price cut (trade discount) vs extra 5% off if you pay cash immediately right now (cash discount).",
+              "search_image_query": "trade discount vs cash discount table",
+              "search_video_query": "animated short video trade and cash discount accounting"
+            },
+            {
+              "concept_title": "Voucher is documentary evidence (cash memo, invoice, receipt); Goods are items the business deals in for resale; Purchases are goods procured; Stock is unsold goods/materials on hand (Opening & Closing); Debtors owe money for credit sales (Asset); Creditors are owed money for credit purchases (Liability).",
+              "diagram_title": "Core Commercial Terms Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Voucher (Proof)\"] --> B[\"Goods / Purchases\"]\nB --> C[\"Stock (Unsold)\"]\nB --> D[\"Debtors (Owe us money)\"]\nE[\"Creditors (We owe them)\"] --> B",
+              "what_to_explain": "Every transaction starts with a voucher and circulates through goods, stock, debtors, and creditors.",
+              "timing_and_cue": "Step 9: Map vouchers, goods, debtors, and creditors.",
+              "easy_analogy": "Like a railway ticket (voucher) proving you bought a berth, managing passengers who board and exit.",
+              "search_image_query": "basic accounting terms flowchart",
+              "search_video_query": "animated short video debtors creditors stock voucher accounting"
+            }
           ]
         }
       ]

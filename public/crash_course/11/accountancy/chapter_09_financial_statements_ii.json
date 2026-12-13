@@ -71,7 +71,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for deducting from Wages in Trading A/c; 1 mark for adding to Machinery in Balance Sheet."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Financial Statements - II\"] --> B[\"Module 1: Adjustments & Expenses\"]\n  A --> C[\"Module 2: Income & Depreciation\"]\n  A --> D[\"Module 3: Debtors & Provisions\"]\n  A --> E[\"Module 4: Commission & Capital\"]\n  B --> B1[\"Closing Stock & Accrual\"]\n  B --> B2[\"Outstanding & Prepaid\"]\n  C --> C1[\"Accrued & Unearned Income\"]\n  C --> C2[\"Depreciation & Additions\"]\n  D --> D1[\"Bad Debts & Provisions\"]\n  D --> D2[\"Discount on Debtors\"]\n  E --> E1[\"Manager Commission\"]\n  E --> E2[\"Interest on Capital\"]"
       },
       "modules": [
         {
@@ -193,6 +194,73 @@
             "Record accurate adjusting journal entries for Closing Stock, Outstanding Expenses, and Prepaid Expenses.",
             "Compute unexpired/prepaid portions accurately on a monthly pro-rata basis.",
             "Prepare Trading Account, Profit and Loss Account, and Balance Sheet with zero double-entry omissions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine running your monthly household grocery ledger where you must record the electricity bill that arrived today even if you pay it next week. That matching of bills to the correct month is exactly why accrual adjustments exist in final accounts.",
+            "simple_rule_of_thumb": "Outside trial balance adjustment means double entry across two places.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Accrual Basis & Matching Concept in Final Accounts",
+              "diagram_title": "Matching Principle Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Revenues Earned\"] --> C[\"Net Profit Determination\"]\n  B[\"Expenses Incurred\"] --> C",
+              "what_to_explain": "We match revenues of the period with all expenses incurred to earn them.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Matching cricket runs scored to the overs actually bowled.",
+              "search_image_query": "accounting matching principle flowchart",
+              "search_video_query": "animated short video matching concept accounting"
+            },
+            {
+              "concept_title": "Dual Effect of Adjustments Outside vs. Inside Trial Balance",
+              "diagram_title": "Dual Effect Rule",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Item Type | Trial Balance Location | Final Accounts Posting\nOutside Trial Balance | Nowhere yet | Two places Trading/P&L and Balance Sheet\nInside Trial Balance | Already recorded | Only one place in Final Accounts",
+              "what_to_explain": "Notice how items outside need two postings to complete double entry.",
+              "timing_and_cue": "Step 2: Reference when discussing adjustment rules",
+              "easy_analogy": "A transaction entry in a dual column cash book.",
+              "search_image_query": "trial balance adjustments rules table",
+              "search_video_query": "animated short video trial balance adjustments"
+            },
+            {
+              "concept_title": "Closing Stock & Adjusted Purchases Treatment",
+              "diagram_title": "Closing Stock Dual Posting",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Closing Stock Outside\"] --> B[\"Credit Trading A/c\"]\n  A --> C[\"Asset Side Balance Sheet\"]",
+              "what_to_explain": "Closing stock is credited to Trading Account and shown as a Current Asset.",
+              "timing_and_cue": "Step 3: Show ledger impact",
+              "easy_analogy": "Unsold items left on the shop shelf at closing time.",
+              "search_image_query": "closing stock adjustment final accounts",
+              "search_video_query": "animated short video closing stock treatment"
+            },
+            {
+              "concept_title": "Outstanding (Unpaid) Expenses",
+              "diagram_title": "Outstanding Expense Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Outstanding Expense\"] --> B[\"Add to Expense in P&L or Trading\"]\n  A --> C[\"Show as Liability in Balance Sheet\"]",
+              "what_to_explain": "Add unpaid expenses to the respective expense and create a current liability.",
+              "timing_and_cue": "Step 4: Highlight addition and liability effect",
+              "easy_analogy": "Electricity bill due at month-end but unpaid.",
+              "search_image_query": "outstanding expenses final accounts",
+              "search_video_query": "animated short video outstanding expenses"
+            },
+            {
+              "concept_title": "Prepaid (Unexpired) Expenses",
+              "diagram_title": "Prepaid Expense Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Prepaid Expense\"] --> B[\"Deduct from Expense in P&L\"]\n  A --> C[\"Show as Asset in Balance Sheet\"]",
+              "what_to_explain": "Subtract advance payments from current expenses and record as a current asset.",
+              "timing_and_cue": "Step 5: Emphasize subtraction rule",
+              "easy_analogy": "Prepaid mobile recharge for next month.",
+              "search_image_query": "prepaid expenses final accounts",
+              "search_video_query": "animated short video prepaid expenses"
+            }
           ]
         },
         {
@@ -304,6 +372,95 @@
             "Compute pro-rata interest on loans/investments and unexpired insurance/rent accurately.",
             "Separate capital expenditure (erection wages, signboard) from revenue accounts before computing depreciation.",
             "Apply Depreciation to the adjusted cost of fixed assets and reflect net book value in the Balance Sheet."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like receiving advance rent from a tenant for the next three months via UPI, you cannot call that entire amount today's income. You must split it using precise time-apportionment.",
+            "simple_rule_of_thumb": "Earned goes to income, unearned goes to liability.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Accrued Income (Income Earned but Not Received)",
+              "diagram_title": "Accrued Income Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Accrued Income\"] --> B[\"Add to Income in P&L\"]\n  A --> C[\"Show as Current Asset\"]",
+              "what_to_explain": "Add accrued income to the credit side of P&L and show as an asset.",
+              "timing_and_cue": "Step 1: Explain income recognition",
+              "easy_analogy": "Interest earned on bank FD but not yet credited.",
+              "search_image_query": "accrued income final accounts",
+              "search_video_query": "animated short video accrued income"
+            },
+            {
+              "concept_title": "Income Received in Advance (Unearned Income)",
+              "diagram_title": "Unearned Income Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Unearned Income\"] --> B[\"Deduct from Income in P&L\"]\n  A --> C[\"Show as Current Liability\"]",
+              "what_to_explain": "Deduct advance income received and record it as a liability.",
+              "timing_and_cue": "Step 2: Contrast with accrued income",
+              "easy_analogy": "Advance tuition fees collected before teaching.",
+              "search_image_query": "unearned income final accounts",
+              "search_video_query": "animated short video unearned income"
+            },
+            {
+              "concept_title": "Depreciation on Fixed Assets (Year-End Adjustment)",
+              "diagram_title": "Depreciation Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Depreciation\"] --> B[\"Debit P&L A/c\"]\n  A --> C[\"Deduct from Asset in Balance Sheet\"]",
+              "what_to_explain": "Charge depreciation to P&L and deduct from the asset value.",
+              "timing_and_cue": "Step 3: Show asset reduction",
+              "easy_analogy": "Resale value drop of your smartphone after one year of use.",
+              "search_image_query": "depreciation final accounts adjustment",
+              "search_video_query": "animated short video depreciation accounting"
+            },
+            {
+              "concept_title": "Pro-rata Depreciation on Additions During the Year",
+              "diagram_title": "Time Apportioned Depreciation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Time vs Depreciation calculation graph",
+              "what_to_explain": "Calculate depreciation proportionate to the months machinery was used.",
+              "timing_and_cue": "Step 4: Demonstrate date calculation",
+              "easy_analogy": "Renting a car for only 3 months out of 12.",
+              "search_image_query": "pro rata depreciation calculation",
+              "search_video_query": "animated short video pro rata depreciation",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  12
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      12,
+                      100
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Capital vs. Revenue Expenditure Adjustments",
+              "diagram_title": "Expenditure Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Expenditure Type | Nature | Final Accounts Treatment\nCapital Expenditure | Long-term asset creation | Added to Asset in Balance Sheet\nRevenue Expenditure | Maintenance & operations | Charged to Trading or P&L A/c",
+              "what_to_explain": "Correct erroneous posting of capital items into revenue accounts.",
+              "timing_and_cue": "Step 5: Error correction review",
+              "easy_analogy": "Building a new room vs whitewashing existing walls.",
+              "search_image_query": "capital vs revenue expenditure table",
+              "search_video_query": "animated short video capital revenue expenditure"
+            }
           ]
         },
         {
@@ -428,6 +585,73 @@
             "Compute Provision for Discount on Debtors on Good Debtors (after both Further Bad Debts and New Provision).",
             "Prepare Bad Debts Account and Provision for Doubtful Debts Account accurately.",
             "Determine whether the net P&L impact of the provision adjustment is a Debit or a Credit."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Giving credit to customers in a neighborhood store always carries a risk of someone running away or failing to pay. Prudence demands keeping a safe piggy bank fund for expected losses.",
+            "simple_rule_of_thumb": "Deduct bad debts and new provision sequentially from debtors.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bad Debts (Trial Balance) vs. Further Bad Debts (Adjustment)",
+              "diagram_title": "Bad Debts Split",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Total Debtors\"] --> B[\"Deduct Further Bad Debts\"]\n  B --> C[\"Apply New Provision on Remaining Debtors\"]",
+              "what_to_explain": "Always deduct further bad debts from debtors before calculating provision.",
+              "timing_and_cue": "Step 1: Sequential debtor deduction",
+              "easy_analogy": "Filtering bad apples before counting stock.",
+              "search_image_query": "bad debts and provision calculation",
+              "search_video_query": "animated short video bad debts adjustment"
+            },
+            {
+              "concept_title": "Provision for Bad and Doubtful Debts (Prudence Concept)",
+              "diagram_title": "Prudence Concept Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Prudence Concept\"] --> B[\"Anticipate Future Losses\"]\n  B --> C[\"Create Provision for Doubtful Debts\"]",
+              "what_to_explain": "We create a provision to reflect realistic recoverable amounts.",
+              "timing_and_cue": "Step 2: Accounting convention check",
+              "easy_analogy": "Keeping emergency cash for default risks.",
+              "search_image_query": "prudence concept provision for bad debts",
+              "search_video_query": "animated short video prudence concept accounting"
+            },
+            {
+              "concept_title": "Net P&L Treatment: Bad Debts + Further Bad Debts + New Provision − Old Provision",
+              "diagram_title": "P&L Debtors Formula",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Component | Action in P&L A/c\nOld Bad Debts (Trial Balance) | Debit\nFurther Bad Debts (Adjustment) | Debit (Add)\nNew Provision for Doubtful Debts | Debit (Add)\nOld Provision (Trial Balance) | Credit (Deduct)",
+              "what_to_explain": "Combine all bad debt elements and subtract the old provision.",
+              "timing_and_cue": "Step 3: Formula derivation",
+              "easy_analogy": "Netting off expenses against existing reserves.",
+              "search_image_query": "bad debts formula profit and loss account",
+              "search_video_query": "animated short video bad debts formula"
+            },
+            {
+              "concept_title": "Credit Balance in P&L when Old Provision Exceeds Requirement",
+              "diagram_title": "Excess Provision Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Old Provision > Total New Expenses\"] --> B[\"Credit Side of P&L A/c\"]\n  B --> C[\"Reflects Net Income Gain\"]",
+              "what_to_explain": "When provisions exceed losses, show the surplus on the credit side of P&L.",
+              "timing_and_cue": "Step 4: Special case handling",
+              "easy_analogy": "Insurance claim payout higher than expected repair cost.",
+              "search_image_query": "excess provision for bad debts",
+              "search_video_query": "animated short video excess provision accounting"
+            },
+            {
+              "concept_title": "Provision for Discount on Good Debtors",
+              "diagram_title": "Discount Provision Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Debtors after Bad Debts & New Provision\"] --> B[\"Deduct Provision for Discount\"]\n  B --> C[\"Net Debtors in Balance Sheet\"]",
+              "what_to_explain": "Calculate discount provision only on good debtors remaining after doubtful debts.",
+              "timing_and_cue": "Step 5: Final debtor valuation step",
+              "easy_analogy": "Cash discount offered for early prompt payment.",
+              "search_image_query": "provision for discount on debtors",
+              "search_video_query": "animated short video discount on debtors"
+            }
           ]
         },
         {
@@ -552,6 +776,117 @@
             "Record Interest on Capital and Interest on Drawings correctly in P&L A/c and Balance Sheet.",
             "Handle special adjustments like goods withdrawn for personal use and goods sent on sale-on-return basis.",
             "Prepare complete, balanced Final Accounts integrating all 11 standard NCERT adjustments."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Calculating a manager's bonus based on net profit is like calculating sales commission for an executive—you must be very careful whether the bonus percentage applies before or after deducting the bonus itself.",
+            "simple_rule_of_thumb": "After charging commission means Rate / (100 + Rate).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Manager's Commission Before Charging Such Commission",
+              "diagram_title": "Commission Before Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Commission before charging formula graph",
+              "what_to_explain": "Formula is Net Profit before commission multiplied by Rate / 100.",
+              "timing_and_cue": "Step 1: Basic commission calculation",
+              "easy_analogy": "Standard percentage markup.",
+              "search_image_query": "managers commission before charging formula",
+              "search_video_query": "animated short video managers commission",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      100,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Manager's Commission After Charging Such Commission",
+              "diagram_title": "Commission After Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Commission after charging formula graph",
+              "what_to_explain": "Formula is Net Profit multiplied by Rate / (100 + Rate).",
+              "timing_and_cue": "Step 2: Advanced commission formula",
+              "easy_analogy": "Net price after tax extraction.",
+              "search_image_query": "managers commission after charging formula",
+              "search_video_query": "animated short video managers commission after charging",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      100,
+                      9.09
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Interest on Capital & Additional Capital",
+              "diagram_title": "Interest on Capital Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Interest on Capital\"] --> B[\"Debit P&L A/c as Expense\"]\n  A --> C[\"Add to Capital in Balance Sheet\"]",
+              "what_to_explain": "Interest on capital is an expense for business and addition to owner capital.",
+              "timing_and_cue": "Step 3: Dual perspective on capital interest",
+              "easy_analogy": "Interest paid by business to owner like a bank deposit.",
+              "search_image_query": "interest on capital final accounts",
+              "search_video_query": "animated short video interest on capital"
+            },
+            {
+              "concept_title": "Interest on Drawings",
+              "diagram_title": "Interest on Drawings Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Interest on Drawings\"] --> B[\"Credit P&L A/c as Income\"]\n  A --> C[\"Deduct from Capital in Balance Sheet\"]",
+              "what_to_explain": "Interest on drawings is income for the business and deducted from capital.",
+              "timing_and_cue": "Step 4: Owner withdrawal adjustment",
+              "easy_analogy": "Penalty fee for withdrawing money from family kitty.",
+              "search_image_query": "interest on drawings final accounts",
+              "search_video_query": "animated short video interest on drawings"
+            },
+            {
+              "concept_title": "Master Integration of All 11 Adjustments (Fig. 9.2)",
+              "diagram_title": "Full Adjustment Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Adjustment | Trading / P&L Account | Balance Sheet\nClosing Stock | Credit Trading | Current Asset\nOutstanding Expense | Add to Expense | Current Liability\nPrepaid Expense | Deduct from Expense | Current Asset\nAccrued Income | Add to Income | Current Asset\nDepreciation | Debit P&L | Deduct from Asset",
+              "what_to_explain": "Master summary connecting all 11 adjustments into final statements.",
+              "timing_and_cue": "Step 5: Final holistic review of chapter",
+              "easy_analogy": "Assembling all puzzle pieces of an annual balance report.",
+              "search_image_query": "comprehensive final accounts adjustments summary",
+              "search_video_query": "animated short video final accounts with adjustments"
+            }
           ]
         }
       ]

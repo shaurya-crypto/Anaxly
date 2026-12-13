@@ -116,7 +116,8 @@
               "P(Tails) = 1 ÷ 2 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Probability\"] --> B[\"Session 1: Randomness & Scale\"]\nA --> C[\"Session 2: Theoretical & Tree Diagrams\"]\nB --> B1[\"Randomness & 0-1 Scale\"]\nB --> B2[\"Experimental Probability\"]\nB --> B3[\"Law of Large Numbers\"]\nC --> C1[\"Sample Spaces & Events\"]\nC --> C2[\"Theoretical Probability\"]\nC --> C3[\"Tree Diagrams & Two-Way Tables\"]\nC --> C4[\"Without Replacement\"]"
       },
       "modules": [
         {
@@ -170,11 +171,23 @@
                 "purpose": "Plot empirical probability bar chart for mango vs other fruits showing P(Mango) = 0.40.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "Mango (20/50 = 40%)", "value": 40, "color": "#f59e0b" },
-                    { "label": "Other Fruits (60%)", "value": 60, "color": "#38bdf8" }
+                    {
+                      "label": "Mango (20/50 = 40%)",
+                      "value": 40,
+                      "color": "#f59e0b"
+                    },
+                    {
+                      "label": "Other Fruits (60%)",
+                      "value": 60,
+                      "color": "#38bdf8"
+                    }
                   ],
                   "texts": [
-                    { "x": 1.5, "y": 68, "text": "Expected in 1500 = 0.4 × 1500 = 600" }
+                    {
+                      "x": 1.5,
+                      "y": 68,
+                      "text": "Expected in 1500 = 0.4 × 1500 = 600"
+                    }
                   ]
                 }
               }
@@ -195,12 +208,28 @@
                 "purpose": "Plot tyre-distance distribution bars across the 1000-tyre sample.",
                 "mafs_graph_config": {
                   "bars": [
-                    { "label": "<4000 km (20)", "value": 2, "color": "#ef4444" },
-                    { "label": "4001–14000 (535)", "value": 53.5, "color": "#22c55e" },
-                    { "label": ">14000 km (445)", "value": 44.5, "color": "#38bdf8" }
+                    {
+                      "label": "<4000 km (20)",
+                      "value": 2,
+                      "color": "#ef4444"
+                    },
+                    {
+                      "label": "4001–14000 (535)",
+                      "value": 53.5,
+                      "color": "#22c55e"
+                    },
+                    {
+                      "label": ">14000 km (445)",
+                      "value": 44.5,
+                      "color": "#38bdf8"
+                    }
                   ],
                   "texts": [
-                    { "x": 2, "y": 60, "text": "Probabilities: 0.020 + 0.535 + 0.445 = 1.000" }
+                    {
+                      "x": 2,
+                      "y": 60,
+                      "text": "Probabilities: 0.020 + 0.535 + 0.445 = 1.000"
+                    }
                   ]
                 }
               }
@@ -251,7 +280,33 @@
               "search_image_query": "probability scale 0 to 1 impossible certain",
               "search_video_query": "probability scale impossible even chance certain class 9",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Draw horizontal probability line from 0 to 1 matching Fig. 7.1 with labeled ticks: 0 (Impossible: 0÷6 purple cards), 0.25 (Less likely), 0.5 (Even chance: 3÷6), 0.75 (More likely), 1 (Certain: 6÷6)."
+              "what_to_make": "Draw horizontal probability line from 0 to 1 matching Fig. 7.1 with labeled ticks: 0 (Impossible: 0÷6 purple cards), 0.25 (Less likely), 0.5 (Even chance: 3÷6), 0.75 (More likely), 1 (Certain: 6÷6).",
+              "diagram_title": "Probability Scale from 0 to 1",
+              "what_to_explain": "Notice how 0 means absolute impossible, 0.5 is an exact 50-50 toss, and 1 means absolute certain.",
+              "timing_and_cue": "Step 1: Draw the number line before defining values to anchor intuition.",
+              "easy_analogy": "Like a weather forecast predicting 0 percent chance of snow in Chennai versus 100 percent in winter Antarctica.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  -1,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Experimental Probability (Relative Frequency) & Population Sampling",
@@ -259,7 +314,11 @@
               "search_image_query": "statistical frequency sampling probability table",
               "search_video_query": "experimental probability and sampling class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Draw 4-column table for Example 5 [Fruit, Sample Count (n=50), Relative Frequency P, Estimated School Count (N=1500)] for Mango (20, 0.4, 600), Apple (15, 0.3, 450), Banana (10, 0.2, 300), Grape (5, 0.1, 150)."
+              "what_to_make": "Draw 4-column table for Example 5 [Fruit, Sample Count (n=50), Relative Frequency P, Estimated School Count (N=1500)] for Mango (20, 0.4, 600), Apple (15, 0.3, 450), Banana (10, 0.2, 300), Grape (5, 0.1, 150).",
+              "diagram_title": "Fruit Survey Experimental Frequency Table",
+              "what_to_explain": "We divide the successful occurrences by total trials to get the relative frequency.",
+              "timing_and_cue": "Step 1: Build table columns from survey data.",
+              "easy_analogy": "Like counting how many customers buy mangoes versus bananas at your local kirana store out of 50 total buyers."
             },
             {
               "concept_title": "Law of Large Numbers & Debunking Gambler's Fallacy",
@@ -267,9 +326,40 @@
               "search_image_query": "law of large numbers experimental approaches theoretical",
               "search_video_query": "law of large numbers and gamblers fallacy explained",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot converging line graph showing experimental P(rolling 3) vs number of trials (12 → 0.25, 60 → 0.20, 600 → 0.172, 6000 → 0.167) approaching dashed horizontal theoretical line y = 1 ÷ 6 ≈ 0.167."
+              "what_to_make": "Plot converging line graph showing experimental P(rolling 3) vs number of trials (12 → 0.25, 60 → 0.20, 600 → 0.172, 6000 → 0.167) approaching dashed horizontal theoretical line y = 1 ÷ 6 ≈ 0.167.",
+              "diagram_title": "Convergence to Theoretical Probability",
+              "what_to_explain": "The more trials you perform, the closer your experimental result gets to the true theoretical value.",
+              "timing_and_cue": "Step 1: Plot points for small trials then show flattening curve.",
+              "easy_analogy": "Flipping a coin 5 times might give 4 heads, but flipping it 1,000 times brings it extremely close to 50 percent heads.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0.167
+                    ],
+                    "to": [
+                      100,
+                      0.167
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like checking whether it will rain today before stepping out with an umbrella, probability helps us measure how likely an event is in an uncertain world. Think of it like predicting your cricket team's run-rate needed to win an IPL match based on previous overs.",
+            "simple_rule_of_thumb": "Probability is always between 0 (impossible) and 1 (certain).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -340,21 +430,82 @@
                 "purpose": "Plot the 6 × 6 two-dice sample space lattice highlighting favorable outcome pairs (total 10 of 36 = 5 ÷ 18).",
                 "mafs_graph_config": {
                   "points": [
-                    { "x": 1, "y": 5, "label": "(1,5)" },
-                    { "x": 2, "y": 4, "label": "(2,4)" },
-                    { "x": 3, "y": 3, "label": "(3,3)" },
-                    { "x": 4, "y": 2, "label": "(4,2)" },
-                    { "x": 5, "y": 1, "label": "(5,1)" },
-                    { "x": 4, "y": 6, "label": "(4,6)" },
-                    { "x": 5, "y": 5, "label": "(5,5)" },
-                    { "x": 6, "y": 4, "label": "(6,4)" },
-                    { "x": 6, "y": 6, "label": "(6,6)" }
+                    {
+                      "x": 1,
+                      "y": 5,
+                      "label": "(1,5)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 4,
+                      "label": "(2,4)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 3,
+                      "label": "(3,3)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 2,
+                      "label": "(4,2)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 1,
+                      "label": "(5,1)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 6,
+                      "label": "(4,6)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 5,
+                      "label": "(5,5)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 4,
+                      "label": "(6,4)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 6,
+                      "label": "(6,6)"
+                    }
                   ],
                   "polygons": [
-                    { "points": [[0.5, 0.5], [6.5, 0.5], [6.5, 6.5], [0.5, 6.5]], "color": "#38bdf8", "label": "6 × 6 = 36 Outcomes" }
+                    {
+                      "points": [
+                        [
+                          0.5,
+                          0.5
+                        ],
+                        [
+                          6.5,
+                          0.5
+                        ],
+                        [
+                          6.5,
+                          6.5
+                        ],
+                        [
+                          0.5,
+                          6.5
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "6 × 6 = 36 Outcomes"
+                    }
                   ],
                   "texts": [
-                    { "x": 3.5, "y": 7.1, "text": "Two-Dice Grid: P = 10 ÷ 36 = 5 ÷ 18" }
+                    {
+                      "x": 3.5,
+                      "y": 7.1,
+                      "text": "Two-Dice Grid: P = 10 ÷ 36 = 5 ÷ 18"
+                    }
                   ]
                 }
               }
@@ -375,13 +526,46 @@
                 "purpose": "Plot the geometric probability target circle area versus bounding rectangle yielding area ratio π ÷ 24.",
                 "mafs_graph_config": {
                   "polygons": [
-                    { "points": [[0, 0], [6, 0], [6, 4], [0, 4]], "color": "#38bdf8", "label": "Total Area = 24 sq. units" }
+                    {
+                      "points": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          6,
+                          0
+                        ],
+                        [
+                          6,
+                          4
+                        ],
+                        [
+                          0,
+                          4
+                        ]
+                      ],
+                      "color": "#38bdf8",
+                      "label": "Total Area = 24 sq. units"
+                    }
                   ],
                   "circles": [
-                    { "center": [3, 2], "radius": 1, "color": "#22c55e", "label": "Target Circle Area = π" }
+                    {
+                      "center": [
+                        3,
+                        2
+                      ],
+                      "radius": 1,
+                      "color": "#22c55e",
+                      "label": "Target Circle Area = π"
+                    }
                   ],
                   "texts": [
-                    { "x": 3, "y": 4.5, "text": "Geometric P = Target Area ÷ Total Area = π ÷ 24" }
+                    {
+                      "x": 3,
+                      "y": 4.5,
+                      "text": "Geometric P = Target Area ÷ Total Area = π ÷ 24"
+                    }
                   ]
                 }
               }
@@ -444,7 +628,11 @@
               "search_image_query": "sample space events examples table probability",
               "search_video_query": "sample space and events probability class 9",
               "diagram_type": "chalkboard_table",
-              "what_to_make": "Create 4-column table [Experiment, Sample Space S, n(S), Example Event E & P(E)] for 1 coin, 1 die, 2 coins, and village fair snacks × drinks (Samosa/Pakora/Bhaji × Chai/Lassi)."
+              "what_to_make": "Create 4-column table [Experiment, Sample Space S, n(S), Example Event E & P(E)] for 1 coin, 1 die, 2 coins, and village fair snacks × drinks (Samosa/Pakora/Bhaji × Chai/Lassi).",
+              "diagram_title": "Sample Space Summary Table",
+              "what_to_explain": "Every unique result belongs to the grand master list called the sample space S.",
+              "timing_and_cue": "Step 1: List experiments one by one.",
+              "easy_analogy": "Like checking all possible dishes available on a restaurant menu card."
             },
             {
               "concept_title": "Theoretical Probability for Coins, Dice, Words, Spinners & Area",
@@ -452,7 +640,11 @@
               "search_image_query": "geometric probability circle inside rectangle diagram",
               "search_video_query": "theoretical probability spinner and area class 9",
               "diagram_type": "chalkboard_shape",
-              "what_to_make": "Draw Fig. 7.8: 3 m × 2 m blue rectangle with centred tan circle of diameter 1 m (r = 0.5 m), annotating Area(rect) = 6 m², Area(circle) = π ÷ 4 m², P = π ÷ 24."
+              "what_to_make": "Draw Fig. 7.8: 3 m × 2 m blue rectangle with centred tan circle of diameter 1 m (r = 0.5 m), annotating Area(rect) = 6 m², Area(circle) = π ÷ 4 m², P = π ÷ 24.",
+              "diagram_title": "Geometric Area Probability",
+              "what_to_explain": "Instead of counting items, we divide the successful area by the total area.",
+              "timing_and_cue": "Step 1: Sketch geometric shapes clearly.",
+              "easy_analogy": "Like throwing a dart blindly at a board and calculating the chance it hits the bullseye."
             },
             {
               "concept_title": "Tree Diagrams & Two-Way Tables (Independent Trials)",
@@ -460,7 +652,11 @@
               "search_image_query": "tree diagram tossing two fair coins probabilities",
               "search_video_query": "probability tree diagram two coins class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw horizontal tree diagram matching Fig. 7.6: Start → First Toss [H (1÷2), T (1÷2)] → Second Toss [H (1÷2), T (1÷2) from each] → Leaves [HH (1÷4), HT (1÷4), TH (1÷4), TT (1÷4)]."
+              "what_to_make": "Draw horizontal tree diagram matching Fig. 7.6: Start → First Toss [H (1÷2), T (1÷2)] → Second Toss [H (1÷2), T (1÷2) from each] → Leaves [HH (1÷4), HT (1÷4), TH (1÷4), TT (1÷4)].",
+              "diagram_title": "Coin Toss Tree Diagram",
+              "what_to_explain": "Branching paths show each independent coin flip step by step.",
+              "timing_and_cue": "Step 1: Draw root node and split branches.",
+              "easy_analogy": "Like taking a metro route with multiple line interchanges."
             },
             {
               "concept_title": "Multi-Step Probability Without Replacement",
@@ -468,9 +664,18 @@
               "search_image_query": "probability tree diagram without replacement balls",
               "search_video_query": "tree diagram without replacement probability class 9",
               "diagram_type": "chalkboard_flowchart",
-              "what_to_make": "Draw 2-stage tree for 4 Red, 5 Blue balls without replacement: Draw 1 [R (4÷9), B (5÷9)] → Draw 2 from R [R (3÷8), B (5÷8)] and from B [R (4÷8), B (4÷8)], listing leaf products 12÷72, 20÷72, 20÷72, 20÷72."
+              "what_to_make": "Draw 2-stage tree for 4 Red, 5 Blue balls without replacement: Draw 1 [R (4÷9), B (5÷9)] → Draw 2 from R [R (3÷8), B (5÷8)] and from B [R (4÷8), B (4÷8)], listing leaf products 12÷72, 20÷72, 20÷72, 20÷72.",
+              "diagram_title": "Ball Draw Without Replacement Tree",
+              "what_to_explain": "Because we do not replace the item, the total denominator decreases for the second draw.",
+              "timing_and_cue": "Step 1: Emphasize changing denominators on second branches.",
+              "easy_analogy": "Like eating sweets from a box without putting them back—fewer sweets are left for the next person."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When ordering a thali meal, you choose a roti or naan, then paneer or dal—every combination multiplies your choices! Tree diagrams help us map out every single possible outcome so we never miss a combination.",
+            "simple_rule_of_thumb": "Total possible outcomes form the denominator, and successful outcomes form the numerator.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

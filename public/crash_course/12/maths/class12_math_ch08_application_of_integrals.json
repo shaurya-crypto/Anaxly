@@ -108,7 +108,8 @@
               "1 ÷ 6 + 25 ÷ 6 = 13 ÷ 3 sq units (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Application of Integrals\"] --> B[\"Session 1: Strips, Circles & Ellipses\"]\nA --> C[\"Session 2: Intercepts & Modulus Curves\"]\nB --> B1[\"Vertical vs Horizontal Strips\"]\nB --> B2[\"Circle & Ellipse Symmetry\"]\nB --> B3[\"Standard Parabolas\"]\nC --> C1[\"Splitting at x-Intercepts\"]\nC --> C2[\"Trigonometric Lobes\"]\nC --> C3[\"Modulus Curves\"]"
       },
       "modules": [
         {
@@ -199,7 +200,33 @@
               "search_image_query": "vertical dx horizontal dy area strip",
               "search_video_query": "animated short video area under curve strips calculus",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Side-by-side Figs. 8.1–8.2: Vertical strip (width dx, height y = f(x) on [a, b]) vs Horizontal strip (height dy, length x = g(y) on [c, d]) for y² = 4x from y = 0 to 3."
+              "what_to_make": "Side-by-side Figs. 8.1–8.2: Vertical strip (width dx, height y = f(x) on [a, b]) vs Horizontal strip (height dy, length x = g(y) on [c, d]) for y² = 4x from y = 0 to 3.",
+              "diagram_title": "Vertical vs Horizontal Area Strips",
+              "what_to_explain": "Notice how the tall vertical rectangle sums up heights y along the x-axis, while the wide horizontal rectangle sums up widths x along the y-axis.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Cutting bread slices vertically versus horizontal sandwich cuts.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      2.828
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Symmetry & Integration for Standard Circle & Ellipse Areas (Examples 1–2)",
@@ -207,7 +234,43 @@
               "search_image_query": "ellipse shaded first quadrant symmetry area",
               "search_video_query": "area of circle and ellipse using integration",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 8.7: Ellipse x² ÷ 16 + y² ÷ 9 = 1 with vertices (±4, 0), (0, ±3), shaded Q-I sector with vertical strip dx and 'Total Area = 4 × Q-I = 12π' badge."
+              "what_to_make": "Reproduce Fig. 8.7: Ellipse x² ÷ 16 + y² ÷ 9 = 1 with vertices (±4, 0), (0, ±3), shaded Q-I sector with vertical strip dx and 'Total Area = 4 × Q-I = 12π' badge.",
+              "diagram_title": "Ellipse Area via 4-Quadrant Symmetry",
+              "what_to_explain": "Since an ellipse is perfectly symmetric across both axes, we only need to integrate the first quadrant and multiply the result by 4!",
+              "timing_and_cue": "Step 2: Highlight symmetry before calculating integrals",
+              "easy_analogy": "Calculating the total cost of a four-slice pizza by finding the price of one slice and multiplying by four.",
+              "mafs_graph_config": {
+                "domain": [
+                  -4,
+                  4
+                ],
+                "range": [
+                  -3,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      3
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Standard Parabola & Power-Curve Regions Bounded by Coordinate Axes",
@@ -215,9 +278,40 @@
               "search_image_query": "parabola y squared equals 4x shaded",
               "search_video_query": "area bounded by parabola and axes integration",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot x = y² ÷ 4 in Q-I bounded by y-axis and horizontal line y = 3, with horizontal strip dy extending from x = 0 to x = y² ÷ 4 (shaded area = 9 ÷ 4)."
+              "what_to_make": "Plot x = y² ÷ 4 in Q-I bounded by y-axis and horizontal line y = 3, with horizontal strip dy extending from x = 0 to x = y² ÷ 4 (shaded area = 9 ÷ 4).",
+              "diagram_title": "Parabola Bounded by Y-Axis",
+              "what_to_explain": "Here the curve is a function of y, so we sum horizontal strips from bottom to top along the y-axis.",
+              "timing_and_cue": "Step 3: Point out y-limits corresponding to horizontal strips",
+              "easy_analogy": "Stacking horizontal books neatly inside a vertical shelf.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      2.236,
+                      3
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine slicing a burfi horizontally vs vertically on a plate; no matter which way you cut thin slices and add them up, the total sweet area remains exactly the same. Similarly, choosing whether to slice with vertical strips (dx) or horizontal strips (dy) just depends on which curve equation is easier to express!",
+            "simple_rule_of_thumb": "Slice perpendicular to the chosen axis: vertical strips use y dx, horizontal strips use x dy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -319,7 +413,33 @@
               "search_image_query": "line crossing x axis signed versus",
               "search_video_query": "animated short video area below x axis integration",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 8.9: Line y = 3x + 2 on [−1, 1] crossing at (−2 ÷ 3, 0), shading negative lower triangle (−1 ÷ 6 → |−1 ÷ 6| = 1 ÷ 6) and positive upper triangle (25 ÷ 6) summing to 13 ÷ 3."
+              "what_to_make": "Reproduce Fig. 8.9: Line y = 3x + 2 on [−1, 1] crossing at (−2 ÷ 3, 0), shading negative lower triangle (−1 ÷ 6 → |−1 ÷ 6| = 1 ÷ 6) and positive upper triangle (25 ÷ 6) summing to 13 ÷ 3.",
+              "diagram_title": "Signed Area vs Absolute Geometric Area",
+              "what_to_explain": "See how the line dips below zero? We find the intercept, calculate that dip separately, and convert it to a positive area.",
+              "timing_and_cue": "Step 1: Mark the exact x-intercept crossing point first",
+              "easy_analogy": "Walking 2 steps backward then 3 steps forward; your total physical distance walked is 5 steps, not 1!",
+              "mafs_graph_config": {
+                "domain": [
+                  -1,
+                  1
+                ],
+                "range": [
+                  -2,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -0.666,
+                      0
+                    ],
+                    "to": [
+                      -0.666,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Trigonometric Wave Areas (sin x & cos x on [0, 2π])",
@@ -327,7 +447,43 @@
               "search_image_query": "cosine curve shaded area zero to",
               "search_video_query": "area bounded by sin x cos x integration",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 8.10: y = cos x on [0, 2π] with 3 shaded lobes labelled +1 on [0, π÷2], |−2| = 2 on [π÷2, 3π÷2], and +1 on [3π÷2, 2π], totalling 4 sq units."
+              "what_to_make": "Reproduce Fig. 8.10: y = cos x on [0, 2π] with 3 shaded lobes labelled +1 on [0, π÷2], |−2| = 2 on [π÷2, 3π÷2], and +1 on [3π÷2, 2π], totalling 4 sq units.",
+              "diagram_title": "Cosine Wave Lobes on [0, 2π]",
+              "what_to_explain": "The middle lobe dips below the x-axis, so its negative sign must be stripped away to compute true physical area.",
+              "timing_and_cue": "Step 2: Shade each lobe with different colors to track signs",
+              "easy_analogy": "A swing going forward and backward; the total area swept by the rope is always positive.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6.28
+                ],
+                "range": [
+                  -1.5,
+                  1.5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1.57,
+                      0
+                    ],
+                    "to": [
+                      1.57,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      4.71,
+                      0
+                    ],
+                    "to": [
+                      4.71,
+                      0
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Modulus & Piecewise Curve Areas (|x + 3| & x|x|)",
@@ -335,9 +491,40 @@
               "search_image_query": "modulus v graph and x mod",
               "search_video_query": "area under modulus function graph class 12",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Paired shaded plots: Left shows V-graph y = |x + 3| on [−6, 0] (two symmetric triangles of area 4.5 + 4.5 = 9); Right shows S-curve y = x|x| on [−1, 1] (area 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3)."
+              "what_to_make": "Paired shaded plots: Left shows V-graph y = |x + 3| on [−6, 0] (two symmetric triangles of area 4.5 + 4.5 = 9); Right shows S-curve y = x|x| on [−1, 1] (area 1 ÷ 3 + 1 ÷ 3 = 2 ÷ 3).",
+              "diagram_title": "Modulus V-Graph and S-Curve",
+              "what_to_explain": "Modulus functions act like mirrors, bouncing negative y-values straight up into the positive territory.",
+              "timing_and_cue": "Step 3: Split the modulus at its critical turning point",
+              "easy_analogy": "A car speedometer showing only positive speed magnitude regardless of forward or reverse gear.",
+              "mafs_graph_config": {
+                "domain": [
+                  -6,
+                  0
+                ],
+                "range": [
+                  0,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      0
+                    ],
+                    "to": [
+                      -3,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a bank account ledger with both deposits and withdrawals: if you just sum raw numbers without absolute values, losses cancel out your gains! In calculus, area is always positive physical land, so negative parts below the x-axis must be flipped up like turning a debit into a credit.",
+            "simple_rule_of_thumb": "Never let negative areas cancel positive ones; split at x-intercepts and take absolute values.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

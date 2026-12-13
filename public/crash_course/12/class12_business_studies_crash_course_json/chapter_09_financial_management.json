@@ -1,0 +1,1048 @@
+{
+  "course_mode": "crash_course",
+  "board": "CBSE",
+  "class_level": "Class 12",
+  "subject": "Business Studies",
+  "term": "Final-Term",
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Business Studies",
+      "term": "Final-Term",
+      "chapter_number": 9,
+      "chapter_title": "Financial Management",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebs201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 15,
+        "high_yield_tags": [
+          "Meaning, Role & Wealth Maximisation Objective",
+          "Investment (Capital Budgeting) Decision & Factors",
+          "Financing Decision & 7 Determinants",
+          "Dividend Decision & 11 Determinants",
+          "Financial Planning: Meaning, Twin Objectives & Importance",
+          "Capital Structure: Debt-Equity Mix & Financial Leverage",
+          "EBIT-EPS Analysis: Trading on Equity (Favourable vs Unfavourable Leverage)",
+          "14 Factors Affecting Choice of Capital Structure (ICR, DSCR, RoI, Tax, Risk)",
+          "Fixed Capital Management & 8 Determinants",
+          "Working Capital (NWC = CA − CL) & 12 Determinants"
+        ],
+        "summary_60s": [
+          "Business finance is the money required for carrying out business activities, and Financial Management is concerned with optimal procurement and usage of finance to maximise shareholders' wealth (market value of equity shares).",
+          "It revolves around three core decisions: Investment (long-term capital budgeting and short-term working capital), Financing (optimal debt-equity mix balancing cost and financial risk), and Dividend (how much after-tax profit to distribute vs retain).",
+          "Financial planning prepares a 3 to 5 year financial blueprint (starting with a sales forecast) with twin objectives: ensuring availability of funds at the right time and avoiding unnecessary raising of resources.",
+          "Capital structure refers to the mix of owners' funds (equity) and borrowed funds (debt).",
+          "When Return on Investment (RoI) exceeds the cost of debt, using cheaper debt raises Earnings Per Share (EPS) — known as Trading on Equity (favourable financial leverage).",
+          "Finally, Fixed Capital (long-term assets financed by long-term sources) depends on 8 factors, while Working Capital (Net Working Capital = Current Assets − Current Liabilities) balances liquidity and profitability across 12 business determinants."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "State the primary objective of financial management and explain how it is achieved.",
+            "answer": "The primary aim of financial management is to maximise shareholders' wealth, known as the wealth-maximisation concept. It means maximising the current market price of the company's equity shares. It is achieved when the benefit from every financial decision (investment, financing, and dividend) exceeds the cost involved, creating value addition that raises share prices.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for naming wealth maximisation / maximising market value of equity shares; 2 marks for explaining value addition (benefit > cost) across financial decisions."
+          },
+          {
+            "question": "Distinguish between 'Favourable Financial Leverage' and 'Unfavourable Financial Leverage' with reference to RoI and Cost of Debt.",
+            "answer": "Favourable financial leverage occurs when the company's Return on Investment (RoI) is higher than the rate of interest on debt; employing more debt increases Earnings Per Share (EPS), making Trading on Equity profitable. Unfavourable financial leverage occurs when RoI is lower than the cost of debt; employing more debt reduces EPS, making Trading on Equity unadvisable.",
+            "time_limit_sec": 60,
+            "marking_key": "1.5 marks for RoI > Cost of Debt (EPS rises); 1.5 marks for RoI < Cost of Debt (EPS falls)."
+          },
+          {
+            "question": "State the twin objectives of Financial Planning.",
+            "answer": "(1) To ensure availability of funds whenever required: estimating the quantum and timing of funds needed for long-term assets and day-to-day expenses, and specifying possible sources. (2) To see that the firm does not raise resources unnecessarily: avoiding excess funding so resources are not left idle and do not unnecessarily add to cost.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for each twin objective stated accurately."
+          },
+          {
+            "question": "Why are capital budgeting decisions considered crucial and irreversible?",
+            "answer": "Capital budgeting decisions affect the long-term growth, earning capacity, profitability, and competitiveness of a business. They involve huge amounts of funds blocked in long-term fixed assets and influence the overall business risk. Once taken, they cannot be reversed without incurring heavy losses or wasting substantial funds.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark each for long-term growth/earning capacity, huge funds/risk, and irreversibility without heavy loss."
+          },
+          {
+            "question": "A company has high fixed operating costs (high business risk). Should it prefer higher debt or lower debt in its capital structure? Give reason.",
+            "answer": "It should prefer lower debt (more equity). Total risk depends on both business risk (fixed operating costs like rent, insurance, salaries) and financial risk (fixed interest obligations). When business risk is already high, adding high fixed financing charges increases total risk and the chance of default.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for recommending lower debt; 2 marks for linking high fixed operating costs (business risk) to total risk."
+          },
+          {
+            "question": "State the formula for Net Working Capital and explain the trade-off between liquidity and profitability in managing current assets.",
+            "answer": "Net Working Capital (NWC) = Current Assets − Current Liabilities. Current assets provide liquidity to meet short-term payment obligations, but they yield little or low return compared to fixed assets. Insufficient current assets hurt liquidity, while excessive current assets hurt profitability; hence, a balance must be struck.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for NWC formula; 2 marks for explaining liquidity vs profitability trade-off."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Financial Management\"] --> B[\"Module 1: Decisions & Objectives\"]\n  A --> C[\"Module 2: Planning & Capital Structure\"]\n  A --> D[\"Module 3: Fixed & Working Capital\"]\n  B --> B1[\"Investment Decision\"]\n  B --> B2[\"Financing Decision\"]\n  B --> B3[\"Dividend Decision\"]\n  C --> C1[\"Financial Planning\"]\n  C --> C2[\"Capital Structure & Trading on Equity\"]\n  D --> D1[\"Fixed Capital Requirements\"]\n  D --> D2[\"Working Capital Requirements\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1",
+          "title": "Meaning, Role, Objectives & The Three Financial Decisions",
+          "description": "Covers meaning of business finance and financial management (Tata Steel-Corus case), role and importance on financial statements, wealth-maximisation objective, and the three core financial decisions: Investment (Capital Budgeting & Working Capital), Financing (7 determinants), and Dividend (11 determinants).",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Business finance is the money required for carrying out business activities — needed to establish, run, modernise, expand, or diversify a business, and to buy tangible (machinery, buildings) and intangible (trademarks, patents) assets.",
+            "Financial Management is concerned with optimal procurement (comparing costs and risks of sources) as well as effective usage/deployment of finance so that returns exceed procurement cost.",
+            "Financial management directly affects five aspects of financial statements: (i) size and composition of fixed assets, (ii) quantum and break-up of current assets (cash, inventory, receivables), (iii) proportion of long-term vs short-term funds (liquidity vs profitability), (iv) debt-equity break-up of long-term financing, and (v) all Profit and Loss Account items like interest, depreciation, and expenses.",
+            "The primary objective of financial management is Wealth Maximisation — maximising the current market price of equity shares by ensuring every decision creates value addition (benefits exceed costs).",
+            "Investment Decision relates to how a firm's scarce funds are invested in different assets: long-term investment decisions are called Capital Budgeting decisions (affecting long-term earning capacity and irreversible except at huge cost), while short-term investment decisions are Working Capital decisions (cash, inventory, receivables).",
+            "Three factors affecting Capital Budgeting Decision: (a) Cash flows of the project, (b) Rate of return (expected return and risk), and (c) Investment criteria involved (capital budgeting techniques).",
+            "Financing Decision concerns the quantum of finance to be raised from various long-term sources — shareholders' funds (equity capital, retained earnings) vs borrowed funds (debentures, debt) — determining overall cost of capital and financial risk.",
+            "Debt is the cheapest source because interest is a tax-deductible expense, whereas dividends are paid out of after-tax profits; however, debt carries obligatory interest and principal repayment (financial risk).",
+            "Seven factors affecting Financing Decision: (a) Cost, (b) Risk, (c) Floatation costs, (d) Cash flow position, (e) Fixed operating costs, (f) Control considerations, and (g) State of capital market.",
+            "Dividend Decision determines how much after-tax profit is distributed to shareholders as dividend vs retained in the business to finance future growth.",
+            "Eleven factors affecting Dividend Decision: Amount of earnings, Stability of earnings, Stability of dividends, Growth opportunities, Cash flow position, Shareholders' preference, Taxation policy, Stock market reaction, Access to capital market, Legal constraints (Companies Act), and Contractual constraints (loan covenants)."
+          ],
+          "subtopics": [
+            "9.1 Introduction (Tata Steel-Corus Case) & Meaning of Business Finance",
+            "9.2 Financial Management: Meaning & Importance (Impact on Financial Statements)",
+            "9.3 Objectives of Financial Management (Wealth Maximisation Concept)",
+            "9.4 Investment Decision & Factors Affecting Capital Budgeting Decision",
+            "9.5 Financing Decision & Factors Affecting Financing Decisions",
+            "9.6 Dividend Decision & Factors Affecting Dividend Decision"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Business Finance",
+              "definition": "Money required for carrying out business activities is called business finance.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Financial Management",
+              "definition": "Financial Management is concerned with optimal procurement as well as the usage of finance.",
+              "si_units": "Monetary units (₹) and Percentage (%)"
+            },
+            {
+              "concept": "Wealth-Maximisation Concept",
+              "definition": "The primary aim of financial management is to maximise shareholders' wealth, which means maximisation of the market value of equity shares.",
+              "si_units": "Share price in ₹"
+            },
+            {
+              "concept": "Capital Budgeting Decision",
+              "definition": "A long-term investment decision involving committing finance on a long-term basis (e.g., new machine, fixed asset, or new branch) which is irreversible except at a huge cost.",
+              "si_units": "Monetary units (₹) and Rate of Return (%)"
+            },
+            {
+              "concept": "Floatation Cost",
+              "definition": "The cost incurred in the process of raising funds from external sources (such as public issue of shares or debentures).",
+              "si_units": "Monetary units (₹) or Percentage (%)"
+            },
+            {
+              "concept": "Financial Risk (under Financing Decision)",
+              "definition": "The risk of default on obligatory payment of interest and repayment of borrowed funds at a fixed time.",
+              "si_units": "Qualitative risk / Ratio"
+            },
+            {
+              "concept": "Dividend",
+              "definition": "That portion of profit after tax which is distributed to shareholders.",
+              "si_units": "₹ per share or Percentage (%)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Profit Maximisation with Wealth Maximisation: NCERT specifies that the primary objective of financial management is maximising shareholders' wealth (market price of equity shares), not merely accounting profit.",
+            "Assuming equity capital is cheaper than debt because dividend is not compulsory: Debt is cheaper than equity because lenders face lower risk (assured return) and interest is tax-deductible, whereas dividends are paid out of after-tax profit.",
+            "Thinking companies with high accounting profits can always pay high dividends: Dividend payment involves a cash outflow, so a profitable company short on cash cannot declare high dividends; growth companies also retain more profits instead of paying high dividends.",
+            "Assuming higher fixed operating costs allow higher debt: High fixed operating costs (rent, insurance, salaries) mean high business risk, so the firm must reduce fixed financing costs by using lower debt."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Introduction Case Study",
+              "pdf_page": 1,
+              "exact_heading": "When Tata Steel Acquired Corus",
+              "problem": "Tata Steel acquired Corus in 2007 in a deal worth $12 billion (arranged around ₹36,500 crores). Tata Steel raised over $8 billion in debt, Tata Sons Ltd. invested $1 billion in preference shares alongside an equal amount from Tata Steel, and the rest came from internal accruals and equity/debt mix. Identify the three broad financial decisions illustrated in this acquisition.",
+              "given": "Deal size = $12 billion (≈ ₹36,500 crores); Debt raised > $8 billion; Preference shares = $2 billion ($1 billion Tata Sons + $1 billion Tata Steel); Balance from internal accruals.",
+              "formula": "Total Acquisition Financing = Borrowed Funds (Debt) + Owners' Funds (Preference Share Capital + Internal Accruals/Retained Earnings)",
+              "substitution": "Financing mix = Debt (> $8B) + Preference Shares ($2B) + Internal Accruals/Equity (balance up to $12B)",
+              "calculation": "Decision 1: Acquiring Corus (long-term asset/expansion) → Investment (Capital Budgeting) Decision. Decision 2: Raising > $8B debt vs preference shares vs equity → Financing Decision. Decision 3: Using internal accruals (retained earnings) rather than distributing all profits → Dividend Decision.",
+              "finalAnswer": "All three financial decisions are involved: Investment Decision (acquiring Corus), Financing Decision (debt-equity mix affecting capital structure), and Dividend Decision (use of internal accruals).",
+              "unit": "USD / ₹ crores",
+              "visual_cue": "Total Deal ($12B) → Debt (> $8B) + Preference Shares ($2B) + Internal Accruals (Retained Earnings)"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Factors affecting Capital Budgeting Decision",
+              "pdf_page": 6,
+              "exact_heading": "(b) The rate of return",
+              "problem": "A company has two mutually exclusive investment proposals, Project A and Project B, with the same level of risk. Project A offers an expected rate of return of 10% and Project B offers an expected rate of return of 12%. Which project should be selected under normal circumstances, and which objective of financial management does this serve?",
+              "given": "Rate of return of Project A = 10%; Rate of return of Project B = 12%; Risk level = Same for both projects.",
+              "formula": "Selection Criterion (equal risk) = Project with higher expected Rate of Return",
+              "substitution": "Compare Rate of Return: 12% (Project B) vs 10% (Project A)",
+              "calculation": "12% > 10% (excess return = 12% − 10% = 2% at identical risk)",
+              "finalAnswer": "Project B (12% rate of return) should be selected. This serves the Wealth-Maximisation objective by choosing the alternative that adds greater value to shareholders' wealth.",
+              "unit": "%",
+              "visual_cue": "Same Risk: Project A (10%) vs Project B (12%) → Select Project B (+2% extra return)"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Financing Decision & Tax Rate",
+              "pdf_page": 17,
+              "exact_heading": "6. Tax Rate",
+              "problem": "A company borrows debt at an interest rate of 10% p.a. If the corporate tax rate is 30%, calculate the effective after-tax cost of debt and explain why debt is considered cheaper than equity.",
+              "given": "Pre-tax cost of debt (interest rate) = 10% p.a.; Tax rate = 30% (0.30).",
+              "formula": "After-tax Cost of Debt = Pre-tax Interest Rate × (1 − Tax Rate)",
+              "substitution": "After-tax Cost of Debt = 10% × (1 − 0.30)",
+              "calculation": "10% × 0.70 = 7% (Tax shield = 10% × 0.30 = 3%)",
+              "finalAnswer": "The effective after-tax cost of debt is 7% p.a. Debt is cheaper than equity because lenders' risk is lower and interest paid on debt is a tax-deductible expense, whereas dividends are paid out of after-tax profits.",
+              "unit": "%",
+              "visual_cue": "10% Interest − 3% Tax Saving (30% of 10%) = 7% Effective Cost of Debt"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What are the main objectives of financial management? Briefly explain. (NCERT Short Answer Q3)",
+              "answer": "The primary objective of financial management is Wealth Maximisation — maximising the wealth of owners of the company, i.e., the shareholders, by maximising the current market price of equity shares. Every financial decision (investment, financing, dividend) must ensure that benefits exceed costs so that value addition occurs, driving up share prices. Supporting aims include reducing the cost of funds procured, keeping financial risk under control, ensuring availability of adequate funds when needed, and avoiding idle finance.",
+              "marking_key": "1.5 marks for Wealth Maximisation (maximising market price of equity shares); 1.5 marks for value addition (benefits > costs) and supporting operational aims."
+            },
+            {
+              "question": "Financial management is based on three broad financial decisions. What are these? (NCERT Short Answer Q4)",
+              "answer": "(1) Investment Decision: Relates to how a firm's scarce funds are invested in long-term fixed assets (capital budgeting decisions) and short-term current assets (working capital decisions). (2) Financing Decision: Relates to the quantum of finance to be raised from various long-term sources (shareholders' funds vs borrowed funds), determining cost of capital and financial risk. (3) Dividend Decision: Relates to how much of after-tax profit should be distributed to shareholders as dividend and how much should be retained in the business.",
+              "marking_key": "1 mark for each of the three decisions clearly explained."
+            },
+            {
+              "question": "'A capital budgeting decision is capable of changing the financial fortunes of a business.' Do you agree? Give reasons for your answer. (NCERT Long Answer Q3)",
+              "answer": "Yes, I agree. Capital budgeting (long-term investment) decisions are crucial because: (1) Long-term growth and profitability: They determine the firm's future earning capacity, asset size, and competitiveness. (2) Huge funds involved: Substantial capital is blocked in long-term projects, requiring detailed evaluation of cash flows, rate of return, and financing sources. (3) High risk: Since returns span the long term, they affect the overall business risk complexion. (4) Irreversible decisions: Once taken, they cannot be reversed without incurring heavy losses.",
+              "marking_key": "1 mark for agreement; 1 mark each for four reasons (long-term growth, huge funds, risk involved, irreversibility)."
+            },
+            {
+              "question": "Explain the factors affecting dividend decision. (NCERT Long Answer Q4)",
+              "answer": "Key factors affecting dividend decision include: (1) Amount of earnings (paid out of current/past earnings); (2) Stability of earnings (stable earnings allow higher dividends); (3) Stability of dividends (companies avoid changing dividend per share for temporary earnings shifts); (4) Growth opportunities (growth firms retain more and pay lower dividends); (5) Cash flow position (adequate cash is needed for outflow); (6) Shareholders' preference (regular income expectation); (7) Taxation policy (tax treatment of dividends vs capital gains); (8) Stock market reaction (dividend hikes act as positive news); (9) Access to capital market (large firms rely less on retained earnings); (10) Legal constraints (Companies Act provisions); and (11) Contractual constraints (lender restrictions).",
+              "marking_key": "1 mark per explained factor (any 6 factors for a 6-mark question)."
+            },
+            {
+              "question": "'There is no restriction on payment of dividend by a company.' Comment. (NCERT Short Answer Q7b)",
+              "answer": "The statement is incorrect. Companies face both Legal Constraints and Contractual Constraints on dividend payouts. Under Legal Constraints, certain provisions of the Companies Act place restrictions on payouts as dividend which must be adhered to. Under Contractual Constraints, lenders sometimes impose restrictions on future dividend payments in loan agreements, and companies must ensure dividends do not violate those terms.",
+              "marking_key": "1 mark for refuting the statement; 1 mark each for Legal Constraints and Contractual Constraints."
+            }
+          ],
+          "success_criteria": [
+            "Explain the meaning of business finance, financial management, and the five ways financial management affects financial statements.",
+            "Define Wealth Maximisation and link it to market value of equity shares and value-adding decisions.",
+            "Distinguish Investment, Financing, and Dividend decisions and list the NCERT factors affecting each."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a smart restaurant owner must carefully choose whether to buy a massive new pizza oven (Investment), take a bank loan or bring in partners (Financing), and how much profit to take home versus reinvest in the kitchen (Dividend), a business manager juggles these exact three choices. If you mismanage them, your financial kitchen runs out of gas.",
+            "simple_rule_of_thumb": "Every rupee must earn more than its cost, maximizing the owner's share value.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Business finance is the money required for carrying out business activities — needed to establish, run, modernise, expand, or diversify a business, and to buy tangible (machinery, buildings) and intangible (trademarks, patents) assets.",
+              "diagram_title": "Role of Business Finance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Business Finance Required\"] --> B[\"Establish & Run\"]\n  A --> C[\"Modernise & Expand\"]\n  B --> D[\"Tangible Assets: Machinery, Buildings\"]\n  C --> E[\"Intangible Assets: Patents, Trademarks\"]",
+              "what_to_explain": "Notice how finance acts as the lifeblood circulating through both physical buildings and invisible brand patents.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like fuel required to start and drive a car across long distances.",
+              "search_image_query": "business finance assets",
+              "search_video_query": "animated short video business finance basics"
+            },
+            {
+              "concept_title": "Financial Management is concerned with optimal procurement (comparing costs and risks of sources) as well as effective usage/deployment of finance so that returns exceed procurement cost.",
+              "diagram_title": "Procurement and Usage Dual Axis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Procurement of Funds\"] -->|Min Cost & Risk| B[\"Financial Management\"]\n  B -->|Max Return| C[\"Effective Usage & Deployment\"]",
+              "what_to_explain": "We procure at the lowest possible cost and deploy where returns beat that cost.",
+              "timing_and_cue": "Step 1: Highlight the dual balance of borrowing cheap and earning high.",
+              "easy_analogy": "Buying bulk wholesale items cheap and selling at a profitable retail price.",
+              "search_image_query": "financial management balance",
+              "search_video_query": "animated short video financial management procurement"
+            },
+            {
+              "concept_title": "Financial management directly affects five aspects of financial statements: (i) size and composition of fixed assets, (ii) quantum and break-up of current assets (cash, inventory, receivables), (iii) proportion of long-term vs short-term funds (liquidity vs profitability), (iv) debt-equity break-up of long-term financing, and (v) all Profit and Loss Account items like interest, depreciation, and expenses.",
+              "diagram_title": "Impact on Financial Statements",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Aspect | Financial Statement Impact\nFixed Assets | Size & composition of machinery and buildings\nCurrent Assets | Quantum of cash, inventory, and debtors\nFund Proportion | Mix of long-term vs short-term funds\nDebt-Equity | Ratio of borrowed funds vs shareholders' funds\nP&L Items | Interest, depreciation, and operating expenses",
+              "what_to_explain": "Every single line on the Balance Sheet and P&L is touched by financial decisions.",
+              "timing_and_cue": "Step 1: Walk through balance sheet components one by one.",
+              "easy_analogy": "Like a doctor's report showing the health of different organs in the body.",
+              "search_image_query": "balance sheet financial statements",
+              "search_video_query": "animated short video financial statements impact"
+            },
+            {
+              "concept_title": "The primary objective of financial management is Wealth Maximisation — maximising the current market price of equity shares by ensuring every decision creates value addition (benefits exceed costs).",
+              "diagram_title": "Wealth Maximisation Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Financial Decisions\"] --> B[\"Value Creation\"]\n  B --> C[\"Higher Earnings & Dividends\"]\n  C --> D[\"Max Market Price of Shares\"]",
+              "what_to_explain": "Share price is the ultimate scorecard of good financial management.",
+              "timing_and_cue": "Step 1: Emphasize market price over mere profit.",
+              "easy_analogy": "Like increasing the resale market value of your house through smart renovation.",
+              "search_image_query": "wealth maximisation share price",
+              "search_video_query": "animated short video wealth maximisation objective"
+            },
+            {
+              "concept_title": "Investment Decision relates to how a firm's scarce funds are invested in different assets: long-term investment decisions are called Capital Budgeting decisions (affecting long-term earning capacity and irreversible except at huge cost), while short-term investment decisions are Working Capital decisions (cash, inventory, receivables).",
+              "diagram_title": "Investment Decision Split",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Investment Decision\"] --> B[\"Capital Budgeting: Long-Term\"]\n  A --> C[\"Working Capital: Short-Term\"]\n  B --> D[\"Plant, Machinery, Irreversible\"]\n  C --> E[\"Cash, Inventory, Debtors\"]",
+              "what_to_explain": "Long-term is setting up the factory; short-term is keeping daily cash flowing.",
+              "timing_and_cue": "Step 1: Contrast long-term permanence with short-term liquidity.",
+              "easy_analogy": "Buying a permanent refrigerator vs buying daily vegetables for cooking.",
+              "search_image_query": "capital budgeting investment decision",
+              "search_video_query": "animated short video investment decision types"
+            },
+            {
+              "concept_title": "Three factors affecting Capital Budgeting Decision: (a) Cash flows of the project, (b) Rate of return (expected return and risk), and (c) Investment criteria involved (capital budgeting techniques).",
+              "diagram_title": "Capital Budgeting Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Capital Budgeting Factors\"] --> B[\"Cash Flows of the Project\"]\n  A --> C[\"Rate of Return & Risk\"]\n  A --> D[\"Investment Criteria Techniques\"]",
+              "what_to_explain": "We check cash inflow timelines, expected percentage returns, and calculation models.",
+              "timing_and_cue": "Step 1: List the core three filters for big projects.",
+              "easy_analogy": "Evaluating whether buying a commercial delivery truck will pay for itself in cash inflows.",
+              "search_image_query": "capital budgeting factors",
+              "search_video_query": "animated short video capital budgeting factors"
+            },
+            {
+              "concept_title": "Financing Decision concerns the quantum of finance to be raised from various long-term sources — shareholders' funds (equity capital, retained earnings) vs borrowed funds (debentures, debt) — determining overall cost of capital and financial risk.",
+              "diagram_title": "Financing Decision Mix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Source Category | Examples | Risk & Cost Profile\nShareholders' Funds | Equity Capital, Retained Earnings | Higher cost, zero repayment risk\nBorrowed Funds | Debentures, Long-term Loans | Lower cost (tax shield), mandatory risk",
+              "what_to_explain": "We must strike a balance between safe equity and cheap debt.",
+              "timing_and_cue": "Step 1: Compare owners vs lenders.",
+              "easy_analogy": "Choosing between borrowing money from a bank with interest vs taking partners into your family shop.",
+              "search_image_query": "debt equity financing decision",
+              "search_video_query": "animated short video financing decision debt equity"
+            },
+            {
+              "concept_title": "Debt is the cheapest source because interest is a tax-deductible expense, whereas dividends are paid out of after-tax profits; however, debt carries obligatory interest and principal repayment (financial risk).",
+              "diagram_title": "Debt Tax Shield vs Financial Risk",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Using Debt\"] --> B[\"Advantage: Tax Deductible Interest (Cheaper)\"]\n  A --> C[\"Risk: Obligatory Repayment & Interest (Financial Risk)\"]",
+              "what_to_explain": "Debt saves tax but creates default pressure if profits drop.",
+              "timing_and_cue": "Step 1: Point out the double-edged nature of debt.",
+              "easy_analogy": "Taking a home loan gives tax rebates, but missing EMIs leads to bank notice.",
+              "search_image_query": "debt tax shield financial risk",
+              "search_video_query": "animated short video debt tax shield"
+            },
+            {
+              "concept_title": "Seven factors affecting Financing Decision: (a) Cost, (b) Risk, (c) Floatation costs, (d) Cash flow position, (e) Fixed operating costs, (f) Control considerations, and (g) State of capital market.",
+              "diagram_title": "Seven Financing Factors",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Factor | Core Consideration\nCost & Risk | Cheaper sources preferred, but risk limits debt\nFloatation Costs | High issue expenses discourage public equity/debt\nCash Flow & Fixed Operating Costs | Strong cash flows support high debt\nControl & Market State | Equity dilutes control; bull markets favour equity",
+              "what_to_explain": "These seven checkpoints determine whether we issue shares or take loans.",
+              "timing_and_cue": "Step 1: Summarize the checklist for raising capital.",
+              "easy_analogy": "Checking your bank balance, loan rates, and market conditions before taking a personal loan.",
+              "search_image_query": "factors affecting financing decision",
+              "search_video_query": "animated short video financing decision factors"
+            },
+            {
+              "concept_title": "Dividend Decision determines how much after-tax profit is distributed to shareholders as dividend vs retained in the business to finance future growth.",
+              "diagram_title": "Dividend vs Retention Split",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"After-Tax Profit\"] --> B[\"Distributed as Dividend (Immediate Return)\"]\n  A --> C[\"Retained Earnings (Reinvestment for Growth)\"]",
+              "what_to_explain": "Every rupee given out as dividend cannot be reinvested inside the firm.",
+              "timing_and_cue": "Step 1: Show the fork in the road for net profits.",
+              "easy_analogy": "Deciding how much of your monthly salary to spend immediately vs put into a savings fixed deposit.",
+              "search_image_query": "dividend decision retained earnings",
+              "search_video_query": "animated short video dividend decision"
+            },
+            {
+              "concept_title": "Eleven factors affecting Dividend Decision: Amount of earnings, Stability of earnings, Stability of dividends, Growth opportunities, Cash flow position, Shareholders' preference, Taxation policy, Stock market reaction, Access to capital market, Legal constraints (Companies Act), and Contractual constraints (loan covenants).",
+              "diagram_title": "Eleven Dividend Determinants",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Key Determinants\nEarnings & Stability | High and stable earnings permit higher dividends\nGrowth & Cash | More growth projects mean higher retention needed\nPreferences & Rules | Shareholder preference, legal rules, and loan covenants",
+              "what_to_explain": "Stable companies pay steady dividends; high-growth startups retain all earnings.",
+              "timing_and_cue": "Step 1: Group the 11 factors into logical buckets.",
+              "easy_analogy": "Deciding festival bonuses based on yearly profits and upcoming family expenses.",
+              "search_image_query": "factors affecting dividend decision",
+              "search_video_query": "animated short video dividend factors"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2",
+          "title": "Financial Planning, Capital Structure & Trading on Equity (EBIT-EPS)",
+          "description": "Covers meaning, twin objectives, horizon, and importance of Financial Planning; Capital Structure and financial leverage; complete EBIT-EPS analysis (Examples I and II) showing favourable vs unfavourable financial leverage (Trading on Equity); and all 14 factors affecting choice of capital structure.",
+          "estimated_minutes": 55,
+          "key_concepts": [
+            "Financial planning is the preparation of a financial blueprint of an organisation's future operations to ensure enough funds are available at the right time.",
+            "Financial planning is NOT a substitute for financial management: financial management chooses the best investment/financing alternatives to maximise wealth, whereas financial planning focuses on fund requirements, timing, and smooth operations.",
+            "Twin objectives of financial planning: (a) To ensure availability of funds whenever required (quantum, timing, and sources), and (b) To see that the firm does not raise resources unnecessarily (avoiding idle funds and extra cost).",
+            "Long-term financial planning is typically done for 3 to 5 years (focusing on capital expenditure), while short-term plans for 1 year or less are called budgets. Financial planning usually begins with a sales forecast.",
+            "Importance of financial planning (7 points): forecasting alternative business situations, avoiding business shocks and surprises, coordinating business functions (sales and production), reducing waste/duplication/gaps, linking present with future, linking investment and financing decisions continuously, and easing performance evaluation.",
+            "Capital structure refers to the mix between owners' funds (equity) and borrowed funds (debt), measured as Debt ÷ Equity or Debt ÷ (Debt + Equity) — also called Financial Leverage.",
+            "An optimal capital structure is the debt-equity mix that maximises shareholders' wealth (increases the value of the equity share) by optimising the risk-return trade-off.",
+            "Trading on Equity refers to the increase in profit earned by equity shareholders (higher EPS) due to the presence of fixed financial charges like interest.",
+            "EBIT-EPS Rule: When Return on Investment (RoI) > Cost of Debt, financial leverage is favourable and higher debt increases EPS; when RoI < Cost of Debt, financial leverage is unfavourable and higher debt reduces EPS.",
+            "Even with favourable financial leverage, reckless use of debt increases financial risk and raises the cost of equity, which can depress share prices beyond a point.",
+            "14 Factors affecting Capital Structure: Cash Flow Position, Interest Coverage Ratio (ICR = EBIT ÷ Interest), Debt Service Coverage Ratio (DSCR), Return on Investment (RoI), Cost of Debt, Tax Rate, Cost of Equity, Floatation Costs, Risk Consideration (Business Risk + Financial Risk), Flexibility, Control, Regulatory Framework (SEBI/bank norms), Stock Market Conditions (bullish vs bearish), and Capital Structure of other companies (industry norms)."
+          ],
+          "subtopics": [
+            "9.7 Financial Planning: Meaning, Twin Objectives, Horizon & Importance",
+            "9.8 Capital Structure: Meaning, Financial Risk & Financial Leverage",
+            "9.9 EBIT-EPS Analysis & Trading on Equity (Favourable vs Unfavourable Leverage)",
+            "9.10 Factors Affecting Choice of Capital Structure (14 Determinants)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Financial Planning",
+              "definition": "The preparation of a financial blueprint of an organisation's future operations; the process of estimating the fund requirement of a business and specifying the sources of funds.",
+              "si_units": "Monetary units (₹) and Time (years)"
+            },
+            {
+              "concept": "Budgets",
+              "definition": "Short-term financial plans made for periods of one year or less, containing a detailed plan of action.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Capital Structure",
+              "definition": "The mix between owners' funds (equity) and borrowed funds (debt), calculated as Debt ÷ Equity or Debt ÷ (Debt + Equity).",
+              "si_units": "Ratio or Percentage (%)"
+            },
+            {
+              "concept": "Financial Risk (under Capital Structure)",
+              "definition": "The chance that a firm would fail to meet its fixed financial payment obligations (interest payment, preference dividend, and repayment obligations).",
+              "si_units": "Qualitative risk / Ratio"
+            },
+            {
+              "concept": "Financial Leverage",
+              "definition": "The proportion of debt in the overall capital, computed as D ÷ E or D ÷ (D + E), where D is Debt and E is Equity.",
+              "si_units": "Ratio or Percentage (%)"
+            },
+            {
+              "concept": "Trading on Equity",
+              "definition": "The increase in profit earned by the equity shareholders due to the presence of fixed financial charges like interest.",
+              "si_units": "EPS in ₹ per share"
+            },
+            {
+              "concept": "Interest Coverage Ratio (ICR)",
+              "definition": "The number of times earnings before interest and taxes (EBIT) of a company covers the interest obligation: ICR = EBIT ÷ Interest.",
+              "si_units": "Times (ratio)"
+            },
+            {
+              "concept": "Debt Service Coverage Ratio (DSCR)",
+              "definition": "Comparison of cash profits generated by operations with total cash required for servicing debt and preference share capital: (Profit after tax + Depreciation + Interest + Non-cash expenses) ÷ (Preference Dividend + Interest + Repayment obligation).",
+              "si_units": "Times (ratio)"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating Financial Planning as synonymous with Financial Management: Financial planning is only a blueprint for fund availability and timing; financial management selects the best investment/financing options to maximise wealth.",
+            "Assuming Trading on Equity always increases EPS: Trading on Equity increases EPS ONLY when RoI exceeds the cost of debt (favourable leverage). When RoI is less than the cost of debt (as in Example II), debt reduces EPS.",
+            "Thinking a high Interest Coverage Ratio (ICR) alone guarantees debt servicing safety: NCERT warns that ICR is not adequate by itself because a firm may have high EBIT yet low cash balance, and principal repayment obligations also matter (which DSCR captures).",
+            "Following industry debt-equity norms blindly: If a firm's own business risk (fixed operating costs) is higher than peers, it cannot afford the same financial risk and must use lower debt."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Example I",
+              "pdf_page": 14,
+              "exact_heading": "Example I (Company X Ltd. — EBIT-EPS Analysis)",
+              "problem": "Company X Ltd. uses total funds of ₹30,00,000 and earns EBIT of ₹4,00,000. Interest rate on debt is 10% p.a. and tax rate is 30%. Face value per equity share is ₹10. Compute EPS under three capital structures: Situation I (Debt = Nil), Situation II (Debt = ₹10,00,000), and Situation III (Debt = ₹20,00,000). Identify the type of financial leverage.",
+              "given": "Total Funds = ₹30,00,000; EBIT = ₹4,00,000; Interest Rate = 10% p.a.; Tax Rate = 30%; Share face value = ₹10. Debt: Situation I = Nil, Situation II = ₹10,00,000, Situation III = ₹20,00,000.",
+              "formula": "RoI = (EBIT ÷ Total Investment) × 100; EBT = EBIT − Interest; EAT = EBT × (1 − Tax Rate); No. of Equity Shares = (Total Funds − Debt) ÷ ₹10; EPS = EAT ÷ No. of Equity Shares",
+              "substitution": "RoI = (₹4,00,000 ÷ ₹30,00,000) × 100 = 13.33%. Sit I: Shares = 3,00,000, Int = ₹0; Sit II: Shares = 2,00,000, Int = 10% of ₹10,00,000 = ₹1,00,000; Sit III: Shares = 1,00,000, Int = 10% of ₹20,00,000 = ₹2,00,000.",
+              "calculation": "Sit I: EBT = ₹4,00,000 − ₹0 = ₹4,00,000; Tax (30%) = ₹1,20,000; EAT = ₹2,80,000; EPS = ₹2,80,000 ÷ 3,00,000 = ₹0.93. Sit II: EBT = ₹4,00,000 − ₹1,00,000 = ₹3,00,000; Tax (30%) = ₹90,000; EAT = ₹2,10,000; EPS = ₹2,10,000 ÷ 2,00,000 = ₹1.05. Sit III: EBT = ₹4,00,000 − ₹2,00,000 = ₹2,00,000; Tax (30%) = ₹60,000; EAT = ₹1,40,000; EPS = ₹1,40,000 ÷ 1,00,000 = ₹1.40.",
+              "finalAnswer": "EPS rises from ₹0.93 (Situation I) to ₹1.05 (Situation II) to ₹1.40 (Situation III). Since RoI (13.33%) > Cost of Debt (10%), this is Favourable Financial Leverage (Trading on Equity works).",
+              "unit": "₹ per share",
+              "visual_cue": "RoI 13.33% > Debt 10% → EPS rises: ₹0.93 (0 Debt) → ₹1.05 (₹10L Debt) → ₹1.40 (₹20L Debt)"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Example II",
+              "pdf_page": 15,
+              "exact_heading": "Example II (Company Y Ltd. — EBIT-EPS Analysis)",
+              "problem": "Company Y Ltd. has total funds of ₹30,00,000, debt interest rate 10% p.a., tax rate 30%, and equity shares of ₹10 each, but earns EBIT of only ₹2,00,000. Compute EPS across Situation I (Debt = Nil), Situation II (Debt = ₹10,00,000), and Situation III (Debt = ₹20,00,000). State whether Trading on Equity is advisable.",
+              "given": "Total Funds = ₹30,00,000; EBIT = ₹2,00,000; Interest Rate = 10% p.a.; Tax Rate = 30%; Share face value = ₹10. Debt: Situation I = Nil, Situation II = ₹10,00,000, Situation III = ₹20,00,000.",
+              "formula": "RoI = (EBIT ÷ Total Investment) × 100; EBT = EBIT − Interest; EAT = EBT × (1 − Tax Rate); EPS = EAT ÷ No. of Equity Shares",
+              "substitution": "RoI = (₹2,00,000 ÷ ₹30,00,000) × 100 = 6.67%. Sit I: Shares = 3,00,000, Int = ₹0; Sit II: Shares = 2,00,000, Int = ₹1,00,000; Sit III: Shares = 1,00,000, Int = ₹2,00,000.",
+              "calculation": "Sit I: EBT = ₹2,00,000; Tax (30%) = ₹60,000; EAT = ₹1,40,000; EPS = ₹1,40,000 ÷ 3,00,000 = ₹0.47. Sit II: EBT = ₹2,00,000 − ₹1,00,000 = ₹1,00,000; Tax (30%) = ₹30,000; EAT = ₹70,000; EPS = ₹70,000 ÷ 2,00,000 = ₹0.35. Sit III: EBT = ₹2,00,000 − ₹2,00,000 = ₹0; Tax = ₹0; EAT = ₹0; EPS = Nil (₹0.00).",
+              "finalAnswer": "EPS falls from ₹0.47 (Situation I) to ₹0.35 (Situation II) to Nil (Situation III). Since RoI (6.67%) < Cost of Debt (10%), this is Unfavourable Financial Leverage; Trading on Equity is clearly unadvisable.",
+              "unit": "₹ per share",
+              "visual_cue": "RoI 6.67% < Debt 10% → EPS falls: ₹0.47 (0 Debt) → ₹0.35 (₹10L Debt) → ₹0.00 (₹20L Debt)"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Short Answer Q5",
+              "pdf_page": 25,
+              "exact_heading": "EXERCISES — Short Answer Type Q5 (Sunrises Ltd.)",
+              "problem": "Sunrises Ltd., dealing in readymade garments, needs additional ₹80,00,000 for replacing machines with modern machinery of higher production capacity. The company wishes to raise the funds by issuing debentures at an estimated cost of 10%. Previous year's EBIT was ₹8,00,000 and total capital investment was ₹1,00,00,000. Suggest whether issuing debentures is a rational decision.",
+              "given": "EBIT = ₹8,00,000; Total Capital Investment = ₹1,00,00,000; Additional Debt Needed = ₹80,00,000; Cost of Debt = 10%.",
+              "formula": "Return on Investment (RoI) = (EBIT ÷ Total Capital Investment) × 100",
+              "substitution": "RoI = (₹8,00,000 ÷ ₹1,00,00,000) × 100",
+              "calculation": "RoI = 0.08 × 100 = 8%. Comparing RoI (8%) with Cost of Debt (10%): 8% < 10%.",
+              "finalAnswer": "No, issuing debentures is not a rational decision because the Cost of Debt (10%) is higher than the company's Return on Investment (8%), which will result in unfavourable financial leverage and reduce EPS.",
+              "unit": "%",
+              "visual_cue": "RoI = 8% vs Cost of Debt = 10% → Cost of Debt > RoI → Reject Debenture Issue"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Capital Structure Factors 2 & 3",
+              "pdf_page": 16,
+              "exact_heading": "2. Interest Coverage Ratio (ICR) & 3. Debt Service Coverage Ratio (DSCR)",
+              "problem": "Using Company X Ltd.'s Situation II data (EBIT = ₹4,00,000, Interest = ₹1,00,000, EAT = ₹2,10,000), suppose the company also has annual Depreciation of ₹50,000, Preference Dividend of ₹0, and annual Debt Repayment Obligation of ₹1,00,000. Compute ICR and DSCR.",
+              "given": "EBIT = ₹4,00,000; Interest = ₹1,00,000; Profit after tax (EAT) = ₹2,10,000; Depreciation = ₹50,000; Non-cash expenses = ₹0; Preference Dividend = ₹0; Repayment obligation = ₹1,00,000.",
+              "formula": "ICR = EBIT ÷ Interest; DSCR = (Profit after tax + Depreciation + Interest + Non-cash expenses) ÷ (Preference Dividend + Interest + Repayment obligation)",
+              "substitution": "ICR = ₹4,00,000 ÷ ₹1,00,000; DSCR = (₹2,10,000 + ₹50,000 + ₹1,00,000 + ₹0) ÷ (₹0 + ₹1,00,000 + ₹1,00,000)",
+              "calculation": "ICR = 4 times; DSCR Numerator = ₹3,60,000; DSCR Denominator = ₹2,00,000; DSCR = ₹3,60,000 ÷ ₹2,00,000 = 1.8 times",
+              "finalAnswer": "ICR = 4 times; DSCR = 1.8 times. Higher ICR and DSCR indicate stronger ability to meet cash commitments and greater capacity to employ debt.",
+              "unit": "times",
+              "visual_cue": "ICR = 4 times (interest cover only) vs DSCR = 1.8 times (interest + principal repayment cover)"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is meant by capital structure? (NCERT Very Short Answer Q1)",
+              "answer": "Capital structure refers to the mix between owners' funds (equity) and borrowed funds (debt). It is calculated as Debt ÷ Equity or as the proportion of debt in total capital: Debt ÷ (Debt + Equity).",
+              "marking_key": "1 mark for definition of mix between owners' and borrowed funds (or formula)."
+            },
+            {
+              "question": "State the two objectives of financial planning. (NCERT Very Short Answer Q2)",
+              "answer": "(1) To ensure availability of funds whenever required (estimating quantum, timing, and sources). (2) To see that the firm does not raise resources unnecessarily (avoiding excess/idle funds and extra cost).",
+              "marking_key": "0.5 mark for each objective."
+            },
+            {
+              "question": "Name the concept of financial management which increases the return to equity shareholders due to the presence of fixed financial charges. (NCERT Very Short Answer Q3)",
+              "answer": "Trading on Equity.",
+              "marking_key": "1 mark for naming Trading on Equity."
+            },
+            {
+              "question": "What is financial risk? Why does it arise? (NCERT Short Answer Q1)",
+              "answer": "Financial risk is the chance that a firm would fail to meet its fixed financial payment obligations. It arises due to the use of debt (borrowed funds) in the capital structure, because payment of interest, preference dividend, and repayment of principal at maturity are obligatory regardless of profit.",
+              "marking_key": "1.5 marks for definition; 1.5 marks for explaining obligatory debt servicing."
+            },
+            {
+              "question": "Aval Ltd. decided to venture into leather goods requiring specialised machinery. Finance Manager Prabhu prepared a financial blueprint of future operations to estimate the amount and timing of funds needed, and collected profit estimates to assess internal vs external sources. Identify the financial concept and state its objectives. (NCERT Short Answer Q7a)",
+              "answer": "The financial concept is Financial Planning. Its twin objectives are: (1) To ensure availability of funds whenever required (estimating quantum, timing, and sources of funds), and (2) To see that the firm does not raise resources unnecessarily (preventing idle surplus funds and extra cost).",
+              "marking_key": "1 mark for identifying Financial Planning; 2 marks for stating the twin objectives."
+            },
+            {
+              "question": "'Capital structure decision is essentially optimisation of risk-return relationship.' Comment. (NCERT Long Answer Q2)",
+              "answer": "Yes, the capital structure decision balances profitability (return) and financial risk. Debt is cheaper than equity because interest is lower and tax-deductible, so using debt when RoI > Cost of Debt increases EPS (higher return). However, debt also carries obligatory interest and principal repayment, increasing financial risk and potentially raising the cost of equity beyond a point. Thus, an optimal capital structure achieves the risk-return mix that maximises shareholders' wealth.",
+              "marking_key": "1 mark for agreeing; 2 marks for return/cost advantage of debt; 2 marks for financial risk and cost of equity limit; 1 mark for wealth maximisation."
+            },
+            {
+              "question": "Explain the term 'Trading on Equity'? Why, when and how it can be used by a company. (NCERT Long Answer Q5)",
+              "answer": "Trading on Equity refers to the increase in profit earned by equity shareholders (higher EPS) due to the presence of fixed financial charges like interest. Why: To enhance EPS and maximise shareholders' wealth using cheaper, tax-deductible debt. When: Only when the company's Return on Investment (RoI) is greater than the cost of debt (favourable financial leverage) and cash flows/ICR/DSCR are strong. How: By increasing the proportion of fixed-interest debt (debentures/loans) in the capital structure while keeping total capital constant, so fewer equity shares divide the residual after-tax profit — subject to prudent limits so financial risk does not push up cost of equity.",
+              "marking_key": "1 mark for definition; 1.5 marks each for Why, When (RoI > Cost of Debt), and How (mechanism and risk limit)."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish financial planning from financial management and explain its twin objectives and 7 points of importance.",
+            "Perform complete step-by-step EBIT-EPS calculations across debt-equity situations and determine favourable vs unfavourable financial leverage.",
+            "Explain any of the 14 factors affecting capital structure (including ICR, DSCR, RoI, tax rate, business vs financial risk, and market conditions)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Financial planning is like making a detailed 5-year roadmap for building your house before buying cement, while capital structure is choosing the exact mix of your own savings versus bank loans to fund it. If the mix is right, your return on investment shoots up like a rocket.",
+            "simple_rule_of_thumb": "When ROI exceeds interest cost, adding more debt multiplies equity earnings.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Financial planning is the preparation of a financial blueprint of an organisation's future operations to ensure enough funds are available at the right time.",
+              "diagram_title": "Financial Blueprint Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Sales Forecast\"] --> B[\"Estimate Fund Requirements\"]\n  B --> C[\"Specify Sources & Timing\"]\n  C --> D[\"Financial Blueprint Prepared\"]",
+              "what_to_explain": "We start with sales forecasts and map out fund requirements timeline.",
+              "timing_and_cue": "Step 1: Draw the roadmap from sales to fund availability.",
+              "easy_analogy": "Drafting a monthly family budget starting from expected salary earnings.",
+              "search_image_query": "financial planning blueprint",
+              "search_video_query": "animated short video financial planning meaning"
+            },
+            {
+              "concept_title": "Financial planning is NOT a substitute for financial management: financial management chooses the best investment/financing alternatives to maximise wealth, whereas financial planning focuses on fund requirements, timing, and smooth operations.",
+              "diagram_title": "Planning vs Management",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dimension | Financial Planning | Financial Management\nCore Focus | Fund requirements, timing & operations | Choosing optimal investments & maximizing wealth\nScope | Blueprint and estimation | Broader execution and strategic choices",
+              "what_to_explain": "Planning is the blueprint; management is building and operating the structure.",
+              "timing_and_cue": "Step 1: Differentiate blueprinting from actual decision making.",
+              "easy_analogy": "Architect's blueprint plan vs the actual construction engineering management.",
+              "search_image_query": "financial planning vs management",
+              "search_video_query": "animated short video financial planning vs management"
+            },
+            {
+              "concept_title": "Twin objectives of financial planning: (a) To ensure availability of funds whenever required (quantum, timing, and sources), and (b) To see that the firm does not raise resources unnecessarily (avoiding idle funds and extra cost).",
+              "diagram_title": "Twin Objectives",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Twin Objectives of Planning\"] --> B[\"Objective 1: Ensure Funds Available when Needed\"]\n  A --> C[\"Objective 2: Avoid Unnecessary Raising of Resources (No Idle Cash)\"]",
+              "what_to_explain": "Neither too little cash (running out) nor too much cash sitting idle.",
+              "timing_and_cue": "Step 1: Highlight the dual balance of sufficiency and avoidance.",
+              "easy_analogy": "Carrying enough petrol for a road trip without carrying extra heavy drums in the boot.",
+              "search_image_query": "twin objectives financial planning",
+              "search_video_query": "animated short video objectives of financial planning"
+            },
+            {
+              "concept_title": "Long-term financial planning is typically done for 3 to 5 years (focusing on capital expenditure), while short-term plans for 1 year or less are called budgets. Financial planning usually begins with a sales forecast.",
+              "diagram_title": "Planning Horizon",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Horizon Type | Duration | Primary Focus\nLong-Term Plan | 3 to 5 Years | Capital expenditure & fixed assets\nShort-Term Plan (Budget) | 1 Year or Less | Operational expenses & working capital\nStarting Point | Sales Forecast | Foundation for all estimates",
+              "what_to_explain": "Long-term builds capacities; short-term manages operational budgets.",
+              "timing_and_cue": "Step 1: Contrast 3-5 year horizons with 1-year budgets.",
+              "easy_analogy": "Planning a 5-year career degree course vs planning this month's grocery list.",
+              "search_image_query": "long term short term financial planning",
+              "search_video_query": "animated short video financial planning horizon"
+            },
+            {
+              "concept_title": "Importance of financial planning (7 points): forecasting alternative business situations, avoiding business shocks and surprises, coordinating business functions (sales and production), reducing waste/duplication/gaps, linking present with future, linking investment and financing decisions continuously, and easing performance evaluation.",
+              "diagram_title": "Seven Points of Importance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Importance of Planning\"] --> B[\"Forecast Situations & Avoid Shocks\"]\n  A --> C[\"Coordinate Sales & Production\"]\n  A --> D[\"Reduce Waste & Link Present to Future\"]\n  A --> E[\"Ease Performance Evaluation\"]",
+              "what_to_explain": "Planning acts as a shield against market surprises and aligns production with sales.",
+              "timing_and_cue": "Step 1: Walk through coordination and shock avoidance.",
+              "easy_analogy": "Weather forecasting helping farmers plan sowing and harvesting schedules.",
+              "search_image_query": "importance of financial planning",
+              "search_video_query": "animated short video importance of financial planning"
+            },
+            {
+              "concept_title": "Capital structure refers to the mix between owners' funds (equity) and borrowed funds (debt), measured as Debt ÷ Equity or Debt ÷ (Debt + Equity) — also called Financial Leverage.",
+              "diagram_title": "Capital Structure Ratio",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "debt equity curve",
+              "what_to_explain": "Financial leverage measures the proportion of debt relative to equity funds.",
+              "timing_and_cue": "Step 1: Plot the debt-equity ratio equation curve.",
+              "easy_analogy": "The proportion of brick vs steel used in erecting a high-rise building.",
+              "search_image_query": "capital structure debt equity formula",
+              "search_video_query": "animated short video capital structure financial leverage",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "Debt-Equity Mix",
+                    "to": [
+                      10,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "An optimal capital structure is the debt-equity mix that maximises shareholders' wealth (increases the value of the equity share) by optimising the risk-return trade-off.",
+              "diagram_title": "Optimal Capital Structure Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "optimal capital structure graph",
+              "what_to_explain": "The peak of the curve represents the exact debt-equity mix maximizing share price.",
+              "timing_and_cue": "Step 1: Show the peak where wealth is maximized.",
+              "easy_analogy": "Finding the exact salt quantity that makes the curry taste best without spoiling it.",
+              "search_image_query": "optimal capital structure graph",
+              "search_video_query": "animated short video optimal capital structure",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "label": "Share Price Peak",
+                    "to": [
+                      5,
+                      9
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      9
+                    ],
+                    "label": "Risk Dominates",
+                    "to": [
+                      10,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Trading on Equity refers to the increase in profit earned by equity shareholders (higher EPS) due to the presence of fixed financial charges like interest.",
+              "diagram_title": "Trading on Equity Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Raise Low-Cost Debt\"]\n  A --> B[\"Earn Higher Return on Investment (ROI)\"]\n  B --> C[\"Surplus Earnings Flow to Equity\"]\n  C --> D[\"Higher EPS (Trading on Equity)\"]",
+              "what_to_explain": "When business returns beat borrowing costs, equity holders enjoy amplified earnings.",
+              "timing_and_cue": "Step 1: Trace the path from cheap debt to amplified EPS.",
+              "easy_analogy": "Renting out a shop using a bank loan where rental income exceeds loan interest.",
+              "search_image_query": "trading on equity eps",
+              "search_video_query": "animated short video trading on equity"
+            },
+            {
+              "concept_title": "EBIT-EPS Rule: When Return on Investment (RoI) > Cost of Debt, financial leverage is favourable and higher debt increases EPS; when RoI < Cost of Debt, financial leverage is unfavourable and higher debt reduces EPS.",
+              "diagram_title": "EBIT-EPS Favourable vs Unfavourable",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Condition | Leverage Effect | Impact on EPS\nRoI > Cost of Debt | Favourable Leverage | Higher debt increases EPS\nRoI < Cost of Debt | Unfavourable Leverage | Higher debt reduces EPS",
+              "what_to_explain": "Compare your operating return with your loan interest rate before borrowing.",
+              "timing_and_cue": "Step 1: Present the core rule of EBIT-EPS comparison.",
+              "easy_analogy": "Borrowing at 8 percent to invest in a business yielding 15 percent makes money; borrowing at 12 percent yielding 8 percent destroys money.",
+              "search_image_query": "ebit eps analysis formula",
+              "search_video_query": "animated short video ebit eps analysis"
+            },
+            {
+              "concept_title": "Even with favourable financial leverage, reckless use of debt increases financial risk and raises the cost of equity, which can depress share prices beyond a point.",
+              "diagram_title": "Risk vs Cost of Equity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "risk vs cost of equity",
+              "what_to_explain": "Beyond the optimal point, excessive debt scares investors and drops share prices.",
+              "timing_and_cue": "Step 1: Graph the danger zone of excessive leverage.",
+              "easy_analogy": "Driving too fast on a highway saves time until you crash.",
+              "search_image_query": "financial risk cost of equity",
+              "search_video_query": "animated short video financial risk leverage",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "label": "Safe Leverage",
+                    "to": [
+                      5,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      8
+                    ],
+                    "label": "Excessive Risk Drop",
+                    "to": [
+                      10,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "14 Factors affecting Capital Structure: Cash Flow Position, Interest Coverage Ratio (ICR = EBIT ÷ Interest), Debt Service Coverage Ratio (DSCR), Return on Investment (RoI), Cost of Debt, Tax Rate, Cost of Equity, Floatation Costs, Risk Consideration (Business Risk + Financial Risk), Flexibility, Control, Regulatory Framework (SEBI/bank norms), Stock Market Conditions (bullish vs bearish), and Capital Structure of other companies (industry norms).",
+              "diagram_title": "14 Capital Structure Determinants",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Key Factors Included\nCash & Coverage | Cash flow position, ICR, DSCR, RoI\nCosts & Taxes | Cost of debt/equity, tax rate, floatation costs\nRisks & Control | Business & financial risk, flexibility, control\nMarket & Norms | Regulations, stock market conditions, industry norms",
+              "what_to_explain": "These 14 pillars dictate whether a company chooses debt or equity.",
+              "timing_and_cue": "Step 1: Categorize the 14 factors for easy memory.",
+              "easy_analogy": "Checking 14 different safety and budget indicators before launching a new venture.",
+              "search_image_query": "factors affecting capital structure",
+              "search_video_query": "animated short video capital structure factors"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3",
+          "title": "Fixed Capital & Working Capital Management",
+          "description": "Covers meaning and long-term financing of Fixed Capital, 4 reasons for importance of fixed capital decisions, 8 determinants of Fixed Capital requirements, meaning and liquidity order of Current Assets, Net Working Capital (NWC = CA − CL), and all 12 determinants of Working Capital requirements.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Fixed assets remain in the business for more than one year (e.g., plant and machinery, furniture and fixtures, land and building, vehicles) and must be financed strictly through long-term sources (equity, preference shares, debentures, long-term loans, retained earnings) — NEVER through short-term sources.",
+            "Fixed capital decisions (capital budgeting) cover acquisition, expansion, modernisation, replacement, new product lines, and major R&D or advertising campaigns with long-term implications.",
+            "Four reasons fixed capital decisions are important: (i) Long-term growth, (ii) Large amount of funds involved, (iii) Risk involved (overall business risk complexion), and (iv) Irreversible decisions (heavy losses if abandoned).",
+            "Eight factors affecting Fixed Capital requirement: (1) Nature of business (manufacturing > trading), (2) Scale of operations, (3) Choice of technique (capital-intensive > labour-intensive), (4) Technology upgradation (fast obsolescence needs higher fixed capital), (5) Growth prospects, (6) Diversification, (7) Financing alternatives (leasing reduces upfront fixed capital), and (8) Level of collaboration (sharing facilities like ATMs reduces fixed capital).",
+            "Current assets get converted into cash or cash equivalents within one year. In order of liquidity: (1) Cash in hand/at bank, (2) Marketable securities, (3) Bills receivable, (4) Debtors, (5) Finished goods inventory, (6) Work in progress, (7) Raw materials, (8) Prepaid expenses.",
+            "Current liabilities are payment obligations due within one year (bills payable, creditors, outstanding expenses, advances from customers).",
+            "Net Working Capital (NWC) = Current Assets − Current Liabilities (CA − CL), representing the portion of current assets financed through long-term sources.",
+            "Managing current assets requires balancing liquidity and profitability: insufficient current assets risk payment default, while excessive current assets earn low returns.",
+            "Twelve factors affecting Working Capital requirement: (1) Nature of business (manufacturing > trading/service), (2) Scale of operations, (3) Business cycle (boom > depression), (4) Seasonal factors (peak > lean season), (5) Production cycle (longer cycle → higher working capital), (6) Credit allowed (liberal credit → higher debtors → more working capital), (7) Credit availed (credit from suppliers → reduces working capital), (8) Operating efficiency (higher inventory/debtors turnover → lower working capital), (9) Availability of raw material and lead time (longer lead time → larger stock → higher working capital), (10) Growth prospects, (11) Level of competition, and (12) Inflation (rising prices require more funds for same volume)."
+          ],
+          "subtopics": [
+            "9.11 Fixed Assets vs Current Assets & Management of Fixed Capital",
+            "9.12 Factors Affecting Requirement of Fixed Capital (8 Determinants)",
+            "9.13 Working Capital: Meaning, Order of Liquidity & Net Working Capital (NWC = CA − CL)",
+            "9.14 Factors Affecting Working Capital Requirements (12 Determinants)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fixed Assets",
+              "definition": "Assets which remain in the business for more than one year, usually for much longer, e.g., plant and machinery, furniture and fixture, land and building, vehicles.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Current Assets",
+              "definition": "Assets which, in the normal routine of the business, get converted into cash or cash equivalents within one year, e.g., inventories, debtors, bills receivables.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Fixed Capital",
+              "definition": "Investment in long-term assets, involving allocation of a firm's capital to projects or assets with long-term implications.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Current Liabilities",
+              "definition": "Payment obligations which are due for payment within one year, such as bills payable, creditors, outstanding expenses, and advances received from customers.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Net Working Capital (NWC)",
+              "definition": "The excess of current assets over current liabilities (NWC = CA − CL), representing the part of current assets financed through long-term sources.",
+              "si_units": "Monetary units (₹)"
+            },
+            {
+              "concept": "Production Cycle",
+              "definition": "The time span between the receipt of raw material and their conversion into finished goods.",
+              "si_units": "Days / Months"
+            },
+            {
+              "concept": "Lead Time",
+              "definition": "The time lag between the placement of an order for raw materials and their actual receipt.",
+              "si_units": "Days / Weeks"
+            }
+          ],
+          "common_misconceptions": [
+            "Financing fixed assets with short-term loans: NCERT explicitly states that fixed assets should NEVER be financed through short-term sources; they must be financed through long-term sources.",
+            "Thinking Credit Availed increases working capital requirement: Credit Allowed to customers increases working capital (more debtors), whereas Credit Availed from suppliers REDUCES working capital requirement.",
+            "Assuming 5% inflation increases every component of working capital by exactly 5%: NCERT notes that the actual impact depends on the specific rates of price change of different components (raw material, finished goods, labour) and their proportion in total requirement.",
+            "Confusing service businesses with manufacturing concerns: Service industries (like transport services) usually do not maintain inventory and therefore require less working capital."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Working Capital",
+              "pdf_page": 21,
+              "exact_heading": "Working Capital",
+              "problem": "A firm holds the following current assets: Cash at bank ₹1,50,000, Debtors ₹4,00,000, Finished goods inventory ₹3,50,000, and Raw materials ₹2,00,000. Its current liabilities (creditors and bills payable) total ₹4,50,000. Calculate Net Working Capital (NWC) and arrange the four current assets in decreasing order of liquidity.",
+              "given": "Cash at bank = ₹1,50,000; Debtors = ₹4,00,000; Finished goods inventory = ₹3,50,000; Raw materials = ₹2,00,000; Current Liabilities (CL) = ₹4,50,000.",
+              "formula": "Total Current Assets (CA) = Sum of all current assets; Net Working Capital (NWC) = CA − CL",
+              "substitution": "CA = ₹1,50,000 + ₹4,00,000 + ₹3,50,000 + ₹2,00,000; NWC = CA − ₹4,50,000",
+              "calculation": "CA = ₹11,00,000; NWC = ₹11,00,000 − ₹4,50,000 = ₹6,50,000",
+              "finalAnswer": "Net Working Capital = ₹6,50,000. Decreasing order of liquidity: (1) Cash at bank, (2) Debtors, (3) Finished goods inventory, (4) Raw materials.",
+              "unit": "₹",
+              "visual_cue": "Current Assets (₹11,00,000) − Current Liabilities (₹4,50,000) = Net Working Capital (₹6,50,000)"
+            },
+            {
+              "source": "NCERT Class 12 Business Studies, Chapter 9, Long Answer Q6",
+              "pdf_page": 26,
+              "exact_heading": "EXERCISES — Long Answer Type Q6 ('S' Limited)",
+              "problem": "'S' Limited manufactures steel in India and is planning to set up a new steel plant to meet growing demand (economic growth 7 to 8%). It estimates ₹5,000 crores to set up the plant and ₹500 crores of working capital. (a) State the role and objectives of financial management. (b) Explain the importance of a financial plan with an imaginary plan. (c) State key capital structure factors. (d) Explain factors affecting its fixed and working capital.",
+              "given": "Fixed Capital needed = ₹5,000 crores; Working Capital needed = ₹500 crores; Total Capital = ₹5,500 crores; Industry = Capital-intensive steel manufacturing.",
+              "formula": "Total Initial Capital Requirement = Fixed Capital + Working Capital",
+              "substitution": "Total Capital = ₹5,000 crores + ₹500 crores",
+              "calculation": "Total Capital = ₹5,500 crores. Imaginary Financial Plan: Estimate 5-year steel sales → project ₹5,000 Cr fixed + ₹500 Cr working capital → fund ₹1,500 Cr internally (retained earnings) + ₹4,000 Cr externally (equity + long-term debt/debentures).",
+              "finalAnswer": "(a) Role: Determines fixed/current asset size, long/short-term mix, debt-equity mix, and P&L items; Objective: Maximise shareholders' wealth. (b) Financial plan forecasts alternatives, avoids shocks, coordinates sales/production, and links investment & financing. (c) Capital structure depends on cash flows, ICR, DSCR, RoI vs cost of debt, tax rate, and business risk. (d) Fixed capital is high due to manufacturing nature, large scale, capital-intensive technique, and growth prospects; Working capital is high due to manufacturing conversion, large scale, and raw material lead time.",
+              "unit": "₹ crores",
+              "visual_cue": "Total ₹5,500 Cr = Fixed Capital (₹5,000 Cr) + Working Capital (₹500 Cr) → Financed via Retained Earnings + Long-term Debt/Equity"
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Amrit is running a 'transport service' and earning good returns by providing this service to industries. Giving reason, state whether the working capital requirement of the firm will be 'less' or 'more'. (NCERT Very Short Answer Q4)",
+              "answer": "The working capital requirement will be 'less' because a transport service is a service industry which does not have to maintain inventory (raw materials or finished goods).",
+              "marking_key": "0.5 mark for stating 'less'; 0.5 mark for reason (service industry, no inventory)."
+            },
+            {
+              "question": "Ramnath is into the business of assembling and selling of televisions. Recently he has adopted a new policy of purchasing the components on three months credit and selling the complete product in cash. Will it affect the requirement of working capital? Give reason in support of your answer. (NCERT Very Short Answer Q5)",
+              "answer": "Yes, it will reduce the requirement of working capital. By purchasing components on three months credit (credit availed from suppliers) and selling televisions for cash (no credit allowed to customers), funds are not tied up in debtors and supplier credit finances operations.",
+              "marking_key": "0.5 mark for stating working capital requirement will decrease; 0.5 mark for linking credit availed and cash sales."
+            },
+            {
+              "question": "Define current assets? Give four examples of such assets. (NCERT Short Answer Q2)",
+              "answer": "Current assets are those assets which, in the normal routine of the business, get converted into cash or cash equivalents within one year. Four examples: (1) Cash in hand/Cash at Bank, (2) Marketable securities, (3) Bills receivable, and (4) Debtors (or Finished goods inventory / Raw materials).",
+              "marking_key": "1 mark for definition; 2 marks for four valid examples (0.5 mark each)."
+            },
+            {
+              "question": "How does working capital affect both the liquidity as well as profitability of a business? (NCERT Short Answer Q6)",
+              "answer": "Current assets provide liquidity because they can be converted into cash quickly without reduction in value, enabling the firm to meet short-term payment obligations. However, current assets yield little or low return compared to fixed assets. Insufficient working capital threatens liquidity (risk of default), while excessive working capital reduces overall profitability. Therefore, a proper balance between liquidity and profitability is essential.",
+              "marking_key": "1.5 marks for liquidity impact; 1.5 marks for profitability trade-off."
+            },
+            {
+              "question": "What is working capital? Discuss five important determinants of working capital requirement? (NCERT Long Answer Q1)",
+              "answer": "Working capital refers to investment in current assets that facilitates smooth day-to-day operations; Net Working Capital is the excess of current assets over current liabilities (NWC = CA − CL). Five determinants: (1) Nature of business (manufacturing needs more than trading/services); (2) Scale of operations (larger scale needs more inventory and debtors); (3) Business cycle (boom requires more than depression); (4) Seasonal factors (peak season needs more than lean season); (5) Production cycle (longer conversion time from raw material to finished goods requires more working capital).",
+              "marking_key": "1 mark for meaning of working capital; 1 mark each for any 5 determinants."
+            }
+          ],
+          "success_criteria": [
+            "Distinguish fixed capital from working capital and explain why fixed assets must only be financed by long-term sources.",
+            "Identify and apply all 8 determinants of fixed capital requirements to business scenarios.",
+            "Compute Net Working Capital (CA − CL), list current assets in order of liquidity, and apply all 12 determinants of working capital."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Fixed capital is like buying heavy kitchen machinery for a bakery that stays for years, while working capital is the daily cash used to buy flour, sugar, and pay the daily baker wages. If either runs dry, the bakery shuts down.",
+            "simple_rule_of_thumb": "Fixed assets need long-term funds; current assets need smooth working capital cycles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Fixed assets remain in the business for more than one year (e.g., plant and machinery, furniture and fixtures, land and building, vehicles) and must be financed strictly through long-term sources (equity, preference shares, debentures, long-term loans, retained earnings) — NEVER through short-term sources.",
+              "diagram_title": "Fixed Assets Long-Term Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Fixed Assets (>1 Year)\"] -->|Must Use| B[\"Long-Term Sources: Equity, Debentures, Retained Earnings\"]\n  A -->|Never Use| C[\"Short-Term Loans (Disastrous Mismatch)\"]",
+              "what_to_explain": "Never finance a 10-year factory machine with a 3-month short-term bank loan.",
+              "timing_and_cue": "Step 1: Emphasize the golden rule of matching asset life with fund source.",
+              "easy_analogy": "Buying a permanent family house using a 20-year mortgage rather than a monthly credit card loan.",
+              "search_image_query": "fixed assets long term financing",
+              "search_video_query": "animated short video fixed capital management"
+            },
+            {
+              "concept_title": "Fixed capital decisions (capital budgeting) cover acquisition, expansion, modernisation, replacement, new product lines, and major R&D or advertising campaigns with long-term implications.",
+              "diagram_title": "Fixed Capital Decision Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Fixed Capital Decisions\"] --> B[\"Expansion & Modernisation\"]\n  A --> C[\"Replacement & New Products\"]\n  A --> D[\"Major R&D & Advertising Campaigns\"]",
+              "what_to_explain": "These decisions shape the long-term scale and survival of the firm.",
+              "timing_and_cue": "Step 1: List out the major long-term capital projects.",
+              "easy_analogy": "Deciding whether to open new branches of your restaurant chain across the state.",
+              "search_image_query": "fixed capital decisions scope",
+              "search_video_query": "animated short video fixed capital decisions"
+            },
+            {
+              "concept_title": "Four reasons fixed capital decisions are important: (i) Long-term growth, (ii) Large amount of funds involved, (iii) Risk involved (overall business risk complexion), and (iv) Irreversible decisions (heavy losses if abandoned).",
+              "diagram_title": "Four Importance Points",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Reason | Key Implication\nLong-Term Growth | Determines future prospects and market reach\nLarge Funds & Risk | Ties up massive funds and alters risk profile\nIrreversibility | Cannot be undone without incurring massive losses",
+              "what_to_explain": "Because you cannot reverse a factory purchase easily, these decisions are critical.",
+              "timing_and_cue": "Step 1: Review the 4 high-stakes reasons.",
+              "easy_analogy": "Tattooing your arm: it involves high cost, long duration, and is virtually irreversible.",
+              "search_image_query": "importance of fixed capital",
+              "search_video_query": "animated short video importance of fixed capital"
+            },
+            {
+              "concept_title": "Eight factors affecting Fixed Capital requirement: (1) Nature of business (manufacturing > trading), (2) Scale of operations, (3) Choice of technique (capital-intensive > labour-intensive), (4) Technology upgradation (fast obsolescence needs higher fixed capital), (5) Growth prospects, (6) Diversification, (7) Financing alternatives (leasing reduces upfront fixed capital), and (8) Level of collaboration (sharing facilities like ATMs reduces fixed capital).",
+              "diagram_title": "Eight Fixed Capital Factors",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Factor Group | Key Determinants\nBusiness & Scale | Nature of business, scale of operations\nTech & Growth | Choice of technique, technology obsolescence, growth\nOptions & Sharing | Diversification, leasing alternatives, facility sharing",
+              "what_to_explain": "Manufacturing units and automated plants require much higher fixed capital.",
+              "timing_and_cue": "Step 1: Group the 8 factors for easy exam recall.",
+              "easy_analogy": "Setting up a heavy steel mill vs a small consulting office.",
+              "search_image_query": "factors affecting fixed capital",
+              "search_video_query": "animated short video fixed capital factors"
+            },
+            {
+              "concept_title": "Current assets get converted into cash or cash equivalents within one year. In order of liquidity: (1) Cash in hand/at bank, (2) Marketable securities, (3) Bills receivable, (4) Debtors, (5) Finished goods inventory, (6) Work in progress, (7) Raw materials, (8) Prepaid expenses.",
+              "diagram_title": "Order of Liquidity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Cash & Bank (Most Liquid)\"] --> B[\"Marketable Securities\"]\n  B --> C[\"Bills Receivable & Debtors\"]\n  C --> D[\"Finished Goods & WIP\"]\n  D --> E[\"Raw Materials & Prepaid Expenses (Least Liquid)\"]",
+              "what_to_explain": "Liquidity means how fast an asset converts back into hard cash.",
+              "timing_and_cue": "Step 1: Trace liquidity from cash down to raw materials.",
+              "easy_analogy": "Currency notes in your pocket vs gold coins in a locker vs a plot of land.",
+              "search_image_query": "order of liquidity current assets",
+              "search_video_query": "animated short video current assets liquidity order"
+            },
+            {
+              "concept_title": "Current liabilities are payment obligations due within one year (bills payable, creditors, outstanding expenses, advances from customers).",
+              "diagram_title": "Current Liabilities Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Current Liabilities (<1 Year)\"] --> B[\"Creditors & Bills Payable\"]\n  A --> C[\"Outstanding Expenses\"]\n  A --> D[\"Customer Advances\"]",
+              "what_to_explain": "These are short-term bills that the business must pay off within 12 months.",
+              "timing_and_cue": "Step 1: Highlight short-term payment obligations.",
+              "easy_analogy": "Monthly electricity bills and supplier payments due soon.",
+              "search_image_query": "current liabilities breakdown",
+              "search_video_query": "animated short video current liabilities"
+            },
+            {
+              "concept_title": "Net Working Capital (NWC) = Current Assets − Current Liabilities (CA − CL), representing the portion of current assets financed through long-term sources.",
+              "diagram_title": "Net Working Capital Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "net working capital formula graph",
+              "what_to_explain": "Net working capital is the positive buffer of current assets over current liabilities.",
+              "timing_and_cue": "Step 1: Plot the equation CA minus CL.",
+              "easy_analogy": "Your bank savings balance minus your upcoming credit card bills.",
+              "search_image_query": "net working capital formula graph",
+              "search_video_query": "animated short video net working capital",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "label": "Current Assets (CA)",
+                    "to": [
+                      10,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "label": "Current Liabilities (CL)",
+                    "to": [
+                      10,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Managing current assets requires balancing liquidity and profitability: insufficient current assets risk payment default, while excessive current assets earn low returns.",
+              "diagram_title": "Liquidity vs Profitability Balance",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Approach | Risk | Profitability Impact\nToo Little Current Assets | High risk of payment default & operational halt | High profit potential but dangerous\nToo Excessive Current Assets | Zero default risk | Low returns because idle cash earns nothing",
+              "what_to_explain": "We must find the sweet spot between safety and high earnings.",
+              "timing_and_cue": "Step 1: Contrast the dangers of excess vs deficit current assets.",
+              "easy_analogy": "Keeping enough cash in hand for daily expenses without keeping your entire wealth in zero-interest wallets.",
+              "search_image_query": "liquidity vs profitability working capital",
+              "search_video_query": "animated short video liquidity vs profitability"
+            },
+            {
+              "concept_title": "Twelve factors affecting Working Capital requirement: (1) Nature of business (manufacturing > trading/service), (2) Scale of operations, (3) Business cycle (boom > depression), (4) Seasonal factors (peak > lean season), (5) Production cycle (longer cycle → higher working capital), (6) Credit allowed (liberal credit → higher debtors → more working capital), (7) Credit availed (credit from suppliers → reduces working capital), (8) Operating efficiency (higher inventory/debtors turnover → lower working capital), (9) Availability of raw material and lead time (longer lead time → larger stock → higher working capital), (10) Growth prospects, (11) Level of competition, and (12) Inflation (rising prices require more funds for same volume).",
+              "diagram_title": "Twelve Working Capital Factors",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Factor Group | Key Determinants Included\nNature, Scale & Cycle | Business type, scale, economic boom/depression, seasonality\nCycle, Credit & Efficiency | Production cycle duration, credit allowed/availed, operating efficiency\nSupply, Growth & Inflation | Raw material lead time, growth, competition, inflation",
+              "what_to_explain": "These 12 variables determine how much cash must be tied up in daily operations.",
+              "timing_and_cue": "Step 1: Summarize the 12 working capital determinants.",
+              "easy_analogy": "Stocking up extra inventory and cash ahead of the festival season rush.",
+              "search_image_query": "factors affecting working capital requirements",
+              "search_video_query": "animated short video working capital factors"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

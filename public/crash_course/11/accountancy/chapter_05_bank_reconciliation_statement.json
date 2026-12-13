@@ -71,7 +71,8 @@
             "time_limit_sec": 60,
             "marking_key": "1 mark for ₹ 3,000 (double the amount); 1 mark for Add / Plus column."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 5: Bank Reconciliation Statement\"]\nB[\"Module 1: Need, Causes & Favourable Balances\"]\nC[\"Module 2: Overdraft & Amended Cash Book\"]\nA --> B\nA --> C\nB --> B1[\"BRS Definition & Need\"]\nB --> B2[\"Cash Book vs Passbook Conventions\"]\nB --> B3[\"Timing Differences\"]\nB --> B4[\"Errors & Favourable Balances\"]\nC --> C1[\"Bank Overdraft Balances\"]\nC --> C2[\"Overdraft Starting Points\"]\nC --> C3[\"Error Rectification in BRS\"]\nC --> C4[\"Amended Cash Book Method\"]"
       },
       "modules": [
         {
@@ -240,6 +241,85 @@
             "Can define Bank Reconciliation Statement and explain why it is prepared by the account holder.",
             "Can classify any given discrepancy into a Timing Difference or an Error (firm vs. bank).",
             "Can accurately prepare a two-column (+/−) BRS starting from a favourable Cash Book balance or a favourable Passbook balance."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine matching your UPI app's transaction history with your bank statement on festival day, wondering why Rs 500 you sent hasn't updated yet. That gap between what you recorded and what the bank registered is exactly why a Bank Reconciliation Statement is needed!",
+            "simple_rule_of_thumb": "Cash Book is what we write; Passbook is what the bank says. Match them up by fixing timing gaps!",
+            "board_flow": "Step 1 Visual Comparison Table -> Step 2 Plus/Minus Rule of Thumb -> Step 3 NCERT Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bank Reconciliation Statement (BRS) Definition and Need",
+              "diagram_title": "BRS Concept Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Business Firm\"] -->|\"Maintains\"| B[\"Cash Book Bank Column\"]\nC[\"Bank\"] -->|\"Maintains\"| D[\"Bank Passbook Statement\"]\nB -.->|\"Discrepancy due to timing or errors\"| E[\"Bank Reconciliation Statement (BRS)\"]\nD -.->|\"Discrepancy due to timing or errors\"| E",
+              "what_to_explain": "Notice how the Cash Book and Passbook are maintained by two different parties, creating a need for a BRS bridge.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like tallying your personal dairy expenses with your actual mobile wallet balance at month-end.",
+              "search_image_query": "bank reconciliation statement definition",
+              "search_video_query": "animated short video bank reconciliation statement need"
+            },
+            {
+              "concept_title": "Cash Book (Bank Column) vs. Bank Passbook / Bank Statement Conventions",
+              "diagram_title": "Cash Book vs Passbook Debit Credit Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Aspect, Cash Book (Bank Column), Bank Passbook\nRow 1: Maintained by, Business Firm, Commercial Bank\nRow 2: Favourable Balance, Debit Balance (Asset), Credit Balance (Liability for Bank)\nRow 3: Deposit Recorded As, Debit (Plus), Credit (Plus)\nRow 4: Withdrawal Recorded As, Credit (Minus), Debit (Minus)",
+              "what_to_explain": "Look closely at how a debit in our Cash Book means deposit, but a credit in the Passbook means deposit!",
+              "timing_and_cue": "Step 2: Compare row by row to master the golden rule.",
+              "easy_analogy": "Like mirror images: what is a deposit for you is a liability receipt for the bank.",
+              "search_image_query": "cash book vs passbook debit credit",
+              "search_video_query": "animated short video cash book passbook conventions"
+            },
+            {
+              "concept_title": "Timing Differences: Unpresented Cheques, Uncollected Cheques, Direct Debits, Direct Deposits, Interest/Dividends, Standing Instructions, Dishonoured Cheques/Bills",
+              "diagram_title": "Timing Differences Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Transaction Event\"] --> B[\"Recorded in Cash Book First\"]\nA --> C[\"Recorded in Passbook First\"]\nB --> D[\"Unpresented Cheques\"]\nB --> E[\"Uncollected Cheques\"]\nC --> F[\"Direct Deposit by Customer\"]\nC --> G[\"Bank Charges & Interest\"]",
+              "what_to_explain": "These timing gaps happen because postal delays or banking clearing hours create a lag between records.",
+              "timing_and_cue": "Step 3: Trace left to right to see which book gets updated first.",
+              "easy_analogy": "Like placing an online food order where your kitchen ledger records it instantly, but delivery rider updates status later.",
+              "search_image_query": "timing differences bank reconciliation",
+              "search_video_query": "animated short video unpresented uncollected cheques"
+            },
+            {
+              "concept_title": "Errors Committed by the Firm (Cash Book) and by the Bank (Passbook)",
+              "diagram_title": "Error Classification Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Errors Causing Discrepancy\"] --> B[\"Errors in Cash Book\"]\nA --> C[\"Errors in Passbook\"]\nB --> D[\"Wrong Casting / Omission of entry\"]\nB --> E[\"Incorrect amount recorded\"]\nC --> F[\"Wrong posting by Bank teller\"]\nC --> G[\"Omission of bank charges by bank\"]",
+              "what_to_explain": "Mistakes can happen on either side; we must identify who made the error before fixing it.",
+              "timing_and_cue": "Step 4: Categorize error origin before numerical adjustment.",
+              "easy_analogy": "Typing a wrong digit in your UPI pin vs the bank server making a ledger typo.",
+              "search_image_query": "errors in cash book and passbook",
+              "search_video_query": "animated short video bank reconciliation errors"
+            },
+            {
+              "concept_title": "BRS Starting with Favourable (Debit) Balance as per Cash Book",
+              "diagram_title": "BRS Favourable Cash Book Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Particulars, Plus Items (Rs), Minus Items (Rs)\nRow 1: Balance as per Cash Book (Favourable), 10000, -\nRow 2: Cheques issued but not presented, 2000, -\nRow 3: Cheques paid into bank but not collected, -, 3000\nRow 4: Balance as per Passbook (Favourable), -, 9000",
+              "what_to_explain": "Starting with Cash Book debit balance, we add what increases the passbook and subtract what lowers it.",
+              "timing_and_cue": "Step 5: Apply plus and minus columns systematically.",
+              "easy_analogy": "Adjusting your pocket diary starting balance to match your locker key count.",
+              "search_image_query": "brs starting with debit balance cash book",
+              "search_video_query": "animated short video brs favorable cash book balance"
+            },
+            {
+              "concept_title": "BRS Starting with Favourable (Credit) Balance as per Passbook",
+              "diagram_title": "BRS Favourable Passbook Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Particulars, Plus Items (Rs), Minus Items (Rs)\nRow 1: Balance as per Passbook (Favourable), 9000, -\nRow 2: Cheques deposited but not cleared, 3000, -\nRow 3: Cheques issued but not presented, -, 2000\nRow 4: Balance as per Cash Book (Favourable), -, 10000",
+              "what_to_explain": "When starting from the passbook balance, all plus and minus rules get inverted to reconcile back to the cash book.",
+              "timing_and_cue": "Step 6: Notice the reverse treatment when starting from Passbook.",
+              "easy_analogy": "Walking back home from school using the reverse route landmarks.",
+              "search_image_query": "brs starting with credit balance passbook",
+              "search_video_query": "animated short video brs passbook starting balance"
+            }
           ]
         },
         {
@@ -411,6 +491,73 @@
             "Can prepare a BRS starting from either Cash Book overdraft or Passbook overdraft using the two-column (+/−) method.",
             "Can identify and quantify Cash Book and Passbook errors (undercasting, overcasting, double entry, carry-forward reversal).",
             "Can separate Cash Book adjustments (for Amended Cash Book) from timing differences and bank errors (for BRS)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When your bank account goes into overdraft, it is like borrowing money from your kirana store owner on udhar—your ledger shows a negative balance while the shopkeeper records you owe them! Handling overdraft and amended cash books makes this negative math super easy.",
+            "simple_rule_of_thumb": "Overdraft is a negative balance; treat plus as minus and minus as plus, or amend the cash book first!",
+            "board_flow": "Step 1 Overdraft Sign Rule -> Step 2 Amended Cash Book Prep -> Step 3 Final BRS Matching"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bank Overdraft (Unfavourable Balance) in Cash Book vs. Passbook",
+              "diagram_title": "Overdraft Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Book Type, Normal Balance Term, Overdraft Balance Term, Mathematical Sign\nRow 1: Cash Book, Favourable Debit Balance, Unfavourable Credit Balance, Negative (-)\nRow 2: Passbook, Favourable Credit Balance, Unfavourable Debit Balance, Negative (-)",
+              "what_to_explain": "An overdraft means you withdrew more money than you deposited, creating a negative balance.",
+              "timing_and_cue": "Step 1: Highlight the negative nature of overdraft balances.",
+              "easy_analogy": "Having negative balance in your metro smart card after taking an emergency long trip.",
+              "search_image_query": "bank overdraft cash book passbook",
+              "search_video_query": "animated short video bank overdraft balance"
+            },
+            {
+              "concept_title": "BRS Starting with Overdraft (Credit) Balance as per Cash Book",
+              "diagram_title": "BRS Overdraft Cash Book Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Particulars, Plus Items (Rs), Minus Items (Rs)\nRow 1: Overdraft as per Cash Book (Credit), -, 5000\nRow 2: Cheques issued but not presented, 1000, -\nRow 3: Bank charges debited in passbook only, -, 200\nRow 4: Overdraft as per Passbook (Debit), 4200, -",
+              "what_to_explain": "With an overdraft starting point, every addition actually reduces the negative overdraft liability.",
+              "timing_and_cue": "Step 2: Apply overdraft column flipping carefully.",
+              "easy_analogy": "Subtracting your debt repayments from total loans owed.",
+              "search_image_query": "brs starting with overdraft cash book",
+              "search_video_query": "animated short video brs overdraft cash book balance"
+            },
+            {
+              "concept_title": "BRS Starting with Overdraft (Debit) Balance as per Passbook",
+              "diagram_title": "BRS Overdraft Passbook Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Particulars, Plus Items (Rs), Minus Items (Rs)\nRow 1: Overdraft as per Passbook (Debit), -, 4200\nRow 2: Cheques deposited but not cleared, -, 1000\nRow 3: Interest on overdraft charged by bank, 200, -\nRow 4: Overdraft as per Cash Book (Credit), 5000, -",
+              "what_to_explain": "Starting with an overdraft debit balance in the passbook requires reversing normal passbook rules.",
+              "timing_and_cue": "Step 3: Check sign reversals for passbook overdrafts.",
+              "easy_analogy": "Reversing credit card statement dues when calculating net payables.",
+              "search_image_query": "brs starting with overdraft passbook",
+              "search_video_query": "animated short video brs overdraft passbook balance"
+            },
+            {
+              "concept_title": "Rectifying Recording, Casting, and Carry-Forward Errors in BRS",
+              "diagram_title": "Error Rectification Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Detect Error\"] --> B{\"Where is error?\"}\nB -->|\"Cash Book\"| C[\"Adjust in Amended Cash Book\"]\nB -->|\"Passbook\"| D[\"Adjust directly in BRS Statement\"]\nC --> E[\"Proceed to Final Reconciliation\"]\nD --> E",
+              "what_to_explain": "Errors in our own Cash Book are cleaned up first using an Amended Cash Book before making the BRS.",
+              "timing_and_cue": "Step 4: Separate cash book errors from passbook errors.",
+              "easy_analogy": "Erasing a wrong math calculation in your rough notebook before final submission.",
+              "search_image_query": "rectification of errors cash book brs",
+              "search_video_query": "animated short video error adjustment in brs"
+            },
+            {
+              "concept_title": "Preparation of BRS after Adjusting (Amending) Cash Book Balance",
+              "diagram_title": "Amended Cash Book T-Account",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Debit Side (Particulars & Rs), Credit Side (Particulars & Rs)\nRow 1: To Balance b/d (Old), 15000, By Bank charges, 300\nRow 2: To Direct deposit by customer, 2000, By Dishonoured cheque, 500\nRow 3: -, -, By Balance c/d (Amended), 16200\nRow 4: Total, 17000, Total, 17000",
+              "what_to_explain": "We update our Cash Book for omissions and errors first so only timing differences remain in the BRS.",
+              "timing_and_cue": "Step 5: Draft the amended cash book before the final statement.",
+              "easy_analogy": "Clearing pending software updates on your phone before running system diagnostics.",
+              "search_image_query": "amended cash book format brs",
+              "search_video_query": "animated short video amended cash book method"
+            }
           ]
         }
       ]

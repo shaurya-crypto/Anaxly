@@ -1,0 +1,815 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Moving Charges and Magnetism",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Lorentz Force & Circular or Helical Motion in Magnetic Field",
+          "Biot-Savart Law & Magnetic Field on Axis of Circular Loop",
+          "Ampere's Circuital Law & Magnetic Field Inside Long Solenoid",
+          "Force Between Two Parallel Current-Carrying Conductors (Definition of Ampere)",
+          "Torque on Current Loop, Magnetic Dipole Moment & Moving Coil Galvanometer"
+        ],
+        "summary_60s": [
+          "Lorentz force on charge q moving with velocity v in electric field E and magnetic field B is F = q(E + v × B); magnetic force F_m = q(v × B) is perpendicular to v, so it does zero work and cannot change speed.",
+          "When v ⊥ B, a charged particle executes circular motion of radius r = mv ÷ (qB), angular frequency ω = qB ÷ m, and cyclotron frequency ν = qB ÷ (2πm) independent of speed; if v has a parallel component v∥, the path is a helix of pitch p = 2πmv∥ ÷ (qB).",
+          "Biot-Savart law gives dB = (μ₀ ÷ 4π) (I dl × r) ÷ r³, with magnitude dB = (μ₀ ÷ 4π) (I dl sin θ) ÷ r²; on the axis of a circular loop of radius R at distance x, B = μ₀IR² ÷ [2(x² + R²)³ᐟ²], reducing to B = μ₀I ÷ (2R) at the centre.",
+          "Ampere's circuital law states ∮ B · dl = μ₀Iₑ (or BL = μ₀Iₑ for symmetric Amperian loops), giving B = μ₀I ÷ (2πr) outside a long straight wire and B = μ₀nI inside a long solenoid (n = N ÷ l).",
+          "Force per unit length between two long parallel wires separated by d is f = μ₀IₐI_b ÷ (2πd); parallel currents attract and antiparallel currents repel, which defines the SI unit ampere (A).",
+          "A current loop of N turns and area A has magnetic dipole moment m = NIA and experiences torque τ = m × B (magnitude NIAB sin θ); in a moving coil galvanometer, radial field keeps sin θ = 1 so kφ = NIAB, and it converts to an ammeter via small parallel shunt r_s or to a voltmeter via large series resistance R."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why does a magnetic field do zero work on a moving charged particle?",
+            "answer": "The magnetic Lorentz force F = q(v × B) is always perpendicular to the velocity v (and hence to the instantaneous displacement dl = v dt). Therefore, dW = F · dl = 0, so kinetic energy and speed remain constant.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating F is perpendicular to v; 1 mark for dW = F · dl = 0 (no change in speed or kinetic energy)."
+          },
+          {
+            "question": "State the condition under which a charged particle moves in (a) a circular path and (b) a helical path in a uniform magnetic field.",
+            "answer": "(a) Circular path when velocity v is perpendicular to magnetic field B (θ = 90°). (b) Helical path when velocity v makes an acute angle θ (0° < θ < 90°) with B, giving a constant parallel component v∥ = v cos θ along B and circular motion due to v⊥ = v sin θ.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for θ = 90° (circular); 1 mark for 0° < θ < 90° with v∥ unchanged (helical)."
+          },
+          {
+            "question": "Write two differences between Biot-Savart law and Coulomb's law of electrostatics.",
+            "answer": "(1) Electrostatic field is produced by a scalar source (charge q), whereas magnetic field is produced by a vector source (current element I dl). (2) Electrostatic field is along the displacement vector r, whereas magnetic field is perpendicular to the plane containing I dl and r (with sin θ angle dependence).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for scalar vs vector source; 1 mark for direction along r vs perpendicular to plane of dl and r (or sin θ dependence)."
+          },
+          {
+            "question": "Define one ampere in terms of the force between two parallel current-carrying conductors.",
+            "answer": "One ampere is that steady current which, when maintained in each of two very long, straight, parallel conductors of negligible cross-section placed 1 m apart in vacuum, produces on each conductor a force equal to 2 × 10⁻⁷ N per metre of length.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for two infinitely long parallel conductors 1 m apart in vacuum; 1 mark for force per unit length = 2 × 10⁻⁷ N m⁻¹."
+          },
+          {
+            "question": "Why is a radial magnetic field used in a moving coil galvanometer, and how is it produced?",
+            "answer": "A radial magnetic field ensures that the plane of the coil is always parallel to the magnetic field (angle between area vector and B is 90°, sin θ = 1) in every position, making deflection φ directly proportional to current I (linear scale). It is produced by concave-shaped magnetic pole pieces and a cylindrical soft iron core.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for keeping sin θ = 1 (linear scale φ ∝ I); 1 mark for concave pole pieces and cylindrical soft iron core."
+          },
+          {
+            "question": "Explain why increasing the current sensitivity of a moving coil galvanometer does not necessarily increase its voltage sensitivity.",
+            "answer": "Current sensitivity is φ ÷ I = NAB ÷ k, while voltage sensitivity is φ ÷ V = NAB ÷ (kR). If the number of turns N is doubled to double current sensitivity, the length of wire doubles, which also doubles the coil resistance R, leaving NAB ÷ (kR) unchanged.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for both sensitivity expressions; 1 mark for showing doubling N also doubles resistance R so φ ÷ V remains unchanged."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Moving Charges and Magnetism\"] --> B[\"Module 1: Magnetic Force & Motion\"]\nA --> C[\"Module 2: Biot-Savart & Ampere's Law\"]\nA --> D[\"Module 3: Parallel Force, Torque & MCG\"]\nB --> B1[\"Oersted & Convention\"]\nB --> B2[\"Lorentz Force & v x B\"]\nB --> B3[\"Conductor Force\"]\nB --> B4[\"Circular & Helical Motion\"]\nC --> C1[\"Biot-Savart Law\"]\nC --> C2[\"Circular Loop Axis\"]\nC --> C3[\"Ampere's Circuital Law\"]\nC --> C4[\"Solenoid\"]\nD --> D1[\"Parallel Currents Force\"]\nD --> D2[\"Torque & Dipole Moment\"]\nD --> D3[\"Galvanometer & Conversion\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Magnetic Force, Lorentz Force & Motion in a Magnetic Field",
+          "description": "This session covers Oersted's discovery, the Lorentz force on a moving charge in electric and magnetic fields, magnetic force on a current-carrying conductor, and circular and helical trajectories of charged particles in a uniform magnetic field.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Oersted's experiment and convention for fields emerging out of (dot) and going into (cross) the plane of paper",
+            "Lorentz force F = q(E + v × B) and properties of magnetic force qvB sin θ",
+            "Magnetic force on a straight current-carrying conductor F = I(l × B)",
+            "Circular motion (r = mv ÷ qB, ω = qB ÷ m, ν = qB ÷ 2πm) and helical motion (pitch p = 2πmv∥ ÷ qB) in uniform magnetic field"
+          ],
+          "subtopics": [
+            "4.1 Introduction",
+            "4.2 Magnetic Force",
+            "4.2.1 Sources and fields",
+            "4.2.2 Magnetic Field, Lorentz Force",
+            "4.2.3 Magnetic force on a current-carrying conductor",
+            "4.3 Motion in a Magnetic Field"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lorentz Force",
+              "definition": "The total force experienced by a point charge q moving with velocity v at position r in the presence of both an electric field E(r) and a magnetic field B(r), given by F = q[E(r) + v × B(r)].",
+              "si_units": "N (newton)"
+            },
+            {
+              "concept": "Tesla (SI Unit of Magnetic Field B)",
+              "definition": "The magnitude of magnetic field B is 1 tesla when a unit charge (1 C) moving perpendicular to B with a speed of 1 m s⁻¹ experiences a force of 1 newton. Smaller non-SI unit: 1 gauss (G) = 10⁻⁴ T.",
+              "si_units": "T (tesla) = N s C⁻¹ m⁻¹ = kg s⁻² A⁻¹"
+            },
+            {
+              "concept": "Magnetic Force on a Current-Carrying Conductor",
+              "definition": "The force exerted by a uniform external magnetic field B on a straight conductor of length l carrying steady current I, given by F = I(l × B) with magnitude IlB sin θ.",
+              "si_units": "N (newton)"
+            },
+            {
+              "concept": "Cyclotron Frequency",
+              "definition": "The frequency of revolution of a charged particle moving perpendicular to a uniform magnetic field B, given by ν = qB ÷ (2πm), which is independent of the particle's velocity and energy.",
+              "si_units": "Hz (hertz) or s⁻¹"
+            },
+            {
+              "concept": "Pitch of Helical Path",
+              "definition": "The distance moved by a charged particle along the direction of a uniform magnetic field in one complete rotation, given by p = v∥T = 2πmv∥ ÷ (qB).",
+              "si_units": "m (metre)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming magnetic force can change the speed or kinetic energy of a charged particle; since F = q(v × B) is always perpendicular to v, it does zero work and changes only the direction of velocity.",
+            "Thinking the radius of a circular orbit depends on speed while the frequency also depends on speed; radius r = mv ÷ (qB) increases with speed, but frequency ν = qB ÷ (2πm) is completely independent of speed or energy.",
+            "Using the magnetic field produced by the wire itself in F = I(l × B); B in this formula is strictly the external magnetic field acting on the conductor.",
+            "Forgetting to reverse the direction of v × B when the moving charge is negative (such as an electron); F = q(v × B) reverses direction for q < 0."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 4.1",
+              "pdf_page": 5,
+              "exact_heading": "4.2.3 Magnetic force on a current-carrying conductor",
+              "problem": "A straight wire of mass 200 g and length 1.5 m carries a current of 2 A. It is suspended in mid-air by a uniform horizontal magnetic field B. What is the magnitude of the magnetic field?",
+              "given": "Mass m = 200 g = 0.2 kg; Length l = 1.5 m; Current I = 2 A; g = 9.8 m s⁻²; angle θ = 90° (wire horizontal, field horizontal perpendicular to wire).",
+              "formula": "For mid-air suspension, upward magnetic force balances weight: IlB = mg, so B = mg ÷ (Il)",
+              "substitution": "B = (0.2 kg × 9.8 m s⁻²) ÷ (2 A × 1.5 m)",
+              "calculation": "B = 1.96 ÷ 3.0 = 0.6533 T ≈ 0.65 T",
+              "finalAnswer": "0.65 T",
+              "unit": "T",
+              "visual_cue": "Upward magnetic force IlB balances downward gravitational force mg (Earth's field ~ 4 × 10⁻⁵ T is negligible)."
+            },
+            {
+              "source": "NCERT Example 4.2",
+              "pdf_page": 5,
+              "exact_heading": "4.2.2 Magnetic Field, Lorentz Force",
+              "problem": "If the magnetic field is parallel to the positive y-axis and the charged particle is moving along the positive x-axis, which way would the Lorentz force be for (a) an electron (negative charge), (b) a proton (positive charge)?",
+              "given": "Velocity v is along +x-axis (î); Magnetic field B is along +y-axis (ĵ); no electric field (E = 0).",
+              "formula": "F = q(v × B); using right-hand rule or unit vector cross product î × ĵ = k̂",
+              "substitution": "v × B = v î × B ĵ = vB (î × ĵ) = vB k̂ (along +z-axis)",
+              "calculation": "(a) For an electron, q = -e (negative), so F is opposite to v × B, i.e., along -z-axis. (b) For a proton, q = +e (positive), so F is along v × B, i.e., along +z-axis.",
+              "finalAnswer": "(a) Along -z-axis for electron; (b) Along +z-axis for proton",
+              "unit": "Direction vector",
+              "visual_cue": "Curl right-hand fingers from +x (v) to +y (B); thumb points along +z for positive charge and -z for negative charge."
+            },
+            {
+              "source": "NCERT Example 4.3",
+              "pdf_page": 7,
+              "exact_heading": "4.3 Motion in a Magnetic Field",
+              "problem": "What is the radius of the path of an electron (mass 9 × 10⁻³¹ kg and charge 1.6 × 10⁻¹⁹ C) moving at a speed of 3 × 10⁷ m/s in a magnetic field of 6 × 10⁻⁴ T perpendicular to it? What is its frequency? Calculate its energy in keV. (1 eV = 1.6 × 10⁻¹⁹ J).",
+              "given": "m = 9 × 10⁻³¹ kg; q = e = 1.6 × 10⁻¹⁹ C; v = 3 × 10⁷ m s⁻¹; B = 6 × 10⁻⁴ T; θ = 90°.",
+              "formula": "r = mv ÷ (qB); ν = v ÷ (2πr); E = ½mv²",
+              "substitution": "r = (9 × 10⁻³¹ × 3 × 10⁷) ÷ (1.6 × 10⁻¹⁹ × 6 × 10⁻⁴); ν = (3 × 10⁷) ÷ (2 × 3.1416 × r); E = ½ × 9 × 10⁻³¹ × (3 × 10⁷)²",
+              "calculation": "r = 27 × 10⁻²⁴ ÷ (9.6 × 10⁻²³) = 28.125 × 10⁻² m ≈ 0.28 m = 28 cm; ν = (3 × 10⁷) ÷ (2 × 3.1416 × 0.28125) = 1.698 × 10⁷ Hz ≈ 17 MHz; E = 0.5 × 9 × 10⁻³¹ × 9 × 10¹⁴ = 40.5 × 10⁻¹⁷ J ≈ 4 × 10⁻¹⁶ J = (40.5 × 10⁻¹⁷) ÷ (1.6 × 10⁻¹⁹) eV = 2531 eV ≈ 2.5 keV",
+              "finalAnswer": "r = 28 cm, ν = 17 MHz, E = 2.5 keV",
+              "unit": "cm, MHz, keV",
+              "visual_cue": "Convert J to keV by dividing by 1.6 × 10⁻¹⁹ J eV⁻¹ and then by 10³."
+            },
+            {
+              "source": "NCERT Exercise 4.5",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "What is the magnitude of magnetic force per unit length on a wire carrying a current of 8 A and making an angle of 30° with the direction of a uniform magnetic field of 0.15 T?",
+              "given": "Current I = 8 A; Angle θ = 30°; Magnetic field B = 0.15 T.",
+              "formula": "F = IlB sin θ, so force per unit length f = F ÷ l = IB sin θ",
+              "substitution": "f = 8 A × 0.15 T × sin 30°",
+              "calculation": "f = 8 × 0.15 × 0.5 = 0.6 N m⁻¹",
+              "finalAnswer": "0.6 N m⁻¹",
+              "unit": "N m⁻¹",
+              "visual_cue": "sin 30° = 0.5; force per unit length does not require knowing the total wire length."
+            },
+            {
+              "source": "NCERT Exercise 4.6",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "A 3.0 cm wire carrying a current of 10 A is placed inside a solenoid perpendicular to its axis. The magnetic field inside the solenoid is given to be 0.27 T. What is the magnetic force on the wire?",
+              "given": "Length l = 3.0 cm = 0.03 m; Current I = 10 A; Magnetic field B = 0.27 T; Angle θ = 90° (perpendicular to solenoid axis).",
+              "formula": "F = IlB sin θ",
+              "substitution": "F = 10 A × 0.03 m × 0.27 T × sin 90°",
+              "calculation": "F = 0.3 × 0.27 × 1 = 0.081 N = 8.1 × 10⁻² N",
+              "finalAnswer": "8.1 × 10⁻² N",
+              "unit": "N",
+              "visual_cue": "Field inside a solenoid is along its axis, so wire perpendicular to axis has θ = 90°."
+            },
+            {
+              "source": "NCERT Exercise 4.11",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "In a chamber, a uniform magnetic field of 6.5 G (1 G = 10⁻⁴ T) is maintained. An electron is shot into the field with a speed of 4.8 × 10⁶ m s⁻¹ normal to the field. Explain why the path of the electron is a circle. Determine the radius of the circular orbit. (e = 1.5 × 10⁻¹⁹ C, mₑ = 9.1 × 10⁻³¹ kg)",
+              "given": "B = 6.5 G = 6.5 × 10⁻⁴ T; v = 4.8 × 10⁶ m s⁻¹; θ = 90°; e = 1.5 × 10⁻¹⁹ C; mₑ = 9.1 × 10⁻³¹ kg.",
+              "formula": "F = evB acts perpendicular to both v and B, providing centripetal force mₑv² ÷ r = evB, so r = mₑv ÷ (eB)",
+              "substitution": "r = (9.1 × 10⁻³¹ kg × 4.8 × 10⁶ m s⁻¹) ÷ (1.5 × 10⁻¹⁹ C × 6.5 × 10⁻⁴ T)",
+              "calculation": "Numerator = 4.368 × 10⁻²⁴; Denominator = 9.75 × 10⁻²³; r = 4.368 × 10⁻²⁴ ÷ (9.75 × 10⁻²³) = 0.0448 m = 4.48 cm ≈ 4.5 cm",
+              "finalAnswer": "Path is circular because magnetic force evB is always perpendicular to v (constant magnitude, acts as centripetal force); radius r = 4.5 cm (4.48 cm)",
+              "unit": "cm",
+              "visual_cue": "Use the exact charge e = 1.5 × 10⁻¹⁹ C specified in the NCERT exercise statement."
+            },
+            {
+              "source": "NCERT Exercise 4.12",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "In Exercise 4.11 obtain the frequency of revolution of the electron in its circular orbit. Does the answer depend on the speed of the electron? Explain.",
+              "given": "From Exercise 4.11: B = 6.5 × 10⁻⁴ T; e = 1.5 × 10⁻¹⁹ C; mₑ = 9.1 × 10⁻³¹ kg (or v = 4.8 × 10⁶ m s⁻¹, r = 0.0448 m).",
+              "formula": "ν = eB ÷ (2πmₑ)",
+              "substitution": "ν = (1.5 × 10⁻¹⁹ C × 6.5 × 10⁻⁴ T) ÷ (2 × 3.1416 × 9.1 × 10⁻³¹ kg)",
+              "calculation": "ν = 9.75 × 10⁻²³ ÷ (5.7177 × 10⁻³⁰) = 1.705 × 10⁷ Hz ≈ 17 MHz (or 18 MHz if e = 1.6 × 10⁻¹⁹ C). The formula ν = eB ÷ (2πmₑ) contains no v or r, so it does not depend on speed.",
+              "finalAnswer": "17 MHz; No, frequency is independent of electron speed because r increases proportionally with v (T = 2πr ÷ v remains constant).",
+              "unit": "MHz",
+              "visual_cue": "Faster electrons trace larger circles (r ∝ v) in the exact same time period T."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Under what conditions does a moving charge experience zero magnetic force in a magnetic field?",
+              "answer": "Magnetic force F = qvB sin θ is zero when (i) the charge is stationary (v = 0), or (ii) the charge moves parallel or antiparallel to the magnetic field (θ = 0° or 180°, so sin θ = 0).",
+              "marking_key": "1 mark for v = 0; 1 mark for θ = 0° or 180° (parallel or antiparallel to B)."
+            },
+            {
+              "question": "An electron and a proton moving with the same momentum enter a uniform magnetic field perpendicular to it. Which one describes a circle of larger radius?",
+              "answer": "Both describe circles of the same radius. Since r = mv ÷ (qB) = p ÷ (qB), and both have identical momentum p, equal charge magnitude |q| = e, and enter the same B, their radii are equal.",
+              "marking_key": "1 mark for r = p ÷ (qB); 1 mark for concluding equal radii because p, |q|, and B are identical."
+            },
+            {
+              "question": "A charged particle enters a uniform magnetic field with velocity making an angle θ with B (0° < θ < 90°). What is the shape of its path and what determines its pitch?",
+              "answer": "The path is a helix. The parallel velocity component v∥ = v cos θ remains unaffected by B and drives the particle along B, giving pitch p = v∥T = 2πmv cos θ ÷ (qB).",
+              "marking_key": "1 mark for helical path; 1 mark for pitch formula p = 2πmv cos θ ÷ (qB)."
+            },
+            {
+              "question": "State the right-hand rule for the direction of magnetic force on a positive charge moving in a magnetic field.",
+              "answer": "If the fingers of the right hand are curled from the velocity vector v toward the magnetic field vector B through the smaller angle θ, the extended thumb gives the direction of the magnetic force on a positive charge.",
+              "marking_key": "1 mark for curling fingers from v to B; 1 mark for thumb giving direction of F for positive charge."
+            }
+          ],
+          "success_criteria": [
+            "Calculate the magnitude and direction of Lorentz force F = q(E + v × B) for positive and negative charges.",
+            "Solve problems on magnetic force F = IlB sin θ on current-carrying conductors.",
+            "Determine radius, cyclotron frequency, and pitch for circular and helical motion in uniform magnetic fields."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a fast-moving cricket ball swerves when hit by a side wind, a moving charge in a magnetic field bends in a circular path because the magnetic force is always sideways. Think of it like paying toll at a metro gate where your path is steered smoothly without changing your speed!",
+            "simple_rule_of_thumb": "Magnetic force is perpendicular to velocity, so it changes direction of motion, never the speed or kinetic energy.",
+            "board_flow": "Step 1 Visual: Draw cross and dot fields like arrowheads -> Step 2 Core Rule: Apply F = q(v x B) -> Step 3 Example Check: Calculate radius r = mv ÷ qB for an electron beam."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Oersted's experiment and convention for fields emerging out of (dot) and going into (cross) the plane of paper",
+              "diagram_title": "Magnetic Field Conventions (Dots vs Crosses)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Current Carrying Wire\"] --> B[\"Compass Needle Deflection\"]\nB --> C[\"Magnetic Field Lines\"]\nC --> D1[\"Out of Page: Dot (⊙)\"]\nC --> D2[\"Into Page: Cross (⊗)\"]",
+              "what_to_explain": "Notice how dots represent arrows coming straight at your eyes out of the page, while crosses represent arrow feathers going away into the page.",
+              "timing_and_cue": "Step 1: Draw before equations to build spatial intuition.",
+              "easy_analogy": "Like looking at the tip of an approaching arrow (dot) versus its tail feathers receding (cross).",
+              "search_image_query": "Oersted experiment magnetic field dots crosses",
+              "search_video_query": "animated short video Oersted experiment right hand rule"
+            },
+            {
+              "concept_title": "Lorentz force F = q(E + v × B) and properties of magnetic force qvB sin θ",
+              "diagram_title": "Lorentz Force Vector Diagram",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "svg_lorentz_force",
+              "what_to_explain": "Here the electric force pushes along E, while the magnetic force bends the charge sideways via vector cross product.",
+              "timing_and_cue": "Step 1: Write total force equation then break into electric and magnetic parts.",
+              "easy_analogy": "Like an electric push accelerator combined with a magnetic steering wheel.",
+              "search_image_query": "Lorentz force vector diagram charge in electric and magnetic fields",
+              "search_video_query": "animated short video Lorentz force formula derivation"
+            },
+            {
+              "concept_title": "Magnetic force on a straight current-carrying conductor F = I(l × B)",
+              "diagram_title": "Magnetic Force on Current Wire",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "geometric_partition",
+              "what_to_make": "straight_conductor_force_diagram",
+              "what_to_explain": "All moving free electrons inside the wire experience individual magnetic forces that add up macroscopically to F = I(l x B).",
+              "timing_and_cue": "Step 1: Sketch wire length l in uniform magnetic field B.",
+              "easy_analogy": "Like a river current pushing sideways against a log submerged across the stream.",
+              "search_image_query": "magnetic force on current carrying wire diagram",
+              "search_video_query": "animated short video magnetic force on conductor Fleming left hand rule"
+            },
+            {
+              "concept_title": "Circular motion (r = mv ÷ qB, ω = qB ÷ m, ν = qB ÷ 2πm) and helical motion (pitch p = 2πmv∥ ÷ qB) in uniform magnetic field",
+              "diagram_title": "Circular and Helical Trajectories",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "helix_trajectory_plot",
+              "what_to_explain": "When velocity has both perpendicular and parallel components, the charge loops in circles while drifting forward like a coiled spring.",
+              "timing_and_cue": "Step 1: Plot circular radius versus momentum graph to show linear proportionality.",
+              "easy_analogy": "Like a spiral notebook binding or a corkscrew turning downwards.",
+              "search_image_query": "charged particle helical motion in magnetic field",
+              "search_video_query": "animated short video cyclotron radius and helical pitch"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Biot-Savart Law, Circular Current Loop, Ampere's Circuital Law & Solenoid",
+          "description": "This session covers Biot-Savart law for magnetic field due to a current element, magnetic field on the axis and at the centre of a circular current loop, Ampere's circuital law for straight wires, and the magnetic field inside a long solenoid.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Biot-Savart law dB = (μ₀ ÷ 4π)(I dl × r) ÷ r³ and relation μ₀ε₀ = 1 ÷ c²",
+            "Magnetic field on the axis of a circular loop B = μ₀IR² ÷ [2(x² + R²)³ᐟ²] and at centre B = μ₀NI ÷ (2R)",
+            "Ampere's circuital law ∮ B · dl = μ₀Iₑ and magnetic field of a long straight wire B = μ₀I ÷ (2πr)",
+            "Magnetic field inside a long solenoid B = μ₀nI where n = N ÷ l is turns per unit length"
+          ],
+          "subtopics": [
+            "4.4 Magnetic Field due to a Current Element, Biot-Savart Law",
+            "4.5 Magnetic Field on the Axis of a Circular Current Loop",
+            "4.6 Ampere's Circuital Law",
+            "4.7 The Solenoid"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biot-Savart Law",
+              "definition": "The magnetic field dB due to an infinitesimal current element I dl at a point with displacement vector r from the element is dB = (μ₀ ÷ 4π)(I dl × r) ÷ r³, with magnitude dB = (μ₀ ÷ 4π)(I dl sin θ) ÷ r², where μ₀ = 4π × 10⁻⁷ T m A⁻¹ is the permeability of free space.",
+              "si_units": "T (tesla)"
+            },
+            {
+              "concept": "Magnetic Field on the Axis of a Circular Current Loop",
+              "definition": "The magnetic field at an axial distance x from the centre of a circular loop of radius R carrying steady current I is B = μ₀IR² ÷ [2(x² + R²)³ᐟ²] directed along the axis; at the centre (x = 0), B = μ₀I ÷ (2R).",
+              "si_units": "T (tesla)"
+            },
+            {
+              "concept": "Ampere's Circuital Law",
+              "definition": "The line integral of the magnetic field B around any closed loop C bounding an open surface S is equal to μ₀ times the total steady current Iₑ passing through the surface: ∮ B · dl = μ₀Iₑ.",
+              "si_units": "T m (tesla metre)"
+            },
+            {
+              "concept": "Magnetic Field of a Long Straight Wire",
+              "definition": "At a perpendicular distance r outside a long straight wire carrying steady current I, the magnetic field is tangential to concentric circles and has magnitude B = μ₀I ÷ (2πr).",
+              "si_units": "T (tesla)"
+            },
+            {
+              "concept": "Magnetic Field Inside a Long Solenoid",
+              "definition": "Inside a long closely wound helical solenoid (length large compared to radius) carrying current I with n turns per unit length, the magnetic field is uniform, parallel to the axis, and given by B = μ₀nI.",
+              "si_units": "T (tesla)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing total turns N with turns per unit length n in the solenoid formula B = μ₀nI; always compute n = N ÷ l (in m⁻¹) first.",
+            "Using the circular loop centre formula B = μ₀I ÷ (2R) for a semicircular arc; a semicircular arc has half the length of a full loop, so its field at the centre is B = μ₀I ÷ (4R).",
+            "Forgetting that inside a thick uniform wire of radius a (r < a), the enclosed current is only Iₑ = I(r² ÷ a²), so B increases linearly with r (B ∝ r) inside and decreases as 1 ÷ r outside.",
+            "Confusing the two right-hand rules: for a straight wire, thumb points along current and fingers curl along B; for a circular loop, fingers curl along current and thumb points along B on the axis."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 4.4",
+              "pdf_page": 8,
+              "exact_heading": "4.4 Magnetic Field due to a Current Element, Biot-Savart Law",
+              "problem": "An element Δl = Δx î is placed at the origin and carries a large current I = 10 A. What is the magnetic field on the y-axis at a distance of 0.5 m. Δx = 1 cm.",
+              "given": "dl = Δx = 1 cm = 10⁻² m along +x (î); I = 10 A; r = y = 0.5 m along +y (ĵ); θ = 90°; μ₀ ÷ 4π = 10⁻⁷ T m A⁻¹.",
+              "formula": "dB = (μ₀ ÷ 4π)(I dl sin θ) ÷ r²; direction from dl × r = (Δx î) × (y ĵ) = yΔx k̂",
+              "substitution": "dB = 10⁻⁷ × (10 A × 10⁻² m × sin 90°) ÷ (0.5 m)²",
+              "calculation": "dB = 10⁻⁷ × 10⁻¹ ÷ 0.25 = 10⁻⁸ ÷ 0.25 = 4 × 10⁻⁸ T; direction is along +z-axis (k̂)",
+              "finalAnswer": "4 × 10⁻⁸ T along +z-direction",
+              "unit": "T",
+              "visual_cue": "Cyclic cross-product rule: î × ĵ = k̂ gives +z direction."
+            },
+            {
+              "source": "NCERT Example 4.5",
+              "pdf_page": 11,
+              "exact_heading": "4.5 Magnetic Field on the Axis of a Circular Current Loop",
+              "problem": "A straight wire carrying a current of 12 A is bent into a semi-circular arc of radius 2.0 cm. Consider the magnetic field B at the centre of the arc. (a) What is the magnetic field due to the straight segments? (b) In what way does the contribution to B from the semicircle differ from that of a circular loop and in what way does it resemble? (c) Would your answer be different if the wire were bent into a semi-circular arc of the same radius but in the opposite way?",
+              "given": "I = 12 A; R = 2.0 cm = 0.02 m; semicircular arc (half of full circular loop).",
+              "formula": "(a) dB ∝ dl × r; (b) B_semi = ½ × (μ₀I ÷ 2R) = μ₀I ÷ (4R)",
+              "substitution": "B_semi = (4π × 10⁻⁷ × 12) ÷ (4 × 0.02)",
+              "calculation": "(a) Along straight segments, dl and r are parallel (θ = 0° or 180°), so dl × r = 0 and straight segments contribute zero. (b) B_semi = (4π × 10⁻⁷ × 12) ÷ 0.08 = 1.885 × 10⁻⁴ T ≈ 1.9 × 10⁻⁴ T into the plane of paper (direction by right-hand rule, magnitude half of circular loop). (c) Same magnitude 1.9 × 10⁻⁴ T, but opposite direction (out of the plane of paper).",
+              "finalAnswer": "(a) 0; (b) 1.9 × 10⁻⁴ T into plane of paper (half of full loop); (c) Same magnitude 1.9 × 10⁻⁴ T, opposite direction (out of plane)",
+              "unit": "T",
+              "visual_cue": "Straight segments pointing directly toward or away from the centre always give dl × r = 0."
+            },
+            {
+              "source": "NCERT Example 4.6",
+              "pdf_page": 11,
+              "exact_heading": "4.5 Magnetic Field on the Axis of a Circular Current Loop",
+              "problem": "Consider a tightly wound 100 turn coil of radius 10 cm, carrying a current of 1 A. What is the magnitude of the magnetic field at the centre of the coil?",
+              "given": "N = 100 turns; R = 10 cm = 0.1 m; I = 1 A; μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "B = μ₀NI ÷ (2R)",
+              "substitution": "B = (4π × 10⁻⁷ × 100 × 1) ÷ (2 × 0.1)",
+              "calculation": "B = (4π × 10⁻⁵) ÷ 0.2 = 2π × 10⁻⁴ T = 6.28 × 10⁻⁴ T",
+              "finalAnswer": "6.28 × 10⁻⁴ T",
+              "unit": "T",
+              "visual_cue": "Tightly wound means all N turns are treated as having the same radius R."
+            },
+            {
+              "source": "NCERT Example 4.7",
+              "pdf_page": 13,
+              "exact_heading": "4.6 Ampere's Circuital Law",
+              "problem": "A long straight wire of a circular cross-section (radius a) carries steady current I uniformly distributed across this cross-section. Calculate the magnetic field in the region r < a and r > a.",
+              "given": "Wire radius = a; total steady current = I (uniformly distributed); concentric circular Amperian loop of radius r.",
+              "formula": "Ampere's circuital law: B(2πr) = μ₀Iₑ",
+              "substitution": "For r > a: Iₑ = I. For r < a: Iₑ = I × (πr² ÷ πa²) = I(r² ÷ a²)",
+              "calculation": "For r > a: B(2πr) = μ₀I, giving B = μ₀I ÷ (2πr) (B ∝ 1 ÷ r). For r < a: B(2πr) = μ₀I(r² ÷ a²), giving B = μ₀Ir ÷ (2πa²) (B ∝ r).",
+              "finalAnswer": "B = μ₀I ÷ (2πr) for r > a; B = μ₀Ir ÷ (2πa²) for r < a",
+              "unit": "T",
+              "visual_cue": "Graph of B vs r rises linearly from 0 at centre to maximum at r = a, then falls as 1 ÷ r outside."
+            },
+            {
+              "source": "NCERT Example 4.8",
+              "pdf_page": 16,
+              "exact_heading": "4.7 The Solenoid",
+              "problem": "A solenoid of length 0.5 m has a radius of 1 cm and is made up of 500 turns. It carries a current of 5 A. What is the magnitude of the magnetic field inside the solenoid?",
+              "given": "Length l = 0.5 m; Radius a = 1 cm = 0.01 m; Total turns N = 500; Current I = 5 A.",
+              "formula": "n = N ÷ l; since l ÷ a = 50 (l >> a), B = μ₀nI",
+              "substitution": "n = 500 ÷ 0.5 = 1000 turns m⁻¹; B = 4π × 10⁻⁷ × 1000 × 5",
+              "calculation": "B = 4π × 10⁻⁷ × 5 × 10³ = 20π × 10⁻⁴ = 6.28 × 10⁻³ T",
+              "finalAnswer": "6.28 × 10⁻³ T",
+              "unit": "T",
+              "visual_cue": "Verify l >> a (0.5 m >> 0.01 m) before applying the long solenoid formula B = μ₀nI."
+            },
+            {
+              "source": "NCERT Exercise 4.1",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "A circular coil of wire consisting of 100 turns, each of radius 8.0 cm carries a current of 0.40 A. What is the magnitude of the magnetic field B at the centre of the coil?",
+              "given": "N = 100; R = 8.0 cm = 0.08 m; I = 0.40 A; μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "B = μ₀NI ÷ (2R)",
+              "substitution": "B = (4π × 10⁻⁷ × 100 × 0.40) ÷ (2 × 0.08)",
+              "calculation": "B = (4 × 3.1416 × 10⁻⁷ × 40) ÷ 0.16 = 3.1416 × 10⁻⁴ T ≈ 3.1 × 10⁻⁴ T",
+              "finalAnswer": "3.1 × 10⁻⁴ T",
+              "unit": "T",
+              "visual_cue": "40 ÷ 0.16 = 250, and 250 × 4π × 10⁻⁷ = 1000π × 10⁻⁷ = π × 10⁻⁴ T."
+            },
+            {
+              "source": "NCERT Exercise 4.2",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "A long straight wire carries a current of 35 A. What is the magnitude of the field B at a point 20 cm from the wire?",
+              "given": "I = 35 A; r = 20 cm = 0.20 m; μ₀ = 4π × 10⁻⁷ T m A⁻¹.",
+              "formula": "B = μ₀I ÷ (2πr)",
+              "substitution": "B = (4π × 10⁻⁷ × 35) ÷ (2π × 0.20)",
+              "calculation": "B = (2 × 10⁻⁷ × 35) ÷ 0.20 = 70 × 10⁻⁷ ÷ 0.20 = 3.5 × 10⁻⁵ T",
+              "finalAnswer": "3.5 × 10⁻⁵ T",
+              "unit": "T",
+              "visual_cue": "Cancel 2π from numerator and denominator to simplify μ₀ ÷ (2π) = 2 × 10⁻⁷ T m A⁻¹."
+            },
+            {
+              "source": "NCERT Exercise 4.3",
+              "pdf_page": 28,
+              "exact_heading": "EXERCISES",
+              "problem": "A long straight wire in the horizontal plane carries a current of 50 A in north to south direction. Give the magnitude and direction of B at a point 2.5 m east of the wire.",
+              "given": "I = 50 A (North to South); r = 2.5 m (East of wire).",
+              "formula": "B = μ₀I ÷ (2πr); direction by right-hand thumb rule",
+              "substitution": "B = (4π × 10⁻⁷ × 50) ÷ (2π × 2.5)",
+              "calculation": "B = (2 × 10⁻⁷ × 50) ÷ 2.5 = 100 × 10⁻⁷ ÷ 2.5 = 4.0 × 10⁻⁶ T. Pointing right-hand thumb South, fingers at the eastern point curl vertically upwards.",
+              "finalAnswer": "4.0 × 10⁻⁶ T, vertically upwards",
+              "unit": "T",
+              "visual_cue": "Thumb along South; palm faces East and curled fingers point vertically up."
+            },
+            {
+              "source": "NCERT Exercise 4.4",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "A horizontal overhead power line carries a current of 90 A in east to west direction. What is the magnitude and direction of the magnetic field due to the current 1.5 m below the line?",
+              "given": "I = 90 A (East to West); r = 1.5 m (below the wire).",
+              "formula": "B = μ₀I ÷ (2πr); direction by right-hand thumb rule",
+              "substitution": "B = (4π × 10⁻⁷ × 90) ÷ (2π × 1.5)",
+              "calculation": "B = (2 × 10⁻⁷ × 90) ÷ 1.5 = 180 × 10⁻⁷ ÷ 1.5 = 1.2 × 10⁻⁵ T. Pointing right-hand thumb West, fingers below the wire point towards South.",
+              "finalAnswer": "1.2 × 10⁻⁵ T, towards south",
+              "unit": "T",
+              "visual_cue": "Thumb pointing West; below the wire, fingers point horizontally towards South."
+            },
+            {
+              "source": "NCERT Exercise 4.8",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "A closely wound solenoid 80 cm long has 5 layers of windings of 400 turns each. The diameter of the solenoid is 1.8 cm. If the current carried is 8.0 A, estimate the magnitude of B inside the solenoid near its centre.",
+              "given": "Length l = 80 cm = 0.80 m; Total turns N = 5 × 400 = 2000; Diameter = 1.8 cm (radius = 0.9 cm << l); I = 8.0 A.",
+              "formula": "n = N ÷ l; B = μ₀nI",
+              "substitution": "n = 2000 ÷ 0.80 = 2500 turns m⁻¹; B = 4π × 10⁻⁷ × 2500 × 8.0",
+              "calculation": "B = 4 × 3.1416 × 10⁻⁷ × 20000 = 8π × 10⁻³ = 2.513 × 10⁻² T ≈ 2.5 × 10⁻² T",
+              "finalAnswer": "2.5 × 10⁻² T",
+              "unit": "T",
+              "visual_cue": "Multiply layers by turns per layer (5 × 400 = 2000) to get total turns N; diameter is only to confirm l >> a."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Write the relation between μ₀, ε₀, and the speed of light c in vacuum.",
+              "answer": "μ₀ε₀ = 1 ÷ c², or c = 1 ÷ √(μ₀ε₀).",
+              "marking_key": "1 mark for exact equation μ₀ε₀ = 1 ÷ c²."
+            },
+            {
+              "question": "What is the magnetic field at any point lying along the line of a straight current element I dl?",
+              "answer": "Zero, because the angle θ between dl and displacement vector r is 0° or 180°, making sin θ = 0 in Biot-Savart law dB = (μ₀ ÷ 4π)(I dl sin θ) ÷ r².",
+              "marking_key": "1 mark for stating zero; 1 mark for sin θ = 0 when θ = 0° or 180°."
+            },
+            {
+              "question": "Compare the nature of magnetic field lines with electrostatic field lines.",
+              "answer": "Electrostatic field lines originate on positive charges and terminate on negative charges (open curves), whereas magnetic field lines always form closed loops.",
+              "marking_key": "1 mark for open vs closed loop distinction."
+            },
+            {
+              "question": "Why can Ampere's circuital law not be used easily to find the magnetic field at the centre of a circular loop, whereas it works effortlessly for an infinite straight wire or long solenoid?",
+              "answer": "Ampere's law holds for any loop, but evaluating ∮ B · dl analytically requires high symmetry where B is constant and tangential (or normal or zero) along the Amperian loop, which is absent for a single circular loop.",
+              "marking_key": "1 mark for stating Ampere's law requires high symmetry (constant tangential B along chosen loop)."
+            }
+          ],
+          "success_criteria": [
+            "Apply Biot-Savart law to compute magnetic field magnitude and direction for a current element and circular arcs or coils.",
+            "Use B = μ₀I ÷ (2πr) and the right-hand thumb rule for long straight current-carrying wires.",
+            "Derive and apply Ampere's circuital law for a thick straight conductor (r < a and r > a) and a long solenoid (B = μ₀nI)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Calculating magnetic field around a wire is like measuring water pressure ripples spreading outward from a straight pipeline; the farther you move away, the weaker the swirl gets.",
+            "simple_rule_of_thumb": "Biot-Savart law sums up tiny magnetic field snippets dB from every current element I dl.",
+            "board_flow": "Step 1 Visual: Draw current element vector dl -> Step 2 Core Rule: Set up Biot-Savart integral -> Step 3 Example Check: Derive center loop formula B = μ₀I ÷ (2R)."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Biot-Savart law dB = (μ₀ ÷ 4π)(I dl × r) ÷ r³ and relation μ₀ε₀ = 1 ÷ c²",
+              "diagram_title": "Biot-Savart Current Element Vector",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Current Element I dl\"] --> B[\"Position Vector r\"]\nB --> C[\"Cross Product dl x r\"]\nC --> D[\"Magnetic Field dB\"]",
+              "what_to_explain": "The field dB falls off inversely with the square of distance r, pointing perpendicular to both dl and r.",
+              "timing_and_cue": "Step 1: Show spatial vectors before writing the inverse-square law.",
+              "easy_analogy": "Like the intensity of light falling off from a tiny glowing LED bulb element.",
+              "search_image_query": "Biot Savart law vector diagram",
+              "search_video_query": "animated short video Biot Savart law derivation"
+            },
+            {
+              "concept_title": "Magnetic field on the axis of a circular loop B = μ₀IR² ÷ [2(x² + R²)³ᐟ²] and at centre B = μ₀NI ÷ (2R)",
+              "diagram_title": "Magnetic Field of Circular Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "circular_loop_magnetic_field_graph",
+              "what_to_explain": "Graphing field B against axial distance x shows a maximum peak at the center x = 0 and smooth tapering off on both sides.",
+              "timing_and_cue": "Step 1: Sketch loop radius R and axial point P at distance x.",
+              "easy_analogy": "Like measuring sound loudness directly in front of a circular speaker diaphragm.",
+              "search_image_query": "magnetic field on axis of circular loop graph",
+              "search_video_query": "animated short video magnetic field of circular current loop"
+            },
+            {
+              "concept_title": "Ampere's circuital law ∮ B · dl = μ₀Iₑ and magnetic field of a long straight wire B = μ₀I ÷ (2πr)",
+              "diagram_title": "Amperian Loop Around Straight Wire",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_amperian_loop",
+              "what_to_make": "amperian_loop_svg",
+              "what_to_explain": "By choosing a circular Amperian loop of radius r, the line integral simplifies cleanly to B times 2πr.",
+              "timing_and_cue": "Step 1: Draw concentric circular loop around wire carrying current I.",
+              "easy_analogy": "Like measuring total toll fees collected along a circular highway ring enclosing traffic.",
+              "search_image_query": "Ampere circuital law straight wire diagram",
+              "search_video_query": "animated short video Amperes circuital law applications"
+            },
+            {
+              "concept_title": "Magnetic field inside a long solenoid B = μ₀nI where n = N ÷ l is turns per unit length",
+              "diagram_title": "Solenoid Uniform Magnetic Field",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_solenoid",
+              "what_to_make": "solenoid_field_lines_svg",
+              "what_to_explain": "Inside a tightly wound long solenoid, field lines crowd uniformly parallel while canceling outside, creating a uniform magnetic field.",
+              "timing_and_cue": "Step 1: Draw helical turns and internal parallel field lines.",
+              "easy_analogy": "Like tightly packed parallel straws carrying fluid smoothly through a tube.",
+              "search_image_query": "magnetic field inside long solenoid diagram",
+              "search_video_query": "animated short video solenoid magnetic field formula derivation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Force Between Parallel Currents, Torque on Current Loop & Moving Coil Galvanometer",
+          "description": "This session covers the magnetic force between two parallel current-carrying conductors and the definition of the ampere, torque and magnetic dipole moment of a current loop, circular loop as a magnetic dipole, and the moving coil galvanometer and its conversion to ammeter and voltmeter.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Force per unit length between two parallel wires f = μ₀IₐI_b ÷ (2πd); parallel currents attract, antiparallel repel",
+            "Torque on a current loop τ = m × B (magnitude NIAB sin θ) and magnetic dipole moment m = NIA",
+            "Circular current loop as a magnetic dipole: axial field B = μ₀(2m) ÷ (4πx³) and equatorial field B = μ₀m ÷ (4πx³) for x >> R",
+            "Moving coil galvanometer (kφ = NIAB), current sensitivity (NAB ÷ k), voltage sensitivity (NAB ÷ kR), and conversion to ammeter (parallel shunt r_s) and voltmeter (series high resistance R)"
+          ],
+          "subtopics": [
+            "4.8 Force between Two Parallel Currents, the Ampere",
+            "4.9 Torque on Current Loop, Magnetic Dipole",
+            "4.9.1 Torque on a rectangular current loop in a uniform magnetic field",
+            "4.9.2 Circular current loop as a magnetic dipole",
+            "4.10 The Moving Coil Galvanometer"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ampere (SI Base Unit of Current)",
+              "definition": "One ampere is the value of that steady current which, when maintained in each of two very long, straight, parallel conductors of negligible cross-section placed 1 m apart in vacuum, produces on each conductor a force equal to 2 × 10⁻⁷ N per metre of length.",
+              "si_units": "A (ampere)"
+            },
+            {
+              "concept": "Magnetic Dipole Moment of a Current Loop",
+              "definition": "For a planar current loop of N closely wound turns, area A, and steady current I, the magnetic dipole moment is m = NIA, with direction given by the right-hand thumb rule.",
+              "si_units": "A m² or J T⁻¹"
+            },
+            {
+              "concept": "Current Sensitivity of a Galvanometer",
+              "definition": "The angular deflection produced per unit current flowing through a moving coil galvanometer, given by φ ÷ I = NAB ÷ k, where k is the torsional constant of the spring.",
+              "si_units": "rad A⁻¹ (or div A⁻¹)"
+            },
+            {
+              "concept": "Voltage Sensitivity of a Galvanometer",
+              "definition": "The angular deflection produced per unit potential difference applied across a moving coil galvanometer, given by φ ÷ V = NAB ÷ (kR), where R is the resistance of the galvanometer coil.",
+              "si_units": "rad V⁻¹ (or div V⁻¹)"
+            },
+            {
+              "concept": "Shunt Resistance (Ammeter Conversion)",
+              "definition": "A very small resistance r_s connected in parallel with a galvanometer coil of resistance R_G so that most of the circuit current bypasses the coil, converting the galvanometer into an ammeter with effective resistance R_G r_s ÷ (R_G + r_s) ≃ r_s.",
+              "si_units": "Ω (ohm)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking like currents repel just as like electric charges repel; parallel (like) currents attract each other, while antiparallel (opposite) currents repel each other.",
+            "Taking θ in τ = NIAB sin θ as the angle between B and the plane of the coil; θ is the angle between B and the normal (area vector A) to the plane of the coil.",
+            "Assuming doubling the number of turns N doubles both current sensitivity and voltage sensitivity; doubling N doubles coil length and resistance R, so voltage sensitivity φ ÷ V = NAB ÷ (kR) remains unchanged.",
+            "Connecting an ammeter in parallel or a voltmeter in series; an ammeter has very low resistance and must be connected in series, whereas a voltmeter has very high resistance and must be connected in parallel."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 4.9",
+              "pdf_page": 18,
+              "exact_heading": "4.8 Force between Two Parallel Currents, the Ampere",
+              "problem": "The horizontal component of the earth's magnetic field at a certain place is 3.0 × 10⁻⁵ T and the direction of the field is from the geographic south to the geographic north. A very long straight conductor is carrying a steady current of 1 A. What is the force per unit length on it when it is placed on a horizontal table and the direction of the current is (a) east to west; (b) south to north?",
+              "given": "B = 3.0 × 10⁻⁵ T (South to North); I = 1 A.",
+              "formula": "Force per unit length f = F ÷ l = IB sin θ",
+              "substitution": "(a) East to West gives θ = 90°: f = 1 × 3.0 × 10⁻⁵ × sin 90°. (b) South to North gives θ = 0°: f = 1 × 3.0 × 10⁻⁵ × sin 0°.",
+              "calculation": "(a) f = 3.0 × 10⁻⁵ N m⁻¹, directed downwards (by l × B). (b) f = 0.",
+              "finalAnswer": "(a) 3 × 10⁻⁵ N m⁻¹ downwards; (b) 0",
+              "unit": "N m⁻¹",
+              "visual_cue": "Note that 3 × 10⁻⁵ N m⁻¹ is much larger than 2 × 10⁻⁷ N m⁻¹, showing why Earth's field must be eliminated when standardising the ampere."
+            },
+            {
+              "source": "NCERT Example 4.10",
+              "pdf_page": 20,
+              "exact_heading": "4.9.1 Torque on a rectangular current loop in a uniform magnetic field",
+              "problem": "A 100 turn closely wound circular coil of radius 10 cm carries a current of 3.2 A. (a) What is the field at the centre of the coil? (b) What is the magnetic moment of this coil? The coil is placed in a vertical plane and is free to rotate about a horizontal axis which coincides with its diameter. A uniform magnetic field of 2 T in the horizontal direction exists such that initially the axis of the coil is in the direction of the field. The coil rotates through an angle of 90° under the influence of the magnetic field. (c) What are the magnitudes of the torques on the coil in the initial and final position? (d) What is the angular speed acquired by the coil when it has rotated by 90°? The moment of inertia of the coil is 0.1 kg m².",
+              "given": "N = 100; R = 10 cm = 0.1 m; I = 3.2 A; B_ext = 2 T; Moment of inertia I_coil = 0.1 kg m²; initial θ = 0°, final θ = 90°.",
+              "formula": "(a) B_centre = μ₀NI ÷ (2R); (b) m = NIA = NIπR²; (c) τ = mB_ext sin θ; (d) I_coil ω dω = mB_ext sin θ dθ integrated from 0 to π ÷ 2 gives ½I_coil ω² = mB_ext",
+              "substitution": "(a) B_centre = (4π × 10⁻⁷ × 100 × 3.2) ÷ (2 × 0.1) (using π × 3.2 ≈ 10); (b) m = 100 × 3.2 × 3.14 × 0.01; (c) τ_i = mB_ext sin 0°, τ_f = mB_ext sin 90°; (d) ω = √(2mB_ext ÷ I_coil)",
+              "calculation": "(a) B_centre = (4 × 10⁻⁵ × 10) ÷ 0.2 = 2 × 10⁻³ T. (b) m = 10 A m². (c) τ_i = 0; τ_f = 10 × 2 = 20 N m. (d) ω = √(2 × 10 × 2 ÷ 0.1) = √400 = 20 rad s⁻¹.",
+              "finalAnswer": "(a) 2 × 10⁻³ T; (b) 10 A m²; (c) τ_i = 0, τ_f = 20 N m; (d) 20 rad s⁻¹",
+              "unit": "T, A m², N m, rad s⁻¹",
+              "visual_cue": "Use τ = I_coil(ω dω ÷ dθ) = mB_ext sin θ to relate angular speed to rotation angle."
+            },
+            {
+              "source": "NCERT Example 4.11",
+              "pdf_page": 21,
+              "exact_heading": "4.9.1 Torque on a rectangular current loop in a uniform magnetic field",
+              "problem": "(a) A current-carrying circular loop lies on a smooth horizontal plane. Can a uniform magnetic field be set up in such a manner that the loop turns around itself (i.e., turns about the vertical axis)? (b) A current-carrying circular loop is located in a uniform external magnetic field. If the loop is free to turn, what is its orientation of stable equilibrium? Show that in this orientation, the flux of the total field (external field + field produced by the loop) is maximum. (c) A loop of irregular shape carrying current is located in an external magnetic field. If the wire is flexible, why does it change to a circular shape?",
+              "given": "Planar current loop with area vector A perpendicular to its plane; torque τ = I(A × B).",
+              "formula": "τ = I(A × B); magnetic flux Φ = B_total · A",
+              "substitution": "(a) A is vertical, so A × B is always perpendicular to A (horizontal). (b) Stable equilibrium when A is parallel to B_ext (θ = 0°). (c) Circle encloses maximum area for a given perimeter.",
+              "calculation": "(a) No, because τ = I(A × B) lies in the horizontal plane of the loop for any B, never along the vertical axis. (b) Stable equilibrium occurs when A is parallel to B_ext; in this orientation the loop's own field is also parallel to B_ext, maximising total flux. (c) To maximise flux, the flexible loop maximises its enclosed area for a fixed perimeter, which is a circle with plane normal to B.",
+              "finalAnswer": "(a) No; (b) Plane normal to B_ext with A parallel to B_ext (maximum total flux); (c) Circle encloses maximum area for a given perimeter to maximise flux",
+              "unit": "Conceptual",
+              "visual_cue": "A × B is always perpendicular to A, so torque cannot point along the area vector axis."
+            },
+            {
+              "source": "NCERT Example 4.12",
+              "pdf_page": 25,
+              "exact_heading": "4.10 The Moving Coil Galvanometer",
+              "problem": "In a circuit with a 3 V battery and a 3 Ω resistor in series, the current is to be measured. What is the value of the current if the ammeter shown (a) is a galvanometer with a resistance R_G = 60.00 Ω; (b) is a galvanometer described in (a) but converted to an ammeter by a shunt resistance r_s = 0.02 Ω; (c) is an ideal ammeter with zero resistance?",
+              "given": "EMF V = 3 V; Circuit resistor R_c = 3 Ω; R_G = 60.00 Ω; r_s = 0.02 Ω.",
+              "formula": "I = V ÷ R_total; R_ammeter = R_G r_s ÷ (R_G + r_s)",
+              "substitution": "(a) R_total = 3 + 60 = 63 Ω; (b) R_ammeter = (60 × 0.02) ÷ (60 + 0.02); (c) R_total = 3 + 0 = 3 Ω",
+              "calculation": "(a) I = 3 ÷ 63 = 0.048 A. (b) R_ammeter = 1.2 ÷ 60.02 ≃ 0.02 Ω, so R_total = 3 + 0.02 = 3.02 Ω, and I = 3 ÷ 3.02 = 0.99 A. (c) I = 3 ÷ 3 = 1.00 A.",
+              "finalAnswer": "(a) 0.048 A; (b) 0.99 A; (c) 1.00 A",
+              "unit": "A",
+              "visual_cue": "Parallel shunt reduces meter resistance from 60 Ω to 0.02 Ω, recovering 99% of the true 1.00 A current."
+            },
+            {
+              "source": "NCERT Exercise 4.7",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "Two long and parallel straight wires A and B carrying currents of 8.0 A and 5.0 A in the same direction are separated by a distance of 4.0 cm. Estimate the force on a 10 cm section of wire A.",
+              "given": "I_A = 8.0 A; I_B = 5.0 A (same direction); d = 4.0 cm = 0.04 m; length L = 10 cm = 0.10 m.",
+              "formula": "F = (μ₀I_A I_B L) ÷ (2πd)",
+              "substitution": "F = (4π × 10⁻⁷ × 8.0 × 5.0 × 0.10) ÷ (2π × 0.04)",
+              "calculation": "F = (2 × 10⁻⁷ × 4.0) ÷ 0.04 = 8 × 10⁻⁷ ÷ 0.04 = 2.0 × 10⁻⁵ N; attractive (towards wire B, since currents are in the same direction).",
+              "finalAnswer": "2.0 × 10⁻⁵ N, attractive towards wire B",
+              "unit": "N",
+              "visual_cue": "Parallel currents in the same direction always attract each other."
+            },
+            {
+              "source": "NCERT Exercise 4.9",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "A square coil of side 10 cm consists of 20 turns and carries a current of 12 A. The coil is suspended vertically and the normal to the plane of the coil makes an angle of 30° with the direction of a uniform horizontal magnetic field of magnitude 0.80 T. What is the magnitude of torque experienced by the coil?",
+              "given": "Side a = 10 cm = 0.10 m, so A = a² = 0.01 m²; N = 20; I = 12 A; θ = 30°; B = 0.80 T.",
+              "formula": "τ = NIAB sin θ",
+              "substitution": "τ = 20 × 12 × 0.01 × 0.80 × sin 30°",
+              "calculation": "τ = 240 × 0.01 × 0.80 × 0.5 = 2.4 × 0.40 = 0.96 N m",
+              "finalAnswer": "0.96 N m",
+              "unit": "N m",
+              "visual_cue": "Angle given is already with the normal to the plane of the coil, so use sin 30° directly."
+            },
+            {
+              "source": "NCERT Exercise 4.10",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "Two moving coil meters, M₁ and M₂ have the following particulars: R₁ = 10 Ω, N₁ = 30, A₁ = 3.6 × 10⁻³ m², B₁ = 0.25 T; R₂ = 14 Ω, N₂ = 42, A₂ = 1.8 × 10⁻³ m², B₂ = 0.50 T. (The spring constants are identical for the two meters). Determine the ratio of (a) current sensitivity and (b) voltage sensitivity of M₂ and M₁.",
+              "given": "k₁ = k₂ = k; R₁ = 10 Ω, N₁ = 30, A₁ = 3.6 × 10⁻³ m², B₁ = 0.25 T; R₂ = 14 Ω, N₂ = 42, A₂ = 1.8 × 10⁻³ m², B₂ = 0.50 T.",
+              "formula": "Current sensitivity I_s = NAB ÷ k; Voltage sensitivity V_s = NAB ÷ (kR)",
+              "substitution": "(a) I_s2 ÷ I_s1 = (N₂A₂B₂) ÷ (N₁A₁B₁) = (42 × 1.8 × 10⁻³ × 0.50) ÷ (30 × 3.6 × 10⁻³ × 0.25); (b) V_s2 ÷ V_s1 = (I_s2 ÷ I_s1) × (R₁ ÷ R₂)",
+              "calculation": "(a) I_s2 ÷ I_s1 = (42 ÷ 30) × (1.8 ÷ 3.6) × (0.50 ÷ 0.25) = 1.4 × 0.5 × 2 = 1.4 (or 7 : 5). (b) V_s2 ÷ V_s1 = 1.4 × (10 ÷ 14) = 1.0 (or 1 : 1).",
+              "finalAnswer": "(a) 1.4 (7 : 5); (b) 1 (1 : 1)",
+              "unit": "Dimensionless ratio",
+              "visual_cue": "Identical spring constants k cancel out in both ratios."
+            },
+            {
+              "source": "NCERT Exercise 4.13",
+              "pdf_page": 29,
+              "exact_heading": "EXERCISES",
+              "problem": "(a) A circular coil of 30 turns and radius 8.0 cm carrying a current of 6.0 A is suspended vertically in a uniform horizontal magnetic field of magnitude 1.0 T. The field lines make an angle of 60° with the normal of the coil. Calculate the magnitude of the counter torque that must be applied to prevent the coil from turning. (b) Would your answer change, if the circular coil in (a) were replaced by a planar coil of some irregular shape that encloses the same area? (All other particulars are also unaltered.)",
+              "given": "N = 30; r = 8.0 cm = 0.08 m; I = 6.0 A; B = 1.0 T; θ = 60°.",
+              "formula": "τ = NIAB sin θ = NI(πr²)B sin θ",
+              "substitution": "τ = 30 × 6.0 × (3.1416 × 0.08²) × 1.0 × sin 60°",
+              "calculation": "A = 3.1416 × 0.0064 = 0.020106 m²; τ = 180 × 0.020106 × 1.0 × 0.8660 = 3.134 N m ≈ 3.1 N m. (b) No, because torque τ = NIAB sin θ depends only on total area A, not on the shape of the planar loop.",
+              "finalAnswer": "(a) 3.1 N m; (b) No, answer remains unchanged since area A is the same",
+              "unit": "N m",
+              "visual_cue": "Counter torque equals the magnetic torque NIAB sin θ in magnitude."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What are the orientations of stable and unstable equilibrium of a magnetic dipole (current loop) in a uniform magnetic field?",
+              "answer": "Stable equilibrium occurs when magnetic moment m is parallel to B (θ = 0°); unstable equilibrium occurs when m is antiparallel to B (θ = 180°).",
+              "marking_key": "1 mark for θ = 0° (stable); 1 mark for θ = 180° (unstable)."
+            },
+            {
+              "question": "Why can a moving coil galvanometer not be used directly as an ammeter to measure current in a circuit?",
+              "answer": "(1) It is very sensitive and gives full-scale deflection for currents of the order of μA. (2) Connected in series, its large coil resistance R_G alters the actual circuit current significantly.",
+              "marking_key": "1 mark for high sensitivity (μA full-scale deflection); 1 mark for large resistance altering circuit current."
+            },
+            {
+              "question": "How is a moving coil galvanometer converted into (a) an ammeter and (b) a voltmeter?",
+              "answer": "(a) Into an ammeter by connecting a very small shunt resistance r_s in parallel with the galvanometer coil. (b) Into a voltmeter by connecting a very large resistance R in series with the galvanometer coil.",
+              "marking_key": "1 mark for small shunt in parallel (ammeter); 1 mark for large resistance in series (voltmeter)."
+            },
+            {
+              "question": "State one fundamental difference between an electric dipole and a magnetic dipole (current loop).",
+              "answer": "An electric dipole is built of two isolated electric charges (monopoles), whereas a magnetic dipole (current loop) is the most elementary magnetic entity because isolated magnetic monopoles are not known to exist.",
+              "marking_key": "1 mark for existence of electric monopoles vs absence of magnetic monopoles."
+            }
+          ],
+          "success_criteria": [
+            "Compute magnetic force per unit length between parallel conductors and state the definition of 1 ampere.",
+            "Calculate magnetic dipole moment m = NIA and torque τ = NIAB sin θ for planar current loops.",
+            "Explain the working of a moving coil galvanometer, compare current vs voltage sensitivity, and solve ammeter/voltmeter conversion problems."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Two parallel railway tracks carrying trains in the same direction feel a magnetic pull towards each other, just like two parallel wires carrying currents in the same direction attract via mutual magnetic fields.",
+            "simple_rule_of_thumb": "Like currents attract, opposite currents repel; torque twists loops until magnetic moment aligns with field.",
+            "board_flow": "Step 1 Visual: Draw parallel wires with current arrows -> Step 2 Core Rule: State force per unit length formula -> Step 3 Example Check: Define standard Ampere unit."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Force per unit length between two parallel wires f = μ₀IₐI_b ÷ (2πd); parallel currents attract, antiparallel repel",
+              "diagram_title": "Parallel Current Attraction and Repulsion",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "table\n| Current Direction | Magnetic Force | Behavior |\n|---|---|---|\n| Same Direction (Parallel) | Directed towards each other | Attract |\n| Opposite Direction (Antiparallel) | Directed away from each other | Repel |",
+              "what_to_explain": "This table contrasts how parallel and antiparallel current configurations produce attractive versus repulsive magnetic forces.",
+              "timing_and_cue": "Step 1: Draw magnetic field circles around both wires to show superposition.",
+              "easy_analogy": "Like two boats moving side-by-side in the same water channel pulling close due to fluid dynamics.",
+              "search_image_query": "force between two parallel current carrying wires diagram",
+              "search_video_query": "animated short video force between parallel conductors definition of ampere"
+            },
+            {
+              "concept_title": "Torque on a current loop τ = m × B (magnitude NIAB sin θ) and magnetic dipole moment m = NIA",
+              "diagram_title": "Torque on Rectangular Current Loop",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_torque_loop",
+              "what_to_make": "rectangular_loop_torque_svg",
+              "what_to_explain": "Equal and opposite forces on opposite arms of the rectangular coil create a turning torque τ = NIAB sin θ.",
+              "timing_and_cue": "Step 1: Sketch rectangular loop tilted at angle θ in uniform magnetic field B.",
+              "easy_analogy": "Like pushing a revolving door from opposite sides to make it spin.",
+              "search_image_query": "torque on rectangular current loop in magnetic field diagram",
+              "search_video_query": "animated short video magnetic dipole moment and torque derivation"
+            },
+            {
+              "concept_title": "Circular current loop as a magnetic dipole: axial field B = μ₀(2m) ÷ (4πx³) and equatorial field B = μ₀m ÷ (4πx³) for x >> R",
+              "diagram_title": "Circular Loop vs Bar Magnet Analogy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Circular Current Loop\"] --> B[\"Magnetic Dipole Moment m = IA\"]\nB --> C[\"Axial Field: B = μ₀(2m) ÷ (4πx³)\"]\nB --> D[\"Equatorial Field: B = μ₀m ÷ (4πx³)\"]",
+              "what_to_explain": "At large distances, a circular current loop mimics bar magnet formulas identically, establishing the magnetic dipole equivalence.",
+              "timing_and_cue": "Step 1: Compare field formulas of current loop and bar magnet side-by-side.",
+              "easy_analogy": "Like a tiny bar magnet hidden inside a flat circular coil.",
+              "search_image_query": "circular current loop as magnetic dipole diagram",
+              "search_video_query": "animated short video circular loop magnetic dipole bar magnet analogy"
+            },
+            {
+              "concept_title": "Moving coil galvanometer (kφ = NIAB), current sensitivity (NAB ÷ k), voltage sensitivity (NAB ÷ kR), and conversion to ammeter (parallel shunt r_s) and voltmeter (series high resistance R)",
+              "diagram_title": "Galvanometer Conversion to Ammeter and Voltmeter",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "table\n| Instrument | Conversion Method | Resistor Value & Connection |\n|---|---|---|\n| Galvanometer to Ammeter | Connect low resistance shunt | Small r_s in Parallel |\n| Galvanometer to Voltmeter | Connect high resistance series | High R in Series |",
+              "what_to_explain": "This summary table contrasts how shunts and high resistors convert sensitive galvanometers into practical ammeters and voltmeters.",
+              "timing_and_cue": "Step 1: Draw internal radial magnetic field coil and spring setup for MCG.",
+              "easy_analogy": "Like adding a pressure relief bypass valve (shunt) or heavy resistor shield to protect a delicate pressure gauge.",
+              "search_image_query": "moving coil galvanometer construction diagram",
+              "search_video_query": "animated short video moving coil galvanometer conversion to ammeter voltmeter"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

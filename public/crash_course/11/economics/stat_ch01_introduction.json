@@ -10,8 +10,8 @@
       "board": "CBSE",
       "class_level": "Class 11",
       "subject": "Economics",
-      "term": "Mid-Term",
-      "chapter_number": 1,
+      "term": "Final-Term",
+      "chapter_number": 7,
       "chapter_title": "Introduction",
       "session_count": 2,
       "ncert_pdf_filename": "kest101.pdf",
@@ -30,7 +30,14 @@
           "Functions of Statistics in Economics",
           "Misuse of Averages and Common Sense"
         ],
-        "summary_60s": "Economics studies how people and society choose to employ scarce resources with alternative uses to produce commodities and distribute them for consumption. Alfred Marshall called it 'the study of man in the ordinary business of life', covering consumers, sellers, producers, employees, and employers engaged in activities for monetary gain. Scarcity is the root of all economic problems because wants are unlimited while resources are limited. Economics has three main divisions: Consumption, Production, and Distribution (of GDP into wages, profits, and interest). Statistics deals with collection, analysis, interpretation, and presentation of numerical data (quantitative) alongside systematically recorded qualitative attributes. In Economics, Statistics expresses facts precisely, condenses mass data into averages, verifies economic relationships, forecasts future trends, and guides policy formulation—though statistical methods are never a substitute for common sense.",
+        "summary_60s": [
+          "Economics studies how people and society choose to employ scarce resources with alternative uses to produce commodities and distribute them for consumption.",
+          "Alfred Marshall called it 'the study of man in the ordinary business of life', covering consumers, sellers, producers, employees, and employers engaged in activities for monetary gain.",
+          "Scarcity is the root of all economic problems because wants are unlimited while resources are limited.",
+          "Economics has three main divisions: Consumption, Production, and Distribution (of GDP into wages, profits, and interest).",
+          "Statistics deals with collection, analysis, interpretation, and presentation of numerical data (quantitative) alongside systematically recorded qualitative attributes.",
+          "In Economics, Statistics expresses facts precisely, condenses mass data into averages, verifies economic relationships, forecasts future trends, and guides policy formulation—though statistical methods are never a substitute for common sense."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Who defined Economics as 'the study of man in the ordinary business of life', and what does 'ordinary business of life' mean?",
@@ -62,7 +69,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for describing the misuse of averages in the river-crossing example; 1 mark for concluding that statistics requires common sense for proper interpretation."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 7: Introduction to Economics\"]\n  A --> B[\"Module 1: Scarcity & Choice\"]\n  A --> C[\"Module 2: Statistics in Economics\"]\n  B --> B1[\"Alfred Marshall Definition\"]\n  B --> B2[\"Economic Activities\"]\n  B --> B3[\"Scarcity & Alternative Uses\"]\n  B --> B4[\"Consumption, Production, Distribution\"]\n  C --> C1[\"Economic Data & Policies\"]\n  C --> C2[\"Quantitative vs Qualitative Data\"]\n  C --> C3[\"Stages of Statistical Study\"]\n  C --> C4[\"Functions & Limitations\"]"
       },
       "modules": [
         {
@@ -278,6 +286,119 @@
             "Can distinguish between consumer, seller, producer, employee, and employer, and identify economic activities.",
             "Can explain why scarcity is the root of all economic problems using daily-life and agricultural examples.",
             "Can clearly differentiate between Consumption, Production, and Distribution (GDP)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine you have only Rs 100 pocket money, but you want to buy a movie ticket, eat samosas, and recharge your phone. Because your wants are unlimited but your Rs 100 is scarce, you have to choose which one matters most!",
+            "simple_rule_of_thumb": "Unlimited wants + Scarce resources = Problem of Choice.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Alfred Marshall's definition: study of man in the ordinary business of life",
+              "diagram_title": "Alfred Marshall's View",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Alfred Marshall Definition\"]\n  A --> B[\"Study of Man\"]\n  B --> C[\"Ordinary Business of Life\"]\n  C --> D[\"Material Welfare & Monetary Gain\"]",
+              "what_to_explain": "Notice how Marshall focused not on abstract wealth, but on daily activities people do to earn a living.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a kirana store owner opening shop every morning to earn profit.",
+              "search_image_query": "Alfred Marshall economics portrait",
+              "search_video_query": "animated short video Alfred Marshall definition of economics"
+            },
+            {
+              "concept_title": "Roles in economic activities: Consumer, Seller, Producer, Employee, Employer",
+              "diagram_title": "Economic Roles Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Role | Primary Goal | Everyday Example\nConsumer | Satisfy personal needs | Buying milk from the booth\nSeller | Earn profit | Neighborhood shopkeeper\nProducer | Create goods/services | Farmer growing wheat\nEmployee | Earn wages/salary | Bank clerk\nEmployer | Manage and pay wages | Factory owner",
+              "what_to_explain": "Every person in an economy plays one or more of these roles daily.",
+              "timing_and_cue": "Step 2: Map roles after introducing consumption and production",
+              "easy_analogy": "Like characters in a cricket match: batsman, bowler, umpire, and coach.",
+              "search_image_query": "economic actors consumer producer",
+              "search_video_query": "animated short video economic roles consumer producer"
+            },
+            {
+              "concept_title": "Economic activities (undertaken for monetary gain)",
+              "diagram_title": "Economic vs Non-Economic Activities",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Human Activities\"]\n  A --> B[\"Economic Activities (Monetary Gain)\"]\n  A --> C[\"Non-Economic Activities (Love, Charity)\"]\n  B --> B1[\"Production, Consumption, Distribution\"]",
+              "what_to_explain": "We only study activities done for earning a living and monetary gain in economics.",
+              "timing_and_cue": "Step 1: Contrast paid work with volunteering",
+              "easy_analogy": "Cooking food in your own kitchen for family vs cooking in a restaurant for a salary.",
+              "search_image_query": "economic activities work money",
+              "search_video_query": "animated short video economic and non economic activities"
+            },
+            {
+              "concept_title": "Unlimited wants vs limited resources (Scarcity)",
+              "diagram_title": "The Scarcity Trap",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing unlimited wants vs limited resources",
+              "what_to_explain": "Resources are fixed at 100 units while human wants keep climbing infinitely.",
+              "timing_and_cue": "Step 1: Plot the resource limit line against rising wants",
+              "easy_analogy": "Like a bucket with a hole receiving a slow tap of water while everyone wants to fill their jugs.",
+              "search_image_query": "scarcity economics concept",
+              "search_video_query": "animated short video scarcity in economics",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      8
+                    ],
+                    "to": [
+                      5,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Alternative uses of resources and the problem of choice",
+              "diagram_title": "Resource Allocation Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Scarce Land (1 Acre)\"]\n  A --> B[\"Grow Wheat\"]\n  A --> C[\"Grow Sugarcane\"]\n  A --> D[\"Build Factory\"]\n  B --> E[\"Choice Problem: Which gives maximum benefit?\"]\n  C --> E\n  D --> E",
+              "what_to_explain": "Because land can be used for multiple things, we face the agonizing problem of choice.",
+              "timing_and_cue": "Step 2: Show branching paths from a single resource",
+              "easy_analogy": "Like having 2 hours in the evening and choosing between studying Maths, playing cricket, or sleeping.",
+              "search_image_query": "alternative uses of resources",
+              "search_video_query": "animated short video alternative uses of resources economics"
+            },
+            {
+              "concept_title": "Consumption, Production, and Distribution (GDP)",
+              "diagram_title": "Three Pillars of Economy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Economic System\"]\n  A --> B[\"Production (Making Goods)\"]\n  A --> C[\"Consumption (Using Goods)\"]\n  A --> D[\"Distribution (Sharing GDP via Wages/Profits)\"]",
+              "what_to_explain": "Everything in economics revolves around these three pillars.",
+              "timing_and_cue": "Step 3: Summarize the three major divisions",
+              "easy_analogy": "Like a restaurant: Cooking food (Production), Eating food (Consumption), and Splitting the bill among partners (Distribution).",
+              "search_image_query": "production consumption distribution economy",
+              "search_video_query": "animated short video production consumption and distribution"
+            },
+            {
+              "concept_title": "Modern economic studies: poverty, disparity, illiteracy, disasters",
+              "diagram_title": "Modern Economic Challenges",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Modern Economics))\n    Poverty\n    Income Disparity\n    Illiteracy\n    Natural Disasters\n    Job Opportunities",
+              "what_to_explain": "Modern economics goes beyond basic markets to tackle burning social issues using statistics.",
+              "timing_and_cue": "Step 1: Expand scope from theory to real-world crises",
+              "easy_analogy": "Like a doctor checking overall body vitals, not just a single cough.",
+              "search_image_query": "poverty inequality modern economics",
+              "search_video_query": "animated short video modern economic problems India"
+            }
           ]
         },
         {
@@ -465,6 +586,85 @@
             "Can classify variables accurately into quantitative data and qualitative data.",
             "Can state at least four functions of Statistics in Economics with textbook examples.",
             "Can explain the limitation of Statistics using the river-crossing misuse of averages."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When your cricket team argues about who is the best batsman, you don't guess—you look at batting averages and strike rates. Statistics gives economics those exact numbers!",
+            "simple_rule_of_thumb": "Data + Analysis = Policy Solution.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Economic data and economic policies",
+              "diagram_title": "From Data to Policy Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Economic Data (Poverty figures)\"] --> B[\"Analysis of Causes (Unemployment)\"]\n  B --> C[\"Policy Formulation (Employment Guarantee Scheme)\"]",
+              "what_to_explain": "We cannot form sound government policies without first gathering solid numerical data.",
+              "timing_and_cue": "Step 1: Trace the path from raw data to government schemes",
+              "easy_analogy": "Like a doctor taking a blood test before writing a medical prescription.",
+              "search_image_query": "economic policy data analysis",
+              "search_video_query": "animated short video economic data and policies"
+            },
+            {
+              "concept_title": "Statistics: collection, analysis, interpretation, and presentation of numerical data",
+              "diagram_title": "Stages of Statistics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Collection of Data\"]\n  A --> B[\"Presentation (Tables/Graphs)\"]\n  B --> C[\"Summarisation (Mean/SD)\"]\n  C --> D[\"Analysis & Interpretation\"]\n  D --> E[\"Policy Action\"]",
+              "what_to_explain": "Statistics is a step-by-step scientific method of handling numbers.",
+              "timing_and_cue": "Step 2: Follow the 4-step statistical ladder",
+              "easy_analogy": "Like collecting raw ingredients, chopping them, cooking, and serving a meal.",
+              "search_image_query": "stages of statistical study",
+              "search_video_query": "animated short video stages of statistical study"
+            },
+            {
+              "concept_title": "Quantitative data vs Qualitative data (attributes in degrees)",
+              "diagram_title": "Types of Economic Data",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Data Type | Meaning | Example\nQuantitative | Expressed in exact numbers | Rice production 106.5 million tonnes\nQualitative | Attributes expressed in degrees | Skilled vs Unskilled labor",
+              "what_to_explain": "Some things are counted with numbers, while others are graded by attributes and degrees.",
+              "timing_and_cue": "Step 2: Contrast counting quantities with grading qualities",
+              "easy_analogy": "Counting marks in an exam (Quantitative) vs grading student behavior as Excellent or Poor (Qualitative).",
+              "search_image_query": "quantitative vs qualitative data economics",
+              "search_video_query": "animated short video quantitative and qualitative data"
+            },
+            {
+              "concept_title": "Stages of statistical study (collection → presentation → summarisation → interpretation)",
+              "diagram_title": "Statistical Study Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1. Collection\"] --> B[\"2. Presentation\"]\n  B --> C[\"3. Summarisation\"]\n  C --> D[\"4. Interpretation\"]",
+              "what_to_explain": "Each stage builds on the previous one to make raw numbers meaningful.",
+              "timing_and_cue": "Step 1: Layout the sequential pipeline",
+              "easy_analogy": "Like building a house: laying bricks, painting walls, interior design, and moving in.",
+              "search_image_query": "statistical study process",
+              "search_video_query": "animated short video stages of statistics"
+            },
+            {
+              "concept_title": "Functions of Statistics: precise facts, condensing mass data, finding/testing relationships, forecasting, policy making",
+              "diagram_title": "Functions of Statistics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Statistics Functions))\n    Precise Facts\n    Condensing Mass Data\n    Testing Relationships\n    Forecasting Trends\n    Policy Making",
+              "what_to_explain": "Statistics acts as the engine that powers economic decision-making.",
+              "timing_and_cue": "Step 3: Review the five super-powers of statistics",
+              "easy_analogy": "Like a car dashboard giving you speed, fuel level, GPS navigation, and engine health.",
+              "search_image_query": "functions of statistics economics",
+              "search_video_query": "animated short video functions of statistics"
+            },
+            {
+              "concept_title": "Misuse of Statistics: statistical methods are no substitute for common sense",
+              "diagram_title": "The River Crossing Fallacy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Average Depth of River = 3 Feet\"]\n  A --> B[\"Person of Height 4 Feet Enters River\"]\n  B --> C[\"Drowns in Deep Trench of 6 Feet Depth!\"]\n  C --> D[\"Moral: Statistics Needs Common Sense\"]\n  style D fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Never blindly trust averages without checking the hidden extremes!",
+              "timing_and_cue": "Step 3: Tell the famous river story with the flowchart",
+              "easy_analogy": "Like wearing a sweater in 25°C weather just because the average annual temperature of the city is low.",
+              "search_image_query": "misuse of statistics common sense",
+              "search_video_query": "animated short video misuse of statistics common sense"
+            }
           ]
         }
       ]

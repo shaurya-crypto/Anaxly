@@ -5,8 +5,8 @@
       "board": "CBSE",
       "class_level": "Class 11",
       "subject": "Economics",
-      "term": "Mid-Term",
-      "chapter_number": 3,
+      "term": "Final-Term",
+      "chapter_number": 9,
       "chapter_title": "Organisation of Data",
       "session_count": 3,
       "ncert_pdf_filename": "kest103.pdf",
@@ -25,7 +25,15 @@
           "Loss of Information in Grouped Data & Unequal Class Intervals",
           "Frequency Array (Discrete Data) vs Bivariate Frequency Distribution (Two Variables)"
         ],
-        "summary_60s": "Organisation of Data converts large, disorganised raw data into comprehensible classified forms for statistical analysis. Data can be classified chronologically (by time), spatially (by geography), qualitatively (by attributes), or quantitatively (by numerical classes). Variables are either continuous (taking any value including infinite fractional gradations like height or weight) or discrete (changing by finite jumps like number of students). Quantitative data are organised into frequency distributions using tally marks (groups of 5), defined by lower/upper class limits, class interval, and class mark = (Upper Class Limit + Lower Class Limit) ÷ 2. Class intervals may be exclusive (one limit excluded) or inclusive (both limits included; continuity restored by subtracting half the gap from lower limits and adding it to upper limits). Grouping causes loss of information because further calculations rely on class marks rather than actual observations. Discrete variables use a frequency array, whereas two variables studied together form a bivariate frequency distribution.",
+        "summary_60s": [
+          "Organisation of Data converts large, disorganised raw data into comprehensible classified forms for statistical analysis.",
+          "Data can be classified chronologically (by time), spatially (by geography), qualitatively (by attributes), or quantitatively (by numerical classes).",
+          "Variables are either continuous (taking any value including infinite fractional gradations like height or weight) or discrete (changing by finite jumps like number of students).",
+          "Quantitative data are organised into frequency distributions using tally marks (groups of 5), defined by lower/upper class limits, class interval, and class mark = (Upper Class Limit + Lower Class Limit) ÷ 2.",
+          "Class intervals may be exclusive (one limit excluded) or inclusive (both limits included; continuity restored by subtracting half the gap from lower limits and adding it to upper limits).",
+          "Grouping causes loss of information because further calculations rely on class marks rather than actual observations.",
+          "Discrete variables use a frequency array, whereas two variables studied together form a bivariate frequency distribution."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Define Classification of data and state its primary purpose.",
@@ -75,7 +83,8 @@
             "time_limit_sec": 75,
             "marking_key": "1.5 marks for Frequency Array (single discrete variable); 1.5 marks for Bivariate Frequency Distribution (two variables in rows and columns)."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Organisation of Data\"]\nB[\"Raw Data & Classification\"]\nC[\"Frequency Distribution\"]\nD[\"Unequal Classes & Bivariate\"]\nA --> B\nA --> C\nA --> D\nB --> B1[\"Chronological\"]\nB --> B2[\"Spatial\"]\nB --> B3[\"Qualitative\"]\nB --> B4[\"Quantitative\"]\nC --> C1[\"Exclusive/Inclusive\"]\nC --> C2[\"Tally Marks\"]\nD --> D1[\"Frequency Array\"]\nD --> D2[\"Bivariate Distribution\"]"
       },
       "modules": [
         {
@@ -228,6 +237,97 @@
             "Identify and illustrate all four bases of classification: Chronological, Spatial, Qualitative, and Quantitative.",
             "Classify any given variable as Continuous or Discrete and justify using infinite gradations vs finite jumps.",
             "Compute the Range of a raw dataset accurately."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking into a massive kirana store where every single item from pulses to candies is dumped in one giant chaotic pile on the floor. Organisation of Data is like sorting those items onto neatly labelled shelves so you can find what you need in seconds.",
+            "simple_rule_of_thumb": "Raw data is a pile of noise; classification turns it into a useful story.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning and Purpose of Classification (bringing order to disorganised raw data)",
+              "diagram_title": "Purpose of Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Raw Messy Data\"] --> B[\"Sorting & Classification\"]\nB --> C[\"Clear Organised Tables\"];",
+              "what_to_explain": "Notice how transforming scattered numbers into clean categories instantly reveals the hidden trends.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Sorting dirty clothes into whites, coloureds, and woollens.",
+              "search_image_query": "data sorting concept",
+              "search_video_query": "animated short video data classification"
+            },
+            {
+              "concept_title": "Raw Data (unclassified observations on variables; tedious to analyse when large)",
+              "diagram_title": "Raw Data Characteristics",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Roll No, Marks\n1, 45\n2, 78\n3, 12\n4, 89",
+              "what_to_explain": "This is a raw list. Without sorting, it is impossible to quickly tell who passed or failed.",
+              "timing_and_cue": "Step 1: Show unorganised list",
+              "easy_analogy": "A bag of mixed dry fruits before sorting.",
+              "search_image_query": "raw data list",
+              "search_video_query": "animated short video raw data"
+            },
+            {
+              "concept_title": "Chronological Classification and Time Series (grouping by years, quarters, months)",
+              "diagram_title": "Time Series Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Year, Sales (in Crores)\n2021, 120\n2022, 145\n2023, 190",
+              "what_to_explain": "Here, data is arranged chronologically by time to track growth over the years.",
+              "timing_and_cue": "Step 1: Illustrate timeline progression",
+              "easy_analogy": "Your monthly pocket money expense diary.",
+              "search_image_query": "time series data table",
+              "search_video_query": "animated short video time series"
+            },
+            {
+              "concept_title": "Spatial Classification (grouping by geographical locations: countries, states, cities)",
+              "diagram_title": "Geographical Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "State, Literacy Rate (%)\nKerala, 94\nDelhi, 88\nBihar, 62",
+              "what_to_explain": "We group observations based on geographical region to compare performance across locations.",
+              "timing_and_cue": "Step 1: Compare locations",
+              "easy_analogy": "Comparing electricity bills of different rooms in your house.",
+              "search_image_query": "spatial data table",
+              "search_video_query": "animated short video spatial classification"
+            },
+            {
+              "concept_title": "Qualitative Classification (grouping by non-measurable attributes like gender, marital status)",
+              "diagram_title": "Qualitative Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Population\"] --> B[\"Male\"]\nA --> C[\"Female\"]\nB --> D[\"Literate\"]\nB --> E[\"Illiterate\"];",
+              "what_to_explain": "Qualitative classification divides data based on characteristics that cannot be measured numerically.",
+              "timing_and_cue": "Step 1: Split by attributes",
+              "easy_analogy": "Sorting students by eye colour or cricket team role.",
+              "search_image_query": "qualitative classification chart",
+              "search_video_query": "animated short video qualitative data"
+            },
+            {
+              "concept_title": "Quantitative Classification (grouping measurable numerical characteristics into classes)",
+              "diagram_title": "Quantitative Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Marks Range, Number of Students\n0-20, 5\n20-40, 12\n40-60, 25",
+              "what_to_explain": "Numerical characteristics like height, weight, or marks are grouped into quantitative classes.",
+              "timing_and_cue": "Step 1: Introduce numerical grouping",
+              "easy_analogy": "Grouping heights of players in a cricket tournament.",
+              "search_image_query": "quantitative frequency table",
+              "search_video_query": "animated short video quantitative data"
+            },
+            {
+              "concept_title": "Continuous vs Discrete Variables (infinite gradations vs finite jumps)",
+              "diagram_title": "Continuous vs Discrete Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Variable Type, Example, Nature\nContinuous, Height (165.5 cm), Takes any fractional value\nDiscrete, Number of Cars (5), Takes only exact integer jumps",
+              "what_to_explain": "Continuous variables can have decimals infinitely, while discrete variables jump by whole numbers.",
+              "timing_and_cue": "Step 1: Highlight decimal vs whole numbers",
+              "easy_analogy": "Water flowing smoothly (continuous) vs stairs climbing step by step (discrete).",
+              "search_image_query": "continuous vs discrete variables",
+              "search_video_query": "animated short video continuous discrete variables"
+            }
           ]
         },
         {
@@ -381,6 +481,143 @@
             "Convert inclusive class intervals to continuous intervals using the Gap ÷ 2 adjustment rule.",
             "Construct a frequency distribution from raw data using tally marks in groups of 5.",
             "Explain why grouping data leads to loss of information and how class marks represent classes."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When preparing tea for a big family gathering, you don't count tea leaves one by one; you group them into spoons and cups. Similarly, frequency distribution groups raw numbers into manageable ranges.",
+            "simple_rule_of_thumb": "Class Mark = (Upper Limit + Lower Limit) ÷ 2.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Frequency Distribution & Class Frequency",
+              "diagram_title": "Frequency Distribution Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Class Interval, Frequency\n10-20, 4\n20-30, 9\n30-40, 15",
+              "what_to_explain": "Frequency tells us how many observations fall into each specific class interval.",
+              "timing_and_cue": "Step 1: Display frequency table",
+              "easy_analogy": "Counting how many students scored in different marks brackets.",
+              "search_image_query": "frequency distribution table",
+              "search_video_query": "animated short video frequency distribution"
+            },
+            {
+              "concept_title": "Class Limits (Lower Class Limit, Upper Class Limit) & Class Interval / Width",
+              "diagram_title": "Anatomy of a Class Interval",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Lower Limit (10)\"] --> B[\"Class Interval width = 10\"]\nB --> C[\"Upper Limit (20)\"];",
+              "what_to_explain": "The lower value is the lower limit and the higher value is the upper limit. Their difference is the width.",
+              "timing_and_cue": "Step 1: Point out limits",
+              "easy_analogy": "Lower and upper steps of a staircase.",
+              "search_image_query": "class limits width economics",
+              "search_video_query": "animated short video class limits"
+            },
+            {
+              "concept_title": "Class Mid-Point / Class Mark = (Upper Class Limit + Lower Class Limit) ÷ 2",
+              "diagram_title": "Class Mark Calculation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Class: 10-20\"] --> B[\"(10 + 20) ÷ 2\"]\nB --> C[\"Class Mark = 15\"];",
+              "what_to_explain": "The class mark is the exact representative mid-point of the entire class interval.",
+              "timing_and_cue": "Step 1: Compute midpoint",
+              "easy_analogy": "The middle seat in a row of cinema chairs.",
+              "search_image_query": "class mark midpoint formula",
+              "search_video_query": "animated short video class mark"
+            },
+            {
+              "concept_title": "Frequency Curve (Class Marks on X-axis, Frequency on Y-axis)",
+              "diagram_title": "Frequency Curve Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Frequency Curve plotting class marks against frequency",
+              "what_to_explain": "We plot class marks on the X-axis and corresponding frequencies on the Y-axis to draw the curve.",
+              "timing_and_cue": "Step 1: Plot points on axes",
+              "easy_analogy": "A hilly landscape profile showing high and low visitor counts.",
+              "search_image_query": "frequency curve graph",
+              "search_video_query": "animated short video frequency curve",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "label": "Peak",
+                    "to": [
+                      5,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      8
+                    ],
+                    "label": "Fall",
+                    "to": [
+                      9,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Five Decisions in Preparing a Frequency Distribution (number of classes 6 to 15, class size, limits)",
+              "diagram_title": "Five Steps for Frequency Distribution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1. Decide number of classes (6-15)\"] --> B[\"2. Find range (Max - Min)\"]\nB --> C[\"3. Determine class interval width\"]\nC --> D[\"4. Choose class limits\"]\nD --> E[\"5. Distribute data using tally\"];",
+              "what_to_explain": "Follow these five golden steps systematically to construct any frequency distribution.",
+              "timing_and_cue": "Step 1: List the 5 decisions",
+              "easy_analogy": "Following a recipe to bake a cake step-by-step.",
+              "search_image_query": "steps frequency distribution",
+              "search_video_query": "animated short video frequency distribution steps"
+            },
+            {
+              "concept_title": "Exclusive Class Intervals (lower limit excluded vs upper limit excluded)",
+              "diagram_title": "Exclusive Method Illustration",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Class Interval, Meaning\n10-20, Values from 10 up to just below 20\n20-30, Values from 20 up to just below 30",
+              "what_to_explain": "In the exclusive method, a value exactly equal to the upper limit is put in the next class interval.",
+              "timing_and_cue": "Step 1: Explain boundary rule",
+              "easy_analogy": "Age groups where turning 20 moves you into the next bracket.",
+              "search_image_query": "exclusive class intervals",
+              "search_video_query": "animated short video exclusive class interval"
+            },
+            {
+              "concept_title": "Inclusive Class Intervals & Adjustment to Restore Continuity (gap ÷ 2 = 0.5)",
+              "diagram_title": "Inclusive to Exclusive Adjustment",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Inclusive Class, Adjusted Exclusive Class\n10-19, 9.5-19.5\n20-29, 19.5-29.5",
+              "what_to_explain": "We subtract 0.5 from lower limits and add 0.5 to upper limits to bridge the gap in inclusive classes.",
+              "timing_and_cue": "Step 1: Adjust by half the gap",
+              "easy_analogy": "Fixing a gap in a bridge so traffic can cross smoothly.",
+              "search_image_query": "inclusive class continuity adjustment",
+              "search_video_query": "animated short video inclusive class adjustment"
+            },
+            {
+              "concept_title": "Tally Marking (groups of 5) and Loss of Information",
+              "diagram_title": "Tally Marking System",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Frequency, Tally Marks, Total\n4, ||||, 4\n5, |||| /, 5",
+              "what_to_explain": "Every fifth tally mark crosses the previous four diagonally to make counting in blocks of 5 easy.",
+              "timing_and_cue": "Step 1: Show tally blocks",
+              "easy_analogy": "Counting runs on a cricket scoreboard using bundle marks.",
+              "search_image_query": "tally marks table",
+              "search_video_query": "animated short video tally marks"
+            }
           ]
         },
         {
@@ -516,6 +753,85 @@
             "Construct a Frequency Array for discrete datasets (e.g., Table 3.8, Exercise Q6, Exercise Q11).",
             "Read and interpret cell frequencies and marginal totals in a Bivariate Frequency Distribution (Table 3.9).",
             "Solve all NCERT back-exercise problems (MCQs, conceptual questions, and numerical tables) with complete verification."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Sometimes ticket prices vary: general seats are wide, VIP seats are narrow. Similarly, economic data sometimes needs unequal class intervals or bivariate comparisons to capture the full picture.",
+            "simple_rule_of_thumb": "Bivariate distribution handles two variables simultaneously in rows and columns.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Frequency Distribution with Unequal Class Intervals (Table 3.7)",
+              "diagram_title": "Unequal Class Intervals",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Class Interval, Width, Frequency\n0-10, 10, 5\n10-30, 20, 20\n30-60, 30, 45",
+              "what_to_explain": "When data is heavily concentrated in certain regions, we use wider classes for sparse areas and narrower classes for dense areas.",
+              "timing_and_cue": "Step 1: Inspect varying widths",
+              "easy_analogy": "Zooming in on a Google map where details are dense.",
+              "search_image_query": "unequal class intervals table",
+              "search_video_query": "animated short video unequal class intervals"
+            },
+            {
+              "concept_title": "Making Class Marks Representative of Concentrated Observations",
+              "diagram_title": "Concentration & Class Marks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Dense Observations in Sub-range\"] --> B[\"Adjust Class Interval Width\"]\nB --> C[\"Ensure Mid-point Represents Mean Accurately\"];",
+              "what_to_explain": "Adjusting interval widths ensures that the class mark accurately represents the majority of observations inside that class.",
+              "timing_and_cue": "Step 1: Check representation",
+              "easy_analogy": "Finding the average weight of people in a lift filled mostly with adults.",
+              "search_image_query": "class mark representation economics",
+              "search_video_query": "animated short video class mark representation"
+            },
+            {
+              "concept_title": "Frequency Array for Discrete Variables (Table 3.8)",
+              "diagram_title": "Frequency Array Example",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Size of Shoes (x), Frequency (f)\n5, 3\n6, 8\n7, 12\n8, 4",
+              "what_to_explain": "A frequency array presents discrete variable values directly paired with their respective counts without class intervals.",
+              "timing_and_cue": "Step 1: Show discrete pairing",
+              "easy_analogy": "Shoe size inventory stock register.",
+              "search_image_query": "frequency array table",
+              "search_video_query": "animated short video frequency array"
+            },
+            {
+              "concept_title": "Bivariate Frequency Distribution (Table 3.9: two variables in rows and columns)",
+              "diagram_title": "Bivariate Distribution Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Height \\ Weight, 50-60 kg, 60-70 kg, Total\n150-160 cm, 5, 2, 7\n160-170 cm, 3, 10, 13\nTotal, 8, 12, 20",
+              "what_to_explain": "A bivariate distribution cross-classifies two different variables simultaneously in a two-way grid.",
+              "timing_and_cue": "Step 1: Explain row and column intersection",
+              "easy_analogy": "A matrix tracking student heights and weights together.",
+              "search_image_query": "bivariate frequency table",
+              "search_video_query": "animated short video bivariate frequency distribution"
+            },
+            {
+              "concept_title": "Univariate vs Bivariate Frequency Distribution",
+              "diagram_title": "Univariate vs Bivariate Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Frequency Distribution\"] --> B[\"Univariate (1 Variable: Marks)\"]\nA --> C[\"Bivariate (2 Variables: Marks & Study Hours)\"];",
+              "what_to_explain": "Univariate looks at a single characteristic, while bivariate studies the relationship between two characteristics.",
+              "timing_and_cue": "Step 1: Compare 1 vs 2 variables",
+              "easy_analogy": "Checking just temperature (univariate) vs temperature and humidity together (bivariate).",
+              "search_image_query": "univariate vs bivariate distribution",
+              "search_video_query": "animated short video univariate bivariate"
+            },
+            {
+              "concept_title": "Relative Frequency (class frequency expressed as proportion or percentage of total frequency)",
+              "diagram_title": "Relative Frequency Formula",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Class Frequency (f)\"] --> B[\"Divide by Total Frequency (N)\"]\nB --> C[\"Relative Frequency = f ÷ N (or × 100 for %)\"];",
+              "what_to_explain": "Relative frequency converts raw counts into proportions or percentages for easy comparison across different datasets.",
+              "timing_and_cue": "Step 1: Convert count to percentage",
+              "easy_analogy": "Calculating your individual subject percentage from total marks.",
+              "search_image_query": "relative frequency formula",
+              "search_video_query": "animated short video relative frequency"
+            }
           ]
         }
       ]

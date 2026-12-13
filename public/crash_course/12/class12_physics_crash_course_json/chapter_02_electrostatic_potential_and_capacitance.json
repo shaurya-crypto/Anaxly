@@ -1,0 +1,805 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Electrostatic Potential and Capacitance",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Equipotential Surfaces & E = −dV/dl",
+          "Potential due to Point Charge & Electric Dipole",
+          "Potential Energy of Charge System & Dipole in External Field",
+          "Parallel Plate Capacitor with & without Dielectric",
+          "Series/Parallel Capacitor Networks & Energy Stored (½CV²)"
+        ],
+        "summary_60s": [
+          "Electrostatic potential V = W ÷ q = Q ÷ (4πε₀r) is a scalar; for an electric dipole at large distance r >> a, V = (p cos θ) ÷ (4πε₀r²), which is zero everywhere on the equatorial plane.",
+          "Equipotential surfaces have constant potential and are always normal to electric field lines; E = −dV ÷ dl shows E points in the direction of steepest decrease of potential.",
+          "Potential energy of a two-charge system is U = q₁q₂ ÷ (4πε₀r₁₂); in an external field, U = q₁V(r₁) + q₂V(r₂) + q₁q₂ ÷ (4πε₀r₁₂), and for a dipole U(θ) = −p · E = −pE cos θ.",
+          "Inside a conductor in static equilibrium, E = 0, excess charge resides only on the outer surface, potential is constant throughout, E at surface = (σ ÷ ε₀) n̂, and any charge-free cavity is electrostatically shielded.",
+          "Capacitance C = Q ÷ V; for a parallel plate capacitor C₀ = ε₀A ÷ d, increasing to C = KC₀ = Kε₀A ÷ d when completely filled with a dielectric of constant K.",
+          "Capacitors in series share equal charge Q (1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂ + ...), while capacitors in parallel share equal voltage V (C = C₁ + C₂ + ...); stored energy is U = ½QV = ½CV² = Q² ÷ (2C) and energy density u = ½ε₀E²."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Derive the expression for electrostatic potential at a point due to an electric dipole of dipole moment p at distance r >> a and angle θ from the dipole axis. State its value on the equatorial plane.",
+            "answer": "V = (1 ÷ 4πε₀)(q ÷ r₁ − q ÷ r₂). Using r₁ ≈ r(1 − a cos θ ÷ r) and r₂ ≈ r(1 + a cos θ ÷ r) with binomial approximation (r >> a), 1 ÷ r₁ − 1 ÷ r₂ ≈ (2a cos θ) ÷ r². With p = 2qa, V = (p cos θ) ÷ (4πε₀r²) = (p · r̂) ÷ (4πε₀r²). On the equatorial plane (θ = 90°), V = 0.",
+            "time_limit_sec": 90,
+            "marking_key": "0.5 mark for diagram/setup, 1 mark for binomial approximation of r₁ and r₂, 1 mark for V = (p cos θ) ÷ (4πε₀r²), 0.5 mark for equatorial V = 0."
+          },
+          {
+            "question": "Draw equipotential surfaces for (a) a positive point charge and (b) a uniform electric field along the x-axis. Why can two equipotential surfaces never intersect?",
+            "answer": "(a) Concentric spheres centred at the point charge, with spacing increasing as r increases. (b) Parallel planes normal to the x-axis (parallel to the y-z plane) equally spaced. Two equipotential surfaces cannot intersect because at the point of intersection there would be two different values of potential (and two normals/directions of electric field), which is impossible.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for each sketch/description, 1 mark for contradiction at intersection point."
+          },
+          {
+            "question": "Three charges q₁, q₂, and q₃ are located at distances r₁₂, r₁₃, and r₂₃ from each other. Write the expression for the electrostatic potential energy of the system and state its physical significance.",
+            "answer": "U = (1 ÷ 4πε₀)(q₁q₂ ÷ r₁₂ + q₁q₃ ÷ r₁₃ + q₂q₃ ÷ r₂₃). It equals the total external work done in assembling the three charges from infinity to their given positions against electrostatic forces, and is independent of the order of assembly.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for correct formula with all three pairs, 1 mark for work-done interpretation and path/order independence."
+          },
+          {
+            "question": "A parallel plate capacitor with air between the plates has capacitance 8 pF. What will be the capacitance if the distance between the plates is halved and the space is filled with a dielectric of constant K = 6?",
+            "answer": "C₀ = ε₀A ÷ d = 8 pF. New capacitance C = Kε₀A ÷ (d ÷ 2) = 2K(ε₀A ÷ d) = 2KC₀ = 2 × 6 × 8 pF = 96 pF.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for C = Kε₀A ÷ d' formula, 1 mark for substitution and 96 pF."
+          },
+          {
+            "question": "A 600 pF capacitor is charged by a 200 V supply, then disconnected and connected to another uncharged 600 pF capacitor. Calculate the electrostatic energy lost in the process.",
+            "answer": "Initial energy Uᵢ = ½CV² = ½ × 600 × 10⁻¹² × (200)² = 1.2 × 10⁻⁵ J. After connecting in parallel, charge Q is conserved so common potential V' = V ÷ 2 = 100 V and total capacitance C' = 2C = 1200 pF. Final energy Uf = ½(2C)(V ÷ 2)² = ½Uᵢ = 0.6 × 10⁻⁵ J. Energy lost = 1.2 × 10⁻⁵ − 0.6 × 10⁻⁵ = 6 × 10⁻⁶ J.",
+            "time_limit_sec": 75,
+            "marking_key": "1 mark for Uᵢ = 1.2 × 10⁻⁵ J, 1 mark for Uf = 0.6 × 10⁻⁵ J, 1 mark for ΔU = 6 × 10⁻⁶ J."
+          },
+          {
+            "question": "State the behaviour of a dielectric slab in a uniform external electric field and define dielectric constant K in terms of capacitance.",
+            "answer": "In an external field E₀, molecular dipoles align or are induced, creating bound surface charge densities ±σp that set up an opposing field E_p, reducing the net field inside to E = E₀ ÷ K. Dielectric constant K = C ÷ C₀ is the factor (> 1) by which capacitance increases when the dielectric completely fills the space between the plates.",
+            "time_limit_sec": 60,
+            "marking_key": "1 mark for polarisation and opposing bound surface charges reducing E, 1 mark for K = C ÷ C₀ definition."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Electrostatic Potential & Capacitance\"] --> B[\"Module 1: Potential, Dipole & Equipotential\"]\n  A --> C[\"Module 2: Potential Energy & Conductors\"]\n  A --> D[\"Module 3: Capacitors & Dielectrics\"]\n  B --> B1[\"Conservative Force & Point Charge\"]\n  B --> B2[\"Dipole Potential & Equipotential Surfaces\"]\n  C --> C1[\"System of Charges & External Fields\"]\n  C --> C2[\"Conductors & Dielectrics\"]\n  D --> D1[\"Parallel Plate & Dielectric Effects\"]\n  D --> D2[\"Combinations & Stored Energy\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Electrostatic Potential, Dipole Potential & Equipotential Surfaces",
+          "description": "This session covers electrostatic potential as work done per unit test charge against a conservative electrostatic field, potential due to a point charge, an electric dipole, and a system of charges (superposition principle), equipotential surfaces, and the differential relation E = −dV/dl.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Conservative nature of electrostatic force: W_RP = U_P − U_R is path-independent; V_P − V_R = (U_P − U_R) ÷ q",
+            "Potential due to a point charge Q: V(r) = Q ÷ (4πε₀r), varying as 1/r (whereas E varies as 1/r²); for a uniformly charged spherical shell, V = Q ÷ (4πε₀r) outside and constant V = Q ÷ (4πε₀R) on and inside the shell",
+            "Potential due to an electric dipole (r >> a): V = (p cos θ) ÷ (4πε₀r²) = (p · r̂) ÷ (4πε₀r²); axial potential V = ±p ÷ (4πε₀r²) and equatorial potential V = 0",
+            "Superposition principle for N point charges: V = (1 ÷ 4πε₀) Σ (qᵢ ÷ rᵢP); equipotential surfaces are everywhere normal to E, and E = −δV ÷ δl points in the direction of steepest potential decrease"
+          ],
+          "subtopics": [
+            "2.1 Introduction",
+            "2.2 Electrostatic Potential",
+            "2.3 Potential due to a Point Charge",
+            "2.4 Potential due to an Electric Dipole",
+            "2.5 Potential due to a System of Charges",
+            "2.6 Equipotential Surfaces & 2.6.1 Relation between Field and Potential"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electrostatic Potential (V)",
+              "definition": "The work done by an external force (equal and opposite to the electrostatic force) in bringing a unit positive test charge without acceleration from infinity to that point.",
+              "si_units": "volt (V) = J C⁻¹"
+            },
+            {
+              "concept": "Electrostatic Potential Difference (V_P − V_R)",
+              "definition": "The work done by an external force per unit positive charge in moving a test charge without acceleration from point R to point P: V_P − V_R = (U_P − U_R) ÷ q.",
+              "si_units": "volt (V) = J C⁻¹"
+            },
+            {
+              "concept": "Equipotential Surface",
+              "definition": "A surface with a constant value of electrostatic potential at all points on it; no work is required to move a test charge between any two points on an equipotential surface.",
+              "si_units": "V (constant potential over surface)"
+            },
+            {
+              "concept": "Field–Potential Relation",
+              "definition": "Electric field at any point is in the direction in which potential decreases steepest, and its magnitude equals the change in magnitude of potential per unit displacement normal to the equipotential surface: E = −δV ÷ δl.",
+              "si_units": "V m⁻¹ (= N C⁻¹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming V = 0 implies E = 0: On the equatorial plane of an electric dipole, V = 0 everywhere, yet E = p ÷ (4πε₀r³) is non-zero; similarly inside a charged spherical shell E = 0 while V = Q ÷ (4πε₀R) is non-zero and constant.",
+            "Treating potential as a vector: Electrostatic potential V is a scalar quantity, so the net potential due to multiple charges is the algebraic sum (including signs of charges), not a vector sum.",
+            "Forgetting the sign of charge in V = Q ÷ (4πε₀r): Negative charges produce negative potential; when finding points of zero potential between unlike charges, both an internal point and an external point closer to the smaller-magnitude charge can satisfy V = 0.",
+            "Confusing 1/r and 1/r² dependence: Point charge potential falls off as 1/r, whereas dipole potential falls off faster as 1/r² and depends on angle θ."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 2.1",
+              "pdf_page": 5,
+              "exact_heading": "2.3 Potential due to a Point Charge — Example 2.1",
+              "problem": "(a) Calculate the potential at a point P due to a charge of 4 × 10⁻⁷ C located 9 cm away. (b) Hence obtain the work done in bringing a charge of 2 × 10⁻⁹ C from infinity to the point P. Does the answer depend on the path along which the charge is brought?",
+              "given": "Q = 4 × 10⁻⁷ C; r = 9 cm = 0.09 m; q = 2 × 10⁻⁹ C; 1 ÷ (4πε₀) = 9 × 10⁹ N m² C⁻².",
+              "formula": "(a) V = Q ÷ (4πε₀r); (b) W = qV",
+              "substitution": "(a) V = (9 × 10⁹ × 4 × 10⁻⁷) ÷ 0.09; (b) W = (2 × 10⁻⁹ C) × V",
+              "calculation": "(a) V = (3.6 × 10³) ÷ (9 × 10⁻²) = 4 × 10⁴ V; (b) W = 2 × 10⁻⁹ × 4 × 10⁴ = 8 × 10⁻⁵ J. Work done is path-independent because any arbitrary infinitesimal path resolves into a radial displacement along r and a perpendicular displacement (along which work done is zero).",
+              "finalAnswer": "V = 4 × 10⁴ V; W = 8 × 10⁻⁵ J; No, path-independent",
+              "unit": "V and J",
+              "visual_cue": "Radial line from Q to P; potential V ∝ 1/r while E ∝ 1/r²."
+            },
+            {
+              "source": "NCERT Example 2.2",
+              "pdf_page": 8,
+              "exact_heading": "2.5 Potential due to a System of Charges — Example 2.2",
+              "problem": "Two charges 3 × 10⁻⁸ C and −2 × 10⁻⁸ C are located 15 cm apart. At what point on the line joining the two charges is the electric potential zero? Take the potential at infinity to be zero.",
+              "given": "q₁ = 3 × 10⁻⁸ C at origin O (x = 0); q₂ = −2 × 10⁻⁸ C at A (x = 15 cm); V = 0 at P(x).",
+              "formula": "V = (1 ÷ 4πε₀)(q₁ ÷ r₁ + q₂ ÷ r₂) = 0",
+              "substitution": "Case 1 (x between O and A, 0 < x < 15 cm): 3 ÷ x − 2 ÷ (15 − x) = 0. Case 2 (x on extended OA beyond A, x > 15 cm): 3 ÷ x − 2 ÷ (x − 15) = 0.",
+              "calculation": "Case 1: 3(15 − x) = 2x → 45 = 5x → x = 9 cm. Case 2: 3(x − 15) = 2x → 3x − 45 = 2x → x = 45 cm. (For x < 0, |x| < |x − 15| and |q₁| > |q₂|, so V cannot be zero.)",
+              "finalAnswer": "9 cm and 45 cm from the positive charge on the side of the negative charge",
+              "unit": "cm",
+              "visual_cue": "Number line with +3 × 10⁻⁸ C at O(0), −2 × 10⁻⁸ C at A(15 cm), and zero-potential points at 9 cm and 45 cm."
+            },
+            {
+              "source": "NCERT Example 2.3",
+              "pdf_page": 9,
+              "exact_heading": "2.5 Potential due to a System of Charges — Example 2.3",
+              "problem": "Figures 2.8 (a) and (b) show the field lines of a positive and negative point charge respectively. (a) Give the signs of V_P − V_Q and V_B − V_A. (b) Give the sign of the potential energy difference of a small negative charge between Q and P; A and B. (c) Give the sign of work done by the field in moving a small positive charge from Q to P. (d) Give the sign of work done by external agency in moving a small negative charge from B to A. (e) Does the kinetic energy of a small negative charge increase or decrease in going from B to A?",
+              "given": "In Fig. 2.8(a) (+Q): P is closer to +Q than Q (r_P < r_Q). In Fig. 2.8(b) (−Q): A is closer to −Q than B (r_A < r_B).",
+              "formula": "V = Q ÷ (4πε₀r); U = qV; W_ext = ΔU = −W_field",
+              "substitution": "(a) V ∝ 1/r: for +Q, V_P > V_Q; for −Q, V_B is less negative than V_A so V_B > V_A. (b) For small negative charge q < 0, U = qV reverses inequality: U_Q > U_P and U_A > U_B.",
+              "calculation": "(a) V_P − V_Q > 0 (positive); V_B − V_A > 0 (positive). (b) U_Q − U_P > 0 (positive); U_A − U_B > 0 (positive). (c) Moving +q from Q to P goes against repulsion, so W_ext > 0 and W_field < 0 (negative). (d) Moving −q from B to A goes against repulsion from −Q, so W_ext > 0 (positive). (e) Repulsive force opposes motion from B to A, so speed and kinetic energy decrease.",
+              "finalAnswer": "(a) +, +; (b) +, +; (c) negative; (d) positive; (e) decreases",
+              "unit": "Qualitative sign/trend",
+              "visual_cue": "Radial field lines: outward from +Q (P nearer than Q), inward to −Q (A nearer than B)."
+            },
+            {
+              "source": "NCERT Exercise 2.1",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.1",
+              "problem": "Two charges 5 × 10⁻⁸ C and −3 × 10⁻⁸ C are located 16 cm apart. At what point(s) on the line joining the two charges is the electric potential zero? Take the potential at infinity to be zero.",
+              "given": "q₁ = 5 × 10⁻⁸ C at x = 0; q₂ = −3 × 10⁻⁸ C at x = 16 cm; d = 16 cm.",
+              "formula": "V = (1 ÷ 4πε₀)(q₁ ÷ r₁ + q₂ ÷ r₂) = 0",
+              "substitution": "Between charges (0 < x < 16 cm): 5 ÷ x − 3 ÷ (16 − x) = 0. Beyond q₂ (x > 16 cm): 5 ÷ x − 3 ÷ (x − 16) = 0.",
+              "calculation": "Internal point: 5(16 − x) = 3x → 80 = 8x → x = 10 cm. External point: 5(x − 16) = 3x → 2x = 80 → x = 40 cm.",
+              "finalAnswer": "10 cm and 40 cm from the positive charge (5 × 10⁻⁸ C) on the side of the negative charge",
+              "unit": "cm",
+              "visual_cue": "Zero-potential points lie closer to the smaller-magnitude negative charge: one internal (10 cm) and one external (40 cm)."
+            },
+            {
+              "source": "NCERT Exercise 2.2",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.2",
+              "problem": "A regular hexagon of side 10 cm has a charge 5 μC at each of its vertices. Calculate the potential at the centre of the hexagon.",
+              "given": "Side a = 10 cm = 0.10 m; charge at each vertex q = 5 μC = 5 × 10⁻⁶ C; number of vertices n = 6; distance of each vertex from centre r = a = 0.10 m.",
+              "formula": "V = 6 × [q ÷ (4πε₀r)]",
+              "substitution": "V = 6 × (9 × 10⁹ × 5 × 10⁻⁶) ÷ 0.10",
+              "calculation": "V = 6 × (4.5 × 10⁴) ÷ 0.10 = 6 × 4.5 × 10⁵ = 2.7 × 10⁶ V.",
+              "finalAnswer": "2.7 × 10⁶",
+              "unit": "V",
+              "visual_cue": "Regular hexagon splits into 6 equilateral triangles of side 10 cm meeting at the centre."
+            },
+            {
+              "source": "NCERT Exercise 2.3",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.3",
+              "problem": "Two charges 2 μC and −2 μC are placed at points A and B 6 cm apart. (a) Identify an equipotential surface of the system. (b) What is the direction of the electric field at every point on this surface?",
+              "given": "q_A = +2 μC, q_B = −2 μC; separation AB = 6 cm.",
+              "formula": "V = (1 ÷ 4πε₀)(q_A ÷ r_A + q_B ÷ r_B) = 0 when r_A = r_B",
+              "substitution": "Every point equidistant from A and B has V = 0 and lies on the perpendicular bisector plane of segment AB.",
+              "calculation": "(a) The equipotential surface (with V = 0) is the plane normal to line AB passing through its midpoint (3 cm from both A and B). (b) Electric field E is always perpendicular to the equipotential surface, directed along AB from the positive charge A (+2 μC) to the negative charge B (−2 μC).",
+              "finalAnswer": "(a) Plane perpendicular to AB through its midpoint (V = 0); (b) Normal to the plane, from A (+2 μC) to B (−2 μC)",
+              "unit": "Qualitative",
+              "visual_cue": "Equatorial plane bisecting dipole AB perpendicularly; E arrows cross plane from + to −."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Can two equipotential surfaces intersect each other? Give reason.",
+              "answer": "No. If two equipotential surfaces intersected, the point of intersection would have two different values of electrostatic potential (and two different directions of electric field normal to the two surfaces), which is physically impossible.",
+              "marking_key": "0.5 mark for No, 0.5 mark for two different potentials/field directions at one point."
+            },
+            {
+              "question": "Why is the electrostatic potential constant throughout the volume of a charged spherical shell and equal to its value on the surface?",
+              "answer": "Inside a uniformly charged spherical shell, the electric field E = 0 everywhere. Since E = −dV ÷ dr = 0, no work is done in moving a test charge inside the shell, so potential remains constant and equals the surface value Q ÷ (4πε₀R).",
+              "marking_key": "0.5 mark for E = 0 inside shell, 0.5 mark for zero work / E = −dV ÷ dr = 0 giving constant V = Q ÷ (4πε₀R)."
+            },
+            {
+              "question": "Sketch equipotential surfaces for (i) two identical positive charges and (ii) a uniform electric field.",
+              "answer": "(i) Around each positive charge, equipotential surfaces are distorted spheres closely spaced on the outer sides and bulging/merged between the charges around the null point. (ii) For a uniform electric field, equipotential surfaces are equally spaced parallel planes perpendicular to the field lines.",
+              "marking_key": "1 mark for two identical +q surfaces, 1 mark for equally spaced parallel planes normal to uniform E."
+            }
+          ],
+          "success_criteria": [
+            "Calculate electrostatic potential and work done using V = Q ÷ (4πε₀r) and W = q(V_P − V_R)",
+            "Derive dipole potential V = (p cos θ) ÷ (4πε₀r²) and locate zero-potential points for two-charge systems",
+            "Draw equipotential surfaces for point charges, dipoles, and uniform fields and apply E = −δV ÷ δl"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of moving a heavy suitcase up a flight of stairs in a multi-story building; the total gravitational work done depends only on the vertical floor height, completely independent of whether you took the straight ramp or the spiral staircase. Similarly, electrostatic potential is like a UPI transaction where the money transferred between two accounts depends solely on the initial and final PIN-secured balances, regardless of internet network routes.",
+            "simple_rule_of_thumb": "Work is path-independent for conservative fields, and potential falls off as 1/r while electric field falls off as 1/r².",
+            "board_flow": "Step 1 Visual: Draw conservative path and equipotential curves -> Step 2 Core Rule: Write down V = Q/(4πε₀r) and E = −dV/dl -> Step 3 Example Check: Compute axial vs equatorial dipole potential."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Conservative nature of electrostatic force: W_RP = U_P − U_R is path-independent; V_P − V_R = (U_P − U_R) ÷ q",
+              "diagram_title": "Path Independence of Electrostatic Force",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Start Point R\"] -->|Path 1| B[\"End Point P\"]\n  A -->|Path 2| B\n  A -->|Path 3| B\n  style A fill:#f9f,stroke:#333,stroke-width:2px\n  style B fill:#bbf,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Notice how work done along Path 1 equals Path 2 and Path 3 because electrostatic force is conservative.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like hiking a mountain peak; gravity's work depends only on starting and ending altitude, not your winding trail.",
+              "search_image_query": "conservative force path independence",
+              "search_video_query": "animated short video conservative electric field path independence"
+            },
+            {
+              "concept_title": "Potential due to a point charge Q: V(r) = Q ÷ (4πε₀r), varying as 1/r (whereas E varies as 1/r²); for a uniformly charged spherical shell, V = Q ÷ (4πε₀r) outside and constant V = Q ÷ (4πε₀R) on and inside the shell",
+              "diagram_title": "Potential vs Distance Graph for Point Charge",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot V = 1/r vs r",
+              "what_to_explain": "Observe how potential drops smoothly as 1 over r, staying higher than electric field which drops as 1 over r squared.",
+              "timing_and_cue": "Step 2: Plot graph to contrast 1/r with 1/r² behavior",
+              "easy_analogy": "Like sound intensity dropping off as you walk away from a loudspeaker.",
+              "search_image_query": "potential versus distance graph",
+              "search_video_query": "animated short video electric potential point charge graph",
+              "mafs_graph_config": {
+                "domain": [
+                  0.5,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.5,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      0.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Potential due to an electric dipole (r >> a): V = (p cos θ) ÷ (4πε₀r²) = (p · r̂) ÷ (4πε₀r²); axial potential V = ±p ÷ (4πε₀r²) and equatorial potential V = 0",
+              "diagram_title": "Electric Dipole Potential Map",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "SVG schematic showing dipole +q and -q with cosine angular dependence and zero equatorial plane potential.",
+              "what_to_explain": "Look at the equatorial plane where positive and negative potentials cancel out completely to zero.",
+              "timing_and_cue": "Step 3: Sketch dipole axis and equatorial line clearly",
+              "easy_analogy": "Like a tug-of-war where pulling sideways cancels forces out to zero net displacement.",
+              "search_image_query": "electric dipole potential equipotential",
+              "search_video_query": "animated short video electric dipole potential"
+            },
+            {
+              "concept_title": "Superposition principle for N point charges: V = (1 ÷ 4πε₀) Σ (qᵢ ÷ rᵢP); equipotential surfaces are everywhere normal to E, and E = −δV ÷ δl points in the direction of steepest potential decrease",
+              "diagram_title": "Equipotential Surfaces and Electric Field",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Equipotential Surface V\"] --> B[\"Electric Field Vector E\"]\n  B --> C[\"Always Normal 90 Degrees to Surface\"]\n  C --> D[\"Points in Direction of Steepest Decrease -dV/dl\"]\n  style A fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Field lines always strike equipotential surfaces at exactly ninety degrees, pointing downhill toward lower potential.",
+              "timing_and_cue": "Step 4: Connect field lines and equipotential orthogonal grid",
+              "easy_analogy": "Like topographic contour maps where contour lines are perpendicular to steepest mountain slopes.",
+              "search_image_query": "equipotential surfaces electric field lines",
+              "search_video_query": "animated short video equipotential surfaces and electric field"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Potential Energy of Charges & Dipoles, Conductors & Dielectrics",
+          "description": "This session covers electrostatic potential energy of a system of point charges, potential energy of charges and electric dipoles in an external field, the six electrostatic properties of conductors (including electrostatic shielding), and polarisation of polar and non-polar dielectrics.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Potential energy of two charges: U = q₁q₂ ÷ (4πε₀r₁₂); for three charges, sum over all three pairs U = (1 ÷ 4πε₀)(q₁q₂ ÷ r₁₂ + q₁q₃ ÷ r₁₃ + q₂q₃ ÷ r₂₃)",
+            "Potential energy in an external field: U = qV(r) for a single charge (1 eV = 1.6 × 10⁻¹⁹ J); U = q₁V(r₁) + q₂V(r₂) + q₁q₂ ÷ (4πε₀r₁₂) for two charges",
+            "Potential energy of a dipole in uniform field E: W_ext = pE(cos θ₀ − cos θ₁); taking θ₀ = π/2, U(θ) = −pE cos θ = −p · E",
+            "Conductors in static equilibrium: E = 0 inside, excess charge only on outer surface, V constant throughout, E_surface = (σ ÷ ε₀) n̂ normal to surface, and E = 0 inside a charge-free cavity (electrostatic shielding)",
+            "Dielectrics in external field: non-polar molecules develop induced dipole moments; polar molecules align with E; polarisation P = ε₀χₑE produces bound surface charges ±σp that reduce (not cancel) the internal electric field"
+          ],
+          "subtopics": [
+            "2.7 Potential Energy of a System of Charges",
+            "2.8.1 Potential Energy of a Single Charge in an External Field",
+            "2.8.2 Potential Energy of a System of Two Charges in an External Field",
+            "2.8.3 Potential Energy of a Dipole in an External Field",
+            "2.9 Electrostatics of Conductors",
+            "2.10 Dielectrics and Polarisation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electrostatic Potential Energy of a System of Charges",
+              "definition": "The total work done by an external agency in assembling the charges from infinity to their given locations without acceleration.",
+              "si_units": "joule (J); 1 eV = 1.6 × 10⁻¹⁹ J"
+            },
+            {
+              "concept": "Electrostatic Shielding",
+              "definition": "The phenomenon in which the electric field inside a charge-free cavity of a conductor is always zero, regardless of external electric fields or charges on the outer surface of the conductor.",
+              "si_units": "E_cavity = 0 V m⁻¹"
+            },
+            {
+              "concept": "Polar vs Non-Polar Molecules",
+              "definition": "Non-polar molecules (e.g., O₂, H₂) have coinciding centres of positive and negative charges and zero permanent dipole moment; polar molecules (e.g., HCl, H₂O) have separated charge centres and a permanent dipole moment.",
+              "si_units": "Dipole moment in C m"
+            },
+            {
+              "concept": "Polarisation (P)",
+              "definition": "The net dipole moment induced or aligned per unit volume of a dielectric medium in an external electric field; for linear isotropic dielectrics, P = ε₀χₑE.",
+              "si_units": "C m⁻²"
+            }
+          ],
+          "common_misconceptions": [
+            "Counting pairs twice in U of a multi-charge system: For n charges there are n(n − 1) ÷ 2 unique pairs (3 pairs for 3 charges, 6 pairs for 4 charges on a square: 4 sides + 2 diagonals).",
+            "Thinking potential energy of a dipole is zero at θ = 0°: With the standard reference θ₀ = 90° (π/2), U(θ) = −pE cos θ, so at θ = 0° (stable equilibrium) U = −pE (minimum), at θ = 90° U = 0, and at θ = 180° (unstable equilibrium) U = +pE (maximum).",
+            "Confusing conductors and dielectrics in an external field: In a conductor, free charges cancel the external field completely (E_net = 0); in a dielectric, bound surface charges ±σp only reduce the field (E_net = E₀ ÷ K ≠ 0).",
+            "Misapplying electrostatic shielding in reverse: A cavity inside a conductor is shielded from outside fields, but if a charge is placed inside the cavity, the exterior is NOT shielded from the inside charge."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 2.4",
+              "pdf_page": 13,
+              "exact_heading": "2.7 Potential Energy of a System of Charges — Example 2.4",
+              "problem": "Four charges +q, −q, +q, −q are arranged at the corners A, B, C, D of a square of side d. (a) Find the work required to put together this arrangement. (b) A charge q₀ is brought to the centre E of the square, the four charges being held fixed at its corners. How much extra work is needed to do this?",
+              "given": "Square ABCD of side d; diagonal AC = BD = d√2; q_A = +q, q_B = −q, q_C = +q, q_D = −q.",
+              "formula": "W = Σ Wᵢ = sum over all 6 pairs qᵢqⱼ ÷ (4πε₀rᵢⱼ); W_extra = q₀ V_E",
+              "substitution": "Step (i) +q at A: W₁ = 0. Step (ii) −q at B: W₂ = −q² ÷ (4πε₀d). Step (iii) +q at C: W₃ = [q² ÷ (4πε₀d)](1 ÷ √2 − 1). Step (iv) −q at D: W₄ = [q² ÷ (4πε₀d)](−2 + 1 ÷ √2).",
+              "calculation": "(a) Total W = [q² ÷ (4πε₀d)][0 − 1 + (1 ÷ √2 − 1) + (−2 + 1 ÷ √2)] = [q² ÷ (4πε₀d)](−4 + √2) = −[q² ÷ (4πε₀d)](4 − √2). (b) At centre E, distances to A, B, C, D are equal (d ÷ √2), so V_E = (q − q + q − q) ÷ [4πε₀(d ÷ √2)] = 0. Hence W_extra = q₀ × 0 = 0.",
+              "finalAnswer": "(a) −[q² ÷ (4πε₀d)](4 − √2); (b) 0",
+              "unit": "J (symbolic)",
+              "visual_cue": "Square ABCD with alternating +q, −q, +q, −q at corners and centre E at intersection of diagonals."
+            },
+            {
+              "source": "NCERT Example 2.5",
+              "pdf_page": 15,
+              "exact_heading": "2.8.2 Potential Energy of Two Charges in an External Field — Example 2.5",
+              "problem": "(a) Determine the electrostatic potential energy of a system consisting of two charges 7 μC and −2 μC (with no external field) placed at (−9 cm, 0, 0) and (9 cm, 0, 0) respectively. (b) How much work is required to separate the two charges infinitely away from each other? (c) Suppose the same system is placed in an external electric field E = A(1 ÷ r²) where A = 9 × 10⁵ N C⁻¹ m². What would the electrostatic energy of the configuration be?",
+              "given": "q₁ = 7 μC = 7 × 10⁻⁶ C at (−0.09 m, 0, 0); q₂ = −2 μC = −2 × 10⁻⁶ C at (0.09 m, 0, 0); r₁ = r₂ = 0.09 m; r₁₂ = 0.18 m; A = 9 × 10⁵ N C⁻¹ m².",
+              "formula": "(a) U = q₁q₂ ÷ (4πε₀r₁₂); (b) W = U_∞ − U = −U; (c) U_total = q₁V(r₁) + q₂V(r₂) + q₁q₂ ÷ (4πε₀r₁₂) with V(r) = A ÷ r",
+              "substitution": "(a) U = 9 × 10⁹ × (7 × 10⁻⁶) × (−2 × 10⁻⁶) ÷ 0.18. (c) q₁V(r₁) + q₂V(r₂) = A(7 × 10⁻⁶ ÷ 0.09 − 2 × 10⁻⁶ ÷ 0.09).",
+              "calculation": "(a) U = (9 × 10⁹ × −14 × 10⁻¹²) ÷ 0.18 = −0.7 J. (b) W = 0 − (−0.7 J) = 0.7 J. (c) External field energy = 9 × 10⁵ × (7 × 10⁻⁶ ÷ 0.09) − 9 × 10⁵ × (2 × 10⁻⁶ ÷ 0.09) = 70 J − 20 J = 50 J. Net electrostatic energy = 50 J − 0.7 J = 49.3 J.",
+              "finalAnswer": "(a) −0.7 J; (b) 0.7 J; (c) 49.3 J",
+              "unit": "J",
+              "visual_cue": "Two charges on x-axis symmetric about origin at ±9 cm; r₁₂ = 18 cm."
+            },
+            {
+              "source": "NCERT Example 2.6",
+              "pdf_page": 17,
+              "exact_heading": "2.8.3 Potential Energy of a Dipole in an External Field — Example 2.6",
+              "problem": "A molecule of a substance has a permanent electric dipole moment of magnitude 10⁻²⁹ C m. A mole of this substance is polarised (at low temperature) by applying a strong electrostatic field of magnitude 10⁶ V m⁻¹. The direction of the field is suddenly changed by an angle of 60°. Estimate the heat released by the substance in aligning its dipoles along the new direction of the field. Assume 100% polarisation.",
+              "given": "p_molecule = 10⁻²⁹ C m; N_A = 6 × 10²³ mol⁻¹; E = 10⁶ V m⁻¹; θᵢ = 0° (after field rotation, dipole is at 60° to new field), θf = 0° aligned: initial angle with new field θᵢ = 60°, final angle θf = 0° (or Uᵢ = −pE cos 0° = −6 J, Uf = −pE cos 60° = −3 J in NCERT sign convention where ΔU magnitude = 3 J).",
+              "formula": "p = N_A × p_molecule; U = −pE cos θ; Heat released = |ΔU| = |Uf − Uᵢ|",
+              "substitution": "p = 6 × 10²³ × 10⁻²⁹ = 6 × 10⁻⁶ C m. U(0°) = −(6 × 10⁻⁶) × 10⁶ × cos 0°; U(60°) = −(6 × 10⁻⁶) × 10⁶ × cos 60°.",
+              "calculation": "U(0°) = −6 J; U(60°) = −6 × 0.5 = −3 J. Loss in potential energy = 6 J − 3 J = 3 J, released as heat.",
+              "finalAnswer": "3",
+              "unit": "J",
+              "visual_cue": "Dipole aligned at 60° to new field rotates to 0°, releasing 3 J of potential energy as heat."
+            },
+            {
+              "source": "NCERT Example 2.7",
+              "pdf_page": 20,
+              "exact_heading": "2.9 Electrostatics of Conductors — Example 2.7",
+              "problem": "(a) A comb run through dry hair attracts small bits of paper. Why? What happens if the hair is wet or it is a rainy day? (b) Why are special rubber tyres of aircraft made slightly conducting? (c) Why do vehicles carrying inflammable materials have metallic ropes touching the ground during motion? (d) A bird perches on a bare high power line and nothing happens, while a man standing on the ground touching the same line gets a fatal shock. Why?",
+              "given": "Static electricity and potential difference concepts in conductors and insulators.",
+              "formula": "Current flows only when there is a potential difference ΔV ≠ 0; friction generates static charge.",
+              "substitution": "(a) Friction charges dry comb, which polarises paper molecules causing attraction; moisture reduces friction so comb does not charge. (b) Aircraft tyres build static charge on landing; slight conductivity conducts charge safely to ground preventing sparks/fire.",
+              "calculation": "(c) Metallic ropes earth static charge produced by air/road friction on tankers so no spark ignites inflammable fuel. (d) Both feet of the bird are at the same potential (ΔV = 0), so no current flows through it; a man touching the line and grounded at V = 0 creates a large potential difference across his body, causing a fatal current.",
+              "finalAnswer": "(a) Frictional charging & paper polarisation; wet hair reduces friction; (b) & (c) Safely leak static charge to ground to prevent sparks; (d) Bird has ΔV = 0 across feet, man has large ΔV to ground",
+              "unit": "Conceptual",
+              "visual_cue": "Summary of conductor grounding and potential difference rules."
+            },
+            {
+              "source": "NCERT Exercise 2.4",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.4",
+              "problem": "A spherical conductor of radius 12 cm has a charge of 1.6 × 10⁻⁷ C distributed uniformly on its surface. What is the electric field (a) inside the sphere, (b) just outside the sphere, and (c) at a point 18 cm from the centre of the sphere?",
+              "given": "R = 12 cm = 0.12 m; q = 1.6 × 10⁻⁷ C; r = 18 cm = 0.18 m; 1 ÷ (4πε₀) = 9 × 10⁹ N m² C⁻².",
+              "formula": "(a) E_inside = 0; (b) E_surface = q ÷ (4πε₀R²); (c) E_outside = q ÷ (4πε₀r²)",
+              "substitution": "(b) E = (9 × 10⁹ × 1.6 × 10⁻⁷) ÷ (0.12)²; (c) E = (9 × 10⁹ × 1.6 × 10⁻⁷) ÷ (0.18)²",
+              "calculation": "(a) E = 0 (charge resides only on outer surface). (b) E = 1440 ÷ 0.0144 = 10⁵ N C⁻¹. (c) E = 1440 ÷ 0.0324 = 4.44 × 10⁴ N C⁻¹.",
+              "finalAnswer": "(a) 0; (b) 10⁵ N C⁻¹; (c) 4.44 × 10⁴ N C⁻¹",
+              "unit": "N C⁻¹",
+              "visual_cue": "Charged conducting sphere of radius 12 cm: E = 0 for r < 12 cm, maximum at r = 12 cm, falls as 1/r² outside."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is it safer to sit inside a car rather than under a tree during a thunderstorm with lightning?",
+              "answer": "By electrostatic shielding, the electric field inside a hollow metallic conductor (the car body) is zero. Lightning charge stays on the outer metallic surface of the car and passes to the ground, keeping the occupants inside safe.",
+              "marking_key": "0.5 mark for naming electrostatic shielding, 0.5 mark for E = 0 inside hollow conductor cavity."
+            },
+            {
+              "question": "Distinguish between polar and non-polar dielectrics with one example each.",
+              "answer": "Non-polar dielectrics (e.g., H₂, O₂) have molecules whose positive and negative charge centres coincide, so they have zero permanent dipole moment. Polar dielectrics (e.g., H₂O, HCl) have separated charge centres and possess a permanent dipole moment even without an external field.",
+              "marking_key": "1 mark for structural difference and permanent dipole moment, 1 mark for one valid example each."
+            },
+            {
+              "question": "What is the work done in rotating an electric dipole of dipole moment p from stable equilibrium (θ = 0°) to unstable equilibrium (θ = 180°) in a uniform electric field E?",
+              "answer": "W = pE(cos 0° − cos 180°) = pE(1 − (−1)) = 2pE.",
+              "marking_key": "0.5 mark for W = pE(cos θ₀ − cos θ₁), 0.5 mark for 2pE."
+            }
+          ],
+          "success_criteria": [
+            "Compute electrostatic potential energy for multi-charge systems and charges in external fields",
+            "State and justify the six electrostatic properties of conductors including electrostatic shielding",
+            "Explain polarisation of polar and non-polar dielectrics and why internal field is reduced"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine storing compressed spring energy in a car suspension system before releasing it on a bumpy road. Similarly, assembling multiple charges stores electrostatic potential energy in the system, and shielding a sensitive smartphone inside a metal elevator blocks all incoming external network calls.",
+            "simple_rule_of_thumb": "System potential energy sums all pairwise Coulomb interactions, and conductors keep internal electric field strictly zero.",
+            "board_flow": "Step 1 Visual: Draw point charge pair and conductor cavity -> Step 2 Core Rule: Apply U = q₁q₂/(4πε₀r) and E_inside = 0 -> Step 3 Example Check: Calculate dipole energy in external field."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Potential energy of two charges: U = q₁q₂ ÷ (4πε₀r₁₂); for three charges, sum over all three pairs U = (1 ÷ 4πε₀)(q₁q₂ ÷ r₁₂ + q₁q₃ ÷ r₁₃ + q₂q₃ ÷ r₂₃)",
+              "diagram_title": "Three Charge System Potential Energy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Three Charges q1, q2, q3\"] --> B[\"Pair 1-2: q1q2 / r12\"]\n  A --> C[\"Pair 1-3: q1q3 / r13\"]\n  A --> D[\"Pair 2-3: q2q3 / r23\"]\n  B --> E[\"Total U = Sum of All Pairs\"]\n  C --> E\n  D --> E\n  style E fill:#bfb,stroke:#333,stroke-width:2px",
+              "what_to_explain": "To find total energy, calculate pairwise interactions one by one and add them together.",
+              "timing_and_cue": "Step 1: Outline triangle of charges for potential energy calculation",
+              "easy_analogy": "Like calculating total handshakes needed in a three-person meeting group.",
+              "search_image_query": "potential energy system of charges",
+              "search_video_query": "animated short video potential energy of point charges"
+            },
+            {
+              "concept_title": "Potential energy in an external field: U = qV(r) for a single charge (1 eV = 1.6 × 10⁻¹⁹ J); U = q₁V(r₁) + q₂V(r₂) + q₁q₂ ÷ (4πε₀r₁₂) for two charges",
+              "diagram_title": "Charge in External Potential",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "SVG schematic depicting external potential landscape with placed charges.",
+              "what_to_explain": "Each charge feels both the external background potential and the interaction energy with other charges.",
+              "timing_and_cue": "Step 2: Show external potential contribution separately from mutual charge energy",
+              "easy_analogy": "Like placing heavy weights on an existing hilly terrain.",
+              "search_image_query": "charge in external electric field potential energy",
+              "search_video_query": "animated short video charge in external potential"
+            },
+            {
+              "concept_title": "Potential energy of a dipole in uniform field E: W_ext = pE(cos θ₀ − cos θ₁); taking θ₀ = π/2, U(θ) = −pE cos θ = −p · E",
+              "diagram_title": "Dipole Alignment Energy in Uniform Field",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "schematic",
+              "what_to_make": "Diagram of electric dipole oriented at angle theta inside uniform electric field lines.",
+              "what_to_explain": "Minimum energy occurs when the dipole aligns parallel to the field, and maximum when antiparallel.",
+              "timing_and_cue": "Step 3: Draw dipole angle rotation relative to electric field vector",
+              "easy_analogy": "Like a magnetic compass needle aligning itself along earth's magnetic field lines.",
+              "search_image_query": "electric dipole in uniform electric field energy",
+              "search_video_query": "animated short video electric dipole potential energy"
+            },
+            {
+              "concept_title": "Conductors in static equilibrium: E = 0 inside, excess charge only on outer surface, V constant throughout, E_surface = (σ ÷ ε₀) n̂ normal to surface, and E = 0 inside a charge-free cavity (electrostatic shielding)",
+              "diagram_title": "Electrostatic Shielding in Conductor Cavity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Conductor with Hollow Cavity\"] --> B[\"External Electric Field Applied\"]\n  B --> C[\"Surface Charges Redistribute\"]\n  C --> D[\"Internal Field E = 0 Inside Cavity\"]\n  D --> E[\"Electrostatic Shielding Complete\"]\n  style E fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Notice how internal cavity remains completely shielded from external electric fields.",
+              "timing_and_cue": "Step 4: Draw hollow conductor shell blocking field lines",
+              "easy_analogy": "Like sitting inside a metal car during a lightning storm safely protected by Faraday cage effect.",
+              "search_image_query": "electrostatic shielding conductor cavity",
+              "search_video_query": "animated short video electrostatics of conductors shielding"
+            },
+            {
+              "concept_title": "Dielectrics in external field: non-polar molecules develop induced dipole moments; polar molecules align with E; polarisation P = ε₀χₑE produces bound surface charges ±σp that reduce (not cancel) the internal electric field",
+              "diagram_title": "Polarisation of Dielectric Slab",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Non-Polar vs Polar dielectrics under external field: Columns (Type, Molecular Behavior, Field Effect). Rows: Non-Polar (Induced dipole, Alignment along E), Polar (Pre-existing dipoles, Partial rotational alignment).",
+              "what_to_explain": "External field polarizes dielectric molecules, creating bound surface charges that weaken net internal field.",
+              "timing_and_cue": "Step 5: Tabulate differences between polar and non-polar dielectric responses",
+              "easy_analogy": "Like a crowd of people in a stadium turning in unison when a speaker calls out.",
+              "search_image_query": "dielectric polarisation external electric field",
+              "search_video_query": "animated short video dielectrics and polarisation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Capacitors, Dielectrics, Combinations & Energy Stored",
+          "description": "This session covers capacitance C = Q/V, the parallel plate capacitor with and without a dielectric (full or partial slab), series and parallel combinations of capacitors, energy stored U = ½CV² = ½QV = Q²/2C, electrostatic energy density u = ½ε₀E², and energy loss on charge sharing.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Capacitance C = Q ÷ V depends only on geometry and dielectric medium; parallel plate capacitor in vacuum: C₀ = ε₀A ÷ d",
+            "Dielectric constant K = C ÷ C₀ = ε ÷ ε₀ (> 1): full dielectric gives C = Kε₀A ÷ d; partial slab of thickness t gives C = ε₀A ÷ (d − t + t ÷ K)",
+            "Series combination (same charge Q, V = V₁ + V₂ + ...): 1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂ + ...; Parallel combination (same V, Q = Q₁ + Q₂ + ...): C = C₁ + C₂ + ...",
+            "Energy stored in a capacitor: U = ½QV = ½CV² = Q² ÷ (2C); energy density of electric field u = ½ε₀E²",
+            "Battery connected vs disconnected when inserting dielectric: battery connected keeps V constant (C → KC, Q → KQ, U → KU); battery disconnected keeps Q constant (C → KC, V → V ÷ K, U → U ÷ K)"
+          ],
+          "subtopics": [
+            "2.11 Capacitors and Capacitance",
+            "2.12 The Parallel Plate Capacitor",
+            "2.13 Effect of Dielectric on Capacitance",
+            "2.14 Combination of Capacitors (2.14.1 Series & 2.14.2 Parallel)",
+            "2.15 Energy Stored in a Capacitor"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Capacitance (C)",
+              "definition": "The constant ratio of the magnitude of charge Q on either conductor of a capacitor to the potential difference V between them: C = Q ÷ V.",
+              "si_units": "farad (F) = C V⁻¹ (common: 1 μF = 10⁻⁶ F, 1 pF = 10⁻¹² F)"
+            },
+            {
+              "concept": "Dielectric Strength",
+              "definition": "The maximum electric field that a dielectric medium can withstand without breakdown of its insulating property (about 3 × 10⁶ V m⁻¹ for air).",
+              "si_units": "V m⁻¹"
+            },
+            {
+              "concept": "Dielectric Constant (K)",
+              "definition": "The dimensionless ratio of permittivity of the medium to permittivity of vacuum (K = ε ÷ ε₀), equal to the factor by which capacitance increases when the dielectric completely fills the capacitor: K = C ÷ C₀.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Electrostatic Energy Density (u)",
+              "definition": "The electrostatic energy stored per unit volume in a region containing an electric field E: u = ½ε₀E².",
+              "si_units": "J m⁻³"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking capacitance C depends on Q or V: C = Q ÷ V is independent of both Q and V; doubling V doubles Q so C remains constant for a given geometry and medium.",
+            "Inverting the series and parallel formulas: Capacitors combine opposite to resistors—in series, 1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂ (smaller than smallest); in parallel, C = C₁ + C₂ (larger than largest).",
+            "Assuming energy is conserved when sharing charge between two capacitors: Charge is conserved (Q_total = constant), but electrostatic energy decreases because transient current dissipates energy as heat and electromagnetic radiation.",
+            "Confusing battery-connected vs battery-disconnected dielectric insertion: With battery connected, V stays constant and Q increases K times; with battery disconnected, Q stays constant and V drops to V ÷ K."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 2.8",
+              "pdf_page": 27,
+              "exact_heading": "2.13 Effect of Dielectric on Capacitance — Example 2.8",
+              "problem": "A slab of material of dielectric constant K has the same area as the plates of a parallel-plate capacitor but has a thickness (3/4)d, where d is the separation of the plates. How is the capacitance changed when the slab is inserted between the plates?",
+              "given": "Plate separation = d; dielectric thickness t = (3/4)d; air gap = d − (3/4)d = (1/4)d; initial field E₀ = V₀ ÷ d; initial capacitance C₀ = Q₀ ÷ V₀.",
+              "formula": "V = E₀(d − t) + (E₀ ÷ K)t; C = Q₀ ÷ V",
+              "substitution": "V = E₀(d ÷ 4) + (E₀ ÷ K)(3d ÷ 4) = E₀d[(1 ÷ 4) + (3 ÷ 4K)] = V₀(K + 3) ÷ (4K)",
+              "calculation": "Since free charge Q₀ remains unchanged, C = Q₀ ÷ V = Q₀ ÷ [V₀(K + 3) ÷ (4K)] = [4K ÷ (K + 3)](Q₀ ÷ V₀) = [4K ÷ (K + 3)]C₀.",
+              "finalAnswer": "Increases by a factor of 4K ÷ (K + 3), i.e., C = [4K ÷ (K + 3)]C₀",
+              "unit": "Dimensionless factor",
+              "visual_cue": "Air gap of thickness d/4 (field E₀) in series with dielectric slab of thickness 3d/4 (field E₀/K)."
+            },
+            {
+              "source": "NCERT Example 2.9",
+              "pdf_page": 29,
+              "exact_heading": "2.14 Combination of Capacitors — Example 2.9",
+              "problem": "A network of four 10 μF capacitors is connected to a 500 V supply (C₁, C₂, C₃ in series, and C₄ in parallel across the supply with the series branch). Determine (a) the equivalent capacitance of the network and (b) the charge on each capacitor.",
+              "given": "C₁ = C₂ = C₃ = C₄ = 10 μF = 10 × 10⁻⁶ F; V = 500 V.",
+              "formula": "Series: 1 ÷ C' = 1 ÷ C₁ + 1 ÷ C₂ + 1 ÷ C₃; Parallel: C = C' + C₄; Q = CV",
+              "substitution": "1 ÷ C' = 1 ÷ 10 + 1 ÷ 10 + 1 ÷ 10 = 3 ÷ 10 μF⁻¹ → C' = 10 ÷ 3 μF. C = (10 ÷ 3) + 10 = 40 ÷ 3 μF.",
+              "calculation": "(a) C = 40 ÷ 3 = 13.3 μF. (b) Charge on C₁, C₂, C₃ is Q = C'V = (10 ÷ 3) × 10⁻⁶ × 500 = 1.67 × 10⁻³ C ≈ 1.7 × 10⁻³ C. Charge on C₄ is Q' = C₄V = 10 × 10⁻⁶ × 500 = 5.0 × 10⁻³ C.",
+              "finalAnswer": "(a) 13.3 μF; (b) Q₁ = Q₂ = Q₃ = 1.7 × 10⁻³ C, Q₄ = 5.0 × 10⁻³ C",
+              "unit": "μF and C",
+              "visual_cue": "Bridge/loop with three 10 μF capacitors in series on three sides and one 10 μF capacitor in parallel across the 500 V source."
+            },
+            {
+              "source": "NCERT Example 2.10",
+              "pdf_page": 31,
+              "exact_heading": "2.15 Energy Stored in a Capacitor — Example 2.10",
+              "problem": "(a) A 900 pF capacitor is charged by a 100 V battery. How much electrostatic energy is stored by the capacitor? (b) The capacitor is disconnected from the battery and connected to another 900 pF capacitor. What is the electrostatic energy stored by the system?",
+              "given": "C = 900 pF = 900 × 10⁻¹² F; V = 100 V.",
+              "formula": "Q = CV; U = ½CV² = ½QV",
+              "substitution": "(a) Q = 900 × 10⁻¹² × 100 = 9 × 10⁻⁸ C; Uᵢ = ½ × 9 × 10⁻⁸ × 100. (b) Two identical capacitors share charge equally: Q' = Q ÷ 2, V' = V ÷ 2.",
+              "calculation": "(a) Uᵢ = 4.5 × 10⁻⁶ J. (b) Total energy Uf = 2 × (½Q'V') = 2 × ½(Q ÷ 2)(V ÷ 2) = ¼QV = ½Uᵢ = 2.25 × 10⁻⁶ J. The remaining 2.25 × 10⁻⁶ J is lost as heat and electromagnetic radiation during transient current flow.",
+              "finalAnswer": "(a) 4.5 × 10⁻⁶ J; (b) 2.25 × 10⁻⁶ J",
+              "unit": "J",
+              "visual_cue": "Charged 900 pF capacitor disconnected from 100 V battery and connected in parallel to uncharged 900 pF capacitor."
+            },
+            {
+              "source": "NCERT Exercise 2.5",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.5",
+              "problem": "A parallel plate capacitor with air between the plates has a capacitance of 8 pF. What will be the capacitance if the distance between the plates is reduced by half, and the space between them is filled with a substance of dielectric constant 6?",
+              "given": "C₀ = ε₀A ÷ d = 8 pF; d' = d ÷ 2; K = 6.",
+              "formula": "C = Kε₀A ÷ d'",
+              "substitution": "C = 6 × ε₀A ÷ (d ÷ 2) = 12 × (ε₀A ÷ d) = 12C₀",
+              "calculation": "C = 12 × 8 pF = 96 pF.",
+              "finalAnswer": "96",
+              "unit": "pF",
+              "visual_cue": "Halving d doubles C, and filling with K = 6 multiplies by 6 (net factor 12)."
+            },
+            {
+              "source": "NCERT Exercise 2.6",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.6",
+              "problem": "Three capacitors each of capacitance 9 pF are connected in series. (a) What is the total capacitance of the combination? (b) What is the potential difference across each capacitor if the combination is connected to a 120 V supply?",
+              "given": "C₁ = C₂ = C₃ = 9 pF; V = 120 V.",
+              "formula": "1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂ + 1 ÷ C₃; V₁ = V₂ = V₃ = V ÷ 3 (identical capacitors)",
+              "substitution": "1 ÷ C = 1 ÷ 9 + 1 ÷ 9 + 1 ÷ 9 = 3 ÷ 9 = 1 ÷ 3 pF⁻¹; V_each = 120 ÷ 3.",
+              "calculation": "(a) C = 3 pF. (b) Q = CV = 3 pF × 120 V = 360 pC; V_each = 360 pC ÷ 9 pF = 40 V.",
+              "finalAnswer": "(a) 3 pF; (b) 40 V across each capacitor",
+              "unit": "pF and V",
+              "visual_cue": "Three equal 9 pF capacitors in series divide 120 V equally into 40 V each."
+            },
+            {
+              "source": "NCERT Exercise 2.7",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.7",
+              "problem": "Three capacitors of capacitances 2 pF, 3 pF and 4 pF are connected in parallel. (a) What is the total capacitance of the combination? (b) Determine the charge on each capacitor if the combination is connected to a 100 V supply.",
+              "given": "C₁ = 2 pF, C₂ = 3 pF, C₃ = 4 pF; V = 100 V.",
+              "formula": "C = C₁ + C₂ + C₃; Qᵢ = CᵢV",
+              "substitution": "(a) C = 2 + 3 + 4; (b) Q₁ = 2 × 10⁻¹² × 100, Q₂ = 3 × 10⁻¹² × 100, Q₃ = 4 × 10⁻¹² × 100",
+              "calculation": "(a) C = 9 pF. (b) Q₁ = 2 × 10⁻¹⁰ C (200 pC), Q₂ = 3 × 10⁻¹⁰ C (300 pC), Q₃ = 4 × 10⁻¹⁰ C (400 pC).",
+              "finalAnswer": "(a) 9 pF; (b) Q₁ = 2 × 10⁻¹⁰ C, Q₂ = 3 × 10⁻¹⁰ C, Q₃ = 4 × 10⁻¹⁰ C",
+              "unit": "pF and C",
+              "visual_cue": "Parallel branches each experience full 100 V supply."
+            },
+            {
+              "source": "NCERT Exercise 2.8",
+              "pdf_page": 35,
+              "exact_heading": "Exercises — Question 2.8",
+              "problem": "In a parallel plate capacitor with air between the plates, each plate has an area of 6 × 10⁻³ m² and the distance between the plates is 3 mm. Calculate the capacitance of the capacitor. If this capacitor is connected to a 100 V supply, what is the charge on each plate of the capacitor?",
+              "given": "A = 6 × 10⁻³ m²; d = 3 mm = 3 × 10⁻³ m; ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻²; V = 100 V.",
+              "formula": "C = ε₀A ÷ d; Q = CV",
+              "substitution": "C = (8.85 × 10⁻¹² × 6 × 10⁻³) ÷ (3 × 10⁻³); Q = C × 100",
+              "calculation": "C = 8.85 × 10⁻¹² × 2 = 1.77 × 10⁻¹¹ F = 17.7 pF (≈ 18 pF). Q = 1.77 × 10⁻¹¹ × 100 = 1.77 × 10⁻⁹ C (≈ 1.8 × 10⁻⁹ C).",
+              "finalAnswer": "C = 17.7 pF (≈ 18 pF); Q = 1.77 × 10⁻⁹ C",
+              "unit": "pF and C",
+              "visual_cue": "Parallel plate geometry with A = 6 × 10⁻³ m² and d = 3 mm."
+            },
+            {
+              "source": "NCERT Exercise 2.9",
+              "pdf_page": 36,
+              "exact_heading": "Exercises — Question 2.9",
+              "problem": "Explain what would happen if in the capacitor given in Exercise 2.8, a 3 mm thick mica sheet (of dielectric constant K = 6) were inserted between the plates, (a) while the voltage supply remained connected, (b) after the supply was disconnected.",
+              "given": "C₀ = 17.7 pF (≈ 18 pF); V₀ = 100 V; Q₀ = 1.77 × 10⁻⁹ C; K = 6; mica thickness = 3 mm = d (fills gap completely).",
+              "formula": "C' = KC₀; Q' = C'V' (a: V' = V₀ constant; b: Q' = Q₀ constant)",
+              "substitution": "C' = 6 × 17.7 pF = 106.2 pF (≈ 108 pF). (a) V' = 100 V, Q' = KC₀V₀ = 6Q₀. (b) Q' = 1.77 × 10⁻⁹ C, V' = V₀ ÷ K = 100 ÷ 6.",
+              "calculation": "(a) Supply connected: V remains 100 V, capacitance increases to 106.2 pF (≈ 108 pF), and charge increases 6 times to 1.06 × 10⁻⁸ C. (b) Supply disconnected: charge remains 1.77 × 10⁻⁹ C, capacitance increases to 106.2 pF (≈ 108 pF), and potential difference drops to 100 ÷ 6 = 16.7 V.",
+              "finalAnswer": "(a) V = 100 V, C' = 106.2 pF, Q' = 1.06 × 10⁻⁸ C; (b) Q = 1.77 × 10⁻⁹ C, C' = 106.2 pF, V' = 16.7 V",
+              "unit": "pF, V, and C",
+              "visual_cue": "Full-gap mica insertion: battery connected holds V fixed; disconnected holds Q fixed."
+            },
+            {
+              "source": "NCERT Exercise 2.10",
+              "pdf_page": 36,
+              "exact_heading": "Exercises — Question 2.10",
+              "problem": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor?",
+              "given": "C = 12 pF = 12 × 10⁻¹² F; V = 50 V.",
+              "formula": "U = ½CV²",
+              "substitution": "U = ½ × 12 × 10⁻¹² × (50)²",
+              "calculation": "U = 6 × 10⁻¹² × 2500 = 1.5 × 10⁻⁸ J.",
+              "finalAnswer": "1.5 × 10⁻⁸",
+              "unit": "J",
+              "visual_cue": "Single 12 pF capacitor across 50 V battery."
+            },
+            {
+              "source": "NCERT Exercise 2.11",
+              "pdf_page": 36,
+              "exact_heading": "Exercises — Question 2.11",
+              "problem": "A 600 pF capacitor is charged by a 200 V supply. It is then disconnected from the supply and is connected to another uncharged 600 pF capacitor. How much electrostatic energy is lost in the process?",
+              "given": "C = 600 pF = 600 × 10⁻¹² F; V = 200 V.",
+              "formula": "Uᵢ = ½CV²; Uf = ½(2C)(V ÷ 2)² = ½Uᵢ; ΔU_lost = Uᵢ − Uf",
+              "substitution": "Uᵢ = ½ × 600 × 10⁻¹² × (200)²; Uf = ½Uᵢ",
+              "calculation": "Uᵢ = 300 × 10⁻¹² × 4 × 10⁴ = 1.2 × 10⁻⁵ J; Uf = 0.6 × 10⁻⁵ J; Energy lost = 1.2 × 10⁻⁵ − 0.6 × 10⁻⁵ = 6 × 10⁻⁶ J.",
+              "finalAnswer": "6 × 10⁻⁶",
+              "unit": "J",
+              "visual_cue": "Equal 600 pF capacitors share charge Q ÷ 2 at V ÷ 2, dissipating half the initial energy."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is 1 farad considered a very large unit of capacitance in practice?",
+              "answer": "For a parallel plate capacitor with 1 cm plate separation, C = 1 F requires plate area A = Cd ÷ ε₀ = (1 × 10⁻²) ÷ (8.85 × 10⁻¹²) ≈ 10⁹ m² (plates about 30 km × 30 km), which is impractically huge. Hence practical capacitors use μF, nF, or pF.",
+              "marking_key": "0.5 mark for area calculation or A ≈ 10⁹ m² for d = 1 cm, 0.5 mark for practical sub-multiples (μF, pF)."
+            },
+            {
+              "question": "How does the energy stored in a charged capacitor change when a dielectric slab of constant K is inserted after disconnecting the battery?",
+              "answer": "Charge Q remains constant while capacitance becomes KC, so U' = Q² ÷ (2KC) = U ÷ K. Thus, the stored electrostatic energy decreases by a factor of K.",
+              "marking_key": "0.5 mark for Q = constant and C' = KC, 0.5 mark for U' = U ÷ K (decreases)."
+            },
+            {
+              "question": "Write the expression for energy density of an electric field in vacuum. Does it depend on the geometry of the capacitor?",
+              "answer": "Energy density u = ½ε₀E². No, it depends only on the electric field strength E and holds generally for the electric field due to any charge configuration.",
+              "marking_key": "0.5 mark for u = ½ε₀E², 0.5 mark for independence from geometry."
+            }
+          ],
+          "success_criteria": [
+            "Derive C = ε₀A ÷ d and C = Kε₀A ÷ d, and solve partial dielectric slab problems",
+            "Compute equivalent capacitance, charge, and voltage across series and parallel capacitor networks",
+            "Calculate stored energy U = ½CV² and energy lost during charge redistribution between capacitors"
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a smartphone battery charging up; capacitance is like the battery capacity rating in milliamp-hours governed by its physical size and internal separator plate spacing. Inserting a dielectric is like packing high-density gel inside the battery to store extra charge safely.",
+            "simple_rule_of_thumb": "Capacitance C depends purely on geometry and dielectric medium, while stored energy scales as ½CV².",
+            "board_flow": "Step 1 Visual: Draw parallel plate capacitor with partial dielectric slab -> Step 2 Core Rule: Use C = Kε₀A/(d-t+t/K) and U = ½CV² -> Step 3 Example Check: Compute energy stored and battery disconnection effects."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Capacitance C = Q ÷ V depends only on geometry and dielectric medium; parallel plate capacitor in vacuum: C₀ = ε₀A ÷ d",
+              "diagram_title": "Parallel Plate Capacitor Geometry",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "SVG schematic of parallel plate capacitor showing plate area A and separation distance d.",
+              "what_to_explain": "Capacitance increases with larger plate area and decreases when plates are pulled further apart.",
+              "timing_and_cue": "Step 1: Sketch parallel plates with dimensions A and d",
+              "easy_analogy": "Like a wide parking lot holding more cars when gates are closely spaced.",
+              "search_image_query": "parallel plate capacitor diagram",
+              "search_video_query": "animated short video capacitance and parallel plate capacitor"
+            },
+            {
+              "concept_title": "Dielectric constant K = C ÷ C₀ = ε ÷ ε₀ (> 1): full dielectric gives C = Kε₀A ÷ d; partial slab of thickness t gives C = ε₀A ÷ (d − t + t ÷ K)",
+              "diagram_title": "Partial Dielectric Slab in Capacitor",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "SVG schematic showing dielectric slab of thickness t inserted between capacitor plates.",
+              "what_to_explain": "Inserting a dielectric slab reduces effective air gap thickness, boosting overall capacitance.",
+              "timing_and_cue": "Step 2: Draw dielectric slab inserted between capacitor plates",
+              "easy_analogy": "Like placing a glass sheet inside a window frame to alter light and insulation properties.",
+              "search_image_query": "dielectric slab inside capacitor",
+              "search_video_query": "animated short video effect of dielectric on capacitance"
+            },
+            {
+              "concept_title": "Series combination (same charge Q, V = V₁ + V₂ + ...): 1 ÷ C = 1 ÷ C₁ + 1 ÷ C₂ + ...; Parallel combination (same V, Q = Q₁ + Q₂ + ...): C = C₁ + C₂ + ...",
+              "diagram_title": "Capacitor Series and Parallel Circuits",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Capacitor Combinations\"] --> B[\"Series: 1/C = 1/C1 + 1/C2\"]\n  A --> C[\"Parallel: C = C1 + C2\"]\n  style B fill:#ff9,stroke:#333,stroke-width:2px\n  style C fill:#9ff,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Series grouping reduces equivalent capacitance like resistors in parallel, while parallel grouping adds up directly.",
+              "timing_and_cue": "Step 3: Compare series and parallel formulas side-by-side",
+              "easy_analogy": "Like pipes connected end-to-end versus side-by-side water channels.",
+              "search_image_query": "capacitors in series and parallel",
+              "search_video_query": "animated short video combination of capacitors"
+            },
+            {
+              "concept_title": "Energy stored in a capacitor: U = ½QV = ½CV² = Q² ÷ (2C); energy density of electric field u = ½ε₀E²",
+              "diagram_title": "Energy Stored vs Voltage Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot U = 0.5 * C * V²",
+              "what_to_explain": "Stored electrostatic energy rises quadratically as voltage increases.",
+              "timing_and_cue": "Step 4: Plot parabolic energy curve versus voltage",
+              "easy_analogy": "Like stretching a rubber band where pulling further requires exponentially more effort.",
+              "search_image_query": "energy stored in capacitor graph",
+              "search_video_query": "animated short video energy stored in a capacitor formula",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Battery connected vs disconnected when inserting dielectric: battery connected keeps V constant (C → KC, Q → KQ, U → KU); battery disconnected keeps Q constant (C → KC, V → V ÷ K, U → U ÷ K)",
+              "diagram_title": "Battery Connected vs Disconnected Dielectric Effects",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Battery Connected vs Disconnected: Columns (Condition, Capacitance C, Voltage V, Charge Q, Stored Energy U). Rows: Connected (KC, V constant, KQ, KU), Disconnected (KC, V/K, Q constant, U/K).",
+              "what_to_explain": "Keeping battery connected holds voltage constant, whereas disconnecting battery preserves total charge.",
+              "timing_and_cue": "Step 5: Tabulate battery connected versus disconnected behavior",
+              "easy_analogy": "Like a water tank connected to a running municipal tap versus a sealed bucket of water.",
+              "search_image_query": "battery connected disconnected dielectric capacitor",
+              "search_video_query": "animated short video dielectric battery connected disconnected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

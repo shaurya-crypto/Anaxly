@@ -91,7 +91,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Pascal's Law))\n    Equilibrium Form\n      Pressure at all points at same horizontal depth is equal\n      Hydrostatic Paradox: Same depth -> same base pressure regardless of vessel shape\n    Transmission Form\n      External pressure applied to enclosed fluid transmits undiminished in all directions\n      Hydraulic Lift: P = F₁ ÷ A₁ = F₂ ÷ A₂\n      Mechanical Advantage = A₂ ÷ A₁",
               "what_to_explain": "Emphasize both formulations of Pascal's law and explain why base pressure depends only on vertical depth h, not container cross-section.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a hydraulic car jack lifting a heavy sedan using modest hand force on a small lever.",
+              "search_image_query": "pascal law hydraulic lift diagram",
+              "search_video_query": "animated short video pascal law hydraulic lift"
             },
             {
               "concept_title": "Variation of Pressure with Depth (P = P_a + ρgh), Barometer & Manometer",
@@ -101,7 +105,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Hydrostatic Pressure & Instruments))\n    Depth Pressure Laws\n      Absolute Pressure P = P_a + ρgh\n      Gauge Pressure P_g = P - P_a = ρgh\n    Mercury Barometer\n      Measures Atmospheric Pressure P_a = ρ_Hg g h\n      Sea Level: 76 cm Hg = 760 torr = 1.013 × 10⁵ Pa\n    Open-Tube Manometer\n      Measures Gauge Pressure P - P_a = ρgh\n      Oil for small ΔP, Mercury for large ΔP",
               "what_to_explain": "Distinguish absolute pressure P from gauge pressure P − P_a and review barometer/manometer reading rules.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect depth formula to atmospheric barometers",
+              "easy_analogy": "Like a scuba diver feeling heavier water pressure the deeper they dive underwater.",
+              "search_image_query": "mercury barometer manometer setup",
+              "search_video_query": "animated short video barometer and manometer physics"
             },
             {
               "concept_title": "Hydraulic Machines: Hydraulic Lift & Hydraulic Brakes",
@@ -111,7 +119,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  P1[\"Small Piston (Area A₁): Apply Force F₁\"] --> PR[\"Fluid Pressure P = F₁ ÷ A₁ Transmitted Undiminished\"]\n  PR --> P2[\"Large Piston (Area A₂): Upward Force F₂ = F₁ (A₂ ÷ A₁)\"]\n  P1 -.->|\"Incompressible Volume A₁L₁ = A₂L₂\"| D[\"Displacement Scales Down: L₂ = L₁ (A₁ ÷ A₂)\"]",
               "what_to_explain": "Highlight that force is multiplied by A₂ ÷ A₁ while displacement is divided by A₂ ÷ A₁ so work F₁L₁ = F₂L₂ is conserved.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Analyze mechanical advantage and displacement tradeoff",
+              "easy_analogy": "Like using a long crowbar to lift a heavy boulder with minimal human effort.",
+              "search_image_query": "hydraulic lift brake working principle",
+              "search_video_query": "animated short video hydraulic brake system"
             }
           ],
           "textbook_definitions": [
@@ -245,7 +257,12 @@
             "Why is mercury preferred over water or wine in a Torricelli barometer?",
             "How do hydraulic brakes in an automobile ensure equal braking effort on all four wheels?"
           ],
-          "success_criteria": "Student applies P = P_a + ρgh and Pascal's law to barometers, U-tubes, and hydraulic lifts."
+          "success_criteria": "Student applies P = P_a + ρgh and Pascal's law to barometers, U-tubes, and hydraulic lifts.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine filling water in a multi-storey apartment water tank; the taps on the ground floor spray with much higher force than the ones on the terrace because pressure piles up with depth. Similarly, squeezing a tube of toothpaste pushes paste out from the tip instantly because pressure applied anywhere transmits undiminished through the fluid.",
+            "simple_rule_of_thumb": "Pressure increases steadily with depth, and Pascal's enclosed pressure transfers everywhere without loss.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -273,7 +290,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  S[\"Steady Flow (v < v_critical): Streamlines never cross\"] --> C[\"Mass Conservation: ρ₁A₁v₁Δt = ρ₂A₂v₂Δt\"]\n  C -->|\"Incompressible Fluid (ρ₁ = ρ₂)\"| E[\"Equation of Continuity: A₁v₁ = A₂v₂ = Volume Flux\"]\n  E --> N[\"Narrow Constriction (A₂ < A₁) -> Higher Speed (v₂ > v₁)\"]",
               "what_to_explain": "Show why two streamlines can never cross in steady flow and how constriction forces fluid acceleration.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Contrast steady streamlines with turbulent mixing",
+              "easy_analogy": "Like highway traffic squeezing from three lanes into a single toll booth lane, speeding up through the bottleneck.",
+              "search_image_query": "equation of continuity fluid flow",
+              "search_video_query": "animated short video equation of continuity"
             },
             {
               "concept_title": "Derivation of Bernoulli's Principle (P + ½ρv² + ρgh = constant)",
@@ -281,9 +302,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  W[\"Net Pressure Work on Volume ΔV: W_net = (P₁ - P₂)ΔV\"] --> WE[\"Apply Work-Energy Theorem: W_net = ΔK + ΔU\"]\n  WE --> E[\" (P₁ - P₂)ΔV = ½ρΔV(v₂² - v₁²) + ρgΔV(h₂ - h₁)\"]\n  E -->|\"Divide by ΔV & Rearrange\"| B[\"P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂ = Constant\"]",
+              "what_to_make": "flowchart TD\n  W[\"Net Pressure Work on Volume ΔV: W_net = (P₁ - P₂)ΔV\"] --> WE[\"Apply Work-Energy Theorem: W_net = ΔK + ΔU\"]\n  WE --> E[\" (P₁ - P₂)ΔV = ½ρΔV(\"v₂² - v₁²\") + ρgΔV(\"h₂ - h₁\")\"]\n  E -->|\"Divide by ΔV & Rearrange\"| B[\"P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂ = Constant\"]",
               "what_to_explain": "Walk through the three-line Work-Energy derivation, noting the four ideal assumptions: steady, incompressible, non-viscous, irrotational flow.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Walk through pressure work equating to energy changes",
+              "easy_analogy": "Like energy conservation on a roller coaster where potential and kinetic energy trade places continuously.",
+              "search_image_query": "bernoulli principle derivation work energy",
+              "search_video_query": "animated short video bernoulli principle derivation"
             },
             {
               "concept_title": "Applications of Bernoulli's Principle: Torricelli's Law & Dynamic Lift",
@@ -293,7 +318,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Bernoulli's Applications))\n    Torricelli's Law (Efflux)\n      Open Tank (P = P_a): v₁ = √(2gh)\n      Pressurized Tank (P ≫ P_a): v₁ = √(2gh + 2(P - P_a) ÷ ρ)\n    Aerofoil (Aircraft Wing)\n      Streamlines crowd above wing -> v_top > v_bottom\n      P_bottom > P_top -> Upward Dynamic Lift ΔP × A\n    Magnus Effect (Spinning Ball)\n      Spin drags air faster on one side -> Lower pressure\n      Ball curves toward higher-speed side",
               "what_to_explain": "Connect higher streamline crowding directly to higher speed and lower static pressure in every application.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Apply Bernoulli to aerofoils and draining tanks",
+              "easy_analogy": "Like a sheet of paper fluttering upward when you blow air over its top surface.",
+              "search_image_query": "aerofoil lift magnus effect bernoulli",
+              "search_video_query": "animated short video magnus effect aerodynamics"
             }
           ],
           "textbook_definitions": [
@@ -398,7 +427,12 @@
             "Why should you blow over, rather than under, a horizontal strip of paper to keep it horizontal?",
             "Does it make any difference if we use gauge pressure instead of absolute pressure in Bernoulli's equation?"
           ],
-          "success_criteria": "Student derives Bernoulli's theorem and applies continuity and Bernoulli equations to nozzles, wings, and efflux tanks."
+          "success_criteria": "Student derives Bernoulli's theorem and applies continuity and Bernoulli equations to nozzles, wings, and efflux tanks.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a narrow garden hose nozzle: when you partly cover the opening with your thumb, the water squirts out much faster. Similarly, fluid speeds up in narrow constriction pipes while conserving total energy along its flow path.",
+            "simple_rule_of_thumb": "Product of area and velocity remains constant in steady flow, and total energy per unit volume is conserved in Bernoulli's principle.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -424,7 +458,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Feature | Elastic Solid (Shear Modulus G) | Viscous Fluid (Viscosity η) |\n|---|---|---|\n| Governing Relation | Shear stress ∝ shear strain (Δx ÷ l) | Shear stress ∝ strain rate (v ÷ l = dv ÷ dx) |\n| Formula | G = (F ÷ A) ÷ (Δx ÷ l) | η = (F ÷ A) ÷ (v ÷ l) = Fl ÷ (vA) |\n| SI Unit & Dimensions | Pa or N m⁻²; [M¹L⁻¹T⁻²] | Pa s or poiseuille (Pl); [M¹L⁻¹T⁻¹] |\n| Effect of Temperature | Generally decreases slightly with T | Liquids: η decreases with T; Gases: η increases with T |",
               "what_to_explain": "Highlight the core distinction: solids resist static shear strain, whereas fluids resist rate of shear strain.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Compare solid shear with fluid velocity gradients in tables",
+              "easy_analogy": "Like sliding cards in a deck where top layers move faster than bottom layers stuck to the table.",
+              "search_image_query": "viscosity velocity gradient laminar flow table",
+              "search_video_query": "animated short video viscosity and velocity gradient"
             },
             {
               "concept_title": "Stokes' Law (F = 6πηav) & Derivation of Terminal Velocity v_t",
@@ -434,7 +472,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> Released: Sphere Released (v = 0): Downward Weight W = (4/3)πa³ρg > Upward Buoyancy F_b = (4/3)πa³σg\n  Released --> Accelerating: Speed v rises -> Viscous drag F_v = 6πηav grows linearly with v\n  Accelerating --> TerminalEquil: Net Force = 0 when 6πηav_t + F_b = W\n  TerminalEquil --> ConstantSpeed: v_t = 2a²(ρ - σ)g ÷ (9η) (Constant velocity, a = 0)",
               "what_to_explain": "Walk through the three-force equilibrium (Weight = Buoyancy + Stokes Drag) to derive v_t ∝ a².",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Trace force balance from release to terminal speed",
+              "easy_analogy": "Like a skydiver whose air drag eventually matches gravity, letting them fall at a constant terminal speed.",
+              "search_image_query": "stokes law terminal velocity spheres",
+              "search_video_query": "animated short video stokes law terminal velocity"
             },
             {
               "concept_title": "Temperature Dependence of Viscosity in Liquids vs Gases",
@@ -444,7 +486,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  T[\"Temperature Increases (T ↑)\"] --> L[\"In Liquids: Cohesive bonds weaken -> Mobility ↑ -> Viscosity η DECREASES\"]\n  T --> G[\"In Gases: Random thermal speed ↑ -> Momentum exchange ↑ -> Viscosity η INCREASES\"]",
               "what_to_explain": "Explain the microscopic reason why heating honey makes it runnier while heating air makes it more viscous.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Contrast liquid cohesion weakening with gas momentum exchange",
+              "easy_analogy": "Like heating honey to make it runny versus heating air to make gas molecules collide more fiercely.",
+              "search_image_query": "viscosity temperature dependence liquids gases",
+              "search_video_query": "animated short video temperature effect on viscosity"
             }
           ],
           "textbook_definitions": [
@@ -544,7 +590,12 @@
             "Write the dimensional formula of the coefficient of viscosity η.",
             "If eight identical raindrops of radius r coalesce into one big drop, how does its terminal velocity compare with that of a single small drop?"
           ],
-          "success_criteria": "Student computes viscosity from laminar shear setups and derives/applies Stokes' terminal velocity formula."
+          "success_criteria": "Student computes viscosity from laminar shear setups and derives/applies Stokes' terminal velocity formula.",
+          "easy_intuition": {
+            "everyday_hook": "Pouring thick honey takes much longer than pouring water because honey has high internal friction or viscosity. When small steel balls drop in thick glycerin oil, they eventually stop accelerating and fall at a steady terminal speed.",
+            "simple_rule_of_thumb": "Viscosity resists fluid layers sliding past each other, and falling spheres reach terminal velocity when viscous drag plus buoyancy equals gravity.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -572,7 +623,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  M[\"Surface Molecule: Half-surrounded -> Net inward pull & extra PE\"] --> A[\"Liquid minimizes surface area (Sphere has min area for given volume)\"]\n  A --> F[\"Stretch 2-sided Film of width l by d: Extra Area ΔA = 2ld\"]\n  F --> S[\"Work F × d = S × (2ld) -> S = F ÷ (2l) = Surface Energy ÷ Area\"]",
               "what_to_explain": "Show why a soap film on a wire frame has TWO free surfaces (factor of 2l) and why free drops take spherical shapes.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Derive surface tension from film stretching work",
+              "easy_analogy": "Like a stretched drum skin pulling inward to keep its surface taut and minimized.",
+              "search_image_query": "surface tension molecular origin film stretching",
+              "search_video_query": "animated short video surface tension physics"
             },
             {
               "concept_title": "Angle of Contact (Acute vs Obtuse) & Wetting/Detergent Action",
@@ -582,7 +637,11 @@
               "mermaid_kind": null,
               "what_to_make": "| Property | Acute Angle of Contact (θ < 90°) | Obtuse Angle of Contact (θ > 90°) |\n|---|---|---|\n| Intermolecular Forces | Adhesive (solid-liquid) > Cohesive (liquid-liquid) | Cohesive (liquid-liquid) > Adhesive (solid-liquid) |\n| Interfacial Tensions | S_sl < S_sa (cos θ > 0) | S_sl > S_sa (cos θ < 0) |\n| Wetting & Meniscus | Wets solid; concave meniscus in glass tube | Does NOT wet solid; convex meniscus in glass tube |\n| Capillary Behaviour | Liquid RISES in capillary (h > 0) | Liquid DEPRESSES in capillary (h < 0) |\n| Examples | Water on clean glass, kerosene on glass | Mercury on glass, water on lotus leaf / wax |",
               "what_to_explain": "Compare water-glass vs mercury-glass using Young's interfacial equilibrium S_la cos θ + S_sl = S_sa.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Compare acute water wetting vs obtuse mercury repulsion",
+              "easy_analogy": "Like water spreading smoothly on clean glass versus forming round beads on a greasy windshield.",
+              "search_image_query": "angle of contact acute obtuse meniscus wetting",
+              "search_video_query": "animated short video angle of contact surface tension"
             },
             {
               "concept_title": "Excess Pressure in Drops/Bubbles & Capillary Rise Formula",
@@ -592,7 +651,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Curved Interfaces & Capillarity))\n    Excess Pressure (Concave > Convex)\n      Liquid Drop in Air (1 interface): P_i - P_o = 2S ÷ r\n      Air Bubble in Liquid (1 interface): P_i - P_o = 2S ÷ r\n      Soap Bubble in Air (2 interfaces): P_i - P_o = 4S ÷ r\n    Capillary Rise\n      Meniscus Radius r = a ÷ cos θ\n      Pressure Deficit 2S cos θ ÷ a = hρg\n      Height h = (2S cos θ) ÷ (aρg) ∝ 1 ÷ a",
               "what_to_explain": "Distinguish carefully between an air bubble submerged in water (1 interface: 2S ÷ r) and a soap bubble in air (2 interfaces: 4S ÷ r).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Connect bubble excess pressure to capillary rise height",
+              "easy_analogy": "Like blowing air into a balloon where inner pressure must exceed outer atmospheric pressure.",
+              "search_image_query": "capillary rise formula excess pressure soap bubble",
+              "search_video_query": "animated short video capillary action height derivation"
             }
           ],
           "textbook_definitions": [
@@ -726,7 +789,12 @@
             "Why are small drops of liquid spherical in shape in the absence of gravity?",
             "What happens if a capillary tube of insufficient length (shorter than h) is dipped into water?"
           ],
-          "success_criteria": "Student derives excess pressure and capillary rise formulas and distinguishes 1-surface vs 2-surface bubbles."
+          "success_criteria": "Student derives excess pressure and capillary rise formulas and distinguishes 1-surface vs 2-surface bubbles.",
+          "easy_intuition": {
+            "everyday_hook": "Raindrops form neat spherical beads on a lotus leaf because water molecules pull inward tightly at the surface. Similarly, oil lamps draw oil upward through narrow cotton wicks against gravity due to capillary action.",
+            "simple_rule_of_thumb": "Surface tension minimizes surface area like an elastic skin, and capillary action pulls liquids up narrow tubes based on contact angles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

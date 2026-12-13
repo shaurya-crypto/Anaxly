@@ -122,7 +122,8 @@
               "I = 0 (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 7: Integrals\"] --> B[\"Session 1: Antiderivatives, Substitution & Trig\"]\nA --> C[\"Session 2: Special Radicals & Partial Fractions\"]\nA --> D[\"Session 3: Integration by Parts & eˣ Shortcut\"]\nA --> E[\"Session 4: Definite Integrals & Properties P₀–P₇\"]\nB --> B1[\"Ex 7.1: Antiderivatives\"]\nB --> B2[\"Ex 7.2: u-Substitution\"]\nB --> B3[\"Ex 7.3: Trig Identity Reductions\"]\nC --> C1[\"Ex 7.4: Six Special Formulas\"]\nC --> C2[\"Ex 7.4: px+q Splitting\"]\nC --> C3[\"Ex 7.5: Partial Fractions\"]\nD --> D1[\"Ex 7.6: ILATE & Parts\"]\nD --> D2[\"Ex 7.6: eˣ(f+f') Shortcut\"]\nD --> D3[\"Ex 7.7 & Misc: Radicals\"]\nE --> E1[\"Ex 7.8–7.9: FTC & Limits\"]\nE --> E2[\"Ex 7.10: King Property P₄\"]\nE --> E3[\"Ex 7.10: Even/Odd P₇\"]"
       },
       "modules": [
         {
@@ -225,7 +226,11 @@
               "search_image_query": "derivatives versus standard indefinite integrals table",
               "search_video_query": "animated short video basic integration formulas class 12",
               "diagram_type": "table",
-              "what_to_make": "Mirror reference table (pp. 228–229) pairing all 13 standard derivative rules on the left with their exact reverse integral formulas (+ C!) on the right."
+              "what_to_make": "Mirror reference table (pp. 228–229) pairing all 13 standard derivative rules on the left with their exact reverse integral formulas (+ C!) on the right.",
+              "diagram_title": "Derivative vs Antiderivative Mirror Table",
+              "what_to_explain": "Notice how every derivative formula flipped upside down becomes an integration formula, with + C appended at the end.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a vending machine where pressing the reverse button gives your exact coin back plus change (+ C)."
             },
             {
               "concept_title": "Integration by Substitution & Standard Trig Log Integrals (Ex 7.2)",
@@ -233,7 +238,11 @@
               "search_image_query": "u substitution integration pattern recognition flowchart",
               "search_video_query": "animated short video integration by substitution class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Pattern-spotting tree: Spot f′(x)÷f(x) → log|f(x)|; Spot [f(x)]ⁿ f′(x) → [f(x)]ⁿ⁺¹÷(n+1); Spot 1 ÷ (1 ± tan x) → convert to sin/cos & split numerator into Denominator ± Denominator′."
+              "what_to_make": "Pattern-spotting tree: Spot f′(x)÷f(x) → log|f(x)|; Spot [f(x)]ⁿ f′(x) → [f(x)]ⁿ⁺¹÷(n+1); Spot 1 ÷ (1 ± tan x) → convert to sin/cos & split numerator into Denominator ± Denominator′.",
+              "diagram_title": "Pattern Spotting Tree for Substitution",
+              "what_to_explain": "Scan your integrand for an inner function and its derivative hiding right next to it before substituting t.",
+              "timing_and_cue": "Step 2: Highlight the derivative factor in bright color before making substitution t = g(x)",
+              "easy_analogy": "Like finding the hidden UPI PIN prompt that instantly unlocks the entire transaction."
             },
             {
               "concept_title": "Trigonometric Identity Reductions for Powers & Products (Ex 7.3)",
@@ -241,9 +250,18 @@
               "search_image_query": "trigonometric identities power reduction integration chart",
               "search_video_query": "integration using trigonometric identities class 12",
               "diagram_type": "table",
-              "what_to_make": "Identity lookup table: sin²x/cos²x → double angle; sin³x/cos³x → triple angle or split off 1 power; sin A cos B → product-to-sum; tan²x → sec²x − 1; 1 ÷ (sin x cos³x) → divide by cos⁴x."
+              "what_to_make": "Identity lookup table: sin²x/cos²x → double angle; sin³x/cos³x → triple angle or split off 1 power; sin A cos B → product-to-sum; tan²x → sec²x − 1; 1 ÷ (sin x cos³x) → divide by cos⁴x.",
+              "diagram_title": "Trigonometric Identity Lookup Table",
+              "what_to_explain": "Use double angle and product-to-sum identities to smash ugly powers into clean linear terms you can easily integrate.",
+              "timing_and_cue": "Step 3: Apply identity conversion before attempting any integration rule",
+              "easy_analogy": "Like unravelling tangled earphones before plugging them into your phone."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Integration is like reversing a video of a car accelerating: if differentiation tells you the exact speed at every second, integration adds up all those tiny speeds to find the total distance traveled from the toll plaza. And just like starting a road trip from home versus a friend's house, you must never forget your constant + C!",
+            "simple_rule_of_thumb": "Integration is anti-differentiation: always check your result by differentiating back, and never forget + C!",
+            "board_flow": "Step 1 Visual reference table of standard formulas -> Step 2 Core substitution rule -> Step 3 Example check via derivative verification"
+          }
         },
         {
           "order_index": 2,
@@ -345,7 +363,11 @@
               "search_image_query": "six special quadratic radical integral formulas",
               "search_video_query": "animated short video six special integrals class 12",
               "diagram_type": "table",
-              "what_to_make": "2 × 3 Master Formula Grid (pp. 243–244): Row 1 (No root: x² − a², a² − x², x² + a² → 1÷2a log, 1÷2a log, 1÷a tan⁻¹); Row 2 (With √: √(x² − a²), √(a² − x²), √(x² + a²) → log, sin⁻¹, log)."
+              "what_to_make": "2 × 3 Master Formula Grid (pp. 243–244): Row 1 (No root: x² − a², a² − x², x² + a² → 1÷2a log, 1÷2a log, 1÷a tan⁻¹); Row 2 (With √: √(x² − a²), √(a² − x²), √(x² + a²) → log, sin⁻¹, log).",
+              "diagram_title": "2x3 Master Formula Grid",
+              "what_to_explain": "Memorize these six standard denominator templates; completing the square reduces any quadratic into one of these exact shapes.",
+              "timing_and_cue": "Step 1: Reference the 2x3 grid before starting completing the square",
+              "easy_analogy": "Like standard clothing sizes (S, M, L) that fit every quadratic expression after tailoring."
             },
             {
               "concept_title": "Linear-Over-Quadratic Splitting: px + q = A(2ax + b) + B (Ex 7.4 Q16–Q25)",
@@ -353,7 +375,11 @@
               "search_image_query": "linear over quadratic integral decomposition flowchart",
               "search_video_query": "integrals of form px plus q over quadratic",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step split flow: Write px + q = A(2ax + b) + B → Solve A, B → Term 1 gives A log|Q| (or 2A√Q) immediately → Term 2 completes the square to one of the 6 special formulas."
+              "what_to_make": "4-step split flow: Write px + q = A(2ax + b) + B → Solve A, B → Term 1 gives A log|Q| (or 2A√Q) immediately → Term 2 completes the square to one of the 6 special formulas.",
+              "diagram_title": "4-Step Split Flowchart",
+              "what_to_explain": "Splitting the numerator separates the problem into an easy log term and a standard formula term.",
+              "timing_and_cue": "Step 2: Show derivative matching explicitly in red ink",
+              "easy_analogy": "Like splitting a restaurant bill into fixed items and shared appetizers."
             },
             {
               "concept_title": "Partial Fraction Decomposition & Improper Rational Long Division (Ex 7.5)",
@@ -361,9 +387,18 @@
               "search_image_query": "five partial fraction decomposition templates table",
               "search_video_query": "animated short video integration by partial fractions",
               "diagram_type": "table",
-              "what_to_make": "Reproduce NCERT Table 7.2 (p. 253) preceded by a flashing 'Step 0: Is deg(P) ≥ deg(Q)? If YES, LONG DIVIDE FIRST!' gate."
+              "what_to_make": "Reproduce NCERT Table 7.2 (p. 253) preceded by a flashing 'Step 0: Is deg(P) ≥ deg(Q)? If YES, LONG DIVIDE FIRST!' gate.",
+              "diagram_title": "Partial Fractions & Long Division Gate",
+              "what_to_explain": "Always check degree first with long division before assigning A, B, and C to your fraction factors.",
+              "timing_and_cue": "Step 3: Emphasize the Degree Check gate before any coefficient equating",
+              "easy_analogy": "Like sorting recycling items into appropriate bins before processing."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When a recipe calls for complicated ingredients you don't have, you split them into simpler grocery items using partial fractions. Similarly, splitting an intimidating rational fraction into bite-sized pieces makes integration a breeze.",
+            "simple_rule_of_thumb": "If numerator degree is greater than or equal to denominator degree, always do long division first!",
+            "board_flow": "Step 1 Master 2x3 formula grid -> Step 2 Linear-over-quadratic split rule -> Step 3 Partial fraction decomposition gate"
+          }
         },
         {
           "order_index": 3,
@@ -465,7 +500,11 @@
               "search_image_query": "ilate rule integration by parts priority",
               "search_video_query": "animated short video integration by parts ilate rule",
               "diagram_type": "table",
-              "what_to_make": "ILATE Priority Ladder (I = Inverse trig, L = Log, A = Algebraic, T = Trig, E = Exponential) with worked pairs: x cos x (A, T), x log x (L, A), log x · 1 (L, 1), eˣ sin x (cycling 2I)."
+              "what_to_make": "ILATE Priority Ladder (I = Inverse trig, L = Log, A = Algebraic, T = Trig, E = Exponential) with worked pairs: x cos x (A, T), x log x (L, A), log x · 1 (L, 1), eˣ sin x (cycling 2I).",
+              "diagram_title": "ILATE Priority Ladder",
+              "what_to_explain": "Rank your functions using ILATE to decide who gets differentiated first to simplify the integral.",
+              "timing_and_cue": "Step 1: Point to ILATE ranking before applying the integration by parts formula",
+              "easy_analogy": "Like VIP queue priority at an airport check-in desk."
             },
             {
               "concept_title": "Exact Exponential Cancellation Form ∫eˣ[f(x) + f′(x)] dx",
@@ -473,7 +512,11 @@
               "search_image_query": "exponential f plus f prime integration",
               "search_video_query": "integral of e power x fx plus f dash x",
               "diagram_type": "flowchart",
-              "what_to_make": "Pattern-breaker flow: See eˣ × (fraction) → Split numerator by adding/subtracting denominator terms (or half-angle trig) → Verify second piece = derivative of first → Write eˣ f(x) + C directly!"
+              "what_to_make": "Pattern-breaker flow: See eˣ × (fraction) → Split numerator by adding/subtracting denominator terms (or half-angle trig) → Verify second piece = derivative of first → Write eˣ f(x) + C directly!",
+              "diagram_title": "Pattern-Breaker Flow for eˣ",
+              "what_to_explain": "Spotting the function and its derivative beside eˣ lets you write down the answer instantly without integration by parts.",
+              "timing_and_cue": "Step 2: Circle f(x) and its derivative f'(x) in matching colors",
+              "easy_analogy": "Like spotting a shortcut lane on a metro map that skips three stations."
             },
             {
               "concept_title": "Three √(Quadratic) Integrals (Ex 7.7) & Iconic Misc Substitutions",
@@ -481,9 +524,18 @@
               "search_image_query": "three root quadratic integral formulas comparison",
               "search_video_query": "integrals of root a2 minus x2 class 12",
               "diagram_type": "table",
-              "what_to_make": "Side-by-side table of the 3 Ex 7.7 formulas (√(a²−x²), √(x²+a²), √(x²−a²)) with bright red warning on the ONLY minus sign in √(x² − a²)."
+              "what_to_make": "Side-by-side table of the 3 Ex 7.7 formulas (√(a²−x²), √(x²+a²), √(x²−a²)) with bright red warning on the ONLY minus sign in √(x² − a²).",
+              "diagram_title": "Three Radical Formulas Comparison",
+              "what_to_explain": "Keep track of the signs inside the radical formulas, especially the lone minus sign in the x² minus a² formula.",
+              "timing_and_cue": "Step 3: Highlight the minus sign warning in red",
+              "easy_analogy": "Like checking signboards on mountain roads before taking a sharp turn."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Integration by parts is like a tag-team wrestling match where one function takes the derivative hit (weakens) while the other gets integrated (strengthens), following the strict ILATE hierarchy queue at a reservation counter.",
+            "simple_rule_of_thumb": "Use ILATE to choose your first function u, and never forget the eˣ[f(x) + f'(x)] direct shortcut!",
+            "board_flow": "Step 1 ILATE priority ladder -> Step 2 Exponential cancellation shortcut flow -> Step 3 Radical formulas table"
+          }
         },
         {
           "order_index": 4,
@@ -594,19 +646,27 @@
           "concept_visuals": [
             {
               "concept_title": "Fundamental Theorem of Calculus & Limit-Changing Substitution (Ex 7.8–7.9)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "area function fundamental theorem of calculus",
               "search_video_query": "animated short video fundamental theorem of calculus",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Reproduce Fig. 7.1: Curve y = f(x) above [a, b] with light-shaded moving area A(x) from a to x and full shaded definite integral F(b) − F(a) from a to b."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Reproduce Fig. 7.1: Curve y = f(x) above [a, b] with light-shaded moving area A(x) from a to x and full shaded definite integral F(b) − F(a) from a to b.",
+              "diagram_title": "Definite Integral Area under Curve",
+              "what_to_explain": "The definite integral gives the net accumulated area under the curve between lower limit a and upper limit b.",
+              "timing_and_cue": "Step 1: Trace the curve from a to b with your stylus to show area accumulation",
+              "easy_analogy": "Like filling a water tank from 0 liters to 100 liters and measuring total volume."
             },
             {
               "concept_title": "Modulus Splitting (P₂), Even/Odd Symmetry (P₇) & Double-Limit Rule (P₆)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "even versus odd function symmetric definite",
               "search_video_query": "properties of definite integrals even odd modulus",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Paired graphs on [−a, a]: Even curve y = x² (equal positive areas on left & right → 2∫[0 to a]) vs Odd curve y = sin⁵x (equal opposite signed areas cancelling to 0), plus |x³ − x| sign intervals on [−1, 2]."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Paired graphs on [−a, a]: Even curve y = x² (equal positive areas on left & right → 2∫[0 to a]) vs Odd curve y = sin⁵x (equal opposite signed areas cancelling to 0).",
+              "diagram_title": "Even and Odd Function Graphs",
+              "what_to_explain": "Symmetry checks let you instantly write 0 for odd functions or double the area for even functions over symmetric limits.",
+              "timing_and_cue": "Step 2: Contrast the mirror symmetry of even functions versus rotational symmetry of odd functions",
+              "easy_analogy": "Like a weighing scale balancing perfectly on both sides."
             },
             {
               "concept_title": "King Property (P₃/P₄) & 5-Mark Definite Integral Masterpieces (Ex 7.10 & Misc)",
@@ -614,9 +674,18 @@
               "search_image_query": "definite integral properties p0 to p7",
               "search_video_query": "king property definite integrals class 12 tricks",
               "diagram_type": "table",
-              "what_to_make": "Complete P₀–P₇ Master Cheat Table showing each property formula alongside its exact trigger cue (e.g., [−a, a] → P₇; x·f(sin/cos) on [0, π] → P₄ to kill x; |g(x)| → P₂ split at roots; f(x)÷[f(x)+f(a−x)] → P₄ giving a ÷ 2)."
+              "what_to_make": "Complete P₀–P₇ Master Cheat Table showing each property formula alongside its exact trigger cue (e.g., [−a, a] → P₇; x·f(sin/cos) on [0, π] → P₄ to kill x; |g(x)| → P₂ split at roots; f(x)÷[f(x)+f(a−x)] → P₄ giving a ÷ 2).",
+              "diagram_title": "Complete P₀–P₇ Master Cheat Table",
+              "what_to_explain": "The King Property P₄ is your ultimate 5-mark board weapon for adding mirrored functions to eliminate annoying x terms.",
+              "timing_and_cue": "Step 3: Emphasize the King Property addition trick as the ultimate board exam shortcut",
+              "easy_analogy": "Like swapping seats with your friend in class so both perspectives cancel out the confusion."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Definite integration is like checking your electricity meter reading between the 1st of the month and the 30th to find your exact net consumption. Properties P₀ through P₇ are like clever mathematical cheat codes that let you solve massive 5-mark board problems in just three lines!",
+            "simple_rule_of_thumb": "Definite integrals have exact start and end limits; always update your limits when substituting t!",
+            "board_flow": "Step 1 FTC curve graph -> Step 2 Even/odd symmetry comparison graph -> Step 3 King property master table"
+          }
         }
       ]
     }

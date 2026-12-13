@@ -1,0 +1,962 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Reconstitution of a Partnership Firm – Admission of a Partner",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "New Profit Sharing & Sacrificing Ratio",
+          "Goodwill Valuation & AS 26 Treatment",
+          "Hidden Goodwill & Partial Premium",
+          "Revaluation A/c & Accumulated Reserves",
+          "Capital Adjustment (Cash & Current A/c)",
+          "Change in PSR Among Existing Partners"
+        ],
+        "summary_60s": [
+          "Admission of a partner reconstitutes the partnership firm (old agreement ends, new agreement begins) and requires unanimous consent under the Indian Partnership Act, 1932 unless otherwise agreed.",
+          "Sacrificing Ratio = Old Share − New Share. If mode of acquisition is not specified, existing partners sacrifice in their old profit sharing ratio.",
+          "As per AS 26, self-generated goodwill is not recognised as an asset; existing goodwill in the Balance Sheet is written off among old partners in their old ratio, and the new partner's share of goodwill is credited to sacrificing partners in their sacrificing ratio.",
+          "When the new partner does not bring goodwill in cash (fully or partly), the unpaid amount is debited to the New Partner's Current A/c and credited to Sacrificing Partners' Capital A/cs.",
+          "Revaluation A/c (a nominal account) records increases/decreases in assets and liabilities and unrecorded items; its net gain or loss, along with General Reserve and accumulated P&L, is transferred to old partners in their old ratio.",
+          "Partner capitals may be adjusted to their new profit sharing ratio based on the new partner's capital or a specified total capital, with surplus or deficiency settled through Cash/Bank or Partners' Current Accounts."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A and B share profits in the ratio of 3:2. They admit C for 1/5 share, which he acquires equally from A and B. State the New Profit Sharing Ratio and Sacrificing Ratio.",
+            "answer": "C's share = 1/5 = 2/10, acquired 1/10 from A and 1/10 from B. A's new share = 3/5 − 1/10 = 5/10; B's new share = 2/5 − 1/10 = 3/10. New Profit Sharing Ratio = 5:3:2; Sacrificing Ratio = 1:1 (equal).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Sacrificing Ratio (1:1); 0.5 mark for each old partner's new share; 0.5 mark for final NPSR 5:3:2."
+          },
+          {
+            "question": "What journal entry is passed for existing goodwill appearing at ₹12,000 in the Balance Sheet of Srikant and Raman (3:2) when Venkat is admitted?",
+            "answer": "Srikant's Capital A/c Dr. ₹7,200; Raman's Capital A/c Dr. ₹4,800; To Goodwill A/c ₹12,000 (Being existing goodwill written off in the old profit sharing ratio 3:2 as per AS 26).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct debit to old partners' capital accounts in old ratio 3:2 and credit to Goodwill A/c; 0.5 mark for narration."
+          },
+          {
+            "question": "Hem and Nem share profits in 3:2 with capitals ₹80,000 and ₹50,000. Sam is admitted for 1/5 share and brings ₹60,000 as capital. Calculate the value of Hidden Goodwill of the firm and Sam's share of goodwill.",
+            "answer": "Total capital of reconstituted firm based on Sam's capital = ₹60,000 × 5 = ₹3,00,000. Actual combined capital = ₹80,000 + ₹50,000 + ₹60,000 = ₹1,90,000. Hidden Goodwill = ₹3,00,000 − ₹1,90,000 = ₹1,10,000. Sam's share = ₹1,10,000 × 1/5 = ₹22,000.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for total implied capital; 0.5 mark for combined actual capital; 0.5 mark for firm goodwill ₹1,10,000; 0.5 mark for Sam's share ₹22,000."
+          },
+          {
+            "question": "On admission of a partner, Sundry Debtors are ₹20,000 with an existing Provision for Doubtful Debts of ₹700. A provision of 5% is to be maintained on debtors. How will this be shown in Revaluation A/c?",
+            "answer": "Required provision = 5% of ₹20,000 = ₹1,000. Existing provision = ₹700. Additional provision needed = ₹1,000 − ₹700 = ₹300, which is debited to Revaluation A/c (loss).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for computing ₹1,000 required provision; 1 mark for debiting only the incremental ₹300 to Revaluation A/c."
+          },
+          {
+            "question": "Dinesh, Ramesh, and Suresh (3:3:2) decide to share profits equally. Goodwill is valued at ₹90,000 and is not to appear in the books. Pass the single adjustment entry for goodwill.",
+            "answer": "Sacrifice/Gain: Dinesh = 3/8 − 1/3 = 1/24 (Sacrifice); Ramesh = 3/8 − 1/3 = 1/24 (Sacrifice); Suresh = 2/8 − 1/3 = −2/24 (Gain). Entry: Suresh's Capital A/c Dr. ₹7,500; To Dinesh's Capital A/c ₹3,750; To Ramesh's Capital A/c ₹3,750.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying gaining/sacrificing shares; 1 mark for correct journal entry with ₹7,500, ₹3,750, and ₹3,750."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Reconstitution of Partnership Firm\"] --> B[\"Admission of a Partner\"]\nB --> C[\"Profit Sharing & Sacrificing Ratio\"]\nB --> D[\"Valuation & Treatment of Goodwill\"]\nB --> E[\"Accumulated Profits & Revaluation\"]\nB --> F[\"Adjustment of Capitals\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Reconstitution of Partnership, New Profit Sharing Ratio & Sacrificing Ratio",
+          "description": "Covers Reconstitution of Partnership, New Profit Sharing Ratio & Sacrificing Ratio from the CBSE Class 12 NCERT Accountancy textbook. Students master Explain the concept and modes of reconstitution of a partnership firm.; State the two main rights acquired by a newly admitted partner and the six key adjustments required on admission. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Reconstitution of a Partnership Firm — Any change in the existing partnership agreement ends the old agreement and creates a new agreement with a changed relationship among partners while the firm continues. Modes include: (1) Admission of a new partner, (2) Change in profit sharing ratio among existing partners, (3) Retirement of a partner, and (4) Death of a partner. — 1",
+            "Admission of a New Partner (Partnership Act, 1932) — A new partner may be admitted for additional capital or managerial help only with the consent of all existing partners unless otherwise agreed. The incoming partner acquires two main rights: (1) Right to share the assets of the firm (by bringing capital in cash or kind), and (2) Right to share the future profits of the firm (by bringing premium/goodwill to compensate sacrificing partners). — 2",
+            "Six Matters Requiring Attention on Admission — (1) New profit sharing ratio, (2) Sacrificing ratio, (3) Valuation and adjustment of goodwill, (4) Revaluation of assets and reassessment of liabilities, (5) Distribution of accumulated profits (reserves), and (6) Adjustment of partners' capitals. — 3",
+            "Five Cases of New Profit Sharing Ratio — Case 1: Mode of acquisition not specified → new partner gets share from old partners in their old ratio. Case 2: Acquired equally from old partners. Case 3: Acquired in a specified fraction/ratio from each old partner. Case 4: Old partners surrender a fraction 'of their share' (multiply first, then subtract). Case 5: Acquired wholly from one partner. — 3",
+            "Sacrificing Ratio & Gaining Partner Exception — The ratio in which old partners agree to sacrifice their share of profit in favour of the incoming partner. Sacrifice = Old Share − New Share. If New Share exceeds Old Share (negative sacrifice), that existing partner actually gains and must also compensate the sacrificing partner(s). — 5"
+          ],
+          "subtopics": [
+            "Explain the concept and modes of reconstitution of a partnership firm.",
+            "State the two main rights acquired by a newly admitted partner and the six key adjustments required on admission.",
+            "Calculate New Profit Sharing Ratio (NPSR) across all five NCERT acquisition cases.",
+            "Compute Sacrificing Ratio and identify when an existing partner gains instead of sacrificing."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Remaining Share Method (Mode Not Specified)",
+              "definition": "Remaining Share = 1 − New Partner's Share; Old Partner's New Share = Old Share × Remaining Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Direct Fraction Acquisition",
+              "definition": "Old Partner's New Share = Old Share − Share Surrendered",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Surrender 'of' Own Share",
+              "definition": "Share Sacrificed = Fraction Surrendered × Partner's Old Share; New Share = Old Share − Share Sacrificed",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Sacrificing Ratio",
+              "definition": "Sacrifice = Old Share of Profit − New Share of Profit",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing 'surrenders 1/4 of his share' (multiply: 1/4 × old share) with 'acquires 1/4 from his share' (subtract directly: old share − 1/4).",
+            "Forgetting to check whether an existing partner has a negative sacrifice (a gain), as in Illustration 8.",
+            "Using the new ratio instead of the sacrificing ratio when distributing goodwill."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 1",
+              "pdf_page": 3,
+              "exact_heading": "Illustration 1",
+              "problem": "Anil and Vishal are partners sharing profits in the ratio of 3:2. They admitted Sumit as a new partner for 1/5 share in the future profits of the firm. Calculate new profit sharing ratio of Anil, Vishal and Sumit.",
+              "given": "Old ratio of Anil : Vishal = 3:2 (3/5 and 2/5). Sumit's share = 1/5. Mode of acquisition is not specified.",
+              "formula": "Remaining Share = 1 − New Partner's Share; New Share = Old Share × Remaining Share",
+              "substitution": "Remaining Share = 1 − 1/5 = 4/5. Anil's new share = (3/5) × (4/5). Vishal's new share = (2/5) × (4/5).",
+              "calculation": "Anil's new share = 12/25. Vishal's new share = 8/25. Sumit's share = 1/5 = 5/25.",
+              "finalAnswer": "12:8:5",
+              "unit": "ratio",
+              "visual_cue": "Common denominator 25 gives 12/25 : 8/25 : 5/25; old partners sacrifice in old ratio 3:2."
+            },
+            {
+              "source": "NCERT Illustration 2",
+              "pdf_page": 4,
+              "exact_heading": "Illustration 2",
+              "problem": "Akshay and Bharati are partners sharing profits in the ratio of 3:2. They admit Dinesh as a new partner for 1/5 share in the future profits of the firm which he gets equally from Akshay and Bharati. Calculate new profit sharing ratio of Akshay, Bharati and Dinesh.",
+              "given": "Old ratio = 3:2. Dinesh's share = 1/5 = 2/10, acquired equally (1/10 from Akshay and 1/10 from Bharati).",
+              "formula": "New Share = Old Share − Share Acquired by New Partner",
+              "substitution": "Akshay's new share = 3/5 − 1/10. Bharati's new share = 2/5 − 1/10.",
+              "calculation": "Akshay = (6 − 1)/10 = 5/10. Bharati = (4 − 1)/10 = 3/10. Dinesh = 2/10.",
+              "finalAnswer": "5:3:2",
+              "unit": "ratio",
+              "visual_cue": "Equal sacrifice of 1/10 each → Sacrificing Ratio is 1:1."
+            },
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 4,
+              "exact_heading": "Illustration 4",
+              "problem": "Ram and Shyam are partners in a firm sharing profits in the ratio of 3:2. They admit Ghanshyam as a new partner. Ram sacrificed 1/4 of his share and Shyam 1/3 of his share in favour of Ghanshyam. Calculate new profit sharing ratio of Ram, Shyam and Ghanshyam.",
+              "given": "Old ratio = 3:2 (Ram 3/5, Shyam 2/5). Ram's sacrifice = 1/4 of 3/5; Shyam's sacrifice = 1/3 of 2/5.",
+              "formula": "Share Sacrificed = Fraction × Old Share; New Share = Old Share − Share Sacrificed; Ghanshyam's Share = Ram's Sacrifice + Shyam's Sacrifice",
+              "substitution": "Ram's sacrifice = (1/4) × (3/5) = 3/20; Shyam's sacrifice = (1/3) × (2/5) = 2/15.",
+              "calculation": "Ram's new share = 3/5 − 3/20 = 9/20 = 27/60. Shyam's new share = 2/5 − 2/15 = 4/15 = 16/60. Ghanshyam's share = 3/20 + 2/15 = (9 + 8)/60 = 17/60.",
+              "finalAnswer": "27:16:17",
+              "unit": "ratio",
+              "visual_cue": "Convert all three shares to denominator 60 → 27/60 : 16/60 : 17/60."
+            },
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 5,
+              "exact_heading": "Illustration 5",
+              "problem": "Das and Sinha are partners in a firm sharing profits in 4:1 ratio. They admitted Pal as a new partner for 1/4 share in the profits, which he acquired wholly from Das. Determine the new profit sharing ratio of the partners.",
+              "given": "Old ratio = 4:1 (Das 4/5, Sinha 1/5). Pal's share = 1/4, acquired wholly from Das.",
+              "formula": "Das's New Share = Old Share − Share Surrendered; Sinha's Share remains unchanged",
+              "substitution": "Das's new share = 4/5 − 1/4. Sinha's share = 1/5 = 4/20. Pal's share = 1/4 = 5/20.",
+              "calculation": "Das's new share = (16 − 5)/20 = 11/20. Ratio = 11/20 : 4/20 : 5/20.",
+              "finalAnswer": "11:4:5",
+              "unit": "ratio",
+              "visual_cue": "Only Das sacrifices (1/4); Sinha's share stays 1/5, so entire goodwill goes to Das."
+            },
+            {
+              "source": "NCERT Illustration 6",
+              "pdf_page": 6,
+              "exact_heading": "Illustration 6",
+              "problem": "Rohit and Mohit are partners in a firm sharing profits in the ratio of 5:3. They admit Bijoy as a new partner for 1/7 share in the profit. The new profit sharing ratio will be 4:2:1. Calculate the sacrificing ratio of Rohit and Mohit.",
+              "given": "Old ratio = 5:3 (5/8, 3/8). New ratio = 4:2:1 (Rohit 4/7, Mohit 2/7, Bijoy 1/7).",
+              "formula": "Sacrifice = Old Share − New Share",
+              "substitution": "Rohit's sacrifice = 5/8 − 4/7; Mohit's sacrifice = 3/8 − 2/7.",
+              "calculation": "Rohit = (35 − 32)/56 = 3/56. Mohit = (21 − 16)/56 = 5/56.",
+              "finalAnswer": "3:5",
+              "unit": "ratio",
+              "visual_cue": "Check: 3/56 + 5/56 = 8/56 = 1/7 (equals Bijoy's share)."
+            },
+            {
+              "source": "NCERT Illustration 7",
+              "pdf_page": 6,
+              "exact_heading": "Illustration 7",
+              "problem": "Amar and Bahadur are partners in a firm sharing profits in the ratio of 3:2. They admitted Mary as a new partner for 1/4 share. The new profit sharing ratio between Amar and Bahadur will be 2:1. Calculate their sacrificing ratio.",
+              "given": "Old ratio = 3:2. Mary's share = 1/4. Future ratio between Amar and Bahadur = 2:1.",
+              "formula": "Remaining Share = 1 − 1/4 = 3/4; New Share = Future Ratio × Remaining Share; Sacrifice = Old Share − New Share",
+              "substitution": "Amar's new share = (2/3) × (3/4) = 2/4. Bahadur's new share = (1/3) × (3/4) = 1/4.",
+              "calculation": "Amar's sacrifice = 3/5 − 2/4 = (12 − 10)/20 = 2/20. Bahadur's sacrifice = 2/5 − 1/4 = (8 − 5)/20 = 3/20.",
+              "finalAnswer": "2:3",
+              "unit": "ratio",
+              "visual_cue": "First find NPSR (2:1:1), then deduct new shares from old shares to get Sacrificing Ratio 2:3."
+            },
+            {
+              "source": "NCERT Illustration 8",
+              "pdf_page": 7,
+              "exact_heading": "Illustration 8",
+              "problem": "Ramesh and Suresh are partners in a firm sharing profits in the ratio of 4:3. They admitted Mohan as a new partner. The profit sharing ratio of Ramesh, Suresh and Mohan will be 2:3:1. Calculate the gain or sacrifice of old partners.",
+              "given": "Old ratio = 4:3 (Ramesh 4/7, Suresh 3/7). New ratio = 2:3:1 (Ramesh 2/6, Suresh 3/6, Mohan 1/6).",
+              "formula": "Sacrifice (or Gain if negative) = Old Share − New Share",
+              "substitution": "Ramesh = 4/7 − 2/6; Suresh = 3/7 − 3/6.",
+              "calculation": "Ramesh = (24 − 14)/42 = 10/42 (Sacrifice). Suresh = (18 − 21)/42 = −3/42 (Gain of 3/42). Mohan's gain = 1/6 = 7/42. Note: Ramesh's sacrifice 10/42 = Suresh's gain 3/42 + Mohan's gain 7/42.",
+              "finalAnswer": "Ramesh sacrifices 10/42; Suresh gains 3/42",
+              "unit": "share",
+              "visual_cue": "Suresh also compensates Ramesh for 3/42 share alongside Mohan's 7/42 share."
+            },
+            {
+              "source": "NCERT Exercise Q6",
+              "pdf_page": 52,
+              "exact_heading": "Numerical Questions – Q6",
+              "problem": "A, B and C are partners sharing profits in 3:2:2 ratio. They admitted D as a new partner for 1/5 share which he acquired from A, B and C in 2:2:1 ratio respectively. Calculate new profit sharing ratio.",
+              "given": "Old ratio = 3:2:2 (3/7, 2/7, 2/7). D's share = 1/5, acquired in 2:2:1 ratio.",
+              "formula": "Share Acquired from Each = (2:2:1 proportion) × 1/5; New Share = Old Share − Share Acquired",
+              "substitution": "From A = (2/5) × (1/5) = 2/25; From B = (2/5) × (1/5) = 2/25; From C = (1/5) × (1/5) = 1/25.",
+              "calculation": "A = 3/7 − 2/25 = (75 − 14)/175 = 61/175. B = 2/7 − 2/25 = (50 − 14)/175 = 36/175. C = 2/7 − 1/25 = (50 − 7)/175 = 43/175. D = 1/5 = 35/175.",
+              "finalAnswer": "61:36:43:35",
+              "unit": "ratio",
+              "visual_cue": "LCM of 7 and 25 is 175; verify sum: 61 + 36 + 43 + 35 = 175."
+            },
+            {
+              "source": "NCERT Exercise Q12",
+              "pdf_page": 53,
+              "exact_heading": "Numerical Questions – Q12",
+              "problem": "Rao and Swami are partners in a firm sharing profits and losses in 3:2 ratio. They admit Ravi as a new partner for 1/8 share in the profits. The new profit sharing ratio between Rao and Swami is 4:3. Calculate new profit sharing ratio and sacrificing ratio.",
+              "given": "Old ratio = 3:2. Ravi's share = 1/8. Future ratio between Rao and Swami = 4:3.",
+              "formula": "Remaining Share = 1 − 1/8 = 7/8; New Share = Future Ratio × Remaining Share; Sacrifice = Old Share − New Share",
+              "substitution": "Rao's new share = (4/7) × (7/8) = 4/8; Swami's new share = (3/7) × (7/8) = 3/8.",
+              "calculation": "NPSR = 4/8 : 3/8 : 1/8 = 4:3:1. Rao's sacrifice = 3/5 − 4/8 = (24 − 20)/40 = 4/40. Swami's sacrifice = 2/5 − 3/8 = (16 − 15)/40 = 1/40.",
+              "finalAnswer": "NPSR = 4:3:1; Sacrificing Ratio = 4:1",
+              "unit": "ratio",
+              "visual_cue": "Remaining share 7/8 splits neatly by 7 into 4/8 and 3/8."
+            }
+          ],
+          "concept_questions": [
+            "Explain the NCERT accounting rule and board-exam application for: Reconstitution of a Partnership Firm — Any change in the existing partnership agreement ends the old agreement and creates a new agreement with a changed relationship among partners while the firm continues. Modes include: (1) Admission of a new partner, (2) Change in profit sharing ratio among existing partners, (3) Retirement of a partner, and (4) Death of a partner. — 1",
+            "Explain the NCERT accounting rule and board-exam application for: Admission of a New Partner (Partnership Act, 1932) — A new partner may be admitted for additional capital or managerial help only with the consent of all existing partners unless otherwise agreed. The incoming partner acquires two main rights: (1) Right to share the assets of the firm (by bringing capital in cash or kind), and (2) Right to share the future profits of the firm (by bringing premium/goodwill to compensate sacrificing partners). — 2",
+            "Explain the NCERT accounting rule and board-exam application for: Six Matters Requiring Attention on Admission — (1) New profit sharing ratio, (2) Sacrificing ratio, (3) Valuation and adjustment of goodwill, (4) Revaluation of assets and reassessment of liabilities, (5) Distribution of accumulated profits (reserves), and (6) Adjustment of partners' capitals. — 3",
+            "Explain the NCERT accounting rule and board-exam application for: Five Cases of New Profit Sharing Ratio — Case 1: Mode of acquisition not specified → new partner gets share from old partners in their old ratio. Case 2: Acquired equally from old partners. Case 3: Acquired in a specified fraction/ratio from each old partner. Case 4: Old partners surrender a fraction 'of their share' (multiply first, then subtract). Case 5: Acquired wholly from one partner. — 3",
+            "Explain the NCERT accounting rule and board-exam application for: Sacrificing Ratio & Gaining Partner Exception — The ratio in which old partners agree to sacrifice their share of profit in favour of the incoming partner. Sacrifice = Old Share − New Share. If New Share exceeds Old Share (negative sacrifice), that existing partner actually gains and must also compensate the sacrificing partner(s). — 5"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Reconstitution of Partnership, New Profit Sharing Ratio & Sacrificing Ratio with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a popular local kirana shop bringing in a new partner with extra cash and delivery bikes, admitting a new partner means tearing up the old ledger and starting fresh. The existing partners must recalculate who owns what share of the daily grocery profits.",
+            "simple_rule_of_thumb": "Old agreement ends, new agreement begins; sacrifice equals old share minus new share.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Reconstitution of a Partnership Firm — Any change in the existing partnership agreement ends the old agreement and creates a new agreement with a changed relationship among partners while the firm continues. Modes include: (1) Admission of a new partner, (2) Change in profit sharing ratio among existing partners, (3) Retirement of a partner, and (4) Death of a partner. — 1",
+              "diagram_title": "Modes of Reconstitution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Reconstitution of Firm\"] --> B[\"Admission\"]\nA --> C[\"Change in PSR\"]\nA --> D[\"Retirement\"]\nA --> E[\"Death\"]",
+              "what_to_explain": "Notice how the firm continues living, but the legal partnership contract gets rewritten into four distinct scenarios.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Admitting a new member to a family business partnership.",
+              "search_image_query": "partnership firm agreement flowchart",
+              "search_video_query": "animated short video partnership reconstitution class 12"
+            },
+            {
+              "concept_title": "Admission of a New Partner (Partnership Act, 1932) — A new partner may be admitted for additional capital or managerial help only with the consent of all existing partners unless otherwise agreed. The incoming partner acquires two main rights: (1) Right to share the assets of the firm (by bringing capital in cash or kind), and (2) Right to share the future profits of the firm (by bringing premium/goodwill to compensate sacrificing partners). — 2",
+              "diagram_title": "Rights Acquired by New Partner",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Incoming Partner\"] --> B[\"Right to Assets\"]\nA --> C[\"Right to Profits\"]",
+              "what_to_explain": "The new partner pays capital for assets and goodwill premium for future profits.",
+              "timing_and_cue": "Step 2: Explain rights side by side",
+              "easy_analogy": "Buying a ticket to a running train.",
+              "search_image_query": "new partner rights partnership act",
+              "search_video_query": "animated short video admission of partner rights"
+            },
+            {
+              "concept_title": "Six Matters Requiring Attention on Admission — (1) New profit sharing ratio, (2) Sacrificing ratio, (3) Valuation and adjustment of goodwill, (4) Revaluation of assets and reassessment of liabilities, (5) Distribution of accumulated profits (reserves), and (6) Adjustment of partners' capitals. — 3",
+              "diagram_title": "Six Adjustments on Admission",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Admission Adjustments\"] --> B[\"1. NPSR & Sacrificing Ratio\"]\nA --> C[\"2. Goodwill Valuation\"]\nA --> D[\"3. Revaluation of Assets/Liabilities\"]\nA --> E[\"4. Accumulated Profits/Reserves\"]\nA --> F[\"5. Capital Adjustments\"]",
+              "what_to_explain": "These six steps form our master checklist for every admission numerical in board exams.",
+              "timing_and_cue": "Step 3: List out on board sequentially",
+              "easy_analogy": "Preparing a comprehensive checklist before renovating a house.",
+              "search_image_query": "six adjustments admission of partner checklist",
+              "search_video_query": "animated short video admission of partner adjustments"
+            },
+            {
+              "concept_title": "Five Cases of New Profit Sharing Ratio — Case 1: Mode of acquisition not specified → new partner gets share from old partners in their old ratio. Case 2: Acquired equally from old partners. Case 3: Acquired in a specified fraction/ratio from each old partner. Case 4: Old partners surrender a fraction 'of their share' (multiply first, then subtract). Case 5: Acquired wholly from one partner. — 3",
+              "diagram_title": "NPSR Calculation Cases",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Case | Description | Mathematical Rule\nCase 1 | Not specified | Old ratio continues for sacrifice\nCase 2 | Acquired equally | Subtract equal fractions from old shares\nCase 3 | Specified ratio | Subtract given specific fractions\nCase 4 | Surrender 'of their share' | Old Share × Surrender Fraction, then subtract\nCase 5 | Wholly from one | Deduct entire share from one partner",
+              "what_to_explain": "Read the question carefully to spot keywords like 'from' versus 'of their share'.",
+              "timing_and_cue": "Step 4: Contrast Case 3 and Case 4 wording",
+              "easy_analogy": "Sharing pizza slices where friends give up different portions.",
+              "search_image_query": "profit sharing ratio calculation cases table",
+              "search_video_query": "animated short video new profit sharing ratio cases"
+            },
+            {
+              "concept_title": "Sacrificing Ratio & Gaining Partner Exception — The ratio in which old partners agree to sacrifice their share of profit in favour of the incoming partner. Sacrifice = Old Share − New Share. If New Share exceeds Old Share (negative sacrifice), that existing partner actually gains and must also compensate the sacrificing partner(s). — 5",
+              "diagram_title": "Sacrifice vs Gain Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing old shares versus new shares to highlight positive sacrifice or negative gain.",
+              "what_to_explain": "If the formula results in a negative number, the old partner has actually gained shares!",
+              "timing_and_cue": "Step 5: Highlight negative result exception",
+              "easy_analogy": "Sharing sweets where one friend ends up with more instead of less.",
+              "search_image_query": "sacrificing ratio formula graph accountancy",
+              "search_video_query": "animated short video sacrificing ratio gaining partner",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Partner A Old",
+                    "value": 0.6
+                  },
+                  {
+                    "label": "Partner A New",
+                    "value": 0.4
+                  },
+                  {
+                    "label": "Partner B Old",
+                    "value": 0.4
+                  },
+                  {
+                    "label": "Partner B New",
+                    "value": 0.4
+                  }
+                ],
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Valuation & Accounting Treatment of Goodwill (Including Hidden Goodwill & AS 26)",
+          "description": "Covers Valuation & Accounting Treatment of Goodwill (Including Hidden Goodwill & AS 26) from the CBSE Class 12 NCERT Accountancy textbook. Students master Define goodwill and identify the five factors affecting its value.; Compute goodwill using Average Profits (Simple & Weighted), Super Profits, and Capitalisation methods. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meaning & Factors Affecting Goodwill — Goodwill is an intangible asset representing the present value of a firm's anticipated excess (super) profits over normal profits. Five key factors: (1) Nature of business, (2) Location, (3) Efficiency of management, (4) Market situation (monopoly/limited competition), and (5) Special advantages (licences, patents, long-term contracts). — 8",
+            "Three Methods of Valuation of Goodwill — 1. Average Profits Method (Simple or Weighted): Goodwill = Average Profit × No. of years' purchase. 2. Super Profits Method: Goodwill = Super Profit × No. of years' purchase, where Super Profit = Average Profit − Normal Profit. 3. Capitalisation Method: (a) Capitalisation of Average Profits = Capitalised Value − Net Assets; (b) Capitalisation of Super Profits = Super Profit × (100 ÷ Normal Rate of Return). Both capitalisation variants yield the exact same goodwill. — 10",
+            "Accounting Standard 26 (AS 26) – Intangible Assets — Internally generated (self-generated) goodwill must NOT be recognised as an asset in the books. Purchased goodwill may be shown as an asset and written off as early as possible (not exceeding 10 years). Therefore, any goodwill already appearing in the Balance Sheet at admission is written off among old partners in their old profit sharing ratio. — 25",
+            "Accounting Treatment of Goodwill on Admission — 1. Paid privately: No entry. 2. Brought in cash/cheque: Debit Bank A/c, Credit Premium for Goodwill A/c; then Debit Premium for Goodwill A/c, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio (if withdrawn, Debit Sacrificing Partners' Capital A/cs, Credit Bank A/c). 3. Not brought in cash (full or part): Debit Incoming Partner's Current A/c for the unpaid share, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio. — 17",
+            "Hidden Goodwill — When goodwill is not explicitly stated, it is inferred from the new partner's capital and profit share: Total Capital of Reconstituted Firm = New Partner's Capital × Reciprocal of New Partner's Share. Hidden Goodwill = Total Implied Capital − Actual Combined Capital of all partners (including new partner's capital). — 27"
+          ],
+          "subtopics": [
+            "Define goodwill and identify the five factors affecting its value.",
+            "Compute goodwill using Average Profits (Simple & Weighted), Super Profits, and Capitalisation methods.",
+            "Apply Accounting Standard 26 (AS 26) rules to purchased vs. internally generated goodwill.",
+            "Pass journal entries for goodwill brought in cash (retained or withdrawn), not brought in cash (full or partial), existing goodwill written off, and hidden goodwill."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Average Profit Method",
+              "definition": "Average Profit = Total Adjusted Profits ÷ Number of Years; Goodwill = Average Profit × Number of Years' Purchase",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Super Profit Method",
+              "definition": "Normal Profit = (Firm's Capital × Normal Rate of Return) ÷ 100; Super Profit = Average Profit − Normal Profit; Goodwill = Super Profit × Years' Purchase",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Capitalisation of Average Profits",
+              "definition": "Capitalised Value = (Average Profit × 100) ÷ Normal Rate of Return; Goodwill = Capitalised Value − Net Assets",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Capitalisation of Super Profits",
+              "definition": "Goodwill = (Super Profit × 100) ÷ Normal Rate of Return",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Hidden Goodwill",
+              "definition": "Hidden Goodwill = (New Partner's Capital × Reciprocal of Share) − (Old Partners' Adjusted Capitals + New Partner's Capital)",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to write off existing goodwill appearing in the old Balance Sheet before crediting new goodwill.",
+            "Debiting the New Partner's Capital A/c instead of Current A/c when goodwill is not brought in cash.",
+            "Ignoring partners' salary or closing stock carry-forward effects in adjusted profit tables."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 9",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 9",
+              "problem": "The profits for the five years of a firm are: 2013 ₹4,00,000; 2014 ₹3,98,000; 2015 ₹4,50,000; 2016 ₹4,45,000 and 2017 ₹5,00,000. Calculate goodwill on the basis of 4 years' purchase of 5 years' average profits.",
+              "given": "Profits for 5 years: ₹4,00,000; ₹3,98,000; ₹4,50,000; ₹4,45,000; ₹5,00,000. Years' purchase = 4.",
+              "formula": "Average Profit = Total Profit ÷ 5; Goodwill = Average Profit × 4",
+              "substitution": "Total Profit = ₹4,00,000 + ₹3,98,000 + ₹4,50,000 + ₹4,45,000 + ₹5,00,000 = ₹21,93,000.",
+              "calculation": "Average Profit = ₹21,93,000 ÷ 5 = ₹4,38,600. Goodwill = ₹4,38,600 × 4 = ₹17,54,400.",
+              "finalAnswer": "₹17,54,400",
+              "unit": "₹",
+              "visual_cue": "Simple average used when no trend or weights are specified."
+            },
+            {
+              "source": "NCERT Illustration 11",
+              "pdf_page": 12,
+              "exact_heading": "Illustration 11",
+              "problem": "Calculate goodwill at 3 years' purchase of weighted average profits of 2012 (₹20,200), 2013 (₹24,800), 2014 (₹20,000), and 2015 (₹30,000) with weights 1, 2, 3, 4. Adjustments: (1) On Sept 1, 2014 major plant repair ₹6,000 charged to revenue is to be capitalised with 10% p.a. RBM depreciation; (2) Closing stock of 2013 overvalued by ₹2,400; (3) Annual management cost ₹4,800.",
+              "given": "Unadjusted profits: 2012 ₹20,200; 2013 ₹24,800; 2014 ₹20,000; 2015 ₹30,000. Weights: 1, 2, 3, 4.",
+              "formula": "Adjusted Profit = Given Profit − Management Cost + Capital Expenditure − Depreciation − Closing Stock Overvaluation + Opening Stock Overvaluation; Weighted Avg = Sum(Product) ÷ 10",
+              "substitution": "2012: 20,200 − 4,800 = 15,400. 2013: 24,800 − 4,800 − 2,400 = 17,600. 2014: 20,000 − 4,800 + 6,000 − 200 (4 months dep) + 2,400 (opening stock) = 23,400. 2015: 30,000 − 4,800 − 580 (10% of 5,800) = 24,620.",
+              "calculation": "Products: (15,400 × 1) + (17,600 × 2) + (23,400 × 3) + (24,620 × 4) = 15,400 + 35,200 + 70,200 + 98,480 = ₹2,19,280. Weighted Avg = ₹2,19,280 ÷ 10 = ₹21,928. Goodwill = ₹21,928 × 3.",
+              "finalAnswer": "₹65,784",
+              "unit": "₹",
+              "visual_cue": "2013 Closing Stock overvaluation (−₹2,400) becomes 2014 Opening Stock overvaluation (+₹2,400)."
+            },
+            {
+              "source": "NCERT Illustration 13",
+              "pdf_page": 14,
+              "exact_heading": "Illustration 13",
+              "problem": "Capital of Anu and Benu is ₹1,00,000, market rate of interest is 15%, annual salary to partners is ₹6,000 each. Last 3 years' profits: ₹30,000; ₹36,000; ₹42,000. Calculate goodwill at 2 years' purchase of average super profits.",
+              "given": "Capital = ₹1,00,000; Normal rate = 15%; Partners' salary = ₹6,000 × 2 = ₹12,000; Profits = ₹30,000, ₹36,000, ₹42,000.",
+              "formula": "Normal Profit = Interest on Capital + Partners' Salary; Super Profit = Average Profit − Normal Profit; Goodwill = Super Profit × 2",
+              "substitution": "Normal Profit = (₹1,00,000 × 15 ÷ 100) + ₹12,000 = ₹15,000 + ₹12,000 = ₹27,000. Average Profit = (₹30,000 + ₹36,000 + ₹42,000) ÷ 3 = ₹36,000.",
+              "calculation": "Super Profit = ₹36,000 − ₹27,000 = ₹9,000. Goodwill = ₹9,000 × 2 = ₹18,000.",
+              "finalAnswer": "₹18,000",
+              "unit": "₹",
+              "visual_cue": "Include partners' fair remuneration (₹12,000) inside Normal Profit before finding Super Profit."
+            },
+            {
+              "source": "NCERT Illustration 14",
+              "pdf_page": 15,
+              "exact_heading": "Illustration 14",
+              "problem": "A business has earned average profits of ₹1,00,000 during the last few years and the normal rate of return is 10%. Ascertain goodwill by capitalisation of average profits method, given net assets = ₹8,20,000.",
+              "given": "Average Profit = ₹1,00,000; Normal Rate of Return = 10%; Net Assets = ₹8,20,000.",
+              "formula": "Capitalised Value = (Average Profit × 100) ÷ Normal Rate of Return; Goodwill = Capitalised Value − Net Assets",
+              "substitution": "Capitalised Value = (₹1,00,000 × 100) ÷ 10 = ₹10,00,000.",
+              "calculation": "Goodwill = ₹10,00,000 − ₹8,20,000 = ₹1,80,000. (Cross-check by Super Profit capitalisation: Super Profit = 1,00,000 − 82,000 = 18,000; 18,000 × 100 ÷ 10 = ₹1,80,000.)",
+              "finalAnswer": "₹1,80,000",
+              "unit": "₹",
+              "visual_cue": "Both Capitalisation of Average Profits and Capitalisation of Super Profits give ₹1,80,000."
+            },
+            {
+              "source": "NCERT Illustration 17",
+              "pdf_page": 20,
+              "exact_heading": "Illustration 17",
+              "problem": "Vijay and Sanjay share profits in 3:2. They admit Ajay for 1/4 share. Ajay brings ₹30,000 capital and requisite premium in cash. Firm goodwill is ₹20,000. New PSR is 2:1:1. Vijay and Sanjay withdraw their share of goodwill. Give journal entries.",
+              "given": "Old ratio = 3:2; New ratio = 2:1:1; Ajay's capital = ₹30,000; Firm goodwill = ₹20,000.",
+              "formula": "Ajay's Goodwill = Firm Goodwill × 1/4; Sacrifice = Old Share − New Share",
+              "substitution": "Ajay's goodwill = ₹20,000 × 1/4 = ₹5,000. Vijay's sacrifice = 3/5 − 2/4 = 2/20. Sanjay's sacrifice = 2/5 − 1/4 = 3/20. Sacrificing Ratio = 2:3.",
+              "calculation": "1. Bank A/c Dr. ₹35,000 → To Ajay's Capital A/c ₹30,000, To Premium for Goodwill A/c ₹5,000. 2. Premium for Goodwill A/c Dr. ₹5,000 → To Vijay's Capital A/c ₹2,000, To Sanjay's Capital A/c ₹3,000. 3. Vijay's Capital A/c Dr. ₹2,000, Sanjay's Capital A/c Dr. ₹3,000 → To Bank A/c ₹5,000.",
+              "finalAnswer": "Vijay receives & withdraws ₹2,000; Sanjay receives & withdraws ₹3,000",
+              "unit": "Journal Entries",
+              "visual_cue": "Premium is shared in Sacrificing Ratio 2:3 (not old ratio 3:2)."
+            },
+            {
+              "source": "NCERT Illustration 18",
+              "pdf_page": 21,
+              "exact_heading": "Illustration 18",
+              "problem": "Srikant and Raman (3:2) admit Venkat for 1/3 share. Venkat brings ₹30,000 capital and his share of goodwill (firm goodwill valued at ₹24,000). Goodwill already appears in books at ₹12,000 and is to be written off. Record journal entries.",
+              "given": "Old ratio = 3:2; Venkat's share = 1/3; Firm goodwill = ₹24,000; Existing goodwill = ₹12,000.",
+              "formula": "Venkat's Premium = ₹24,000 × 1/3 = ₹8,000; Existing goodwill written off in Old Ratio 3:2",
+              "substitution": "Write-off: Srikant = 12,000 × 3/5 = ₹7,200; Raman = 12,000 × 2/5 = ₹4,800. Premium share (3:2): Srikant = ₹4,800; Raman = ₹3,200.",
+              "calculation": "1. Bank A/c Dr. ₹38,000 → To Venkat's Capital A/c ₹30,000, To Premium for Goodwill A/c ₹8,000. 2. Premium for Goodwill A/c Dr. ₹8,000 → To Srikant's Capital A/c ₹4,800, To Raman's Capital A/c ₹3,200. 3. Srikant's Capital A/c Dr. ₹7,200, Raman's Capital A/c Dr. ₹4,800 → To Goodwill A/c ₹12,000.",
+              "finalAnswer": "Existing goodwill ₹12,000 written off in 3:2; ₹8,000 premium credited in 3:2",
+              "unit": "Journal Entries",
+              "visual_cue": "Existing goodwill is ALWAYS written off in Old Ratio, while new premium is credited in Sacrificing Ratio."
+            },
+            {
+              "source": "NCERT Exercise Q22",
+              "pdf_page": 54,
+              "exact_heading": "Numerical Questions – Q22",
+              "problem": "Aditya and Balan (3:2) admit Christopher for 1/4 share. New PSR is 2:1:1. Christopher brings ₹50,000 capital and ₹10,000 out of his ₹15,000 share of goodwill. Record journal entries.",
+              "given": "Old ratio = 3:2; New ratio = 2:1:1; Capital = ₹50,000; Goodwill due = ₹15,000; Goodwill brought = ₹10,000.",
+              "formula": "Sacrifice = Old Share − New Share; Unpaid Goodwill = ₹15,000 − ₹10,000 = ₹5,000 debited to Christopher's Current A/c",
+              "substitution": "Aditya's sacrifice = 3/5 − 2/4 = 2/20; Balan's sacrifice = 2/5 − 1/4 = 3/20 → Sacrificing Ratio = 2:3.",
+              "calculation": "1. Bank A/c Dr. ₹60,000 → To Christopher's Capital A/c ₹50,000, To Premium for Goodwill A/c ₹10,000. 2. Premium for Goodwill A/c Dr. ₹10,000, Christopher's Current A/c Dr. ₹5,000 → To Aditya's Capital A/c ₹6,000, To Balan's Capital A/c ₹9,000.",
+              "finalAnswer": "Aditya credited ₹6,000; Balan credited ₹9,000 (₹10,000 cash + ₹5,000 Current A/c)",
+              "unit": "Journal Entries",
+              "visual_cue": "Partial cash goodwill: Premium A/c ₹10,000 + Current A/c ₹5,000 = ₹15,000 split 2:3."
+            },
+            {
+              "source": "NCERT Illustration 21",
+              "pdf_page": 27,
+              "exact_heading": "Illustration 21",
+              "problem": "Hem and Nem (3:2) have capitals of ₹80,000 and ₹50,000. They admit Sam for 1/5 share, who brings ₹60,000 as capital. Calculate hidden goodwill and pass entries if (a) Sam brings his share of goodwill, (b) Sam does not bring his share of goodwill.",
+              "given": "Hem = ₹80,000; Nem = ₹50,000; Sam = ₹60,000 for 1/5 share. Old ratio = 3:2.",
+              "formula": "Total Implied Capital = Sam's Capital × 5; Hidden Goodwill = Total Implied Capital − Combined Actual Capital",
+              "substitution": "Total Implied Capital = ₹60,000 × 5 = ₹3,00,000. Combined Actual Capital = ₹80,000 + ₹50,000 + ₹60,000 = ₹1,90,000.",
+              "calculation": "Firm Goodwill = ₹3,00,000 − ₹1,90,000 = ₹1,10,000. Sam's share = ₹1,10,000 × 1/5 = ₹22,000 (shared 3:2 → Hem ₹13,200, Nem ₹8,800). Case (a): Bank A/c Dr. ₹82,000 → To Sam's Capital ₹60,000, To Premium ₹22,000; then Premium Dr. ₹22,000 → To Hem ₹13,200, To Nem ₹8,800. Case (b): Bank A/c Dr. ₹60,000 → To Sam's Capital ₹60,000; Sam's Current A/c Dr. ₹22,000 → To Hem ₹13,200, To Nem ₹8,800.",
+              "finalAnswer": "Firm Hidden Goodwill = ₹1,10,000; Sam's share = ₹22,000",
+              "unit": "₹",
+              "visual_cue": "Always multiply new partner's capital by reciprocal of share (5/1), then subtract sum of all three capitals."
+            },
+            {
+              "source": "NCERT Exercise Q26",
+              "pdf_page": 55,
+              "exact_heading": "Numerical Questions – Q26",
+              "problem": "Amar and Akbar are equal partners in a firm. They admitted Anthony as a new partner and the new profit sharing ratio is 4:3:2. Anthony could not bring his share of goodwill ₹45,000 in cash. It is decided to do adjustment for goodwill without opening goodwill account. Pass the necessary journal entry.",
+              "given": "Old ratio = 1:1 (1/2, 1/2). New ratio = 4:3:2 (4/9, 3/9, 2/9). Anthony's goodwill = ₹45,000 (not brought in cash).",
+              "formula": "Sacrifice = Old Share − New Share",
+              "substitution": "Amar's sacrifice = 1/2 − 4/9 = (9 − 8)/18 = 1/18. Akbar's sacrifice = 1/2 − 3/9 = (9 − 6)/18 = 3/18.",
+              "calculation": "Sacrificing Ratio = 1:3. Amar gets ₹45,000 × (1/4) = ₹11,250; Akbar gets ₹45,000 × (3/4) = ₹33,750. Entry: Anthony's Current A/c Dr. ₹45,000 → To Amar's Capital A/c ₹11,250, To Akbar's Capital A/c ₹33,750.",
+              "finalAnswer": "Anthony's Current A/c Dr. ₹45,000 → To Amar ₹11,250, To Akbar ₹33,750",
+              "unit": "Journal Entries",
+              "visual_cue": "Without opening Goodwill A/c, adjust directly via Incoming Partner's Current A/c in Sacrificing Ratio 1:3."
+            }
+          ],
+          "concept_questions": [
+            "Explain the NCERT accounting rule and board-exam application for: Meaning & Factors Affecting Goodwill — Goodwill is an intangible asset representing the present value of a firm's anticipated excess (super) profits over normal profits. Five key factors: (1) Nature of business, (2) Location, (3) Efficiency of management, (4) Market situation (monopoly/limited competition), and (5) Special advantages (licences, patents, long-term contracts). — 8",
+            "Explain the NCERT accounting rule and board-exam application for: Three Methods of Valuation of Goodwill — 1. Average Profits Method (Simple or Weighted): Goodwill = Average Profit × No. of years' purchase. 2. Super Profits Method: Goodwill = Super Profit × No. of years' purchase, where Super Profit = Average Profit − Normal Profit. 3. Capitalisation Method: (a) Capitalisation of Average Profits = Capitalised Value − Net Assets; (b) Capitalisation of Super Profits = Super Profit × (100 ÷ Normal Rate of Return). Both capitalisation variants yield the exact same goodwill. — 10",
+            "Explain the NCERT accounting rule and board-exam application for: Accounting Standard 26 (AS 26) – Intangible Assets — Internally generated (self-generated) goodwill must NOT be recognised as an asset in the books. Purchased goodwill may be shown as an asset and written off as early as possible (not exceeding 10 years). Therefore, any goodwill already appearing in the Balance Sheet at admission is written off among old partners in their old profit sharing ratio. — 25",
+            "Explain the NCERT accounting rule and board-exam application for: Accounting Treatment of Goodwill on Admission — 1. Paid privately: No entry. 2. Brought in cash/cheque: Debit Bank A/c, Credit Premium for Goodwill A/c; then Debit Premium for Goodwill A/c, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio (if withdrawn, Debit Sacrificing Partners' Capital A/cs, Credit Bank A/c). 3. Not brought in cash (full or part): Debit Incoming Partner's Current A/c for the unpaid share, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio. — 17",
+            "Explain the NCERT accounting rule and board-exam application for: Hidden Goodwill — When goodwill is not explicitly stated, it is inferred from the new partner's capital and profit share: Total Capital of Reconstituted Firm = New Partner's Capital × Reciprocal of New Partner's Share. Hidden Goodwill = Total Implied Capital − Actual Combined Capital of all partners (including new partner's capital). — 27"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Valuation & Accounting Treatment of Goodwill (Including Hidden Goodwill & AS 26) with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Goodwill is like the loyal regular customers who walk past three other sweet shops just to buy jalebis from your trusted family shop. When a new partner enters, they must pay 'pugree' or goodwill premium because they instantly inherit that ready-made customer base.",
+            "simple_rule_of_thumb": "AS 26 bans self-generated goodwill; purchased goodwill gets written off in old ratio.",
+            "board_flow": "Step 1 Valuation Methods -> Step 2 AS 26 Rule -> Step 3 Journal Entries"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meaning & Factors Affecting Goodwill — Goodwill is an intangible asset representing the present value of a firm's anticipated excess (super) profits over normal profits. Five key factors: (1) Nature of business, (2) Location, (3) Efficiency of management, (4) Market situation (monopoly/limited competition), and (5) Special advantages (licences, patents, long-term contracts). — 8",
+              "diagram_title": "Factors Affecting Goodwill",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\nroot((Goodwill Factors))\n  Nature of Business\n  Location Advantage\n  Management Efficiency\n  Market Monopoly\n  Special Licences & Patents",
+              "what_to_explain": "A prime corner shop location generates higher super profits than one in a alley.",
+              "timing_and_cue": "Step 1: Mindmap factors clearly",
+              "easy_analogy": "Famous brand name commanding higher product prices.",
+              "search_image_query": "factors affecting goodwill mindmap",
+              "search_video_query": "animated short video factors affecting goodwill"
+            },
+            {
+              "concept_title": "Three Methods of Valuation of Goodwill — 1. Average Profits Method (Simple or Weighted): Goodwill = Average Profit × No. of years' purchase. 2. Super Profits Method: Goodwill = Super Profit × No. of years' purchase, where Super Profit = Average Profit − Normal Profit. 3. Capitalisation Method: (a) Capitalisation of Average Profits = Capitalised Value − Net Assets; (b) Capitalisation of Super Profits = Super Profit × (100 ÷ Normal Rate of Return). Both capitalisation variants yield the exact same goodwill. — 10",
+              "diagram_title": "Goodwill Valuation Methods",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method Name | Core Formula | Key Input Variable\nAverage Profit | Average Profit × Years' Purchase | Past normal profits\nSuper Profit | Super Profit × Years' Purchase | Excess over normal return\nCapitalisation | Capitalised Value − Net Assets | Normal Rate of Return",
+              "what_to_explain": "Memorize these three formulas; boards frequently test Super Profit and Capitalisation methods.",
+              "timing_and_cue": "Step 2: Compare methods in a table",
+              "easy_analogy": "Valuing a running business based on past track record versus bank interest rates.",
+              "search_image_query": "goodwill valuation methods formulas table",
+              "search_video_query": "animated short video methods of valuation of goodwill"
+            },
+            {
+              "concept_title": "Accounting Standard 26 (AS 26) – Intangible Assets — Internally generated (self-generated) goodwill must NOT be recognised as an asset in the books. Purchased goodwill may be shown as an asset and written off as early as possible (not exceeding 10 years). Therefore, any goodwill already appearing in the Balance Sheet at admission is written off among old partners in their old profit sharing ratio. — 25",
+              "diagram_title": "AS 26 Goodwill Treatment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Goodwill in Balance Sheet\"] --> B{\"Is it Self-Generated?\"}\nB -- Yes --> C[\"Do not record as asset per AS 26\"]\nB -- No (Purchased) --> D[\"Write off among old partners in old ratio\"]",
+              "what_to_explain": "AS 26 strictly prohibits showing self-generated goodwill on the asset side.",
+              "timing_and_cue": "Step 3: Emphasize AS 26 compliance rule",
+              "easy_analogy": "Not counting unmeasured reputation until someone actually pays cash for it.",
+              "search_image_query": "accounting standard 26 goodwill treatment flowchart",
+              "search_video_query": "animated short video AS 26 goodwill"
+            },
+            {
+              "concept_title": "Accounting Treatment of Goodwill on Admission — 1. Paid privately: No entry. 2. Brought in cash/cheque: Debit Bank A/c, Credit Premium for Goodwill A/c; then Debit Premium for Goodwill A/c, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio (if withdrawn, Debit Sacrificing Partners' Capital A/cs, Credit Bank A/c). 3. Not brought in cash (full or part): Debit Incoming Partner's Current A/c for the unpaid share, Credit Sacrificing Partners' Capital A/cs in sacrificing ratio. — 17",
+              "diagram_title": "Goodwill Journal Entries",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Scenario | Debit Account(s) | Credit Account(s)\nBrought in Cash | Bank A/c | Premium for Goodwill A/c\nDistribution | Premium for Goodwill A/c | Sacrificing Partners' Capital A/c\nNot Brought in Cash | New Partner's Current A/c | Sacrificing Partners' Capital A/c",
+              "what_to_explain": "Notice how the premium moves instantly from incoming partner to sacrificing partners.",
+              "timing_and_cue": "Step 4: Write journal entries step-by-step",
+              "easy_analogy": "Directly handing compensation cash to the older partners who gave up their share.",
+              "search_image_query": "accounting treatment of goodwill journal entries table",
+              "search_video_query": "animated short video goodwill journal entries admission"
+            },
+            {
+              "concept_title": "Hidden Goodwill — When goodwill is not explicitly stated, it is inferred from the new partner's capital and profit share: Total Capital of Reconstituted Firm = New Partner's Capital × Reciprocal of New Partner's Share. Hidden Goodwill = Total Implied Capital − Actual Combined Capital of all partners (including new partner's capital). — 27",
+              "diagram_title": "Hidden Goodwill Calculation Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"New Partner Capital & Share\"] --> B[\"Calculate Total Implied Capital = Capital × Reciprocal\"]\nB --> C[\"Sum Actual Combined Capital of All Partners\"]\nC --> D[\"Hidden Goodwill = Implied Capital minus Actual Capital\"]",
+              "what_to_explain": "We reverse-engineer the total firm value using the new partner's capital contribution.",
+              "timing_and_cue": "Step 5: Solve a quick hidden goodwill puzzle",
+              "easy_analogy": "Deduced detective work finding the missing treasure value from a single clue.",
+              "search_image_query": "hidden goodwill calculation formula flowchart",
+              "search_video_query": "animated short video hidden goodwill class 12"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Accumulated Profits, Reserves, Revaluation of Assets & Reassessment of Liabilities",
+          "description": "Covers Accumulated Profits, Reserves, Revaluation of Assets & Reassessment of Liabilities from the CBSE Class 12 NCERT Accountancy textbook. Students master Transfer accumulated profits, reserves, and accumulated losses to old partners in their old profit sharing ratio.; Pass journal entries for revaluation of assets, reassessment of liabilities, and unrecorded items. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Adjustment for Accumulated Profits and Losses — General Reserve, Reserve Fund, and Credit balance of Profit & Loss A/c belong to old partners and are transferred to their Capital/Current A/cs in the old profit sharing ratio. Debit balance of P&L A/c or deferred revenue expenditure (accumulated losses) are debited to old partners' Capital/Current A/cs in the old ratio. — 29",
+            "Revaluation Account (Profit & Loss Adjustment Account) — A nominal account prepared at admission to bring assets and liabilities to their current values and record unrecorded assets/liabilities. Credit side records gains (increase in asset, decrease in liability, unrecorded asset). Debit side records losses (decrease in asset, increase in liability, unrecorded liability). Net profit or loss is transferred to old partners in their old ratio. — 30",
+            "Incremental Recording Rule — Only the amount of increase or decrease (not the full book value) is entered in Revaluation A/c. For Provision for Doubtful Debts, only the increase or decrease over any existing provision is debited/credited to Revaluation A/c. — 31"
+          ],
+          "subtopics": [
+            "Transfer accumulated profits, reserves, and accumulated losses to old partners in their old profit sharing ratio.",
+            "Pass journal entries for revaluation of assets, reassessment of liabilities, and unrecorded items.",
+            "Prepare Revaluation Account, Partners' Capital Accounts, and the Balance Sheet of the reconstituted firm."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Distribution of Reserves / Accumulated Profits",
+              "definition": "General Reserve A/c Dr. / P&L A/c (Cr.) Dr. → To Old Partners' Capital A/cs (in Old PSR)",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Write-off of Accumulated Losses",
+              "definition": "Old Partners' Capital A/cs Dr. (in Old PSR) → To P&L A/c (Dr. balance) / Deferred Revenue Expenditure A/c",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Revaluation Gain or Loss",
+              "definition": "Net Gain = Credit Total − Debit Total; Transferred to Old Partners' Capital A/cs in Old PSR",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying PDD only on Debtors when the question specifies both Debtors and Bills Receivable (Q30).",
+            "Distributing General Reserve or Revaluation Profit in the New PSR instead of the Old PSR.",
+            "Forgetting to update Bank/Cash balance for half-withdrawn goodwill in the closing Balance Sheet."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 22",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 22",
+              "problem": "Rajinder and Surinder are partners sharing profits in 4:1. On April 15, 2017 they admit Narender. There was a balance of ₹20,000 in General Reserve and a debit balance of ₹10,000 in Profit and Loss A/c. Pass journal entries.",
+              "given": "Old ratio = 4:1. General Reserve = ₹20,000 (Cr.). P&L A/c = ₹10,000 (Dr.).",
+              "formula": "Transfer both balances to Old Partners in Old Ratio 4:1",
+              "substitution": "General Reserve: Rajinder = 20,000 × 4/5 = ₹16,000; Surinder = 20,000 × 1/5 = ₹4,000. P&L (Dr.): Rajinder = 10,000 × 4/5 = ₹8,000; Surinder = 10,000 × 1/5 = ₹2,000.",
+              "calculation": "1. General Reserve A/c Dr. ₹20,000 → To Rajinder's Capital A/c ₹16,000, To Surinder's Capital A/c ₹4,000. 2. Rajinder's Capital A/c Dr. ₹8,000, Surinder's Capital A/c Dr. ₹2,000 → To Profit and Loss A/c ₹10,000.",
+              "finalAnswer": "Net credit: Rajinder ₹8,000; Surinder ₹2,000",
+              "unit": "Journal Entries",
+              "visual_cue": "General Reserve is credited to Capital A/cs; P&L debit balance is debited to Capital A/cs."
+            },
+            {
+              "source": "NCERT Illustration 23",
+              "pdf_page": 32,
+              "exact_heading": "Illustration 23",
+              "problem": "A and B (3:2) have Capitals ₹30,000 and ₹20,000, Creditors ₹20,000, Cash ₹3,000, Debtors ₹12,000, Stock ₹15,000, Furniture ₹10,000, Plant ₹30,000. C is admitted for 1/6 share with ₹15,000 capital and ₹5,000 goodwill. Stock reduced by 10%, Plant appreciated by 10%, Furniture revalued at ₹9,000, 5% PDD on debtors, ₹200 for electricity bill, unrecorded Investment ₹1,000, Creditor ₹100 written off. Prepare Revaluation A/c and Capital A/cs.",
+              "given": "Old ratio = 3:2. Revaluation items: Stock −10% (−₹1,500), Plant +10% (+₹3,000), Furniture ₹10,000 → ₹9,000 (−₹1,000), PDD 5% on ₹12,000 (−₹600), Outstanding Electricity (−₹200), Unrecorded Investment (+₹1,000), Creditor written off (+₹100).",
+              "formula": "Revaluation Gain = Total Credits − Total Debits",
+              "substitution": "Credits = ₹3,000 (Plant) + ₹1,000 (Investment) + ₹100 (Creditors) = ₹4,100. Debits = ₹1,500 (Stock) + ₹1,000 (Furniture) + ₹600 (PDD) + ₹200 (Electricity) = ₹3,300.",
+              "calculation": "Revaluation Gain = ₹4,100 − ₹3,300 = ₹800 (A: ₹480, B: ₹320). Closing Capitals: A = 30,000 + 3,000 (goodwill) + 480 = ₹33,480; B = 20,000 + 2,000 + 320 = ₹22,320; C = ₹15,000.",
+              "finalAnswer": "Revaluation Gain = ₹800; Capitals: A ₹33,480, B ₹22,320, C ₹15,000",
+              "unit": "Account & Balances",
+              "visual_cue": "Unrecorded Investment (+₹1,000) and written-off Creditor (+₹100) both go to Revaluation Cr."
+            },
+            {
+              "source": "NCERT Illustration 24",
+              "pdf_page": 34,
+              "exact_heading": "Illustration 24",
+              "problem": "A and B (2:1) have Capitals ₹1,80,000 and ₹1,50,000, Bills Payable ₹10,000, Creditors ₹58,000, Outstanding Expenses ₹2,000; Cash ₹10,000, Bank ₹40,000, Debtors ₹60,000, Stock ₹40,000, Plant ₹1,00,000, Building ₹1,50,000. C brings ₹1,00,000 capital and ₹60,000 goodwill for 1/4 share. Plant appreciated to ₹1,20,000, Building by 10%, Stock overvalued by ₹4,000, 5% PDD on debtors, unrecorded creditors ₹1,000. Prepare Revaluation A/c, Capital A/cs, and Balance Sheet.",
+              "given": "Old ratio = 2:1. Plant +₹20,000; Building +₹15,000; Stock −₹4,000; PDD −₹3,000 (5% of 60,000); Unrecorded Creditors −₹1,000.",
+              "formula": "Revaluation Gain = Credits − Debits; New Bank Balance = Opening Bank + Capital + Goodwill",
+              "substitution": "Revaluation Cr. = ₹20,000 + ₹15,000 = ₹35,000. Revaluation Dr. = ₹4,000 + ₹3,000 + ₹1,000 = ₹8,000.",
+              "calculation": "Revaluation Gain = ₹27,000 (A: ₹18,000, B: ₹9,000). Goodwill ₹60,000 split 2:1 (A: ₹40,000, B: ₹20,000). Closing Capitals: A = 1,80,000 + 40,000 + 18,000 = ₹2,38,000; B = 1,50,000 + 20,000 + 9,000 = ₹1,79,000; C = ₹1,00,000. Bank = 40,000 + 1,00,000 + 60,000 = ₹2,00,000. Balance Sheet Total = ₹5,88,000.",
+              "finalAnswer": "Revaluation Gain = ₹27,000; Balance Sheet Total = ₹5,88,000",
+              "unit": "Account & Balance Sheet",
+              "visual_cue": "'Appreciated to ₹1,20,000' means +₹20,000; 'appreciated by 10%' means +₹15,000."
+            },
+            {
+              "source": "NCERT Exercise Q28",
+              "pdf_page": 56,
+              "exact_heading": "Numerical Questions – Q28",
+              "problem": "Leela and Meeta (5:3) admit Om. New PSR is 5:3:2. On admission, Balance Sheet showed General Reserve ₹16,000 and Profit and Loss A/c (Cr.) ₹24,000. Record journal entries.",
+              "given": "Old ratio = 5:3. General Reserve = ₹16,000; P&L (Cr.) = ₹24,000.",
+              "formula": "Transfer accumulated profits to Old Partners in Old Ratio 5:3 (ignore New PSR)",
+              "substitution": "Total = ₹16,000 + ₹24,000 = ₹40,000. Leela = ₹40,000 × 5/8 = ₹25,000; Meeta = ₹40,000 × 3/8 = ₹15,000.",
+              "calculation": "General Reserve A/c Dr. ₹16,000, Profit and Loss A/c Dr. ₹24,000 → To Leela's Capital A/c ₹25,000, To Meeta's Capital A/c ₹15,000.",
+              "finalAnswer": "Leela credited ₹25,000; Meeta credited ₹15,000",
+              "unit": "Journal Entries",
+              "visual_cue": "New PSR 5:3:2 is a distractor; accumulated reserves always go in Old PSR 5:3."
+            },
+            {
+              "source": "NCERT Exercise Q30",
+              "pdf_page": 56,
+              "exact_heading": "Numerical Questions – Q30",
+              "problem": "A and B (3:1) have Creditors ₹41,500, Reserve Fund ₹4,000, Capitals A ₹30,000, B ₹16,000; Bank ₹26,500, Bills Receivable ₹3,000, Debtors ₹16,000, Stock ₹20,000, Fixtures ₹1,000, Land & Building ₹25,000. C brings ₹10,000 capital and ₹5,000 goodwill (half withdrawn). Stock & Fixtures −10%; 5% PDD on Debtors & Bills Receivable; Land & Building +20%; Claim for damages ₹1,000; Creditor ₹650 written back. Pass entries and prepare Balance Sheet.",
+              "given": "Old ratio = 3:1. Reserve Fund = ₹4,000. C brings ₹10,000 capital + ₹5,000 goodwill (₹2,500 withdrawn by A & B in 3:1).",
+              "formula": "Revaluation Gain = Credits − Debits; Balance Sheet Total = Liabilities + Adjusted Capitals",
+              "substitution": "Revaluation Cr.: Land & Building (+20% of 25,000 = ₹5,000) + Creditor written back (₹650) = ₹5,650. Revaluation Dr.: Stock (−₹2,000) + Fixtures (−₹100) + PDD on Debtors (5% of 16,000 = ₹800) + PDD on B/R (5% of 3,000 = ₹150) + Claim for damages (₹1,000) = ₹4,050.",
+              "calculation": "Revaluation Gain = ₹5,650 − ₹4,050 = ₹1,600 (A: ₹1,200, B: ₹400). Reserve Fund ₹4,000 (A: ₹3,000, B: ₹1,000). Goodwill ₹5,000 (A: ₹3,750, B: ₹1,250) and half withdrawn (A: ₹1,875, B: ₹625). Closing Capitals: A = 30,000 + 3,000 + 3,750 − 1,875 + 1,200 = ₹36,075; B = 16,000 + 1,000 + 1,250 − 625 + 400 = ₹18,025; C = ₹10,000. Total Capital = ₹64,100. Liabilities = Creditors ₹40,850 + Claim ₹1,000 = ₹41,850. Balance Sheet Total = ₹64,100 + ₹41,850 = ₹1,05,950.",
+              "finalAnswer": "Gain on Revaluation = ₹1,600; Balance Sheet Total = ₹1,05,950",
+              "unit": "Journal Entries & Balance Sheet",
+              "visual_cue": "Check: 5% PDD applies to BOTH Debtors (₹800) and Bills Receivable (₹150)."
+            }
+          ],
+          "concept_questions": [
+            "Explain the NCERT accounting rule and board-exam application for: Adjustment for Accumulated Profits and Losses — General Reserve, Reserve Fund, and Credit balance of Profit & Loss A/c belong to old partners and are transferred to their Capital/Current A/cs in the old profit sharing ratio. Debit balance of P&L A/c or deferred revenue expenditure (accumulated losses) are debited to old partners' Capital/Current A/cs in the old ratio. — 29",
+            "Explain the NCERT accounting rule and board-exam application for: Revaluation Account (Profit & Loss Adjustment Account) — A nominal account prepared at admission to bring assets and liabilities to their current values and record unrecorded assets/liabilities. Credit side records gains (increase in asset, decrease in liability, unrecorded asset). Debit side records losses (decrease in asset, increase in liability, unrecorded liability). Net profit or loss is transferred to old partners in their old ratio. — 30",
+            "Explain the NCERT accounting rule and board-exam application for: Incremental Recording Rule — Only the amount of increase or decrease (not the full book value) is entered in Revaluation A/c. For Provision for Doubtful Debts, only the increase or decrease over any existing provision is debited/credited to Revaluation A/c. — 31"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Accumulated Profits, Reserves, Revaluation of Assets & Reassessment of Liabilities with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Before welcoming a new roommate into a shared flat, you divide up the leftover grocery savings and inspect whether the old TV set is damaged. Similarly, old accumulated profits and asset revaluations belong entirely to old partners before the newcomer steps in.",
+            "simple_rule_of_thumb": "Accumulated profits and revaluations go strictly to old partners in old ratio.",
+            "board_flow": "Step 1 Reserves Distribution -> Step 2 Revaluation Account -> Step 3 Ledger Posting"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Adjustment for Accumulated Profits and Losses — General Reserve, Reserve Fund, and Credit balance of Profit & Loss A/c belong to old partners and are transferred to their Capital/Current A/cs in the old profit sharing ratio. Debit balance of P&L A/c or deferred revenue expenditure (accumulated losses) are debited to old partners' Capital/Current A/cs in the old ratio. — 29",
+              "diagram_title": "Reserves and Losses Distribution",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Item Type | Example | Journal Entry Treatment\nAccumulated Profit | General Reserve / P&L (Cr.) | Old Partners' Capital A/cs Credited in Old Ratio\nAccumulated Loss | P&L (Dr.) / Deferred Exp. | Old Partners' Capital A/cs Debited in Old Ratio",
+              "what_to_explain": "Reserves are past savings earned before admission, so the new partner has zero claim over them.",
+              "timing_and_cue": "Step 1: Clarify why new partner gets nothing here",
+              "easy_analogy": "Dividing pocket money saved before inviting a guest over.",
+              "search_image_query": "accumulated profits reserves treatment admission",
+              "search_video_query": "animated short video accumulated profits and losses admission"
+            },
+            {
+              "concept_title": "Revaluation Account (Profit & Loss Adjustment Account) — A nominal account prepared at admission to bring assets and liabilities to their current values and record unrecorded assets/liabilities. Credit side records gains (increase in asset, decrease in liability, unrecorded asset). Debit side records losses (decrease in asset, increase in liability, unrecorded liability). Net profit or loss is transferred to old partners in their old ratio. — 30",
+              "diagram_title": "Revaluation Account T-Format",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dr. (Losses / Decreases) | Amount | Cr. (Gains / Increases) | Amount\nDecrease in Assets | XXX | Increase in Assets | XXX\nIncrease in Liabilities | XXX | Decrease in Liabilities | XXX\nUnrecorded Liabilities | XXX | Unrecorded Assets | XXX\nProfit transferred to Old Partners | XXX | Loss transferred to Old Partners | XXX",
+              "what_to_explain": "Revaluation is a nominal account—gains on credit, losses on debit, just like Profit & Loss.",
+              "timing_and_cue": "Step 2: Draw T-format Revaluation Account on board",
+              "easy_analogy": "Getting property appraised by a valuer before selling a share.",
+              "search_image_query": "revaluation account format class 12 accountancy",
+              "search_video_query": "animated short video revaluation account format"
+            },
+            {
+              "concept_title": "Incremental Recording Rule — Only the amount of increase or decrease (not the full book value) is entered in Revaluation A/c. For Provision for Doubtful Debts, only the increase or decrease over any existing provision is debited/credited to Revaluation A/c. — 31",
+              "diagram_title": "Incremental vs Full Value Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Asset / Liability Revaluation\"] --> B{\"What to record?\"}\nB --> C[\"Only the net change (Increase or Decrease)\"]\nB --> D[\"Never record the full book value in Revaluation A/c\"]",
+              "what_to_explain": "We only record the net difference, such as furniture value increasing from 10,000 to 12,000 (record 2,000).",
+              "timing_and_cue": "Step 3: Emphasize common board student trap",
+              "easy_analogy": "Counting only the price hike of petrol rather than total tank cost.",
+              "search_image_query": "provision for doubtful debts revaluation adjustment",
+              "search_video_query": "animated short video revaluation account incremental rule"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Adjustment of Capitals & Change in Profit Sharing Ratio Among Existing Partners",
+          "description": "Covers Adjustment of Capitals & Change in Profit Sharing Ratio Among Existing Partners from the CBSE Class 12 NCERT Accountancy textbook. Students master Adjust old partners' capitals to their new profit sharing ratio using either the new partner's capital or a specified total capital.; Settle capital surplus or deficiency via Cash/Bank or Partners' Current Accounts as instructed. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Adjustment of Capitals – Base 1: New Partner's Capital — Total Capital of New Firm = New Partner's Capital × Reciprocal of New Partner's Share. Each old partner's required capital = Total Capital × New Profit Share. Compare required capital with adjusted old capital; surplus is withdrawn (or credited to Current A/c) and deficiency is brought in (or debited to Current A/c). — 36",
+            "Adjustment of Capitals – Base 2: Specified Total Capital — When total capital of the reconstituted firm is explicitly stated, each partner's capital (including the new partner's) is computed as Total Capital × New Share, and old partners' surpluses/deficiencies are settled through Cash or Current Accounts. — 38",
+            "Adjustment of Capitals – Base 3: New Partner Brings Proportionate Capital — When the new partner's capital is not given and they must bring proportionate capital (e.g., 1/5 of total capital of new firm): Total Capital of New Firm = Combined Adjusted Capitals of Old Partners ÷ Remaining Share of Old Partners; New Partner's Capital = Total Capital × New Partner's Share. — 59",
+            "Change in Profit Sharing Ratio Among Existing Partners — When existing partners change their PSR without admission/retirement, sacrificing and gaining shares are computed (Old Share − New Share). Gaining partner(s) compensate sacrificing partner(s) for goodwill (Gaining Partner's Capital A/c Dr. → Sacrificing Partner's Capital A/c), while Revaluation and Reserves are adjusted in Old PSR. — 46"
+          ],
+          "subtopics": [
+            "Adjust old partners' capitals to their new profit sharing ratio using either the new partner's capital or a specified total capital.",
+            "Settle capital surplus or deficiency via Cash/Bank or Partners' Current Accounts as instructed.",
+            "Calculate the new partner's proportionate capital based on the old partners' adjusted capitals.",
+            "Account for goodwill, revaluation, and reserves on a change in profit sharing ratio among existing partners without admission or retirement."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Required Capital from New Partner's Capital",
+              "definition": "Total Capital = New Partner's Capital × (1 ÷ New Partner's Share); Partner's Required Capital = Total Capital × Partner's New Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "New Partner's Proportionate Capital",
+              "definition": "Total Capital of New Firm = Combined Adjusted Capitals of Old Partners ÷ (1 − New Partner's Share); New Partner's Capital = Total Capital × New Partner's Share",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Goodwill Adjustment on Change in PSR",
+              "definition": "Gaining Partner's Capital A/c Dr. (Firm Goodwill × Gain Share) → To Sacrificing Partner's Capital A/c (Firm Goodwill × Sacrifice Share)",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "In Q35, dividing ₹1,44,000 by 5 instead of 4 (₹1,44,000 represents 4/5 of total capital, so Vimal's 1/5 is 1,44,000 ÷ 4 = ₹36,000).",
+            "Forgetting to include Partner's Loan on the Liabilities side of the revised Balance Sheet (Illustration 29).",
+            "Debiting the sacrificing partner instead of the gaining partner in Change in PSR goodwill adjustment."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 25",
+              "pdf_page": 36,
+              "exact_heading": "Illustration 25",
+              "problem": "A and B (2:1) admit C for 1/4 share. C brings ₹20,000 as capital. Adjusted capitals of A and B are ₹45,000 and ₹15,000. Adjust capitals of A and B to new PSR by bringing in or withdrawing cash.",
+              "given": "Old ratio = 2:1; C's share = 1/4; C's capital = ₹20,000; Adjusted capitals: A = ₹45,000, B = ₹15,000.",
+              "formula": "Total Capital = ₹20,000 × 4 = ₹80,000; Required Capital = Total Capital × New Share",
+              "substitution": "NPSR = 2:1:1 (A 2/4, B 1/4, C 1/4). Required Capitals: A = ₹80,000 × 2/4 = ₹40,000; B = ₹80,000 × 1/4 = ₹20,000.",
+              "calculation": "A has surplus ₹45,000 − ₹40,000 = ₹5,000 (withdrawn: A's Capital A/c Dr. ₹5,000 → To Cash A/c ₹5,000). B has deficiency ₹20,000 − ₹15,000 = ₹5,000 (brought in: Cash A/c Dr. ₹5,000 → To B's Capital A/c ₹5,000).",
+              "finalAnswer": "A withdraws ₹5,000; B brings in ₹5,000",
+              "unit": "₹",
+              "visual_cue": "Net cash effect is zero here because A's ₹5,000 withdrawal offsets B's ₹5,000 infusion."
+            },
+            {
+              "source": "NCERT Illustration 26",
+              "pdf_page": 38,
+              "exact_heading": "Illustration 26",
+              "problem": "A, B and C (3:2:1) admit D for 1/4 share (1/8 from A and 1/8 from B). Total capital of the firm is agreed at ₹1,20,000 and D brings 1/4 in cash. Adjusted capitals of A, B, C are ₹40,000, ₹35,000, ₹30,000. Calculate new capitals and record entries.",
+              "given": "Old ratio = 3:2:1; D gets 1/8 from A, 1/8 from B. Agreed Total Capital = ₹1,20,000. Adjusted capitals: A ₹40,000, B ₹35,000, C ₹30,000.",
+              "formula": "A's new share = 3/6 − 1/8; B's new share = 2/6 − 1/8; C's share = 1/6; Required Capital = ₹1,20,000 × New Share",
+              "substitution": "A = 3/8 (9/24), B = 5/24, C = 1/6 (4/24), D = 1/4 (6/24) → NPSR = 9:5:4:6. Required Capitals: A ₹45,000, B ₹25,000, C ₹20,000, D ₹30,000.",
+              "calculation": "A brings ₹5,000 (₹45,000 − ₹40,000); B withdraws ₹10,000 (₹35,000 − ₹25,000); C withdraws ₹10,000 (₹30,000 − ₹20,000); D brings ₹30,000 (via Cash or Current A/c for A, B, C).",
+              "finalAnswer": "Required Capitals: A ₹45,000, B ₹25,000, C ₹20,000, D ₹30,000",
+              "unit": "₹",
+              "visual_cue": "When Current A/cs are used, A's Current A/c shows Dr. balance (Asset) while B & C's Current A/cs show Cr. balances (Liabilities)."
+            },
+            {
+              "source": "NCERT Illustration 27",
+              "pdf_page": 40,
+              "exact_heading": "Illustration 27",
+              "problem": "A and B (2:1) admit C for 1/4 share. C brings ₹30,000 capital and ₹12,000 goodwill. Old Balance Sheet: Creditors ₹8,000, Bills Payable ₹4,000, General Reserve ₹6,000, Capitals A ₹50,000, B ₹32,000; Cash ₹2,000, Bank ₹10,000, Debtors ₹8,000, Stock ₹10,000, Furniture ₹5,000, Machinery ₹25,000, Building ₹40,000. Building valued at ₹45,000, Machinery ₹23,000, PDD 6% on debtors. Adjust A and B's capitals by opening Current Accounts.",
+              "given": "Old ratio = 2:1; C's capital = ₹30,000 for 1/4 share; General Reserve = ₹6,000; Building +₹5,000; Machinery −₹2,000; PDD = 6% of ₹8,000 = ₹480.",
+              "formula": "Total Capital = ₹30,000 × 4 = ₹1,20,000; Required: A ₹60,000, B ₹30,000, C ₹30,000",
+              "substitution": "Revaluation Gain = ₹5,000 − ₹2,480 = ₹2,520 (A ₹1,680, B ₹840). Adjusted Capitals before Current A/c: A = 50,000 + 8,000 (goodwill) + 4,000 (reserve) + 1,680 = ₹63,680; B = 32,000 + 4,000 + 2,000 + 840 = ₹38,840.",
+              "calculation": "Excess transferred to Current A/c: A = ₹63,680 − ₹60,000 = ₹3,680 (Cr.); B = ₹38,840 − ₹30,000 = ₹8,840 (Cr.). Cash in hand = 2,000 + 30,000 + 12,000 = ₹44,000. Balance Sheet Total = ₹1,44,520.",
+              "finalAnswer": "A's Current A/c ₹3,680 (Cr.); B's Current A/c ₹8,840 (Cr.); Balance Sheet Total = ₹1,44,520",
+              "unit": "Account & Balance Sheet",
+              "visual_cue": "Current A/c credit balances (₹3,680 and ₹8,840) appear on the Liabilities side of the new Balance Sheet."
+            },
+            {
+              "source": "NCERT Exercise Q33",
+              "pdf_page": 57,
+              "exact_heading": "Numerical Questions – Q33",
+              "problem": "Arun, Bablu and Chetan (6/14 : 5/14 : 3/14) have Capitals ₹19,000, ₹16,000, ₹8,000, Creditors ₹9,000, Bills Payable ₹3,000; Land & Buildings ₹24,000, Furniture ₹3,500, Stock ₹14,000, Debtors ₹12,600, Cash ₹900. Deepak is admitted for 1/8 share bringing ₹4,200 goodwill and ₹7,000 capital. Furniture −12%, Stock −10%, PDD 5% on Debtors, Land & Buildings ₹31,000. Adjust old partners' capitals on basis of Deepak's capital via cash. Prepare Revaluation A/c, Cash A/c, and Balance Sheet.",
+              "given": "Old ratio = 6:5:3; Deepak's share = 1/8, Capital = ₹7,000, Goodwill = ₹4,200.",
+              "formula": "Total Capital = ₹7,000 × 8 = ₹56,000; Remaining Capital for old partners = ₹49,000 in 6:5:3",
+              "substitution": "Revaluation Cr.: Land & Buildings +₹7,000. Revaluation Dr.: Furniture −₹420 (12% of 3,500), Stock −₹1,400 (10% of 14,000), PDD −₹630 (5% of 12,600) → Total Dr. = ₹2,450.",
+              "calculation": "Revaluation Gain = ₹7,000 − ₹2,450 = ₹4,550 (Arun ₹1,950, Bablu ₹1,625, Chetan ₹975). Goodwill ₹4,200 in 6:5:3 → Arun ₹1,800, Bablu ₹1,500, Chetan ₹900. Adjusted Capitals: Arun ₹22,750, Bablu ₹19,125, Chetan ₹9,875. Required Capitals (₹49,000 in 6:5:3): Arun ₹21,000 (withdraws ₹1,750), Bablu ₹17,500 (withdraws ₹1,625), Chetan ₹10,500 (brings ₹625). Cash = 900 + 7,000 + 4,200 − 1,750 − 1,625 + 625 = ₹9,350. Balance Sheet Total = ₹56,000 + ₹9,000 + ₹3,000 = ₹68,000.",
+              "finalAnswer": "Gain on Revaluation = ₹4,550; Balance Sheet Total = ₹68,000",
+              "unit": "Account & Balance Sheet",
+              "visual_cue": "Total Capital ₹56,000 + Creditors ₹9,000 + Bills Payable ₹3,000 = ₹68,000."
+            },
+            {
+              "source": "NCERT Exercise Q35",
+              "pdf_page": 58,
+              "exact_heading": "Numerical Questions – Q35",
+              "problem": "Ashish and Dutta (3:2) have Capitals ₹80,000 and ₹35,000, Creditors ₹15,000, Bills Payable ₹10,000; Land & Building ₹35,000, Plant ₹45,000, Debtors ₹22,000 less PDD ₹2,000 (₹20,000), Stock ₹35,000, Cash ₹5,000. Vimal is admitted for 1/5 share. Land & Building +₹15,000, Plant +₹10,000, Firm Goodwill ₹20,000 (Vimal brings his share in cash), Vimal brings capital equal to 1/5 of total capital of new firm. Record entries and prepare Balance Sheet.",
+              "given": "Old ratio = 3:2; Capitals: Ashish ₹80,000, Dutta ₹35,000; Vimal's share = 1/5; Firm Goodwill = ₹20,000.",
+              "formula": "Total Capital of New Firm = (Ashish's Adjusted Capital + Dutta's Adjusted Capital) ÷ (4/5); Vimal's Capital = Total Capital × 1/5",
+              "substitution": "Revaluation Gain = ₹15,000 + ₹10,000 = ₹25,000 (Ashish ₹15,000, Dutta ₹10,000). Vimal's goodwill = ₹20,000 × 1/5 = ₹4,000 (Ashish ₹2,400, Dutta ₹1,600).",
+              "calculation": "Adjusted Capitals: Ashish = 80,000 + 15,000 + 2,400 = ₹97,400; Dutta = 35,000 + 10,000 + 1,600 = ₹46,600. Combined = ₹1,44,000 (for 4/5 share). Total Capital = ₹1,44,000 × (5/4) = ₹1,80,000. Vimal's Capital = ₹1,80,000 × 1/5 = ₹36,000 Closing Cash = ₹5,000 + ₹4,000 + ₹36,000 = ₹45,000. Balance Sheet Total: Liabilities (Capitals ₹1,80,000 + Creditors ₹15,000 + Bills Payable ₹10,000) = Assets (Land & Building ₹50,000 + Plant ₹55,000 + Debtors ₹20,000 + Stock ₹35,000 + Cash ₹45,000) = ₹2,05,000.",
+              "finalAnswer": "Gain on Revaluation = ₹25,000; Vimal's Capital = ₹36,000; Balance Sheet Total = ₹2,05,000",
+              "unit": "Journal Entries & Balance Sheet",
+              "visual_cue": "Vimal's 1/5 of total capital is simply 1/4 of old partners' combined adjusted capitals (₹1,44,000 ÷ 4 = ₹36,000)."
+            },
+            {
+              "source": "NCERT Illustration 29",
+              "pdf_page": 47,
+              "exact_heading": "Illustration 29",
+              "problem": "Dinesh, Ramesh and Suresh (3:3:2) decide to share profits equally. Balance Sheet: Creditors ₹1,50,000, General Reserve ₹80,000, Partner's Loan (Dinesh ₹40,000, Ramesh ₹30,000), Capitals (Dinesh ₹1,00,000, Ramesh ₹80,000, Suresh ₹70,000); Bank ₹40,000, B/R ₹50,000, Debtors ₹60,000, Stock ₹1,20,000, Fixed Assets ₹2,80,000. Fixed Assets valued at ₹3,31,000, PDD 5% on debtors, Stock reduced to ₹1,12,000, Goodwill valued at 4.5 years' purchase of 5 years' average profits (₹14,000; ₹17,000; ₹20,000; ₹22,000; ₹27,000) not to appear in books. Pass entries and prepare Balance Sheet.",
+              "given": "Old ratio = 3:3:2; New ratio = 1:1:1. General Reserve = ₹80,000. Partner loans remain unchanged.",
+              "formula": "Sacrifice/Gain = Old Share − New Share; Goodwill = Average Profit × 4.5",
+              "substitution": "Dinesh = 3/8 − 1/3 = 1/24 (Sacrifice); Ramesh = 3/8 − 1/3 = 1/24 (Sacrifice); Suresh = 2/8 − 1/3 = −2/24 (Gain). Average Profit = ₹1,00,000 ÷ 5 = ₹20,000 → Goodwill = ₹20,000 × 4.5 = ₹90,000.",
+              "calculation": "Revaluation Gain = ₹51,000 (Fixed Assets) − ₹8,000 (Stock) − ₹3,000 (PDD) = ₹40,000 (Dinesh ₹15,000, Ramesh ₹15,000, Suresh ₹10,000). General Reserve ₹80,000 in 3:3:2 (Dinesh ₹30,000, Ramesh ₹30,000, Suresh ₹20,000). Goodwill adjustment: Suresh's Capital A/c Dr. ₹7,500 → To Dinesh ₹3,750, To Ramesh ₹3,750. Closing Capitals: Dinesh ₹1,48,750, Ramesh ₹1,28,750, Suresh ₹92,500. Balance Sheet Total = ₹5,90,000.",
+              "finalAnswer": "Goodwill = ₹90,000; Suresh Dr. ₹7,500; Balance Sheet Total = ₹5,90,000",
+              "unit": "Journal Entries & Balance Sheet",
+              "visual_cue": "Partner's Loan is an external liability for capital account purposes—do not mix it with Partners' Capital A/cs."
+            }
+          ],
+          "concept_questions": [
+            "Explain the NCERT accounting rule and board-exam application for: Adjustment of Capitals – Base 1: New Partner's Capital — Total Capital of New Firm = New Partner's Capital × Reciprocal of New Partner's Share. Each old partner's required capital = Total Capital × New Profit Share. Compare required capital with adjusted old capital; surplus is withdrawn (or credited to Current A/c) and deficiency is brought in (or debited to Current A/c). — 36",
+            "Explain the NCERT accounting rule and board-exam application for: Adjustment of Capitals – Base 2: Specified Total Capital — When total capital of the reconstituted firm is explicitly stated, each partner's capital (including the new partner's) is computed as Total Capital × New Share, and old partners' surpluses/deficiencies are settled through Cash or Current Accounts. — 38",
+            "Explain the NCERT accounting rule and board-exam application for: Adjustment of Capitals – Base 3: New Partner Brings Proportionate Capital — When the new partner's capital is not given and they must bring proportionate capital (e.g., 1/5 of total capital of new firm): Total Capital of New Firm = Combined Adjusted Capitals of Old Partners ÷ Remaining Share of Old Partners; New Partner's Capital = Total Capital × New Partner's Share. — 59",
+            "Explain the NCERT accounting rule and board-exam application for: Change in Profit Sharing Ratio Among Existing Partners — When existing partners change their PSR without admission/retirement, sacrificing and gaining shares are computed (Old Share − New Share). Gaining partner(s) compensate sacrificing partner(s) for goodwill (Gaining Partner's Capital A/c Dr. → Sacrificing Partner's Capital A/c), while Revaluation and Reserves are adjusted in Old PSR. — 46"
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Adjustment of Capitals & Change in Profit Sharing Ratio Among Existing Partners with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "When forming a joint venture where everyone's capital must match their new profit shares, you balance the cash box. If someone has put in extra cash, they take it home; if short, they bring a cheque from home.",
+            "simple_rule_of_thumb": "Total capital based on new partner sets the target; excess goes to current/cash, shortage is brought in.",
+            "board_flow": "Step 1 Total Capital Base -> Step 2 Required vs Actual -> Step 3 Surplus/Deficiency Settlement"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Adjustment of Capitals – Base 1: New Partner's Capital — Total Capital of New Firm = New Partner's Capital × Reciprocal of New Partner's Share. Each old partner's required capital = Total Capital × New Profit Share. Compare required capital with adjusted old capital; surplus is withdrawn (or credited to Current A/c) and deficiency is brought in (or debited to Current A/c). — 36",
+              "diagram_title": "Capital Adjustment Steps (New Partner Base)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"New Partner Capital & Share\"] --> B[\"Find Total Firm Capital = Capital × Reciprocal\"]\nB --> C[\"Compute Each Partner Required Capital = Total × New Share\"]\nC --> D[\"Compare with Adjusted Capital & Adjust via Cash/Current A/c\"]",
+              "what_to_explain": "The new partner's capital acts as the anchor to determine total firm capital.",
+              "timing_and_cue": "Step 1: Flowchart capital adjustment workflow",
+              "easy_analogy": "Setting benchmark weight based on the main anchor athlete.",
+              "search_image_query": "adjustment of capital partnership admission flowchart",
+              "search_video_query": "animated short video adjustment of capitals admission of partner"
+            },
+            {
+              "concept_title": "Adjustment of Capitals – Base 2: Specified Total Capital — When total capital of the reconstituted firm is explicitly stated, each partner's capital (including the new partner's) is computed as Total Capital × New Share, and old partners' surpluses/deficiencies are settled through Cash or Current Accounts. — 38",
+              "diagram_title": "Specified Total Capital Method",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Step Number | Action Required | Accounting Treatment\n1 | Take Specified Total Capital | Given directly in problem statement\n2 | Multiply by New Share | Get required capital for every partner\n3 | Compare with Adjusted Capital | Identify surplus or deficiency\n4 | Settle Difference | Transfer via Cash/Bank or Current A/c",
+              "what_to_explain": "When total capital is specified in the question, skip finding it via reciprocal and multiply directly.",
+              "timing_and_cue": "Step 2: Table specified capital steps",
+              "easy_analogy": "Following a fixed budget allocated by the board of directors.",
+              "search_image_query": "specified total capital partnership admission table",
+              "search_video_query": "animated short video specified total capital class 12"
+            },
+            {
+              "concept_title": "Adjustment of Capitals – Base 3: New Partner Brings Proportionate Capital — When the new partner's capital is not given and they must bring proportionate capital (e.g., 1/5 of total capital of new firm): Total Capital of New Firm = Combined Adjusted Capitals of Old Partners ÷ Remaining Share of Old Partners; New Partner's Capital = Total Capital × New Partner's Share. — 59",
+              "diagram_title": "Proportionate Capital Formula Flow",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing combined old capital scaling up to total firm capital.",
+              "what_to_explain": "We pool the old partners' adjusted capitals together and divide by their remaining share fraction.",
+              "timing_and_cue": "Step 3: Plot proportionate capital scaling graph",
+              "easy_analogy": "Scaling recipe ingredients proportionally when adding a new guest.",
+              "search_image_query": "proportionate capital calculation graph accountancy",
+              "search_video_query": "animated short video proportionate capital admission",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  100000
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "Old Capital Base",
+                    "to": [
+                      0.8,
+                      80000
+                    ]
+                  },
+                  {
+                    "from": [
+                      0.8,
+                      80000
+                    ],
+                    "label": "Total Firm Capital",
+                    "to": [
+                      1,
+                      100000
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Change in Profit Sharing Ratio Among Existing Partners — When existing partners change their PSR without admission/retirement, sacrificing and gaining shares are computed (Old Share − New Share). Gaining partner(s) compensate sacrificing partner(s) for goodwill (Gaining Partner's Capital A/c Dr. → Sacrificing Partner's Capital A/c), while Revaluation and Reserves are adjusted in Old PSR. — 46",
+              "diagram_title": "Change in PSR Without Admission",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Change in Existing PSR\"] --> B[\"Calculate Sacrificing & Gaining Shares\"]\nB --> C[\"Adjust Goodwill via Gaining Partner Dr. to Sacrificing Partner Cr.\"]\nB --> D[\"Adjust Revaluation & Reserves in Old PSR\"]",
+              "what_to_explain": "Even without a new partner joining, a change in profit sharing triggers goodwill compensation.",
+              "timing_and_cue": "Step 4: Summarize change in existing PSR rules",
+              "easy_analogy": "Reshuffling room shares among existing roommates without inviting anyone new.",
+              "search_image_query": "change in profit sharing ratio among existing partners flowchart",
+              "search_video_query": "animated short video change in profit sharing ratio existing partners"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

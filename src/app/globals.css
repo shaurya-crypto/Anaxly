@@ -108,7 +108,7 @@
 /* Archival Fine Paper Background Texture */
 .landing-paper-bg {
   background-color: var(--canvas-base, #FAF8F4);
-  background-image: url('/landing_images/bg.jpg');
+  background-image: url('https://cdn.anaxly.in/landing_images/bg.jpg');
   background-repeat: repeat;
   background-size: 1000px auto;
   background-attachment: scroll;
@@ -506,10 +506,10 @@ html {
 }
 
 
-/* Handwritten Excalifont subsets from public/excalidraw-assets/fonts/Excalifont/ for DOM chalk overlays & subtitles */
+/* Handwritten Excalifont subsets served via Cloudflare R2 CDN for DOM chalk overlays & subtitles */
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -517,7 +517,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -525,7 +525,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -533,7 +533,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -541,7 +541,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -549,7 +549,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -557,7 +557,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2') format('woff2');
+  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -626,6 +626,25 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 }
 html.high-contrast { --ink-muted: #3f4540; --ink-secondary: #1f2421; --border-subtle: #b9b5aa; }
 html.dyslexia-font body { letter-spacing: 0.04em; word-spacing: 0.12em; line-height: 1.7; }
+
+/* Focus Points leaderboard: responsive table that stacks below 600px container width */
+.focus-leaderboard-region {
+  container-type: inline-size;
+  overflow: auto;
+  max-height: 32rem;
+}
+.focus-leaderboard-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; }
+.focus-leaderboard-table th,
+.focus-leaderboard-table td { padding: 0.65rem 1rem; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+.focus-leaderboard-table thead th { position: sticky; top: 0; background: var(--surface, #fff); font-weight: 600; color: var(--ink-muted); z-index: 1; }
+.focus-leaderboard-table tbody th { position: sticky; left: 0; background: inherit; font-weight: 500; }
+.focus-leaderboard-table tr.is-me { background: color-mix(in srgb, var(--accent-warm, #b08d57) 12%, transparent); }
+@container (width < 600px) {
+  .focus-leaderboard-table thead { display: none; }
+  .focus-leaderboard-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 1rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--border-subtle); }
+  .focus-leaderboard-table th, .focus-leaderboard-table td { border: 0; padding: 0.15rem 0; position: static; }
+  .focus-leaderboard-table [data-label]::before { content: attr(data-label) ": "; color: var(--ink-muted); font-weight: 400; }
+}
 
 /* Printing a tool artifact (e.g. practice paper): print only the element marked data-print-root. */
 @media print {

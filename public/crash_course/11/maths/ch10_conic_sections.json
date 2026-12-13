@@ -131,7 +131,8 @@
               "Area = (1/2)(12)(3) = 18 sq. units"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Conic Sections\"] --> B[\"Session 1: Circles & Cone Sections\"]\nA --> C[\"Session 2: Parabolas\"]\nA --> D[\"Session 3: Ellipses\"]\nA --> E[\"Session 4: Hyperbolas\"]\nB --> B1[\"Cone Angle β vs α\"]\nB --> B2[\"Circle Equation & Completing Square\"]\nC --> C1[\"Four Standard Orientations\"]\nC --> C2[\"Latus Rectum & Applications\"]\nD --> D1[\"Horizontal vs Vertical Ellipse\"]\nD --> D2[\"Parameters c² = a² - b²\"]\nE --> E1[\"Transverse & Conjugate Axes\"]\nE --> E2[\"Hyperbola Parameters c² = a² + b²\"]"
       },
       "modules": [
         {
@@ -198,9 +199,42 @@
               "search_image_query": "conic sections plane intersecting double cone alpha beta NCERT",
               "search_video_query": "sections of a cone circle ellipse parabola hyperbola class 11",
               "diagram_type": "table",
-              "what_to_make": "2-part angle-classification table comparing Non-Degenerate (plane avoids vertex: β = 90° Circle, α < β < 90° Ellipse, β = α Parabola, 0 ≤ β < α Hyperbola) vs Degenerate (plane hits vertex: Point, Line, Intersecting Lines)."
+              "what_to_make": "2-part angle-classification table comparing Non-Degenerate (plane avoids vertex: β = 90° Circle, α < β < 90° Ellipse, β = α Parabola, 0 ≤ β < α Hyperbola) vs Degenerate (plane hits vertex: Point, Line, Intersecting Lines).",
+              "diagram_title": "Cone-Cutting Angle Conditions Table",
+              "what_to_explain": "Notice how the tilt angle β relative to the cone axis decides whether we get a neat circle, an ellipse, or an intersecting line if it hits the vertex.",
+              "timing_and_cue": "Step 1: Draw table before solving cone-cutting word problems.",
+              "easy_analogy": "Like slicing a carrot at various angles to get round wheels or long ovals."
+            },
+            {
+              "concept_title": "Standard ↔ General Circle Form (Completing the Square)",
+              "diagram_title": "Circle Equation Completing the Square",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot circle x² + y² - 4x - 6y - 3 = 0 transformed into (x - 2)² + (y - 3)² = 4² with centre (2, 3) and radius 4.",
+              "what_to_explain": "We shift the general messy equation into standard centre-radius form by completing squares for x and y independently.",
+              "timing_and_cue": "Step 2: Group x terms and y terms separately before adding the magic square numbers.",
+              "easy_analogy": "Like balancing a messy grocery ledger by grouping fruits and vegetables into separate baskets.",
+              "search_image_query": "circle completing the square graph",
+              "search_video_query": "animated short video completing the square circle equation"
+            },
+            {
+              "concept_title": "Finding Circles from 2 Points + Centre-Line Constraints",
+              "diagram_title": "Circle passing through two points",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Circle passing through points P and Q with centre lying on a given linear equation line.",
+              "what_to_explain": "Since the centre is equidistant from any two boundary points, we use perpendicular bisector logic or substitute points into the general circle equation.",
+              "timing_and_cue": "Step 3: Solve simultaneous linear equations in g, f, and c.",
+              "easy_analogy": "Like fixing the exact GPS coordinates of a delivery hub equidistant from two warehouses.",
+              "search_image_query": "circle through two points geometry",
+              "search_video_query": "animated short video circle passing through two points"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine slicing a cylindrical birthday cake at different slants with a sharp kitchen knife to get various circular or oval shapes. Just like a vegetable chopper cuts round or oval slices based on the angle, slicing a double-napped cone with a flat plane at different tilt angles β creates circles, ellipses, parabolas, or hyperbolas.",
+            "simple_rule_of_thumb": "Tilt angle β equals 90° for circle, matches semi-vertical angle α for parabola, and lies in between for ellipse!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -262,13 +296,46 @@
           "concept_visuals": [
             {
               "concept_title": "Four Standard Parabolas: Orientation, Focus & Directrix Map",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "four standard forms of parabola focus directrix NCERT fig 10.15",
               "search_video_query": "parabola standard equations focus directrix latus rectum class 11",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "4-quadrant grid plotting y² = 4ax (F(a,0), x = −a), y² = −4ax (F(−a,0), x = a), x² = 4ay (F(0,a), y = −a), and x² = −4ay (F(0,−a), y = a) with dashed directrices and latus rectum segments of length 4a."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot four parabolas y² = 4ax, y² = -4ax, x² = 4ay, x² = -4ay with foci and directrix lines.",
+              "diagram_title": "Four Standard Parabolas Map",
+              "what_to_explain": "The squared variable determines the axis of symmetry, and the sign determines whether it opens positive or negative.",
+              "timing_and_cue": "Step 1: Sketch the 4-quadrant orientation map before solving equation parameters.",
+              "easy_analogy": "Like flashlights shining beams in four cardinal directions North, South, East, and West."
+            },
+            {
+              "concept_title": "Latus Rectum Length 4a & Finding Equations from Passing Points",
+              "diagram_title": "Parabola Latus Rectum Chord",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "Parabola showing focus F(a,0) and vertical latus rectum chord of length 4a passing through the focus.",
+              "what_to_explain": "The latus rectum is the chord drawn perpendicular to the axis through the focus, always measuring exactly 4 units of a.",
+              "timing_and_cue": "Step 2: Use length 4a directly when constructing architectural parabolic bridges.",
+              "easy_analogy": "Like the widest structural cross-beam supporting a suspension bridge right at its focal pillar.",
+              "search_image_query": "parabola latus rectum diagram",
+              "search_video_query": "animated short video parabola latus rectum length 4a"
+            },
+            {
+              "concept_title": "Applied Parabola Coordinate Modelling (Mirrors, Arches, Cables)",
+              "diagram_title": "Parabolic Arch Bridge Model",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot x² = -16y representing a bridge arch passing through points (±8, -4).",
+              "what_to_explain": "We set our vertex conveniently at the origin (0,0) to make finding the parameter 'a' a one-step division.",
+              "timing_and_cue": "Step 3: Place the vertex at the origin to simplify real-world word problems.",
+              "easy_analogy": "Like aligning cricket pitch coordinates with the stumps as the exact origin (0,0).",
+              "search_image_query": "parabolic bridge coordinate geometry",
+              "search_video_query": "animated short video applied parabola word problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a DTH satellite TV dish or a car headlight reflector curving outward to focus all incoming parallel rays into a single tiny bulb. That exact symmetric bowl shape is a parabola.",
+            "simple_rule_of_thumb": "Distance from any point on the curve to the focus always equals its perpendicular distance to the directrix line!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -329,14 +396,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Horizontal vs Vertical Ellipse Rule (Larger Denominator = a²)",
+              "diagram_title": "Horizontal vs Vertical Ellipse",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot x²/25 + y²/9 = 1 alongside y²/25 + x²/9 = 1 showing horizontal stretch vs vertical stretch.",
+              "what_to_explain": "Whichever denominator is bigger wins the crown for 'a²', deciding whether the ellipse stretches wide horizontally or stands tall vertically.",
+              "timing_and_cue": "Step 1: Compare denominators before identifying vertices and foci.",
+              "easy_analogy": "Like stretching a rubber band horizontally versus pulling it vertically upright.",
+              "search_image_query": "horizontal and vertical ellipse graph",
+              "search_video_query": "animated short video ellipse equations horizontal vertical"
+            },
+            {
               "concept_title": "Ellipse Parameter Link (c² = a² − b², e = c/a, LR = 2b²/a)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "ellipse major minor axis foci relation NCERT fig 10.23",
               "search_video_query": "ellipse standard equations eccentricity latus rectum class 11",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot x²/25 + y²/9 = 1 showing vertices (±5, 0), co-vertices (0, ±3), foci (±4, 0), right triangle OQF₂ with legs b = 3, c = 4 and hypotenuse a = 5, and both vertical latus rectum chords at x = ±4."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot right-angled triangle connecting centre O(0,0), co-vertex B(0,b), and focus F(c,0) illustrating Pythagorean theorem a² = b² + c².",
+              "diagram_title": "Ellipse Right Triangle c² = a² - b²",
+              "what_to_explain": "The semi-major axis 'a' acts as the hypotenuse in this fundamental right triangle linking semi-minor 'b' and focal distance 'c'.",
+              "timing_and_cue": "Step 2: Use Pythagorean relation whenever any two ellipse parameters are given.",
+              "easy_analogy": "Like a builder's right-angle triangle ensuring sturdy wall corners."
+            },
+            {
+              "concept_title": "Two-Point Ellipse Linearisation & Semi-Elliptical Arch / Rod Locus",
+              "diagram_title": "Ellipse Passing Through Two Points",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table showing substitution of points (x₁, y₁) and (x₂, y₂) into X/a² + Y/b² = 1 where X = x² and Y = y² to solve simultaneous linear equations in 1/a² and 1/b².",
+              "what_to_explain": "By substituting coordinate squares directly, messy fractions linearize into straightforward simultaneous equations.",
+              "timing_and_cue": "Step 3: Substitute given point coordinates to set up linear elimination.",
+              "easy_analogy": "Like solving simultaneous linear bills for two different grocery basket items.",
+              "search_image_query": "ellipse passing through two points algebra",
+              "search_video_query": "animated short video ellipse word problems passing through points"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine looping a string around two pushpins stuck on a soft board and moving a pencil inside to trace a closed oval running track. The sum of distances from your pencil tip to both pushpins always stays constant!",
+            "simple_rule_of_thumb": "The larger denominator under x² or y² dictates the major axis, and c² equals a² minus b².",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 4,
@@ -397,14 +497,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Positive-Term Rule for Transverse Axis (a Need NOT Exceed b!)",
+              "diagram_title": "Hyperbola Transverse Axis Rule",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot x²/9 - y²/16 = 1 showing transverse axis along x-axis and conjugate axis along y-axis.",
+              "what_to_explain": "Unlike ellipses where 'a' must be larger than 'b', in hyperbolas the positive term dictates the opening axis regardless of numerical size.",
+              "timing_and_cue": "Step 1: Check which term is positive to find the transverse opening axis.",
+              "easy_analogy": "Like two magnets repelling each other outward in opposite directions.",
+              "search_image_query": "hyperbola graph standard form",
+              "search_video_query": "animated short video hyperbola transverse and conjugate axis"
+            },
+            {
               "concept_title": "Hyperbola Parameter Link (c² = a² + b², e > 1, LR = 2b²/a)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "hyperbola standard graph foci vertices asymptotes NCERT fig 10.29",
               "search_video_query": "hyperbola standard equations eccentricity latus rectum class 11",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Side-by-side plots of Fig. 10.29: (a) x²/9 − y²/16 = 1 opening left/right with vertices (±3, 0), foci (±5, 0), dashed guidelines x = ±3; (b) y²/16 − x²/1 = 1 opening up/down with vertices (0, ±4), foci (0, ±√17)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot hyperbola with foci at distance 'c', vertices at 'a', and asymptotes guiding the sweeping curves.",
+              "diagram_title": "Hyperbola Parameters and Asymptotes",
+              "what_to_explain": "Here the focal distance 'c' is the hypotenuse, making c² equal to a² plus b² with eccentricity strictly greater than 1.",
+              "timing_and_cue": "Step 2: Draw asymptotes as dashed guideline crosses before sketching branches.",
+              "easy_analogy": "Like rocket trajectories slingshotting past a planet and escaping gravity."
+            },
+            {
+              "concept_title": "Quadratic Elimination for Foci + Latus Rectum Problems (Example 16)",
+              "diagram_title": "Hyperbola Quadratic Solution Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Given: Foci ±c and Latus Rectum 2b²/a\"] --> B[\"Substitute b² = c² - a² into LR formula\"]\nB --> C[\"Form quadratic equation in variable a²\"]\nC --> D[\"Solve quadratic for a² and find a, b, and hyperbola equation\"]",
+              "what_to_explain": "When given foci and latus rectum, we substitute b² = c² - a² to form a clean quadratic equation in 'a²'.",
+              "timing_and_cue": "Step 3: Formulate quadratic equations in a² for complex exam word problems.",
+              "easy_analogy": "Like solving a multi-step puzzle by substituting known clues into a master equation.",
+              "search_image_query": "hyperbola quadratic equation example 16",
+              "search_video_query": "animated short video solving hyperbola latus rectum problems"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Picture two mountain peaks curving away from each other back-to-back like two opposite slides in a waterpark. That mirrored sweeping dual-curve is a hyperbola!",
+            "simple_rule_of_thumb": "The positive term in the equation dictates the transverse axis, and c² equals a² plus b².",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

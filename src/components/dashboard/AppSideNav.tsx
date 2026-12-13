@@ -32,7 +32,9 @@ export function AppSideNav({
 
   const itemsBeforeAndTools: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: go('') },
-    { id: 'syllabus', label: 'Syllabus', icon: 'menu_book', comingSoon: !isMainCourseLaunched(), onSelect: go('/syllabus') },
+    ...(isMainCourseLaunched()
+      ? [{ id: 'syllabus', label: 'Syllabus', icon: 'menu_book', onSelect: go('/syllabus') }]
+      : []),
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: go('/schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: go('/practice') },
     {
@@ -48,6 +50,7 @@ export function AppSideNav({
   const itemsAfterTools: NavItem[] = [
     { id: 'tokens', label: 'Tokens', icon: 'toll', onSelect: go('/tokens') },
     { id: 'progress', label: 'Progress', icon: 'insights', onSelect: go('/progress') },
+    { id: 'leaderboard', label: 'Leaderboard', icon: 'trophy', onSelect: go('/leaderboard') },
   ]
 
   const toolsSubNav = (

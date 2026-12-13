@@ -1,0 +1,912 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Classification of Elements and Periodicity in Properties",
+      "session_count": 3,
+      "ncert_pdf_filename": "kech103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "IUPAC Nomenclature (Z > 100)",
+          "Isoelectronic Species & Ionic Radii",
+          "Ionization Enthalpy Exceptions (Be vs B, N vs O)",
+          "Electron Gain Enthalpy (Cl vs F, S vs O)",
+          "Diagonal Relationship & Anomalous 2nd Period",
+          "Nature of Oxides (Basic, Acidic, Amphoteric, Neutral)"
+        ],
+        "summary_60s": [
+          "Modern Periodic Law (Henry Moseley, 1913): Physical and chemical properties of elements are periodic functions of their atomic numbers (Z), arising from periodic repetition of outer electronic configurations.",
+          "Long Form Periodic Table has 7 periods (principal quantum number n = 1 to 7) and 18 IUPAC groups divided into s-block (Groups 1–2), p-block (Groups 13–18), d-block (Groups 3–12), and f-block (lanthanoids and actinoids).",
+          "Elements with Z > 100 receive temporary IUPAC names from digit roots (0 = nil, 1 = un, 2 = bi, 3 = tri, 4 = quad, 5 = pent, 6 = hex, 7 = sept, 8 = oct, 9 = enn) ending in -ium.",
+          "Across a period (left to right): atomic radius decreases, while ionization enthalpy, electronegativity, and negative electron gain enthalpy generally increase; down a group, atomic radius increases and ionization enthalpy and electronegativity decrease.",
+          "Key CBSE exceptions: ΔᵢH₁ of Be > B (2s penetration > 2p) and N > O (half-filled 2p³ stability); ΔegH of Cl (−349 kJ mol⁻¹) is more negative than F (−328 kJ mol⁻¹) due to smaller 2p inter-electronic repulsion in Cl.",
+          "Second-period elements (Li–F) show anomalous behaviour (max covalency 4, pπ–pπ multiple bonding) and diagonal similarity (Li–Mg, Be–Al); oxides shift from basic (Na₂O) on the left to amphoteric (Al₂O₃) or neutral (CO, NO, N₂O) in the centre to acidic (Cl₂O₇) on the right."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the IUPAC systematic name and symbol for the element with atomic number Z = 120, and state its group.",
+            "answer": "Unbinilium (symbol: Ubn); it belongs to Group 2 (alkaline earth metals) with outer configuration [Uuo] 8s².",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for digit roots (un + bi + nil + ium) + 0.5 mark for symbol Ubn + 1 mark for Group 2."
+          },
+          {
+            "question": "Arrange the isoelectronic species N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺, and Al³⁺ in increasing order of their ionic radii with reason.",
+            "answer": "Al³⁺ < Mg²⁺ < Na⁺ < F⁻ < O²⁻ < N³⁻. All six species have 10 electrons; as nuclear charge (Z) increases from N (7) to Al (13), the electrons are pulled closer to the nucleus, decreasing ionic radius.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for correct increasing order + 1 mark for nuclear charge (Z) explanation."
+          },
+          {
+            "question": "Why is the first ionization enthalpy of nitrogen higher than that of oxygen, even though oxygen has a higher nuclear charge?",
+            "answer": "Nitrogen (1s² 2s² 2pₓ¹ 2pᵧ¹ 2pz¹) has three half-filled 2p-orbitals obeying Hund's rule, whereas oxygen (1s² 2s² 2pₓ² 2pᵧ¹ 2pz¹) has two electrons paired in the same 2p-orbital, increasing electron-electron repulsion and making removal of the fourth 2p-electron easier.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for electronic configurations of N and O + 1 mark for inter-electronic repulsion in paired 2p-orbital."
+          },
+          {
+            "question": "Why does chlorine have a more negative electron gain enthalpy than fluorine?",
+            "answer": "In fluorine, the added electron enters the compact n = 2 (2p) energy level and experiences strong inter-electronic repulsion from existing 2p-electrons. In chlorine, it enters the larger n = 3 (3p) level where repulsion is much less.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for identifying compact 2p vs larger 3p shell + 1 mark for higher electron-electron repulsion in F."
+          },
+          {
+            "question": "Show with balanced chemical equations how Na₂O and Cl₂O₇ behave with water to establish their basic and acidic nature.",
+            "answer": "Na₂O + H₂O → 2NaOH (forms a strong base, basic oxide); Cl₂O₇ + H₂O → 2HClO₄ (forms a strong acid, acidic oxide).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for balanced Na₂O reaction + 1 mark for balanced Cl₂O₇ reaction."
+          },
+          {
+            "question": "Why is the maximum covalency of boron limited to 4 (as in [BF₄]⁻) while aluminium exhibits a covalency of 6 (as in [AlF₆]³⁻)?",
+            "answer": "Boron belongs to the second period and has only four valence orbitals (one 2s and three 2p), whereas aluminium belongs to the third period and has vacant 3d-orbitals (nine valence orbitals: 3s, 3p, 3d) to expand its octet.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for four valence orbitals (2s, 2p) in B + 1 mark for availability of vacant 3d-orbitals in Al."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Classification of Elements\"] --> B[\"Module 1: Genesis and Periodic Table\"]\nB --> C[\"Module 2: Periodic Trends in Physical Properties\"]\nC --> D[\"Module 3: Chemical Properties and Oxides\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Genesis of Periodic Classification, Modern Periodic Law, and s-, p-, d-, f-Block Elements",
+          "description": "This session traces the historical evolution from Dobereiner's triads and Mendeleev's table to Henry Moseley's Modern Periodic Law. It also covers IUPAC nomenclature for elements with Z > 100 and the electronic-configuration basis of periods, groups, and blocks.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dobereiner's Triads, Newlands' Law of Octaves, and Mendeleev's Periodic Law (Eka-aluminium and Eka-silicon)",
+            "Moseley's X-ray spectra experiment (√ν vs Z) and the Modern Periodic Law",
+            "Long form of the Periodic Table: 7 periods (n = 1 to 7) and 18 IUPAC groups",
+            "IUPAC systematic nomenclature and symbols for elements with atomic numbers Z > 100",
+            "Classification into s-, p-, d-, and f-blocks; metals, non-metals, and metalloids"
+          ],
+          "subtopics": [
+            "3.1 Why Do We Need to Classify Elements?",
+            "3.2 Genesis of Periodic Classification (Dobereiner, de Chancourtois, Newlands, Lothar Meyer, Mendeleev)",
+            "3.3 Modern Periodic Law and the Present Form of the Periodic Table",
+            "3.4 Nomenclature of Elements with Atomic Numbers > 100",
+            "3.5 Electronic Configurations of Elements and the Periodic Table (Periods and Groups)",
+            "3.6 Electronic Configurations and Types of Elements: s-, p-, d-, f-Blocks & Metals, Non-metals, Metalloids"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mendeleev's Periodic Law",
+              "definition": "The properties of the elements are a periodic function of their atomic weights.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Modern Periodic Law",
+              "definition": "The physical and chemical properties of the elements are periodic functions of their atomic numbers.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Electronic Configuration",
+              "definition": "The distribution of electrons into orbitals (s, p, d, f) of an atom.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Representative (Main Group) Elements",
+              "definition": "The s-block (Groups 1 and 2) and p-block (Groups 13 to 18) elements taken together.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Transition Elements (d-Block)",
+              "definition": "Elements of Groups 3 to 12 in the centre of the Periodic Table characterised by the filling of inner (n − 1)d orbitals, with general outer electronic configuration (n − 1)d¹⁻¹⁰ ns⁰⁻² (except Pd: 4d¹⁰ 5s⁰).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Inner-Transition Elements (f-Block)",
+              "definition": "Lanthanoids (Ce, Z = 58 to Lu, Z = 71) and Actinoids (Th, Z = 90 to Lr, Z = 103) characterised by the outer electronic configuration (n − 2)f¹⁻¹⁴ (n − 1)d⁰⁻¹ ns², where the last electron enters an f-orbital.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Metalloids (Semi-metals)",
+              "definition": "Elements bordering the zig-zag line separating metals and non-metals (e.g., silicon, germanium, arsenic, antimony, tellurium) that show properties characteristic of both metals and non-metals.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the Modern Periodic Law as depending on atomic mass instead of atomic number (Z); Moseley proved √ν vs Z is linear, not √ν vs atomic mass.",
+            "Thinking Zn, Cd, and Hg behave like typical transition elements; although placed in the d-block, their (n − 1)d¹⁰ ns² configuration means they do not show most transition-element properties.",
+            "Placing helium in the p-block because of its electronic configuration; strictly He (1s²) belongs to the s-block, and it is placed in Group 18 only because its filled valence shell gives it noble-gas properties.",
+            "Misspelling IUPAC root for 0 or 9: 0 is 'nil' (n) and 9 is 'enn' (e), and when 'enn' is followed by 'nil' as in Z = 190 or 'bi' + 'ium', double 'i' is retained (e.g., Unnilbium) whereas in official NCERT Table 3.5 Z = 110 is Ununnillium and Z = 111 is Unununnium."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.1",
+              "pdf_page": 8,
+              "exact_heading": "3.4 Nomenclature of Elements with Atomic Numbers > 100 — Problem 3.1",
+              "problem": "What would be the IUPAC name and symbol for the element with atomic number 120?",
+              "given": "Atomic number Z = 120; IUPAC digit roots from Table 3.4: 1 = un (u), 2 = bi (b), 0 = nil (n).",
+              "formula": "IUPAC Name = Root(digit 1) + Root(digit 2) + Root(digit 3) + ium; Symbol = First letters of the three roots with the first letter capitalised.",
+              "substitution": "Roots for 1, 2, 0 → un + bi + nil + ium; Abbreviations → U + b + n.",
+              "calculation": "Combine roots in order: un + bi + nil + ium = unbinilium; Symbol = Ubn.",
+              "finalAnswer": "Name: Unbinilium; Symbol: Ubn",
+              "unit": "Dimensionless",
+              "visual_cue": "Break 120 into digits 1-2-0 and map each digit directly to Table 3.4 before adding '-ium'."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.2",
+              "pdf_page": 9,
+              "exact_heading": "3.5 Electronic Configurations of Elements and the Periodic Table — Problem 3.2",
+              "problem": "How would you justify the presence of 18 elements in the 5th period of the Periodic Table?",
+              "given": "Period number n = 5; available subshells for the 5th period energy order: 5s, 4d, 5p.",
+              "formula": "Maximum electrons = 2 × (total number of available orbitals); number of orbitals in subshell l = 2l + 1.",
+              "substitution": "For 5s (l = 0): 1 orbital; for 4d (l = 2): 5 orbitals; for 5p (l = 1): 3 orbitals. Energy order: 5s < 4d < 5p.",
+              "calculation": "Total orbitals = 1 + 5 + 3 = 9 orbitals. Maximum electrons = 2 × 9 = 18 electrons.",
+              "finalAnswer": "18 elements (one for each of the 18 electrons accommodated across 5s, 4d, and 5p orbitals)",
+              "unit": "elements",
+              "visual_cue": "Count boxes: 1 (5s) + 5 (4d) + 3 (5p) = 9 orbitals → 9 × 2 = 18 elements."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.3",
+              "pdf_page": 11,
+              "exact_heading": "3.6.4 The f-Block Elements (Inner-Transition Elements) — Problem 3.3",
+              "problem": "The elements Z = 117 and 120 have not yet been discovered. In which family/group would you place these elements and also give the electronic configuration in each case.",
+              "given": "Atomic numbers Z = 117 and Z = 120; Radon (Rn) has Z = 86; Ununoctium (Uuo, now Oganesson) has Z = 118.",
+              "formula": "Period 7 fills 7s, 5f, 6d, 7p up to Z = 118; Period 8 starts with 8s.",
+              "substitution": "For Z = 117: 86 + 14 (5f) + 10 (6d) + 2 (7s) + 5 (7p) = 117. For Z = 120: 118 ([Uuo]) + 2 (8s) = 120.",
+              "calculation": "Z = 117 ends in 7s² 7p⁵ (ns² np⁵ valence shell → Group 17). Z = 120 ends in 8s² (ns² valence shell → Group 2).",
+              "finalAnswer": "Z = 117: Group 17 (Halogen family), [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵; Z = 120: Group 2 (Alkaline earth metals), [Uuo] 8s²",
+              "unit": "Not applicable",
+              "visual_cue": "Anchor at noble gases Rn (86) and Uuo (118) to count remaining valence electrons quickly."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.4",
+              "pdf_page": 12,
+              "exact_heading": "3.6.5 Metals, Non-metals and Metalloids — Problem 3.4",
+              "problem": "Considering the atomic number and position in the periodic table, arrange the following elements in the increasing order of metallic character: Si, Be, Mg, Na, P.",
+              "given": "Period 2: Be (Group 2, Z = 4); Period 3: Na (Group 1, Z = 11), Mg (Group 2, Z = 12), Si (Group 14, Z = 14), P (Group 15, Z = 15).",
+              "formula": "Metallic character increases down a group and decreases from left to right across a period.",
+              "substitution": "In Period 3 (left to right): Na > Mg > Si > P. In Group 2 (down the group): Mg > Be.",
+              "calculation": "Combining both trends: P < Si < Be < Mg < Na.",
+              "finalAnswer": "P < Si < Be < Mg < Na",
+              "unit": "Not applicable",
+              "visual_cue": "Draw a mini 2 × 4 grid with Be above Mg, and Na–Mg–Si–P across Period 3; metallic character increases down and to the left."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.5",
+              "pdf_page": 23,
+              "exact_heading": "Exercises — Question 3.5",
+              "problem": "In terms of period and group where would you locate the element with Z = 114?",
+              "given": "Atomic number Z = 114; Radon (Rn) = 86; Period 7 ends at Z = 118 (Group 18).",
+              "formula": "Period = highest principal quantum number n; Group for p-block = 10 + number of ns and np electrons (or count backward from Group 18 at Z = 118).",
+              "substitution": "Z = 114 has configuration [Rn] 5f¹⁴ 6d¹⁰ 7s² 7p². Highest n = 7; 118 − 114 = 4 steps left of Group 18.",
+              "calculation": "Period = 7; Group = 18 − 4 = 14 (also 10 + 2 + 2 = 14).",
+              "finalAnswer": "Period 7, Group 14 (Carbon family; IUPAC systematic name Ununquadium, Uuq)",
+              "unit": "Not applicable",
+              "visual_cue": "Count backward from Z = 118 (Group 18): 117 (17), 116 (16), 115 (15), 114 (14)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.30",
+              "pdf_page": 24,
+              "exact_heading": "Exercises — Question 3.30",
+              "problem": "Assign the position of the element having outer electronic configuration (i) ns² np⁴ for n = 3, (ii) (n − 1)d² ns² for n = 4, and (iii) (n − 2)f⁷ (n − 1)d¹ ns² for n = 6, in the periodic table.",
+              "given": "(i) 3s² 3p⁴; (ii) 3d² 4s²; (iii) 4f⁷ 5d¹ 6s².",
+              "formula": "Period = n; Group = valence s + p + 10 (for p-block), or (n − 1)d + ns (for d-block), while f-block elements all lie in Group 3.",
+              "substitution": "(i) n = 3, p-block with 2 + 4 = 6 valence electrons; (ii) n = 4, d-block with 2 + 2 = 4 outer electrons; (iii) n = 6, 4f⁷ 5d¹ 6s² (lanthanoid series, Z = 64, Gd).",
+              "calculation": "(i) Period 3, Group = 10 + 6 = 16; (ii) Period 4, Group = 2 + 2 = 4; (iii) Period 6, Group 3 (f-block lanthanoids).",
+              "finalAnswer": "(i) Period 3, Group 16; (ii) Period 4, Group 4; (iii) Period 6, Group 3 (Lanthanoid series)",
+              "unit": "Not applicable",
+              "visual_cue": "Check the last orbital filled: p → add 10 to (s + p); d → (d + s); f → always Group 3."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What is the basic difference in approach between Mendeleev's Periodic Law and the Modern Periodic Law?",
+              "answer": "Mendeleev's Periodic Law is based on atomic weights (masses), whereas the Modern Periodic Law is based on atomic numbers (Z), i.e., nuclear charge and electronic configuration."
+            },
+            {
+              "question": "Name the two elements whose existence and properties Mendeleev predicted by leaving gaps in his Periodic Table, and give their modern names.",
+              "answer": "Eka-aluminium (now Gallium, Ga) and Eka-silicon (now Germanium, Ge)."
+            },
+            {
+              "question": "Which group in the Periodic Table contains a metal, a non-metal, a liquid, as well as a gas at room temperature?",
+              "answer": "Group 17 (Halogens): Fluorine and chlorine are gases, bromine is a liquid, iodine is a non-metallic solid, and astatine is a metalloid/radioactive element (note: NCERT Exercise 3.27(d) specifically highlights Group 17)."
+            },
+            {
+              "question": "Give the general outer electronic configuration of s-, p-, d-, and f-block elements.",
+              "answer": "s-block: ns¹⁻²; p-block: ns² np¹⁻⁶; d-block: (n − 1)d¹⁻¹⁰ ns⁰⁻²; f-block: (n − 2)f¹⁻¹⁴ (n − 1)d⁰⁻¹ ns²."
+            },
+            {
+              "question": "Why are lanthanoids and actinoids placed in two separate panels at the bottom of the Periodic Table?",
+              "answer": "To maintain the structure of the Periodic Table and preserve the principle of classification by keeping elements with similar properties in a single column (Group 3)."
+            }
+          ],
+          "success_criteria": [
+            "State the Modern Periodic Law and explain Moseley's √ν vs Z justification.",
+            "Derive the IUPAC systematic name and 3-letter symbol for any element with Z > 100.",
+            "Identify period, group, and block from an element's electronic configuration or atomic number.",
+            "Compare characteristic properties of s-, p-, d-, and f-block elements and distinguish metals, non-metals, and metalloids."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine organizing a massive mega-supermarket like a giant multistory Metro store: items aren't thrown randomly, but sorted neatly into grocery aisles, electronics floors, and storage blocks based on their properties. Similarly, the periodic table organizes 118 chemical elements into blocks and periods so chemists don't have to memorize every single element individually.",
+            "simple_rule_of_thumb": "Elements are sorted by atomic number (Z) into 7 periods and 18 groups, falling into s-, p-, d-, and f-blocks.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Dobereiner's Triads, Newlands' Law of Octaves, and Mendeleev's Periodic Law (Eka-aluminium and Eka-silicon)",
+              "diagram_title": "Evolution of Periodic Table",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Dobereiner Triads (Groups of 3)\"] --> B[\"Newlands Law of Octaves (Every 8th)\"]\nB --> C[\"Mendeleev Periodic Law (Atomic Mass + Eka-Elements)\"]\nC --> D[\"Moseley Modern Periodic Law (Atomic Number Z)\"]",
+              "what_to_explain": "Notice how early scientists tried grouping elements by mass or musical octaves before Moseley used atomic numbers.",
+              "timing_and_cue": "Step 1: Draw timeline before discussing flaws.",
+              "easy_analogy": "Like upgrading an old keypad phone contact book into a modern smartphone contact list sorted alphabetically.",
+              "search_image_query": "Mendeleev periodic table historical chart",
+              "search_video_query": "animated short video history of periodic table"
+            },
+            {
+              "concept_title": "Moseley's X-ray spectra experiment (√ν vs Z) and the Modern Periodic Law",
+              "diagram_title": "Moseley Frequency vs Atomic Number Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing straight line root frequency vs atomic number",
+              "what_to_explain": "Moseley plotted square root of X-ray frequency against atomic number Z, getting a straight line, proving Z is more fundamental than atomic mass.",
+              "timing_and_cue": "Step 1: Plot linear graph to show direct proportionality.",
+              "easy_analogy": "Like checking roll numbers in a class register instead of student body weights.",
+              "search_image_query": "Moseley root frequency atomic number graph",
+              "search_video_query": "animated short video Moseley X ray experiment",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      9,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Long form of the Periodic Table: 7 periods (n = 1 to 7) and 18 IUPAC groups",
+              "diagram_title": "Long Form Periodic Table Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | Count / Value |\n| Periods (n) | 1 to 7 |\n| IUPAC Groups | 1 to 18 |\n| Block Divisions | s, p, d, f |",
+              "what_to_explain": "The modern table is structured around principal quantum numbers for periods and vertical columns for valence electron similarities.",
+              "timing_and_cue": "Step 1: Draw table structure outline.",
+              "easy_analogy": "Like a massive apartment complex with 7 floors and 18 flats per floor.",
+              "search_image_query": "modern periodic table layout",
+              "search_video_query": "animated short video long form periodic table"
+            },
+            {
+              "concept_title": "IUPAC systematic nomenclature and symbols for elements with atomic numbers Z > 100",
+              "diagram_title": "IUPAC Root Names Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Digit | Root | Abbreviation |\n| 0 | nil | n |\n| 1 | un | u |\n| 2 | bi | b |\n| 3 | tri | t |\n| 101 | Unnilennium -> Ununennium? (Unnilunium) | Unu |",
+              "what_to_explain": "For elements above 100, combine Latin/Greek roots for each digit and end with -ium.",
+              "timing_and_cue": "Step 1: Write root table for digits 0-9.",
+              "easy_analogy": "Like building car license plates digit by digit using standard prefixes.",
+              "search_image_query": "IUPAC element naming table",
+              "search_video_query": "animated short video naming elements above 100"
+            },
+            {
+              "concept_title": "Classification into s-, p-, d-, and f-blocks; metals, non-metals, and metalloids",
+              "diagram_title": "Four Blocks of Periodic Table",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Periodic Table Blocks\"] --> B[\"s-Block (Groups 1, 2)\"]\nA --> C[\"p-Block (Groups 13-18)\"]\nA --> D[\"d-Block (Groups 3-12)\"]\nA --> E[\"f-Block (Lanthanoids/Actinoids)\"]",
+              "what_to_explain": "Elements are categorized into blocks based on which subshell receives the last valence electron.",
+              "timing_and_cue": "Step 1: Map blocks on the board.",
+              "easy_analogy": "Like dividing a school into wings: Science wing, Arts wing, Sports wing, and Administration.",
+              "search_image_query": "blocks of periodic table s p d f",
+              "search_video_query": "animated short video s p d f blocks"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Periodic Trends in Physical Properties: Radii, Ionization Enthalpy, Electron Gain Enthalpy, and Electronegativity",
+          "description": "This session explains the four core physical periodic trends—atomic/ionic radii, ionization enthalpy, electron gain enthalpy, and electronegativity—through effective nuclear charge and shielding. It drills every NCERT exception and isoelectronic comparison tested in CBSE exams.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Covalent, metallic, and van der Waals radii; decrease across a period and increase down a group",
+            "Ionic radius: cations < parent atom < anions; isoelectronic species trend with nuclear charge",
+            "Ionization enthalpy (ΔᵢH₁, ΔᵢH₂) and exceptions: Be > B (2s penetration) and N > O (half-filled 2p³)",
+            "Electron gain enthalpy (ΔegH): noble gases positive, halogens most negative, Cl > F and S > O",
+            "Electronegativity (Pauling scale, F = 4.0) and its direct link to non-metallic character"
+          ],
+          "subtopics": [
+            "3.7.1(a) Atomic Radius (Covalent, Metallic, and Noble-Gas Radii)",
+            "3.7.1(b) Ionic Radius and Isoelectronic Species",
+            "3.7.1(c) Ionization Enthalpy (Successive ΔᵢH, Shielding Effect, and Anomalies)",
+            "3.7.1(d) Electron Gain Enthalpy (Exothermic vs Endothermic Trends and 2p vs 3p Repulsion)",
+            "3.7.1(e) Electronegativity (Pauling Scale and Metallic/Non-metallic Relationship)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Covalent Radius",
+              "definition": "Half the distance between two atoms of a non-metallic element when they are bound together by a single bond in a covalent molecule (e.g., Cl₂ bond distance = 198 pm, covalent radius of Cl = 99 pm).",
+              "si_units": "pm (picometre, 10⁻¹² m)"
+            },
+            {
+              "concept": "Metallic Radius",
+              "definition": "Half the internuclear distance separating the metal cores in a metallic crystal (e.g., Cu–Cu distance = 256 pm, metallic radius of Cu = 128 pm).",
+              "si_units": "pm (picometre, 10⁻¹² m)"
+            },
+            {
+              "concept": "Isoelectronic Species",
+              "definition": "Atoms and ions that contain the same number of electrons (e.g., O²⁻, F⁻, Na⁺, Mg²⁺ each have 10 electrons).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "First Ionization Enthalpy (ΔᵢH)",
+              "definition": "The energy required to remove the most loosely bound electron from an isolated gaseous atom (X) in its ground state: X(g) → X⁺(g) + e⁻.",
+              "si_units": "kJ mol⁻¹"
+            },
+            {
+              "concept": "Electron Gain Enthalpy (ΔegH)",
+              "definition": "The enthalpy change accompanying the addition of an electron to a neutral gaseous atom (X) to convert it into a negative ion: X(g) + e⁻ → X⁻(g).",
+              "si_units": "kJ mol⁻¹"
+            },
+            {
+              "concept": "Electronegativity",
+              "definition": "A qualitative measure of the ability of an atom in a chemical compound to attract shared electrons to itself.",
+              "si_units": "Dimensionless (Pauling scale, F = 4.0)"
+            }
+          ],
+          "common_misconceptions": [
+            "Comparing covalent radii of Period 2/3 elements with the atomic radii of noble gases; noble gases are monoatomic, so their reported radii are large non-bonded van der Waals radii.",
+            "Assuming fluorine has the most negative electron gain enthalpy because it is the most electronegative element; chlorine (−349 kJ mol⁻¹) has a more negative ΔegH than fluorine (−328 kJ mol⁻¹) due to lower repulsion in the larger 3p-orbital.",
+            "Treating electronegativity as a constant measurable property like ionization enthalpy; electronegativity is not directly measurable and varies slightly depending on the atom to which an element is bonded.",
+            "Forgetting that successive ionization enthalpies always increase (ΔᵢH₃ > ΔᵢH₂ > ΔᵢH₁) because removing an electron from a positively charged ion is harder than from a neutral atom."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.5",
+              "pdf_page": 14,
+              "exact_heading": "3.7.1(b) Ionic Radius — Problem 3.5",
+              "problem": "Which of the following species will have the largest and the smallest size? Mg, Mg²⁺, Al, Al³⁺.",
+              "given": "Neutral atoms Mg (Z = 12) and Al (Z = 13) in Period 3, and their cations Mg²⁺ and Al³⁺ (both 10 electrons, isoelectronic).",
+              "formula": "Atomic radius decreases across a period; cations are smaller than parent atoms; among isoelectronic cations, higher positive charge gives smaller radius.",
+              "substitution": "Mg > Al (across Period 3); Mg > Mg²⁺ and Al > Al³⁺ (cation < parent); Mg²⁺ > Al³⁺ (Z = 12 vs Z = 13 for 10 electrons).",
+              "calculation": "Overall size order: Mg > Al > Mg²⁺ > Al³⁺.",
+              "finalAnswer": "Largest species: Mg; Smallest species: Al³⁺",
+              "unit": "pm",
+              "visual_cue": "Neutral atoms always beat cations; among 10-electron cations, higher + charge shrinks the cloud more."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.6",
+              "pdf_page": 16,
+              "exact_heading": "3.7.1(c) Ionization Enthalpy — Problem 3.6",
+              "problem": "The first ionization enthalpy (ΔᵢH) values of the third period elements, Na, Mg and Si are respectively 496, 737 and 786 kJ mol⁻¹. Predict whether the first ΔᵢH value for Al will be more close to 575 or 760 kJ mol⁻¹? Justify your answer.",
+              "given": "ΔᵢH₁(Na) = 496 kJ mol⁻¹; ΔᵢH₁(Mg) = 737 kJ mol⁻¹; ΔᵢH₁(Si) = 786 kJ mol⁻¹; options for Al: 575 or 760 kJ mol⁻¹.",
+              "formula": "Al (3s² 3p¹) loses a 3p-electron, whereas Mg (3s²) loses a more penetrating 3s-electron.",
+              "substitution": "Because 3s-electrons effectively shield the 3p-electron from the nucleus, ΔᵢH₁(Al) < ΔᵢH₁(Mg) = 737 kJ mol⁻¹.",
+              "calculation": "Since 575 < 737 < 760, the value for Al must be lower than 737 kJ mol⁻¹ and hence closer to 575 kJ mol⁻¹ (and greater than Na = 496 kJ mol⁻¹).",
+              "finalAnswer": "Closer to 575 kJ mol⁻¹",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Just like Be > B in Period 2, Mg > Al in Period 3 because removing a 3p¹ electron is easier than removing a 3s² electron."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.7",
+              "pdf_page": 17,
+              "exact_heading": "3.7.1(d) Electron Gain Enthalpy — Problem 3.7",
+              "problem": "Which of the following will have the most negative electron gain enthalpy and which the least negative? P, S, Cl, F. Explain your answer.",
+              "given": "Elements: P (Group 15, Period 3), S (Group 16, Period 3), Cl (Group 17, Period 3), F (Group 17, Period 2).",
+              "formula": "ΔegH becomes more negative left to right across a period; down Group 17, Cl has more negative ΔegH than F because adding an electron to compact 2p causes greater repulsion than 3p.",
+              "substitution": "Across Period 3: P < S < Cl (in negative magnitude); comparing F and Cl: Cl (−349 kJ mol⁻¹) is more negative than F (−328 kJ mol⁻¹).",
+              "calculation": "Most negative: Cl; Least negative: P.",
+              "finalAnswer": "Most negative: Cl; Least negative: P",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Remember the Period 3 > Period 2 exception for electron gain enthalpy: Cl beats F, and S beats O."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.12",
+              "pdf_page": 23,
+              "exact_heading": "Exercises — Question 3.12",
+              "problem": "Consider the following species: N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺ and Al³⁺. (a) What is common in them? (b) Arrange them in the order of increasing ionic radii.",
+              "given": "Atomic numbers: N (7), O (8), F (9), Na (11), Mg (12), Al (13).",
+              "formula": "Number of electrons = Z − charge; for isoelectronic species, ionic radius is inversely related to nuclear charge Z.",
+              "substitution": "Electrons: N³⁻ = 7 + 3 = 10; O²⁻ = 8 + 2 = 10; F⁻ = 9 + 1 = 10; Na⁺ = 11 − 1 = 10; Mg²⁺ = 12 − 2 = 10; Al³⁺ = 13 − 3 = 10.",
+              "calculation": "As Z increases (7 → 8 → 9 → 11 → 12 → 13), nuclear pull on the 10 electrons increases, so radius decreases: Al³⁺ < Mg²⁺ < Na⁺ < F⁻ < O²⁻ < N³⁻.",
+              "finalAnswer": "(a) All are isoelectronic species with 10 electrons each; (b) Al³⁺ < Mg²⁺ < Na⁺ < F⁻ < O²⁻ < N³⁻",
+              "unit": "pm",
+              "visual_cue": "All 6 ions have 10 electrons; sort by decreasing nuclear charge Z from +13 (smallest) to +7 (largest)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.15",
+              "pdf_page": 23,
+              "exact_heading": "Exercises — Question 3.15",
+              "problem": "Energy of an electron in the ground state of the hydrogen atom is −2.18 × 10⁻¹⁸ J. Calculate the ionization enthalpy of atomic hydrogen in terms of J mol⁻¹.",
+              "given": "Ground-state energy of 1 electron in H atom, E₁ = −2.18 × 10⁻¹⁸ J; Avogadro constant Nₐ = 6.022 × 10²³ mol⁻¹.",
+              "formula": "Ionization energy per atom = E∞ − E₁ = 0 − (−2.18 × 10⁻¹⁸ J) = +2.18 × 10⁻¹⁸ J; ΔᵢH = Ionization energy per atom × Nₐ.",
+              "substitution": "ΔᵢH = (2.18 × 10⁻¹⁸ J atom⁻¹) × (6.022 × 10²³ atom mol⁻¹).",
+              "calculation": "2.18 × 6.022 = 13.12796; 10⁻¹⁸ × 10²³ = 10⁵; ΔᵢH = 13.128 × 10⁵ J mol⁻¹ = 1.3128 × 10⁶ J mol⁻¹ ≈ 1.313 × 10⁶ J mol⁻¹.",
+              "finalAnswer": "1.313 × 10⁶ J mol⁻¹ (or 1312.8 kJ mol⁻¹)",
+              "unit": "J mol⁻¹",
+              "visual_cue": "First flip the sign from −E₁ to +E₁ for one atom, then multiply by 6.022 × 10²³ to convert to per mole."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.16",
+              "pdf_page": 23,
+              "exact_heading": "Exercises — Question 3.16",
+              "problem": "Among the second period elements the actual ionization enthalpies are in the order Li < B < Be < C < O < N < F < Ne. Explain why (i) Be has higher ΔᵢH than B and (ii) O has lower ΔᵢH than N and F.",
+              "given": "Configurations: Be = 1s² 2s²; B = 1s² 2s² 2p¹; N = 1s² 2s² 2pₓ¹ 2pᵧ¹ 2pz¹; O = 1s² 2s² 2pₓ² 2pᵧ¹ 2pz¹; F = 1s² 2s² 2p⁵.",
+              "formula": "ΔᵢH depends on nuclear charge, shielding, orbital penetration (2s > 2p), and inter-electronic repulsion.",
+              "substitution": "(i) In Be, the electron is removed from a penetrating 2s-orbital; in B, from a 2p-orbital shielded by 2s² electrons. (ii) In N, three 2p-electrons occupy separate orbitals (Hund's rule); in O, two 2p-electrons pair in one orbital, while F has a higher nuclear charge than O.",
+              "calculation": "(i) Lower penetration and greater shielding of 2p in B makes ΔᵢH₁(B) < ΔᵢH₁(Be). (ii) Pairing repulsion in O makes removing a 2p-electron easier than in N, while higher Z in F gives F > O.",
+              "finalAnswer": "(i) 2s-electron in Be penetrates closer to the nucleus and is less shielded than the 2p-electron in B; (ii) O has paired 2p-electron repulsion compared to half-filled 2p³ in N, and lower nuclear charge than F.",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Remember the two second-period zig-zags: Be > B (2s vs 2p penetration) and N > O (half-filled 2p³ vs paired 2p⁴)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.20",
+              "pdf_page": 24,
+              "exact_heading": "Exercises — Question 3.20",
+              "problem": "Which of the following pairs of elements would have a more negative electron gain enthalpy? (i) O or F (ii) F or Cl.",
+              "given": "O (Group 16, Period 2: −141 kJ mol⁻¹), F (Group 17, Period 2: −328 kJ mol⁻¹), Cl (Group 17, Period 3: −349 kJ mol⁻¹).",
+              "formula": "ΔegH becomes more negative across a period (higher Zₑff, smaller size) and less negative down a group, except Period 2 vs Period 3 (2p repulsion > 3p repulsion).",
+              "substitution": "(i) O and F are in Period 2; F has greater nuclear charge and smaller size. (ii) F and Cl are in Group 17; F's compact 2p-level causes strong electron-electron repulsion compared to Cl's larger 3p-level.",
+              "calculation": "(i) F (−328 kJ mol⁻¹) is more negative than O (−141 kJ mol⁻¹). (ii) Cl (−349 kJ mol⁻¹) is more negative than F (−328 kJ mol⁻¹).",
+              "finalAnswer": "(i) F; (ii) Cl",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Across a period: F wins over O. Down Group 17: Cl wins over F because 3p has more room than 2p."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why is a cation always smaller and an anion always larger than its parent atom?",
+              "answer": "A cation has fewer electrons while its nuclear charge remains the same, increasing attraction per electron; an anion gains electrons, increasing inter-electronic repulsion and lowering effective nuclear charge."
+            },
+            {
+              "question": "Why is the first ionization enthalpy of sodium lower than that of magnesium, whereas its second ionization enthalpy is higher than that of magnesium?",
+              "answer": "Na (3s¹) loses one electron easily to attain stable [Ne] configuration, while Mg (3s²) has higher nuclear charge and a filled 3s-orbital; for ΔᵢH₂, Na⁺ ([Ne]) must lose a core noble-gas electron whereas Mg⁺ (3s¹) loses a valence 3s-electron."
+            },
+            {
+              "question": "What is the significance of the terms 'isolated gaseous atom' and 'ground state' while defining ionization enthalpy and electron gain enthalpy?",
+              "answer": "They ensure a standard reference state free from inter-atomic/inter-molecular interactions and electronic excitation so values of different elements can be compared meaningfully."
+            },
+            {
+              "question": "Would you expect the first ionization enthalpies for two isotopes of the same element to be the same or different? Justify.",
+              "answer": "Essentially the same, because ionization enthalpy depends on nuclear charge (atomic number) and electronic configuration, both of which are identical for isotopes of the same element."
+            },
+            {
+              "question": "How is electronegativity related to metallic and non-metallic character across a period and down a group?",
+              "answer": "Electronegativity is directly related to non-metallic character and inversely related to metallic character: across a period electronegativity and non-metallic character increase, while down a group both decrease."
+            }
+          ],
+          "success_criteria": [
+            "Rank atoms and isoelectronic ions in order of atomic and ionic radii with nuclear-charge reasoning.",
+            "Explain the general trends and exceptions (Be vs B, N vs O, Na vs Mg ΔᵢH₂) in ionization enthalpy.",
+            "Contrast electron gain enthalpy of Period 2 vs Period 3 elements (F vs Cl, O vs S) and noble gases.",
+            "Relate Pauling electronegativity trends to atomic radius and metallic/non-metallic behaviour."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of pulling a rubber band or the magnetic pull of a crowd: as positive nuclear charge increases across a row, electrons get pulled tighter, shrinking the atomic radius like compressing a spring.",
+            "simple_rule_of_thumb": "Across a period, size shrinks and electron attraction spikes; down a group, size swells due to new shells.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Covalent, metallic, and van der Waals radii; decrease across a period and increase down a group",
+              "diagram_title": "Atomic Radius Trends Across Period and Group",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Graph showing atomic radius decreasing across period 2",
+              "what_to_explain": "Effective nuclear charge increases from left to right, pulling electron cloud closer and decreasing atomic radius.",
+              "timing_and_cue": "Step 1: Plot downward trend curve.",
+              "easy_analogy": "Like a tighter gravitational pull from a heavier sun shrinking planetary orbits.",
+              "search_image_query": "atomic radius trend periodic table graph",
+              "search_video_query": "animated short video atomic radii periodic trends",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      5,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Ionic radius: cations < parent atom < anions; isoelectronic species trend with nuclear charge",
+              "diagram_title": "Isoelectronic Species Size Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Species | Electrons | Protons | Ionic Radius (pm) |\n| O²⁻ | 10 | 8 | 140 |\n| F⁻ | 10 | 9 | 136 |\n| Na⁺ | 10 | 11 | 95 |\n| Mg²⁺ | 10 | 12 | 65 |",
+              "what_to_explain": "For isoelectronic ions, greater nuclear charge pulls the same number of electrons closer, shrinking the radius.",
+              "timing_and_cue": "Step 1: Compare proton counts for same electron count.",
+              "easy_analogy": "Same number of kids sharing snacks, but more teachers supervising means everyone stays tightly packed.",
+              "search_image_query": "isoelectronic radius trend table",
+              "search_video_query": "animated short video ionic radii isoelectronic species"
+            },
+            {
+              "concept_title": "Ionization enthalpy (ΔᵢH₁, ΔᵢH₂) and exceptions: Be > B (2s penetration) and N > O (half-filled 2p³)",
+              "diagram_title": "Ionization Enthalpy Anomalies",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Graph showing ionization energy dips at B and O due to penetrations and half-filled stability",
+              "what_to_explain": "Notice the small dips where Be drops to B and N drops to O because of orbital stability and penetration rules.",
+              "timing_and_cue": "Step 1: Draw zig-zag peak curve with specific annotations.",
+              "easy_analogy": "Like trying to snatch a ball from a person with two tightly locked hands versus a single open hand.",
+              "search_image_query": "ionization enthalpy periodic variation graph",
+              "search_video_query": "animated short video ionization energy exceptions",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  6
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "to": [
+                      2,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      5
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      7
+                    ],
+                    "to": [
+                      5,
+                      6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Electron gain enthalpy (ΔegH): noble gases positive, halogens most negative, Cl > F and S > O",
+              "diagram_title": "Electron Gain Enthalpy Trend",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Element | ΔegH (kJ/mol) |\n| Fluorine (F) | -328 |\n| Chlorine (Cl) | -349 |\n| Oxygen (O) | -141 |\n| Sulfur (S) | -200 |",
+              "what_to_explain": "Chlorine is more negative than fluorine due to extreme electron-electron repulsion inside compact 2p orbitals of fluorine.",
+              "timing_and_cue": "Step 1: Highlight the F vs Cl anomaly.",
+              "easy_analogy": "Trying to stuff an extra person into a crowded elevator (Fluorine) vs a spacious elevator (Chlorine).",
+              "search_image_query": "electron gain enthalpy periodic table table",
+              "search_video_query": "animated short video electron gain enthalpy anomalies"
+            },
+            {
+              "concept_title": "Electronegativity (Pauling scale, F = 4.0) and its direct link to non-metallic character",
+              "diagram_title": "Pauling Electronegativity Across Period",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Graph of electronegativity rising from left to right",
+              "what_to_explain": "Fluorine sits at the top right with 4.0, pulling shared electron pairs most aggressively.",
+              "timing_and_cue": "Step 1: Plot upward curve ending at F.",
+              "easy_analogy": "Like a greedy tug-of-war player who pulls the rope completely toward themselves.",
+              "search_image_query": "electronegativity periodic table values",
+              "search_video_query": "animated short video electronegativity Pauling scale",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      5,
+                      4
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Periodic Trends in Chemical Properties: Valence, Anomalous Behaviour, Diagonal Relationships, and Oxides",
+          "description": "This session connects electronic configuration to chemical valence, oxidation states, and the anomalous behaviour and diagonal relationships of second-period elements. It concludes with periodic trends in chemical reactivity and the acidic, basic, amphoteric, and neutral nature of oxides.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Periodicity of valence and oxidation states (group valence electrons vs 8 − valence electrons; OF₂ vs Na₂O)",
+            "Anomalous properties of second-period elements (Li–F): small size, high charge/radius ratio, high electronegativity, no d-orbitals",
+            "Maximum covalency of 4 in Period 2 ([BF₄]⁻ vs [AlF₆]³⁻) and pπ–pπ multiple bonding",
+            "Diagonal relationships: Li with Mg and Be with Al",
+            "Chemical reactivity extremes in a period and nature of oxides: basic, amphoteric, neutral, and acidic"
+          ],
+          "subtopics": [
+            "3.7.2(a) Periodicity of Valence or Oxidation States",
+            "3.7.2(b) Anomalous Properties of Second Period Elements & Diagonal Relationship",
+            "3.7.3 Periodic Trends and Chemical Reactivity (Alkali Metals, Halogens, Transition Metals, and Oxides)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Valence (Representative Elements)",
+              "definition": "Usually equal to the number of electrons in the outermost orbitals and/or equal to eight minus the number of outermost electrons.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Oxidation State",
+              "definition": "The charge acquired by an atom of an element in a particular compound on the basis of electronegativity consideration from other atoms in the molecule.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Diagonal Relationship",
+              "definition": "The similarity in chemical properties between the first element of a group in Period 2 and the second element of the following group in Period 3 (e.g., Li with Mg and Be with Al).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Amphoteric Oxides",
+              "definition": "Oxides of elements near the centre of a period (e.g., Al₂O₃, As₂O₃) that behave as acidic oxides with bases and as basic oxides with acids.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Neutral Oxides",
+              "definition": "Oxides (e.g., CO, NO, N₂O) that have neither acidic nor basic properties.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating oxidation state with covalency in coordination or complex ions; in [AlCl(H₂O)₅]²⁺, Al has an oxidation state of +3 but a covalency of 6.",
+            "Assuming oxygen always shows an oxidation state of −2; in OF₂, fluorine is more electronegative (F > O), so fluorine is −1 and oxygen is +2.",
+            "Thinking all main-group reactivity increases down every group; in Group 1 (alkali metals) reactivity increases down the group (Li < Na < K < Rb < Cs), whereas in Group 17 (halogens) reactivity decreases down the group (F > Cl > Br > I).",
+            "Assuming all oxides of non-metals are acidic; CO, NO, and N₂O are neutral oxides, while Al₂O₃ and As₂O₃ are amphoteric."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.8",
+              "pdf_page": 19,
+              "exact_heading": "3.7.2(a) Periodicity of Valence or Oxidation States — Problem 3.8",
+              "problem": "Using the Periodic Table, predict the formulas of compounds which might be formed by the following pairs of elements: (a) silicon and bromine, (b) aluminium and sulphur.",
+              "given": "(a) Si (Group 14), Br (Group 17); (b) Al (Group 13), S (Group 16).",
+              "formula": "Cross-valency rule: for elements A (valence x) and B (valence y), formula is AᵧBₓ (simplified to lowest whole-number ratio).",
+              "substitution": "(a) Valence of Si = 4; valence of Br = 8 − 7 = 1. (b) Valence of Al = 3; valence of S = 8 − 6 = 2.",
+              "calculation": "(a) Si₁Br₄ → SiBr₄. (b) Al₂S₃.",
+              "finalAnswer": "(a) SiBr₄; (b) Al₂S₃",
+              "unit": "Not applicable",
+              "visual_cue": "Group 13 → valence 3; Group 14 → valence 4; Group 16 → 8 − 6 = 2; Group 17 → 8 − 7 = 1."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.9",
+              "pdf_page": 21,
+              "exact_heading": "3.7.2(b) Anomalous Properties of Second Period Elements — Problem 3.9",
+              "problem": "Are the oxidation state and covalency of Al in [AlCl(H₂O)₅]²⁺ same?",
+              "given": "Complex ion [AlCl(H₂O)₅]²⁺; charge on Cl⁻ = −1; charge on neutral H₂O = 0; net charge = +2; ligands attached to Al = 1 Cl⁻ + 5 H₂O = 6.",
+              "formula": "Oxidation state: x + (charge of Cl⁻) + 5 × (charge of H₂O) = net charge; Covalency = total number of bonds/ligands formed by Al.",
+              "substitution": "x + (−1) + 5(0) = +2; Covalency = 1 + 5.",
+              "calculation": "x = +2 + 1 = +3 (oxidation state); Covalency = 6.",
+              "finalAnswer": "No. The oxidation state of Al is +3 and the covalency is 6.",
+              "unit": "Not applicable",
+              "visual_cue": "Oxidation state counts net charge (+3), whereas covalency counts total attached groups (1 Cl + 5 H₂O = 6)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Problem 3.10",
+              "pdf_page": 21,
+              "exact_heading": "3.7.3 Periodic Trends and Chemical Reactivity — Problem 3.10",
+              "problem": "Show by a chemical reaction with water that Na₂O is a basic oxide and Cl₂O₇ is an acidic oxide.",
+              "given": "Extreme left Period 3 oxide: Na₂O; extreme right Period 3 oxide: Cl₂O₇; reactant: H₂O.",
+              "formula": "Basic oxide + H₂O → Base (alkali); Acidic oxide + H₂O → Acid.",
+              "substitution": "Na₂O + H₂O → NaOH; Cl₂O₇ + H₂O → HClO₄.",
+              "calculation": "Balanced equations: Na₂O + H₂O → 2NaOH (strong base, turns red litmus blue); Cl₂O₇ + H₂O → 2HClO₄ (strong perchloric acid, turns blue litmus red).",
+              "finalAnswer": "Na₂O + H₂O → 2NaOH (basic); Cl₂O₇ + H₂O → 2HClO₄ (acidic)",
+              "unit": "Not applicable",
+              "visual_cue": "Left extreme of Period 3 forms strong alkali (NaOH); right extreme forms strong oxyacid (HClO₄)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.21",
+              "pdf_page": 24,
+              "exact_heading": "Exercises — Question 3.21",
+              "problem": "Would you expect the second electron gain enthalpy of O as positive, more negative or less negative than the first? Justify your answer.",
+              "given": "First step: O(g) + e⁻ → O⁻(g) (ΔegH₁ = −141 kJ mol⁻¹); Second step: O⁻(g) + e⁻ → O²⁻(g).",
+              "formula": "Adding a negatively charged electron to a negatively charged O⁻ ion requires overcoming electrostatic repulsion.",
+              "substitution": "Both O⁻ and e⁻ carry negative charge, so energy must be supplied (endothermic process) to force the second electron onto O⁻.",
+              "calculation": "Because energy is absorbed rather than released, ΔegH₂ is positive.",
+              "finalAnswer": "Positive (energy must be supplied to overcome electrostatic repulsion between O⁻ and the incoming electron)",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": "Negative ion + negative electron = repulsion → energy required → positive ΔegH₂."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.28",
+              "pdf_page": 24,
+              "exact_heading": "Exercises — Question 3.28",
+              "problem": "The increasing order of reactivity among group 1 elements is Li < Na < K < Rb < Cs whereas that among group 17 elements is F > Cl > Br > I. Explain.",
+              "given": "Group 1 (alkali metals): react by losing an electron; Group 17 (halogens): react by gaining an electron.",
+              "formula": "Down a group, atomic radius increases, ionization enthalpy decreases, and electron gain enthalpy generally becomes less negative.",
+              "substitution": "In Group 1, lower ionization enthalpy down the group makes electron loss easier (Li < Na < K < Rb < Cs). In Group 17, larger atomic size and less negative electron gain enthalpy down the group (plus strong F–F/oxidizing tendency of F) make electron gain harder from F to I.",
+              "calculation": "Group 1 reactivity increases down the group (easier cation formation); Group 17 reactivity decreases down the group (harder anion formation).",
+              "finalAnswer": "Group 1 reactivity increases down the group due to decreasing ionization enthalpy (easier electron loss), whereas Group 17 reactivity decreases down the group due to decreasing tendency to gain an electron as atomic size increases.",
+              "unit": "Not applicable",
+              "visual_cue": "Metals react by losing e⁻ (easier when big → down the group); non-metals react by gaining e⁻ (easier when small → top of group)."
+            },
+            {
+              "source": "NCERT Class 11 Chemistry, Part 1, Chapter 3, Exercise 3.32",
+              "pdf_page": 25,
+              "exact_heading": "Exercises — Question 3.32",
+              "problem": "Predict the formulas of the stable binary compounds that would be formed by the combination of the following pairs of elements: (a) Lithium and oxygen, (b) Magnesium and nitrogen, (c) Aluminium and iodine, (d) Silicon and oxygen, (e) Phosphorus and fluorine, (f) Element 71 and fluorine.",
+              "given": "Valences: Li = 1, O = 2; Mg = 2, N = 3; Al = 3, I = 1; Si = 4, O = 2; P = 3 or 5, F = 1; Element 71 (Lutetium, Lu, lanthanoid) = 3, F = 1.",
+              "formula": "Cross-valency rule to balance total positive and negative valences in binary compounds.",
+              "substitution": "(a) Li¹⁺, O²⁻; (b) Mg²⁺, N³⁻; (c) Al³⁺, I¹⁻; (d) Si⁴, O²; (e) P³ or P⁵, F¹; (f) Lu³⁺, F¹⁻.",
+              "calculation": "(a) Li₂O; (b) Mg₃N₂; (c) AlI₃; (d) Si₂O₄ → SiO₂; (e) PF₃ or PF₅; (f) LuF₃.",
+              "finalAnswer": "(a) Li₂O, (b) Mg₃N₂, (c) AlI₃, (d) SiO₂, (e) PF₃ or PF₅, (f) LuF₃",
+              "unit": "Not applicable",
+              "visual_cue": "Element 71 is Lutetium (last lanthanoid), which exhibits a characteristic +3 valence like other lanthanoids."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why do lithium and beryllium show properties closer to magnesium and aluminium respectively rather than to their own group members?",
+              "answer": "This is the diagonal relationship, arising from their comparable small size, large charge/radius ratio, and similar electronegativity (e.g., Li and Mg; Be and Al), leading to pronounced covalent character in their compounds."
+            },
+            {
+              "question": "List the four main reasons for the anomalous chemical behaviour of the first member of each s- and p-block group (Li to F).",
+              "answer": "(1) Small atomic and ionic size, (2) large charge/radius ratio, (3) high electronegativity, and (4) availability of only four valence orbitals (2s and 2p) with no vacant d-orbitals (restricting max covalency to 4 and favouring pπ–pπ multiple bonds)."
+            },
+            {
+              "question": "Compare the oxidation state of oxygen in Na₂O and OF₂.",
+              "answer": "In Na₂O, oxygen is more electronegative than Na and has an oxidation state of −2; in OF₂, fluorine is more electronegative than oxygen (F > O), so fluorine is −1 and oxygen has an oxidation state of +2."
+            },
+            {
+              "question": "Classify the following oxides as basic, acidic, amphoteric, or neutral: Na₂O, Cl₂O₇, Al₂O₃, CO, As₂O₃, NO, N₂O.",
+              "answer": "Basic: Na₂O; Acidic: Cl₂O₇; Amphoteric: Al₂O₃, As₂O₃; Neutral: CO, NO, N₂O."
+            },
+            {
+              "question": "Why is chemical reactivity highest at the two extremes of a period and lowest in the centre?",
+              "answer": "At the left extreme (alkali metals), ionization enthalpy is lowest so electrons are lost easily; at the right extreme (halogens), electron gain enthalpy is most negative so electrons are gained easily. In the centre, neither loss nor gain is as facile."
+            }
+          ],
+          "success_criteria": [
+            "Predict binary compound formulas and oxidation states using group valence and electronegativity order.",
+            "Explain the anomalous behaviour of Period 2 elements (max covalency 4, pπ–pπ bonding) and diagonal relationships (Li–Mg, Be–Al).",
+            "Distinguish between oxidation state and covalency in complexes such as [AlCl(H₂O)₅]²⁺.",
+            "Classify oxides as basic, acidic, amphoteric, or neutral and write aqueous reactions for Na₂O and Cl₂O₇."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of family traits and neighborly resemblances: elements in the same family share valence habits, but the first member of each group acts like an eccentric rebel child with unique quirks due to its tiny size.",
+            "simple_rule_of_thumb": "Valency mirrors group numbers or 8 minus valence electrons, while diagonal neighbors show uncanny chemical twinhood.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Periodicity of valence and oxidation states (group valence electrons vs 8 − valence electrons; OF₂ vs Na₂O)",
+              "diagram_title": "Valency and Oxidation State Trends",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Group | 1 | 2 | 13 | 14 | 15 | 16 | 17 | 18 |\n| Valence Electrons | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| Common Valency | 1 | 2 | 3 | 4 | 3, 5 | 2, 6 | 1, 7 | 0 |",
+              "what_to_explain": "Valency initially increases up to 4 and then drops down to zero as outer shells complete their octet.",
+              "timing_and_cue": "Step 1: Draw the rise and fall table.",
+              "easy_analogy": "Like filling up a cricket team roster: builds up to full capacity and then resets for the next match.",
+              "search_image_query": "periodicity of valence table chemistry",
+              "search_video_query": "animated short video periodicity of valence oxidation states"
+            },
+            {
+              "concept_title": "Anomalous properties of second-period elements (Li–F): small size, high charge/radius ratio, high electronegativity, no d-orbitals",
+              "diagram_title": "Anomalous Behavior Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\nA[\"Anomalous Period 2 Elements\"] --> B[\"Extremely Small Size\"]\nA --> C[\"High Charge/Radius Ratio\"]\nA --> D[\"High Electronegativity\"]\nA --> E[\"Absence of d-orbitals\"]",
+              "what_to_explain": "Period 2 elements show unique properties because they lack vacant d-orbitals and have very high charge density.",
+              "timing_and_cue": "Step 1: List the 4 pillars of anomaly.",
+              "easy_analogy": "Like an elder sibling who has different rules and responsibilities compared to younger siblings in the same house.",
+              "search_image_query": "anomalous behavior second period elements",
+              "search_video_query": "animated short video anomalous properties second period"
+            },
+            {
+              "concept_title": "Maximum covalency of 4 in Period 2 ([BF₄]⁻ vs [AlF₆]³⁻) and pπ–pπ multiple bonding",
+              "diagram_title": "Maximum Covalency Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Element | Max Covalency | Reason | Example Complex |\n| Boron (Period 2) | 4 | No d-orbitals | [BF₄]⁻ |\n| Aluminum (Period 3) | 6 | Vacant d-orbitals available | [AlF₆]³⁻ |",
+              "what_to_explain": "Boron stops at 4 bonds because it lacks d-orbitals, whereas aluminum expands its octet up to 6 bonds.",
+              "timing_and_cue": "Step 1: Contrast B and Al complexes.",
+              "easy_analogy": "A small 4-seater hatchback car vs a large 6-seater SUV.",
+              "search_image_query": "maximum covalency period 2 vs 3 boron aluminum",
+              "search_video_query": "animated short video max covalency d orbitals"
+            },
+            {
+              "concept_title": "Diagonal relationships: Li with Mg and Be with Al",
+              "diagram_title": "Diagonal Relationship Map",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\nLi[\"Lithium (Li)\"] --> Mg[\"Magnesium (Mg)\"]\nBe[\"Beryllium (Be)\"] --> Al[\"Aluminum (Al)\"]",
+              "what_to_explain": "Elements diagonally adjacent in the periodic table share similar polarising power and chemical reactivity.",
+              "timing_and_cue": "Step 1: Draw diagonal arrows connecting Li-Mg and Be-Al.",
+              "easy_analogy": "Cousins from different branches of a family who end up having identical career choices and hobbies.",
+              "search_image_query": "diagonal relationship periodic table chemistry",
+              "search_video_query": "animated short video diagonal relationships periodic table"
+            },
+            {
+              "concept_title": "Chemical reactivity extremes in a period and nature of oxides: basic, amphoteric, neutral, and acidic",
+              "diagram_title": "Nature of Oxides Across Period",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Oxide | Nature |\n| Na₂O, MgO | Strongly Basic |\n| Al₂O₃, BeO | Amphoteric |\n| CO, NO, N₂O | Neutral |\n| SO₃, Cl₂O₇ | Strongly Acidic |",
+              "what_to_explain": "Oxides shift from strongly basic on the left to amphoteric in the middle and strongly acidic on the right.",
+              "timing_and_cue": "Step 1: Present oxide spectrum table.",
+              "easy_analogy": "Like moving across a kitchen counter from strong alkaline soap to neutral water and sharp vinegar on the other end.",
+              "search_image_query": "nature of oxides periodic table acidic basic amphoteric",
+              "search_video_query": "animated short video nature of oxides periodic trends"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Nuclei",
+      "session_count": 2,
+      "ncert_pdf_filename": "leph205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-17"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Nuclear Radius & Constant Density",
+          "Mass Defect & Binding Energy",
+          "Binding Energy Curve",
+          "Nuclear Fission & Fusion"
+        ],
+        "summary_60s": [
+          "Nuclear radius R = R₀A¹⁄³, where R₀ ≈ 1.2 × 10⁻¹⁵ m = 1.2 fm.",
+          "Nuclear density ρ = m ÷ (⁴⁄₃ πR₀³) ≈ 2.3 × 10¹⁷ kg m⁻³, which is independent of mass number A.",
+          "Einstein's mass-energy equivalence: E = mc²; 1 u = 1.6605 × 10⁻²⁷ kg ≡ 931.5 MeV ÷ c².",
+          "Mass defect: ΔM = [Z mₚ + (A − Z)mₙ] − M_nucleus; Binding Energy E_b = ΔM c² = ΔM × 931.5 MeV.",
+          "Binding energy per nucleon E_bn = E_b ÷ A peaks around A = 56 (Fe, ~8.75 MeV), explaining both fission of heavy nuclei and fusion of light nuclei.",
+          "Nuclear force is short-ranged (~2–3 fm), strongest attractive force, charge-independent, and saturates."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Two nuclei have mass numbers in the ratio 1 : 8. What is the ratio of their nuclear densities?",
+            "answer": "1 : 1, because nuclear density is independent of mass number A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m ratio 1 : 1",
+              "0.5m reason: nuclear density is independent of A"
+            ]
+          },
+          {
+            "question": "What is the ratio of the nuclear radii of two nuclei with mass numbers 27 and 64?",
+            "answer": "3 : 4 (since R₁ ÷ R₂ = (27 ÷ 64)¹⁄³ = 3 ÷ 4).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m R ∝ A¹⁄³",
+              "0.5m 3 : 4"
+            ]
+          },
+          {
+            "question": "How much energy in MeV is equivalent to 1 atomic mass unit (1 u)?",
+            "answer": "931.5 MeV.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact value 931.5 MeV"
+            ]
+          },
+          {
+            "question": "Which region of the binding energy per nucleon curve explains nuclear fusion?",
+            "answer": "Light nuclei region (A < 30), where fusing two light nuclei forms a heavier nucleus with higher binding energy per nucleon, releasing energy.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m light nuclei A < 30",
+              "0.5m higher E_bn of product"
+            ]
+          },
+          {
+            "question": "State two characteristic properties of nuclear force.",
+            "answer": "It is short-ranged (acts over ~2–3 fm) and charge-independent (same between p-p, n-n, and n-p).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m short-ranged",
+              "0.5m charge-independent"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Chapter 13: Nuclei\"] --> B[\"Module 1: Atomic Masses and Binding Energy\"]\n  A --> C[\"Module 2: Nuclear Force and Nuclear Energy\"]\n  B --> B1[\"Composition of Nucleus\"]\n  B --> B2[\"Nuclear Size R = R₀A¹/³\"]\n  B --> B3[\"Mass-Energy Equivalence\"]\n  B --> B4[\"Mass Defect and Binding Energy\"]\n  C --> C1[\"Nuclear Force & Potential Curve\"]\n  C --> C2[\"Q-Value of Reaction\"]\n  C --> C3[\"Nuclear Fission\"]\n  C --> C4[\"Nuclear Fusion\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Atomic Masses, Size of Nucleus, Mass-Energy and Binding Energy",
+          "description": "Explains nuclear composition, R = R₀A¹⁄³, constant nuclear density, and Einstein's mass-energy relation. Builds accuracy in computing mass defect, binding energy, and binding energy per nucleon from atomic mass tables.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Composition of Nucleus (Isotopes, Isobars, Isotones)",
+            "Nuclear Size R = R₀A¹⁄³ and Constant Density",
+            "Mass-Energy Equivalence (1 u = 931.5 MeV ÷ c²)",
+            "Mass Defect and Binding Energy per Nucleon"
+          ],
+          "subtopics": [
+            "13.2 Atomic Masses and Composition of Nucleus",
+            "13.3 Size of the Nucleus",
+            "13.4 Mass-Energy and Nuclear Binding Energy"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mass Defect (ΔM)",
+              "definition": "The difference between the total mass of the individual nucleons (Z protons and A − Z neutrons) and the actual mass of the nucleus: ΔM = [Zmₚ + (A − Z)mₙ] − M.",
+              "si_units": "kg (commonly in u)"
+            },
+            {
+              "concept": "Nuclear Binding Energy (E_b)",
+              "definition": "The energy equivalent to the mass defect, equal to the energy required to separate a nucleus completely into its constituent protons and neutrons.",
+              "si_units": "J (commonly in MeV)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using atomic mass m_H instead of proton mass mₚ without matching electron masses—when atomic mass M_atom is given, use Z m_H + (A − Z)mₙ − M_atom so electron masses cancel automatically.",
+            "Confusing nuclear radius (proportional to A¹⁄³) with nuclear density (independent of A)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 13.1",
+              "problem": "Given the mass of iron nucleus as 55.85 u and A = 56, find the nuclear density?",
+              "given": "m_Fe = 55.85 u = 9.27 × 10⁻²⁶ kg; A = 56; R₀ = 1.2 × 10⁻¹⁵ m",
+              "formula": "ρ = m ÷ V = m ÷ (⁴⁄₃ πR₀³A)",
+              "substitution": "ρ = (9.27 × 10⁻²⁶) ÷ (56 × (4 ÷ 3) × π × (1.2 × 10⁻¹⁵)³)",
+              "calculation": "Denominator = 56 × 4.189 × 1.728 × 10⁻⁴⁵ = 4.053 × 10⁻⁴³ m³; ρ = 9.27 × 10⁻²⁶ ÷ (4.053 × 10⁻⁴³) = 2.29 × 10¹⁷ kg m⁻³",
+              "finalAnswer": "2.29 × 10¹⁷",
+              "unit": "kg m⁻³",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table comparing nuclear density (2.29 × 10¹⁷ kg m⁻³) with ordinary matter density (~10³ kg m⁻³)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 13.2",
+              "problem": "Calculate the energy equivalent of 1 g of substance.",
+              "given": "m = 1 g = 10⁻³ kg; c = 3 × 10⁸ m s⁻¹",
+              "formula": "E = mc²",
+              "substitution": "E = 10⁻³ × (3 × 10⁸)²",
+              "calculation": "E = 10⁻³ × 9 × 10¹⁶ = 9 × 10¹³ J",
+              "finalAnswer": "9 × 10¹³",
+              "unit": "J",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Mass-to-energy conversion box: 10⁻³ kg × (3 × 10⁸ m s⁻¹)² = 9 × 10¹³ J."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 13.3",
+              "problem": "Find the energy equivalent of one atomic mass unit, first in Joules and then in MeV. Using this, express the mass defect of ¹⁶₈O in MeV/c².",
+              "given": "1 u = 1.6605 × 10⁻²⁷ kg; c = 2.9979 × 10⁸ m s⁻¹; e = 1.602 × 10⁻¹⁹ C; ΔM(¹⁶₈O) = 0.13691 u",
+              "formula": "E = mc²; 1 MeV = 1.602 × 10⁻¹³ J",
+              "substitution": "E = 1.6605 × 10⁻²⁷ × (2.9979 × 10⁸)²",
+              "calculation": "E = 1.4924 × 10⁻¹⁰ J; in eV = 1.4924 × 10⁻¹⁰ ÷ (1.602 × 10⁻¹⁹) = 931.5 MeV; for ¹⁶₈O: 0.13691 × 931.5 = 127.5 MeV ÷ c²",
+              "finalAnswer": "1 u = 1.4924 × 10⁻¹⁰ J = 931.5 MeV ÷ c²; ΔM(¹⁶₈O) = 127.5 MeV ÷ c²",
+              "unit": "J and MeV ÷ c²",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Conversion table: 1 u → 1.4924 × 10⁻¹⁰ J → 931.5 MeV ÷ c²."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 13.1",
+              "problem": "Obtain the binding energy (in MeV) of a nitrogen nucleus (¹⁴₇N), given m(¹⁴₇N) = 14.00307 u.",
+              "given": "Z = 7; N = 14 − 7 = 7; m_H = 1.007825 u; mₙ = 1.008665 u; m(¹⁴₇N) = 14.00307 u; 1 u = 931.5 MeV ÷ c²",
+              "formula": "ΔM = 7m_H + 7mₙ − m(¹⁴₇N); E_b = ΔM × 931.5 MeV",
+              "substitution": "ΔM = 7(1.007825) + 7(1.008665) − 14.00307",
+              "calculation": "7 × 1.007825 = 7.054775 u; 7 × 1.008665 = 7.060655 u; sum = 14.11543 u; ΔM = 14.11543 − 14.00307 = 0.11236 u; E_b = 0.11236 × 931.5 = 104.66 MeV",
+              "finalAnswer": "104.67",
+              "unit": "MeV",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Step table: 7m_H + 7mₙ = 14.11543 u → subtract 14.00307 u → ΔM = 0.11236 u → E_b = 104.67 MeV."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is nuclear density the same for both light nuclei like ¹²C and heavy nuclei like ²³⁸U?",
+            "Why is the actual mass of a bound nucleus always less than the sum of the masses of its free nucleons?",
+            "Why do we use m_H instead of mₚ when calculating mass defect from atomic masses?",
+            "How does the binding energy per nucleon curve show that both fission and fusion are exothermic?"
+          ],
+          "success_criteria": "Students can calculate nuclear radius ratios, mass defect, and binding energy accurately and interpret the binding energy per nucleon curve.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine packing oranges of identical size tightly into a gunny bag; as the bag gets heavier with more oranges, the packing density of the fruit inside remains constant, exactly like nucleons packed inside nuclei.",
+            "simple_rule_of_thumb": "Nuclear density is constant regardless of atomic mass, and mass defect always turns directly into binding energy via E equals mc squared.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Composition of Nucleus (Isotopes, Isobars, Isotones)",
+              "diagram_title": "Nuclear Species Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nucleus Composition Z, N, A\"] --> B[\"Isotopes: Same Z, Different N\"]\n  A --> C[\"Isobars: Same A, Different Z\"]\n  A --> D[\"Isotones: Same N, Different Z\"]",
+              "what_to_explain": "Notice how isotopes share proton numbers like siblings sharing a family name, while isobars share total mass numbers.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like different models of smartphones having the same processor brand (isotopes) or different phones having the exact same weight (isobars).",
+              "search_image_query": "atomic nuclei isotopes isobars",
+              "search_video_query": "animated short video isotopes and isobars"
+            },
+            {
+              "concept_title": "Nuclear Size R = R₀A¹⁄³ and Constant Density",
+              "diagram_title": "Nuclear Radius vs Mass Number Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plot of R versus cube root of A showing a straight line with slope R₀, and a flat horizontal line for constant density.",
+              "what_to_explain": "Observe how radius scales proportionally with cube root of mass number while density stays flat like water.",
+              "timing_and_cue": "Step 2: Plot graph to show proportionality",
+              "easy_analogy": "Like water drops merging; volume increases proportionally with drop count, keeping intrinsic density identical.",
+              "search_image_query": "nuclear radius formula graph",
+              "search_video_query": "animated short video nuclear size and density",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  125
+                ],
+                "range": [
+                  0,
+                  6
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      125,
+                      5.059555556
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Mass-Energy Equivalence (1 u = 931.5 MeV ÷ c²)",
+              "diagram_title": "Mass to Energy Conversion Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Unit | Kilogram Equivalent | Energy Equivalent in MeV. Rows: 1 atomic mass unit u, Electron rest mass, Proton rest mass, Neutron rest mass.",
+              "what_to_explain": "Keep this conversion factor memorized: exactly one atomic mass unit equals 931.5 MeV of locked-up binding energy.",
+              "timing_and_cue": "Step 3: Reference standard conversion values",
+              "easy_analogy": "Converting paper currency into foreign coins through a fixed bank exchange rate.",
+              "search_image_query": "mass energy equivalence formula",
+              "search_video_query": "animated short video einstein mass energy relation"
+            },
+            {
+              "concept_title": "Mass Defect and Binding Energy per Nucleon",
+              "diagram_title": "Binding Energy per Nucleon Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Graph of Binding Energy per nucleon versus Mass Number A, peaking sharply around iron at 8.8 MeV per nucleon.",
+              "what_to_explain": "See how the curve rises rapidly, peaks near Iron-56, and slowly slopes downward for heavier uranium nuclei.",
+              "timing_and_cue": "Step 4: Explain stability peak at Iron",
+              "easy_analogy": "Like group harmony; moderate-sized teams work most efficiently, while overly large committees become unstable.",
+              "search_image_query": "binding energy per nucleon curve",
+              "search_video_query": "animated short video binding energy curve",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  240
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      56,
+                      8.8
+                    ]
+                  },
+                  {
+                    "from": [
+                      56,
+                      8.8
+                    ],
+                    "to": [
+                      240,
+                      7.6
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Nuclear Force and Nuclear Energy (Fission and Fusion)",
+          "description": "Covers the nature and saturation of the nuclear force, Q-value of nuclear reactions, controlled nuclear fission, and thermonuclear fusion in stars. Emphasises board-level conceptual reasoning and Q-value numericals.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Characteristics of Nuclear Force and Potential Energy Curve",
+            "Q-value of a Nuclear Reaction",
+            "Nuclear Fission and Chain Reaction",
+            "Nuclear Fusion and Stellar Energy"
+          ],
+          "subtopics": [
+            "13.5 Nuclear Force",
+            "13.7 Nuclear Energy"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Nuclear Force",
+              "definition": "The strong, short-ranged, charge-independent attractive force that binds protons and neutrons together inside the nucleus, turning strongly repulsive below ~0.8 fm.",
+              "si_units": "N"
+            },
+            {
+              "concept": "Q-value of a Nuclear Reaction",
+              "definition": "The energy released or absorbed in a nuclear reaction, given by Q = [m_reactants − m_products]c².",
+              "si_units": "MeV or J"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing Q = m_products − m_reactants (which flips the sign of exothermic vs endothermic reactions).",
+            "Assuming mass-energy conversion occurs only in nuclear reactions and not in chemical reactions (in chemical reactions it is simply too tiny to measure)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 13.4",
+              "problem": "Answer the following questions: (a) Are the equations of nuclear reactions balanced in the sense a chemical equation is? If not, in what sense are they balanced on both sides? (b) If both the number of protons and the number of neutrons are conserved in each nuclear reaction, in what way is mass converted into energy? (c) A general impression exists that mass-energy interconversion takes place only in nuclear reaction and never in chemical reaction. This is strictly speaking, incorrect. Explain.",
+              "given": "Conceptual board reasoning on conservation laws and mass-energy equivalence",
+              "formula": "ΔE = Δm c²",
+              "substitution": "Binding energy differences change rest mass even when nucleon counts are conserved",
+              "calculation": "(a) Elements transmute, so atom count is not conserved, but total proton number Z and neutron number N (charge and nucleon number A) are conserved. (b) Different nuclei have different binding energies per nucleon; the difference in total binding energy appears as Δm = ΔE ÷ c². (c) Chemical reactions also involve Δm = ΔE ÷ c², but since ΔE is in eV rather than MeV, Δm is ~10⁶ times smaller and negligible.",
+              "finalAnswer": "(a) Conserved in Z and N; (b) Binding energy difference changes rest mass; (c) Occurs in chemical reactions too, though negligibly small.",
+              "unit": "Conceptual",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Chemical vs Nuclear reactions (conserved quantities, energy scale eV vs MeV, measurable mass defect)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 13.5(i)",
+              "problem": "Determine from the given data the Q-value of the reaction ²₁H + ²₁H → ³₁H + ¹₁H and state whether the reaction is exothermic or endothermic. Given: m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u, m(¹₁H) = 1.007825 u.",
+              "given": "m(²₁H) = 2.014102 u; m(³₁H) = 3.016049 u; m(¹₁H) = 1.007825 u; 1 u = 931.5 MeV ÷ c²",
+              "formula": "Q = [2m(²₁H) − m(³₁H) − m(¹₁H)] × 931.5 MeV",
+              "substitution": "Q = [2(2.014102) − (3.016049 + 1.007825)] × 931.5",
+              "calculation": "Reactant mass = 4.028204 u; Product mass = 4.023874 u; Δm = 0.004330 u; Q = 0.004330 × 931.5 = +4.033 MeV (Q > 0 ⇒ exothermic)",
+              "finalAnswer": "+4.03 MeV (Exothermic)",
+              "unit": "MeV",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Q-value balance sheet: Reactants (4.028204 u) − Products (4.023874 u) = +0.004330 u → +4.03 MeV."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Sketch the plot of potential energy of a pair of nucleons as a function of their separation and mark r₀ ≈ 0.8 fm.",
+            "Why does nuclear fusion require extremely high temperatures (about 10⁷ K)?",
+            "Explain the role of a moderator and control rods in a nuclear fission reactor.",
+            "Why is the binding energy per nucleon of ⁴₂He unusually high compared to its neighbours?"
+          ],
+          "success_criteria": "Students can sketch the nuclear force potential energy curve, calculate reaction Q-values, and distinguish nuclear fission from nuclear fusion.",
+          "easy_intuition": {
+            "everyday_hook": "Think of nuclear force like a powerful spring-loaded industrial velcro that grabs neighboring nucleons fiercely at ultra-short range but lets go completely if pulled apart.",
+            "simple_rule_of_thumb": "Nuclear force is short-range, charge-independent, and overwhelmingly attractive, while fission and fusion release binding energy by moving toward iron.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Characteristics of Nuclear Force and Potential Energy Curve",
+              "diagram_title": "Nuclear Potential Energy vs Separation Distance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Potential energy well curve dipping to minimum negative value at 0.8 fm separation distance.",
+              "what_to_explain": "At distances below 0.8 fm the force becomes repulsive, preventing nucleons from collapsing into each other.",
+              "timing_and_cue": "Step 1: Sketch potential well and dip",
+              "easy_analogy": "Like two magnets pushed together against repulsive forces until locked in a stable magnetic groove.",
+              "search_image_query": "nuclear force potential energy curve",
+              "search_video_query": "animated short video nuclear force characteristics",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  -60,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      0.8,
+                      -50
+                    ]
+                  },
+                  {
+                    "from": [
+                      0.8,
+                      -50
+                    ],
+                    "to": [
+                      4,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Q-value of a Nuclear Reaction",
+              "diagram_title": "Q-Value Energy Balance Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Total Initial Mass M_i\"] --> B[\"Total Final Mass M_f\"]\n  B --> C{\"Q = (M_i - M_f)c²\"}\n  C -->|Q > 0| D[\"Exoergic: Energy Released\"]\n  C -->|Q < 0| E[\"Endoergic: Energy Absorbed\"]",
+              "what_to_explain": "If reactant mass exceeds product mass, the missing mass converts directly into kinetic energy Q.",
+              "timing_and_cue": "Step 2: Balance initial and final masses",
+              "easy_analogy": "Like a chemical shop billing transaction where mass discount translates directly into cash rebate.",
+              "search_image_query": "q value nuclear reaction formula",
+              "search_video_query": "animated short video q value of nuclear reaction"
+            },
+            {
+              "concept_title": "Nuclear Fission and Chain Reaction",
+              "diagram_title": "Uranium Fission Chain Reaction Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Slow Neutron + U-235\"] --> B[\"Unstable U-236 Compound\"]\n  B --> C[\"Fission Fragments Ba + Kr\"]\n  C --> D[\"3 Fast Neutrons Released\"]\n  D --> E[\"Moderator Slows Neutrons for Chain Reaction\"]",
+              "what_to_explain": "A single thermal neutron triggers uranium splitting, releasing three fresh neutrons to sustain the avalanche chain reaction.",
+              "timing_and_cue": "Step 3: Trace neutron multiplication path",
+              "easy_analogy": "Like falling dominoes or firecrackers igniting adjacent sparklers in a line.",
+              "search_image_query": "nuclear fission chain reaction diagram",
+              "search_video_query": "animated short video nuclear fission chain reaction"
+            },
+            {
+              "concept_title": "Nuclear Fusion and Stellar Energy",
+              "diagram_title": "Proton-Proton Fusion Cycle in Stars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"1H + 1H\"] --> B[\"2H + positron + neutrino\"]\n  B[\"2H + 1H\"] --> C[\"3He + photon\"]\n  C[\"3He + 3He\"] --> D[\"4He + 2 1H + Energy\"]",
+              "what_to_explain": "Four hydrogen protons fuse under extreme stellar temperatures to form one stable helium nucleus, powering our Sun.",
+              "timing_and_cue": "Step 4: Show stellar energy generation steps",
+              "easy_analogy": "Like small campfire sticks fusing together to generate massive blazing bonfire heat.",
+              "search_image_query": "proton proton fusion cycle sun",
+              "search_video_query": "animated short video stellar nuclear fusion"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

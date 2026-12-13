@@ -123,7 +123,8 @@
               "Two causes + Concave lens correction"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"The Human Eye and Colourful World\"] --> B[\"Session 1: Human Eye & Defects\"]\n  A --> C[\"Session 2: Prism & Scattering\"]\n  B --> B1[\"Anatomy & Accommodation\"]\n  B --> B2[\"Myopia, Hypermetropia, Presbyopia\"]\n  B --> B3[\"Corrective Lens Numericals\"]\n  C --> C1[\"Prism Deviation & Dispersion\"]\n  C --> C2[\"Rainbow & Atmospheric Refraction\"]\n  C --> C3[\"Tyndall Effect & Scattering\"]"
       },
       "modules": [
         {
@@ -196,7 +197,11 @@
               "search_image_query": "human eye labeled diagram NCERT figure 10.1",
               "search_video_query": "human eye structure and power of accommodation animation",
               "diagram_type": "image",
-              "what_to_make": "Clean labeled cross-section of Fig. 10.1 showing Cornea, Aqueous humour, Iris, Pupil, Crystalline lens, Ciliary muscles, Vitreous humour, Retina, and Optic nerve."
+              "what_to_make": "Clean labeled cross-section of Fig. 10.1 showing Cornea, Aqueous humour, Iris, Pupil, Crystalline lens, Ciliary muscles, Vitreous humour, Retina, and Optic nerve.",
+              "diagram_title": "Human Eye Anatomy & Accommodation",
+              "what_to_explain": "Notice how the ciliary muscles contract to make the lens thick for nearby objects and relax to make it thin for distant objects.",
+              "timing_and_cue": "Step 1: Point to the lens and ciliary muscles before discussing accommodation.",
+              "easy_analogy": "Autofocus camera lens adjusting its distance automatically."
             },
             {
               "concept_title": "Myopia vs Hypermetropia vs Presbyopia (Causes, Ray Diagrams & Corrections)",
@@ -204,9 +209,62 @@
               "search_image_query": "myopia hypermetropia presbyopia comparison table class 10",
               "search_video_query": "defects of vision myopia hypermetropia correction ray diagrams",
               "diagram_type": "table",
-              "what_to_make": "3-row comparison table (Myopia, Hypermetropia, Presbyopia) with columns: Common Name, Image Forms Where?, Two Biological Causes, Corrective Lens & Sign of Power, Lens-Formula Setup (u, v)."
+              "what_to_make": "3-row comparison table (Myopia, Hypermetropia, Presbyopia) with columns: Common Name, Image Forms Where?, Two Biological Causes, Corrective Lens & Sign of Power, Lens-Formula Setup (u, v).",
+              "diagram_title": "Defects of Vision Comparison Table",
+              "what_to_explain": "Compare how myopia focuses light in front of the retina, requiring a diverging lens, whereas hypermetropia focuses light behind it.",
+              "timing_and_cue": "Step 2: Compare table rows side by side to avoid confusion during board exam questions.",
+              "easy_analogy": "Spectacles acting like custom corrective prescription glasses for a mismatched camera sensor."
+            },
+            {
+              "concept_title": "Corrective Lens Power Numericals (u, v Sign Convention)",
+              "diagram_title": "Lens Formula Sign Convention Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical graph",
+              "what_to_make": "Graph illustrating object and image distances using lens formula sign conventions.",
+              "what_to_explain": "We plug the far point or near point into v while setting u to infinity or standard 25 cm, keeping lens power P equal to 1/f in meters.",
+              "timing_and_cue": "Step 3: Solve numericals step-by-step applying proper sign rules.",
+              "easy_analogy": "Calculating exact power rating needed like a medical prescription ticket.",
+              "search_image_query": "lens formula sign convention graph",
+              "search_video_query": "animated short video corrective lens power numericals class 10",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      -4
+                    ],
+                    "to": [
+                      0,
+                      4
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of the human eye's ciliary muscles like the autofocus ring of a DSLR camera adjusting a glass lens depending on whether you are reading a close-up WhatsApp message or gazing at a distant traffic board. Just like an optical zoom lens shifts to keep pictures sharp, your eye lens automatically changes its focal length so images land perfectly on your retinal screen.",
+            "simple_rule_of_thumb": "Myopia needs a Concave lens to push rays back, while Hypermetropia needs a Convex lens to pull rays forward.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -291,9 +349,42 @@
               "search_image_query": "refraction and dispersion through glass prism NCERT figure 10.4 10.5",
               "search_video_query": "dispersion of light through prism and rainbow class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 10.4 labeled glass prism ABC showing incident ray PE, normals NN' and MM', refracted ray EF, emergent ray FS, and dotted intersection G marking Angle of Deviation ∠D, alongside Fig. 10.6 inverted-prism recombination."
+              "what_to_make": "Draw Fig. 10.4 labeled glass prism ABC showing incident ray PE, normals NN' and MM', refracted ray EF, emergent ray FS, and dotted intersection G marking Angle of Deviation ∠D, alongside Fig. 10.6 inverted-prism recombination.",
+              "diagram_title": "Prism Refraction and Dispersion Flow",
+              "what_to_explain": "Notice how the first prism spreads white light into VIBGYOR, and the second inverted prism bends the colors back together into white light.",
+              "timing_and_cue": "Step 1: Trace the path from incident ray to emergent ray and deviation angle D.",
+              "easy_analogy": "Prism acting like an optical music mixer separating audio tracks and recombining them."
+            },
+            {
+              "concept_title": "Rainbow Formation & Atmospheric Refraction Phenomena",
+              "diagram_title": "Rainbow Formation Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Sunlight enters Raindrop\"] --> B[\"Refraction & Dispersion\"]\nB --> C[\"Internal Reflection inside Drop\"]\nC --> D[\"Refraction exiting Drop into Observer Eye\"]",
+              "what_to_explain": "Water droplets act as tiny spherical prisms performing refraction, dispersion, and total internal reflection simultaneously.",
+              "timing_and_cue": "Step 2: Highlight internal reflection and dispersion inside the spherical water droplet.",
+              "easy_analogy": "Millions of microscopic raindrops acting as a massive stadium light show.",
+              "search_image_query": "rainbow formation raindrops internal reflection",
+              "search_video_query": "animated short video rainbow formation physics class 10"
+            },
+            {
+              "concept_title": "Tyndall Effect & Wavelength-Dependent Scattering (Blue Sky & Red Signals)",
+              "diagram_title": "Tyndall Scattering Diagram",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg schematic",
+              "what_to_make": "Schematic beam of light passing through colloidal smoke or water mist particles showing blue scattered light sideways.",
+              "what_to_explain": "Shorter blue wavelengths scatter much more easily off fine atmospheric molecules, leaving red wavelengths to travel straight through.",
+              "timing_and_cue": "Step 3: Connect particle size with wavelength scattering efficiency.",
+              "easy_analogy": "Dust motes dancing and glowing in a sunbeam streaming through a dusty window.",
+              "search_image_query": "tyndall effect scattering of light blue sky",
+              "search_video_query": "animated short video tyndall effect and scattering of light"
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine shining a torch through a prism-like crystal chandelier hanging in your living room, splitting plain white light into a rainbow of vibrant colors across your white walls. Just like that glass prism, atmospheric water droplets act like tiny prisms splitting sunlight after a sudden monsoon shower to paint a brilliant rainbow.",
+            "simple_rule_of_thumb": "Violet bends the most because of shorter wavelength; Red bends the least because of longer wavelength.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

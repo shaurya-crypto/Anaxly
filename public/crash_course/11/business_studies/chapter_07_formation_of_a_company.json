@@ -25,7 +25,11 @@
           "Capital Subscription & 90% Minimum Subscription",
           "Prospectus vs Statement in Lieu of Prospectus"
         ],
-        "summary_60s": "Forming a company involves three legal stages: (1) Promotion—conceiving a business idea, running technical, financial, and economic feasibility studies, getting ROC name approval (3 priority names), fixing MOA signatories, appointing professionals, and preparing MOA, AOA, directors' consent, agreement, and statutory declaration; (2) Incorporation—filing documents and fees with the Registrar of Companies (ROC) to receive the Certificate of Incorporation (company's birth certificate and conclusive evidence of legal existence) along with a Corporate Identity Number (CIN); and (3) Capital Subscription (required for public companies raising public funds)—obtaining SEBI approval, filing a prospectus (or statement in lieu of prospectus at least 3 days before allotment), appointing bankers/brokers/underwriters, securing 90% minimum subscription, applying to a stock exchange (permission within 10 weeks, else refund within 8 days), and filing Return of Allotment within 30 days. Both public and private companies must obtain the Certificate for Commencement of Business within 180 days of incorporation. Private companies skip prospectus and minimum subscription formalities.",
+        "summary_60s": [
+          "Forming a company involves three legal stages: (1) Promotion—conceiving a business idea, running technical, financial, and economic feasibility studies, getting ROC name approval (3 priority names), fixing MOA signatories, appointing professionals, and preparing MOA, AOA, directors' consent, agreement, and statutory declaration; (2) Incorporation—filing documents and fees with the Registrar of Companies (ROC) to receive the Certificate of Incorporation (company's birth certificate and conclusive evidence of legal existence) along with a Corporate Identity Number (CIN); and (3) Capital Subscription (required for public companies raising public funds)—obtaining SEBI approval, filing a prospectus (or statement in lieu of prospectus at least 3 days before allotment), appointing bankers/brokers/underwriters, securing 90% minimum subscription, applying to a stock exchange (permission within 10 weeks, else refund within 8 days), and filing Return of Allotment within 30 days.",
+          "Both public and private companies must obtain the Certificate for Commencement of Business within 180 days of incorporation.",
+          "Private companies skip prospectus and minimum subscription formalities."
+        ],
         "exam_blitz_questions": [
           {
             "question": "Distinguish between Memorandum of Association (MOA) and Articles of Association (AOA) on any four bases.",
@@ -82,7 +86,8 @@
               "Time limit: At least 3 days before the allotment of shares (followed by Return of Allotment within 30 days after allotment)."
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Formation of a Company\"] --> B[\"Stage 1: Promotion\"]\n  A --> C[\"Stage 2: Incorporation\"]\n  A --> D[\"Stage 3: Capital Subscription\"]\n  B --> B1[\"Feasibility & Name Approval\"]\n  B --> B2[\"Drafting MOA & AOA\"]\n  C --> C1[\"Filing 8 Documents\"]\n  C --> C2[\"Certificate of Incorporation & CIN\"]\n  D --> D1[\"SEBI Approval & Prospectus\"]\n  D --> D2[\"90% Minimum Subscription\"]\n  D --> D3[\"Stock Listing & Allotment\"]"
       },
       "modules": [
         {
@@ -300,6 +305,109 @@
             "I can distinguish between technical, financial, and economic feasibility studies using NCERT examples.",
             "I can explain the fiduciary position of promoters, secret profit remedies, and remuneration rules.",
             "I can list and explain all 6 clauses of the Memorandum of Association and contrast MOA with AOA."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine starting a neighborhood cloud kitchen; before cooking a single biryani, you must register your brand name at the municipal office and draft a partnership deed so everyone knows who owns the ovens. Similarly, company formation is like laying down the ironclad legal blueprint before welcoming your first customer into the restaurant.",
+            "simple_rule_of_thumb": "Public companies need 3 stages (Promotion, Incorporation, Capital Subscription), while private companies skip capital subscription and start trading within 180 days.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": {
+                "concept": "Three Stages of Company Formation",
+                "summary": "(i) Promotion, (ii) Incorporation, and (iii) Capital Subscription. A private company completes only Promotion and Incorporation (and obtains Certificate for Commencement of Business within 180 days), whereas a public company raising public funds must complete all three stages.",
+                "pdf_page": 3
+              },
+              "diagram_title": "The Three Legal Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Promotion Stage\"] --> B[\"Incorporation Stage\"]\n  B --> C[\"Capital Subscription Stage\"]\n  C --> D[\"Certificate for Commencement of Business\"]",
+              "what_to_explain": "Notice how private companies stop right after the second stage, whereas public companies must climb all the way through capital subscription.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like building a house: foundation digging is promotion, raising walls and roof is incorporation, and interior furnishing is capital subscription.",
+              "search_image_query": "company formation flowchart stages",
+              "search_video_query": "animated short video company formation stages"
+            },
+            {
+              "concept_title": {
+                "concept": "Promoter (Section 69, Companies Act, 2013)",
+                "summary": "A person named as promoter in a prospectus or annual return (Section 92), or having direct/indirect control over company affairs, or on whose advice/directions the Board is accustomed to act (excluding persons acting merely in a professional capacity).",
+                "pdf_page": 4
+              },
+              "diagram_title": "Who is a Promoter?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Promoter))\n    Named in Prospectus\n    Direct or Indirect Control\n    Board Acts on Advice\n    Excludes Professionals (CA, Lawyer)",
+              "what_to_explain": "A promoter is the master architect of the enterprise, but hired chartered accountants or lawyers acting professionally are never counted as promoters.",
+              "timing_and_cue": "Step 2: Point out the legal boundaries of a promoter",
+              "easy_analogy": "Like a movie producer who scouts the script, hires the director, and arranges finance before the cameras roll.",
+              "search_image_query": "corporate promoter business role",
+              "search_video_query": "animated short video company promoter role"
+            },
+            {
+              "concept_title": {
+                "concept": "Six Functions of a Promoter",
+                "summary": "(i) Identification of business opportunity, (ii) Feasibility studies (technical, financial, economic), (iii) Name approval (3 names in priority via INC1), (iv) Fixing up signatories to MOA, (v) Appointment of professionals, and (vi) Preparation of necessary documents.",
+                "pdf_page": 4
+              },
+              "diagram_title": "Six Core Promotional Functions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"1. Idea\"] --> B[\"2. Feasibility\"]\n  B --> C[\"3. Name INC1\"]\n  C --> D[\"4. MOA Signatories\"]\n  D --> E[\"5. Experts\"]\n  E --> F[\"6. Documents\"]",
+              "what_to_explain": "We walk through these six steps sequentially, starting from spotting a business gap up to freezing the formal incorporation paperwork.",
+              "timing_and_cue": "Step 3: List out the sequence on the board",
+              "easy_analogy": "Like launching a new tech app: market research, naming rights, founding team pacts, hiring coders, and final submission to Google Play.",
+              "search_image_query": "business promoter functions flowchart",
+              "search_video_query": "animated short video promoter functions"
+            },
+            {
+              "concept_title": {
+                "concept": "Legal Position of Promoters",
+                "summary": "Neither agents nor trustees of the unformed company; they hold a fiduciary position prohibiting secret profits and remain personally liable for pre-incorporation contracts unless fresh contracts are entered into post-incorporation.",
+                "pdf_page": 10
+              },
+              "diagram_title": "Fiduciary Duties and Liabilities",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table: Promoter Legal Status | Detail\nStatus | Neither Agent nor Trustee; Holds Fiduciary Position\nSecret Profits | Strictly Prohibited; Must Disclose All Gains\nPre-incorporation Contracts | Personally Liable Unless Re-contracted Post-incorporation",
+              "what_to_explain": "Promoters stand in a fiduciary position of absolute trust, meaning any secret profit made behind the company's back must be surrendered.",
+              "timing_and_cue": "Step 4: Contrast agents versus fiduciary duty",
+              "easy_analogy": "Like a sports agent negotiating player contracts; they cannot accept under-the-table bribes without telling the club.",
+              "search_image_query": "legal liability business contract",
+              "search_video_query": "animated short video promoter legal position"
+            },
+            {
+              "concept_title": {
+                "concept": "Memorandum of Association (MOA) — 6 Clauses",
+                "summary": "Charter/main document (Section 2(56)) defining company objectives and relationship with outsiders via 6 clauses: Name, Registered Office, Objects, Liability, Capital, and Association/Subscription (plus 7th & 8th clauses for One Person Company in Table A).",
+                "pdf_page": 6
+              },
+              "diagram_title": "The Six Clauses of MOA",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  MOA[\"MOA Charter Document\"]\n  MOA --> C1[\"1. Name Clause\"]\n  MOA --> C2[\"2. Registered Office Clause\"]\n  MOA --> C3[\"3. Objects Clause\"]\n  MOA --> C4[\"4. Liability Clause\"]\n  MOA --> C5[\"5. Capital Clause\"]\n  MOA --> C6[\"6. Association Clause\"]",
+              "what_to_explain": "The MOA is the supreme external charter; anything done outside the Objects Clause is ultra vires and utterly void.",
+              "timing_and_cue": "Step 5: Sketch the outer constitutional boundary of the firm",
+              "easy_analogy": "Like the constitution of a sovereign nation; government organs cannot pass laws that violate the fundamental articles.",
+              "search_image_query": "memorandum of association clauses chart",
+              "search_video_query": "animated short video memorandum of association"
+            },
+            {
+              "concept_title": {
+                "concept": "Articles of Association (AOA)",
+                "summary": "Rules of internal management (Section 2(5)), subsidiary to MOA and Companies Act, defining member-company relations. Public companies may adopt model Table F instead of drafting custom AOA.",
+                "pdf_page": 8
+              },
+              "diagram_title": "Articles of Association Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((AOA))\n    Internal Management\n    Share Calls & Forfeiture\n    Voting Rights & Meetings\n    Dividend & Winding Up\n    Subsidiary to MOA",
+              "what_to_explain": "While MOA dictates how the company deals with the outside world, AOA dictates the family rules among members and directors inside.",
+              "timing_and_cue": "Step 6: Differentiate internal bylaws from external charter",
+              "easy_analogy": "Like residential apartment society bylaws governing parking slots and maintenance dues, subsidiary to municipal laws.",
+              "search_image_query": "articles of association internal management",
+              "search_video_query": "animated short video articles of association"
+            }
           ]
         },
         {
@@ -541,6 +649,109 @@
             "I can distinguish between Preliminary Contracts and Provisional Contracts.",
             "I can trace all 6 steps of Capital Subscription and compute 90% minimum subscription and refund timelines.",
             "I can compare Memorandum of Association and Articles of Association across all 5 NCERT bases."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Getting a Certificate of Incorporation is like getting your birth certificate issued by the government registry; your company is now a living legal person that can sue and be sued in its own name. For public firms collecting money from thousands of strangers, capital subscription is like passing stringent RBI security audits before opening public bank lockers.",
+            "simple_rule_of_thumb": "Certificate of Incorporation is conclusive evidence of legal birth, and 90% minimum subscription is mandatory to prevent public fraud.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": {
+                "concept": "Certificate of Incorporation & CIN",
+                "summary": "Issued by the ROC after verifying 8 registration documents; acts as the company's birth certificate and conclusive evidence of legal existence. Since November 1, 2000, ROC allots a Corporate Identity Number (CIN).",
+                "pdf_page": 11
+              },
+              "diagram_title": "Birth Certificate of the Company",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Submit 8 Documents & Fees\"] --> B[\"Registrar Scrutinizes\"]\n  B --> C[\"Certificate Issued\"]\n  C --> D[\"Legal Birth & CIN Allotted\"]",
+              "what_to_explain": "Once printed, the date on the certificate is the legal birthday of the company, and even forged signatures on documents cannot invalidate its existence once granted.",
+              "timing_and_cue": "Step 1: Highlight conclusive evidence rule",
+              "easy_analogy": "Like a birth certificate issued by the registrar of births; once registered, legal personhood is permanently established.",
+              "search_image_query": "certificate of incorporation document sample",
+              "search_video_query": "animated short video certificate of incorporation"
+            },
+            {
+              "concept_title": {
+                "concept": "Director Identification Number (DIN)",
+                "summary": "Mandatory unique number allotted by the Central Government within 1 month of application to every individual intending to be a director; no person can hold more than one DIN.",
+                "pdf_page": 12
+              },
+              "diagram_title": "Unique Director ID",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "box_diagram",
+              "what_to_make": "Central Government Portal -> Application within 1 month -> Unique DIN Allotted (Max 1 per person)",
+              "what_to_explain": "Every director must possess one and only one DIN across all corporate boards in India.",
+              "timing_and_cue": "Step 2: Emphasize the 1-month window and single DIN rule",
+              "easy_analogy": "Like a permanent Aadhaar card for company directors to prevent financial fraud across multiple shell companies.",
+              "search_image_query": "director identification number din",
+              "search_video_query": "animated short video director identification number"
+            },
+            {
+              "concept_title": {
+                "concept": "Preliminary vs Provisional Contracts",
+                "summary": "Preliminary (pre-incorporation) contracts are signed before incorporation, are not binding on the company, cannot be ratified, and leave promoters personally liable. Provisional contracts are signed after incorporation but before commencement of business.",
+                "pdf_page": 19
+              },
+              "diagram_title": "Timing of Contracts",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table: Contract Type | Timing | Binding Effect\nPreliminary | Before Incorporation | Not Binding; Promoters Personally Liable\nProvisional | After Incorporation, Before Commencement | Binding Once Business Commencement Certificate Obtained",
+              "what_to_explain": "Pre-incorporation contracts cannot be ratified by the company later; fresh contracts must be signed post-incorporation.",
+              "timing_and_cue": "Step 3: Contrast pre-incorporation versus post-incorporation liabilities",
+              "easy_analogy": "Like booking banquet hall catering before your wedding registration versus booking it after legal marriage.",
+              "search_image_query": "business contract legal agreement",
+              "search_video_query": "animated short video preliminary vs provisional contracts"
+            },
+            {
+              "concept_title": {
+                "concept": "Certificate for Commencement of Business",
+                "summary": "Mandatory for both public and private companies within 180 days of incorporation before starting business operations.",
+                "pdf_page": 12
+              },
+              "diagram_title": "Green Light for Trading",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "box_diagram",
+              "what_to_make": "Incorporation -> 180 Days Deadline -> Certificate for Commencement of Business -> Commercial Operations Begin",
+              "what_to_explain": "Both public and private companies must secure this certificate within 180 days of incorporation before launching business operations.",
+              "timing_and_cue": "Step 4: Stress the 180-day compliance timeline",
+              "easy_analogy": "Like getting a restaurant fire and health safety clearance after shop setup but before opening doors to diners.",
+              "search_image_query": "business commencement certificate",
+              "search_video_query": "animated short video certificate for commencement of business"
+            },
+            {
+              "concept_title": {
+                "concept": "Capital Subscription (6 Steps)",
+                "summary": "(i) SEBI approval, (ii) Filing Prospectus (or Statement in Lieu of Prospectus ≥ 3 days before allotment), (iii) Appointing bankers, brokers, and underwriters, (iv) Receiving 90% Minimum Subscription, (v) Applying to Stock Exchange (permission within 10 weeks, else refund in 8 days), (vi) Allotment of shares and filing Return of Allotment within 30 days.",
+                "pdf_page": 13
+              },
+              "diagram_title": "Six Steps of Capital Subscription",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  S1[\"1. SEBI Approval\"]\n  S1 --> S2[\"2. Prospectus / Statement\"]\n  S2 --> S3[\"3. Bankers & Underwriters\"]\n  S3 --> S4[\"4. 90% Minimum Subscription\"]\n  S4 --> S5[\"5. Stock Exchange Listing\"]\n  S5 --> S6[\"6. Allotment & Return within 30 Days\"]",
+              "what_to_explain": "If 90% minimum subscription is not reached, all application money must be refunded within 8 days to protect public investors.",
+              "timing_and_cue": "Step 5: Detail the strict SEBI safeguards and timelines",
+              "easy_analogy": "Like crowdfunding a film project where if you fail to raise 90% of your budget, every donor gets their money back automatically.",
+              "search_image_query": "capital subscription public company flowchart",
+              "search_video_query": "animated short video capital subscription steps"
+            },
+            {
+              "concept_title": {
+                "concept": "MOA vs AOA Comparison",
+                "summary": "Compared on 5 bases: Objectives, Position, Relationship, Validity (ultra vires MOA cannot be ratified; beyond AOA can be ratified if within MOA), and Necessity (MOA compulsory for all; public company may adopt Table F instead of custom AOA).",
+                "pdf_page": 14
+              },
+              "diagram_title": "MOA vs AOA Master Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table: Basis | Memorandum of Association (MOA) | Articles of Association (AOA)\nObjectives | Defines fundamental objects and external limits | Governs internal management and bylaws\nRelationship | Defines company relation with outsiders | Defines member-company internal relations\nValidity | Ultra vires acts cannot be ratified | Acts beyond AOA can be ratified if within MOA\nNecessity | Compulsory for all companies | Compulsory for unlimited/private; public can adopt Table F",
+              "what_to_explain": "Memorandum is the supreme external perimeter, while Articles are the internal gear system.",
+              "timing_and_cue": "Step 6: Summarize the 5 key comparison pillars",
+              "easy_analogy": "Like national Constitution (MOA) versus municipal traffic regulations (AOA).",
+              "search_image_query": "memorandum vs articles of association comparison table",
+              "search_video_query": "animated short video moa vs aoa difference"
+            }
           ]
         }
       ]

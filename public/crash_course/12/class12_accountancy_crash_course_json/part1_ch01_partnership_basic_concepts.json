@@ -1,0 +1,1016 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Accounting for Partnership: Basic Concepts",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 10,
+        "high_yield_tags": [
+          "Indian Partnership Act 1932",
+          "Fixed vs Fluctuating Capital",
+          "Profit and Loss Appropriation Account",
+          "Interest on Capital and Drawings",
+          "Guarantee of Profit",
+          "Past Adjustments"
+        ],
+        "summary_60s": [
+          "Partnership is defined under Section 4 of the Indian Partnership Act, 1932; minimum partners is 2 and maximum is 50 (Section 464 of Companies Act, 2013).",
+          "In the absence of a Partnership Deed, profits and losses are shared equally, interest on partner's loan is 6% p.a., and no interest on capital, interest on drawings, or partner's salary/commission is allowed.",
+          "Under the Fixed Capital Method, two accounts (Capital Account and Current Account) are maintained; under the Fluctuating Capital Method (default when no instruction is given), all adjustments go into one Capital Account.",
+          "Profit and Loss Appropriation Account is an extension of Profit and Loss Account; charges against profit (interest on partner's loan, rent to partner, manager's commission) are debited to P&L Account before appropriation.",
+          "Interest on Drawings for fixed monthly withdrawals is calculated for 6.5 months (beginning), 6 months (middle), or 5.5 months (end); for quarterly withdrawals, 7.5 months (beginning) or 4.5 months (end); and 6 months if dates are unspecified.",
+          "For Guarantee of Profit, any deficiency in the guaranteed partner's share is borne by the guaranteeing partner(s) in the agreed ratio; for Past Adjustments, pass a single adjustment entry using an analytical statement showing net effect."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If the Partnership Deed is silent, what rate of interest is allowed on a partner's loan to the firm, and is it a charge or an appropriation?",
+            "answer": "6% per annum. It is a charge against profit, so it is payable even if the firm incurs a loss and is debited to the Profit and Loss Account.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 6% p.a.; 0.5 mark for stating it is a charge against profit."
+          },
+          {
+            "question": "What is the maximum number of partners permitted in a partnership firm as prescribed by the Central Government under Section 464 of the Companies Act, 2013?",
+            "answer": "50 partners (though Section 464 empowers the Central Government to prescribe up to 100, it has prescribed 50).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating 50 partners."
+          },
+          {
+            "question": "A partner withdraws ₹5,000 at the end of every quarter throughout the financial year. For how many months will interest on drawings be calculated on the total drawings of ₹20,000?",
+            "answer": "4.5 months (Average Period = (9 + 0) ÷ 2 = 4.5 months).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for 4.5 months (4½ months)."
+          },
+          {
+            "question": "Under which method of maintaining capital accounts can a partner's Capital Account show a debit balance, and which method is used when instructions are silent?",
+            "answer": "Fluctuating Capital Method. In the absence of any instruction, the Fluctuating Capital Method is followed.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for Fluctuating Capital Method; 0.5 mark for default rule."
+          },
+          {
+            "question": "If total interest on capital due to partners (₹28,000) exceeds the available net profit (₹14,000), how is the profit distributed?",
+            "answer": "Interest on capital is restricted to the available profit of ₹14,000 and distributed among the partners in the ratio of their interest on capital claims.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for stating restriction to available profit in the ratio of interest on capital."
+          },
+          {
+            "question": "Give the single adjusting journal entry if interest on drawings of ₹2,000 (A) and ₹1,000 (B) was omitted by equal partners under fixed capitals.",
+            "answer": "A's Current A/c Dr. ₹500; To B's Current A/c ₹500 (A should be debited ₹2,000 and credited ₹1,500 → net Dr. ₹500; B debited ₹1,000 and credited ₹1,500 → net Cr. ₹500).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for using Current A/c (fixed capitals); 0.5 mark for correct Dr./Cr. and ₹500."
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Class 12 Accountancy: Partnership Basic Concepts))"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Nature of Partnership, Partnership Deed & Indian Partnership Act, 1932",
+          "description": "Covers Nature of Partnership, Partnership Deed & Indian Partnership Act, 1932 from the CBSE Class 12 NCERT Accountancy textbook. Students master Define partnership under Section 4 of the Indian Partnership Act, 1932 and list its six essential features.; Explain the meaning, importance, and key contents of a Partnership Deed. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "1.1 Nature of Partnership & Essential Features — 1 — Section 4 of the Indian Partnership Act, 1932 defines partnership as the 'relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all'. Six essential features: (1) Two or more persons (minimum 2; maximum 50 as prescribed by Central Government under Section 464 of Companies Act, 2013), (2) Agreement (oral or written; written preferred to avoid disputes), (3) Business (lawful business for profit, not mere co-ownership or charity), (4) Mutual Agency (each partner is both principal and agent for other partners), (5) Sharing of Profit (sharing of loss is implied), and (6) Unlimited, joint and several liability of partners. — Mutual agency is the true test of partnership — if it is absent, there is no partnership.",
+            "1.2 Partnership Deed — 3 — A written document containing the terms of partnership agreement is called a Partnership Deed. It covers names/addresses of firm and partners, capital contributions, profit-sharing ratio, interest on capital/drawings/loan, salaries/commissions, accounting period, and rules for admission, retirement, death, or dissolution. Clauses can be altered with the consent of all partners. — A Partnership Deed is not legally compulsory (oral agreements are valid), but a written, stamped, and registered deed prevents disputes.",
+            "1.2.1 Provisions of Indian Partnership Act, 1932 (When Deed is Silent) — 4 — If the Partnership Deed is silent on specific accounting matters: (a) Profit-Sharing Ratio → Equal (irrespective of capital contributed); (b) Interest on Capital → Not allowed; (c) Interest on Drawings → Not charged; (d) Interest on Partner's Loan → 6% per annum (charge against profit); (e) Remuneration/Salary/Commission → Not allowed to any partner. Additionally, a partner must account to the firm for any private profit derived from firm property/connections or from a competing business. — Interest on Partner's Loan @ 6% p.a. is calculated for the exact time period from the date of loan to the closing date and is a charge against profit."
+          ],
+          "subtopics": [
+            "Define partnership under Section 4 of the Indian Partnership Act, 1932 and list its six essential features.",
+            "Explain the meaning, importance, and key contents of a Partnership Deed.",
+            "Apply the five accounting provisions of the Indian Partnership Act, 1932 when the Partnership Deed is silent.",
+            "Distinguish between charges against profit (interest on partner's loan, rent to partner) and appropriations of profit."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Maximum Number of Partners",
+              "definition": "{'name': 'Maximum Number of Partners', 'rule_or_formula': 'Minimum = 2; Maximum = 50 (prescribed by Central Government under Section 464, Companies Act, 2013; statutory ceiling 100)', 'pdf_page': 2}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Interest on Partner's Loan (Deed Silent)",
+              "definition": "{'name': \"Interest on Partner's Loan (Deed Silent)\", 'rule_or_formula': 'Interest on Loan = Loan Amount × (6 ÷ 100) × (Months ÷ 12)', 'pdf_page': 4}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Default Rules (Deed Silent)",
+              "definition": "{'name': 'Default Rules (Deed Silent)', 'rule_or_formula': \"Profit Sharing = Equal (1:1); Interest on Capital = Nil; Interest on Drawings = Nil; Partner's Salary or Commission = Nil; Interest on Partner's Loan = 6% p.a.\", 'pdf_page': 4}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to deduct 6% p.a. interest on partner's loan from Net Profit before preparing the Profit and Loss Appropriation Account.",
+            "Calculating interest on partner's loan for a full 12 months instead of the exact months from the loan date to March 31.",
+            "Allowing 6% p.a. interest on capital when the deed is silent (6% applies ONLY to partner's loan, NOT capital)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Test your Understanding – I (Q1)",
+              "pdf_page": 4,
+              "exact_heading": "Test your Understanding – I",
+              "problem": "Mohan and Shyam are partners in a firm. State whether the claim is valid if the partnership agreement is silent in the following matters: (i) Mohan is an active partner and wants a salary of ₹10,000 per year; (ii) Shyam advanced a loan to the firm and claims interest @ 10% p.a.; (iii) Mohan contributed ₹20,000 and Shyam ₹50,000 as capital, and Mohan wants equal share in profits; (iv) Shyam wants interest on capital to be credited @ 6% p.a.",
+              "given": "Partnership agreement is silent; Mohan's capital = ₹20,000; Shyam's capital = ₹50,000; Mohan's salary claim = ₹10,000 p.a.; Shyam's loan interest claim = 10% p.a.; Shyam's IOC claim = 6% p.a.",
+              "formula": "Apply Section 13 of the Indian Partnership Act, 1932: Profit-sharing = Equal; Remuneration = Nil; Interest on Capital = Nil; Interest on Partner's Loan = 6% p.a.",
+              "substitution": "(i) Salary claim ₹10,000 → No provision in deed; (ii) Loan interest 10% p.a. → Statutory rate is 6% p.a.; (iii) Equal profit share despite ₹20,000 vs ₹50,000 capital → Statutory rule is equal; (iv) IOC 6% p.a. → No provision in deed.",
+              "calculation": "(i) Invalid — no partner is entitled to salary/remuneration without an express agreement. (ii) Invalid — Shyam is entitled to 6% p.a., not 10% p.a. (iii) Valid — profits and losses are shared equally irrespective of capital contributed. (iv) Invalid — no interest on capital is allowed when the deed is silent.",
+              "finalAnswer": "(i) Invalid, (ii) Invalid (only 6% p.a. allowed), (iii) Valid, (iv) Invalid",
+              "unit": "Validity & Rule",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Statutory Provision",
+                  "y_label": "Rate or Share",
+                  "points": [
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      50
+                    ]
+                  ]
+                },
+                "svg_spec": "Summary card comparing Claimed vs Allowed under Indian Partnership Act 1932: Salary (₹10,000 → Nil), Loan Interest (10% → 6% p.a.), Profit Share (Equal → Valid), Interest on Capital (6% → Nil)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Numerical Questions (Q3)",
+              "pdf_page": 37,
+              "exact_heading": "Numerical Questions",
+              "problem": "Harshad and Dhiman are in partnership since April 01, 2019 without any partnership agreement. They contributed ₹4,00,000 and ₹1,00,000 respectively as capital. Harshad advanced a loan of ₹1,00,000 to the firm on October 01, 2019. Profit for the year ended March 31, 2020 was ₹1,80,000. Harshad claims 10% p.a. interest on capital and loan, and profits in capital ratio. Dhiman claims equal profits, ₹2,000 p.m. remuneration during Harshad's illness, and 6% p.a. interest on capital and loan. Settle the dispute and prepare Profit and Loss Appropriation Account.",
+              "given": "No partnership agreement; Harshad's capital = ₹4,00,000; Dhiman's capital = ₹1,00,000; Harshad's loan = ₹1,00,000 (on Oct 01, 2019 for 6 months); Net Profit before loan interest = ₹1,80,000.",
+              "formula": "Interest on Harshad's Loan = Loan × (6 ÷ 100) × (Months ÷ 12); Distributable Profit = Net Profit − Interest on Loan; Each Partner's Share = Distributable Profit ÷ 2",
+              "substitution": "Interest on Loan = ₹1,00,000 × (6 ÷ 100) × (6 ÷ 12); Distributable Profit = ₹1,80,000 − Interest on Loan",
+              "calculation": "1. Interest on Harshad's Loan = ₹1,00,000 × 0.06 × 0.5 = ₹3,000 (charge against profit). 2. No interest on capital (both 10% and 6% claims rejected) and no remuneration of ₹2,000 p.m. to Dhiman. 3. Net Profit transferred to P&L Appropriation A/c = ₹1,80,000 − ₹3,000 = ₹1,77,000. 4. Shared equally: Harshad = ₹1,77,000 ÷ 2 = ₹88,500; Dhiman = ₹1,77,000 ÷ 2 = ₹88,500.",
+              "finalAnswer": "Harshad's share of profit = ₹88,500; Dhiman's share of profit = ₹88,500 (plus ₹3,000 interest on Harshad's loan)",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Profit Share (₹)",
+                  "points": [
+                    [
+                      1,
+                      88500
+                    ],
+                    [
+                      2,
+                      88500
+                    ]
+                  ]
+                },
+                "svg_spec": "T-account for P&L Appropriation Account: Credit side shows Net Profit ₹1,77,000 (₹1,80,000 − ₹3,000 loan interest); Debit side shows Harshad's Capital ₹88,500 and Dhiman's Capital ₹88,500."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Numerical Questions (Q4)",
+              "pdf_page": 38,
+              "exact_heading": "Numerical Questions",
+              "problem": "Aakriti and Bindu entered into partnership on April 01, 2019 without any partnership agreement. They introduced capitals of ₹5,00,000 and ₹3,00,000 respectively. On October 01, 2019, Aakriti advanced ₹20,000 as loan to the firm without any agreement as to interest. Profit and Loss Account for the year ended March 31, 2020 showed a profit of ₹43,000. Divide the profits between them by preparing Profit and Loss Appropriation Account with reasons.",
+              "given": "No partnership agreement; Aakriti's capital = ₹5,00,000; Bindu's capital = ₹3,00,000; Aakriti's loan = ₹20,000 (Oct 01, 2019 → 6 months to Mar 31, 2020); Profit = ₹43,000.",
+              "formula": "Interest on Aakriti's Loan = ₹20,000 × (6 ÷ 100) × (6 ÷ 12); Divisible Profit = ₹43,000 − Interest on Loan; Share = Divisible Profit ÷ 2",
+              "substitution": "Interest on Loan = ₹20,000 × 0.06 × 0.5; Divisible Profit = ₹43,000 − ₹600",
+              "calculation": "1. Interest on Aakriti's Loan = ₹20,000 × (6 ÷ 100) × (6 ÷ 12) = ₹600. 2. Net Profit transferred to P&L Appropriation A/c = ₹43,000 − ₹600 = ₹42,400. 3. Since no deed exists, profits are shared equally: Aakriti = ₹42,400 ÷ 2 = ₹21,200; Bindu = ₹42,400 ÷ 2 = ₹21,200.",
+              "finalAnswer": "Aakriti's share = ₹21,200; Bindu's share = ₹21,200 (after ₹600 loan interest)",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Allocation",
+                  "y_label": "Amount (₹)",
+                  "points": [
+                    [
+                      1,
+                      600
+                    ],
+                    [
+                      2,
+                      21200
+                    ],
+                    [
+                      3,
+                      21200
+                    ]
+                  ]
+                },
+                "svg_spec": "Profit waterfall diagram: Gross Net Profit ₹43,000 → Less Loan Interest ₹600 → Divisible Profit ₹42,400 → Split 1:1 into Aakriti ₹21,200 and Bindu ₹21,200."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Reena and Raman are equal partners. Profit before paying rent of ₹5,000 per month to Reena for her personal building used as godown was ₹1,80,000. Interest on capital is ₹18,000 (Reena) and ₹6,000 (Raman); Raman's salary is ₹30,000; Interest on drawings is ₹1,000 (Reena) and ₹500 (Raman). Find their share of profit. (Answer: Rent to Reena = ₹5,000 × 12 = ₹60,000 (charge against profit) → Adjusted Net Profit = ₹1,20,000. Add IOD ₹1,500 = ₹1,21,500. Less IOC ₹24,000 and Salary ₹30,000 = ₹67,500 divisible profit → ₹33,750 each (Test your Understanding – II, Q2, pdf_page 15).)",
+            "Explain the NCERT accounting rule and board-exam application for: 1.1 Nature of Partnership & Essential Features — 1 — Section 4 of the Indian Partnership Act, 1932 defines partnership as the 'relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all'. Six essential features: (1) Two or more persons (minimum 2; maximum 50 as prescribed by Central Government under Section 464 of Companies Act, 2013), (2) Agreement (oral or written; written preferred to avoid disputes), (3) Business (lawful business for profit, not mere co-ownership or charity), (4) Mutual Agency (each partner is both principal and agent for other partners), (5) Sharing of Profit (sharing of loss is implied), and (6) Unlimited, joint and several liability of partners. — Mutual agency is the true test of partnership — if it is absent, there is no partnership.",
+            "Explain the NCERT accounting rule and board-exam application for: 1.2 Partnership Deed — 3 — A written document containing the terms of partnership agreement is called a Partnership Deed. It covers names/addresses of firm and partners, capital contributions, profit-sharing ratio, interest on capital/drawings/loan, salaries/commissions, accounting period, and rules for admission, retirement, death, or dissolution. Clauses can be altered with the consent of all partners. — A Partnership Deed is not legally compulsory (oral agreements are valid), but a written, stamped, and registered deed prevents disputes.",
+            "Explain the NCERT accounting rule and board-exam application for: 1.2.1 Provisions of Indian Partnership Act, 1932 (When Deed is Silent) — 4 — If the Partnership Deed is silent on specific accounting matters: (a) Profit-Sharing Ratio → Equal (irrespective of capital contributed); (b) Interest on Capital → Not allowed; (c) Interest on Drawings → Not charged; (d) Interest on Partner's Loan → 6% per annum (charge against profit); (e) Remuneration/Salary/Commission → Not allowed to any partner. Additionally, a partner must account to the firm for any private profit derived from firm property/connections or from a competing business. — Interest on Partner's Loan @ 6% p.a. is calculated for the exact time period from the date of loan to the closing date and is a charge against profit."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Nature of Partnership, Partnership Deed & Indian Partnership Act, 1932 with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a joint family business where everyone agrees to contribute and share profits. Partnership is like that, but formalized with a written 'family agreement' called a Partnership Deed, outlining rules to avoid arguments, just like a family council would.",
+            "simple_rule_of_thumb": "Partnership is a formal agreement between two or more people to run a business and share profits, with rules laid out in a Partnership Deed.",
+            "board_flow": "Step 1 Visual: Draw a handshake icon representing agreement. -> Step 2 Core Rule: Partnership needs >=2 people, an agreement, a business, and profit sharing. -> Step 3 Example Check: If 3 friends start a tiffin service, is it a partnership? Yes, if they agree to share profits!"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1.1 Nature of Partnership & Essential Features — 1 — Section 4 of the Indian Partnership Act, 1932 defines partnership as the 'relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all'. Six essential features: (1) Two or more persons (minimum 2; maximum 50 as prescribed by Central Government under Section 464 of Companies Act, 2013), (2) Agreement (oral or written; written preferred to avoid disputes), (3) Business (lawful business for profit, not mere co-ownership or charity), (4) Mutual Agency (each partner is both principal and agent for other partners), (5) Sharing of Profit (sharing of loss is implied), and (6) Unlimited, joint and several liability of partners. — Mutual agency is the true test of partnership — if it is absent, there is no partnership.",
+              "diagram_title": "Essential Features of Partnership",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Partnership: Relation to Share Profits\"] --> B[\"1. Two or More Persons (Min 2, Max 50)\"];\n    A --> C[\"2. Agreement (Oral/Written)\"];\n    A --> D[\"3. Business (Lawful, Profit Motive)\"];\n    A --> E[\"4. Mutual Agency (True Test)\"];\n    A --> F[\"5. Sharing of Profit (Loss Implied)\"];\n    A --> G[\"6. Unlimited Liability (Joint & Several)\"];",
+              "what_to_explain": "Look at these six pillars: they are the essential ingredients for any business to be called a partnership, starting with at least two people and a clear agreement.",
+              "timing_and_cue": "Step 1: Draw this flowchart before defining partnership to set the stage.",
+              "easy_analogy": "Like making a cricket team: you need players (persons), a team agreement (agreement), a match to play (business), everyone playing for each other (mutual agency), sharing wins (profit sharing), and everyone being responsible if the team loses badly (liability).",
+              "search_image_query": "partnership essential features diagram",
+              "search_video_query": "animated short video partnership features"
+            },
+            {
+              "concept_title": "1.2 Partnership Deed — 3 — A written document containing the terms of partnership agreement is called a Partnership Deed. It covers names/addresses of firm and partners, capital contributions, profit-sharing ratio, interest on capital/drawings/loan, salaries/commissions, accounting period, and rules for admission, retirement, death, or dissolution. Clauses can be altered with the consent of all partners. — A Partnership Deed is not legally compulsory (oral agreements are valid), but a written, stamped, and registered deed prevents disputes.",
+              "diagram_title": "Contents of a Partnership Deed",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "What's Inside the Partnership Deed | Why It's Important\nFirm's Name & Address | Avoids confusion, legal identity\nPartners' Names & Addresses | Clear identification of owners\nCapital Contributions | Defines initial investment\nProfit-Sharing Ratio | Dictates how profits are divided\nInterest on Capital/Drawings/Loan | Specifies financial terms\nSalaries/Commissions | Details partner remuneration\nRules for Admission/Retirement/Dissolution | Guides business lifecycle events",
+              "what_to_explain": "This table lists the crucial clauses found in a Partnership Deed, acting as the rulebook for the partners' business relationship.",
+              "timing_and_cue": "Step 1: Present this table after discussing essential features to show how those features are documented.",
+              "easy_analogy": "It's like the 'terms and conditions' you agree to when downloading an app, but for a business partnership – it lays out all the rules and expectations.",
+              "search_image_query": "partnership deed contents",
+              "search_video_query": "animated short video partnership deed"
+            },
+            {
+              "concept_title": "1.2.1 Provisions of Indian Partnership Act, 1932 (When Deed is Silent) — 4 — If the Partnership Deed is silent on specific accounting matters: (a) Profit-Sharing Ratio → Equal (irrespective of capital contributed); (b) Interest on Capital → Not allowed; (c) Interest on Drawings → Not charged; (d) Interest on Partner's Loan → 6% per annum (charge against profit); (e) Remuneration/Salary/Commission → Not allowed to any partner. Additionally, a partner must account to the firm for any private profit derived from firm property/connections or from a competing business. — Interest on Partner's Loan @ 6% p.a. is calculated for the exact time period from the date of loan to the closing date and is a charge against profit.",
+              "diagram_title": "Partnership Act Rules (When Deed is Silent)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Accounting Matter | Rule if Deed is Silent\nProfit-Sharing Ratio | Equal\nInterest on Capital | Nil\nInterest on Drawings | Nil\nInterest on Partner's Loan | 6% p.a. (Charge)\nPartner's Salary/Commission | Nil",
+              "what_to_explain": "When the Partnership Deed doesn't specify something, the Indian Partnership Act steps in with these default rules, like a judge making a decision.",
+              "timing_and_cue": "Step 1: Show this table right after the Partnership Deed contents to highlight the fallback rules.",
+              "easy_analogy": "If you and your sibling don't agree on who gets the bigger piece of cake, the default rule might be to cut it exactly in half.",
+              "search_image_query": "partnership act silent provisions",
+              "search_video_query": "animated short video partnership act silent"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Fixed vs Fluctuating Capital Accounts & Profit and Loss Appropriation Account",
+          "description": "Covers Fixed vs Fluctuating Capital Accounts & Profit and Loss Appropriation Account from the CBSE Class 12 NCERT Accountancy textbook. Students master Prepare Partner's Capital and Current Accounts under the Fixed Capital Method.; Prepare Partner's Capital Accounts under the Fluctuating Capital Method. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "1.4 Fixed Capital Method vs Fluctuating Capital Method — 5 — Under the Fixed Capital Method, two accounts are maintained per partner: (1) Capital Account (shows only opening balance, fresh capital introduced, and permanent withdrawal of capital — always shows a credit balance), and (2) Current Account (records drawings, interest on drawings, salary, commission, interest on capital, and share of profit/loss — may show a credit or debit balance). Under the Fluctuating Capital Method, only one Capital Account is maintained and all adjustments are posted directly into it; its balance fluctuates and can even show a debit balance. When instructions are silent, follow the Fluctuating Capital Method. — When capitals are fixed, all appropriation journal entries (IOC, IOD, Salary, Profit share) must use Partner's Current A/c, NOT Capital A/c.",
+            "1.5.1 Profit and Loss Appropriation Account — 8 — Profit and Loss Appropriation Account is an extension of the Profit and Loss Account showing how net profit is distributed among partners. Credit side: Net Profit (from P&L A/c) and Interest on Drawings. Debit side: Interest on Capital, Partner's Salary, Partner's Commission, and Share of Profit transferred to Capital/Current Accounts. Note: If the firm incurs a net loss, no interest on capital, salary, or commission is allowed to partners (unless expressly stated as a charge on profit). — Manager's commission, rent to a partner, and interest on partner's loan are charges against profit (debited to P&L A/c), whereas partner's salary/commission and IOC are appropriations of profit.",
+            "Prepare Partner's Capital and Current Accounts under the Fixed Capital Method.",
+            "Prepare Partner's Capital Accounts under the Fluctuating Capital Method.",
+            "Record all journal entries and prepare the Profit and Loss Appropriation Account."
+          ],
+          "subtopics": [
+            "Prepare Partner's Capital and Current Accounts under the Fixed Capital Method.",
+            "Prepare Partner's Capital Accounts under the Fluctuating Capital Method.",
+            "Record all journal entries and prepare the Profit and Loss Appropriation Account.",
+            "Handle net loss and charges against profit (manager's commission, partner's loan interest) correctly."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Divisible Profit Formula",
+              "definition": "{'name': 'Divisible Profit Formula', 'rule_or_formula': \"Divisible Profit = (Net Profit + Total Interest on Drawings) − (Interest on Capital + Partner's Salary + Partner's Commission)\", 'pdf_page': 9}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Closing Balance of Partner's Capital (Fluctuating)",
+              "definition": "{'name': \"Closing Balance of Partner's Capital (Fluctuating)\", 'rule_or_formula': 'Closing Capital = Opening Capital + Additional Capital + Interest on Capital + Salary + Commission + Share of Profit − Drawings − Interest on Drawings', 'pdf_page': 7}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Net Loss Rule",
+              "definition": "{'name': 'Net Loss Rule', 'rule_or_formula': \"In case of Net Loss in P&L A/c, no Interest on Capital, Partner's Salary, or Commission is allowed; the loss is transferred directly to Partners' Capital or Current Accounts in the profit-sharing ratio.\", 'pdf_page': 9}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Posting Drawings or Share of Profit into the Partner's Capital Account when the problem states capitals are fixed.",
+            "Treating Manager's Commission as an appropriation in P&L Appropriation Account instead of a charge in Profit and Loss Account.",
+            "Allowing Interest on Capital or Partner's Salary when the firm has suffered a Net Loss (unless expressly treated as a charge)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 1",
+              "pdf_page": 9,
+              "exact_heading": "Illustration 1",
+              "problem": "Sameer and Yasmin are partners with capitals of ₹15,00,000 and ₹10,00,000 respectively (ratio 3:2). During 2019-20: Additional capital on October 1, 2019: Sameer ₹3,00,000, Yasmin ₹2,00,000; Interest on capital 5% p.a.; Drawings: Sameer ₹30,000, Yasmin ₹20,000; Interest on drawings: Sameer ₹1,800, Yasmin ₹1,200; Salary: Sameer ₹20,000, Yasmin ₹7,000; Commission: Sameer ₹10,000; Share in Profit: Sameer ₹60,000, Yasmin ₹40,000. Prepare Capital Accounts under (i) Fixed Capital Method and (ii) Fluctuating Capital Method.",
+              "given": "Opening Capital: Sameer ₹15,00,000, Yasmin ₹10,00,000; Additional Capital (Oct 1, 2019 → 6 months): Sameer ₹3,00,000, Yasmin ₹2,00,000; IOC = 5% p.a.; Drawings = ₹30,000 & ₹20,000; IOD = ₹1,800 & ₹1,200; Salary = ₹20,000 & ₹7,000; Commission = ₹10,000 (Sameer); Profit share = ₹60,000 & ₹40,000.",
+              "formula": "IOC = (Opening Capital × 5 ÷ 100) + (Additional Capital × 5 ÷ 100 × 6 ÷ 12); Fixed: Capital A/c = Opening + Additional; Current A/c = IOC + Salary + Commission + Profit − Drawings − IOD.",
+              "substitution": "Sameer IOC = (₹15,00,000 × 0.05) + (₹3,00,000 × 0.05 × 0.5); Yasmin IOC = (₹10,00,000 × 0.05) + (₹2,00,000 × 0.05 × 0.5)",
+              "calculation": "1. IOC: Sameer = ₹75,000 + ₹7,500 = ₹82,500; Yasmin = ₹50,000 + ₹5,000 = ₹55,000. 2. Fixed Method: Capital A/cs closing: Sameer = ₹15,00,000 + ₹3,00,000 = ₹18,00,000; Yasmin = ₹10,00,000 + ₹2,00,000 = ₹12,00,000. Current A/cs Cr. total: Sameer = ₹82,500 + ₹20,000 + ₹10,000 + ₹60,000 = ₹1,72,500; less Dr. (₹30,000 + ₹1,800 = ₹31,800) → Current Balance c/d = ₹1,40,700. Yasmin = ₹55,000 + ₹7,000 + ₹40,000 = ₹1,02,000; less Dr. (₹20,000 + ₹1,200 = ₹21,200) → Current Balance c/d = ₹80,800. 3. Fluctuating Method: Sameer Capital c/d = ₹18,00,000 + ₹1,40,700 = ₹19,40,700; Yasmin Capital c/d = ₹12,00,000 + ₹80,800 = ₹12,80,800.",
+              "finalAnswer": "Fixed: Capital A/c ₹18,00,000 & ₹12,00,000; Current A/c ₹1,40,700 & ₹80,800. Fluctuating: Capital A/c ₹19,40,700 & ₹12,80,800",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Closing Balance (₹)",
+                  "points": [
+                    [
+                      1,
+                      1940700
+                    ],
+                    [
+                      2,
+                      1280800
+                    ]
+                  ]
+                },
+                "svg_spec": "Side-by-side T-accounts showing Fixed (Capital A/c + Current A/c) vs Fluctuating (Single Capital A/c) for Sameer and Yasmin."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 2",
+              "pdf_page": 12,
+              "exact_heading": "Illustration 2",
+              "problem": "Amit, Babu and Charu set up a partnership on April 1, 2019 with capitals of ₹50,000, ₹40,000 and ₹30,000 (ratio 3:2:1). Amit gets salary of ₹1,000 per month and Babu gets commission of ₹5,000. Interest on capital is 6% p.a. Drawings: Amit ₹6,000, Babu ₹4,000, Charu ₹2,000; Interest on drawings: Amit ₹270, Babu ₹180, Charu ₹90. Net profit for the year ended March 31, 2020 was ₹35,660. Prepare Profit and Loss Appropriation Account.",
+              "given": "Net Profit = ₹35,660; Ratio = 3:2:1; Amit Salary = ₹1,000 × 12 = ₹12,000; Babu Commission = ₹5,000; IOC @ 6% on ₹50,000, ₹40,000, ₹30,000; IOD = ₹270 + ₹180 + ₹90 = ₹540.",
+              "formula": "Divisible Profit = (Net Profit + Total IOD) − (Amit's Salary + Babu's Commission + Total IOC)",
+              "substitution": "Total Credit = ₹35,660 + ₹540 = ₹36,200; Total Debit Appropriations = ₹12,000 + ₹5,000 + (₹3,000 + ₹2,400 + ₹1,800)",
+              "calculation": "1. Credit side total = ₹35,660 + ₹540 = ₹36,200. 2. Total IOC = ₹3,000 + ₹2,400 + ₹1,800 = ₹7,200. 3. Total appropriations = ₹12,000 + ₹5,000 + ₹7,200 = ₹24,200. 4. Divisible Profit = ₹36,200 − ₹24,200 = ₹12,000. 5. Distributed in 3:2:1: Amit = ₹12,000 × (3 ÷ 6) = ₹6,000; Babu = ₹12,000 × (2 ÷ 6) = ₹4,000; Charu = ₹12,000 × (1 ÷ 6) = ₹2,000.",
+              "finalAnswer": "Divisible Profit = ₹12,000 (Amit ₹6,000; Babu ₹4,000; Charu ₹2,000); P&L Appropriation total = ₹36,200",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Profit Share (₹)",
+                  "points": [
+                    [
+                      1,
+                      6000
+                    ],
+                    [
+                      2,
+                      4000
+                    ],
+                    [
+                      3,
+                      2000
+                    ]
+                  ]
+                },
+                "svg_spec": "P&L Appropriation Account T-format with Credit ₹36,200 and Debit breakdown: Salary ₹12,000, Commission ₹5,000, IOC ₹7,200, Profit Shares ₹12,000."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 4",
+              "pdf_page": 13,
+              "exact_heading": "Illustration 4",
+              "problem": "Amitabh and Babul are partners (ratio 3:2) with capitals of ₹50,000 and ₹30,000. Interest on capital is 6% p.a. Babul gets annual salary of ₹2,500. Manager is allowed commission of ₹5,000. Amitabh gave a loan of ₹50,000 on April 01, 2019 without any agreement. Profit earned during 2019-20 is ₹22,250. Prepare Profit and Loss Appropriation Account and Partners' Capital Accounts.",
+              "given": "Profit = ₹22,250; Manager's commission = ₹5,000; Amitabh's loan = ₹50,000 (12 months, 6% p.a.); Babul's salary = ₹2,500; IOC @ 6% on ₹50,000 & ₹30,000; Ratio = 3:2.",
+              "formula": "Net Profit for Appropriation = Profit − Manager's Commission − Interest on Partner's Loan; Divisible Profit = Net Profit for Appropriation − Babul's Salary − Total IOC",
+              "substitution": "Interest on Amitabh's Loan = ₹50,000 × (6 ÷ 100) = ₹3,000; Net Profit = ₹22,250 − ₹5,000 − ₹3,000",
+              "calculation": "1. Charges against profit (P&L A/c): Manager's Commission ₹5,000 + Interest on Amitabh's Loan ₹3,000 = ₹8,000. 2. Net Profit transferred to P&L Appropriation A/c = ₹22,250 − ₹8,000 = ₹14,250. 3. Appropriations: Babul's Salary = ₹2,500; IOC: Amitabh ₹3,000 + Babul ₹1,800 = ₹4,800. 4. Divisible Profit = ₹14,250 − ₹2,500 − ₹4,800 = ₹6,950. 5. Profit share (3:2): Amitabh = ₹6,950 × (3 ÷ 5) = ₹4,170; Babul = ₹6,950 × (2 ÷ 5) = ₹2,780. 6. Closing Capitals: Amitabh = ₹50,000 + ₹3,000 + ₹4,170 = ₹57,170; Babul = ₹30,000 + ₹2,500 + ₹1,800 + ₹2,780 = ₹37,080.",
+              "finalAnswer": "Divisible Profit = ₹6,950 (Amitabh ₹4,170; Babul ₹2,780); Closing Capitals: Amitabh ₹57,170, Babul ₹37,080",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Closing Capital (₹)",
+                  "points": [
+                    [
+                      1,
+                      57170
+                    ],
+                    [
+                      2,
+                      37080
+                    ]
+                  ]
+                },
+                "svg_spec": "Two-step account flow: P&L A/c (₹22,250 − ₹5,000 − ₹3,000 = ₹14,250) → P&L Appropriation A/c (₹14,250 − ₹2,500 − ₹4,800 = ₹6,950)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Numerical Questions (Q10)",
+              "pdf_page": 39,
+              "exact_heading": "Numerical Questions",
+              "problem": "Simmi and Sonu are partners (ratio 3:1). Net profit for the year ending March 31, 2020 is ₹1,50,050. Capitals on April 1, 2019: Simmi ₹30,000, Sonu ₹60,000; Current accounts (Cr.): Simmi ₹30,000, Sonu ₹15,000; Drawings: Simmi ₹20,000, Sonu ₹15,000; IOC @ 5% p.a.; IOD @ 6% p.a. at an average of six months; Partners' salaries: Simmi ₹12,000, Sonu ₹9,000. Prepare P&L Appropriation Account and Partners' Current Accounts.",
+              "given": "Net Profit = ₹1,50,050; Ratio = 3:1; Capitals = ₹30,000 & ₹60,000 (Fixed); Current Cr. = ₹30,000 & ₹15,000; Drawings = ₹20,000 & ₹15,000; IOC = 5% p.a.; IOD = 6% p.a. for 6 months; Salaries = ₹12,000 & ₹9,000.",
+              "formula": "IOC = Capital × 5 ÷ 100; IOD = Drawings × (6 ÷ 100) × (6 ÷ 12); Divisible Profit = (Net Profit + Total IOD) − (Total IOC + Total Salaries)",
+              "substitution": "IOC: Simmi ₹1,500, Sonu ₹3,000 (Total ₹4,500); IOD: Simmi ₹20,000 × 0.06 × 0.5 = ₹600, Sonu ₹15,000 × 0.06 × 0.5 = ₹450 (Total ₹1,050)",
+              "calculation": "1. Credit side of P&L Appropriation = ₹1,50,050 + ₹1,050 = ₹1,51,100. 2. Debit side appropriations = ₹4,500 (IOC) + ₹21,000 (Salaries) = ₹25,500. 3. Divisible Profit = ₹1,51,100 − ₹25,500 = ₹1,25,600. 4. Profit share (3:1): Simmi = ₹1,25,600 × (3 ÷ 4) = ₹94,200; Sonu = ₹1,25,600 × (1 ÷ 4) = ₹31,400. (Note: NCERT printed answer ₹94,162 and ₹31,388 reflects a ₹50 rounding/text variation; exact arithmetic on ₹1,50,050 gives ₹94,200 and ₹31,400.) 5. Closing Current A/c: Simmi = ₹30,000 + ₹1,500 + ₹12,000 + ₹94,200 − ₹20,000 − ₹600 = ₹1,17,100; Sonu = ₹15,000 + ₹3,000 + ₹9,000 + ₹31,400 − ₹15,000 − ₹450 = ₹42,950.",
+              "finalAnswer": "Divisible Profit = ₹1,25,600 (Simmi ₹94,200; Sonu ₹31,400); Closing Current A/c: Simmi ₹1,17,100, Sonu ₹42,950",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Current Account Closing (₹)",
+                  "points": [
+                    [
+                      1,
+                      117100
+                    ],
+                    [
+                      2,
+                      42950
+                    ]
+                  ]
+                },
+                "svg_spec": "P&L Appropriation Account and Partners' Current Accounts for Simmi and Sonu showing fixed capital separation."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Give two circumstances under which the fixed capitals of partners may change (Short Answer Q5, pdf_page 36). (Answer: (1) When additional/fresh capital is introduced by a partner, and (2) When a part of capital is permanently withdrawn by a partner as per agreement.)",
+            "Explain the NCERT accounting rule and board-exam application for: 1.4 Fixed Capital Method vs Fluctuating Capital Method — 5 — Under the Fixed Capital Method, two accounts are maintained per partner: (1) Capital Account (shows only opening balance, fresh capital introduced, and permanent withdrawal of capital — always shows a credit balance), and (2) Current Account (records drawings, interest on drawings, salary, commission, interest on capital, and share of profit/loss — may show a credit or debit balance). Under the Fluctuating Capital Method, only one Capital Account is maintained and all adjustments are posted directly into it; its balance fluctuates and can even show a debit balance. When instructions are silent, follow the Fluctuating Capital Method. — When capitals are fixed, all appropriation journal entries (IOC, IOD, Salary, Profit share) must use Partner's Current A/c, NOT Capital A/c.",
+            "Explain the NCERT accounting rule and board-exam application for: 1.5.1 Profit and Loss Appropriation Account — 8 — Profit and Loss Appropriation Account is an extension of the Profit and Loss Account showing how net profit is distributed among partners. Credit side: Net Profit (from P&L A/c) and Interest on Drawings. Debit side: Interest on Capital, Partner's Salary, Partner's Commission, and Share of Profit transferred to Capital/Current Accounts. Note: If the firm incurs a net loss, no interest on capital, salary, or commission is allowed to partners (unless expressly stated as a charge on profit). — Manager's commission, rent to a partner, and interest on partner's loan are charges against profit (debited to P&L A/c), whereas partner's salary/commission and IOC are appropriations of profit.",
+            "Explain the NCERT accounting rule and board-exam application for: Prepare Partner's Capital and Current Accounts under the Fixed Capital Method.",
+            "Explain the NCERT accounting rule and board-exam application for: Prepare Partner's Capital Accounts under the Fluctuating Capital Method."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Fixed vs Fluctuating Capital Accounts & Profit and Loss Appropriation Account with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your savings account: sometimes you add money (fresh capital), sometimes you take some out for shopping (drawings). The Fixed Capital method keeps these separate, like a bank statement showing deposits and withdrawals distinctly. The Fluctuating method lumps everything into one balance, like a simple wallet where cash goes in and out.",
+            "simple_rule_of_thumb": "Fixed Capital keeps partner accounts separate (Capital + Current); Fluctuating Capital uses only one Capital Account for all transactions.",
+            "board_flow": "Step 1 Visual: Draw two boxes for Fixed (Capital, Current) and one box for Fluctuating (Capital). -> Step 2 Core Rule: Fixed = Capital (permanent) + Current (adjustments); Fluctuating = Capital (all). -> Step 3 Example Check: If salary is paid, where does it go in Fixed? Current A/c. In Fluctuating? Capital A/c."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1.4 Fixed Capital Method vs Fluctuating Capital Method — 5 — Under the Fixed Capital Method, two accounts are maintained per partner: (1) Capital Account (shows only opening balance, fresh capital introduced, and permanent withdrawal of capital — always shows a credit balance), and (2) Current Account (records drawings, interest on drawings, salary, commission, interest on capital, and share of profit/loss — may show a credit or debit balance). Under the Fluctuating Capital Method, only one Capital Account is maintained and all adjustments are posted directly into it; its balance fluctuates and can even show a debit balance. When instructions are silent, follow the Fluctuating Capital Method. — When capitals are fixed, all appropriation journal entries (IOC, IOD, Salary, Profit share) must use Partner's Current A/c, NOT Capital A/c.",
+              "diagram_title": "Fixed vs. Fluctuating Capital Methods",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Fixed Capital Method | Fluctuating Capital Method\nNumber of Accounts per Partner | Two (Capital & Current) | One (Capital)\nCapital Account Balance | Stable (shows only permanent capital changes) | Fluctuates (shows all capital & profit/loss adjustments)\nTransactions in Capital A/c | Opening Balance, Fresh Capital, Permanent Withdrawal | Opening Balance, Fresh Capital, Permanent Withdrawal, Drawings, Interest on Capital, Interest on Drawings, Salary, Commission, Profit/Loss Share\nTransactions in Current A/c | Drawings, Interest on Drawings, Salary, Commission, Profit/Loss Share | Nil\nDefault Method (if silent) | No | Yes",
+              "what_to_explain": "This table contrasts the two methods: Fixed Capital uses two accounts for clarity, while Fluctuating Capital consolidates everything into one.",
+              "timing_and_cue": "Step 1: Introduce this comparison table after defining partnership to show how partner accounts are managed.",
+              "easy_analogy": "Fixed Capital is like having separate envelopes for your savings, spending money, and bills. Fluctuating Capital is like having just one wallet where everything mixes together.",
+              "search_image_query": "fixed vs fluctuating capital method",
+              "search_video_query": "animated short video fixed fluctuating capital"
+            },
+            {
+              "concept_title": "1.5.1 Profit and Loss Appropriation Account — 8 — Profit and Loss Appropriation Account is an extension of the Profit and Loss Account showing how net profit is distributed among partners. Credit side: Net Profit (from P&L A/c) and Interest on Drawings. Debit side: Interest on Capital, Partner's Salary, Partner's Commission, and Share of Profit transferred to Capital/Current Accounts. Note: If the firm incurs a net loss, no interest on capital, salary, or commission is allowed to partners (unless expressly stated as a charge on profit). — Manager's commission, rent to a partner, and interest on partner's loan are charges against profit (debited to P&L A/c), whereas partner's salary/commission and IOC are appropriations of profit.",
+              "diagram_title": "Profit and Loss Appropriation Account Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Start: Net Profit (from P&L A/c)\"] --> B[\"Add: Interest on Drawings\"];\n    B --> C[\"Total Profit Available for Appropriation\"];\n    C --> D[\"Less: Interest on Capital\"];\n    C --> E[\"Less: Partner's Salary\"];\n    C --> F[\"Less: Partner's Commission\"];\n    C --> G[\"Remaining Profit to be Distributed\"];\n    G --> H[\"Share of Profit (to Partners' Capital/Current A/c)\"];",
+              "what_to_explain": "This flowchart shows how the net profit is 'appropriated' or distributed among partners after considering interest on drawings, interest on capital, salaries, and commissions.",
+              "timing_and_cue": "Step 1: Draw this flow after explaining capital methods to show profit distribution.",
+              "easy_analogy": "It's like dividing a pizza among friends: first, you add any extra toppings someone brought (Interest on Drawings), then you cut out slices for everyone's agreed share (IOC, Salary, Commission), and the rest is divided equally.",
+              "search_image_query": "profit loss appropriation account",
+              "search_video_query": "animated short video profit loss appropriation"
+            },
+            {
+              "concept_title": "Prepare Partner's Capital and Current Accounts under the Fixed Capital Method.",
+              "diagram_title": "Partner's Capital & Current Accounts (Fixed Method)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Partner's Capital Account (Fixed) | Partner's Current Account (Fixed)\nDebit Side | Credit Side | Debit Side | Credit Side\nTo Drawings (Permanent Withdrawal) | By Balance b/d | By Balance b/d | By Capital A/c (Fresh Capital)\nTo Balance c/d | By Fresh Capital Introduced | By Drawings (Non-Permanent) | By Interest on Capital\n |  | By Interest on Drawings | By Salary\n |  | By Commission | By Share of Profit\n |  | By Share of Loss | By Interest on Drawings (if charged)\n |  | To Balance c/d | To Balance c/d",
+              "what_to_explain": "Here's how the two accounts work in the Fixed Capital method: the Capital Account stays stable, while the Current Account handles all the profit distribution and drawings.",
+              "timing_and_cue": "Step 1: Show this structure after the P&L Appropriation Account to demonstrate where its results go.",
+              "easy_analogy": "Think of your bank: the Capital Account is like your fixed deposit (stable), and the Current Account is like your savings account (where daily transactions happen).",
+              "search_image_query": "fixed capital method accounts",
+              "search_video_query": "animated short video fixed capital accounts"
+            },
+            {
+              "concept_title": "Prepare Partner's Capital Accounts under the Fluctuating Capital Method.",
+              "diagram_title": "Partner's Capital Account (Fluctuating Method)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Partner's Capital Account (Fluctuating)\nDebit Side | Credit Side\nTo Drawings (Permanent Withdrawal) | By Balance b/d\nTo Balance c/d | By Fresh Capital Introduced\nTo Interest on Drawings | By Interest on Capital\nTo Salary | By Drawings (if not debited above)\nTo Commission | By Share of Profit\nTo Share of Loss | By Interest on Drawings (if charged)\nTo Balance c/d",
+              "what_to_explain": "In the Fluctuating Capital method, all transactions—capital, drawings, interest, salary, profit—are recorded directly in the single Capital Account, causing its balance to change frequently.",
+              "timing_and_cue": "Step 1: Present this after the Fixed Capital accounts to highlight the contrast.",
+              "easy_analogy": "This is like your main wallet: all money coming in and going out is tracked in that one place, so the amount inside constantly changes.",
+              "search_image_query": "fluctuating capital method account",
+              "search_video_query": "animated short video fluctuating capital accounts"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Interest on Capital & Interest on Drawings",
+          "description": "Covers Interest on Capital & Interest on Drawings from the CBSE Class 12 NCERT Accountancy textbook. Students master Calculate Interest on Capital when there are additions and withdrawals during the year.; Compute Opening Capital from Closing Capital before calculating Interest on Capital. for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "1.5.2 Interest on Capital & Insufficient Profit — 15 — Interest on capital is calculated on the opening capital for the full year, adjusted for the exact period of any additional capital introduced or capital withdrawn. If only closing capital is given, first compute Opening Capital = Closing Capital + Drawings + Share of Loss − Share of Profit − Additional Capital. If the firm earns a profit less than total IOC due, IOC is restricted to the available profit and distributed in the ratio of each partner's IOC claim. — Never calculate IOC on Closing Capital! Always work backwards to Opening Capital if Closing Capital is given.",
+            "1.5.3 Interest on Drawings (Average Period & Product Methods) — 20 — When a fixed amount is withdrawn at equal intervals: Average Period = (Months left after 1st drawing + Months left after last drawing) ÷ 2. Monthly: Beginning = 6.5 months, Middle = 6 months, End = 5.5 months. Quarterly: Beginning = 7.5 months, Middle = 6 months, End = 4.5 months. When dates of withdrawal are not specified, assume 6 months on total drawings. When varying amounts are withdrawn at irregular intervals, use Product Method: Interest = Sum of Products × (Rate ÷ 100) × (1 ÷ 12). — If the rate of interest on drawings is given without 'p.a.' (per annum), ignore the time factor and charge flat interest on total drawings.",
+            "Calculate Interest on Capital when there are additions and withdrawals during the year.",
+            "Compute Opening Capital from Closing Capital before calculating Interest on Capital.",
+            "Apply the insufficient-profit rule by restricting Interest on Capital to available profit in the ratio of IOC."
+          ],
+          "subtopics": [
+            "Calculate Interest on Capital when there are additions and withdrawals during the year.",
+            "Compute Opening Capital from Closing Capital before calculating Interest on Capital.",
+            "Apply the insufficient-profit rule by restricting Interest on Capital to available profit in the ratio of IOC.",
+            "Calculate Interest on Drawings under Monthly, Quarterly, Product, and Unspecified-Date methods."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Opening Capital from Closing Capital",
+              "definition": "{'name': 'Opening Capital from Closing Capital', 'rule_or_formula': 'Opening Capital = Closing Capital + Drawings − Share of Profit − Additional Capital', 'pdf_page': 18}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Average Period Formula (Regular Drawings)",
+              "definition": "{'name': 'Average Period Formula (Regular Drawings)', 'rule_or_formula': 'Average Period = (Time left after 1st drawing + Time left after last drawing) ÷ 2; Interest = Total Drawings × (Rate ÷ 100) × (Average Period ÷ 12)', 'pdf_page': 20}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Product Method (Irregular Drawings)",
+              "definition": "{'name': 'Product Method (Irregular Drawings)', 'rule_or_formula': 'Interest on Drawings = Sum of (Amount × Months) × (Rate ÷ 100) × (1 ÷ 12)', 'pdf_page': 23}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating Interest on Capital on Closing Capital instead of working backwards to Opening Capital.",
+            "Using 6 months instead of 6.5 months (beginning) or 5.5 months (end) for regular monthly drawings.",
+            "Multiplying total quarterly drawings by 4 instead of taking 4 × quarterly amount as total drawings."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 6",
+              "pdf_page": 18,
+              "exact_heading": "Illustration 6",
+              "problem": "Josh and Krish are partners sharing profits and losses in the ratio of 3:1. Their capitals at the end of 2015-16 were ₹1,50,000 and ₹75,000. Drawings during the year were Josh ₹20,000 and Krish ₹5,000. Profit before charging IOC was ₹16,000 (credited in 3:1). Krish brought additional capital of ₹16,000 on October 1, 2015. Calculate interest on capital @ 12% p.a. for 2015-16.",
+              "given": "Closing Capital: Josh ₹1,50,000, Krish ₹75,000; Drawings: Josh ₹20,000, Krish ₹5,000; Profit ₹16,000 (3:1 → ₹12,000 & ₹4,000); Krish additional capital ₹16,000 (Oct 1, 2015 → 6 months); Rate = 12% p.a.",
+              "formula": "Opening Capital = Closing Capital + Drawings − Share of Profit − Additional Capital; IOC = (Opening Capital × 12 ÷ 100) + (Additional Capital × 12 ÷ 100 × 6 ÷ 12)",
+              "substitution": "Josh Opening = ₹1,50,000 + ₹20,000 − ₹12,000 − ₹0; Krish Opening = ₹75,000 + ₹5,000 − ₹4,000 − ₹16,000",
+              "calculation": "1. Opening Capital: Josh = ₹1,50,000 + ₹20,000 − ₹12,000 = ₹1,58,000; Krish = ₹75,000 + ₹5,000 − ₹4,000 − ₹16,000 = ₹60,000. 2. IOC for Josh = ₹1,58,000 × (12 ÷ 100) = ₹18,960. 3. IOC for Krish = (₹60,000 × 12 ÷ 100) + (₹16,000 × 12 ÷ 100 × 6 ÷ 12) = ₹7,200 + ₹960 = ₹8,160.",
+              "finalAnswer": "Josh's IOC = ₹18,960; Krish's IOC = ₹8,160",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Interest on Capital (₹)",
+                  "points": [
+                    [
+                      1,
+                      18960
+                    ],
+                    [
+                      2,
+                      8160
+                    ]
+                  ]
+                },
+                "svg_spec": "Two-column statement working backwards from Closing Capital to Opening Capital, followed by 12% IOC calculation."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 7",
+              "pdf_page": 19,
+              "exact_heading": "Illustration 7",
+              "problem": "Anupam and Abhishek are partners (ratio 3:2) with capitals of ₹1,50,000 and ₹2,00,000. Show the treatment of interest on capital in four cases: (a) Deed is silent and profit is ₹50,000; (b) Deed provides IOC @ 8% p.a. and firm incurred a loss of ₹10,000; (c) Deed provides IOC @ 8% p.a. and profit is ₹50,000; (d) Deed provides IOC @ 8% p.a. and profit is ₹14,000.",
+              "given": "Capitals: Anupam ₹1,50,000, Abhishek ₹2,00,000; PSR = 3:2; Agreed IOC rate = 8% p.a. (Claims: Anupam ₹12,000, Abhishek ₹16,000; Total = ₹28,000).",
+              "formula": "IOC Claim = Capital × (8 ÷ 100); If Profit < Total IOC Claim, distribute Profit in the ratio of IOC Claims (12,000 : 16,000 = 3 : 4).",
+              "substitution": "Case (c): Divisible Profit = ₹50,000 − ₹28,000; Case (d): Available Profit = ₹14,000 distributed in 3:4",
+              "calculation": "(a) Deed silent → No IOC allowed; ₹50,000 shared in 3:2 (₹30,000 and ₹20,000). (b) Net loss ₹10,000 → No IOC allowed; loss ₹10,000 shared in 3:2 (₹6,000 and ₹4,000). (c) Profit ₹50,000 ≥ ₹28,000 → Full IOC allowed (₹12,000 and ₹16,000); remaining ₹22,000 shared in 3:2 (₹13,200 and ₹8,800). (d) Profit ₹14,000 < ₹28,000 → IOC restricted to ₹14,000 in ratio 3:4 → Anupam = ₹14,000 × (3 ÷ 7) = ₹6,000; Abhishek = ₹14,000 × (4 ÷ 7) = ₹8,000.",
+              "finalAnswer": "(a) Nil IOC; (b) Nil IOC; (c) IOC ₹12,000 & ₹16,000 + Profit ₹13,200 & ₹8,800; (d) IOC restricted to ₹6,000 & ₹8,000",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Case",
+                  "y_label": "Total IOC Paid (₹)",
+                  "points": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      28000
+                    ],
+                    [
+                      4,
+                      14000
+                    ]
+                  ]
+                },
+                "svg_spec": "Four-quadrant decision matrix comparing Deed Silent, Net Loss, Sufficient Profit, and Insufficient Profit."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 8",
+              "pdf_page": 24,
+              "exact_heading": "Illustration 8",
+              "problem": "John Ibrahm withdrew money during the year ending March 31, 2020. Calculate interest on drawings @ 9% p.a. if: (a) he withdrew ₹3,000 per month at the beginning of each month; (b) he withdrew ₹3,000 per month at the end of each month; (c) he withdrew ₹12,000 on June 1, 2019; ₹8,000 on Aug 31, 2019; ₹3,000 on Sept 30, 2019; ₹7,000 on Nov 30, 2019; and ₹6,000 on Jan 31, 2020.",
+              "given": "Rate = 9% p.a.; (a) & (b) Total drawings = ₹3,000 × 12 = ₹36,000; (c) Irregular dates & amounts.",
+              "formula": "(a) Beginning monthly: Average Period = 6.5 months (13 ÷ 2); (b) End monthly: Average Period = 5.5 months (11 ÷ 2); (c) Product Method: Sum of Products × (9 ÷ 100) × (1 ÷ 12)",
+              "substitution": "(a) ₹36,000 × (9 ÷ 100) × (13 ÷ 24); (b) ₹36,000 × (9 ÷ 100) × (11 ÷ 24); (c) Products = (12,000×10) + (8,000×7) + (3,000×6) + (7,000×4) + (6,000×2)",
+              "calculation": "(a) ₹36,000 × 0.09 × (6.5 ÷ 12) = ₹1,755. (b) ₹36,000 × 0.09 × (5.5 ÷ 12) = ₹1,485. (c) Individual/Product calculation: Jun 1 (10m) = ₹1,20,000 (Int ₹900); Aug 31 (7m) = ₹56,000 (Int ₹420); Sept 30 (6m) = ₹18,000 (Int ₹135); Nov 30 (4m) = ₹28,000 (Int ₹210); Jan 31 (2m) = ₹12,000 (Int ₹90). Sum of Products = ₹2,34,000 → ₹2,34,000 × (9 ÷ 100) × (1 ÷ 12) = ₹1,755.",
+              "finalAnswer": "(a) ₹1,755; (b) ₹1,485; (c) ₹1,755",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Method",
+                  "y_label": "Interest on Drawings (₹)",
+                  "points": [
+                    [
+                      1,
+                      1755
+                    ],
+                    [
+                      2,
+                      1485
+                    ],
+                    [
+                      3,
+                      1755
+                    ]
+                  ]
+                },
+                "svg_spec": "Product-method table with columns Date, Amount, Months to Mar 31, Product, and Interest @ 9% p.a."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Numerical Questions (Q23)",
+              "pdf_page": 43,
+              "exact_heading": "Numerical Questions",
+              "problem": "Raj and Neeraj are partners with capitals on April 01, 2019 of ₹2,50,000 and ₹1,50,000 respectively. On July 01, 2019, they decided that their capitals should be ₹1,00,000 each and made necessary cash adjustments. Interest on capital is allowed @ 8% p.a. Compute interest on capital for the year ending March 31, 2020.",
+              "given": "Apr 1 to Jun 30, 2019 (3 months): Raj ₹2,50,000, Neeraj ₹1,50,000; Jul 1, 2019 to Mar 31, 2020 (9 months): Both ₹1,00,000 each; Rate = 8% p.a.",
+              "formula": "IOC = (Capital_1 × Rate ÷ 100 × 3 ÷ 12) + (Capital_2 × Rate ÷ 100 × 9 ÷ 12)",
+              "substitution": "Raj = (₹2,50,000 × 0.08 × 3 ÷ 12) + (₹1,00,000 × 0.08 × 9 ÷ 12); Neeraj = (₹1,50,000 × 0.08 × 3 ÷ 12) + (₹1,00,000 × 0.08 × 9 ÷ 12)",
+              "calculation": "Raj: First 3 months = ₹2,50,000 × 0.08 × 0.25 = ₹5,000; Next 9 months = ₹1,00,000 × 0.08 × 0.75 = ₹6,000; Total = ₹11,000. Neeraj: First 3 months = ₹1,50,000 × 0.08 × 0.25 = ₹3,000; Next 9 months = ₹1,00,000 × 0.08 × 0.75 = ₹6,000; Total = ₹9,000.",
+              "finalAnswer": "Raj's IOC = ₹11,000; Neeraj's IOC = ₹9,000",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Total IOC (₹)",
+                  "points": [
+                    [
+                      1,
+                      11000
+                    ],
+                    [
+                      2,
+                      9000
+                    ]
+                  ]
+                },
+                "svg_spec": "Timeline bar from Apr 1 to Jul 1 (3 months) and Jul 1 to Mar 31 (9 months) showing capital step-down to ₹1,00,000."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Amit and Bhola are partners (3:2). Their drawings during 2019 were ₹24,000 and ₹16,000 (dates not specified). Calculate interest on drawings @ 10% p.a. (Numerical Q24, pdf_page 43). (Answer: When dates are not specified, charge for 6 months: Amit = ₹24,000 × (10 ÷ 100) × (6 ÷ 12) = ₹1,200; Bhola = ₹16,000 × (10 ÷ 100) × (6 ÷ 12) = ₹800.)",
+            "Explain the NCERT accounting rule and board-exam application for: 1.5.2 Interest on Capital & Insufficient Profit — 15 — Interest on capital is calculated on the opening capital for the full year, adjusted for the exact period of any additional capital introduced or capital withdrawn. If only closing capital is given, first compute Opening Capital = Closing Capital + Drawings + Share of Loss − Share of Profit − Additional Capital. If the firm earns a profit less than total IOC due, IOC is restricted to the available profit and distributed in the ratio of each partner's IOC claim. — Never calculate IOC on Closing Capital! Always work backwards to Opening Capital if Closing Capital is given.",
+            "Explain the NCERT accounting rule and board-exam application for: 1.5.3 Interest on Drawings (Average Period & Product Methods) — 20 — When a fixed amount is withdrawn at equal intervals: Average Period = (Months left after 1st drawing + Months left after last drawing) ÷ 2. Monthly: Beginning = 6.5 months, Middle = 6 months, End = 5.5 months. Quarterly: Beginning = 7.5 months, Middle = 6 months, End = 4.5 months. When dates of withdrawal are not specified, assume 6 months on total drawings. When varying amounts are withdrawn at irregular intervals, use Product Method: Interest = Sum of Products × (Rate ÷ 100) × (1 ÷ 12). — If the rate of interest on drawings is given without 'p.a.' (per annum), ignore the time factor and charge flat interest on total drawings.",
+            "Explain the NCERT accounting rule and board-exam application for: Calculate Interest on Capital when there are additions and withdrawals during the year.",
+            "Explain the NCERT accounting rule and board-exam application for: Compute Opening Capital from Closing Capital before calculating Interest on Capital."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Interest on Capital & Interest on Drawings with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine you invested ₹10,000 in a small business last year, but only took out ₹1,000 for personal use. Calculating interest on your initial ₹10,000 is like calculating interest on your fixed deposit, while interest on your ₹1,000 withdrawal is like a small penalty for taking money out early.",
+            "simple_rule_of_thumb": "Interest on Capital is calculated on opening balance (or adjusted opening balance); Interest on Drawings is charged on amounts withdrawn, often using average periods.",
+            "board_flow": "Step 1 Visual: Draw a timeline with points for capital introduction/withdrawal. -> Step 2 Core Rule: IOC on Opening Capital (adjusted); IOD on Drawings (using average period). -> Step 3 Example Check: If ₹10,000 capital on 1st April, and ₹2,000 added on 1st Oct, IOC for the year is on ₹10,000 for 12 months + ₹2,000 for 6 months."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1.5.2 Interest on Capital & Insufficient Profit — 15 — Interest on capital is calculated on the opening capital for the full year, adjusted for the exact period of any additional capital introduced or capital withdrawn. If only closing capital is given, first compute Opening Capital = Closing Capital + Drawings + Share of Loss − Share of Profit − Additional Capital. If the firm earns a profit less than total IOC due, IOC is restricted to the available profit and distributed in the ratio of each partner's IOC claim. — Never calculate IOC on Closing Capital! Always work backwards to Opening Capital if Closing Capital is given.",
+              "diagram_title": "Calculating Interest on Capital",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "string",
+              "what_to_explain": "This graph helps visualize how interest on capital is calculated, especially when capital changes during the year, and how to find the opening balance if only the closing balance is known.",
+              "timing_and_cue": "Step 1: Draw this graph to explain the concept of opening capital and adjustments before showing calculations.",
+              "easy_analogy": "It's like calculating the total distance traveled: you add up segments of your journey, not just the final point.",
+              "search_image_query": "interest on capital calculation graph",
+              "search_video_query": "animated short video interest on capital calculation",
+              "interactive_math_formula": "Opening Capital = Closing Capital + Drawings + Share of Loss - Share of Profit - Additional Capital",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  12
+                ],
+                "range": [
+                  0,
+                  20000
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10000
+                    ],
+                    "to": [
+                      6,
+                      10000
+                    ]
+                  },
+                  {
+                    "from": [
+                      6,
+                      10000
+                    ],
+                    "to": [
+                      12,
+                      12000
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "1.5.3 Interest on Drawings (Average Period & Product Methods) — 20 — When a fixed amount is withdrawn at equal intervals: Average Period = (Months left after 1st drawing + Months left after last drawing) ÷ 2. Monthly: Beginning = 6.5 months, Middle = 6 months, End = 5.5 months. Quarterly: Beginning = 7.5 months, Middle = 6 months, End = 4.5 months. When dates of withdrawal are not specified, assume 6 months on total drawings. When varying amounts are withdrawn at irregular intervals, use Product Method: Interest = Sum of Products × (Rate ÷ 100) × (1 ÷ 12). — If the rate of interest on drawings is given without 'p.a.' (per annum), ignore the time factor and charge flat interest on total drawings.",
+              "diagram_title": "Interest on Drawings: Average Period Method",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Drawings Made\"] --> B[\"Determine Frequency (Monthly/Quarterly)\"];\n    B --> C[\"Determine Timing (Beginning/Middle/End)\"];\n    C --> D[\"Calculate Average Period (e.g., 6.5 months for monthly beginning)\"];\n    D --> E[\"Calculate Total Drawings\"];\n    E --> F[\"Interest on Drawings = Total Drawings × Rate × (Avg Period / 12)\"];",
+              "what_to_explain": "This flowchart outlines the steps to calculate interest on drawings using the average period method, considering when and how often money was withdrawn.",
+              "timing_and_cue": "Step 1: Draw this flowchart to explain the logic behind the average period calculation.",
+              "easy_analogy": "It's like calculating the average time you spent playing games over a week: you don't just take the total hours, but consider when you played most.",
+              "search_image_query": "interest on drawings average period",
+              "search_video_query": "animated short video interest on drawings average period"
+            },
+            {
+              "concept_title": "Calculate Interest on Capital when there are additions and withdrawals during the year.",
+              "diagram_title": "Insufficient Profit Rule for Interest on Capital",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Calculate Total Interest on Capital (IOC) Claim\"] --> B[\"Check Available Profit (Net Profit - Charges)\"];\n    B -- \"Available Profit >= Total IOC\" --> C[\"Full IOC Allowed\"];\n    B -- \"Available Profit < Total IOC\" --> D[\"Restrict IOC to Available Profit\"];\n    D --> E[\"Distribute Available Profit as IOC in Ratio of IOC Claims\"];\n    C --> F[\"Distribute Profit as Usual\"];\n    E --> F;\n    F --> G[\"Remaining Profit Distributed in PSR\"];",
+              "what_to_explain": "When profits are low, this flowchart shows how Interest on Capital is limited to the available profit and distributed proportionally among partners.",
+              "timing_and_cue": "Step 1: Draw this to explain the 'insufficient profit' scenario before diving into calculations.",
+              "easy_analogy": "If there's only enough cake for 3 slices but 5 people want one, you might have to cut the available cake into 5 smaller, equal slices.",
+              "search_image_query": "insufficient profit rule accounting",
+              "search_video_query": "animated short video insufficient profit rule"
+            },
+            {
+              "concept_title": "Compute Opening Capital from Closing Capital before calculating Interest on Capital.",
+              "diagram_title": "Insufficient Profit Rule for Interest on Capital",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Calculate Total Interest on Capital (IOC) Claim\"] --> B[\"Check Available Profit (Net Profit - Charges)\"];\n    B -- \"Available Profit >= Total IOC\" --> C[\"Full IOC Allowed\"];\n    B -- \"Available Profit < Total IOC\" --> D[\"Restrict IOC to Available Profit\"];\n    D --> E[\"Distribute Available Profit as IOC in Ratio of IOC Claims\"];\n    C --> F[\"Distribute Profit as Usual\"];\n    E --> F;\n    F --> G[\"Remaining Profit Distributed in PSR\"];",
+              "what_to_explain": "Always allocate available profit in proportion to partners' individual interest claims.",
+              "timing_and_cue": "Step 4: Practice numerical problems involving profit restriction ratios.",
+              "easy_analogy": "Like sharing limited prize money among winners proportional to their scores.",
+              "search_image_query": "insufficient profit allocation ratio",
+              "search_video_query": "animated short video insufficient profit partnership"
+            },
+            {
+              "concept_title": "Apply the insufficient-profit rule by restricting Interest on Capital to available profit in the ratio of IOC.",
+              "diagram_title": "Insufficient Profit Rule for Interest on Capital",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Calculate Total Interest on Capital (IOC) Claim\"] --> B[\"Check Available Profit (Net Profit - Charges)\"];\n    B -- \"Available Profit >= Total IOC\" --> C[\"Full IOC Allowed\"];\n    B -- \"Available Profit < Total IOC\" --> D[\"Restrict IOC to Available Profit\"];\n    D --> E[\"Distribute Available Profit as IOC in Ratio of IOC Claims\"];\n    C --> F[\"Distribute Profit as Usual\"];\n    E --> F;\n    F --> G[\"Remaining Profit Distributed in PSR\"];",
+              "what_to_explain": "When profits are low, this flowchart shows how Interest on Capital is limited to the available profit and distributed proportionally among partners.",
+              "timing_and_cue": "Step 1: Draw this to explain the 'insufficient profit' scenario before diving into calculations.",
+              "easy_analogy": "If there's only enough cake for 3 slices but 5 people want one, you might have to cut the available cake into 5 smaller, equal slices.",
+              "search_image_query": "insufficient profit rule accounting",
+              "search_video_query": "animated short video insufficient profit rule"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Guarantee of Profit to a Partner & Past Adjustments",
+          "description": "Covers Guarantee of Profit to a Partner & Past Adjustments from the CBSE Class 12 NCERT Accountancy textbook. Students master Compute the deficiency when a partner's actual profit share is less than the guaranteed minimum profit.; Allocate the deficiency among guaranteeing partners in their agreed ratio (or old profit-sharing ratio). for full board-exam accuracy.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "1.6 Guarantee of Profit to a Partner — 26 — A partner may be guaranteed a minimum share of profit by all other partners (in their profit-sharing or an agreed ratio) or by one specific partner. First, distribute the divisible profit in the profit-sharing ratio. If the guaranteed partner's share is less than the guaranteed amount, calculate Deficiency = Guaranteed Amount − Actual Share, and deduct it from the guaranteeing partner(s)' share(s). If actual share exceeds the guarantee, no adjustment is needed. — Check carefully whether the guarantee is 'after allowing interest on capital' or 'excluding interest on capital' before comparing with the guaranteed minimum.",
+            "1.7 Past Adjustments (Rectification of Closed Accounts) — 32 — When omissions or errors (omitted IOC, IOD, salary, or retrospective PSR change) are discovered after closing the books, do not alter old accounts. Prepare a Statement Showing Net Effect: (1) Credit what should have been credited (IOC, Salary, Commission) and Debit what should have been debited (IOD); (2) Find the net effect on firm's profit and reverse/redistribute that difference in the profit-sharing ratio; (3) Compare each partner's net credit/debit to pass a single adjusting journal entry. — Always check whether capitals are Fixed or Fluctuating: if Fixed, pass the adjustment entry through Partners' Current Accounts!",
+            "Compute the deficiency when a partner's actual profit share is less than the guaranteed minimum profit.",
+            "Allocate the deficiency among guaranteeing partners in their agreed ratio (or old profit-sharing ratio).",
+            "Rectify past omissions and errors (IOC, IOD, Salary, PSR changes) using an analytical Statement Showing Net Effect."
+          ],
+          "subtopics": [
+            "Compute the deficiency when a partner's actual profit share is less than the guaranteed minimum profit.",
+            "Allocate the deficiency among guaranteeing partners in their agreed ratio (or old profit-sharing ratio).",
+            "Rectify past omissions and errors (IOC, IOD, Salary, PSR changes) using an analytical Statement Showing Net Effect.",
+            "Pass a single adjusting journal entry (using Capital A/c for fluctuating and Current A/c for fixed capitals)."
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Deficiency in Guaranteed Profit",
+              "definition": "{'name': 'Deficiency in Guaranteed Profit', 'rule_or_formula': 'Deficiency = Guaranteed Minimum Profit − Actual Share of Profit (if Actual Share < Guaranteed Amount)', 'pdf_page': 26}",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Past Adjustment Net Effect Rule",
+              "definition": "{'name': 'Past Adjustment Net Effect Rule', 'rule_or_formula': \"Net Partner Effect = Amount Rightly Payable/Chargeable − Amount Already Credited/Debited (Total of all partners' Net Effects must equal 0)\", 'pdf_page': 33}",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Partners' Capital Accounts instead of Current Accounts in the past adjustment journal entry when capitals are fixed.",
+            "Forgetting to check whether the deficiency ratio is different from the profit-sharing ratio (e.g., Illustration 13).",
+            "Failing to deduct drawings and add profit back when computing Opening Capital for past adjustments involving closing capitals (e.g., Numerical Q40, Q42)."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 10",
+              "pdf_page": 27,
+              "exact_heading": "Illustration 10",
+              "problem": "Mohit and Rohan share profits and losses in the ratio of 2:1. They admit Rahul as partner with 1/4 share in profits with a guarantee that his share of profit shall be at least ₹50,000. The net profit of the firm for the year ending March 31, 2015 was ₹1,60,000. Prepare Profit and Loss Appropriation Account.",
+              "given": "Old PSR (Mohit : Rohan) = 2:1; Rahul's share = 1 ÷ 4; Guaranteed minimum to Rahul = ₹50,000; Net Profit = ₹1,60,000.",
+              "formula": "Remaining Share = 1 − (1 ÷ 4) = 3 ÷ 4; Deficiency = Guaranteed Profit − Actual Share",
+              "substitution": "Mohit's new share = (3 ÷ 4) × (2 ÷ 3) = 2 ÷ 4; Rohan's new share = (3 ÷ 4) × (1 ÷ 3) = 1 ÷ 4; New PSR = 2:1:1",
+              "calculation": "1. Profit distribution in 2:1:1: Mohit = ₹1,60,000 × (2 ÷ 4) = ₹80,000; Rohan = ₹1,60,000 × (1 ÷ 4) = ₹40,000; Rahul = ₹1,60,000 × (1 ÷ 4) = ₹40,000. 2. Rahul's deficiency = ₹50,000 − ₹40,000 = ₹10,000. 3. Deficiency borne by Mohit & Rohan in 2:1: Mohit = ₹10,000 × (2 ÷ 3) = ₹6,667; Rohan = ₹10,000 × (1 ÷ 3) = ₹3,333. 4. Final shares: Mohit = ₹80,000 − ₹6,667 = ₹73,333; Rohan = ₹40,000 − ₹3,333 = ₹36,667; Rahul = ₹40,000 + ₹10,000 = ₹50,000.",
+              "finalAnswer": "Mohit ₹73,333; Rohan ₹36,667; Rahul ₹50,000",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Final Profit Share (₹)",
+                  "points": [
+                    [
+                      1,
+                      73333
+                    ],
+                    [
+                      2,
+                      36667
+                    ],
+                    [
+                      3,
+                      50000
+                    ]
+                  ]
+                },
+                "svg_spec": "P&L Appropriation Account showing initial 2:1:1 split and ₹10,000 deficiency transfer from Mohit (₹6,667) and Rohan (₹3,333) to Rahul."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 13",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 13",
+              "problem": "Mahesh and Dinesh share profits in the ratio of 2:1. They admit Rakesh for 1/10 share with a guaranteed minimum of ₹25,000. Mahesh and Dinesh bear any deficiency in the ratio of 3:2. Net profit for the year ending December 31, 2015 was ₹1,20,000. Prepare Profit and Loss Appropriation Account.",
+              "given": "Old PSR = 2:1; Rakesh's share = 1 ÷ 10; Guarantee = ₹25,000; Deficiency ratio = 3:2 (Mahesh : Dinesh); Net Profit = ₹1,20,000.",
+              "formula": "Remaining Share = 1 − (1 ÷ 10) = 9 ÷ 10; Deficiency = ₹25,000 − Rakesh's Actual Share",
+              "substitution": "Mahesh's share = (2 ÷ 3) × (9 ÷ 10) = 6 ÷ 10; Dinesh's share = (1 ÷ 3) × (9 ÷ 10) = 3 ÷ 10; New PSR = 6:3:1",
+              "calculation": "1. Initial shares: Mahesh = ₹1,20,000 × (6 ÷ 10) = ₹72,000; Dinesh = ₹1,20,000 × (3 ÷ 10) = ₹36,000; Rakesh = ₹1,20,000 × (1 ÷ 10) = ₹12,000. 2. Rakesh's deficiency = ₹25,000 − ₹12,000 = ₹13,000. 3. Borne in 3:2: Mahesh = ₹13,000 × (3 ÷ 5) = ₹7,800; Dinesh = ₹13,000 × (2 ÷ 5) = ₹5,200. 4. Final shares: Mahesh = ₹72,000 − ₹7,800 = ₹64,200; Dinesh = ₹36,000 − ₹5,200 = ₹30,800; Rakesh = ₹12,000 + ₹13,000 = ₹25,000.",
+              "finalAnswer": "Mahesh ₹64,200; Dinesh ₹30,800; Rakesh ₹25,000",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Final Profit Share (₹)",
+                  "points": [
+                    [
+                      1,
+                      64200
+                    ],
+                    [
+                      2,
+                      30800
+                    ],
+                    [
+                      3,
+                      25000
+                    ]
+                  ]
+                },
+                "svg_spec": "P&L Appropriation Account highlighting separate deficiency ratio (3:2) distinct from old PSR (2:1)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Illustration 14",
+              "pdf_page": 33,
+              "exact_heading": "Illustration 14",
+              "problem": "Nusrat, Sonu and Himesh are partners sharing profits in the ratio of 5:3:2. The deed provides for charging interest on drawings @ 10% p.a. Drawings during the year ending March 31, 2015 were Nusrat ₹20,000, Sonu ₹15,000 and Himesh ₹10,000. After final accounts were prepared, it was discovered that interest on drawings was omitted. Give the necessary adjusting journal entry.",
+              "given": "PSR = 5:3:2; IOD @ 10% p.a. on ₹20,000, ₹15,000, ₹10,000 (given as ₹2,000, ₹1,500, ₹1,000 in NCERT solution).",
+              "formula": "Net Effect = Credit (Profit Share of Omitted IOD in 5:3:2) − Debit (Omitted IOD)",
+              "substitution": "Total Omitted IOD = ₹2,000 + ₹1,500 + ₹1,000 = ₹4,500; Credited in 5:3:2 → Nusrat ₹2,250, Sonu ₹1,350, Himesh ₹900",
+              "calculation": "1. Nusrat: Should be debited ₹2,000; should be credited ₹2,250 → Net Cr. ₹250. 2. Sonu: Should be debited ₹1,500; should be credited ₹1,350 → Net Dr. ₹150. 3. Himesh: Should be debited ₹1,000; should be credited ₹900 → Net Dr. ₹100. 4. Adjusting Entry: Sonu's Capital A/c Dr. ₹150, Himesh's Capital A/c Dr. ₹100, To Nusrat's Capital A/c ₹250.",
+              "finalAnswer": "Sonu's Capital A/c Dr. ₹150; Himesh's Capital A/c Dr. ₹100; To Nusrat's Capital A/c ₹250",
+              "unit": "₹ (Journal Entry)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Net Adjustment (₹)",
+                  "points": [
+                    [
+                      1,
+                      250
+                    ],
+                    [
+                      2,
+                      -150
+                    ],
+                    [
+                      3,
+                      -100
+                    ]
+                  ]
+                },
+                "svg_spec": "Analytical Adjustment Table showing Omitted IOD (Dr.), Profit Re-allocation (Cr.), and Net Effect (+₹250, −₹150, −₹100)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Accountancy Part I, Ch 1, Numerical Questions (Q37)",
+              "pdf_page": 45,
+              "exact_heading": "Numerical Questions",
+              "problem": "The net profit of X, Y and Z for the year ended March 31, 2020 was ₹60,000 and was distributed in 3:1:1. Subsequently, it was discovered that: (i) IOC @ 5% p.a., (ii) IOD: X ₹700, Y ₹500, Z ₹300, and (iii) Partner's Salary: X ₹1,000, Y ₹1,500 p.a. were omitted. Fixed capitals were X ₹1,00,000, Y ₹80,000, Z ₹60,000. Record the adjustment entry.",
+              "given": "PSR = 3:1:1; Fixed Capitals: X ₹1,00,000, Y ₹80,000, Z ₹60,000; IOC = 5% p.a.; IOD = ₹700, ₹500, ₹300; Salary: X ₹1,000, Y ₹1,500.",
+              "formula": "Net Rightful Credit = IOC + Salary − IOD; Firm's Divisible Profit Reduction = Total Net Rightful Credit; Re-debit in 3:1:1",
+              "substitution": "IOC: X ₹5,000, Y ₹4,000, Z ₹3,000 (Total ₹12,000); Salary: X ₹1,000, Y ₹1,500 (Total ₹2,500); IOD: X ₹700, Y ₹500, Z ₹300 (Total ₹1,500)",
+              "calculation": "1. Rightful Net Credit: X = ₹5,000 + ₹1,000 − ₹700 = ₹5,300 (Cr.); Y = ₹4,000 + ₹1,500 − ₹500 = ₹5,000 (Cr.); Z = ₹3,000 − ₹300 = ₹2,700 (Cr.). Total = ₹13,000. 2. Excess profit already distributed (to be debited in 3:1:1): X = ₹13,000 × (3 ÷ 5) = ₹7,800 (Dr.); Y = ₹13,000 × (1 ÷ 5) = ₹2,600 (Dr.); Z = ₹13,000 × (1 ÷ 5) = ₹2,600 (Dr.). 3. Net Effect: X = ₹5,300 − ₹7,800 = −₹2,500 (Dr.); Y = ₹5,000 − ₹2,600 = +₹2,400 (Cr.); Z = ₹2,700 − ₹2,600 = +₹100 (Cr.). 4. Since capitals are fixed, pass entry through Current Accounts: X's Current A/c Dr. ₹2,500; To Y's Current A/c ₹2,400; To Z's Current A/c ₹100.",
+              "finalAnswer": "X's Current A/c Dr. ₹2,500; To Y's Current A/c ₹2,400; To Z's Current A/c ₹100",
+              "unit": "₹ (Journal Entry)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "x_label": "Partner",
+                  "y_label": "Net Current A/c Adjustment (₹)",
+                  "points": [
+                    [
+                      1,
+                      -2500
+                    ],
+                    [
+                      2,
+                      2400
+                    ],
+                    [
+                      3,
+                      100
+                    ]
+                  ]
+                },
+                "svg_spec": "Past Adjustment Table for X, Y, Z reconciling IOC, Salary, IOD, and 3:1:1 profit reversal."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Pinki, Deepti and Kaku share profits in 5:4:1. Kaku is guaranteed ₹5,000; any deficiency is borne by Pinki and Deepti equally. Profit is ₹40,000. Find the deficiency borne by each (Numerical Q29, pdf_page 44). (Answer: Kaku's actual share = ₹40,000 × (1 ÷ 10) = ₹4,000. Deficiency = ₹5,000 − ₹4,000 = ₹1,000, borne equally → Pinki ₹500 and Deepti ₹500.)",
+            "Explain the NCERT accounting rule and board-exam application for: 1.6 Guarantee of Profit to a Partner — 26 — A partner may be guaranteed a minimum share of profit by all other partners (in their profit-sharing or an agreed ratio) or by one specific partner. First, distribute the divisible profit in the profit-sharing ratio. If the guaranteed partner's share is less than the guaranteed amount, calculate Deficiency = Guaranteed Amount − Actual Share, and deduct it from the guaranteeing partner(s)' share(s). If actual share exceeds the guarantee, no adjustment is needed. — Check carefully whether the guarantee is 'after allowing interest on capital' or 'excluding interest on capital' before comparing with the guaranteed minimum.",
+            "Explain the NCERT accounting rule and board-exam application for: 1.7 Past Adjustments (Rectification of Closed Accounts) — 32 — When omissions or errors (omitted IOC, IOD, salary, or retrospective PSR change) are discovered after closing the books, do not alter old accounts. Prepare a Statement Showing Net Effect: (1) Credit what should have been credited (IOC, Salary, Commission) and Debit what should have been debited (IOD); (2) Find the net effect on firm's profit and reverse/redistribute that difference in the profit-sharing ratio; (3) Compare each partner's net credit/debit to pass a single adjusting journal entry. — Always check whether capitals are Fixed or Fluctuating: if Fixed, pass the adjustment entry through Partners' Current Accounts!",
+            "Explain the NCERT accounting rule and board-exam application for: Compute the deficiency when a partner's actual profit share is less than the guaranteed minimum profit.",
+            "Explain the NCERT accounting rule and board-exam application for: Allocate the deficiency among guaranteeing partners in their agreed ratio (or old profit-sharing ratio)."
+          ],
+          "success_criteria": "Student can accurately solve CBSE board-level numerical and journal problems on Guarantee of Profit to a Partner & Past Adjustments with full working notes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine you promised your friend ₹100 for helping you, but after sharing profits, they only got ₹80. The 'guarantee' means you (or others) must pay the ₹20 difference. Past adjustments are like finding an old bill you forgot to pay – you settle it now without redoing all your previous accounts.",
+            "simple_rule_of_thumb": "Guaranteed profit means the shortfall is covered by others; Past adjustments fix old errors with a single entry.",
+            "board_flow": "Step 1 Visual: Draw a guarantee shield icon and a 'redo' arrow with a cross. -> Step 2 Core Rule: Guarantee = shortfall paid by others; Past Adjustments = single entry to correct errors. -> Step 3 Example Check: If Partner A guaranteed ₹5000, gets ₹4500 profit, who pays ₹500? The guaranteeing partner(s)."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1.6 Guarantee of Profit to a Partner — 26 — A partner may be guaranteed a minimum share of profit by all other partners (in their profit-sharing or an agreed ratio) or by one specific partner. First, distribute the divisible profit in the profit-sharing ratio. If the guaranteed partner's share is less than the guaranteed amount, calculate Deficiency = Guaranteed Amount − Actual Share, and deduct it from the guaranteeing partner(s)' share(s). If actual share exceeds the guarantee, no adjustment is needed. — Check carefully whether the guarantee is 'after allowing interest on capital' or 'excluding interest on capital' before comparing with the guaranteed minimum.",
+              "diagram_title": "Guarantee of Profit: Deficiency Calculation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Distribute Profit in PSR\"] --> B[\"Check Guaranteed Partner's Share\"];\n    B -- \"Actual Share >= Guaranteed Amount\" --> C[\"No Adjustment Needed\"];\n    B -- \"Actual Share < Guaranteed Amount\" --> D[\"Calculate Deficiency = Guaranteed Amount - Actual Share\"];\n    D --> E[\"Deduct Deficiency from Guaranteeing Partner(\"s\")' Share\"];\n    E --> F[\"Final Profit Distribution\"];\n    C --> F;",
+              "what_to_explain": "This flowchart illustrates the process of handling a guaranteed profit: first, distribute profits normally, then cover any shortfall from the guaranteeing partner(s).",
+              "timing_and_cue": "Step 1: Draw this flowchart to explain the guarantee mechanism before showing calculations.",
+              "easy_analogy": "It's like promising a friend they'll get at least ₹100 from a joint sale; if their share is only ₹80, you (or others) chip in the extra ₹20.",
+              "search_image_query": "guarantee of profit accounting",
+              "search_video_query": "animated short video guarantee of profit"
+            },
+            {
+              "concept_title": "1.7 Past Adjustments (Rectification of Closed Accounts) — 32 — When omissions or errors (omitted IOC, IOD, salary, or retrospective PSR change) are discovered after closing the books, do not alter old accounts. Prepare a Statement Showing Net Effect: (1) Credit what should have been credited (IOC, Salary, Commission) and Debit what should have been debited (IOD); (2) Find the net effect on firm's profit and reverse/redistribute that difference in the profit-sharing ratio; (3) Compare each partner's net credit/debit to pass a single adjusting journal entry. — Always check whether capitals are Fixed or Fluctuating: if Fixed, pass the adjustment entry through Partners' Current Accounts!",
+              "diagram_title": "Past Adjustments: Statement of Net Effect",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Identify Omissions/Errors (e.g., missed IOC, IOD)\"] --> B[\"Prepare Statement of Net Effect\"];\n    B --> C[\"Step 1: Credit what should be Credited (e.g., IOC, Salary)\"];\n    B --> D[\"Step 2: Debit what should be Debited (e.g., IOD)\"];\n    C --> E[\"Step 3: Calculate Net Effect for Each Partner\"];\n    D --> E;\n    E --> F[\"Step 4: Pass Single Adjusting Journal Entry (via Capital/Current A/c)\"];",
+              "what_to_explain": "This flowchart shows the systematic way to correct past accounting errors without altering previous records, by preparing a net effect statement and passing one adjusting entry.",
+              "timing_and_cue": "Step 1: Draw this flowchart to explain the process of rectifying past errors.",
+              "easy_analogy": "It's like correcting a mistake on a submitted exam paper by adding a note or a correction slip, rather than rewriting the whole paper.",
+              "search_image_query": "past adjustments accounting flowchart",
+              "search_video_query": "animated short video past adjustments accounting"
+            },
+            {
+              "concept_title": "Compute the deficiency when a partner's actual profit share is less than the guaranteed minimum profit.",
+              "diagram_title": "Adjusting Journal Entry for Past Adjustments",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Determine Net Debit/Credit for Each Partner from Statement of Net Effect\"] --> B[\"Identify Partner(\"s\") to be Debited (Net Debit)\"];\n    A --> C[\"Identify Partner(\"s\") to be Credited (Net Credit)\"];\n    B --> D[\"If Capitals are Fixed, use Partner's Current A/c\"];\n    C --> E[\"If Capitals are Fixed, use Partner's Current A/c\"];\n    B --> F[\"If Capitals are Fluctuating, use Partner's Capital A/c\"];\n    C --> G[\"If Capitals are Fluctuating, use Partner's Capital A/c\"];\n    D --> H[\"Debit Partner's Current A/c (for Net Debit)\"];\n    F --> H;\n    E --> I[\"Credit Partner's Current A/c (for Net Credit)\"];\n    G --> I;\n    H --> J[\"Pass the Adjusting Journal Entry\"];\n    I --> J;",
+              "what_to_explain": "This flowchart clarifies how to construct the final adjusting journal entry, ensuring the correct partner accounts (Capital or Current) are used based on whether capitals are fixed or fluctuating.",
+              "timing_and_cue": "Step 1: Show this after the Past Adjustments flowchart to demonstrate the final accounting step.",
+              "easy_analogy": "It's like writing a single check to settle all your forgotten dues: one transaction fixes multiple past issues.",
+              "search_image_query": "adjusting journal entry past adjustments",
+              "search_video_query": "animated short video adjusting journal entry"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

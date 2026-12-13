@@ -1,0 +1,996 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Electric Charges and Fields",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Quantisation of Charge & Coulomb's Law in Vector Form",
+          "Superposition Principle & Electric Field Due to Point Charges",
+          "Electric Dipole Field (Axial & Equatorial) and Torque (τ = p × E)",
+          "Electric Flux & Gauss's Law Statement and Applications",
+          "Field Due to Infinite Line Charge, Plane Sheet & Spherical Shell"
+        ],
+        "summary_60s": [
+          "Electric charge is conserved, additive, and quantised: q = ±ne, where e = 1.6 × 10⁻¹⁹ C. At the macroscopic scale, quantisation is ignored because e is tiny compared to μC charges.",
+          "Coulomb's law gives electrostatic force between two point charges in vacuum: F = (1 ÷ 4πε₀)(q₁q₂ ÷ r²), with k = 1 ÷ 4πε₀ ≈ 9 × 10⁹ N m² C⁻² and ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+          "Electric field E = F ÷ q₀ = (1 ÷ 4πε₀)(Q ÷ r²) r̂ (N C⁻¹). Field lines originate on positive charges, terminate on negative charges, never intersect, and never form closed loops.",
+          "An electric dipole (p = q × 2a, directed from −q to +q) produces E_axial = 2p ÷ 4πε₀r³ (along p) and E_equatorial = −p ÷ 4πε₀r³ (opposite to p) for r ≫ a, and experiences torque τ = p × E (magnitude pE sin θ) in a uniform field.",
+          "Electric flux through area element ΔS is ΔΦ = E ⋅ ΔS = E ΔS cos θ (N m² C⁻¹). Gauss's law states that total flux through any closed surface S is Φ = q_enclosed ÷ ε₀.",
+          "Gauss's law results: Infinite wire E = λ ÷ 2πε₀r; infinite plane sheet E = σ ÷ 2ε₀ (independent of distance); thin spherical shell E = q ÷ 4πε₀r² for r ≥ R and E = 0 for r < R."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why can two electrostatic field lines never cross each other at any point?",
+            "answer": "If two field lines crossed at a point, the electric field at that point would have two different directions (along the two tangents), which is physically impossible because the net electric field at any point has a unique direction.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: Two tangents at intersection imply two directions of electric field at a single point, which is absurd."
+          },
+          {
+            "question": "State the condition under which an electric dipole placed in a uniform electric field experiences (a) maximum torque and (b) zero torque.",
+            "answer": "(a) Maximum torque (τ = pE) occurs when the dipole moment p is perpendicular to the electric field E (θ = 90°). (b) Zero torque occurs when p is parallel (θ = 0°, stable equilibrium) or antiparallel (θ = 180°, unstable equilibrium) to E.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: τ = pE sin θ; 0.5 mark for θ = 90° (max); 0.5 mark for θ = 0° or 180° (zero)."
+          },
+          {
+            "question": "What is the net electric flux through a closed surface enclosing an electric dipole?",
+            "answer": "Zero, because an electric dipole consists of equal and opposite charges (+q and −q), so the net charge enclosed q_enclosed = +q − q = 0, and by Gauss's law Φ = q_enclosed ÷ ε₀ = 0.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: Net enclosed charge is zero (+q − q = 0), hence Φ = 0 by Gauss's law."
+          },
+          {
+            "question": "How does the electric field due to a uniformly charged infinite plane sheet depend on the distance from the sheet?",
+            "answer": "It is independent of the distance from the sheet. Its magnitude is E = σ ÷ 2ε₀ everywhere, directed normally away from the sheet if σ > 0 and toward it if σ < 0.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: Independent of distance; E = σ ÷ 2ε₀."
+          },
+          {
+            "question": "If the radius of a spherical Gaussian surface enclosing a point charge q is doubled, how does the electric flux through the surface change?",
+            "answer": "The electric flux remains unchanged (Φ = q ÷ ε₀), because by Gauss's law the flux through a closed surface depends only on the net charge enclosed and not on the size or shape of the Gaussian surface.",
+            "time_limit_sec": 30,
+            "marking_key": "1 mark: Unchanged; flux depends only on enclosed charge q, not on radius."
+          },
+          {
+            "question": "Why is the electric field zero at all points inside a uniformly charged thin spherical shell?",
+            "answer": "For any concentric spherical Gaussian surface of radius r < R inside the shell, the enclosed charge is zero (q = 0). By Gauss's law, E × 4πr² = 0, which gives E = 0.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark: Gaussian sphere of radius r < R encloses zero charge; by Gauss's law E × 4πr² = 0 ⇒ E = 0."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Electric Charges and Fields\"] --> B[\"Electric Charge & Coulomb's Law\"]\n  A --> C[\"Electric Field & Dipoles\"]\n  A --> D[\"Electric Flux & Gauss's Law\"]\n  B --> B1[\"Quantisation q = ne\"]\n  B --> B2[\"Coulomb's Law F = k q₁q₂ ÷ r²\"]\n  C --> C1[\"Electric Field E = F ÷ q₀\"]\n  C --> C2[\"Electric Dipole Torque & Fields\"]\n  D --> D1[\"Electric Flux Φ = E · S\"]\n  D --> D2[\"Gauss's Law Φ = q ÷ ε₀\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Electric Charge, Quantisation & Coulomb's Law",
+          "description": "This session covers the nature of electric charge, conductors and insulators, fundamental properties of charge (additivity, conservation, quantisation), Coulomb's law in scalar and vector form, and the superposition principle for multiple charges.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two types of electric charges (positive and negative); like charges repel and unlike charges attract.",
+            "Conductors allow free movement of charges (electrons in metals), while insulators resist charge flow; charge on a conductor distributes over its outer surface.",
+            "Basic properties of charge: Additivity (scalar algebraic sum), Conservation (total charge of an isolated system is constant), and Quantisation (q = ne, e = 1.602 × 10⁻¹⁹ C).",
+            "Coulomb's Law: F = (1 ÷ 4πε₀)(q₁q₂ ÷ r²) in vacuum; vector form F₂₁ = (1 ÷ 4πε₀)(q₁q₂ ÷ r₂₁²) r̂₂₁ obeys Newton's third law.",
+            "Superposition Principle: Total force on any charge is the vector sum of individual Coulomb forces due to all other charges, unaffected by the presence of other charges."
+          ],
+          "subtopics": [
+            "1.1 Introduction & 1.2 Electric Charge",
+            "1.3 Conductors and Insulators",
+            "1.4 Basic Properties of Electric Charge",
+            "1.5 Coulomb's Law & 1.6 Forces between Multiple Charges"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electric Charge",
+              "definition": "An intrinsic property of matter responsible for electrostatic forces of attraction or repulsion; bodies become positively charged by losing electrons and negatively charged by gaining electrons.",
+              "si_units": "coulomb (C)"
+            },
+            {
+              "concept": "Conductors and Insulators",
+              "definition": "Substances that readily allow the passage of electricity due to free charges (electrons) are conductors; substances that offer high resistance to the passage of electricity are insulators.",
+              "si_units": "Qualitative material classification"
+            },
+            {
+              "concept": "Quantisation of Charge",
+              "definition": "The experimental fact that all free charges are integral multiples of a basic unit of charge e (charge on a proton or magnitude of charge on an electron), expressed as q = ne where n is an integer.",
+              "si_units": "coulomb (C); e = 1.602192 × 10⁻¹⁹ C"
+            },
+            {
+              "concept": "Coulomb's Law",
+              "definition": "The electrostatic force between two stationary point charges in vacuum is directly proportional to the product of the magnitudes of the two charges, inversely proportional to the square of the distance between them, and acts along the line joining them.",
+              "si_units": "newton (N); ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻²"
+            },
+            {
+              "concept": "Principle of Superposition",
+              "definition": "The total force on any given charge due to a number of other charges is the vector sum of all the individual forces exerted on it by the other charges taken one at a time, each unaffected by the presence of the others.",
+              "si_units": "newton (N)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking mass and charge behave identically: mass is always positive and varies with relativistic speed, whereas charge can be positive or negative, is invariant, and is quantised.",
+            "Forgetting to include signs in the vector form of Coulomb's law: F₂₁ = (1 ÷ 4πε₀)(q₁q₂ ÷ r₂₁²) r̂₂₁ automatically gives repulsion when q₁q₂ > 0 and attraction when q₁q₂ < 0.",
+            "Assuming quantisation of charge applies at macroscopic scales in numericals: for charges of order μC (about 10¹³ times e), the discrete nature is unobservable and charge is treated as continuous.",
+            "Thinking a third charge alters the Coulomb force between two existing charges: by the superposition principle, the pair interaction is unaffected by other charges."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 1.1",
+              "pdf_page": 6,
+              "exact_heading": "1.4.3 Quantisation of charge",
+              "problem": "If 10⁹ electrons move out of a body to another body every second, how much time is required to get a total charge of 1 C on the other body?",
+              "given": "Number of electrons transferred per second, n = 10⁹ s⁻¹; elementary charge e = 1.6 × 10⁻¹⁹ C; target charge Q = 1 C.",
+              "formula": "q = n × e; Time t = Q ÷ (charge transferred per second)",
+              "substitution": "Charge given out in 1 second = 10⁹ × 1.6 × 10⁻¹⁹ C = 1.6 × 10⁻¹⁰ C s⁻¹; t = 1 C ÷ (1.6 × 10⁻¹⁰ C s⁻¹)",
+              "calculation": "t = 6.25 × 10⁹ s = 6.25 × 10⁹ ÷ (365 × 24 × 3600) years = 6.25 × 10⁹ ÷ 3.1536 × 10⁷ years ≈ 198.18 years ≈ 198 years",
+              "finalAnswer": "198 years (approximately 200 years)",
+              "unit": "years (or 6.25 × 10⁹ s)",
+              "visual_cue": "1 C is an enormous charge in electrostatics; even at 1 billion electrons per second, it takes nearly two centuries to accumulate 1 C."
+            },
+            {
+              "source": "NCERT Example 1.2",
+              "pdf_page": 6,
+              "exact_heading": "1.4.3 Quantisation of charge",
+              "problem": "How much positive and negative charge is there in a cup of water?",
+              "given": "Assume mass of one cup of water = 250 g; molecular mass of H₂O = 18 g mol⁻¹; Avogadro's number N_A = 6.02 × 10²³ molecules mol⁻¹; each H₂O molecule has 2 H atoms and 1 O atom → 10 electrons and 10 protons.",
+              "formula": "Number of molecules N = (m ÷ M) × N_A; Total positive (or negative) charge q = N × 10 × e",
+              "substitution": "N = (250 ÷ 18) × 6.02 × 10²³; q = (250 ÷ 18) × 6.02 × 10²³ × 10 × 1.6 × 10⁻¹⁹ C",
+              "calculation": "q = 13.889 × 6.02 × 10²³ × 1.6 × 10⁻¹⁸ = 1.3378 × 10⁷ C ≈ 1.34 × 10⁷ C",
+              "finalAnswer": "1.34 × 10⁷ C (each of positive and negative charge)",
+              "unit": "C",
+              "visual_cue": "Neutral matter contains huge amounts of balanced positive and negative charge; ordinary static charging transfers only a tiny fraction."
+            },
+            {
+              "source": "NCERT Example 1.3",
+              "pdf_page": 9,
+              "exact_heading": "1.5 Coulomb's Law",
+              "problem": "Coulomb's law for electrostatic force between two point charges and Newton's law for gravitational force between two stationary point masses both have inverse-square dependence on distance. (a) Compare the strength of these forces by determining the ratio of their magnitudes (i) for an electron and a proton and (ii) for two protons. (b) Estimate the accelerations of electron and proton due to the electrical force of their mutual attraction when they are 1 Å (= 10⁻¹⁰ m) apart? (m_p = 1.67 × 10⁻²⁷ kg, m_e = 9.11 × 10⁻³¹ kg)",
+              "given": "e = 1.6 × 10⁻¹⁹ C; k = 1 ÷ 4πε₀ = 8.987 × 10⁹ N m² C⁻²; G = 6.67 × 10⁻¹¹ N m² kg⁻²; m_p = 1.67 × 10⁻²⁷ kg; m_e = 9.11 × 10⁻³¹ kg; r = 10⁻¹⁰ m.",
+              "formula": "(a) F_e ÷ F_G = e² ÷ (4πε₀ G m₁ m₂); (b) |F| = e² ÷ (4πε₀ r²), a = |F| ÷ m",
+              "substitution": "(a)(i) Ratio = (9 × 10⁹ × (1.6 × 10⁻¹⁹)²) ÷ (6.67 × 10⁻¹¹ × 1.67 × 10⁻²⁷ × 9.11 × 10⁻³¹); (a)(ii) Ratio = (9 × 10⁹ × (1.6 × 10⁻¹⁹)²) ÷ (6.67 × 10⁻¹¹ × (1.67 × 10⁻²⁷)²); (b) |F| = 8.987 × 10⁹ × (1.6 × 10⁻¹⁹)² ÷ (10⁻¹⁰)²",
+              "calculation": "(a)(i) F_e ÷ F_G = 2.4 × 10³⁹; (a)(ii) F_e ÷ F_G = 1.3 × 10³⁶; (b) |F| = 2.3 × 10⁻⁸ N; a_e = 2.3 × 10⁻⁸ ÷ (9.11 × 10⁻³¹) = 2.5 × 10²² m s⁻²; a_p = 2.3 × 10⁻⁸ ÷ (1.67 × 10⁻²⁷) = 1.4 × 10¹⁹ m s⁻²",
+              "finalAnswer": "(a)(i) 2.4 × 10³⁹; (a)(ii) 1.3 × 10³⁶; (b) a_e = 2.5 × 10²² m s⁻², a_p = 1.4 × 10¹⁹ m s⁻²",
+              "unit": "Dimensionless ratios; m s⁻² for accelerations",
+              "visual_cue": "Electrostatic force is ~10³⁹ times stronger than gravity at the atomic scale, so gravitational acceleration g = 9.8 m s⁻² is completely negligible."
+            },
+            {
+              "source": "NCERT Example 1.4",
+              "pdf_page": 10,
+              "exact_heading": "1.5 Coulomb's Law",
+              "problem": "A charged metallic sphere A is suspended by a nylon thread. Another charged metallic sphere B held by an insulating handle is brought close to A such that the distance between their centres is 10 cm. Spheres A and B are touched by identical uncharged spheres C and D respectively, C and D are removed, and B is brought closer to A to a distance of 5.0 cm between their centres. What is the expected repulsion of A on the basis of Coulomb's law?",
+              "given": "Initial charges q (on A) and q' (on B); initial distance r = 10 cm; identical uncharged spheres C and D touch A and B respectively; final distance r' = r ÷ 2 = 5.0 cm.",
+              "formula": "F = (1 ÷ 4πε₀)(q × q' ÷ r²); charge sharing between identical spheres halves each charge.",
+              "substitution": "After touching C and D: q_A = q ÷ 2, q_B = q' ÷ 2; new distance r' = r ÷ 2; F' = (1 ÷ 4πε₀) × [(q ÷ 2)(q' ÷ 2) ÷ (r ÷ 2)²]",
+              "calculation": "F' = (1 ÷ 4πε₀) × [(q q' ÷ 4) ÷ (r² ÷ 4)] = (1 ÷ 4πε₀)(q q' ÷ r²) = F",
+              "finalAnswer": "The electrostatic force on A due to B remains unaltered (same repulsion).",
+              "unit": "Dimensionless comparison (F' = F)",
+              "visual_cue": "Halving both charges reduces the numerator by 4, while halving the distance reduces the denominator by 4, so the two factors cancel exactly."
+            },
+            {
+              "source": "NCERT Example 1.5",
+              "pdf_page": 12,
+              "exact_heading": "1.6 Forces between Multiple Charges",
+              "problem": "Consider three charges q₁, q₂, q₃ each equal to q at the vertices of an equilateral triangle of side l. What is the force on a charge Q (with the same sign as q) placed at the centroid of the triangle?",
+              "given": "Equilateral triangle ABC of side l; charges q at A, B, C; charge Q at centroid O.",
+              "formula": "Altitude AD = (√3 ÷ 2)l; centroid distance AO = BO = CO = (2 ÷ 3)AD = l ÷ √3; F = (1 ÷ 4πε₀)(Qq ÷ r²)",
+              "substitution": "F₁ = 3Qq ÷ (4πε₀l²) along AO; F₂ = 3Qq ÷ (4πε₀l²) along BO; F₃ = 3Qq ÷ (4πε₀l²) along CO.",
+              "calculation": "Angle between F₂ and F₃ is 120°, and |F₂| = |F₃|, so resultant of F₂ and F₃ has magnitude 3Qq ÷ (4πε₀l²) along OA (opposite to AO). Total force F = F₁ + (F₂ + F₃) = [3Qq ÷ (4πε₀l²)](r̂ − r̂) = 0.",
+              "finalAnswer": "0 (zero net force on Q)",
+              "unit": "N",
+              "visual_cue": "By 120° rotational symmetry around centroid O, three equal-magnitude forces at 120° to each other sum to zero."
+            },
+            {
+              "source": "NCERT Example 1.6",
+              "pdf_page": 13,
+              "exact_heading": "1.6 Forces between Multiple Charges",
+              "problem": "Consider the charges q, q, and −q placed at the vertices A, B, and C respectively of an equilateral triangle of side l. What is the force on each charge?",
+              "given": "Equilateral triangle ABC of side l; q₁ = +q at A, q₂ = +q at B, q₃ = −q at C.",
+              "formula": "Pairwise force magnitude F = q² ÷ (4πε₀l²); resultant of two equal forces F at angle θ is 2F cos(θ ÷ 2).",
+              "substitution": "At A: F₁₂ (repulsive, along BA) and F₁₃ (attractive, along AC) each have magnitude F at angle 120°. At B: F₂₁ (along AB) and F₂₃ (along BC) each have magnitude F at angle 120°. At C: F₃₁ (along CA) and F₃₂ (along CB) each have magnitude F at angle 60°.",
+              "calculation": "F₁ = √(F² + F² + 2F² cos 120°) = F along r̂₁ (parallel to BC); F₂ = F along r̂₂ (parallel to AC); F₃ = √(F² + F² + 2F² cos 60°) = √3 F along n̂ (bisecting ∠BCA). Note F₁ + F₂ + F₃ = 0.",
+              "finalAnswer": "F₁ = F r̂₁ (along BC), F₂ = F r̂₂ (along AC), F₃ = √3 F n̂ (bisecting ∠BCA), where F = q² ÷ (4πε₀l²)",
+              "unit": "N",
+              "visual_cue": "Draw repulsive arrows away from like charges (+q, +q) and attractive arrows toward −q; the vector sum of all three net forces is zero by Newton's third law."
+            },
+            {
+              "source": "NCERT Exercise 1.1",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "What is the force between two small charged spheres having charges of 2 × 10⁻⁷ C and 3 × 10⁻⁷ C placed 30 cm apart in air?",
+              "given": "q₁ = 2 × 10⁻⁷ C; q₂ = 3 × 10⁻⁷ C; r = 30 cm = 0.30 m; k = 9 × 10⁹ N m² C⁻².",
+              "formula": "F = k q₁ q₂ ÷ r²",
+              "substitution": "F = (9 × 10⁹ × 2 × 10⁻⁷ × 3 × 10⁻⁷) ÷ (0.30)²",
+              "calculation": "F = (5.4 × 10⁻⁴) ÷ 0.09 = 6 × 10⁻³ N (repulsive, since both charges are positive)",
+              "finalAnswer": "6 × 10⁻³ N (repulsive)",
+              "unit": "N",
+              "visual_cue": "Convert cm to m (0.30 m) before squaring; like charges always repel."
+            },
+            {
+              "source": "NCERT Exercise 1.2",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "The electrostatic force on a small sphere of charge 0.4 μC due to another small sphere of charge −0.8 μC in air is 0.2 N. (a) What is the distance between the two spheres? (b) What is the force on the second sphere due to the first?",
+              "given": "q₁ = 0.4 μC = 0.4 × 10⁻⁶ C; |q₂| = 0.8 μC = 0.8 × 10⁻⁶ C; F = 0.2 N; k = 9 × 10⁹ N m² C⁻².",
+              "formula": "F = k |q₁ q₂| ÷ r² ⇒ r = √(k |q₁ q₂| ÷ F)",
+              "substitution": "r² = (9 × 10⁹ × 0.4 × 10⁻⁶ × 0.8 × 10⁻⁶) ÷ 0.2",
+              "calculation": "r² = (2.88 × 10⁻³) ÷ 0.2 = 1.44 × 10⁻² m² ⇒ r = 0.12 m = 12 cm. By Newton's third law, force on the second sphere due to the first is 0.2 N (attractive).",
+              "finalAnswer": "(a) 0.12 m (12 cm); (b) 0.2 N (attractive)",
+              "unit": "m (and N)",
+              "visual_cue": "Opposite charges attract each other with equal magnitude and opposite directions."
+            },
+            {
+              "source": "NCERT Exercise 1.6",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "Four point charges q_A = 2 μC, q_B = −5 μC, q_C = 2 μC, and q_D = −5 μC are located at the corners of a square ABCD of side 10 cm. What is the force on a charge of 1 μC placed at the centre of the square?",
+              "given": "Square ABCD of side 10 cm; q_A = q_C = +2 μC at opposite corners A and C; q_B = q_D = −5 μC at opposite corners B and D; charge at centre O is q = 1 μC.",
+              "formula": "F_net = F_A + F_B + F_C + F_D (Superposition principle); OA = OB = OC = OD = (10 ÷ √2) cm.",
+              "substitution": "F_A (along OC) and F_C (along OA) have equal magnitude and opposite directions, so F_A + F_C = 0. Similarly, F_B (along OB) and F_D (along OD) have equal magnitude and opposite directions, so F_B + F_D = 0.",
+              "calculation": "F_net = (F_A + F_C) + (F_B + F_D) = 0 + 0 = 0 N",
+              "finalAnswer": "0 N",
+              "unit": "N",
+              "visual_cue": "Equal charges at diagonally opposite corners exert equal and opposite forces at the centre, cancelling in pairs."
+            },
+            {
+              "source": "NCERT Exercise 1.11",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "A polythene piece rubbed with wool is found to have a negative charge of 3 × 10⁻⁷ C. (a) Estimate the number of electrons transferred (from which to which?) (b) Is there a transfer of mass from wool to polythene?",
+              "given": "Charge on polythene q = −3 × 10⁻⁷ C; e = 1.6 × 10⁻¹⁹ C; mass of one electron m_e = 9.11 × 10⁻³¹ kg.",
+              "formula": "(a) q = n e ⇒ n = |q| ÷ e; (b) Δm = n × m_e",
+              "substitution": "(a) n = (3 × 10⁻⁷) ÷ (1.6 × 10⁻¹⁹); (b) Δm = 1.875 × 10¹² × 9.11 × 10⁻³¹ kg",
+              "calculation": "(a) n = 1.875 × 10¹² ≈ 2 × 10¹² electrons transferred from wool to polythene (since polythene becomes negatively charged). (b) Yes, Δm = 1.71 × 10⁻¹⁸ kg (negligibly small).",
+              "finalAnswer": "(a) ≈ 1.875 × 10¹² electrons from wool to polythene; (b) Yes, 1.71 × 10⁻¹⁸ kg (negligible)",
+              "unit": "electrons; kg",
+              "visual_cue": "Negative charge means excess electrons; each electron carries a tiny mass m_e = 9.11 × 10⁻³¹ kg."
+            },
+            {
+              "source": "NCERT Exercise 1.12",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "(a) Two insulated charged copper spheres A and B have their centres separated by a distance of 50 cm. What is the mutual force of electrostatic repulsion if the charge on each is 6.5 × 10⁻⁷ C? (b) What is the force of repulsion if each sphere is charged double the above amount, and the distance between them is halved?",
+              "given": "q_A = q_B = 6.5 × 10⁻⁷ C; r = 50 cm = 0.50 m; k = 9 × 10⁹ N m² C⁻².",
+              "formula": "F = k q_A q_B ÷ r²; F' = k (2q_A)(2q_B) ÷ (r ÷ 2)² = 16 F",
+              "substitution": "(a) F = [9 × 10⁹ × (6.5 × 10⁻⁷)²] ÷ (0.50)²; (b) F' = 16 × F",
+              "calculation": "(a) F = (9 × 10⁹ × 4.225 × 10⁻¹³) ÷ 0.25 = 1.521 × 10⁻² N ≈ 1.5 × 10⁻² N; (b) F' = 16 × 1.521 × 10⁻² = 0.243 N ≈ 0.24 N",
+              "finalAnswer": "(a) 1.5 × 10⁻² N; (b) 0.24 N",
+              "unit": "N",
+              "visual_cue": "Doubling both charges multiplies F by 4, and halving the distance multiplies F by 4, giving 4 × 4 = 16 times the original force."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "When a glass rod is rubbed with a silk cloth, charges appear on both. Explain how this observation is consistent with the law of conservation of charge.",
+              "answer": "Before rubbing, both the glass rod and silk cloth are electrically neutral (net charge = 0). During rubbing, some electrons are transferred from the glass rod to the silk cloth, so the rod acquires a positive charge +q and the silk acquires an equal negative charge −q. The total charge of the isolated system remains (+q) + (−q) = 0, conserving charge.",
+              "marking_key": "1 mark: Electron transfer from glass to silk; 1 mark: Equal and opposite charges (+q and −q) keep total net charge zero."
+            },
+            {
+              "question": "Why can one ignore quantisation of electric charge when dealing with macroscopic, i.e., large-scale charges?",
+              "answer": "At the macroscopic level, charges involved are of the order of microcoulombs (1 μC contains about 10¹³ times the elementary charge e = 1.6 × 10⁻¹⁹ C). Because the step size e is extraordinarily small compared to the total charge, the discrete jumps are imperceptible and charge appears continuous.",
+              "marking_key": "1 mark: Elementary charge e is very small compared to macroscopic charges (~μC), so discrete steps are negligible."
+            },
+            {
+              "question": "Why does a nylon or plastic comb get electrified on combing dry hair, whereas a metal spoon does not?",
+              "answer": "Plastic is an insulator, so charges produced by rubbing stay localised on the comb. A metal spoon is a conductor, and the human body and earth are also conductors, so any charge transferred to the metal spoon immediately leaks away through our body to the ground.",
+              "marking_key": "1 mark: Plastic is an insulator (charge stays localised); metal is a conductor (charge leaks through body to ground)."
+            },
+            {
+              "question": "Write Coulomb's law in vector form and state what happens to the direction of force F₂₁ when q₁q₂ < 0.",
+              "answer": "F₂₁ = (1 ÷ 4πε₀)(q₁q₂ ÷ r₂₁²) r̂₂₁, where r̂₂₁ is the unit vector from q₁ to q₂. When q₁q₂ < 0 (unlike charges), F₂₁ points along −r̂₂₁ (= r̂₁₂), which represents an attractive force on q₂ toward q₁.",
+              "marking_key": "1 mark: Correct vector formula with r̂₂₁; 1 mark: F₂₁ is along −r̂₂₁ (attractive)."
+            }
+          ],
+          "success_criteria": [
+            "Apply q = ±ne and charge conservation to electron-transfer numericals.",
+            "Compute electrostatic force magnitude and direction using Coulomb's law in SI units.",
+            "Resolve multiple-charge force vectors on symmetric geometries (triangles, squares) using superposition."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like a kirana shop ledger where every single item's price adds up cleanly and you cannot buy half a rupee coin, electric charge comes in fixed packets and adds up algebraically. When you rub a plastic scale on your dry hair, tiny invisible charges get transferred just like transferring loose change between UPI wallets.",
+            "simple_rule_of_thumb": "Like charges push away, opposites pull together, and net charge is always conserved.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two types of electric charges (positive and negative); like charges repel and unlike charges attract.",
+              "diagram_title": "Charge Attraction and Repulsion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\n  A[\"+q\"] --- B[\"+q\"]\n  B --> C[\"Repulsion\"]\n  D[\"+q\"] --- E[\"-q\"]\n  E --> F[\"Attraction\"]",
+              "what_to_explain": "Notice how same sign charges push apart while opposite sign charges pull towards each other.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Similar to north and south poles of magnets or rival cricket teams.",
+              "search_image_query": "electric charges attraction repulsion",
+              "search_video_query": "animated short video electric charges interaction"
+            },
+            {
+              "concept_title": "Conductors allow free movement of charges (electrons in metals), while insulators resist charge flow; charge on a conductor distributes over its outer surface.",
+              "diagram_title": "Conductor vs Insulator Charge Distribution",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Feature | Conductor | Insulator\nFree Electrons | Abundant free electrons | Bound electrons, none free\nCharge Flow | Allows easy flow | Resists flow completely\nSurface Charge | Resides on outer surface | Stays put where rubbed",
+              "what_to_explain": "Look at how copper wire lets electrons rush through while rubber coating blocks them entirely.",
+              "timing_and_cue": "Step 2: Contrast properties using table format",
+              "easy_analogy": "Conductors are like open multi-lane highways for traffic; insulators are like brick walls.",
+              "search_image_query": "conductor vs insulator physics",
+              "search_video_query": "animated short video conductors and insulators"
+            },
+            {
+              "concept_title": "Basic properties of charge: Additivity (scalar algebraic sum), Conservation (total charge of an isolated system is constant), and Quantisation (q = ne, e = 1.602 × 10⁻¹⁹ C).",
+              "diagram_title": "Quantisation of Charge q = ne",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter line graph",
+              "what_to_make": "Plot discrete allowed charge values q = n*e",
+              "what_to_explain": "See how charge only exists in integer steps of e, never as fractional packets like 1.5e.",
+              "timing_and_cue": "Step 3: Plot discrete steps on graph",
+              "easy_analogy": "Buying eggs in crates of 6; you can buy 6 or 12, but not 4.5 eggs.",
+              "search_image_query": "quantisation of charge graph",
+              "search_video_query": "animated short video quantisation of electric charge",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1.6
+                    ],
+                    "to": [
+                      1,
+                      1.6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Coulomb's Law: F = (1 ÷ 4πε₀)(q₁q₂ ÷ r²) in vacuum; vector form F₂₁ = (1 ÷ 4πε₀)(q₁q₂ ÷ r₂₁²) r̂₂₁ obeys Newton's third law.",
+              "diagram_title": "Electrostatic Force Vector Form",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic vector diagram",
+              "what_to_make": "Two point charges q1 and q2 separated by distance r with directional unit vectors",
+              "what_to_explain": "Notice equal and opposite forces acting along the line joining the two charges.",
+              "timing_and_cue": "Step 1: Sketch position vectors between charges",
+              "easy_analogy": "Tug-of-war rope pulling with equal strength from both ends.",
+              "search_image_query": "coulombs law vector form",
+              "search_video_query": "animated short video coulombs law vector form"
+            },
+            {
+              "concept_title": "Superposition Principle: Total force on any charge is the vector sum of individual Coulomb forces due to all other charges, unaffected by the presence of other charges.",
+              "diagram_title": "Superposition Principle Vector Sum",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Charge q₀\"] --> B[\"Force F₁ from q₁\"]\n  A --> C[\"Force F₂ from q₂\"]\n  B --> D[\"Net Force F = F₁ + F₂ + ... + Fₙ\"]\n  C --> D",
+              "what_to_explain": "Total force is just the vector addition of individual pushes and pulls from every surrounding charge.",
+              "timing_and_cue": "Step 2: Combine vector components step by step",
+              "easy_analogy": "Multiple friends pushing a heavy sofa from different angles simultaneously.",
+              "search_image_query": "superposition principle electrostatic force",
+              "search_video_query": "animated short video superposition principle physics"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Electric Field, Field Lines & Electric Dipole",
+          "description": "This session covers the concept and physical significance of the electric field, electric field lines and their properties, the electric dipole moment, electric field on the axial and equatorial lines of a dipole, and torque on a dipole in a uniform electric field.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Electric field E(r) = lim(q→0) F ÷ q = (1 ÷ 4πε₀)(Q ÷ r²) r̂; it is independent of the test charge and acts radially outward for Q > 0 and inward for Q < 0.",
+            "Electric field lines are continuous curves whose tangent gives the direction of E and whose relative density indicates field strength; they never cross and never form closed loops.",
+            "Electric dipole moment p = q × 2a directed from −q to +q (SI unit: C m).",
+            "Dipole field at large distances (r ≫ a): E_axial = 2p ÷ 4πε₀r³ (along p) and E_equatorial = −p ÷ 4πε₀r³ (opposite to p), falling off as 1 ÷ r³.",
+            "Torque on a dipole in a uniform external field: τ = p × E (magnitude pE sin θ), while net force is zero; in a non-uniform field, net force is non-zero."
+          ],
+          "subtopics": [
+            "1.7 Electric Field & Physical Significance",
+            "1.8 Electric Field Lines",
+            "1.10 Electric Dipole (Axial & Equatorial Field)",
+            "1.11 Dipole in a Uniform External Field"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electric Field",
+              "definition": "The electric field E at a point due to a source charge configuration is defined as the electrostatic force experienced by a unit positive test charge placed at that point without disturbing the source charges: E = lim(q→0) (F ÷ q).",
+              "si_units": "N C⁻¹ (or V m⁻¹)"
+            },
+            {
+              "concept": "Electric Field Line",
+              "definition": "A curve drawn in three-dimensional space such that the tangent to it at each point gives the direction of the net electric field at that point, and the relative closeness of lines indicates the relative field strength.",
+              "si_units": "Pictorial representation"
+            },
+            {
+              "concept": "Electric Dipole & Dipole Moment",
+              "definition": "An electric dipole is a pair of equal and opposite point charges +q and −q separated by a distance 2a. Its dipole moment vector p has magnitude q × 2a and is directed from −q to +q.",
+              "si_units": "coulomb-metre (C m)"
+            },
+            {
+              "concept": "Polar and Non-Polar Molecules",
+              "definition": "Molecules in which the centres of positive and negative charges coincide (e.g., CO₂, CH₄) have zero permanent dipole moment; polar molecules (e.g., H₂O) have non-coinciding charge centres and possess a permanent dipole moment.",
+              "si_units": "C m"
+            },
+            {
+              "concept": "Torque on an Electric Dipole",
+              "definition": "In a uniform external electric field E, equal and opposite forces qE and −qE form a couple producing a torque τ = p × E of magnitude pE sin θ that tends to align p with E.",
+              "si_units": "newton-metre (N m)"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the direction of dipole moment vector p: by physics convention, p always points from negative charge (−q) to positive charge (+q), not from +q to −q.",
+            "Assuming E_equatorial has the same direction as E_axial: on the axial line E is along p, whereas on the equatorial plane E is opposite to p (and half as strong at the same large distance r ≫ a).",
+            "Thinking an electric dipole has zero electric field because its net charge is zero: the charges are separated by 2a, so their fields do not cancel completely; the dipole field falls off as 1 ÷ r³ rather than 1 ÷ r².",
+            "Believing a dipole always experiences zero net force in any electric field: net force is zero only in a uniform electric field; in a non-uniform field, a dipole experiences a net force."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 1.7",
+              "pdf_page": 17,
+              "exact_heading": "1.7 Electric Field",
+              "problem": "An electron falls through a distance of 1.5 cm in a uniform electric field of magnitude 2.0 × 10⁴ N C⁻¹. The direction of the field is reversed keeping its magnitude unchanged and a proton falls through the same distance. Compute the time of fall in each case. Contrast the situation with that of 'free fall under gravity'.",
+              "given": "h = 1.5 cm = 1.5 × 10⁻² m; E = 2.0 × 10⁴ N C⁻¹; e = 1.6 × 10⁻¹⁹ C; m_e = 9.11 × 10⁻³¹ kg; m_p = 1.67 × 10⁻²⁷ kg.",
+              "formula": "a = eE ÷ m; h = (1 ÷ 2) a t² ⇒ t = √(2hm ÷ eE)",
+              "substitution": "t_e = √[(2 × 1.5 × 10⁻² × 9.11 × 10⁻³¹) ÷ (1.6 × 10⁻¹⁹ × 2.0 × 10⁴)]; t_p = √[(2 × 1.5 × 10⁻² × 1.67 × 10⁻²⁷) ÷ (1.6 × 10⁻¹⁹ × 2.0 × 10⁴)]",
+              "calculation": "t_e = √(2.733 × 10⁻³² ÷ 3.2 × 10⁻¹⁵) = √(8.54 × 10⁻¹⁸) = 2.9 × 10⁻⁹ s; t_p = √(5.01 × 10⁻²⁹ ÷ 3.2 × 10⁻¹⁵) = √(1.566 × 10⁻¹⁴) = 1.3 × 10⁻⁷ s. Note a_p = 1.9 × 10¹² m s⁻² ≫ g (9.8 m s⁻²), so gravity is negligible.",
+              "finalAnswer": "t_e = 2.9 × 10⁻⁹ s; t_p = 1.3 × 10⁻⁷ s. Unlike free fall under gravity (where t is independent of mass), here the heavier particle (proton) takes longer.",
+              "unit": "s",
+              "visual_cue": "In an upward field, the negative electron falls downward; reversing the field downward makes the positive proton fall downward."
+            },
+            {
+              "source": "NCERT Example 1.8",
+              "pdf_page": 18,
+              "exact_heading": "1.7.1 Electric field due to a system of charges",
+              "problem": "Two point charges q₁ and q₂, of magnitude +10⁻⁸ C and −10⁻⁸ C, respectively, are placed 0.1 m apart. Calculate the electric fields at points A (midpoint between q₁ and q₂), B (0.05 m to the left of q₁), and C (0.10 m from both q₁ and q₂ forming an equilateral triangle).",
+              "given": "q₁ = +10⁻⁸ C; q₂ = −10⁻⁸ C; separation d = 0.10 m; k = 9 × 10⁹ N m² C⁻².",
+              "formula": "E = k |q| ÷ r²; E_net = E₁ + E₂ (vector sum)",
+              "substitution": "At A (r₁ = r₂ = 0.05 m): E₁A = E₂A = (9 × 10⁹ × 10⁻⁸) ÷ (0.05)² (both point right). At B (r₁ = 0.05 m, r₂ = 0.15 m): E₁B = 3.6 × 10⁴ N C⁻¹ (left), E₂B = (9 × 10⁹ × 10⁻⁸) ÷ (0.15)² (right). At C (r₁ = r₂ = 0.10 m, angle 120°): E₁C = E₂C = (9 × 10⁹ × 10⁻⁸) ÷ (0.10)².",
+              "calculation": "At A: E_A = 3.6 × 10⁴ + 3.6 × 10⁴ = 7.2 × 10⁴ N C⁻¹ (right). At B: E_B = 3.6 × 10⁴ − 4 × 10³ = 3.2 × 10⁴ N C⁻¹ (left). At C: E₁C = E₂C = 9 × 10³ N C⁻¹; E_C = E₁C cos(π ÷ 3) + E₂C cos(π ÷ 3) = 9 × 10³ N C⁻¹ (right).",
+              "finalAnswer": "E_A = 7.2 × 10⁴ N C⁻¹ (right); E_B = 3.2 × 10⁴ N C⁻¹ (left); E_C = 9 × 10³ N C⁻¹ (right)",
+              "unit": "N C⁻¹",
+              "visual_cue": "Electric field points away from +q₁ and toward −q₂; at C, vertical components cancel and horizontal components add."
+            },
+            {
+              "source": "NCERT Example 1.9",
+              "pdf_page": 25,
+              "exact_heading": "1.10.1 The field of an electric dipole",
+              "problem": "Two charges ±10 μC are placed 5.0 mm apart. Determine the electric field at (a) a point P on the axis of the dipole 15 cm away from its centre O on the side of the positive charge, and (b) a point Q, 15 cm away from O on a line passing through O and normal to the axis of the dipole.",
+              "given": "q = 10 μC = 10⁻⁵ C; 2a = 5.0 mm = 5 × 10⁻³ m (so a = 0.25 cm = 2.5 × 10⁻³ m); r = 15 cm = 0.15 m; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "Exact method: E = kq ÷ r₁² ± kq ÷ r₂²; Dipole approximation (r ≫ a): E_axial = 2p ÷ (4πε₀r³), E_eq = p ÷ (4πε₀r³), where p = 2aq",
+              "substitution": "(a) E₊ = 10⁻⁵ ÷ [4πε₀ × (0.15 − 0.0025)²] = 4.13 × 10⁶ N C⁻¹ (along BP); E₋ = 10⁻⁵ ÷ [4πε₀ × (0.15 + 0.0025)²] = 3.86 × 10⁶ N C⁻¹ (along PA). Using dipole formula: p = 10⁻⁵ × 5 × 10⁻³ = 5 × 10⁻⁸ C m; E_axial = (2 × 5 × 10⁻⁸) ÷ [4πε₀ × (0.15)³]. (b) E_eq = (5 × 10⁻⁸) ÷ [4πε₀ × (0.15)³].",
+              "calculation": "(a) Exact: E_P = 4.13 × 10⁶ − 3.86 × 10⁶ = 2.7 × 10⁵ N C⁻¹ along BP (dipole formula gives 2.6 × 10⁵ N C⁻¹). (b) At Q: E₊ = E₋ = 3.99 × 10⁶ N C⁻¹; E_Q = 2 × 3.99 × 10⁶ × [0.25 ÷ √(15² + 0.25²)] = 1.33 × 10⁵ N C⁻¹ along BA (opposite to p; dipole formula also gives 1.33 × 10⁵ N C⁻¹).",
+              "finalAnswer": "(a) 2.7 × 10⁵ N C⁻¹ along BP (along p); (b) 1.33 × 10⁵ N C⁻¹ along BA (opposite to p)",
+              "unit": "N C⁻¹",
+              "visual_cue": "Since r ÷ a = 15 ÷ 0.25 = 60 ≫ 1, the far-field dipole formulas agree closely with exact superposition."
+            },
+            {
+              "source": "NCERT Exercise 1.8",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "Two point charges q_A = 3 μC and q_B = −3 μC are located 20 cm apart in vacuum. (a) What is the electric field at the midpoint O of the line AB joining the two charges? (b) If a negative test charge of magnitude 1.5 × 10⁻⁹ C is placed at this point, what is the force experienced by the test charge?",
+              "given": "q_A = +3 μC = 3 × 10⁻⁶ C; q_B = −3 μC = −3 × 10⁻⁶ C; AB = 20 cm ⇒ r = AO = OB = 10 cm = 0.10 m; q₀ = −1.5 × 10⁻⁹ C; k = 9 × 10⁹ N m² C⁻².",
+              "formula": "(a) E_O = E_A + E_B = 2 × (k |q| ÷ r²); (b) F = q₀ E_O",
+              "substitution": "(a) E_A = (9 × 10⁹ × 3 × 10⁻⁶) ÷ (0.10)² along OB; E_B = (9 × 10⁹ × 3 × 10⁻⁶) ÷ (0.10)² along OB; (b) |F| = 1.5 × 10⁻⁹ × E_O",
+              "calculation": "(a) E_A = E_B = 2.7 × 10⁶ N C⁻¹; E_O = 2.7 × 10⁶ + 2.7 × 10⁶ = 5.4 × 10⁶ N C⁻¹ along OB (from +3 μC toward −3 μC). (b) |F| = 1.5 × 10⁻⁹ × 5.4 × 10⁶ = 8.1 × 10⁻³ N along OA (opposite to E_O, since test charge is negative).",
+              "finalAnswer": "(a) 5.4 × 10⁶ N C⁻¹ along OB; (b) 8.1 × 10⁻³ N along OA",
+              "unit": "N C⁻¹; N",
+              "visual_cue": "A negative test charge experiences a force in the direction opposite to the electric field."
+            },
+            {
+              "source": "NCERT Exercise 1.9",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "A system has two charges q_A = 2.5 × 10⁻⁷ C and q_B = −2.5 × 10⁻⁷ C located at points A: (0, 0, −15 cm) and B: (0, 0, +15 cm), respectively. What are the total charge and electric dipole moment of the system?",
+              "given": "q_A = +2.5 × 10⁻⁷ C at z = −15 cm; q_B = −2.5 × 10⁻⁷ C at z = +15 cm; separation 2a = 15 − (−15) = 30 cm = 0.30 m.",
+              "formula": "q_total = q_A + q_B; p = q × 2a (directed from −q to +q)",
+              "substitution": "q_total = 2.5 × 10⁻⁷ − 2.5 × 10⁻⁷; p = 2.5 × 10⁻⁷ C × 0.30 m",
+              "calculation": "q_total = 0 C; p = 7.5 × 10⁻⁸ C m directed from B (negative charge) to A (positive charge), i.e., along the negative z-axis (−k̂).",
+              "finalAnswer": "Total charge = 0 C; Dipole moment = 7.5 × 10⁻⁸ C m along negative z-axis",
+              "unit": "C; C m",
+              "visual_cue": "Check which charge is negative (+15 cm) and which is positive (−15 cm); p always points from −q to +q."
+            },
+            {
+              "source": "NCERT Exercise 1.10",
+              "pdf_page": 42,
+              "exact_heading": "Exercises",
+              "problem": "An electric dipole with dipole moment 4 × 10⁻⁹ C m is aligned at 30° with the direction of a uniform electric field of magnitude 5 × 10⁴ N C⁻¹. Calculate the magnitude of the torque acting on the dipole.",
+              "given": "p = 4 × 10⁻⁹ C m; θ = 30°; E = 5 × 10⁴ N C⁻¹.",
+              "formula": "τ = p E sin θ",
+              "substitution": "τ = 4 × 10⁻⁹ × 5 × 10⁴ × sin 30°",
+              "calculation": "τ = 2 × 10⁻⁴ × 0.5 = 1 × 10⁻⁴ N m",
+              "finalAnswer": "10⁻⁴ N m",
+              "unit": "N m",
+              "visual_cue": "Torque τ = pE sin θ is maximum at θ = 90° and zero at θ = 0° or 180°."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "An electrostatic field line is a continuous curve; that is, a field line cannot have sudden breaks. Why not?",
+              "answer": "An electric field line represents the path along which a positive test charge experiences a continuous force in a charge-free region. A sudden break would imply that the electric field vanishes abruptly at that point, which cannot happen in free space around charges.",
+              "marking_key": "1 mark: Electric field exists continuously in a charge-free region and cannot vanish abruptly."
+            },
+            {
+              "question": "Three charged particles (1, 2, 3) enter a uniform electrostatic field between two horizontal plates (top plate positive, bottom plate negative). Particles 1 and 2 deflect upward toward the positive plate, while particle 3 deflects downward with the largest vertical deflection for the same horizontal path length. Identify the signs of the charges and which particle has the highest charge-to-mass ratio (q ÷ m).",
+              "answer": "Particles 1 and 2 deflect toward the positive plate, so they are negatively charged. Particle 3 deflects toward the negative plate, so it is positively charged. Since vertical deflection y = (1 ÷ 2)(qE ÷ m)(x ÷ v₀)², for the same E, x, and initial speed v₀, y is proportional to q ÷ m; thus particle 3 has the highest charge-to-mass ratio.",
+              "marking_key": "1 mark: 1 and 2 are negative, 3 is positive; 1 mark: Particle 3 has highest q ÷ m because y ∝ q ÷ m."
+            },
+            {
+              "question": "Explain why a plastic comb run through dry hair attracts small uncharged bits of paper.",
+              "answer": "The charged comb creates a non-uniform electric field that polarises the bits of paper, inducing a dipole moment aligned with the field. In a non-uniform field, the induced dipole experiences a net attractive force in the direction of increasing field (toward the comb).",
+              "marking_key": "1 mark: Comb polarises paper (induces dipole); 1 mark: Non-uniform field exerts net force toward increasing field."
+            },
+            {
+              "question": "Contrast the distance dependence of the electric field of a point charge with that of a short electric dipole.",
+              "answer": "For a point charge, E ∝ 1 ÷ r² and depends only on distance r (spherical symmetry). For an electric dipole at large distances (r ≫ a), E ∝ 1 ÷ r³ and depends on both r and the angle between position vector r and dipole moment p.",
+              "marking_key": "1 mark: Point charge E ∝ 1 ÷ r²; 1 mark: Dipole E ∝ 1 ÷ r³ and depends on orientation."
+            }
+          ],
+          "success_criteria": [
+            "Compute net electric field at any point using superposition of E = kq ÷ r².",
+            "State and sketch all four NCERT properties of electric field lines.",
+            "Derive and apply E_axial, E_equatorial, and τ = pE sin θ for an electric dipole."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine lighting a single candle in a dark room; the invisible warmth and light spreading in all directions is exactly how an electric charge sets up an invisible electric field grid around itself, guiding any test charge placed near it.",
+            "simple_rule_of_thumb": "Field lines start on positive charges, end on negative ones, and never cross paths.",
+            "board_flow": "Step 1 Field Definition -> Step 2 Line Properties -> Step 3 Dipole Torque"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Electric field E(r) = lim(q→0) F ÷ q = (1 ÷ 4πε₀)(Q ÷ r²) r̂; it is independent of the test charge and acts radially outward for Q > 0 and inward for Q < 0.",
+              "diagram_title": "Radial Electric Field around Point Charge",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "inverse square graph",
+              "what_to_make": "Plot electric field strength E versus distance r",
+              "what_to_explain": "Observe how electric field intensity drops off sharply as 1 ÷ r² when distance increases.",
+              "timing_and_cue": "Step 1: Plot inverse square decay curve",
+              "easy_analogy": "Sound intensity fading out as you walk farther away from a loudspeaker.",
+              "search_image_query": "electric field point charge graph",
+              "search_video_query": "animated short video electric field formula derivation",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      9
+                    ],
+                    "to": [
+                      5,
+                      0.36
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Electric field lines are continuous curves whose tangent gives the direction of E and whose relative density indicates field strength; they never cross and never form closed loops.",
+              "diagram_title": "Electric Field Lines for Positive and Negative Charges",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "photographic diagram",
+              "what_to_make": "Placeholder for field lines diagram",
+              "what_to_explain": "See how crowding of lines means a stronger electric field in that region.",
+              "timing_and_cue": "Step 2: Examine field line density visually",
+              "easy_analogy": "Contour lines on a geographical map showing steepness of hills.",
+              "search_image_query": "electric field lines dipole",
+              "search_video_query": "animated short video electric field lines properties"
+            },
+            {
+              "concept_title": "Electric dipole moment p = q × 2a directed from −q to +q (SI unit: C m).",
+              "diagram_title": "Electric Dipole Configuration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic diagram",
+              "what_to_make": "Two charges -q and +q separated by distance 2a with dipole vector p",
+              "what_to_explain": "Dipole moment always points strictly from the negative charge to the positive charge.",
+              "timing_and_cue": "Step 1: Draw charges and direction vector p",
+              "easy_analogy": "A tiny compass needle or a bar magnet with North and South poles fixed.",
+              "search_image_query": "electric dipole moment diagram",
+              "search_video_query": "animated short video electric dipole moment"
+            },
+            {
+              "concept_title": "Dipole field at large distances (r ≫ a): E_axial = 2p ÷ 4πε₀r³ (along p) and E_equatorial = −p ÷ 4πε₀r³ (opposite to p), falling off as 1 ÷ r³.",
+              "diagram_title": "Axial and Equatorial Field Falloff",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "cubic decay graph",
+              "what_to_make": "Plot electric field falloff proportional to 1 ÷ r³",
+              "what_to_explain": "Notice how dipole fields drop off much faster as 1 ÷ r³ compared to point charge fields.",
+              "timing_and_cue": "Step 2: Plot 1 ÷ r³ curve on chalkboard",
+              "easy_analogy": "The magnetic field of a small magnet dying out much quicker than isolated charges.",
+              "search_image_query": "axial and equatorial electric field graph",
+              "search_video_query": "animated short video electric dipole field derivation",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  4
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      4,
+                      0.125
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Torque on a dipole in a uniform external field: τ = p × E (magnitude pE sin θ), while net force is zero; in a non-uniform field, net force is non-zero.",
+              "diagram_title": "Dipole in Uniform Electric Field Torque",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Uniform Field E\"] --> B[\"Force +qE on positive charge\"]\n  A --> C[\"Force -qE on negative charge\"]\n  B --> D[\"Forces form a couple yielding torque τ = pE sin θ\"]\n  C --> D",
+              "what_to_explain": "Equal and opposite forces create a turning effect or torque that aligns the dipole with the field.",
+              "timing_and_cue": "Step 3: Show force couple turning the dipole",
+              "easy_analogy": "Pushing two opposite sides of a revolving door to make it spin into alignment.",
+              "search_image_query": "torque on electric dipole uniform field",
+              "search_video_query": "animated short video torque on electric dipole"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Electric Flux, Gauss's Law & Applications",
+          "description": "This session covers electric flux, continuous charge distributions (λ, σ, ρ), Gauss's law and Gaussian surface rules, and derivations/numericals for an infinitely long straight charged wire, an infinite plane sheet, and a uniformly charged thin spherical shell.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Electric flux ΔΦ = E ⋅ ΔS = E ΔS cos θ (SI unit: N m² C⁻¹ or V m), where ΔS = ΔS n̂ is along the outward normal for a closed surface.",
+            "Continuous charge densities: linear λ = ΔQ ÷ Δl (C m⁻¹), surface σ = ΔQ ÷ ΔS (C m⁻²), volume ρ = ΔQ ÷ ΔV (C m⁻³).",
+            "Gauss's Law: Total electric flux through any closed surface S is Φ = q ÷ ε₀, where q is the net charge enclosed by S (independent of shape or size of S).",
+            "Gauss's Law applications: Infinite wire E = λ ÷ 2πε₀r (radial); Infinite plane sheet E = σ ÷ 2ε₀ (normal, independent of distance); Thin spherical shell E = q ÷ 4πε₀r² for r ≥ R and E = 0 for r < R."
+          ],
+          "subtopics": [
+            "1.9 Electric Flux",
+            "1.12 Continuous Charge Distribution",
+            "1.13 Gauss's Law",
+            "1.14 Applications of Gauss's Law (Wire, Plane Sheet, Spherical Shell)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electric Flux",
+              "definition": "A measure of the number of electric field lines crossing an area element; defined for a small planar area element ΔS as ΔΦ = E ⋅ ΔS = E ΔS cos θ, where θ is the angle between E and the area normal.",
+              "si_units": "N m² C⁻¹ (or V m)"
+            },
+            {
+              "concept": "Linear, Surface & Volume Charge Density",
+              "definition": "Macroscopic charge per unit length λ = ΔQ ÷ Δl, charge per unit area σ = ΔQ ÷ ΔS, and charge per unit volume ρ = ΔQ ÷ ΔV over macroscopically small elements.",
+              "si_units": "λ: C m⁻¹; σ: C m⁻²; ρ: C m⁻³"
+            },
+            {
+              "concept": "Gauss's Law",
+              "definition": "The total electric flux through any closed surface S is equal to 1 ÷ ε₀ times the total charge q enclosed by the surface: Φ = q ÷ ε₀.",
+              "si_units": "N m² C⁻¹"
+            },
+            {
+              "concept": "Gaussian Surface",
+              "definition": "An imaginary closed surface chosen to apply Gauss's law, selected to match the symmetry of the charge distribution and never passing through any discrete point charge.",
+              "si_units": "Geometric construct"
+            }
+          ],
+          "common_misconceptions": [
+            "Taking θ as the angle between E and the plane of the surface instead of the angle between E and the normal n̂ to the surface in ΔΦ = E ΔS cos θ.",
+            "Thinking zero net flux through a closed surface implies zero charge inside: it only means the net enclosed charge is zero (equal positive and negative charges may be present inside).",
+            "Confusing the electric field in Gauss's law (left side) with the charge inside (right side): E on the Gaussian surface is due to all charges (both inside and outside), whereas q on the right side is only the charge enclosed inside S.",
+            "Forgetting the factor of 2 in E = σ ÷ 2ε₀ for a single thin non-conducting plane sheet vs E = σ ÷ ε₀ between two oppositely charged parallel plates."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Example 1.10",
+              "pdf_page": 31,
+              "exact_heading": "1.13 Gauss's Law",
+              "problem": "The electric field components in Fig. 1.24 are E_x = αx¹⁄², E_y = E_z = 0, in which α = 800 N C⁻¹ m⁻¹⁄². Calculate (a) the flux through the cube, and (b) the charge within the cube. Assume that a = 0.1 m (cube faces at x = a and x = 2a).",
+              "given": "E_x = αx¹⁄², E_y = E_z = 0; α = 800 N C⁻¹ m⁻¹⁄²; side of cube a = 0.1 m; left face at x = a, right face at x = 2a; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "(a) Φ = Φ_R + Φ_L = E_R a² − E_L a²; (b) q = ε₀ Φ",
+              "substitution": "Flux through the four faces perpendicular to y and z is zero (E ⊥ ΔS). E_L = α a¹⁄², E_R = α (2a)¹⁄²; Φ = α a⁵⁄² (√2 − 1) = 800 × (0.1)⁵⁄² × (√2 − 1)",
+              "calculation": "(a) (0.1)⁵⁄² = 0.003162; √2 − 1 = 0.4142; Φ = 800 × 0.003162 × 0.4142 = 1.048 ≈ 1.05 N m² C⁻¹. (b) q = 1.05 × 8.854 × 10⁻¹² = 9.27 × 10⁻¹² C.",
+              "finalAnswer": "(a) 1.05 N m² C⁻¹; (b) 9.27 × 10⁻¹² C",
+              "unit": "N m² C⁻¹; C",
+              "visual_cue": "Outward normal on left face points along −x (θ = 180°, negative flux), and on right face along +x (θ = 0°, positive flux)."
+            },
+            {
+              "source": "NCERT Example 1.11",
+              "pdf_page": 32,
+              "exact_heading": "1.13 Gauss's Law",
+              "problem": "An electric field is uniform, and in the positive x-direction for positive x (E = 200 î N C⁻¹ for x > 0), and uniform with the same magnitude in the negative x-direction for negative x (E = −200 î N C⁻¹ for x < 0). A right circular cylinder of length 20 cm and radius 5 cm has its centre at the origin and its axis along the x-axis so that one face is at x = +10 cm and the other at x = −10 cm. Find (a) outward flux through each flat face, (b) flux through the side, (c) net outward flux, and (d) net charge inside the cylinder.",
+              "given": "E = +200 î N C⁻¹ (x > 0), E = −200 î N C⁻¹ (x < 0); r = 5 cm = 0.05 m; flat faces at x = ±10 cm.",
+              "formula": "Φ_face = E ⋅ ΔS; Φ_net = Φ_L + Φ_R + Φ_side; q = ε₀ Φ_net",
+              "substitution": "(a) On left face (outward normal −î, E = −200 î): Φ_L = (−200 î) ⋅ (−ΔS î) = +200 × π(0.05)². On right face (outward normal +î, E = +200 î): Φ_R = +200 × π(0.05)².",
+              "calculation": "(a) Φ_L = +200 × 3.1416 × 0.0025 = +1.57 N m² C⁻¹; Φ_R = +1.57 N m² C⁻¹. (b) On curved side, E ⊥ ΔS ⇒ Φ_side = 0. (c) Φ_net = 1.57 + 1.57 + 0 = 3.14 N m² C⁻¹. (d) q = 3.14 × 8.854 × 10⁻¹² = 2.78 × 10⁻¹¹ C.",
+              "finalAnswer": "(a) +1.57 N m² C⁻¹ each; (b) 0; (c) 3.14 N m² C⁻¹; (d) 2.78 × 10⁻¹¹ C",
+              "unit": "N m² C⁻¹; C",
+              "visual_cue": "Flux leaves both flat ends outward because E points away from x = 0 on both sides."
+            },
+            {
+              "source": "NCERT Example 1.12",
+              "pdf_page": 36,
+              "exact_heading": "1.14.3 Field due to a uniformly charged thin spherical shell",
+              "problem": "An early model for an atom considered it to have a positively charged point nucleus of charge Ze, surrounded by a uniform density of negative charge up to a radius R. The atom as a whole is neutral. For this model, what is the electric field at a distance r from the nucleus?",
+              "given": "Point nucleus charge = +Ze at centre; uniform negative charge density ρ up to radius R; total negative charge = −Ze (neutral atom).",
+              "formula": "(4 ÷ 3)πR³ ρ = −Ze; Gauss's law: E(r) × 4πr² = q_enclosed ÷ ε₀",
+              "substitution": "ρ = −3Ze ÷ (4πR³). (i) For r < R: q_enclosed = +Ze + (4 ÷ 3)πr³ ρ = Ze − Ze(r³ ÷ R³). (ii) For r > R: q_enclosed = +Ze − Ze = 0.",
+              "calculation": "(i) For r < R: E(r) = (Ze ÷ 4πε₀)(1 ÷ r² − r ÷ R³) radially outward. (ii) For r > R: E(r) × 4πr² = 0 ⇒ E(r) = 0. At r = R, both give E = 0.",
+              "finalAnswer": "E(r) = (Ze ÷ 4πε₀)(1 ÷ r² − r ÷ R³) radially outward for r < R; E(r) = 0 for r > R",
+              "unit": "N C⁻¹",
+              "visual_cue": "A spherical Gaussian surface of radius r < R encloses the entire +Ze nucleus plus only the fraction (r ÷ R)³ of the negative cloud."
+            },
+            {
+              "source": "NCERT Exercise 1.14",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "Consider a uniform electric field E = 3 × 10³ î N C⁻¹. (a) What is the flux of this field through a square of 10 cm on a side whose plane is parallel to the yz-plane? (b) What is the flux through the same square if the normal to its plane makes a 60° angle with the x-axis?",
+              "given": "E = 3 × 10³ î N C⁻¹; side = 10 cm = 0.10 m ⇒ area ΔS = (0.10)² = 10⁻² m².",
+              "formula": "Φ = E ΔS cos θ",
+              "substitution": "(a) Plane parallel to yz-plane ⇒ normal is along x-axis (θ = 0°): Φ = 3 × 10³ × 10⁻² × cos 0°. (b) θ = 60°: Φ = 3 × 10³ × 10⁻² × cos 60°.",
+              "calculation": "(a) Φ = 30 × 1 = 30 N m² C⁻¹; (b) Φ = 30 × 0.5 = 15 N m² C⁻¹",
+              "finalAnswer": "(a) 30 N m² C⁻¹; (b) 15 N m² C⁻¹",
+              "unit": "N m² C⁻¹",
+              "visual_cue": "Area vector is always normal to the plane; a plane parallel to the yz-plane has its normal along the x-axis."
+            },
+            {
+              "source": "NCERT Exercise 1.15",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "What is the net flux of the uniform electric field of Exercise 1.14 (E = 3 × 10³ î N C⁻¹) through a cube of side 20 cm oriented so that its faces are parallel to the coordinate planes?",
+              "given": "Uniform electric field E = 3 × 10³ î N C⁻¹; cube of side 20 cm with faces parallel to coordinate planes; no charge inside.",
+              "formula": "Φ_net = Σ E ⋅ ΔS = q_enclosed ÷ ε₀",
+              "substitution": "Flux entering the left face (normal −î) is −E ΔS; flux leaving the right face (normal +î) is +E ΔS; flux through the other four faces is 0.",
+              "calculation": "Φ_net = −E ΔS + E ΔS + 0 = 0 N m² C⁻¹",
+              "finalAnswer": "0 N m² C⁻¹",
+              "unit": "N m² C⁻¹",
+              "visual_cue": "In a uniform field, the number of field lines entering a closed surface equals the number leaving it, so net flux is always zero."
+            },
+            {
+              "source": "NCERT Exercise 1.16",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "Careful measurement of the electric field at the surface of a black box indicates that the net outward flux through the surface of the box is 8.0 × 10³ N m² C⁻¹. (a) What is the net charge inside the box? (b) If the net outward flux through the surface of the box were zero, could you conclude that there were no charges inside the box? Why or why not?",
+              "given": "Φ = 8.0 × 10³ N m² C⁻¹; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "Φ = q_net ÷ ε₀ ⇒ q_net = ε₀ Φ",
+              "substitution": "q_net = 8.854 × 10⁻¹² × 8.0 × 10³",
+              "calculation": "(a) q_net = 7.08 × 10⁻⁸ C ≈ 0.07 μC. (b) No, zero net flux only implies the algebraic sum of charges inside is zero (equal positive and negative charges may be present).",
+              "finalAnswer": "(a) 0.07 μC (7.08 × 10⁻⁸ C); (b) No, net charge is zero, not necessarily zero charges",
+              "unit": "C (or μC)",
+              "visual_cue": "Gauss's law constrains only the algebraic sum q_net, not the absence of individual positive and negative charges."
+            },
+            {
+              "source": "NCERT Exercise 1.17",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "A point charge +10 μC is a distance 5 cm directly above the centre of a square of side 10 cm. What is the magnitude of the electric flux through the square?",
+              "given": "q = +10 μC = 10 × 10⁻⁶ C = 10⁻⁵ C; square of side 10 cm; charge is 5 cm above centre; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "Imagine the square as 1 face of a closed cube of side 10 cm with q at its centre; Φ_face = (1 ÷ 6) × (q ÷ ε₀)",
+              "substitution": "Φ_face = 10⁻⁵ ÷ (6 × 8.854 × 10⁻¹²)",
+              "calculation": "Φ_face = 10⁻⁵ ÷ (5.3124 × 10⁻¹¹) = 1.88 × 10⁵ N m² C⁻¹",
+              "finalAnswer": "1.88 × 10⁵ N m² C⁻¹",
+              "unit": "N m² C⁻¹",
+              "visual_cue": "By symmetry of a cube of edge 10 cm around the central charge, all 6 faces share the total flux q ÷ ε₀ equally."
+            },
+            {
+              "source": "NCERT Exercise 1.18",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "A point charge of 2.0 μC is at the centre of a cubic Gaussian surface 9.0 cm on edge. What is the net electric flux through the surface?",
+              "given": "q = 2.0 μC = 2.0 × 10⁻⁶ C; edge = 9.0 cm; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "Φ = q ÷ ε₀",
+              "substitution": "Φ = (2.0 × 10⁻⁶) ÷ (8.854 × 10⁻¹²)",
+              "calculation": "Φ = 2.26 × 10⁵ N m² C⁻¹",
+              "finalAnswer": "2.26 × 10⁵ N m² C⁻¹",
+              "unit": "N m² C⁻¹",
+              "visual_cue": "Edge length 9.0 cm is extra information; total flux through any closed surface depends only on enclosed charge q."
+            },
+            {
+              "source": "NCERT Exercise 1.19",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "A point charge causes an electric flux of −1.0 × 10³ N m² C⁻¹ to pass through a spherical Gaussian surface of 10.0 cm radius centred on the charge. (a) If the radius of the Gaussian surface were doubled, how much flux would pass through the surface? (b) What is the value of the point charge?",
+              "given": "Φ = −1.0 × 10³ N m² C⁻¹; r = 10.0 cm; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "(a) Φ = q ÷ ε₀ (independent of r); (b) q = ε₀ Φ",
+              "substitution": "(b) q = 8.854 × 10⁻¹² × (−1.0 × 10³)",
+              "calculation": "(a) Flux remains −1.0 × 10³ N m² C⁻¹. (b) q = −8.854 × 10⁻⁹ C ≈ −8.85 nC.",
+              "finalAnswer": "(a) −1.0 × 10³ N m² C⁻¹ (unchanged); (b) −8.85 × 10⁻⁹ C (−8.85 nC)",
+              "unit": "N m² C⁻¹; C",
+              "visual_cue": "Negative outward flux means the enclosed charge is negative (field lines enter the surface)."
+            },
+            {
+              "source": "NCERT Exercise 1.20",
+              "pdf_page": 43,
+              "exact_heading": "Exercises",
+              "problem": "A conducting sphere of radius 10 cm has an unknown charge. If the electric field 20 cm from the centre of the sphere is 1.5 × 10³ N C⁻¹ and points radially inward, what is the net charge on the sphere?",
+              "given": "Radius R = 10 cm; distance r = 20 cm = 0.20 m (outside sphere); E = 1.5 × 10³ N C⁻¹ (radially inward, so q < 0); k = 9 × 10⁹ N m² C⁻².",
+              "formula": "E = k |q| ÷ r² ⇒ |q| = E r² ÷ k",
+              "substitution": "|q| = [1.5 × 10³ × (0.20)²] ÷ (9 × 10⁹)",
+              "calculation": "|q| = (1.5 × 10³ × 0.04) ÷ (9 × 10⁹) = 60 ÷ (9 × 10⁹) = 6.67 × 10⁻⁹ C. Since field points radially inward, q = −6.67 nC.",
+              "finalAnswer": "−6.67 × 10⁻⁹ C (−6.67 nC)",
+              "unit": "C",
+              "visual_cue": "Outside a charged conducting sphere, the field behaves as if the entire charge is concentrated at its centre."
+            },
+            {
+              "source": "NCERT Exercise 1.21",
+              "pdf_page": 44,
+              "exact_heading": "Exercises",
+              "problem": "A uniformly charged conducting sphere of 2.4 m diameter has a surface charge density of 80.0 μC m⁻². (a) Find the charge on the sphere. (b) What is the total electric flux leaving the surface of the sphere?",
+              "given": "Diameter = 2.4 m ⇒ radius R = 1.2 m; σ = 80.0 μC m⁻² = 80.0 × 10⁻⁶ C m⁻²; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "(a) q = σ × 4πR²; (b) Φ = q ÷ ε₀",
+              "substitution": "(a) q = 80.0 × 10⁻⁶ × 4 × 3.1416 × (1.2)²; (b) Φ = q ÷ (8.854 × 10⁻¹²)",
+              "calculation": "(a) q = 80.0 × 10⁻⁶ × 18.0956 = 1.448 × 10⁻³ C ≈ 1.45 × 10⁻³ C; (b) Φ = (1.448 × 10⁻³) ÷ (8.854 × 10⁻¹²) = 1.635 × 10⁸ ≈ 1.6 × 10⁸ N m² C⁻¹",
+              "finalAnswer": "(a) 1.45 × 10⁻³ C; (b) 1.6 × 10⁸ N m² C⁻¹",
+              "unit": "C; N m² C⁻¹",
+              "visual_cue": "Always halve the given diameter (2.4 m → R = 1.2 m) before computing surface area 4πR²."
+            },
+            {
+              "source": "NCERT Exercise 1.22",
+              "pdf_page": 44,
+              "exact_heading": "Exercises",
+              "problem": "An infinite line charge produces a field of 9 × 10⁴ N C⁻¹ at a distance of 2 cm. Calculate the linear charge density.",
+              "given": "E = 9 × 10⁴ N C⁻¹; r = 2 cm = 0.02 m; 1 ÷ 4πε₀ = 9 × 10⁹ N m² C⁻² ⇒ 1 ÷ 2πε₀ = 1.8 × 10¹⁰ N m² C⁻².",
+              "formula": "E = λ ÷ (2πε₀ r) ⇒ λ = 2πε₀ r E",
+              "substitution": "λ = (E × r) ÷ (1.8 × 10¹⁰) = (9 × 10⁴ × 0.02) ÷ (1.8 × 10¹⁰)",
+              "calculation": "λ = 1.8 × 10³ ÷ (1.8 × 10¹⁰) = 10⁻⁷ C m⁻¹ = 0.1 μC m⁻¹",
+              "finalAnswer": "10⁻⁷ C m⁻¹ (0.1 μC m⁻¹)",
+              "unit": "C m⁻¹",
+              "visual_cue": "Rewrite E = λ ÷ 2πε₀r as (2kλ) ÷ r with k = 9 × 10⁹ for fast mental arithmetic."
+            },
+            {
+              "source": "NCERT Exercise 1.23",
+              "pdf_page": 44,
+              "exact_heading": "Exercises",
+              "problem": "Two large, thin metal plates are parallel and close to each other. On their inner faces, the plates have surface charge densities of opposite signs and of magnitude 17.0 × 10⁻²² C m⁻². What is E: (a) in the outer region of the first plate, (b) in the outer region of the second plate, and (c) between the plates?",
+              "given": "σ₁ = +17.0 × 10⁻²² C m⁻²; σ₂ = −17.0 × 10⁻²² C m⁻²; ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+              "formula": "Field due to one sheet: E_sheet = σ ÷ 2ε₀. Outer regions: E = E₁ − E₂; Between plates: E = E₁ + E₂ = σ ÷ ε₀",
+              "substitution": "(a), (b) Outer regions: fields due to +σ and −σ are equal in magnitude and opposite in direction. (c) Between plates: E = (17.0 × 10⁻²²) ÷ (8.854 × 10⁻¹²)",
+              "calculation": "(a) E = 0; (b) E = 0; (c) E = 1.92 × 10⁻¹⁰ N C⁻¹ (directed from positive plate to negative plate)",
+              "finalAnswer": "(a) 0; (b) 0; (c) 1.92 × 10⁻¹⁰ N C⁻¹",
+              "unit": "N C⁻¹",
+              "visual_cue": "In the outer regions, fields from +σ and −σ oppose and cancel; between the plates, both point from + to − and add to σ ÷ ε₀."
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "State Gauss's law in electrostatics and mention two key conditions on the Gaussian surface.",
+              "answer": "Gauss's law states that the total electric flux through any closed surface S is equal to q ÷ ε₀, where q is the total charge enclosed by S. Key rules: (1) the Gaussian surface can be any closed surface matching the symmetry of the charge distribution, and (2) it must not pass through any discrete point charge (though it may pass through a continuous charge distribution).",
+              "marking_key": "1 mark: Φ = q_enclosed ÷ ε₀; 1 mark: Closed surface chosen by symmetry and must not pass through discrete charges."
+            },
+            {
+              "question": "Derive the expression for electric field due to an infinitely long straight uniformly charged wire of linear charge density λ using Gauss's law.",
+              "answer": "Choose a coaxial cylindrical Gaussian surface of radius r and length l. By symmetry, E is radial and constant on the curved surface, and perpendicular to the normal at the two flat ends (so flux through flat ends is zero). Total flux Φ = E × 2πrl. Enclosed charge q = λl. By Gauss's law, E × 2πrl = λl ÷ ε₀, giving E = λ ÷ 2πε₀r radially outward (for λ > 0) or inward (for λ < 0).",
+              "marking_key": "1 mark: Cylindrical Gaussian surface & zero flux at flat ends; 1 mark: E × 2πrl = λl ÷ ε₀; 1 mark: E = λ ÷ 2πε₀r."
+            },
+            {
+              "question": "Using Gauss's law, prove that the electric field inside a uniformly charged thin spherical shell is zero.",
+              "answer": "Consider a point P inside the shell of radius R at distance r < R from the centre O. Draw a concentric spherical Gaussian surface of radius r through P. By spherical symmetry, Φ = E × 4πr². Since all charge resides on the shell's surface (at radius R), the enclosed charge q_enclosed = 0. By Gauss's law, E × 4πr² = 0, hence E = 0 for all r < R.",
+              "marking_key": "1 mark: Concentric Gaussian sphere of radius r < R; 1 mark: q_enclosed = 0 ⇒ E = 0."
+            },
+            {
+              "question": "A Gaussian surface encloses both positive and negative charges inside it, and there are also charges outside the surface. Which charges contribute to (a) the flux on the left side of Gauss's law and (b) the term q on the right side?",
+              "answer": "(a) The electric field E appearing in the flux integral on the left side is the net field due to all charges, both inside and outside the Gaussian surface. (b) The term q on the right side includes only the algebraic sum of charges enclosed inside the Gaussian surface.",
+              "marking_key": "1 mark: E is due to all charges (inside and outside); 1 mark: q is only the net charge enclosed inside S."
+            }
+          ],
+          "success_criteria": [
+            "Calculate electric flux through planar and closed surfaces using Φ = E ΔS cos θ.",
+            "Apply Gauss's law to determine enclosed charge or net flux without integration.",
+            "Derive and apply E = λ ÷ 2πε₀r, E = σ ÷ 2ε₀, and spherical shell results (r ≥ R and r < R)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of catching rain inside a bucket; electric flux measures how many field lines pierce through a given surface area. Gauss's Law is like a shortcut cash register receipt: the total tax collected depends only on the total cash inside the box, regardless of how big or oddly shaped the box is.",
+            "simple_rule_of_thumb": "Total enclosed charge divided by permittivity gives total flux through any closed surface.",
+            "board_flow": "Step 1 Flux Formula -> Step 2 Gauss Law Rule -> Step 3 Symmetry Applications"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Electric flux ΔΦ = E ⋅ ΔS = E ΔS cos θ (SI unit: N m² C⁻¹ or V m), where ΔS = ΔS n̂ is along the outward normal for a closed surface.",
+              "diagram_title": "Electric Flux through Surface Area",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic vector diagram",
+              "what_to_make": "Electric field lines passing through a tilted surface area vector",
+              "what_to_explain": "Flux depends on field strength, area size, and the cosine of the tilt angle between them.",
+              "timing_and_cue": "Step 1: Sketch area vector and field angle",
+              "easy_analogy": "Holding a tennis racket angled against blowing rain to catch water drops.",
+              "search_image_query": "electric flux surface area angle",
+              "search_video_query": "animated short video electric flux explanation"
+            },
+            {
+              "concept_title": "Continuous charge densities: linear λ = ΔQ ÷ Δl (C m⁻¹), surface σ = ΔQ ÷ ΔS (C m⁻²), volume ρ = ΔQ ÷ ΔV (C m⁻³).",
+              "diagram_title": "Continuous Charge Distributions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison table",
+              "what_to_make": "Charge Type | Symbol | Formula | SI Unit\nLinear | λ | ΔQ ÷ Δl | C m⁻¹\nSurface | σ | ΔQ ÷ ΔS | C m⁻²\nVolume | ρ | ΔQ ÷ ΔV | C m⁻³",
+              "what_to_explain": "Compare how charge spreads out along a wire, across a flat sheet, or throughout a solid volume.",
+              "timing_and_cue": "Step 2: Tabulate linear, surface, and volume densities",
+              "easy_analogy": "Distributing butter along a thread, spreading jam on roti, or mixing sugar uniformly in tea syrup.",
+              "search_image_query": "continuous charge distribution types",
+              "search_video_query": "animated short video continuous charge distributions"
+            },
+            {
+              "concept_title": "Gauss's Law: Total electric flux through any closed surface S is Φ = q ÷ ε₀, where q is the net charge enclosed by S (independent of shape or size of S).",
+              "diagram_title": "Gauss's Law Closed Gaussian Surface",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Net Enclosed Charge q\"] --> B[\"Gaussian Surface S\"]\n  B --> C[\"Total Electric Flux Φ = q ÷ ε₀\"]\n  C --> D[\"Independent of surface shape or size\"]",
+              "what_to_explain": "Notice how the total flux piercing the bubble depends only on the charge trapped inside.",
+              "timing_and_cue": "Step 1: Draw closed Gaussian bubble around charges",
+              "easy_analogy": "Counting total people inside a stadium by counting tickets collected at all exit gates.",
+              "search_image_query": "gauss law closed surface flux",
+              "search_video_query": "animated short video gauss law derivation and concept"
+            },
+            {
+              "concept_title": "Gauss's Law applications: Infinite wire E = λ ÷ 2πε₀r (radial); Infinite plane sheet E = σ ÷ 2ε₀ (normal, independent of distance); Thin spherical shell E = q ÷ 4πε₀r² for r ≥ R and E = 0 for r < R.",
+              "diagram_title": "Electric Field from Shell and Wire",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "radial field profile graph",
+              "what_to_make": "Plot electric field intensity versus radial distance for spherical shell",
+              "what_to_explain": "See how field is zero inside the hollow shell and drops as 1 ÷ r² outside.",
+              "timing_and_cue": "Step 3: Plot spherical shell field discontinuity at radius R",
+              "easy_analogy": "Gravity inside a hollow hollow planet where forces cancel out to zero at the center.",
+              "search_image_query": "electric field spherical shell graph",
+              "search_video_query": "animated short video applications of gauss law",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      8
+                    ],
+                    "to": [
+                      5,
+                      1.28
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

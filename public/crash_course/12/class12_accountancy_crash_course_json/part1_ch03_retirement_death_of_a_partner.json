@@ -1,0 +1,932 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Accountancy",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Reconstitution of a Partnership Firm – Retirement/Death of a Partner",
+      "session_count": 4,
+      "ncert_pdf_filename": "leac103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Gaining Ratio & New PSR",
+          "Treatment of Goodwill & Hidden Goodwill",
+          "Revaluation A/c & Accumulated Reserves",
+          "Retiring Partner's Loan Account",
+          "Capital Adjustment on Retirement",
+          "Deceased Partner's Profit & Executor's Account"
+        ],
+        "summary_60s": [
+          "Retirement or death of a partner terminates the existing partnership deed and reconstitutes the firm; the outgoing partner (or deceased partner's executors) is entitled to capital, reserves, goodwill share, revaluation gain/loss, and interim profit/interest up to the date of exit.",
+          "Gaining Share = New Share − Old Share. Unless specified otherwise, continuing partners acquire the outgoing partner's share in their old profit-sharing ratio.",
+          "Existing goodwill in the Balance Sheet is always written off among ALL partners (including retiring/deceased) in the Old Ratio; valued goodwill is adjusted by debiting Gaining Partners' Capital A/cs and crediting Retiring/Deceased (and any sacrificing continuing) Partner's Capital A/c.",
+          "Revaluation profit or loss and accumulated reserves/losses (General Reserve, Reserve Fund, P&L A/c) are distributed among ALL partners in the Old Ratio.",
+          "If the amount due to a retiring partner is not paid immediately, it is transferred to Retiring Partner's Loan A/c; under Section 37 of the Indian Partnership Act, 1932, in the absence of an agreement, the outgoing partner may opt for 6% p.a. interest or a proportionate share of profits earned using their unpaid money.",
+          "On death during an accounting year, interim profit up to the date of death is estimated on a time basis (previous year's or average profit) or turnover/sales basis and credited via P&L Suspense A/c (or directly through Gaining Partners' Capital A/cs if PSR changes)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "A, B, and C share profits in 5 : 3 : 2. B retires, and A and C decide to share future profits in 3 : 2. Calculate the Gaining Ratio of A and C.",
+            "answer": "A's Gain = 3 ÷ 5 − 5 ÷ 10 = (6 − 5) ÷ 10 = 1 ÷ 10. C's Gain = 2 ÷ 5 − 2 ÷ 10 = (4 − 2) ÷ 10 = 2 ÷ 10. Gaining Ratio of A and C = 1 : 2.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for formula (New Share − Old Share) + 0.5 mark for correct Gaining Ratio (1 : 2)."
+          },
+          {
+            "question": "Give the journal entry when Goodwill already appears in the Balance Sheet at ₹ 60,000 among Hanny, Pammy, and Sunny (3 : 2 : 1) on Pammy's retirement.",
+            "answer": "Hanny's Capital A/c Dr. ₹ 30,000; Pammy's Capital A/c Dr. ₹ 20,000; Sunny's Capital A/c Dr. ₹ 10,000 To Goodwill A/c ₹ 60,000 (Existing goodwill written off in old ratio 3 : 2 : 1).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for debiting all three partners in old ratio 3 : 2 : 1 and crediting Goodwill A/c."
+          },
+          {
+            "question": "What is Hidden Goodwill on retirement of a partner, and how is it treated?",
+            "answer": "When a lump-sum payment agreed for the retiring partner exceeds the adjusted balance due in their capital account (after reserves and revaluation), the excess is Hidden Goodwill. It is debited to Gaining Partners' Capital A/cs in their gaining ratio and credited to the Retiring Partner's Capital A/c.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for definition (lump sum − adjusted capital) + 0.5 mark for adjustment in gaining ratio."
+          },
+          {
+            "question": "State the provision of Section 37 of the Indian Partnership Act, 1932 when the retiring partner's dues remain unpaid without an agreement.",
+            "answer": "The outgoing partner (or legal representative) has the option to receive either interest at 6% p.a. on the unpaid amount until settlement, or such share of profits earned after retirement/death as is attributable to the use of their unpaid property/capital.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 6% p.a. interest option + 0.5 mark for proportionate share of profits option."
+          },
+          {
+            "question": "Anil, Bhanu, and Chandu share profits in 5 : 3 : 2. Anil dies on October 1, 2017. Previous year's profit (2016–17) was ₹ 15,000. Calculate Anil's share of profit up to the date of death on time basis.",
+            "answer": "Period from April 1, 2017 to October 1, 2017 = 6 months. Anil's share of profit = ₹ 15,000 × (6 ÷ 12) × (5 ÷ 10) = ₹ 3,750, credited via Profit & Loss Suspense A/c.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for 6-month time proportion + 0.5 mark for ₹ 3,750."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 3: Reconstitution - Retirement/Death of Partner\"]\nB[\"Module 1: Amount Due, New PSR & Gaining Ratio\"]\nC[\"Module 2: Goodwill, Revaluation & Reserves\"]\nD[\"Module 3: Disposal of Amount Due & Capital Adjustment\"]\nE[\"Module 4: Death of Partner & Executor Account\"]\nA --> B\nA --> C\nA --> D\nA --> E"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Amount Due, New Profit Sharing Ratio & Gaining Ratio",
+          "description": "Understand what constitutes the retiring/deceased partner's claim and master all three cases of computing New Profit Sharing Ratio (PSR) and Gaining Ratio upon retirement or death.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ascertaining Amount Due (Additions & Deductions)",
+            "New Profit Sharing Ratio (3 Standard Cases)",
+            "Gaining Ratio Formula & Applications",
+            "Sacrificing vs. Gaining Continuing Partner"
+          ],
+          "subtopics": [
+            "3.1 Ascertaining the Amount Due to Retiring/Deceased Partner",
+            "3.2 New Profit Sharing Ratio (Default Old Ratio, Specified Acquisition, Specified New PSR)",
+            "3.3 Gaining Ratio (New Share − Old Share)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "New Profit Sharing Ratio",
+              "definition": "The ratio in which the remaining (continuing) partners will share future profits and losses after the retirement or death of any partner.",
+              "si_units": "Ratio (dimensionless)"
+            },
+            {
+              "concept": "Gaining Ratio",
+              "definition": "The ratio in which the continuing partners have acquired the share of profit from the retiring or deceased partner.",
+              "si_units": "Ratio (dimensionless)"
+            },
+            {
+              "concept": "Gaining Share",
+              "definition": "The increase in a continuing partner's profit share upon retirement or death of a partner, computed as New Share − Old Share.",
+              "si_units": "Fraction / Ratio"
+            },
+            {
+              "concept": "Additions to Outgoing Partner's Claim",
+              "definition": "Credit balance of capital & current accounts, share of goodwill, share of accumulated profits/reserves, share of revaluation gain, interim profit up to exit date, and interest on capital/salary/commission due.",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Deductions from Outgoing Partner's Claim",
+              "definition": "Debit balance of current account, share of existing goodwill written off, share of accumulated losses, share of revaluation loss, interim loss, drawings, and interest on drawings up to exit date.",
+              "si_units": "₹ (INR)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming Gaining Ratio always equals Old Ratio: This holds ONLY when neither the acquisition proportion nor the new PSR is specified; whenever a new PSR is given, compute New Share − Old Share.",
+            "Confusing 'surrenders 2/3rd of his share' with 'surrenders 2/3rd share': '2/3rd of his share' requires multiplying 2 ÷ 3 by the retiring partner's share, whereas '2/3rd share' is subtracted directly.",
+            "Ignoring negative values in New Share − Old Share: A negative result means a continuing partner has actually sacrificed a portion of their share and must be compensated like the retiring partner.",
+            "Computing Gaining Ratio by subtracting New Share from Old Share: That is Sacrificing Ratio (used on admission). On retirement/death, always use New Share − Old Share."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 1",
+              "pdf_page": 4,
+              "exact_heading": "Illustration 1",
+              "problem": "Madhu, Neha and Tina are partners sharing profits in the ratio of 5 : 3 : 2. Calculate new profit sharing ratio and gaining ratio if (1) Madhu retires, (2) Neha retires, (3) Tina retires.",
+              "given": "Old Profit Sharing Ratio of Madhu : Neha : Tina = 5 : 3 : 2. No new profit sharing ratio or acquisition proportion is specified.",
+              "formula": "When no acquisition proportion or new PSR is given, continuing partners acquire the retiring partner's share in their Old Ratio; New PSR = Continuing Partners' Old Ratio, Gaining Ratio = Continuing Partners' Old Ratio.",
+              "substitution": "Case 1 (Madhu retires): Strike out Madhu's share (5). Case 2 (Neha retires): Strike out Neha's share (3). Case 3 (Tina retires): Strike out Tina's share (2).",
+              "calculation": "1. Madhu retires → Neha : Tina = 3 : 2; Gaining Ratio = 3 : 2.\n2. Neha retires → Madhu : Tina = 5 : 2; Gaining Ratio = 5 : 2.\n3. Tina retires → Madhu : Neha = 5 : 3; Gaining Ratio = 5 : 3.",
+              "finalAnswer": "Case 1: 3 : 2; Case 2: 5 : 2; Case 3: 5 : 3 (both New PSR and Gaining Ratio)",
+              "unit": "Ratio",
+              "visual_cue": "Strike-out rule: cross out the retiring partner's term in 5 : 3 : 2 to read both New PSR and Gaining Ratio directly."
+            },
+            {
+              "source": "NCERT Illustration 2",
+              "pdf_page": 4,
+              "exact_heading": "Illustration 2",
+              "problem": "Alka, Harpreet and Shreya are partners sharing profits in the ratio of 3 : 2 : 1. Alka retires and her share is taken up by Harpreet and Shreya in the ratio of 3 : 2. Calculate the new profit sharing ratio.",
+              "given": "Old PSR (Alka : Harpreet : Shreya) = 3 : 2 : 1 (shares 3 ÷ 6, 2 ÷ 6, 1 ÷ 6). Alka's share = 3 ÷ 6. Gaining Ratio of Harpreet : Shreya = 3 : 2 (3 ÷ 5 and 2 ÷ 5).",
+              "formula": "Acquired Share = Gaining Proportion × Retiring Partner's Share; New Share = Old Share + Acquired Share.",
+              "substitution": "Harpreet's Acquired Share = (3 ÷ 5) × (3 ÷ 6); Shreya's Acquired Share = (2 ÷ 5) × (3 ÷ 6).",
+              "calculation": "Harpreet's Acquired Share = 9 ÷ 30.\nShreya's Acquired Share = 6 ÷ 30.\nHarpreet's New Share = 2 ÷ 6 + 9 ÷ 30 = 10 ÷ 30 + 9 ÷ 30 = 19 ÷ 30.\nShreya's New Share = 1 ÷ 6 + 6 ÷ 30 = 5 ÷ 30 + 6 ÷ 30 = 11 ÷ 30.\nNew PSR = 19 : 11.",
+              "finalAnswer": "New Profit Sharing Ratio of Harpreet and Shreya = 19 : 11",
+              "unit": "Ratio",
+              "visual_cue": "Split Alka's 3 ÷ 6 slice in 3 : 2 first (9 ÷ 30 and 6 ÷ 30), then add to Harpreet's 10 ÷ 30 and Shreya's 5 ÷ 30."
+            },
+            {
+              "source": "NCERT Illustration 3",
+              "pdf_page": 5,
+              "exact_heading": "Illustration 3",
+              "problem": "Murli, Naveen and Omprakash are partners sharing profits in the ratio of 3 ÷ 8, 1 ÷ 2 and 1 ÷ 8. Murli retires and surrenders 2 ÷ 3rd of his share in favour of Naveen and the remaining share in favour of Omprakash. Calculate new profit sharing and the gaining ratio of the remaining partners.",
+              "given": "Old Shares: Murli = 3 ÷ 8, Naveen = 1 ÷ 2 (4 ÷ 8), Omprakash = 1 ÷ 8. Murli surrenders 2 ÷ 3 of 3 ÷ 8 to Naveen and 1 ÷ 3 of 3 ÷ 8 to Omprakash.",
+              "formula": "Acquired Share = Surrendered Fraction × Murli's Share; New Share = Old Share + Acquired Share; Gaining Ratio = Ratio of Acquired Shares.",
+              "substitution": "Naveen acquires = (2 ÷ 3) × (3 ÷ 8); Omprakash acquires = (1 ÷ 3) × (3 ÷ 8).",
+              "calculation": "Naveen's Acquired Share = 2 ÷ 8.\nOmprakash's Acquired Share = 1 ÷ 8.\nNaveen's New Share = 1 ÷ 2 + 2 ÷ 8 = 4 ÷ 8 + 2 ÷ 8 = 6 ÷ 8 = 3 ÷ 4.\nOmprakash's New Share = 1 ÷ 8 + 1 ÷ 8 = 2 ÷ 8 = 1 ÷ 4.\nNew PSR = 3 : 1; Gaining Ratio = (2 ÷ 8) : (1 ÷ 8) = 2 : 1.",
+              "finalAnswer": "New PSR = 3 : 1; Gaining Ratio = 2 : 1",
+              "unit": "Ratio",
+              "visual_cue": "Common denominator 8 makes addition instant: Naveen goes from 4 ÷ 8 to 6 ÷ 8; Omprakash goes from 1 ÷ 8 to 2 ÷ 8."
+            },
+            {
+              "source": "NCERT Illustration 4",
+              "pdf_page": 6,
+              "exact_heading": "Illustration 4",
+              "problem": "Kumar, Lakshya, Manoj and Naresh are partners sharing profits in the ratio of 3 : 2 : 1 : 4. Kumar retires and his share is acquired by Lakshya and Manoj in the ratio of 3 : 2. Calculate new profit sharing ratio and gaining ratio of the remaining partners.",
+              "given": "Old PSR = 3 : 2 : 1 : 4 (Kumar = 3 ÷ 10, Lakshya = 2 ÷ 10, Manoj = 1 ÷ 10, Naresh = 4 ÷ 10). Kumar's share (3 ÷ 10) is taken by Lakshya and Manoj in 3 : 2; Naresh acquires Nil.",
+              "formula": "New Share = Old Share + Acquired Share; Gaining Ratio = Ratio of Acquired Shares.",
+              "substitution": "Lakshya acquires = (3 ÷ 5) × (3 ÷ 10); Manoj acquires = (2 ÷ 5) × (3 ÷ 10); Naresh acquires = 0.",
+              "calculation": "Lakshya's Acquired = 9 ÷ 50; New Share = 2 ÷ 10 + 9 ÷ 50 = 10 ÷ 50 + 9 ÷ 50 = 19 ÷ 50.\nManoj's Acquired = 6 ÷ 50; New Share = 1 ÷ 10 + 6 ÷ 50 = 5 ÷ 50 + 6 ÷ 50 = 11 ÷ 50.\nNaresh's New Share = 4 ÷ 10 + 0 = 20 ÷ 50.\nNew PSR = 19 : 11 : 20; Gaining Ratio = 3 : 2 : 0.",
+              "finalAnswer": "New PSR = 19 : 11 : 20; Gaining Ratio = 3 : 2 : 0 (Naresh neither gains nor sacrifices)",
+              "unit": "Ratio",
+              "visual_cue": "Naresh's slice stays unchanged at 20 ÷ 50 while Kumar's 15 ÷ 50 splits 9 : 6 between Lakshya and Manoj."
+            },
+            {
+              "source": "NCERT Illustration 5",
+              "pdf_page": 6,
+              "exact_heading": "Illustration 5",
+              "problem": "Ranjana, Sadhna and Kamana are partners sharing profits in the ratio 4 : 3 : 2. Ranjana retires; Sadhna and Kamana decided to share profits in future in the ratio of 5 : 3. Calculate the Gaining Ratio.",
+              "given": "Old PSR (Ranjana : Sadhna : Kamana) = 4 : 3 : 2 (Sadhna = 3 ÷ 9, Kamana = 2 ÷ 9). New PSR (Sadhna : Kamana) = 5 : 3 (5 ÷ 8 and 3 ÷ 8).",
+              "formula": "Gaining Share = New Share − Old Share",
+              "substitution": "Sadhna's Gain = 5 ÷ 8 − 3 ÷ 9; Kamana's Gain = 3 ÷ 8 − 2 ÷ 9.",
+              "calculation": "Sadhna's Gaining Share = (45 − 24) ÷ 72 = 21 ÷ 72.\nKamana's Gaining Share = (27 − 16) ÷ 72 = 11 ÷ 72.\nGaining Ratio between Sadhna and Kamana = 21 : 11.",
+              "finalAnswer": "Gaining Ratio = 21 : 11",
+              "unit": "Ratio",
+              "visual_cue": "LCM of 8 and 9 is 72: compare 45 vs. 24 for Sadhna and 27 vs. 16 for Kamana."
+            }
+          ],
+          "concept_questions": [
+            "List four items added to and four items deducted from a retiring partner's capital account to ascertain the total amount due.",
+            "When is there no need to compute a separate Gaining Ratio upon a partner's retirement?",
+            "Distinguish between Gaining Ratio and Sacrificing Ratio in terms of meaning, mode of calculation, and when each is computed.",
+            "If a continuing partner's (New Share − Old Share) is negative, what does it signify for goodwill adjustment?",
+            "Ashok, Anil and Ajay share profits in 1 ÷ 2, 3 ÷ 10, and 1 ÷ 5. Anil retires and Ashok and Ajay decide to share future profits in 3 : 2. Calculate the Gaining Ratio."
+          ],
+          "success_criteria": [
+            "Compute New PSR and Gaining Ratio accurately across all three NCERT cases within 60 seconds.",
+            "Identify whether a continuing partner has gained, remained neutral, or sacrificed from New Share − Old Share.",
+            "Recall all additions and deductions in ascertaining the retiring/deceased partner's claim."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine exiting a family kirana partnership where you tally your share of accumulated stocks, past savings, and who takes over your customer base just like settling accounts in a joint family business. The new partners take over your share either in their old cozy ratio or through a special new agreement, changing how future profits are split.",
+            "simple_rule_of_thumb": "Gaining Ratio equals New Share minus Old Share.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ascertaining Amount Due (Additions & Deductions)",
+              "diagram_title": "Retiring Partner Claim Ledger Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Retiring Partner Total Claim\"] --> B[\"Additions: Capital, Reserves, Revaluation Gain, Goodwill Share, Interim Profit\"]\nA --> C[\"Deductions: Drawings, Accumulated Losses\"]\nB & C --> D[\"Final Amount Due to Retiring Partner\"]",
+              "what_to_explain": "Notice how all accumulated gains and capital are added up while drawings and past losses are subtracted to arrive at the net claim.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Settling final dues when leaving a joint UPI wallet pool.",
+              "search_image_query": "partnership capital account ledger",
+              "search_video_query": "animated short video partnership retirement amount due"
+            },
+            {
+              "concept_title": "New Profit Sharing Ratio (3 Standard Cases)",
+              "diagram_title": "New PSR Computation Cases",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Case | Condition | Formula / Rule\nCase 1 | Outgoing share acquired in old ratio | Continuing old ratio becomes new ratio\nCase 2 | Continuing partners acquire specific fractions | New Share = Old Share + Acquired Share\nCase 3 | New ratio explicitly given in question | Directly given in problem statement",
+              "what_to_explain": "We look at three distinct scenarios for calculating the new profit sharing ratio upon a partner's retirement.",
+              "timing_and_cue": "Step 2: Compare cases side-by-side using the table",
+              "easy_analogy": "Dividing a pizza slice left behind by a departing friend among remaining friends.",
+              "search_image_query": "profit sharing ratio partnership calculation",
+              "search_video_query": "animated short video new profit sharing ratio retirement"
+            },
+            {
+              "concept_title": "Gaining Ratio Formula & Applications",
+              "diagram_title": "Gaining Ratio Equation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Gaining Ratio Graph",
+              "what_to_explain": "This shows the mathematical difference between new share and old share for continuing partners.",
+              "timing_and_cue": "Step 3: Plot graph to visualize gains",
+              "easy_analogy": "Measuring how much extra space each sibling gets when the eldest moves out of the shared room.",
+              "search_image_query": "gaining ratio graph mathematics",
+              "search_video_query": "animated short video gaining ratio formula partnership",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Sacrificing vs. Gaining Continuing Partner",
+              "diagram_title": "Sacrificing vs Gaining Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Aspect | Sacrificing Partner | Gaining Partner\nMeaning | Gives up share of profit | Acquires additional share of profit\nCalculation | Old Share minus New Share | New Share minus Old Share\nCapital Account Effect | Credited for sacrifice | Debited for gain",
+              "what_to_explain": "Sometimes a continuing partner might also sacrifice a portion of profit, leading to unique capital adjustments.",
+              "timing_and_cue": "Step 4: Use table to contrast partner roles",
+              "easy_analogy": "Teammates shifting positions in a cricket squad after an all-rounder retires.",
+              "search_image_query": "sacrificing and gaining partners comparison",
+              "search_video_query": "animated short video sacrificing vs gaining ratio"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Treatment of Goodwill, Revaluation & Accumulated Profits",
+          "description": "Master journal entries for valued goodwill, existing goodwill write-off, hidden goodwill, continuing partner's sacrifice, Revaluation Account, and distribution of accumulated reserves/losses.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Goodwill Adjustment via Gaining Partners' Capital A/cs",
+            "Writing Off Existing Goodwill in Old Ratio",
+            "Hidden Goodwill on Lump-Sum Settlement",
+            "Revaluation Account & Unrecorded Assets/Liabilities",
+            "Accumulated Profits, Reserves & Losses"
+          ],
+          "subtopics": [
+            "3.4 Treatment of Goodwill (When Goodwill Does Not Appear & When It Appears)",
+            "3.4.2 Hidden Goodwill",
+            "3.5 Adjustment for Revaluation of Assets and Liabilities",
+            "3.6 Adjustment of Accumulated Profits and Losses"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Goodwill Adjustment Entry (Retirement/Death)",
+              "definition": "Gaining Partners' Capital A/cs are debited in their gaining ratio and Retiring/Deceased Partner's Capital A/c (plus any sacrificing continuing partner) is credited for their share of valued goodwill.",
+              "si_units": "Journal Entry (₹)"
+            },
+            {
+              "concept": "Existing Goodwill Write-Off",
+              "definition": "Goodwill already appearing in the Balance Sheet is written off by debiting ALL Partners' Capital A/cs (including the retiring/deceased partner) in their Old Profit Sharing Ratio and crediting Goodwill A/c.",
+              "si_units": "Journal Entry (₹)"
+            },
+            {
+              "concept": "Hidden Goodwill",
+              "definition": "The excess of the lump-sum amount agreed to be paid to a retiring/deceased partner over the adjusted balance due in their capital account (after reserves and revaluation).",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Revaluation Account",
+              "definition": "A nominal account prepared at retirement/death to record increases/decreases in assets and liabilities and unrecorded items; its net gain or loss is transferred to ALL partners' capital accounts in the Old Ratio.",
+              "si_units": "Ledger Account (₹)"
+            },
+            {
+              "concept": "Accumulated Profits and Losses",
+              "definition": "General Reserve, Reserve Fund, or Profit & Loss (Cr./Dr.) appearing in the Balance Sheet on the date of retirement/death, distributed among ALL partners in their Old Profit Sharing Ratio.",
+              "si_units": "₹ (INR)"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing off existing goodwill only among continuing partners: Existing goodwill in the Balance Sheet MUST be written off among ALL partners (including the retiring/deceased partner) in the Old Ratio.",
+            "Adjusting valued goodwill in New Ratio instead of Gaining Ratio: Valued goodwill is ALWAYS borne by gaining partners in their Gaining Ratio, never the New Ratio.",
+            "Forgetting to credit a continuing partner who sacrifices: If a continuing partner's New Share < Old Share, their Capital A/c is ALSO credited (alongside the retiring partner) for Firm's Goodwill × Sacrificing Share.",
+            "Including Employees' Provident Fund (EPF) in accumulated profits: EPF is an external liability, NOT a reserve, and is never distributed to partners' capital accounts."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 6",
+              "pdf_page": 8,
+              "exact_heading": "Illustration 6",
+              "problem": "Keshav, Nirmal and Pankaj are partners sharing profits and losses in the ratio of 4 : 3 : 2. Nirmal retires and the goodwill is valued at ₹ 72,000. Keshav and Pankaj decided to share future profits and losses in the ratio of 5 : 3. Record necessary journal entries.",
+              "given": "Old PSR = 4 : 3 : 2 (4 ÷ 9, 3 ÷ 9, 2 ÷ 9). New PSR (Keshav : Pankaj) = 5 : 3 (5 ÷ 8, 3 ÷ 8). Firm's Goodwill = ₹ 72,000.",
+              "formula": "Gaining Share = New Share − Old Share; Nirmal's Goodwill Share = Firm's Goodwill × (3 ÷ 9).",
+              "substitution": "Keshav's Gain = 5 ÷ 8 − 4 ÷ 9; Pankaj's Gain = 3 ÷ 8 − 2 ÷ 9; Nirmal's Goodwill = ₹ 72,000 × (3 ÷ 9).",
+              "calculation": "Keshav's Gain = (45 − 32) ÷ 72 = 13 ÷ 72.\nPankaj's Gain = (27 − 16) ÷ 72 = 11 ÷ 72.\nGaining Ratio = 13 : 11.\nNirmal's Share of Goodwill = ₹ 72,000 × (3 ÷ 9) = ₹ 24,000.\nKeshav's debit = ₹ 24,000 × (13 ÷ 24) = ₹ 13,000.\nPankaj's debit = ₹ 24,000 × (11 ÷ 24) = ₹ 11,000.\nJournal Entry: Keshav's Capital A/c Dr. ₹ 13,000; Pankaj's Capital A/c Dr. ₹ 11,000 To Nirmal's Capital A/c ₹ 24,000.",
+              "finalAnswer": "Keshav's Capital A/c Dr. ₹ 13,000, Pankaj's Capital A/c Dr. ₹ 11,000 To Nirmal's Capital A/c ₹ 24,000",
+              "unit": "₹",
+              "visual_cue": "Gaining fractions (13 ÷ 72 and 11 ÷ 72) × ₹ 72,000 directly give ₹ 13,000 and ₹ 11,000!"
+            },
+            {
+              "source": "NCERT Illustration 8",
+              "pdf_page": 10,
+              "exact_heading": "Illustration 8",
+              "problem": "Deepa, Neeru and Shilpa were partners in a firm sharing profits in the ratio of 5 : 3 : 2. Neeru retired and the new profit sharing ratio between Deepa and Shilpa was 2 : 3. On Neeru's retirement, the goodwill of the firm was valued at ₹ 1,20,000. Record necessary journal entry for the treatment of goodwill on Neeru's retirement.",
+              "given": "Old PSR = 5 : 3 : 2 (Deepa = 5 ÷ 10, Neeru = 3 ÷ 10, Shilpa = 2 ÷ 10). New PSR (Deepa : Shilpa) = 2 : 3 (4 ÷ 10, 6 ÷ 10). Firm's Goodwill = ₹ 1,20,000.",
+              "formula": "Gaining Share = New Share − Old Share (negative = Sacrifice); Compensation = Firm's Goodwill × Gaining/Sacrificing Share.",
+              "substitution": "Deepa = 2 ÷ 5 − 5 ÷ 10; Shilpa = 3 ÷ 5 − 2 ÷ 10.",
+              "calculation": "Deepa's Gaining Share = 4 ÷ 10 − 5 ÷ 10 = −1 ÷ 10 (Sacrifice of 1 ÷ 10).\nShilpa's Gaining Share = 6 ÷ 10 − 2 ÷ 10 = 4 ÷ 10 (Gain of 4 ÷ 10).\nNeeru's Share of Goodwill = ₹ 1,20,000 × (3 ÷ 10) = ₹ 36,000 (Cr.).\nDeepa's Sacrifice of Goodwill = ₹ 1,20,000 × (1 ÷ 10) = ₹ 12,000 (Cr.).\nShilpa's Gain = ₹ 1,20,000 × (4 ÷ 10) = ₹ 48,000 (Dr.).\nJournal Entry: Shilpa's Capital A/c Dr. ₹ 48,000 To Neeru's Capital A/c ₹ 36,000 To Deepa's Capital A/c ₹ 12,000.",
+              "finalAnswer": "Shilpa's Capital A/c Dr. ₹ 48,000 To Neeru's Capital A/c ₹ 36,000 To Deepa's Capital A/c ₹ 12,000",
+              "unit": "₹",
+              "visual_cue": "Only Shilpa gains (4 ÷ 10), so Shilpa alone compensates both retiring Neeru (3 ÷ 10) and sacrificing Deepa (1 ÷ 10)."
+            },
+            {
+              "source": "NCERT Illustration 9",
+              "pdf_page": 11,
+              "exact_heading": "Illustration 9",
+              "problem": "Hanny, Pammy and Sunny are partners sharing profits in the ratio of 3 : 2 : 1. Goodwill is appearing in the books at a value of ₹ 60,000. Pammy retires and at the time of Pammy's retirement, goodwill is valued at ₹ 84,000. Hanny and Sunny decided to share future profits in the ratio of 2 : 1. Record the necessary journal entries.",
+              "given": "Old PSR = 3 : 2 : 1. Existing Goodwill = ₹ 60,000. Valued Goodwill = ₹ 84,000. New PSR (Hanny : Sunny) = 2 : 1.",
+              "formula": "Step 1: Write off existing goodwill in Old Ratio (3 : 2 : 1). Step 2: Gaining Share = New Share − Old Share; adjust Pammy's share of valued goodwill in Gaining Ratio.",
+              "substitution": "Hanny's Gain = 2 ÷ 3 − 3 ÷ 6; Sunny's Gain = 1 ÷ 3 − 1 ÷ 6; Pammy's Share = ₹ 84,000 × (2 ÷ 6).",
+              "calculation": "Entry 1 (Write off ₹ 60,000 in 3 : 2 : 1):\nHanny's Capital A/c Dr. ₹ 30,000; Pammy's Capital A/c Dr. ₹ 20,000; Sunny's Capital A/c Dr. ₹ 10,000 To Goodwill A/c ₹ 60,000.\nGaining Ratio: Hanny = 4 ÷ 6 − 3 ÷ 6 = 1 ÷ 6; Sunny = 2 ÷ 6 − 1 ÷ 6 = 1 ÷ 6 → 1 : 1.\nPammy's Share of Valued Goodwill = ₹ 84,000 × (1 ÷ 3) = ₹ 28,000.\nEntry 2: Hanny's Capital A/c Dr. ₹ 14,000; Sunny's Capital A/c Dr. ₹ 14,000 To Pammy's Capital A/c ₹ 28,000.",
+              "finalAnswer": "Entry 1: Write off ₹ 60,000 (30,000 : 20,000 : 10,000); Entry 2: Hanny Dr. ₹ 14,000, Sunny Dr. ₹ 14,000 To Pammy ₹ 28,000",
+              "unit": "₹",
+              "visual_cue": "Two-step rule: old book goodwill goes to ALL 3 in old ratio; new valued goodwill goes to retiring partner in gaining ratio."
+            },
+            {
+              "source": "NCERT Illustration 10",
+              "pdf_page": 15,
+              "exact_heading": "Illustration 10",
+              "problem": "Mitali, Indu and Geeta share profits in 5 : 3 : 2. On March 31, 2017, Balance Sheet showed Machinery ₹ 1,50,000, Patents ₹ 30,000, Buildings ₹ 1,00,000. Geeta retires. Machinery is valued at ₹ 1,40,000; Patents at ₹ 40,000; Buildings at ₹ 1,25,000. Record journal entries and prepare Revaluation Account.",
+              "given": "Old PSR = 5 : 3 : 2. Machinery: ₹ 1,50,000 → ₹ 1,40,000 (decrease ₹ 10,000). Patents: ₹ 30,000 → ₹ 40,000 (increase ₹ 10,000). Buildings: ₹ 1,00,000 → ₹ 1,25,000 (increase ₹ 25,000).",
+              "formula": "Net Revaluation Gain = Total Asset Increases − Total Asset Decreases; distributed in Old Ratio 5 : 3 : 2.",
+              "substitution": "Total Credit = ₹ 10,000 (Patents) + ₹ 25,000 (Buildings) = ₹ 35,000; Total Debit = ₹ 10,000 (Machinery).",
+              "calculation": "1. Revaluation A/c Dr. ₹ 10,000 To Machinery A/c ₹ 10,000.\n2. Patents A/c Dr. ₹ 10,000; Buildings A/c Dr. ₹ 25,000 To Revaluation A/c ₹ 35,000.\n3. Net Gain on Revaluation = ₹ 35,000 − ₹ 10,000 = ₹ 25,000.\nTransfer in 5 : 3 : 2:\nRevaluation A/c Dr. ₹ 25,000 To Mitali's Capital A/c ₹ 12,500 To Indu's Capital A/c ₹ 7,500 To Geeta's Capital A/c ₹ 5,000.",
+              "finalAnswer": "Profit on Revaluation = ₹ 25,000 (Mitali ₹ 12,500, Indu ₹ 7,500, Geeta ₹ 5,000)",
+              "unit": "₹",
+              "visual_cue": "Revaluation A/c: Gains on Credit (₹ 10,000 + ₹ 25,000 = ₹ 35,000), Loss on Debit (₹ 10,000) → Profit ₹ 25,000."
+            },
+            {
+              "source": "NCERT Numerical Question 1",
+              "pdf_page": 42,
+              "exact_heading": "Numerical Questions – Q.1",
+              "problem": "Aparna, Manisha and Sonia are partners sharing profits in the ratio of 3 : 2 : 1. Manisha retires and goodwill of the firm is valued at ₹ 1,80,000. Aparna and Sonia decided to share future profits in the ratio of 3 : 2. Record necessary journal entries.",
+              "given": "Old PSR = 3 : 2 : 1 (3 ÷ 6, 2 ÷ 6, 1 ÷ 6). New PSR (Aparna : Sonia) = 3 : 2 (3 ÷ 5, 2 ÷ 5). Firm's Goodwill = ₹ 1,80,000.",
+              "formula": "Gaining Share = New Share − Old Share; Manisha's Goodwill = Firm's Goodwill × (2 ÷ 6).",
+              "substitution": "Aparna's Gain = 3 ÷ 5 − 3 ÷ 6; Sonia's Gain = 2 ÷ 5 − 1 ÷ 6; Manisha's Goodwill = ₹ 1,80,000 × (2 ÷ 6).",
+              "calculation": "Aparna's Gain = (18 − 15) ÷ 30 = 3 ÷ 30.\nSonia's Gain = (12 − 5) ÷ 30 = 7 ÷ 30.\nGaining Ratio = 3 : 7.\nManisha's Share of Goodwill = ₹ 1,80,000 × (2 ÷ 6) = ₹ 60,000.\nAparna's Capital A/c Dr. = ₹ 60,000 × (3 ÷ 10) = ₹ 18,000.\nSonia's Capital A/c Dr. = ₹ 60,000 × (7 ÷ 10) = ₹ 42,000.\nTo Manisha's Capital A/c ₹ 60,000.",
+              "finalAnswer": "Aparna's Capital A/c Dr. ₹ 18,000, Sonia's Capital A/c Dr. ₹ 42,000 To Manisha's Capital A/c ₹ 60,000",
+              "unit": "₹",
+              "visual_cue": "Check: (3 ÷ 30 + 7 ÷ 30) = 10 ÷ 30 = 2 ÷ 6 (Manisha's exact share!)."
+            },
+            {
+              "source": "NCERT Numerical Question 4",
+              "pdf_page": 42,
+              "exact_heading": "Numerical Questions – Q.4",
+              "problem": "Naresh, Raj Kumar and Bishwajeet are equal partners. Raj Kumar decides to retire. On the date of his retirement, the Balance Sheet of the firm showed General Reserves ₹ 36,000 and Profit and Loss Account (Dr.) ₹ 15,000. Record the necessary journal entries.",
+              "given": "Old PSR = 1 : 1 : 1. General Reserve (Cr.) = ₹ 36,000. Profit and Loss A/c (Dr. / Accumulated Loss) = ₹ 15,000.",
+              "formula": "Distribute accumulated profits (credit balances) and accumulated losses (debit balances) to ALL partners in Old Ratio (1 : 1 : 1).",
+              "substitution": "Reserve per partner = ₹ 36,000 ÷ 3; Loss per partner = ₹ 15,000 ÷ 3.",
+              "calculation": "1. General Reserve A/c Dr. ₹ 36,000\n   To Naresh's Capital A/c ₹ 12,000\n   To Raj Kumar's Capital A/c ₹ 12,000\n   To Bishwajeet's Capital A/c ₹ 12,000\n2. Naresh's Capital A/c Dr. ₹ 5,000\n   Raj Kumar's Capital A/c Dr. ₹ 5,000\n   Bishwajeet's Capital A/c Dr. ₹ 5,000\n   To Profit and Loss A/c ₹ 15,000.",
+              "finalAnswer": "General Reserve credited ₹ 12,000 each; P&L (Dr.) debited ₹ 5,000 each",
+              "unit": "₹",
+              "visual_cue": "Reserve increases capitals (Credit); P&L (Dr.) reduces capitals (Debit) — both in Old Ratio."
+            }
+          ],
+          "concept_questions": [
+            "Explain the accounting treatment of Hidden Goodwill on retirement with a numerical example.",
+            "P, Q, and R share profits in 3 : 2 : 1. R retires with an adjusted capital of ₹ 60,000 and is paid ₹ 75,000 in full settlement. Pass the journal entry for hidden goodwill.",
+            "Why are assets revalued and liabilities reassessed at the time of retirement or death of a partner?",
+            "Chaman, Raman and Suman share profits in 5 : 3 : 2. Raman retires and Chaman and Suman decide to share equally (1 : 1). Firm's goodwill is ₹ 1,00,000. Whose capital account(s) will be debited and by how much?",
+            "How are General Reserve and Profit & Loss Account (Dr. balance) treated on the retirement of a partner?"
+          ],
+          "success_criteria": [
+            "Write off existing goodwill in Old Ratio and adjust valued goodwill in Gaining Ratio without mixing the two.",
+            "Handle a sacrificing continuing partner by crediting their Capital A/c alongside the retiring partner.",
+            "Prepare a complete Revaluation Account and distribute accumulated reserves/losses in Old Ratio."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When selling a popular local tea stall, the brand name value (goodwill) earned over years of hard work must be paid for by those keeping the shop open, while past unpaid bills (revaluation losses) are cleared out.",
+            "simple_rule_of_thumb": "Write off existing goodwill in old ratio; adjust valued goodwill through gaining partners' capital accounts.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Goodwill Adjustment via Gaining Partners' Capital A/cs",
+              "diagram_title": "Goodwill Adjustment Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Valued Goodwill of Firm\"] --> B[\"Retiring Partner's Share\"]\nB --> C[\"Debit Gaining Partners in Gaining Ratio\"]\nC --> D[\"Credit Retiring/Sacrificing Partners\"]",
+              "what_to_explain": "The retiring partner is compensated for goodwill by debiting gaining partners in their gaining ratio and crediting the retiring partner.",
+              "timing_and_cue": "Step 1: Flowchart for goodwill entry",
+              "easy_analogy": "Paying out key money to an outgoing co-founder of a startup.",
+              "search_image_query": "goodwill adjustment journal entry partnership",
+              "search_video_query": "animated short video treatment of goodwill retirement"
+            },
+            {
+              "concept_title": "Writing Off Existing Goodwill in Old Ratio",
+              "diagram_title": "Existing Goodwill Write Off",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Goodwill in Balance Sheet (Existing)\"] --> B[\"Distribute to ALL Partners\"]\nB --> C[\"All Partners Capital Accounts Debited\"]\nC --> D[\"Goodwill Account Credited in Old Ratio\"]",
+              "what_to_explain": "Any old goodwill appearing in the balance sheet is written off immediately among all partners in their old profit-sharing ratio.",
+              "timing_and_cue": "Step 2: Emphasize 'all partners, old ratio'",
+              "easy_analogy": "Clearing old debts from a shared ledger before opening a new ledger.",
+              "search_image_query": "existing goodwill write off entry",
+              "search_video_query": "animated short video existing goodwill old ratio"
+            },
+            {
+              "concept_title": "Hidden Goodwill on Lump-Sum Settlement",
+              "diagram_title": "Hidden Goodwill Calculation Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Capital Agreed to be Paid\"] --> B[\"Less: Adjusted Capital of Continuing & Retiring Partners\"]\nB --> C[\"Hidden Goodwill of Firm\"]\nC --> D[\"Multiply by Retiring Share to get Retiring Partner Share\"]",
+              "what_to_explain": "When the lump sum paid exceeds the net capital due, the difference represents hidden or inferred goodwill.",
+              "timing_and_cue": "Step 3: Step-by-step calculation flow",
+              "easy_analogy": "Paying extra premium for a running shop because of its established goodwill.",
+              "search_image_query": "hidden goodwill calculation partnership",
+              "search_video_query": "animated short video hidden goodwill retirement"
+            },
+            {
+              "concept_title": "Revaluation Account & Unrecorded Assets/Liabilities",
+              "diagram_title": "Revaluation Account Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Debit Side (Losses / Decreases) | Credit Side (Gains / Increases)\nDecrease in Asset Value | Increase in Asset Value\nIncrease in Liability Value | Decrease in Liability Value\nUnrecorded Liability Recorded | Unrecorded Asset Recorded\nProfit on Revaluation (to Old Partners) | Loss on Revaluation (to Old Partners)",
+              "what_to_explain": "The Revaluation Account records changes in asset and liability values, distributing net profit or loss to all partners in the old ratio.",
+              "timing_and_cue": "Step 4: Table format for Revaluation Account debit/credit",
+              "easy_analogy": "Valuing house property and furniture before dividing family assets.",
+              "search_image_query": "revaluation account format partnership",
+              "search_video_query": "animated short video revaluation account retirement"
+            },
+            {
+              "concept_title": "Accumulated Profits, Reserves & Losses",
+              "diagram_title": "Accumulated Profits Distribution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Accumulated Reserves & Profits (General Reserve, P&L Credit)\"] --> B[\"Distributed to ALL Partners in Old Ratio\"]\nC[\"Accumulated Losses (P&L Debit, Advertisement Suspense)\"] --> D[\"Debited to ALL Partners in Old Ratio\"]",
+              "what_to_explain": "Past accumulated reserves and profits or losses belong to all partners and are distributed in the old ratio.",
+              "timing_and_cue": "Step 5: Highlight distribution in old ratio",
+              "easy_analogy": "Dividing festival bonus savings accumulated over past years among all family members.",
+              "search_image_query": "accumulated reserves distribution partnership",
+              "search_video_query": "animated short video accumulated profits reserves retirement"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Disposal of Amount Due, Loan Account & Capital Adjustment",
+          "description": "Learn settlement modes for the retiring partner's claim, Section 37 provisions, preparation of Retiring Partner's Loan Account across instalment variants, and all three cases of Capital Adjustment.",
+          "estimated_minutes": 50,
+          "key_concepts": [
+            "Modes of Settlement & Section 37 of Indian Partnership Act, 1932",
+            "Retiring Partner's Loan Account (Equal Principal vs. Equal Total Instalment)",
+            "Comprehensive Retirement Ledger & Balance Sheet",
+            "Adjustment of Continuing Partners' Capitals (3 Cases)"
+          ],
+          "subtopics": [
+            "3.7 Disposal of Amount Due to Retiring Partner",
+            "3.8 Adjustment of Partners' Capitals (Fixed Total Capital, Unspecified Total Capital, Paying Retiring Partner)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Section 37 of Indian Partnership Act, 1932",
+              "definition": "In the absence of an agreement, if the amount due to a retiring/deceased partner is not paid immediately, the outgoing partner (or legal representative) has the option to receive either interest @ 6% p.a. till payment or such share of profits earned using their unpaid money.",
+              "si_units": "% p.a. / ₹"
+            },
+            {
+              "concept": "Retiring Partner's Loan Account",
+              "definition": "A liability account opened when the firm cannot pay the retiring partner in cash immediately; it is credited with the unpaid balance and periodic interest, and debited with instalment payments.",
+              "si_units": "Ledger Account (₹)"
+            },
+            {
+              "concept": "Capital Adjustment (Case 1: Specified Total Capital)",
+              "definition": "The new firm's total capital is fixed by agreement and divided among continuing partners in their New PSR; surplus or deficit against adjusted capital is settled via Cash/Bank or Current A/c.",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Capital Adjustment (Case 2: Total Capital Not Specified)",
+              "definition": "The sum of adjusted capital balances of the continuing partners is treated as the total capital of the new firm and redistributed in their New PSR.",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Capital Adjustment (Case 3: Paying Off Retiring Partner)",
+              "definition": "Continuing partners bring in cash equal to the retiring partner's claim such that their resulting capitals become proportionate to their New PSR (Total Capital = Sum of all partners' adjusted capitals including retiring partner).",
+              "si_units": "₹ (INR)"
+            }
+          ],
+          "common_misconceptions": [
+            "Calculating interest on the original loan amount every year: Interest is ALWAYS calculated on the opening unpaid/outstanding balance at the start of each year.",
+            "Confusing 'instalments plus interest' with 'instalments including interest': In 'plus interest', principal per year is Loan ÷ Years and cash paid varies; in 'including interest', the annual cash payment is fixed and principal repayment equals Instalment − Interest.",
+            "Forgetting to include the retiring partner's claim in Case 3 capital adjustment: When continuing partners bring cash to pay off the retiring partner and make their own capitals proportionate, New Firm Capital = Continuing Adjusted Capitals + Amount Payable to Retiring Partner.",
+            "Using Cash/Bank when the question specifies Current Accounts: Always check whether capital surplus/deficit is to be adjusted through Cash/Bank A/c or Partners' Current A/cs."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Illustration 11",
+              "pdf_page": 20,
+              "exact_heading": "Illustration 11",
+              "problem": "Amrinder, Mahinder and Joginder are partners. On Mahinder's retirement, ₹ 60,000 becomes due to him. Prepare Mahinder's Loan Account when payment is made in: (a) four yearly instalments plus interest @ 12% p.a. on unpaid balance; (b) three yearly instalments of ₹ 20,000 including interest @ 12% p.a. and balance including interest in the 4th year.",
+              "given": "Loan Principal = ₹ 60,000; Rate of Interest = 12% p.a.",
+              "formula": "Interest = Opening Unpaid Balance × 12%. Case (a): Annual Principal = ₹ 60,000 ÷ 4 = ₹ 15,000; Payment = ₹ 15,000 + Interest. Case (b): Payment = ₹ 20,000 (Years 1–3); Closing Balance = Opening Balance + Interest − Payment.",
+              "substitution": "Case (a): Year 1 Interest = 60,000 × 12%, Year 2 = 45,000 × 12%, Year 3 = 30,000 × 12%, Year 4 = 15,000 × 12%. Case (b): Year 1 Interest = 7,200, Year 2 = 47,200 × 12%, etc.",
+              "calculation": "Case (a) Payments:\nYear I: ₹ 15,000 + ₹ 7,200 = ₹ 22,200 (Bal c/d ₹ 45,000)\nYear II: ₹ 15,000 + ₹ 5,400 = ₹ 20,400 (Bal c/d ₹ 30,000)\nYear III: ₹ 15,000 + ₹ 3,600 = ₹ 18,600 (Bal c/d ₹ 15,000)\nYear IV: ₹ 15,000 + ₹ 1,800 = ₹ 16,800 (Bal c/d Nil).\nCase (b) Payments:\nYear I: Interest ₹ 7,200; Paid ₹ 20,000; Bal c/d = 67,200 − 20,000 = ₹ 47,200.\nYear II: Interest ₹ 5,664; Paid ₹ 20,000; Bal c/d = 52,864 − 20,000 = ₹ 32,864.\nYear III: Interest ₹ 3,944; Paid ₹ 20,000; Bal c/d = 36,808 − 20,000 = ₹ 16,808.\nYear IV: Interest ₹ 2,017; Final Payment = 16,808 + 2,017 = ₹ 18,825.",
+              "finalAnswer": "Case (a) Instalments: ₹ 22,200, ₹ 20,400, ₹ 18,600, ₹ 16,800; Case (b) Year 4 final payment: ₹ 18,825",
+              "unit": "₹",
+              "visual_cue": "In Case (a) principal drops by ₹ 15,000 every year; in Case (b) cash outflow stays ₹ 20,000 for 3 years and clears the remainder in Year 4."
+            },
+            {
+              "source": "NCERT Illustration 13",
+              "pdf_page": 25,
+              "exact_heading": "Illustration 13",
+              "problem": "Shyam, Gagan and Ram share profits in 2 : 2 : 1. Gagan retires on March 31, 2017; Shyam and Ram share future profits in 5 : 3. Balance Sheet shows Creditors ₹ 49,000, EPF ₹ 4,000, General Reserve ₹ 14,500; Capitals: Shyam ₹ 80,000, Gagan ₹ 62,500, Ram ₹ 75,000. Goodwill is valued at ₹ 70,000; Machinery (₹ 85,000) at ₹ 78,000; Building (₹ 1,22,000) at ₹ 1,52,000; Stock (₹ 42,000) at ₹ 30,000; Bad debts ₹ 1,550 written off. Prepare Revaluation A/c, Capital A/cs and Balance Sheet.",
+              "given": "Old PSR = 2 : 2 : 1; New PSR = 5 : 3. Revaluation changes: Machinery −₹ 7,000, Stock −₹ 12,000, Debtors −₹ 1,550, Building +₹ 30,000. General Reserve = ₹ 14,500 (EPF ₹ 4,000 is not distributed).",
+              "formula": "Gaining Share = New Share − Old Share; Revaluation & General Reserve distributed in Old Ratio (2 : 2 : 1); Gagan's balance transferred to Loan A/c.",
+              "substitution": "Shyam's Gain = 5 ÷ 8 − 2 ÷ 5 = 9 ÷ 40; Ram's Gain = 3 ÷ 8 − 1 ÷ 5 = 7 ÷ 40 → Gaining Ratio 9 : 7. Gagan's Goodwill = ₹ 70,000 × 2 ÷ 5 = ₹ 28,000.",
+              "calculation": "Revaluation Profit = ₹ 30,000 − (₹ 7,000 + ₹ 12,000 + ₹ 1,550) = ₹ 9,450 → Shyam ₹ 3,780, Gagan ₹ 3,780, Ram ₹ 1,890.\nGeneral Reserve ₹ 14,500 → Shyam ₹ 5,800, Gagan ₹ 5,800, Ram ₹ 2,900.\nGoodwill ₹ 28,000 → Shyam Dr. ₹ 15,750, Ram Dr. ₹ 12,250, Gagan Cr. ₹ 28,000.\nGagan's Loan = 62,500 + 3,780 + 5,800 + 28,000 = ₹ 1,00,080.\nClosing Capitals: Shyam = 80,000 + 3,780 + 5,800 − 15,750 = ₹ 73,830; Ram = 75,000 + 1,890 + 2,900 − 12,250 = ₹ 67,540.\nBalance Sheet Total = 49,000 + 4,000 + 1,00,080 + 73,830 + 67,540 = ₹ 2,94,450.",
+              "finalAnswer": "Revaluation Profit ₹ 9,450; Gagan's Loan ₹ 1,00,080; Shyam Capital ₹ 73,830; Ram Capital ₹ 67,540; Balance Sheet Total ₹ 2,94,450",
+              "unit": "₹",
+              "visual_cue": "EPF (₹ 4,000) stays untouched on the Liabilities side; Cash (₹ 8,000) is insufficient to pay ₹ 1,00,080, so Gagan's balance becomes a Loan."
+            },
+            {
+              "source": "NCERT Illustration 14",
+              "pdf_page": 28,
+              "exact_heading": "Illustration 14",
+              "problem": "Mohit, Neeraj and Sohan share profits in 2 : 1 : 1. Neeraj retires and Mohit and Sohan fix the capital of the new firm at ₹ 1,20,000. After all adjustments, Mohit's and Sohan's capitals stand at ₹ 82,000 and ₹ 41,000 respectively. Calculate cash to be paid off or brought in and pass journal entries.",
+              "given": "Old PSR = 2 : 1 : 1 → New PSR (Mohit : Sohan) = 2 : 1. Fixed Total Capital = ₹ 1,20,000. Existing Adjusted Capitals: Mohit = ₹ 82,000, Sohan = ₹ 41,000.",
+              "formula": "New Capital = Fixed Total Capital × New Share; Cash Brought In (Withdrawn) = New Capital − Existing Adjusted Capital.",
+              "substitution": "Mohit's New Capital = ₹ 1,20,000 × (2 ÷ 3); Sohan's New Capital = ₹ 1,20,000 × (1 ÷ 3).",
+              "calculation": "Mohit's New Capital = ₹ 80,000 vs. Existing ₹ 82,000 → Excess ₹ 2,000 withdrawn.\nSohan's New Capital = ₹ 40,000 vs. Existing ₹ 41,000 → Excess ₹ 1,000 withdrawn.\nJournal Entry: Mohit's Capital A/c Dr. ₹ 2,000; Sohan's Capital A/c Dr. ₹ 1,000 To Cash A/c ₹ 3,000.",
+              "finalAnswer": "Mohit withdraws ₹ 2,000 and Sohan withdraws ₹ 1,000 (Total cash paid off ₹ 3,000)",
+              "unit": "₹",
+              "visual_cue": "Case 1 (Specified Total Capital): Split ₹ 1,20,000 in 2 : 1 first, then compare with adjusted capitals."
+            },
+            {
+              "source": "NCERT Illustration 15",
+              "pdf_page": 29,
+              "exact_heading": "Illustration 15",
+              "problem": "Asha, Deepa and Lata share profits in 3 : 2 : 1. Deepa retires. After all adjustments, Asha's and Lata's capitals stand at ₹ 1,60,000 and ₹ 80,000 respectively. They decide to adjust their capitals in their new profit sharing ratio. Calculate new capitals and pass journal entries.",
+              "given": "Old PSR = 3 : 2 : 1 → New PSR (Asha : Lata) = 3 : 1. Existing Adjusted Capitals: Asha = ₹ 1,60,000, Lata = ₹ 80,000.",
+              "formula": "Total Capital of New Firm = Sum of Continuing Partners' Adjusted Capitals; New Capital = Total Capital × New Share.",
+              "substitution": "Total Capital = ₹ 1,60,000 + ₹ 80,000 = ₹ 2,40,000. Asha's New Capital = ₹ 2,40,000 × (3 ÷ 4); Lata's New Capital = ₹ 2,40,000 × (1 ÷ 4).",
+              "calculation": "Asha's New Capital = ₹ 1,80,000 vs. Existing ₹ 1,60,000 → Brings in ₹ 20,000 (Bank A/c Dr. ₹ 20,000 To Asha's Capital A/c ₹ 20,000).\nLata's New Capital = ₹ 60,000 vs. Existing ₹ 80,000 → Withdraws ₹ 20,000 (Lata's Capital A/c Dr. ₹ 20,000 To Bank A/c ₹ 20,000).",
+              "finalAnswer": "Asha brings in ₹ 20,000; Lata withdraws ₹ 20,000 (New Capitals: ₹ 1,80,000 and ₹ 60,000)",
+              "unit": "₹",
+              "visual_cue": "Case 2 (Unspecified Total Capital): Cash brought in by one partner equals cash withdrawn by the other!"
+            },
+            {
+              "source": "NCERT Illustration 16",
+              "pdf_page": 30,
+              "exact_heading": "Illustration 16",
+              "problem": "Lalit, Pankaj and Rahul share profits in 4 : 3 : 3. After all adjustments on Lalit's retirement, their capital balances stand at ₹ 70,000, ₹ 60,000 and ₹ 50,000 respectively. Amount payable to Lalit is to be brought by Pankaj and Rahul to make their capitals proportionate to their new PSR (1 : 1). Record journal entries.",
+              "given": "Lalit's Claim = ₹ 70,000; Pankaj's Capital = ₹ 60,000; Rahul's Capital = ₹ 50,000. New PSR (Pankaj : Rahul) = 3 : 3 = 1 : 1.",
+              "formula": "Total Capital of New Firm = Pankaj's Capital + Rahul's Capital + Amount Payable to Lalit.",
+              "substitution": "Total Capital = ₹ 60,000 + ₹ 50,000 + ₹ 70,000 = ₹ 1,80,000. New Capital each (1 : 1) = ₹ 1,80,000 × (1 ÷ 2).",
+              "calculation": "Pankaj's New Capital = ₹ 90,000 vs. Existing ₹ 60,000 → Brings in ₹ 30,000.\nRahul's New Capital = ₹ 90,000 vs. Existing ₹ 50,000 → Brings in ₹ 40,000.\nEntry 1: Bank A/c Dr. ₹ 70,000 To Pankaj's Capital A/c ₹ 30,000 To Rahul's Capital A/c ₹ 40,000.\nEntry 2: Lalit's Capital A/c Dr. ₹ 70,000 To Bank A/c ₹ 70,000.",
+              "finalAnswer": "Pankaj brings ₹ 30,000 and Rahul brings ₹ 40,000 (Total ₹ 70,000 paid to Lalit)",
+              "unit": "₹",
+              "visual_cue": "Case 3: Total cash brought in (₹ 30,000 + ₹ 40,000) exactly equals Lalit's payout (₹ 70,000), leaving Bank balance unchanged."
+            },
+            {
+              "source": "NCERT Numerical Question 10",
+              "pdf_page": 46,
+              "exact_heading": "Numerical Questions – Q.10",
+              "problem": "Narang, Suri and Bajaj share profits in 1 ÷ 2, 1 ÷ 6 and 1 ÷ 3. On April 1, 2020, Reserves = ₹ 12,000; Capitals: Narang ₹ 30,000, Suri ₹ 30,000, Bajaj ₹ 28,000. Bajaj retires: Freehold premises (₹ 40,000) +20%, Stock (₹ 22,000) +15%, Machinery (₹ 30,000) −10%, Furniture (₹ 12,000) −7%, Bad Debts Reserve (₹ 1,000) increased to ₹ 1,500, Goodwill ₹ 21,000. Continuing partners adjust capitals in New PSR through Current Accounts. Find Revaluation Profit, Bajaj's Claim, and New Capitals.",
+              "given": "Old PSR = 3 : 1 : 2 (1 ÷ 2 : 1 ÷ 6 : 1 ÷ 3). New PSR (Narang : Suri) = 3 : 1. Gaining Ratio = 3 : 1.",
+              "formula": "Revaluation Profit & Reserves distributed in 3 : 1 : 2; Goodwill adjusted in 3 : 1; Total New Capital = Narang's Adjusted Capital + Suri's Adjusted Capital.",
+              "substitution": "Gains: Premises ₹ 8,000 + Stock ₹ 3,300 = ₹ 11,300. Losses: Machinery ₹ 3,000 + Furniture ₹ 840 + Bad Debts Reserve ₹ 500 = ₹ 4,340.",
+              "calculation": "Revaluation Profit = ₹ 11,300 − ₹ 4,340 = ₹ 6,960 (Narang ₹ 3,480, Suri ₹ 1,160, Bajaj ₹ 2,320).\nReserves ₹ 12,000 → Narang ₹ 6,000, Suri ₹ 2,000, Bajaj ₹ 4,000.\nBajaj's Goodwill = ₹ 21,000 × (2 ÷ 6) = ₹ 7,000 → Narang Dr. ₹ 5,250, Suri Dr. ₹ 1,750.\nBajaj's Total Claim = 28,000 + 2,320 + 4,000 + 7,000 = ₹ 41,320 (Bajaj's Loan A/c).\nAdjusted Capitals: Narang = 30,000 + 3,480 + 6,000 − 5,250 = ₹ 34,230; Suri = 30,000 + 1,160 + 2,000 − 1,750 = ₹ 31,410.\nTotal Capital = ₹ 34,230 + ₹ 31,410 = ₹ 65,640.\nNew Capitals in 3 : 1: Narang = ₹ 49,230 (deficit ₹ 15,000 → Narang's Current A/c Dr.); Suri = ₹ 16,410 (surplus ₹ 15,000 → Suri's Current A/c Cr.).",
+              "finalAnswer": "Revaluation Profit ₹ 6,960; Bajaj's Loan ₹ 41,320; New Capitals: Narang ₹ 49,230, Suri ₹ 16,410",
+              "unit": "₹",
+              "visual_cue": "Current Account adjustment: Narang's Current A/c appears on Assets (₹ 15,000) and Suri's Current A/c on Liabilities (₹ 15,000)."
+            }
+          ],
+          "concept_questions": [
+            "Explain the difference in accounting treatment between '4 equal yearly instalments plus 12% interest' and '4 equal yearly instalments including 12% interest'.",
+            "Under what circumstances is the balance of a retiring partner's capital account transferred to their Loan Account?",
+            "Distinguish between Case 1 (fixed total capital) and Case 2 (unspecified total capital) in adjustment of continuing partners' capitals.",
+            "In Numerical Question 11 (pdf_page 47), if the new firm's capital is fixed at ₹ 30,000 in 3 : 2, how are the cash/current account adjustments computed?",
+            "What happens to the Bank balance in Case 3 when continuing partners bring in cash to pay off the retiring partner and make their capitals proportionate?"
+          ],
+          "success_criteria": [
+            "Prepare a Retiring Partner's Loan Account cleanly for both 'plus interest' and 'including interest' schedules.",
+            "Execute all three cases of Capital Adjustment and reflect Current Account or Cash/Bank adjustments in the Balance Sheet.",
+            "Apply Section 37 of the Indian Partnership Act, 1932 accurately in theory and short-answer questions."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When a business partner retires, you either pay them off instantly via UPI, convert their dues into a formal loan with interest, or readjust everyone's capital contributions like rebalancing your monthly investment SIPs.",
+            "simple_rule_of_thumb": "Unpaid retirement amount is transferred to Retiring Partner's Loan Account earning interest or statutory Section 37 returns.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Modes of Settlement & Section 37 of Indian Partnership Act, 1932",
+              "diagram_title": "Settlement Modes & Section 37",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Modes of Settlement\"] --> B[\"Full Cash Payment\"]\nA --> C[\"Transferred to Loan Account\"]\nA --> D[\"Part Cash & Part Loan\"]\nE[\"If Amount Undisclosed / Retained (Section 37)\"] --> F[\"Option 1: 6% Interest per annum\"]\nE --> G[\"Option 2: Share of Profit earned with unpaid capital\"]",
+              "what_to_explain": "If settlement is delayed without agreement, Section 37 gives the retiring partner the right to claim interest or profit share.",
+              "timing_and_cue": "Step 1: Flowchart showing settlement options and Section 37",
+              "easy_analogy": "Withdrawing provident fund or leaving it to earn interest upon retirement.",
+              "search_image_query": "section 37 partnership act settlement",
+              "search_video_query": "animated short video modes of settlement retirement partnership"
+            },
+            {
+              "concept_title": "Retiring Partner's Loan Account (Equal Principal vs. Equal Total Instalment)",
+              "diagram_title": "Loan Instalment Variants",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Instalment Type | Principal Component | Interest Component | Total Cash Outflow\nEqual Principal (Installment Method) | Constant every year | Decreasing every year | Decreasing annually\nEqual Total Instalment (Annuity style) | Increasing every year | Decreasing every year | Constant every year",
+              "what_to_explain": "Loan repayment can be structured with equal principal payments or equal total annual instalments including interest.",
+              "timing_and_cue": "Step 2: Table comparing loan repayment schedules",
+              "easy_analogy": "EMI structure for a home loan versus principal-heavy repayment.",
+              "search_image_query": "loan account repayment schedule accounting",
+              "search_video_query": "animated short video retiring partner loan account"
+            },
+            {
+              "concept_title": "Comprehensive Retirement Ledger & Balance Sheet",
+              "diagram_title": "Comprehensive Retirement Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Step 1: Revaluation Account\"]\nB[\"Step 2: Reserves & Goodwill Adjustment\"]\nC[\"Step 3: Partners Capital Accounts\"]\nD[\"Step 4: New Balance Sheet\"]\nA --> B --> C --> D",
+              "what_to_explain": "This is the master sequence for solving full-length retirement ledger and balance sheet problems.",
+              "timing_and_cue": "Step 3: Master sequence flowchart",
+              "easy_analogy": "Building a complete annual financial statement step-by-step.",
+              "search_image_query": "comprehensive retirement balance sheet problem",
+              "search_video_query": "animated short video comprehensive retirement accounting"
+            },
+            {
+              "concept_title": "Adjustment of Continuing Partners' Capitals (3 Cases)",
+              "diagram_title": "Capital Adjustment Cases",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Capital Adjustment Case | How Total Capital is Determined | Difference Adjustment Method\nCase 1: Fixed Total Capital | Specified in the problem | Adjusted via Current A/c or Cash\nCase 2: Unspecified Total Capital | Based on continuing partners' adjusted capitals | Adjusted via Cash / Bank A/c\nCase 3: Paying Retiring Partner via New Capital | Total capital based on total cash to be brought in | Adjusted via Cash brought in or withdrawn",
+              "what_to_explain": "Continuing partners adjust their capitals in their new profit-sharing ratio using cash or current accounts.",
+              "timing_and_cue": "Step 4: Table outlining the three capital adjustment cases",
+              "easy_analogy": "Rebalancing partner equity contributions in a growing tech startup.",
+              "search_image_query": "adjustment of capital partnership retirement",
+              "search_video_query": "animated short video capital adjustment retirement partnership"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Death of a Partner, Interim Profit & Executor's Account",
+          "description": "Master the special adjustments required when a partner dies mid-year: calculating interim profit on time and sales basis, interest on capital/drawings, Deceased Partner's Capital A/c, and Executor's Account.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Retirement vs. Death of a Partner",
+            "Interim Profit on Time Basis (Previous Year / Average Profit)",
+            "Interim Profit on Turnover / Sales Basis",
+            "Journal Entries via P&L Suspense A/c vs. Gaining Partners",
+            "Deceased Partner's Executor's Account"
+          ],
+          "subtopics": [
+            "3.9 Death of a Partner (Intervening Period Profit, Interest on Capital, Drawings)",
+            "Preparation of Deceased Partner's Capital Account & Executor's Account"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Intervening Period",
+              "definition": "The period from the date of the last Balance Sheet to the date of the partner's death, for which interim profit/loss, interest on capital, and interest on drawings are calculated.",
+              "si_units": "Months / Days"
+            },
+            {
+              "concept": "Time Basis Profit Estimation",
+              "definition": "Estimating the deceased partner's share of profit up to the date of death using either the preceding year's profit or average profit of past years multiplied by (Intervening Period ÷ 12) and the deceased partner's profit share.",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Sales (Turnover) Basis Profit Estimation",
+              "definition": "Estimating interim profit by applying the previous year's profit-to-sales ratio to the sales achieved from the start of the year up to the date of death, then multiplying by the deceased partner's share.",
+              "si_units": "₹ (INR)"
+            },
+            {
+              "concept": "Profit & Loss Suspense Account",
+              "definition": "A temporary account debited when crediting the deceased partner's capital account for their interim share of profit (shown on the Assets side of the Balance Sheet if not closed into Gaining Partners' Capital A/cs).",
+              "si_units": "Ledger Account (₹)"
+            },
+            {
+              "concept": "Deceased Partner's Executor's Account",
+              "definition": "The personal account of the legal representative(s) of a deceased partner to which the net balance of the Deceased Partner's Capital Account is transferred for settlement in lump sum or instalments.",
+              "si_units": "Ledger Account (₹)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using P&L Suspense A/c when continuing partners change their profit-sharing ratio: When the continuing partners' PSR changes, interim profit is adjusted through Gaining Partners' Capital A/cs Dr. To Deceased Partner's Capital A/c (or P&L Suspense A/c is closed into Gaining Partners' Capital A/cs in their gaining ratio).",
+            "Applying time proportion (months ÷ 12) on Sales-basis profit: Sales from the Balance Sheet date to the date of death ALREADY belong to the intervening period, so NEVER multiply by months ÷ 12 under the sales basis!",
+            "Forgetting to deduct Interest on Capital or Drawings for the exact period: Interest on Capital is calculated only for the months/days the deceased partner was alive in the current accounting year.",
+            "Counting months carelessly: From March 31 to June 15 is 2.5 months; from March 31 to September 30 is 6 months; from March 31 to August 1 is 4 months."
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Section 3.9 Examples",
+              "pdf_page": 35,
+              "exact_heading": "3.9 Death of a Partner",
+              "problem": "Bakul, Champak and Darshan share profits in 5 : 4 : 1. Champak dies on June 30, 2017. Profit for 2016–17 was ₹ 1,00,000; 3-year profits (2014–15 to 2016–17) were ₹ 1,36,000, ₹ 1,54,000 and ₹ 1,00,000. Sales for 2016–17 were ₹ 8,00,000 and sales from April 1 to June 30, 2017 were ₹ 1,50,000. Calculate Champak's share of profit under (a) Previous Year's Profit, (b) 3-Year Average Profit, and (c) Sales Basis.",
+              "given": "Champak's Share = 4 ÷ 10. Intervening period = April 1 to June 30, 2017 = 3 months.",
+              "formula": "(a) Prev. Profit × (3 ÷ 12) × (4 ÷ 10); (b) Avg. Profit × (3 ÷ 12) × (4 ÷ 10); (c) (Prev. Profit ÷ Prev. Sales) × Interim Sales × (4 ÷ 10).",
+              "substitution": "(a) 1,00,000 × (3 ÷ 12) × (4 ÷ 10); (b) ((1,36,000 + 1,54,000 + 1,00,000) ÷ 3) × (3 ÷ 12) × (4 ÷ 10); (c) (1,00,000 ÷ 8,00,000) × 1,50,000 × (4 ÷ 10).",
+              "calculation": "(a) Previous Year's Profit Basis = ₹ 1,00,000 × (3 ÷ 12) × (4 ÷ 10) = ₹ 10,000.\n(b) Average Profit = ₹ 3,90,000 ÷ 3 = ₹ 1,30,000 → Champak's Share = ₹ 1,30,000 × (3 ÷ 12) × (4 ÷ 10) = ₹ 13,000.\n(c) Sales Basis: Firm's Interim Profit = (₹ 1,00,000 ÷ ₹ 8,00,000) × ₹ 1,50,000 = ₹ 18,750 → Champak's Share = ₹ 18,750 × (4 ÷ 10) = ₹ 7,500.",
+              "finalAnswer": "(a) ₹ 10,000; (b) ₹ 13,000; (c) ₹ 7,500",
+              "unit": "₹",
+              "visual_cue": "Time basis uses (3 ÷ 12); Sales basis uses (1,50,000 ÷ 8,00,000) with NO time fraction."
+            },
+            {
+              "source": "NCERT Illustration 18",
+              "pdf_page": 36,
+              "exact_heading": "Illustration 18",
+              "problem": "Anil, Bhanu and Chandu share profits in 5 : 3 : 2. On March 31, 2017, Reserve Fund = ₹ 6,000, Anil's Capital = ₹ 30,000, Patents = ₹ 11,000, Machinery = ₹ 30,000, Buildings = ₹ 20,000. Anil died on October 1, 2017. Goodwill = 2.5 years' purchase of average profits of last 4 years (₹ 13,000; ₹ 12,000; ₹ 20,000; ₹ 15,000). Patents valued at ₹ 8,000, Machinery ₹ 28,000, Building ₹ 25,000. Interim profit based on 2016–17 (₹ 15,000). Interest on capital @ 10% p.a. Half of amount due paid immediately. Prepare Anil's Capital A/c and Executor's A/c.",
+              "given": "Anil's Share = 5 ÷ 10. Period = April 1 to Oct 1, 2017 = 6 months. Bhanu : Chandu Gaining Ratio = 3 : 2.",
+              "formula": "Revaluation Profit = Gain − Loss; Goodwill = 2.5 × Average Profit; Interim Profit = ₹ 15,000 × (6 ÷ 12) × (5 ÷ 10); IOC = ₹ 30,000 × 10% × (6 ÷ 12).",
+              "substitution": "Avg Profit = (13,000 + 12,000 + 20,000 + 15,000) ÷ 4 = ₹ 15,000. Goodwill = 2.5 × ₹ 15,000 = ₹ 37,500.",
+              "calculation": "Revaluation: Building +₹ 5,000 vs. Patents −₹ 3,000 & Machinery −₹ 2,000 → Nil profit/loss.\nReserve Fund (Anil's 5 ÷ 10) = ₹ 3,000.\nAnil's Goodwill = ₹ 37,500 × (5 ÷ 10) = ₹ 18,750 (Bhanu ₹ 11,250, Chandu ₹ 7,500).\nInterim Profit = ₹ 15,000 × (6 ÷ 12) × (5 ÷ 10) = ₹ 3,750.\nInterest on Capital = ₹ 30,000 × (10 ÷ 100) × (6 ÷ 12) = ₹ 1,500.\nTotal due to Anil's Executors = 30,000 + 3,000 + 18,750 + 3,750 + 1,500 = ₹ 57,000.\nImmediate payment = ₹ 28,500; Balance c/d in Executor's A/c = ₹ 28,500.",
+              "finalAnswer": "Total due to Anil's Executors = ₹ 57,000 (Paid ₹ 28,500; Balance ₹ 28,500)",
+              "unit": "₹",
+              "visual_cue": "Revaluation nets to zero (+5,000 − 3,000 − 2,000 = 0), so no revaluation entry hits Anil's Capital A/c."
+            },
+            {
+              "source": "NCERT Illustration 19",
+              "pdf_page": 38,
+              "exact_heading": "Illustration 19",
+              "problem": "Mohit, Sohan and Rahul share profits in 2 : 2 : 1. On March 31, 2017, General Reserve = ₹ 25,000, Existing Goodwill = ₹ 30,000, Sohan's Capital = ₹ 25,000. Sohan died on June 15, 2017. Deed provides: Goodwill = 3 × avg. profit of past 4 years (₹ 15,000; ₹ 17,000; ₹ 19,000; ₹ 13,000); interim profit on 4-year avg. profit; IOC @ 12% p.a. Mohit and Rahul take Sohan's share equally (New PSR 3 : 2). Find amount payable to Sohan's legal representatives.",
+              "given": "Sohan's Share = 2 ÷ 5. Period = April 1 to June 15, 2017 = 2.5 months. Gaining Ratio = 1 : 1.",
+              "formula": "Average Profit = Sum ÷ 4; Sohan's Existing Goodwill Dr. = ₹ 30,000 × (2 ÷ 5); Valued Goodwill Cr. = (3 × Avg. Profit) × (2 ÷ 5).",
+              "substitution": "Avg Profit = (15,000 + 17,000 + 19,000 + 13,000) ÷ 4 = ₹ 16,000. Firm Goodwill = 3 × ₹ 16,000 = ₹ 48,000.",
+              "calculation": "Credit Side of Sohan's Capital A/c:\nBalance b/d = ₹ 25,000\nReserve Fund (2 ÷ 5 × ₹ 25,000) = ₹ 10,000\nValued Goodwill (2 ÷ 5 × ₹ 48,000) = ₹ 19,200 (Mohit ₹ 9,600, Rahul ₹ 9,600)\nP&L Suspense = ₹ 16,000 × (2 ÷ 5) × (2.5 ÷ 12) = ₹ 1,333\nInterest on Capital = ₹ 25,000 × (12 ÷ 100) × (2.5 ÷ 12) = ₹ 625\nTotal Credits = ₹ 56,158.\nDebit Side: Existing Goodwill written off (2 ÷ 5 × ₹ 30,000) = ₹ 12,000.\nAmount due to Sohan's Executor = ₹ 56,158 − ₹ 12,000 = ₹ 44,158.",
+              "finalAnswer": "Amount payable to Sohan's Executors = ₹ 44,158",
+              "unit": "₹",
+              "visual_cue": "June 15 = 2.5 months; never forget to debit Sohan's ₹ 12,000 share of existing Balance Sheet goodwill!"
+            },
+            {
+              "source": "NCERT Numerical Question 8",
+              "pdf_page": 45,
+              "exact_heading": "Numerical Questions – Q.8",
+              "problem": "Puneet, Pankaj and Pammy share profits in 2 : 2 : 1. On March 31, 2019, Pammy's Capital = ₹ 40,000 and Reserve = ₹ 50,000. Pammy died on September 30, 2019. Deed provides: (i) interim profit on previous year's profit; (ii) goodwill = 3 years' purchase of avg. of last 4 years' profits (2015–16: ₹ 80,000; 2016–17: ₹ 50,000; 2017–18: ₹ 40,000; 2018–19: ₹ 30,000); (iii) drawings up to death = ₹ 10,000; (iv) IOC @ 12% p.a. Surviving partners pay ₹ 15,400 immediately and balance in 4 equal yearly instalments with 12% p.a. interest. Prepare Pammy's Capital A/c and Executor's A/c.",
+              "given": "Pammy's Share = 1 ÷ 5. Period = April 1 to Sept 30, 2019 = 6 months. 2018–19 profit = ₹ 30,000.",
+              "formula": "Avg Profit = (80,000 + 50,000 + 40,000 + 30,000) ÷ 4; Goodwill = 3 × Avg Profit; Loan = Total Due − ₹ 15,400.",
+              "substitution": "Avg Profit = ₹ 2,00,000 ÷ 4 = ₹ 50,000; Firm Goodwill = 3 × ₹ 50,000 = ₹ 1,50,000.",
+              "calculation": "Credits: Capital ₹ 40,000 + Reserve (1 ÷ 5 × ₹ 50,000) ₹ 10,000 + Goodwill (1 ÷ 5 × ₹ 1,50,000) ₹ 30,000 + P&L Suspense (₹ 30,000 × 6 ÷ 12 × 1 ÷ 5) ₹ 3,000 + IOC (₹ 40,000 × 12% × 6 ÷ 12) ₹ 2,400 = ₹ 85,400.\nDebit: Drawings ₹ 10,000.\nTotal due to Pammy's Executor = ₹ 85,400 − ₹ 10,000 = ₹ 75,400.\nImmediate payment = ₹ 15,400 → Loan Balance = ₹ 60,000 in 4 equal instalments of ₹ 15,000 + 12% interest:\nYear 1: ₹ 15,000 + ₹ 7,200 = ₹ 22,200; Year 2: ₹ 15,000 + ₹ 5,400 = ₹ 20,400; Year 3: ₹ 15,000 + ₹ 3,600 = ₹ 18,600; Year 4: ₹ 15,000 + ₹ 1,800 = ₹ 16,800.",
+              "finalAnswer": "Total due = ₹ 75,400; Executor's Loan = ₹ 60,000 settled in 4 instalments (₹ 22,200, ₹ 20,400, ₹ 18,600, ₹ 16,800)",
+              "unit": "₹",
+              "visual_cue": "Drawings (₹ 10,000) are debited in Pammy's Capital A/c before transferring the net ₹ 75,400 to Executor's A/c."
+            },
+            {
+              "source": "NCERT Numerical Question 14",
+              "pdf_page": 49,
+              "exact_heading": "Numerical Questions – Q.14",
+              "problem": "Nithya, Sathya and Mithya share profits in 5 : 3 : 2. On March 31, 2020, Reserve Fund = ₹ 6,000, Existing Goodwill = ₹ 5,000, Mithya's Capital = ₹ 20,000, Patents = ₹ 6,000, Machinery = ₹ 30,000, Premises = ₹ 20,000. Mithya dies on August 1, 2020. Goodwill = 2.5 × avg. profits of 4 years (₹ 13,000; ₹ 12,000; ₹ 16,000; ₹ 15,000). Patents valued at ₹ 8,000, Machinery ₹ 25,000, Premises ₹ 25,000. Interim profit based on 2019–20 (₹ 15,000). ₹ 4,200 paid immediately and balance in 4 equal half-yearly instalments @ 10% p.a. Find amount transferred to Mithya's Executor's Loan A/c.",
+              "given": "Mithya's Share = 2 ÷ 10. Period = April 1 to Aug 1, 2020 = 4 months. Gaining Ratio = 5 : 3.",
+              "formula": "Revaluation Gain = Patents +₹ 2,000 + Premises +₹ 5,000 − Machinery ₹ 5,000; Avg Profit = ₹ 56,000 ÷ 4 = ₹ 14,000; Goodwill = 2.5 × ₹ 14,000 = ₹ 35,000.",
+              "substitution": "Mithya's Revaluation Gain = ₹ 2,000 × (2 ÷ 10); Reserve = ₹ 6,000 × (2 ÷ 10); Goodwill = ₹ 35,000 × (2 ÷ 10); Interim Profit = ₹ 15,000 × (4 ÷ 12) × (2 ÷ 10).",
+              "calculation": "Credits to Mithya's Capital A/c:\nBalance b/d = ₹ 20,000\nReserve Fund = ₹ 1,200\nRevaluation Profit = ₹ 400\nValued Goodwill = ₹ 7,000 (Nithya ₹ 4,375, Sathya ₹ 2,625)\nP&L Suspense = ₹ 15,000 × (4 ÷ 12) × (2 ÷ 10) = ₹ 1,000\nTotal Credits = ₹ 29,600.\nTotal due to Mithya's Executors = ₹ 29,600 (Note: per NCERT answer key ₹ 25,400, existing goodwill of ₹ 5,000 is not written off against Mithya's Capital A/c).\nImmediate payment = ₹ 4,200 → Transferred to Mithya's Executor's Loan A/c = ₹ 29,600 − ₹ 4,200 = ₹ 25,400, settled in 4 half-yearly instalments of ₹ 6,350 each plus 10% p.a. interest for 6 months.",
+              "finalAnswer": "Total due = ₹ 29,600; Paid immediately = ₹ 4,200; Transferred to Executor's Loan A/c = ₹ 25,400",
+              "unit": "₹",
+              "visual_cue": "Half-yearly instalments: Principal = ₹ 25,400 ÷ 4 = ₹ 6,350 every 6 months, with interest calculated for 6 ÷ 12 year at 10% p.a."
+            }
+          ],
+          "concept_questions": [
+            "Explain the two methods of calculating a deceased partner's share of profit for the intervening period.",
+            "When is Profit & Loss Suspense Account closed by transferring to Gaining Partners' Capital Accounts?",
+            "How is Interest on Capital calculated if a partner dies on June 15, 2017 when the accounting year closes on March 31?",
+            "State the journal entry for transferring the net amount due to a deceased partner to their Executor's Account.",
+            "In Numerical Question 8, how does the Executor's Account differ from a Retiring Partner's Loan Account?"
+          ],
+          "success_criteria": [
+            "Compute intervening period profit accurately on both Time Basis and Sales Basis without mixing the formulas.",
+            "Prepare a complete Deceased Partner's Capital Account and Executor's Account with half-yearly or yearly instalments.",
+            "Account for drawings, interest on capital, reserves, revaluation, and goodwill in a single integrated death problem."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When a working family member passes away unexpectedly mid-year, their earnings up to that exact day are calculated and handed over to their legal nominee (Executor) along with their accumulated savings.",
+            "simple_rule_of_thumb": "Interim profit is calculated on a time basis or sales basis and credited via P&L Suspense Account.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Retirement vs. Death of a Partner",
+              "diagram_title": "Retirement vs Death Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Feature | Retirement | Death\nTiming | Planned / End of period | Unplanned / Mid-year\nDate of Effect | Usually start or end of accounting period | Exact date of demise\nAmount Transfer | To Retiring Partner's Loan A/c | To Deceased Partner's Executor's A/c\nInterim Profit | Not applicable (full year settled) | Mandatory calculation for elapsed period",
+              "what_to_explain": "While retirement is planned, death occurs mid-year requiring special calculation of interim profits up to the date of death.",
+              "timing_and_cue": "Step 1: Compare retirement and death differences",
+              "easy_analogy": "Voluntary resignation versus sudden emergency succession in a family enterprise.",
+              "search_image_query": "difference between retirement and death of partner",
+              "search_video_query": "animated short video retirement vs death of partner"
+            },
+            {
+              "concept_title": "Interim Profit on Time Basis (Previous Year / Average Profit)",
+              "diagram_title": "Time Basis Profit Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Time Basis Profit Graph",
+              "what_to_explain": "Profit is estimated pro-rata based on the time elapsed from the beginning of the year to the date of death.",
+              "timing_and_cue": "Step 2: Graphical representation of time proportion",
+              "easy_analogy": "Calculating salary earned for working 3 months out of a 12-month year.",
+              "search_image_query": "time basis interim profit graph",
+              "search_video_query": "animated short video interim profit time basis",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  12
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      12,
+                      100
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Interim Profit on Turnover / Sales Basis",
+              "diagram_title": "Sales Basis Profit Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Sales Basis Profit Graph",
+              "what_to_explain": "Interim profit is estimated using the previous year's profit-to-sales percentage applied to current sales up to the date of death.",
+              "timing_and_cue": "Step 3: Plot turnover-based profit estimation",
+              "easy_analogy": "Estimating seasonal bakery profits based on festival sales volume.",
+              "search_image_query": "turnover basis interim profit graph",
+              "search_video_query": "animated short video interim profit sales basis partnership",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      8,
+                      6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Journal Entries via P&L Suspense A/c vs. Gaining Partners",
+              "diagram_title": "Profit Suspense Journal Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Interim Profit Entry\"] --> B[\"Method 1: Using P&L Suspense A/c (Passed in Balance Sheet)\"]\nA --> C[\"Method 2: Directly via Gaining Partners Capital A/cs (if new ratio changes)\"]",
+              "what_to_explain": "Interim profit can be recorded using Profit & Loss Suspense Account or adjusted directly through gaining partners' capital accounts.",
+              "timing_and_cue": "Step 4: Flowchart for journal entry methods",
+              "easy_analogy": "Recording provisional commission before final audit.",
+              "search_image_query": "pl suspense account journal entry death",
+              "search_video_query": "animated short video pl suspense account partnership death"
+            },
+            {
+              "concept_title": "Deceased Partner's Executor's Account",
+              "diagram_title": "Executor Account Settlement Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Deceased Partner's Capital Account Balance\"] --> B[\"Transferred to Executor's Account\"]\nB --> C[\"Add Interest on Capital & Executor's Loan\"]\nB --> D[\"Less Drawings made up to date of death\"]\nC & D --> E[\"Final Settlement paid to Legal Representative\"]",
+              "what_to_explain": "The Executor's Account compiles all dues owed to the deceased partner's legal representative and records final payout.",
+              "timing_and_cue": "Step 5: Flowchart showing final Executor Account settlement",
+              "easy_analogy": "Nominee receiving bank account settlement after submitting succession papers.",
+              "search_image_query": "executor account format death of partner",
+              "search_video_query": "animated short video deceased partner executor account"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

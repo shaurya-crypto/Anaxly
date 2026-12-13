@@ -9,6 +9,8 @@ import { RevealStagger, RevealItem } from './motion/Reveal'
 import { Ornament } from './illustrations'
 import { Handwriting } from './motion/Handwriting'
 import { useAuthUserId } from '@/hooks/useAuthUserId'
+import { toAppUrl } from '@/lib/appUrls'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 export function ClosingSection() {
   const authUserId = useAuthUserId()
@@ -42,7 +44,7 @@ export function ClosingSection() {
             {/* Atmospheric Cloud Texture Blending Inside Box */}
             <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
               <Image
-                src="/landing_images/hero-clouds-clean.jpg"
+                src={cdnAssetUrl('/landing_images/hero-clouds-clean.jpg')}
                 alt="Atmospheric clouds texture"
                 fill
                 sizes="100vw"
@@ -94,7 +96,7 @@ export function ClosingSection() {
                 <div className="mt-11 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                   {authUserId ? (
                     <Link
-                      href={`/dashboard/${authUserId}`}
+                      href={toAppUrl(`/dashboard/${authUserId}`)}
                       className="btn-aristotle-primary group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-mono text-sm uppercase tracking-wider text-white"
                     >
                       <span>Continue to Dashboard</span>
@@ -103,14 +105,14 @@ export function ClosingSection() {
                   ) : (
                     <>
                       <Link
-                        href="/onboarding"
+                        href={toAppUrl('/onboarding')}
                         className="btn-aristotle-primary group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-mono text-sm uppercase tracking-wider text-white"
                       >
                         <span>Begin Free Session</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </Link>
                       <Link
-                        href="/login"
+                        href={toAppUrl('/login')}
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-coral-border bg-surface-white/80 backdrop-blur-xs px-7 py-4 font-mono text-sm tracking-wider text-coral-primary transition-all duration-300 hover:bg-coral-soft hover:border-coral-primary"
                       >
                         <span>Existing student sign in</span>

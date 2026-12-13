@@ -88,7 +88,11 @@
               "mermaid_kind": "mindmap",
               "what_to_make": "mindmap\n  root((Kepler's Laws))\n    1st Law: Law of Orbits\n      All planets move in elliptical orbits\n      Sun is situated at one of the foci\n    2nd Law: Law of Areas\n      Line joining Sun to planet sweeps equal areas in equal times\n      dA ÷ dt = L ÷ (2m) = Constant (Central Force -> L conserved)\n      Faster at Perihelion, Slower at Aphelion\n    3rd Law: Law of Periods\n      T² ∝ a³ (Square of period ∝ cube of semi-major axis)\n      T² = (4π² ÷ GM_s) a³",
               "what_to_explain": "Connect Kepler's 2nd Law directly to L = r × p conservation and show how 3rd Law determines planetary/solar masses.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Skater pulling arms in to spin faster, just like a planet speeding up near perihelion.",
+              "search_image_query": "keplers laws planetary motion elliptical orbit",
+              "search_video_query": "animated short video kepler laws planetary motion"
             },
             {
               "concept_title": "Universal Law of Gravitation & Spherical Shell Theorem",
@@ -98,7 +102,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  S[\"Uniform Hollow Spherical Shell (Mass M, Radius R)\"] --> L{\"Location of Point Mass m at distance r\"}\n  L -->|\"Outside Shell (r > R)\"| O[\"Attracted as if entire mass M is at centre: F = GMm ÷ r²\"]\n  L -->|\"Inside Shell (r < R)\"| I[\"Forces from all shell regions cancel completely: F = 0\"]\n  I --> D[\"Application to Solid Earth at Depth d: Outer shell exerts 0 force; only inner sphere of radius (R_E - d) pulls m\"]",
               "what_to_explain": "Use the shell theorem to explain intuitively why g decreases linearly inside the Earth as only the interior sphere of radius R_E − d contributes.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Connect shell theorem to solid earth depth calculation",
+              "easy_analogy": "Standing inside a massive hollow dome where gravity pulls equally from all sides, neutralizing net pull.",
+              "search_image_query": "spherical shell theorem gravitation physics",
+              "search_video_query": "animated short video spherical shell theorem gravitation"
             },
             {
               "concept_title": "Variation of Acceleration Due to Gravity with Altitude (h) and Depth (d)",
@@ -178,7 +186,11 @@
                 ],
                 "vectors": [],
                 "bars": []
-              }
+              },
+              "timing_and_cue": "Step 3: Plot the graph comparing interior vs exterior gravity variation",
+              "easy_analogy": "Climbing up a mountain makes you lighter, but digging down into a mine shaft also reduces effective gravity!",
+              "search_image_query": "variation of g with height and depth graph",
+              "search_video_query": "animated short video variation of acceleration due to gravity height depth"
             }
           ],
           "textbook_definitions": [
@@ -312,7 +324,12 @@
             "Why is the tidal effect of the Moon on Earth greater than that of the Sun even though the Sun pulls Earth with a stronger gravitational force?",
             "How did Cavendish's torsion-balance measurement of G enable scientists to 'weigh the Earth'?"
           ],
-          "success_criteria": "Student proves Kepler's area law and calculates exact variations of g with altitude and depth."
+          "success_criteria": "Student proves Kepler's area law and calculates exact variations of g with altitude and depth.",
+          "easy_intuition": {
+            "everyday_hook": "Just like planets dance around the sun in fixed loops obeying strict cosmic choreography, your monthly UPI automated payments deduct money right on time. If you move closer to the router Wi-Fi signal, the connection speeds up instantly, exactly how gravity pulls harder when distance shrinks.",
+            "simple_rule_of_thumb": "Gravity pulls by mass and inverse-square distance: F = GMm ÷ r².",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -337,9 +354,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart LR",
-              "what_to_make": "flowchart LR\n  F[\"Attractive Force F(r) = GM_E m ÷ r²\"] -->|\"Integrate r₁ to r₂\"| W[\"W₁₂ = -GM_E m (1÷r₂ - 1÷r₁)\"]\n  W -->|\"Set V(∞) = 0\"| V[\"V(r) = -GM_E m ÷ r (Always Negative for Bound States)\"]\n  V -->|\"Near Surface r = R_E + h\"| A[\"ΔV ≈ mgh (Valid only for h ≪ R_E)\"]",
+              "what_to_make": "flowchart LR\n  F[\"Attractive Force F(\"r\") = GM_E m ÷ r²\"] -->|\"Integrate r₁ to r₂\"| W[\"W₁₂ = -GM_E m (1÷r₂ - 1÷r₁)\"]\n  W -->|\"Set V(\"∞\") = 0\"| V[\"V(\"r\") = -GM_E m ÷ r (Always Negative for Bound States)\"]\n  V -->|\"Near Surface r = R_E + h\"| A[\"ΔV ≈ mgh (Valid only for h ≪ R_E)\"]",
               "what_to_explain": "Show why V(r) is negative when zero is chosen at infinity and how ΔV reduces to mgh near Earth's surface.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Show integration steps clearly on the board",
+              "easy_analogy": "Climbing out of a deep pit where every step upward requires paying back energy debt.",
+              "search_image_query": "gravitational potential energy derivation calculus",
+              "search_video_query": "animated short video gravitational potential energy derivation"
             },
             {
               "concept_title": "Gravitational Potential U(r) = −GM ÷ r vs Potential Energy",
@@ -349,7 +370,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  M[\"Source Mass M\"] --> G[\"Gravitational Field g = GM ÷ r² (Vector, N kg⁻¹)\"]\n  M --> U[\"Gravitational Potential U = -GM ÷ r (Scalar, J kg⁻¹)\"]\n  U -->|\"Multiply by Test Mass m\"| V[\"Gravitational Potential Energy V = -GMm ÷ r (Scalar, J)\"]",
               "what_to_explain": "Highlight that gravitational potential U(r) is the potential energy per unit test mass (V ÷ m).",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: Contrast field vector vs scalar potentials",
+              "easy_analogy": "Voltage in electrical circuits acting like gravitational potential before inserting a test charge.",
+              "search_image_query": "gravitational field and potential comparison",
+              "search_video_query": "animated short video gravitational potential vs potential energy"
             },
             {
               "concept_title": "Derivation of Escape Speed v_e = √(2GM_E ÷ R_E) = √(2gR_E)",
@@ -357,9 +382,13 @@
               "preferred_tool": "draw_flowchart",
               "diagram_type": "draw_flowchart",
               "mermaid_kind": "flowchart TD",
-              "what_to_make": "flowchart TD\n  I[\"Surface Energy (r = R_E): E_i = ½mv_i² - GM_E m ÷ R_E\"] --> C{\"Can Reach ∞ with v_f ≥ 0?\"}\n  C -->|\"Minimum Escape Condition (v_f = 0 at ∞)\"| E[\"E_final(∞) = 0 + 0 = 0\"]\n  E --> S[\"½mv_e² - GM_E m ÷ R_E = 0\"]\n  S --> V[\"v_e = √(2GM_E ÷ R_E) = √(2gR_E) = 11.2 km s⁻¹\"]",
+              "what_to_make": "flowchart TD\n  I[\"Surface Energy (r = R_E): E_i = ½mv_i² - GM_E m ÷ R_E\"] --> C{\"Can Reach ∞ with v_f ≥ 0?\"}\n  C -->|\"Minimum Escape Condition (v_f = 0 at ∞)\"| E[\"E_final(\"∞\") = 0 + 0 = 0\"]\n  E --> S[\"½mv_e² - GM_E m ÷ R_E = 0\"]\n  S --> V[\"v_e = √(2GM_E ÷ R_E) = √(2gR_E) = 11.2 km s⁻¹\"]",
               "what_to_explain": "Walk through setting total mechanical energy E_total = 0 to find the minimum launch speed needed to reach infinity.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Apply conservation of total mechanical energy",
+              "easy_analogy": "Rocket launching straight up with enough initial burst to never fall back down.",
+              "search_image_query": "escape velocity derivation formula physics",
+              "search_video_query": "animated short video escape speed derivation earth"
             }
           ],
           "textbook_definitions": [
@@ -493,7 +522,12 @@
             "Does escape speed depend on the angle at which a rocket is launched from Earth's surface?",
             "How much work is required to move a mass m from a distance r₁ to r₂ in Earth's gravitational field?"
           ],
-          "success_criteria": "Student computes multi-particle potential energies and derives/applies escape velocity equations."
+          "success_criteria": "Student computes multi-particle potential energies and derives/applies escape velocity equations.",
+          "easy_intuition": {
+            "everyday_hook": "Think of lifting a heavy water bucket out of a deep village well. You are constantly doing negative work against gravity until you finally push it out into complete safety at infinity where potential energy becomes zero.",
+            "simple_rule_of_thumb": "Gravitational potential energy is always negative for bound systems: V = −GMm ÷ r.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -520,7 +554,11 @@
               "mermaid_kind": "flowchart LR",
               "what_to_make": "flowchart LR\n  G[\"Gravitational Pull F_g = GM_E m ÷ (R_E + h)²\"] --> EQ{\"Equate to Centripetal mv² ÷ (R_E + h)\"}\n  EQ --> VO[\"Orbital Speed v_o = √(GM_E ÷ (R_E + h))\"]\n  VO --> T[\"Period T = 2π(R_E + h) ÷ v_o = 2π √((R_E + h)³ ÷ GM_E)\"]\n  T --> NE[\"Near-Earth (h ≈ 0): T₀ = 2π √(R_E ÷ g) ≈ 85 min\"]",
               "what_to_explain": "Walk from F_g = F_c to orbital speed v_o, period T, and the 85-minute low-Earth orbit period.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 1: Equate gravitational pull to centripetal force",
+              "easy_analogy": "A stone whirled on a string maintaining stable circular motion.",
+              "search_image_query": "orbital speed and time period of satellite derivation",
+              "search_video_query": "animated short video satellite orbital speed time period"
             },
             {
               "concept_title": "Kinetic, Potential & Total Mechanical Energy of an Orbiting Satellite",
@@ -530,7 +568,11 @@
               "mermaid_kind": "flowchart TD",
               "what_to_make": "flowchart TD\n  O[\"Circular Orbit at Radius r = R_E + h\"] --> K[\"Kinetic Energy K = +GM_E m ÷ (2r) (+1x)\"]\n  O --> V[\"Potential Energy V = -GM_E m ÷ r (-2x)\"]\n  K --> E[\"Total Mechanical Energy E = K + V = -GM_E m ÷ (2r) (-1x)\"]\n  V --> E\n  E --> B[\"Escape / Binding Energy Needed = +GM_E m ÷ (2r)\"]",
               "what_to_explain": "Drill the golden 1 : −2 : −1 ratio of (K : V : E) for every circular satellite orbit.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 2: List out K, V, and E relationships clearly",
+              "easy_analogy": "Bank locker balance where debt is double your liquid savings.",
+              "search_image_query": "energy of an orbiting satellite kinetic potential total",
+              "search_video_query": "animated short video energy of orbiting satellite"
             },
             {
               "concept_title": "Weightlessness in Space Satellites & Atmospheric Drag Paradox",
@@ -540,7 +582,11 @@
               "mermaid_kind": "stateDiagram-v2",
               "what_to_make": "stateDiagram-v2\n  [*] --> HighOrbit: Satellite in Orbit r₁ (Total Energy E₁ = -GM_E m ÷ 2r₁)\n  HighOrbit --> DragLoss: Thin air drag dissipates energy (ΔE < 0)\n  DragLoss --> LowerOrbit: Total Energy becomes more negative -> Radius shrinks (r₂ < r₁)\n  LowerOrbit --> FasterSpeed: K = +GM_E m ÷ (2r₂) INCREASES -> Speed v_o rises!",
               "what_to_explain": "Resolve the classic NCERT Exercise 5.5(c) / 7.6 paradox: losing total energy drops the satellite into a tighter orbit where potential energy drops twice as fast, boosting kinetic energy.",
-              "mafs_graph_config": null
+              "mafs_graph_config": null,
+              "timing_and_cue": "Step 3: Explain atmospheric drag paradox step by step",
+              "easy_analogy": "Ice skater tucking in limbs during a spin or friction robbing energy causing orbital decay.",
+              "search_image_query": "weightlessness in satellite atmospheric drag paradox",
+              "search_video_query": "animated short video satellite weightlessness atmospheric drag"
             }
           ],
           "textbook_definitions": [
@@ -635,7 +681,12 @@
             "Explain why astronauts feel weightless inside an orbiting space station.",
             "If the radius of a satellite's circular orbit is quadrupled, by what factor does its orbital period change?"
           ],
-          "success_criteria": "Student derives satellite orbital speed, time period, and K/V/E energy relations and solves orbit-transfer problems."
+          "success_criteria": "Student derives satellite orbital speed, time period, and K/V/E energy relations and solves orbit-transfer problems.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine twirling a heavy stone tied to a string over your head in a circle. The tension in the string provides the exact centripetal pull needed, just like earth's gravity holds communication satellites securely in orbit.",
+            "simple_rule_of_thumb": "Total orbital energy is half the potential energy and negative: E = −GMm ÷ (2r).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -1,25 +1,42 @@
 /** @type {import('next').NextConfig} */
+const resolveOrigin = (raw, fallback = 'https://cdn.anaxly.in') => {
+  try {
+    return new URL(raw || fallback).origin
+  } catch {
+    return fallback
+  }
+}
+
+const pdfCdnOrigin = resolveOrigin(process.env.PDF_CDN_BASE_URL)
+const assetCdnOrigin = resolveOrigin(process.env.NEXT_PUBLIC_ASSET_CDN_URL)
+
 const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' https://checkout.razorpay.com https://va.vercel-scripts.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' blob: data: https:;
   font-src 'self' data: https: https://fonts.gstatic.com;
-  object-src 'self' blob:;
+  object-src 'self' blob: ${pdfCdnOrigin} ${assetCdnOrigin} https://*.r2.dev;
   base-uri 'self';
   form-action 'self';
   frame-ancestors 'self';
-  frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://api.razorpay.com https://checkout.razorpay.com;
+  frame-src 'self' blob: ${pdfCdnOrigin} ${assetCdnOrigin} https://*.r2.dev https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://api.razorpay.com https://checkout.razorpay.com;
   worker-src 'self' blob:;
-  media-src 'self' blob: data:;
-  connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.razorpay.com https://lumberjack.razorpay.com https://va.vercel-scripts.com;
+  media-src 'self' blob: data: ${assetCdnOrigin};
+  connect-src 'self' ${pdfCdnOrigin} ${assetCdnOrigin} https://*.r2.dev https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.razorpay.com https://lumberjack.razorpay.com https://va.vercel-scripts.com;
 `.replace(/\s{2,}/g, ' ').trim()
 
 const nextConfig = {
+  output: 'standalone',
+  productionBrowserSourceMaps: false,
   reactStrictMode: false, // Prevents duplicate WebSocket handshakes during local development mount cycles
+  images: {
+    unoptimized: true,
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.anaxly.in' }],
+  },
   allowedDevOrigins: ['192.168.56.1', 'localhost:3000', '127.0.0.1:3000'],
   outputFileTracingExcludes: {
-    '*': ['./public/**/*.pdf'],
+    '*': ['./public/**/*.pdf', './public/hero-all-keyframes.mp4', './public/hero-scroll.mp4'],
   },
   async headers() {
     return [

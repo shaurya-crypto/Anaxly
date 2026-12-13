@@ -1,0 +1,468 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Atoms",
+      "session_count": 2,
+      "ncert_pdf_filename": "leph204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Rutherford Alpha Scattering",
+          "Bohr's Postulates",
+          "Hydrogen Energy Levels",
+          "Hydrogen Line Spectra"
+        ],
+        "summary_60s": [
+          "Distance of closest approach in α-scattering: d = (2Ze²) ÷ (4πε₀K), proving nuclear size is ~10⁻¹⁴ m.",
+          "Bohr's quantisation condition: L = mvr = nh ÷ (2π), where n = 1, 2, 3, ...",
+          "Radius of nth Bohr orbit in H-atom: rₙ = n²a₀, where Bohr radius a₀ = 0.529 Å = 5.29 × 10⁻¹¹ m.",
+          "Total energy of electron in nth orbit of H-atom: Eₙ = −13.6 ÷ n² eV; K = −Eₙ and U = 2Eₙ.",
+          "Rydberg formula for transition n₂ → n₁: hν = E_i − E_f and 1 ÷ λ = R(1 ÷ n₁² − 1 ÷ n₂²).",
+          "de Broglie explanation of Bohr's second postulate: 2πrₙ = nλ (standing matter wave in orbit)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the ratio of kinetic energy to total energy of an electron in a Bohr orbit of hydrogen?",
+            "answer": "−1 : 1 (K = −E, so K ÷ E = −1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m relation K = −E",
+              "0.5m ratio −1"
+            ]
+          },
+          {
+            "question": "Name the spectral series of hydrogen atom that lies in the visible region.",
+            "answer": "Balmer series (transitions ending at n₁ = 2).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Balmer series",
+              "0.5m n₁ = 2"
+            ]
+          },
+          {
+            "question": "The ground state energy of hydrogen atom is −13.6 eV. What is the potential energy of the electron in this state?",
+            "answer": "−27.2 eV (since U = 2E = 2 × (−13.6 eV)).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula U = 2E",
+              "0.5m −27.2 eV"
+            ]
+          },
+          {
+            "question": "How does the radius of the nth Bohr orbit depend on the principal quantum number n?",
+            "answer": "rₙ is directly proportional to n² (rₙ = n²a₀).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m rₙ ∝ n²",
+              "0.5m mention r₁ = 0.529 Å"
+            ]
+          },
+          {
+            "question": "Using de Broglie's hypothesis, write the standing-wave condition for an electron in the nth Bohr orbit.",
+            "answer": "2πrₙ = nλ, which gives mvrₙ = nh ÷ (2π).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 2πrₙ = nλ",
+              "0.5m angular momentum quantisation"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 12: Atoms\"]\nB[\"Alpha-Particle Scattering\"]\nC[\"Bohr Model & Spectra\"]\nA --> B\nA --> C\nB --> B1[\"Geiger-Marsden Experiment\"]\nB --> B2[\"Impact Parameter & Distance of Closest Approach\"]\nB --> B3[\"Nuclear Model Limitations\"]\nC --> C1[\"Bohr's Three Postulates\"]\nC --> C2[\"Hydrogen Energy Levels & Radii\"]\nC --> C3[\"Spectral Series\"]\nC --> C4[\"de Broglie Hypothesis\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "Alpha-Particle Scattering and Rutherford's Nuclear Model",
+          "description": "Reviews Geiger-Marsden alpha-scattering observations, impact parameter, distance of closest approach, and Rutherford's nuclear atom. Highlights why classical electromagnetic theory predicts atomic collapse and leads to Bohr's model.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Geiger-Marsden α-Particle Scattering Experiment",
+            "Impact Parameter and Scattering Angle",
+            "Distance of Closest Approach",
+            "Limitations of Rutherford's Model"
+          ],
+          "subtopics": [
+            "12.1 Introduction",
+            "12.2 Alpha-particle Scattering and Rutherford's Nuclear Model of Atom",
+            "12.3 Atomic Spectra"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Impact Parameter (b)",
+              "definition": "The perpendicular distance of the initial velocity vector of the α-particle from the centre of the nucleus.",
+              "si_units": "m"
+            },
+            {
+              "concept": "Distance of Closest Approach (d)",
+              "definition": "The minimum centre-to-centre distance between an incoming α-particle and the target nucleus when the α-particle momentarily comes to rest before reversing direction.",
+              "si_units": "m"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting the factor of 2 in α-particle charge (q = +2e) when computing electrostatic potential energy at closest approach.",
+            "Confusing impact parameter b = 0 (head-on collision, θ = 180°) with large b (small deflection)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 12.1",
+              "problem": "In the Rutherford's nuclear model of the atom, the nucleus (radius about 10⁻¹⁵ m) is analogous to the sun about which the electron move in orbit (radius ≈ 10⁻¹⁰ m) like the earth orbits around the sun. If the dimensions of the solar system had the same proportions as those of the atom, would the earth be closer to or farther away from the sun than actually it is? The radius of earth's orbit is about 1.5 × 10¹¹ m. The radius of sun is taken as 7 × 10⁸ m.",
+              "given": "r_atom ≈ 10⁻¹⁰ m; r_nucleus ≈ 10⁻¹⁵ m; R_sun = 7 × 10⁸ m; R_earth_actual = 1.5 × 10¹¹ m",
+              "formula": "Proportion ratio = r_atom ÷ r_nucleus",
+              "substitution": "Ratio = 10⁻¹⁰ ÷ 10⁻¹⁵ = 10⁵; Scaled R_earth = 10⁵ × (7 × 10⁸ m)",
+              "calculation": "Scaled R_earth = 7 × 10¹³ m, which is more than 100 times larger than 1.5 × 10¹¹ m",
+              "finalAnswer": "Much farther away from the sun (7 × 10¹³ m vs 1.5 × 10¹¹ m)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of atom-to-nucleus ratio (10⁵) vs actual Earth-to-Sun ratio (~214)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 12.2",
+              "problem": "In a Geiger-Marsden experiment, what is the distance of closest approach to the nucleus of a 7.7 MeV α-particle before it comes momentarily to rest and reverses its direction?",
+              "given": "K = 7.7 MeV = 1.2 × 10⁻¹² J; Z (gold) = 79; e = 1.6 × 10⁻¹⁹ C; 1 ÷ (4πε₀) = 9.0 × 10⁹ N m² C⁻²",
+              "formula": "K = (1 ÷ 4πε₀) × (2Ze² ÷ d) ⇒ d = (2Ze²) ÷ (4πε₀K)",
+              "substitution": "d = (2 × 9.0 × 10⁹ × 79 × (1.6 × 10⁻¹⁹)²) ÷ (1.2 × 10⁻¹²)",
+              "calculation": "(2 × 9.0 × 10⁹ × 2.56 × 10⁻³⁸) ÷ (1.2 × 10⁻¹²) = 3.84 × 10⁻¹⁶ × 79 = 3.03 × 10⁻¹⁴ m ≈ 30 fm",
+              "finalAnswer": "3.0 × 10⁻¹⁴ m (30 fm)",
+              "unit": "m",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Head-on α-particle (+2e) approaching gold nucleus (+79e) and stopping at distance d = 30 fm where K = U."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 12.3",
+              "problem": "It is found experimentally that 13.6 eV energy is required to separate a hydrogen atom into a proton and an electron. Compute the orbital radius and the velocity of the electron in a hydrogen atom.",
+              "given": "E = −13.6 eV = −2.2 × 10⁻¹⁸ J; e = 1.6 × 10⁻¹⁹ C; m = 9.1 × 10⁻³¹ kg; 1 ÷ (4πε₀) = 9 × 10⁹ N m² C⁻²",
+              "formula": "E = −e² ÷ (8πε₀r) ⇒ r = −e² ÷ (8πε₀E); v = e ÷ √(4πε₀mr)",
+              "substitution": "r = (9 × 10⁹ × (1.6 × 10⁻¹⁹)²) ÷ (2 × 2.2 × 10⁻¹⁸)",
+              "calculation": "r = (9 × 10⁹ × 2.56 × 10⁻³⁸) ÷ (4.4 × 10⁻¹⁸) = 5.3 × 10⁻¹¹ m; v = 2.2 × 10⁶ m s⁻¹",
+              "finalAnswer": "r = 5.3 × 10⁻¹¹ m; v = 2.2 × 10⁶ m s⁻¹",
+              "unit": "m and m s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Circular orbit of electron around proton with radius r = 5.3 × 10⁻¹¹ m and tangential speed v = 2.2 × 10⁶ m s⁻¹."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is a thin gold foil used in the Geiger-Marsden experiment instead of a thick metal plate or a light element like solid hydrogen?",
+            "What do the observations that most α-particles pass undeflected while a few rebound at 180° prove?",
+            "What is the angle of scattering for an α-particle with impact parameter b = 0?",
+            "Why does Rutherford's model fail to explain discrete line spectra of gases?"
+          ],
+          "success_criteria": "Students can state Geiger-Marsden conclusions, compute distance of closest approach, and explain the two failures of Rutherford's classical model.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine playing blind cricket in a dark street where you bowl a heavy cricket ball at a tiny hidden stone pillar; most balls go straight through, but occasionally one hits dead-center and bounces right back, proving there is a hard core inside. Similarly, alpha particles fired at gold foil pass straight through empty space except when they hit a dense, positive nucleus.",
+            "simple_rule_of_thumb": "Most space in an atom is empty, and almost all mass sits in a tiny positive center.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Geiger-Marsden α-Particle Scattering Experiment",
+              "diagram_title": "Alpha Particle Trajectories",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Radioactive Source\"]\nB[\"Collimated Alpha Beam\"]\nC[\"Gold Foil\"]\nD[\"Most pass undeflected\"]\nE[\"Few deflect slightly\"]\nF[\"1 in 8000 bounce back\"]\nA --> B\nB --> C\nC --> D\nC --> E\nC --> F",
+              "what_to_explain": "Notice how most alpha rays breeze right through the gold foil like open air, while only a rare few rebound backwards.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Throwing cricket balls through a wire mesh fence where most pass clean through.",
+              "search_image_query": "geiger marsden experiment setup",
+              "search_video_query": "animated short video rutherford alpha scattering experiment"
+            },
+            {
+              "concept_title": "Impact Parameter and Scattering Angle",
+              "diagram_title": "Impact Parameter Geometry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot scattering curve where impact parameter b relates inversely to scattering angle theta.",
+              "what_to_explain": "As the alpha particle gets closer to the central axis, the impact parameter shrinks and the deflection angle shoots up dramatically.",
+              "timing_and_cue": "Step 2: Connect impact parameter b with trajectory deviation",
+              "easy_analogy": "Steering a bicycle close to a massive boulder; the closer you aim, the sharper you must swerve.",
+              "search_image_query": "impact parameter alpha scattering",
+              "search_video_query": "animated short video impact parameter physics"
+            },
+            {
+              "concept_title": "Distance of Closest Approach",
+              "diagram_title": "Energy Conversion at Closest Approach",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot potential energy curve vs distance showing kinetic energy converting entirely to electrostatic potential energy at distance d.",
+              "what_to_explain": "At the exact turning point d, kinetic energy drops to zero as all motion energy becomes electric repulsion potential energy.",
+              "timing_and_cue": "Step 3: Derive d equals two Z e squared over four pi epsilon zero K",
+              "easy_analogy": "A car braking hard up a steep hill until all forward speed converts to stored height potential energy.",
+              "search_image_query": "distance of closest approach formula",
+              "search_video_query": "animated short video distance of closest approach"
+            },
+            {
+              "concept_title": "Limitations of Rutherford's Model",
+              "diagram_title": "Spiral Collapse Paradox",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Orbiting Electron\"]\nB[\"Accelerating Charge Emits EM Waves\"]\nC[\"Electron Loses Energy\"]\nD[\"Spiral Collapse into Nucleus in 10⁻⁸ seconds\"]\nA --> B\nB --> C\nC --> D",
+              "what_to_explain": "Classical electrodynamics says an orbiting electron must continuously radiate energy and spiral down into the nucleus, which never actually happens in reality.",
+              "timing_and_cue": "Step 4: Highlight the atomic collapse contradiction",
+              "easy_analogy": "A satellite running out of fuel and burning up as it spirals into Earth's atmosphere.",
+              "search_image_query": "rutherford model atomic collapse",
+              "search_video_query": "animated short video failure of rutherford model"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Bohr Model, Hydrogen Line Spectra and de Broglie Explanation",
+          "description": "Derives Bohr's radius, velocity, and energy levels for the hydrogen atom and connects transitions to emission/absorption spectra. Demonstrates how de Broglie's standing-wave condition justifies angular momentum quantisation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Bohr's Three Postulates",
+            "Orbital Radius, Speed and Energy Levels of Hydrogen",
+            "Hydrogen Spectral Series (Lyman, Balmer, Paschen, Brackett, Pfund)",
+            "de Broglie's Explanation of Bohr's Second Postulate"
+          ],
+          "subtopics": [
+            "12.4 Bohr Model of the Hydrogen Atom",
+            "12.5 The Line Spectra of the Hydrogen Atom",
+            "12.6 de Broglie's Explanation of Bohr's Second Postulate of Quantisation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bohr's Second Postulate (Quantisation of Angular Momentum)",
+              "definition": "An electron revolves around the nucleus only in those orbits for which its angular momentum is an integral multiple of h ÷ (2π), i.e., L = nh ÷ (2π).",
+              "si_units": "kg m² s⁻¹ (J s)"
+            },
+            {
+              "concept": "Ionisation Energy of Hydrogen",
+              "definition": "The minimum energy required to completely remove an electron from the ground state (n = 1) of a hydrogen atom to infinity (n = ∞), equal to 13.6 eV.",
+              "si_units": "eV or J"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting the negative sign in total energy Eₙ = −13.6 ÷ n² eV and potential energy Uₙ = −27.2 ÷ n² eV.",
+            "Confusing absorption transitions (only from ground state n = 1 at room temperature) with emission transitions (all possible downward transitions)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 12.4",
+              "problem": "According to the classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in hydrogen atom.",
+              "given": "r = 5.3 × 10⁻¹¹ m; v = 2.2 × 10⁶ m s⁻¹",
+              "formula": "ν = v ÷ (2πr)",
+              "substitution": "ν = (2.2 × 10⁶) ÷ (2 × 3.1416 × 5.3 × 10⁻¹¹)",
+              "calculation": "ν = (2.2 × 10⁶) ÷ (3.33 × 10⁻¹⁰) ≈ 6.6 × 10¹⁵ Hz",
+              "finalAnswer": "6.6 × 10¹⁵",
+              "unit": "Hz",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary of orbital frequency ν = v ÷ (2πr) = 6.6 × 10¹⁵ Hz."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 12.3",
+              "problem": "A difference of 2.3 eV separates two energy levels in an atom. What is the frequency of radiation emitted when the atom make a transition from the upper level to the lower level?",
+              "given": "ΔE = 2.3 eV = 2.3 × 1.6 × 10⁻¹⁹ J = 3.68 × 10⁻¹⁹ J; h = 6.63 × 10⁻³⁴ J s",
+              "formula": "hν = ΔE ⇒ ν = ΔE ÷ h",
+              "substitution": "ν = (3.68 × 10⁻¹⁹ J) ÷ (6.63 × 10⁻³⁴ J s)",
+              "calculation": "ν = 0.555 × 10¹⁵ = 5.6 × 10¹⁴ Hz",
+              "finalAnswer": "5.6 × 10¹⁴",
+              "unit": "Hz",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two horizontal energy levels separated by ΔE = 2.3 eV with downward photon arrow hν."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 12.4",
+              "problem": "The ground state energy of hydrogen atom is –13.6 eV. What are the kinetic and potential energies of the electron in this state?",
+              "given": "Total energy E = −13.6 eV",
+              "formula": "K = −E and U = 2E",
+              "substitution": "K = −(−13.6 eV); U = 2 × (−13.6 eV)",
+              "calculation": "K = +13.6 eV; U = −27.2 eV",
+              "finalAnswer": "K = 13.6 eV, U = −27.2 eV",
+              "unit": "eV",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Energy sign table: E = −13.6 eV, K = +13.6 eV, U = −27.2 eV (K + U = E)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are the energies of stationary orbits in a hydrogen atom negative?",
+            "How many spectral lines are emitted when a hydrogen atom is excited to the n = 4 state?",
+            "Which transition in the hydrogen spectrum corresponds to the shortest wavelength in the Lyman series?",
+            "State two limitations of Bohr's model of the hydrogen atom."
+          ],
+          "success_criteria": "Students can derive Bohr's orbit expressions, compute transition frequencies/wavelengths in hydrogen, and explain quantisation via de Broglie standing waves.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a metro train running only on fixed designated tracks and stopping at precise permitted stations rather than drifting randomly across the road. Bohr proposed that electrons can only inhabit specific stationary orbits with fixed energy levels without radiating away.",
+            "simple_rule_of_thumb": "Electrons live only on permitted quantum tracks where angular momentum is an exact multiple of h divided by two pi.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bohr's Three Postulates",
+              "diagram_title": "Bohr Postulates Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Stationary Orbits without Radiation\"]\nB[\"Quantised Angular Momentum L = nh / 2pi\"]\nC[\"Frequency Condition hnu = E₂ - E₁\"]\nA --> B\nB --> C",
+              "what_to_explain": "Bohr locked down three fundamental rules: stable orbits, quantised momentum, and photon emission only during transitions.",
+              "timing_and_cue": "Step 1: Outline Bohr postulates clearly",
+              "easy_analogy": "Riding an elevator that stops only at designated numbered floors and never hovers between floors.",
+              "search_image_query": "bohrs postulates of atomic model",
+              "search_video_query": "animated short video bohr postulates"
+            },
+            {
+              "concept_title": "Orbital Radius, Speed and Energy Levels of Hydrogen",
+              "diagram_title": "Hydrogen Energy Ladder",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot energy levels E_n = -13.6 / n² for n = 1, 2, 3, 4, 5.",
+              "what_to_explain": "Notice how energy levels get closer and closer together as n increases towards zero ionization energy.",
+              "timing_and_cue": "Step 2: Plot negative energy levels and ground state -13.6 eV",
+              "easy_analogy": "Climbing a ladder where rungs get progressively closer together near the top roof.",
+              "search_image_query": "bohr radius and energy levels hydrogen",
+              "search_video_query": "animated short video hydrogen energy levels"
+            },
+            {
+              "concept_title": "Hydrogen Spectral Series (Lyman, Balmer, Paschen, Brackett, Pfund)",
+              "diagram_title": "Spectral Series Transitions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table showing Series, Transition Lower Level n1, Upper Level n2, and Spectral Region: Lyman (n1=1, UV), Balmer (n1=2, Visible), Paschen (n1=3, IR), Brackett (n1=4, IR), Pfund (n1=5, IR).",
+              "what_to_explain": "Different electron drop levels produce different light signatures, from ultraviolet Lyman series to visible Balmer lines.",
+              "timing_and_cue": "Step 3: Tabulate spectral transitions and regions",
+              "easy_analogy": "Different musical instruments producing distinct frequency octaves when strings are plucked.",
+              "search_image_query": "hydrogen spectral series diagram",
+              "search_video_query": "animated short video hydrogen spectrum lyman balmer"
+            },
+            {
+              "concept_title": "de Broglie's Explanation of Bohr's Second Postulate",
+              "diagram_title": "Electron Standing Wave Orbit",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Circular orbit containing integer number of de Broglie wavelengths fitting perfectly around the circumference.",
+              "what_to_explain": "de Broglie showed that an electron orbit is actually a stable circular standing wave where circumference equals n times wavelength.",
+              "timing_and_cue": "Step 4: Connect wave circumference 2 pi r = n lambda with angular momentum",
+              "easy_analogy": "A guitar string vibrating in a closed loop to form a stable standing musical note.",
+              "search_image_query": "de broglie explanation of bohr second postulate",
+              "search_video_query": "animated short video de broglie standing waves atom"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

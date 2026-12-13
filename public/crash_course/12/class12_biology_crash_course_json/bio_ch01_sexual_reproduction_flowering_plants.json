@@ -1,0 +1,1230 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Sexual Reproduction in Flowering Plants",
+      "session_count": 4,
+      "ncert_pdf_filename": "lebo101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-13",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Microsporogenesis & Pollen Structure",
+          "7-Celled 8-Nucleate Embryo Sac",
+          "Outbreeding Devices & Artificial Hybridisation",
+          "Double Fertilisation & Triple Fusion",
+          "Endosperm, Embryo, Seed & False Fruits",
+          "Apomixis & Polyembryony"
+        ],
+        "summary_60s": [
+          "A typical angiosperm anther is bilobed, dithecous, and tetrasporangiate with four wall layers (epidermis, endothecium, middle layers, and nourishing tapetum); sporogenous tissue undergoes meiosis to form haploid microspore tetrads that mature into pollen grains.",
+          "Pollen grains (male gametophytes) have a sporopollenin exine with germ pores, a cellulose-pectin intine, and are shed at the 2-celled (over 60% angiosperms) or 3-celled stage.",
+          "Inside the anatropous ovule, a single diploid megaspore mother cell (MMC) undergoes meiosis; one functional megaspore develops monosporically via three free-nuclear mitotic divisions into a 7-celled, 8-nucleate embryo sac.",
+          "Flowering plants achieve pollination via autogamy, geitonogamy, or xenogamy using abiotic (wind, water) or biotic (animals) agents, and use outbreeding devices, pollen-pistil chemical dialogue, emasculation, and bagging to regulate fertilisation.",
+          "Double fertilisation involves syngamy (male gamete + egg → 2n zygote) and triple fusion (male gamete + 2 polar nuclei → 3n PEN), followed by endosperm development preceding embryogeny, seed and fruit formation, and special mechanisms like parthenocarpy, apomixis, and polyembryony."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is the exine of a pollen grain made of sporopollenin, and what is the function of germ pores?",
+            "answer": "Sporopollenin is one of the most resistant organic materials known; it withstands high temperatures, strong acids, and alkali, protecting the pollen grain and enabling fossil preservation. Germ pores are apertures where sporopollenin is absent, allowing the pollen tube to emerge during germination.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for sporopollenin resistance/protection + 1 mark for germ pore role in pollen tube emergence."
+          },
+          {
+            "question": "State the ploidy of the following cells in an angiosperm ovule: (a) Nucellus, (b) Megaspore mother cell, (c) Functional megaspore, (d) Primary Endosperm Nucleus.",
+            "answer": "(a) Nucellus: diploid (2n); (b) Megaspore mother cell (MMC): diploid (2n); (c) Functional megaspore: haploid (n); (d) Primary Endosperm Nucleus (PEN): triploid (3n).",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark for each correct ploidy level (2n, 2n, n, 3n)."
+          },
+          {
+            "question": "Explain why geitonogamy is functionally cross-pollination but genetically similar to autogamy.",
+            "answer": "Geitonogamy is the transfer of pollen grains from the anther to the stigma of another flower on the same plant. It is functionally cross-pollination because it requires a pollinating agent, but genetically similar to autogamy because the pollen comes from the same plant.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for requirement of pollinating agent (functional cross-pollination) + 1 mark for genetically identical pollen from same plant."
+          },
+          {
+            "question": "Why is emasculation unnecessary when the female parent bears unisexual flowers in artificial hybridisation?",
+            "answer": "Emasculation is the removal of anthers from a bisexual flower bud before dehiscence to prevent self-pollination. Since unisexual female flowers lack stamens/anthers, there is no possibility of self-pollination, so only bagging before the flower opens is required.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for absence of anthers in unisexual female flowers + 1 mark for bagging being sufficient."
+          },
+          {
+            "question": "Why does endosperm development precede embryo development in angiosperms?",
+            "answer": "Endosperm cells are filled with reserve food materials that nourish the developing embryo. Dividing the zygote only after some endosperm is formed is an adaptation to ensure assured nutrition for the growing embryo.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for endosperm as reserve food tissue + 1 mark for assured nutrition adaptation."
+          },
+          {
+            "question": "Differentiate between true fruits, false fruits, and parthenocarpic fruits with one NCERT example each.",
+            "answer": "True fruits develop only from the ovary (e.g., mango/guava). False fruits develop with contribution from the thalamus along with the ovary (e.g., apple/strawberry/cashew). Parthenocarpic fruits develop without fertilisation and are seedless (e.g., banana).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark each for definition + example of true, false, and parthenocarpic fruits."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Sexual Reproduction in Flowering Plants\"] --> B[\"Pre-fertilisation Structures & Events\"]\nA --> C[\"Pollination & Pollen-Pistil Interaction\"]\nA --> D[\"Double Fertilisation & Post-fertilisation\"]\nB --> B1[\"Flower, Stamen, Microsporangium, Pollen\"]\nB --> B2[\"Pistil, Ovule, Megasporogenesis, Embryo Sac\"]\nC --> C1[\"Autogamy, Geitonogamy, Xenogamy\"]\nC --> C2[\"Outbreeding & Artificial Hybridisation\"]\nD --> D1[\"Syngamy & Triple Fusion\"]\nD --> D2[\"Endosperm, Embryo, Seed, Fruit\"]\nD --> D3[\"Apomixis & Polyembryony\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "Flower, Stamen, Microsporangium & Pollen Grain",
+          "description": "Pre-fertilisation floral structures, stamen anatomy, four-layered microsporangium wall, microsporogenesis from sporogenous tissue, and pollen grain structure, shedding stages, allergies, and viability.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Flower as the site of sexual reproduction: androecium (stamens) and gynoecium (pistils)",
+            "Typical stamen: slender filament (proximal end attached to thalamus or petal) and terminal bilobed, dithecous, tetrasporangiate anther",
+            "Microsporangium wall layers: epidermis, endothecium, middle layers (protection and dehiscence) and tapetum (nourishment, dense cytoplasm, multinucleate)",
+            "Microsporogenesis: meiosis in diploid pollen mother cells (PMCs) forming haploid microspore tetrads",
+            "Pollen grain (male gametophyte): 25−50 µm spherical, exine (sporopollenin with germ pores) and intine (cellulose and pectin)",
+            "Mature pollen shedding: 2-celled stage (vegetative + generative cell) in over 60% angiosperms, or 3-celled stage (vegetative + 2 male gametes)",
+            "Pollen allergy (Parthenium/carrot grass), pollen food supplements, variable viability, and pollen banks in liquid nitrogen (−196 °C)"
+          ],
+          "subtopics": [
+            "1.1 Flower − A Fascinating Organ of Angiosperms",
+            "1.2 Pre-fertilisation: Structures and Events",
+            "1.2.1 Stamen, Microsporangium and Pollen Grain"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stamen",
+              "definition": "The male reproductive unit of a flower consisting of a long, slender stalk called the filament (attached proximally to the thalamus or petal) and a terminal, generally bilobed, dithecous structure called the anther.",
+              "si_units": "Dimensionless structure"
+            },
+            {
+              "concept": "Microsporogenesis",
+              "definition": "The process of formation of haploid microspores from a diploid pollen mother cell (PMC) of the sporogenous tissue through meiotic division.",
+              "si_units": "Count (4 microspores per PMC)"
+            },
+            {
+              "concept": "Tapetum",
+              "definition": "The innermost wall layer of the microsporangium that nourishes the developing pollen grains; its cells possess dense cytoplasm and generally have more than one nucleus.",
+              "si_units": "Dimensionless tissue layer"
+            },
+            {
+              "concept": "Sporopollenin",
+              "definition": "One of the most resistant organic materials known, forming the hard outer exine layer of pollen grains; it withstands high temperatures, strong acids, and alkali, and no enzyme is known to degrade it.",
+              "si_units": "Dimensionless chemical polymer"
+            },
+            {
+              "concept": "Germ pores",
+              "definition": "Prominent apertures on the pollen grain exine where sporopollenin is absent, allowing the pollen tube to emerge during germination.",
+              "si_units": "Pollen diameter 25−50 µm"
+            },
+            {
+              "concept": "Pollen bank",
+              "definition": "Storage of pollen grains of a large number of species for years in liquid nitrogen (−196 °C) for use in crop breeding programmes.",
+              "si_units": "Temperature: −196 °C (77 K)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Pollen grains are the male gametes of flowering plants.",
+              "correction": "Pollen grains represent the male gametophyte generation, not the gametes themselves; they contain a vegetative cell and a generative cell (which divides mitotically to form two male gametes)."
+            },
+            {
+              "misconception": "All four wall layers of the microsporangium nourish the developing pollen grains.",
+              "correction": "Only the innermost layer (tapetum) nourishes the developing pollen grains; the outer three layers (epidermis, endothecium, and middle layers) perform protection and help in anther dehiscence."
+            },
+            {
+              "misconception": "All angiosperms shed pollen grains in the 3-celled stage.",
+              "correction": "In over 60% of angiosperms, pollen grains are shed at the 2-celled stage (one vegetative cell and one generative cell); only in the remaining species does the generative cell divide before shedding."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Question (Section 1.2.1)",
+              "pdf_page": 5,
+              "exact_heading": "1.2.1 Stamen, Microsporangium and Pollen Grain",
+              "problem": "As the anther develops, the cells of the sporogenous tissue undergo meiotic divisions to form microspore tetrads. What would be the ploidy of the cells of the tetrad? Also explain how tapetal cells can become bi-nucleate.",
+              "given": "Sporogenous tissue cells act as diploid pollen mother cells (PMCs, 2n); tapetal cells are the innermost nutritive layer of the microsporangium.",
+              "formula": "Diploid PMC (2n) → Meiosis → 4 haploid microspores (n) in a tetrad",
+              "substitution": "PMC ploidy = 2n; reduction division halves the chromosome number",
+              "calculation": "Ploidy of each cell in the microspore tetrad = 2n ÷ 2 = n (haploid). Tapetal cells become bi-nucleate or multinucleate when nuclear division (karyokinesis) occurs without subsequent cell wall formation (cytokinesis).",
+              "finalAnswer": "Cells of the microspore tetrad are haploid (n); tapetal cells become bi-nucleate due to free nuclear division without cytokinesis.",
+              "unit": "Ploidy (n)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Transverse section of a microsporangium showing four wall layers (epidermis, endothecium, middle layers, binucleate tapetum) surrounding central sporogenous tissue undergoing meiosis to form a 4-celled haploid microspore tetrad."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q3 & Q17",
+              "pdf_page": 24,
+              "exact_heading": "EXERCISES",
+              "problem": "Arrange the following terms in the correct developmental sequence: Pollen grain, sporogenous tissue, microspore tetrad, pollen mother cell, male gametes. Explain the role of tapetum in the formation of pollen-grain wall.",
+              "given": "Five stages of male gametophyte development and the innermost microsporangium wall layer (tapetum).",
+              "formula": "Sporogenous tissue (2n) → Pollen mother cell (2n) → Meiosis → Microspore tetrad (n) → Pollen grain (n) → Mitosis of generative cell → Male gametes (n)",
+              "substitution": "Order the given 5 terms from youngest diploid tissue to mature haploid gametes.",
+              "calculation": "Sequence: 1. Sporogenous tissue → 2. Pollen mother cell → 3. Microspore tetrad → 4. Pollen grain → 5. Male gametes. Tapetum nourishes the developing pollen grains and contributes materials required for the formation of the pollen grain wall (exine).",
+              "finalAnswer": "Sporogenous tissue → Pollen mother cell → Microspore tetrad → Pollen grain → Male gametes; tapetum nourishes developing microspores and aids pollen wall formation.",
+              "unit": "Developmental sequence",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Linear 5-step flowchart from Sporogenous tissue (2n) → PMC (2n) → Microspore tetrad (n) → 2-celled Pollen grain (n) → 2 Male gametes (n), with tapetum feeding developing pollen."
+              }
+            },
+            {
+              "source": "NCERT In-Text Question (Section 1.2.1)",
+              "pdf_page": 7,
+              "exact_heading": "1.2.1 Stamen, Microsporangium and Pollen Grain",
+              "problem": "Why should the exine of a pollen grain be hard, and what is the function of the germ pore? How is it possible to store pollen grains for years?",
+              "given": "Pollen grain wall has an outer exine of sporopollenin with germ pores and an inner intine of cellulose and pectin; pollen viability varies from 30 minutes (rice, wheat) to months (Rosaceae, Leguminoseae, Solanaceae).",
+              "formula": "Pollen protection (exine) + Pollen tube emergence (germ pore) + Cryopreservation (−196 °C)",
+              "substitution": "Exine = sporopollenin; Germ pore = sporopollenin-absent aperture; Storage medium = liquid nitrogen at −196 °C.",
+              "calculation": "Hard exine of sporopollenin protects the delicate male gametophyte from high temperatures, strong acids, alkali, and enzymatic degradation during dispersal. Germ pores allow the pollen tube to emerge through the intine upon compatible pollination. Liquid nitrogen at −196 °C halts metabolic activity, allowing storage in pollen banks for years.",
+              "finalAnswer": "Hard sporopollenin exine protects pollen from harsh conditions; germ pores allow pollen tube emergence; pollen is stored for years in liquid nitrogen at −196 °C.",
+              "unit": "Temperature (°C)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Cross-section of a mature 2-celled pollen grain showing outer sculpted exine with a germ pore, continuous inner intine, large vegetative cell with irregular nucleus, and spindle-shaped generative cell."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Name the two parts of a typical angiosperm stamen and state where the proximal end of the filament is attached.",
+              "answer": "The two parts are the slender filament and the terminal bilobed anther. The proximal end of the filament is attached to the thalamus or the petal of the flower.",
+              "marks": 2
+            },
+            {
+              "question": "Differentiate between the vegetative cell and generative cell of a mature pollen grain.",
+              "answer": "The vegetative cell is larger, has abundant food reserve, and possesses a large irregularly shaped nucleus. The generative cell is smaller, spindle-shaped with dense cytoplasm and a nucleus, and floats in the cytoplasm of the vegetative cell.",
+              "marks": 2
+            },
+            {
+              "question": "Give two reasons why pollen grains of Parthenium are a health concern, and name two plant families whose pollen remains viable for months.",
+              "answer": "Parthenium (carrot grass), which entered India as a contaminant with imported wheat, causes severe pollen allergies and chronic respiratory disorders like asthma and bronchitis. Pollen remains viable for months in members of Rosaceae, Leguminoseae, and Solanaceae.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Draw and label the four wall layers of a microsporangium and state the exact function of each layer.",
+            "Trace the ploidy and sequence from sporogenous tissue to male gametes.",
+            "Distinguish exine from intine and explain the significance of sporopollenin and germ pores.",
+            "Recall NCERT examples of pollen viability durations and cryopreservation temperature (−196 °C)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a flower like a high-security micro-factory where raw materials are processed. The anther is the manufacturing unit producing pollen packets just like a printing press, packed with protective plastic coating to survive any harsh journey!",
+            "simple_rule_of_thumb": "Anther makes pollen inside four-layered walls; pollen travels as a 2-celled or 3-celled package.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Flower as the site of sexual reproduction: androecium (stamens) and gynoecium (pistils)",
+              "diagram_title": "Floral Organs Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Flower\"] --> B[\"Androecium - Male\"]\nA --> C[\"Gynoecium - Female\"]\nB --> D[\"Stamens\"]\nC --> E[\"Pistils\"]",
+              "what_to_explain": "Notice how the flower bifurcates into male androecium and female gynoecium for sexual reproduction.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "A flower is like a biathlon stadium with separate men's and women's training wings.",
+              "search_image_query": "flower parts androecium gynoecium",
+              "search_video_query": "animated short video flower reproductive parts"
+            },
+            {
+              "concept_title": "Typical stamen: slender filament (proximal end attached to thalamus or petal) and terminal bilobed, dithecous, tetrasporangiate anther",
+              "diagram_title": "Stamen Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Stamen\"] --> B[\"Filament\"]\nA --> C[\"Anther\"]\nC --> D[\"Bilobed\"]\nC --> E[\"Dithecous\"]\nC --> F[\"Tetrasporangiate\"]",
+              "what_to_explain": "The stamen holds the terminal bilobed anther on a slender stalk called the filament.",
+              "timing_and_cue": "Step 1: Point to filament attachment then anther lobes.",
+              "easy_analogy": "A lollipop with two fused heads on a long stick.",
+              "search_image_query": "stamen structure anther filament",
+              "search_video_query": "animated short video stamen and anther structure"
+            },
+            {
+              "concept_title": "Microsporangium wall layers: epidermis, endothecium, middle layers (protection and dehiscence) and tapetum (nourishment, dense cytoplasm, multinucleate)",
+              "diagram_title": "Microsporangium Wall Layers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Wall Layers\"] --> B[\"Epidermis - Protection\"]\nA --> C[\"Endothecium - Dehiscence\"]\nA --> D[\"Middle Layers - Degenerate\"]\nA --> E[\"Tapetum - Nourishment & Multinucleate\"]",
+              "what_to_explain": "Four distinct layers protect and feed the developing microspores, with the tapetum acting like a nutrient-rich kitchen.",
+              "timing_and_cue": "Step 2: Emphasize tapetum's dense cytoplasm.",
+              "easy_analogy": "Four layers of spacecraft shielding protecting the precious cargo inside.",
+              "search_image_query": "microsporangium wall layers tapetum",
+              "search_video_query": "animated short video microsporangium wall layers"
+            },
+            {
+              "concept_title": "Microsporogenesis: meiosis in diploid pollen mother cells (PMCs) forming haploid microspore tetrads",
+              "diagram_title": "Microsporogenesis Process",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"PMC (2n)\"] -->|\"Meiosis\"| B[\"Microspore Tetrad (n)\"]",
+              "what_to_explain": "One diploid pollen mother cell undergoes meiosis to yield four haploid microspores.",
+              "timing_and_cue": "Step 3: Track chromosome ploidy change from 2n to n.",
+              "easy_analogy": "Photocopying a master document into four miniature half-size copies.",
+              "search_image_query": "microsporogenesis tetrad formation",
+              "search_video_query": "animated short video microsporogenesis"
+            },
+            {
+              "concept_title": "Pollen grain (male gametophyte): 25−50 µm spherical, exine (sporopollenin with germ pores) and intine (cellulose and pectin)",
+              "diagram_title": "Pollen Grain Wall Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pollen Grain\"] --> B[\"Exine - Sporopollenin & Germ Pores\"]\nA --> C[\"Intine - Cellulose & Pectin\"]",
+              "what_to_explain": "The hard outer exine made of sporopollenin protects the grain, while intine lines the inner wall.",
+              "timing_and_cue": "Step 1: Point to resistant exine layer.",
+              "easy_analogy": "An armored knight wearing a steel breastplate with tiny windows.",
+              "search_image_query": "pollen grain exine intine",
+              "search_video_query": "animated short video pollen grain structure"
+            },
+            {
+              "concept_title": "Mature pollen shedding: 2-celled stage (vegetative + generative cell) in over 60% angiosperms, or 3-celled stage (vegetative + 2 male gametes)",
+              "diagram_title": "Pollen Shedding Stages",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Shedding Stages: Stage | Cell Types | Occurrence; 2-celled stage | Vegetative + Generative cell | >60% angiosperms; 3-celled stage | Vegetative + 2 Male Gametes | Remaining angiosperms",
+              "what_to_explain": "Most plants shed pollen at the 2-celled stage, while others divide the generative cell beforehand to shed at the 3-celled stage.",
+              "timing_and_cue": "Step 2: Contrast 60% rule.",
+              "easy_analogy": "Launching a rocket with either a helper robot on board or already deployed crew.",
+              "search_image_query": "2 celled 3 celled pollen grain",
+              "search_video_query": "animated short video pollen shedding stages"
+            },
+            {
+              "concept_title": "Pollen allergy (Parthenium/carrot grass), pollen food supplements, variable viability, and pollen banks in liquid nitrogen (−196 °C)",
+              "diagram_title": "Pollen Uses and Storage",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pollen Applications\"] --> B[\"Allergies - Parthenium\"]\nA --> C[\"Supplements - Tablets\"]\nA --> D[\"Cryopreservation - Liquid N₂ (-196°C)\"]",
+              "what_to_explain": "Pollen can trigger severe allergies or serve as nutrient tablets, and is preserved long-term in liquid nitrogen banks.",
+              "timing_and_cue": "Step 3: Note the extreme temperature of -196 °C.",
+              "easy_analogy": "A deep-freeze cryogenic vault for endangered seed genetics.",
+              "search_image_query": "pollen bank liquid nitrogen",
+              "search_video_query": "animated short video pollen allergy and storage"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "Pistil, Ovule, Megasporogenesis & Embryo Sac",
+          "description": "Gynoecium types, structure of a typical anatropous ovule, megasporogenesis from the single megaspore mother cell, monosporic development, and the 7-celled, 8-nucleate female gametophyte.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gynoecium: monocarpellary vs multicarpellary; syncarpous (Papaver) vs apocarpous (Michelia)",
+            "Pistil parts: stigma (landing platform), style, ovary (locule and placenta); single ovule (wheat, paddy, mango) vs many ovules (papaya, water melon, orchids)",
+            "Anatropous ovule structure: funicle, hilum, integuments, micropyle, chalaza, nucellus, and embryo sac",
+            "Megasporogenesis: single diploid megaspore mother cell (MMC) at micropylar end of nucellus undergoes meiosis to form 4 haploid megaspores",
+            "Monosporic development: 3 megaspores degenerate and 1 functional megaspore forms the female gametophyte",
+            "Free-nuclear mitotic divisions: 3 sequential mitoses form 2-nucleate, 4-nucleate, and 8-nucleate stages before cell wall formation",
+            "Mature embryo sac (7-celled, 8-nucleate): 3-celled egg apparatus (2 synergids with filiform apparatus + 1 egg cell) at micropylar end, 3 antipodals at chalazal end, and 1 large central cell with 2 polar nuclei"
+          ],
+          "subtopics": [
+            "1.2.2 The Pistil, Megasporangium (ovule) and Embryo sac"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Syncarpous vs Apocarpous Gynoecium",
+              "definition": "In a multicarpellary gynoecium, when more than one pistil are fused together it is called syncarpous (e.g., Papaver), whereas when the pistils are free it is called apocarpous (e.g., Michelia).",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Hilum",
+              "definition": "The region where the body of the ovule fuses with its stalk (funicle), representing the junction between the ovule and funicle.",
+              "si_units": "Dimensionless anatomical region"
+            },
+            {
+              "concept": "Megasporogenesis",
+              "definition": "The process of formation of haploid megaspores from the diploid megaspore mother cell (MMC) in the micropylar region of the nucellus through meiosis.",
+              "si_units": "Count (4 megaspores per MMC)"
+            },
+            {
+              "concept": "Monosporic development",
+              "definition": "The method of formation of the female gametophyte (embryo sac) from a single functional megaspore while the other three megaspores degenerate.",
+              "si_units": "Count (1 functional megaspore → 1 embryo sac)"
+            },
+            {
+              "concept": "Filiform apparatus",
+              "definition": "Special cellular thickenings present at the micropylar tip of the two synergids that play an important role in guiding the pollen tube into the synergid.",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "All four megaspores formed after meiosis in the ovule survive and form embryo sacs.",
+              "correction": "In a majority of flowering plants, only one megaspore is functional while the other three degenerate; the single functional megaspore forms the embryo sac (monosporic development)."
+            },
+            {
+              "misconception": "A mature angiosperm embryo sac has 8 cells because it has 8 nuclei.",
+              "correction": "A mature embryo sac is 8-nucleate but 7-celled: 6 nuclei form 6 cells (2 synergids, 1 egg cell, 3 antipodals), while the remaining 2 polar nuclei lie together inside 1 large central cell."
+            },
+            {
+              "misconception": "Cell wall formation occurs immediately after every nuclear division during embryo sac development.",
+              "correction": "The three mitotic divisions of the functional megaspore are strictly free-nuclear; cell walls are laid down only after the 8-nucleate stage is reached."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Back Exercise Q4",
+              "pdf_page": 9,
+              "exact_heading": "1.2.2 The Pistil, Megasporangium (ovule) and Embryo sac",
+              "problem": "Describe the parts of a typical angiosperm (anatropous) ovule as shown in NCERT Figure 1.7d.",
+              "given": "A typical angiosperm ovule arising from the placenta inside the ovarian cavity.",
+              "formula": "Ovule components = Attachment (Funicle, Hilum) + Protective layers (Integuments, Micropyle) + Basal/Central tissue (Chalaza, Nucellus, Embryo sac)",
+              "substitution": "Map each structural part to its location and function.",
+              "calculation": "1. Funicle: stalk attaching ovule to placenta. 2. Hilum: junction where ovule body fuses with funicle. 3. Integuments: one or two protective envelopes encircling nucellus. 4. Micropyle: small opening at tip where integuments are absent. 5. Chalaza: basal part of ovule opposite micropylar end. 6. Nucellus: central mass of cells with abundant reserve food. 7. Embryo sac: female gametophyte located within the nucellus.",
+              "finalAnswer": "A typical anatropous ovule consists of funicle, hilum, outer and inner integuments, micropyle, chalaza, nucellus, and a central embryo sac.",
+              "unit": "Anatomical parts (7 key regions)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagrammatic view of a typical anatropous ovule labelling hilum, funicle, micropyle, micropylar pole, outer integument, inner integument, nucellus, embryo sac, and chalazal pole."
+              }
+            },
+            {
+              "source": "NCERT In-Text Question (Section 1.2.2) & Back Exercise Q5",
+              "pdf_page": 10,
+              "exact_heading": "1.2.2 The Pistil, Megasporangium (ovule) and Embryo sac",
+              "problem": "What is the importance of the megaspore mother cell (MMC) undergoing meiosis? What will be the ploidy of the cells of the nucellus, MMC, the functional megaspore, and the female gametophyte?",
+              "given": "Nucellus is sporophytic tissue; MMC differentiates in the micropylar region of the nucellus; one megaspore develops monosporically into the female gametophyte.",
+              "formula": "MMC (2n) → Meiosis → 4 Megaspores (n) → 1 Functional Megaspore (n) → Mitosis → Female Gametophyte (n)",
+              "substitution": "Sporophytic cells = 2n; post-meiotic gametophytic cells = n.",
+              "calculation": "Meiosis in MMC reduces the chromosome number from diploid (2n) to haploid (n) so that female gametes produced in the embryo sac are haploid and restore diploidy upon fertilisation. Ploidy: Nucellus = 2n (diploid), MMC = 2n (diploid), Functional megaspore = n (haploid), Female gametophyte = n (haploid).",
+              "finalAnswer": "Meiosis ensures haploid gametes; ploidy is Nucellus (2n), MMC (2n), Functional megaspore (n), Female gametophyte (n).",
+              "unit": "Ploidy (n / 2n)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three-stage ovule sequence showing diploid MMC (2n) in nucellus → megaspore dyad → megaspore tetrad (n) with 3 degenerating and 1 functional megaspore."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q6",
+              "pdf_page": 11,
+              "exact_heading": "1.2.2 The Pistil, Megasporangium (ovule) and Embryo sac",
+              "problem": "Explain the 7-celled, 8-nucleate nature of the mature female gametophyte (embryo sac) of an angiosperm.",
+              "given": "1 haploid functional megaspore nucleus; 3 sequential free-nuclear mitotic divisions.",
+              "formula": "Nuclei after 3 mitoses = 2³ = 8 nuclei; Cells = 3 (egg apparatus) + 3 (antipodals) + 1 (central cell)",
+              "substitution": "1st mitosis → 2 nuclei; 2nd mitosis → 4 nuclei; 3rd mitosis → 8 nuclei.",
+              "calculation": "After the 8-nucleate stage, cell walls form around 6 nuclei: 3 cells at the micropylar end form the egg apparatus (2 synergids with filiform apparatus + 1 egg cell), and 3 cells at the chalazal end form the antipodals. The remaining 2 polar nuclei stay in 1 large central cell. Total cells = 3 + 3 + 1 = 7 cells; total nuclei = 3 + 3 + 2 = 8 nuclei.",
+              "finalAnswer": "The mature embryo sac is 7-celled and 8-nucleate (egg apparatus: 3 cells/3 nuclei; antipodals: 3 cells/3 nuclei; central cell: 1 cell/2 polar nuclei).",
+              "unit": "7 cells, 8 nuclei",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Mature embryo sac showing chalazal end with 3 antipodals, large central cell with 2 polar nuclei, and micropylar end with egg apparatus (1 egg cell + 2 synergids with filiform apparatus)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Give one example each of a plant with (a) one ovule per ovary, (b) many ovules per ovary, (c) syncarpous pistil, and (d) apocarpous gynoecium.",
+              "answer": "(a) Wheat/paddy/mango; (b) Papaya/water melon/orchids; (c) Papaver; (d) Michelia.",
+              "marks": 2
+            },
+            {
+              "question": "Differentiate between microsporogenesis and megasporogenesis on the basis of location, number of functional spores, and end products.",
+              "answer": "Microsporogenesis occurs inside microsporangia (anther) where all four haploid microspores of a tetrad are functional and develop into pollen grains. Megasporogenesis occurs in the nucellus of the ovule where meiosis in the single MMC forms four megaspores, of which only one is functional and forms the embryo sac.",
+              "marks": 3
+            },
+            {
+              "question": "What is the role of the filiform apparatus in the embryo sac?",
+              "answer": "The filiform apparatus consists of special cellular thickenings at the micropylar tip of the synergids that guide the entry of the pollen tube into the synergid.",
+              "marks": 1
+            }
+          ],
+          "success_criteria": [
+            "Label all parts of a typical anatropous ovule accurately.",
+            "Explain monosporic development and trace the 2-, 4-, and 8-nucleate stages.",
+            "Account for the 7-celled, 8-nucleate organisation of the mature embryo sac.",
+            "State the ploidy of nucellus, MMC, functional megaspore, synergids, egg, polar nuclei, and antipodals."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine an elite residential apartment complex (the embryo sac) inside a high-security capsule (the ovule). Out of four potential tenants born from one mother cell, only one single champion survives to build the penthouse suite!",
+            "simple_rule_of_thumb": "One MMC makes four megaspores; three die, one survives to form a 7-celled, 8-nucleate embryo sac.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gynoecium: monocarpellary vs multicarpellary; syncarpous (Papaver) vs apocarpous (Michelia)",
+              "diagram_title": "Gynoecium Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Gynoecium\"] --> B[\"Monocarpellary - 1 Pistil\"]\nA --> C[\"Multicarpellary - >1 Pistil\"]\nC --> D[\"Syncarpous - Fused (Papaver)\"]\nC --> E[\"Apocarpous - Free (Michelia)\"]",
+              "what_to_explain": "Gynoecium can have single or multiple carpels, which can be fused together or completely free.",
+              "timing_and_cue": "Step 1: Distinguish fused vs free carpels.",
+              "easy_analogy": "A bunch of grapes fused at the base versus a bouquet of separate individual flowers.",
+              "search_image_query": "syncarpous apocarpous gynoecium",
+              "search_video_query": "animated short video syncarpous and apocarpous"
+            },
+            {
+              "concept_title": "Pistil parts: stigma (landing platform), style, ovary (locule and placenta); single ovule (wheat, paddy, mango) vs many ovules (papaya, water melon, orchids)",
+              "diagram_title": "Pistil Anatomy and Ovule Number",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Ovule Distribution: Category | Examples; Single Ovule | Wheat, Paddy, Mango; Many Ovules | Papaya, Watermelon, Orchids",
+              "what_to_explain": "The pistil has a stigma, style, and ovary containing placenta. Ovule counts range from one in mango to thousands in orchids.",
+              "timing_and_cue": "Step 2: Contrast wheat vs orchid ovule count.",
+              "easy_analogy": "An airplane runway (stigma) leading down a corridor (style) into a cargo hold (ovary).",
+              "search_image_query": "pistil structure stigma style ovary",
+              "search_video_query": "animated short video structure of pistil"
+            },
+            {
+              "concept_title": "Anatropous ovule structure: funicle, hilum, integuments, micropyle, chalaza, nucellus, and embryo sac",
+              "diagram_title": "Anatropous Ovule Anatomy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Anatropous Ovule\"] --> B[\"Funicle & Hilum\"]\nA --> C[\"Integuments & Micropyle\"]\nA --> D[\"Chalaza & Nucellus\"]\nA --> E[\"Embryo Sac\"]",
+              "what_to_explain": "An inverted anatropous ovule features protective integuments leaving a tiny opening called the micropyle.",
+              "timing_and_cue": "Step 1: Point to the inverted body and micropyle opening.",
+              "easy_analogy": "A hanging punching bag suspended by a rope with a small entry valve at the bottom.",
+              "search_image_query": "anatropous ovule structure",
+              "search_video_query": "animated short video anatropous ovule"
+            },
+            {
+              "concept_title": "Megasporogenesis: single diploid megaspore mother cell (MMC) at micropylar end of nucellus undergoes meiosis to form 4 haploid megaspores",
+              "diagram_title": "Megasporogenesis Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"MMC (2n)\"] -->|\"Meiosis\"| B[\"Linear Tetrad of 4 Megaspores (n)\"]",
+              "what_to_explain": "The large MMC situated at the micropylar end undergoes meiosis to produce a linear tetrad of four haploid cells.",
+              "timing_and_cue": "Step 2: Track meiosis output.",
+              "easy_analogy": "Dividing one large master ticket stack into four individual coupons.",
+              "search_image_query": "megasporogenesis MMC megaspore tetrad",
+              "search_video_query": "animated short video megasporogenesis"
+            },
+            {
+              "concept_title": "Monosporic development: 3 megaspores degenerate and 1 functional megaspore forms the female gametophyte",
+              "diagram_title": "Monosporic Development",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"4 Megaspores\"] --> B[\"3 Degenerate\"]\nA --> C[\"1 Functional Megaspore\"]\nC --> D[\"Female Gametophyte (Embryo Sac)\"]",
+              "what_to_explain": "Only one megaspore survives while the other three wither away, exhibiting monosporic development.",
+              "timing_and_cue": "Step 3: Note survival of only one spore.",
+              "easy_analogy": "Survival of the fittest finalist in a four-person tournament.",
+              "search_image_query": "monosporic embryo sac development",
+              "search_video_query": "animated short video monosporic development"
+            },
+            {
+              "concept_title": "Free-nuclear mitotic divisions: 3 sequential mitoses form 2-nucleate, 4-nucleate, and 8-nucleate stages before cell wall formation",
+              "diagram_title": "Nuclear Divisions in Embryo Sac",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"1 Nucleus\"] -->|\"Mitosis 1\"| B[\"2 Nuclei\"]\nB -->|\"Mitosis 2\"| C[\"4 Nuclei\"]\nC -->|\"Mitosis 3\"| D[\"8 Nuclei Free Stage\"]",
+              "what_to_explain": "The single nucleus divides mitotically three times without immediate wall formation, creating eight free nuclei.",
+              "timing_and_cue": "Step 1: Count mitotic doubling steps: 1→2→4→8.",
+              "easy_analogy": "Baking a multi-tiered cake where batter is poured before slicing into individual pieces.",
+              "search_image_query": "free nuclear division embryo sac",
+              "search_video_query": "animated short video free nuclear divisions embryo sac"
+            },
+            {
+              "concept_title": "Mature embryo sac (7-celled, 8-nucleate): 3-celled egg apparatus (2 synergids with filiform apparatus + 1 egg cell) at micropylar end, 3 antipodals at chalazal end, and 1 large central cell with 2 polar nuclei",
+              "diagram_title": "Mature Embryo Sac Organization",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Embryo Sac Regions | Region | Components | Cell/Nucleus Count; Micropylar End | Egg Apparatus (Egg + 2 Synergids) | 3 cells; Chalazal End | Antipodals | 3 cells; Center | Central Cell with Polar Nuclei | 1 cell, 2 nuclei",
+              "what_to_explain": "The mature female gametophyte is 7-celled and 8-nucleate, featuring an egg apparatus, antipodals, and polar nuclei.",
+              "timing_and_cue": "Step 2: Confirm 7 cells but 8 nuclei total.",
+              "easy_analogy": "An apartment building with penthouse suites at both ends and a shared central lobby.",
+              "search_image_query": "mature embryo sac 7 celled 8 nucleate",
+              "search_video_query": "animated short video mature embryo sac structure"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Pollination, Outbreeding Devices, Pollen-Pistil Interaction & Hybridisation",
+          "description": "Autogamy, geitonogamy, and xenogamy; abiotic (wind, water) and biotic pollination adaptations; outbreeding devices; chemical dialogue in pollen-pistil interaction; and emasculation and bagging in artificial hybridisation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Kinds of pollination: autogamy (same flower), geitonogamy (different flower, same plant), xenogamy (different plant)",
+            "Chasmogamous vs cleistogamous flowers in Viola, Oxalis, and Commelina; assured seed-set in cleistogamy",
+            "Abiotic agents: wind (light non-sticky pollen, well-exposed stamens, feathery stigma, single ovule, corn cob) and water (~30 genera, mostly monocots; Vallisneria surface pollination, Zostera submerged ribbon-like pollen with mucilage)",
+            "Aquatic plants pollinated by insects or wind: water hyacinth and water lily",
+            "Biotic agents: bees (dominant), insects, birds, bats, primates, rodents, reptiles; floral rewards (nectar, pollen, safe egg-laying sites in Amorphophallus and Yucca−moth)",
+            "Outbreeding devices to prevent inbreeding depression: non-synchronised release/receptivity, spatial separation, self-incompatibility, monoecy (castor, maize), dioecy (papaya)",
+            "Pollen-pistil interaction (chemical recognition, compatible pollen tube growth through micropyle and filiform apparatus) and artificial hybridisation (emasculation and bagging)"
+          ],
+          "subtopics": [
+            "1.2.3 Pollination",
+            "Outbreeding Devices",
+            "Pollen-pistil Interaction",
+            "Artificial Hybridisation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Autogamy",
+              "definition": "Transfer of pollen grains from the anther to the stigma of the same flower.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Geitonogamy",
+              "definition": "Transfer of pollen grains from the anther to the stigma of another flower of the same plant; functionally cross-pollination involving a pollinating agent, but genetically similar to autogamy.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Xenogamy",
+              "definition": "Transfer of pollen grains from the anther to the stigma of a different plant; the only type of pollination that brings genetically different types of pollen grains to the stigma.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Cleistogamous flowers",
+              "definition": "Flowers (as in Viola, Oxalis, and Commelina) that do not open at all, with anthers and stigma lying close together so they are invariably autogamous and produce assured seed-set even without pollinators.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Self-incompatibility",
+              "definition": "A genetic mechanism that prevents self-pollen (from the same flower or other flowers of the same plant) from fertilising the ovules by inhibiting pollen germination or pollen tube growth in the pistil.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Emasculation",
+              "definition": "Removal of anthers from a bisexual flower bud before the anther dehisces, using a pair of forceps, to prevent self-pollination during artificial hybridisation.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Bagging",
+              "definition": "Covering emasculated flowers (or unisexual female flower buds) with a bag of suitable size, generally made of butter paper, to prevent contamination of the stigma with unwanted pollen.",
+              "si_units": "Dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "All aquatic plants are pollinated by water.",
+              "correction": "Water pollination is rare (~30 genera, mostly monocots like Vallisneria, Hydrilla, Zostera). In most aquatic plants such as water hyacinth and water lily, flowers emerge above water and are pollinated by insects or wind."
+            },
+            {
+              "misconception": "Monoecious plants like castor and maize prevent both autogamy and geitonogamy.",
+              "correction": "Monoecious plants have separate male and female flowers on the same plant, which prevents autogamy but NOT geitonogamy. Dioecious plants (like papaya) prevent both autogamy and geitonogamy."
+            },
+            {
+              "misconception": "Emasculation is required for all female parent flowers in artificial hybridisation.",
+              "correction": "Emasculation is required only when the female parent bears bisexual flowers; if it bears unisexual female flowers, emasculation is unnecessary and only bagging is done before flowers open."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT In-Text Question (Section 1.2.3) & Back Exercise Q7",
+              "pdf_page": 12,
+              "exact_heading": "1.2.3 Pollination",
+              "problem": "What are chasmogamous flowers? Can cross-pollination occur in cleistogamous flowers? Do you think cleistogamy is advantageous or disadvantageous to the plant? Give reasons.",
+              "given": "Plants like Viola, Oxalis, and Commelina bear both chasmogamous (open) and cleistogamous (closed) flowers.",
+              "formula": "Cleistogamy → Closed flower → Guaranteed autogamy (assured seed-set) + Zero genetic variation (inbreeding depression)",
+              "substitution": "Evaluate both pollination possibility and evolutionary trade-off.",
+              "calculation": "Chasmogamous flowers are normal open flowers with exposed anthers and stigma. Cross-pollination cannot occur in cleistogamous flowers because they never open and their anthers and stigma lie close together inside the bud. Advantage: assures seed-set even in the absence of pollinators. Disadvantage: prevents cross-pollination, reducing genetic variation and risking inbreeding depression.",
+              "finalAnswer": "Chasmogamous flowers have exposed anthers and stigma; cross-pollination cannot occur in closed cleistogamous flowers; cleistogamy assures seed-set (advantage) but limits genetic variation (disadvantage).",
+              "unit": "Qualitative comparison",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison of an open chasmogamous flower (aerial) and a closed cleistogamous flower (underground/basal) on the same Commelina/Viola plant."
+              }
+            },
+            {
+              "source": "NCERT In-Text Question (Section 1.2.3)",
+              "pdf_page": 13,
+              "exact_heading": "1.2.3 Pollination",
+              "problem": "Both wind- and water-pollinated flowers are not very colourful and do not produce nectar. What would be the reason for this?",
+              "given": "Wind and water are abiotic pollinating agents; colour and nectar serve as attractants and rewards for animal pollinators.",
+              "formula": "Abiotic pollination = Passive physical transport (no animal attraction needed)",
+              "substitution": "Compare energy allocation in abiotic vs biotic pollinated flowers.",
+              "calculation": "Wind and water are non-living physical agents that do not respond to visual colours or require floral rewards like nectar. Producing bright petals or nectar would waste energy without increasing pollination success. Instead, these flowers invest energy in producing enormous quantities of pollen to compensate for chance-factor losses.",
+              "finalAnswer": "Wind and water are abiotic agents that do not need to be attracted by colour or rewarded with nectar, so flowers conserve energy and instead produce abundant pollen.",
+              "unit": "Qualitative explanation",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side comparison of a wind-pollinated grass flower (feathery stigma, well-exposed stamens, no bright petals) and Vallisneria (female flower reaching water surface on long stalk)."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q10 & Q15",
+              "pdf_page": 17,
+              "exact_heading": "1.2.3 Pollination",
+              "problem": "What is meant by emasculation and bagging? When and why does a plant breeder employ these techniques in a crop improvement programme?",
+              "given": "Artificial hybridisation aims to cross desired parents while preventing contamination from unwanted pollen.",
+              "formula": "Bisexual female parent: Emasculation (bud stage) → Bagging → Dusting desired pollen → Rebagging",
+              "substitution": "Use forceps before anther dehiscence; cover with butter paper bag.",
+              "calculation": "Step 1 (Emasculation): Removal of anthers from a bisexual flower bud before dehiscence using forceps to prevent self-pollination. Step 2 (Bagging): Covering the emasculated flower with a butter paper bag to prevent unwanted cross-pollen from landing on the stigma. Step 3: When stigma becomes receptive, desired pollen is dusted and the flower is rebagged until fruit develops.",
+              "finalAnswer": "Emasculation prevents self-pollination in bisexual female flowers and bagging prevents contamination by unwanted pollen, ensuring controlled hybridisation with only desired pollen.",
+              "unit": "Procedural steps (4 steps)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-step sequence of artificial hybridisation: (1) Forceps removing anthers from bud, (2) Butter paper bag covering emasculated flower, (3) Dusting desired pollen on receptive stigma, (4) Rebagging for fruit set."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "List four characteristic features of wind-pollinated flowers with one example.",
+              "answer": "Wind-pollinated flowers have light and non-sticky pollen grains, well-exposed stamens, large often-feathery stigmas, and usually a single ovule in each ovary with numerous flowers packed in an inflorescence (e.g., corn cob, grasses).",
+              "marks": 2
+            },
+            {
+              "question": "Explain the mutualistic relationship between Yucca plant and the moth species.",
+              "answer": "Neither species can complete its life cycle without the other: the moth deposits its eggs in the locule of the ovary and in turn pollinates the Yucca flower; the moth larvae emerge from the eggs as the seeds start developing.",
+              "marks": 2
+            },
+            {
+              "question": "How does the pistil recognise and accept or reject pollen landing on the stigma?",
+              "answer": "Pollen-pistil interaction is a continuous chemical dialogue between chemical components of the pollen and those of the pistil. If compatible, the pistil promotes pollen germination and tube growth; if incompatible, it inhibits pollen germination on the stigma or pollen tube growth in the style.",
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Distinguish autogamy, geitonogamy, and xenogamy genetically and functionally.",
+            "Recall adaptive traits and NCERT examples for wind, water, and insect/animal pollination.",
+            "List outbreeding devices and explain how monoecy differs from dioecy in preventing self-pollination.",
+            "Describe the exact steps of artificial hybridisation for both bisexual and unisexual female parents."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Pollination is like a high-stakes delivery service where pollen grains hitch rides on wind currents, water streams, or animal couriers (bees and birds) to reach their destination. Plants use security firewalls and chemical passports to ensure only the right courier enters!",
+            "simple_rule_of_thumb": "Pollination transfers pollen; plants use biotic/abiotic agents and strict chemical checks to prevent inbreeding.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Kinds of pollination: autogamy (same flower), geitonogamy (different flower, same plant), xenogamy (different plant)",
+              "diagram_title": "Pollination Types",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pollination\"] --> B[\"Autogamy - Same Flower\"]\nA --> C[\"Geitonogamy - Diff Flower, Same Plant\"]\nA --> D[\"Xenogamy - Diff Plant\"]",
+              "what_to_explain": "Pollination occurs within the same flower, across flowers on the same plant, or between entirely different plants.",
+              "timing_and_cue": "Step 1: Differentiate between flower and plant scale.",
+              "easy_analogy": "Mailing a letter to yourself, to your roommate in the same hostel, or to someone across town.",
+              "search_image_query": "autogamy geitonogamy xenogamy",
+              "search_video_query": "animated short video types of pollination"
+            },
+            {
+              "concept_title": "Chasmogamous vs cleistogamous flowers in Viola, Oxalis, and Commelina; assured seed-set in cleistogamy",
+              "diagram_title": "Cleistogamous vs Chasmogamous Flowers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Flower Types | Feature | Chasmogamous | Cleistogamous; Opening | Exposed flowers | Closed flowers; Seed Assurance | Requires pollinators | Assured seed-set without pollinators; Example | Common flowers | Viola, Oxalis, Commelina",
+              "what_to_explain": "Cleistogamous flowers never open, guaranteeing self-pollination and seed-set even without pollinators.",
+              "timing_and_cue": "Step 2: Contrast open vs permanently closed floral structures.",
+              "easy_analogy": "A locked vault that never opens to the outside world, guaranteeing internal transactions.",
+              "search_image_query": "cleistogamous flowers viola oxalis commelina",
+              "search_video_query": "animated short video cleistogamy and chasmogamy"
+            },
+            {
+              "concept_title": "Abiotic agents: wind (light non-sticky pollen, well-exposed stamens, feathery stigma, single ovule, corn cob) and water (~30 genera, mostly monocots; Vallisneria surface pollination, Zostera submerged ribbon-like pollen with mucilage)",
+              "diagram_title": "Abiotic Pollination Agents",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Abiotic Agents | Agent | Adaptations | Examples; Wind | Light non-sticky pollen, feathery stigma | Grasses, Corn cob; Water | Mucilaginous ribbon-like pollen | Vallisneria, Zostera",
+              "what_to_explain": "Wind-pollinated plants produce light pollen for breeze transport, while water-pollinated plants use specialized aquatic mechanisms.",
+              "timing_and_cue": "Step 1: Highlight feathery stigma adaptations for wind.",
+              "easy_analogy": "Dandelion seeds drifting in the wind versus scuba divers releasing waterproof packages underwater.",
+              "search_image_query": "wind pollinated flower adaptations",
+              "search_video_query": "animated short video wind and water pollination"
+            },
+            {
+              "concept_title": "Aquatic plants pollinated by insects or wind: water hyacinth and water lily",
+              "diagram_title": "Insect/Wind Pollination in Aquatics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Aquatic Plants\"] --> B[\"Water Hyacinth - Insect/Wind Pollinated\"]\nA --> C[\"Water Lily - Insect/Wind Pollinated\"]",
+              "what_to_explain": "Not all water plants use water for pollination; many aquatic plants like water hyacinth rely on insects or wind.",
+              "timing_and_cue": "Step 3: Point out the exception to water pollination.",
+              "easy_analogy": "A submarine that surfaces to use radio communication instead of sonar.",
+              "search_image_query": "water hyacinth pollination insect",
+              "search_video_query": "animated short video water hyacinth pollination"
+            },
+            {
+              "concept_title": "Biotic agents: bees (dominant), insects, birds, bats, primates, rodents, reptiles; floral rewards (nectar, pollen, safe egg-laying sites in Amorphophallus and Yucca−moth)",
+              "diagram_title": "Biotic Pollination Rewards",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Biotic Agents\"] --> B[\"Nectar & Pollen Rewards\"]\nA --> C[\"Safe Egg-laying Sites - Yucca & Amorphophallus\"]",
+              "what_to_explain": "Animals act as couriers in exchange for nectar, pollen, or safe nursery sites like in the Yucca plant and moth symbiotic relationship.",
+              "timing_and_cue": "Step 2: Emphasize mutualistic floral rewards.",
+              "easy_analogy": "A taxi driver getting paid in cash and free meals for delivering a VIP passenger.",
+              "search_image_query": "yucca moth pollination mutualism",
+              "search_video_query": "animated short video biotic pollination mutualism"
+            },
+            {
+              "concept_title": "Outbreeding devices to prevent inbreeding depression: non-synchronised release/receptivity, spatial separation, self-incompatibility, monoecy (castor, maize), dioecy (papaya)",
+              "diagram_title": "Outbreeding Devices",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Outbreeding Devices\"] --> B[\"Non-synchronised Release\"]\nA --> C[\"Spatial Separation\"]\nA --> D[\"Self-Incompatibility\"]\nA --> E[\"Monoecy - Castor & Maize\"]\nA --> F[\"Dioecy - Papaya\"]",
+              "what_to_explain": "Plants use mechanisms like self-incompatibility and separate sexes to prevent inbreeding depression.",
+              "timing_and_cue": "Step 1: List genetic and structural barriers.",
+              "easy_analogy": "Installing security clearance gates to reject unauthorized internal matches.",
+              "search_image_query": "outbreeding devices botany",
+              "search_video_query": "animated short video outbreeding devices"
+            },
+            {
+              "concept_title": "Pollen-pistil interaction (chemical recognition, compatible pollen tube growth through micropyle and filiform apparatus) and artificial hybridisation (emasculation and bagging)",
+              "diagram_title": "Pollen-Pistil Dialogue & Hybridisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pollen-Pistil Interaction\"] --> B[\"Chemical Dialogue & Recognition\"]\nB -->|\"Compatible\"| C[\"Pollen Tube Growth & Micropyle Entry\"]\nA --> D[\"Artificial Hybridisation\"]\nD --> E[\"Emasculation - Anther Removal\"]\nD --> F[\"Bagging - Butter Paper Protection\"]",
+              "what_to_explain": "The pistil chemically checks the pollen. In artificial hybridisation, breeders use emasculation and bagging to control cross-breeding.",
+              "timing_and_cue": "Step 3: Walk through emasculation followed by bagging.",
+              "easy_analogy": "Airport customs check verifying passport validity before letting travelers through immigration.",
+              "search_image_query": "pollen pistil interaction emasculation bagging",
+              "search_video_query": "animated short video artificial hybridisation emasculation"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "Double Fertilisation, Endosperm, Embryo, Seed, Fruit & Apomixis",
+          "description": "Syngamy and triple fusion; free-nuclear and cellular endosperm; dicot and monocot (grass) embryos; albuminous, non-albuminous, and perispermic seeds; true, false, and parthenocarpic fruits; apomixis and polyembryony.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Double fertilisation (unique to angiosperms): syngamy (male gamete + egg → 2n zygote) + triple fusion (male gamete + 2 polar nuclei → 3n PEN in PEC)",
+            "Endosperm development precedes embryo development: free-nuclear endosperm (coconut water) followed by cellular endosperm (white kernel)",
+            "Embryogeny stages: proembryo → globular → heart-shaped → mature embryo",
+            "Dicot embryo (embryonal axis, 2 cotyledons, epicotyl/plumule, hypocotyl/radicle/root cap) vs Monocot grass embryo (1 lateral cotyledon scutellum, coleorrhiza, coleoptile)",
+            "Seed types: non-albuminous (pea, groundnut), albuminous (wheat, maize, barley, castor), perisperm = persistent nucellus (black pepper, beet); 10−15% moisture, dormancy",
+            "Seed viability records: Lupinus arcticus (10,000 years) and Phoenix dactylifera (2,000 years); many-seeded fruits (orchids, Orobanche, Striga, Ficus)",
+            "Fruits: true (from ovary), false (thalamus contributes: apple, strawberry, cashew), parthenocarpic (without fertilisation, seedless: banana)",
+            "Apomixis (seeds without fertilisation in Asteraceae, grasses; preserves hybrid vigour) and polyembryony (multiple embryos per seed from nucellar cells in Citrus, mango)"
+          ],
+          "subtopics": [
+            "1.3 Double Fertilisation",
+            "1.4 Post-fertilisation: Structures and Events",
+            "1.4.1 Endosperm",
+            "1.4.2 Embryo",
+            "1.4.3 Seed",
+            "1.5 Apomixis and Polyembryony"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Double fertilisation",
+              "definition": "A phenomenon unique to flowering plants in which two fusion events—syngamy (formation of diploid zygote) and triple fusion (formation of triploid primary endosperm nucleus)—take place inside an embryo sac.",
+              "si_units": "2 fusions per embryo sac"
+            },
+            {
+              "concept": "Perisperm",
+              "definition": "The residual, persistent nucellus occasionally found in mature seeds such as black pepper and beet.",
+              "si_units": "Dimensionless seed tissue"
+            },
+            {
+              "concept": "False fruit",
+              "definition": "A fruit in which the thalamus also contributes to fruit formation alongside the ovary, as seen in apple, strawberry, and cashew.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Parthenocarpic fruit",
+              "definition": "A fruit that develops without fertilisation and is therefore seedless, such as banana; parthenocarpy can also be induced by growth hormones.",
+              "si_units": "0 seeds per fruit"
+            },
+            {
+              "concept": "Apomixis",
+              "definition": "A special mechanism found in some flowering plants (such as Asteraceae and grasses) to produce seeds without fertilisation; a form of asexual reproduction that mimics sexual reproduction.",
+              "si_units": "Dimensionless"
+            },
+            {
+              "concept": "Polyembryony",
+              "definition": "The occurrence of more than one embryo in a single seed, as seen in many Citrus and Mango varieties where nucellar cells protrude into the embryo sac and develop into embryos.",
+              "si_units": "Count (>1 embryo per seed)"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Parthenocarpy and apomixis mean the same thing.",
+              "correction": "Parthenocarpy is the formation of seedless fruits without fertilisation, whereas apomixis is the formation of seeds without fertilisation."
+            },
+            {
+              "misconception": "In coconut, both the water and the white kernel are diploid maternal tissues.",
+              "correction": "Tender coconut water is free-nuclear endosperm (thousands of triploid nuclei) and the surrounding white kernel is cellular endosperm."
+            },
+            {
+              "misconception": "Apomictic embryos formed from nucellar cells show genetic variation like sexual seeds.",
+              "correction": "Nucellar cells are diploid sporophytic cells dividing mitotically without fertilisation, so apomictic embryos are genetically identical to the parent (clones)."
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Back Exercise Q11 & Q12",
+              "pdf_page": 18,
+              "exact_heading": "1.3 DOUBLE FERTILISATION",
+              "problem": "What is triple fusion? Where and how does it take place? Name the nuclei involved in triple fusion. Also explain why the zygote remains dormant for some time in a fertilised ovule.",
+              "given": "Pollen tube discharges two haploid male gametes into a synergid; central cell contains two haploid polar nuclei.",
+              "formula": "1 male gamete (n) + 2 polar nuclei (n + n) → Primary Endosperm Nucleus (PEN, 3n)",
+              "substitution": "Location = central cell of embryo sac; Nuclei involved = 1 male gamete nucleus + 2 polar nuclei.",
+              "calculation": "After entering a synergid, one male gamete fuses with the egg (syngamy → 2n zygote), while the second male gamete moves to the central cell and fuses with the two polar nuclei (triple fusion → 3n PEN). The zygote remains dormant briefly so that the primary endosperm cell can divide first and form sufficient endosperm tissue to provide assured nutrition to the developing embryo.",
+              "finalAnswer": "Triple fusion occurs in the central cell involving one male gamete nucleus (n) and two polar nuclei (n + n) to form a 3n PEN; zygote stays dormant until endosperm forms for assured nutrition.",
+              "unit": "Ploidy (3n)",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fertilised embryo sac showing degenerating synergids and antipodals, diploid zygote (2n) at micropylar end, and triploid PEN (3n) inside the central primary endosperm cell (PEC)."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q13",
+              "pdf_page": 25,
+              "exact_heading": "EXERCISES",
+              "problem": "Differentiate between: (a) hypocotyl and epicotyl; (b) coleoptile and coleorrhiza; (c) integument and testa; (d) perisperm and pericarp.",
+              "given": "Embryo, seed, and fruit structures described in Sections 1.4.2 and 1.4.3.",
+              "formula": "Structured pairwise morphological and developmental comparison",
+              "substitution": "Compare origin, position, and function for all four pairs.",
+              "calculation": "(a) Epicotyl is the embryonal axis above the cotyledons terminating in the plumule; hypocotyl is below the cotyledons terminating in the radicle. (b) Coleoptile is a hollow foliar sheath enclosing the shoot apex in monocots; coleorrhiza is an undifferentiated sheath enclosing the radicle and root cap. (c) Integuments are protective envelopes of an unfertilised ovule; testa is the hardened outer seed coat formed from integuments after fertilisation. (d) Perisperm is persistent residual nucellus in a seed (black pepper, beet); pericarp is the fruit wall developed from the ovary wall.",
+              "finalAnswer": "All four pairs differ in origin and position: epicotyl/hypocotyl (above/below cotyledons), coleoptile/coleorrhiza (shoot/root sheaths in monocots), integument/testa (pre-/post-fertilisation coverings), perisperm/pericarp (persistent nucellus/ovary fruit wall).",
+              "unit": "4-part comparison",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side L.S. of a dicot embryo (plumule, cotyledons, hypocotyl, radicle, root cap) and a grass monocot embryo (scutellum, coleoptile, shoot apex, epiblast, radicle, coleorrhiza)."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q14 & Q16",
+              "pdf_page": 20,
+              "exact_heading": "1.4.3 Seed",
+              "problem": "Why is apple called a false fruit? Which part(s) of the flower forms the fruit? If one can induce parthenocarpy through growth substances, which fruits would you select and why?",
+              "given": "In most plants only the ovary forms the fruit, whereas in apple, strawberry, and cashew the thalamus also contributes; parthenocarpic fruits are seedless.",
+              "formula": "True fruit = Ovary only; False fruit = Ovary + Thalamus; Parthenocarpic fruit = Hormone-induced without fertilisation (seedless)",
+              "substitution": "Identify floral parts in apple and select fruits where seedlessness adds commercial value.",
+              "calculation": "Apple is called a false fruit because the fleshy edible part develops mainly from the thalamus rather than solely from the ovary. For inducing parthenocarpy, fruits where seeds are undesirable or hinder consumption (such as banana, grapes, watermelon, or oranges) are selected because hormone-induced parthenocarpy produces seedless fruits.",
+              "finalAnswer": "Apple is a false fruit because the thalamus contributes to fruit formation; fruits like watermelon, grapes, or oranges are selected for parthenocarpy to obtain seedless fruits.",
+              "unit": "Qualitative reasoning",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Sectional view of an apple false fruit labelling the fleshy thalamus surrounding the endocarp, mesocarp, and seeds."
+              }
+            },
+            {
+              "source": "NCERT Back Exercise Q18 & In-Text (Section 1.5)",
+              "pdf_page": 23,
+              "exact_heading": "1.5 APOMIXIS AND POLYEMBRYONY",
+              "problem": "What is apomixis and what is its importance in the hybrid seed industry? Also state the genetic nature of apomictic embryos.",
+              "given": "Hybrid seeds show segregation of characters if saved and sown in the next generation, making annual hybrid seed production expensive for farmers.",
+              "formula": "Hybrid + Apomixis → No meiotic segregation → Clonal hybrid seeds reusable every year",
+              "substitution": "Apomictic embryos form without meiosis and fertilisation (e.g., from diploid egg or nucellar cells).",
+              "calculation": "Apomixis is the production of seeds without fertilisation. Apomictic embryos are genetically identical to the parent and can be called clones. In agriculture, converting hybrid varieties into apomicts prevents segregation of hybrid characters in the progeny, allowing farmers to reuse saved hybrid seeds year after year instead of buying costly hybrid seeds annually.",
+              "finalAnswer": "Apomixis is seed formation without fertilisation; apomictic embryos are clones, and making hybrids apomictic prevents character segregation so farmers can reuse hybrid seeds yearly.",
+              "unit": "Agricultural application",
+              "visual_cue": {
+                "preferred_tool": "svg",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison diagram: Sexual hybrid seed (segregation in F2 → farmers buy seeds yearly) vs Apomictic hybrid seed (no segregation → uniform hybrid crop year after year)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "What do the tender coconut water and the surrounding white kernel represent botanically?",
+              "answer": "Tender coconut water represents free-nuclear endosperm (made of thousands of free nuclei), and the surrounding white kernel represents cellular endosperm.",
+              "marks": 2
+            },
+            {
+              "question": "Distinguish between albuminous and non-albuminous seeds with two NCERT examples each.",
+              "answer": "Non-albuminous (ex-albuminous) seeds have no residual endosperm as it is completely consumed during embryo development (e.g., pea, groundnut). Albuminous seeds retain a part of the endosperm (e.g., wheat, maize, barley, castor).",
+              "marks": 2
+            },
+            {
+              "question": "How does polyembryony occur in Citrus and Mango? Name the two oldest viable seed records mentioned in NCERT.",
+              "answer": "In many Citrus and Mango varieties, some nucellar cells surrounding the embryo sac start dividing, protrude into the embryo sac, and develop into multiple embryos (polyembryony). Oldest viable seed records: Lupinus arcticus (10,000 years, Arctic Tundra) and Phoenix dactylifera (2,000 years, King Herod's palace near Dead Sea).",
+              "marks": 3
+            }
+          ],
+          "success_criteria": [
+            "Write the equations and ploidy outcomes for syngamy and triple fusion.",
+            "Distinguish all parts of a dicot embryo from a monocot grass embryo.",
+            "Classify seeds as albuminous, non-albuminous, or perispermic, and fruits as true, false, or parthenocarpic.",
+            "Explain how apomixis solves the cost and segregation problem of hybrid seeds."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Double fertilisation is like a twin engine ignition: one sperm fertilizes the egg to make the baby plant embryo, while the second sperm fuses with two polar nuclei to build a massive snack pack (endosperm) to feed the growing seedling!",
+            "simple_rule_of_thumb": "Syngamy makes 2n zygote; triple fusion makes 3n endosperm; ovary transforms into fruit containing seeds.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Double fertilisation (unique to angiosperms): syngamy (male gamete + egg → 2n zygote) + triple fusion (male gamete + 2 polar nuclei → 3n PEN in PEC)",
+              "diagram_title": "Double Fertilisation Events",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Double Fertilisation\"] --> B[\"Syngamy: Sperm (n) + Egg (n) → Zygote (2n)\"]\nA --> C[\"Triple Fusion: Sperm (n) + 2 Polar Nuclei (2n) → PEN (3n) in PEC\"]",
+              "what_to_explain": "Angiosperms perform double fertilisation: syngamy forms the zygote, and triple fusion forms the primary endosperm nucleus.",
+              "timing_and_cue": "Step 1: Write out 2n zygote and 3n PEN equations.",
+              "easy_analogy": "Two simultaneous transactions at a bank counter: opening a savings account and buying an insurance policy.",
+              "search_image_query": "double fertilisation syngamy triple fusion",
+              "search_video_query": "animated short video double fertilisation"
+            },
+            {
+              "concept_title": "Endosperm development precedes embryo development: free-nuclear endosperm (coconut water) followed by cellular endosperm (white kernel)",
+              "diagram_title": "Endosperm Development Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Primary Endosperm Nucleus (3n)\"] --> B[\"Free-Nuclear Division (Coconut Water)\"]\nB --> C[\"Cellular Wall Formation (White Kernel)\"]",
+              "what_to_explain": "Endosperm develops before the embryo, transitioning from free-nuclear coconut water to cellular white kernel.",
+              "timing_and_cue": "Step 2: Contrast liquid coconut water with solid kernel.",
+              "easy_analogy": "Soup base thickening into a solid pudding over time.",
+              "search_image_query": "free nuclear endosperm coconut water",
+              "search_video_query": "animated short video endosperm development coconut"
+            },
+            {
+              "concept_title": "Embryogeny stages: proembryo → globular → heart-shaped → mature embryo",
+              "diagram_title": "Embryogeny Morphological Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Zygote\"] --> B[\"Proembryo\"]\nB --> C[\"Globular Stage\"]\nC --> D[\"Heart-Shaped Stage\"]\nD --> E[\"Mature Embryo\"]",
+              "what_to_explain": "The zygote develops through predictable morphological stages from globular to heart-shaped before maturing.",
+              "timing_and_cue": "Step 1: Trace shape transitions from sphere to heart.",
+              "easy_analogy": "Sculpting clay from a simple ball into an intricate figurine.",
+              "search_image_query": "embryogeny heart shaped stage",
+              "search_video_query": "animated short video embryogeny stages"
+            },
+            {
+              "concept_title": "Dicot embryo (embryonal axis, 2 cotyledons, epicotyl/plumule, hypocotyl/radicle/root cap) vs Monocot grass embryo (1 lateral cotyledon scutellum, coleorrhiza, coleoptile)",
+              "diagram_title": "Dicot vs Monocot Embryo Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Embryo Comparison | Feature | Dicot Embryo | Monocot Grass Embryo; Cotyledons | Two cotyledons | One lateral cotyledon (Scutellum); Protective Sheaths | None specific | Coleoptile (plumule) & Coleorrhiza (radicle)",
+              "what_to_explain": "Dicot embryos have two cotyledons, while monocots have a single scutellum protected by coleoptile and coleorrhiza.",
+              "timing_and_cue": "Step 2: Compare scutellum and coleoptile structures.",
+              "easy_analogy": "A two-seater sports car versus a single-seater racing pod with protective helmets.",
+              "search_image_query": "dicot monocot embryo scutellum coleoptile",
+              "search_video_query": "animated short video dicot and monocot embryo"
+            },
+            {
+              "concept_title": "Seed types: non-albuminous (pea, groundnut), albuminous (wheat, maize, barley, castor), perisperm = persistent nucellus (black pepper, beet); 10−15% moisture, dormancy",
+              "diagram_title": "Seed Classification & Perisperm",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Seed Types | Category | Features | Examples; Non-albuminous | Endosperm consumed before seed maturation | Pea, Groundnut; Albuminous | Retains endosperm in seed | Wheat, Maize, Barley; Perisperm | Persistent nucellus | Black pepper, Beet",
+              "what_to_explain": "Seeds can be albuminous or non-albuminous, and some retain nucellus tissue known as perisperm.",
+              "timing_and_cue": "Step 3: Review perisperm definition using black pepper.",
+              "easy_analogy": "Storing dry rations in a pantry with or without leftover snacks.",
+              "search_image_query": "non albuminous albuminous perisperm seeds",
+              "search_video_query": "animated short video seed types perisperm"
+            },
+            {
+              "concept_title": "Seed viability records: Lupinus arcticus (10,000 years) and Phoenix dactylifera (2,000 years); many-seeded fruits (orchids, Orobanche, Striga, Ficus)",
+              "diagram_title": "Seed Viability and Count Records",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table of Records | Record Type | Specimen | Duration/Count; Viability Record | Lupinus arcticus | 10,000 years; Viability Record | Phoenix dactylifera | 2,000 years; High Seed Count | Orchids & Orobanche | Thousands of tiny seeds per fruit",
+              "what_to_explain": "Some seeds remain viable for thousands of years, while parasitic and orchid plants produce thousands of microscopic seeds.",
+              "timing_and_cue": "Step 1: Highlight 10,000-year Lupinus record.",
+              "easy_analogy": "A time capsule buried in Arctic permafrost waiting to sprout.",
+              "search_image_query": "seed viability lupinus arcticus",
+              "search_video_query": "animated short video seed viability records"
+            },
+            {
+              "concept_title": "Fruits: true (from ovary), false (thalamus contributes: apple, strawberry, cashew), parthenocarpic (without fertilisation, seedless: banana)",
+              "diagram_title": "Fruit Types Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Fruits\"] --> B[\"True Fruit - From Ovary\"]\nA --> C[\"False Fruit - Thalamus Contributes (Apple, Strawberry)\"]\nA --> D[\"Parthenocarpic - Seedless Without Fertilisation (Banana)\"]",
+              "what_to_explain": "Fruits develop from the ovary as true fruits, involve the thalamus in false fruits, or form without fertilisation as parthenocarpic fruits.",
+              "timing_and_cue": "Step 2: Contrast apple thalamus fruit with mango ovary fruit.",
+              "easy_analogy": "A building constructed strictly on its foundation versus one with external scaffolding support.",
+              "search_image_query": "true false parthenocarpic fruits apple banana",
+              "search_video_query": "animated short video true and false fruits"
+            },
+            {
+              "concept_title": "Apomixis (seeds without fertilisation in Asteraceae, grasses; preserves hybrid vigour) and polyembryony (multiple embryos per seed from nucellar cells in Citrus, mango)",
+              "diagram_title": "Apomixis and Polyembryony",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Asexual Seed Production\"] --> B[\"Apomixis - Seeds Without Fertilisation (Asteraceae)\"]\nA --> C[\"Polyembryony - Multiple Embryos from Nucellus (Citrus, Mango)\"]",
+              "what_to_explain": "Apomixis produces seeds without fertilization to preserve hybrid vigor, while polyembryony creates multiple embryos per seed.",
+              "timing_and_cue": "Step 3: Explain how apomixis bypasses meiosis.",
+              "easy_analogy": "Cloning a prized recipe without changing any ingredients or baking steps.",
+              "search_image_query": "apomixis polyembryony citrus mango",
+              "search_video_query": "animated short video apomixis and polyembryony"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

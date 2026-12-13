@@ -1,8 +1,17 @@
 'use client'
 
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   User, Sparkles, Check, RotateCcw, LogOut, ArrowLeft, Shield, Video, VideoOff, CheckCircle2, AlertCircle,
   Target, Volume2, GraduationCap, Bell, Palette, Keyboard, Search, Mail, Loader2, KeyRound,
@@ -19,8 +28,10 @@ import {
   signOutEverywhereAction,
   switchAccountAction,
   exportMyDataAction,
-  updateParentSettingsAction,
-  sendParentTestEmailAction,
+  sendParentOtpAction,
+  verifyParentOtpAction,
+  updateVerifiedParentNameAction,
+  sendParentMockEmailAction,
   getParentNotificationLogAction,
 } from '@/app/dashboard/actions'
 import {
@@ -53,7 +64,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     subject: 'Physics, Mechanics & Advanced Numericals',
     description:
       'Builds intuition first, then works through board-style numericals step by step.',
-    image: '/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg',
+    image: cdnAssetUrl('/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg'),
     badge: 'Primary Default',
     recommendedBoard: 'CBSE & ICSE Classes 9-12',
     engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
@@ -65,7 +76,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     subject: 'Mathematics, Coordinate Geometry & Calculus',
     description:
       'Explains proofs, geometry, trigonometry and algebra clearly, one step at a time.',
-    image: '/avatars/a6d08e06-038a-4b32-84ae-b02e0f0f1140.jpg',
+    image: cdnAssetUrl('/avatars/a6d08e06-038a-4b32-84ae-b02e0f0f1140.jpg'),
     badge: 'Available Free',
     recommendedBoard: 'CBSE & IB Mathematics',
     engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
@@ -77,7 +88,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     subject: 'Chemistry, Stoichiometry & Chemical Bonding',
     description:
       'Uses experiments and clear definitions to explain reactions, atoms and stoichiometry.',
-    image: '/avatars/20cfe7d7-cfd7-43ee-9301-72a7c7056eaf.jpg',
+    image: cdnAssetUrl('/avatars/20cfe7d7-cfd7-43ee-9301-72a7c7056eaf.jpg'),
     badge: 'Available Free',
     recommendedBoard: 'ICSE & IB Chemistry',
     engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
@@ -89,7 +100,7 @@ export const PREBUILT_AVATARS: PrebuiltAvatar[] = [
     subject: 'Biology, Physiological Cycles & Biochemistry',
     description:
       'Makes cells, genetics and body systems easy to picture and remember.',
-    image: '/avatars/d9c96b08-b2ca-48ef-b458-5c4471d9fe09.jpg',
+    image: cdnAssetUrl('/avatars/d9c96b08-b2ca-48ef-b458-5c4471d9fe09.jpg'),
     badge: 'Available Free',
     recommendedBoard: 'CBSE & ICSE Classes 9-12',
     engine: 'TalkingHead 3D (Lip-Sync & Gestures)',
@@ -174,14 +185,14 @@ function Section({ title, desc, children, action }: { title: string; desc?: stri
   )
 }
 
-function Row({ label, desc, children }: { label: string; desc?: string; children: React.ReactNode }) {
+function Row({ label, desc, children }: { label: string; desc?: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <div className="min-w-0 sm:max-w-[60%]">
         <p className="text-sm font-medium text-ink-primary">{label}</p>
         {desc && <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{desc}</p>}
       </div>
-      <div className="shrink-0">{children}</div>
+      {children !== undefined && children !== null && <div className="shrink-0">{children}</div>}
     </div>
   )
 }
@@ -304,13 +315,26 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
     ['English', 'Hinglish', 'Hindi'].includes(profile?.preferred_language) ? profile.preferred_language : 'English'
   )
   const [tutorSpeed, setTutorSpeed] = useState<string>('1')
-  // Parent / guardian score emails (saved to the account)
+  // Parent / guardian verification & updates (saved to the account after OTP)
   const [parentName, setParentName] = useState<string>(profile?.parent_name || '')
+  const [savedParentEmail, setSavedParentEmail] = useState<string>(profile?.parent_email || '')
   const [parentEmail, setParentEmail] = useState<string>(profile?.parent_email || '')
-  const [parentMode, setParentMode] = useState<'off' | 'every' | 'low'>(profile?.parent_alert_mode || 'off')
-  const [parentThreshold, setParentThreshold] = useState<number>(profile?.parent_low_score_threshold || 60)
-  const [parentSaved, setParentSaved] = useState<boolean>(Boolean(profile?.parent_email))
+  const [otpPendingEmail, setOtpPendingEmail] = useState<string | null>(null)
+  const [otpModalOpen, setOtpModalOpen] = useState<boolean>(false)
+  const [otpAnimKey, setOtpAnimKey] = useState<number>(0)
+  const [otpCode, setOtpCode] = useState<string>('')
+  const [otpCooldown, setOtpCooldown] = useState<number>(0)
   const [parentLog, setParentLog] = useState<any[] | null>(null)
+  const otpInputRefs = useRef<(HTMLInputElement | null)[]>([])
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (otpCooldown <= 0) return
+    const timer = window.setInterval(() => {
+      setOtpCooldown((c) => (c <= 1 ? 0 : c - 1))
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [otpCooldown])
 
   // Device-local
   const [prefs, setPrefs] = useState<LocalPrefs>(DEFAULT_PREFS)
@@ -326,12 +350,10 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   }, [])
 
   const setPref = <K extends keyof LocalPrefs>(key: K, value: LocalPrefs[K]) => {
-    setPrefs((prev) => {
-      const next = { ...prev, [key]: value }
-      writeLocalPrefs(next)
-      applyAppearance(next)
-      return next
-    })
+    const next = { ...prefs, [key]: value }
+    setPrefs(next)
+    writeLocalPrefs(next)
+    applyAppearance(next)
     flash('success', 'Saved on this device')
   }
 
@@ -704,7 +726,7 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                       alt={activeAvatar.name}
                       className="relative h-full w-full rounded-full border-4 border-surface object-cover shadow-soft"
                       onError={(e) => {
-                        ;(e.currentTarget as HTMLImageElement).src = '/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg'
+                        ;(e.currentTarget as HTMLImageElement).src = cdnAssetUrl('/avatars/80459b57-2d66-4ca7-8682-59e1c649bc53.jpg')
                       }}
                     />
                   </div>
@@ -873,67 +895,443 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
             )}
 
             {/* PARENT UPDATES */}
-            {activeTab === 'parent' && (
-              <>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    run(
-                      'parent',
-                      () => updateParentSettingsAction({ parentName, parentEmail, alertMode: parentMode, lowScoreThreshold: parentThreshold }),
-                      parentMode === 'off' ? 'Parent details saved · emails off' : 'Parent updates saved'
-                    ).then((r) => {
-                      if (r && !r.error) setParentSaved(Boolean(parentEmail.trim()))
-                    })
-                  }}
-                >
+            {activeTab === 'parent' && (() => {
+              const normalizedEmail = parentEmail.trim().toLowerCase()
+              const isEmailVerifiedSaved = Boolean(savedParentEmail) && normalizedEmail === savedParentEmail.toLowerCase()
+              const awaitingOtpForCurrent = Boolean(otpPendingEmail) && otpPendingEmail === normalizedEmail
+
+              return (
+                <>
                   <Section
                     title="Parent or guardian"
-                    desc="Saved to your account. We email them after each mastery quiz you finish."
                     action={
-                      <button type="submit" disabled={busy === 'parent'} className={primaryBtn}>
-                        {busy === 'parent' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Save
-                      </button>
+                      isEmailVerifiedSaved ? (
+                        <button
+                          type="button"
+                          disabled={busy === 'parentName'}
+                          onClick={() =>
+                            run(
+                              'parentName',
+                              () => updateVerifiedParentNameAction({ parentName }),
+                              'Parent name updated'
+                            )
+                          }
+                          className={primaryBtn}
+                        >
+                          {busy === 'parentName' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Save name
+                        </button>
+                      ) : undefined
                     }
                   >
+                    {savedParentEmail && isEmailVerifiedSaved && (
+                      <div className="flex items-center gap-2.5 border-b border-border-subtle bg-emerald-50/60 px-5 py-3.5 text-sm text-emerald-900 sm:px-6">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                        <span>
+                          Verified parent: <strong className="font-semibold">{savedParentEmail}</strong>
+                        </span>
+                      </div>
+                    )}
+
                     <div className="grid gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6">
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-medium text-ink-secondary">Parent's name</span>
-                        <input className={inputClass} value={parentName} maxLength={80} onChange={(e) => setParentName(e.target.value)} placeholder="e.g. Mrs. Sharma" />
+                        <input
+                          className={inputClass}
+                          value={parentName}
+                          maxLength={80}
+                          onChange={(e) => setParentName(e.target.value)}
+                          placeholder="e.g. Mrs. Sharma"
+                        />
                       </label>
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-medium text-ink-secondary">Parent's email</span>
                         <div className="relative">
                           <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-hairline" />
-                          <input type="email" className={`${inputClass} pl-9`} value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} placeholder="parent@example.com" />
+                          <input
+                            type="email"
+                            className={`${inputClass} pl-9`}
+                            value={parentEmail}
+                            onChange={(e) => {
+                              setParentEmail(e.target.value)
+                              if (otpPendingEmail && e.target.value.trim().toLowerCase() !== otpPendingEmail) {
+                                setOtpPendingEmail(null)
+                                setOtpCode('')
+                              }
+                            }}
+                            placeholder="parent@example.com"
+                          />
                         </div>
                       </label>
                     </div>
-                    <Row label="Send score emails" desc={parentMode === 'low' ? `Only when a score is below ${parentThreshold}%.` : parentMode === 'every' ? 'After every mastery quiz.' : 'Emails are off.'}>
-                      <Segmented value={parentMode} onChange={setParentMode} options={[{ id: 'off', label: 'Off' }, { id: 'every', label: 'Every score' }, { id: 'low', label: 'Low scores' }]} />
-                    </Row>
-                    {parentMode === 'low' && (
-                      <Row label="Low score means below" desc="Pick the cut-off for an alert.">
-                        <Segmented
-                          value={String(parentThreshold)}
-                          onChange={(v) => setParentThreshold(Number(v))}
-                          options={[{ id: '40', label: '40%' }, { id: '50', label: '50%' }, { id: '60', label: '60%' }, { id: '70', label: '70%' }]}
-                        />
-                      </Row>
+
+                    {!isEmailVerifiedSaved && (
+                      <div className="space-y-4 border-t border-border-subtle bg-canvas-soft/50 px-5 py-4 sm:px-6">
+                        <div className="flex flex-wrap items-center justify-end gap-3">
+                          {awaitingOtpForCurrent && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOtpModalOpen(true)
+                                setTimeout(() => otpInputRefs.current[0]?.focus(), 80)
+                              }}
+                              className={ghostBtn}
+                            >
+                              Enter 6-digit OTP
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            disabled={busy === 'sendParentOtp' || otpCooldown > 0 || !normalizedEmail}
+                            onClick={() =>
+                              run(
+                                'sendParentOtp',
+                                () => sendParentOtpAction({ parentName, parentEmail: normalizedEmail }),
+                                'Verification OTP sent to parent email'
+                              ).then((r) => {
+                                if (r && !r.error) {
+                                  setOtpPendingEmail(normalizedEmail)
+                                  setOtpCooldown(45)
+                                  setOtpCode('')
+                                  setOtpAnimKey((k) => k + 1)
+                                  setOtpModalOpen(true)
+                                  setTimeout(() => otpInputRefs.current[0]?.focus(), 140)
+                                }
+                              })
+                            }
+                            className={awaitingOtpForCurrent ? ghostBtn : primaryBtn}
+                          >
+                            {busy === 'sendParentOtp' ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Mail className="h-4 w-4" />
+                            )}
+                            {otpCooldown > 0
+                              ? `Resend in ${otpCooldown}s`
+                              : awaitingOtpForCurrent
+                                ? 'Resend OTP'
+                                : 'Send verification OTP'}
+                          </button>
+                        </div>
+                      </div>
                     )}
-                    <Row label="Send a test email" desc={parentSaved ? 'Sends a sample score email to the saved address.' : 'Save an email first.'}>
+
+                    {/* Animated Email Sent + 6-Digit Parent OTP Overlay */}
+                    <Dialog
+                      open={otpModalOpen}
+                      onOpenChange={(open) => {
+                        setOtpModalOpen(open)
+                      }}
+                    >
+                      <DialogContent className="sm:max-w-md border border-border-subtle bg-surface p-6 sm:rounded-2xl shadow-lg">
+                        <DialogHeader className="items-center text-center space-y-3">
+                          {/* Editorial Stationery Envelope Dispatch Illustration */}
+                          <div className="mx-auto flex items-center justify-center pt-1">
+                            <AnimatePresence mode="wait">
+                              <motion.svg
+                                key={otpAnimKey}
+                                viewBox="0 0 120 84"
+                                className="h-[84px] w-[120px] overflow-visible"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                {/* Ground hairline */}
+                                <line
+                                  x1="14"
+                                  y1="74"
+                                  x2="106"
+                                  y2="74"
+                                  className="stroke-border-subtle"
+                                  strokeWidth="1"
+                                  strokeLinecap="round"
+                                />
+
+                                {/* Envelope interior back */}
+                                <rect
+                                  x="24"
+                                  y="28"
+                                  width="72"
+                                  height="44"
+                                  rx="4"
+                                  className="fill-canvas-soft stroke-border-subtle"
+                                  strokeWidth="1.25"
+                                />
+
+                                {/* Ruled OTP verification slip tucking into the pocket */}
+                                <motion.g
+                                  initial={prefersReducedMotion ? { y: 0, opacity: 1 } : { y: -14, opacity: 0 }}
+                                  animate={{ y: 0, opacity: 1 }}
+                                  transition={
+                                    prefersReducedMotion
+                                      ? { duration: 0 }
+                                      : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+                                  }
+                                >
+                                  <rect
+                                    x="33"
+                                    y="14"
+                                    width="54"
+                                    height="38"
+                                    rx="2.5"
+                                    className="fill-surface stroke-border-subtle"
+                                    strokeWidth="1.25"
+                                  />
+                                  <line
+                                    x1="41"
+                                    y1="23"
+                                    x2="63"
+                                    y2="23"
+                                    className="stroke-ink-primary/45"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                  />
+                                  <line
+                                    x1="41"
+                                    y1="29"
+                                    x2="79"
+                                    y2="29"
+                                    className="stroke-border-subtle"
+                                    strokeWidth="1.25"
+                                    strokeLinecap="round"
+                                  />
+                                  <line
+                                    x1="41"
+                                    y1="35"
+                                    x2="71"
+                                    y2="35"
+                                    className="stroke-border-subtle"
+                                    strokeWidth="1.25"
+                                    strokeLinecap="round"
+                                  />
+                                </motion.g>
+
+                                {/* Envelope front fold masking lower slip */}
+                                <path
+                                  d="M24 31 L60 54 L96 31 L96 68 Q96 72 92 72 L28 72 Q24 72 24 68 Z"
+                                  className="fill-surface stroke-ink-primary/30"
+                                  strokeWidth="1.25"
+                                  strokeLinejoin="round"
+                                />
+
+                                {/* Side diagonal seam hairlines */}
+                                <path
+                                  d="M25 70 L46 46 M95 70 L74 46"
+                                  className="stroke-border-subtle"
+                                  strokeWidth="1"
+                                  strokeLinecap="round"
+                                />
+
+                                {/* Hinged top flap closing smoothly over the slip */}
+                                <motion.path
+                                  d="M24 30 Q24 28 28 28 L92 28 Q96 28 96 30 L62.5 51.5 Q60 53 57.5 51.5 Z"
+                                  className="fill-canvas-soft stroke-ink-primary/35"
+                                  strokeWidth="1.25"
+                                  strokeLinejoin="round"
+                                  style={{ transformOrigin: '60px 28px' }}
+                                  initial={
+                                    prefersReducedMotion
+                                      ? { scaleY: 1, opacity: 1 }
+                                      : { scaleY: -0.7, opacity: 0.45 }
+                                  }
+                                  animate={{ scaleY: 1, opacity: 1 }}
+                                  transition={
+                                    prefersReducedMotion
+                                      ? { duration: 0 }
+                                      : { delay: 0.16, duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+                                  }
+                                />
+
+                                {/* Minimal focal seal ring + calligraphic check stroke */}
+                                <motion.g
+                                  initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  transition={
+                                    prefersReducedMotion
+                                      ? { duration: 0 }
+                                      : { delay: 0.34, duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+                                  }
+                                  style={{ transformOrigin: '60px 49px' }}
+                                >
+                                  <circle
+                                    cx="60"
+                                    cy="49"
+                                    r="10.5"
+                                    className="fill-surface stroke-primary/35"
+                                    strokeWidth="1.25"
+                                  />
+                                  <motion.path
+                                    d="M55 49.2 L58.4 52.6 L65.5 45.5"
+                                    className="stroke-primary"
+                                    strokeWidth="1.75"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                                    animate={{ pathLength: 1 }}
+                                    transition={
+                                      prefersReducedMotion
+                                        ? { duration: 0 }
+                                        : { delay: 0.42, duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+                                    }
+                                  />
+                                </motion.g>
+                              </motion.svg>
+                            </AnimatePresence>
+                          </div>
+
+                          <div className="space-y-1">
+                            <DialogTitle className="font-editorial text-2xl text-ink-primary">
+                              Email sent to parent
+                            </DialogTitle>
+                            <DialogDescription className="text-sm text-ink-secondary">
+                              Enter the 6-digit code sent to{' '}
+                              <span className="font-medium text-ink-primary">{otpPendingEmail || normalizedEmail}</span>
+                            </DialogDescription>
+                          </div>
+                        </DialogHeader>
+
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault()
+                            const targetEmail = otpPendingEmail || normalizedEmail
+                            run(
+                              'verifyParentOtp',
+                              () => verifyParentOtpAction({ parentName, parentEmail: targetEmail, otpCode }),
+                              'Parent email verified & saved'
+                            ).then((r) => {
+                              if (r && !r.error) {
+                                setSavedParentEmail(targetEmail)
+                                setOtpPendingEmail(null)
+                                setOtpCode('')
+                                setOtpModalOpen(false)
+                                loadParentLog()
+                              }
+                            })
+                          }}
+                          className="mt-4 space-y-5"
+                        >
+                          <div className="flex items-center justify-center gap-2 sm:gap-2.5" role="group" aria-label="6-digit OTP">
+                            {Array.from({ length: 6 }).map((_, idx) => {
+                              const digit = otpCode[idx] || ''
+                              return (
+                                <input
+                                  key={idx}
+                                  ref={(el) => {
+                                    otpInputRefs.current[idx] = el
+                                  }}
+                                  type="text"
+                                  inputMode="numeric"
+                                  autoComplete={idx === 0 ? 'one-time-code' : 'off'}
+                                  maxLength={1}
+                                  aria-label={`Digit ${idx + 1}`}
+                                  value={digit}
+                                  onChange={(e) => {
+                                    const d = e.target.value.replace(/\D/g, '').slice(-1)
+                                    const chars = otpCode.padEnd(6, ' ').split('')
+                                    chars[idx] = d || ' '
+                                    const next = chars.join('').replace(/\s+$/g, '').replace(/ /g, '')
+                                    setOtpCode(next)
+                                    if (d && idx < 5) {
+                                      otpInputRefs.current[idx + 1]?.focus()
+                                    }
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Backspace' && !digit && idx > 0) {
+                                      e.preventDefault()
+                                      const chars = otpCode.split('')
+                                      chars.splice(idx - 1, 1)
+                                      setOtpCode(chars.join(''))
+                                      otpInputRefs.current[idx - 1]?.focus()
+                                    } else if (e.key === 'ArrowLeft' && idx > 0) {
+                                      e.preventDefault()
+                                      otpInputRefs.current[idx - 1]?.focus()
+                                    } else if (e.key === 'ArrowRight' && idx < 5) {
+                                      e.preventDefault()
+                                      otpInputRefs.current[idx + 1]?.focus()
+                                    }
+                                  }}
+                                  onPaste={(e) => {
+                                    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6)
+                                    if (pasted) {
+                                      e.preventDefault()
+                                      setOtpCode(pasted)
+                                      const focusIdx = Math.min(5, pasted.length - 1)
+                                      otpInputRefs.current[focusIdx]?.focus()
+                                    }
+                                  }}
+                                  className="h-12 w-11 rounded-xl border border-border-subtle bg-canvas-soft text-center font-mono text-lg font-semibold tabular-nums text-ink-primary transition-shadow focus:border-accent-warm focus:bg-surface focus:outline-none focus:ring-4 focus:ring-accent-warm-soft"
+                                />
+                              )
+                            })}
+                          </div>
+
+                          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                            <button
+                              type="button"
+                              disabled={busy === 'sendParentOtp' || otpCooldown > 0}
+                              onClick={() => {
+                                const targetEmail = otpPendingEmail || normalizedEmail
+                                run(
+                                  'sendParentOtp',
+                                  () => sendParentOtpAction({ parentName, parentEmail: targetEmail }),
+                                  'Verification OTP resent'
+                                ).then((r) => {
+                                  if (r && !r.error) {
+                                    setOtpCooldown(45)
+                                    setOtpCode('')
+                                    setOtpAnimKey((k) => k + 1)
+                                    otpInputRefs.current[0]?.focus()
+                                  }
+                                })
+                              }}
+                              className="cursor-pointer text-xs font-medium text-ink-secondary hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                              {otpCooldown > 0 ? `Resend code in ${otpCooldown}s` : 'Resend OTP code'}
+                            </button>
+
+                            <button
+                              type="submit"
+                              disabled={busy === 'verifyParentOtp' || otpCode.length !== 6}
+                              className={primaryBtn}
+                            >
+                              {busy === 'verifyParentOtp' ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <Check className="h-4 w-4" />
+                              )}
+                              Verify &amp; save
+                            </button>
+                          </div>
+                        </form>
+                      </DialogContent>
+                    </Dialog>
+                  </Section>
+
+                  <Section
+                    title="Recently sent"
+                    action={
                       <button
                         type="button"
-                        disabled={!parentSaved || busy === 'parentTest'}
-                        onClick={() => run('parentTest', () => sendParentTestEmailAction(), 'Test email sent').then(() => loadParentLog())}
+                        disabled={busy === 'parentMock' || !savedParentEmail}
+                        title={savedParentEmail ? `Send a mock daily report to ${savedParentEmail}` : 'Verify and save a parent email first'}
+                        onClick={() =>
+                          run(
+                            'parentMock',
+                            () => sendParentMockEmailAction(),
+                            `Mock email sent to ${savedParentEmail}`
+                          ).then((r) => {
+                            if (r && !r.error) loadParentLog()
+                          })
+                        }
                         className={ghostBtn}
                       >
-                        {busy === 'parentTest' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />} Send test
+                        {busy === 'parentMock' ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Mail className="h-4 w-4" />
+                        )}
+                        Send mock email
                       </button>
-                    </Row>
-                  </Section>
-                </form>
-                <Section title="Recently sent" desc="The last 10 emails sent to your parent. Each email has a link they can use to stop them.">
+                    }
+                  >
                   <div className="px-5 py-4 sm:px-6">
                     {parentLog === null ? (
                       <p className="text-sm text-ink-muted">Loading…</p>
@@ -944,7 +1342,16 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                         {parentLog.map((n) => (
                           <li key={n.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                             <div className="min-w-0">
-                              <p className="truncate text-ink-primary">{n.kind === 'test' ? 'Test email' : n.module_title || 'Quiz'}{typeof n.score === 'number' ? ` · ${n.score}%` : ''}</p>
+                              <p className="truncate text-ink-primary">
+                                {n.kind === 'test'
+                                  ? 'Test email'
+                                  : n.kind === 'daily_digest'
+                                    ? '8 PM Daily Report'
+                                    : n.kind === 'daily_digest_preview'
+                                      ? '8 PM Report Preview'
+                                      : n.module_title || 'Quiz'}
+                                {typeof n.score === 'number' ? ` · ${n.score}%` : ''}
+                              </p>
                               <p className="text-xs text-ink-muted">{new Date(n.created_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} · {n.sent_to}</p>
                             </div>
                             <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${n.status === 'sent' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
@@ -955,9 +1362,10 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                       </ul>
                     )}
                   </div>
-                </Section>
-              </>
-            )}
+                  </Section>
+                </>
+              )
+            })()}
 
             {/* NOTIFICATIONS */}
             {activeTab === 'notifications' && (

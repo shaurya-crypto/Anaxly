@@ -116,7 +116,8 @@
               "y eˣ + x² = C (0.5m)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Differential Equations\"] --> B[\"Session 1: Order, Degree & Variable Separable\"]\n  A --> C[\"Session 2: Homogeneous DEs\"]\n  A --> D[\"Session 3: Linear DEs & Master Classifier\"]\n  B --> B1[\"Order & Degree Rules\"]\n  B --> B2[\"General vs Particular Solutions\"]\n  B --> B3[\"Variable Separable Method\"]\n  C --> C1[\"Homogeneity Test F(\"λx, λy\") = λ⁰F\"]\n  C --> C2[\"Substitution y = vx\"]\n  C --> C3[\"Substitution x = vy\"]\n  D --> D1[\"Type I Linear (dy/dx + Py = Q)\"]\n  D --> D2[\"Type II Linear (dx/dy + P₁x = Q₁)\"]\n  D --> D3[\"Master DE Classifier\"]"
       },
       "modules": [
         {
@@ -219,7 +220,11 @@
               "search_image_query": "order and degree of differential equation",
               "search_video_query": "animated short video order and degree differential equations",
               "diagram_type": "table",
-              "what_to_make": "Trap-busting table contrasting 5 classic DEs: (ds/dt)⁴ + 3s(d²s/dt²) = 0 (2, 1), y″ + 2y′ + sin y = 0 (2, 1), y′ + sin(y′) = 0 (1, Undefined), y‴ + y² + exp(y′) = 0 (3, Undefined)."
+              "what_to_make": "Trap-busting table contrasting 5 classic DEs: (ds/dt)⁴ + 3s(d²s/dt²) = 0 (2, 1), y″ + 2y′ + sin y = 0 (2, 1), y′ + sin(y′) = 0 (1, Undefined), y‴ + y² + exp(y′) = 0 (3, Undefined).",
+              "diagram_title": "Trap-Busting Order and Degree Table",
+              "what_to_explain": "Notice how the degree becomes undefined the moment any derivative hides inside a transcendental function like sine or exponential.",
+              "timing_and_cue": "Step 1: Draw table before solving to prevent common exam penalty traps.",
+              "easy_analogy": "Like wearing a disguise: if a derivative hides inside sin(), its true power degree cannot be measured."
             },
             {
               "concept_title": "Variable Separable DEs: General & Particular Solutions (Ex 9.3 Q1–Q16)",
@@ -227,17 +232,53 @@
               "search_image_query": "family of integral curves particular solution",
               "search_video_query": "general versus particular solution differential equation graph",
               "diagram_type": "mafs_graph",
-              "what_to_make": "Plot family y = x² + log|x| + C (Example 7) for C = −2, 0, 2 (parallel vertical shifts), highlighting the unique particular curve C = 0 passing through (1, 1)."
+              "what_to_make": "Plot family y = x² + log|x| + C (Example 7) for C = −2, 0, 2 (parallel vertical shifts), highlighting the unique particular curve C = 0 passing through (1, 1).",
+              "diagram_title": "Family of Curves and Particular Solution",
+              "what_to_explain": "Each value of constant C gives a parallel curve, but passing through a specific point locks down C completely.",
+              "timing_and_cue": "Step 1: Plot curves to show how C shifts the entire graph vertically.",
+              "easy_analogy": "C is like a vertical elevator shifting the same track up and down.",
+              "mafs_graph_config": {
+                "domain": [
+                  0.2,
+                  3
+                ],
+                "range": [
+                  -2,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "label": "Particular Point (1,1)",
+                    "to": [
+                      1,
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "concept_title": "Growth Models & Geometric Curve Differential Equations (Ex 9.3 Q17–Q22)",
-              "preferred_tool": "plot_mathematical_graph",
+              "preferred_tool": "draw_flowchart",
               "search_image_query": "exponential growth curve doubling time bank",
               "search_video_query": "variable separable exponential growth applications class 12",
-              "diagram_type": "mafs_graph",
-              "what_to_make": "Plot Example 9 compound growth P(t) = 1000 exp(t ÷ 20) from t = 0 to 20 years, marking initial (0, 1000) and doubling point (20 log 2 ≈ 13.86 yr, 2000)."
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Plot exponential growth P(t) = 1000 * exp(t / 20) showing doubling point.",
+              "diagram_title": "Exponential Compound Growth Curve",
+              "what_to_explain": "Money and bacteria do not grow in straight lines; they explode exponentially over time.",
+              "timing_and_cue": "Step 1: Graph population explosion to connect calculus with real bank accounts.",
+              "easy_analogy": "Compound interest in your savings account growing faster every month."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Just like counting how many levels a building has tells you its height, the order of a differential equation counts the highest derivative present. Finding a particular solution is like fixing the exact GPS coordinates on a moving highway.",
+            "simple_rule_of_thumb": "Order is the highest derivative count; Degree needs a polynomial-free derivative shell.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -339,7 +380,11 @@
               "search_image_query": "homogeneous differential equation y vx x",
               "search_video_query": "animated short video homogeneous differential equations class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Decision flow: Check F(λx, λy) = λ⁰F(x, y) → Does x÷y sit inside exp/trig/log? (YES → dx/dy form & x = vy; NO → dy/dx form & y = vx) → Separate v and x (or y) → Integrate → Restore v!"
+              "what_to_make": "Decision flow: Check F(λx, λy) = λ⁰F(x, y) → Does x÷y sit inside exp/trig/log? (YES → dx/dy form & x = vy; NO → dy/dx form & y = vx) → Separate v and x (or y) → Integrate → Restore v!",
+              "diagram_title": "Homogeneous Substitution Decision Tree",
+              "what_to_explain": "Check the internal ingredients. If x divided by y appears inside transcendental functions, flip your substitution to x equals v times y.",
+              "timing_and_cue": "Step 1: Use decision flowchart before jumping into messy algebra.",
+              "easy_analogy": "Choosing whether to measure ingredients in cups or grams based on the recipe shape."
             },
             {
               "concept_title": "Solving Algebraic & Trigonometric Homogeneous DEs (y = vx)",
@@ -347,7 +392,11 @@
               "search_image_query": "homogeneous de substitution algebra simplification examples",
               "search_video_query": "solving homogeneous differential equations examples class 12",
               "diagram_type": "table",
-              "what_to_make": "Worked comparison table of 3 classic y = vx integrals: Example 10 ((v − 1) ÷ (v² + v + 1)), Example 11 (cos v dv = dx ÷ x), and Ex 9.4 Q13 (cosec²v dv = −dx ÷ x)."
+              "what_to_make": "Worked comparison table of 3 classic y = vx integrals: Example 10 ((v − 1) ÷ (v² + v + 1)), Example 11 (cos v dv = dx ÷ x), and Ex 9.4 Q13 (cosec²v dv = −dx ÷ x).",
+              "diagram_title": "Standard y = vx Integral Solutions",
+              "what_to_explain": "Substituting y = vx always transforms a tangled fraction into a cleanly separable integral in variable v.",
+              "timing_and_cue": "Step 1: Display table of standard integrals to show pattern recognition.",
+              "easy_analogy": "Like translating a foreign language into standard English algebraic rules."
             },
             {
               "concept_title": "Solving Exponential Homogeneous DEs via Flipped x = vy (Example 12, Ex 9.4 Q10)",
@@ -355,9 +404,18 @@
               "search_image_query": "dx dy homogeneous substitution comparison card",
               "search_video_query": "homogeneous differential equation x equals vy method",
               "diagram_type": "shape",
-              "what_to_make": "Visual cue card highlighting red-flag terms exp(x ÷ y), cos(x ÷ y), log(x ÷ y) pointing straight to x = vy, dx/dy = v + y(dv/dy)."
+              "what_to_make": "Visual cue card highlighting red-flag terms exp(x ÷ y), cos(x ÷ y), log(x ÷ y) pointing straight to x = vy, dx/dy = v + y(dv/dy).",
+              "diagram_title": "Flipped Substitution Cue Card",
+              "what_to_explain": "Spotting x over y inside an exponent is your emergency cue to flip variables immediately.",
+              "timing_and_cue": "Step 1: Point out red flags before students waste time with wrong substitutions.",
+              "easy_analogy": "Reading a warning sign on the highway before making a sharp turn."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "When a recipe has mixed ingredients where every term scales by the exact same ratio, scaling the batch size up or down leaves the proportion unchanged—just like homogeneity in differential equations.",
+            "simple_rule_of_thumb": "If every term has matching total degree, substitute y = vx immediately.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 3,
@@ -460,7 +518,11 @@
               "search_image_query": "linear differential equation integrating factor step",
               "search_video_query": "animated short video linear differential equation integrating factor",
               "diagram_type": "flowchart",
-              "what_to_make": "4-step Linear DE recipe: (1) Divide leading coeff → dy/dx + P(x)y = Q(x) (keep P's sign!) → (2) IF = exp(∫P dx) (simplify exp(k log u) = uᵏ) → (3) y · IF = ∫(Q · IF) dx + C → (4) Plug (x₀, y₀) if particular solution."
+              "what_to_make": "4-step Linear DE recipe: (1) Divide leading coeff → dy/dx + P(x)y = Q(x) (keep P's sign!) → (2) IF = exp(∫P dx) (simplify exp(k log u) = uᵏ) → (3) y · IF = ∫(Q · IF) dx + C → (4) Plug (x₀, y₀) if particular solution.",
+              "diagram_title": "4-Step Linear DE Recipe",
+              "what_to_explain": "Follow this exact four-step recipe and every linear differential equation will solve itself effortlessly.",
+              "timing_and_cue": "Step 1: Trace the four steps on the chalkboard to build structural confidence.",
+              "easy_analogy": "Following a baking recipe step by step to get a perfect cake."
             },
             {
               "concept_title": "Linear DE Type II (dx/dy + P₁x = Q₁) Flipping Strategy",
@@ -468,7 +530,11 @@
               "search_image_query": "type 1 versus type 2 linear",
               "search_video_query": "linear differential equation dx by dy form",
               "diagram_type": "table",
-              "what_to_make": "Side-by-side comparison of Type I (linear in y: only ONE y term & dy/dx) vs Type II (linear in x: only ONE x term & dx/dy, e.g., (tan⁻¹y − x) dy = (1 + y²) dx, (x + 3y²)(dy/dx) = y)."
+              "what_to_make": "Side-by-side comparison of Type I (linear in y: only ONE y term & dy/dx) vs Type II (linear in x: only ONE x term & dx/dy, e.g., (tan⁻¹y − x) dy = (1 + y²) dx, (x + 3y²)(dy/dx) = y).",
+              "diagram_title": "Type I vs Type II Comparison Table",
+              "what_to_explain": "If the equation looks upside-down with respect to x and y, simply swap their roles and treat x as the dependent variable.",
+              "timing_and_cue": "Step 1: Compare columns side-by-side to highlight the structural symmetry.",
+              "easy_analogy": "Looking at an architectural floor plan from the front view versus the side view."
             },
             {
               "concept_title": "3-Method Master Classifier (Separable vs Homogeneous vs Linear — Misc Ex)",
@@ -476,9 +542,18 @@
               "search_image_query": "first order differential equation method selection",
               "search_video_query": "how to identify differential equation type class 12",
               "diagram_type": "flowchart",
-              "what_to_make": "Master 10-Second Classifier: (1) Can x & y factor apart? → Variable Separable! (2) Same total degree in every term or y÷x / x÷y? → Homogeneous! (3) Linear in y (or x)? → Linear IF! (4) ax + by repeated? → Put ax + by = t!"
+              "what_to_make": "Master 10-Second Classifier: (1) Can x & y factor apart? → Variable Separable! (2) Same total degree in every term or y÷x / x÷y? → Homogeneous! (3) Linear in y (or x)? → Linear IF! (4) ax + by repeated? → Put ax + by = t!",
+              "diagram_title": "Master 10-Second DE Classifier",
+              "what_to_explain": "Before touching chalk to board, run through this 10-second checklist to identify the exact weapon required.",
+              "timing_and_cue": "Step 1: Use master classifier before starting miscellaneous exercise problems.",
+              "easy_analogy": "A doctor checking symptoms in triage to assign the right medicine."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Like applying a special magnetic coating to catch loose iron filings in a machine, the Integrating Factor magnetizes a messy linear differential equation so it collapses smoothly into a single derivative product rule.",
+            "simple_rule_of_thumb": "Make leading coefficient 1, find IF = exp(∫P dx), then multiply out.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

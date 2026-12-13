@@ -1,0 +1,1225 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Evolution",
+      "session_count": 3,
+      "ncert_pdf_filename": "lebo106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Miller's Experiment & Chemical Evolution",
+          "Homologous vs Analogous Organs",
+          "Industrial Melanism & Natural Selection",
+          "Adaptive Radiation (Darwin's Finches & Marsupials)",
+          "Hardy-Weinberg Principle (p² + 2pq + q² = 1)",
+          "Origin and Evolution of Man (Cranial Capacities)"
+        ],
+        "summary_60s": [
+          "Oparin-Haldane proposed chemical evolution of life from non-living organic molecules under reducing early Earth conditions (CH₄, NH₃, H₂, H₂O vapour), experimentally supported by S.L. Miller (1953) at 800 °C yielding amino acids.",
+          "Homologous organs (e.g., vertebrate forelimbs, Bougainvillea thorn & Cucurbita tendril) share common ancestry via divergent evolution; analogous organs (e.g., butterfly & bird wings, sweet potato & potato) arise via convergent evolution.",
+          "Industrial melanism in England (1850s vs 1920) and antibiotic resistance demonstrate natural selection; Darwin's finches and Australian marsupials illustrate adaptive radiation.",
+          "Darwin emphasised gradual, directional heritable variations and reproductive fitness (branching descent & natural selection), whereas Hugo deVries proposed saltation (single-step large, random, directionless mutations).",
+          "Hardy-Weinberg equilibrium (p² + 2pq + q² = 1) states allele frequencies remain constant unless disturbed by gene migration/flow, genetic drift (founder effect), mutation, genetic recombination, or natural selection.",
+          "Human evolution progressed from Dryopithecus/Ramapithecus (15 mya) → Australopithecines (2 mya) → Homo habilis (650–800 cc) → Homo erectus (900 cc) → Neanderthal man (1400 cc) → modern Homo sapiens (75,000–10,000 years ago)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "State the gases used by S.L. Miller in his 1953 spark-discharge experiment and name the organic compounds he observed.",
+            "answer": "S.L. Miller used methane (CH₄), hydrogen (H₂), ammonia (NH₃), and water vapour (H₂O) at 800 °C in a closed flask with electric discharge, and observed the formation of amino acids.",
+            "time_limit_sec": 45,
+            "marking_key": "0.5 mark each for CH₄, H₂, NH₃, H₂O vapour at 800 °C (2 marks) + 1 mark for amino acids."
+          },
+          {
+            "question": "Differentiate between homologous and analogous structures with one plant example for each.",
+            "answer": "Homologous structures have similar anatomical origin but perform different functions due to divergent evolution (e.g., thorn of Bougainvillea and tendril of Cucurbita). Analogous structures have different anatomical origins but perform similar functions due to convergent evolution (e.g., sweet potato as root modification and potato as stem modification).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for homologous definition & divergence + 0.5 mark for plant example; 1 mark for analogous definition & convergence + 0.5 mark for plant example."
+          },
+          {
+            "question": "If the frequency of homozygous recessive individuals (aa) in a Hardy-Weinberg population is 0.09, calculate the frequency of heterozygous (Aa) individuals.",
+            "answer": "Given q² = 0.09, so q = 0.3. Since p + q = 1, p = 1 − 0.3 = 0.7. Therefore, heterozygous frequency 2pq = 2 × 0.7 × 0.3 = 0.42 (or 42%).",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for q = 0.3; 1 mark for p = 0.7; 1 mark for 2pq = 0.42."
+          },
+          {
+            "question": "How do Darwinian variations differ from Hugo deVries' mutations?",
+            "answer": "Darwinian variations are small, gradual, and directional, whereas Hugo deVries' mutations are large, sudden (saltation — single-step large mutation causing speciation), random, and directionless.",
+            "time_limit_sec": 45,
+            "marking_key": "1 mark for Darwinian (small, directional, gradual) + 1 mark for deVries (random, directionless, saltation)."
+          },
+          {
+            "question": "Arrange Homo habilis, Homo erectus, and Neanderthal man in ascending order of their brain capacities and mention one characteristic feature of Neanderthal man.",
+            "answer": "Ascending order of brain capacity: Homo habilis (650–800 cc) → Homo erectus (around 900 cc) → Neanderthal man (1400 cc). Neanderthal man lived in near east and central Asia (1,00,000–40,000 years back), used hides to protect their body, and buried their dead.",
+            "time_limit_sec": 45,
+            "marking_key": "1.5 marks for correct ascending order with cc values + 1 mark for Neanderthal feature."
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 6 Evolution\"] --> B[\"Module 1: Origin & Evidences\"]\nA --> C[\"Module 2: Biological & Hardy-Weinberg\"]\nA --> D[\"Module 3: Timeline & Human Evolution\"]\nB --> B1[\"Chemical Evolution & Miller's Experiment\"]\nB --> B2[\"Homologous vs Analogous Structures\"]\nB --> B3[\"Adaptive Radiation\"]\nC --> C1[\"Darwinism & Lamarckism\"]\nC --> C2[\"Hardy-Weinberg Equilibrium p² + 2pq + q² = 1\"]\nC --> C3[\"Types of Natural Selection\"]\nD --> D1[\"Geological Time Scale & Dinosaurs\"]\nD --> D2[\"Primate to Homo sapiens Lineage\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Origin of Life, Evidences for Evolution, and Adaptive Radiation",
+          "description": "Covers the origin of the universe and Earth, Oparin-Haldane chemical evolution, S.L. Miller's experiment, paleontological, embryological, and comparative anatomical evidences (homologous vs analogous structures), industrial melanism, and adaptive radiation in Darwin's finches and Australian marsupials.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Big Bang theory (universe ~13.8 billion years old); Earth formed ~4.5 billion years ago; life appeared ~4 billion years ago (500 million years after Earth formed).",
+            "Louis Pasteur disproved spontaneous generation using pre-sterilised flasks with killed yeast, proving life comes only from pre-existing life.",
+            "Oparin (Russia) and Haldane (England) proposed chemical evolution: first life arose from pre-existing non-living organic molecules (RNA, protein) in a reducing atmosphere (high temperature, volcanic storms, CH₄, NH₃).",
+            "S.L. Miller (1953) simulated early Earth conditions with electric discharge in CH₄, H₂, NH₃, and water vapour at 800 °C and obtained amino acids.",
+            "First non-cellular forms of life originated ~3 billion years ago (giant molecules: RNA, protein, polysaccharides); first cellular forms originated ~2000 million years ago in water.",
+            "Paleontological evidence: fossils in sedimentary rock layers show life forms varied over geological time spans; radioactive dating determines fossil age.",
+            "Embryological support proposed by Ernst Haeckel was disapproved by Karl Ernst von Baer, who noted embryos never pass through adult stages of other animals.",
+            "Homologous structures (divergent evolution, common ancestry): forelimbs of whales, bats, Cheetah, and human; vertebrate hearts/brains; thorn of Bougainvillea and tendril of Cucurbita.",
+            "Analogous structures (convergent evolution, similar function/habitat): wings of butterfly and birds; eye of octopus and mammals; flippers of Penguins and Dolphins; sweet potato (root) and potato (stem).",
+            "Industrial melanism (England, 1850s vs 1920): white-winged moths survived on lichen-covered trees before industrialisation; dark-winged (melanised) moths survived on soot-darkened trees after industrialisation.",
+            "Evolution by anthropogenic action (excess herbicides, pesticides, antibiotics) occurs in months/years, showing evolution is a stochastic process based on chance events and chance mutations.",
+            "Adaptive radiation: evolution of different species in a given geographical area starting from a point and radiating to other habitats — Darwin's finches (Galapagos Islands) and Australian marsupials; parallel adaptive radiations in one isolated area show convergent evolution (placental mammals vs Australian marsupials)."
+          ],
+          "subtopics": [
+            {
+              "section": "6.1",
+              "heading": "Origin of Life",
+              "pdf_pages": [
+                1,
+                2,
+                3
+              ],
+              "summary": "Explains stellar distances, Big Bang origin of universe (13.8 billion years), formation of Earth (4.5 billion years), early reducing atmosphere, panspermia, dismissal of spontaneous generation by Louis Pasteur, Oparin-Haldane hypothesis of chemical evolution, Miller's 1953 experiment (800 °C, CH₄, H₂, NH₃, H₂O vapour → amino acids), and emergence of non-cellular (3 bya) and cellular life (2000 mya)."
+            },
+            {
+              "section": "6.2",
+              "heading": "Evolution of Life Forms – A Theory (Special Creation vs Natural Selection)",
+              "pdf_pages": [
+                3,
+                4
+              ],
+              "summary": "Contrasts the three connotations of Special Creation (species created as such, unchanging diversity, 4000-year-old Earth) with Charles Darwin's observations aboard H.M.S. Beagle and Alfred Wallace's independent conclusions on reproductive fitness and natural selection."
+            },
+            {
+              "section": "6.3",
+              "heading": "What are the Evidences for Evolution?",
+              "pdf_pages": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "summary": "Details paleontological (fossils in sedimentary layers), embryological (Haeckel vs von Baer), comparative anatomical (homology/divergent evolution vs analogy/convergent evolution), biochemical (protein/gene similarities), artificial breeding, industrial melanism in moths, and anthropogenic selection of resistant microbes/pests."
+            },
+            {
+              "section": "6.4",
+              "heading": "What is Adaptive Radiation?",
+              "pdf_pages": [
+                7,
+                8,
+                9
+              ],
+              "summary": "Defines adaptive radiation using Darwin's finches (altered beaks from ancestral seed-eating stock on Galapagos Islands) and Australian marsupials, and explains convergent evolution between placental mammals and Australian marsupials."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Evolutionary Biology",
+              "definition": "The study of history of life forms on earth.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Chemical Evolution",
+              "definition": "Formation of diverse organic molecules from inorganic constituents preceding the formation of the first form of life (proposed by Oparin and Haldane).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Fossils",
+              "definition": "Remains of hard parts of life-forms found in rocks.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Homologous Structures (Divergent Evolution)",
+              "definition": "Structures in different organisms that share a similar anatomical structure and common ancestry, developed along different directions due to adaptations to different needs.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Analogous Structures (Convergent Evolution)",
+              "definition": "Anatomically different structures evolving for the same function and hence having similarity, often due to similar habitats.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Adaptive Radiation",
+              "definition": "The process of evolution of different species in a given geographical area starting from a point and literally radiating to other areas of geography (habitats).",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Louis Pasteur's experiment proved how the very first life form originated on Earth.",
+              "correction": "Pasteur only disproved spontaneous generation (showing life comes from pre-existing life in open vs pre-sterilised flasks); he did not explain how the first life form arose from non-living molecules.",
+              "pdf_page": 2
+            },
+            {
+              "misconception": "Early Earth's atmosphere had abundant free oxygen (O₂) and an ozone layer from the beginning.",
+              "correction": "There was no atmosphere on early Earth; it had a reducing atmosphere with water vapour, methane (CH₄), carbon dioxide (CO₂), and ammonia (NH₃) released from molten mass before UV rays split water and ozone formed.",
+              "pdf_page": 2
+            },
+            {
+              "misconception": "Embryos of higher vertebrates pass through the adult stages of lower animals (Ernst Haeckel's proposal).",
+              "correction": "Karl Ernst von Baer disapproved Haeckel's proposal, noting that embryos never pass through the adult stages of other animals.",
+              "pdf_page": 4
+            },
+            {
+              "misconception": "White-winged moths completely disappeared from England after industrialisation.",
+              "correction": "In a mixed population, better-adapted variants survive and increase in size, while no variant is completely wiped out; in unpolluted rural areas, melanic moth count remained low.",
+              "pdf_page": 7
+            },
+            {
+              "misconception": "Sweet potato and potato are homologous because both are underground storage organs.",
+              "correction": "Sweet potato is a root modification whereas potato is a stem modification; performing the same storage function with different anatomical origins makes them analogous (convergent evolution).",
+              "pdf_page": 6
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 6.1 & Figure 6.1",
+              "pdf_page": 2,
+              "exact_heading": "6.1 ORIGIN OF LIFE",
+              "problem": "Explain how S.L. Miller (1953) experimentally tested the Oparin-Haldane hypothesis of chemical evolution. State the reactants, physical conditions, and key outcome.",
+              "given": "Oparin-Haldane conditions on early Earth: high temperature, volcanic storms, and a reducing atmosphere containing CH₄ and NH₃.",
+              "formula": "Reducing gas mixture (CH₄ + H₂ + NH₃ + H₂O vapour) + Electric discharge at 800 °C → Simple organic molecules (amino acids)",
+              "substitution": "Closed flask apparatus with electrodes for spark discharge, boiling water for H₂O vapour, condenser for cooling, and trap for collecting condensed organic compounds.",
+              "calculation": "1. Recreate reducing atmosphere using CH₄, H₂, NH₃, and water vapour at 800 °C. 2. Pass electric discharge through electrodes to simulate lightning. 3. Condense and collect liquid in trap; analyse chemical products.",
+              "finalAnswer": "Miller observed the formation of amino acids in the condensed liquid trap, supporting abiotic chemical evolution.",
+              "unit": "Qualitative biochemical synthesis",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 6.1: Closed spark-discharge flask with electrodes above, condenser in the middle, and U-shaped liquid trap at the bottom."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 6.3 & Figure 6.3",
+              "pdf_page": 6,
+              "exact_heading": "6.3 WHAT ARE THE EVIDENCES FOR EVOLUTION?",
+              "problem": "Classify the following pairs as homologous or analogous structures and state the type of evolution each represents: (a) Forelimbs of whale and bat, (b) Wings of butterfly and bird, (c) Thorn of Bougainvillea and tendril of Cucurbita, (d) Sweet potato and potato.",
+              "given": "Four pairs of plant/animal organs with their anatomical origin and biological function.",
+              "formula": "Same anatomical origin + Different function = Homologous (Divergent evolution); Different anatomical origin + Same function = Analogous (Convergent evolution)",
+              "substitution": "(a) Whale & bat forelimbs: share humerus, radius, ulna, carpals, metacarpals, phalanges; (b) Butterfly & bird wings: chitinous/epidermal vs feathered forelimb bones; (c) Bougainvillea thorn & Cucurbita tendril: both axillary bud modifications; (d) Sweet potato & potato: root vs stem modification.",
+              "calculation": "1. (a) Same bone pattern, different functions (swimming vs flying) → Homologous, divergent evolution. 2. (b) Different anatomy, same function (flying) → Analogous, convergent evolution. 3. (c) Same origin (stem/axillary bud), different functions (protection vs climbing) → Homologous, divergent evolution. 4. (d) Different origin (root vs stem), same function (food storage) → Analogous, convergent evolution.",
+              "finalAnswer": "(a) Homologous (divergent), (b) Analogous (convergent), (c) Homologous (divergent), (d) Analogous (convergent).",
+              "unit": "Evolutionary classification",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 6.3 (a) Plant homology (Bougainvillea thorn vs Cucurbita tendril) and (b) Animal forelimb bone homology (Man, Cheetah, Whale, Bat)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 6.4, Exercise Q8",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "Describe one example of adaptive radiation from NCERT Biology.",
+              "given": "Darwin's observation of small black birds (Darwin's finches) on the Galapagos Islands (Section 6.4, PDF page 8).",
+              "formula": "Ancestral stock in one geographical area → Diversification into multiple species adapted to different ecological niches/habitats",
+              "substitution": "Original seed-eating finches on Galapagos Islands → Altered beak forms → Insectivorous and vegetarian finches.",
+              "calculation": "1. Define adaptive radiation: evolution of different species in a given geographical area starting from a point and radiating to other habitats. 2. State example: Darwin's finches on Galapagos Islands. 3. Explain mechanism: from original seed-eating finches, many varieties with altered beaks evolved on the island itself, enabling them to become insectivorous and vegetarian finches.",
+              "finalAnswer": "Darwin's finches on the Galapagos Islands evolved from a single seed-eating ancestral stock into diverse insectivorous and vegetarian species with specialised beaks.",
+              "unit": "Descriptive evolutionary mechanism",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 6.5: Four finch heads showing progression from heavy seed-crushing beak (1) to slender insect-eating beaks (3, 4)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Why are lichens considered industrial pollution indicators, and how did they influence moth survival in England before and after 1920?",
+              "answer": "Lichens do not grow in polluted areas. Before industrialisation (1850s), thick white-coloured lichen covered tree trunks, camouflaging white-winged moths while dark moths were spotted by predators. After industrialisation (1920), smoke and soot killed lichens and darkened tree trunks, allowing melanised (dark-winged) moths to camouflage and survive while white-winged moths were preyed upon.",
+              "pdf_page": 7,
+              "marks": 3
+            },
+            {
+              "question": "Explain why placental mammals and Australian marsupials in Australia illustrate convergent evolution.",
+              "answer": "Both Australian marsupials and placental mammals in Australia independently underwent adaptive radiation in the same isolated geographical area, evolving into pairs of forms adapted to similar habitats that appear remarkably similar (e.g., Placental wolf and Tasmanian wolf-marsupial, Mole and Marsupial mole). More than one adaptive radiation occurring in an isolated geographical area representing different habitats is convergent evolution.",
+              "pdf_page": 9,
+              "marks": 3
+            },
+            {
+              "question": "What were the three connotations of the theory of special creation that were challenged in the nineteenth century?",
+              "answer": "First, that all living organisms (species or types) seen today were created as such; second, that diversity was always the same since creation and will remain the same in future; and third, that the Earth is about 4000 years old.",
+              "pdf_page": 3,
+              "marks": 2
+            },
+            {
+              "question": "How does excess use of herbicides, pesticides, and antibiotics demonstrate that evolution is not a directed process?",
+              "answer": "Resistant varieties of pests and microbes appear within months or years due to selection of pre-existing chance mutations when exposed to anthropogenic chemicals. This shows evolution is not a directed, deterministic process, but a stochastic process based on chance events in nature and chance mutations in organisms.",
+              "pdf_page": 7,
+              "marks": 2
+            }
+          ],
+          "success_criteria": [
+            "Recall exact timeline milestones: Universe (13.8 bya), Earth (4.5 bya), Life (4 bya), non-cellular life (3 bya), cellular life (2000 mya).",
+            "Draw and label Miller's 1953 apparatus with exact gases (CH₄, H₂, NH₃, H₂O vapour) and temperature (800 °C).",
+            "Distinguish homologous (divergent) vs analogous (convergent) structures using all NCERT plant and animal examples.",
+            "Explain industrial melanism (1850s vs 1920) and adaptive radiation (Darwin's finches and Australian marsupials) in 3-mark board format."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine mixing raw kitchen ingredients like flour, water, and yeast, letting it ferment in a warm pressure cooker, and suddenly baking bread out of non-living dust. That is exactly how early Earth cooked up organic molecules from lightning and methane gas!",
+            "simple_rule_of_thumb": "Life only comes from pre-existing life, but the very first spark originated chemically from inorganic gases under severe heat.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Big Bang theory (universe ~13.8 billion years old); Earth formed ~4.5 billion years ago; life appeared ~4 billion years ago (500 million years after Earth formed).",
+              "diagram_title": "Cosmic Time Scale",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Big Bang 13.8 bya\"] --> B[\"Earth Formed 4.5 bya\"]\nB --> C[\"First Life 4 bya\"]",
+              "what_to_explain": "Notice how the universe expanded for billions of years before Earth cooled down enough for water to condense and life to begin.",
+              "timing_and_cue": "Step 1: Draw timeline on board before discussing organic molecules.",
+              "easy_analogy": "Like baking a multi-layered wedding cake that takes hours of cooling between layers before adding icing.",
+              "search_image_query": "timeline of universe earth history",
+              "search_video_query": "animated short video big bang and earth formation"
+            },
+            {
+              "concept_title": "Louis Pasteur disproved spontaneous generation using pre-sterilised flasks with killed yeast, proving life comes only from pre-existing life.",
+              "diagram_title": "Pasteur S-Neck Flask Experiment",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "schematic",
+              "what_to_make": "S-shaped swan-neck flask blocking airborne dust while letting air in, keeping broth sterile.",
+              "what_to_explain": "Boiling killed existing microbes, and the curved neck trapped dust particles so the broth remained pure forever.",
+              "timing_and_cue": "Step 1: Sketch flask and emphasize the trapped dust curve.",
+              "easy_analogy": "Like a mosquito net over a window that blocks bugs while letting fresh breeze inside.",
+              "search_image_query": "louis pasteur swan neck flask experiment",
+              "search_video_query": "animated short video pasteur experiment"
+            },
+            {
+              "concept_title": "Oparin (Russia) and Haldane (England) proposed chemical evolution: first life arose from pre-existing non-living organic molecules (RNA, protein) in a reducing atmosphere (high temperature, volcanic storms, CH₄, NH₃).",
+              "diagram_title": "Chemical Evolution Soup",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Reducing Gases CH₄, NH₃, H₂, H₂O\"] --> B[\"Volcanic Heat & Lightning\"]\nB --> C[\"Organic Monomers RNA & Proteins\"]\nC --> D[\"First Non-Cellular Life\"]",
+              "what_to_explain": "Lightning storms acted as giant batteries sparking inorganic vapors into biochemical building blocks.",
+              "timing_and_cue": "Step 1: Draw chemical ingredients at top feeding into lightning bolt.",
+              "easy_analogy": "Like mixing flour, sugar, and milk in a bowl to form batter before baking.",
+              "search_image_query": "oparin haldane chemical evolution theory",
+              "search_video_query": "animated short video chemical evolution of life"
+            },
+            {
+              "concept_title": "S.L. Miller (1953) simulated early Earth conditions with electric discharge in CH₄, H₂, NH₃, and water vapour at 800 °C and obtained amino acids.",
+              "diagram_title": "Miller Urey Apparatus",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "apparatus",
+              "what_to_make": "Glass flask apparatus with electrodes sparking simulated lightning through methane and ammonia vapor.",
+              "what_to_explain": "Miller boiled water to simulate primeval oceans and sparked gases with electrodes, successfully brewing actual amino acids.",
+              "timing_and_cue": "Step 1: Point to electrodes and boiling flask in apparatus diagram.",
+              "easy_analogy": "Like a chemistry kitchen lab experiment duplicating ancient recipes.",
+              "search_image_query": "miller urey experiment apparatus diagram",
+              "search_video_query": "animated short video miller urey experiment"
+            },
+            {
+              "concept_title": "First non-cellular forms of life originated ~3 billion years ago (giant molecules: RNA, protein, polysaccharides); first cellular forms originated ~2000 million years ago in water.",
+              "diagram_title": "Non-Cellular to Cellular Transition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"RNA & Proteins 3 bya\"] --> B[\"Membrane Enclosure\"]\nB --> C[\"First Cell 2000 mya\"]",
+              "what_to_explain": "Giant molecules needed a protective lipid soap-bubble wrapper to become the first stable living cell.",
+              "timing_and_cue": "Step 1: Draw bubble membrane enclosing random chains of RNA.",
+              "easy_analogy": "Like loose currency notes floating in a pocket getting zipped inside a secure leather wallet.",
+              "search_image_query": "origin of first cellular life",
+              "search_video_query": "animated short video first cells origin"
+            },
+            {
+              "concept_title": "Paleontological evidence: fossils in sedimentary rock layers show life forms varied over geological time spans; radioactive dating determines fossil age.",
+              "diagram_title": "Stratigraphic Fossil Layers",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Rock Layer, Dominant Fossil Type, Approximate Age; with rows for Topsoil (Recent mammals), Middle Shale (Dinosaurs), Deep Limestone (Invertebrates).",
+              "what_to_explain": "Deeper rock layers act like historical archives, holding older and simpler fossilized organisms at the bottom.",
+              "timing_and_cue": "Step 1: Draw horizontal strata lines on board.",
+              "easy_analogy": "Like stacking old newspapers in your attic where yesterday's paper sits right on top of last year's.",
+              "search_image_query": "fossil strata sedimentary rock layers",
+              "search_video_query": "animated short video fossil layers paleontology"
+            },
+            {
+              "concept_title": "Embryological support proposed by Ernst Haeckel was disapproved by Karl Ernst von Baer, who noted embryos never pass through adult stages of other animals.",
+              "diagram_title": "Haeckel vs Von Baer Embryos",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Biologist, Core Claim, Scientific Verdict; with rows for Haeckel (Embryos pass through adult stages of ancestors, Disproven), Von Baer (Embryos pass through general embryonic stages not adult stages, Accepted).",
+              "what_to_explain": "Human embryos develop fish-like gill slits in early stages, but they never turn into adult fish.",
+              "timing_and_cue": "Step 1: Compare embryo drawings side by side.",
+              "easy_analogy": "Like all cars starting with a basic metal chassis frame before turning into trucks or sedans.",
+              "search_image_query": "von baer embryology comparison vs haeckel",
+              "search_video_query": "animated short video embryological evidence evolution"
+            },
+            {
+              "concept_title": "Homologous structures (divergent evolution, common ancestry): forelimbs of whales, bats, Cheetah, and human; vertebrate hearts/brains; thorn of Bougainvillea and tendril of Cucurbita.",
+              "diagram_title": "Homologous Forelimbs",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "anatomy",
+              "what_to_make": "Comparative skeleton diagram of human arm, whale flipper, bat wing, and cheetah leg showing identical bone blueprints (humerus, radius, ulna).",
+              "what_to_explain": "Even though these limbs perform totally different tasks like swimming or flying, their internal bone skeleton design is remarkably identical.",
+              "timing_and_cue": "Step 1: Highlight radius and ulna bones across different species.",
+              "easy_analogy": "Like using the exact same Lego brick set to build a race car, a flying plane, or a walking robot.",
+              "search_image_query": "homologous organs vertebrate forelimbs",
+              "search_video_query": "animated short video homologous organs divergent evolution"
+            },
+            {
+              "concept_title": "Analogous structures (convergent evolution, similar function/habitat): wings of butterfly and birds; eye of octopus and mammals; flippers of Penguins and Dolphins; sweet potato (root) and potato (stem).",
+              "diagram_title": "Analogous Organs Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Organ Pair, Function, Anatomical Origin; rows for Bird & Butterfly Wings (Flight, Feathers vs Membrane), Potato & Sweet Potato (Starch Storage, Stem vs Root), Dolphin & Penguin Flippers (Swimming, Mammal limb vs Bird wing).",
+              "what_to_explain": "These organs look and work similarly because animals live in the same environment, but their internal structure is completely different.",
+              "timing_and_cue": "Step 1: Draw table contrasting function versus internal anatomy.",
+              "easy_analogy": "Like a bat and a superhero both wearing capes to glide through the air, even though one is an animal and one is human costume.",
+              "search_image_query": "analogous organs convergent evolution examples",
+              "search_video_query": "animated short video analogous and homologous organs"
+            },
+            {
+              "concept_title": "Industrial melanism (England, 1850s vs 1920): white-winged moths survived on lichen-covered trees before industrialisation; dark-winged (melanised) moths survived on soot-darkened trees after industrialisation.",
+              "diagram_title": "Industrial Melanism Shift",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pre-Industrial 1850s: Clean Lichen Bark\"] --> B[\"White Moths Camouflaged & Safe\"]\nC[\"Post-Industrial 1920: Soot Blackened Bark\"] --> D[\"Dark Melanised Moths Hidden & Safe\"]",
+              "what_to_explain": "Predator birds easily picked off whichever moth stood out against the background tree bark color.",
+              "timing_and_cue": "Step 1: Sketch light tree trunk versus soot tree trunk with hidden moths.",
+              "easy_analogy": "Like wearing a white shirt in a snowstorm versus wearing black clothes hiding in a dark movie theater.",
+              "search_image_query": "industrial melanism biston betularia peppered moth",
+              "search_video_query": "animated short video industrial melanism peppered moth"
+            },
+            {
+              "concept_title": "Evolution by anthropogenic action (excess herbicides, pesticides, antibiotics) occurs in months/years, showing evolution is a stochastic process based on chance events and chance mutations.",
+              "diagram_title": "Antibiotic Resistance Spread",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bacterial Colony Exposed to Antibiotic\"] --> B[\"Sensitive Bacteria Die Off\"]\nB --> C[\"Resistant Mutant Bacteria Survive & Multiply\"]\nC --> D[\"Entire Colony Becomes Resistant in Months\"]",
+              "what_to_explain": "Overusing medicines does not cause mutations directly; it simply kills off weak germs and leaves resistant mutants to take over.",
+              "timing_and_cue": "Step 1: Draw bacterial petri dish with clearing zone and surviving colonies.",
+              "easy_analogy": "Like locking classroom doors during an exam and only the students with master keys manage to escape.",
+              "search_image_query": "antibiotic resistance bacterial evolution graph",
+              "search_video_query": "animated short video evolution by anthropogenic action"
+            },
+            {
+              "concept_title": "Adaptive radiation: evolution of different species in a given geographical area starting from a point and radiating to other habitats — Darwin's finches (Galapagos Islands) and Australian marsupials; parallel adaptive radiations in one isolated area show convergent evolution (placental mammals vs Australian marsupials).",
+              "diagram_title": "Darwin Finches Beak Radiation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Common Ancestral Seed-Eating Finch\"] --> B[\"Insectivorous Beak\"]\nA --> C[\"Seed Crushing Beak\"]\nA --> D[\"Cactus Eating Beak\"]",
+              "what_to_explain": "One single ancestral bird species arrived on the island and branched out into multiple specialized beak shapes depending on available food.",
+              "timing_and_cue": "Step 1: Draw central ancestor branching into different island food niches.",
+              "easy_analogy": "Like a single multi-tool pocket knife opening up into scissors, screwdriver, and bottle opener for different jobs.",
+              "search_image_query": "darwins finches adaptive radiation beaks",
+              "search_video_query": "animated short video adaptive radiation darwin finches"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Biological Evolution, Mechanisms, and Hardy-Weinberg Principle",
+          "description": "Covers Darwinian natural selection and branching descent, Malthusian influence, Lamarckism, Hugo deVries' mutation theory (saltation), Hardy-Weinberg genetic equilibrium (p² + 2pq + q² = 1), the five evolutionary factors including founder effect, and types of natural selection.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two key concepts of Darwinian Theory of Evolution: Branching descent and Natural selection.",
+            "Fitness according to Darwin refers ultimately and only to reproductive fitness; rate of appearance of new forms is linked to life cycle or life span (e.g., fast-dividing bacteria evolve within days vs fish/fowl in millions of years).",
+            "Thomas Malthus' work on populations influenced Darwin: resources are limited while populations grow exponentially if reproduction is maximal, creating competition for resources.",
+            "Lamarck (French naturalist) proposed evolution driven by use and disuse of organs and inheritance of acquired characters (e.g., elongation of giraffe necks); this conjecture is no longer believed.",
+            "Hugo deVries (working on evening primrose) proposed mutations cause evolution and speciation in a single step, calling it saltation (single step large mutation).",
+            "Darwinian variations are small and directional (gradual evolution), whereas deVries' mutations are random and directionless.",
+            "Hardy-Weinberg Principle: allele frequencies in a population are stable and constant from generation to generation; the gene pool remains constant (genetic equilibrium), and p + q = 1.",
+            "Binomial expansion for diploid genotype frequencies: p² + 2pq + q² = 1, where p² = frequency of AA, 2pq = frequency of Aa, and q² = frequency of aa.",
+            "Five factors affecting Hardy-Weinberg equilibrium: (1) Gene migration or gene flow, (2) Genetic drift, (3) Mutation, (4) Genetic recombination, and (5) Natural selection.",
+            "Founder effect: when a drifted sample of population shows such a large change in allele frequency that it forms a different species, the original drifted population becomes founders.",
+            "Three modes of natural selection (Figure 6.8): Stabilising (more individuals acquire mean character value), Directional (peak shifts in one direction), and Disruptive (two peaks form at peripheral values)."
+          ],
+          "subtopics": [
+            {
+              "section": "6.5",
+              "heading": "Biological Evolution (Darwinism & Lamarckism)",
+              "pdf_pages": [
+                9,
+                10
+              ],
+              "summary": "Explains Darwinian natural selection using bacterial colony adaptation, links evolutionary rate to generation time, defines branching descent and natural selection, contrasts Lamarck's use/disuse theory (giraffes), and outlines Thomas Malthus' role in shaping Darwin's theory of competition and differential reproduction."
+            },
+            {
+              "section": "6.6",
+              "heading": "Mechanism of Evolution",
+              "pdf_pages": [
+                10
+              ],
+              "summary": "Contrasts Darwin's small, directional heritable variations (gradualism) with Hugo deVries' large, random, directionless mutations in evening primrose (saltation — single-step large mutation causing speciation)."
+            },
+            {
+              "section": "6.7",
+              "heading": "Hardy-Weinberg Principle",
+              "pdf_pages": [
+                11,
+                12
+              ],
+              "summary": "Derives genetic equilibrium p² + 2pq + q² = 1 from (p + q)² = 1, explains how deviations indicate evolutionary change, lists the five disturbing factors (gene migration/flow, genetic drift/founder effect, mutation, genetic recombination, natural selection), and illustrates stabilising, directional, and disruptive selection."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fitness (Darwinian)",
+              "definition": "According to Darwin, fitness refers ultimately and only to reproductive fitness; it is the end result of the ability to adapt and get selected by nature.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Saltation",
+              "definition": "Single step large mutation causing speciation, proposed by Hugo deVries.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Hardy-Weinberg Equilibrium (Genetic Equilibrium)",
+              "definition": "The principle stating that allele frequencies in a population are stable and constant from generation to generation, keeping the gene pool constant (p² + 2pq + q² = 1).",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Gene Flow",
+              "definition": "Change in gene frequencies occurring when gene migration (movement of a section of population adding alleles to the new population and losing them from the old) happens multiple times.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Genetic Drift",
+              "definition": "Change in gene/allele frequency occurring by chance in a population.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Founder Effect",
+              "definition": "A phenomenon where the change in allele frequency in a drifted sample of population is so different that it becomes a different species, making the original drifted population the founders.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Darwin's term 'fitness' means physical strength or longevity.",
+              "correction": "In NCERT, Darwinian fitness refers ultimately and only to reproductive fitness — leaving more progeny in a given environment.",
+              "pdf_page": 4
+            },
+            {
+              "misconception": "Natural selection creates new variations or mutations on demand.",
+              "correction": "Variations/mutations must pre-exist and be heritable; natural selection only acts on existing heritable variations to favour better-adapted individuals.",
+              "pdf_page": 9
+            },
+            {
+              "misconception": "In Hardy-Weinberg equation p² + 2pq + q² = 1, p² represents the frequency of allele A.",
+              "correction": "p and q are allele frequencies (of A and a), whereas p², 2pq, and q² are genotype frequencies (of AA, Aa, and aa individuals respectively).",
+              "pdf_page": 12
+            },
+            {
+              "misconception": "Genetic drift and gene flow are the same process.",
+              "correction": "Gene migration/gene flow occurs due to physical movement of individuals between populations multiple times, whereas genetic drift is a random change in allele frequency occurring purely by chance.",
+              "pdf_page": 12
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 6.7",
+              "pdf_page": 12,
+              "exact_heading": "6.7 HARDY-WEINBERG PRINCIPLE",
+              "problem": "In a population in Hardy-Weinberg equilibrium, the frequency of allele A is 0.6 and allele a is 0.4. Calculate the frequencies of homozygous dominant (AA), heterozygous (Aa), and homozygous recessive (aa) individuals, and verify genetic equilibrium.",
+              "given": "p = frequency of allele A = 0.6; q = frequency of allele a = 0.4.",
+              "formula": "(p + q)² = p² + 2pq + q² = 1",
+              "substitution": "p² = (0.6)²; 2pq = 2 × 0.6 × 0.4; q² = (0.4)²",
+              "calculation": "1. AA frequency (p²) = 0.6 × 0.6 = 0.36. 2. Aa frequency (2pq) = 2 × 0.6 × 0.4 = 0.48. 3. aa frequency (q²) = 0.4 × 0.4 = 0.16. 4. Sum = 0.36 + 0.48 + 0.16 = 1.00.",
+              "finalAnswer": "AA = 0.36 (36%), Aa = 0.48 (48%), aa = 0.16 (16%); total = 1.00.",
+              "unit": "Dimensionless frequency (proportion)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Think of a Punnett-style probability grid with sides p = 0.6 and q = 0.4 yielding areas p², pq, pq, and q²."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 6.7",
+              "pdf_page": 12,
+              "exact_heading": "6.7 HARDY-WEINBERG PRINCIPLE",
+              "problem": "In a diploid population of 1000 individuals in Hardy-Weinberg equilibrium, 160 individuals show the homozygous recessive phenotype (aa). Find the frequencies of alleles a and A, and the number of heterozygous (Aa) individuals.",
+              "given": "Total population N = 1000; homozygous recessive individuals (aa) = 160.",
+              "formula": "q² = (Number of aa individuals) ÷ N; p + q = 1; Heterozygotes = 2pq × N",
+              "substitution": "q² = 160 ÷ 1000 = 0.16",
+              "calculation": "1. q = √0.16 = 0.4. 2. p = 1 − q = 1 − 0.4 = 0.6. 3. Heterozygous frequency 2pq = 2 × 0.6 × 0.4 = 0.48. 4. Number of Aa individuals = 0.48 × 1000 = 480.",
+              "finalAnswer": "q = 0.4, p = 0.6, and number of heterozygous (Aa) individuals = 480.",
+              "unit": "Individuals / dimensionless frequency",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Always extract q first from q² (homozygous recessive), because dominant phenotypes mix AA and Aa."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Exercise Q1",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "Explain antibiotic resistance observed in bacteria in light of Darwinian selection theory.",
+              "given": "A bacterial population exposed to an antibiotic medium where most bacteria die, but a few survive and multiply rapidly (Sections 6.3 & 6.5).",
+              "formula": "Pre-existing heritable variation + Environmental change (antibiotic) → Differential survival (natural selection) → Resistant population",
+              "substitution": "Colony A (antibiotic-sensitive) contains rare pre-existing variant B (antibiotic-resistant) due to built-in genetic variation.",
+              "calculation": "1. Bacterial populations have built-in genetic variation in metabolic/resistance traits. 2. When an antibiotic is introduced, sensitive bacteria die while variants better adapted to survive under the new condition (resistant bacteria) survive. 3. Due to short bacterial generation time, these survivors multiply rapidly, outgrow others, and establish an antibiotic-resistant population within days or months.",
+              "finalAnswer": "Antibiotic resistance arises because pre-existing resistant bacterial variants survive antibiotic selection and rapidly multiply to form a new resistant population.",
+              "unit": "Evolutionary explanation",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Section 6.5 bacterial colony A → medium change → variant B outgrows others within days."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Attempt giving a clear definition of the term species (NCERT Exercise Q3).",
+              "answer": "In evolutionary biology, a species is a group of closely related, morphologically and genetically similar organisms that can interbreed among themselves to produce fertile offspring and remain reproductively isolated from other such groups.",
+              "pdf_page": 17,
+              "marks": 2
+            },
+            {
+              "question": "Distinguish between stabilising, directional, and disruptive natural selection with reference to Figure 6.8.",
+              "answer": "In stabilising selection, more individuals acquire the mean character value and the peak gets higher and narrower. In directional selection, more individuals acquire a value other than the mean, shifting the peak in one direction. In disruptive selection, more individuals acquire peripheral character values at both ends of the distribution curve, forming two peaks.",
+              "pdf_page": 11,
+              "marks": 3
+            },
+            {
+              "question": "Why does evolution occur within days in microbes like bacteria, whereas it takes millions of years in fish or fowl?",
+              "answer": "The rate of appearance of new forms is linked to the life cycle or life span of the organism. Microbes divide rapidly and multiply into millions within hours, whereas fish and fowl have life spans measured in years.",
+              "pdf_page": 9,
+              "marks": 2
+            },
+            {
+              "question": "List the five factors known to affect Hardy-Weinberg equilibrium and explain how founder effect is related to genetic drift.",
+              "answer": "The five factors are gene migration (gene flow), genetic drift, mutation, genetic recombination, and natural selection. When allele frequency change occurs by chance (genetic drift) and is so extreme in a new sample of population that they become a different species, the original drifted population becomes founders and this is called the founder effect.",
+              "pdf_page": 12,
+              "marks": 3
+            }
+          ],
+          "success_criteria": [
+            "Compare Darwinism, Lamarckism, and Hugo deVries' mutation theory (saltation) accurately.",
+            "Solve any Hardy-Weinberg numerical (finding p, q, p², 2pq, q², and individual counts) without confusing allele and genotype frequencies.",
+            "Name all 5 factors disturbing Hardy-Weinberg equilibrium and define founder effect.",
+            "Sketch and interpret the three natural selection curves: stabilising, directional, and disruptive."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of a busy WhatsApp family group chat where people keep joining, leaving, and changing phone numbers, yet the total group headcount remains locked at exactly 100 members. That balanced gene pool equilibrium is the Hardy-Weinberg law in action!",
+            "simple_rule_of_thumb": "Allele and genotype frequencies stay constant across generations unless evolutionary pressures disturb the balance.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two key concepts of Darwinian Theory of Evolution: Branching descent and Natural selection.",
+              "diagram_title": "Darwinian Tree Branching",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Common Ancestor\"] --> B[\"Species 1\"]\nA --> C[\"Species 2\"]\nC --> D[\"Species 2A\"]\nC --> E[\"Species 2B Survival of Fittest\"]",
+              "what_to_explain": "Species branch out from common ancestors like tree limbs, and nature prunes off unfit branches.",
+              "timing_and_cue": "Step 1: Draw branching tree trunk on board.",
+              "easy_analogy": "Like a family tree splitting into cousins, aunts, and grandchildren over generations.",
+              "search_image_query": "darwins evolutionary tree branching descent",
+              "search_video_query": "animated short video natural selection branching descent"
+            },
+            {
+              "concept_title": "Fitness according to Darwin refers ultimately and only to reproductive fitness; rate of appearance of new forms is linked to life cycle or life span (e.g., fast-dividing bacteria evolve within days vs fish/fowl in millions of years).",
+              "diagram_title": "Reproductive Fitness & Generation Time",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Exponential population growth curves comparing fast bacteria vs slow elephants.",
+              "what_to_explain": "Organisms that produce more surviving offspring pass on their genes faster, speeding up evolutionary adaptation.",
+              "timing_and_cue": "Step 1: Plot steep bacterial growth curve against flat animal curve.",
+              "easy_analogy": "Like compound interest compounding daily in a bank account versus yearly fixed deposits.",
+              "search_image_query": "reproductive fitness evolutionary adaptation graph",
+              "search_video_query": "animated short video bacterial generation time evolution"
+            },
+            {
+              "concept_title": "Thomas Malthus' work on populations influenced Darwin: resources are limited while populations grow exponentially if reproduction is maximal, creating competition for resources.",
+              "diagram_title": "Malthusian Population Trap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Exponential population curve crossing linear food resource line.",
+              "what_to_explain": "Population numbers skyrocket exponentially, but food supplies grow only arithmetically, leading to fierce survival struggles.",
+              "timing_and_cue": "Step 1: Draw intersection point where population exceeds food line.",
+              "easy_analogy": "Like 50 guests arriving at a wedding buffet meant for only 20 people resulting in a mad scramble.",
+              "search_image_query": "malthusian population growth curve resources",
+              "search_video_query": "animated short video malthus theory of population"
+            },
+            {
+              "concept_title": "Lamarck (French naturalist) proposed evolution driven by use and disuse of organs and inheritance of acquired characters (e.g., elongation of giraffe necks); this conjecture is no longer believed.",
+              "diagram_title": "Lamarckian Giraffe Neck Stretch",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Giraffe Stretches Neck for High Leaves\"] --> B[\"Neck Lengthens During Lifetime\"]\nB --> C[\"Long Neck Passed to Baby Giraffe (Disproven)\"]",
+              "what_to_explain": "Lamarck wrongly believed that if you exercise hard or stretch your body, your children will be born with those exact physical gains.",
+              "timing_and_cue": "Step 1: Draw giraffe stretching neck upward toward tree leaves.",
+              "easy_analogy": "Like a bodybuilder father expecting his newborn baby to already have six-pack abs at birth.",
+              "search_image_query": "lamarck giraffe neck inheritance of acquired characters",
+              "search_video_query": "animated short video lamarckism vs darwinism"
+            },
+            {
+              "concept_title": "Hugo deVries (working on evening primrose) proposed mutations cause evolution and speciation in a single step, calling it saltation (single step large mutation).",
+              "diagram_title": "Hugo deVries Saltation Model",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Normal Evening Primrose\"] --> B[\"Sudden Large Mutation Saltation\"]\nB --> C[\"Brand New Species Born Instantly\"]",
+              "what_to_explain": "Unlike Darwin's slow gradual changes, deVries believed new species popped up overnight via massive genetic jumps.",
+              "timing_and_cue": "Step 1: Draw single big step jump arrow on board.",
+              "easy_analogy": "Like teleporting straight to the 10th floor in an elevator instead of climbing step-by-step stairs.",
+              "search_image_query": "hugo devries mutation theory saltation",
+              "search_video_query": "animated short video Hugo de vries mutation theory"
+            },
+            {
+              "concept_title": "Darwinian variations are small and directional (gradual evolution), whereas deVries' mutations are random and directionless.",
+              "diagram_title": "Gradualism vs Saltation Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Feature, Darwinian Variations, Hugo deVries Mutations; rows for Pace (Gradual slow steps, Sudden single-step jump), Direction (Directional selection, Random & directionless), Role in Evolution (Primary engine of adaptation, Source of speciation saltation).",
+              "what_to_explain": "Darwin saw evolution as climbing a gentle hill step-by-step, while deVries saw it as jumping across cliffs.",
+              "timing_and_cue": "Step 1: Compare ramp staircase versus cliff jump drawing.",
+              "easy_analogy": "Like eroding a rock statue slowly with water drops versus smashing it instantly with a hammer.",
+              "search_image_query": "darwin gradualism vs devries mutation theory table",
+              "search_video_query": "animated short video gradualism and mutation theory"
+            },
+            {
+              "concept_title": "Hardy-Weinberg Principle: allele frequencies in a population are stable and constant from generation to generation; the gene pool remains constant (genetic equilibrium), and p + q = 1.",
+              "diagram_title": "Hardy Weinberg Gene Pool Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Gene Pool Alleles p and q\"]\nB[\"No Mutation & No Migration\"]\nC[\"Equilibrium Maintained p + q = 1\"]\nA --> C\nB --> C",
+              "what_to_explain": "As long as no outside forces disturb the population, allele frequencies remain locked and balanced forever.",
+              "timing_and_cue": "Step 1: Write equation p + q = 1 prominently on board.",
+              "easy_analogy": "Like a closed savings bank locker where money neither enters nor leaves, keeping the total balance unchanged.",
+              "search_image_query": "hardy weinberg equilibrium gene pool frequency",
+              "search_video_query": "animated short video hardy weinberg principle explained"
+            },
+            {
+              "concept_title": "Binomial expansion for diploid genotype frequencies: p² + 2pq + q² = 1, where p² = frequency of AA, 2pq = frequency of Aa, and q² = frequency of aa.",
+              "diagram_title": "Genotype Frequency Equation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Genotype, Frequency Expression, Meaning; rows for Homozygous Dominant (p², AA frequency), Heterozygous (2pq, Aa frequency), Homozygous Recessive (q², aa frequency).",
+              "what_to_explain": "Squaring the allele frequencies p and q gives us the exact expected proportions of AA, Aa, and aa genotypes in the population.",
+              "timing_and_cue": "Step 1: Expand (p + q)² step-by-step on chalkboard.",
+              "easy_analogy": "Like tossing two coins and calculating heads-heads, tails-tails, and mixed combinations.",
+              "search_image_query": "hardy weinberg equation binomial expansion",
+              "search_video_query": "animated short video hardy weinberg equation math problem"
+            },
+            {
+              "concept_title": "Five factors affecting Hardy-Weinberg equilibrium: (1) Gene migration or gene flow, (2) Genetic drift, (3) Mutation, (4) Genetic recombination, and (5) Natural selection.",
+              "diagram_title": "Five Evolutionary Disturbing Forces",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Hardy Weinberg Equilibrium\"] --> B[\"1. Gene Flow\"]\nA --> C[\"2. Genetic Drift\"]\nA --> D[\"3. Mutation\"]\nA --> E[\"4. Recombination\"]\nA --> F[\"5. Natural Selection\"]",
+              "what_to_explain": "Whenever any of these five agents act on a population, the genetic equilibrium breaks and evolution occurs.",
+              "timing_and_cue": "Step 1: Draw 5 arrows branching out from equilibrium circle.",
+              "easy_analogy": "Like five external weights tipping a stable weighing scale out of balance.",
+              "search_image_query": "factors affecting hardy weinberg equilibrium",
+              "search_video_query": "animated short video 5 factors of evolution"
+            },
+            {
+              "concept_title": "Founder effect: when a drifted sample of population shows such a large change in allele frequency that it forms a different species, the original drifted population becomes founders.",
+              "diagram_title": "Founder Effect Bottleneck",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Large Diverse Population\"] --> B[\"Few Individuals Migrate & Isolate\"]\nB --> C[\"Founder Effect: New Drifted Allele Pool\"]",
+              "what_to_explain": "A handful of travelers landing on a remote island start a brand new population carrying only their personal subset of genes.",
+              "timing_and_cue": "Step 1: Show a few colored dots separating from a large group into an island.",
+              "easy_analogy": "Like packing only red shirts in your suitcase when moving to an island, making everyone on that island wear red.",
+              "search_image_query": "founder effect genetic drift diagram",
+              "search_video_query": "animated short video founder effect and genetic drift"
+            },
+            {
+              "concept_title": "Three modes of natural selection (Figure 6.8): Stabilising (more individuals acquire mean character value), Directional (peak shifts in one direction), and Disruptive (two peaks form at peripheral values).",
+              "diagram_title": "Modes of Natural Selection Curves",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Three bell curves showing Stabilising (taller narrow center), Directional (peak shifting right), and Disruptive (two separate peaks).",
+              "what_to_explain": "Nature can favor the average trait, push the population toward one extreme, or split it into two separate extremes.",
+              "timing_and_cue": "Step 1: Sketch the three bell curve shifts clearly on board.",
+              "easy_analogy": "Like selecting medium-sized mangoes (stabilising), only extra-sweet juicy mangoes (directional), or both tiny and huge mangoes while discarding medium ones (disruptive).",
+              "search_image_query": "stabilizing directional disruptive selection graphs",
+              "search_video_query": "animated short video types of natural selection"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Brief Account of Evolution and Origin and Evolution of Man",
+          "description": "Covers the geological timeline of plant and vertebrate evolution from 2000 mya to mammals (lobefins, Coelacanth, amphibians, reptiles, dinosaurs, continental drift) and the chronological human evolutionary lineage from Dryopithecus and Ramapithecus to modern Homo sapiens.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "2000 mya: first cellular forms of life appeared; some released O₂ via light-reaction-like water splitting.",
+            "500 mya: invertebrates formed and active; 350 mya: jawless fish evolved; 320 mya: sea weeds and few plants existed.",
+            "Plants were the first organisms to invade land; lobefins (stout, strong fins; Coelacanth caught in South Africa in 1938) evolved into first amphibians (~350 mya), ancestors of frogs and salamanders.",
+            "Amphibians evolved into reptiles (lay thick-shelled eggs that do not dry in sun); ~200 mya some land reptiles returned to water as fish-like reptiles (Ichthyosaurs).",
+            "Dinosaurs dominated land (largest: Tyrannosaurus rex, ~20 feet tall with dagger-like teeth) and suddenly disappeared ~65 mya; giant ferns (pteridophytes) formed coal deposits.",
+            "First mammals were shrew-like, viviparous, and more intelligent; continental drift caused North American fauna to override South American mammals, while Australian pouched mammals survived due to lack of competition.",
+            "~15 mya: Dryopithecus (more ape-like) and Ramapithecus (more man-like) existed; walked like gorillas and chimpanzees.",
+            "3–4 mya: man-like primates walked upright in eastern Africa (height ≤ 4 feet), fossils found in Ethiopia and Tanzania.",
+            "2 mya: Australopithecines lived in East African grasslands, hunted with stone weapons, essentially ate fruit.",
+            "Homo habilis: first human-like being (hominid), brain capacity 650–800 cc, probably did not eat meat.",
+            "Homo erectus: fossils discovered in Java (1891), ~1.5 mya, brain capacity ~900 cc, probably ate meat.",
+            "Neanderthal man: brain size 1400 cc, lived in near east and central Asia (1,00,000–40,000 years back), used hides and buried their dead.",
+            "Homo sapiens: arose in Africa, modern Homo sapiens arose during ice age (75,000–10,000 years ago); pre-historic cave art ~18,000 years ago (e.g., Bhimbetka rock shelter, Raisen district, Madhya Pradesh); agriculture ~10,000 years back."
+          ],
+          "subtopics": [
+            {
+              "section": "6.8",
+              "heading": "A Brief Account of Evolution",
+              "pdf_pages": [
+                12,
+                13,
+                14,
+                15
+              ],
+              "summary": "Traces major evolutionary milestones: first cellular forms (2000 mya), invertebrates (500 mya), jawless fish and lobefins/Coelacanth (350 mya), sea weeds/plants (320 mya), amphibians to reptiles, Ichthyosaurs (200 mya), extinction of dinosaurs (65 mya), rise of viviparous mammals, and effects of continental drift on South American vs Australian mammals."
+            },
+            {
+              "section": "6.9",
+              "heading": "Origin and Evolution of Man",
+              "pdf_pages": [
+                15,
+                16
+              ],
+              "summary": "Chronicles primate to human evolution: Dryopithecus and Ramapithecus (15 mya), upright eastern African hominids (3–4 mya), Australopithecines (2 mya), Homo habilis (650–800 cc), Homo erectus (1.5 mya, 900 cc), Neanderthal man (1400 cc, 1,00,000–40,000 years ago), and modern Homo sapiens (ice age, Bhimbetka cave art 18,000 years ago, agriculture 10,000 years ago)."
+            }
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lobefins (Coelacanth)",
+              "definition": "Fish with stout and strong fins that could move on land and go back to water (~350 mya); they evolved into the first amphibians.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Ichthyosaurs",
+              "definition": "Fish-like reptiles that evolved around 200 mya when some land reptiles went back into water.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Homo habilis",
+              "definition": "The first human-like being (hominid) with a brain capacity between 650–800 cc, which probably did not eat meat.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Homo erectus",
+              "definition": "Human ancestor (~1.5 mya, fossils discovered in Java in 1891) with a large brain around 900 cc that probably ate meat.",
+              "si_units": "N/A"
+            },
+            {
+              "concept": "Neanderthal Man",
+              "definition": "Human ancestor with a brain size of 1400 cc that lived in near east and central Asia between 1,00,000–40,000 years back, used hides to protect the body, and buried their dead.",
+              "si_units": "N/A"
+            }
+          ],
+          "common_misconceptions": [
+            {
+              "misconception": "Animals were the first organisms to invade land.",
+              "correction": "Plants were the first organisms that invaded land; they were already widespread on land when animals invaded land.",
+              "pdf_page": 13
+            },
+            {
+              "misconception": "Dryopithecus was more man-like and Ramapithecus was more ape-like.",
+              "correction": "Ramapithecus was more man-like while Dryopithecus was more ape-like.",
+              "pdf_page": 15
+            },
+            {
+              "misconception": "Homo habilis ate meat while Homo erectus was strictly herbivorous.",
+              "correction": "Homo habilis probably did not eat meat, whereas Homo erectus probably ate meat.",
+              "pdf_page": 15
+            },
+            {
+              "misconception": "Human evolution is a textbook example of adaptive radiation.",
+              "correction": "Human evolution is linear/branching progressive evolution of brain capacity, bipedalism, and language from common primate ancestors in Africa rather than adaptive radiation into multiple divergent species occupying varied habitats (NCERT Exercise Q9).",
+              "pdf_page": 17
+            }
+          ],
+          "worked_examples": [
+            {
+              "source": "NCERT Class 12 Biology, Section 6.9, Exercise Q4",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "Trace the various components of human evolution (brain size and function, skeletal structure, dietary preference, and cultural milestones).",
+              "given": "NCERT Section 6.9 timeline from 15 mya (Dryopithecus/Ramapithecus) to 10,000 years ago (Homo sapiens agriculture).",
+              "formula": "Dryopithecus/Ramapithecus (15 mya) → Australopithecines (2 mya) → Homo habilis (650–800 cc) → Homo erectus (900 cc) → Neanderthal man (1400 cc) → Homo sapiens",
+              "substitution": "Compare cranial capacity, posture/locomotion, diet, and cultural behaviour at each stage.",
+              "calculation": "1. Brain size & function: 650–800 cc (H. habilis) → 900 cc (H. erectus) → 1400 cc (Neanderthal) → parallel evolution of human brain, language skills, and self-consciousness in H. sapiens. 2. Skeletal structure: Dryopithecus/Ramapithecus walked like gorillas/chimpanzees → 3–4 mya upright bipedal walking (≤4 ft) in eastern Africa. 3. Dietary preference: Australopithecines hunted with stone weapons but essentially ate fruit → H. habilis probably did not eat meat → H. erectus probably ate meat. 4. Cultural milestones: Neanderthals used hides and buried dead → H. sapiens developed cave art (~18,000 years ago, Bhimbetka) and agriculture (~10,000 years ago).",
+              "finalAnswer": "Human evolution shows progressive increase in cranial capacity (650 cc to 1400 cc), shift to upright bipedal posture, dietary shift to meat-eating, and emergence of language, art, and agriculture.",
+              "unit": "Chronological evolutionary sequence",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 6.11: Skull comparison showing baby chimpanzee skull resembles adult human skull more than adult chimpanzee skull."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 6.9, Exercise Q9",
+              "pdf_page": 17,
+              "exact_heading": "EXERCISES",
+              "problem": "Can we call human evolution as adaptive radiation? Justify your answer.",
+              "given": "Definition of adaptive radiation (Section 6.4) and human evolutionary history (Section 6.9).",
+              "formula": "Adaptive radiation = single ancestral stock diversifying into multiple distinct species adapted to different habitats in a geographical area",
+              "substitution": "Human evolution = sequential/parallel evolution of hominid stages (Australopithecines → Homo habilis → Homo erectus → Homo sapiens) leading to one extant species (Homo sapiens) with increased brain size and language.",
+              "calculation": "1. Adaptive radiation produces multiple co-existing species specialised for different ecological niches (e.g., Darwin's finches with varied beaks). 2. In contrast, human evolution is marked by progressive anatomical, cranial, and behavioural evolution (bipedalism, brain expansion, tool use, language) culminating in a single modern species, Homo sapiens, that migrated across continents.",
+              "finalAnswer": "No, human evolution cannot be called adaptive radiation; it represents progressive evolution of hominid traits (brain size, bipedalism, language) rather than diversification into multiple niche-specialised species.",
+              "unit": "Conceptual justification",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Contrast Figure 6.5/6.6 (radiating arrows to many species) with Section 6.9 (sequential hominid stages)."
+              }
+            },
+            {
+              "source": "NCERT Class 12 Biology, Section 6.8 & Figure 6.10, Exercise Q10",
+              "pdf_page": 14,
+              "exact_heading": "6.8 A BRIEF ACCOUNT OF EVOLUTION",
+              "problem": "Trace the vertebrate evolutionary lineage from lobefins to mammals and birds as presented in NCERT Section 6.8 and Figure 6.10.",
+              "given": "Geological history of vertebrates (Figure 6.10) and NCERT text (PDF pages 13–15).",
+              "formula": "Jawless fish → Lobefins (Coelacanth) → Amphibians → Early Reptiles → Synapsids & Sauropsids",
+              "substitution": "Synapsids → Pelycosaurs → Therapsids → Mammals; Sauropsids → Thecodonts → Dinosaurs/Birds/Crocodiles/Turtles/Lizards/Snakes.",
+              "calculation": "1. ~350 mya: Jawless fish and lobefins (Coelacanth) evolved; lobefins gave rise to first amphibians. 2. Amphibians evolved into early reptiles laying thick-shelled eggs. 3. Early reptiles diverged into Synapsids (leading via Pelycosaurs and Therapsids to mammals) and Sauropsids (leading via Thecodonts to dinosaurs, birds, crocodiles, and modern reptiles).",
+              "finalAnswer": "Vertebrates evolved from lobefins to amphibians and early reptiles, which diverged into Synapsids (giving rise to mammals) and Sauropsids (giving rise to dinosaurs, birds, and modern reptiles).",
+              "unit": "Phylogenetic sequence",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Figure 6.10: Early reptiles branching left to Sauropsids (turtles, lizards, snakes, crocodiles, birds, extinct dinosaurs) and right to Synapsids (Pelycosaurs → Therapsids → Mammals)."
+              }
+            }
+          ],
+          "concept_questions": [
+            {
+              "question": "Explain how continental drift affected the survival of mammals in South America versus Australia.",
+              "answer": "When South America joined North America due to continental drift, native South American mammals (resembling horse, hippopotamus, bear, rabbit) were overridden by North American fauna. Conversely, due to the same continental drift, pouched mammals (marsupials) of Australia survived because of lack of competition from any other mammal.",
+              "pdf_page": 15,
+              "marks": 3
+            },
+            {
+              "question": "Why are reptiles considered more successful on land than amphibians, and what happened to giant ferns and dinosaurs?",
+              "answer": "Reptiles lay thick-shelled eggs that do not dry up in the sun, unlike amphibian eggs. Giant ferns (pteridophytes) fell slowly to form coal deposits. Dinosaurs (such as Tyrannosaurus rex) suddenly disappeared around 65 mya, possibly due to climatic changes or evolution into birds.",
+              "pdf_page": 14,
+              "marks": 3
+            },
+            {
+              "question": "Mention the key evolutionary significance of Coelacanth (lobefins) caught in South Africa in 1938.",
+              "answer": "Coelacanth was thought to be extinct until caught in South Africa in 1938. These lobefin fishes had stout and strong fins that allowed them to move on land and return to water (~350 mya), and they evolved into the first amphibians.",
+              "pdf_page": 13,
+              "marks": 2
+            },
+            {
+              "question": "What does Figure 6.11 reveal about the skull of a baby chimpanzee compared to an adult chimpanzee and an adult modern human?",
+              "answer": "Figure 6.11 shows that the skull of a baby chimpanzee is more like an adult human skull than an adult chimpanzee skull.",
+              "pdf_page": 16,
+              "marks": 1
+            }
+          ],
+          "success_criteria": [
+            "Recall all key geological dates in Section 6.8: 2000 mya, 500 mya, 350 mya, 320 mya, 200 mya, and 65 mya.",
+            "Trace plant evolution (Chlorophyte → Tracheophyte → Rhynia-type → Psilophyton → Progymnosperms/Seed ferns → Angiosperms) and vertebrate branching (Synapsids vs Sauropsids).",
+            "State the exact chronological order, cranial capacities, and distinguishing features of every hominid from Dryopithecus to Homo sapiens.",
+            "Explain why Bhimbetka cave art (18,000 years ago) and agriculture (10,000 years ago) mark the transition to human civilisations."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine binge-watching a historical time-travel epic series where Earth starts as a barren volcanic wasteland, builds up lush dinosaur parks, and finally stars smart human cave artists painting on rock walls. That is our magnificent evolutionary saga!",
+            "simple_rule_of_thumb": "Life evolved progressively from water microbes and fish into land reptiles, mammals, and eventually upright human tool-makers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "2000 mya: first cellular forms of life appeared; some released O₂ via light-reaction-like water splitting.",
+              "diagram_title": "Oxygenic Photosynthesis Dawn",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"First Cellular Forms 2000 mya\"] --> B[\"Water Splitting Light Reaction\"]\nB --> C[\"Oxygen Released into Atmosphere\"]",
+              "what_to_explain": "Early single cells learned to split water using sunlight, pumping free oxygen into the skies for the first time.",
+              "timing_and_cue": "Step 1: Draw oxygen bubbles emerging from microscopic aquatic cells.",
+              "easy_analogy": "Like opening oxygen gas cylinders in a sealed spaceship to make the air breathable.",
+              "search_image_query": "first cellular life oxygenic photosynthesis",
+              "search_video_query": "animated short video origin of oxygen on earth"
+            },
+            {
+              "concept_title": "500 mya: invertebrates formed and active; 350 mya: jawless fish evolved; 320 mya: sea weeds and few plants existed.",
+              "diagram_title": "Paleozoic Marine Timeline",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Time Period, Key Life Form, Evolutionary Milestone; rows for 500 mya (Invertebrates, Marine dominance), 350 mya (Jawless Fish, First vertebrate skeletons), 320 mya (Seaweeds & Plants, Invasion of damp shores).",
+              "what_to_explain": "Oceans swarmed first with shell-fish invertebrates before the very first jawless swimming fish appeared.",
+              "timing_and_cue": "Step 1: List timeline milestones descending on board.",
+              "easy_analogy": "Like building the ground floor foundation of a skyscraper before adding upper balconies.",
+              "search_image_query": "paleozoic era marine invertebrates fish evolution",
+              "search_video_query": "animated short video timeline of marine life evolution"
+            },
+            {
+              "concept_title": "Plants were the first organisms to invade land; lobefins (stout, strong fins; Coelacanth caught in South Africa in 1938) evolved into first amphibians (~350 mya), ancestors of frogs and salamanders.",
+              "diagram_title": "Lobefin Fish to Amphibian Transition",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "anatomy",
+              "what_to_make": "Fossil skeleton of lobe-finned fish showing stout muscular fins transitioning into walking legs.",
+              "what_to_explain": "Strong-finned fish used their fleshy fins to crawl across muddy puddles onto dry land, becoming the first amphibians.",
+              "timing_and_cue": "Step 1: Point to muscular fin structure in coelacanth skeleton.",
+              "easy_analogy": "Like attaching wheels to a boat so it can drive out of water onto a sandy beach.",
+              "search_image_query": "coelacanth lobe finned fish skeleton",
+              "search_video_query": "animated short video fish to amphibian transition coelacanth"
+            },
+            {
+              "concept_title": "Amphibians evolved into reptiles (lay thick-shelled eggs that do not dry in sun); ~200 mya some land reptiles returned to water as fish-like reptiles (Ichthyosaurs).",
+              "diagram_title": "Amphibian to Reptile Hard-Shelled Egg",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Amphibians Lay Jelly Eggs in Water\"] --> B[\"Evolution of Thick-Shelled Amniotic Egg\"]\nB --> C[\"Reptiles Conquer Dry Land\"]",
+              "what_to_explain": "Reptiles invented waterproof leathery eggs, freeing themselves from needing ponds to breed.",
+              "timing_and_cue": "Step 1: Draw egg shell protecting embryo from dry air.",
+              "easy_analogy": "Like packing water bottles inside a waterproof lunchbox so you can hike across hot deserts.",
+              "search_image_query": "amniotic egg reptile evolution diagram",
+              "search_video_query": "animated short video evolution of reptiles and amniotic eggs"
+            },
+            {
+              "concept_title": "Dinosaurs dominated land (largest: Tyrannosaurus rex, ~20 feet tall with dagger-like teeth) and suddenly disappeared ~65 mya; giant ferns (pteridophytes) formed coal deposits.",
+              "diagram_title": "Mesozoic Dinosaur Era & Extinction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Dinosaurs Rule Mesozoic Era\"] --> B[\"Asteroid Impact & Climate Shift 65 mya\"]\nB --> C[\"Sudden Mass Extinction of Dinosaurs\"]",
+              "what_to_explain": "After ruling Earth for millions of years, giant dinosaurs vanished overnight due to a catastrophic asteroid strike.",
+              "timing_and_cue": "Step 1: Sketch meteorite impact crashing down on earth.",
+              "easy_analogy": "Like hitting a sudden emergency reset button on a giant arcade video game.",
+              "search_image_query": "dinosaur extinction asteroid impact 65 mya",
+              "search_video_query": "animated short video dinosaur extinction asteroid"
+            },
+            {
+              "concept_title": "First mammals were shrew-like, viviparous, and more intelligent; continental drift caused North American fauna to override South American mammals, while Australian pouched mammals survived due to lack of competition.",
+              "diagram_title": "Continental Drift & Mammalian Survival",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "map",
+              "what_to_make": "Continental drift map showing Australia breaking away and isolating marsupial mammals.",
+              "what_to_explain": "Because Australia drifted away early, its unique pouched kangaroos and koalas were protected from superior placental predators.",
+              "timing_and_cue": "Step 1: Point to isolated Australia landmass on tectonic map.",
+              "easy_analogy": "Like an isolated island fortress keeping its ancient royal treasures safe from invaders.",
+              "search_image_query": "continental drift marsupial distribution map",
+              "search_video_query": "animated short video continental drift and evolution"
+            },
+            {
+              "concept_title": "~15 mya: Dryopithecus (more ape-like) and Ramapithecus (more man-like) existed; walked like gorillas and chimpanzees.",
+              "diagram_title": "Dryopithecus vs Ramapithecus",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Hominoid, Physical Traits, Locomotion; rows for Dryopithecus (Ape-like, hairy, knuckle-walking, ate soft fruit), Ramapithecus (Man-like teeth and jaw, upright posture hints).",
+              "what_to_explain": "These ancient primate cousins walked on all fours like gorillas, but held the earliest seeds of human facial features.",
+              "timing_and_cue": "Step 1: Contrast ape posture with human-like jaw fragments.",
+              "easy_analogy": "Like two brothers starting out in the same family business before taking totally different career paths.",
+              "search_image_query": "dryopithecus and ramapithecus fossils skull",
+              "search_video_query": "animated short video human evolution dryopithecus ramapithecus"
+            },
+            {
+              "concept_title": "3–4 mya: man-like primates walked upright in eastern Africa (height ≤ 4 feet), fossils found in Ethiopia and Tanzania.",
+              "diagram_title": "Early Australopithecine Bipedalism",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "anatomy",
+              "what_to_make": "Skeleton illustration of Australopithecus walking upright with hip bone adaptation for bipedalism.",
+              "what_to_explain": "Standing up on two feet freed their hands to carry tools and scan grasslands over tall savannah grass.",
+              "timing_and_cue": "Step 1: Highlight pelvis and upright spinal curve on skeleton.",
+              "easy_analogy": "Like a toddler standing up on two legs for the first time to reach cookies on the kitchen counter.",
+              "search_image_query": "australopithecus afarensis skeleton bipedalism",
+              "search_video_query": "animated short video early hominid bipedal walking"
+            },
+            {
+              "concept_title": "2 mya: Australopithecines lived in East African grasslands, hunted with stone weapons, essentially ate fruit.",
+              "diagram_title": "Australopithecine Lifestyle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"East African Grasslands\"] --> B[\"Stone Tool Usage & Foraging\"]\nB --> C[\"Fruit Diet & Scavenging\"]",
+              "what_to_explain": "They lived right on the open African savannah, using crude stone flakes to crack open food and defend themselves.",
+              "timing_and_cue": "Step 1: Sketch primitive stone hand-axe next to fruit basket.",
+              "easy_analogy": "Like camping outdoors in a jungle and using sharpened stones to peel wild fruits.",
+              "search_image_query": "australopithecus lifestyle stone tools",
+              "search_video_query": "animated short video australopithecines life and tools"
+            },
+            {
+              "concept_title": "Homo habilis: first human-like being (hominid), brain capacity 650–800 cc, probably did not eat meat.",
+              "diagram_title": "Homo habilis Brain & Skull",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns for Species, Brain Capacity cc, Diet & Behavior; rows for Homo habilis (650-800 cc, Tool maker, vegetarian/fruit eater), Australopithecus (400-500 cc, Primate ancestor).",
+              "what_to_explain": "Homo habilis earned the name 'handy man' because their brain size jumped noticeably and they crafted smart stone tools.",
+              "timing_and_cue": "Step 1: Write brain capacity numbers 650-800 cc on board.",
+              "easy_analogy": "Like upgrading from a basic mobile phone to a smart device with more memory capacity.",
+              "search_image_query": "homo habilis skull and brain capacity",
+              "search_video_query": "animated short video homo habilis handy man"
+            },
+            {
+              "concept_title": "Homo erectus: fossils discovered in Java (1891), ~1.5 mya, brain capacity ~900 cc, probably ate meat.",
+              "diagram_title": "Homo erectus Java Man",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "anatomy",
+              "what_to_make": "Fossil skull reconstruction of Java Man showing heavy brow ridges and 900 cc cranium.",
+              "what_to_explain": "Homo erectus expanded their diet to include meat hunting, spreading out of Africa into Asia.",
+              "timing_and_cue": "Step 1: Point to prominent brow ridge on skull diagram.",
+              "easy_analogy": "Like early explorers packing protein rations for long distance treks across continents.",
+              "search_image_query": "homo erectus java man skull reconstruction",
+              "search_video_query": "animated short video homo erectus evolution"
+            },
+            {
+              "concept_title": "Neanderthal man: brain size 1400 cc, lived in near east and central Asia (1,00,000–40,000 years back), used hides and buried their dead.",
+              "diagram_title": "Neanderthal Culture & Burial",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Neanderthal 1400 cc Brain\"]\nB[\"Animal Skin Clothing\"]\nC[\"Ritual Burial of Dead\"]\nA --> B\nA --> C",
+              "what_to_explain": "With massive brains matching our own, Neanderthals stitched warm clothing from animal hides and buried their loved ones with rituals.",
+              "timing_and_cue": "Step 1: Sketch cave burial site with stone tools and flower offerings.",
+              "easy_analogy": "Like wearing heavy winter thermal jackets and holding respectful memorial services in cold climates.",
+              "search_image_query": "neanderthal man reconstruction burial site",
+              "search_video_query": "animated short video neanderthal lifestyle and culture"
+            },
+            {
+              "concept_title": "Homo sapiens: arose in Africa, modern Homo sapiens arose during ice age (75,000–10,000 years ago); pre-historic cave art ~18,000 years ago (e.g., Bhimbetka rock shelter, Raisen district, Madhya Pradesh); agriculture ~10,000 years back.",
+              "diagram_title": "Modern Human Culture & Bhimbetka Art",
+              "preferred_tool": "search_and_show_image",
+              "diagram_type": "art",
+              "what_to_make": "Photograph or sketch of Bhimbetka rock shelter prehistoric cave paintings in Madhya Pradesh.",
+              "what_to_explain": "Modern humans expressed deep artistic thoughts on cave walls and started farming crops 10,000 years ago.",
+              "timing_and_cue": "Step 1: Show image of Bhimbetka rock art paintings.",
+              "easy_analogy": "Like children drawing creative paintings on bedroom walls and starting community kitchen garden projects.",
+              "search_image_query": "bhimbetka rock shelter cave paintings madhya pradesh",
+              "search_video_query": "animated short video modern homo sapiens cave art bhimbetka"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

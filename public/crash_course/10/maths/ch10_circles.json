@@ -124,7 +124,8 @@
               "Infinitely many total tangents"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\n  A[\"Class 10 Circles\"] --> B[\"Session 1: Tangents & Theorem 10.1\"]\n  A --> C[\"Session 2: Theorem 10.2 & Proofs\"]\n  B --> B1[\"Secant vs Tangent\"]\n  B --> B2[\"Theorem 10.1: OP perpendicular to XY\"]\n  B --> B3[\"Concentric-Chord & Pythagoras\"]\n  C --> C1[\"Theorem 10.2: PQ = PR\"]\n  C --> C2[\"Angle Identities & Examples\"]\n  C --> C3[\"Circumscribed Polygons & Q8-Q13\"]"
       },
       "modules": [
         {
@@ -210,14 +211,89 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Secant vs Tangent & Point of Contact",
+              "diagram_title": "Line-Circle Intersection Positions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Line and Circle Positions\"] --> B[\"Non-Intersecting Line\"]\n  A --> C[\"Secant (Intersects at 2 Points)\"]\n  A --> D[\"Tangent (Intersects at Exactly 1 Point)\"]\n  D --> E[\"Point of Contact\"]",
+              "what_to_explain": "Notice how the secant cuts right through the circle at two points, whereas the tangent just brushes the outer boundary at one single point of contact.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a sword slicing through an apple (secant) versus a razor resting gently on a balloon without popping it (tangent).",
+              "search_image_query": "circle secant tangent line geometry",
+              "search_video_query": "animated short video secant and tangent of circle"
+            },
+            {
               "concept_title": "Theorem 10.1 Proof (OP ⊥ XY)",
               "preferred_tool": "draw_shape",
               "search_image_query": "tangent perpendicular to radius theorem 10.1 diagram",
               "search_video_query": "theorem 10.1 circles class 10 proof",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 10.5: circle with centre O, bottom tangent XY touching at P, solid radius OP with 90° marker, and dashed line OQ to external point Q on XY illustrating OQ > OP."
+              "what_to_make": "Draw Fig. 10.5: circle with centre O, bottom tangent XY touching at P, solid radius OP with 90° marker, and dashed line OQ to external point Q on XY illustrating OQ > OP.",
+              "diagram_title": "Theorem 10.1 Perpendicular Radius",
+              "what_to_explain": "Because every other point Q on the tangent lies outside the circle, the radius OP is always shorter than OQ, making OP the shortest distance and thus perpendicular to XY.",
+              "timing_and_cue": "Step 2: Trace the shortest distance line OQ during proof walkthrough",
+              "easy_analogy": "Like dropping a plumb line straight down to the floor—the shortest path from a point to a line is always perpendicular."
+            },
+            {
+              "concept_title": "Pythagoras & Concentric-Chord Applications",
+              "diagram_title": "Concentric Circles Right Triangle Setup",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Right-angled triangle formed by outer radius, inner radius, and half-chord segment.",
+              "what_to_explain": "We use the Pythagoras theorem in the right triangle formed by the radius and half-chord to calculate unknown lengths instantly.",
+              "timing_and_cue": "Step 3: Apply Pythagoras in right-angled triangle OPQ",
+              "easy_analogy": "Like setting up a ladder against a wall—the radius, half-chord, and distance from centre form a sturdy right-angled triangle.",
+              "search_image_query": "concentric circles theorem chord length",
+              "search_video_query": "animated short video concentric circles chord problems class 10",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine riding a bicycle on a muddy road where your bicycle tyre just kisses the muddy ground at one exact point, exactly like a tangent touching a bangle. If your tyre flattened out, it would slice through like a secant cutting an orange into two pieces!",
+            "simple_rule_of_thumb": "A tangent always kisses the circle at one unique point and makes a 90° right angle with the radius.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         },
         {
           "order_index": 2,
@@ -315,14 +391,47 @@
           ],
           "concept_visuals": [
             {
+              "concept_title": "Theorem 10.2 Proof (PQ = PR) & Symmetry of Centre-External Line",
+              "diagram_title": "Theorem 10.2 Equal Tangents Congruence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"External Point P\"]\n  A --> B[\"Tangent PQ\"]\n  A --> C[\"Tangent PR\"]\n  B --> D[\"RHS Congruence: Triangle OQP congruent to Triangle ORP\"]\n  C --> D\n  D --> E[\"Conclusion: PQ = PR and Angle OPQ = Angle OPR\"]",
+              "what_to_explain": "By proving the two right triangles congruent via RHS rules, we guarantee that both tangent lengths PQ and PR are identical.",
+              "timing_and_cue": "Step 1: Establish RHS congruence criteria clearly on the board",
+              "easy_analogy": "Like folding a symmetrical kite down its central crease—both wings match perfectly.",
+              "search_image_query": "theorem 10.2 class 10 proof diagram",
+              "search_video_query": "animated short video theorem 10.2 class 10"
+            },
+            {
+              "concept_title": "Chord-Tangent Similarity & Angle Identities (Examples 2 & 3)",
+              "diagram_title": "Example 2 Angle Relationships",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_schematic",
+              "what_to_make": "Diagram showing angle PTQ and angle OPQ with angle bisector relations.",
+              "what_to_explain": "We equate complementary angles using isosceles triangle properties to prove that angle PTQ equals twice angle OPQ.",
+              "timing_and_cue": "Step 2: Mark angle variables alpha and beta to track relationships",
+              "easy_analogy": "Like balancing a seesaw where tilting one side forces a predictable double movement on the angle opposite.",
+              "search_image_query": "class 10 maths circle example 2 diagram",
+              "search_video_query": "animated short video class 10 circles example 2 and 3"
+            },
+            {
               "concept_title": "Circumscribed Quadrilateral, Parallel-Tangent & Triangle Area Proofs",
               "preferred_tool": "draw_shape",
               "search_image_query": "parallel tangents circle angle AOB 90 degrees",
               "search_video_query": "exercise 10.2 question 9 circles class 10",
               "diagram_type": "shape",
-              "what_to_make": "Draw Fig. 10.13: circle with centre O, parallel horizontal tangents XY (top, at P) and X'Y' (bottom, at Q), vertical diameter PQ, slanted tangent AB touching at C, with radii OP, OC, OQ and angle-bisector pairs ∠POA = ∠COA and ∠QOB = ∠COB."
+              "what_to_make": "Draw Fig. 10.13: circle with centre O, parallel horizontal tangents XY (top, at P) and X'Y' (bottom, at Q), vertical diameter PQ, slanted tangent AB touching at C, with radii OP, OC, OQ and angle-bisector pairs ∠POA = ∠COA and ∠QOB = ∠COB.",
+              "diagram_title": "Circumscribed Quadrilateral Theorem Setup",
+              "what_to_explain": "We break down complex polygon sides into pairs of equal tangents from common external vertices, solving the board proofs in three crisp lines.",
+              "timing_and_cue": "Step 3: Tabulate algebraic segment equations for quick board substitution",
+              "easy_analogy": "Like assembling puzzle pieces where opposite perimeter segments lock together symmetrically."
             }
-          ]
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine pulling two strings from a single hook on your ceiling down to two opposite corners of a door—both strings will always be exactly equal in length because of absolute symmetry!",
+            "simple_rule_of_thumb": "Tangents drawn from the exact same external point to a circle are always equal in length.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          }
         }
       ]
     }

@@ -1,0 +1,761 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Physics",
+      "term": "Final-Term",
+      "chapter_number": 14,
+      "chapter_title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "session_count": 3,
+      "ncert_pdf_filename": "leph206.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-18",
+          "2027-01-19",
+          "2027-01-20"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Energy Bands (E_g)",
+          "Intrinsic vs Extrinsic (n & p type)",
+          "p-n Junction & Depletion Region",
+          "Diode V-I & Rectifier Circuits"
+        ],
+        "summary_60s": [
+          "Energy band gap E_g: Metals have overlapping/partially filled bands (E_g = 0); Semiconductors have E_g < 3 eV (Si: 1.1 eV, Ge: 0.7 eV); Insulators have E_g > 3 eV.",
+          "In intrinsic semiconductors, nₑ = nₕ = nᵢ and I = Iₑ + Iₕ.",
+          "Mass-action law for doped semiconductors: nₑ nₕ = nᵢ². Pentavalent dopants (P, As, Sb) give n-type (nₑ ≫ nₕ); trivalent dopants (B, Al, In) give p-type (nₕ ≫ nₑ).",
+          "In an unbiased p-n junction, diffusion of majority carriers creates a depletion region and barrier potential (~0.7 V for Si, ~0.3 V for Ge).",
+          "Forward bias (p to +, n to −) lowers barrier potential and narrows depletion width; reverse bias (p to −, n to +) raises barrier potential and widens depletion width.",
+          "Half-wave rectifier output frequency equals input frequency f; full-wave rectifier output frequency is 2f."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If the frequency of the input AC signal to a full-wave rectifier is 50 Hz, what is the fundamental frequency of the output pulsating DC?",
+            "answer": "100 Hz (2 × 50 Hz).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m relation f_out = 2f_in",
+              "0.5m 100 Hz"
+            ]
+          },
+          {
+            "question": "How does the width of the depletion layer of a p-n junction diode change under forward bias?",
+            "answer": "The width of the depletion layer decreases because the applied voltage opposes the built-in barrier potential.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m decreases",
+              "0.5m opposes barrier potential"
+            ]
+          },
+          {
+            "question": "Name the majority and minority charge carriers in p-type silicon.",
+            "answer": "Holes are majority carriers and electrons are minority carriers.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m holes majority",
+              "0.5m electrons minority"
+            ]
+          },
+          {
+            "question": "Why is an n-type semiconductor electrically neutral even though it has an excess of electrons?",
+            "answer": "Because each pentavalent donor atom is electrically neutral overall (it donates one electron and becomes a positively charged immobile donor ion).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m neutral donor atoms added",
+              "0.5m total positive charge equals total negative charge"
+            ]
+          },
+          {
+            "question": "What is the energy band gap E_g for pure silicon at room temperature?",
+            "answer": "Approximately 1.1 eV.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact value 1.1 eV"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Semiconductor Electronics\"] --> B[\"Energy Bands & Semiconductors\"]\nA --> C[\"p-n Junction & Diode\"]\nA --> D[\"Rectifier Circuits\"]\nB --> B1[\"Valence vs Conduction\"]\nB --> B2[\"Intrinsic vs Extrinsic\"]\nC --> C1[\"Depletion Region\"]\nC --> C2[\"Forward vs Reverse Bias\"]\nD --> D1[\"Half-Wave Rectifier\"]\nD --> D2[\"Full-Wave Rectifier\"]"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Energy Bands, Intrinsic and Extrinsic Semiconductors",
+          "description": "Distinguishes conductors, semiconductors, and insulators using energy band diagrams and explains thermal generation in intrinsic semiconductors. Covers n-type and p-type doping with mass-action law calculations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Energy Band Diagrams (Valence Band, Conduction Band, E_g)",
+            "Intrinsic Semiconductors (nₑ = nₕ = nᵢ)",
+            "Extrinsic n-type and p-type Semiconductors",
+            "Mass-Action Law (nₑ nₕ = nᵢ²)"
+          ],
+          "subtopics": [
+            "14.2 Classification of Metals, Conductors and Semiconductors",
+            "14.3 Intrinsic Semiconductor",
+            "14.4 Extrinsic Semiconductor"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Energy Band Gap (E_g)",
+              "definition": "The energy difference between the highest energy level of the valence band (E_v) and the lowest energy level of the conduction band (E_c).",
+              "si_units": "eV or J"
+            },
+            {
+              "concept": "Doping",
+              "definition": "The deliberate addition of a small, controlled amount (a few ppm) of a suitable pentavalent or trivalent impurity to a pure semiconductor to increase its conductivity manifold.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking an n-type semiconductor is negatively charged or a p-type is positively charged—both are electrically neutral.",
+            "Forgetting that 1 ppm means 1 dopant atom per 10⁶ host atoms when computing N_D from crystal atomic density."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 14.1",
+              "problem": "C, Si and Ge have same lattice structure. Why is C insulator while Si and Ge intrinsic semiconductors?",
+              "given": "Group 14 elements C, Si, Ge with 4 valence electrons each in 2nd, 3rd, and 4th orbits respectively",
+              "formula": "Qualitative comparison of ionisation energy / band gap E_g",
+              "substitution": "Valence electrons in C (n = 2) are closest to the nucleus; in Si (n = 3) and Ge (n = 4) they are farther",
+              "calculation": "E_g(C) ≈ 5.4 eV is very large (negligible free electrons at room temperature → insulator), whereas E_g(Si) ≈ 1.1 eV and E_g(Ge) ≈ 0.7 eV allow measurable thermal excitation → intrinsic semiconductors.",
+              "finalAnswer": "C has a very large band gap (~5.4 eV), while Si (1.1 eV) and Ge (0.7 eV) have small band gaps.",
+              "unit": "eV",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side energy band diagrams for C (E_g = 5.4 eV), Si (E_g = 1.1 eV), and Ge (E_g = 0.7 eV)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 14.2",
+              "problem": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that nᵢ = 1.5 × 10¹⁶ m⁻³.",
+              "given": "N_Si = 5 × 10²⁸ m⁻³; Doping = 1 ppm = 10⁻⁶; nᵢ = 1.5 × 10¹⁶ m⁻³",
+              "formula": "nₑ ≈ N_D and nₑ nₕ = nᵢ²",
+              "substitution": "N_D = 5 × 10²⁸ × 10⁻⁶ = 5 × 10²² m⁻³; nₕ = (1.5 × 10¹⁶)² ÷ (5 × 10²²)",
+              "calculation": "nₑ ≈ 5 × 10²² m⁻³; nₕ = (2.25 × 10³²) ÷ (5 × 10²²) = 4.5 × 10⁹ m⁻³",
+              "finalAnswer": "nₑ = 5 × 10²² m⁻³; nₕ = 4.5 × 10⁹ m⁻³",
+              "unit": "m⁻³",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Carrier concentration table showing nₑ = 5 × 10²² m⁻³ (majority) and nₕ = 4.5 × 10⁹ m⁻³ (minority)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Sketch the energy band diagrams for a conductor, an insulator, and a semiconductor.",
+            "How does the conductivity of an intrinsic semiconductor change with temperature, and why?",
+            "Name two pentavalent and two trivalent dopants used for silicon.",
+            "Draw the energy band diagram of an n-type and a p-type semiconductor showing donor and acceptor levels."
+          ],
+          "success_criteria": "Students can distinguish conductors, insulators, and semiconductors via band diagrams and compute electron/hole concentrations in doped semiconductors.",
+          "easy_intuition": {
+            "everyday_hook": "Think of energy bands like an apartment building where the ground floor is the valence band and the terrace is the conduction band. In insulators, the gap to the terrace is locked and impossible to jump, but in semiconductors, it is like a low boundary wall that you can easily hop across with just a little thermal sun energy.",
+            "simple_rule_of_thumb": "Smaller energy band gap means easier current flow; E_g < 3 eV is our semiconductor sweet spot.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Energy Band Diagrams (Valence Band, Conduction Band, E_g)",
+              "diagram_title": "Energy Bands in Solids",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Energy Level Diagram",
+              "what_to_make": "Plot energy bands for metal, semiconductor and insulator",
+              "what_to_explain": "Notice how the forbidden gap E_g shrinks as we move from insulators to semiconductors, and disappears entirely in metals.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like stepping over a small fence vs a locked compound wall.",
+              "search_image_query": "energy band gap diagram",
+              "search_video_query": "animated short video energy band gaps semiconductor",
+              "interactive_math_formula": "E_g",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      4
+                    ],
+                    "to": [
+                      9,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      7
+                    ],
+                    "to": [
+                      9,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      9
+                    ],
+                    "to": [
+                      9,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Intrinsic Semiconductors (nₑ = nₕ = nᵢ)",
+              "diagram_title": "Pure Silicon Crystal Lattice",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Pure Silicon Lattice\"] --> B[\"Thermal Excitation\"]\nB --> C[\"Electron freed\"]\nB --> D[\"Hole created\"]\nC --> E[\"n_e equals n_h equals n_i\"]",
+              "what_to_explain": "In pure silicon, every broken covalent bond releases exactly one free electron and leaves behind one hole.",
+              "timing_and_cue": "Step 2: Trace the thermal generation path",
+              "easy_analogy": "Like a classroom where every empty desk means one student is roaming around.",
+              "search_image_query": "intrinsic semiconductor covalent bond",
+              "search_video_query": "animated short video intrinsic semiconductor thermal generation",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Extrinsic n-type and p-type Semiconductors",
+              "diagram_title": "Doping Mechanism",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Type, Dopant Added, Majority Carrier, Minority Carrier. Rows: n-type (Pentavalent P, Electrons, Holes), p-type (Trivalent B, Holes, Electrons).",
+              "what_to_explain": "Adding impurities changes the game completely by drastically outnumbering one type of charge carrier.",
+              "timing_and_cue": "Step 3: Compare doping types side-by-side",
+              "easy_analogy": "Adding extra VIP passes or special guest tickets into a normal crowd.",
+              "search_image_query": "extrinsic semiconductor np type doping",
+              "search_video_query": "animated short video n type p type doping"
+            },
+            {
+              "concept_title": "Mass-Action Law (nₑ nₕ = nᵢ²)",
+              "diagram_title": "Mass-Action Law Balance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Curve",
+              "what_to_make": "Plot hyperbola representing product of n_e and n_h being constant",
+              "what_to_explain": "Even when you flood the crystal with electrons, the product of electrons and holes remains constant at nᵢ².",
+              "timing_and_cue": "Step 1: Graph the constant product curve",
+              "easy_analogy": "Like a seesaw where increasing one side forces the other down proportionally.",
+              "search_image_query": "mass action law semiconductor formula",
+              "search_video_query": "animated short video mass action law semiconductor",
+              "interactive_math_formula": "10 / x",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "p-n Junction Formation and Semiconductor Diode V-I Characteristics",
+          "description": "Explains diffusion and drift during p-n junction formation, depletion region, and barrier potential. Analyses forward-bias and reverse-bias V-I characteristics and dynamic resistance calculations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Diffusion and Drift in p-n Junction Formation",
+            "Depletion Region and Barrier Potential (V_B)",
+            "Forward Bias vs Reverse Bias",
+            "V-I Characteristics and Dynamic Resistance"
+          ],
+          "subtopics": [
+            "14.5 p-n Junction",
+            "14.6 Semiconductor Diode"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Depletion Region",
+              "definition": "The space-charge region on either side of a p-n junction that is depleted of free charge carriers and contains only immobile ionised donor and acceptor cores.",
+              "si_units": "m"
+            },
+            {
+              "concept": "Dynamic Resistance of a Diode (r_d)",
+              "definition": "The ratio of a small change in voltage to the corresponding small change in current: r_d = ΔV ÷ ΔI.",
+              "si_units": "Ω"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a p-n junction can be made by physically pressing a p-slab and an n-slab together (Example 14.3: surface roughness exceeds 2–3 Å atomic spacing).",
+            "Forgetting to convert mA (10⁻³ A) and μA (10⁻⁶ A) when calculating forward and reverse resistance."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 14.3",
+              "problem": "Can we take one slab of p-type semiconductor and physically join it to another n-type semiconductor to get p-n junction?",
+              "given": "Inter-atomic spacing in crystal ≈ 2 to 3 Å",
+              "formula": "Qualitative atomic-contact criterion",
+              "substitution": "Macroscopic mechanical surfaces have roughness much larger than 2–3 Å",
+              "calculation": "Continuous atomic-level contact cannot be achieved by pressing two slabs together; the interface acts as a discontinuity for charge carriers.",
+              "finalAnswer": "No, continuous contact at the atomic level (~2–3 Å) is not possible.",
+              "unit": "Conceptual",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Microscopic gap between two pressed slabs vs continuous crystal lattice of a diffused p-n wafer."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Example 14.4",
+              "problem": "The V-I characteristic of a silicon diode is shown in Fig. 14.17. Calculate the resistance of the diode at (a) I_D = 15 mA and (b) V_D = −10 V.",
+              "given": "(a) At I = 20 mA, V = 0.8 V; at I = 10 mA, V = 0.7 V; (b) At V = −10 V, I = −1 μA",
+              "formula": "r_fb = ΔV ÷ ΔI; r_rb = V ÷ I",
+              "substitution": "(a) r_fb = (0.8 − 0.7) V ÷ (20 − 10) mA; (b) r_rb = 10 V ÷ (1 × 10⁻⁶ A)",
+              "calculation": "(a) r_fb = 0.1 V ÷ (10 × 10⁻³ A) = 10 Ω; (b) r_rb = 10 ÷ 10⁻⁶ = 1.0 × 10⁷ Ω",
+              "finalAnswer": "(a) 10 Ω; (b) 1.0 × 10⁷ Ω",
+              "unit": "Ω",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    -12,
+                    2
+                  ],
+                  "range": [
+                    -5,
+                    25
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      0.7,
+                      10
+                    ],
+                    [
+                      0.8,
+                      20
+                    ],
+                    [
+                      -10,
+                      -0.001
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Silicon diode V-I curve showing forward knee around 0.7 V and tiny reverse saturation current (1 μA at −10 V)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how the barrier potential develops across an unbiased p-n junction.",
+            "Why is forward current in mA while reverse current is in μA?",
+            "What happens to the depletion width and barrier height when a p-n junction is reverse biased?",
+            "Draw the circuit diagram to study the forward and reverse V-I characteristics of a p-n junction diode."
+          ],
+          "success_criteria": "Students can explain p-n junction formation, sketch forward/reverse V-I curves, and compute dynamic resistance from a diode graph.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine two crowded local trains parked side by side; passengers naturally shuffle across the doorway until equilibrium is reached, forming a natural clearing zone between them just like a p-n junction depletion layer.",
+            "simple_rule_of_thumb": "Forward bias shrinks the barrier wall; reverse bias builds it taller.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Diffusion and Drift in p-n Junction Formation",
+              "diagram_title": "Diffusion vs Drift Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart LR\nA[\"Diffusion of Carriers\"] --> B[\"Uncovered Ions\"]\nB --> C[\"Built-in Electric Field\"]\nC --> D[\"Drift of Carriers\"]\nD --> A",
+              "what_to_explain": "Diffusion pushes carriers across the junction, while the resulting electric field pushes them right back via drift until they balance.",
+              "timing_and_cue": "Step 1: Trace the cyclic push and pull",
+              "easy_analogy": "Like water finding its level in connected pipes.",
+              "search_image_query": "diffusion and drift pn junction",
+              "search_video_query": "animated short video pn junction formation diffusion drift",
+              "mermaid_kind": "flowchart LR"
+            },
+            {
+              "concept_title": "Depletion Region and Barrier Potential (V_B)",
+              "diagram_title": "Depletion Region Potential Hill",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic Diagram",
+              "what_to_make": "p-side and n-side junction with central ion barrier zone",
+              "what_to_explain": "The middle zone gets completely swept clean of free carriers, forming an impassable hill of potential.",
+              "timing_and_cue": "Step 2: Point out the barrier zone width",
+              "easy_analogy": "A security checkpoint gate between two buildings.",
+              "search_image_query": "depletion region barrier potential",
+              "search_video_query": "animated short video depletion region barrier potential"
+            },
+            {
+              "concept_title": "Forward Bias vs Reverse Bias",
+              "diagram_title": "Diode Bias Connection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Columns: Bias Type, Battery Connection, Depletion Width, Current Flow. Rows: Forward (p to +, n to -, Narrows, High Current), Reverse (p to -, n to +, Widens, Zero/Leakage).",
+              "what_to_explain": "Flipping the battery polarity either opens the floodgates or locks the gate tighter.",
+              "timing_and_cue": "Step 3: Compare bias conditions clearly",
+              "easy_analogy": "Pushing a swing in rhythm vs pushing against it.",
+              "search_image_query": "forward and reverse bias diode",
+              "search_video_query": "animated short video diode forward and reverse bias"
+            },
+            {
+              "concept_title": "V-I Characteristics and Dynamic Resistance",
+              "diagram_title": "Diode VI Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Curve",
+              "what_to_make": "Plot exponential growth curve for forward bias and flat line for reverse bias",
+              "what_to_explain": "Current shoots up exponentially once we cross the threshold voltage of about 0.7 V for silicon.",
+              "timing_and_cue": "Step 1: Graph the characteristic knee curve",
+              "easy_analogy": "Like a dam gate that stays shut until water pressure reaches a critical height.",
+              "search_image_query": "diode vi characteristics curve",
+              "search_video_query": "animated short video diode vi characteristics",
+              "interactive_math_formula": "Math.exp(x - 5)",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0.5
+                    ],
+                    "to": [
+                      5,
+                      0.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      5,
+                      0.5
+                    ],
+                    "to": [
+                      7,
+                      9
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Application of Junction Diode as a Rectifier",
+          "description": "Demonstrates how unidirectional conduction of a p-n junction diode converts AC into pulsating DC in half-wave and full-wave rectifiers. Covers centre-tap transformer circuits, input-output waveforms, and capacitor filtering.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Principle of Rectification",
+            "Half-Wave Rectifier Circuit and Waveforms",
+            "Full-Wave Rectifier (Centre-Tap Transformer) and Waveforms",
+            "Capacitor Input Filter for Smoothing DC"
+          ],
+          "subtopics": [
+            "14.7 Application of Junction Diode as a Rectifier"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rectifier",
+              "definition": "An electronic circuit that converts alternating voltage (AC) into unidirectional pulsating direct voltage (DC) using the unidirectional conducting property of p-n junction diodes.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing output frequency of a full-wave rectifier as f instead of 2f.",
+            "Omitting the centre-tap connection on the secondary coil in a two-diode full-wave rectifier circuit diagram."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Exercise 14.6",
+              "problem": "In half-wave rectification, what is the output frequency if the input frequency is 50 Hz. What is the output frequency of a full-wave rectifier for the same input frequency.",
+              "given": "Input AC frequency f_in = 50 Hz",
+              "formula": "Half-wave: f_out = f_in; Full-wave: f_out = 2 f_in",
+              "substitution": "Half-wave: f_out = 50 Hz; Full-wave: f_out = 2 × 50 Hz",
+              "calculation": "In half-wave rectification, one pulse occurs per input cycle (50 Hz). In full-wave rectification, two pulses occur per input cycle (100 Hz).",
+              "finalAnswer": "Half-wave: 50 Hz; Full-wave: 100 Hz",
+              "unit": "Hz",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Stacked waveform diagram: sinusoidal AC input (50 Hz), half-wave output (positive half-cycles only, 50 Hz), full-wave output (both half-cycles inverted to positive, 100 Hz)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Draw a neat labelled circuit diagram of a full-wave rectifier using two p-n junction diodes.",
+            "Why is a full-wave rectifier preferred over a half-wave rectifier?",
+            "How does a capacitor connected across the load resistor filter the pulsating DC output?",
+            "During the negative half-cycle of AC input, which diode conducts in a centre-tap full-wave rectifier?"
+          ],
+          "success_criteria": "Students can draw labelled half-wave and full-wave rectifier circuits, trace their waveforms, and state output frequencies and filter action.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a rectifier like a one-way turnstile at a metro station that only allows passengers to walk forward and stops anyone from stepping backwards.",
+            "simple_rule_of_thumb": "Rectifiers chop off the negative half of AC waves to give unidirectional DC output.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Principle of Rectification",
+              "diagram_title": "AC to DC Conversion Principle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"AC Input Wave\"] --> B[\"Diode One-Way Valve\"]\nB --> C[\"Pulsating DC Output\"]",
+              "what_to_explain": "The diode blocks the reverse cycle entirely, letting only the positive pulses pass through.",
+              "timing_and_cue": "Step 1: Trace the wave transformation",
+              "easy_analogy": "A check-valve in a bicycle pump.",
+              "search_image_query": "rectification principle ac to dc",
+              "search_video_query": "animated short video principle of rectification",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Half-Wave Rectifier Circuit and Waveforms",
+              "diagram_title": "Half-Wave Rectifier Waveform",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Waveform Graph",
+              "what_to_make": "Plot sine wave with negative cycles clipped to zero",
+              "what_to_explain": "Only half of every complete AC cycle makes it across the load resistor.",
+              "timing_and_cue": "Step 2: Plot the clipped sine wave",
+              "easy_analogy": "Eating only alternate bites of a sandwich.",
+              "search_image_query": "half wave rectifier circuit waveform",
+              "search_video_query": "animated short video half wave rectifier working",
+              "interactive_math_formula": "Math.sin(x) > 0 ? Math.sin(x) : 0",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  -1,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3.14,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3.14,
+                      0
+                    ],
+                    "to": [
+                      6.28,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      6.28,
+                      0
+                    ],
+                    "to": [
+                      9.42,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Full-Wave Rectifier (Centre-Tap Transformer) and Waveforms",
+              "diagram_title": "Full-Wave Centre Tap Waveform",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Waveform Graph",
+              "what_to_make": "Plot full-wave rectified double-peaked output",
+              "what_to_explain": "Both halves of the AC wave are utilized by sharing two diodes through a centre-tapped transformer.",
+              "timing_and_cue": "Step 1: Graph the double-peaked rectification",
+              "easy_analogy": "Two alternate workers taking turns to keep a conveyor belt running continuously.",
+              "search_image_query": "full wave centre tap rectifier waveform",
+              "search_video_query": "animated short video full wave rectifier centre tap",
+              "interactive_math_formula": "Math.abs(Math.sin(x))",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3.14,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3.14,
+                      0
+                    ],
+                    "to": [
+                      6.28,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      6.28,
+                      0
+                    ],
+                    "to": [
+                      9.42,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Capacitor Input Filter for Smoothing DC",
+              "diagram_title": "Capacitor Smoothing Ripple",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Smoothing Graph",
+              "what_to_make": "Plot pulsating wave alongside smoothed capacitor ripple line",
+              "what_to_explain": "The capacitor charges up to peak voltage and slowly discharges during dips, smoothing the ripples into steady DC.",
+              "timing_and_cue": "Step 3: Overlay the smoothed filter line",
+              "easy_analogy": "Like a water reservoir tank that fills up during heavy flow and slowly releases a steady stream.",
+              "search_image_query": "capacitor input filter waveform",
+              "search_video_query": "animated short video capacitor filter smoothing rectifier",
+              "interactive_math_formula": "1.0 - 0.2 * (x % 1.5)",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      10,
+                      0.9
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
       "class_level": "Class 11",
       "subject": "Economics",
       "term": "Final-Term",
-      "chapter_number": 8,
+      "chapter_number": 14,
       "chapter_title": "Use of Statistical Tools",
       "session_count": 2,
       "ncert_pdf_filename": "kest108.pdf",
@@ -24,7 +24,11 @@
           "Step-Deviation Mean & Standard Deviation in Project Reports",
           "NCERT Suggested Projects & Appendix A Glossary"
         ],
-        "summary_60s": "Chapter 8 integrates all statistical tools learned across Class 11 into a structured economic project. Designing a project follows seven sequential steps: (1) Identifying a problem or area of study (e.g., consumer awareness, product demand, or local civic amenities), (2) Choosing an appropriate target group (middle/high-income for cars; all rural and urban households for bathing soap or safe drinking water), (3) Collecting data via primary methods (questionnaire or interview schedule; postal surveys require a covering letter) or secondary sources when time, money, and manpower are limited, (4) Organising and presenting data through tables, bar diagrams, histograms, and pie charts, (5) Analysing and interpreting data using Mean, Standard Deviation, and Correlation, (6) Drawing conclusions with future prospects and policy suggestions, and (7) Listing secondary sources in a Bibliography. The NCERT sample project advises entrepreneur X on launching a toothpaste brand using a 15-question survey of 100 households (67% urban, 33% rural; mean monthly income ₹ 18,000, SD ₹ 9,000; mean toothpaste expenditure ₹ 104 per month).",
+        "summary_60s": [
+          "Chapter 8 integrates all statistical tools learned across Class 11 into a structured economic project.",
+          "Designing a project follows seven sequential steps: (1) Identifying a problem or area of study (e.g., consumer awareness, product demand, or local civic amenities), (2) Choosing an appropriate target group (middle/high-income for cars; all rural and urban households for bathing soap or safe drinking water), (3) Collecting data via primary methods (questionnaire or interview schedule; postal surveys require a covering letter) or secondary sources when time, money, and manpower are limited, (4) Organising and presenting data through tables, bar diagrams, histograms, and pie charts, (5) Analysing and interpreting data using Mean, Standard Deviation, and Correlation, (6) Drawing conclusions with future prospects and policy suggestions, and (7) Listing secondary sources in a Bibliography.",
+          "The NCERT sample project advises entrepreneur X on launching a toothpaste brand using a 15-question survey of 100 households (67% urban, 33% rural; mean monthly income ₹ 18,000, SD ₹ 9,000; mean toothpaste expenditure ₹ 104 per month)."
+        ],
         "exam_blitz_questions": [
           {
             "question": "List the seven sequential steps towards making a statistical project as outlined in NCERT Chapter 8.",
@@ -74,7 +78,8 @@
             "time_limit_sec": 45,
             "marking_key": "1 mark for closed-ended definition of structured questionnaire; 1 mark for tally marking grouped in fives."
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "flowchart TD\nA[\"Chapter 14: Use of Statistical Tools\"]\nB[\"Module 1: Project Design & Data Collection\"]\nC[\"Module 2: Toothpaste Case Study & Glossary\"]\nA --> B\nA --> C\nB --> B1[\"7 Steps of Project\"]\nB --> B2[\"Primary vs Secondary Data\"]\nC --> C1[\"Entrepreneur X Survey\"]\nC --> C2[\"Mean, SD & Analysis\"]"
       },
       "modules": [
         {
@@ -228,6 +233,97 @@
             "I can select the correct target group for different economic studies (cars vs soap vs consumer awareness).",
             "I can distinguish when to use primary vs secondary data and state the role of a covering letter.",
             "I can use the Appendix B two-digit random numbers table to draw an unbiased sample."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Imagine opening a new Chai stall in your locality. Before buying milk and tea leaves blindly, you first check how many people drink tea in your street and how much they are willing to pay, just like designing a proper statistical project.",
+            "simple_rule_of_thumb": "Define the problem first, target the right audience, collect honest data, and let statistical tools tell the true story.",
+            "board_flow": "Step 1 Visual flowchart of 7 project steps -> Step 2 Core Rule of primary vs secondary data -> Step 3 Example check on target audience selection."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Statistical tools are used in daily economic activities including production, consumption, distribution, banking, insurance, trade, and transport.",
+              "diagram_title": "Economic Activities and Statistical Tools",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Economic Activities\"] --> B[\"Production\"]\nA --> C[\"Consumption\"]\nA --> D[\"Banking & Insurance\"]\nB --> E[\"Measured using Statistical Tools\"]\nC --> E\nD --> E",
+              "what_to_explain": "Notice how every major economic pillar relies on data to function efficiently.",
+              "timing_and_cue": "Step 1: Draw before equations to build intuition",
+              "easy_analogy": "Like a kirana shop owner tracking monthly stock using a ledger notebook.",
+              "search_image_query": "economic activities statistics flowchart",
+              "search_video_query": "animated short video economic activities statistics"
+            },
+            {
+              "concept_title": "Seven steps of making a project: Identifying a problem → Choice of target group → Collection of data → Organisation and presentation → Analysis and interpretation → Conclusion → Bibliography.",
+              "diagram_title": "Seven Sequential Steps of Project Design",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nS1[\"1. Identify Problem\"] --> S2[\"2. Choose Target Group\"]\nS2 --> S3[\"3. Collect Data\"]\nS3 --> S4[\"4. Organise & Present\"]\nS4 --> S5[\"5. Analyse & Interpret\"]\nS5 --> S6[\"6. Conclusion & Policy\"]\nS6 --> S7[\"7. Bibliography\"]",
+              "what_to_explain": "This 7-step staircase is your roadmap for executing any economic research project successfully.",
+              "timing_and_cue": "Step 2: Walk through each step sequentially on the board",
+              "easy_analogy": "Like cooking a recipe: prep ingredients, mix them, cook, and finally plate the dish.",
+              "search_image_query": "research project steps flowchart",
+              "search_video_query": "animated short video research project steps"
+            },
+            {
+              "concept_title": "Target group selection determines questionnaire framing: cars target middle and higher income groups, whereas soap and safe drinking water target all rural and urban consumers.",
+              "diagram_title": "Target Group Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Product | Target Group | Questionnaire Focus\nLuxury Cars | Middle & High Income | Affordability & Features\nBathing Soap | All Rural & Urban | Daily Usage & Price\nSafe Drinking Water | Entire Household Community | Health & Purity",
+              "what_to_explain": "We tailor our questions based entirely on who is going to use the product.",
+              "timing_and_cue": "Step 3: Compare luxury vs mass consumption targets",
+              "easy_analogy": "Like stocking winter woollens in hill stations instead of coastal beaches.",
+              "search_image_query": "target audience market segmentation table",
+              "search_video_query": "animated short video target group market research"
+            },
+            {
+              "concept_title": "Primary data is collected first-hand using a questionnaire or interview schedule via personal interviews, mailing/postal surveys (with a covering letter), phone, or email.",
+              "diagram_title": "Primary Data Collection Methods",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\nA[\"Primary Data\"] --> B[\"Personal Interview\"]\nA --> C[\"Postal Survey\"]\nA --> D[\"Phone or Email\"]\nB --> E[\"First-Hand Information\"]",
+              "what_to_explain": "Primary data is fresh data that you gather yourself directly from the source.",
+              "timing_and_cue": "Step 4: Highlight first-hand collection methods",
+              "easy_analogy": "Like plucking fresh mangoes straight from your backyard tree.",
+              "search_image_query": "primary data collection methods flowchart",
+              "search_video_query": "animated short video primary data collection"
+            },
+            {
+              "concept_title": "Secondary data is preferred when time, money, and manpower resources are scarce and reliable published information already exists.",
+              "diagram_title": "When to Use Secondary Data",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Resource Constraint | Primary Data | Secondary Data\nTime | High Time Required | Instant Access\nBudget | Expensive Survey | Low Cost / Free\nManpower | Large Field Team Needed | Desk Research Sufficient",
+              "what_to_explain": "When resources are limited, reliable published records save the day.",
+              "timing_and_cue": "Step 5: Contrast resource savings between primary and secondary data",
+              "easy_analogy": "Like buying ready-made clothes instead of spinning yarn and tailoring from scratch.",
+              "search_image_query": "secondary data sources table",
+              "search_video_query": "animated short video secondary data sources"
+            },
+            {
+              "concept_title": "Organisation and presentation rely on tabulation, bar diagrams, histograms, and pie diagrams; analysis uses Mean, Standard Deviation, and Correlation.",
+              "diagram_title": "Statistical Toolkit Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Data Processing\"] --> B[\"Organisation & Presentation\"]\nB --> B1[\"Tables\"]\nB --> B2[\"Bar & Pie Diagrams\"]\nA --> C[\"Analysis\"]\nC --> C1[\"Mean & SD\"]\nC --> C2[\"Correlation\"]",
+              "what_to_explain": "Raw numbers make no sense until we organise them into charts and calculate averages.",
+              "timing_and_cue": "Step 6: Summarize the analysis toolkit",
+              "easy_analogy": "Like sorting a messy room into neat cupboards before cleaning thoroughly.",
+              "search_image_query": "statistical tools organisation presentation analysis",
+              "search_video_query": "animated short video statistical tools overview"
+            },
+            {
+              "concept_title": "Appendix B provides a Table of Two-Digit Random Numbers (00 to 99) to select an unbiased random sample where every unit has an equal chance of selection.",
+              "diagram_title": "Random Sampling Using Random Numbers Table",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Total Population List\"]\nB[\"Assign Serial Numbers (00 to 99)\"]\nC[\"Pick Numbers from Random Table\"]\nD[\"Unbiased Sample Selected\"]\nA --> B --> C --> D",
+              "what_to_explain": "Random tables ensure complete fairness without human bias in selecting samples.",
+              "timing_and_cue": "Step 7: Explain fairness in random selection",
+              "easy_analogy": "Like drawing chits from a lucky box during a school raffle.",
+              "search_image_query": "random numbers table sampling",
+              "search_video_query": "animated short video random sampling method"
+            }
           ]
         },
         {
@@ -381,6 +477,233 @@
             "I can compute Mean and Standard Deviation from project frequency tables using the step-deviation method.",
             "I can interpret survey tables and diagrams (bar diagram, histogram, pie chart) to write a concluding project note.",
             "I can accurately define core Appendix A statistical terms (class midpoint, sampling error, cyclicity, seasonality, and classification types)."
+          ],
+          "easy_intuition": {
+            "everyday_hook": "Think of surveying your neighborhood on which toothpaste brand everyone uses—recording their family income and monthly toothpaste spending helps an entrepreneur launch a blockbuster product.",
+            "simple_rule_of_thumb": "Rigorous surveys transform vague market guesses into profitable business decisions.",
+            "board_flow": "Step 1 Case Study breakdown -> Step 2 Income and Expenditure Calculations -> Step 3 Statistical Glossary Check."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Entrepreneur X sample project investigates toothpaste market demand, monthly expenditure, brand preference, ingredients, media influence, and relation with income.",
+              "diagram_title": "Entrepreneur X Project Scope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Entrepreneur X Project\"] --> B[\"Market Demand\"]\nA --> C[\"Brand Preferences\"]\nA --> D[\"Media Influence\"]\nA --> E[\"Income Relation\"]",
+              "what_to_explain": "This case study examines all aspects of consumer toothpaste behavior.",
+              "timing_and_cue": "Step 1: Outline survey objectives on the board",
+              "easy_analogy": "Like scouting customer tastes before launching a new ice cream flavor.",
+              "search_image_query": "market survey research scope flowchart",
+              "search_video_query": "animated short video market survey analysis"
+            },
+            {
+              "concept_title": "A 15-question structured/semi-structured questionnaire captures demographics (age, sex, family size, income, location, occupation) and product preferences.",
+              "diagram_title": "15-Question Questionnaire Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Section | Topic Covered | Sample Question\nPart A | Demographics | Age, Sex, Family Size, Location\nPart B | Financial Status | Monthly Income & Occupation\nPart C | Product Habits | Preferred Toothpaste Brand & Budget",
+              "what_to_explain": "A well-designed questionnaire is split into clear demographic and preference sections.",
+              "timing_and_cue": "Step 2: Walk through questionnaire design blocks",
+              "easy_analogy": "Like filling out a doctor's patient intake form before consultation.",
+              "search_image_query": "questionnaire design structure table",
+              "search_video_query": "animated short video questionnaire design"
+            },
+            {
+              "concept_title": "Survey of 100 households: 67% urban and 33% rural; 500 total persons (majority aged 20–50 years); majority family size 3–6 members.",
+              "diagram_title": "Demographic Breakdown of 100 Households",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing Urban vs Rural household distribution",
+              "what_to_explain": "Urban households make up two-thirds of our sample group.",
+              "timing_and_cue": "Step 3: Plot urban vs rural distribution",
+              "easy_analogy": "Like dividing your classroom attendance into two distinct activity groups.",
+              "search_image_query": "household demographic bar chart",
+              "search_video_query": "animated short video demographic survey chart",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  80
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "label": "Urban (67%)",
+                    "to": [
+                      1,
+                      67
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "label": "Rural (33%)",
+                    "to": [
+                      2,
+                      33
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Monthly family income (100 households): Mean = ₹ 18,000 and Standard Deviation = ₹ 9,000 using the step-deviation method.",
+              "diagram_title": "Income Distribution Parameters",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Normal distribution curve representing household income",
+              "what_to_explain": "Mean income is ₹ 18,000 with a standard deviation spread of ₹ 9,000.",
+              "timing_and_cue": "Step 4: Sketch income mean and SD spread",
+              "easy_analogy": "Like average monthly household grocery budgets across society.",
+              "search_image_query": "income distribution normal curve graph",
+              "search_video_query": "animated short video mean and standard deviation",
+              "mafs_graph_config": {
+                "domain": [
+                  -3,
+                  3
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "Mean = 18000",
+                    "to": [
+                      0,
+                      0.8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Monthly toothpaste expenditure (100 households): Mean = ₹ 104 per month; most preferred brands are Pepsodent (20), Colgate (18), and Close-up (12).",
+              "diagram_title": "Brand Preference Bar Chart",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart of brand preferences",
+              "what_to_explain": "Pepsodent and Colgate lead customer brand preferences.",
+              "timing_and_cue": "Step 5: Compare brand preferences visually",
+              "easy_analogy": "Like ranking favorite cricket bat brands among students.",
+              "search_image_query": "brand preference bar chart",
+              "search_video_query": "animated short video brand preference survey",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "label": "Pepsodent (20)",
+                    "to": [
+                      1,
+                      20
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "label": "Colgate (18)",
+                    "to": [
+                      2,
+                      18
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "label": "Close-up (12)",
+                    "to": [
+                      3,
+                      12
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Top selection criteria are standardised marking (50), quality (45), price (35), and company's brand name (35); preferred ingredients are antiseptic (80) and gel (70).",
+              "diagram_title": "Criteria & Ingredients Scoreboard",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Selection Criteria | Score | Preferred Ingredients | Score\nStandardised Mark (ISI) | 50 | Antiseptic | 80\nQuality | 45 | Gel | 70\nPrice | 35 | Herbal | 50\nBrand Name | 35 | Salt / Whitening | 40",
+              "what_to_explain": "ISI standardization mark and antiseptic ingredients top consumer priorities.",
+              "timing_and_cue": "Step 6: Tabulate customer selection criteria",
+              "easy_analogy": "Like checking ISI marks on electric appliances before buying.",
+              "search_image_query": "consumer preferences survey table",
+              "search_video_query": "animated short video consumer criteria analysis"
+            },
+            {
+              "concept_title": "Television (47 families) and Newspaper (30 families) are the strongest media influences on toothpaste demand.",
+              "diagram_title": "Media Influence Comparison",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing TV and Newspaper influence",
+              "what_to_explain": "Television ads reach almost half of the surveyed families.",
+              "timing_and_cue": "Step 7: Compare TV vs Newspaper reach",
+              "easy_analogy": "Like advertising school events on WhatsApp groups versus school notice boards.",
+              "search_image_query": "media influence bar chart survey",
+              "search_video_query": "animated short video advertising media influence",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  60
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "label": "Television (47)",
+                    "to": [
+                      1,
+                      47
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "label": "Newspaper (30)",
+                    "to": [
+                      2,
+                      30
+                    ]
+                  }
+                ]
+              }
+            }
           ]
         }
       ]

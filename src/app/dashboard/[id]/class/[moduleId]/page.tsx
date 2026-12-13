@@ -6,6 +6,8 @@ import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
 import { ClassroomAvatar } from '@/components/classroom/ClassroomAvatar'
 import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest } from '@/services/geminiWebSocket'
+import { classifyStudentConductMessage } from '@/lib/focus/focusScoring'
+import { FocusPointsPill } from '@/components/dashboard/focus/FocusPointsPill'
 import type { TalkingHeadAvatarController } from '@/services/talkingHeadAvatarService'
 import dynamicImport from 'next/dynamic'
 import type { GreenChalkboardRef } from '@/components/whiteboard/GreenChalkboard'
@@ -1819,6 +1821,28 @@ export default function ModuleClassroomPage() {
     hasUserRespondedSinceQuestionRef.current = true
     setAwaitingStudentAnswer(false)
 
+    // Focus Points: lightweight classroom conduct check (never penalizes academic words or Hinglish doubts)
+    const conductCheckText = classifyStudentConductMessage(cleanAnswer)
+    if (conductCheckText.flagged) {
+      conductFlagsCountRef.current += 1
+      void fetch('/api/focus/conduct', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: cleanAnswer,
+          moduleId: activeModule?.id || moduleId,
+          turnKey: `txt_${Date.now()}_${cleanAnswer.slice(0, 12)}`,
+        }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          if (res?.focusPoints != null && typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: res.focusPoints } }))
+          }
+        })
+        .catch(() => {})
+    }
+
     // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
     if (isOpenBookIntent(cleanAnswer)) {
       const openedPg = handleStudentOpenBookIntent(cleanAnswer)
@@ -2108,6 +2132,28 @@ CRITICAL DIRECTIVE:
 
     hasUserRespondedSinceQuestionRef.current = true
     setAwaitingStudentAnswer(false)
+
+    // Focus Points: lightweight voice-transcript conduct check
+    const conductCheckVoice = classifyStudentConductMessage(cleanAnswer)
+    if (conductCheckVoice.flagged) {
+      conductFlagsCountRef.current += 1
+      void fetch('/api/focus/conduct', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: cleanAnswer,
+          moduleId: activeModule?.id || moduleId,
+          turnKey: `voc_${Date.now()}_${cleanAnswer.slice(0, 12)}`,
+        }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          if (res?.focusPoints != null && typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: res.focusPoints } }))
+          }
+        })
+        .catch(() => {})
+    }
 
     // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
     if (isOpenBookIntent(cleanAnswer)) {
@@ -2627,6 +2673,16 @@ CRITICAL DIRECTIVE:
   const hasConfirmedUnderstandingRef = useRef<boolean>(false)
   const studentHasActiveDoubtRef = useRef<boolean>(false)
   const doubtClearedAtMsgCountRef = useRef<number>(0)
+  const sessionStartedAtRef = useRef<number>(Date.now())
+  const sessionFocusKeyRef = useRef<string>(`${Date.now()}_${Math.random().toString(36).slice(2, 8)}`)
+  const sessionFocusSubmittedRef = useRef<boolean>(false)
+  const conductFlagsCountRef = useRef<number>(0)
+  const sessionTutorEvalRef = useRef<{
+    tutorRating?: number
+    tutorRemark?: string
+    strengths?: string[]
+    improvements?: string[]
+  } | null>(null)
   const [isReconnecting, setIsReconnecting] = useState<boolean>(false)
   const reconnectAttemptTimerRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -5453,15 +5509,21 @@ ${nextDossier}`
       }
 
       if (toolPref === 'draw_flowchart' || dType === 'draw_flowchart' || dType === 'flowchart') {
-        return `    - Visual [${subLabel}]: Process Flowchart\n      * Tool Call Cue: write_chalkboard(action="draw_flowchart", content="${cv?.what_to_make || conceptName}")\n      * Timing: ${timing}`
+        const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
+        const note = explain ? `\n      * What to Explain Aloud: ${explain}` : ''
+        return `    - Visual [${subLabel}]: Process Flowchart${cv?.mermaid_kind ? ` (${cv.mermaid_kind})` : ''}\n      * Tool Call Cue: write_chalkboard(action="draw_flowchart", content=${JSON.stringify(cv?.what_to_make || conceptName)})\n      * Timing: ${timing}${anal}${note}`
       }
 
       if (toolPref === 'draw_table' || dType === 'draw_table' || dType === 'table') {
-        return `    - Visual [${subLabel}]: Structured Comparison Table\n      * Tool Call Cue: write_chalkboard(action="draw_table", content="${cv?.what_to_make || conceptName}")\n      * Timing: ${timing}`
+        const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
+        const note = explain ? `\n      * What to Explain Aloud: ${explain}` : ''
+        return `    - Visual [${subLabel}]: Structured Comparison Table\n      * Tool Call Cue: write_chalkboard(action="draw_table", content=${JSON.stringify(cv?.what_to_make || conceptName)})\n      * Timing: ${timing}${anal}${note}`
       }
 
       if (toolPref === 'draw_shape' || dType === 'draw_shape' || dType === 'shape' || dType.startsWith('geometry_')) {
-        return `    - Visual [${subLabel}]: Geometric Shape Primitive\n      * Tool Call Cue: draw_shape(shape="${cv?.what_to_make || 'rectangle'}", label="${vTitle}")\n      * Timing: ${timing}`
+        const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
+        const note = explain ? `\n      * What to Explain Aloud: ${explain}` : ''
+        return `    - Visual [${subLabel}]: Geometric Shape Primitive\n      * Tool Call Cue: draw_shape(shape=${JSON.stringify(cv?.what_to_make || 'rectangle')}, label=${JSON.stringify(vTitle)})\n      * Timing: ${timing}${anal}${note}`
       }
 
       if (toolPref === 'open_interactive_simulation' || dType.startsWith('3d_')) {
@@ -5469,7 +5531,8 @@ ${nextDossier}`
       }
 
       if (toolPref === 'render_svg_diagram' || dType === 'render_svg_diagram' || dType.includes('svg')) {
-        return `    - Visual [${subLabel}]: Bespoke Vector SVG Diagram\n      * Tool Call Cue: render_svg_diagram(title="${vTitle}", what="${explain || why}")\n      * Timing: ${timing}`
+        const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
+        return `    - Visual [${subLabel}]: Bespoke Vector SVG Diagram\n      * Tool Call Cue: render_svg_diagram(title=${JSON.stringify(vTitle)}, what=${JSON.stringify(explain || why)})\n      * Timing: ${timing}${anal}`
       }
 
       // Image-First Authentic Educational Diagram - strictly dynamic, zero hardcoded URLs
@@ -5493,9 +5556,22 @@ ${nextDossier}`
     )
     const activeConceptVisualRoadmap = `  * Active Concept #${currentConceptIndex + 1} "${currentConcept}":\n` + formatVisualEntry(activeMatchedCv || null, currentConcept, 'Primary Visual')
 
+    const easyIntuition = (customPlan?.easy_intuition || matchedCcModule?.easy_intuition) as
+      | { everyday_hook?: string; simple_rule_of_thumb?: string; board_flow?: string }
+      | null
+      | undefined
+    const easyIntuitionText = easyIntuition
+      ? `\nEASY TEACHING STYLE & RELATABLE INTUITION FOR THIS LESSON:\n${
+          easyIntuition.everyday_hook ? `- Everyday Analogy / Hook: ${easyIntuition.everyday_hook}\n` : ''
+        }${
+          easyIntuition.simple_rule_of_thumb ? `- One-Line Golden Rule: ${easyIntuition.simple_rule_of_thumb}\n` : ''
+        }${easyIntuition.board_flow ? `- Chalkboard Flow: ${easyIntuition.board_flow}\n` : ''}`
+      : ''
+
     const visualRoadmap =
       `VISUAL FREEDOM DIRECTIVE (CURRENT CONCEPT ONLY): You are NOT limited to 1 or 2 graphs or visuals for "${currentConcept}". Actively use search_and_show_image (clean educational images on concept entry and examples), search_and_show_video (animated conceptual videos whenever helpful on doubt, struggle, or student request), plot_mathematical_graph (curves, bar graphs, pie charts, line graphs, color fills), render_svg_diagram (vector diagrams), and step-by-step chalkboard calculations whenever helpful.\n` +
-      activeConceptVisualRoadmap
+      activeConceptVisualRoadmap +
+      easyIntuitionText
 
     const studentFirstName = studentName ? studentName.split(' ')[0].trim() : ''
 
@@ -6103,7 +6179,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (
               !isPhoneViewport() &&
               action === 'draw_image' &&
-              (stringContent.includes('extracted_diagrams') || stringContent.includes('BOOK FIGURE'))
+              stringContent.includes('BOOK FIGURE')
             ) {
               setIsBookOpen(true)
             }
@@ -7008,6 +7084,21 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             setActiveGraph(null)
             chalkboardRef.current?.clearBoard()
           }
+          else if (action === 'tutor_remark') {
+            try {
+              const parsed = typeof content === 'string' ? JSON.parse(content) : content
+              if (parsed && typeof parsed === 'object') {
+                sessionTutorEvalRef.current = {
+                  tutorRating: typeof parsed.tutorRating === 'number' ? parsed.tutorRating : Number(parsed.tutorRating) || 8,
+                  tutorRemark: typeof parsed.tutorRemark === 'string' ? parsed.tutorRemark : '',
+                  strengths: parsed.studentStrength ? [String(parsed.studentStrength)] : [],
+                  improvements: parsed.focusAreaToImprove ? [String(parsed.focusAreaToImprove)] : [],
+                }
+              }
+            } catch {
+              // ignore malformed JSON remark
+            }
+          }
           else if (action === 'start_quiz' || action === 'open_quiz') {
             markModuleAsCompleted(typeof content === 'string' ? content : undefined)
             setIsCompletedBefore(true)
@@ -7304,6 +7395,45 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     }
   }, [connectionState])
 
+  const dispatchFocusSessionEnd = (completedInSession: boolean) => {
+    if (sessionFocusSubmittedRef.current) return
+    const activeSeconds = Math.max(1, Math.round((Date.now() - sessionStartedAtRef.current) / 1000))
+    const hasSignal =
+      completedInSession ||
+      activeSeconds >= 5 ||
+      Boolean(sessionTutorEvalRef.current?.tutorRemark) ||
+      (transcriptsRef.current?.length || 0) >= 2
+    if (!hasSignal) return
+    sessionFocusSubmittedRef.current = true
+    const boardSummaryText = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').slice(0, 1200)
+    const evalData = sessionTutorEvalRef.current
+    void fetch('/api/focus/session-end', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionKey: sessionFocusKeyRef.current,
+        moduleId: activeModule?.id || moduleId,
+        moduleTitle: activeModule?.title || 'Live Class',
+        activeSeconds,
+        conductFlags: conductFlagsCountRef.current,
+        completedInSession,
+        tutorRating: evalData?.tutorRating,
+        tutorRemark: evalData?.tutorRemark,
+        strengths: evalData?.strengths,
+        improvements: evalData?.improvements,
+        transcript: (transcriptsRef.current || []).slice(-12),
+        boardSummary: boardSummaryText,
+      }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.focusPoints != null && typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: res.focusPoints } }))
+        }
+      })
+      .catch(() => {})
+  }
+
   const handleEndClass = () => {
     if (saveTimeoutRef.current) {
       clearTimeout(saveTimeoutRef.current)
@@ -7325,6 +7455,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       isCompletedBefore || moduleCompletedSuccess ? 'completed' : 'in_progress',
       endPaused
     )
+    dispatchFocusSessionEnd(Boolean(isCompletedBefore || moduleCompletedSuccess))
     endCall()
     if (isCompletedBefore || moduleCompletedSuccess) {
       setQuizOpen(true)
@@ -7342,6 +7473,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       clearTimeout(reconnectAttemptTimerRef.current)
       reconnectAttemptTimerRef.current = null
     }
+    dispatchFocusSessionEnd(true)
     endCall()
     setQuizOpen(true)
   }
@@ -7564,6 +7696,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           {statusLabel}
           {inSession && <span className="tabular-nums text-[#9AA0A6] lg:hidden">· {elapsedLabel}</span>}
         </span>
+        <FocusPointsPill dark onSelect={() => leaveTo(`/dashboard/${userId}/leaderboard`)} />
         {liveMode.kind === 'tool' && (
           <button
             type="button"

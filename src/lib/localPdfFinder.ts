@@ -37,7 +37,6 @@ function getPublicPdfIndex(): Map<string, string> {
       if (entry.isDirectory()) {
         // Skip unrelated static image folders for speed
         if (
-          entry.name === 'extracted_diagrams' ||
           entry.name === 'tool-cards' ||
           entry.name === 'mock_papers'
         ) {
