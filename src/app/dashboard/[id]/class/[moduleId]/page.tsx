@@ -7,7 +7,6 @@ import { useGeminiLive } from '@/hooks/useGeminiLive'
 import { ClassroomAvatar } from '@/components/classroom/ClassroomAvatar'
 import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest } from '@/services/geminiWebSocket'
 import { classifyStudentConductMessage } from '@/lib/focus/focusScoring'
-import { FocusPointsPill } from '@/components/dashboard/focus/FocusPointsPill'
 import type { TalkingHeadAvatarController } from '@/services/talkingHeadAvatarService'
 import dynamicImport from 'next/dynamic'
 import type { GreenChalkboardRef } from '@/components/whiteboard/GreenChalkboard'
@@ -7555,26 +7554,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       : 0
 
   const isCompleted = isCompletedBefore || moduleCompletedSuccess
-  const statusLabel =
-    connectionState === 'TEACHER_SPEAKING'
-      ? 'Speaking'
-      : connectionState === 'LISTENING'
-      ? isMuted
-        ? 'Muted'
-        : 'Listening'
-      : connectionState === 'CONNECTING'
-      ? 'Connecting…'
-      : 'Ready'
-  const statusDot =
-    connectionState === 'TEACHER_SPEAKING'
-      ? 'bg-amber-500 animate-pulse'
-      : connectionState === 'LISTENING'
-      ? isMuted
-        ? 'bg-stone-400'
-        : 'bg-[var(--accent-primary)]'
-      : connectionState === 'CONNECTING'
-      ? 'bg-amber-400 animate-pulse'
-      : 'bg-stone-300'
 
   const conceptList = (
     <div className="space-y-1">
@@ -7691,12 +7670,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           <ArrowLeft className="h-5 w-5" />
         </button>
         <h1 className="min-w-0 flex-1 truncate text-sm font-medium sm:text-base">{resolvedTitle}</h1>
-        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs">
-          <span className={`h-1.5 w-1.5 rounded-full ${statusDot}`} />
-          {statusLabel}
-          {inSession && <span className="tabular-nums text-[#9AA0A6] lg:hidden">· {elapsedLabel}</span>}
-        </span>
-        <FocusPointsPill dark onSelect={() => leaveTo(`/dashboard/${userId}/leaderboard`)} />
         {liveMode.kind === 'tool' && (
           <button
             type="button"
