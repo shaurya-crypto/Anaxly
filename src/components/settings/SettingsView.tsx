@@ -42,6 +42,8 @@ import {
 import {
   DEFAULT_PREFS, LOCAL_PREFS_KEY, TUTOR_SPEED_KEY, applyAppearance, readLocalPrefs, readTutorSpeed, writeLocalPrefs, type LocalPrefs,
 } from '@/lib/localPrefs'
+import { AnimatedSelect } from '@/components/ui/AnimatedSelect'
+import { SENIOR_SECONDARY_STREAMS, getStreamOption, inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 
 
 export interface PrebuiltAvatar {
@@ -302,6 +304,9 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
   const [fullName, setFullName] = useState<string>(profile?.full_name || '')
   const [classLevel, setClassLevel] = useState<string>(lockedClassLevel || profile?.class_level || 'Class 10')
   const [targetBoard, setTargetBoard] = useState<string>(profile?.target_board || 'CBSE')
+  const [stream, setStream] = useState<string>(
+    profile?.stream || inferStreamFromSubjects(profile?.strong_subjects) || ''
+  )
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
@@ -556,7 +561,17 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                   <form
                     onSubmit={(e) => {
                       e.preventDefault()
-                      run('account', () => updateAccountAction({ fullName, classLevel, targetBoard }), 'Profile updated')
+                      run(
+                        'account',
+                        () =>
+                          updateAccountAction({
+                            fullName,
+                            classLevel,
+                            targetBoard,
+                            stream: isSeniorSecondaryClass(lockedClassLevel || classLevel) ? stream || undefined : undefined,
+                          }),
+                        'Profile updated'
+                      )
                     }}
                     className="space-y-4 px-5 py-5 sm:px-6"
                   >
@@ -589,6 +604,28 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
                         </div>
                       </div>
                     </div>
+                    {isSeniorSecondaryClass(lockedClassLevel || classLevel) && (
+                      <div className="space-y-1.5">
+                        <label htmlFor="settings-stream-select" className="block text-xs font-medium text-ink-secondary">
+                          Stream (provides your Class 11/12 subjects)
+                        </label>
+                        <AnimatedSelect
+                          id="settings-stream-select"
+                          value={stream}
+                          onChange={(v) => setStream(v)}
+                          placeholder="Select your stream (Science PCM/PCB or Commerce)"
+                          options={SENIOR_SECONDARY_STREAMS.map((s) => ({
+                            value: s.id,
+                            label: s.label,
+                          }))}
+                        />
+                        {getStreamOption(stream) && (
+                          <p className="text-xs text-ink-muted">
+                            Active subjects: {getStreamOption(stream)!.subjects.join(', ')}
+                          </p>
+                        )}
+                      </div>
+                    )}
                     <div className="flex justify-end">
                       <button type="submit" disabled={busy === 'account'} className={primaryBtn}>
                         {busy === 'account' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Save profile

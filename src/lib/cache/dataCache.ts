@@ -262,7 +262,12 @@ export async function getCachedSyllabusModule(
   supabase: SupabaseClient<any, any, any>,
   moduleId: string
 ): Promise<any | null> {
-  if (!moduleId) return null
+  if (
+    !moduleId ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
+  ) {
+    return null
+  }
   const cacheKey = `module_${moduleId}`
   return moduleCacheStore.getOrSet(cacheKey, async () => {
     const { data, error } = await supabase

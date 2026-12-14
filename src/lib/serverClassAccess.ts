@@ -35,18 +35,28 @@ export async function checkServerModuleAccess(
   moduleId: string,
   opts?: { toolSlug?: string | null }
 ): Promise<ServerModuleAccessResponse> {
+  const canonicalTool = resolveCanonicalToolSlug(opts?.toolSlug)
+  const isUuidModule = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    moduleId
+  )
+
   const [profile, mod, waitlistEntitlement, wallet, testUnlockAll] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
-    getCachedSyllabusModule(supabase, moduleId),
+    isUuidModule ? getCachedSyllabusModule(supabase, moduleId) : Promise.resolve(null),
     getWaitlistEntitlementForEmail(user.email),
     ensureAndGetUserWallet(user),
     hasValidTestUnlockCookie(user.id),
   ])
-  const entitlement: WaitlistEntitlement = testUnlockAll
-    ? { ...waitlistEntitlement, hasCrashCourse: true, testUnlockAll: true }
+  const profileHasCrash =
+    typeof profile?.subscription_tier === 'string' &&
+    /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
+  const baseEntitlement = profileHasCrash
+    ? { ...waitlistEntitlement, hasCrashCourse: true }
     : waitlistEntitlement
+  const entitlement: WaitlistEntitlement = testUnlockAll
+    ? { ...baseEntitlement, hasCrashCourse: true, testUnlockAll: true }
+    : baseEntitlement
 
-  const canonicalTool = resolveCanonicalToolSlug(opts?.toolSlug)
   if (canonicalTool) {
     return {
       allowed: true,
@@ -107,6 +117,7 @@ export async function checkServerModuleAccess(
     entitlement,
     crashCandidates,
     studentClassLevel: effectiveClass,
+    studentStream: profile?.stream || null,
   })
 
   return {

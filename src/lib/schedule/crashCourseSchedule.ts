@@ -32,11 +32,11 @@ function cs(subject: string, chapterLabel: string, sessionLabel?: string): Crash
 }
 
 /**
- * Verbatim 45-Day CBSE Class 9 Crash Course Schedule
- * Tuesday 15 December 2026 to Thursday 28 January 2027
- * 36 class days + 6 Sunday mocks + 3 holidays = 45 days.
+ * Verbatim 45-Day CBSE Crash Course Schedule
+ * Shifted to start 16 December 2026 through 29 January 2027
+ * (36 class days + 6 Sunday mocks/practice + 3 real holidays = 45 days).
  */
-export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
+const RAW_CLASS_9_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 1,
     date: '2026-12-15',
@@ -425,6 +425,47 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = [
   },
 ]
 
+const HOLIDAY_BY_DATE = new Map<string, CrashCourseDaySpec>(
+  RAW_CLASS_9_DAYS.filter((d) => d.type === 'holiday').map((d) => [d.date, d])
+)
+const NEW_DAY_TO_ORIG_DAY = new Map<number, number>()
+
+export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = (() => {
+  const classQueue = RAW_CLASS_9_DAYS.filter((d) => d.type === 'class')
+  const mockQueue = RAW_CLASS_9_DAYS.filter((d) => d.type === 'mock' || d.type === 'sunday_practice')
+  let cIdx = 0
+  let mIdx = 0
+  const startMs = Date.UTC(2026, 11, 16) // 2026-12-16
+  const shifted: CrashCourseDaySpec[] = []
+
+  for (let i = 0; i < 45; i++) {
+    const dt = new Date(startMs + i * 86_400_000)
+    const dateIso = dt.toISOString().slice(0, 10)
+    const dayNumber = i + 1
+
+    const holiday = HOLIDAY_BY_DATE.get(dateIso)
+    if (holiday) {
+      NEW_DAY_TO_ORIG_DAY.set(dayNumber, holiday.dayNumber)
+      shifted.push({ ...holiday, dayNumber, date: dateIso })
+      continue
+    }
+
+    if (dt.getUTCDay() === 0 && mIdx < mockQueue.length) {
+      const m = mockQueue[mIdx++]
+      NEW_DAY_TO_ORIG_DAY.set(dayNumber, m.dayNumber)
+      shifted.push({ ...m, dayNumber, date: dateIso })
+      continue
+    }
+
+    if (cIdx < classQueue.length) {
+      const c = classQueue[cIdx++]
+      NEW_DAY_TO_ORIG_DAY.set(dayNumber, c.dayNumber)
+      shifted.push({ ...c, dayNumber, date: dateIso })
+    }
+  }
+  return shifted
+})()
+
 /**
  * Class 10 45-Day Crash Course Schedule (from CBSE_Class_10_Crash_Course_Schedule.pdf)
  */
@@ -473,15 +514,20 @@ const CLASS_10_DAILY_MAP: Record<number, { mock?: string; sessions?: CrashCourse
   45: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 3 of 3'), cs('Science', 'Ch 13: Our Environment', 'Session 2 of 2')] },
 }
 
-export const CLASS_10_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = CLASS_9_CRASH_COURSE_DAYS.map((base) => {
-  if (base.type === 'holiday') return base
-  const override = CLASS_10_DAILY_MAP[base.dayNumber]
-  if (!override) return base
-  if (base.type === 'mock') {
-    return { ...base, mockScope: override.mock || base.mockScope }
-  }
-  return { ...base, sessions: override.sessions || base.sessions }
-})
+function applyDailyMap(dailyMap: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }>): CrashCourseDaySpec[] {
+  return CLASS_9_CRASH_COURSE_DAYS.map((base) => {
+    if (base.type === 'holiday') return base
+    const origDay = NEW_DAY_TO_ORIG_DAY.get(base.dayNumber) ?? base.dayNumber
+    const override = dailyMap[origDay]
+    if (!override) return base
+    if (base.type === 'mock' || base.type === 'sunday_practice') {
+      return { ...base, mockScope: override.mock || base.mockScope }
+    }
+    return { ...base, sessions: override.sessions || base.sessions }
+  })
+}
+
+export const CLASS_10_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_10_DAILY_MAP)
 
 /**
  * Class 11 45-Day Crash Course Schedule (from CBSE_Class_11_Crash_Course_Schedule.pdf)
@@ -577,18 +623,6 @@ const CLASS_12_DAILY_MAP: Record<number, { mock?: string; sessions?: CrashCourse
   42: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 1 of 3'), cs('Physics', 'Ch 13: Nuclei', 'Session 3 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 1 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 1 of 3')] },
   44: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 2 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 2 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 2 of 3'), cs('Biology', 'Ch 13: Biodiversity and Conservation', 'Session 1 of 2')] },
   45: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 3 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 3 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 3 of 3'), cs('Biology', 'Ch 13: Biodiversity and Conservation', 'Session 2 of 2')] },
-}
-
-function applyDailyMap(dailyMap: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }>): CrashCourseDaySpec[] {
-  return CLASS_9_CRASH_COURSE_DAYS.map((base) => {
-    if (base.type === 'holiday') return base
-    const override = dailyMap[base.dayNumber]
-    if (!override) return base
-    if (base.type === 'mock' || base.type === 'sunday_practice') {
-      return { ...base, mockScope: override.mock || base.mockScope }
-    }
-    return { ...base, sessions: override.sessions || base.sessions }
-  })
 }
 
 export const CLASS_11_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_11_DAILY_MAP)
@@ -983,8 +1017,8 @@ export function ensureCrashCourseInSchedule(
   }
 }
 
-export const CRASH_COURSE_START_ISO = '2026-12-15'
-export const CRASH_COURSE_END_ISO = '2027-01-28'
+export const CRASH_COURSE_START_ISO = '2026-12-16'
+export const CRASH_COURSE_END_ISO = '2027-01-29'
 
 export function defaultCrashCourseSelectedDate(todayIso: string): string {
   if (todayIso < CRASH_COURSE_START_ISO) return CRASH_COURSE_START_ISO

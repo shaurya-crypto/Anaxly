@@ -37,7 +37,7 @@ import {
   SketchTool,
   StrokeItem,
 } from '@/lib/tools/sketchPadRenderer'
-import { isMermaidSyntax, nodesEdgesToMermaid, renderMermaidToSvg } from '@/lib/mermaidRenderer'
+import { applyMermaidStepAnimation, isMermaidSyntax, nodesEdgesToMermaid, renderMermaidToSvg } from '@/lib/mermaidRenderer'
 
 
 /** UI label for a subject key: catalog keys stay 'Maths', screens say 'Mathematics'. */
@@ -225,6 +225,10 @@ export function ToolWorkspaceClient({
   const [flowchartComplexity, setFlowchartComplexity] = useState<'simple' | 'medium' | 'detailed'>('medium')
   const [paperDifficulty, setPaperDifficulty] = useState<'Board Exam Mix' | 'Easy' | 'Medium' | 'Hard'>('Board Exam Mix')
   const [paperQuestionCount, setPaperQuestionCount] = useState(12)
+  const [paperPattern, setPaperPattern] = useState<'balanced' | 'objective' | 'subjective' | 'case_study'>('balanced')
+  const [paperTargetMarks, setPaperTargetMarks] = useState<number>(0)
+  const [paperFocusTopic, setPaperFocusTopic] = useState('')
+  const [selectedSavedChapterKey, setSelectedSavedChapterKey] = useState<string | null>(null)
   const [flashcardFocus, setFlashcardFocus] = useState('')
   const [flashcardDetailing, setFlashcardDetailing] = useState<'crisp' | 'standard' | 'deep'>('standard')
   const [flashcardCount, setFlashcardCount] = useState(12)
@@ -321,13 +325,38 @@ export function ToolWorkspaceClient({
           : null
 
       try {
+        const currentChapterTitle = opts?.customScope || activeChapter?.title || 'Core Chapter'
+        const priorChapterItems = savedList.filter(
+          (item) => (item.chapterTitle || '').trim().toLowerCase() === currentChapterTitle.trim().toLowerCase()
+        )
+        const excludeItems = priorChapterItems
+          .flatMap((it) => {
+            const p = it.payload || {}
+            if (Array.isArray(p.cards)) return p.cards.slice(0, 8).map((c: any) => String(c.front || c.question || '').trim())
+            if (Array.isArray(p.nodes)) return p.nodes.slice(0, 6).map((n: any) => String(n.label || '').trim())
+            return []
+          })
+          .filter(Boolean)
+          .slice(0, 20)
+
+        const mappedQuestionTypes =
+          toolSlug === 'practice-paper'
+            ? paperPattern === 'objective'
+              ? ['MCQ', 'Assertion-Reason', 'Case-Based']
+              : paperPattern === 'subjective'
+              ? ['VSA', 'SA', 'LA']
+              : paperPattern === 'case_study'
+              ? ['Case-Based', 'SA', 'MCQ']
+              : ['MCQ', 'Assertion-Reason', 'VSA', 'SA', 'LA', 'Case-Based']
+            : undefined
+
         const res = await fetch('/api/tools/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             tool: toolSlug,
             subject: selectedSubject,
-            chapterTitle: opts?.customScope || activeChapter?.title || 'Core Chapter',
+            chapterTitle: currentChapterTitle,
             classLevel: classLevel || 'Class 9',
             studentNotes: activeChapter?.studentNotes || '',
             modules: activeChapter?.modules || [],
@@ -339,18 +368,24 @@ export function ToolWorkspaceClient({
                 ? quickCardDetailing
                 : undefined,
             difficulty: toolSlug === 'practice-paper' ? paperDifficulty : undefined,
-            focusTopic: toolSlug === 'flashcards' ? flashcardFocus.trim() : undefined,
+            focusTopic:
+              toolSlug === 'flashcards'
+                ? flashcardFocus.trim()
+                : toolSlug === 'practice-paper'
+                ? paperFocusTopic.trim()
+                : undefined,
             cardCount:
               toolSlug === 'flashcards'
                 ? flashcardCount
                 : toolSlug === 'quick-practice-cards'
                 ? quickCardCount
                 : undefined,
-            variationSeed:
-              (toolSlug === 'flashcards' || toolSlug === 'quick-practice-cards') && opts?.forceNew
-                ? String(Date.now())
-                : undefined,
+            variationSeed: opts?.forceNew ? `${Date.now()}-${Math.random().toString(36).slice(2, 6)}` : undefined,
+            excludeItems: excludeItems.length > 0 ? excludeItems : undefined,
             questionCount: paperQuestionCount,
+            questionTypes: mappedQuestionTypes,
+            paperPattern: toolSlug === 'practice-paper' ? paperPattern : undefined,
+            targetMarks: toolSlug === 'practice-paper' && paperTargetMarks > 0 ? paperTargetMarks : undefined,
           }),
         })
         const json = await res.json()
@@ -378,10 +413,11 @@ export function ToolWorkspaceClient({
           typeof json.data !== 'object'
         const payload = isModelBacked ? json.data : { ...json.data, _sampleMode: true }
         const newId = json.artifactId || createToolArtifactId(toolSlug.slice(0, 4))
+        const setNameFromPayload = payload?.setName ? ` — ${payload.setName}` : ''
         const artifact: PersistedToolArtifact = {
           id: newId,
           toolSlug,
-          title: `${subjectLabel(selectedSubject)}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}`,
+          title: `${subjectLabel(selectedSubject)}: ${(opts?.customScope || activeChapter?.title || tool.shortLabel).slice(0, 48)}${setNameFromPayload}`,
           chapterTitle: activeChapter?.title,
           subject: selectedSubject,
           createdAt: new Date().toISOString(),
@@ -390,6 +426,7 @@ export function ToolWorkspaceClient({
         savePersistedToolArtifact(userId, artifact)
         setData(payload)
         setActiveArtifactId(newId)
+        setSelectedSavedChapterKey(null)
         refreshSavedList()
       } catch (err: any) {
         setError(err?.message || 'Unable to generate right now. Try again.')
@@ -414,6 +451,10 @@ export function ToolWorkspaceClient({
       quickCardCount,
       paperDifficulty,
       paperQuestionCount,
+      paperPattern,
+      paperTargetMarks,
+      paperFocusTopic,
+      savedList,
       userId,
       refreshSavedList,
     ]
@@ -470,8 +511,13 @@ export function ToolWorkspaceClient({
       preset?: string | null
       pyqQuestion?: string | null
     }) => {
-      const targetModId = extra?.moduleId !== undefined ? extra.moduleId : activeChapter?.moduleId
-      const base = `/dashboard/${userId}/class/${targetModId || 'tool-session'}`
+      const targetModId =
+        toolSlug === 'last-minute-revision'
+          ? extra?.moduleId !== undefined
+            ? extra.moduleId
+            : activeChapter?.moduleId
+          : `tool-${toolSlug}`
+      const base = `/dashboard/${userId}/class/${targetModId || `tool-${toolSlug}`}`
       const sp = new URLSearchParams()
       sp.set('tool', toolSlug)
       const resolvedArtId = extra?.artifactId !== undefined ? extra.artifactId : activeArtifactId
@@ -662,7 +708,7 @@ export function ToolWorkspaceClient({
                       id="pp-difficulty-select"
                       value={paperDifficulty}
                       onChange={(v) => setPaperDifficulty(v as any)}
-                      className="min-w-[190px]"
+                      className="min-w-[175px]"
                       options={[
                         { value: 'Board Exam Mix', label: 'Board exam mix' },
                         { value: 'Easy', label: 'Easy (foundational)' },
@@ -672,15 +718,64 @@ export function ToolWorkspaceClient({
                     />
                   </div>
                   <div className="space-y-1">
+                    <label htmlFor="pp-pattern-select" className="block text-xs font-medium text-ink-secondary">
+                      Paper pattern
+                    </label>
+                    <AnimatedSelect
+                      id="pp-pattern-select"
+                      value={paperPattern}
+                      onChange={(v) => setPaperPattern(v as any)}
+                      className="min-w-[200px]"
+                      options={[
+                        { value: 'balanced', label: 'Balanced CBSE (All sections)' },
+                        { value: 'objective', label: 'MCQs + Assertion-Reason' },
+                        { value: 'subjective', label: 'Subjective & Numericals (2m–5m)' },
+                        { value: 'case_study', label: 'Case-Based & Competency' },
+                      ]}
+                    />
+                  </div>
+                  <div className="space-y-1">
                     <label htmlFor="pp-count-select" className="block text-xs font-medium text-ink-secondary">
-                      Paper size
+                      Questions
                     </label>
                     <AnimatedSelect
                       id="pp-count-select"
                       value={String(paperQuestionCount)}
                       onChange={(v) => setPaperQuestionCount(Number(v))}
                       className="min-w-[130px]"
-                      options={[8, 12, 16, 20].map((n) => ({ value: String(n), label: `${n} questions` }))}
+                      options={[6, 10, 12, 16, 20, 25, 30].map((n) => ({ value: String(n), label: `${n} questions` }))}
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="pp-marks-select" className="block text-xs font-medium text-ink-secondary">
+                      Target marks
+                    </label>
+                    <AnimatedSelect
+                      id="pp-marks-select"
+                      value={String(paperTargetMarks)}
+                      onChange={(v) => setPaperTargetMarks(Number(v))}
+                      className="min-w-[135px]"
+                      options={[
+                        { value: '0', label: 'Auto (by mix)' },
+                        { value: '20', label: '20 marks' },
+                        { value: '30', label: '30 marks' },
+                        { value: '40', label: '40 marks' },
+                        { value: '60', label: '60 marks' },
+                        { value: '80', label: '80 marks' },
+                      ]}
+                    />
+                  </div>
+                  <div className="min-w-0 basis-full space-y-1 sm:min-w-[220px] sm:basis-0 sm:flex-1">
+                    <label htmlFor="pp-focus-input" className="block text-xs font-medium text-ink-secondary">
+                      Custom focus or instructions (optional)
+                    </label>
+                    <input
+                      id="pp-focus-input"
+                      type="text"
+                      value={paperFocusTopic}
+                      onChange={(e) => setPaperFocusTopic(e.target.value)}
+                      placeholder="e.g. More NCERT Ex proofs, numericals, word problems..."
+                      className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                     />
                   </div>
                 </>
@@ -795,70 +890,208 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
-        {/* Saved Generated Cards Grid (Flowcharts, Practice Papers, Flashcards, Quick Practice Cards) */}
+        {/* Saved Generated Cards Grid grouped cleanly by Chapter -> Card Set Name */}
         {savedList.length > 0 &&
           (toolSlug === 'chapter-flowcharts' ||
             toolSlug === 'practice-paper' ||
             toolSlug === 'flashcards' ||
-            toolSlug === 'quick-practice-cards') && (
-            <section aria-labelledby="saved-artifacts-heading" className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <h2 id="saved-artifacts-heading" className="font-editorial text-lg text-ink-primary">
-                  Your saved {tool.shortLabel.toLowerCase()} ({savedList.length})
-                </h2>
-                <span className="text-xs text-ink-muted">Click any card to open full view</span>
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {savedList.slice(0, 9).map((item) => {
-                  const openHref = getArtifactOpenHref(userId, toolSlug, item.id)
-                  const p = item.payload || {}
-                  const metaLine =
-                    toolSlug === 'chapter-flowcharts'
-                      ? `${p.complexity || 'medium'} detail · ${Array.isArray(p.nodes) ? p.nodes.length : 0} nodes`
-                      : toolSlug === 'practice-paper'
-                      ? `${p.total_marks || p.totalMarks || 40} marks · Untimed NCERT paper`
-                      : `${Array.isArray(p.cards) ? p.cards.length : 0} cards · ${p.detailing || 'standard'}`
-                  return (
-                    <Link
-                      key={item.id}
-                      href={openHref}
-                      className="group flex flex-col justify-between gap-3 rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
-                          <span className="font-medium text-secondary">
-                            {subjectLabel(item.subject || p.subject || selectedSubject)}
-                          </span>
-                          <span className="tabular-nums">
-                            {new Date(item.createdAt).toLocaleDateString('en-IN', {
-                              day: 'numeric',
-                              month: 'short',
-                            })}
-                          </span>
-                        </div>
-                        <h3 className="line-clamp-2 font-editorial text-base text-ink-primary group-hover:text-primary">
-                          {item.title.replace(/^Maths:/, 'Mathematics:')}
-                        </h3>
-                        <p className="text-xs text-ink-secondary">{metaLine}</p>
-                      </div>
-                      <div className="flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-primary">
-                        <span>
-                          {toolSlug === 'chapter-flowcharts'
-                            ? 'Open full screen'
-                            : toolSlug === 'practice-paper'
-                            ? 'Open untimed exam'
-                            : 'Open study cards'}
-                        </span>
-                        <span aria-hidden="true" className="material-symbols-outlined text-base transition-transform group-hover:translate-x-0.5">
-                          arrow_forward
-                        </span>
-                      </div>
-                    </Link>
-                  )
-                })}
-              </div>
-            </section>
-          )}
+            toolSlug === 'quick-practice-cards') && (() => {
+            const chapterGroups = new Map<
+              string,
+              { key: string; chapterTitle: string; subject: string; items: PersistedToolArtifact[] }
+            >()
+            for (const item of savedList) {
+              const p = item.payload || {}
+              const chName = (item.chapterTitle || p.chapterTitle || item.title.replace(/^[^:]+:\s*/, '').replace(/\s+[—-]\s+(?:Set|Map|Paper)\s*#\d+.*$/i, '')).trim() || 'Core Chapter'
+              const subjName = subjectLabel(item.subject || p.subject || selectedSubject)
+              const gKey = `${subjName.toLowerCase()}::${chName.toLowerCase()}`
+              const existing = chapterGroups.get(gKey)
+              if (existing) {
+                existing.items.push(item)
+              } else {
+                chapterGroups.set(gKey, { key: gKey, chapterTitle: chName, subject: subjName, items: [item] })
+              }
+            }
+            const groupList = Array.from(chapterGroups.values())
+            const expandedGroup = selectedSavedChapterKey
+              ? groupList.find((g) => g.key === selectedSavedChapterKey) || null
+              : null
+
+            const setNoun =
+              toolSlug === 'chapter-flowcharts'
+                ? 'flowcharts'
+                : toolSlug === 'practice-paper'
+                ? 'practice papers'
+                : toolSlug === 'quick-practice-cards'
+                ? 'practice sets'
+                : 'card decks'
+
+            return (
+              <section aria-labelledby="saved-artifacts-heading" className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    {expandedGroup && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSavedChapterKey(null)}
+                        className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-border-subtle bg-surface px-2.5 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
+                      >
+                        <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_back</span>
+                        <span>Chapters</span>
+                      </button>
+                    )}
+                    <h2 id="saved-artifacts-heading" className="font-editorial text-lg text-ink-primary">
+                      {expandedGroup
+                        ? `${expandedGroup.chapterTitle} · ${expandedGroup.items.length} saved ${setNoun}`
+                        : `Your saved ${tool.shortLabel.toLowerCase()} (${groupList.length} ${groupList.length === 1 ? 'chapter' : 'chapters'})`}
+                    </h2>
+                  </div>
+                  <span className="text-xs text-ink-muted">
+                    {expandedGroup
+                      ? 'Click any set card below to open full view'
+                      : 'Click a chapter to browse its saved sets or open'}
+                  </span>
+                </div>
+
+                {!expandedGroup ? (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {groupList.slice(0, 9).map((group) => {
+                      const newest = group.items[0]
+                      const p = newest.payload || {}
+                      const count = group.items.length
+                      const singleHref = getArtifactOpenHref(userId, toolSlug, newest.id)
+                      const metaLine =
+                        count > 1
+                          ? `${count} saved ${setNoun} · Latest ${new Date(newest.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`
+                          : toolSlug === 'chapter-flowcharts'
+                          ? `${p.complexity || 'medium'} detail · ${Array.isArray(p.nodes) ? p.nodes.length : 0} nodes`
+                          : toolSlug === 'practice-paper'
+                          ? `${p.total_marks || p.totalMarks || 40} marks · Untimed NCERT paper`
+                          : `${Array.isArray(p.cards) ? p.cards.length : 0} cards · ${p.detailing || 'standard'}`
+
+                      const cardInner = (
+                        <>
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+                              <span className="font-medium text-secondary">{group.subject}</span>
+                              {count > 1 ? (
+                                <span className="rounded-full bg-accent-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary tabular-nums">
+                                  {count} sets
+                                </span>
+                              ) : (
+                                <span className="tabular-nums">
+                                  {new Date(newest.createdAt).toLocaleDateString('en-IN', {
+                                    day: 'numeric',
+                                    month: 'short',
+                                  })}
+                                </span>
+                              )}
+                            </div>
+                            <h3 className="line-clamp-2 font-editorial text-base text-ink-primary group-hover:text-primary">
+                              {group.chapterTitle}
+                            </h3>
+                            <p className="text-xs text-ink-secondary">{metaLine}</p>
+                          </div>
+                          <div className="flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-primary">
+                            <span>
+                              {count > 1
+                                ? `View ${count} ${setNoun}`
+                                : toolSlug === 'chapter-flowcharts'
+                                ? 'Open full screen'
+                                : toolSlug === 'practice-paper'
+                                ? 'Open untimed exam'
+                                : 'Open study cards'}
+                            </span>
+                            <span aria-hidden="true" className="material-symbols-outlined text-base transition-transform group-hover:translate-x-0.5">
+                              arrow_forward
+                            </span>
+                          </div>
+                        </>
+                      )
+
+                      return count > 1 ? (
+                        <button
+                          key={group.key}
+                          type="button"
+                          onClick={() => setSelectedSavedChapterKey(group.key)}
+                          className="group flex w-full cursor-pointer flex-col justify-between gap-3 rounded-2xl border border-border-subtle bg-surface p-5 text-left shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        >
+                          {cardInner}
+                        </button>
+                      ) : (
+                        <Link
+                          key={group.key}
+                          href={singleHref}
+                          className="group flex flex-col justify-between gap-3 rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        >
+                          {cardInner}
+                        </Link>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {expandedGroup.items.map((item, idx) => {
+                      const openHref = getArtifactOpenHref(userId, toolSlug, item.id)
+                      const p = item.payload || {}
+                      const displaySetNum = p.setNumber || expandedGroup.items.length - idx
+                      const cardSetName =
+                        p.setName ||
+                        (toolSlug === 'chapter-flowcharts'
+                          ? `Map #${displaySetNum} · ${p.complexity || 'medium'} (${Array.isArray(p.nodes) ? p.nodes.length : 0} nodes)`
+                          : toolSlug === 'practice-paper'
+                          ? `Paper #${displaySetNum} · ${p.difficulty || 'Board Mix'} (${p.total_marks || p.totalMarks || 40}m)`
+                          : `Deck #${displaySetNum} · ${p.detailing || 'standard'} (${Array.isArray(p.cards) ? p.cards.length : 0} ${toolSlug === 'quick-practice-cards' ? 'Qs' : 'cards'})`)
+                      const previewSample =
+                        toolSlug === 'chapter-flowcharts'
+                          ? p.summary || p.nodes?.[0]?.label || 'Full chapter visual map'
+                          : toolSlug === 'practice-paper'
+                          ? `${p.question_count || 12} NCERT questions`
+                          : p.cards?.[0]?.front || p.cards?.[0]?.question || 'Active-recall study set'
+
+                      return (
+                        <Link
+                          key={item.id}
+                          href={openHref}
+                          className="group flex flex-col justify-between gap-3 rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                        >
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+                              <span className="font-medium text-secondary">{expandedGroup.chapterTitle.slice(0, 32)}</span>
+                              <span className="tabular-nums">
+                                {new Date(item.createdAt).toLocaleString('en-IN', {
+                                  day: 'numeric',
+                                  month: 'short',
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })}
+                              </span>
+                            </div>
+                            <h3 className="font-editorial text-base text-ink-primary group-hover:text-primary">
+                              {cardSetName}
+                            </h3>
+                            <p className="line-clamp-2 text-xs text-ink-secondary">{previewSample}</p>
+                          </div>
+                          <div className="flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-primary">
+                            <span>
+                              {toolSlug === 'chapter-flowcharts'
+                                ? 'Open flowchart'
+                                : toolSlug === 'practice-paper'
+                                ? 'Open practice paper'
+                                : 'Open study cards'}
+                            </span>
+                            <span aria-hidden="true" className="material-symbols-outlined text-base transition-transform group-hover:translate-x-0.5">
+                              arrow_forward
+                            </span>
+                          </div>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                )}
+              </section>
+            )
+          })()}
 
         {insufficientTokensInfo && (
           <DashCard tone="soft" size="sm" className="flex flex-wrap items-center justify-between gap-3 border-accent-warm-border bg-accent-warm-soft" role="alert">
@@ -1375,39 +1608,54 @@ function ChapterFlowchartStudio({
   const nodes: Array<{ id: string; label: string; detail?: string; role?: string; row?: number; col?: number }> =
     data?.nodes || []
   const edges: Array<{ from: string; to: string; label?: string }> = data?.edges || []
-  const [visibleCount, setVisibleCount] = useState(99)
+  const [animStep, setAnimStep] = useState<number | null>(null)
+  const [animTotalSteps, setAnimTotalSteps] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [mermaidSvg, setMermaidSvg] = useState<string>('')
   const [mermaidError, setMermaidError] = useState<string | null>(null)
+  const svgContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setVisibleCount(nodes.length || 99)
+    setAnimStep(null)
     setPlaying(false)
   }, [nodes.length, data?.chapterTitle])
 
   useEffect(() => {
+    if (!mermaidSvg) return
+    const total = applyMermaidStepAnimation(svgContainerRef.current, playing ? animStep : null)
+    if (total > 0 && total !== animTotalSteps) {
+      setAnimTotalSteps(total)
+    }
+  }, [mermaidSvg, playing, animStep, animTotalSteps])
+
+  useEffect(() => {
     if (!playing) return
-    const timer = setInterval(() => {
-      setVisibleCount((c) => {
-        if (c >= nodes.length) {
-          setPlaying(false)
-          return nodes.length
-        }
-        return c + 1
-      })
-    }, 800)
-    return () => clearInterval(timer)
-  }, [playing, nodes.length])
+    const total = animTotalSteps || nodes.length
+    if (total === 0) {
+      setPlaying(false)
+      setAnimStep(null)
+      return
+    }
+    const current = animStep ?? 1
+    if (current >= total) {
+      const doneTimer = setTimeout(() => {
+        setPlaying(false)
+        setAnimStep(null)
+      }, 950)
+      return () => clearTimeout(doneTimer)
+    }
+    const timer = setTimeout(() => {
+      setAnimStep(current + 1)
+    }, 850)
+    return () => clearTimeout(timer)
+  }, [playing, animStep, animTotalSteps, nodes.length])
 
   const mermaidSource = useMemo(() => {
     const rawSyntax = String(data?.chalkboardSyntax || '').trim()
-    if (nodes.length > 0 && (playing || visibleCount < nodes.length || !isMermaidSyntax(rawSyntax))) {
-      return nodesEdgesToMermaid(nodes, edges, visibleCount)
-    }
-    if (rawSyntax) return rawSyntax
+    if (rawSyntax && isMermaidSyntax(rawSyntax)) return rawSyntax
     if (nodes.length > 0) return nodesEdgesToMermaid(nodes, edges)
-    return ''
-  }, [data?.chalkboardSyntax, nodes, edges, playing, visibleCount])
+    return rawSyntax || ''
+  }, [data?.chalkboardSyntax, nodes, edges])
 
   useEffect(() => {
     let active = true
@@ -1453,7 +1701,7 @@ ${mermaidSource}`
   if (artifactId) fcQuery.set('artifactId', artifactId)
   if (data?.chapterTitle) fcQuery.set('topic', data.chapterTitle)
   if (subject) fcQuery.set('subject', subject)
-  const teachHref = `/dashboard/${userId}/class/${moduleId || 'flowchart-session'}?${fcQuery.toString()}`
+  const teachHref = `/dashboard/${userId}/class/tool-chapter-flowcharts?${fcQuery.toString()}`
 
   if (loading) {
     return (
@@ -1477,17 +1725,28 @@ ${mermaidSource}`
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {nodes.length > 1 && (
+          {(nodes.length > 1 || Boolean(mermaidSvg)) && (
             <button
               type="button"
               onClick={() => {
-                setVisibleCount(1)
-                setPlaying(true)
+                if (playing) {
+                  setPlaying(false)
+                  setAnimStep(null)
+                } else {
+                  setAnimStep(1)
+                  setPlaying(true)
+                }
               }}
               className={btnGhost}
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">play_circle</span>
-              <span>Animate flow</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                {playing ? 'stop' : 'play_circle'}
+              </span>
+              <span>
+                {playing
+                  ? `Stop (${animStep ?? 1}/${animTotalSteps || nodes.length})`
+                  : 'Animate flow'}
+              </span>
             </button>
           )}
 
@@ -1502,6 +1761,7 @@ ${mermaidSource}`
       <DashCard size="md" className="overflow-x-auto bg-white p-4 sm:p-6">
         {mermaidSvg ? (
           <div
+            ref={svgContainerRef}
             role="img"
             aria-label={`Mermaid concept flowchart for ${data?.chapterTitle || 'selected chapter'}`}
             className="mx-auto flex min-w-fit justify-center [&>svg]:h-auto [&>svg]:max-w-full"
@@ -1674,30 +1934,72 @@ function PracticePaperPipelineStudio({
 
               <div className="space-y-6">
                 {(data.sections || []).map((sec: any, sIdx: number) => (
-                  <div key={sIdx} className="space-y-3">
-                    <h3 className="text-base font-semibold text-primary">{sec.name}</h3>
+                  <div key={sec.id || sIdx} className="space-y-3">
+                    <h3 className="text-base font-semibold text-primary">{sec.title || sec.name || `Section ${sIdx + 1}`}</h3>
                     <ol className="space-y-3">
-                      {(sec.questions || []).map((q: any, qIdx: number) => (
-                        <li
-                          key={qIdx}
-                          className="space-y-2 rounded-xl border border-border-subtle bg-canvas p-4 text-sm"
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <p className="font-medium leading-relaxed text-ink-primary">
-                              Q{q.qNo || qIdx + 1}. {q.prompt}
-                            </p>
-                            <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-ink-secondary">
-                              [{q.marks}m]
-                            </span>
-                          </div>
-                          {showKey && q.markingScheme && (
-                            <p className="rounded-lg bg-accent-sage-soft p-2.5 text-xs text-ink-primary">
-                              <strong className="text-accent-sage">Marking scheme: </strong>
-                              {q.markingScheme}
-                            </p>
-                          )}
-                        </li>
-                      ))}
+                      {(sec.questions || []).map((q: any, qIdx: number) => {
+                        const qNumber = q.q_no || q.qNo || qIdx + 1
+                        const qBody = q.question || q.question_text || q.prompt || ''
+                        const qOpts: string[] = Array.isArray(q.options) ? q.options : []
+                        const qAnswer = q.answer || q.correct_answer || ''
+                        const qExplanation = q.solution || q.explanation || ''
+                        const qMarkingStr = Array.isArray(q.marking_scheme)
+                          ? q.marking_scheme.map((m: any) => `${m.step} (${m.marks}m)`).join(' · ')
+                          : q.markingScheme || ''
+                        return (
+                          <li
+                            key={q.id || qIdx}
+                            className="space-y-2 rounded-xl border border-border-subtle bg-canvas p-4 text-sm"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="space-y-2 flex-1">
+                                <p className="font-medium leading-relaxed text-ink-primary">
+                                  Q{qNumber}. {qBody}
+                                </p>
+                                {qOpts.length > 0 && (
+                                  <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs text-ink-secondary pt-1">
+                                    {qOpts.map((opt, oIdx) => (
+                                      <li key={oIdx} className="rounded-lg border border-border-subtle bg-surface px-3 py-1.5">
+                                        {String.fromCharCode(65 + oIdx)}. {opt}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                              <div className="flex flex-col items-end gap-1 shrink-0">
+                                <span className="font-mono text-xs font-semibold tabular-nums text-ink-secondary">
+                                  [{q.marks}m]
+                                </span>
+                                {q.difficulty && (
+                                  <span className="text-[10px] text-ink-muted">{q.difficulty}</span>
+                                )}
+                              </div>
+                            </div>
+                            {showKey && (qAnswer || qExplanation || qMarkingStr) && (
+                              <div className="space-y-1 rounded-lg bg-accent-sage-soft p-2.5 text-xs text-ink-primary">
+                                {qAnswer && (
+                                  <p>
+                                    <strong className="text-accent-sage">Answer: </strong>
+                                    {qAnswer}
+                                  </p>
+                                )}
+                                {qExplanation && (
+                                  <p className="text-ink-secondary">
+                                    <strong className="text-ink-primary">Explanation: </strong>
+                                    {qExplanation}
+                                  </p>
+                                )}
+                                {qMarkingStr && (
+                                  <p className="text-ink-muted">
+                                    <strong>Marking scheme: </strong>
+                                    {qMarkingStr}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                          </li>
+                        )
+                      })}
                     </ol>
                   </div>
                 ))}

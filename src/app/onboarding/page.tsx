@@ -172,7 +172,7 @@ export default function OnboardingPage() {
   const [textInputValue, setTextInputValue] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
-  const [ingestedClasses, setIngestedClasses] = useState<string[]>(['Class 9', 'Class 10', 'Class 11'])
+  const [ingestedClasses, setIngestedClasses] = useState<string[]>(['Class 9', 'Class 10', 'Class 11', 'Class 12'])
   const [lockedClassLevel, setLockedClassLevel] = useState<string | null>(null)
   const [classWarningMessage, setClassWarningMessage] = useState<string | null>(null)
   const textInputRef = useRef<HTMLInputElement | null>(null)
@@ -672,6 +672,7 @@ export default function OnboardingPage() {
                 {currentQ.id === 'classLevel' &&
                   isSeniorSecondaryClass(lockedClassLevel || answers.classLevel) && (
                     <motion.div
+                      id="onboarding-stream-card"
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
@@ -679,10 +680,13 @@ export default function OnboardingPage() {
                     >
                       <label
                         htmlFor="onboarding-stream-select"
-                        className="block text-xs font-semibold tracking-wide text-[var(--ink-primary)] mb-2"
+                        className="block text-xs font-semibold tracking-wide text-[var(--ink-primary)] mb-1"
                       >
-                        Choose your {(lockedClassLevel || answers.classLevel)} stream
+                        Which stream are you in? ({lockedClassLevel || answers.classLevel})
                       </label>
+                      <p className="text-[11px] text-[var(--ink-secondary)] mb-2">
+                        Provides your exact Science or Commerce subjects and daily schedule.
+                      </p>
                       <AnimatedSelect
                         id="onboarding-stream-select"
                         value={answers.stream || ''}

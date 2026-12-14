@@ -487,13 +487,18 @@ export async function POST(req: Request) {
     const difficulty = String(body.difficulty || 'Board Exam Mix').trim()
     const cardCount = Math.min(25, Math.max(6, Number(body.cardCount) || 12))
     const variationSeed = String(body.variationSeed || '').trim()
+    const excludeItems: string[] = Array.isArray(body.excludeItems)
+      ? body.excludeItems.map((x: any) => String(x || '').trim()).filter(Boolean).slice(0, 24)
+      : []
     const rawModules: Array<{ title?: string; summary?: string }> = Array.isArray(body.modules)
       ? body.modules.slice(0, 14)
       : []
-    const questionCount = Math.min(24, Math.max(6, Number(body.questionCount) || 12))
+    const questionCount = Math.min(30, Math.max(6, Number(body.questionCount) || 12))
     const questionTypes: string[] = Array.isArray(body.questionTypes)
       ? body.questionTypes.map((x: any) => String(x)).filter(Boolean)
       : []
+    const paperPattern = String(body.paperPattern || '').trim()
+    const targetMarks = body.targetMarks ? Math.min(100, Math.max(10, Number(body.targetMarks))) : undefined
 
     if (tool === 'mock-test') {
       return NextResponse.json(
@@ -719,6 +724,50 @@ export async function POST(req: Request) {
       ? `\nFULL CRASH COURSE JSON STRUCTURE (Use every module, definition, worked example, and trap as source material for original active synthesis):\n${JSON.stringify(ccDoc).slice(0, 11000)}`
       : ''
 
+    // Check previously generated sets for this (user, tool, chapter) so clicking "New" produces distinct sets & numbered titles
+    let existingSetCount = 0
+    const priorItemsSet = new Set<string>(excludeItems)
+    try {
+      const { data: priorRows } = await supabase
+        .from('user_tool_artifacts')
+        .select('id, payload')
+        .eq('user_id', user.id)
+        .eq('tool_slug', tool)
+        .eq('chapter_title', chapterTitle)
+        .order('created_at', { ascending: false })
+        .limit(6)
+      if (Array.isArray(priorRows)) {
+        existingSetCount = priorRows.length
+        for (const r of priorRows.slice(0, 3)) {
+          const p = (r as any)?.payload || {}
+          if (Array.isArray(p.cards)) {
+            for (const c of p.cards.slice(0, 10)) {
+              const txt = String(c?.front || c?.question || '').trim()
+              if (txt && priorItemsSet.size < 28) priorItemsSet.add(txt.slice(0, 110))
+            }
+          } else if (Array.isArray(p.nodes)) {
+            for (const n of p.nodes.slice(0, 8)) {
+              const txt = String(n?.label || '').trim()
+              if (txt && priorItemsSet.size < 20) priorItemsSet.add(txt.slice(0, 80))
+            }
+          }
+        }
+      }
+    } catch {}
+    const setNumber = existingSetCount + 1
+    const setAngleHint =
+      setNumber === 2
+        ? 'Focus Angle (Set #2): Prioritize numerical reversals, application scenarios, graphs/coordinates, and board competency traps rather than basic recall.'
+        : setNumber === 3
+        ? 'Focus Angle (Set #3): Prioritize edge cases, multi-concept synthesis, HOTS ("what happens if..."), and common exam deductions.'
+        : setNumber >= 4
+        ? `Focus Angle (Set #${setNumber}): Synthesize fresh real-world contexts, unseen variations, and trickier board-exam angles.`
+        : ''
+    const priorExclusionBlock =
+      priorItemsSet.size > 0
+        ? `\nSTRICT NON-REPETITION MANDATE (Set #${setNumber}): Do NOT repeat, copy, or lightly rephrase ANY of these previously generated items from earlier sets for this chapter:\n- ${Array.from(priorItemsSet).join('\n- ')}\n`
+        : ''
+
     // Helper: persist generated artifact in Supabase DB so dedicated routes (/flowchart/[id], /exam/[id], /flashcards/[id], /quick-practice-cards/[id]) load directly from DB
     const persistArtifactInDb = async (
       artifactId: string,
@@ -765,6 +814,9 @@ export async function POST(req: Request) {
         difficulty,
         questionCount,
         questionTypes,
+        paperPattern,
+        targetMarks,
+        focusTopic,
         fallbackContextText: `${ccContext}${notesContext}${ragContext}`,
       })
 
@@ -800,7 +852,11 @@ export async function POST(req: Request) {
         }
       }
 
-      const paperTitle = `${subject}: ${chapterTitle} · ${difficulty}`
+      const paperMarksResolved = Number(pipelineResult.paperData?.total_marks) || targetMarks || 40
+      const paperSetName = `Paper #${setNumber} · ${difficulty} · ${questionCount} Qs (${paperMarksResolved}m)${focusTopic ? ` · ${focusTopic.slice(0, 22)}` : ''}`
+      pipelineResult.paperData.setName = paperSetName
+      pipelineResult.paperData.setNumber = setNumber
+      const paperTitle = `${subject}: ${chapterTitle} — ${paperSetName}`
       await persistArtifactInDb(pipelineResult.paperId, paperTitle, pipelineResult.paperData)
       void checkAndRecordTokenWaste(user.id).catch(() => {})
 
@@ -837,7 +893,7 @@ CONSTRAINTS:
    - Avoid unescaped brackets, parentheses inside unquoted labels, or semicolons inside node labels.
    - Include connecting edge labels like n1 -->|"condition / rule"| n2.
 4. Populate "keyFormulas" (all critical formulas/laws from the chapter) and "examTraps" (top 3-5 board-exam pitfalls) so an interactive AI teacher can teach directly from this saved flowchart in class.
-5. Arrange "nodes" with logical topological "row" (0, 1, 2...) and "col" (0, 1, 2) coordinates and role ("focal", "standard", or "outcome").
+5. Arrange "nodes" with logical topological "row" (0, 1, 2...) and "col" (0, 1, 2) coordinates and role ("focal", "standard", or "outcome").${setAngleHint ? `\n6. ${setAngleHint}` : ''}${priorExclusionBlock}
 
 ${ccContext}${notesContext}${ragContext}`
     } else if (tool === 'flashcards') {
@@ -855,7 +911,7 @@ DETAILING LEVEL: ${detailing.toUpperCase()} — ${detailingSpec}
 CONSTRAINTS:
 1. Do NOT copy textbook definitions or Crash Course bullets verbatim — transform them into thought-provoking recall questions, "what happens if..." probes, formula-condition checks, graph/diagram intuition prompts, and common trap comparisons spread across ALL modules of the chapter.
 2. Output clean Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) with zero raw *, ^, or LaTeX $ delimiters. Zero emojis.
-3. Return EXACTLY ${cardCount} cards in the "cards" array.${variationSeed ? `\n4. Generation pass ${variationSeed}: vary scenarios, numbers, and conceptual angles.` : ''}
+3. Return EXACTLY ${cardCount} cards in the "cards" array.${variationSeed || setNumber > 1 ? `\n4. Fresh Deck Pass (Set #${setNumber}${variationSeed ? ` · ${variationSeed}` : ''}): ${setAngleHint || 'Use completely fresh numbers, examples, and angles.'}` : ''}${priorExclusionBlock}
 
 ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}${ragContext}`
     } else if (tool === 'quick-practice-cards') {
@@ -874,7 +930,7 @@ CONSTRAINTS:
 1. Each card MUST pose an authentic, self-contained exam question on "question" (with clear numbers, units, or assertion) and provide the exact worked answer on "answer" plus granular "markingKey" steps (e.g. ["Formula: v = u + at (0.5m)", "Substitution & unit: 24 m/s (1m)"]).
 2. Cover all modules and common exam traps evenly across the ${cardCount} cards.
 3. Use pure Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) — zero raw *, ^, or LaTeX $. Zero emojis.
-4. Set appropriate "marks" (1, 2, or 3) and "timeLimitSec" (30 to 90).${variationSeed ? `\n5. Generation pass ${variationSeed}: use fresh values and angles.` : ''}
+4. Set appropriate "marks" (1, 2, or 3) and "timeLimitSec" (30 to 90).${variationSeed || setNumber > 1 ? `\n5. Fresh Drill Set (Set #${setNumber}${variationSeed ? ` · ${variationSeed}` : ''}): ${setAngleHint || 'Use fresh numbers, equations, and conceptual angles.'}` : ''}${priorExclusionBlock}
 
 ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
     } else {
@@ -897,7 +953,14 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
           responseMimeType: 'application/json',
           ...(activeSchema ? { responseSchema: activeSchema } : {}),
           maxOutputTokens: 8192,
-          temperature: tool === 'flashcards' || tool === 'quick-practice-cards' ? 0.5 : 0.35,
+          temperature:
+            tool === 'flashcards' || tool === 'quick-practice-cards'
+              ? variationSeed || setNumber > 1
+                ? 0.72
+                : 0.5
+              : variationSeed || setNumber > 1
+              ? 0.55
+              : 0.35,
         },
         timeoutMs: 30_000,
         maxRounds: 2,
@@ -916,7 +979,12 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
       ) {
         throw new Error('Gemini returned empty flowchart nodes array')
       }
-      const merged = { ...fallback, ...parsed, complexity, detailing }
+      const merged = { ...fallback, ...parsed, complexity, detailing, setNumber }
+      const setLabel =
+        tool === 'chapter-flowcharts'
+          ? `Map #${setNumber} · ${complexity}${Array.isArray(merged.nodes) ? ` (${merged.nodes.length} nodes)` : ''}`
+          : `Set #${setNumber} · ${detailing} (${Array.isArray(merged.cards) ? merged.cards.length : cardCount} ${tool === 'quick-practice-cards' ? 'Qs' : 'cards'})${focusTopic ? ` · ${focusTopic.slice(0, 22)}` : ''}`
+      merged.setName = setLabel
 
       let charged = 0
       if (user && tokenCost > 0) {
@@ -949,10 +1017,7 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
       }
 
       const artifactId = createToolArtifactId(tool)
-      const artifactTitle =
-        tool === 'chapter-flowcharts'
-          ? `${subject}: ${chapterTitle} (${complexity})`
-          : `${subject}: ${chapterTitle} (${cardCount} cards)`
+      const artifactTitle = `${subject}: ${chapterTitle} — ${setLabel}`
       await persistArtifactInDb(artifactId, artifactTitle, merged)
       void checkAndRecordTokenWaste(user.id).catch(() => {})
 

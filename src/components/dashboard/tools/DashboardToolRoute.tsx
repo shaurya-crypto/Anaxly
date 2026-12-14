@@ -61,9 +61,17 @@ export async function DashboardToolRoute({
   const streamFiltered = (rawCurriculums || []).filter((c: any) =>
     doesSubjectMatchStream(c?.category, studentStream, profile?.class_level)
   )
-  const crashCurrs = streamFiltered.filter(
-    (c: any) => getCurriculumCourseMode(c) === 'crash_course'
+  const crashCategoriesSet = new Set(
+    streamFiltered
+      .filter((c: any) => getCurriculumCourseMode(c) === 'crash_course')
+      .map((c: any) => String(c?.category || '').toLowerCase())
+      .filter(Boolean)
   )
+  const crashCurrs = streamFiltered.filter((c: any) => {
+    if (getCurriculumCourseMode(c) === 'crash_course') return true
+    const catLower = String(c?.category || '').toLowerCase()
+    return Boolean(studentStream && catLower && !crashCategoriesSet.has(catLower))
+  })
   const prioritizedCurriculums = mainLaunched
     ? [...streamFiltered].sort((a: any, b: any) => {
         const ac = getCurriculumCourseMode(a) === 'crash_course' ? 0 : 1

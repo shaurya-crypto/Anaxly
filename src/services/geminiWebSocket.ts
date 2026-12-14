@@ -1958,24 +1958,25 @@ export class GeminiLiveClient {
         const mime = initialImg.mimeType || "image/jpeg";
         try {
           this.session.sendRealtimeInput({
-            media: { mimeType: mime, data: cleanB64 },
+            video: { mimeType: mime, data: cleanB64 },
           });
-        } catch {}
+        } catch (imgErr) {
+          console.warn("[GeminiLive] Initial video frame send warning:", imgErr);
+        }
         this.session.sendClientContent({
           turns: [
             {
               role: "user",
               parts: [
-                { inlineData: { mimeType: mime, data: cleanB64 } },
                 {
-                  text: `${initialImg.caption ? `[STUDENT SKETCH PAD IMAGE ATTACHED: ${initialImg.caption}]\n` : "[STUDENT SKETCH PAD IMAGE ATTACHED — inspect carefully before teaching.]\n"}${kickoffInstruction}`,
+                  text: `${initialImg.caption ? `[STUDENT SKETCH PAD IMAGE ATTACHED ON STAGE: ${initialImg.caption}]\n` : "[STUDENT SKETCH PAD IMAGE ATTACHED ON STAGE — inspect carefully before teaching.]\n"}${kickoffInstruction}`,
                 },
               ],
             },
           ],
           turnComplete: true,
         });
-        console.log("[GeminiLive] Kickoff instruction + initial Sketch Pad image dispatched.");
+        console.log("[GeminiLive] Kickoff instruction + initial Sketch Pad video frame dispatched.");
       } else {
         this.session.sendClientContent({
           turns: [{ role: "user", parts: [{ text: kickoffInstruction }] }],

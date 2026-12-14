@@ -7,12 +7,12 @@ import { PREFS_CHANGE_EVENT, readLocalPrefs, type LocalPrefs } from '@/lib/local
 
 const Mascot = dynamic(() => import('./Mascot').then((m) => m.Mascot), { ssr: false })
 
-const TOOL_ROUTE_RE = /\/(?:class|tools?|flowchart|flashcards|quick-practice-cards|exam)(?:\/|$)/
+const DASHBOARD_HOME_RE = /^\/dashboard\/[^/]+\/?$/
 
-/** Mounts the mascot only once the browser is idle so it never delays the first paint. */
+/** Mounts the mascot strictly on the student Dashboard Home page (never on other pages or study tools). */
 export function MascotLazy() {
   const pathname = usePathname()
-  const hiddenOnToolPage = Boolean(pathname && TOOL_ROUTE_RE.test(pathname))
+  const isDashboardHome = Boolean(pathname && DASHBOARD_HOME_RE.test(pathname))
   const [ready, setReady] = useState(false)
   // Settings → Teaching style → "Sobi companion" turns the mascot off app-wide.
   const [enabled, setEnabled] = useState(true)
@@ -29,6 +29,10 @@ export function MascotLazy() {
   }, [])
   useEffect(() => {
     const w = window as any
+    if (!isDashboardHome) {
+      w.__mascotQueue = []
+      return
+    }
     // Queue guidance events until the mascot mounts; it replays them on mount.
     w.__mascotQueue = w.__mascotQueue || []
     const capture = (e: Event) => w.__mascotQueue.push(e)
@@ -40,6 +44,6 @@ export function MascotLazy() {
     }
     const t = setTimeout(() => { stopCapture(); setReady(true) }, 600)
     return () => { stopCapture(); clearTimeout(t) }
-  }, [])
-  return ready && enabled && !hiddenOnToolPage ? <Mascot /> : null
+  }, [isDashboardHome])
+  return ready && enabled && isDashboardHome ? <Mascot /> : null
 }

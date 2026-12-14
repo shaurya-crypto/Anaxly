@@ -141,14 +141,42 @@ export function findChapterPdfCandidate(params: {
 export async function loadChapterPdfBuffer(
   candidate: ChapterPdfCandidate
 ): Promise<Buffer | null> {
-  // 1. Local disk under public/
+  // 1. Local disk under public/ (fastest in dev when local PDFs exist)
   if (candidate.localFilePath && fs.existsSync(candidate.localFilePath)) {
     try {
       return fs.readFileSync(candidate.localFilePath)
     } catch {}
   }
 
-  // 2. Supabase Storage textbooks bucket
+  // 2. Cloudflare R2 / configured PDF CDN (primary source on production Voroa where public/9..12 are offloaded)
+  const pdfCdnBases = [
+    process.env.PDF_CDN_BASE_URL,
+    process.env.NEXT_PUBLIC_ASSET_CDN_URL ? `${process.env.NEXT_PUBLIC_ASSET_CDN_URL.replace(/\/+$/, '')}/pdfs` : '',
+    process.env.NEXT_PUBLIC_ASSET_CDN_URL,
+  ]
+    .map((v) => String(v || '').trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+
+  for (const base of Array.from(new Set(pdfCdnBases))) {
+    const urlsToTry = [
+      `${base}/${encodeURIComponent(candidate.filename)}`,
+      ...(candidate.publicRelPath ? [`${base}${candidate.publicRelPath}`] : []),
+    ]
+    for (const cdnUrl of urlsToTry) {
+      try {
+        const res = await fetch(cdnUrl, { signal: AbortSignal.timeout(20000) })
+        const ct = (res.headers.get('content-type') || '').toLowerCase()
+        if (res.ok && !ct.includes('text/html')) {
+          const ab = await res.arrayBuffer()
+          if (ab.byteLength > 1024) {
+            return Buffer.from(ab)
+          }
+        }
+      } catch {}
+    }
+  }
+
+  // 3. Supabase Storage textbooks bucket
   try {
     const admin = createAdminClient()
     const { data } = await admin.storage

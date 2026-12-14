@@ -6,7 +6,7 @@ import {
   getPersistedToolArtifact,
   type PersistedToolArtifact,
 } from '@/lib/tools/toolsCatalog'
-import { quoteMermaidLabel, renderMermaidToSvg } from '@/lib/mermaidRenderer'
+import { applyMermaidStepAnimation, quoteMermaidLabel, renderMermaidToSvg } from '@/lib/mermaidRenderer'
 
 interface FlowNode {
   id: string
@@ -65,9 +65,11 @@ export function FlowchartFullScreenClient({
   const [dragging, setDragging] = useState(false)
   const [visibleSteps, setVisibleSteps] = useState<number | null>(null)
   const [animating, setAnimating] = useState(false)
+  const [animTotalSteps, setAnimTotalSteps] = useState(0)
   const [drawerOpen, setDrawerOpen] = useState(true)
   const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
+  const svgContainerRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef(zoom)
   const panRef = useRef(pan)
   const userAdjustedZoomRef = useRef(false)
@@ -136,9 +138,6 @@ export function FlowchartFullScreenClient({
   )
 
   const activeMermaidCode = useMemo(() => {
-    if (typeof visibleSteps === 'number' && nodes.length > 0) {
-      return buildMermaidFromNodesEdges(nodes, edges, visibleSteps)
-    }
     if (typeof payload.chalkboardSyntax === 'string' && payload.chalkboardSyntax.trim()) {
       return payload.chalkboardSyntax
     }
@@ -146,7 +145,7 @@ export function FlowchartFullScreenClient({
       return buildMermaidFromNodesEdges(nodes, edges)
     }
     return ''
-  }, [visibleSteps, nodes, edges, payload.chalkboardSyntax])
+  }, [nodes, edges, payload.chalkboardSyntax])
 
   useEffect(() => {
     if (!activeMermaidCode) return
@@ -165,7 +164,7 @@ export function FlowchartFullScreenClient({
       .catch((err) => {
         if (!cancelled) {
           if (nodes.length > 0) {
-            renderMermaidToSvg(buildMermaidFromNodesEdges(nodes, edges, visibleSteps ?? undefined))
+            renderMermaidToSvg(buildMermaidFromNodesEdges(nodes, edges))
               .then((res2) => {
                 if (cancelled) return
                 setSvgMarkup(res2.svg)
@@ -186,29 +185,46 @@ export function FlowchartFullScreenClient({
     return () => {
       cancelled = true
     }
-  }, [activeMermaidCode, nodes, edges, visibleSteps, fitToViewport])
+  }, [activeMermaidCode, nodes, edges, fitToViewport])
+
+  // Apply non-destructive DOM animation over rendered SVG
+  useEffect(() => {
+    if (!svgMarkup) return
+    const count = applyMermaidStepAnimation(svgContainerRef.current, animating ? visibleSteps : null)
+    if (count > 0 && count !== animTotalSteps) {
+      setAnimTotalSteps(count)
+    }
+  }, [svgMarkup, animating, visibleSteps, animTotalSteps])
 
   useEffect(() => {
-    if (!animating || nodes.length === 0) return
-    const current = visibleSteps ?? 1
-    if (current >= nodes.length) {
+    if (!animating) return
+    const total = animTotalSteps || nodes.length
+    if (total === 0) {
       setAnimating(false)
       setVisibleSteps(null)
       return
+    }
+    const current = visibleSteps ?? 1
+    if (current >= total) {
+      const endTimer = setTimeout(() => {
+        setAnimating(false)
+        setVisibleSteps(null)
+      }, 950)
+      return () => clearTimeout(endTimer)
     }
     const timer = setTimeout(() => {
       setVisibleSteps(current + 1)
     }, 850)
     return () => clearTimeout(timer)
-  }, [animating, visibleSteps, nodes.length])
+  }, [animating, visibleSteps, animTotalSteps, nodes.length])
 
   const startAnimation = useCallback(() => {
-    if (nodes.length === 0) return
+    if (nodes.length === 0 && !svgMarkup) return
     userAdjustedZoomRef.current = false
     setPan({ x: 0, y: 0 })
     setVisibleSteps(1)
     setAnimating(true)
-  }, [nodes.length])
+  }, [nodes.length, svgMarkup])
 
   const openClassroomHref = useMemo(() => {
     const ch = artifact?.chapterTitle || payload.chapterTitle || 'Chapter Flowchart'
@@ -219,9 +235,8 @@ export function FlowchartFullScreenClient({
       topic: ch,
       subject: sub,
     })
-    const targetModule = teachModuleId || 'flowchart-session'
-    return `/dashboard/${userId}/class/${encodeURIComponent(targetModule)}?${sp.toString()}`
-  }, [artifact, payload, flowchartId, teachModuleId, userId])
+    return `/dashboard/${userId}/class/tool-chapter-flowcharts?${sp.toString()}`
+  }, [artifact, payload, flowchartId, userId])
 
   if (!artifact) {
     return (
@@ -392,6 +407,7 @@ export function FlowchartFullScreenClient({
               </div>
             ) : svgMarkup ? (
               <div
+                ref={svgContainerRef}
                 className="mermaid-fullscreen-canvas [&>svg]:max-w-none"
                 dangerouslySetInnerHTML={{ __html: svgMarkup }}
               />

@@ -236,9 +236,24 @@ export async function DashboardRoute({
   }
 
   const mainLaunched = isMainCourseLaunched();
-  const playableFilter = (curr: any) =>
-    (mainLaunched || getCurriculumCourseMode(curr) === "crash_course") &&
-    doesSubjectMatchStream(curr?.category, studentStream, profile?.class_level);
+  const crashCategoriesSet = new Set(
+    allCurriculums
+      .filter((c: any) => getCurriculumCourseMode(c) === "crash_course")
+      .map((c: any) => String(c?.category || "").toLowerCase())
+      .filter(Boolean)
+  );
+  const playableFilter = (curr: any) => {
+    if (!doesSubjectMatchStream(curr?.category, studentStream, profile?.class_level)) {
+      return false;
+    }
+    if (mainLaunched || getCurriculumCourseMode(curr) === "crash_course") {
+      return true;
+    }
+    // If a senior-secondary stream subject (e.g. Class 11 Biology) only has full_syllabus rows in DB so far,
+    // allow those chapters cleanly so PCB/Commerce students aren't left with a missing subject.
+    const catLower = String(curr?.category || "").toLowerCase();
+    return Boolean(studentStream && catLower && !crashCategoriesSet.has(catLower));
+  };
 
   let primaryCurriculum = null;
 
@@ -311,7 +326,10 @@ export async function DashboardRoute({
       memories={userMemories}
       studyPlan={studyPlan}
       entitlement={{
-        hasCrashCourse: waitlistEntitlement.hasCrashCourse || testUnlockAll,
+        hasCrashCourse:
+          waitlistEntitlement.hasCrashCourse ||
+          (typeof profile?.subscription_tier === 'string' &&
+            /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())),
         lockedClassLevel: waitlistEntitlement.lockedClassLevel,
         crashCoursePlan: waitlistEntitlement.crashCoursePlan,
         hasMainPaidPlan: waitlistEntitlement.hasMainPaidPlan,

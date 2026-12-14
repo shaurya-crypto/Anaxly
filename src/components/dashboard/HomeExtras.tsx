@@ -13,7 +13,6 @@ import {
   saveSchedule,
   sortTasks,
   subscribeSchedule,
-  todayISO,
 } from '@/lib/schedule/scheduleStore'
 import {
   ModuleCandidate,
@@ -22,7 +21,7 @@ import {
   getCrashCourseDayByDate,
 } from '@/lib/schedule/crashCourseSchedule'
 import { ToolsHubView } from './tools/ToolsHubView'
-import { evaluateCrashDayUnlock, isMainCourseLaunched, ProgramEntitlementSummary } from '@/lib/programAccess'
+import { evaluateCrashDayUnlock, isMainCourseLaunched, ProgramEntitlementSummary, todayIST } from '@/lib/programAccess'
 
 export interface HomeExtrasProps {
   userId: string
@@ -67,7 +66,7 @@ export function HomeExtras({
     )
   }, [userId, studyPlan, classLevel, stream, candidates])
 
-  const today = todayISO()
+  const today = todayIST()
   const focusDate = defaultCrashCourseSelectedDate(today)
   const ccDay = getCrashCourseDayByDate(focusDate, classLevel, stream)
   const focusTasks = sortTasks(schedule.tasks.filter((t) => t.date === focusDate && t.id.startsWith('cc-')))

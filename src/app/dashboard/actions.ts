@@ -26,6 +26,7 @@ import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { getCrashCourseDayByDate } from '@/lib/schedule/crashCourseSchedule'
+import { getStreamOption, isSeniorSecondaryClass, normalizeStreamId } from '@/lib/streams'
 
 export async function signOutAction() {
   const supabase = await createClient()
@@ -541,6 +542,7 @@ export async function updateAccountAction(payload: {
   fullName: string
   classLevel?: string
   targetBoard?: string
+  stream?: string
 }) {
   const supabase = await createClient()
   const {
@@ -565,6 +567,18 @@ export async function updateAccountAction(payload: {
 
   if (payload.targetBoard) {
     updateData.target_board = payload.targetBoard
+  }
+
+  if (effectiveClassLevel && isSeniorSecondaryClass(effectiveClassLevel)) {
+    const streamId = normalizeStreamId(payload.stream)
+    const streamOpt = streamId ? getStreamOption(streamId) : null
+    if (streamId && streamOpt) {
+      updateData.stream = streamId
+      updateData.strong_subjects = streamOpt.subjects
+      updateData.favorite_subject = streamOpt.primarySubject
+    }
+  } else if (effectiveClassLevel) {
+    updateData.stream = null
   }
 
   const { error } = await supabase.from('profiles').update(updateData).eq('id', user.id)

@@ -450,3 +450,80 @@ export async function renderMermaidToSvg(rawInput: string): Promise<{
     throw err
   }
 }
+
+/**
+ * Progressive step-by-step SVG reveal for Mermaid diagrams (works on any Mermaid diagram type
+ * without re-compiling or thrashing layout). Pass `activeStep = null` to show the full chart.
+ */
+export function applyMermaidStepAnimation(
+  containerEl: HTMLElement | null,
+  activeStep: number | null
+): number {
+  if (!containerEl) return 0
+  const svg = containerEl.querySelector('svg')
+  if (!svg) return 0
+
+  const rawNodes = Array.from(
+    svg.querySelectorAll<SVGGraphicsElement>('g.node, g.mindmap-node, g.timeline-node')
+  )
+  const nodes =
+    rawNodes.length > 0
+      ? rawNodes
+      : Array.from(svg.querySelectorAll<SVGGraphicsElement>('g[id]')).filter(
+          (g) => !g.classList.contains('edgeLabels') && !g.classList.contains('edgePaths')
+        )
+
+  // Sort visually top-to-bottom then left-to-right so reveal matches reading flow
+  const orderedNodes = [...nodes].sort((a, b) => {
+    try {
+      const ra = a.getBoundingClientRect()
+      const rb = b.getBoundingClientRect()
+      if (Math.abs(ra.top - rb.top) > 18) return ra.top - rb.top
+      return ra.left - rb.left
+    } catch {
+      return 0
+    }
+  })
+
+  const edges = Array.from(
+    svg.querySelectorAll<SVGElement>(
+      '.edgePath, .edgePaths > path, path.flowchart-link, g.edgeLabel, .edgeLabels > g, marker'
+    )
+  )
+
+  if (activeStep === null || orderedNodes.length === 0) {
+    for (const n of orderedNodes) {
+      n.style.transition = 'opacity 280ms ease, filter 280ms ease'
+      n.style.opacity = '1'
+      n.style.filter = ''
+    }
+    for (const e of edges) {
+      e.style.transition = 'opacity 280ms ease'
+      e.style.opacity = '1'
+    }
+    return orderedNodes.length
+  }
+
+  const clamped = Math.max(1, Math.min(orderedNodes.length, activeStep))
+  orderedNodes.forEach((n, idx) => {
+    n.style.transition = 'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 340ms ease'
+    if (idx < clamped) {
+      n.style.opacity = '1'
+      n.style.filter =
+        idx === clamped - 1 ? 'drop-shadow(0 4px 10px rgba(31, 56, 82, 0.22))' : ''
+    } else {
+      n.style.opacity = '0.09'
+      n.style.filter = ''
+    }
+  })
+
+  const edgeProgressRatio =
+    orderedNodes.length > 1 ? Math.max(0, (clamped - 1) / (orderedNodes.length - 1)) : 1
+  const revealedEdges = clamped >= orderedNodes.length ? edges.length : Math.round(edges.length * edgeProgressRatio)
+  edges.forEach((e, idx) => {
+    e.style.transition = 'opacity 320ms ease'
+    e.style.opacity = idx < revealedEdges ? '1' : '0.08'
+  })
+
+  return orderedNodes.length
+}

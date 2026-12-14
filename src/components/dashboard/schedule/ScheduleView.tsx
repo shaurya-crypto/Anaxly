@@ -750,7 +750,7 @@ export function ScheduleView({
             <span aria-hidden="true" className="material-symbols-outlined text-3xl text-ink-muted">event_note</span>
             <p className="font-editorial text-xl text-ink-primary">No sessions on this date</p>
             <p className="mx-auto max-w-md text-sm text-ink-secondary">
-              Jump directly to the 15 Dec 2026 – 28 Jan 2027 crash course dates.
+              Jump directly to the 16 Dec 2026 – 29 Jan 2027 crash course dates.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               <button
@@ -778,7 +778,7 @@ export function ScheduleView({
                   setSelected(CRASH_COURSE_START_ISO)
                 }}
               >
-                Jump to 15 Dec 2026
+                Jump to 16 Dec 2026
               </button>
             </div>
           </DashCard>

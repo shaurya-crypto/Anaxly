@@ -92,7 +92,7 @@ export function normalizeClassLevelLabel(val?: string | null): string | null {
  * Resolves Crash Course day-by-day drip status:
  * - Locked strictly BEFORE `scheduledDate` (`todayIST < date`).
  * - Open ON and AFTER `scheduledDate` ("opens on exact day but still accessible for later").
- * - Day 1 (`2026-12-15`) is FREE for everyone once `todayIST >= '2026-12-15'`.
+ * - Day 1 (`2026-12-16`) is FREE for everyone once `todayIST >= '2026-12-16'`.
  */
 export function evaluateCrashDayUnlock(opts: {
   dayNumber: number
@@ -168,6 +168,7 @@ export function evaluateCrashDayUnlock(opts: {
 export function resolveCrashScheduleForModule(opts: {
   moduleId: string
   classLevel?: string | null
+  stream?: string | null
   candidates: ModuleCandidate[]
   moduleMeta?: any
 }): { dayNumber: number; date: string } | null {
@@ -177,7 +178,7 @@ export function resolveCrashScheduleForModule(opts: {
       ? opts.moduleMeta.scheduled_date
       : null
 
-  const days = getCrashCourseDays(opts.classLevel)
+  const days = getCrashCourseDays(opts.classLevel, opts.stream)
 
   if (explicitDate) {
     const matchedDay = days.find((d) => d.date === explicitDate)
@@ -208,6 +209,7 @@ export function evaluateModuleClassAccess(opts: {
   entitlement?: ProgramEntitlementSummary | null
   crashCandidates?: ModuleCandidate[]
   studentClassLevel?: string | null
+  studentStream?: string | null
   todayIso?: string
   mainLaunchedOverride?: boolean
 }): ModuleAccessResult {
@@ -241,12 +243,13 @@ export function evaluateModuleClassAccess(opts: {
   const sched = resolveCrashScheduleForModule({
     moduleId: opts.module?.id,
     classLevel: effectiveClass,
+    stream: opts.studentStream,
     candidates: opts.crashCandidates || [],
     moduleMeta: opts.module,
   })
 
   const dayNumber = sched?.dayNumber ?? 1
-  const scheduledDate = sched?.date ?? '2026-12-15'
+  const scheduledDate = sched?.date ?? '2026-12-16'
 
   const dayStatus = evaluateCrashDayUnlock({
     dayNumber,

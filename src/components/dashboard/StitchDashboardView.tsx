@@ -39,12 +39,12 @@ import {
   getCurriculumCourseMode,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
+  todayIST,
 } from '@/lib/programAccess'
 import {
   getInitialScheduleSnapshot,
   hydrateAndReconcileSchedule,
   subscribeSchedule,
-  todayISO,
 } from '@/lib/schedule/scheduleStore'
 import {
   defaultCrashCourseSelectedDate,
@@ -623,6 +623,7 @@ export function StitchDashboardView({
 
   // Auto-guide companion to primary resume action on dashboard mount (strictly zero emojis)
   useEffect(() => {
+    if (view !== 'home') return
     const timer = setTimeout(() => {
       if (activeCourse && activeModule) {
         const actionLabel = isModuleInProgress(activeModule.id) ? 'resume' : 'start'
@@ -643,7 +644,7 @@ export function StitchDashboardView({
     }, 1000)
 
     return () => clearTimeout(timer)
-  }, [activeCourse?.id, activeModule?.id, studentName])
+  }, [view, activeCourse?.id, activeModule?.id, studentName])
 
   // Pre-calculate enrolled subject card stats from real database records
   const subjectCards = enrolledCurriculums.map((curr, idx) => {
@@ -661,12 +662,28 @@ export function StitchDashboardView({
     let progressBg = 'bg-secondary'
     let unitLabel = nextMod ? `Unit ${nextMod.order_index}: ${nextMod.title.split(':')[0]}` : (curr.category || 'Academic Track')
 
-    if (curr.title.toLowerCase().includes('chem')) {
+    const catLower = `${curr.category || ''} ${curr.title || ''}`.toLowerCase()
+    if (catLower.includes('chem')) {
       iconName = 'science'
       progressBg = 'bg-primary'
-    } else if (curr.title.toLowerCase().includes('calc') || curr.title.toLowerCase().includes('math')) {
+    } else if (catLower.includes('phys')) {
+      iconName = 'bolt'
+      progressBg = 'bg-primary'
+    } else if (catLower.includes('calc') || catLower.includes('math')) {
       iconName = 'functions'
       progressBg = 'bg-ink-primary'
+    } else if (catLower.includes('bio')) {
+      iconName = 'eco'
+      progressBg = 'bg-secondary'
+    } else if (catLower.includes('account')) {
+      iconName = 'receipt_long'
+      progressBg = 'bg-ink-primary'
+    } else if (catLower.includes('business')) {
+      iconName = 'business_center'
+      progressBg = 'bg-primary'
+    } else if (catLower.includes('econom')) {
+      iconName = 'trending_up'
+      progressBg = 'bg-secondary'
     }
 
     return {
@@ -753,7 +770,7 @@ export function StitchDashboardView({
     )
   }, [user.id, studyPlan, effectiveClassLevel, effectiveStream, crashScheduleCandidates])
 
-  const todayIsoDate = todayISO()
+  const todayIsoDate = todayIST()
   const focusCrashDate = defaultCrashCourseSelectedDate(todayIsoDate)
   const todayCrashDay = getCrashCourseDayByDate(focusCrashDate, effectiveClassLevel, effectiveStream)
   const todayCrashDayNumber = todayCrashDay?.dayNumber ?? 1
@@ -776,14 +793,16 @@ export function StitchDashboardView({
       : todayHeroModuleId
       ? `/dashboard/${user.id}/class/${todayHeroModuleId}?crashcourse&day=${todayCrashDayNumber}`
       : `/dashboard/${user.id}/class?crashcourse&day=${todayCrashDayNumber}`
+  const hasPurchasedCrashCourse = Boolean(entitlement?.hasCrashCourse)
+  const testUnlockActive = Boolean(entitlement?.testUnlockAll)
   const todayHeroUnlock = evaluateCrashDayUnlock({
     dayNumber: todayCrashDayNumber,
     date: focusCrashDate,
-    hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
+    hasCrashCourse: hasPurchasedCrashCourse || testUnlockActive,
     purchasedClassLevel: entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClassLevel,
     todayIso: todayIsoDate,
-    unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
+    unlockAllCrashDays: testUnlockActive,
   })
 
   const itemsBeforeAndTools: NavItem[] = [
@@ -1021,7 +1040,11 @@ export function StitchDashboardView({
                       todayHeroUnlock.unlocked ? (
                         <Link
                           id="primary-resume-btn"
-                          className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-xs transition-colors hover:bg-accent-primary-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
+                          className={
+                            hasPurchasedCrashCourse
+                              ? 'inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-xs transition-colors hover:bg-accent-primary-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary'
+                              : 'inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-white/35 bg-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/25 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
+                          }
                           href={todayHeroHref}
                           onClick={(e) => handleModuleClick(e, todayHeroModuleId || undefined)}
                         >
@@ -1042,39 +1065,41 @@ export function StitchDashboardView({
                           type="button"
                           disabled
                           aria-disabled="true"
-                          className="relative inline-flex min-h-12 cursor-not-allowed items-center gap-2.5 overflow-hidden rounded-lg border border-white/25 bg-white/15 px-5 py-3 text-sm font-semibold text-white"
+                          className="inline-flex min-h-12 cursor-not-allowed items-center gap-2.5 rounded-lg border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white/75"
                         >
-                          <span className="inline-flex items-center gap-2 blur-[1.5px] opacity-65">
-                            <span aria-hidden="true" className="material-symbols-outlined text-lg">play_arrow</span>
-                            <span>Start today’s class</span>
-                          </span>
-                          <span className="relative z-10 rounded-md border border-white/30 bg-white/20 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+                          <span aria-hidden="true" className="material-symbols-outlined text-lg opacity-60">play_arrow</span>
+                          <span className="line-through">Start today’s class</span>
+                          <span className="rounded-md border border-white/20 bg-transparent px-2 py-0.5 text-[11px] font-medium text-white/80">
                             {todayHeroUnlock.reason === 'crash_before_date'
-                              ? `Coming soon · ${formatShortISTDate(focusCrashDate)}`
-                              : 'Coming soon · Crash Course'}
+                              ? `Starts ${formatShortISTDate(focusCrashDate)}`
+                              : 'Pass required'}
                           </span>
                         </button>
                       )
                     )}
 
-                    <button
-                      id="hero-open-schedule-btn"
-                      type="button"
-                      onClick={() => goToView('schedule')}
-                      className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      <span aria-hidden="true" className="material-symbols-outlined text-lg">calendar_month</span>
-                      <span>45-day schedule</span>
-                    </button>
+                    {!hasPurchasedCrashCourse && (
+                      <Link
+                        id="hero-buy-crash-course-btn"
+                        href="/pricing#crash-course"
+                        className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-sm transition-colors hover:bg-accent-primary-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
+                      >
+                        <span>Buy Crash Course</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_forward</span>
+                      </Link>
+                    )}
 
-                    {activeModule && (
+                    {testUnlockActive && (
                       <button
                         type="button"
-                        onClick={() => setNotesDialogOpen(true)}
-                        className="inline-flex min-h-12 cursor-pointer items-center gap-1.5 rounded-lg px-2 py-3 text-sm font-medium text-white/90 sm:px-3 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        onClick={async () => {
+                          await fetch('/api/test/unlock', { method: 'DELETE' }).catch(() => {})
+                          router.refresh()
+                        }}
+                        className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-white/25 bg-transparent px-3 py-2 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white"
                       >
-                        <span>Chapter notes</span>
-                        <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                        <span>Lock test preview</span>
                       </button>
                     )}
                   </div>
@@ -1551,14 +1576,25 @@ export function StitchDashboardView({
                         <span className="material-symbols-outlined text-base text-secondary">menu_book</span>
                         <span>Open Syllabus</span>
                       </button>
-                      <Link
-                        className="text-xs text-ink-primary hover:text-primary font-medium inline-flex items-center gap-1"
-                        href={card.nextModuleId ? `/dashboard/${user.id}/class/${card.nextModuleId}` : `/dashboard/${user.id}/class`}
-                        onClick={(e) => handleModuleClick(e, card.nextModuleId || activeModule?.id)}
-                      >
-                        <span>Enter Subject</span>
-                        <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                      </Link>
+                      {todayHeroUnlock.unlocked ? (
+                        <Link
+                          className="text-xs text-ink-primary hover:text-primary font-medium inline-flex items-center gap-1"
+                          href={card.nextModuleId ? `/dashboard/${user.id}/class/${card.nextModuleId}` : `/dashboard/${user.id}/class`}
+                          onClick={(e) => handleModuleClick(e, card.nextModuleId || activeModule?.id)}
+                        >
+                          <span>Enter Subject</span>
+                          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                        </Link>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-canvas-soft px-2 py-1 text-[11px] font-medium text-ink-muted">
+                          <span aria-hidden="true" className="material-symbols-outlined text-xs">lock</span>
+                          <span>
+                            {todayHeroUnlock.reason === 'crash_before_date'
+                              ? `Starts ${formatShortISTDate(focusCrashDate)}`
+                              : 'Crash Course'}
+                          </span>
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -1902,10 +1938,14 @@ export function StitchDashboardView({
                           ) : (
                             <span />
                           )}
-                          {!mainLaunched ? (
+                          {!mainLaunched || !todayHeroUnlock.unlocked ? (
                             <span className="inline-flex items-center gap-1.5 rounded-xl border border-border-subtle bg-canvas-soft/85 px-3.5 py-2 text-xs font-medium text-ink-muted backdrop-blur-xs">
                               <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
-                              <span>Coming soon</span>
+                              <span>
+                                {!todayHeroUnlock.unlocked && todayHeroUnlock.reason === 'crash_before_date'
+                                  ? `Starts ${formatShortISTDate(focusCrashDate)}`
+                                  : 'Coming soon'}
+                              </span>
                             </span>
                           ) : (
                             <Link
@@ -2102,15 +2142,29 @@ export function StitchDashboardView({
             >
               Close
             </button>
-            <Link
-              href={activeModule?.id ? `/dashboard/${user.id}/class/${activeModule.id}` : `/dashboard/${user.id}/class`}
-              onClick={(e) => {
-                handleModuleClick(e, activeModule?.id)
-              }}
-              className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md hover:bg-accent-hover text-center"
-            >
-              Start live class
-            </Link>
+            {todayHeroUnlock.unlocked ? (
+              <Link
+                href={activeModule?.id ? `/dashboard/${user.id}/class/${activeModule.id}` : `/dashboard/${user.id}/class`}
+                onClick={(e) => {
+                  handleModuleClick(e, activeModule?.id)
+                }}
+                className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md hover:bg-accent-hover text-center"
+              >
+                Start live class
+              </Link>
+            ) : !hasPurchasedCrashCourse ? (
+              <Link
+                href="/pricing#crash-course"
+                className="px-5 py-2 rounded-xl bg-primary text-white font-semibold font-label-md hover:bg-accent-hover text-center"
+              >
+                Buy Crash Course
+              </Link>
+            ) : (
+              <span className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-border-subtle bg-canvas-soft text-ink-muted text-xs font-medium">
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                <span>Starts {formatShortISTDate(focusCrashDate)}</span>
+              </span>
+            )}
           </DialogFooter>
         </DialogContent>
       </Dialog>

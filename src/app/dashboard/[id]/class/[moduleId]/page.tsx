@@ -1380,7 +1380,9 @@ export default function ModuleClassroomPage() {
     totalPages: 1,
     pageIds: [1],
   })
-  const [liveMode, setLiveMode] = useState<LiveClassroomMode>({ kind: 'standard' })
+  const [liveMode, setLiveMode] = useState<LiveClassroomMode>(() =>
+    typeof window !== 'undefined' ? resolveLiveModeFromSearch(window.location.search) : { kind: 'standard' }
+  )
   const [liveTokenBalance, setLiveTokenBalance] = useState<number | null>(null)
   const [tokenMeterNotice, setTokenMeterNotice] = useState<{
     type: 'insufficient' | 'info'
@@ -2983,30 +2985,38 @@ CRITICAL DIRECTIVE:
           }
         } catch {}
 
-        // Fetch exact syllabus module from high-speed dataCache or Supabase
-        // Tool sessions may use a virtual (non-UUID) module id such as `flowchart-session`; never query the DB for those.
-        const isRealModuleId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
+        // Dedicated study tools (Sketch Pad, Flowcharts, Flashcards, Quick Practice Cards, 3D Models)
+        // must NEVER load a Crash Course syllabus module's notes, textbook pages, or resumption state.
         const hasToolParam = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('tool')
+        const isDedicatedToolSession =
+          (urlMode.kind === 'tool' && urlMode.toolSlug !== 'last-minute-revision') ||
+          (hasToolParam && (urlMode.kind !== 'tool' || urlMode.toolSlug !== 'last-minute-revision'))
+        const isRealModuleId =
+          !isDedicatedToolSession &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
         const mod = isRealModuleId ? await getCachedSyllabusModule(supabase, moduleId) : null
 
         if (!mod) {
           if (urlMode.kind === 'tool' || hasToolParam) {
-            const toolSlugForVirtual = urlMode.kind === 'tool' ? urlMode.toolSlug : String(new URLSearchParams(window.location.search).get('tool') || 'study-tool')
-            const virtualTopic = urlMode.kind === 'tool' ? urlMode.topic : new URLSearchParams(window.location.search).get('topic')
-            const virtualSubject = urlMode.kind === 'tool' ? urlMode.subject : new URLSearchParams(window.location.search).get('subject')
+            const sp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams()
+            const toolSlugForVirtual = urlMode.kind === 'tool' ? urlMode.toolSlug : String(sp.get('tool') || 'study-tool')
+            const virtualTopic = (urlMode.kind === 'tool' ? urlMode.topic : sp.get('topic')) || 'Live Study Studio'
+            const virtualSubject = (urlMode.kind === 'tool' ? urlMode.subject : sp.get('subject')) || 'Mathematics'
             const virtualMod = {
               id: moduleId,
               curriculum_id: '',
               order_index: 1,
-              title: virtualTopic || 'Live Study Studio',
-              subject: virtualSubject || 'Mathematics',
+              title: virtualTopic,
+              subject: virtualSubject,
               class_level: profile?.class_level || 'Class 10',
               description: `Interactive live ${toolSlugForVirtual.replace(/-/g, ' ')} studio session`,
-              key_concepts: [virtualTopic || 'Core Concepts'],
+              key_concepts: [virtualTopic],
               estimated_minutes: 25,
               curriculums: null,
             }
             setActiveModule(virtualMod)
+            setActiveCurriculum(null)
+            setSiblingModules([])
             setIsLoadingLesson(false)
             return
           }
@@ -4091,6 +4101,11 @@ CRITICAL DIRECTIVE:
   ) => {
     saveNotesToSupabaseRef.current = (notes, status) => saveNotesToSupabase(notes, status)
     if (!userId || !moduleId) return
+    const isUuidMod = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
+    if (!isUuidMod || (liveMode.kind === 'tool' && liveMode.toolSlug !== 'last-minute-revision')) {
+      setNotesSaveStatus('saved')
+      return
+    }
     setNotesSaveStatus('saving')
     try {
       const supabase = createClient()
@@ -5608,7 +5623,9 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       .filter(Boolean)
       .join('\n')
     const activeStageNow = pedagogicalStateManager?.getStage?.() || ''
-    const isResumed = !isCompletedModule && (
+    const isDedicatedTool =
+      resolvedMode.kind === 'tool' && resolvedMode.toolSlug !== 'last-minute-revision'
+    const isResumed = !isDedicatedTool && !isCompletedModule && (
       currentConceptIndex > 0 ||
       currentCompletedCount > 0 ||
       wasPausedSession ||
@@ -5673,11 +5690,12 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
     }
 
     const isCrashCourseActive =
-      resolvedMode.kind === 'crashcourse' ||
-      getCurriculumCourseMode(activeCurriculum, activeModule) === 'crash_course'
+      !isDedicatedTool &&
+      (resolvedMode.kind === 'crashcourse' ||
+        getCurriculumCourseMode(activeCurriculum, activeModule) === 'crash_course')
 
     const crashCourseCtx: CrashCoursePromptContext | null =
-      isCrashCourseActive || ccMeta || matchedDaySpec
+      !isDedicatedTool && (isCrashCourseActive || ccMeta || matchedDaySpec)
         ? {
             dayNumber: matchedDaySpec?.dayNumber ?? explicitDayNum ?? null,
             date: matchedDaySpec?.date ?? null,
@@ -5819,6 +5837,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
         }
 
         if (sketchDataUrl) {
+          const detectedMime =
+            sketchDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/i)?.[1] || 'image/png'
           const sketchCaption =
             analysis?.problemStatement ||
             spPayload.problemText ||
@@ -5827,7 +5847,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
             'Student Sketch Pad Question'
           toolInitialImage = {
             base64Data: sketchDataUrl,
-            mimeType: 'image/jpeg',
+            mimeType: detectedMime,
             caption: sketchCaption,
           }
           chalkboardRef.current?.drawImage?.(

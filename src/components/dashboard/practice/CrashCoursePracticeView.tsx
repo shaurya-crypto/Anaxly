@@ -151,11 +151,11 @@ export function CrashCoursePracticeView({
   }, [crashDays])
 
   const today = todayISO()
-  // Before Dec 15 launch, show Week 1 (first 7 days) as upcoming/due preview; /test unlock opens all 45 days
+  // Before Dec 16 launch, show Week 1 (first 7 days) as upcoming/due preview; /test unlock opens all 45 days
   const horizonDate = entitlement?.testUnlockAll
-    ? '2027-01-28'
+    ? '2027-01-29'
     : today < CRASH_COURSE_START_ISO
-      ? '2026-12-21'
+      ? '2026-12-22'
       : today
 
   const allPracticeTasks = useMemo(
