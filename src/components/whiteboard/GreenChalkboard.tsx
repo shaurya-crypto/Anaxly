@@ -23,6 +23,7 @@ import {
 import { evaluateMathExpression } from '@/lib/mathEvaluator'
 import { isLegitimateGraphTopic, isValidGraphPayload } from '@/lib/graphGating'
 import { BOARD_FONT_FAMILY, getTitleBottomY, getRightDockedBounds, computeImagePlacement } from './boardLayout'
+import { ChalkDustParticleSystem, ChalkSoundEngine } from './chalkEffects'
 import { renderMermaidToSvg } from '@/lib/mermaidRenderer'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 
@@ -155,6 +156,7 @@ export interface GreenChalkboardRef {
   drawAnswerVerdict?: (verdictText: string, isCorrect?: boolean, color?: string) => void
   drawExamQuestion?: (questionText: string, modelAnswer?: string, marks?: string, color?: string) => Promise<{ status: string }> | void
   addNewPage?: () => void
+  switchPage?: (pageIndex: number) => void
   goToPage: (pageIndex: number, title?: string) => void
   clearNotes: () => void
   rewriteNotes: (newNotes: string) => Promise<void>
@@ -192,6 +194,17 @@ export interface ActiveTypingItem {
   color: string
   bulletType?: 'dot' | 'step' | 'title' | 'box' | 'question' | 'none'
   bulletColor?: string
+  /** 0..1 progress of tracing an enclosing chalk rectangle before typing inside */
+  boxProgress?: number
+  boxRect?: {
+    x: number
+    y: number
+    width: number
+    height: number
+    strokeColor: string
+    bgColor: string
+    headerLabel?: string
+  }
 }
 
 export interface WritingPositionInfo {
@@ -221,6 +234,7 @@ interface GreenChalkboardProps {
   onStartQuiz?: () => void
   onOpenGraphRequest?: (payload: any) => void
   onWritingPositionChange?: (pos: WritingPositionInfo) => void
+  onPagesStateChange?: (info: { currentPageIndex: number; totalPages: number; pageIds: number[] }) => void
 }
 
 import {
@@ -406,6 +420,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       onStartQuiz,
       onOpenGraphRequest,
       onWritingPositionChange,
+      onPagesStateChange,
     },
     ref
   ) => {
@@ -631,7 +646,42 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     const typingAnimationFrameRef = useRef<number | null>(null)
     const typingAnimationResolveRef = useRef<(() => void) | null>(null)
     const writeQueueTokenRef = useRef(0)
+    const pendingQueueDepthRef = useRef(0)
+    const chalkSoundRef = useRef<ChalkSoundEngine | null>(null)
+    const chalkDustSystemRef = useRef<ChalkDustParticleSystem | null>(null)
+    const chalkDustCanvasRef = useRef<HTMLCanvasElement | null>(null)
     const pendingStaggerCancelsRef = useRef<Set<() => void>>(new Set())
+
+    const getBoardTransform = useCallback(() => {
+      const appState = excalidrawAPIRef.current?.getAppState?.()
+      return {
+        scrollX: appState?.scrollX || 0,
+        scrollY: appState?.scrollY || 0,
+        zoom: appState?.zoom?.value || boardZoomRef.current || 0.7,
+      }
+    }, [])
+
+    useEffect(() => {
+      onPagesStateChange?.({
+        currentPageIndex,
+        totalPages: pages.length,
+        pageIds: pages.map((p) => p.id),
+      })
+    }, [currentPageIndex, pages, onPagesStateChange])
+
+    useEffect(() => {
+      chalkSoundRef.current = new ChalkSoundEngine()
+      chalkDustSystemRef.current = new ChalkDustParticleSystem()
+      if (chalkDustCanvasRef.current) {
+        chalkDustSystemRef.current.attach(chalkDustCanvasRef.current, getBoardTransform)
+      }
+      return () => {
+        chalkSoundRef.current?.dispose()
+        chalkSoundRef.current = null
+        chalkDustSystemRef.current?.clear()
+        chalkDustSystemRef.current = null
+      }
+    }, [getBoardTransform])
 
     const stopWritingQueue = () => {
       writeQueueTokenRef.current += 1
@@ -641,6 +691,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         } catch {}
       })
       pendingStaggerCancelsRef.current.clear()
+      chalkSoundRef.current?.stopStroke(true)
+      chalkDustSystemRef.current?.clear()
       if (typingClearTimerRef.current) {
         clearTimeout(typingClearTimerRef.current)
         typingClearTimerRef.current = null
@@ -727,45 +779,144 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       } catch {}
     }
 
-    /** Animates a short, legible chalk-writing pass before committing the exact board text. */
+    /** Animates a slow, ultra-smooth chalk-writing pass (and optional enclosing chalk box) with dust particles and slate audio. */
     const playTypingEffect = async (
       actionLabel: string,
       lines: string[],
       color: string,
       canvasX: number,
       canvasY: number,
-      fontSize = 16,
+      fontSize = 25,
       bulletType: 'dot' | 'step' | 'title' | 'box' | 'question' | 'none' = 'none',
       bulletColor?: string,
       textOffsetX = 0,
-      skipAnimation = false
+      skipAnimation = false,
+      boxRect?: ActiveTypingItem['boxRect']
     ): Promise<void> => {
       if (typeof window === 'undefined' || lines.length === 0 || skipAnimation) return
       if (typingAnimationFrameRef.current !== null) window.cancelAnimationFrame(typingAnimationFrameRef.current)
+      chalkSoundRef.current?.stopStroke(true)
       // A newer write replaces the previous overlay; always release its queue wait.
       typingAnimationResolveRef.current?.()
       typingAnimationResolveRef.current = null
-      const estimatedBottom = canvasY + lines.length * Math.round(fontSize * 1.35) + 28
+      const estimatedBottom = (boxRect ? boxRect.y + boxRect.height : canvasY + lines.length * Math.round(fontSize * 1.38)) + 32
       ensureBoardYVisible(estimatedBottom)
       const text = lines.join('\n')
       const totalChars = text.length
-      const durationMs = Math.min(820, Math.max(220, totalChars * 11))
+      const speedFactor = pendingQueueDepthRef.current > 2 ? 0.72 : 1
+      const baseTextMs = Math.min(4400, Math.max(720, totalChars * 36))
+      const boxMs = boxRect ? 560 : 0
+      const durationMs = Math.round((baseTextMs + boxMs) * speedFactor)
+      const boxSplitRatio = boxRect ? boxMs / (baseTextMs + boxMs) : 0
       const id = `chalk-write-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
-      setActiveTyping({ id, actionLabel, lines, visibleChars: 0, charCursor: 0, totalChars, canvasX, canvasY, textOffsetX, fontSize, color, bulletType, bulletColor })
+      setActiveTyping({
+        id,
+        actionLabel,
+        lines,
+        visibleChars: 0,
+        charCursor: 0,
+        totalChars,
+        canvasX,
+        canvasY,
+        textOffsetX,
+        fontSize,
+        color,
+        bulletType,
+        bulletColor,
+        boxProgress: boxRect ? 0 : 1,
+        boxRect,
+      })
+
+      if (chalkDustCanvasRef.current && chalkDustSystemRef.current) {
+        chalkDustSystemRef.current.attach(chalkDustCanvasRef.current, getBoardTransform)
+      }
+      chalkSoundRef.current?.startStroke()
 
       return new Promise<void>((resolve) => {
         typingAnimationResolveRef.current = resolve
         const startedAt = performance.now()
+        let prevChars = 0
+        let lastBoxDustProgress = -0.1
         const tick = (now: number) => {
           const linear = Math.min(1, (now - startedAt) / durationMs)
-          // Gentle cosine ease so strokes start fluidly, glide across words, and settle softly
-          const eased = linear < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * linear) : 1
+          let boxProgress = 1
+          let textLinear = linear
+          if (boxRect && boxSplitRatio > 0) {
+            if (linear < boxSplitRatio) {
+              boxProgress = Math.min(1, linear / boxSplitRatio)
+              textLinear = 0
+            } else {
+              boxProgress = 1
+              textLinear = Math.min(1, (linear - boxSplitRatio) / (1 - boxSplitRatio))
+            }
+          }
+
+          if (boxRect && boxProgress < 1 && boxProgress - lastBoxDustProgress >= 0.055 && chalkDustSystemRef.current) {
+            lastBoxDustProgress = boxProgress
+            const tf = getBoardTransform()
+            const perim = 2 * (boxRect.width + boxRect.height)
+            const dist = boxProgress * perim
+            let px = boxRect.x
+            let py = boxRect.y
+            if (dist <= boxRect.width) {
+              px = boxRect.x + dist
+              py = boxRect.y
+            } else if (dist <= boxRect.width + boxRect.height) {
+              px = boxRect.x + boxRect.width
+              py = boxRect.y + (dist - boxRect.width)
+            } else if (dist <= 2 * boxRect.width + boxRect.height) {
+              px = boxRect.x + boxRect.width - (dist - boxRect.width - boxRect.height)
+              py = boxRect.y + boxRect.height
+            } else {
+              px = boxRect.x
+              py = boxRect.y + boxRect.height - (dist - 2 * boxRect.width - boxRect.height)
+            }
+            chalkSoundRef.current?.stepCharacter('=', 0.75)
+            chalkDustSystemRef.current.spawnAt((px + tf.scrollX) * tf.zoom, (py + tf.scrollY) * tf.zoom, boxRect.strokeColor, 2)
+          }
+
+          // Smooth cosine ease so chalk starts fluidly, glides smoothly, and settles cleanly
+          const eased = textLinear < 1 ? 0.5 - 0.5 * Math.cos(Math.PI * textLinear) : 1
           const charCursor = Math.min(totalChars, totalChars * eased)
           const visibleChars = Math.min(totalChars, Math.ceil(charCursor))
-          setActiveTyping((current) => current?.id === id ? { ...current, visibleChars, charCursor } : current)
+
+          if (visibleChars > prevChars) {
+            const newlyWrittenIdx = Math.min(totalChars - 1, visibleChars - 1)
+            const currentCh = text[newlyWrittenIdx] || ''
+            const speedNorm = Math.sin(Math.PI * Math.max(0.05, Math.min(0.95, textLinear)))
+            chalkSoundRef.current?.stepCharacter(currentCh, speedNorm)
+
+            // Spawn falling chalk dust flecks right at the active nib tip
+            if (currentCh && chalkDustSystemRef.current) {
+              let rem = visibleChars
+              let lineIdx = 0
+              let colChars = 0
+              for (let i = 0; i < lines.length; i++) {
+                const len = lines[i].length
+                if (rem <= len || i === lines.length - 1) {
+                  lineIdx = i
+                  colChars = Math.max(0, Math.min(len, rem))
+                  break
+                }
+                rem -= len + 1
+              }
+              const tf = getBoardTransform()
+              const slice = (lines[lineIdx] || '').slice(0, colChars)
+              const pxWidth = measureBoardText(slice, fontSize)
+              const nibX = (canvasX + textOffsetX + pxWidth + tf.scrollX) * tf.zoom
+              const nibY = (canvasY + lineIdx * Math.round(fontSize * 1.38) + fontSize * 0.72 + tf.scrollY) * tf.zoom
+              chalkDustSystemRef.current.spawnAt(nibX, nibY, color, /\s/.test(currentCh) ? 1 : 3)
+            }
+            prevChars = visibleChars
+          }
+
+          setActiveTyping((current) =>
+            current?.id === id ? { ...current, visibleChars, charCursor, boxProgress } : current
+          )
           if (linear < 1) {
             typingAnimationFrameRef.current = window.requestAnimationFrame(tick)
           } else {
+            chalkSoundRef.current?.stopStroke()
             typingAnimationFrameRef.current = null
             typingAnimationResolveRef.current = null
             resolve()
@@ -774,7 +925,6 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         typingAnimationFrameRef.current = window.requestAnimationFrame(tick)
       })
     }
-
 
     const notifyPositionChange = (lastAction?: string, lastText?: string) => {
       const scrollY = excalidrawAPIRef.current?.getAppState?.()?.scrollY || 0
@@ -796,6 +946,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
     // Serialized execution queue for non-overlapping atomic whiteboard updates
     const enqueueOperation = <T,>(op: () => Promise<T>): Promise<T> => {
+      pendingQueueDepthRef.current += 1
       return new Promise<T>((resolve, reject) => {
         operationQueueRef.current = operationQueueRef.current
           .then(async () => {
@@ -805,9 +956,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             } catch (err) {
               console.error('Queue op error:', err)
               reject(err)
+            } finally {
+              pendingQueueDepthRef.current = Math.max(0, pendingQueueDepthRef.current - 1)
             }
           })
           .catch((err) => {
+            pendingQueueDepthRef.current = Math.max(0, pendingQueueDepthRef.current - 1)
             console.error('Operation queue chain error:', err)
           })
       })
@@ -996,8 +1150,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const timer = setTimeout(refit, 120)
       const fonts = (document as any).fonts
       Promise.allSettled([
-        fonts?.load?.('22px Excalifont'),
-        fonts?.load?.('22px "Liberation Sans"'),
+        fonts?.load?.('26px Excalifont'),
+        fonts?.load?.('bold 26px Excalifont'),
+        fonts?.load?.('26px "Liberation Sans"'),
       ])
         .then(refit)
         .catch(() => {})
@@ -1385,6 +1540,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           persistSceneRef.current(elements)
         }
       }
+      if (appState && chalkDustSystemRef.current) {
+        chalkDustSystemRef.current.redrawSettled()
+      }
       if (appState?.selectedElementIds) {
         const selectedId = Object.keys(appState.selectedElementIds).find((id) => appState.selectedElementIds[id])
         if (selectedId) {
@@ -1629,6 +1787,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           activeQuestionRef.current = null
           pendingQuestionAwaitingStudentRef.current = false
           activeProblemKeyRef.current = `prob_${targetIdx}_0`
+          chalkDustSystemRef.current?.clear(false)
         }
         currentPageIndexRef.current = targetIdx
         setCurrentPageIndex(targetIdx)
@@ -1936,10 +2095,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       const y = customY !== undefined ? customY : getDynamicNextY(15)
       const availW = getAvailableContentWidthPx(y, false, x)
-      const textFontSize = 23
+      const textFontSize = 26
       const lines = wrapTextToWidth(clean, textFontSize, availW)
-      const lineHeight = 31
-      const totalH = Math.max(36, lines.length * lineHeight)
+      const lineHeight = 36
+      const totalH = Math.max(42, lines.length * lineHeight)
 
       await checkAutoPageOverflow(totalH + 16)
       try {
@@ -2017,16 +2176,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const startX = 60
         const startY = getDynamicNextY(16)
         const titleMaxWidth = Math.max(360, Math.min(760, containerCanvasWidthRef.current - 200))
-        const titleFontSize = 26
+        const titleFontSize = 32
         const titleLines = wrapTextToWidth(clean, titleFontSize, titleMaxWidth, 3)
         const titleText = titleLines.join('\n') || clean
-        const titleHeight = Math.max(36, titleLines.length * 34)
-        const underlineY = startY + titleHeight + 4
+        const titleHeight = Math.max(44, titleLines.length * 42)
+        const underlineY = startY + titleHeight + 6
         const underlineWidth = Math.min(
           titleMaxWidth,
           Math.max(120, Math.ceil(Math.max(...(titleLines.length ? titleLines : [titleText]).map((l) => measureBoardText(l, titleFontSize)))))
         )
-        nextYRef.current = Math.max(nextYRef.current, underlineY + 24)
+        nextYRef.current = Math.max(nextYRef.current, underlineY + 26)
         const titleColor = resolveChalkColor(color, INK_PRIMARY)
         const underlineColor = color ? titleColor : INK_BOTANICAL
 
@@ -2049,7 +2208,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             y: underlineY,
             points: [[0, 0], [underlineWidth, 0]],
             strokeColor: underlineColor,
-            strokeWidth: 2.5,
+            strokeWidth: 3.2,
             customData: { isRough: false, isTitle: true },
           },
         ])
@@ -2092,12 +2251,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       const startX = 60
       const startY = getDynamicNextY(12)
-      const noteFontSize = 21
-      const availW = getAvailableContentWidthPx(startY, false, startX + 18)
+      const noteFontSize = 25
+      const availW = getAvailableContentWidthPx(startY, false, startX + 22)
       const lines = wrapTextToWidth(clean, noteFontSize, availW)
       if (!lines || lines.length === 0) return { status: 'ignored_empty' }
-      const lineHeight = 29
-      const totalH = Math.max(36, lines.length * lineHeight)
+      const lineHeight = 35
+      const totalH = Math.max(42, lines.length * lineHeight)
 
       await checkAutoPageOverflow(totalH + 16)
       try {
@@ -2107,16 +2266,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const writeToken = writeQueueTokenRef.current
         const problemScope = activeProblemKeyRef.current
 
-        await playTypingEffect('Note', lines, noteColor, startX, startY, noteFontSize, 'dot', bulletColor, 18)
+        await playTypingEffect('Note', lines, noteColor, startX, startY, noteFontSize, 'dot', bulletColor, 22)
 
         const fullNoteText = lines.join('\n')
         const committedElements = convertToExcalidrawElements([
           {
             type: 'ellipse',
             x: startX,
-            y: startY + 8,
-            width: 10,
-            height: 10,
+            y: startY + 10,
+            width: 12,
+            height: 12,
             strokeColor: bulletColor,
             backgroundColor: bulletColor,
             fillStyle: 'solid',
@@ -2124,7 +2283,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           },
           {
             type: 'text',
-            x: startX + 18,
+            x: startX + 22,
             y: startY,
             text: fullNoteText,
             fontSize: noteFontSize,
@@ -2167,9 +2326,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       const startX = 60
       const startY = getDynamicNextY(14)
-      const stepFontSize = 21
+      const stepFontSize = 25
       const availW = getAvailableContentWidthPx(startY, false, startX)
-      const dynamicCols = Math.max(40, Math.floor(availW / (stepFontSize * 0.48)))
+      const dynamicCols = Math.max(36, Math.floor(availW / (stepFontSize * 0.48)))
 
       // Split multi-step strings at semicolons, pipes, or step delimiters cleanly
       const rawLines = formatChalkboardSteps(clean, dynamicCols)
@@ -2194,8 +2353,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         lines.push(...wrapTextToWidth(rl, stepFontSize, availW - 24))
       }
 
-      const lineHeight = 29
-      const totalH = Math.max(36, lines.length * lineHeight)
+      const lineHeight = 35
+      const totalH = Math.max(42, lines.length * lineHeight)
 
       await checkAutoPageOverflow(totalH + 20)
       try {
@@ -2258,12 +2417,22 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
       await ensureConceptTitleOnCurrentPage()
 
-      const boxFontSize = 21
+      // Keep highlight boxes reserved for formulas, laws, equations, and short rules — not regular paragraphs
+      const looksLikeFormulaOrLaw =
+        clean.includes('=') ||
+        clean.includes('⇌') ||
+        clean.includes('→') ||
+        /^(?:boxed\s*answer|final\s*answer|formula|law|theorem|rule|axiom|key\s*formula|property)\b/i.test(clean)
+      if (clean.length > 155 && !looksLikeFormulaOrLaw) {
+        return await drawNote(clean, color)
+      }
+
+      const boxFontSize = 25
       const boxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
       const lines = wrapTextToWidth(clean, boxFontSize, boxWidth - 36)
-      const lineHeight = 29
+      const lineHeight = 35
       const textHeight = Math.max(1, lines.length) * lineHeight
-      const boxHeight = Math.max(64, 16 + textHeight + 16)
+      const boxHeight = Math.max(72, 16 + textHeight + 16)
 
       await checkAutoPageOverflow(boxHeight + 20)
       try {
@@ -2275,6 +2444,20 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const boxBg = boxStroke === INK_CORAL ? INK_CORAL_SOFT : '#FAF8F4'
         const problemScope = activeProblemKeyRef.current
 
+        await playTypingEffect(
+          'Key Rule',
+          lines,
+          INK_PRIMARY,
+          startX + 16,
+          startY + 14,
+          boxFontSize,
+          'box',
+          boxStroke,
+          0,
+          false,
+          { x: startX, y: startY, width: boxWidth, height: boxHeight, strokeColor: boxStroke, bgColor: boxBg }
+        )
+
         const elements = convertToExcalidrawElements([
           {
             type: 'rectangle',
@@ -2285,7 +2468,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             strokeColor: boxStroke,
             backgroundColor: boxBg,
             fillStyle: 'solid',
-            strokeWidth: 1.5,
+            strokeWidth: 2.4,
             roundness: { type: 3 },
             customData: { isRough: false, problemScope },
           },
@@ -2329,14 +2512,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
       if (shouldSkipDuplicate('draw_question', clean, 15000, '__any_scope__')) return { status: 'skipped_duplicate' }
       advanceProblemScope()
-      const qFontSize = 21
+      const qFontSize = 25
       const qBoxWidth = Math.min(960, Math.max(460, getAvailableContentWidthPx(undefined, true, 60)))
       const lines = wrapTextToWidth(clean, qFontSize, qBoxWidth - 36)
-      const lineHeight = 29
-      const paddingTop = 36
+      const lineHeight = 35
+      const paddingTop = 40
       const textHeight = Math.max(1, lines.length) * lineHeight
-      const paddingBottom = 20
-      const qHeight = Math.max(82, paddingTop + textHeight + paddingBottom)
+      const paddingBottom = 22
+      const qHeight = Math.max(94, paddingTop + textHeight + paddingBottom)
 
       await checkAutoPageOverflow(qHeight + 20)
       try {
@@ -2348,6 +2531,26 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const problemScope = activeProblemKeyRef.current
 
         const exHeader = extractExerciseHeader(clean)
+        const qHeaderText = exHeader
+          ? `${exHeader} — QUESTION:`
+          : (/^\s*practice\s+(?:question|problem)\b/i.test(clean)
+              ? 'PRACTICE QUESTION:'
+              : 'CHECKPOINT QUESTION:')
+
+        await playTypingEffect(
+          'Question',
+          lines,
+          INK_PRIMARY,
+          startX + 16,
+          startY + 36,
+          qFontSize,
+          'question',
+          qStroke,
+          0,
+          false,
+          { x: startX, y: startY, width: qBoxWidth, height: qHeight, strokeColor: qStroke, bgColor: '#FFF8F6', headerLabel: qHeaderText }
+        )
+
         const elements = convertToExcalidrawElements([
           {
             type: 'rectangle',
@@ -2358,20 +2561,16 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             strokeColor: qStroke,
             backgroundColor: '#FFF8F6',
             fillStyle: 'solid',
-            strokeWidth: 1.5,
+            strokeWidth: 2,
             roundness: { type: 3 },
             customData: { isRough: false, problemScope },
           },
           {
             type: 'text',
             x: startX + 16,
-            y: startY + 8,
-            text: exHeader
-              ? `${exHeader} — QUESTION:`
-              : (/^\s*practice\s+(?:question|problem)\b/i.test(clean)
-                  ? 'PRACTICE QUESTION:'
-                  : 'CHECKPOINT QUESTION:'),
-            fontSize: 15,
+            y: startY + 10,
+            text: qHeaderText,
+            fontSize: 16,
             fontFamily: BOARD_FONT_FAMILY,
             strokeColor: qStroke,
             customData: { isRough: false, problemScope },
@@ -2379,7 +2578,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           {
             type: 'text',
             x: startX + 16,
-            y: startY + 34,
+            y: startY + 36,
             text: lines.join('\n'),
             fontSize: qFontSize,
             fontFamily: getBoardFontFamily(lines.join('\n')),
@@ -3726,16 +3925,33 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const { convertToExcalidrawElements } = await getExcalidrawModule()
         const flowColor = resolveChalkColor(color, INK_BOTANICAL)
         const skeletons: any[] = []
-        const stripMermaidNodeWrapper = (s: string) =>
-          s
-            .replace(/^\|[^|]+\|\s*/, '')
-            .replace(/^[a-zA-Z0-9_]+\s*[\[\{\(]+\s*["']?/, '')
-            .replace(/["']?\s*[\]\}\)]+$/, '')
+        const stripMermaidNodeWrapper = (s: string) => {
+          let t = s
+            .replace(/\s+--\s+"[^"]*"\s*$/, '')
+            .replace(/^\s*\|[^|]+\|\s*/, '')
             .trim()
+          const m = t.match(/^[a-zA-Z0-9_-]+\s*(\(\(|\[\[|\{\{|\(\[|\[|\{|\()\s*([\s\S]+)$/)
+          if (m) {
+            const opener = m[1]
+            const closer =
+              opener === '((' ? '))' : opener === '[[' ? ']]' : opener === '{{' ? '}}' : opener === '([' ? '])' : opener === '[' ? ']' : opener === '{' ? '}' : ')'
+            let inner = m[2].trim()
+            if (inner.endsWith(closer)) {
+              inner = inner.slice(0, -closer.length).trim()
+            }
+            t = inner
+          }
+          return t.replace(/^["']+|["']+$/g, '').trim()
+        }
 
         if (hasMultiStatements || hasBranches) {
           // --- HIERARCHICAL BRANCHING TREE FLOWCHART ---
-          const statements = cleanText.split(/;|\n/).map((s) => s.trim()).filter(Boolean)
+          const statements = cleanText
+            .replace(/\s+--\s+"([^"]*)"\s+-->\s*/g, ' --> ')
+            .replace(/\s+--\s+([^->\n][^>\n]*?)\s+-->\s*/g, ' --> ')
+            .split(/;|\n/)
+            .map((s) => s.trim())
+            .filter(Boolean)
           const parentChildMap: Map<string, string[]> = new Map()
           const allNodes = new Set<string>()
           const nonRootNodes = new Set<string>()
@@ -3804,14 +4020,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           const levelMetrics = levels.map((lvlNodes) => {
             const count = lvlNodes.length
             const slotWidth = (canvasWidth - startX) / Math.max(1, count)
-            const maxChars = Math.max(16, Math.floor((slotWidth - 28) / 7.5))
+            const maxChars = Math.max(16, Math.floor((slotWidth - 28) / 9.5))
             let maxLines = 1
             const wrapped = lvlNodes.map((lbl) => {
               const lines = wrapFlowLabel(lbl, maxChars)
               if (lines.length > maxLines) maxLines = lines.length
               return lines
             })
-            const boxH = Math.max(40, maxLines * 17 + 16)
+            const boxH = Math.max(48, maxLines * 24 + 20)
             return { slotWidth, wrapped, boxH }
           })
 
@@ -3848,10 +4064,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 },
                 {
                   type: 'text',
-                  x: boxX + 10,
-                  y: cursorY + 9,
+                  x: boxX + 12,
+                  y: cursorY + 10,
                   text: lines.join('\n'),
-                  fontSize: lvlIdx === 0 ? 13 : 12,
+                  fontSize: lvlIdx === 0 ? 18 : 17,
                   fontFamily: getBoardFontFamily(nodeLabel),
                   strokeColor: INK_PRIMARY,
                   customData: { isRough: false },
@@ -4877,14 +5093,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         const numStartY = getDynamicNextY(16, true)
         const numAvailW = getAvailableContentWidthPx(numStartY, true, startX + 10)
-        const numCols = Math.max(54, Math.floor(numAvailW / (20 * 0.46)))
-        const probFontSize = 21
-        const bodyFontSize = 20
-        const formulaFontSize = 21
-        const ansFontSize = 21
-        const bodyLineH = 31
-        const headLineH = 33
-        const sectionGap = 15
+        const numCols = Math.max(46, Math.floor(numAvailW / (24 * 0.48)))
+        const probFontSize = 25
+        const bodyFontSize = 24
+        const formulaFontSize = 25
+        const ansFontSize = 26
+        const bodyLineH = 35
+        const headLineH = 37
+        const sectionGap = 16
 
         // 1. Problem / Numerical Statement
         let probLines: string[] = []
@@ -5167,8 +5383,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // 6. Render Boxed Answer (staggered to pace with speech, flushes immediately if interrupted on active page)
         if (!(await waitOrFlush(800))) return { status: 'aborted_page_change' }
-        const finalNextY = curY + 66 + 18
-        await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 13, ansFontSize, 'none', undefined, 0, flushImmediately)
+        const finalNextY = curY + 76 + 18
+        await playTypingEffect('Answer', [ansText], INK_PRIMARY, startX + 22, curY + 15, ansFontSize, 'none', undefined, 0, flushImmediately)
         commitSection(
           [
             {
@@ -5176,18 +5392,18 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               x: startX + 10,
               y: curY,
               width: boxWidth,
-              height: 54,
+              height: 64,
               strokeColor: INK_CORAL,
               backgroundColor: INK_CORAL_SOFT,
               fillStyle: 'solid',
-              strokeWidth: 2,
+              strokeWidth: 2.4,
               roundness: { type: 3 },
               customData: { isRough: false },
             },
             {
               type: 'text',
               x: startX + 22,
-              y: curY + 13,
+              y: curY + 15,
               text: ansText,
               fontSize: ansFontSize,
               fontFamily: getBoardFontFamily(ansText),
@@ -5373,8 +5589,8 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         // Determine dimensions from viewBox or width/height (keep exact aspect ratio; allow tall ultra-long Mermaid diagrams)
         const isMermaidDiagram = /^mermaid:/i.test(caption) || cleanSvg.includes('id="mmd_')
-        const maxSvgW = isMermaidDiagram ? 760 : 520
-        const maxSvgH = isMermaidDiagram ? 880 : 340
+        const maxSvgW = isMermaidDiagram ? 840 : 520
+        const maxSvgH = isMermaidDiagram ? 920 : 340
         let svgWidth = 500
         let svgHeight = 260
         const viewBoxMatch = cleanSvg.match(/viewBox\s*=\s*["']([^"']+)["']/i)
@@ -5384,7 +5600,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const vbW = parts[2]
             const vbH = parts[3]
             const aspect = vbH / vbW
-            svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.round(vbW * 1.15)) : Math.min(maxSvgW, Math.max(300, vbW))
+            svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(420, Math.round(vbW * 1.25))) : Math.min(maxSvgW, Math.max(300, vbW))
             svgHeight = Math.round(svgWidth * aspect)
           }
         } else {
@@ -5395,7 +5611,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const parsedH = parseInt(hMatch[1], 10)
             if (parsedW > 0 && parsedH > 0) {
               const aspect = parsedH / parsedW
-              svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.round(parsedW * 1.15)) : Math.min(maxSvgW, Math.max(300, parsedW))
+              svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(420, Math.round(parsedW * 1.25))) : Math.min(maxSvgW, Math.max(300, parsedW))
               svgHeight = Math.round(svgWidth * aspect)
             }
           }
@@ -6186,6 +6402,37 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       return solutionData
     }
 
+    const generateAndDrawCachedSvg = async (
+      diagramTitle: string,
+      caption = '',
+      queryContext = ''
+    ) => {
+      try {
+        const res = await fetch('/api/diagram/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: diagramTitle || 'Scientific Diagram',
+            context: caption || diagramTitle,
+            whatToMake: caption ? `${diagramTitle}: ${caption}` : diagramTitle,
+            questionContext: queryContext || diagramTitle,
+            isLiveClass: true,
+            source: 'live_classroom',
+          }),
+        })
+        const data = res.ok ? await res.json() : null
+        if (data?.svg && data.svg.includes('<svg')) {
+          await drawSvgDiagram(
+            diagramTitle || data.title || 'Scientific Diagram',
+            data.svg,
+            caption || data.caption || ''
+          )
+        }
+      } catch (err) {
+        console.warn('[GreenChalkboard] generateAndDrawCachedSvg failed:', err)
+      }
+    }
+
     // Parse AI Directives like [BOARD_TITLE: ...], [DIAGRAM: ...], [IMAGE: ...], etc.
     const handleAiDirective = (rawText: string, transcriptId = 'global') => {
       if (!rawText) return
@@ -6258,18 +6505,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
               if (url) {
                 await drawImage(url, anyContent.title, anyContent.caption);
               } else if (anyContent.query || anyContent.title) {
-                try {
-                  const res = await fetch(`/api/diagram/search-image?q=${encodeURIComponent(anyContent.query || anyContent.title)}`);
-                  const data = await res.json();
-                  const first = data.images?.[0];
-                  if (first?.url) {
-                    await drawImage(first.url, anyContent.title || first.title, anyContent.caption || first.description);
-                  } else {
-                    await drawSvgDiagram(anyContent.title || 'Scientific Diagram', '', anyContent.caption || '');
-                  }
-                } catch {
-                  await drawSvgDiagram(anyContent.title || 'Scientific Diagram', '', anyContent.caption || '');
-                }
+                await generateAndDrawCachedSvg(
+                  anyContent.title || anyContent.query || 'Scientific Diagram',
+                  anyContent.caption || '',
+                  anyContent.query || anyContent.title || ''
+                );
               }
             } else if (typeof content === 'string') {
               const trimmed = content.trim();
@@ -6280,14 +6520,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                   if (url) {
                     await drawImage(url, parsed.title, parsed.caption);
                   } else {
-                    const res = await fetch(`/api/diagram/search-image?q=${encodeURIComponent(parsed.query || parsed.title || trimmed)}`);
-                    const data = await res.json();
-                    const first = data.images?.[0];
-                    if (first?.url) await drawImage(first.url, parsed.title || first.title, parsed.caption || first.description);
-                    else await drawSvgDiagram(parsed.title || 'Scientific Diagram', '', parsed.caption || '');
+                    await generateAndDrawCachedSvg(
+                      parsed.title || parsed.query || 'Scientific Diagram',
+                      parsed.caption || '',
+                      parsed.query || parsed.title || ''
+                    );
                   }
                 } catch {
-                  await drawSvgDiagram('Scientific Diagram', '', trimmed);
+                  await generateAndDrawCachedSvg('Scientific Diagram', trimmed, trimmed);
                 }
               } else {
                 const parts = trimmed.split('|').map((s) => s.trim());
@@ -6296,18 +6536,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 } else if (parts[1]?.startsWith('http') || parts[1]?.startsWith('data:')) {
                   await drawImage(parts[1], parts[0], parts[2]);
                 } else {
-                  try {
-                    const res = await fetch(`/api/diagram/search-image?q=${encodeURIComponent(parts[0] || trimmed)}`);
-                    const data = await res.json();
-                    const first = data.images?.[0];
-                    if (first?.url) {
-                      await drawImage(first.url, parts[0] || first.title, parts[1] || first.description);
-                    } else {
-                      await drawSvgDiagram(parts[0] || 'Scientific Diagram', '', parts[1] || '');
-                    }
-                  } catch {
-                    await drawSvgDiagram(parts[0] || 'Scientific Diagram', '', parts[1] || '');
-                  }
+                  await generateAndDrawCachedSvg(parts[0] || 'Scientific Diagram', parts[1] || '', parts[0] || trimmed);
                 }
               }
             }
@@ -6658,31 +6887,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             } else if (parts[1]?.startsWith('http') || parts[1]?.startsWith('data:')) {
               await drawImage(parts[1], parts[0], parts[2])
             } else {
-              try {
-                const res = await fetch(`/api/diagram/search-image?q=${encodeURIComponent(parts[0] || payload)}&limit=3`)
-                const data = await res.json()
-                const candidateImages: any[] = data.images || []
-                let loaded = false
-                for (const img of candidateImages) {
-                  if (!img?.url) continue
-                  try {
-                    const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                    if (check.ok) {
-                      const pData = await check.json()
-                      if (pData.success && pData.dataURL) {
-                        await drawImage(pData.dataURL, parts[0] || img.title, parts[1] || img.description)
-                        loaded = true
-                        break
-                      }
-                    }
-                  } catch { }
-                }
-                if (!loaded) {
-                  await drawSvgDiagram(parts[0] || 'Scientific Diagram', '', parts[1] || '')
-                }
-              } catch {
-                await drawSvgDiagram(parts[0] || 'Scientific Diagram', '', parts[1] || '')
-              }
+              await generateAndDrawCachedSvg(parts[0] || 'Scientific Diagram', parts[1] || '', parts[0] || payload)
             }
           } else if (tagType === 'VIDEO' || tagType === 'DRAW_VIDEO') {
             const [vidTitle, vidDesc] = payload.split('|').map((s) => s.trim())
@@ -6844,6 +7049,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       drawAnswerVerdict: (verdictText: string, isCorrect?: boolean, color?: string) => enqueueOperation(async () => drawAnswerVerdict(verdictText, isCorrect, color)),
       drawExamQuestion: (questionText: string, modelAnswer?: string, marks?: string, color?: string) => enqueueOperation(async () => drawExamQuestion(questionText, modelAnswer, marks, color)),
       addNewPage,
+      switchPage,
       goToPage,
       getBoardSummary,
       getCompactBoardContext,
@@ -6887,7 +7093,22 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             UIOptions={EXCALIDRAW_UI_OPTIONS}
           />
 
-          {/* Handwriting overlay: same font, size, line-height and line breaks as the committed board text */}
+          {/* SVG dry-chalk texture filter + 60fps falling chalk dust particle overlay */}
+          <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
+            <defs>
+              <filter id="chalk-grain-filter" x="-4%" y="-4%" width="108%" height="108%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.95" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+          <canvas
+            ref={chalkDustCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[26] h-full w-full"
+          />
+
+          {/* Handwriting overlay: bold chalk font, animated chalk box perimeter, progressive glyph reveal, and live chalk nib */}
           {activeTyping && (() => {
             const appState = excalidrawAPIRef.current?.getAppState?.()
             const zoom = appState?.zoom?.value || boardZoom
@@ -6896,129 +7117,235 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const cursor = activeTyping.charCursor ?? activeTyping.visibleChars
             let remaining = cursor
             let caretPlaced = false
+            const nibTilt = -6 + Math.cos(cursor * 1.7) * 3.5
+            const nibLift = Math.sin(cursor * 2.1) * 1.6
+            const boxRect = activeTyping.boxRect
+            const boxProgress = activeTyping.boxProgress ?? 1
+            const isDrawingBox = Boolean(boxRect && boxProgress < 1)
+
+            // Compute box perimeter progress + chalk nib point on perimeter when drawing the box
+            let boxNibX = 0
+            let boxNibY = 0
+            let boxPerim = 0
+            if (boxRect) {
+              boxPerim = 2 * (boxRect.width + boxRect.height)
+              const dist = Math.max(0, Math.min(1, boxProgress)) * boxPerim
+              if (dist <= boxRect.width) {
+                boxNibX = dist
+                boxNibY = 0
+              } else if (dist <= boxRect.width + boxRect.height) {
+                boxNibX = boxRect.width
+                boxNibY = dist - boxRect.width
+              } else if (dist <= 2 * boxRect.width + boxRect.height) {
+                boxNibX = boxRect.width - (dist - boxRect.width - boxRect.height)
+                boxNibY = boxRect.height
+              } else {
+                boxNibX = 0
+                boxNibY = boxRect.height - (dist - 2 * boxRect.width - boxRect.height)
+              }
+            }
+
             return (
-              <div
-                key={activeTyping.id}
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: `${(activeTyping.canvasX + scrollX) * zoom}px`,
-                  top: `${(activeTyping.canvasY + scrollY) * zoom}px`,
-                  transform: `scale(${zoom})`,
-                  transformOrigin: 'top left',
-                  zIndex: 25,
-                  pointerEvents: 'none',
-                  fontFamily: 'Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif',
-                  fontSize: `${activeTyping.fontSize}px`,
-                  lineHeight: 1.25,
-                  color: activeTyping.color,
-                  whiteSpace: 'pre',
-                }}
-                className="select-none"
-              >
-                {activeTyping.bulletType === 'dot' && (
-                  <span
+              <React.Fragment key={activeTyping.id}>
+                {boxRect && (
+                  <div
+                    aria-hidden="true"
                     style={{
                       position: 'absolute',
-                      left: 0,
-                      top: 6,
-                      width: 8,
-                      height: 8,
-                      borderRadius: '50%',
-                      backgroundColor: activeTyping.bulletColor || activeTyping.color,
-                      animation: 'chalkWordFadeIn 0.2s ease-out both',
+                      left: `${(boxRect.x + scrollX) * zoom}px`,
+                      top: `${(boxRect.y + scrollY) * zoom}px`,
+                      width: `${boxRect.width}px`,
+                      height: `${boxRect.height}px`,
+                      transform: `scale(${zoom})`,
+                      transformOrigin: 'top left',
+                      zIndex: 24,
+                      pointerEvents: 'none',
                     }}
-                  />
-                )}
-                <div style={{ marginLeft: activeTyping.textOffsetX }}>
-                  {activeTyping.lines.map((line, idx) => {
-                    const lineCursor = Math.max(0, Math.min(line.length, remaining))
-                    const wholeChars = Math.floor(lineCursor)
-                    const fadeTrail = Math.max(0, wholeChars - 1)
-                    const solidPart = line.slice(0, fadeTrail)
-                    const midChar = wholeChars > fadeTrail ? line.slice(fadeTrail, wholeChars) : ''
-                    const leadingFrac = lineCursor - wholeChars
-                    const tipChar = leadingFrac > 0.08 && wholeChars < line.length ? line.slice(wholeChars, wholeChars + 1) : ''
-                    const consumed = idx < activeTyping.lines.length - 1 ? line.length + 1 : line.length
-                    remaining -= consumed
-                    const showCaret = !caretPlaced && (remaining < 0 || idx === activeTyping.lines.length - 1)
-                    if (showCaret) caretPlaced = true
-                    return (
-                      <div key={idx} style={{ minHeight: '1.25em' }}>
-                        <span>{solidPart}</span>
-                        {midChar && (
-                          <span style={{ opacity: 0.72 + Math.min(0.28, leadingFrac * 0.28) }}>{midChar}</span>
-                        )}
-                        {tipChar && (
-                          <span style={{ opacity: Math.max(0.22, Math.min(0.85, leadingFrac)) }}>{tipChar}</span>
-                        )}
-                        {showCaret && activeTyping.visibleChars < activeTyping.totalChars && (
-                          <span
-                            className="chalk-nib"
-                            aria-hidden="true"
-                            style={{ display: 'inline-block', transition: 'transform 45ms linear' }}
-                          >
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                              <path
-                                d="M4 20 L8 18 L19 7 L17 5 L6 16 Z"
-                                fill={activeTyping.color}
-                                stroke="#2E302D"
-                                strokeWidth="1.2"
-                                strokeLinejoin="round"
-                              />
-                              <path
-                                d="M12 10 L17 5 L19 7 L14 12 Z"
-                                fill="#D4A359"
-                                stroke="#2E302D"
-                                strokeWidth="1"
-                              />
-                              <circle cx="3.5" cy="20.5" r="1.4" fill={activeTyping.color} opacity="0.65" />
-                            </svg>
-                          </span>
-                        )}
+                  >
+                    <svg
+                      width={boxRect.width}
+                      height={boxRect.height}
+                      viewBox={`0 0 ${boxRect.width} ${boxRect.height}`}
+                      className="overflow-visible"
+                    >
+                      <rect
+                        x={1.5}
+                        y={1.5}
+                        width={Math.max(1, boxRect.width - 3)}
+                        height={Math.max(1, boxRect.height - 3)}
+                        rx={14}
+                        ry={14}
+                        fill={boxRect.bgColor}
+                        fillOpacity={boxProgress >= 0.85 ? (boxProgress - 0.85) / 0.15 : 0}
+                        stroke={boxRect.strokeColor}
+                        strokeWidth={2.5}
+                        strokeLinecap="round"
+                        strokeDasharray={boxPerim}
+                        strokeDashoffset={boxPerim * (1 - boxProgress)}
+                      />
+                    </svg>
+                    {boxRect.headerLabel && boxProgress >= 0.9 && (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          left: 16,
+                          top: 10,
+                          fontFamily: 'Excalifont, Xiaolai, sans-serif',
+                          fontSize: '16px',
+                          color: boxRect.strokeColor,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {boxRect.headerLabel}
                       </div>
-                    )
-                  })}
-                </div>
-              </div>
+                    )}
+                    {isDrawingBox && (
+                      <span
+                        className="chalk-nib"
+                        style={{
+                          position: 'absolute',
+                          left: `${boxNibX - 3}px`,
+                          top: `${boxNibY - 19}px`,
+                          transform: `rotate(${(-8 + Math.sin(boxProgress * 22) * 4).toFixed(1)}deg)`,
+                          transformOrigin: 'bottom left',
+                        }}
+                      >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M3.5 20.5 L7.5 18.5 L19.5 6.5 L16.5 3.5 L4.5 15.5 Z"
+                            fill={boxRect.strokeColor}
+                            stroke="#2E302D"
+                            strokeWidth="1.25"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M11.5 9.5 L16.5 4.5 L19.5 7.5 L14.5 12.5 Z"
+                            fill="#FAF8F4"
+                            stroke="#2E302D"
+                            strokeWidth="1"
+                          />
+                          <circle cx="3.2" cy="20.8" r="1.7" fill={boxRect.strokeColor} opacity="0.72" />
+                        </svg>
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {(!boxRect || !isDrawingBox) && (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: `${(activeTyping.canvasX + scrollX) * zoom}px`,
+                      top: `${(activeTyping.canvasY + scrollY) * zoom}px`,
+                      transform: `scale(${zoom})`,
+                      transformOrigin: 'top left',
+                      zIndex: 25,
+                      pointerEvents: 'none',
+                      fontFamily: 'Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif',
+                      fontSize: `${activeTyping.fontSize}px`,
+                      lineHeight: 1.38,
+                      color: activeTyping.color,
+                      whiteSpace: 'pre',
+                      filter: 'url(#chalk-grain-filter)',
+                    }}
+                    className="select-none chalk-live-overlay"
+                  >
+                    {activeTyping.bulletType === 'dot' && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          left: 0,
+                          top: 9,
+                          width: 11,
+                          height: 11,
+                          borderRadius: '50%',
+                          backgroundColor: activeTyping.bulletColor || activeTyping.color,
+                          boxShadow: `0 0 3px ${activeTyping.bulletColor || activeTyping.color}`,
+                          animation: 'chalkWordFadeIn 0.22s ease-out both',
+                        }}
+                      />
+                    )}
+                    <div style={{ marginLeft: activeTyping.textOffsetX }}>
+                      {activeTyping.lines.map((line, idx) => {
+                        const lineCursor = Math.max(0, Math.min(line.length, remaining))
+                        const wholeChars = Math.floor(lineCursor)
+                        const trailStart = Math.max(0, wholeChars - 2)
+                        const solidPart = line.slice(0, trailStart)
+                        const trailA = wholeChars - trailStart >= 2 ? line.slice(trailStart, trailStart + 1) : ''
+                        const trailB = wholeChars > trailStart ? line.slice(wholeChars - 1, wholeChars) : ''
+                        const leadingFrac = lineCursor - wholeChars
+                        const tipChar = leadingFrac > 0.05 && wholeChars < line.length ? line.slice(wholeChars, wholeChars + 1) : ''
+                        const consumed = idx < activeTyping.lines.length - 1 ? line.length + 1 : line.length
+                        remaining -= consumed
+                        const showCaret = !caretPlaced && (remaining < 0 || idx === activeTyping.lines.length - 1)
+                        if (showCaret) caretPlaced = true
+                        return (
+                          <div key={idx} style={{ minHeight: '1.38em' }}>
+                            <span>{solidPart}</span>
+                            {trailA && (
+                              <span className="chalk-glyph-trail" style={{ opacity: 0.88 }}>
+                                {trailA}
+                              </span>
+                            )}
+                            {trailB && (
+                              <span
+                                className="chalk-glyph-trail"
+                                style={{
+                                  opacity: 0.65 + Math.min(0.35, leadingFrac * 0.35),
+                                }}
+                              >
+                                {trailB}
+                              </span>
+                            )}
+                            {tipChar && (
+                              <span
+                                className="chalk-glyph-trail"
+                                style={{
+                                  opacity: Math.max(0.18, Math.min(0.92, leadingFrac)),
+                                  filter: leadingFrac < 0.55 ? 'blur(0.35px)' : 'none',
+                                }}
+                              >
+                                {tipChar}
+                              </span>
+                            )}
+                            {showCaret && activeTyping.visibleChars < activeTyping.totalChars && (
+                              <span
+                                className="chalk-nib"
+                                aria-hidden="true"
+                                style={{
+                                  display: 'inline-block',
+                                  transform: `translate3d(1px, ${nibLift.toFixed(2)}px, 0) rotate(${nibTilt.toFixed(2)}deg)`,
+                                  transformOrigin: 'bottom left',
+                                }}
+                              >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                  <path
+                                    d="M3.5 20.5 L7.5 18.5 L19.5 6.5 L16.5 3.5 L4.5 15.5 Z"
+                                    fill={activeTyping.color}
+                                    stroke="#2E302D"
+                                    strokeWidth="1.25"
+                                    strokeLinejoin="round"
+                                  />
+                                  <path
+                                    d="M11.5 9.5 L16.5 4.5 L19.5 7.5 L14.5 12.5 Z"
+                                    fill="#FAF8F4"
+                                    stroke="#2E302D"
+                                    strokeWidth="1"
+                                  />
+                                  <circle cx="3.2" cy="20.8" r="1.7" fill={activeTyping.color} opacity="0.72" />
+                                </svg>
+                              </span>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
             )
           })()}
-        </div>
-
-        {/* Minimalist Bottom Bar: Multi-Page Navigation and Page Counter */}
-        <div className="relative z-20 py-1.5 px-3 bg-[#FAF8F4] border-t border-[#E5E3DB] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#7A7C75] select-none">
-          {/* Multi-Page Navigation Bar */}
-          <div className="flex items-center gap-1.5 bg-white px-2 py-0.5 rounded-lg border border-[#E5E3DB] shadow-xs">
-            <span className="hidden sm:inline text-[10px] text-[#7A7C75] font-mono mr-0.5">Pages:</span>
-            <div className="flex items-center gap-1">
-              {pages.map((p, idx) => (
-                <button
-                  key={p.id}
-                  onClick={() => switchPage(idx)}
-                  className={`px-2 py-0.5 text-[10px] font-mono rounded-md transition-all cursor-pointer ${currentPageIndex === idx
-                    ? 'bg-[var(--accent-primary)] text-white font-bold shadow-xs'
-                    : 'text-[#555852] hover:bg-[#FAF8F4]'
-                    }`}
-                  title={`View Page ${idx + 1}`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
-            </div>
-
-            <button
-              onClick={addNewPage}
-              className="p-0.5 rounded text-[#52715D] hover:bg-[#E8F0EA] transition-colors cursor-pointer ml-0.5"
-              title="Add New Whiteboard Page"
-            >
-              <Plus className="w-3 h-3" />
-            </button>
-          </div>
-
-          {/* Page Counter & Status */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="text-[#52715D] font-bold text-[11px]">{currentPageIndex + 1}/{pages.length}</span>
-          </div>
         </div>
 
         {/* Full-Screen Scientific Visual Lightbox Modal */}

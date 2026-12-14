@@ -65,7 +65,7 @@ export function AppSideNav({
           className="overflow-hidden"
         >
           <div className="mt-1.5 space-y-0.5 border-l border-border-subtle pl-3">
-            {STUDY_TOOLS_CATALOG.filter((t) => !t.comingSoon).map((t) => {
+            {STUDY_TOOLS_CATALOG.map((t) => {
               const href = getToolHref(userId, t.slug)
               const isCurrent = pathname?.includes(`/tool/${t.slug}`)
               return (
@@ -73,16 +73,21 @@ export function AppSideNav({
                   key={t.slug}
                   href={href}
                   onClick={onMobileClose}
-                  className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     isCurrent
                       ? 'bg-primary text-white'
                       : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
                   }`}
                 >
-                  <span aria-hidden="true" className="material-symbols-outlined text-base">
-                    {t.icon}
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span aria-hidden="true" className="material-symbols-outlined shrink-0 text-base">
+                      {t.icon}
+                    </span>
+                    <span className="truncate">{t.shortLabel}</span>
                   </span>
-                  <span className="truncate">{t.shortLabel}</span>
+                  {t.comingSoon && (
+                    <span className="shrink-0 text-[10px] opacity-70">Soon</span>
+                  )}
                 </Link>
               )
             })}
@@ -107,24 +112,24 @@ export function AppSideNav({
 
   return (
     <>
-      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col justify-between border-r border-border-subtle bg-canvas p-5 md:flex">
-        <div className="space-y-8">
+      <aside className="fixed left-0 top-0 z-40 hidden h-[100dvh] w-64 flex-col justify-between overflow-hidden border-r border-border-subtle bg-canvas p-5 md:flex">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
           <Link
             href={`/dashboard/${userId}`}
-            className="group flex items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+            className="group flex shrink-0 items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface shadow-xs transition-transform group-hover:scale-105">
               <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
             </div>
             <p className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</p>
           </Link>
-          <div className="space-y-1 overflow-y-auto pr-1">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1">
             <DashboardNav items={itemsBeforeAndTools} activeId={activeId} ariaLabel="Main navigation" />
             {toolsSubNav}
             <DashboardNav items={itemsAfterTools} activeId={activeId} ariaLabel="Secondary navigation" />
           </div>
         </div>
-        {settingsLink()}
+        <div className="shrink-0">{settingsLink()}</div>
       </aside>
 
       {mobileOpen && (
@@ -137,12 +142,12 @@ export function AppSideNav({
       <aside
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
-        className={`fixed bottom-0 left-0 top-0 z-50 flex w-72 max-w-[85vw] transform flex-col justify-between border-r border-border-subtle bg-canvas p-6 transition-transform duration-300 md:hidden ${
+        className={`fixed bottom-0 left-0 top-0 z-50 flex h-[100dvh] w-72 max-w-[85vw] transform flex-col justify-between overflow-hidden border-r border-border-subtle bg-canvas p-6 transition-transform duration-300 md:hidden ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
+          <div className="flex shrink-0 items-center justify-between">
             <div className="flex items-center gap-2">
               <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
               <span className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</span>
@@ -156,7 +161,7 @@ export function AppSideNav({
               <span aria-hidden="true" className="material-symbols-outlined">close</span>
             </button>
           </div>
-          <div className="space-y-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1">
             <DashboardNav
               ariaLabel="Mobile navigation"
               activeId={activeId}
@@ -182,7 +187,7 @@ export function AppSideNav({
             />
           </div>
         </div>
-        {settingsLink(onMobileClose)}
+        <div className="shrink-0">{settingsLink(onMobileClose)}</div>
       </aside>
     </>
   )

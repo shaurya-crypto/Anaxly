@@ -43,6 +43,83 @@ export function detectMermaidDiagramKind(code: string): string {
 }
 
 /**
+ * Quotes unquoted bracketed/braced/parenthesized node labels on a Mermaid flowchart/graph line
+ * without splitting on inner parentheses such as `A[Start at Origin O (0, 0)]` or `(x, y)`.
+ */
+function sanitizeMermaidFlowLine(rawLine: string): string {
+  const trimmed = rawLine.trim()
+  if (!trimmed || /^(?:%%|flowchart\b|graph\b|subgraph\b|end\b|classDef\b|class\b|style\b|linkStyle\b|click\b)/i.test(trimmed)) {
+    return rawLine
+  }
+
+  // Convert Mermaid `-- "text" -->` or `-- text -->` into canonical `-->|"text"|`
+  let line = rawLine
+    .replace(/\s+--\s+"([^"]*)"\s+-->\s*/g, (_, lbl) => ` -->|${quoteMermaidLabel(lbl)}| `)
+    .replace(/\s+--\s+([^->\n][^>\n]*?)\s+-->\s*/g, (_, lbl) => ` -->|${quoteMermaidLabel(lbl)}| `)
+    .replace(/-->\|([^|"\n][^|\n]*?)\|/g, (_, lbl) => `-->|${quoteMermaidLabel(lbl)}|`)
+    .replace(/-\.->\|([^|"\n][^|\n]*?)\|/g, (_, lbl) => `-.->|${quoteMermaidLabel(lbl)}|`)
+    .replace(/==>\|([^|"\n][^|\n]*?)\|/g, (_, lbl) => `==>|${quoteMermaidLabel(lbl)}|`)
+
+  // Scan character-by-character to quote unquoted `id[...]` or `id{...}` or `id((...))` node definitions
+  let out = ''
+  let i = 0
+  let inDoubleQuote = false
+  while (i < line.length) {
+    const ch = line[i]
+    if (ch === '"' && line[i - 1] !== '\\') {
+      inDoubleQuote = !inDoubleQuote
+      out += ch
+      i++
+      continue
+    }
+    if (!inDoubleQuote && /[A-Za-z0-9_]/.test(ch)) {
+      let idEnd = i
+      while (idEnd < line.length && /[A-Za-z0-9_-]/.test(line[idEnd])) idEnd++
+      let wsEnd = idEnd
+      while (wsEnd < line.length && line[wsEnd] === ' ') wsEnd++
+      const openCh = line[wsEnd]
+      const closeCh = openCh === '[' ? ']' : openCh === '{' ? '}' : ''
+      if (closeCh) {
+        // Handle double brackets `[[` or `{{` or `([` cleanly
+        const isDouble = line[wsEnd + 1] === openCh
+        const opener = isDouble ? openCh + openCh : openCh
+        const closer = isDouble ? closeCh + closeCh : closeCh
+        const bodyStart = wsEnd + opener.length
+        let depth = 1
+        let j = bodyStart
+        let bodyInQuote = false
+        while (j < line.length && depth > 0) {
+          const c = line[j]
+          if (c === '"' && line[j - 1] !== '\\') bodyInQuote = !bodyInQuote
+          else if (!bodyInQuote) {
+            if (c === openCh) depth++
+            else if (c === closeCh) depth--
+          }
+          j++
+        }
+        if (depth === 0) {
+          let rawBody = line.slice(bodyStart, j - 1).trim()
+          if (isDouble && rawBody.endsWith(closeCh)) {
+            rawBody = rawBody.slice(0, -1).trim()
+          }
+          const idPart = line.slice(i, idEnd)
+          if (rawBody.startsWith('"') && rawBody.endsWith('"')) {
+            out += `${idPart}${opener}${rawBody}${closer}`
+          } else {
+            out += `${idPart}${opener}${quoteMermaidLabel(rawBody)}${closer}`
+          }
+          i = j
+          continue
+        }
+      }
+    }
+    out += ch
+    i++
+  }
+  return out
+}
+
+/**
  * Converts either native Mermaid syntax or legacy whiteboard pipe/arrow syntax
  * ("Root -> A | B; A -> C" / "cycle: A -> B -> A") into valid Mermaid v11 syntax.
  */
@@ -58,6 +135,11 @@ export function normalizeToMermaidSyntax(raw: string): { code: string; diagramKi
     return { code: 'flowchart TD\n  n0["Concept Overview"]', diagramKind: 'flowchart' }
   }
 
+  // If the AI emitted `A[...] --> B[...]` without the `flowchart TD` header, prepend it so Mermaid parses natively!
+  if (!isMermaidSyntax(stripped) && /(?:-->|-.->|==>)/.test(stripped) && /[A-Za-z0-9_]+\s*[\[\(\{]/.test(stripped)) {
+    stripped = `flowchart TD\n  ${stripped}`
+  }
+
   if (isMermaidSyntax(stripped)) {
     // Heal any mangled Unicode arrows or missing newline after flowchart/graph direction
     stripped = stripped
@@ -65,7 +147,15 @@ export function normalizeToMermaidSyntax(raw: string): { code: string; diagramKi
       .replace(/=\s*→\s*/g, '==> ')
       .replace(/-\.\s*→\s*/g, '-.-> ')
       .replace(/^((?:flowchart|graph)\s+(?:TD|TB|BT|RL|LR))[ \t]+(?=\S)/im, '$1\n  ')
-    return { code: stripped, diagramKind: detectMermaidDiagramKind(stripped) }
+
+    const kind = detectMermaidDiagramKind(stripped)
+    if (/^(?:flowchart|graph)$/i.test(kind)) {
+      stripped = stripped
+        .split(/\r?\n/)
+        .map((l) => sanitizeMermaidFlowLine(l))
+        .join('\n')
+    }
+    return { code: stripped, diagramKind: kind }
   }
 
   const isCycle =
@@ -299,36 +389,64 @@ export async function renderMermaidToSvg(rawInput: string): Promise<{
         secondaryColor: '#f4f9f6',
         tertiaryColor: '#eef4ff',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-        fontSize: '14px',
+        fontSize: '20px',
       },
+      themeCSS:
+        '.label, .nodeLabel, .edgeLabel, text, tspan, .node text, .cluster-label text, text.actor, .messageText, .labelText, .loopText, .noteText, .pieTitleText, .slice { font-weight: 700 !important; font-size: 19px !important; } .edgeLabel text, .edgeLabel tspan { font-size: 16px !important; font-weight: 700 !important; }',
       flowchart: {
         useMaxWidth: false,
         curve: 'basis',
-        padding: 14,
-        nodeSpacing: 36,
-        rankSpacing: 44,
+        padding: 18,
+        nodeSpacing: 46,
+        rankSpacing: 56,
       },
       sequence: { useMaxWidth: false },
+      class: { useMaxWidth: false },
       er: { useMaxWidth: false },
       mindmap: { useMaxWidth: false },
       timeline: { useMaxWidth: false },
       state: { useMaxWidth: false },
+      pie: { useMaxWidth: false },
+      quadrantChart: { useMaxWidth: false },
+      xyChart: { useMaxWidth: false },
+      sankey: { useMaxWidth: false },
+      journey: { useMaxWidth: false },
+      gantt: { useMaxWidth: false },
     })
     mermaidInitialized = true
   }
 
   const renderId = `mmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+  const cleanMermaidErrorArtifacts = (id: string) => {
+    try {
+      document.getElementById(id)?.remove()
+      document.getElementById(`d${id}`)?.remove()
+      document.querySelectorAll('body > [id^="dmmd_"]').forEach((el) => el.remove())
+    } catch {}
+  }
+
   try {
     const { svg: rawSvg } = await mermaid.render(renderId, code)
     const { svg, width, height } = normalizeMermaidSvgDimensions(rawSvg)
     return { svg, width, height, diagramKind, code }
   } catch (err) {
-    // Mermaid injects an error SVG/div into document.body before throwing; clean it up so it never leaks onto the page
-    try {
-      document.getElementById(renderId)?.remove()
-      document.getElementById(`d${renderId}`)?.remove()
-      document.querySelectorAll('body > [id^="dmmd_"]').forEach((el) => el.remove())
-    } catch {}
+    cleanMermaidErrorArtifacts(renderId)
+    // Recovery pass: split semicolon statements onto lines and strip any stray unquoted parentheses/styles inside flowchart nodes
+    if (/^(?:flowchart|graph)$/i.test(diagramKind)) {
+      try {
+        const retryId = `mmd_retry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+        const healedCode = code
+          .replace(/;\s*/g, '\n  ')
+          .split(/\r?\n/)
+          .map((l) => sanitizeMermaidFlowLine(l))
+          .join('\n')
+        const { svg: retrySvg } = await mermaid.render(retryId, healedCode)
+        const { svg, width, height } = normalizeMermaidSvgDimensions(retrySvg)
+        return { svg, width, height, diagramKind, code: healedCode }
+      } catch {
+        cleanMermaidErrorArtifacts(`mmd_retry`)
+      }
+    }
     throw err
   }
 }

@@ -217,22 +217,36 @@ async function runVerification() {
   assert.ok(searchVideoMatch[1].includes('animated short video showing animation to understand'), 'search_and_show_video query must mandate animated short video to understand');
   console.log('  ✓ Test 5 passed: All tool declarations adhere strictly to invariants.\n');
 
-  // Test 6: Image relevance filter precision gate
-  console.log('[Test 6] Testing Image Search Relevance & Scoring Quality...');
-  const searchImageRoute = fs.readFileSync('src/app/api/diagram/search-image/route.ts', 'utf8');
-  // The 2-token relevance gate moved into the shared filter module; the route must still use it.
+  // Test 6: Removed online image search + active pgvector realistic SVG cache & animated video filter
+  console.log('[Test 6] Testing Removal of Online Image Search, Vector SVG Cache & Video Filter...');
+  assert.strictEqual(
+    fs.existsSync('src/app/api/diagram/search-image/route.ts'),
+    false,
+    'Online image search route MUST be deleted'
+  );
+  assert.strictEqual(
+    fs.existsSync('src/app/api/diagram/verify-assets/route.ts'),
+    false,
+    'Asset image verification route MUST be deleted'
+  );
+  const declBlockMatch = gwsContent.match(/functionDeclarations:\s*\[([\s\S]*?)\n\s{12}\],/);
+  assert.ok(declBlockMatch, 'geminiWebSocket functionDeclarations block present');
+  assert.strictEqual(
+    declBlockMatch![1].includes('search_and_show_image'),
+    false,
+    'search_and_show_image MUST NOT be declared to Gemini Live'
+  );
+  assert.ok(fs.existsSync('src/services/svgVectorCache.ts'), 'svgVectorCache.ts must exist');
+  const generateRoute = fs.readFileSync('src/app/api/diagram/generate/route.ts', 'utf8');
+  assert.ok(generateRoute.includes('findMatchingSvgInVectorDb'), '/api/diagram/generate must check pgvector cache first');
+
   const imageFilterLib = fs.readFileSync('src/lib/diagramImageFilter.ts', 'utf8');
-  assert.ok(searchImageRoute.includes('isImageRelevantToQuery('), 'Image route must apply the relevance gate');
-  assert.ok(imageFilterLib.includes('minRequiredMatches'), 'Image relevance filter must contain precision gate');
-  const imageSources = `${searchImageRoute}
-${imageFilterLib}`;
-  assert.ok(imageSources.includes('ratio * 80'), 'Image route must score token match ratio');
-  assert.ok(imageSources.includes('freepik') && imageSources.includes('canva'), 'Harmful patterns must include stock/canva/freepik');
+  assert.ok(imageFilterLib.includes('isEducationalVideoClean'), 'Video filter helper must remain intact');
 
   const searchVideoRoute = fs.readFileSync('src/app/api/diagram/search-video/route.ts', 'utf8');
   assert.ok(searchVideoRoute.includes('animated short video'), 'Video route must search animated short videos');
   assert.ok(searchVideoRoute.includes('videos.sort'), 'Video route must sort animated concept videos first');
-  console.log('  ✓ Test 6 passed: Image relevance and video search ranking upgrades verified.\n');
+  console.log('  ✓ Test 6 passed: Online image search removed; pgvector SVG cache and video ranking verified.\n');
 
   console.log('================================================================');
   console.log('ALL PHASE 11 AUTOMATED VERIFICATION CHECKS PASSED SUCCESSFULLY!');

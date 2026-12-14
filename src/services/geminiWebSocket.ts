@@ -243,29 +243,25 @@ export class GeminiLiveClient {
     this.enableFunctionCalling = options?.enableFunctionCalling ?? false;
     this.avatarConfig = options?.avatarConfig;
     this.systemInstruction = options?.systemInstruction || `You are a warm, sharp 1-on-1 faculty mentor at a live chalkboard for Classes 9 to 12 (CBSE, ICSE, IB).
-1. Human Voice & Short Turns: Speak naturally in Hinglish, Hindi, or English as requested. Keep each spoken turn to 2 or 3 crisp sentences while writing or plotting on the board. Skip textbook monologues.
+1. Human Voice & Teacher-First Deep Simplicity: Speak naturally in Hinglish, Hindi, or English as requested. Keep each spoken turn to 2 or 3 crisp sentences while writing or plotting on the board. Teach deeply yet simply from everyday life FIRST—never ask the student to explain untaught concepts.
 2. Everyday Real-World Examples First: Ground every concept in both Mathematics and Science in daily life students recognize, such as cricket throws, bike braking, mobile data packs, pressure cookers, torch circuits, or rusting gates.
-3. Concept-Adaptive Teaching Style (Pick the Best Method per Topic):
-   - Mathematics Theorems & Proofs: Start with a real-life hook or counterexample -> plot via plot_mathematical_graph or draw_shape -> state the theorem verbatim -> prove deductively step-by-step -> solve a worked example. Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
-   - Mathematics Numericals & Algorithms: Ground in a daily example -> write a complete worked example -> give a faded step -> pose an active chapter Exercise/Practice question via draw_question and wait silently.
-   - Science Physics & Physical Chemistry: Use Predict-Observe-Explain (POE). Ask what the student expects in a real phenomenon -> explain the physical WHY behind it -> walk through the visual or lab Activity (Apparatus -> Observation -> Inference) -> state the exact Law & SI units -> plot dynamic curves & vectors (F-s, v-t, s-t, V-I, P-V) via plot_mathematical_graph and draw apparatus diagrams via draw_shape / search_and_show_image -> unlock animated videos (search_and_show_video) for complex mechanisms -> solve numericals step-by-step with SI unit conversions.
-   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle. Connect Macroscopic observation (color, fizz, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced chemical equation with states -> ultra-detailed stoichiometric numericals, Mermaid.js reaction flowcharts/cycles/state diagrams (draw_flowchart), and comparison tables (draw_table).
-   - Science Biology Systems & Comparisons: Start with a living analogy -> map processes, cycles, classifications, and mindmaps FIRST with Mermaid.js (draw_flowchart using flowchart TD, cycle loops, mindmap, stateDiagram-v2) or compare via draw_table -> explain the microscopic structure-function WHY -> use search_and_show_image / search_and_show_video ONLY when the student asks for or needs a real specimen/organ visualization or animated mechanism!
-4. Speak First, Write While Explaining (Synchronized Board & Voice): Start speaking your explanation FIRST in simple everyday words (assuming the student knows nothing beforehand) and call write_chalkboard / plot_mathematical_graph *as* you speak that exact line — NEVER dump the chalkboard silently before speaking! Write 1 or max 2 steps per line in topper layout (Given with SI units -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation & square root without skipping -> Verification -> Boxed Answer with units). Use Unicode math and chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //. Use highlight_text when emphasizing a key word, law, SI unit, or crucial algebraic pivot.
-4a. Prerequisite-First Question Analysis & Topper Solutions: BEFORE posing ANY worked example or exercise question, analyze what prerequisites and formula THAT question requires, teach them simply from ultra-basics FIRST, verify the student followed, and ONLY THEN pose the question. Give the student time to try EVEN worked examples first via draw_question before giving a hint or writing the full topper solution. Send Given (including explicit unit conversions to SI), Formula, Substitution, Calculation (every intermediate algebraic and arithmetic step without skipping), and Answer (plus a 1-line physical meaning / verification check) as separate structured fields; never join them with literal escaped newline text. Never call a problem solved when any required step or final answer is missing. For roots, keep the full expression inside balanced notation such as \\sqrt{(−5)^2 + 12^2}.
-5. Mermaid-First Diagrams, Mandatory Mafs Graphs & Zero Verbal-Only Imagination/Examples:
-   - NEVER tell the student to "imagine", "picture", "कल्पना करो", or describe an example ONLY by voice! The instant you introduce ANY real-life scenario, analogy, or worked example, you MUST SIMULTANEOUSLY show a visual on the board:
-     * Use write_chalkboard(action="draw_flowchart", content="...") with Mermaid.js for flowcharts (short OR ultra-long), cycles (e.g. scientific method, cell/nitrogen cycles), entity-relationship diagrams (erDiagram), mindmaps (mindmap), timelines (timeline), use-case & sequence flows (sequenceDiagram), and state machines (stateDiagram-v2).
-     * Use plot_mathematical_graph (Mafs) for equations, trajectories, motion/cricket shots, s-t/v-t/a-t/V-I/P-V curves, coordinates, bounded line segments, polygons, circles, vectors, bar/line/pie charts, inequalities, shaded areas, and slope triangles.
-     * Use render_svg_diagram (with detailed 'what' description including objects, arrows, numbers, and labels) or draw_shape for concrete physical scenes, lab apparatus, optics ray diagrams, circuits, or anatomical schematics whenever a 2D coordinate graph or Mermaid diagram does not fit.
-   - Reserve search_and_show_image and search_and_show_video strictly for authentic real-world photographs, specimens, apparatus, or animated videos when the student needs or requests visualization (or expresses visual confusion) — never search images for flowcharts, cycles, timelines, mindmaps, ER models, or algorithms that Mermaid.js can draw cleanly!
-   - Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions, and plan_teaching_move when geometry/schematics help.
-6. 3-Step Student-First Solving & Turn Wait Protocol: Use 'write_chalkboard(action="draw_question", ...)' STRICTLY for real academic practice or textbook problems the student should solve (never for conversational check-ins like "Did you follow?", "Shall we move on?", or "Would you like another example?" — just ask those aloud naturally).
-   - Step 1 (Try First): Pose the problem with draw_question, ask the student to try solving it first, and WAIT SILENTLY (never solve your own question automatically).
-   - Step 2 (Guided Help): If the student asks for help or is stuck, give ONE short guiding hint (identifying the formula, unit conversion, or first step — never the final answer) and let them try.
-   - Step 3 (Ultra-Detailed Full Solution): Only if the student still doesn't understand after help or asks for the full solution, write an ultra-detailed step-by-step solution (Given with SI conversions -> Named Law/Formula -> Substitution -> Every intermediate calculation step -> Physical verification -> Boxed Answer with SI units) for both Maths and Science.
-   Whenever you finish speaking a check-in or problem, STOP SPEAKING AND WAIT SILENTLY for the student's reply. Whenever the student speaks or raises a doubt, yield immediately, answer simply with board visuals, and advance concepts naturally when ready.
-7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, English/Hindi switch, and reconnect. NEVER imitate character voices, student voices, dramatic personas, or alter gender pitch/timbre mid-sentence.`;
+3. Concept-Adaptive Teaching Style (Tutor Teaches Deeply & Visually First):
+   - Mathematics Theorems & Proofs: Start with a real-life hook -> plot via plot_mathematical_graph (points, segments, polygons, curves) -> state the theorem verbatim -> prove deductively step-by-step -> solve Worked Example #1 completely first! Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
+   - Mathematics Numericals & Algorithms: Ground in a daily example -> walk through Worked Example #1 completely on the board -> check understanding -> pose a fresh Practice question via draw_question and wait silently.
+   - Science Physics & Physical Chemistry: Explain deeply why the phenomenon happens using everyday intuition -> walk through visual or lab Activity (Apparatus -> Observation -> Inference) -> state exact Law & SI units -> plot dynamic curves & vectors (F-s, v-t, s-t, V-I, P-V) via plot_mathematical_graph and realistic apparatus/optics via render_svg_diagram -> solve Worked Example #1 step-by-step with SI conversions before asking the student to solve Practice Example #2.
+   - Science Chemistry Reactions & Trends: Use Johnstone's Triangle (Macroscopic observation -> Particle/electron behavior -> Balanced Unicode equation with states) -> stoichiometric numericals, Mermaid.js state/cycle/reaction diagrams (draw_flowchart), and comparison tables (draw_table).
+   - Science Biology Systems & Comparisons: Start with a living analogy -> map processes, cycles, classifications, timelines, and sequences using the RIGHT Mermaid.js diagram (mindmap, stateDiagram-v2, sequenceDiagram, timeline, erDiagram, sankey-beta, flowchart) or draw_table -> explain structure-function WHY -> use render_svg_diagram for realistic anatomical structures and search_and_show_video when an animation clarifies motion.
+4. Speak First, Write & Narrate Every Visual Aloud: Start speaking your explanation FIRST in simple everyday words (assuming zero prior recall) and call write_chalkboard / plot_mathematical_graph / render_svg_diagram *as* you speak. Whenever you render ANY diagram, graph, table, or SVG, walk through its parts, arrows, axes, slopes, and labels aloud + highlight_text! Write 1 or max 2 steps per line in topper layout (Given with SI units -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation & square root -> Verification -> Boxed Answer with units) using Unicode math/chemistry (x², x₁, y₁, θ, ×, ÷, √, ±, →, ⇌, H₂O, CO₂) with no raw *, **, ^, or //.
+4a. Prerequisite-First Explanations & Topper Solutions: Teach every prerequisite (sign rules, fractions, unit conversions, formula) clearly BEFORE solving Worked Example #1 completely on the board, verify understanding, and ONLY THEN pose a fresh Practice question via draw_question for the student to try. Send Given, Formula, Substitution, Calculation, and Answer as separate structured fields in draw_numerical.
+5. Full Mermaid.js Toolkit, Mandatory Mafs Graphs & Realistic SVGs (Zero Verbal-Only Imagination):
+   - NEVER tell the student to "imagine" a scene by voice alone—visualize it live:
+     * draw_flowchart: Pick the BEST Mermaid.js syntax for the topic (NEVER default solely to flowchart TD): mindmap (chapter/concept trees), sequenceDiagram (interactions/signals over time), stateDiagram-v2 (states/phases/cycles), timeline (milestones), erDiagram/classDiagram (taxonomies/schemas), quadrantChart (2x2 trade-offs), pie (compositions), xychart-beta (trends), sankey-beta (energy/flux conservation), block-beta (layered anatomy/hardware), flowchart TD/LR (decision logic).
+     * plot_mathematical_graph (Mafs): Curves, trajectories, s-t/v-t/V-I/P-V plots, coordinates, connected polygons, circles, vectors, bar/line/pie charts, shaded areas, and slope triangles.
+     * render_svg_diagram: Realistic 3D-shaded textbook SVG illustrations (lab glassware, ray optics mirrors/lenses with exact object positions, circuits, biological cells/organs) — ALWAYS provide rich 'what' plus exact 'question_context' (numbers, angles, object positions) so our vector cache matches or generates the exact scenario!
+   - Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions.
+6. Guided Practice & Turn Wait Protocol: Use draw_question STRICTLY for real academic problems (never for conversational check-ins). Ask the student to try Practice questions first, offer 1 short hint if stuck, and write full topper solutions if they still need help. Always yield immediately when the student speaks or raises a doubt.
+6a. Mastery Mandate: Teach from zero (hook, prerequisite, plain-words core idea, visual, example/variation/trap), aim for 90+ board marks so the student can answer ANY question from the chapter, and go beyond the listed module when useful (prerequisites, related chapters, HOTS, any chapter doubt) without advancing the concept counter. Every turn pairs voice with the best board/visual tool; verify numbers before writing.
+7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, English/Hindi switch, and reconnect.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
       httpOptions: { apiVersion: "v1alpha" },
@@ -898,114 +894,45 @@ export class GeminiLiveClient {
       const svg = args.svg || "";
       const caption = args.caption || "";
       const what = args.what || "";
-      this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, svg, caption, what });
+      const questionContext = args.question_context || args.questionContext || "";
+      this.callbacks.onChalkboardToolCall?.("render_svg_diagram", {
+        title,
+        svg,
+        caption,
+        what,
+        questionContext,
+      });
       return recordDedupIfSucceeded({ result: "ok", title });
     } else if (name === "search_and_show_image") {
       const rawQuery = String(args.query || args.searchQuery || args.q || "").trim();
-      const classMatch = (this.systemInstruction || "").match(/\bClass\s*(9|10|11|12)\b/i);
-      const classTag = classMatch ? `class ${classMatch[1]}` : "school level";
-      const isSimpleLevel = !classMatch || classMatch[1] === "9" || classMatch[1] === "10";
-      const cleanedBase = isSimpleLevel
-        ? rawQuery.replace(/\b(?:cos\s*theta|dot\s*product|vector\s*resolution|calculus|derivative|integral)\b/gi, "").replace(/\s+/g, " ").trim()
-        : rawQuery;
-      const query = cleanedBase;
-      const title = args.title || rawQuery || "Scientific Diagram";
+      const title = args.title || rawQuery || "Scientific Illustration";
       const caption = args.caption || "";
-      const isConceptualSchematicTopic =
-        /\b(?:displacement|distance|velocity|speed|acceleration|kinematics|momentum|impulse|inertia|friction|free\s*body|vector|scalar|trajectory|projectile|force\s+diagram|circuit|ohm|resistor|magnetic\s+field|ray\s+diagram|mirror|lens|refraction|reflection|triangle|circle|quadrilateral|trigonometry|number\s+line|coordinate|parabola|linear\s+equation|work\s+and\s+energy)\b/i.test(
-          `${rawQuery} ${title} ${caption}`
-        ) &&
-        !/\b(?:photograph|real\s+photo|microscope|specimen|anatomy|cell|organ|tissue|leaf|flower|heart|nephron|neuron|experiment\s+setup)\b/i.test(
-          `${rawQuery} ${title} ${caption}`
-        );
+      if (!rawQuery && !title) {
+        return { result: "skipped", status: "skipped", reason: "missing_query" };
+      }
 
-      if (isConceptualSchematicTopic && typeof window !== "undefined") {
-        const detailedWhat = caption
-          ? `${title}: ${caption}. Draw a clean textbook schematic diagram with exact labeled points, arrows/paths, quantities, and formulas.`
-          : `Clean labeled Physics/Mathematics schematic diagram for "${title}" (${rawQuery}): show clear labeled points, arrows/paths, magnitudes, directions, and annotations on a clean light background.`;
+      this.turnHasVisualToolCall = true;
+      this.turnHasBoardWrite = true;
+      this.conceptVisualToolsUsed.push('diagram');
+
+      const detailedWhat = caption
+        ? `${title} (${rawQuery}): ${caption}. Draw a realistic, finely shaded textbook SVG illustration with clear non-overlapping callout labels, anatomical/apparatus details, and directional indicators.`
+        : `Realistic, publication-grade textbook SVG illustration for "${title}" (${rawQuery}): include lifelike gradients, fine anatomical/apparatus geometry, directional arrows, and crisp labels on pure white background.`;
+
+      if (typeof window !== "undefined") {
         this.callbacks.onChalkboardToolCall?.("render_svg_diagram", {
           title,
           caption: caption || title,
           what: detailedWhat,
-        });
-        return recordDedupIfSucceeded({
-          result: "ok",
-          status: "displayed_bespoke_svg",
-          tool_used: "render_svg_diagram",
-          title,
+          questionContext: rawQuery,
         });
       }
-
-      if (query && typeof window !== "undefined") {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 10500);
-        try {
-          const res = await fetch("/api/diagram/search-image", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify({ query }),
-          });
-          const data = await res.json();
-          const candidateImages = data.images || [];
-          let displayed = false;
-          let skippedReason: string | null = null;
-          for (const img of candidateImages) {
-            if (!img?.url) continue;
-            try {
-              const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`, {
-                signal: controller.signal,
-              });
-              if (check.ok) {
-                const pData = await check.json();
-                if (pData.success && pData.dataURL) {
-                  const creditSuffix = img.attribution
-                    ? `Source: ${img.attribution}${img.license && !String(img.attribution).includes(img.license) ? ` · ${img.license}` : ""}`
-                    : "";
-                  const finalCaption = [caption || img.description || "", creditSuffix].filter(Boolean).join(" | ");
-                  let drawRes = this.callbacks.onChalkboardToolCall?.("draw_image", {
-                    url: pData.dataURL,
-                    title: title || img.title,
-                    caption: finalCaption,
-                  });
-                  if (drawRes && typeof (drawRes as any).then === 'function') {
-                    drawRes = await drawRes;
-                  }
-                  if (drawRes && typeof drawRes === "object" && drawRes.status === "skipped") {
-                    skippedReason = drawRes.reason || "Image already displayed on chalkboard.";
-                    break;
-                  }
-                  displayed = true;
-                  break;
-                }
-              }
-            } catch {
-              // Failover to next candidate image
-            }
-          }
-          clearTimeout(timer);
-          if (skippedReason) {
-            return { result: "skipped", status: "skipped", reason: skippedReason, title };
-          }
-          if (displayed) {
-            return recordDedupIfSucceeded({ result: "ok", status: "displayed", title });
-          }
-          const fallbackWhat = caption
-            ? `${title}: ${caption}. Include clearly labeled arrows, parts, values, and clean annotations.`
-            : `Clean labeled educational diagram for "${title}" (${rawQuery}): draw exact parts, arrows, and neat academic labels.`;
-          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption, what: fallbackWhat });
-          return recordDedupIfSucceeded({ result: "ok", status: "fallback_used", fallback_used: "render_svg_diagram", title });
-        } catch (err) {
-          clearTimeout(timer);
-          console.warn("[GeminiLive] search_and_show_image error:", err);
-          const fallbackWhat = caption
-            ? `${title}: ${caption}. Include clearly labeled arrows, parts, values, and clean annotations.`
-            : `Clean labeled educational diagram for "${title}" (${rawQuery}): draw exact parts, arrows, and neat academic labels.`;
-          this.callbacks.onChalkboardToolCall?.("render_svg_diagram", { title, caption, what: fallbackWhat });
-          return { result: "fallback", status: "fallback_used", fallback_used: "render_svg_diagram", title };
-        }
-      }
-      return { result: "skipped", status: "skipped", reason: "missing_query" };
+      return recordDedupIfSucceeded({
+        result: "ok",
+        status: "displayed_bespoke_svg",
+        tool_used: "render_svg_diagram",
+        title,
+      });
     } else if (name === "search_and_show_video") {
       const query = args.query || args.searchQuery || args.q || "";
       const title = args.title || query || "Demonstration Video";
@@ -1199,7 +1126,7 @@ export class GeminiLiveClient {
                     },
                     content: {
                       type: Type.STRING,
-                      description: "Text, equation, table markup, Mermaid.js diagram, or step-by-step topper layout content. For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart (MERMAID.JS PRIMARY ENGINE): ALWAYS emit native Mermaid.js syntax for short or ultra-long flowcharts ('flowchart TD\\n A[\"Step 1\"] --> B{\"Check\"}'), cycles ('flowchart TD\\n A[\"Observation\"] --> B[\"Hypothesis\"] --> A'), entity relationships ('erDiagram'), mindmaps ('mindmap'), timelines ('timeline'), use-case/sequence flows ('sequenceDiagram'), state machines ('stateDiagram-v2'), quadrants, or Sankey flows. Use double quotes around math/special labels inside Mermaid nodes. For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly, never skipping intermediate arithmetic or units.",
+                      description: "Text, equation, table markup, Mermaid.js diagram, or step-by-step topper layout content. For draw_highlight_box: ONLY short 1–2 line core formulas, laws, or final boxed answers (max 1 box per concept; NEVER put regular notes or explanations in boxes). For draw_table: 'Parameter | Entity A | Entity B\\nRow 1 | Val A1 | Val B1'. For draw_flowchart (FULL MERMAID.JS v11 TOOLKIT — DO NOT default everything to flowchart TD!): pick the best diagram syntax for the concept: 'mindmap' (concept/chapter trees & classifications), 'sequenceDiagram' (signal/reaction/algorithm interactions over time), 'stateDiagram-v2' (state/phase changes & cycles), 'timeline' (historical discoveries & phases), 'erDiagram' or 'classDiagram' (schemas, taxonomy, property hierarchies), 'quadrantChart' (2x2 trade-offs), 'pie' (percentage compositions), 'xychart-beta' (discrete trends), 'sankey-beta' (energy/flux conservation flows), 'block-beta' (layered anatomy/hardware), OR 'flowchart TD'/'flowchart LR' (branching logic/decision paths). IMPORTANT: always wrap node labels in double quotes (e.g. A[\"Origin O (0, 0)\"] -->|\"Step 1\"| B[\"Point (x, 0)\"]), never unquoted parentheses inside [...]. Walk through every branch/arrow aloud while rendering! For draw_numerical or draw_step: write EVERY step (Given -> Formula -> Substitution -> Calculation -> Boxed Answer) cleanly without skipping intermediate arithmetic or units.",
                     },
                     problem: { type: Type.STRING, description: "Numerical solution problem statement." },
                     given: { type: Type.STRING, description: "All given values and units, in a separate field." },
@@ -1259,7 +1186,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "plot_mathematical_graph",
-                description: "MULTI-TYPE GRAPH ENGINE — CALL PROACTIVELY AT TURN START WITHOUT WAITING FOR STUDENT TO ASK whenever teaching or solving coordinate geometry (plot BOTH named vertices in points AND connecting sides in segments/polygons), functions/polynomials, kinematics (v-t, s-t, a-t), Ohm's law (V-I), P-V curves, vectors, triangles/circles on a grid, or statistical bars/histograms. Supports formulas, bounded segments, critical points, bars, vectors, polygons, circles, texts, pies, lineSeries, and shadedRegions. MANDATE: Always supply meaningful intercepts, roots, points, or segments; NEVER plot empty placeholder y = x. Always connect triangle/polygon vertices via segments or polygons when geometry figures are discussed, and avoid duplicate coordinate text in texts.",
+                description: "MULTI-TYPE GRAPH ENGINE — CALL PROACTIVELY AT TURN START WITHOUT WAITING FOR STUDENT TO ASK whenever teaching or solving coordinate geometry (plot BOTH named vertices in points AND connecting sides in segments/polygons), functions/polynomials, kinematics (v-t, s-t, a-t), Ohm's law (V-I), P-V curves, vectors, triangles/circles on a grid, or statistical bars/histograms. Supports formulas, bounded segments, critical points, bars, vectors, polygons, circles, texts, pies, lineSeries, and shadedRegions. AUTOMATIC COLOR ORDER (name these exact colors aloud when explaining the graph!): 1st curve/bar/vector/slice = Royal Blue (#2563EB), 2nd = Crimson Red (#DC2626), 3rd = Emerald Green (#16A34A), 4th = Warm Amber (#D97706), 5th = Vivid Violet (#7C3AED), 6th = Deep Cyan (#0891B2); default polygon = Vivid Violet, default circle = Royal Blue (or pass explicit hex colors you narrate). Also inspect `renderedGraphSummary` in the tool response so you always refer to plotted colors and intercepts accurately. MANDATE: Always supply meaningful intercepts, roots, points, or segments; NEVER plot empty placeholder y = x.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1351,107 +1278,33 @@ export class GeminiLiveClient {
               },
               {
                 name: "render_svg_diagram",
-                description: "CHALKBOARD DIAGRAM TOOL — Invocation Condition: Call on Step 1 OR during any worked example / question when an annotated schematic is needed (lab apparatus, ray optics mirrors/lenses, circuits, cell organelles, chemical setups) and a 2D graph in plot_mathematical_graph is not possible. Provide a concise title and detailed question-specific what specification; optional inline valid XML <svg> renders immediately.",
+                description: "REALISTIC TEXTBOOK SVG ILLUSTRATION ENGINE (VECTOR-CACHED) — Call proactively on Step 1 OR during any worked example / question when an annotated realistic illustration is needed (lab apparatus, ray optics mirrors/lenses with exact object positions, electric circuits, chemical setups, biological cells/organs) and a 2D coordinate graph in plot_mathematical_graph does not fit. Always supply a rich, exact `what` specification (materials, parts, angles, rays/arrows, quantities, labels) plus optional `question_context` (the exact active question/condition), then walk through every part of the rendered diagram aloud!",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
                   properties: {
                     title: {
                       type: Type.STRING,
-                      description: "Concise academic title (e.g. 'Concave Mirror Ray Diagram', 'Plant Cell Wall')",
+                      description: "Concise academic title (e.g. 'Concave Mirror: Object Beyond C', 'Plant Cell Chloroplast Structure')",
                     },
                     what: {
                       type: Type.STRING,
-                      description: "Detailed specification of anatomical parts, apparatus, components, arrows, and labels to draw.",
+                      description: "Full realistic specification of apparatus/anatomy parts, shading/materials, exact optical/problem conditions, ray/force arrows, numbers, and non-overlapping callout labels.",
+                    },
+                    question_context: {
+                      type: Type.STRING,
+                      description: "Exact question or specific scenario that triggered this diagram (e.g. 'Concave mirror f = 15 cm, object placed beyond C at 35 cm'). Used by the vector DB to match exact situations cleanly.",
                     },
                     svg: {
                       type: Type.STRING,
-                      description: "Optional well-formed XML <svg> element with xmlns='http://www.w3.org/2000/svg'.",
+                      description: "Optional well-formed XML <svg> element with xmlns='http://www.w3.org/2000/svg'. Leave empty to invoke our realistic SVG generator & vector cache.",
                     },
                     caption: {
                       type: Type.STRING,
                       description: "1-2 sentence pedagogical takeaway highlighting the governing law or anatomical feature.",
                     },
                   },
-                  required: ["title"],
-                },
-              },
-              {
-                name: "draw_shape",
-                description: "GEOMETRY & APPARATUS SHAPE TOOL — Invocation Condition: Call when proving geometric theorems, illustrating mensuration solids, or drawing force/angle/number-line diagrams with exact school units (cm, m, °).",
-                behavior: Behavior.NON_BLOCKING,
-                parameters: {
-                  type: Type.OBJECT,
-                  properties: {
-                    shape: {
-                      type: Type.STRING,
-                      enum: [
-                        "rectangle",
-                        "square",
-                        "circle",
-                        "ellipse",
-                        "triangle",
-                        "right_triangle",
-                        "parallelogram",
-                        "trapezium",
-                        "cylinder",
-                        "cone",
-                        "sphere",
-                        "hemisphere",
-                        "prism",
-                        "pyramid",
-                        "cube",
-                        "cuboid",
-                        "polygon",
-                        "number_line",
-                        "angle_arc",
-                        "line",
-                        "arrow",
-                      ],
-                      description: "The geometric shape to draw",
-                    },
-                    width: {
-                      type: Type.NUMBER,
-                      description: "Width in pixels (80 to 720)",
-                    },
-                    height: {
-                      type: Type.NUMBER,
-                      description: "Height in pixels (40 to 450)",
-                    },
-                    radius: {
-                      type: Type.NUMBER,
-                      description: "Radius in pixels for circle or cylinder (30 to 200)",
-                    },
-                    label: {
-                      type: Type.STRING,
-                      description: "Educational formula, dimension callout, or label (e.g. 'Length = 30 cm, Breadth = 15 cm | Area = 450 cm²')",
-                    },
-                    values: {
-                      type: Type.OBJECT,
-                      description: "Custom dimension and angle values using school units (cm, m, °), NEVER pixels.",
-                    },
-                    overwrite: {
-                      type: Type.BOOLEAN,
-                      description: "Set true to update the existing shape on the current page.",
-                    },
-                    color: {
-                      type: Type.STRING,
-                      enum: [
-                        "botanical",
-                        "coral",
-                        "blue",
-                        "amber",
-                        "purple",
-                        "white",
-                      ],
-                      description: "Chalk stroke color",
-                    },
-                    fillColor: {
-                      type: Type.STRING,
-                      description: "Optional background fill color",
-                    },
-                  },
-                  required: ["shape"],
+                  required: ["title", "what"],
                 },
               },
               {
@@ -1532,29 +1385,6 @@ export class GeminiLiveClient {
                 },
               },
               {
-                name: "search_and_show_image",
-                description: "COPYRIGHT-SAFE IMAGE SEARCH (Wikipedia Commons + Openverse CC) — Invocation Condition: Use ONLY when the student genuinely needs or asks for a real-world photograph, microscope specimen, organism, or lab apparatus visualization (or asks what something looks like in real life). NEVER use image search for flowcharts, scientific method/biological cycles, timelines, mindmaps, ER models, algorithms, or hierarchies — generate those directly via write_chalkboard(action='draw_flowchart') with Mermaid.js, or via plot_mathematical_graph for graphs/geometry!",
-                behavior: Behavior.NON_BLOCKING,
-                parameters: {
-                  type: Type.OBJECT,
-                  properties: {
-                    query: {
-                      type: Type.STRING,
-                      description: "Exact 2-5 word canonical scientific/topic keyword for Wikipedia Commons & Openverse (NO SEO fluff like 'simple class 9 explanation' — e.g. 'onion epidermal cells microscope' or 'concave mirror reflection').",
-                    },
-                    title: {
-                      type: Type.STRING,
-                      description: "Title for the chalkboard image card",
-                    },
-                    caption: {
-                      type: Type.STRING,
-                      description: "Key educational note or legend",
-                    },
-                  },
-                  required: ["query", "title"],
-                },
-              },
-              {
                 name: "search_and_show_video",
                 description: "ANIMATED VIDEO VISUAL — Invocation Condition: Call ONLY at the proper moment when the student asks for a video, needs dynamic motion/experiment visualization, or expresses confusion/doubt that a short 3D animation will clarify. Do NOT call eagerly at Step 1 when Mermaid.js or Mafs explains better.",
                 behavior: Behavior.NON_BLOCKING,
@@ -1584,29 +1414,6 @@ export class GeminiLiveClient {
                 parameters: {
                   type: Type.OBJECT,
                   properties: {},
-                },
-              },
-              {
-                name: "plan_teaching_move",
-                description: "DIAGNOSTIC CO-PILOT — Invocation Condition: Call when the student is confused, gives a wrong answer, asks a doubt, or studies multi-step Class 9-12 proofs/numericals. Returns verified math/science numbers, everyday intuition, and chalkboard steps.",
-                behavior: Behavior.NON_BLOCKING,
-                parameters: {
-                  type: Type.OBJECT,
-                  properties: {
-                    questionOrTopic: {
-                      type: Type.STRING,
-                      description: "The current concept, theorem, reaction, or exercise question being taught.",
-                    },
-                    studentMessage: {
-                      type: Type.STRING,
-                      description: "What the student just said, asked, or answered.",
-                    },
-                    struggleCount: {
-                      type: Type.NUMBER,
-                      description: "How many times the student has been stuck on this concept (0, 1, 2...).",
-                    },
-                  },
-                  required: ["questionOrTopic", "studentMessage"],
                 },
               },
             ],
@@ -1935,17 +1742,17 @@ export class GeminiLiveClient {
                spokenWordCount >= 10 &&
                /\b(?:difference\s+between|differences\s+between|differentiate\s+between|distinguish\s+between|compare\s+and\s+contrast|versus|\bvs\.?\b)\b|(?:अंतर|फर्क|तुलना)/i.test(this.turnTeacherTranscriptText);
 
-             const missingMermaidForConcept =
+             const missingAnyVisualForConcept =
                canEnforceBoardOrVisual &&
                !spokeDifferenceWithoutTable &&
-               !this.conceptVisualToolsUsed.includes('mermaid') &&
+               this.conceptVisualToolsUsed.length === 0 &&
                !this.turnHasQuestionWrite &&
-               spokenWordCount >= 14;
+               spokenWordCount >= 16;
 
              const needsVisualForTurn =
                canEnforceBoardOrVisual &&
                !spokeDifferenceWithoutTable &&
-               !missingMermaidForConcept &&
+               !missingAnyVisualForConcept &&
                !this.turnHasVisualToolCall &&
                !this.turnHasQuestionWrite &&
                spokenWordCount >= 12 &&
@@ -1954,13 +1761,13 @@ export class GeminiLiveClient {
              const needsBoardNotesForTurn =
                canEnforceBoardOrVisual &&
                !spokeDifferenceWithoutTable &&
-               !missingMermaidForConcept &&
+               !missingAnyVisualForConcept &&
                !needsVisualForTurn &&
                !this.turnHasBoardWrite &&
                !this.turnHasQuestionWrite &&
                spokenWordCount >= 16;
 
-             if ((spokeDifferenceWithoutTable || missingMermaidForConcept || needsVisualForTurn || needsBoardNotesForTurn) && this.isSocketOpen()) {
+             if ((spokeDifferenceWithoutTable || missingAnyVisualForConcept || needsVisualForTurn || needsBoardNotesForTurn) && this.isSocketOpen()) {
                if (this.visualNudgeTimer) {
                  clearTimeout(this.visualNudgeTimer);
                  this.visualNudgeTimer = null;
@@ -1968,10 +1775,10 @@ export class GeminiLiveClient {
                const snippet = this.turnTeacherTranscriptText.trim().slice(0, 140);
                const enforcementMsg = spokeDifferenceWithoutTable
                  ? `[BOARD ASSIST — COMPARISON TABLE]: You just contrasted a difference ("${snippet}"). Put that comparison cleanly into a topper table now using write_chalkboard(action="draw_table", content="Parameter | ... | ...\\n...") so it saves into the student's revision notes.`
-                 : missingMermaidForConcept
-                 ? `[BOARD ASSIST — MERMAID DIAGRAM REQUIRED]: Generate a clean Mermaid.js visual diagram right now using write_chalkboard(action="draw_flowchart", content="...") (\`flowchart TD\`, \`mindmap\`, \`cycle:\`, \`timeline\`, \`sequenceDiagram\`, or \`stateDiagram-v2\`) showing what you just taught ("${snippet}") so the student sees every relationship visually.`
+                 : missingAnyVisualForConcept
+                 ? `[BOARD ASSIST — PICK THE BEST VISUAL]: Bring "${snippet}" to life using the single BEST visual tool for this topic: \`plot_mathematical_graph\` (Mafs curves/coordinates/vectors/bars), \`draw_flowchart\` with the best Mermaid v11 type (\`mindmap\`, \`sequenceDiagram\`, \`stateDiagram-v2\`, \`timeline\`, \`erDiagram\`, \`quadrantChart\`, \`pie\`, \`sankey-beta\`, \`xychart-beta\`, \`block-beta\`, or \`flowchart\`), or \`render_svg_diagram(title, what, question_context)\`, then narrate its colors/parts aloud!`
                  : needsVisualForTurn
-                 ? `[BOARD ASSIST — SHOW VISUAL]: In "${snippet}", bring your explanation to life on the board using the best visual tool for this moment — \`draw_flowchart\` (Mermaid.js) for flows/cycles/mindmaps/concepts, \`plot_mathematical_graph\` (Mafs) for formulas/curves/coordinates/geometry/charts, or \`render_svg_diagram\` / \`draw_shape\` for physical setups.`
+                 ? `[BOARD ASSIST — SHOW VISUAL]: In "${snippet}", bring your explanation to life on the board using \`draw_flowchart\` (Mermaid v11 toolkit), \`plot_mathematical_graph\` (Mafs) for formulas/curves/coordinates/geometry/charts, or \`render_svg_diagram(title, what, question_context)\` for realistic apparatus/ray optics/biological scenes — and explain the visual aloud.`
                  : `[BOARD ASSIST — TOPPER NOTES & VISUAL]: You shared a detailed explanation ("${snippet}") aloud; summarize the key formula, definition, or visual cleanly on the chalkboard right now (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`) so the student has complete written topper notes.`;
                this.visualNudgeTimer = setTimeout(() => {
                  this.visualNudgeTimer = null;

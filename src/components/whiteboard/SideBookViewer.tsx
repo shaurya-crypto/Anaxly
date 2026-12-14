@@ -91,12 +91,8 @@ export function SideBookViewer({
       onPageChange?.(clamped)
 
       if (iframeRef.current && cleanPdfUrl) {
-        const nextUrl = `${cleanPdfUrl}#page=${clamped}&view=FitH`
-        try {
-          iframeRef.current.contentWindow?.location.replace(nextUrl)
-        } catch {
-          iframeRef.current.src = nextUrl
-        }
+        const nextUrl = `${cleanPdfUrl}#page=${clamped}&view=FitH&toolbar=0&navpanes=0`
+        iframeRef.current.src = nextUrl
       }
     },
     [cleanPdfUrl, totalPages, onPageChange]
@@ -217,7 +213,7 @@ export function SideBookViewer({
         <iframe
           key={`${cleanPdfUrl}::p${currentPage}`}
           ref={iframeRef}
-          src={`${cleanPdfUrl}#page=${currentPage}&view=FitH`}
+          src={`${cleanPdfUrl}#page=${currentPage}&view=FitH&toolbar=0&navpanes=0`}
           className="w-full h-full border-0"
           title={chapterTitle || 'Textbook Page'}
         />

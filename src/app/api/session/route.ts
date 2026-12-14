@@ -52,8 +52,9 @@ export async function GET(req: Request) {
     // 3b. Enforce Main Course lock & Crash Course day-by-day drip lock server-side before minting a token
     const url = new URL(req.url)
     const moduleId = url.searchParams.get('moduleId')?.trim()
+    const toolSlug = url.searchParams.get('tool')?.trim() || null
     if (moduleId) {
-      const access = await checkServerModuleAccess(supabase, user, moduleId)
+      const access = await checkServerModuleAccess(supabase, user, moduleId, { toolSlug })
       if (!access.allowed) {
         return NextResponse.json(
           {

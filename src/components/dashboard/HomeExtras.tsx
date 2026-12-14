@@ -30,6 +30,7 @@ export interface HomeExtrasProps {
   activeModuleId?: string | null
   activeModuleTitle?: string | null
   classLevel?: string | null
+  stream?: string | null
   entitlement?: ProgramEntitlementSummary | null
   candidates?: ModuleCandidate[]
   onOpenQuiz?: () => void
@@ -45,6 +46,7 @@ export function HomeExtras({
   activeModuleId,
   activeModuleTitle,
   classLevel = 'Class 9',
+  stream = null,
   entitlement,
   candidates = [],
   onOpenQuiz,
@@ -53,21 +55,21 @@ export function HomeExtras({
 }: HomeExtrasProps) {
   const [schedule, setSchedule] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, studyPlan?.target_exam_date || null)
-    return ensureCrashCourseInSchedule(base, { classLevel, candidates })
+    return ensureCrashCourseInSchedule(base, { classLevel, stream, candidates })
   })
 
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, studyPlan?.target_exam_date || null)
-    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, candidates })
+    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, stream, candidates })
     setSchedule(enriched)
     return subscribeSchedule(userId, (next) =>
-      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, candidates }))
+      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, stream, candidates }))
     )
-  }, [userId, studyPlan, classLevel, candidates])
+  }, [userId, studyPlan, classLevel, stream, candidates])
 
   const today = todayISO()
   const focusDate = defaultCrashCourseSelectedDate(today)
-  const ccDay = getCrashCourseDayByDate(focusDate, classLevel)
+  const ccDay = getCrashCourseDayByDate(focusDate, classLevel, stream)
   const focusTasks = sortTasks(schedule.tasks.filter((t) => t.date === focusDate && t.id.startsWith('cc-')))
   const focusDone = focusTasks.filter((t) => t.done).length
   const dayNum = ccDay?.dayNumber ?? 1

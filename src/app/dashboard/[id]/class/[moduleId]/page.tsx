@@ -43,6 +43,7 @@ import {
   isValidGraphPayload,
   buildGraphPayloadFromMafsConfig,
   extractAutoGraphFromProblemText,
+  describeGraphForTutor,
   GraphFormulaItem,
   GraphSegmentItem,
   GraphPointItem,
@@ -56,6 +57,7 @@ import { saveSessionState, loadSessionState, clearSessionState, pruneExpiredSess
 import {
   resolveLiveModeFromSearch,
   buildModePromptAddendum,
+  MASTER_TEACHING_EXCELLENCE_SPEC,
   LiveClassroomMode,
   CrashCoursePromptContext,
   StudentProfilePromptContext,
@@ -94,6 +96,7 @@ import {
   RotateCcw,
   AlertCircle,
   X,
+  ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -118,6 +121,7 @@ import {
   invalidateUserProfileCache,
   invalidateUserEnrollmentsCache,
 } from '@/lib/cache/dataCache'
+import { inferStreamFromSubjects } from '@/lib/streams'
 
 export const dynamic = 'force-dynamic'
 
@@ -174,10 +178,9 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
   // 2. Grade 9 Science ('Picture this' visualization, Home/Outside phenomena, POE Lab Activity cards, Biological Flowcharts)
   if (isG9 && (isScience || isPhysics || isChemistry || isBiology)) {
     return `[GRADE 9 SCIENCE PEDAGOGICAL DIRECTIVE - USER GUIDE INVARIANT]:
-- 'PICTURE THIS' SENSORY VISUALIZATION HOOK: Every concept MUST start with a vivid sensory mental picture + ONE clean authentic visual (search_and_show_image or plot_mathematical_graph for kinematics v-t/s-t/force) before formal laws (e.g., 'Picture this: you are standing inside a moving bus that suddenly slams on the brakes...').
-- PREDICT-OBSERVE-EXPLAIN (POE) & LAB ACTIVITY CARDS: Ask the student to predict what happens FIRST -> present Activity (Apparatus | Observation | Inference) cleanly on the board -> explain the molecular/physical mechanism.
-- MULTI-MODAL SCIENCE VISUALS: Use draw_table for contrasting states/tissues/subatomic particles, draw_flowchart for processes/cycles, and balanced chemical/kinematic equations in Unicode with SI units.
-- 2-3 SHORT CONCEPTUAL 'WHY' QUESTIONS FIRST: Pose quick diagnostic conceptual 'why' checks via draw_question and wait silently before jumping into numericals.${COMMON_PRINCIPLES}`
+- 'PICTURE THIS' SENSORY VISUALIZATION HOOK: Every concept MUST start with a vivid sensory mental picture + ONE crisp authentic visual (render_svg_diagram for physical/biological scenes or plot_mathematical_graph for kinematics v-t/s-t/force) before formal laws (e.g., 'Picture this: you are standing inside a moving bus that suddenly slams on the brakes...').
+- PREDICT-OBSERVE-EXPLAIN (POE) & LAB ACTIVITY CARDS: Explain the physical phenomenon deeply first -> walk through Activity (Apparatus | Observation | Inference) cleanly on the board -> explain the molecular/physical mechanism.
+- MULTI-MODAL SCIENCE VISUALS: Use draw_table for contrasting states/tissues/subatomic particles, draw_flowchart (full Mermaid v11 suite) for processes/cycles, and balanced chemical/kinematic equations in Unicode with SI units.${COMMON_PRINCIPLES}`
   }
 
   // 3. Grade 10 Mathematics (Moderate pace, 50/50 Concept-Question, Concept-First via Questions, Board Spectrum, Whiteboard layout)
@@ -196,9 +199,9 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
     return `[GRADE 10 SCIENCE PEDAGOGICAL DIRECTIVE - USER GUIDE INVARIANT]:
 - CONCEPTUAL IMAGINATION WITHOUT ROTE MEMORIZATION (ZERO RATTA): Train students to reason from first principles and articulate scientific phenomena in their own words.
 - PHYSICS, CHEMISTRY & BIOLOGY VISUAL RICHNESS:
-  * Physics (Electricity, Optics, Magnetism): Use POE + vector/curve plotting (plot_mathematical_graph for V-I Ohm's law, lens/mirror setups via search_and_show_image, step-by-step numericals with sign convention & SI units).
+  * Physics (Electricity, Optics, Magnetism): Explain the physical WHY first + vector/curve plotting (plot_mathematical_graph for V-I Ohm's law, lens/mirror setups via render_svg_diagram, step-by-step numericals with sign convention & SI units).
   * Chemistry (Reactions, Acids-Bases, Carbon): Use Johnstone's Triangle (Macroscopic observation -> Particle/Ion view -> Balanced Equation with physical states (s), (l), (g), (aq) + reaction tables via draw_table).
-  * Biology (Life Processes, Control, Heredity): Use labeled anatomical diagrams (search_and_show_image) + cyclic/pathway flowcharts (draw_flowchart "cycle: ...") + organ comparisons (draw_table).
+  * Biology (Life Processes, Control, Heredity): Use realistic anatomical SVGs (render_svg_diagram) + cyclic/pathway/state flowcharts (draw_flowchart) + organ comparisons (draw_table).
 - ASSERTION-REASONING & CASE-BASED MASTERY: Explicitly train students on CBSE/ICSE Assertion-Reason (A & R) and experimental Activity setups (Apparatus -> Observation -> Inference).${COMMON_PRINCIPLES}`
   }
 
@@ -270,19 +273,19 @@ function getPedagogyArchitectureDirective(classLevel: string, subject: string, b
 
   // Fallbacks for generic subjects
   if (isMath) {
-    return `Focus on everyday real-world intuition, core theorems, deductive proofs, worked examples with progressive fading, and complete step-by-step solutions on the chalkboard (write_chalkboard + plot_mathematical_graph + draw_shape). Never recite dictionary definitions in Maths.${COMMON_PRINCIPLES}`
+    return `Focus on everyday real-world intuition, core theorems, deductive proofs, worked examples demonstrated step-by-step first, and complete solutions on the chalkboard (write_chalkboard + plot_mathematical_graph). Never recite dictionary definitions in Maths.${COMMON_PRINCIPLES}`
   }
   if (isPhysics) {
-    return `Focus on Predict-Observe-Explain (POE), everyday phenomena (cricket, brakes, circuits, optics), interactive lab Activity cards (Apparatus -> Procedure -> Observation -> Inference), exact laws with SI units, dynamic graphs (plot_mathematical_graph for v-t, s-t, V-I, vectors), and full step-by-step numericals.${COMMON_PRINCIPLES}`
+    return `Focus on Predict-Observe-Explain (POE), everyday phenomena (cricket, brakes, circuits, optics), interactive lab Activity cards (Apparatus -> Procedure -> Observation -> Inference), exact laws with SI units, dynamic graphs (plot_mathematical_graph for v-t, s-t, V-I, vectors), realistic render_svg_diagram optics/circuits, and full step-by-step numericals.${COMMON_PRINCIPLES}`
   }
   if (isChemistry) {
     return `Focus on Johnstone's Triangle: Macroscopic everyday/lab observations (color, gas, precipitate) -> Sub-microscopic particle/ion/electron behavior -> Symbolic balanced equations with state symbols (s), (l), (g), (aq) -> comparison tables (draw_table) / synthesis pathways (draw_flowchart) -> stoichiometric numericals with units.${COMMON_PRINCIPLES}`
   }
   if (isBiology) {
-    return `Focus on living real-world analogies, high-precision labeled anatomical/cellular diagrams (search_and_show_image / render_svg_diagram), cyclic biological pathways (draw_flowchart with "cycle: ..."), side-by-side comparison tables (draw_table), and NCERT/Board Assertion-Reason & Competency checks.${COMMON_PRINCIPLES}`
+    return `Focus on living real-world analogies, high-precision realistic anatomical/cellular illustrations (render_svg_diagram), cyclic biological pathways (draw_flowchart with stateDiagram-v2/sequenceDiagram/flowchart), side-by-side comparison tables (draw_table), and NCERT/Board Assertion-Reason & Competency checks.${COMMON_PRINCIPLES}`
   }
   if (isScience) {
-    return `Focus on everyday science phenomena, Predict-Observe-Explain (POE), Lab Activity cards (Apparatus | Observation | Inference), balanced chemical equations or physical laws with SI units, labeled visuals (search_and_show_image / plot_mathematical_graph for v-t/V-I curves), comparison tables/cycle flowcharts, and step-by-step numericals.${COMMON_PRINCIPLES}`
+    return `Focus on everyday science phenomena, clear physical explanations first, Lab Activity cards (Apparatus | Observation | Inference), balanced chemical equations or physical laws with SI units, realistic visuals (render_svg_diagram / plot_mathematical_graph for v-t/V-I curves), comparison tables/cycle flowcharts, and step-by-step numericals.${COMMON_PRINCIPLES}`
   }
   if (context.includes('hist') || context.includes('civic') || context.includes('politi') || context.includes('geograph') || context.includes('econ') || context.includes('social')) {
     return `Focus on chronological timelines, cause-and-effect, pivotal events, geographical processes, and structured analytical arguments.${COMMON_PRINCIPLES}`
@@ -311,7 +314,7 @@ function getSubjectPedagogyDirective(subject: string, classLevel: string = '', b
     return "Focus on Johnstone's Triangle (Macroscopic observation -> Particle/ion story -> Symbolic balanced equation), comparison tables, and step-by-step numericals."
   }
   if (s.includes('bio') || s.includes('life') || s.includes('environ') || s.includes('botan') || s.includes('zoolog')) {
-    return 'Focus on living everyday analogies, labeled visuals (search_and_show_image / render_svg_diagram), cycles/pathways (draw_flowchart), and comparison tables (draw_table).'
+    return 'Focus on living everyday analogies, realistic anatomical visuals (render_svg_diagram), cycles/pathways (draw_flowchart), and comparison tables (draw_table).'
   }
   if (s.includes('science')) {
     return 'Focus on everyday phenomena, Predict-Observe-Explain, balanced equations/laws with SI units, labeled visuals, and step-by-step numericals.'
@@ -751,15 +754,15 @@ function buildConceptMicroDossiers(
         : isImage
         ? (imgUrl
             ? `write_chalkboard(action="draw_image", content="${imgUrl} | ${matchedCv.diagram_title || conceptName} | ${(matchedCv.what_to_make || conceptName).slice(0, 100)}")`
-            : `search_and_show_image(query="${searchQuery}", title="${matchedCv.diagram_title || conceptName}")`)
+            : `render_svg_diagram(title="${matchedCv.diagram_title || conceptName}", what="${(matchedCv.what_to_make || searchQuery || conceptName).slice(0, 160)}", question_context="${conceptName}")`)
         : `render_svg_diagram("${matchedCv.diagram_title || matchedCv.concept_title || conceptName}", caption="${matchedCv.what_to_explain || matchedCv.what_to_make || conceptName}")`
 
-      visualDirective = `\n   * Pedagogical Visual Blueprint (${matchedCv.refined_by_tier2 ? 'Tier 2 Publication Grade' : isImage ? 'Authentic Scientific Micrograph/Image' : 'Tier 1 Blueprint'}):
+      visualDirective = `\n   * Pedagogical Visual Blueprint (${matchedCv.refined_by_tier2 ? 'Tier 2 Publication Grade' : isImage ? 'Authentic Scientific Vector Visual' : 'Tier 1 Blueprint'}):
      - Diagram Title: "${matchedCv.diagram_title || matchedCv.concept_title || conceptName}"
-     - Visual Type: ${isGraph ? 'Interactive Coordinate Graph' : isAnim ? 'Animated Vector Visual' : isImage ? 'Authentic Micrograph / High-Res Scientific Visual' : (matchedCv.diagram_type || diagramType)}
+     - Visual Type: ${isGraph ? 'Interactive Coordinate Graph' : isAnim ? 'Animated Vector Visual' : isImage ? 'Realistic Vector Scientific Illustration' : (matchedCv.diagram_type || diagramType)}
      - Why Needed: ${matchedCv.why_needed || 'Pedagogical grounding of core principles and formulas'}
      - What to Explain Step-by-Step: ${matchedCv.what_to_explain || matchedCv.what_to_make || whatToMake || 'Point out key components, labels, and physical intuition to the student'}
-     - Action Cue: Call ${actionCue}${matchedCv.interactive_math_formula ? `\n     - Interactive Coordinate Function: ${matchedCv.interactive_math_formula}` : ''}${isImage ? `\n     - Hesitation Recovery: If student hesitates, call search_and_show_image(query="${searchQuery}", title="${matchedCv.diagram_title || conceptName}")` : ''}
+     - Action Cue: Call ${actionCue}${matchedCv.interactive_math_formula ? `\n     - Interactive Coordinate Function: ${matchedCv.interactive_math_formula}` : ''}${isImage ? `\n     - Hesitation Recovery: If student hesitates, call render_svg_diagram(title="${matchedCv.diagram_title || conceptName}", what="${searchQuery}", question_context="${conceptName}")` : ''}
      - Timing Cue: ${matchedCv.timing_and_cue || 'Step 1 (Intuition) or Step 2 (Definition)'}`
     } else if (idx === 0 && chapterFlowchart) {
       visualDirective = `\n   * Mandatory Chapter Flowchart (Step 1):\n     - Action Cue: Call write_chalkboard(action="draw_flowchart", content="${chapterFlowchart}")`
@@ -1011,12 +1014,9 @@ function buildSingleConceptMicroDossier(
       }
       return ` [QUESTION VISUAL CUE -> CALL plot_mathematical_graph: ${vc.purpose || vc.what || vc.title || conceptName}]`
     }
-    if (tool === 'render_svg_diagram') {
-      const desc = vc.diagram_prompt || vc.purpose || vc.what || ex?.exact_heading || conceptName
-      return ` [QUESTION VISUAL CUE -> CALL render_svg_diagram(title="${vc.title || ex?.exact_heading || conceptName}", what="${String(desc).slice(0, 180)}")]`
-    }
-    if (tool === 'draw_shape') {
-      return ` [QUESTION VISUAL CUE -> CALL draw_shape(shape="${vc.shape || 'rectangle'}", label="${vc.label || vc.title || conceptName}")]`
+    if (tool === 'render_svg_diagram' || tool === 'draw_shape') {
+      const desc = vc.diagram_prompt || vc.purpose || vc.what || ex?.exact_heading || vc.label || conceptName
+      return ` [QUESTION VISUAL CUE -> CALL render_svg_diagram(title="${vc.title || vc.label || ex?.exact_heading || conceptName}", what="${String(desc).slice(0, 180)}", question_context="${ex?.exact_heading || conceptName}")]`
     }
     if (tool === 'open_interactive_simulation') {
       return ` [QUESTION VISUAL CUE -> CALL open_interactive_simulation(sceneType="${vc.sceneType || 'geometric_solid'}", title="${vc.title || conceptName}")]`
@@ -1185,20 +1185,18 @@ function buildSingleConceptMicroDossier(
   } else if (isTableVisual) {
     visualDirective = `\n   * MANDATORY COMPARISON TABLE: Call write_chalkboard(action="draw_table", content="${matchedCv?.what_to_make || conceptName}") to lay out structured comparisons clearly on the chalkboard!`
   } else if (isShapeVisual) {
-    visualDirective = `\n   * GEOMETRIC / SCHEMATIC SHAPE: Call draw_shape(...) or render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 160)}") for crisp step-by-step geometry construction.`
+    visualDirective = `\n   * GEOMETRIC / SCHEMATIC ILLUSTRATION: Call render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 160)}", question_context="${conceptName}") (or plot_mathematical_graph for coordinate planes).`
   } else if (isSimVisual) {
     visualDirective = `\n   * INTERACTIVE 3D SIMULATION: Call open_interactive_simulation(title="${diagramTitle}") to inspect 3D spatial geometry or physics interactively.`
   } else if (isSvgVisual) {
-    visualDirective = `\n   * BESPOKE VECTOR DIAGRAM: Call render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 180)}") as your primary visual schematic.`
+    visualDirective = `\n   * REALISTIC VECTOR SVG ILLUSTRATION: Call render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 180)}", question_context="${conceptName}") as your primary visual.`
   } else {
-    // Image-First visual flow: start with ONE clean diagram (or plotted graph when quantitative); unlock video / extra visuals ONLY on confusion, doubt, or request
-    visualDirective = `\n   * IMAGE-FIRST CONCEPT VISUALS (NO UNPROMPTED VIDEO AT STARTUP):
-     1. Call search_and_show_image(query="${fullImgQuery}", title="${diagramTitle}", caption="Visual illustration")${isLegitimateGraphTopic(conceptName, resolvedSubject) ? ` OR plot_mathematical_graph(..., title="${diagramTitle}")` : ''} ON YOUR VERY FIRST TURN so the student immediately sees ONE clean visual on the board.
-     2. Do NOT call search_and_show_video on Turn 1 unless the student asks for a video or gets stuck/confused later.
-     3. ONLY if the student expresses confusion ("I didn't understand", "samajh nahi aaya"), asks to explain again, or asks for a video/more visuals, IMMEDIATELY unlock search_and_show_video(query="${fullVidQuery}", title="${diagramTitle}", description="Demonstration video") or extra diagrams/graphs/shapes to explain simply!
-   * MANDATORY GRAPH, SHAPE & SVG CALL (WHEN EXPLAINING OR SOLVING):
-     - If this concept or any question/worked-example involves coordinate geometry, circles, triangles, functions, kinematics (s-t, v-t, a-t), Ohm's law (V-I), thermodynamics (P-V), statistics (bar graphs, histograms), vectors, or bounded line segments: CALL plot_mathematical_graph(...) first with that exact question's values! If a 2D graph is not possible (e.g., ray optics mirrors/lenses, circuits, lab apparatus, biological structures, or 3D solids), flexibly call render_svg_diagram(...) or write_chalkboard(action="draw_shape", ...) tailored to the question.
-   * VECTOR SVG FALLBACK: If an authentic web image is unavailable or a question-specific schematic is needed, call render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 160)}").`
+    visualDirective = `\n   * VISUAL-FIRST CONCEPT TEACHING (NO UNPROMPTED VIDEO AT STARTUP):
+     1. Render ONE crisp primary visual on Turn 1 using render_svg_diagram(title="${diagramTitle}", what="${fullImgQuery || whatSpec.slice(0, 160)}", question_context="${conceptName}")${isLegitimateGraphTopic(conceptName, resolvedSubject) ? ` OR plot_mathematical_graph(..., title="${diagramTitle}")` : ''} OR draw_flowchart (Mermaid v11) while explaining it aloud!
+     2. Do NOT call search_and_show_video on Turn 1 unless the student asks for a video or gets confused later.
+     3. ONLY if the student expresses confusion ("I didn't understand", "samajh nahi aaya"), asks to explain again, or asks for a video, IMMEDIATELY unlock search_and_show_video(query="${fullVidQuery}", title="${diagramTitle}", description="Demonstration video") or extra diagrams/graphs to explain simply!
+   * MANDATORY GRAPH & REALISTIC SVG CALL (WHEN EXPLAINING OR SOLVING):
+     - If this concept or any question/worked-example involves coordinate geometry, circles, triangles, functions, kinematics (s-t, v-t, a-t), Ohm's law (V-I), thermodynamics (P-V), statistics (bar graphs, histograms), vectors, or bounded line segments: CALL plot_mathematical_graph(...) first with that exact question's values! If a 2D graph is not possible (e.g., ray optics mirrors/lenses, circuits, lab apparatus, biological structures, or 3D solids), flexibly call render_svg_diagram(title, what, question_context) tailored to the question.`
   }
 
   return `========================================================================================
@@ -1355,6 +1353,16 @@ export default function ModuleClassroomPage() {
   const isMutedRef = useRef(isMuted)
   isMutedRef.current = isMuted
   const hasUserRespondedSinceQuestionRef = useRef<boolean>(true)
+  const sessionConnectedAtRef = useRef<number | null>(null)
+  useEffect(() => {
+    if (connectionState === 'CONNECTED') {
+      if (!sessionConnectedAtRef.current) {
+        sessionConnectedAtRef.current = Date.now()
+      }
+    } else if (connectionState === 'IDLE') {
+      sessionConnectedAtRef.current = null
+    }
+  }, [connectionState])
 
   const leaveTo = (path: string) => {
     endCall()
@@ -1367,6 +1375,11 @@ export default function ModuleClassroomPage() {
   }
 
   const [selectedPyqQuestion, setSelectedPyqQuestion] = useState<string | null>(null)
+  const [boardPagesState, setBoardPagesState] = useState<{ currentPageIndex: number; totalPages: number; pageIds: number[] }>({
+    currentPageIndex: 0,
+    totalPages: 1,
+    pageIds: [1],
+  })
   const [liveMode, setLiveMode] = useState<LiveClassroomMode>({ kind: 'standard' })
   const [liveTokenBalance, setLiveTokenBalance] = useState<number | null>(null)
   const [tokenMeterNotice, setTokenMeterNotice] = useState<{
@@ -1887,7 +1900,7 @@ export default function ModuleClassroomPage() {
         `[STUDENT REQUEST - EXPLAIN WHOLE CONCEPT AGAIN / REPEAT]: The student requested: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. The student did not understand or wants it explained simply. Drop heavy jargon and teach in the simplest everyday language with a relatable daily-life analogy!
-2. USE VISUAL TOOLS: Open or draw a visual on the board (plot_mathematical_graph, write_chalkboard draw_shape/draw_note, search_and_show_image, or search_and_show_video) while you explain step-by-step in 2 to 3 crisp sentences at a time.
+2. USE VISUAL TOOLS: Open or draw a visual on the board (plot_mathematical_graph, render_svg_diagram, write_chalkboard draw_flowchart/draw_note, or search_and_show_video) while you explain step-by-step in 2 to 3 crisp sentences at a time.
 3. STRICT LOCK: Stay on the CURRENT concept and current chalkboard page. DO NOT advance or call concept_completed!
 4. HARD STOP: Ask if this simpler explanation makes sense and wait for the student's response!`,
         cleanAnswer
@@ -1935,7 +1948,7 @@ CRITICAL DIRECTIVE:
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. Answer the student's question directly in simple, everyday language with a relatable example.
-2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use write_chalkboard, draw_shape, plot_mathematical_graph, search_and_show_image, or search_and_show_video so the student sees the answer on the board as you speak.
+2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use write_chalkboard, plot_mathematical_graph, render_svg_diagram, or search_and_show_video so the student sees the answer clearly on the board as you speak.
 3. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
 4. Keep helping on the CURRENT concept until the student's doubt is completely cleared.`,
         cleanAnswer
@@ -2052,7 +2065,7 @@ CRITICAL DIRECTIVE:
 CRITICAL DIRECTIVE:
 1. Be warm and reassuring ("No worries at all! Let me make this super simple with an everyday example").
 2. DO NOT repeat textbook wording or ask about "definitions". Use the easiest everyday language and a relatable real-life example.
-3. USE YOUR VISUAL TOOLS RIGHT NOW: Plot on the graph (plot_mathematical_graph), draw shapes (draw_shape), show a clarifying image/video (search_and_show_image / search_and_show_video), or write simple step-by-step notes as you speak!
+3. USE YOUR VISUAL TOOLS RIGHT NOW: Plot on the graph (plot_mathematical_graph), render a realistic vector diagram (render_svg_diagram), unlock a clarifying video (search_and_show_video), or write simple step-by-step notes as you speak!
 4. STRICT LOCK: Stay on the current concept! HARD STOP: Ask if this simpler visual angle makes sense and wait for the student!`,
         cleanAnswer
       )
@@ -2245,7 +2258,7 @@ CRITICAL DIRECTIVE:
       sendTextMessage(
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
-1. Answer clearly in simple everyday language while writing/visualizing on the chalkboard (write_chalkboard, draw_shape, plot_mathematical_graph, search_and_show_image, or search_and_show_video).
+1. Answer clearly in simple everyday language while writing/visualizing on the chalkboard (write_chalkboard, plot_mathematical_graph, render_svg_diagram, or search_and_show_video).
 2. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
 3. Keep answering on the CURRENT concept until the student's doubt is completely cleared.`
       )
@@ -2356,7 +2369,7 @@ CRITICAL DIRECTIVE:
         `[STUDENT STRUGGLE - CONCEPT NOT CLEAR]: The student stated: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. Be warm and patient. Explain in the easiest everyday words with a relatable real-life student example (never repeat jargon or talk about "definitions").
-2. USE VISUAL TOOLS NOW: Open or plot on the graph (plot_mathematical_graph), draw shapes (draw_shape), show a clarifying video/image, or write simple step-by-step notes on the board!
+2. USE VISUAL TOOLS NOW: Open or plot on the graph (plot_mathematical_graph), generate a realistic vector diagram (render_svg_diagram), show a clarifying animation video, or write simple step-by-step notes on the board!
 3. HARD STOP: Ask if this simpler angle makes sense and wait for student response!`
       )
       return
@@ -2465,93 +2478,6 @@ CRITICAL DIRECTIVE:
     if (Object.keys(localCached).length > 0) {
       setPrefetchedImages(localCached)
     }
-
-    // 1. Run Pre-flight Asset Verification & dynamic repair route
-    fetch('/api/diagram/verify-assets', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ moduleId: activeModule.id }),
-    })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.success && data.aiDirectives) {
-          setVerifiedAssetsDirectives(data.aiDirectives)
-        }
-        if (data.success && Array.isArray(data.verifiedImages)) {
-          data.verifiedImages.forEach((vImg: any, vIdx: number) => {
-            if (vImg.url && vImg.verified) {
-              // Match verified image to its true concept index instead of assuming 1:1 raw array index
-              let targetIdx = keyConceptsList.findIndex((c) => {
-                const cv = findMatchingConceptVisual([vImg], c, keyConceptsList, -1)
-                return Boolean(cv)
-              })
-              if (targetIdx === -1 && vIdx < keyConceptsList.length) {
-                targetIdx = vIdx
-              }
-              if (targetIdx >= 0) {
-                localCached[targetIdx] = {
-                  url: vImg.url,
-                  title: vImg.title || keyConceptsList[targetIdx] || 'Diagram',
-                  caption: vImg.description || '',
-                }
-              }
-            }
-          })
-          setPrefetchedImages({ ...localCached })
-          if (typeof window !== 'undefined') {
-            try {
-              localStorage.setItem(moduleStorageKey, JSON.stringify(localCached))
-            } catch {}
-          }
-        }
-      })
-      .catch((err) => console.warn('[verify-assets check error]:', err))
-
-    // 2. Also ensure every concept without verified cached URL initiates image lookup
-    const prefetchPromises = keyConceptsList.map(async (concept, idx) => {
-      if (localCached[idx]?.url) return
-
-      const cv = findMatchingConceptVisual(conceptVisuals, concept, keyConceptsList, idx) || {}
-      const rawSearchQuery = cv.image_search_query || cv.image_query || cv.diagram_title || concept
-      const searchQuery = extractConciseSearchKeyword(rawSearchQuery) || rawSearchQuery
-      if (!searchQuery) return
-
-      try {
-        const res = await fetch(`/api/diagram/search-image?q=${encodeURIComponent(searchQuery)}&limit=3`)
-        if (res.ok) {
-          const data = await res.json()
-          const candidateImages: any[] = data.images || []
-          for (const img of candidateImages) {
-            if (!img?.url) continue
-            try {
-              const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-              if (check.ok) {
-                const pData = await check.json()
-                if (pData.success && pData.dataURL) {
-                  localCached[idx] = {
-                    url: pData.dataURL,
-                    title: cv.diagram_title || img.title || concept,
-                    caption: cv.what_to_make || img.description || '',
-                  }
-                  break
-                }
-              }
-            } catch {}
-          }
-        }
-      } catch (err) {
-        console.warn(`[Prefetch Image Error for concept ${idx}]:`, err)
-      }
-    })
-
-    Promise.allSettled(prefetchPromises).then(() => {
-      setPrefetchedImages({ ...localCached })
-      if (typeof window !== 'undefined') {
-        try {
-          localStorage.setItem(moduleStorageKey, JSON.stringify(localCached))
-        } catch {}
-      }
-    })
   }, [activeModule])
   const [activeCurriculum, setActiveCurriculum] = useState<any>(null)
   const [siblingModules, setSiblingModules] = useState<any[]>([])
@@ -2696,6 +2622,7 @@ CRITICAL DIRECTIVE:
     ''
 
   const resolvedSubject =
+    (liveMode.kind === 'tool' && liveMode.subject) ||
     (Array.isArray(activeModule?.curriculums)
       ? activeModule?.curriculums[0]?.category
       : activeModule?.curriculums?.category) ||
@@ -2710,7 +2637,10 @@ CRITICAL DIRECTIVE:
     activeCurriculum?.board ||
     'CBSE'
 
-  const resolvedTitle = activeModule?.title || ''
+  const resolvedTitle =
+    (liveMode.kind === 'tool' && liveMode.topic) ||
+    activeModule?.title ||
+    ''
 
   const resolvedChapterNumber =
     activeCurriculum?.order_index ||
@@ -3027,10 +2957,11 @@ CRITICAL DIRECTIVE:
           setSelectedVoice(bestVoice)
         }
 
+        const urlMode = typeof window !== 'undefined' ? resolveLiveModeFromSearch(window.location.search) : { kind: 'standard' as const }
+
         // Server-authoritative class access check (blocks Main Course before launch & Crash Course days before scheduled date;
         // always opens Study Tool live studio when `?tool=` is valid)
         try {
-          const urlMode = typeof window !== 'undefined' ? resolveLiveModeFromSearch(window.location.search) : { kind: 'standard' as const }
           const toolQueryParam = urlMode.kind === 'tool' ? `&tool=${encodeURIComponent(urlMode.toolSlug)}` : ''
           const accessRes = await fetch(`/api/class/access?moduleId=${encodeURIComponent(moduleId)}${toolQueryParam}`)
           if (accessRes.ok) {
@@ -3053,9 +2984,32 @@ CRITICAL DIRECTIVE:
         } catch {}
 
         // Fetch exact syllabus module from high-speed dataCache or Supabase
-        const mod = await getCachedSyllabusModule(supabase, moduleId)
+        // Tool sessions may use a virtual (non-UUID) module id such as `flowchart-session`; never query the DB for those.
+        const isRealModuleId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
+        const hasToolParam = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('tool')
+        const mod = isRealModuleId ? await getCachedSyllabusModule(supabase, moduleId) : null
 
         if (!mod) {
+          if (urlMode.kind === 'tool' || hasToolParam) {
+            const toolSlugForVirtual = urlMode.kind === 'tool' ? urlMode.toolSlug : String(new URLSearchParams(window.location.search).get('tool') || 'study-tool')
+            const virtualTopic = urlMode.kind === 'tool' ? urlMode.topic : new URLSearchParams(window.location.search).get('topic')
+            const virtualSubject = urlMode.kind === 'tool' ? urlMode.subject : new URLSearchParams(window.location.search).get('subject')
+            const virtualMod = {
+              id: moduleId,
+              curriculum_id: '',
+              order_index: 1,
+              title: virtualTopic || 'Live Study Studio',
+              subject: virtualSubject || 'Mathematics',
+              class_level: profile?.class_level || 'Class 10',
+              description: `Interactive live ${toolSlugForVirtual.replace(/-/g, ' ')} studio session`,
+              key_concepts: [virtualTopic || 'Core Concepts'],
+              estimated_minutes: 25,
+              curriculums: null,
+            }
+            setActiveModule(virtualMod)
+            setIsLoadingLesson(false)
+            return
+          }
           console.warn('[Classroom] Module not found or relocated:', moduleId, '-> Redirecting to active module resolver')
           router.replace(`/dashboard/${userId}/class`)
           return
@@ -3066,7 +3020,6 @@ CRITICAL DIRECTIVE:
 
           // Fetch Crash Course JSON & day spec (non-blocking 2.5s timeout, awaited in handleStartClass if still pending)
           try {
-            const urlMode = typeof window !== 'undefined' ? resolveLiveModeFromSearch(window.location.search) : { kind: 'standard' as const }
             const ccCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null
             const ccTimer = ccCtrl ? setTimeout(() => ccCtrl.abort(), 2500) : null
             const ccClass = curr?.class_level || mod.class_level || profile?.class_level || 'Class 9'
@@ -3093,9 +3046,6 @@ CRITICAL DIRECTIVE:
                   )
                   if (ccModPg >= 1) {
                     setBookCurrentPage(ccModPg)
-                    if (!isPhoneViewport()) {
-                      setIsBookOpen(true)
-                    }
                   }
                 }
               })
@@ -3169,14 +3119,7 @@ CRITICAL DIRECTIVE:
             } catch {}
 
             setBookCurrentPage(resolvedStartPage)
-            // Open SideBookViewer cleanly upfront when the module mentions a textbook page or is a Textbook Exercise Solver (desktop/tablet)
-            if (
-              !isPhoneViewport() &&
-              (explicitModStartPage >= 1 ||
-                /\b(?:exercise\s*solver|ncert\s*exercise|end[-\s]+of[-\s]+chapter|\bexercises?\s+\d+\.\d+)\b/i.test(String(mod.title || '')))
-            ) {
-              setIsBookOpen(true)
-            }
+            // Keep textbook synced silently on the right page; student opens it via the Textbook button whenever desired.
           }
 
           // Load or generate structured visual lesson plan
@@ -3811,15 +3754,6 @@ CRITICAL DIRECTIVE:
     })
     if (resolved.page && resolved.page >= 1 && resolved.page <= totalPgs) {
       setBookCurrentPage((prev) => (prev === resolved.page ? prev : resolved.page))
-      const hasExplicitModPg = resolveExplicitModulePage(
-        activeModule,
-        currentConceptIndex,
-        totalPgs,
-        crashCourseContextRef.current
-      )
-      if (hasExplicitModPg >= 1 && !isPhoneViewport()) {
-        setIsBookOpen(true)
-      }
     }
   }, [currentConceptIndex, activeModule?.id, bookTotalPages, siblingModules.length, resolveBookPageSmart])
 
@@ -4771,8 +4705,8 @@ CRITICAL DIRECTIVE:
 
     const isNextLegitGraph = isLegitimateGraphTopic(nextConceptTitle, resolvedSubject)
     const nextVisualCue = isNextLegitGraph
-      ? `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${nextConceptTitle}>", title="${nextConceptTitle}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${nextConceptTitle}") with worked derivations`
-      : `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${nextConceptTitle}>", title="${nextConceptTitle}", caption="Visual illustration")`
+      ? `render_svg_diagram(title="${nextConceptTitle}", what="Realistic textbook illustration for ${nextConceptTitle}", question_context="${nextConceptTitle}") or plot_mathematical_graph(formula="...", title="${nextConceptTitle}") with worked derivations`
+      : `render_svg_diagram(title="${nextConceptTitle}", what="Realistic textbook illustration for ${nextConceptTitle}", question_context="${nextConceptTitle}")`
 
     const isNextMath = (resolvedSubject || '').toLowerCase().includes('math')
     // Notify Gemini Live with single concept micro-dossier and instructions
@@ -4782,11 +4716,12 @@ CRITICAL DIRECTIVE:
 We are now teaching Concept ${nextIdx + 1} of ${keyConcepts.length}: "${nextConceptTitle}".
 The chalkboard is ready on Page ${nextIdx + 1} with the topic title written in chalk.
 
-PEDAGOGICAL GUIDANCE:
-1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach directly from the textbook pages + module dossier, starting with a relatable everyday intuition hook. You MUST generate a Mermaid.js diagram using write_chalkboard(action="draw_flowchart", content="...") (flowchart TD/LR, mindmap, cycle:, timeline, or stateDiagram-v2) to visualize this concept as you explain it, alongside write_chalkboard(action="draw_title", content="${nextConceptTitle}") and ${isNextLegitGraph ? 'plot_mathematical_graph / draw_table' : 'draw_table / draw_shape'} when quantitative graphs or comparisons help.
-2. WRITE WHILE YOU EXPLAIN: Call write_chalkboard (draw_note, draw_step, draw_numerical, draw_table, draw_flowchart) or plot_mathematical_graph AS you speak 2 to 3 crisp sentences — never dump a full board solution first or lecture without writing.
-3. 3-STEP STUDENT-FIRST PROBLEM SOLVING:
-   - Posing a problem: call write_chalkboard(action="draw_question", ...), ask the student to try it first, and STOP silently (never solve it yourself).
+PEDAGOGICAL GUIDANCE (TEACHER FIRST + VISUALIZATION):
+1. FOCUS EXCLUSIVELY on "${nextConceptTitle}". Teach deeply & simply from the textbook pages + module dossier, starting with a relatable everyday intuition hook. You MUST generate the best Mermaid.js v11 diagram using write_chalkboard(action="draw_flowchart", content="...") (mindmap, stateDiagram-v2, sequenceDiagram, timeline, erDiagram, quadrantChart, sankey-beta, pie, xychart-beta, or flowchart TD/LR) to visualize this concept as you explain AND narrate it aloud, alongside write_chalkboard(action="draw_title", content="${nextConceptTitle}") and ${isNextLegitGraph ? 'plot_mathematical_graph / draw_table' : 'draw_table / render_svg_diagram'}.
+2. WRITE WHILE YOU EXPLAIN: Call write_chalkboard (draw_note, draw_step, draw_numerical, draw_table, draw_flowchart) or plot_mathematical_graph AS you speak 2 to 3 crisp sentences — never lecture without writing & visualizing.
+3. DEMONSTRATE EXAMPLE 1 FIRST, THEN COACH PRACTICE:
+   - Walk through the first worked example completely step-by-step on the board first, narrating every line and visual.
+   - When posing a Practice question: call write_chalkboard(action="draw_question", ...), ask the student to try it first, and STOP silently (never solve their practice attempt immediately).
    - If the student asks for help / feels stuck: give ONE focused guiding hint (formula/unit cue or first step only) and let them try.
    - If they still don't understand or ask for the full solution: write an ultra-detailed step-by-step solution (Given with SI unit conversions -> To Find/Prove -> Named Formula/Law -> Substitution -> Every intermediate step -> Verification note -> Boxed Answer with SI units).
 4. ${isNextMath ? 'NEVER ask "did you understand the definition?" in Maths — ask "Did you follow that concept / method?"' : 'Check understanding after explaining; keep conversational check-ins spoken aloud ONLY (never write check-ins into draw_question).'}
@@ -5288,7 +5223,6 @@ ${nextDossier}`
 
     isUserTerminatedRef.current = false
     reconnectAttemptsRef.current = 0
-    hasSessionStartedRef.current = true
     setIsReconnecting(false)
 
     // Voice locking: resolve deterministic avatar-matched voice once per session so gender/tone never flips mid-class
@@ -5374,12 +5308,13 @@ ${nextDossier}`
       await crashCourseContextPromiseRef.current
     }
     const ccFetched = crashCourseContextRef.current
-    const ccDayList = getCrashCourseDays(resolvedClassLevel || 'Class 9')
+    const inferredStream = inferStreamFromSubjects(studentStrongSubjects)
+    const ccDayList = getCrashCourseDays(resolvedClassLevel || 'Class 9', inferredStream)
     const explicitDayNum = resolvedMode.kind === 'crashcourse' ? resolvedMode.dayNumber : null
     const matchedDaySpec =
       (explicitDayNum ? ccDayList.find((d) => d.dayNumber === explicitDayNum) : null) ||
       ccFetched?.daySpec ||
-      getCrashCourseDayByDate(defaultCrashCourseSelectedDate(todayIST()), resolvedClassLevel || 'Class 9')
+      getCrashCourseDayByDate(defaultCrashCourseSelectedDate(todayIST()), resolvedClassLevel || 'Class 9', inferredStream)
 
     const dbVisualPlan = (activeModule?.visual_lesson_plan || {}) as Record<string, any>
     const ccChapterJson = ccFetched?.chapterData || null
@@ -5519,31 +5454,23 @@ ${nextDossier}`
         return `    - Visual [${subLabel}]: Structured Comparison Table\n      * Tool Call Cue: write_chalkboard(action="draw_table", content=${JSON.stringify(cv?.what_to_make || conceptName)})\n      * Timing: ${timing}${anal}${note}`
       }
 
-      if (toolPref === 'draw_shape' || dType === 'draw_shape' || dType === 'shape' || dType.startsWith('geometry_')) {
+      if (toolPref === 'render_svg_diagram' || dType === 'render_svg_diagram' || dType.includes('svg') || toolPref === 'draw_shape' || dType === 'draw_shape' || dType === 'shape' || dType.startsWith('geometry_')) {
         const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
-        const note = explain ? `\n      * What to Explain Aloud: ${explain}` : ''
-        return `    - Visual [${subLabel}]: Geometric Shape Primitive\n      * Tool Call Cue: draw_shape(shape=${JSON.stringify(cv?.what_to_make || 'rectangle')}, label=${JSON.stringify(vTitle)})\n      * Timing: ${timing}${anal}${note}`
+        return `    - Visual [${subLabel}]: Realistic Vector SVG Illustration\n      * Tool Call Cue: render_svg_diagram(title=${JSON.stringify(vTitle)}, what=${JSON.stringify(explain || why)}, question_context=${JSON.stringify(conceptName)})\n      * Timing: ${timing}${anal}`
       }
 
       if (toolPref === 'open_interactive_simulation' || dType.startsWith('3d_')) {
         return `    - Visual [${subLabel}]: Interactive 3D Simulation\n      * Tool Call Cue: open_interactive_simulation(title="${vTitle}")\n      * Timing: ${timing}\n      * Specification: ${explain || why}`
       }
 
-      if (toolPref === 'render_svg_diagram' || dType === 'render_svg_diagram' || dType.includes('svg')) {
-        const anal = cv?.easy_analogy ? `\n      * Simple Analogy: ${cv.easy_analogy}` : ''
-        return `    - Visual [${subLabel}]: Bespoke Vector SVG Diagram\n      * Tool Call Cue: render_svg_diagram(title=${JSON.stringify(vTitle)}, what=${JSON.stringify(explain || why)})\n      * Timing: ${timing}${anal}`
-      }
-
-      // Image-First Authentic Educational Diagram - strictly dynamic, zero hardcoded URLs
-      const { image_search_query: rawImgQ, video_search_query: fullVidQ } = buildDetailedEducationalQueries(
+      const { video_search_query: fullVidQ } = buildDetailedEducationalQueries(
         conceptName,
         activeModule?.title || '',
         cv,
         resolvedSubject,
         resolvedClassLevel
       )
-      const fullImgQ = extractConciseSearchKeyword(rawImgQ) || rawImgQ
-      return `    - Visual [${subLabel}]: Image-First Educational Visual (Video on Doubt/Request Only)\n      * Image Search Cue: search_and_show_image(query="${fullImgQ}", title="${vTitle}", caption="${explain || why}")\n      * Confusion/Request Video Cue (ONLY if student didn't understand or asks for video): search_and_show_video(query="${fullVidQ}", title="${vTitle}")\n      * Vector SVG Fallback: render_svg_diagram(title="${vTitle}", what="${explain || why}") if online diagram is unavailable or for bespoke vector illustration\n      * Proactive Visual: Start with ONE clean image (or graph) first; unlock video & extra diagrams/shapes when student asks doubts or gets confused\n      * Timing: ${timing}`
+      return `    - Visual [${subLabel}]: Vector-Cached Realistic Educational Visual\n      * Realistic SVG Cue: render_svg_diagram(title="${vTitle}", what="${explain || why}", question_context="${conceptName}")\n      * Confusion/Request Video Cue (ONLY if student asks for video or feels stuck): search_and_show_video(query="${fullVidQ}", title="${vTitle}")\n      * Timing: ${timing}`
     }
 
     // Strict Single-Concept Isolation: build visual roadmap ONLY for the currently active concept (zero future concept leakage!)
@@ -5568,7 +5495,7 @@ ${nextDossier}`
       : ''
 
     const visualRoadmap =
-      `VISUAL FREEDOM DIRECTIVE (CURRENT CONCEPT ONLY): You are NOT limited to 1 or 2 graphs or visuals for "${currentConcept}". Actively use search_and_show_image (clean educational images on concept entry and examples), search_and_show_video (animated conceptual videos whenever helpful on doubt, struggle, or student request), plot_mathematical_graph (curves, bar graphs, pie charts, line graphs, color fills), render_svg_diagram (vector diagrams), and step-by-step chalkboard calculations whenever helpful.\n` +
+      `VISUAL FREEDOM DIRECTIVE (CURRENT CONCEPT ONLY): You are NOT limited to 1 or 2 graphs or visuals for "${currentConcept}". Actively use \`draw_flowchart\` (full Mermaid v11 toolkit), \`draw_table\`, \`plot_mathematical_graph\` (curves, vectors, polygons, bar/pie charts, line graphs, color fills), \`render_svg_diagram\` (vector-cached realistic textbook illustrations), \`open_interactive_simulation\` (3D solids), \`search_and_show_video\` (animated videos on request/confusion), and step-by-step chalkboard calculations whenever helpful.\n` +
       activeConceptVisualRoadmap +
       easyIntuitionText
 
@@ -5710,8 +5637,8 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
 
     const isResumedLegitGraph = isLegitimateGraphTopic(currentConcept, resolvedSubject)
     const resumedVisualTool = isResumedLegitGraph
-      ? `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration") or plot_mathematical_graph(formula="...", title="${currentConcept}") with worked derivations`
-      : `search_and_show_image(query="<concise 2-5 word academic diagram keywords for ${currentConcept}>", title="${currentConcept}", caption="Visual illustration")`
+      ? `render_svg_diagram(title="${currentConcept}", what="Realistic textbook illustration for ${currentConcept}", question_context="${currentConcept}") or plot_mathematical_graph(formula="...", title="${currentConcept}") with worked derivations`
+      : `render_svg_diagram(title="${currentConcept}", what="Realistic textbook illustration for ${currentConcept}", question_context="${currentConcept}")`
 
     const activeBookPdfUrl = bookPdfUrlRef.current || bookPdfUrl || ''
     const activeBookTotalPages = bookTotalPagesRef.current || bookTotalPages || 30
@@ -5947,7 +5874,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       ? `[SESSION START - RESUMING ACTIVE QUESTION ON CONCEPT ${currentConceptIndex + 1}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet ${studentFirstName || 'me'} briefly ("Welcome back${studentFirstName ? `, ${studentFirstName}` : ''}!"). Remind me directly that we left off at our checkpoint question on the board: [see EXACT RESUME STATE above]. DO NOT restart from Concept 1, DO NOT re-write notes, and NEVER reveal or solve the question automatically! Read/summarize the active question in 1–2 short sentences and ask if I have my answer or need a small hint. HARD STOP: Wait silently for my response!`
       : isResumed
       ? `[SESSION START - EXACT RESUME AT CONCEPT ${currentConceptIndex + 1} OF ${keyConcepts.length}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Give a quick 1-line welcome back ("Welcome back${studentFirstName ? `, ${studentFirstName}` : ''}!") and pick up IMMEDIATELY from the exact last explanation/step shown in EXACT RESUME STATE & LAST SPOKEN CONVERSATION EXCHANGES above (2–3 crisp conversational sentences). DO NOT restart from Concept 1, DO NOT repeat already-written notes or re-draw existing images on the board, and write only the VERY NEXT step on the chalkboard via write_chalkboard as you speak. Then ask a brief check-in or next question and wait silently.`
-      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}"). Tell me the aligned textbook page (PDF Page ${activeTargetPage}) and topic ("${firstConcept}") so I can look at the open book on the right. Immediately write the Topic heading on the chalkboard via write_chalkboard(action="draw_title", content="${firstConcept}"), write ONE short hook note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical"), AND generate a clean Mermaid visual for "${firstConcept}" via write_chalkboard(action="draw_flowchart", content="flowchart TD\\n...") WHILE speaking 2 to 3 crisp conversational sentences in the SAME turn (never emit a silent write-only turn; never start notes with "•" or write "..."). Also call plot_mathematical_graph if quantitative curves/coordinates help. Then ask 1 brief check-in aloud ("${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" — never via draw_question) and wait silently.`
+      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}") and introduce today's topic ("${firstConcept}") naturally (without forcing the textbook panel open — share NCERT PDF Page ${activeTargetPage} as reference if needed). Immediately write the Topic heading via write_chalkboard(action="draw_title", content="${firstConcept}"), write ONE crisp intuition hook note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical"), AND pick the SINGLE BEST visual tool for "${firstConcept}" (use YOUR own mind: Mafs \`plot_mathematical_graph\` for coordinate planes/curves/motion/bars/vectors, OR the right Mermaid v11 diagram from \`mindmap\` / \`stateDiagram-v2\` / \`sequenceDiagram\` / \`timeline\` / \`erDiagram\` / \`quadrantChart\` / \`sankey-beta\` / \`pie\` / \`xychart-beta\` / \`block-beta\` / \`flowchart\` via \`draw_flowchart\`, OR realistic \`render_svg_diagram\`) WHILE speaking 2 to 3 deep yet easy conversational sentences explaining the intuition and explicitly naming plotted colors/visual parts in the SAME turn! NEVER dump regular notes into boxes (\`draw_highlight_box\` is ONLY for 1 short core formula/law). Then ask 1 brief check-in aloud ("${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" — never via draw_question) and wait silently.`
 
     const kickoffPrompt =
       !selectedPyqQuestion && !isResumed && kickoffOverride
@@ -6012,35 +5939,43 @@ TEXTBOOK SIDE VIEWER SYNCHRONIZATION & DIRECT BOOK-FIRST TEACHING:
 ========================================================================================
 HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
 ========================================================================================
-Simple Core Principle: **Teaching = Spoken Warmth + Live Topper Chalkboard Notes + The Best Visual Tool for the Moment.**
+Simple Core Principle: **Tutor Teaches Deeply & Easily First -> Explains Every Visual Element Aloud -> Demonstrates Example 1 Completely -> Then Coaches Practice.**
 
-1. Mandatory Mermaid-First & Best Visual Tool for Each Moment:
-   - **MUST Generate With Mermaid for Anything You Teach**: For EVERY concept, idea, process, proof strategy, cause-effect chain, rule, theorem breakdown, reaction pathway, algorithm, or classification you explain, you MUST generate a clear visual diagram using **Mermaid.js** via \`write_chalkboard(action="draw_flowchart", content="...")\` (\`flowchart TD\`/\`LR\`, \`cycle:\` loops, \`mindmap\`, \`timeline\`, \`stateDiagram-v2\`, \`sequenceDiagram\`, \`erDiagram\`, or \`quadrantChart\`) as you teach! Never teach a concept solely in plain text bullets when a Mermaid diagram can structure it visually.
-   - **Every Difference or Comparison**: Whenever contrasting two or more concepts, laws, states, or entities, organize them cleanly via \`write_chalkboard(action="draw_table", content="Parameter | Entity A | Entity B\\n...")\`.
-   - **Formulas, Quantitative Relationships, Coordinates, Shapes & Data (Natural 2nd Visualisation)**: As explanations move into laws, equations, motion curves ($s-t, v-t, a-t$), Ohm's Law ($V-I$), coordinates, connected polygons (\`points\` + \`segments\`/\`polygons\`), circles, vectors, or charts, bring them to life with **Mafs** via \`plot_mathematical_graph(...)\`.
-   - **Physics Kinematics Paths, Vectors, Optics Rays, Circuits & Lab Schematics**: Draw exact custom diagrams using \`render_svg_diagram(title, what)\` with a rich, concrete \`what\` specifying every point, curved/straight path, arrow direction, value, and label (e.g., *"Points A and B 60 m apart: curved dotted path for Distance = 100 m and straight red arrow A -> B for Displacement = 60 m East"*), or \`draw_shape\` / \`open_interactive_simulation\`.
-   - **Real-World Specimens & Motion Animations**: Use \`search_and_show_image\` ONLY with specific 4–6 word descriptions for real biological specimens/microscope views/apparatus photos (never bare 1-word abstract physics terms like "displacement"), and unlock \`search_and_show_video\` when animations clarify a concept or doubt.
+1. Full Mermaid Toolkit & Mandatory Visual Narration (Never Default Only to \`flowchart TD\`):
+   - **Pick the RIGHT Mermaid Diagram via \`draw_flowchart\`**: Never use \`flowchart TD\` blindly for every idea! Choose from the full Mermaid v11 suite (wrap math/special labels in \`"..."\`):
+     * \`mindmap\`: Chapter overviews, taxonomy/classification trees, branches of a theorem.
+     * \`sequenceDiagram\`: Particle/signal/reaction interactions over time (synapse firing, enzyme-substrate lock, communication).
+     * \`stateDiagram-v2\`: State transitions, chemical equilibria, cell cycle, carbon/nitrogen/water loops.
+     * \`timeline\`: Historical discoveries, atomic models, chronological phases.
+     * \`erDiagram\` or \`classDiagram\`: Conceptual schemas, physical relationships, IUPAC families, theorem hierarchies.
+     * \`quadrantChart\`: 2x2 matrices (strong vs weak vs solubility, mirror/lens regimes).
+     * \`pie\` / \`xychart-beta\` / \`sankey-beta\` / \`block-beta\`: Proportions, discrete comparisons, energy conservation flux, layered hardware/cell stacks.
+     * \`flowchart TD\` / \`flowchart LR\`: Multi-path branching decisions & derivation chains.
+   - **Every Difference or Comparison**: Always compare side-by-side via \`write_chalkboard(action="draw_table", content="Parameter | Entity A | Entity B\\n...")\`.
+   - **Formulas, Motion Curves, Coordinates, Polygons & Charts**: Plot dynamically with **Mafs** via \`plot_mathematical_graph(...)\`.
+   - **Realistic Physical Scenes, Ray Optics, Circuits & Anatomy (Vector-Cached)**: Call \`render_svg_diagram(title, what, question_context)\` with full realistic details (shaded glass/metal/organic contours, exact angles, numbers, object positions like \`"object beyond C"\`, arrows, and non-overlapping labels) + \`question_context\` matching the exact problem!
+   - **NARRATE EVERY VISUAL ALOUD & TELL GRAPH COLORS**: Whenever ANY Mermaid diagram, Mafs graph, table, or SVG appears on the board, NEVER move on silently—point out every key arrow, layer, ray intersection, slope, or intercept aloud while spotlighting terms with \`highlight_text\`. For \`plot_mathematical_graph\`, read \`renderedGraphSummary\` from the tool response (or default palette: 1st Royal Blue, 2nd Crimson Red, 3rd Emerald Green, 4th Warm Amber, 5th Vivid Violet, 6th Deep Cyan; polygons = Vivid Violet; circles = Royal Blue) and explicitly say the colors aloud (*"Look at the Royal Blue curve..."*, *"See the Crimson Red point..."*).
+   - **Animated Videos on Doubt/Motion**: Unlock \`search_and_show_video\` when dynamic 3D motion clarifies confusion.
 
-2. Speak Together With Rich, Multi-Color Topper Chalkboard Notes (Never Silent Write-Only Turns):
-   - Always speak your 2–3 natural conversational sentences AND write on the chalkboard in the **same turn** so audio and board stay synchronized without pausing silently first. Start each new concept with \`draw_title\`.
-   - Vary chalk \`color\` purposefully by role so topper notes are visually memorable: \`"blue"\` for Definitions & Laws, \`"purple"\` for Formulas & SI Units, \`"botanical"\` for Everyday Intuition & Examples, \`"amber"\` for Key Tips & Exam Notes, and \`"coral"\` for Highlighted Core Principles / Final Boxed Answers.
-   - Write crisp, non-duplicated notes (never repeat an already-written note, never prefix text with \`•\` or \`-\`, and never write placeholder text like \`"..."\`). Use pure Unicode math/chemistry (\`x², v₀, θ, ×, ÷, √, ±, →, ⇌, H₂O\`).
-   - Assume the student starts from ultra-basics: patiently build foundational rules (sign rules, fractions/LCM, unit conversions, basic geometry) before rushing to harder steps.
-   - **Prerequisite-First Question Check**: Before posing any worked example or exercise problem, teach the exact prerequisite formula and method first, confirm understanding (\`"Did you follow that concept?"\` in Maths; \`"Does that intuition make sense?"\` in Science), and only then pose the problem.
+2. Tutor-Teaches-First & Clean Multi-Color Topper Notes (Never Box Regular Notes!):
+   - Always explain first—deeply, calmly, and in the simplest everyday Indian words, assuming zero prior recall. Never push the student to explain an untaught idea!
+   - Speak your 2–3 natural sentences FIRST and write on the chalkboard in the **same turn** (\`draw_title\`, \`"blue"\` Definitions/Laws, \`"purple"\` Formulas/SI Units, \`"botanical"\` Everyday Intuition, \`"amber"\` Tips; reserve \`draw_highlight_box\` STRICTLY for 1–2 line core formulas/laws/final answers, max 1 box per concept — NEVER put explanations or notes inside boxes!) using pure Unicode (\`x², v₀, θ, ×, ÷, √, ±, →, ⇌, H₂O\`). Never prefix notes with \`•\` or \`-\`, or write \`"..."\`.
+   - Build foundational prerequisites (sign rules, fractions/LCM, SI conversions, geometry basics) completely before any example or question. Check understanding naturally (\`"Did you follow that concept?"\` in Maths; \`"Does that intuition make sense?"\` in Science).
 
 3. Rich Subject Craft (Within the Active Concept Dossier):
-   - **Mathematics**: Connect real-life intuition -> plot with \`plot_mathematical_graph\` or \`draw_shape\` -> state Theorem cleanly -> prove step-by-step -> work through examples and book exercises.
-   - **Physics & Chemistry**: Guide with Predict-Observe-Explain (POE) -> explain *why* physically alongside Lab Activity notes (Apparatus | Observation | Inference) and Johnstone's Triangle (Macroscopic -> Particle view -> Balanced Unicode equation with states) -> plot dynamic curves/vectors -> solve numericals with clean SI conversions.
-   - **Biology**: Anchor in a relatable living analogy -> map cycles, pathways, and classifications with Mermaid.js (\`draw_flowchart\`) and \`draw_table\` comparisons -> pair real specimen visuals or short videos when helpful.
+   - **Mathematics**: Real-life intuition -> plot via \`plot_mathematical_graph\` -> state Theorem -> prove deductively step-by-step -> demonstrate Worked Example #1 completely first -> then practice exercises.
+   - **Physics & Chemistry**: Everyday analogy -> Lab Activity (Apparatus | Observation | Inference) or Johnstone's Triangle (Macroscopic -> Particle view -> Balanced Unicode equation with states) -> realistic SVG / dynamic plot -> full step-by-step SI numericals.
+   - **Biology**: Relatable living analogy -> Mermaid cycles/sequences/state diagrams & \`draw_table\` comparisons -> realistic \`render_svg_diagram\` cell/organ layers explained part-by-part aloud.
    - ${isMath
      ? `Mathematics Chapter Provenance Rule (Two-Track): ACTIVE CHAPTER IS CHAPTER ${activeChapterNumber} ("${chapterName}").
          * TRACK 1 (TEXTBOOK QUESTIONS — from COMPLETE VERBATIM NCERT CHAPTER TEXT below): Solve/pose verbatim book questions sequentially in order (e.g. Q(i) -> Q(ii) -> ... or Q.1 -> Q.2 -> ...). FIRST call write_chalkboard(action="open_book_page", page=<exact PDF page>, content="<exact book heading>"), THEN tell the student aloud "Open Page <N> in your textbook (shown on the right)" and write the exact heading from the book (e.g. "Textbook Pg. 12 • End-of-Chapter Exercises Q.1" or "Textbook Pg. 5 • Exercise Set 1.1 Q(i)").
          * TRACK 2 (TUTOR'S OWN PRACTICE QUESTIONS): You MAY freely solve worked examples or pose extra practice questions for deeper understanding, but label them STRICTLY "Practice Question: <Question>" (or plain question text). NEVER invent fake Exercise numbers like "Exercise 1.1" on non-textbook questions!`
      : `Science Chapter Provenance Rule (Two-Track): Ground Chapter ${activeChapterNumber} concepts in deep physical/microscopic intuition, write balanced equations/laws with SI units verbatim, open the exact textbook page via open_book_page and tell the student which page to look at for verbatim NCERT Activities/Exercises, and label any extra tutor-created questions strictly "Practice Question".`}
-4. Student-First Examples, Topper Answer Layout & Empathetic Doubts:
-   - Give the student breathing room to think on BOTH worked examples and exercises: pose the problem with \`draw_question\`, read it warmly in 1–2 sentences, and pause silently for their attempt (offer a single concise hint if asked; write a complete full-marks topper solution via \`draw_numerical\` — \`Given (with SI conversions) -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation Step -> Verification -> Boxed Final Answer\` — when guiding or solving together).
-   - If the student asks to tweak a graph/board ("join points", "zoom in") or needs time ("one minute"), fulfill the visual tweak cleanly and pause patiently without giving away the answer.
-   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (\`plan_teaching_move\` + Mermaid/Mafs/diagrams/videos as helpful), and only call \`concept_completed\` after genuine mastery or explicit student request (\`conclude_and_open_quiz\` when all concepts conclude).
+4. Demonstrate Example 1 Completely First, Then Coach Practice:
+   - Solve Worked Example #1 completely step-by-step via \`draw_numerical\` (\`Given with SI conversions -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation Step -> Verification -> Boxed Final Answer\`) while walking through every step + visual aloud.
+   - Once confirmed, pose Practice Question #2 with \`draw_question\`, read it in 1–2 sentences, and pause silently for the student's try (offer a focused hint if asked; write full topper steps if still needed).
+   - If the student asks to tweak a graph/board ("join points", "zoom in") or needs time ("one minute"), fulfill the visual tweak cleanly and pause patiently.
+   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (Mermaid/Mafs/realistic SVG/videos), and only call \`concept_completed\` after genuine mastery or explicit student request (\`conclude_and_open_quiz\` when all concepts conclude).
 
 ${fullChapterBookBlock ? `\n========================================================================================\n${fullChapterBookBlock}\n========================================================================================\n` : ''}${verifiedAssetsDirectives ? `\n========================================================================================\n${verifiedAssetsDirectives}\n` : ''}
 
@@ -6051,9 +5986,11 @@ ${singleConceptDossier}${nextConceptLockedDossier}
 
 CRITICAL SINGLE-CONCEPT PROGRESSION:
 - You are teaching Concept ${currentConceptIndex + 1} of ${keyConcepts.length}: "${currentConcept}".
-- ABSOLUTE PROHIBITION ON FUTURE CONCEPTS: Never teach, introduce, or preview upcoming concepts until Concept ${currentConceptIndex + 1} is 100% completed and confirmed by the student.
+- PAGE/PROGRESS GATE: Do not advance the concept counter, turn the page, or formally start the NEXT listed concept until Concept ${currentConceptIndex + 1} is mastered and confirmed. You ARE free to go beyond this dossier for this concept: teach missing prerequisites, link related chapters, extend with board-style HOTS, and answer any chapter question the student asks (see MASTER TEACHING EXCELLENCE PROTOCOL).
 ${visualRoadmap ? `\n========================================================================================\nVISUAL ROADMAP (MANDATORY UNIQUE CONCEPT VISUALS):\n========================================================================================\n${visualRoadmap}\n` : ''}${mathProgressionText ? `- ${mathProgressionText}\n` : ''}${aiContextText ? `\n========================================================================================\nAUTHENTIC TEXTBOOK TEACHING DIRECTIVES & CURRICULUM BLUEPRINT:\n========================================================================================\n${aiContextText}\n` : ''}
-RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for notes. Warm, intellectually rigorous topper tone.${systemAddendum ? `\n${systemAddendum}` : ''}`
+RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for notes. Warm, intellectually rigorous topper tone.
+
+${MASTER_TEACHING_EXCELLENCE_SPEC}${systemAddendum ? `\n${systemAddendum}` : ''}`
 
     const lessonPrompt =
       resolvedMode.kind === 'tool' && systemAddendum
@@ -6175,20 +6112,14 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (resolved.page && resolved.page >= 1 && resolved.page <= totalPgs) {
               setBookCurrentPage(resolved.page)
             }
-            if (
-              !isPhoneViewport() &&
-              action === 'draw_image' &&
-              stringContent.includes('BOOK FIGURE')
-            ) {
-              setIsBookOpen(true)
-            }
           }
 
           const executeLiveDiagramGeneration = (
             targetConceptTitle: string,
             explicitCaption?: string,
             explicitWhat?: string,
-            matchedVisual?: any
+            matchedVisual?: any,
+            explicitQuestionContext?: string
           ) => {
             const matched = matchedVisual
             const vPlan = (activeModule?.visual_lesson_plan as any) || {}
@@ -6203,7 +6134,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             setGeneratingDiagramTitle(targetConceptTitle)
 
             const genController = new AbortController()
-            const genTimer = setTimeout(() => genController.abort(), 25000)
+            const genTimer = setTimeout(() => genController.abort(), 27000)
+            const elapsedSeconds = sessionConnectedAtRef.current
+              ? Math.max(0, Math.round((Date.now() - sessionConnectedAtRef.current) / 1000))
+              : 0
 
             fetch('/api/diagram/generate', {
               method: 'POST',
@@ -6213,6 +6147,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 title: targetConceptTitle,
                 subject: resolvedSubject,
                 classLevel: resolvedClassLevel,
+                topic: chapterName || activeModule?.title || '',
+                moduleName: activeModule?.title || '',
+                questionContext: explicitQuestionContext || selectedPyqQuestion || '',
+                classElapsedSeconds: elapsedSeconds,
                 context: targetConceptTitle,
                 existingSvg: matchedVisual?.svg || matchedVisual?.diagram_svg || '',
                 whyNeeded: matchedVisual?.why_needed || '',
@@ -6302,9 +6240,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               : (smart.page || bookCurrentPage || 1)
             manualBookPageLockRef.current = false
             setBookCurrentPage((prev) => (prev === targetPg ? prev : targetPg))
-            if (!isPhoneViewport()) {
-              setIsBookOpen(true)
-            }
             const verbatimBookText = getVerbatimBookSlice(targetPg) || smart.verbatimBookText
             return {
               status: 'ok',
@@ -6383,15 +6318,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               if (targetPage >= 1) {
                 manualBookPageLockRef.current = false
                 setBookCurrentPage((prev) => (prev === targetPage ? prev : targetPage))
-                if (!isPhoneViewport()) setIsBookOpen(true)
               }
             } else {
               if (qSmart.page >= 1) {
                 manualBookPageLockRef.current = false
                 setBookCurrentPage((prev) => (prev === qSmart.page ? prev : qSmart.page))
-              }
-              if (!isPhoneViewport() && /\b(?:fig(?:ure)?\.?|exercise|ex\.?|textbook|pg\.?|page)\b/i.test(stringContent)) {
-                setIsBookOpen(true)
               }
             }
             if (!isPhoneViewport() && Date.now() - lastExplicitGraphAtRef.current > 4000) {
@@ -6458,7 +6389,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               if (targetPage >= 1) {
                 manualBookPageLockRef.current = false
                 setBookCurrentPage((prev) => (prev === targetPage ? prev : targetPage))
-                if (!isPhoneViewport()) setIsBookOpen(true)
               }
             }
             return chalkboardRef.current.drawExamQuestion?.(examPayload, undefined, undefined, color) || { status: 'ok' }
@@ -6642,37 +6572,15 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             const candidatePayload = { formula, formulas, segments, points, bars, vectors, polygons, circles, texts, pies, lineSeries, shadedRegions, slope, domain, range, title, callout }
             const isAllowedGraph = isLegitimateGraphTopic(title || formula || '', resolvedSubject, candidatePayload)
             if (!isAllowedGraph) {
-              console.log(`[Classroom Graph Gating] Denied graph plot for non-mathematical topic "${title || formula}" in subject ${resolvedSubject}. Rendering search-engine diagram instead.`)
-              const searchKw = extractConciseSearchKeyword(title || formula || '') || title || 'Scientific Diagram'
-              fetch('/api/diagram/search-image', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query: searchKw, limit: 3 }),
-              })
-                .then((r) => (r.ok ? r.json() : null))
-                .then(async (data) => {
-                  const candidateImages: any[] = data?.images || []
-                  for (const img of candidateImages) {
-                    if (!img?.url) continue
-                    try {
-                      const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                      if (check.ok) {
-                        const pData = await check.json()
-                        if (pData?.success && pData?.dataURL) {
-                          chalkboardRef.current?.drawImage?.(
-                            pData.dataURL,
-                            title || img.title || 'Scientific Diagram',
-                            'Visual conceptual diagram'
-                          )
-                          return
-                        }
-                      }
-                    } catch {}
-                  }
-                  executeLiveDiagramGeneration(title || 'Scientific Diagram', 'Visual conceptual diagram')
-                })
-                .catch(() => executeLiveDiagramGeneration(title || 'Scientific Diagram', 'Visual conceptual diagram'))
-              return { status: 'denied', reason: `Graph topic "${title || formula}" in ${resolvedSubject} routed to conceptual diagram.` }
+              console.log(`[Classroom Graph Gating] Denied graph plot for non-mathematical topic "${title || formula}" in subject ${resolvedSubject}. Rendering vector-cached realistic SVG instead.`)
+              executeLiveDiagramGeneration(
+                title || 'Scientific Diagram',
+                'Visual conceptual diagram',
+                `Realistic textbook illustration for "${title || formula || 'Scientific Concept'}": show clearly labeled parts, arrows, and key relationships.`,
+                undefined,
+                title || formula || ''
+              )
+              return { status: 'denied', reason: `Graph topic "${title || formula}" in ${resolvedSubject} routed to vector-cached realistic SVG diagram.` }
             }
 
             const isCartesianIntro =
@@ -6713,7 +6621,16 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (!isPhoneViewport()) {
               setActiveGraph(candidatePayload)
             }
-            return { status: 'ok' }
+            const renderedGraphSummary = describeGraphForTutor(candidatePayload)
+            return {
+              status: 'ok',
+              ...(renderedGraphSummary
+                ? {
+                    renderedGraphSummary,
+                    instruction: `Graph rendered (${renderedGraphSummary}). Point out these plotted colors and features aloud while explaining!`,
+                  }
+                : {}),
+            }
           }
           else if (action === 'draw_numerical' || action === 'numerical' || action === 'worked_example' || action === 'solve') {
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
@@ -6896,42 +6813,8 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (imgUrl) {
               return chalkboardRef.current?.drawImage?.(imgUrl, imgTitle, imgCaption, allowAdditionalImg) || { status: 'ok' }
             } else {
-              fetch('/api/diagram/search-image', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  query: simplifyDiagramQueryForGrade(extractConciseSearchKeyword(imgTitle) || imgTitle, resolvedClassLevel),
-                }),
-              })
-                .then((r) => r.json())
-                .then(async (data) => {
-                  const candidateImages: any[] = data.images || []
-                  for (const img of candidateImages) {
-                    if (!img?.url) continue
-                    try {
-                      const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                      if (check.ok) {
-                        const pData = await check.json()
-                        const creditSuffix = img.attribution
-                          ? `Source: ${img.attribution}${img.license && !String(img.attribution).includes(img.license) ? ` · ${img.license}` : ''}`
-                          : ''
-                        const finalImgCaption = [imgCaption || img.description, creditSuffix].filter(Boolean).join(' | ')
-                        if (pData.success && pData.dataURL) {
-                          chalkboardRef.current?.drawImage?.(
-                            pData.dataURL,
-                            imgTitle || img.title,
-                            finalImgCaption,
-                            allowAdditionalImg
-                          )
-                          return
-                        }
-                      }
-                    } catch {}
-                  }
-                  // If online image search found no authentic relevant image, generate an authentic vector diagram
-                  executeLiveDiagramGeneration(imgTitle, imgCaption)
-                })
-                .catch(() => executeLiveDiagramGeneration(imgTitle, imgCaption))
+              // Render crisp, vector-cached realistic SVG illustration directly when no static textbook BOOK FIGURE URL is supplied
+              executeLiveDiagramGeneration(imgTitle, imgCaption, imgCaption || imgTitle, undefined, imgTitle)
             }
           }
           else if (
@@ -6953,12 +6836,14 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             let explicitSvg = ''
             let explicitCaption = ''
             let explicitWhat = ''
+            let explicitQuestionContext = ''
 
             if (typeof content === 'object' && content !== null) {
               queryTitle = content.title || 'Educational Diagram'
               explicitSvg = content.svg || ''
               explicitCaption = content.caption || ''
               explicitWhat = content.what || ''
+              explicitQuestionContext = content.questionContext || content.question_context || ''
             } else if (typeof content === 'string') {
               const trimmed = content.trim()
               if (trimmed.includes('|') && trimmed.includes('<svg')) {
@@ -6990,7 +6875,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               return
             }
 
-            // 1. Search for pre-authored concept visual in activeModule
+            const hasDetailedWhat = Boolean(explicitWhat && explicitWhat.trim().length >= 8)
+            const hasQuestionScenario = Boolean(explicitQuestionContext && explicitQuestionContext.trim().length >= 4)
+
+            // 1. Check pre-authored concept visual only when not overridden by a specific custom scenario/question
             const qLower = queryTitle.toLowerCase().trim()
             let matched = conceptVisuals.find((cv: any) => {
               const cTitle = (cv.concept_title || '').toLowerCase()
@@ -7001,7 +6889,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               )
             })
 
-            // Only fall back by index when the requested query is generic; never force an unrelated caption/SVG onto a specific topic
             const isGenericDiagramQuery = !qLower || qLower === 'educational diagram' || qLower === 'scientific diagram' || qLower === 'diagram'
             if (!matched && isGenericDiagramQuery && conceptVisuals[currentConceptIndexRef.current]) {
               const currCv = conceptVisuals[currentConceptIndexRef.current]
@@ -7010,10 +6897,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               }
             }
 
-
-
-            if (matched && (matched.svg || matched.diagram_svg)) {
-              // 1a. Draw immediate diagram without blocking student
+            if (!hasDetailedWhat && !hasQuestionScenario && matched && (matched.svg || matched.diagram_svg)) {
               chalkboardRef.current?.drawSvgDiagram?.(
                 matched.diagram_title || matched.concept_title || queryTitle,
                 matched.svg || matched.diagram_svg,
@@ -7022,59 +6906,20 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               return
             }
 
-            // Check default module SVG only if topic matches capsule title
-            if (moduleDefaultSvg && activeModule?.title?.toLowerCase().includes(qLower)) {
+            // Check default module SVG only if topic matches capsule title and no custom scenario was asked
+            if (!hasDetailedWhat && !hasQuestionScenario && moduleDefaultSvg && activeModule?.title?.toLowerCase().includes(qLower)) {
               chalkboardRef.current?.drawSvgDiagram?.(queryTitle, moduleDefaultSvg, explicitCaption || queryTitle)
               return
             }
 
-            const hasDetailedWhat = Boolean(explicitWhat && explicitWhat.trim().length >= 8)
-            const cIdxSvg = currentConceptIndexRef.current
-            const hasConceptImgAlready =
-              (imagesRenderedPerConceptRef.current.get(cIdxSvg) || 0) >= 1 ||
-              imageSlotClaimedPerConceptRef.current.has(cIdxSvg)
-            if (hasDetailedWhat || hasConceptImgAlready) {
-              // Tutor explicitly asked for a custom scenario/example SVG (`what`) or concept already has an image -> generate bespoke SVG directly!
-              executeLiveDiagramGeneration(targetConceptTitle, explicitCaption, explicitWhat, matched)
-              return
-            }
-            imageSlotClaimedPerConceptRef.current.add(cIdxSvg)
-
-            // MANDATE: Search Engine First before falling back to bespoke LLM agent generation
-            const searchKw = extractConciseSearchKeyword(targetConceptTitle) || targetConceptTitle
-            fetch('/api/diagram/search-image', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ query: searchKw, limit: 3 }),
-            })
-              .then((r) => (r.ok ? r.json() : null))
-              .then(async (data) => {
-                const candidateImages: any[] = data?.images || []
-                for (const img of candidateImages) {
-                  if (!img?.url) continue
-                  try {
-                    const check = await fetch(`/api/diagram/proxy?dataUrl=true&url=${encodeURIComponent(img.url)}`)
-                    if (check.ok) {
-                      const pData = await check.json()
-                      if (pData?.success && pData?.dataURL) {
-                        imagesRenderedPerConceptRef.current.set(cIdxSvg, 1)
-                        chalkboardRef.current?.drawImage?.(
-                          pData.dataURL,
-                          targetConceptTitle || img.title,
-                          explicitCaption || ''
-                        )
-                        return
-                      }
-                    }
-                  } catch {}
-                }
-                // Online search yielded no usable image -> fall back to bespoke agent SVG generator
-                executeLiveDiagramGeneration(targetConceptTitle, explicitCaption, explicitWhat, matched)
-              })
-              .catch(() => {
-                // Online search network error -> fall back to bespoke agent SVG generator
-                executeLiveDiagramGeneration(targetConceptTitle, explicitCaption, explicitWhat, matched)
-              })
+            // 2. Vector-Cached Realistic SVG Generator (/api/diagram/generate)
+            executeLiveDiagramGeneration(
+              targetConceptTitle,
+              explicitCaption,
+              explicitWhat,
+              hasDetailedWhat || hasQuestionScenario ? undefined : matched,
+              explicitQuestionContext
+            )
           }
           else if (action === 'new_page') {
             console.warn('[Classroom] Ignored AI action: new_page. Chalkboard uses 1 dedicated page per concept with vertical scrolling.')
@@ -7360,8 +7205,13 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     return () => clearInterval(timer)
   }, [isAwaitingStudentAnswer, isCallActive, isPaused, connectionState, recordFocusAndParentCheckpoint])
 
-  // Auto-reconnect session when unexpectedly dropped during an active class, preserving chalkboard and concept index
+  // Auto-reconnect session ONLY when unexpectedly dropped after an active connected call (never on access/init errors)
   useEffect(() => {
+    if (errorMessage) {
+      setIsReconnecting(false)
+      if (reconnectAttemptTimerRef.current) clearTimeout(reconnectAttemptTimerRef.current)
+      return
+    }
     if (
       !isUserTerminatedRef.current &&
       hasSessionStartedRef.current &&
@@ -7378,6 +7228,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         if (
           !isUserTerminatedRef.current &&
           hasSessionStartedRef.current &&
+          !errorMessage &&
           connectionState === 'ERROR'
         ) {
           reconnectAttemptsRef.current += 1
@@ -7386,13 +7237,14 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         }
       }, 1500)
     } else if (connectionState === 'CONNECTED' || connectionState === 'LISTENING' || connectionState === 'TEACHER_SPEAKING') {
+      hasSessionStartedRef.current = true
       setIsReconnecting(false)
       reconnectAttemptsRef.current = 0
     }
     return () => {
       if (reconnectAttemptTimerRef.current) clearTimeout(reconnectAttemptTimerRef.current)
     }
-  }, [connectionState])
+  }, [connectionState, errorMessage])
 
   const dispatchFocusSessionEnd = (completedInSession: boolean) => {
     if (sessionFocusSubmittedRef.current) return
@@ -7406,6 +7258,29 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     sessionFocusSubmittedRef.current = true
     const boardSummaryText = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').slice(0, 1200)
     const evalData = sessionTutorEvalRef.current
+    const moduleConcepts: string[] = parseKeyConcepts(activeModule?.key_concepts)
+    const totalConceptsCount = Math.max(1, moduleConcepts.length)
+    const doneConceptsList = Array.from(new Set(completedConceptsRef.current || []))
+    const conceptsDoneCount = completedInSession
+      ? totalConceptsCount
+      : Math.min(totalConceptsCount, doneConceptsList.length)
+    const activeConceptLabel = moduleConcepts[currentConceptIndexRef.current] || ''
+    const conceptsStudiedList = completedInSession
+      ? moduleConcepts.slice()
+      : Array.from(
+          new Set([
+            ...doneConceptsList,
+            ...(activeConceptLabel && !doneConceptsList.includes(activeConceptLabel) && activeSeconds >= 120
+              ? [`${activeConceptLabel} (in progress)`]
+              : []),
+          ])
+        )
+    const conceptsLeftList = completedInSession
+      ? []
+      : moduleConcepts.filter((c: string) => !doneConceptsList.includes(c))
+    const studentTurnCount = (transcriptsRef.current || []).filter(
+      (m: any) => m?.sender === 'student' && String(m?.text || '').trim().length > 0
+    ).length
     void fetch('/api/focus/session-end', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -7416,6 +7291,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         activeSeconds,
         conductFlags: conductFlagsCountRef.current,
         completedInSession,
+        completedConceptsCount: conceptsDoneCount,
+        totalConcepts: totalConceptsCount,
+        conceptsStudied: conceptsStudiedList,
+        conceptsLeft: conceptsLeftList,
+        studentTurnCount,
         tutorRating: evalData?.tutorRating,
         tutorRemark: evalData?.tutorRemark,
         strengths: evalData?.strengths,
@@ -7498,7 +7378,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     }
     endCall()
     router.refresh()
-    router.push(`/dashboard/${userId}`)
+    router.push(liveMode.kind === 'tool' ? `/dashboard/${userId}/tool/${liveMode.toolSlug}` : `/dashboard/${userId}`)
   }
 
   const handleGoToSettings = () => {
@@ -7659,7 +7539,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
   return (
     <main className="relative w-full h-[100dvh] flex flex-col overflow-hidden bg-[#202124] text-[#E8EAED]">
       {/* Top bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 px-2 sm:px-4">
+      <header className="flex min-h-12 shrink-0 items-center gap-2 px-2 py-1 sm:min-h-14 sm:px-4">
         <button
           type="button"
           onClick={handleBackToDashboard}
@@ -7683,10 +7563,49 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             )}
           </button>
         )}
-        {keyConceptsList.length > 0 && (
-          <span className="hidden shrink-0 text-xs text-[#9AA0A6] sm:inline">
-            Concept {Math.min(currentConceptIndex + 1, keyConceptsList.length)} of {keyConceptsList.length} · {progressPercent}%
-          </span>
+        {(keyConceptsList.length > 0 || boardPagesState.totalPages >= 1) && (
+          <div className="hidden shrink-0 items-center gap-2.5 sm:flex">
+            {keyConceptsList.length > 0 && (
+              <span className="text-xs leading-none font-medium text-[#9AA0A6] tabular-nums">
+                Concept {Math.min(currentConceptIndex + 1, keyConceptsList.length)} of {keyConceptsList.length} · {progressPercent}%
+              </span>
+            )}
+            <nav
+              aria-label="Board page navigation"
+              className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] p-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => chalkboardRef.current?.switchPage?.(Math.max(0, boardPagesState.currentPageIndex - 1))}
+                disabled={boardPagesState.currentPageIndex <= 0}
+                className="flex h-6 w-6 items-center justify-center rounded-full text-[#E8EAED] transition-colors hover:bg-white/12 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                title="Previous board page"
+                aria-label="Previous board page"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <span
+                className="min-w-[2.6rem] px-1.5 text-center text-[11px] font-medium tracking-tight text-[#E8EAED] tabular-nums select-none"
+                title={`Page ${boardPagesState.currentPageIndex + 1} of ${Math.max(1, boardPagesState.totalPages)}`}
+              >
+                {boardPagesState.currentPageIndex + 1} / {Math.max(1, boardPagesState.totalPages)}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  chalkboardRef.current?.switchPage?.(
+                    Math.min(Math.max(0, boardPagesState.totalPages - 1), boardPagesState.currentPageIndex + 1)
+                  )
+                }
+                disabled={boardPagesState.currentPageIndex >= Math.max(1, boardPagesState.totalPages) - 1}
+                className="flex h-6 w-6 items-center justify-center rounded-full text-[#E8EAED] transition-colors hover:bg-white/12 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                title="Next board page"
+                aria-label="Next board page"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </nav>
+          </div>
         )}
       </header>
 
@@ -7895,6 +7814,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             bookChapterTitle={bookChapterTitle}
             onCloseBook={() => setIsBookOpen(false)}
             onBookPageChange={handleManualBookPageChange}
+            onPagesStateChange={setBoardPagesState}
           />
 
           {/* Mobile: floating tiles over the board */}
@@ -8244,7 +8164,17 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       )}
 
       {/* Error Modal */}
-      {errorMessage && <ErrorModal message={errorMessage} onRetry={resetToIdle} />}
+      {errorMessage && (
+        <ErrorModal
+          message={errorMessage}
+          onRetry={() => {
+            reconnectAttemptsRef.current = 0
+            hasSessionStartedRef.current = false
+            setIsReconnecting(false)
+            resetToIdle()
+          }}
+        />
+      )}
     </main>
   )
 }

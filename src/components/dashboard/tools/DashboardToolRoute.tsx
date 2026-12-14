@@ -10,6 +10,7 @@ import {
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { getCurriculumCourseMode, isMainCourseLaunched } from '@/lib/programAccess'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
+import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import { ToolChapterOption, ToolWorkspaceClient } from './ToolWorkspaceClient'
 
 export async function DashboardToolRoute({
@@ -50,12 +51,21 @@ export async function DashboardToolRoute({
     isPublished: true,
   })
 
+  const studentStream =
+    profile?.stream ||
+    (isSeniorSecondaryClass(profile?.class_level)
+      ? inferStreamFromSubjects(profile?.strong_subjects)
+      : null)
+
   const mainLaunched = isMainCourseLaunched()
-  const crashCurrs = (rawCurriculums || []).filter(
+  const streamFiltered = (rawCurriculums || []).filter((c: any) =>
+    doesSubjectMatchStream(c?.category, studentStream, profile?.class_level)
+  )
+  const crashCurrs = streamFiltered.filter(
     (c: any) => getCurriculumCourseMode(c) === 'crash_course'
   )
   const prioritizedCurriculums = mainLaunched
-    ? [...(rawCurriculums || [])].sort((a: any, b: any) => {
+    ? [...streamFiltered].sort((a: any, b: any) => {
         const ac = getCurriculumCourseMode(a) === 'crash_course' ? 0 : 1
         const bc = getCurriculumCourseMode(b) === 'crash_course' ? 0 : 1
         return ac - bc
@@ -106,6 +116,7 @@ export async function DashboardToolRoute({
       toolSlug={canonical}
       generatedId={artifactId ? decodeURIComponent(artifactId) : null}
       classLevel={profile?.class_level || 'Class 9'}
+      stream={studentStream}
       initialTokenBalance={wallet.balance}
       chapterOptions={chapterOptions}
       initialQuery={normalizedQuery}

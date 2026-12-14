@@ -99,7 +99,7 @@ export async function buildNotificationsFeed(user: {
     admin
       .from('study_session_logs')
       .select(
-        'id, syllabus_module_id, scheduled_date, duration_minutes, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, completed_at'
+        'id, syllabus_module_id, scheduled_date, duration_minutes, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, metadata, completed_at'
       )
       .eq('user_id', user.id)
       .not('tutor_remark', 'is', null)

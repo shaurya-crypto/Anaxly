@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { STUDY_TOOLS_CATALOG, getToolHref } from '@/lib/tools/toolsCatalog'
 import {
   Dialog,
   DialogContent,
@@ -22,6 +24,7 @@ import { ToolsHubView } from './tools/ToolsHubView'
 import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
+import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { UserMenu } from './UserMenu'
 import { HistoryPanel } from './HistoryPanel'
@@ -127,6 +130,7 @@ interface Profile {
   strong_subjects?: string[] | null
   learning_level?: string | null
   class_level?: string | null
+  stream?: string | null
   last_class_date?: string | null
   completed_chapters_count?: number | null
   token_balance?: number | null
@@ -224,7 +228,10 @@ export function StitchDashboardView({
 
   const view: DashboardViewId = clientView
   const activeNav = view
+  const prefersReducedMotion = useReducedMotion()
+  const [toolsExpanded, setToolsExpanded] = useState(view === 'tools')
   const goToView = (v: DashboardViewId, query = '') => {
+    if (v === 'tools') setToolsExpanded(true)
     setClientView(v)
     window.history.pushState(null, '', `/dashboard/${user.id}${v === 'home' ? '' : `/${v}`}${query}`)
     window.scrollTo({ top: 0 })
@@ -715,25 +722,40 @@ export function StitchDashboardView({
   }
   // Today's Crash Course Day Progress (Hero Card ring + live sync with Today's plan)
   const effectiveClassLevel = entitlement?.lockedClassLevel || profile.class_level || 'Class 9'
+  const effectiveStream =
+    profile.stream ||
+    (isSeniorSecondaryClass(effectiveClassLevel) ? inferStreamFromSubjects(profile.strong_subjects) : null)
   const [crashScheduleState, setCrashScheduleState] = useState(() => {
     const base = getInitialScheduleSnapshot(user.id, studyPlan, studyPlan?.target_exam_date || null)
-    return ensureCrashCourseInSchedule(base, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+    return ensureCrashCourseInSchedule(base, {
+      classLevel: effectiveClassLevel,
+      stream: effectiveStream,
+      candidates: crashScheduleCandidates,
+    })
   })
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(user.id, studyPlan, studyPlan?.target_exam_date || null)
     setCrashScheduleState(
-      ensureCrashCourseInSchedule(reconciled, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+      ensureCrashCourseInSchedule(reconciled, {
+        classLevel: effectiveClassLevel,
+        stream: effectiveStream,
+        candidates: crashScheduleCandidates,
+      })
     )
     return subscribeSchedule(user.id, (next) =>
       setCrashScheduleState(
-        ensureCrashCourseInSchedule(next, { classLevel: effectiveClassLevel, candidates: crashScheduleCandidates })
+        ensureCrashCourseInSchedule(next, {
+          classLevel: effectiveClassLevel,
+          stream: effectiveStream,
+          candidates: crashScheduleCandidates,
+        })
       )
     )
-  }, [user.id, studyPlan, effectiveClassLevel, crashScheduleCandidates])
+  }, [user.id, studyPlan, effectiveClassLevel, effectiveStream, crashScheduleCandidates])
 
   const todayIsoDate = todayISO()
   const focusCrashDate = defaultCrashCourseSelectedDate(todayIsoDate)
-  const todayCrashDay = getCrashCourseDayByDate(focusCrashDate, effectiveClassLevel)
+  const todayCrashDay = getCrashCourseDayByDate(focusCrashDate, effectiveClassLevel, effectiveStream)
   const todayCrashDayNumber = todayCrashDay?.dayNumber ?? 1
   const todayCrashTasks = crashScheduleState.tasks.filter(
     (t) => t.date === focusCrashDate && t.id.startsWith('cc-')
@@ -764,16 +786,67 @@ export function StitchDashboardView({
     unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
   })
 
-  const navItems: NavItem[] = [
+  const itemsBeforeAndTools: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: () => goToView('home') },
     ...(mainLaunched ? [{ id: 'syllabus' as const, label: 'Syllabus', icon: 'menu_book', onSelect: () => goToView('syllabus') }] : []),
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: () => goToView('schedule') },
     { id: 'practice', label: 'Practice', icon: 'edit_note', onSelect: () => goToView('practice') },
-    { id: 'tools', label: 'Tools', icon: 'widgets', onSelect: () => goToView('tools') },
+    {
+      id: 'tools',
+      label: 'Tools',
+      icon: 'widgets',
+      onSelect: () => {
+        if (view === 'tools') {
+          setToolsExpanded((prev) => !prev)
+        } else {
+          setToolsExpanded(true)
+          goToView('tools')
+        }
+      },
+    },
+  ]
+
+  const itemsAfterTools: NavItem[] = [
     { id: 'tokens', label: 'Tokens', icon: 'toll', onSelect: () => goToView('tokens') },
     { id: 'progress', label: 'Progress', icon: 'insights', onSelect: () => goToView('progress') },
     { id: 'leaderboard', label: 'Leaderboard', icon: 'trophy', onSelect: () => goToView('leaderboard') },
   ]
+
+  const renderToolsSubNav = (onSelectTool?: () => void) => (
+    <AnimatePresence initial={false}>
+      {toolsExpanded && (
+        <motion.div
+          key="dashboard-tools-subnav"
+          initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden"
+        >
+          <div className="mt-1.5 space-y-0.5 border-l border-border-subtle pl-3">
+            {STUDY_TOOLS_CATALOG.map((t) => (
+              <Link
+                key={t.slug}
+                href={getToolHref(user.id, t.slug)}
+                onClick={onSelectTool}
+                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span aria-hidden="true" className="material-symbols-outlined shrink-0 text-base">
+                    {t.icon}
+                  </span>
+                  <span className="truncate">{t.shortLabel}</span>
+                </span>
+                {t.comingSoon && (
+                  <span className="shrink-0 text-[10px] opacity-70">Soon</span>
+                )}
+              </Link>
+            ))}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
 
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
@@ -792,12 +865,12 @@ export function StitchDashboardView({
       {/* ========================================================================= */}
       {/* 1. SIDE NAVIGATION (Desktop Fixed Shell: w-64)                           */}
       {/* ========================================================================= */}
-      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col justify-between border-r border-border-subtle bg-canvas p-5 md:flex">
+      <aside className="fixed left-0 top-0 z-40 hidden h-[100dvh] w-64 flex-col justify-between overflow-hidden border-r border-border-subtle bg-canvas p-5 md:flex">
         {/* Top Area: Brand & Navigation */}
-        <div className="space-y-8">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
           <Link
             href={`/dashboard/${user.id}`}
-            className="group flex items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+            className="group flex shrink-0 items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface text-secondary shadow-xs transition-transform group-hover:scale-105">
               <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
@@ -807,12 +880,15 @@ export function StitchDashboardView({
             </div>
           </Link>
 
-          <DashboardNav items={navItems} activeId={activeNav} ariaLabel="Main navigation" />
-
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1">
+            <DashboardNav items={itemsBeforeAndTools} activeId={activeNav} ariaLabel="Main navigation" />
+            {renderToolsSubNav()}
+            <DashboardNav items={itemsAfterTools} activeId={activeNav} ariaLabel="Secondary navigation" />
+          </div>
         </div>
 
-{/* Bottom: settings */}
-        <div className="border-t border-border-subtle pt-4">
+        {/* Bottom: settings */}
+        <div className="shrink-0 border-t border-border-subtle pt-4">
           <Link
             href={`/dashboard/${user.id}/settings`}
             className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink-primary"
@@ -1354,6 +1430,7 @@ export function StitchDashboardView({
               planExamDate={studyPlan?.target_exam_date || null}
               chapters={scheduleChapters}
               classLevel={entitlement?.lockedClassLevel || profile.class_level}
+              stream={effectiveStream}
               entitlement={entitlement}
             />
           )}
@@ -1379,6 +1456,7 @@ export function StitchDashboardView({
             activeModuleId={activeModule?.id || null}
             activeModuleTitle={activeModule?.title || null}
             classLevel={effectiveClassLevel}
+            stream={effectiveStream}
             entitlement={entitlement}
             candidates={crashScheduleCandidates}
             onOpenQuiz={() => setQuizModalOpen(true)}
@@ -1391,6 +1469,7 @@ export function StitchDashboardView({
             <CrashCoursePracticeView
               userId={user.id}
               classLevel={effectiveClassLevel}
+              stream={effectiveStream}
               studyPlan={studyPlan}
               candidates={scheduleChapters}
               curriculums={allAvailableCurriculums}
@@ -2233,12 +2312,12 @@ export function StitchDashboardView({
       )}
 
       <aside
-        className={`fixed left-0 top-0 bottom-0 w-72 bg-canvas z-50 border-r border-border-subtle p-6 flex flex-col justify-between transform transition-transform duration-300 md:hidden ${
+        className={`fixed left-0 top-0 bottom-0 h-[100dvh] w-72 max-w-[85vw] bg-canvas z-50 border-r border-border-subtle p-6 flex flex-col justify-between overflow-hidden transform transition-transform duration-300 md:hidden ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
+          <div className="flex shrink-0 items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-secondary text-2xl">eco</span>
               <span className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</span>
@@ -2252,20 +2331,34 @@ export function StitchDashboardView({
             </button>
           </div>
 
-          <DashboardNav
-            ariaLabel="Mobile navigation"
-            activeId={activeNav}
-            items={navItems.map((item) => ({
-              ...item,
-              onSelect: () => {
-                item.onSelect()
-                setMobileMenuOpen(false)
-              },
-            }))}
-          />
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1">
+            <DashboardNav
+              ariaLabel="Mobile navigation"
+              activeId={activeNav}
+              items={itemsBeforeAndTools.map((item) => ({
+                ...item,
+                onSelect: () => {
+                  item.onSelect()
+                  if (item.id !== 'tools') setMobileMenuOpen(false)
+                },
+              }))}
+            />
+            {renderToolsSubNav(() => setMobileMenuOpen(false))}
+            <DashboardNav
+              ariaLabel="Mobile secondary navigation"
+              activeId={activeNav}
+              items={itemsAfterTools.map((item) => ({
+                ...item,
+                onSelect: () => {
+                  item.onSelect()
+                  setMobileMenuOpen(false)
+                },
+              }))}
+            />
+          </div>
         </div>
 
-        <div className="border-t border-border-subtle pt-4">
+        <div className="shrink-0 border-t border-border-subtle pt-4">
           <Link
             href={`/dashboard/${user.id}/settings`}
             onClick={() => setMobileMenuOpen(false)}

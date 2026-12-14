@@ -1,4 +1,5 @@
 import type { ScheduleTask, ScheduleState } from './scheduleStore'
+import { doesSubjectMatchStream, isSeniorSecondaryClass, normalizeStreamId } from '@/lib/streams'
 
 export type CrashCourseDayType = 'class' | 'mock' | 'sunday_practice' | 'holiday'
 
@@ -593,16 +594,199 @@ function applyDailyMap(dailyMap: Record<number, { mock?: string; sessions?: Cras
 export const CLASS_11_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_11_DAILY_MAP)
 export const CLASS_12_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_12_DAILY_MAP)
 
-export function getCrashCourseDays(classLevel?: string | null): CrashCourseDaySpec[] {
-  const norm = (classLevel || '').toLowerCase()
-  if (norm.includes('12')) return CLASS_12_CRASH_COURSE_DAYS
-  if (norm.includes('11')) return CLASS_11_CRASH_COURSE_DAYS
-  if (norm.includes('10')) return CLASS_10_CRASH_COURSE_DAYS
-  return CLASS_9_CRASH_COURSE_DAYS
+const COMMERCE_11_TRACKS: Array<{ subject: string; chapters: string[] }> = [
+  {
+    subject: 'Accountancy',
+    chapters: [
+      'Ch 1: Introduction to Accounting',
+      'Ch 2: Theory Base of Accounting',
+      'Ch 3: Recording of Transactions - I',
+      'Ch 4: Recording of Transactions - II',
+      'Ch 5: Bank Reconciliation Statement',
+      'Ch 6: Trial Balance and Rectification of Errors',
+      'Ch 7: Depreciation, Provisions and Reserves',
+      'Ch 8: Financial Statements - I',
+      'Ch 9: Financial Statements - II',
+    ],
+  },
+  {
+    subject: 'Business Studies',
+    chapters: [
+      'Ch 1: Business, Trade and Commerce',
+      'Ch 2: Forms of Business Organisation',
+      'Ch 3: Private, Public and Global Enterprises',
+      'Ch 4: Business Services',
+      'Ch 5: Emerging Modes of Business',
+      'Ch 6: Social Responsibilities of Business and Business Ethics',
+      'Ch 7: Formation of a Company',
+      'Ch 8: Sources of Business Finance',
+      'Ch 9: MSME and Business Entrepreneurship',
+      'Ch 10: Internal Trade',
+      'Ch 11: International Business',
+    ],
+  },
+  {
+    subject: 'Economics',
+    chapters: [
+      'Ch 1: Indian Economy on the Eve of Independence',
+      'Ch 2: Indian Economy 1950-1990',
+      'Ch 3: Liberalisation, Privatisation and Globalisation: An Appraisal',
+      'Ch 4: Human Capital Formation in India',
+      'Ch 5: Rural Development',
+      'Ch 6: Employment: Growth, Informalisation and Other Issues',
+      'Ch 7: Introduction',
+      'Ch 8: Collection of Data',
+      'Ch 9: Organisation of Data',
+      'Ch 10: Presentation of Data',
+      'Ch 11: Measures of Central Tendency',
+      'Ch 12: Correlation',
+      'Ch 13: Index Numbers',
+      'Ch 14: Use of Statistical Tools',
+    ],
+  },
+]
+
+const COMMERCE_12_TRACKS: Array<{ subject: string; chapters: string[] }> = [
+  {
+    subject: 'Accountancy',
+    chapters: [
+      'Ch 1: Accounting for Partnership: Basic Concepts',
+      'Ch 2: Reconstitution of a Partnership Firm – Admission of a Partner',
+      'Ch 3: Reconstitution of a Partnership Firm – Retirement/Death of a Partner',
+      'Ch 4: Dissolution of Partnership Firm',
+      'Ch 5: Accounting for Share Capital',
+      'Ch 6: Issue and Redemption of Debentures',
+      'Ch 7: Financial Statements of a Company',
+      'Ch 8: Analysis of Financial Statements',
+      'Ch 9: Accounting Ratios',
+      'Ch 10: Cash Flow Statement',
+    ],
+  },
+  {
+    subject: 'Business Studies',
+    chapters: [
+      'Ch 1: Nature and Significance of Management',
+      'Ch 2: Principles of Management',
+      'Ch 3: Business Environment',
+      'Ch 4: Planning',
+      'Ch 5: Organising',
+      'Ch 6: Staffing',
+      'Ch 7: Directing',
+      'Ch 8: Controlling',
+      'Ch 9: Financial Management',
+      'Ch 10: Marketing',
+      'Ch 11: Consumer Protection',
+    ],
+  },
+]
+
+function buildCommerceCrashDays(isClass12: boolean, includeMaths: boolean): CrashCourseDaySpec[] {
+  const baseDays = isClass12 ? CLASS_12_CRASH_COURSE_DAYS : CLASS_11_CRASH_COURSE_DAYS
+  const tracks = isClass12 ? COMMERCE_12_TRACKS : COMMERCE_11_TRACKS
+  const teachingDayIndices = baseDays
+    .map((d, i) => (d.type === 'class' ? i : -1))
+    .filter((i) => i >= 0)
+
+  const sessionsByDay = new Map<number, CrashCourseSessionSpec[]>()
+  for (const idx of teachingDayIndices) sessionsByDay.set(idx, [])
+
+  // Expand each track sequentially across available teaching days (2 sessions per chapter)
+  for (const track of tracks) {
+    const slotsNeeded = track.chapters.length * 2
+    const stride = teachingDayIndices.length / slotsNeeded
+    track.chapters.forEach((chapter, cIdx) => {
+      for (let part = 1; part <= 2; part++) {
+        const slot = Math.min(teachingDayIndices.length - 1, Math.floor((cIdx * 2 + (part - 1)) * stride))
+        const dayIdx = teachingDayIndices[slot]
+        sessionsByDay.get(dayIdx)?.push(cs(track.subject, chapter, `Session ${part} of 2`))
+      }
+    })
+  }
+
+  let weekNum = 0
+  return baseDays.map((base, idx) => {
+    if (base.type === 'holiday') return base
+    if (base.type === 'mock' || base.type === 'sunday_practice') {
+      weekNum += 1
+      const subjectList = isClass12
+        ? includeMaths
+          ? ['Accountancy', 'Business Studies', 'Maths']
+          : ['Accountancy', 'Business Studies']
+        : includeMaths
+          ? ['Accountancy', 'Business Studies', 'Economics', 'Maths']
+          : ['Accountancy', 'Business Studies', 'Economics']
+      return {
+        ...base,
+        mockScope: `${subjectList.join(' | ')} (Week ${weekNum})`,
+      }
+    }
+    const commerceSessions = sessionsByDay.get(idx) || []
+    const mathSessions = includeMaths
+      ? base.sessions.filter((s) => doesSubjectMatchStream(s.subject, 'pcm', isClass12 ? 'Class 12' : 'Class 11') && s.subject.toLowerCase().includes('math'))
+      : []
+    const combined = [...commerceSessions, ...mathSessions]
+    return {
+      ...base,
+      sessions: combined.length > 0 ? combined : base.sessions,
+    }
+  })
 }
 
-export function getCrashCourseDayByDate(dateIso: string, classLevel?: string | null): CrashCourseDaySpec | null {
-  return getCrashCourseDays(classLevel).find((d) => d.date === dateIso) || null
+function filterScienceDaysByStream(
+  days: CrashCourseDaySpec[],
+  streamId: string,
+  classLevel?: string | null
+): CrashCourseDaySpec[] {
+  return days.map((day) => {
+    if (day.type === 'holiday') return day
+    if (day.type === 'mock' || day.type === 'sunday_practice') {
+      if (!day.mockScope) return day
+      const keptParts = day.mockScope
+        .split('|')
+        .map((p) => p.trim())
+        .filter((part) => {
+          const subjectWord = part.split(/\s+/)[0]
+          return doesSubjectMatchStream(subjectWord, streamId, classLevel)
+        })
+      return {
+        ...day,
+        mockScope: keptParts.length > 0 ? keptParts.join(' | ') : day.mockScope,
+      }
+    }
+    const filtered = day.sessions.filter((s) => doesSubjectMatchStream(s.subject, streamId, classLevel))
+    return {
+      ...day,
+      sessions: filtered.length > 0 ? filtered : day.sessions,
+    }
+  })
+}
+
+export function getCrashCourseDays(classLevel?: string | null, stream?: string | null): CrashCourseDaySpec[] {
+  const norm = (classLevel || '').toLowerCase()
+  const baseDays = norm.includes('12')
+    ? CLASS_12_CRASH_COURSE_DAYS
+    : norm.includes('11')
+      ? CLASS_11_CRASH_COURSE_DAYS
+      : norm.includes('10')
+        ? CLASS_10_CRASH_COURSE_DAYS
+        : CLASS_9_CRASH_COURSE_DAYS
+
+  if (!isSeniorSecondaryClass(classLevel)) return baseDays
+  const streamId = normalizeStreamId(stream)
+  if (!streamId) return baseDays
+
+  const isClass12 = norm.includes('12')
+  if (streamId === 'commerce_maths') return buildCommerceCrashDays(isClass12, true)
+  if (streamId === 'commerce_no_maths') return buildCommerceCrashDays(isClass12, false)
+  return filterScienceDaysByStream(baseDays, streamId, classLevel)
+}
+
+export function getCrashCourseDayByDate(
+  dateIso: string,
+  classLevel?: string | null,
+  stream?: string | null
+): CrashCourseDaySpec | null {
+  return getCrashCourseDays(classLevel, stream).find((d) => d.date === dateIso) || null
 }
 
 function normalizeWords(s: string): string[] {
@@ -679,10 +863,11 @@ const SESSION_PRACTICE_TIMES = ['19:30', '20:00', '20:30', '21:00']
  */
 export function buildCrashCourseTasks(opts: {
   classLevel?: string | null
+  stream?: string | null
   candidates?: ModuleCandidate[]
   existingTasks?: ScheduleTask[]
 }): ScheduleTask[] {
-  const days = getCrashCourseDays(opts.classLevel)
+  const days = getCrashCourseDays(opts.classLevel, opts.stream)
   const candidates = opts.candidates || []
   const doneById = new Map<string, boolean>()
   for (const t of opts.existingTasks || []) {
@@ -784,10 +969,11 @@ export function buildCrashCourseTasks(opts: {
 
 export function ensureCrashCourseInSchedule(
   state: ScheduleState,
-  opts: { classLevel?: string | null; candidates?: ModuleCandidate[] }
+  opts: { classLevel?: string | null; stream?: string | null; candidates?: ModuleCandidate[] }
 ): ScheduleState {
   const mergedTasks = buildCrashCourseTasks({
     classLevel: opts.classLevel,
+    stream: opts.stream,
     candidates: opts.candidates,
     existingTasks: state.tasks,
   })

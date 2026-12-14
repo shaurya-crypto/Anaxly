@@ -1,5 +1,7 @@
 'use client'
 
+export const dynamic = 'force-dynamic'
+
 import React, { useState, useEffect, useRef, useMemo, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
@@ -165,7 +167,6 @@ function SixDigitOtpInput({
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const supabase = createClient()
 
   // State
   const [email, setEmail] = useState('')
@@ -225,6 +226,7 @@ function LoginForm() {
 
   // Redirect if already authenticated
   useEffect(() => {
+    const supabase = createClient()
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (user) {
         supabase
@@ -251,7 +253,7 @@ function LoginForm() {
           })
       }
     })
-  }, [router, supabase])
+  }, [router])
 
   const requirePoliciesAccepted = (): boolean => {
     if (acceptedPolicies) {
@@ -270,6 +272,7 @@ function LoginForm() {
     try {
       setIsLoading(true)
       setErrorMsg(null)
+      const supabase = createClient()
       const siteUrl = window.location.origin
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',

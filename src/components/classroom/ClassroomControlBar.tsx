@@ -83,7 +83,7 @@ function RoundButton({
       } ${className}`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded-md bg-[#3C4043] px-2 py-1 text-[11px] text-white opacity-0 shadow transition-opacity group-hover:opacity-100 md:block">
+      <span className="pointer-events-none absolute -top-10 z-50 hidden whitespace-nowrap rounded-md bg-[#3C4043] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity group-hover:opacity-100 md:block">
         {shortcut ? `${label} · ${shortcut}` : label}
       </span>
     </button>
@@ -181,7 +181,7 @@ export function ClassroomControlBar(props: ClassroomControlBarProps) {
   )
 
   return (
-    <div className="relative flex h-[72px] shrink-0 items-center justify-between gap-2 bg-[#202124] px-3 sm:px-5">
+    <div className="relative z-40 flex h-[72px] shrink-0 items-center justify-between gap-2 bg-[#202124] px-3 sm:px-5">
       {/* Left: clock + title (desktop) */}
       <div className="hidden min-w-0 flex-1 items-center gap-3 text-sm text-[#E8EAED] lg:flex">
         <span className="tabular-nums">{elapsed}</span>

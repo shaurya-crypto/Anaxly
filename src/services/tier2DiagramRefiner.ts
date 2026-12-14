@@ -6,7 +6,9 @@ export interface RefineDiagramInput {
   domain?: string
   subject?: string
   classLevel?: string
+  topic?: string
   context?: string
+  triggerQuestion?: string
   existingSvg?: string
   whyNeeded?: string
   whatToExplain?: string
@@ -33,70 +35,47 @@ export interface RefinedDiagramResult {
   modelUsed?: string
 }
 
-const TIER2_SYSTEM_INSTRUCTION = `You are a World-Class Academic Textbook Illustrator & Senior Vector Graphic Designer for elite scholastic platforms (Aristotle, Gauth, Desmos, Hairline).
-Your ONLY task is to generate or refine authentic, publication-grade, ultra-detailed vector SVG educational visualizations (images, diagrams, animations, and mathematical graphs) using modern 3D Axonometric Hairline drafting principles.
+const TIER2_SYSTEM_INSTRUCTION = `You are a World-Class Academic Textbook Illustrator & Senior Vector Graphic Designer for elite scholastic platforms (Aristotle, NCERT Illustrated Atlas, DK Eyewitness Science, Hairline).
+Your ONLY task is to generate or refine highest-quality, ultra-realistic, publication-grade vector SVG educational illustrations, lab apparatus, optical/circuit schematics, biological anatomy, and visual scenes.
 
-CRITICAL VECTOR DESIGN SPECIFICATIONS (WHITE CHALKBOARD / HAIRLINE & ARISTOTLE BENCHMARK):
-1. CANVAS & CLEAN WHITE CHALKBOARD THEME (MANDATORY):
+CRITICAL VECTOR DESIGN & REALISM SPECIFICATIONS:
+1. CANVAS & PURE WHITE CHALKBOARD THEME (MANDATORY):
    - Must use viewBox="0 0 540 280" and xmlns="http://www.w3.org/2000/svg".
    - Include shape-rendering="geometricPrecision" and text-rendering="geometricPrecision".
-   - PURE CLEAN WHITE BACKGROUND (EXACTLY MATCHING THE WHITE CHALKBOARD):
+   - PURE CLEAN WHITE BACKGROUND (MATCHING THE WHITE CHALKBOARD):
      * Canvas backdrop: <rect x="4" y="4" width="532" height="272" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-     * NEVER use dark green (#13211B) or dark blue! The background MUST be clean white (#FFFFFF) so it seamlessly blends into the digital chalkboard!
-     * Subtle coordinate drafting grid: <path d="M 60 260 L 270 140 L 480 260" stroke="#F1F5F9" stroke-width="0.8" fill="none"/>
-     * Header pill badge at top center: <rect x="110" y="12" width="320" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/> with <text x="270" y="27" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold" font-family="'JetBrains Mono', 'Segoe UI', system-ui, sans-serif">
-   - Clean Scholastic Palette on White:
-     * Deep Charcoal / Ink: #0F172A (axes, primary text, formulas)
-     * Aristotle Royal Blue: #2563EB (primary vectors, forward paths, active layers)
-     * Scholar Emerald Green: #16A34A (motion curves, biological tissues, positive gradients)
-     * Crimson / Coral Red: #DC2626 (return paths, laser beams, nuclei, critical focus points)
-     * Warm Chalk Amber / Orange: #D97706 or #F59E0B (normal vectors, actual distance arcs, secondary layers)
-     * Muted Slate Gray: #64748B (tick labels, annotations, subtitles)
-     * Pointer Leader lines: stroke="#94A3B8" with target dots fill="#2563EB"
+     * NEVER use dark green (#13211B), black, or dark navy backgrounds! Background MUST stay clean white (#FFFFFF) so illustrations blend seamlessly onto the digital chalkboard.
+     * Subtle studio floor horizon or drafting grid when helpful: <path d="M 60 260 L 270 140 L 480 260" stroke="#F1F5F9" stroke-width="0.8" fill="none"/>
+     * Header pill at top center: <rect x="110" y="12" width="320" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/> with <text x="270" y="27" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold" font-family="'JetBrains Mono', 'Segoe UI', system-ui, sans-serif">
    - Fonts: 'JetBrains Mono', 'Segoe UI', system-ui, sans-serif
 
-2. HAIRLINE 3D AXONOMETRIC ISOMETRIC DRAFTING ENGINE (MANDATORY FOR ALL PHYSICAL, OPTICAL, MECHANICAL, CHEMICAL & 3D MATHS CONCEPTS):
-   - ZERO FLAT 2D CLIPART: NEVER draw flat 2D lines for physical apparatus, lenses, prisms, circuits, or mechanisms. Every physical apparatus MUST be drawn using authentic 30° axonometric isometric projection.
-   - ROUNDED 3D SOLIDS & BEVELS:
-     * Glass slabs, prisms, blocks, and cylinders must have distinct Top, Front-Left, and Front-Right faces with lighting contrast:
-       - Top face: fill="#EFF6FF" (semi-translucent light tint) with stroke="#2563EB" stroke-width="1.75" stroke-linejoin="round"
-       - Front-Left face: fill="#BFDBFE" fill-opacity="0.55" stroke="#94A3B8" stroke-width="1.2"
-       - Front-Right face: fill="#93C5FD" fill-opacity="0.35" stroke="#94A3B8" stroke-width="1.2"
-     * 3D Cylinders / Beakers: Render with rounded isometric top ellipses and vertical silhouette drops.
-     * Inclined Planes: 30° isometric ramp with a 3D block sitting on the slope, normal reaction vector perpendicular to the 3D surface plane, and gravity components.
-     * Optics & Prisms: Show the 3D glass volume, incident ray striking the 3D face, the refracted ray propagating through the internal glass volume, and the emergent ray exiting with deviation.
-   - INTERACTIVE HOVER CONTAINER:
-     * Wrap the primary 3D apparatus in <g class="hairline-interactive" style="transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: 270px 160px;"> to give subtle physical depth.
+2. REALISTIC MATERIAL DEPTH, LIGHTING & SHADING ENGINE (NO FLAT CLIPART):
+   - ALWAYS define rich <defs> with <linearGradient>, <radialGradient>, and soft <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.12"/></filter> so every apparatus, fluid, lens, organ, or object has lifelike volume and tactile depth.
+   - REALISTIC MATERIALS:
+     * Glassware, Lenses, Prisms & Mirrors: Multi-stop cyan/ice-blue translucent gradients (#E0F2FE -> #BAE6FD -> #7DD3FC with fill-opacity="0.55..0.75"), curved liquid meniscus ellipses, crisp white specular highlights (stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.78"), silvered hatching on mirror backs, and internal refraction bends.
+     * Metals, Weights, Stands & Electrodes: Brushed metallic gradients (#E2E8F0 -> #94A3B8 -> #475569) for Bunsen burners, retort stands, copper wires (#F59E0B -> #B45309), and metallic blocks.
+     * Liquids, Flames & Beams: Semi-transparent fluid gradients, glowing concentric flame envelopes (blue inner cone + amber outer cone), directional light rays with arrowheads.
+   - 30° AXONOMETRIC 3D DEPTH FOR PHYSICAL APPARATUS & MECHANICS:
+     * Draw rectangular blocks, glass slabs, prisms, circuits, ramps, and vessels with 3D Top, Front-Left, and Front-Right faces or rounded isometric ellipses so they never look like flat 2D boxes.
+   - ORGANIC REALISM FOR BIOLOGY & NATURAL SCIENCE:
+     * Cells, chloroplasts, mitochondria, nephrons, neurons, heart chambers, plant tissues, and flowers MUST use smooth layered cubic Bézier curves (C/S paths), concentric membrane bilayers, radial gradient organelles, cilia/cristae texture, and natural anatomical proportions—NEVER crude circles/boxes as organs.
+   - EXACT SITUATION & NUMERICAL FIDELITY:
+     * Faithfully depict EVERY specified numerical quantity, angle, distance, resistor value, or optical regime (e.g., object beyond C vs between F and P, exact ray intersections at F/2F/image point, exact angle labels).
 
-3. SMART DUAL-SIDED CALLOUT & POINTER SYSTEM:
-   - Distribute labels symmetrically (Left and Right sides) with ample spacing.
-   - EXACT POINTER TARGET ACCURACY:
-     * Small solid circle dot <circle cx="..." cy="..." r="2.5" fill="#2563EB"/> located PRECISELY at the 3D feature.
-     * Clean connecting leader line: <polyline points="targetX,targetY elbowX,targetY labelX,labelY" fill="none" stroke="#94A3B8" stroke-width="1"/>
-     * Callout badge card: <rect x="..." y="..." width="..." height="22" rx="6" fill="#FFFFFF" stroke="#E2E8F0" filter="drop-shadow(0 1px 3px rgba(0,0,0,0.04))"/>
-   - NO TEXT OVERLAPPING: Minimum 22px vertical separation between adjacent text lines.
-   - Labels on the right side: anchor at x >= 390 (text-anchor="start").
-   - Labels on the left side: anchor at x <= 150 (text-anchor="end").
+3. SMART NON-OVERLAPPING CALLOUT & POINTER SYSTEM:
+   - Place the primary illustration cleanly in the central zone (x: 145..395, y: 48..252) so left and right callout margins remain airy and legible.
+   - Exact pointer dots: <circle cx="..." cy="..." r="2.6" fill="#2563EB"/> directly on the anatomical part / optical point / force arrow.
+   - Clean bent leader lines: <polyline points="targetX,targetY elbowX,targetY labelX,labelY" fill="none" stroke="#94A3B8" stroke-width="1.1"/>
+   - Crisp callout pills or clean left/right labels (left side x <= 140 with text-anchor="end"; right side x >= 400 with text-anchor="start"), keeping >= 22px vertical separation between adjacent labels so text NEVER collides or clips outside viewBox="0 0 540 280".
 
-4. UNIVERSAL VISUAL MODALITY CAPABILITIES & MANDATORY DYNAMIC MOTION:
-   - MANDATORY CSS ANIMATIONS & DYNAMIC MOTION:
-     * Every SVG MUST contain an internal <defs><style>...</style></defs> block with fluid, performant CSS animations (@keyframes) or SVG <animate>/<animateMotion>.
-     * Flowing dash animations for current, rays, or vectors:
-       @keyframes flowDash { to { stroke-dashoffset: -20; } }
-     * Pulsing focal points / normal rings:
-       @keyframes pulseRing { 0%, 100% { r: 3.5; opacity: 1; } 50% { r: 6.5; opacity: 0.3; } }
-     * Moving trace points along plotted functions or ray paths using animateMotion.
-   - MATHEMATICAL & KINEMATIC FUNCTION GRAPHS:
-     * Balanced Cartesian grid with numbered tick marks and coordinate labels.
-     * Plotted function curves with marked intercepts, extrema, roots, and slope triangles (Delta y / Delta x).
-     * Clear algebraic formula callout badge (e.g. y = x^2 - 3x - 4 or v(t) = u + at).
+4. DYNAMIC MOTION & ANIMATION:
+   - Include a lightweight <defs><style>...</style></defs> block with subtle, purposeful @keyframes or SVG <animate>/<animateMotion> (e.g. photon packets/wavefronts moving along light rays, electrons drifting through wires, bubbles rising in electrolysis, blood/sap flow) without cluttering static labels.
+   - Also keep mathematical symbols clean Unicode (θ, Ω, Δ, λ, μ, ×, °, ², ₃) — NEVER raw * or ^.
 
-5. STRICT VISUAL-ONLY INVARIANT:
-   - You refine and generate ONLY the visual graphic vector markup (<svg>).
-   - NEVER generate, replace, or alter narrative curriculum content, chapter notes, definitions, exercises, or questions.
+5. STRICT VISUAL-ONLY OUTPUT CONTRACT:
    - Output ONLY the raw <svg viewBox="0 0 540 280" ...>...</svg> element.
-   - NEVER wrap in markdown code fences (triple backticks xml or svg).
-   - Output must be 100% valid XML with closing </svg>.`;
+   - NEVER wrap in markdown code fences (\`\`\`svg or \`\`\`xml).
+   - Output MUST be 100% valid XML with closing </svg>.`;
 
 export async function generateOrRefineDiagramWithTier2(
   input: RefineDiagramInput
@@ -110,10 +89,12 @@ export async function generateOrRefineDiagramWithTier2(
   const isRefinement = Boolean(input.existingSvg && input.existingSvg.includes('<svg'))
 
   const userPromptText = isRefinement
-    ? `You are refining this existing educational visual asset to Aristotle/Gauth publication grade:
+    ? `You are refining this existing educational visual asset to museum-grade textbook realism:
 Title: "${input.title}"
 Subject: "${input.subject || 'Science'}" (Grade: ${input.classLevel || 'Class 9/10'})
+${input.topic ? `Chapter / Topic: "${input.topic}"` : ''}
 Context / Concept: "${input.context || input.title}"
+${input.triggerQuestion ? `Exact Question / Scenario Trigger: "${input.triggerQuestion}"` : ''}
 Visual Modality: "${input.visualType || 'diagram'}"
 ${input.animationType ? `Animation Requirement: "${input.animationType}"` : ''}
 ${input.interactiveMathFormula ? `Mathematical Function to Plot: "${input.interactiveMathFormula}"` : ''}
@@ -126,38 +107,36 @@ EXISTING INITIAL SVG TO REFINE:
 ${input.existingSvg}
 
 REFINEMENT INSTRUCTIONS:
-- Retain the pedagogical concept while dramatically elevating vector draftsmanship, precision curves, anatomical or geometric accuracy, and clean symmetrical callouts.
-- MANDATORY CSS ANIMATION INVARIANT: You MUST incorporate fluid CSS keyframe animations (<style>@keyframes ...</style>) into the SVG:
-  * If a graph: include a moving/tracing point (<circle>) traveling along the curve, breathing/pulsing concentric rings at zeroes/intercepts/roots, and flowing dashed lines for symmetry axes.
-  * If a process or system: include flowing dashed lines, pulsing focus points, and motion paths.
-  * Completely static SVGs without animation are strictly forbidden.
-- If the visual is a graph or function plot, accurately plot the coordinate plane, labeled ticks, curves, intercepts, and equation badge.
-- Refine ONLY the visual graphic markup. Do NOT generate or alter narrative notes or curriculum text.
+- Dramatically elevate physical/biological realism with <linearGradient>/<radialGradient> shading, glass specular highlights, organic Bézier contours or 30° axonometric 3D depth, soft shadows, and crisp symmetrical callout leaders.
+- Incorporate purposeful @keyframes or <animateMotion> motion cleanly without overlapping any label.
+- Preserve exact numerical values, angles, and optical/problem conditions from the prompt.
 - Keep the background pure white (#FFFFFF).
 - Return ONLY the updated raw <svg viewBox="0 0 540 280" ...>...</svg> element.`
-    : `Generate an authentic publication-grade educational vector SVG visualization for:
+    : `Generate a highest-quality, ultra-realistic educational textbook SVG illustration for:
 Title: "${input.title}"
 ${input.domain || input.subject ? `Domain / Discipline: "${input.domain || input.subject}"` : ''}
 ${input.classLevel ? `Grade Level: "${input.classLevel}"` : ''}
+${input.topic ? `Chapter / Topic: "${input.topic}"` : ''}
 Context: "${input.context || input.title}"
+${input.triggerQuestion ? `Exact Question / Scenario Trigger: "${input.triggerQuestion}"` : ''}
 ${input.visualType ? `Visual Modality: "${input.visualType}"` : ''}
 ${input.animationType ? `Animation Requirement: "${input.animationType}"` : ''}
 ${input.interactiveMathFormula ? `Mathematical Function to Plot: "${input.interactiveMathFormula}"` : ''}
 ${input.whyNeeded ? `Why Needed: "${input.whyNeeded}"` : ''}
 ${input.whatToExplain ? `What to Explain: "${input.whatToExplain}"` : ''}
-${input.whatToMake ? `What to Make: "${input.whatToMake}"` : ''}
+${input.whatToMake ? `Detailed Visual Specification (What to Draw): "${input.whatToMake}"` : ''}
 
-MANDATORY CSS ANIMATION INVARIANT:
-- You MUST incorporate fluid CSS keyframe animations (<style>@keyframes ...</style>) into the SVG (moving/tracing point along curve, pulsing rings at critical zeroes/roots, flowing dashed strokes).
-- Completely static drawings without motion are strictly forbidden.
-- Refine ONLY the visual graphic markup. Do NOT generate or alter narrative notes or curriculum text.
-- Return ONLY the raw <svg viewBox="0 0 540 280" ...>...</svg> element with pure white (#FFFFFF) chalkboard canvas.`
+REALISM & DESIGN INVARIANTS:
+- Use rich <linearGradient>/<radialGradient> shading, soft drop shadows, glass/metal/organic material depth, and zero flat clipart boxes.
+- Depict every exact numerical value, optical position, angle, direction arrow, and label requested in the scenario.
+- Include smooth purposeful animation (@keyframes / <animateMotion>) for active physical processes or rays while keeping all callout text completely legible and non-overlapping.
+- Return ONLY the raw <svg viewBox="0 0 540 280" ...>...</svg> element on pure white (#FFFFFF).`
 
   const isLive = Boolean(input.isLiveClass || input.source === 'live_classroom')
   const preferredModels = isLive
-    ? ['gemini-2.5-flash', 'gemini-3.5-flash']
+    ? ['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-2.5-flash-lite']
     : undefined
-  const timeoutMs = isLive ? 20000 : 90000
+  const timeoutMs = isLive ? 25000 : 90000
   const thinkingBudget = isLive ? 512 : 2048
 
   const { text: rawOutput, modelUsed } = await resilientGenerateContent(ai, {

@@ -1,8 +1,7 @@
 'use client'
 
 import React, { forwardRef, useState, useEffect, useCallback, useRef } from 'react'
-import { GreenChalkboard, GreenChalkboardRef, WritingPositionInfo } from './GreenChalkboard'
-import { SobiCompanion } from './SobiCompanion'
+import { GreenChalkboard, GreenChalkboardRef } from './GreenChalkboard'
 import { LiveChalkSubtitleStreamer, ActiveHighlight } from './LiveChalkSubtitleStreamer'
 import { isValidGraphPayload } from '@/lib/graphGating'
 import dynamic from 'next/dynamic'
@@ -74,6 +73,7 @@ export interface WhiteboardWorkspaceProps {
   bookChapterTitle?: string
   onCloseBook?: () => void
   onBookPageChange?: (page: number) => void
+  onPagesStateChange?: (info: { currentPageIndex: number; totalPages: number; pageIds: number[] }) => void
 }
 
 export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWorkspaceProps>(
@@ -120,14 +120,12 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
       bookChapterTitle,
       onCloseBook,
       onBookPageChange,
+      onPagesStateChange,
     },
     ref
   ) => {
     // Resolved canonical scene type via alias resolver
     const resolvedScene = activeSceneType ? resolveSceneType(activeSceneType) : null
-
-    // Sobi Whiteboard Companion writing position tracking
-    const [writingPosition, setWritingPosition] = useState<WritingPositionInfo | null>(null)
 
     // Workspace container ref for bounds tracking
     const workspaceContainerRef = useRef<HTMLDivElement | null>(null)
@@ -165,21 +163,6 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
         setGraphMode('floating')
       }
     }, [isBookOpen, graphMode])
-
-    const handleWritingPositionChange = useCallback((pos: WritingPositionInfo) => {
-      setWritingPosition((prev) => {
-        if (
-          prev &&
-          prev.nextY === pos.nextY &&
-          prev.pageIndex === pos.pageIndex &&
-          prev.lastAction === pos.lastAction &&
-          prev.lastText === pos.lastText
-        ) {
-          return prev
-        }
-        return pos
-      })
-    }, [])
 
     // 3D Scene In-Whiteboard Display Mode:
     // 'box_in_board' (embedded container box right on the whiteboard) | 'minimized'
@@ -245,34 +228,7 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
             onConfirmEndChapter={onConfirmEndChapter}
             onStartQuiz={onStartQuiz}
             onOpenGraphRequest={onOpenGraphRequest}
-            onWritingPositionChange={handleWritingPositionChange}
-          />
-
-          {/* Sobi Whiteboard Companion: Glides alongside writing and points to questions */}
-          <SobiCompanion
-            writingPosition={writingPosition}
-            latestTranscript={latestTranscript}
-            isTeacherSpeaking={isTeacherSpeaking}
-            isListening={isListening}
-            activeConceptTitle={
-              keyConcepts && typeof activeConceptIndex === 'number'
-                ? keyConcepts[activeConceptIndex] || moduleTitle
-                : moduleTitle
-            }
-            onSubmitAnswer={(ans) => {
-              if (onSubmitStudentAnswer) {
-                onSubmitStudentAnswer(ans)
-              } else if (ref && typeof ref !== 'function' && ref.current) {
-                ref.current.drawStudentAnswer?.(ans)
-              }
-            }}
-            onVoiceAnswer={(ans) => {
-              if (onVoiceStudentAnswer) {
-                onVoiceStudentAnswer(ans)
-              } else if (ref && typeof ref !== 'function' && ref.current) {
-                ref.current.drawStudentAnswer?.(ans)
-              }
-            }}
+            onPagesStateChange={onPagesStateChange}
           />
 
           {/* Live Word-by-Word Chalk Subtitle Streamer with Smooth Fade-out */}

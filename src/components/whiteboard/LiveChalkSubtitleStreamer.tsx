@@ -120,7 +120,7 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
             transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
           }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-25 max-w-[90vw] sm:max-w-[560px] pointer-events-none select-none"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 max-w-[90vw] sm:max-w-[560px] pointer-events-none select-none"
         >
           <div className="px-4 py-2 rounded-2xl bg-white/94 backdrop-blur-xl border border-[#E5E3DB] shadow-[0_12px_32px_rgba(23,24,23,0.1)] flex items-center gap-2.5">
             <span className="p-1 rounded-lg bg-[#255D88]/10 text-[#255D88] shrink-0">

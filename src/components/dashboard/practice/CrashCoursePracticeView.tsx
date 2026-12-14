@@ -32,6 +32,7 @@ interface CurriculumLite {
 interface CrashCoursePracticeViewProps {
   userId: string
   classLevel?: string | null
+  stream?: string | null
   studyPlan?: StudyPlanData | null
   candidates: ModuleCandidate[]
   curriculums: CurriculumLite[]
@@ -111,6 +112,7 @@ function shortDate(iso: string) {
 export function CrashCoursePracticeView({
   userId,
   classLevel = 'Class 9',
+  stream = null,
   studyPlan,
   candidates,
   curriculums,
@@ -121,17 +123,17 @@ export function CrashCoursePracticeView({
   const [showCompletedSets, setShowCompletedSets] = useState(false)
   const [schedule, setSchedule] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, studyPlan?.target_exam_date || null)
-    return ensureCrashCourseInSchedule(base, { classLevel, candidates })
+    return ensureCrashCourseInSchedule(base, { classLevel, stream, candidates })
   })
 
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, studyPlan?.target_exam_date || null)
-    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, candidates })
+    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, stream, candidates })
     setSchedule(enriched)
     return subscribeSchedule(userId, (next) => {
-      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, candidates }))
+      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, stream, candidates }))
     })
-  }, [userId, studyPlan, classLevel, candidates])
+  }, [userId, studyPlan, classLevel, stream, candidates])
 
   const toggleTaskDone = (taskId: string) => {
     const next = saveSchedule(userId, {
@@ -141,7 +143,7 @@ export function CrashCoursePracticeView({
     setSchedule(next)
   }
 
-  const crashDays = useMemo(() => getCrashCourseDays(classLevel), [classLevel])
+  const crashDays = useMemo(() => getCrashCourseDays(classLevel, stream), [classLevel, stream])
   const dayNumByDate = useMemo(() => {
     const m = new Map<string, number>()
     crashDays.forEach((d) => m.set(d.date, d.dayNumber))

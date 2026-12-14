@@ -57,6 +57,7 @@ interface ToolWorkspaceClientProps {
   toolSlug: CanonicalToolSlug
   generatedId?: string | null
   classLevel?: string | null
+  stream?: string | null
   initialTokenBalance?: number | null
   chapterOptions: ToolChapterOption[]
   initialQuery?: Record<string, string | undefined>
@@ -80,9 +81,10 @@ function subjectsCompatible(dbSubject: string, schedSubject: string): boolean {
 
 function buildCrashCourseChapterCatalog(
   classLevel: string,
-  dbOptions: ToolChapterOption[]
+  dbOptions: ToolChapterOption[],
+  stream?: string | null
 ): ToolChapterOption[] {
-  const days = getCrashCourseDays(classLevel)
+  const days = getCrashCourseDays(classLevel, stream)
   const seen = new Set<string>()
   const usedIds = new Set<string>()
   const list: ToolChapterOption[] = []
@@ -148,6 +150,7 @@ export function ToolWorkspaceClient({
   toolSlug,
   generatedId = null,
   classLevel = 'Class 9',
+  stream = null,
   initialTokenBalance = null,
   chapterOptions: rawChapterOptions,
   initialQuery = {},
@@ -156,18 +159,18 @@ export function ToolWorkspaceClient({
   const prefersReducedMotion = useReducedMotion()
   const tool = getToolDefinition(toolSlug)!
   const toolPricing = getToolTokenPricing(toolSlug)
-  const mockScopeOptions = useMemo(() => buildMockScopeOptions(classLevel), [classLevel])
+  const mockScopeOptions = useMemo(() => buildMockScopeOptions(classLevel, stream), [classLevel, stream])
   const [mockScope, setMockScope] = useState<string>(() => {
     const day = initialQuery.day
-      ? getCrashCourseDays(classLevel).find((d) => String(d.dayNumber) === initialQuery.day)
+      ? getCrashCourseDays(classLevel, stream).find((d) => String(d.dayNumber) === initialQuery.day)
       : null
     const match = day ? mockScopeOptions.find((o) => o.dayNumber === day.dayNumber) : null
     return (match || mockScopeOptions[0]).scope
   })
 
   const chapters = useMemo(
-    () => buildCrashCourseChapterCatalog(classLevel || 'Class 9', rawChapterOptions),
-    [classLevel, rawChapterOptions]
+    () => buildCrashCourseChapterCatalog(classLevel || 'Class 9', rawChapterOptions, stream),
+    [classLevel, rawChapterOptions, stream]
   )
   const subjects = useMemo(
     () => Array.from(new Set(chapters.map((c) => c.subject))),
@@ -468,9 +471,7 @@ export function ToolWorkspaceClient({
       pyqQuestion?: string | null
     }) => {
       const targetModId = extra?.moduleId !== undefined ? extra.moduleId : activeChapter?.moduleId
-      const base = targetModId
-        ? `/dashboard/${userId}/class/${targetModId}`
-        : `/dashboard/${userId}/class`
+      const base = `/dashboard/${userId}/class/${targetModId || 'tool-session'}`
       const sp = new URLSearchParams()
       sp.set('tool', toolSlug)
       const resolvedArtId = extra?.artifactId !== undefined ? extra.artifactId : activeArtifactId
@@ -577,8 +578,8 @@ export function ToolWorkspaceClient({
                 />
               )}
             </Link>
-            {/* Sketch pad & coming soon tools do not show Explain live */}
-            {toolSlug === 'sketch-pad' || tool.comingSoon ? null : (
+            {/* Exam & sketch/coming-soon tools do not show header Explain live */}
+            {toolSlug === 'sketch-pad' || toolSlug === 'practice-paper' || toolSlug === 'mock-test' || tool.comingSoon ? null : (
               <Link
                 href={buildLiveTutorHref()}
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
@@ -1089,8 +1090,8 @@ export function ToolWorkspaceClient({
  * ============================================================================ */
 type MockScopeOption = { scope: string; label: string; detail: string; dayNumber?: number }
 
-function buildMockScopeOptions(classLevel?: string | null): MockScopeOption[] {
-  const mocks = getCrashCourseDays(classLevel || 'Class 9').filter((d) => d.type === 'mock')
+function buildMockScopeOptions(classLevel?: string | null, stream?: string | null): MockScopeOption[] {
+  const mocks = getCrashCourseDays(classLevel || 'Class 9', stream).filter((d) => d.type === 'mock')
   return [
     {
       scope: 'Full 45-Day Crash Course Syllabus',
@@ -1452,9 +1453,7 @@ ${mermaidSource}`
   if (artifactId) fcQuery.set('artifactId', artifactId)
   if (data?.chapterTitle) fcQuery.set('topic', data.chapterTitle)
   if (subject) fcQuery.set('subject', subject)
-  const teachHref = moduleId
-    ? `/dashboard/${userId}/class/${moduleId}?${fcQuery.toString()}`
-    : `/dashboard/${userId}/class?${fcQuery.toString()}`
+  const teachHref = `/dashboard/${userId}/class/${moduleId || 'flowchart-session'}?${fcQuery.toString()}`
 
   if (loading) {
     return (
@@ -2585,7 +2584,7 @@ function SketchPadStudio({
 
       const href = onBuildLiveHref
         ? onBuildLiveHref({ artifactId: id, topic: topicLabel, preset: paper })
-        : `/dashboard/${userId}/class?tool=sketch-pad&artifactId=${encodeURIComponent(id)}&topic=${encodeURIComponent(topicLabel)}&subject=${encodeURIComponent(sketchSubject)}&preset=${encodeURIComponent(paper)}`
+        : `/dashboard/${userId}/class/sketch-session?tool=sketch-pad&artifactId=${encodeURIComponent(id)}&topic=${encodeURIComponent(topicLabel)}&subject=${encodeURIComponent(sketchSubject)}&preset=${encodeURIComponent(paper)}`
       router.push(href)
     } catch (err: any) {
       setLaunchError(err?.message || 'Unable to launch live explanation right now.')
@@ -2867,9 +2866,7 @@ function LastMinuteRevisionStudio({
   if (artifactId) revParams.set('artifactId', artifactId)
   if (data.chapterTitle) revParams.set('topic', data.chapterTitle)
   if (subject) revParams.set('subject', subject)
-  const voiceRevisionHref = moduleId
-    ? `/dashboard/${userId}/class/${moduleId}?${revParams.toString()}`
-    : `/dashboard/${userId}/class?${revParams.toString()}`
+  const voiceRevisionHref = `/dashboard/${userId}/class/${moduleId || 'revision-session'}?${revParams.toString()}`
 
   return (
     <div className="space-y-6">

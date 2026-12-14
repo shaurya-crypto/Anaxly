@@ -171,13 +171,27 @@ export function useGeminiLive() {
       typeof window !== "undefined"
         ? window.location.pathname.match(/\/class\/([^/?#]+)/)?.[1] || ""
         : "";
-    const sessionUrl = routeModuleId
-      ? `/api/session?moduleId=${encodeURIComponent(routeModuleId)}`
+    const routeToolSlug =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("tool")?.trim() || ""
+        : "";
+    const sessionParams = new URLSearchParams();
+    if (routeModuleId) sessionParams.set("moduleId", routeModuleId);
+    if (routeToolSlug) sessionParams.set("tool", routeToolSlug);
+    const sessionUrl = sessionParams.toString()
+      ? `/api/session?${sessionParams.toString()}`
       : "/api/session";
     const res = await fetch(sessionUrl);
     if (!res.ok) {
       const errJson = await res.json().catch(() => ({}));
-      throw new Error(errJson.error || "Failed to initialize live session configuration");
+      const err: Error & { nonRetriable?: boolean; reason?: string } = new Error(
+        errJson.error || "Failed to initialize live session configuration"
+      );
+      if (res.status === 401 || res.status === 403) {
+        err.nonRetriable = true;
+        err.reason = errJson.reason;
+      }
+      throw err;
     }
     const config = await res.json();
     tokenCacheRef.current = {

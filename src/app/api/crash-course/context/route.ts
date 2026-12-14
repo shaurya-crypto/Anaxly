@@ -177,6 +177,12 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { data: userProf } = await supabase
+      .from('profiles')
+      .select('stream, strong_subjects')
+      .eq('id', user.id)
+      .maybeSingle()
+
     const url = new URL(req.url)
     const classLevel = url.searchParams.get('classLevel')?.trim() || 'Class 9'
     const subject = url.searchParams.get('subject')?.trim() || 'Mathematics'
@@ -185,7 +191,7 @@ export async function GET(req: Request) {
     const dayRaw = url.searchParams.get('day')
     const dayNum = dayRaw ? Number(dayRaw) : null
 
-    const days = getCrashCourseDays(classLevel)
+    const days = getCrashCourseDays(classLevel, userProf?.stream || null)
     const daySpec =
       (dayNum && Number.isFinite(dayNum) ? days.find((d) => d.dayNumber === dayNum) : null) || null
 

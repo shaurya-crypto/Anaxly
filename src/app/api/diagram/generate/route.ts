@@ -1,12 +1,21 @@
 import { NextResponse } from 'next/server'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 import { generateOrRefineDiagramWithTier2 } from '@/services/tier2DiagramRefiner'
+import {
+  findMatchingSvgInVectorDb,
+  isUuid,
+  normalizeClassLevel,
+  normalizeSubject,
+  saveGeneratedSvgToVectorDb,
+  validateAndSanitizeSvg,
+  type SvgSituationInput,
+} from '@/services/svgVectorCache'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { createClient } from '@/utils/supabase/server'
 import { isRequestAuthorizedAdmin } from '@/lib/adminAuth'
 import { getCachedSyllabusModule, invalidateModuleCache } from '@/lib/cache/dataCache'
 
-// In-memory LRU cache for generated SVGs to conserve API tokens and render instantly
+// In-memory LRU cache and concurrent single-flight dedupe for generated SVGs
 const svgCache = new Map<
   string,
   {
@@ -24,8 +33,10 @@ const svgCache = new Map<
     tier2_refined_at?: string
     timestamp: number
     modelUsed?: string
+    vectorId?: string
   }
 >()
+const inFlightGenerations = new Map<string, Promise<any>>()
 
 export async function POST(req: Request) {
   try {
@@ -54,6 +65,10 @@ export async function POST(req: Request) {
       domain = '',
       subject = '',
       classLevel = '',
+      topic = '',
+      moduleName = '',
+      questionContext = '',
+      classElapsedSeconds = 0,
       context = '',
       prompt = '',
       existingSvg = '',
@@ -71,8 +86,12 @@ export async function POST(req: Request) {
       source = '',
     } = body
 
-    // Dynamically resolve classLevel and subject from cached module/curriculum if not provided
-    if (moduleId && (!classLevel || !subject)) {
+    if (!rawTitle && !context && !prompt && !conceptTitle && !whatToMake) {
+      return NextResponse.json({ error: 'Diagram title or context is required' }, { status: 400 })
+    }
+
+    // Dynamically resolve module metadata from cached syllabus module when UUID is valid
+    if (isUuid(moduleId) && (!classLevel || !subject || !moduleName || !topic)) {
       try {
         const adminSupabase = createAdminClient()
         const modInfo = await getCachedSyllabusModule(adminSupabase, moduleId)
@@ -85,6 +104,12 @@ export async function POST(req: Request) {
           if (!subject) {
             subject = curr?.category || ''
           }
+          if (!moduleName) {
+            moduleName = modInfo.title || ''
+          }
+          if (!topic) {
+            topic = curr?.title || modInfo.title || ''
+          }
         }
       } catch (e) {
         console.warn('[Diagram Generate API] Warning resolving module metadata:', e)
@@ -95,56 +120,170 @@ export async function POST(req: Request) {
       ? rawTitle
       : (conceptTitle || rawTitle || 'Scientific Diagram')
 
+    const cTitle = String(conceptTitle || title).trim()
+    const effectiveWhat = String(whatToMake || context || prompt || title).trim()
+    const effectiveQuestion = String(questionContext || '').trim()
+    const normClass = normalizeClassLevel(classLevel)
+    const normSubj = normalizeSubject(subject || domain)
+
+    const situationInput: SvgSituationInput = {
+      moduleId: isUuid(moduleId) ? moduleId : null,
+      moduleName: String(moduleName || '').trim(),
+      classLevel: normClass,
+      subject: normSubj,
+      topic: String(topic || '').trim(),
+      conceptName: cTitle,
+      conceptIndex: typeof conceptIndex === 'number' ? conceptIndex : null,
+      title,
+      whatIsShown: effectiveWhat,
+      triggerQuestion: effectiveQuestion,
+      whatToExplain: String(whatToExplain || '').trim(),
+      classElapsedSeconds: typeof classElapsedSeconds === 'number' ? classElapsedSeconds : 0,
+    }
+
     const isLive = Boolean(isLiveClass || source === 'live_classroom')
-    const cacheKey = `${(conceptTitle || title).toLowerCase().trim()}|${title.toLowerCase().trim()}|${(subject || domain).toLowerCase().trim()}|${classLevel.toLowerCase().trim()}|${visualType.toLowerCase().trim()}|${Boolean(existingSvg)}`
-    const cached = svgCache.get(cacheKey)
+    const memKey = `${cTitle.toLowerCase()}|${title.toLowerCase()}|${effectiveWhat.toLowerCase().slice(0, 140)}|${effectiveQuestion.toLowerCase().slice(0, 100)}|${normSubj.toLowerCase()}|${normClass.toLowerCase()}|${Boolean(existingSvg)}`
+    const cached = svgCache.get(memKey)
 
     let result: any = null
+    let cacheHit = false
+    let cacheSource: string = 'generated'
+    let vectorSimilarity: number | undefined
+    let vectorId: string | undefined
+
     if (!existingSvg && cached && Date.now() - cached.timestamp < 1000 * 60 * 60) {
       result = cached
+      cacheHit = true
+      cacheSource = 'memory'
+      vectorId = cached.vectorId
+    } else if (!existingSvg) {
+      // Single-flight deduplication so parallel identical tool calls never double-generate
+      let pending = inFlightGenerations.get(memKey)
+      if (!pending) {
+        pending = (async () => {
+          // 1. Check Supabase pgvector exact-situation cache first
+          const vectorMatch = await findMatchingSvgInVectorDb(situationInput)
+          if (vectorMatch.hit && vectorMatch.row) {
+            return {
+              svg: vectorMatch.row.svg_markup,
+              title: vectorMatch.row.diagram_title || title,
+              concept_title: vectorMatch.row.concept_name || cTitle,
+              diagram_title: vectorMatch.row.diagram_title || title,
+              caption: vectorMatch.row.what_to_explain || vectorMatch.row.diagram_title || title,
+              why_needed: whyNeeded || `Pedagogical visual grounding for ${cTitle}.`,
+              what_to_explain: vectorMatch.row.what_to_explain || whatToExplain || '',
+              what_to_make: vectorMatch.row.what_is_shown || effectiveWhat,
+              visual_type: visualType || 'diagram',
+              interactive_math_formula: interactiveMathFormula || '',
+              refined_by_tier2: true,
+              tier2_refined_at: new Date().toISOString(),
+              modelUsed: vectorMatch.row.model_used || 'pgvector-cache',
+              cacheHit: true,
+              cacheSource: vectorMatch.matchType || 'vector',
+              similarity: vectorMatch.similarity,
+              vectorId: vectorMatch.row.id,
+            }
+          }
+
+          // 2. Cache miss -> Generate highest-quality realistic SVG with Gemini
+          const generated = await generateOrRefineDiagramWithTier2({
+            title,
+            domain,
+            subject: normSubj || subject,
+            classLevel: normClass || classLevel,
+            topic: situationInput.topic || '',
+            context: context || prompt || title,
+            triggerQuestion: effectiveQuestion,
+            existingSvg,
+            refinementPrompt,
+            whyNeeded,
+            whatToExplain,
+            whatToMake: effectiveWhat,
+            visualType,
+            animationType,
+            interactiveMathFormula,
+            isLiveClass: isLive,
+            source: isLive ? 'live_classroom' : source,
+          })
+
+          const sanitized = validateAndSanitizeSvg(generated.svg)
+          const cleanSvg = sanitized.valid ? sanitized.cleanSvg : generated.svg
+
+          // 3. Persist new SVG into pgvector cache (reusing query embedding from lookup!)
+          let savedId: string | undefined
+          if (sanitized.valid) {
+            const saved = await saveGeneratedSvgToVectorDb({
+              input: situationInput,
+              svgMarkup: cleanSvg,
+              modelUsed: generated.modelUsed,
+              embedding: vectorMatch.embedding,
+              canonicalHash: vectorMatch.canonicalHash,
+              queryTokens: vectorMatch.queryTokens,
+            })
+            savedId = saved.id
+          }
+
+          return {
+            ...generated,
+            svg: cleanSvg,
+            cacheHit: false,
+            cacheSource: 'generated',
+            vectorId: savedId,
+          }
+        })()
+        inFlightGenerations.set(memKey, pending)
+        pending.finally(() => inFlightGenerations.delete(memKey))
+      }
+
+      result = await pending
+      cacheHit = Boolean(result.cacheHit)
+      cacheSource = result.cacheSource || 'generated'
+      vectorSimilarity = result.similarity
+      vectorId = result.vectorId
+
+      svgCache.set(memKey, {
+        svg: result.svg,
+        title: result.title || title,
+        concept_title: result.concept_title || cTitle,
+        diagram_title: result.diagram_title || result.title || title,
+        caption: result.caption || result.title || title,
+        why_needed: result.why_needed || whyNeeded || '',
+        what_to_explain: result.what_to_explain || whatToExplain || '',
+        what_to_make: result.what_to_make || effectiveWhat,
+        visual_type: result.visual_type || visualType || 'diagram',
+        interactive_math_formula: result.interactive_math_formula || interactiveMathFormula || '',
+        refined_by_tier2: true,
+        tier2_refined_at: result.tier2_refined_at,
+        timestamp: Date.now(),
+        modelUsed: result.modelUsed,
+        vectorId,
+      })
+      if (svgCache.size > 100) {
+        const oldestKey = svgCache.keys().next().value
+        if (oldestKey) svgCache.delete(oldestKey)
+      }
     } else {
       result = await generateOrRefineDiagramWithTier2({
         title,
         domain,
-        subject,
-        classLevel,
+        subject: normSubj || subject,
+        classLevel: normClass || classLevel,
+        topic: situationInput.topic || '',
         context: context || prompt || title,
+        triggerQuestion: effectiveQuestion,
         existingSvg,
         refinementPrompt,
         whyNeeded,
         whatToExplain,
-        whatToMake,
+        whatToMake: effectiveWhat,
         visualType,
         animationType,
         interactiveMathFormula,
         isLiveClass: isLive,
         source: isLive ? 'live_classroom' : source,
       })
-
-      // Cache the freshly generated result
-      svgCache.set(cacheKey, {
-        svg: result.svg,
-        title: result.title,
-        concept_title: conceptTitle || title,
-        diagram_title: result.title || title,
-        caption: result.caption,
-        why_needed: result.why_needed,
-        what_to_explain: result.what_to_explain,
-        what_to_make: result.what_to_make,
-        visual_type: result.visual_type,
-        interactive_math_formula: result.interactive_math_formula,
-        refined_by_tier2: result.refined_by_tier2,
-        tier2_refined_at: result.tier2_refined_at,
-        timestamp: Date.now(),
-        modelUsed: result.modelUsed,
-      })
-      if (svgCache.size > 100) {
-        const oldestKey = svgCache.keys().next().value
-        if (oldestKey) svgCache.delete(oldestKey)
-      }
     }
 
-    const cTitle = conceptTitle || title
     const dTitle = result.title || title
     const refinedAt = result.tier2_refined_at || new Date().toISOString()
 
@@ -153,7 +292,7 @@ export async function POST(req: Request) {
       diagram_title: dTitle,
       svg: result.svg,
       diagram_svg: result.svg,
-      what_to_make: result.what_to_make || whatToMake || '',
+      what_to_make: result.what_to_make || effectiveWhat || '',
       what_to_explain: result.what_to_explain || whatToExplain || '',
       why_needed: result.why_needed || whyNeeded || `Pedagogical visual grounding for ${cTitle}.`,
       visual_type: result.visual_type || visualType || 'diagram',
@@ -162,8 +301,8 @@ export async function POST(req: Request) {
       tier2_refined_at: refinedAt,
     }
 
-    // Fully detailed persistence into syllabus_modules when moduleId is provided
-    if (moduleId) {
+    // Persist into syllabus_modules when moduleId is a valid UUID
+    if (isUuid(moduleId)) {
       try {
         const adminSupabase = createAdminClient()
         const { data: mod, error: fetchErr } = await adminSupabase
@@ -262,6 +401,10 @@ export async function POST(req: Request) {
       tier2_refined_at: refinedAt,
       timestamp: Date.now(),
       modelUsed: result.modelUsed,
+      cacheHit,
+      cacheSource,
+      similarity: vectorSimilarity,
+      vectorId,
       moduleId,
       conceptIndex,
     }

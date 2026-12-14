@@ -1,5 +1,7 @@
 'use client'
 
+export const dynamic = 'force-dynamic'
+
 import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'motion/react'
@@ -8,6 +10,8 @@ import { SobiVectorBot } from '@/components/mascot/SobiVectorBot'
 import { completeOnboardingAction, Phase4OnboardingData } from './actions'
 import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
+import { AnimatedSelect } from '@/components/ui/AnimatedSelect'
+import { SENIOR_SECONDARY_STREAMS, isSeniorSecondaryClass, getStreamOption } from '@/lib/streams'
 import {
   ArrowLeft,
   ArrowRight,
@@ -149,13 +153,13 @@ const QUESTIONS: QuestionConfig[] = [
 
 export default function OnboardingPage() {
   const router = useRouter()
-  const supabase = createClient()
 
   // Form State
   const [currentStep, setCurrentStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, any>>({
     fullName: '',
     classLevel: 'Class 10',
+    stream: '',
     targetBoard: 'CBSE',
     preferredLanguage: 'English',
     learningPace: 'steady_and_balanced',
@@ -207,6 +211,7 @@ export default function OnboardingPage() {
 
     async function loadIngestedClasses() {
       try {
+        const supabase = createClient()
         const { data, error } = await supabase
           .from('curriculums')
           .select('class_level')
@@ -241,10 +246,11 @@ export default function OnboardingPage() {
       }
     }
     loadWaitlistEntitlement().then(loadIngestedClasses)
-  }, [supabase])
+  }, [])
 
   // Pre-populate name if user metadata exists
   useEffect(() => {
+    const supabase = createClient()
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (user?.user_metadata?.full_name && !answers.fullName) {
         setAnswers((prev) => ({
@@ -254,7 +260,7 @@ export default function OnboardingPage() {
         setTextInputValue(user.user_metadata.full_name)
       }
     })
-  }, [supabase])
+  }, [])
 
   // Sync text input value on step change
   useEffect(() => {
@@ -368,14 +374,32 @@ export default function OnboardingPage() {
       setClassWarningMessage(null)
     }
 
+    if (currentQ.id === 'classLevel' && typeof valueToSave === 'string') {
+      const needsStream = isSeniorSecondaryClass(valueToSave)
+      if (needsStream && !answers.stream) {
+        setAnswers((prev) => ({ ...prev, classLevel: valueToSave }))
+        setClassWarningMessage(
+          customValue !== undefined
+            ? null
+            : `Please select your ${valueToSave} stream from the dropdown below to continue.`
+        )
+        setReactionExpression('attentive-left')
+        return
+      }
+      if (!needsStream && answers.stream) {
+        setAnswers((prev) => ({ ...prev, stream: '' }))
+      }
+    }
+
     setReactionExpression('joyful-wide')
     setTimeout(() => {
       setReactionExpression(undefined)
     }, 700)
 
-    const updatedAnswers = {
+    const updatedAnswers: Record<string, any> = {
       ...answers,
       [currentQ.id]: valueToSave,
+      ...(currentQ.id === 'classLevel' && !isSeniorSecondaryClass(valueToSave) ? { stream: '' } : {}),
     }
 
     if (currentQ.id === 'preferredLanguage' && typeof valueToSave === 'string') {
@@ -401,6 +425,11 @@ export default function OnboardingPage() {
 
   const handleSkip = () => {
     setClassWarningMessage(null)
+    const activeClass = lockedClassLevel || answers.classLevel
+    if (currentQ.id === 'classLevel' && isSeniorSecondaryClass(activeClass) && !answers.stream) {
+      setClassWarningMessage(`Please select your ${activeClass} stream from the dropdown below to continue.`)
+      return
+    }
     if (currentStep < QUESTIONS.length - 1) {
       setCurrentStep((prev) => prev + 1)
     } else {
@@ -423,6 +452,7 @@ export default function OnboardingPage() {
     const payload: Phase4OnboardingData = {
       fullName: dataToSubmit.fullName || 'Student',
       classLevel: dataToSubmit.classLevel || 'Class 10',
+      stream: dataToSubmit.stream || undefined,
       targetBoard: dataToSubmit.targetBoard || 'CBSE',
       preferredLanguage: dataToSubmit.preferredLanguage || 'English',
       learningPace: dataToSubmit.learningPace || 'steady_and_balanced',
@@ -456,7 +486,7 @@ export default function OnboardingPage() {
     (textInputValue.trim().length > 0 ? 'downward-gaze' : currentQ.sobiExpression)
 
   return (
-    <div className="relative min-h-screen w-full bg-[var(--canvas-base)] text-[var(--ink-primary)] overflow-hidden flex flex-col font-sans select-none">
+    <div className="relative min-h-screen w-full bg-[var(--canvas-base)] text-[var(--ink-primary)] overflow-x-hidden overflow-y-auto flex flex-col font-sans select-none">
       {/* Paper Grid Canvas Background */}
       <div
         className="pointer-events-none absolute inset-0 z-0 opacity-40"
@@ -570,7 +600,7 @@ export default function OnboardingPage() {
                 />
               </div>
 
-              <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-white/95 p-3.5 shadow-xs backdrop-blur-sm max-h-[58vh] overflow-y-auto">
+              <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-white/95 p-3.5 shadow-xs backdrop-blur-sm">
                 {currentQ.id === 'classLevel' && lockedClassLevel && (
                   <div className="mb-3.5 flex items-center gap-2.5 rounded-xl border border-secondary/30 bg-secondary/10 px-3.5 py-3 text-xs text-ink-primary">
                     <Lock className="h-4 w-4 shrink-0 text-secondary" />
@@ -638,6 +668,59 @@ export default function OnboardingPage() {
                     )
                   })}
                 </div>
+
+                {currentQ.id === 'classLevel' &&
+                  isSeniorSecondaryClass(lockedClassLevel || answers.classLevel) && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="mt-4 rounded-xl border border-[var(--accent-primary)]/25 bg-[var(--canvas-soft)] p-3.5"
+                    >
+                      <label
+                        htmlFor="onboarding-stream-select"
+                        className="block text-xs font-semibold tracking-wide text-[var(--ink-primary)] mb-2"
+                      >
+                        Choose your {(lockedClassLevel || answers.classLevel)} stream
+                      </label>
+                      <AnimatedSelect
+                        id="onboarding-stream-select"
+                        value={answers.stream || ''}
+                        onChange={(val) => {
+                          setClassWarningMessage(null)
+                          setAnswers((prev) => ({
+                            ...prev,
+                            classLevel: lockedClassLevel || prev.classLevel,
+                            stream: val,
+                          }))
+                        }}
+                        placeholder="Select your stream (PCM, PCB, Commerce...)"
+                        options={SENIOR_SECONDARY_STREAMS.map((s) => ({
+                          value: s.id,
+                          label: s.label,
+                        }))}
+                      />
+                      {answers.stream && (() => {
+                        const chosen = getStreamOption(answers.stream)
+                        if (!chosen) return null
+                        return (
+                          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <p className="text-xs text-[var(--ink-secondary)]">
+                              Subjects: <span className="font-medium text-[var(--ink-primary)]">{chosen.subjects.join(', ')}</span>
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => handleNext(lockedClassLevel || answers.classLevel)}
+                              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:opacity-95"
+                            >
+                              Continue with {chosen.shortLabel}
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        )
+                      })()}
+                    </motion.div>
+                  )}
               </div>
             </motion.div>
           )}

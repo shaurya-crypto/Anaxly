@@ -87,8 +87,46 @@ export function Mascot() {
   const highlightedRef = useRef<HTMLElement | null>(null)
   const [highlightRect, setHighlightRect] = useState<{ top: number; left: number; width: number; height: number } | null>(null)
 
-  // Floating coordinates when anchored next to a field or button
-  const [anchorCoords, setAnchorCoords] = useState<{ x: number; y: number; side: 'right' | 'left' | 'top' } | null>(null)
+  // User-controlled cloud position (drag anywhere manually; never auto-drifts or jumps around)
+  const [manualPos, setManualPos] = useState<{ x: number; y: number } | null>(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const dragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    origX: number
+    origY: number
+    moved: boolean
+  } | null>(null)
+  const suppressClickRef = useRef(false)
+
+  const clampBallPos = useCallback((x: number, y: number) => {
+    if (typeof window === 'undefined') return { x, y }
+    const ballSize = window.innerWidth >= 640 ? 110 : 85
+    const margin = 8
+    return {
+      x: Math.min(Math.max(margin, x), Math.max(margin, window.innerWidth - ballSize - margin)),
+      y: Math.min(Math.max(margin, y), Math.max(margin, window.innerHeight - ballSize - margin)),
+    }
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    try {
+      const saved = localStorage.getItem('anaxly_mascot_pos')
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (typeof parsed?.x === 'number' && typeof parsed?.y === 'number') {
+          setManualPos(clampBallPos(parsed.x, parsed.y))
+        }
+      }
+    } catch {}
+    const onResize = () => {
+      setManualPos((prev) => (prev ? clampBallPos(prev.x, prev.y) : prev))
+    }
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [clampBallPos])
 
   const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null)
   const returnToIdleTimerRef = useRef<NodeJS.Timeout | null>(null)
@@ -136,9 +174,8 @@ export function Mascot() {
     }, delayMs)
   }, [safePlay])
 
-  // Return to bottom-right resting dock
+  // Reset mood & idle without moving away from the user's chosen cloud position
   const returnToDock = useCallback(() => {
-    setAnchorCoords(null)
     setCurrentMood('normal')
     safePlay('idle')
     safeExpression('neutral')
@@ -188,57 +225,6 @@ export function Mascot() {
       setCurrentMessage(message)
       setCurrentMood(mood)
       setSpeechBubbleOpen(true)
-
-      // Calculate anchor coordinates next to target element
-      const selector = targetSelector || (targetElementId ? `#${targetElementId}` : undefined)
-      if (selector) {
-        const targetEl = document.querySelector(selector)
-        if (targetEl) {
-          const rect = targetEl.getBoundingClientRect()
-          const viewportWidth = window.innerWidth
-          const viewportHeight = window.innerHeight
-
-          // Approximate footprint of the speech bubble plus the avatar ball
-          const boxW = viewportWidth >= 640 ? 290 : 250
-          const boxH = viewportWidth >= 768 ? 240 : 205
-          const margin = 8
-
-          // Everything the companion must not cover: controls and text blocks
-          const blockers = Array.from(
-            document.querySelectorAll<HTMLElement>(
-              'a[href], button, input, select, textarea, [role="button"], h1, h2, h3, h4, p, li, label'
-            )
-          )
-            .filter((el) => !containerRef.current?.contains(el))
-            .map((el) => el.getBoundingClientRect())
-            .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < viewportHeight)
-
-          const isClear = (x: number, y: number) =>
-            blockers.every((r) => x >= r.right || x + boxW <= r.left || y >= r.bottom || y + boxH <= r.top)
-
-          const clampX = (x: number) => Math.min(viewportWidth - boxW - margin, Math.max(margin, x))
-          const clampY = (y: number) => Math.min(viewportHeight - boxH - margin, Math.max(margin, y))
-
-          const candidates: Array<{ x: number; y: number; side: 'right' | 'left' | 'top' }> = [
-            { x: rect.right + 16, y: rect.top - 20, side: 'right' },
-            { x: rect.left - boxW - 16, y: rect.top - 20, side: 'left' },
-            { x: rect.left, y: rect.top - boxH - margin, side: 'top' },
-            { x: rect.left, y: rect.bottom + margin, side: 'top' },
-          ]
-
-          const clear = candidates
-            .map((c) => ({ ...c, x: clampX(c.x), y: clampY(c.y) }))
-            // Clamping must not have pushed the box back over the target itself
-            .filter(
-              (c) =>
-                c.x >= rect.right || c.x + boxW <= rect.left || c.y >= rect.bottom || c.y + boxH <= rect.top
-            )
-            .find((c) => isClear(c.x, c.y))
-
-          // No clear spot next to the target: stay in the bottom-right dock
-          setAnchorCoords(clear ?? null)
-        }
-      }
 
       // Execute requested animation and facial expression
       if (animation) {
@@ -356,7 +342,7 @@ export function Mascot() {
     safePlay(step.animation === 'celebrate' ? 'excited' : step.animation || 'listening')
     if (step.expression) safeExpression(step.expression)
 
-    // Anchor and position highlight ring after the smooth scroll settles
+    // Update highlight ring around the tour step target without moving the user's cloud position
     const place = () => {
       const rect = target.getBoundingClientRect()
       if (rect.width > 0 && rect.height > 0) {
@@ -369,41 +355,6 @@ export function Mascot() {
       } else {
         setHighlightRect(null)
       }
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      const boxW = vw >= 640 ? 300 : 250
-      const boxH = vw >= 768 ? 270 : 235
-      const m = 8
-      const clampX = (x: number) => Math.min(vw - boxW - m, Math.max(m, x))
-      const clampY = (y: number) => Math.min(vh - boxH - m, Math.max(m, y))
-      const hits = (r: { left: number; right: number; top: number; bottom: number }, x: number, y: number) =>
-        !(x >= r.right || x + boxW <= r.left || y >= r.bottom || y + boxH <= r.top)
-      // Other controls the bubble must not cover (e.g. "Open syllabus" next to "Resume lesson")
-      const controls = Array.from(
-        document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [role="button"]')
-      )
-        .filter((el) => !containerRef.current?.contains(el) && !target.contains(el))
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh)
-      const cands: Array<{ x: number; y: number; side: 'right' | 'left' | 'top' }> = [
-        { x: rect.right + 16, y: rect.top - 20, side: 'right' as const },
-        { x: rect.left - boxW - 16, y: rect.top - 20, side: 'left' as const },
-        { x: rect.left, y: rect.bottom + m, side: 'top' as const },
-        { x: rect.left, y: rect.top - boxH - m, side: 'top' as const },
-        { x: rect.right - boxW, y: rect.bottom + m, side: 'top' as const },
-        { x: rect.right - boxW, y: rect.top - boxH - m, side: 'top' as const },
-        // Last resorts: screen corners (bottom-right dock first)
-        { x: vw - boxW - 20, y: vh - boxH - 20, side: 'top' as const },
-        { x: vw - boxW - 20, y: 80, side: 'top' as const },
-        { x: 20, y: vh - boxH - 20, side: 'top' as const },
-      ]
-        .map((c) => ({ ...c, x: clampX(c.x), y: clampY(c.y) }))
-        // Small targets must stay visible; a large section may sit under the bubble
-        .filter((c) => rect.height > vh * 0.4 || !hits(rect, c.x, c.y))
-      // Prefer a spot clear of every control; otherwise dock bottom-right rather than cover one.
-      // Phones rarely have room beside the target: stay docked.
-      const clear = cands.find((c) => controls.every((r) => !hits(r, c.x, c.y)))
-      setAnchorCoords(vw < 640 ? null : clear ?? null)
     }
     // Place once scrolling has settled (smooth scroll can outlast a fixed delay)
     let settleTimer: NodeJS.Timeout | null = null
@@ -430,7 +381,6 @@ export function Mascot() {
     if (tourRef.current) {
       clearHighlight()
       setTour(null)
-      setAnchorCoords(null)
     }
     const def = TOURS.find((d) => d.match(pathname))
     let timer: NodeJS.Timeout | null = null
@@ -472,8 +422,12 @@ export function Mascot() {
   }
   const pageTour = pathname ? TOURS.find((d) => d.match(pathname)) : undefined
 
-  // Click on mascot -> laughing + cycle speech tip
+  // Click on mascot -> laughing + cycle speech tip (skip if user just dragged it)
   const handleMascotClick = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false
+      return
+    }
     if (tour) return
     safePlay('laughing')
     setTipIndex((prev) => (prev + 1) % DEFAULT_TIPS.length)
@@ -495,22 +449,25 @@ export function Mascot() {
     }
   }
 
-  // Positioning style: Docked at bottom-right or floating anchored near an element
-  const containerStyle: React.CSSProperties = anchorCoords
+  // Positioning style: User-dragged viewport coordinates or bottom-right default dock
+  const containerStyle: React.CSSProperties = manualPos
     ? {
         position: 'fixed',
-        left: `${anchorCoords.x}px`,
-        top: `${anchorCoords.y}px`,
-        zIndex: 50,
-        transition: 'left 0.6s cubic-bezier(0.32, 0.72, 0, 1), top 0.6s cubic-bezier(0.32, 0.72, 0, 1)',
+        left: `${manualPos.x}px`,
+        top: `${manualPos.y}px`,
+        zIndex: isDragging ? 60 : 45,
       }
     : {
         position: 'fixed',
         bottom: '1.25rem',
         right: '1.25rem',
-        zIndex: 40,
-        transition: 'all 0.6s cubic-bezier(0.32, 0.72, 0, 1)',
+        zIndex: 45,
       }
+
+  const showBubbleBelow = Boolean(manualPos && manualPos.y < 230)
+  const alignBubbleLeft = Boolean(
+    manualPos && typeof window !== 'undefined' && manualPos.x < window.innerWidth / 2
+  )
 
   // Mood-based halos and themes
   const isSuspicious = currentMood === 'suspicious' || currentMood === 'warning'
@@ -550,12 +507,22 @@ export function Mascot() {
       aria-label="Anaxly Intelligent Companion"
       className={`${
         pathname?.startsWith('/login') ? 'hidden md:flex' : 'flex'
-      } flex-col items-center md:items-start select-none pointer-events-none group`}
+      } flex-col items-end select-none pointer-events-none group`}
     >
-      {/* Interactive Floating Speech Bubble with Apple-tier springs */}
+      {/* Interactive Floating Speech Bubble positioned cleanly near the cloud */}
       {speechBubbleOpen && (
         <div
-          className={`pointer-events-auto mb-2 max-w-[240px] sm:max-w-[280px] p-3.5 rounded-2xl backdrop-blur-xl border shadow-[0_16px_36px_rgba(23,24,23,0.12)] text-xs text-[#171817] animate-in fade-in zoom-in-95 duration-300 relative ${
+          className={`pointer-events-auto ${
+            showBubbleBelow
+              ? 'order-2 mt-2'
+              : 'mb-2'
+          } ${
+            manualPos
+              ? alignBubbleLeft
+                ? 'self-start'
+                : 'self-end'
+              : 'self-end'
+          } w-[240px] sm:w-[275px] p-3.5 rounded-2xl backdrop-blur-xl border shadow-[0_16px_36px_rgba(23,24,23,0.12)] text-xs text-[#171817] animate-in fade-in zoom-in-95 duration-200 relative ${
             isSuspicious
               ? 'bg-amber-50/95 border-amber-300 ring-2 ring-amber-400/20'
               : isCelebrate
@@ -641,8 +608,10 @@ export function Mascot() {
 
           {/* Pointer tail */}
           <div
-            className={`w-3 h-3 border-r border-b transform rotate-45 absolute -bottom-1.5 ${
-              anchorCoords?.side === 'left' ? 'right-6' : 'left-6'
+            className={`w-3 h-3 border-r border-b transform ${
+              showBubbleBelow ? '-rotate-[135deg] -top-1.5 border-t border-l border-r-0 border-b-0' : 'rotate-45 -bottom-1.5'
+            } absolute ${
+              alignBubbleLeft ? 'left-6' : 'right-6'
             } ${
               isSuspicious
                 ? 'bg-amber-50 border-amber-300'
@@ -654,19 +623,70 @@ export function Mascot() {
         </div>
       )}
 
-      {/* Procedural Avatar Ball Container */}
+      {/* Draggable Procedural Avatar Ball Container */}
       <div
+        onPointerDown={(e) => {
+          if (e.button !== 0) return
+          const el = e.currentTarget
+          const rect = el.getBoundingClientRect()
+          try {
+            el.setPointerCapture(e.pointerId)
+          } catch {}
+          dragRef.current = {
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: rect.left,
+            origY: rect.top,
+            moved: false,
+          }
+          setIsDragging(true)
+        }}
+        onPointerMove={(e) => {
+          const d = dragRef.current
+          if (!d || d.pointerId !== e.pointerId) return
+          const dx = e.clientX - d.startX
+          const dy = e.clientY - d.startY
+          if (!d.moved && Math.hypot(dx, dy) > 5) {
+            d.moved = true
+          }
+          if (d.moved) {
+            setManualPos(clampBallPos(d.origX + dx, d.origY + dy))
+          }
+        }}
+        onPointerUp={(e) => {
+          const d = dragRef.current
+          if (!d || d.pointerId !== e.pointerId) return
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId)
+          } catch {}
+          dragRef.current = null
+          setIsDragging(false)
+          if (d.moved) {
+            suppressClickRef.current = true
+            const finalPos = clampBallPos(d.origX + (e.clientX - d.startX), d.origY + (e.clientY - d.startY))
+            setManualPos(finalPos)
+            try {
+              localStorage.setItem('anaxly_mascot_pos', JSON.stringify(finalPos))
+            } catch {}
+          }
+        }}
+        onPointerCancel={() => {
+          dragRef.current = null
+          setIsDragging(false)
+        }}
         onClick={handleMascotClick}
         onMouseEnter={handleMascotMouseEnter}
         onMouseLeave={handleMascotMouseLeave}
-        className={`pointer-events-auto cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center relative w-[85px] h-[85px] sm:w-[110px] sm:h-[110px] rounded-full ${
+        style={{ touchAction: 'none' }}
+        className={`pointer-events-auto ${isDragging ? 'cursor-grabbing scale-105' : 'cursor-grab hover:scale-105'} transition-transform duration-200 flex items-center justify-center relative w-[85px] h-[85px] sm:w-[110px] sm:h-[110px] rounded-full ${
           isSuspicious
-            ? 'ring-4 ring-amber-400/70 shadow-[0_0_30px_rgba(245,158,11,0.45)] animate-pulse'
+            ? 'ring-4 ring-amber-400/70 shadow-[0_0_30px_rgba(245,158,11,0.45)]'
             : isCelebrate
             ? 'ring-4 ring-emerald-400/70 shadow-[0_0_30px_rgba(16,185,129,0.45)]'
             : 'filter drop-shadow-[0_10px_25px_rgba(23,24,23,0.1)]'
         }`}
-        title="Sobi - Interactive AI Companion"
+        title="Sobi - Drag anywhere to move, or click for tips"
       >
         <SobiAvatar
           ref={avatarRef}

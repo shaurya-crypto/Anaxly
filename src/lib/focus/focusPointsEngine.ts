@@ -5,11 +5,13 @@ import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
 import { getCrashCourseDayByDate } from '@/lib/schedule/crashCourseSchedule'
 import {
   applyFocusConsistencyMultiplier,
+  computeSessionFocusEvaluation,
   computeUpdatedRollingRating,
   getISTBoundsUtc,
   scoreFromTutorRating,
   toISTDateString,
   type FocusEventCategory,
+  type SessionFocusEvaluation,
 } from './focusScoring'
 
 export * from './focusScoring'
@@ -119,12 +121,21 @@ export async function recordTutorSessionRemark(input: {
   activeSeconds?: number
   conductFlags?: number
   tokensUsed?: number
+  completedInSession?: boolean
+  completedConceptsCount?: number
+  totalConcepts?: number
+  conceptsStudied?: string[]
+  conceptsLeft?: string[]
+  studentTurnCount?: number
   sessionIdKey: string
 }): Promise<{
   rating: number
   avgRating: number
   focusDelta: number
   focusPoints: number
+  studyMinutesDelta: number
+  awardBonusToken: boolean
+  evalResult: SessionFocusEvaluation
 }> {
   const admin = createAdminClient()
   const istDate = toISTDateString()
@@ -134,23 +145,54 @@ export async function recordTutorSessionRemark(input: {
     input.moduleId && UUID_RE.test(input.moduleId) ? input.moduleId : null
   const strengths = (input.strengths || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 4)
   const improvements = (input.improvements || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 4)
+  const activeSeconds = Math.max(0, Math.round(input.activeSeconds || 0))
+  const conductFlags = Math.max(0, Math.round(input.conductFlags || 0))
+  const conceptsStudied = (input.conceptsStudied || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 12)
+  const conceptsLeft = (input.conceptsLeft || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 12)
+
+  const evalResult = computeSessionFocusEvaluation({
+    tutorRating: rating,
+    activeSeconds,
+    completedInSession: input.completedInSession,
+    completedConceptsCount: input.completedConceptsCount,
+    totalConcepts: input.totalConcepts,
+    conceptsStudied,
+    conceptsLeft,
+    studentTurnCount: input.studentTurnCount,
+    conductFlags,
+  })
+
+  const sessionMeta = {
+    durationMinutes: evalResult.durationMinutes,
+    activeSeconds,
+    conceptsCompleted: evalResult.conceptsCompleted,
+    totalConcepts: evalResult.totalConcepts,
+    completionPercent: evalResult.completionPercent,
+    conceptsStudied,
+    conceptsLeft,
+    studentTurnCount: Math.max(0, Math.round(input.studentTurnCount || 0)),
+    completedInSession: Boolean(input.completedInSession),
+    performanceTier: evalResult.performanceTier,
+    reasonSummary: evalResult.reasonSummary,
+  }
 
   // Save in study_session_logs (reuse existing table, zero duplication)
   await admin.from('study_session_logs').insert({
     user_id: input.userId,
     syllabus_module_id: validModuleId,
     scheduled_date: istDate,
-    status: 'completed',
-    duration_minutes: Math.max(1, Math.round((input.activeSeconds || 60) / 60)),
+    status: input.completedInSession ? 'completed' : 'partial',
+    duration_minutes: evalResult.durationMinutes,
     completed_at: new Date().toISOString(),
     notes: cleanRemark || input.moduleTitle || 'Live session',
     tutor_rating: rating,
     tutor_remark: cleanRemark,
     strengths,
     improvements,
-    conduct_flags: Math.max(0, Math.round(input.conductFlags || 0)),
-    active_seconds: Math.max(0, Math.round(input.activeSeconds || 0)),
+    conduct_flags: conductFlags,
+    active_seconds: activeSeconds,
     tokens_used: Math.max(0, Math.round(input.tokensUsed || 0)),
+    metadata: sessionMeta,
   })
 
   // Sync latest remark & rating onto user_progress when moduleId is a syllabus_modules UUID
@@ -203,13 +245,12 @@ export async function recordTutorSessionRemark(input: {
     })
     .eq('id', input.userId)
 
-  const scored = scoreFromTutorRating(rating)
   const res = await recordFocusEvent({
     userId: input.userId,
-    delta: scored.delta,
+    delta: evalResult.tutorDelta,
     category: 'tutor_remark',
     reasonCode: 'tutor_session_remark',
-    title: `${input.moduleTitle ? `${input.moduleTitle}: ` : ''}Tutor rating ${rating}/10 (${scored.label})`,
+    title: `${input.moduleTitle ? `${input.moduleTitle}: ` : ''}Tutor rating ${rating}/10 (${evalResult.label})`,
     moduleId: validModuleId,
     metadata: {
       rating,
@@ -217,6 +258,7 @@ export async function recordTutorSessionRemark(input: {
       strengths,
       improvements,
       rollingAvg: nextAvg.avg,
+      ...sessionMeta,
     },
     idempotencyKey: `tutor_remark:${input.userId}:${input.sessionIdKey}`,
     istDate,
@@ -227,6 +269,9 @@ export async function recordTutorSessionRemark(input: {
     avgRating: nextAvg.avg,
     focusDelta: res.delta,
     focusPoints: res.focusPoints,
+    studyMinutesDelta: evalResult.studyMinutesDelta,
+    awardBonusToken: evalResult.awardBonusToken,
+    evalResult,
   }
 }
 

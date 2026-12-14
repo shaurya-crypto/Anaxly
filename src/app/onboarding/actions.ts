@@ -9,6 +9,7 @@ import {
   invalidateUserProgressCache,
 } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
+import { getStreamOption, isSeniorSecondaryClass, normalizeStreamId } from '@/lib/streams'
 
 // Strictly Classes 6 to 12 only (CBSE, ICSE, IB)
 const VALID_CLASSES = [
@@ -28,6 +29,7 @@ export interface Phase4OnboardingData {
   studyMedium?: string
   age?: number | null
   classLevel: string
+  stream?: string
   targetBoard: string
   careerAspiration?: string
   learningPace: string
@@ -73,15 +75,23 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
   // Purchased waitlist Crash Course plan (crash9..crash12) fixes grade permanently.
   const classLevel = waitlistEntitlement.lockedClassLevel || requestedClass
   const targetBoard = VALID_BOARDS.includes(data.targetBoard) ? data.targetBoard : 'CBSE'
+
+  const streamId = isSeniorSecondaryClass(classLevel) ? normalizeStreamId(data.stream) : null
+  if (isSeniorSecondaryClass(classLevel) && !streamId) {
+    return { error: 'Please choose your Class 11/12 stream before continuing.' }
+  }
+  const streamOption = streamId ? getStreamOption(streamId) : null
   
   const careerAspiration = typeof data.careerAspiration === 'string'
     ? data.careerAspiration.trim().slice(0, 100)
     : ''
 
   const learningPace = VALID_PACING.includes(data.learningPace) ? data.learningPace : 'steady_and_balanced'
-  const favoriteSubject = typeof data.favoriteSubject === 'string' && data.favoriteSubject.trim().length > 0
-    ? data.favoriteSubject.trim().slice(0, 50)
-    : 'Physics'
+  const favoriteSubject = streamOption
+    ? streamOption.primarySubject
+    : typeof data.favoriteSubject === 'string' && data.favoriteSubject.trim().length > 0
+      ? data.favoriteSubject.trim().slice(0, 50)
+      : 'Physics'
 
   const weakArea = typeof data.weakArea === 'string' && data.weakArea.trim().length > 0
     ? data.weakArea.trim().slice(0, 60)
@@ -97,11 +107,12 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
     study_medium: studyMedium,
     age: age,
     class_level: classLevel,
+    stream: streamId,
     target_board: targetBoard,
     career_aspiration: careerAspiration,
     learning_pace: learningPace,
     favorite_subject: favoriteSubject,
-    strong_subjects: [favoriteSubject],
+    strong_subjects: streamOption ? streamOption.subjects : [favoriteSubject],
     weak_subjects: [weakArea],
     learning_style: learningStyle,
     preferred_teacher_voice: preferredVoice,
@@ -115,15 +126,17 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
     .update(profilePayload)
     .eq('id', user.id)
 
-  // Resilient fallback: If study_medium column has not yet been applied to remote DB
+  // Resilient fallback: If study_medium or stream column has not yet been applied to remote DB
   if (
     updateError &&
     (updateError.message?.toLowerCase().includes('study_medium') ||
+      updateError.message?.toLowerCase().includes('stream') ||
       updateError.code === '42703' ||
       updateError.code === 'PGRST204')
   ) {
-    console.warn('[completeOnboardingAction] study_medium column not found in profiles, falling back without study_medium')
+    console.warn('[completeOnboardingAction] optional column missing in profiles, retrying without study_medium/stream')
     delete profilePayload.study_medium
+    delete profilePayload.stream
     const retry = await supabase
       .from('profiles')
       .update(profilePayload)
@@ -136,20 +149,37 @@ export async function completeOnboardingAction(data: Phase4OnboardingData) {
     return { error: 'Unable to save your learning profile. Please try again.' }
   }
 
-  // 4. Auto-enroll student into the first chapter capsule for their class and board
+  // 4. Auto-enroll student into the first chapter capsule for their class, stream, and board
   try {
     // Prefer Crash Course module for auto-enrollment during Crash Course launch
-    const { data: crashCurriculums } = await supabase
+    let crashQuery = supabase
       .from('curriculums')
       .select('id, title')
       .eq('class_level', classLevel)
       .eq('is_published', true)
       .eq('board', targetBoard)
       .eq('course_mode', 'crash_course')
-      .limit(1)
+
+    if (streamOption?.subjects?.length) {
+      crashQuery = crashQuery.in('category', streamOption.subjects)
+    }
+
+    const { data: crashCurriculums } = await crashQuery.limit(1)
 
     let matchedCurriculum =
       crashCurriculums && crashCurriculums.length > 0 ? crashCurriculums[0] : null
+
+    if (!matchedCurriculum && streamOption?.subjects?.length) {
+      const { data: streamCrashAny } = await supabase
+        .from('curriculums')
+        .select('id, title')
+        .eq('class_level', classLevel)
+        .eq('is_published', true)
+        .eq('course_mode', 'crash_course')
+        .in('category', streamOption.subjects)
+        .limit(1)
+      matchedCurriculum = streamCrashAny && streamCrashAny.length > 0 ? streamCrashAny[0] : null
+    }
 
     if (!matchedCurriculum) {
       const query = supabase

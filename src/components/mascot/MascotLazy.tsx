@@ -7,7 +7,7 @@ import { PREFS_CHANGE_EVENT, readLocalPrefs, type LocalPrefs } from '@/lib/local
 
 const Mascot = dynamic(() => import('./Mascot').then((m) => m.Mascot), { ssr: false })
 
-const TOOL_ROUTE_RE = /\/(?:tools?|flowchart|flashcards|quick-practice-cards|exam)(?:\/|$)/
+const TOOL_ROUTE_RE = /\/(?:class|tools?|flowchart|flashcards|quick-practice-cards|exam)(?:\/|$)/
 
 /** Mounts the mascot only once the browser is idle so it never delays the first paint. */
 export function MascotLazy() {

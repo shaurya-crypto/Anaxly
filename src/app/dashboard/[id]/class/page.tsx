@@ -11,6 +11,7 @@ import {
   getCachedCurriculumModules,
 } from '@/lib/cache/dataCache'
 import { isMainCourseLaunched, getCurriculumCourseMode } from '@/lib/programAccess'
+import { resolveLiveModeFromSearch } from '@/lib/livePromptModes'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +26,11 @@ export default function ClassRedirectPage() {
 
     async function routeToActiveModule() {
       try {
+        // Study tool sessions hitting `/class?tool=...` must open a live tool studio rather than bouncing to Crash Course.
+        if (querySuffix && resolveLiveModeFromSearch(querySuffix).kind === 'tool') {
+          router.replace(`/dashboard/${userId}/class/tool-session${querySuffix}`)
+          return
+        }
         // Parallel cached reads for profile, slim progress, and enrollments
         const [profile, allProgress, enrollments] = await Promise.all([
           getCachedUserProfile(supabase, userId),
@@ -97,10 +103,9 @@ export default function ClassRedirectPage() {
   }, [userId, router])
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#0d1611] text-emerald-200">
-      <div className="w-10 h-10 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mb-4" />
-      <p className="font-serif text-lg text-emerald-100">Entering Spoken Classroom...</p>
-      <p className="text-xs text-emerald-400/60 font-mono mt-1">Calibrating Green Chalkboard &amp; Neural Tutor</p>
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-[#FAF8F4] text-ink-primary">
+      <div className="w-9 h-9 border-2 border-primary border-t-transparent rounded-full animate-spin mb-4" />
+      <p className="font-editorial text-xl text-ink-primary">Opening your lesson...</p>
     </div>
   )
 }

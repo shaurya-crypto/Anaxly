@@ -204,20 +204,69 @@ export function buildFocusEventNotification(
     }
   } else if (reasonCode === 'tutor_session_remark') {
     const rating = Number(meta.rating || 0)
+    const durationMin = Number(meta.durationMinutes || (meta.activeSeconds ? Math.max(1, Math.round(Number(meta.activeSeconds) / 60)) : 0))
+    const done = typeof meta.conceptsCompleted === 'number' ? meta.conceptsCompleted : null
+    const total = typeof meta.totalConcepts === 'number' ? meta.totalConcepts : null
+    const pct = typeof meta.completionPercent === 'number' ? meta.completionPercent : null
+    const studiedList = Array.isArray(meta.conceptsStudied) ? meta.conceptsStudied.filter(Boolean).map(String) : []
+    const leftList = Array.isArray(meta.conceptsLeft) ? meta.conceptsLeft.filter(Boolean).map(String) : []
+
     reasonHeadline = isDrop ? `Low classroom focus rating (${rating}/10)` : `Tutor session rating (${rating}/10)`
     reasonExplanation = String(
       meta.remark ||
+        meta.reasonSummary ||
         (isDrop
           ? `Your live session engagement was rated ${rating}/10, deducting ${Math.abs(delta)} FP.`
           : `Your live session engagement earned ${rating}/10, adding ${delta} FP.`)
     )
     if (rating > 0) details.push({ label: 'Session rating', value: `${rating}/10`, tone: isDrop ? 'danger' : 'success' })
+    if (durationMin > 0) details.push({ label: 'Class time', value: `${durationMin} min` })
+    if (done !== null && total !== null && total > 0) {
+      details.push({
+        label: 'Concepts done',
+        value: `${done} of ${total}${pct !== null ? ` (${pct}%)` : ''}`,
+        tone: done === 0 ? 'warning' : done >= total ? 'success' : 'default',
+      })
+    }
+    if (studiedList.length > 0) {
+      details.push({
+        label: 'What studied',
+        value: studiedList.slice(0, 3).join(', ') + (studiedList.length > 3 ? ` (+${studiedList.length - 3} more)` : ''),
+      })
+    } else if (done === 0) {
+      details.push({ label: 'What studied', value: 'None completed' })
+    }
+    if (leftList.length > 0) {
+      details.push({
+        label: 'Concepts left',
+        value: leftList.slice(0, 3).join(', ') + (leftList.length > 3 ? ` (+${leftList.length - 3} more)` : ''),
+        tone: isDrop ? 'warning' : 'default',
+      })
+    }
     if (meta.rollingAvg) details.push({ label: '7-day avg rating', value: `${meta.rollingAvg}/10` })
     if (Array.isArray(meta.improvements) && meta.improvements.length > 0) {
       bullets = meta.improvements.map((s: any) => `Focus next on: ${String(s)}`)
     }
     if (ev.module_id) {
       actionLabel = 'Review lesson'
+      actionHref = `/dashboard/${userId}/class/${ev.module_id}`
+    }
+  } else if (reasonCode === 'early_class_walkout') {
+    const durationMin = Number(meta.durationMinutes || 1)
+    const total = Number(meta.totalConcepts || 1)
+    const leftList = Array.isArray(meta.conceptsLeft) ? meta.conceptsLeft.filter(Boolean).map(String) : []
+    reasonHeadline = 'Left live class early before completing any concept'
+    reasonExplanation = `You exited after ${durationMin} min with 0 of ${total} concepts mastered, deducting ${Math.abs(delta)} FP.`
+    details.push({ label: 'Class time', value: `${durationMin} min`, tone: 'warning' })
+    details.push({ label: 'Concepts done', value: `0 of ${total} (0%)`, tone: 'danger' })
+    if (leftList.length > 0) {
+      details.push({
+        label: 'Concepts left',
+        value: leftList.slice(0, 3).join(', ') + (leftList.length > 3 ? ` (+${leftList.length - 3} more)` : ''),
+      })
+    }
+    if (ev.module_id) {
+      actionLabel = 'Finish lesson'
       actionHref = `/dashboard/${userId}/class/${ev.module_id}`
     }
   } else if (reasonCode === 'daily_checkin_reward') {
@@ -243,10 +292,26 @@ export function buildFocusEventNotification(
       actionHref = `/dashboard/${userId}/practice`
     }
   } else if (reasonCode === 'active_class_minutes') {
+    const durationMin = Number(meta.durationMinutes || (meta.activeSeconds ? Math.max(1, Math.round(Number(meta.activeSeconds) / 60)) : 0))
+    const done = typeof meta.conceptsCompleted === 'number' ? meta.conceptsCompleted : null
+    const total = typeof meta.totalConcepts === 'number' ? meta.totalConcepts : null
+    const studiedList = Array.isArray(meta.conceptsStudied) ? meta.conceptsStudied.filter(Boolean).map(String) : []
+    const leftList = Array.isArray(meta.conceptsLeft) ? meta.conceptsLeft.filter(Boolean).map(String) : []
     reasonHeadline = 'Active classroom study time'
-    reasonExplanation = `Sustained interactive learning in the live classroom earned +${delta} FP.`
-    if (meta.activeSeconds) {
-      details.push({ label: 'Active study time', value: `${Math.max(1, Math.round(Number(meta.activeSeconds) / 60))} min` })
+    reasonExplanation = `Sustained interactive learning (${durationMin || 5} min${done !== null && total !== null ? `, ${done}/${total} concepts` : ''}) earned +${delta} FP.`
+    if (durationMin > 0) {
+      details.push({ label: 'Class time', value: `${durationMin} min` })
+    } else if (meta.activeSeconds) {
+      details.push({ label: 'Class time', value: `${Math.max(1, Math.round(Number(meta.activeSeconds) / 60))} min` })
+    }
+    if (done !== null && total !== null && total > 0) {
+      details.push({ label: 'Concepts done', value: `${done} of ${total}` })
+    }
+    if (studiedList.length > 0) {
+      details.push({ label: 'What studied', value: studiedList.slice(0, 3).join(', ') })
+    }
+    if (leftList.length > 0) {
+      details.push({ label: 'Concepts left', value: leftList.slice(0, 3).join(', ') })
     }
     if (ev.module_id) {
       actionLabel = 'Open lesson'
@@ -384,6 +449,13 @@ export function buildTokenNotification(
     reasonHeadline = 'Day 11+ consistency reward'
     reasonExplanation = `Maintaining your daily study streak unlocked +${absDelta} bonus ${unit}.`
     if (meta.streak) details.push({ label: 'Streak day', value: `Day ${meta.streak}`, tone: 'success' })
+  } else if (meta.reason === 'exemplary_class_mastery') {
+    title = 'Exemplary class token reward'
+    summary = `Earned +${absDelta} ${unit} for ${meta.rating || 9}/10 full-module mastery`
+    reasonHeadline = 'Outstanding class performance bonus'
+    reasonExplanation = `Completing all concepts in ${meta.moduleTitle || 'your session'} with a ${meta.rating || 9}/10 tutor rating unlocked +${absDelta} bonus ${unit}.`
+    if (meta.moduleTitle) details.push({ label: 'Module', value: String(meta.moduleTitle) })
+    if (meta.rating) details.push({ label: 'Tutor rating', value: `${meta.rating}/10`, tone: 'success' })
   }
 
   return {
@@ -607,15 +679,22 @@ export function buildTutorRemarkNotification(
     improvements?: string[] | null
     conduct_flags?: number | null
     duration_minutes?: number | null
+    metadata?: Record<string, any> | null
     completed_at?: string | null
   },
   userId: string
 ): NotificationItem {
   const rating = Number(log.tutor_rating || 0)
-  const isLow = rating > 0 && rating <= 4
+  const isLow = rating > 0 && rating <= 5
   const remark = String(log.tutor_remark || '').trim()
   const strengths = Array.isArray(log.strengths) ? log.strengths.filter(Boolean) : []
   const improvements = Array.isArray(log.improvements) ? log.improvements.filter(Boolean) : []
+  const meta = (log.metadata && typeof log.metadata === 'object' ? log.metadata : {}) as Record<string, any>
+  const done = typeof meta.conceptsCompleted === 'number' ? meta.conceptsCompleted : null
+  const total = typeof meta.totalConcepts === 'number' ? meta.totalConcepts : null
+  const pct = typeof meta.completionPercent === 'number' ? meta.completionPercent : null
+  const studiedList = Array.isArray(meta.conceptsStudied) ? meta.conceptsStudied.filter(Boolean).map(String) : []
+  const leftList = Array.isArray(meta.conceptsLeft) ? meta.conceptsLeft.filter(Boolean).map(String) : []
 
   const details: NotificationDetailRow[] = []
   if (rating > 0) {
@@ -626,7 +705,28 @@ export function buildTutorRemarkNotification(
     })
   }
   if (log.duration_minutes) {
-    details.push({ label: 'Session length', value: `${log.duration_minutes} min` })
+    details.push({ label: 'Class time', value: `${log.duration_minutes} min` })
+  }
+  if (done !== null && total !== null && total > 0) {
+    details.push({
+      label: 'Concepts done',
+      value: `${done} of ${total}${pct !== null ? ` (${pct}%)` : ''}`,
+      tone: done === 0 ? 'warning' : done >= total ? 'success' : 'default',
+    })
+  }
+  if (studiedList.length > 0) {
+    details.push({
+      label: 'What studied',
+      value: studiedList.slice(0, 3).join(', ') + (studiedList.length > 3 ? ` (+${studiedList.length - 3} more)` : ''),
+    })
+  } else if (done === 0) {
+    details.push({ label: 'What studied', value: 'None completed' })
+  }
+  if (leftList.length > 0) {
+    details.push({
+      label: 'Concepts left',
+      value: leftList.slice(0, 3).join(', ') + (leftList.length > 3 ? ` (+${leftList.length - 3} more)` : ''),
+    })
   }
   if (log.conduct_flags && log.conduct_flags > 0) {
     details.push({ label: 'Conduct warnings', value: String(log.conduct_flags), tone: 'danger' })

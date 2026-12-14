@@ -68,6 +68,7 @@ export interface ScheduleViewProps {
   studyPlan?: StudyPlanData | null
   planExamDate?: string | null
   classLevel?: string | null
+  stream?: string | null
   entitlement?: ProgramEntitlementSummary | null
 }
 
@@ -103,6 +104,7 @@ export function ScheduleView({
   studyPlan,
   planExamDate,
   classLevel = 'Class 9',
+  stream = null,
   entitlement = null,
 }: ScheduleViewProps) {
   const today = todayISO()
@@ -111,7 +113,7 @@ export function ScheduleView({
 
   const [state, setState] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, planExamDate)
-    return ensureCrashCourseInSchedule(base, { classLevel, candidates: chapters })
+    return ensureCrashCourseInSchedule(base, { classLevel, stream, candidates: chapters })
   })
 
   const [syncStatus, setSyncStatus] = useState<ScheduleSyncStatus>(() => getScheduleSyncStatus(userId))
@@ -127,7 +129,7 @@ export function ScheduleView({
   const detailRef = useRef<HTMLElement | null>(null)
   const [calendarMode, setCalendarMode] = useState<'month' | 'list'>('month')
 
-  const crashDays = useMemo(() => getCrashCourseDays(classLevel), [classLevel])
+  const crashDays = useMemo(() => getCrashCourseDays(classLevel, stream), [classLevel, stream])
   const crashDayByDate = useMemo(() => {
     const m = new Map<string, (typeof crashDays)[number]>()
     for (const d of crashDays) m.set(d.date, d)
@@ -148,6 +150,7 @@ export function ScheduleView({
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, planExamDate)
     const withCrashCourse = ensureCrashCourseInSchedule(reconciled, {
       classLevel,
+      stream,
       candidates: chapters,
     })
     const completedSet = new Set(completedModuleIdsKey ? completedModuleIdsKey.split(',') : [])
@@ -162,14 +165,14 @@ export function ScheduleView({
     }
 
     const unsub = subscribeSchedule(userId, (next) => {
-      setState(ensureCrashCourseInSchedule(next, { classLevel, candidates: chapters }))
+      setState(ensureCrashCourseInSchedule(next, { classLevel, stream, candidates: chapters }))
     })
     const unsubSync = subscribeScheduleSyncStatus(userId, (status) => setSyncStatus(status))
     return () => {
       unsub()
       unsubSync()
     }
-  }, [userId, studyPlan, planExamDate, classLevel, chapters, completedModuleIdsKey, today])
+  }, [userId, studyPlan, planExamDate, classLevel, stream, chapters, completedModuleIdsKey, today])
 
   const commit = (next: ScheduleState) => {
     const saved = saveSchedule(userId, next)

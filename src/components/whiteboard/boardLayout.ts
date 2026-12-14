@@ -32,8 +32,8 @@ function estimateElementHeight(el: any): number {
   }
   if (el?.type === 'text' && el.text) {
     const lines = String(el.text).split('\n').length
-    const fs = Number(el.fontSize || 16)
-    return lines * Math.round(fs * 1.35) + 8
+    const fs = Number(el.fontSize || 24)
+    return lines * Math.round(fs * 1.38) + 10
   }
   if (el?.type === 'rectangle') return 60
   return 30

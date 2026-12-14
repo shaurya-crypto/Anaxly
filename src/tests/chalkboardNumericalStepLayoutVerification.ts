@@ -13,7 +13,9 @@ import {
   parseGraphPolygons,
   parseGraphShadedRegions,
   isValidGraphPayload,
+  describeGraphForTutor,
 } from '../lib/graphGating'
+import { normalizeToMermaidSyntax } from '../lib/mermaidRenderer'
 import { resolveTargetPageForLesson, resolveTextbookTarget } from '../lib/textbookResolver'
 import { findBestTextbookPage } from '../lib/textbookPageSearch'
 import { resolveDefaultVoiceForAvatar } from '../lib/voiceAndLanguageConfig'
@@ -368,6 +370,26 @@ assert.strictEqual(parsedTuplePoly[0]?.points?.length, 3, 'parseGraphPolygons mu
 assert(isValidGraphPayload({ formula: 'y = x', slope: true }), 'isValidGraphPayload must allow y = x when slope is true')
 assert(isValidGraphPayload({ formulas: [{ formula: 'y = x', filled: true }] }), 'isValidGraphPayload must allow y = x when filled is true')
 assert(classPageFile.includes('if (content.formulas)') && classPageFile.includes('if (content.segments)') && !classPageFile.includes('if (Array.isArray(content.formulas))') && !classPageFile.includes('if (Array.isArray(content.segments))'), 'page.tsx draw_graph must forward both array and string formulas/segments')
+
+// 7. Mermaid paren quoting, graph color description, no bottom Pages bar, no Sobi in class, tool live class routing
+const normalizedMmd = normalizeToMermaidSyntax(
+  'flowchart TD\n  A[Start at Origin O (0, 0)] -- "Step 1: Walk horizontally along x-axis" --> B[Move \'x\' units to reach (x, 0)] --> C[Reached Point P (x, y)]'
+)
+assert(
+  normalizedMmd.code.includes('A["Start at Origin O (0, 0)"]') &&
+  normalizedMmd.code.includes('B["Move \'x\' units to reach (x, 0)"]') &&
+  normalizedMmd.code.includes('C["Reached Point P (x, y)"]') &&
+  normalizedMmd.code.includes('-->|"Step 1: Walk horizontally along x-axis"|'),
+  `normalizeToMermaidSyntax must preserve nested coordinates and quote labels cleanly (got: ${normalizedMmd.code})`
+)
+const colorDesc = describeGraphForTutor({ formula: '2x + 1', points: [{ x: 1, y: 3, label: 'P' }] })
+assert(colorDesc.includes('Royal Blue') && colorDesc.includes('2x + 1'), `describeGraphForTutor must describe exact curve colors (got: ${colorDesc})`)
+assert(!gcFile.includes('Minimalist Bottom Bar: Multi-Page Navigation'), 'GreenChalkboard must remove bottom Pages bar')
+assert(gcFile.includes('boxProgress?: number') && gcFile.includes('strokeDashoffset={boxPerim * (1 - boxProgress)}'), 'GreenChalkboard must animate drawing chalk box outline')
+const wsCompFile = fs.readFileSync(path.resolve('src/components/whiteboard/WhiteboardWorkspace.tsx'), 'utf8')
+assert(!wsCompFile.includes('<SobiCompanion'), 'WhiteboardWorkspace must not render SobiCompanion in class')
+const toolWsFile = fs.readFileSync(path.resolve('src/components/dashboard/tools/ToolWorkspaceClient.tsx'), 'utf8')
+assert(toolWsFile.includes("toolSlug === 'practice-paper' || toolSlug === 'mock-test'") && !toolWsFile.includes('`/dashboard/${userId}/class?'), 'ToolWorkspaceClient must gate exam live buttons and avoid bare /class fallback')
 console.log('  [PASS] All regression & live teaching tool wiring checks passed.')
 
 // -------------------------------------------------------------
@@ -428,15 +450,18 @@ async function runSuite7() {
     `resolveTextbookTarget for Origin Distance must resolve to Page 11 (got: ${originDistHit?.page})`
   )
 
-  // 3. Canonical Gemini Live tool count <= 12 and open_book_page inside write_chalkboard enum
+  // 3. Canonical Gemini Live tool count === 9 (visualization + teaching focused) and open_book_page inside write_chalkboard enum
   const declBlockMatch = wsSource.match(/functionDeclarations:\s*\[([\s\S]*?)\n\s{12}\],/)
   assert(declBlockMatch, 'geminiWebSocket.ts must declare functionDeclarations block')
   const toolNames = Array.from(declBlockMatch![1].matchAll(/^ {16}name:\s*"([^"]+)"/gm)).map((m) => m[1])
   assert.strictEqual(
     toolNames.length,
-    12,
-    `Gemini Live canonical functionDeclarations must remain 12 (found ${toolNames.length}: ${toolNames.join(', ')})`
+    9,
+    `Gemini Live canonical functionDeclarations must be 9 focused tools (found ${toolNames.length}: ${toolNames.join(', ')})`
   )
+  for (const removedTool of ['search_and_show_image', 'draw_shape', 'plan_teaching_move']) {
+    assert.strictEqual(toolNames.includes(removedTool), false, `${removedTool} must be removed from functionDeclarations`)
+  }
   assert(
     wsSource.includes('"open_book_page"'),
     'write_chalkboard action enum must include "open_book_page"'

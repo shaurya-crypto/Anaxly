@@ -25,10 +25,164 @@ export function getISTBoundsUtc(istDate: string): { startIso: string; endIso: st
 
 export function scoreFromTutorRating(rating: number): { delta: number; label: string } {
   const r = Math.min(10, Math.max(1, Math.round(rating)))
-  if (r >= 9) return { delta: 20, label: 'Exemplary focus & curiosity' }
+  if (r >= 9) return { delta: 20, label: 'Exemplary focus & mastery' }
   if (r >= 7) return { delta: 12, label: 'Solid classroom engagement' }
-  if (r >= 5) return { delta: 4, label: 'Moderate focus — room to engage deeper' }
-  return { delta: -10, label: 'Low attentiveness / distracted session' }
+  if (r === 6) return { delta: 4, label: 'Steady participation — push for full mastery' }
+  if (r === 5) return { delta: -5, label: 'Passive / low engagement — active participation needed' }
+  return { delta: -12, label: 'Low attentiveness / distracted session' }
+}
+
+export interface SessionFocusEvalInput {
+  tutorRating: number
+  activeSeconds: number
+  completedInSession?: boolean
+  completedConceptsCount?: number
+  totalConcepts?: number
+  conceptsStudied?: string[]
+  conceptsLeft?: string[]
+  studentTurnCount?: number
+  conductFlags?: number
+}
+
+export interface SessionFocusEvaluation {
+  tutorDelta: number
+  studyMinutesDelta: number
+  awardBonusToken: boolean
+  label: string
+  performanceTier: 'exemplary' | 'solid' | 'steady' | 'low_effort' | 'early_exit'
+  reasonSummary: string
+  durationMinutes: number
+  conceptsCompleted: number
+  totalConcepts: number
+  completionPercent: number
+}
+
+/**
+ * Evaluates a live session holistically across:
+ * Tutor Rating + Class Time + Concepts Done/Left + Active Student Participation + Conduct.
+ * Penalizes passive or early unfinished exits instead of giving free positive points.
+ */
+export function computeSessionFocusEvaluation(input: SessionFocusEvalInput): SessionFocusEvaluation {
+  const rating = Math.min(10, Math.max(1, Math.round(Number(input.tutorRating || 6))))
+  const activeSeconds = Math.max(0, Math.round(Number(input.activeSeconds || 0)))
+  const durationMinutes = Math.max(1, Math.round(activeSeconds / 60))
+  const totalConcepts = Math.max(1, Math.round(Number(input.totalConcepts || 1)))
+  const completedInSession = Boolean(input.completedInSession)
+  const conceptsCompleted = completedInSession
+    ? totalConcepts
+    : Math.min(totalConcepts, Math.max(0, Math.round(Number(input.completedConceptsCount || 0))))
+  const leftCount = Math.max(0, totalConcepts - conceptsCompleted)
+  const ratio = conceptsCompleted / totalConcepts
+  const completionPercent = Math.round(ratio * 100)
+  const studentTurnCount = Math.max(0, Math.round(Number(input.studentTurnCount || 0)))
+  const conductFlags = Math.max(0, Math.round(Number(input.conductFlags || 0)))
+  const ratingMeta = scoreFromTutorRating(rating)
+
+  // Penalty triggers: poor rating (<=5), conduct warnings, or early unfinished low-progress exit
+  const isZeroConceptEarlyExit = !completedInSession && conceptsCompleted === 0 && durationMinutes < 20
+  const isLowProgressPassive =
+    !completedInSession && ratio < 0.4 && studentTurnCount <= 1 && durationMinutes < 25
+  const isWeakPartialRating6 =
+    rating === 6 && !completedInSession && ratio < 0.5 && durationMinutes < 18
+
+  if (rating <= 5 || conductFlags > 0 || isZeroConceptEarlyExit || isLowProgressPassive || isWeakPartialRating6) {
+    let base =
+      rating <= 2
+        ? -15
+        : rating <= 4
+          ? -10
+          : rating === 5
+            ? -5
+            : rating === 6 && isWeakPartialRating6
+              ? -3
+              : -4
+
+    if (!completedInSession && conceptsCompleted === 0 && durationMinutes < 15) {
+      base -= 3
+    } else if (!completedInSession && ratio < 0.5 && rating <= 5) {
+      base -= 2
+    }
+
+    if (conductFlags > 0) {
+      base -= Math.min(9, conductFlags * 3)
+    }
+
+    const tutorDelta = Math.max(-22, Math.min(-3, base))
+    const performanceTier: SessionFocusEvaluation['performanceTier'] =
+      isZeroConceptEarlyExit && rating > 5 ? 'early_exit' : 'low_effort'
+
+    const reasonParts = [
+      `Rating ${rating}/10`,
+      `${durationMinutes} min class time`,
+      `${conceptsCompleted}/${totalConcepts} concepts done`,
+      leftCount > 0 ? `${leftCount} concept${leftCount === 1 ? '' : 's'} left` : '',
+      studentTurnCount === 0 ? 'minimal student interaction' : '',
+      conductFlags > 0 ? `${conductFlags} conduct warning(s)` : '',
+    ].filter(Boolean)
+
+    return {
+      tutorDelta,
+      studyMinutesDelta: 0,
+      awardBonusToken: false,
+      label:
+        performanceTier === 'early_exit'
+          ? 'Left early before completing concepts'
+          : ratingMeta.label,
+      performanceTier,
+      reasonSummary: `${reasonParts.join(' · ')} → ${tutorDelta} FP.`,
+      durationMinutes,
+      conceptsCompleted,
+      totalConcepts,
+      completionPercent,
+    }
+  }
+
+  // Earned Focus Points path (scaled by concept progress ratio & participation)
+  let tutorDelta: number
+  if (rating >= 9) {
+    tutorDelta = Math.max(11, Math.round(20 * (0.55 + 0.45 * ratio)))
+    if (completedInSession && durationMinutes >= 20) tutorDelta += 2
+  } else if (rating >= 7) {
+    tutorDelta = Math.max(6, Math.round(12 * (0.55 + 0.45 * ratio)))
+    if (completedInSession && durationMinutes >= 20) tutorDelta += 2
+  } else {
+    tutorDelta = 4
+  }
+
+  const rawBlocks = Math.floor(activeSeconds / 300)
+  const qualifiesStudyMinutes =
+    studentTurnCount >= 1 && (rating >= 7 || (rating === 6 && (completedInSession || conceptsCompleted >= 1)))
+  const studyMinutesDelta = qualifiesStudyMinutes ? rawBlocks : 0
+
+  const awardBonusToken =
+    (completedInSession || ratio >= 1) &&
+    rating >= 9 &&
+    durationMinutes >= 15 &&
+    conductFlags === 0 &&
+    studentTurnCount >= 2
+
+  const performanceTier: SessionFocusEvaluation['performanceTier'] =
+    rating >= 9 ? 'exemplary' : rating >= 7 ? 'solid' : 'steady'
+
+  const reasonParts = [
+    `Rating ${rating}/10`,
+    `${durationMinutes} min class time`,
+    `${conceptsCompleted}/${totalConcepts} concepts done`,
+    leftCount > 0 ? `${leftCount} concept${leftCount === 1 ? '' : 's'} left` : 'module completed',
+  ]
+
+  return {
+    tutorDelta,
+    studyMinutesDelta,
+    awardBonusToken,
+    label: ratingMeta.label,
+    performanceTier,
+    reasonSummary: `${reasonParts.join(' · ')} → +${tutorDelta} FP${awardBonusToken ? ' + 1 bonus token' : ''}.`,
+    durationMinutes,
+    conceptsCompleted,
+    totalConcepts,
+    completionPercent,
+  }
 }
 
 export function computeUpdatedRollingRating(

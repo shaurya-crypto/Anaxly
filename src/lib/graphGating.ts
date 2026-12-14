@@ -1492,3 +1492,130 @@ export function extractAutoGraphFromProblemText(
   if (!isLegitimateGraphTopic(shortTitle || 'coordinate plot', subject, payload)) return null
   return payload
 }
+
+export const GRAPH_CURVE_PALETTE: ReadonlyArray<{ hex: string; name: string }> = [
+  { hex: '#2563EB', name: 'Royal Blue' },
+  { hex: '#DC2626', name: 'Crimson Red' },
+  { hex: '#16A34A', name: 'Emerald Green' },
+  { hex: '#D97706', name: 'Warm Amber' },
+  { hex: '#7C3AED', name: 'Vivid Violet' },
+  { hex: '#0891B2', name: 'Deep Cyan' },
+]
+
+function nameGraphColor(hex?: string, fallbackIdx = 0): string {
+  const clean = String(hex || '').trim().toUpperCase()
+  const match = GRAPH_CURVE_PALETTE.find((c) => c.hex.toUpperCase() === clean)
+  if (match) return match.name
+  if (clean === '#0EA5E9') return 'Sky Blue'
+  if (clean === '#E11D48') return 'Rose Red'
+  if (clean === '#059669' || clean === '#10B981') return 'Emerald Green'
+  if (clean === '#0F172A' || clean === '#171817') return 'Ink Black'
+  if (clean) return clean
+  return GRAPH_CURVE_PALETTE[((fallbackIdx % GRAPH_CURVE_PALETTE.length) + GRAPH_CURVE_PALETTE.length) % GRAPH_CURVE_PALETTE.length].name
+}
+
+/**
+ * Produces a concise human summary of every plotted element and its exact rendered color
+ * so the live AI tutor can point out curves, bars, vectors, points, and polygons by color aloud.
+ */
+export function describeGraphForTutor(payload: GraphPayload | null | undefined): string {
+  if (!payload) return ''
+  const parts: string[] = []
+  if (payload.title) parts.push(`Title: "${payload.title}"`)
+
+  const formulas = parseGraphFormulas(payload.formula, payload.formulas)
+  if (formulas.length > 0) {
+    parts.push(
+      `Curves: ${formulas
+        .map((f, i) => `${f.label || f.formula} in ${nameGraphColor(f.color, i)}${f.filled || f.fillColor ? ' (shaded below)' : ''}`)
+        .join('; ')}`
+    )
+  }
+
+  const lineSeries = parseGraphLineSeries(payload.lineSeries)
+  if (lineSeries.length > 0) {
+    parts.push(
+      `Line series: ${lineSeries
+        .map((s, i) => `${s.label || `Series ${i + 1}`} in ${nameGraphColor(s.color, i)}`)
+        .join('; ')}`
+    )
+  }
+
+  const segments = parseGraphSegments(payload.segments)
+  if (segments.length > 0) {
+    parts.push(
+      `Segments: ${segments
+        .map((s, i) => `${s.label || `[${s.start.join(',')}]->[${s.end.join(',')}]`} in ${nameGraphColor(s.color, i + 1)}`)
+        .join('; ')}`
+    )
+  }
+
+  const points = parseGraphPoints(payload.points)
+  if (points.length > 0) {
+    parts.push(
+      `Points: ${points
+        .map((p) => `${p.label || 'Point'}(${p.x}, ${p.y}) in ${p.color ? nameGraphColor(p.color) : 'Blue/Amber dot'}`)
+        .join('; ')}`
+    )
+  }
+
+  const vectors = parseGraphVectors(payload.vectors)
+  if (vectors.length > 0) {
+    parts.push(
+      `Vectors: ${vectors
+        .map((v, i) => `${v.label || `Vector ${i + 1}`} (${(v.tail || [0, 0]).join(',')} -> ${v.tip.join(',')}) in ${nameGraphColor(v.color, i)}`)
+        .join('; ')}`
+    )
+  }
+
+  const bars = parseGraphBars(payload.bars)
+  if (bars.length > 0) {
+    parts.push(
+      `Bars: ${bars
+        .map((b, i) => `${b.label || `Bar ${i + 1}`}=${b.height} in ${nameGraphColor(b.fillColor || b.color, i)}`)
+        .join('; ')}`
+    )
+  }
+
+  const polygons = parseGraphPolygons(payload.polygons)
+  if (polygons.length > 0) {
+    parts.push(
+      `Polygons: ${polygons
+        .map((p) => `${p.label || 'Polygon'} in ${nameGraphColor(p.color || '#7C3AED')}`)
+        .join('; ')}`
+    )
+  }
+
+  const circles = parseGraphCircles(payload.circles)
+  if (circles.length > 0) {
+    parts.push(
+      `Circles: ${circles
+        .map((c) => `${c.label || `Circle center (${c.center.join(',')}), r=${c.radius}`} in ${nameGraphColor(c.color || '#2563EB')}`)
+        .join('; ')}`
+    )
+  }
+
+  const shaded = parseGraphShadedRegions(payload.shadedRegions)
+  if (shaded.length > 0) {
+    parts.push(
+      `Shaded areas: ${shaded
+        .map((r, i) => `${r.label || r.upperFormula || r.formula || 'Region'} in ${nameGraphColor(r.fillColor || r.color, i + 2)}`)
+        .join('; ')}`
+    )
+  }
+
+  const pies = parseGraphPies(payload.pies)
+  if (pies.length > 0) {
+    parts.push(
+      `Pie slices: ${pies
+        .map((s, i) => `${s.label}=${s.value} in ${nameGraphColor(s.color, i)}`)
+        .join('; ')}`
+    )
+  }
+
+  if (payload.slope && (formulas.length > 0 || segments.length > 0 || lineSeries.length > 0)) {
+    parts.push('Slope triangle: Royal Blue / Amber Δy/Δx callout shown')
+  }
+
+  return parts.join(' | ')
+}

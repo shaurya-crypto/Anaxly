@@ -108,7 +108,7 @@ export async function buildAndSendDailyParentReport(params: {
   ] = await Promise.all([
     admin
       .from('study_session_logs')
-      .select('id, duration_minutes, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, completed_at')
+      .select('id, duration_minutes, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, metadata, completed_at')
       .eq('user_id', params.userId)
       .neq('status', 'skipped')
       .eq('scheduled_date', istDate)
@@ -246,12 +246,23 @@ export async function buildAndSendDailyParentReport(params: {
     logs.filter((l: any) => l.tutor_remark).length > 0
       ? logs
           .filter((l: any) => l.tutor_remark)
-          .map(
-            (l: any) => `<div style="padding:10px 12px;border:1px solid #E5E0D5;border-radius:10px;background:#FAF8F3;margin-top:8px">
-              <div style="font-size:12px;font-weight:600;color:#1F3852">Tutor Rating: ${Number(l.tutor_rating || 0)}/10 · ${Number(l.duration_minutes || 0)} min</div>
+          .map((l: any) => {
+            const meta = (l.metadata && typeof l.metadata === 'object' ? l.metadata : {}) as Record<string, any>
+            const hasCounts = typeof meta.conceptsCompleted === 'number' && typeof meta.totalConcepts === 'number'
+            const conceptSummary = hasCounts
+              ? ` · Concepts: ${meta.conceptsCompleted}/${meta.totalConcepts} mastered`
+              : ''
+            const leftList = Array.isArray(meta.conceptsLeft) ? meta.conceptsLeft.filter(Boolean).map(String) : []
+            const pendingHtml =
+              leftList.length > 0
+                ? `<div style="margin-top:4px;font-size:12px;color:#64748B">Pending: ${esc(leftList.slice(0, 3).join(', '))}${leftList.length > 3 ? ` (+${leftList.length - 3} more)` : ''}</div>`
+                : ''
+            return `<div style="padding:10px 12px;border:1px solid #E5E0D5;border-radius:10px;background:#FAF8F3;margin-top:8px">
+              <div style="font-size:12px;font-weight:600;color:#1F3852">Tutor Rating: ${Number(l.tutor_rating || 0)}/10 · ${Number(l.duration_minutes || 0)} min${esc(conceptSummary)}</div>
               <p style="margin:4px 0 0;font-size:13px;line-height:1.5;color:#334155">${esc(l.tutor_remark)}</p>
+              ${pendingHtml}
             </div>`
-          )
+          })
           .join('')
       : `<p style="margin:6px 0 0;font-size:13px;color:#64748B">No live tutor remark recorded today.</p>`
 

@@ -58,6 +58,7 @@ export function FlowchartFullScreenClient({
 }) {
   const [artifact, setArtifact] = useState<PersistedToolArtifact<any> | null>(initialArtifact)
   const [svgMarkup, setSvgMarkup] = useState<string>('')
+  const [svgDims, setSvgDims] = useState<{ width: number; height: number } | null>(null)
   const [renderError, setRenderError] = useState<string | null>(null)
   const [zoom, setZoom] = useState<number>(1)
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 })
@@ -69,21 +70,40 @@ export function FlowchartFullScreenClient({
   const viewportRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef(zoom)
   const panRef = useRef(pan)
+  const userAdjustedZoomRef = useRef(false)
   zoomRef.current = zoom
   panRef.current = pan
+
+  const fitToViewport = useCallback((dims?: { width: number; height: number } | null) => {
+    const el = viewportRef.current
+    const target = dims || svgDims
+    if (!el || !target || target.width <= 0 || target.height <= 0) {
+      setZoom(1)
+      setPan({ x: 0, y: 0 })
+      return
+    }
+    const pad = 72
+    const availW = Math.max(240, el.clientWidth - pad)
+    const availH = Math.max(200, el.clientHeight - pad)
+    const fitScale = Math.min(availW / target.width, availH / target.height, 1.35)
+    const clamped = Math.min(3.5, Math.max(0.25, Number(fitScale.toFixed(2))))
+    setZoom(clamped)
+    setPan({ x: 0, y: 0 })
+  }, [svgDims])
 
   useEffect(() => {
     const el = viewportRef.current
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      userAdjustedZoomRef.current = true
       const rect = el.getBoundingClientRect()
       const cx = e.clientX - rect.left - rect.width / 2
       const cy = e.clientY - rect.top - rect.height / 2
 
       const prevZoom = zoomRef.current
       const factor = Math.exp(-e.deltaY * 0.0018)
-      const nextZoom = Math.min(4, Math.max(0.25, Number((prevZoom * factor).toFixed(3))))
+      const nextZoom = Math.min(3.5, Math.max(0.25, Number((prevZoom * factor).toFixed(3))))
       if (nextZoom === prevZoom) return
 
       const ratio = nextZoom / prevZoom
@@ -134,14 +154,26 @@ export function FlowchartFullScreenClient({
     setRenderError(null)
     renderMermaidToSvg(activeMermaidCode)
       .then((res) => {
-        if (!cancelled) setSvgMarkup(res.svg)
+        if (cancelled) return
+        setSvgMarkup(res.svg)
+        const dims = { width: res.width, height: res.height }
+        setSvgDims(dims)
+        if (!userAdjustedZoomRef.current) {
+          fitToViewport(dims)
+        }
       })
       .catch((err) => {
         if (!cancelled) {
           if (nodes.length > 0) {
             renderMermaidToSvg(buildMermaidFromNodesEdges(nodes, edges, visibleSteps ?? undefined))
               .then((res2) => {
-                if (!cancelled) setSvgMarkup(res2.svg)
+                if (cancelled) return
+                setSvgMarkup(res2.svg)
+                const dims2 = { width: res2.width, height: res2.height }
+                setSvgDims(dims2)
+                if (!userAdjustedZoomRef.current) {
+                  fitToViewport(dims2)
+                }
               })
               .catch(() => {
                 if (!cancelled) setRenderError(err?.message || 'Could not render flowchart SVG.')
@@ -154,7 +186,7 @@ export function FlowchartFullScreenClient({
     return () => {
       cancelled = true
     }
-  }, [activeMermaidCode, nodes, edges, visibleSteps])
+  }, [activeMermaidCode, nodes, edges, visibleSteps, fitToViewport])
 
   useEffect(() => {
     if (!animating || nodes.length === 0) return
@@ -172,6 +204,8 @@ export function FlowchartFullScreenClient({
 
   const startAnimation = useCallback(() => {
     if (nodes.length === 0) return
+    userAdjustedZoomRef.current = false
+    setPan({ x: 0, y: 0 })
     setVisibleSteps(1)
     setAnimating(true)
   }, [nodes.length])
@@ -255,7 +289,10 @@ export function FlowchartFullScreenClient({
           <div className="flex items-center rounded-lg border border-border-subtle bg-canvas-soft p-0.5 text-xs">
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.35, Number((z - 0.15).toFixed(2))))}
+              onClick={() => {
+                userAdjustedZoomRef.current = true
+                setZoom((z) => Math.max(0.25, Number((z - 0.15).toFixed(2))))
+              }}
               className="cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-ink-primary hover:bg-surface"
               aria-label="Zoom out"
             >
@@ -266,7 +303,10 @@ export function FlowchartFullScreenClient({
             </span>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.min(2.6, Number((z + 0.15).toFixed(2))))}
+              onClick={() => {
+                userAdjustedZoomRef.current = true
+                setZoom((z) => Math.min(3.5, Number((z + 0.15).toFixed(2))))
+              }}
               className="cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-ink-primary hover:bg-surface"
               aria-label="Zoom in"
             >
@@ -275,12 +315,12 @@ export function FlowchartFullScreenClient({
             <button
               type="button"
               onClick={() => {
-                setZoom(1)
-                setPan({ x: 0, y: 0 })
+                userAdjustedZoomRef.current = false
+                fitToViewport()
               }}
               className="cursor-pointer rounded-md px-2.5 py-1.5 font-medium text-ink-secondary hover:bg-surface hover:text-ink-primary"
             >
-              Reset
+              Fit
             </button>
           </div>
 
@@ -311,6 +351,10 @@ export function FlowchartFullScreenClient({
             dragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           onPointerDown={(e) => {
+            if (e.button !== 0) return
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId)
+            } catch {}
             setDragging(true)
             dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y }
           }}
@@ -321,11 +365,14 @@ export function FlowchartFullScreenClient({
               y: dragStartRef.current.panY + (e.clientY - dragStartRef.current.y),
             })
           }}
-          onPointerUp={() => {
+          onPointerUp={(e) => {
+            try {
+              e.currentTarget.releasePointerCapture(e.pointerId)
+            } catch {}
             setDragging(false)
             dragStartRef.current = null
           }}
-          onPointerLeave={() => {
+          onPointerCancel={() => {
             setDragging(false)
             dragStartRef.current = null
           }}

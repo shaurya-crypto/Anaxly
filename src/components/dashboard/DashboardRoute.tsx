@@ -19,6 +19,7 @@ import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
 import { getCurriculumCourseMode, isMainCourseLaunched } from "@/lib/programAccess";
 import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
 import { hasValidTestUnlockCookie } from "@/lib/testUnlock";
+import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from "@/lib/streams";
 
 /** Loads everything the dashboard shell needs with zero sequential waterfalls and SWR caching. */
 export async function DashboardRoute({
@@ -224,9 +225,20 @@ export async function DashboardRoute({
     return p?.status === "in_progress" && !p?.completed_at;
   };
 
+  const studentStream =
+    profile?.stream ||
+    (isSeniorSecondaryClass(profile?.class_level)
+      ? inferStreamFromSubjects(profile?.strong_subjects)
+      : null);
+
+  if (studentStream && !profile.stream) {
+    profile = { ...profile, stream: studentStream };
+  }
+
   const mainLaunched = isMainCourseLaunched();
   const playableFilter = (curr: any) =>
-    mainLaunched || getCurriculumCourseMode(curr) === "crash_course";
+    (mainLaunched || getCurriculumCourseMode(curr) === "crash_course") &&
+    doesSubjectMatchStream(curr?.category, studentStream, profile?.class_level);
 
   let primaryCurriculum = null;
 
@@ -280,8 +292,8 @@ export async function DashboardRoute({
       null;
   }
 
-  const visibleCurriculums = mainLaunched ? allCurriculums : allCurriculums.filter(playableFilter);
-  const visibleEnrolled = mainLaunched ? enrolledCurriculums : enrolledCurriculums.filter(playableFilter);
+  const visibleCurriculums = allCurriculums.filter(playableFilter);
+  const visibleEnrolled = enrolledCurriculums.filter(playableFilter);
   const visibleCurrIds = new Set(visibleCurriculums.map((c: any) => c.id));
   const visibleModules = mainLaunched ? allModules : allModules.filter((m: any) => visibleCurrIds.has(m.curriculum_id));
   const visibleModIds = new Set(visibleModules.map((m: any) => m.id));

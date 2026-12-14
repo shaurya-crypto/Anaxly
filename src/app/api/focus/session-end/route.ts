@@ -8,6 +8,7 @@ import {
   recordTutorSessionRemark,
   toISTDateString,
 } from '@/lib/focus/focusPointsEngine'
+import { grantDailyStreakTokens } from '@/lib/tokens/serverTokenWallet'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,6 +57,26 @@ export async function POST(req: NextRequest) {
   const activeSeconds = Math.max(0, Math.round(Number(body.activeSeconds || 0)))
   const conductFlags = Math.max(0, Math.round(Number(body.conductFlags || 0)))
   const completedInSession = Boolean(body.completedInSession)
+  const totalConcepts = Math.max(1, Math.round(Number(body.totalConcepts || 1)))
+  const completedConceptsCount = completedInSession
+    ? totalConcepts
+    : Math.min(totalConcepts, Math.max(0, Math.round(Number(body.completedConceptsCount || 0))))
+  const conceptsStudied = Array.isArray(body.conceptsStudied)
+    ? body.conceptsStudied.map((c: any) => String(c || '').trim()).filter(Boolean).slice(0, 12)
+    : []
+  const conceptsLeft = Array.isArray(body.conceptsLeft)
+    ? body.conceptsLeft.map((c: any) => String(c || '').trim()).filter(Boolean).slice(0, 12)
+    : []
+  const studentTurnCount = Math.max(
+    0,
+    Math.round(
+      typeof body.studentTurnCount === 'number'
+        ? body.studentTurnCount
+        : Array.isArray(body.transcript)
+          ? body.transcript.filter((m: any) => m?.sender === 'student' && String(m?.text || '').trim().length > 0).length
+          : 0
+    )
+  )
   const transcriptSnippet = Array.isArray(body.transcript)
     ? body.transcript
         .slice(-16)
@@ -64,22 +85,50 @@ export async function POST(req: NextRequest) {
     : ''
   const boardSummary = String(body.boardSummary || '').slice(0, 1200)
 
-  // Short, unfinished sessions (< 3 min) get no tutor remark. Quitting 3+ live sessions in < 60s costs -10 FP.
+  // Short, unfinished sessions (< 3 min): penalize early walkouts (>= 45s) & repeated < 60s quits.
   if (!completedInSession && !body.tutorRemark && activeSeconds < 180) {
     const admin = createAdminClient()
     const istDate = toISTDateString()
     const uuidOk = moduleId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
+    const durationMinutes = Math.max(0, Math.round(activeSeconds / 60))
+    const shortMeta = {
+      durationMinutes: Math.max(1, durationMinutes),
+      activeSeconds,
+      conceptsCompleted: completedConceptsCount,
+      totalConcepts,
+      completionPercent: Math.round((completedConceptsCount / totalConcepts) * 100),
+      conceptsStudied,
+      conceptsLeft,
+      studentTurnCount,
+      completedInSession: false,
+      performanceTier: 'early_exit',
+    }
     await admin.from('study_session_logs').insert({
       user_id: user.id,
       syllabus_module_id: uuidOk ? moduleId : null,
       scheduled_date: istDate,
       status: 'skipped',
-      duration_minutes: 0,
+      duration_minutes: durationMinutes,
       notes: moduleTitle,
       active_seconds: activeSeconds,
       conduct_flags: conductFlags,
+      metadata: shortMeta,
     })
     let quitFocusPoints: number | undefined
+    if (activeSeconds >= 45 && completedConceptsCount === 0) {
+      const walkoutRes = await recordFocusEvent({
+        userId: user.id,
+        delta: -4,
+        category: 'study',
+        reasonCode: 'early_class_walkout',
+        title: `Left ${moduleTitle} early (${durationMinutes} min, 0/${totalConcepts} concepts done)`,
+        moduleId,
+        metadata: shortMeta,
+        idempotencyKey: `early_walkout:${user.id}:${sessionKey}`,
+        istDate,
+      })
+      quitFocusPoints = walkoutRes.focusPoints
+    }
     if (activeSeconds < 60) {
       const { count } = await admin
         .from('study_session_logs')
@@ -95,7 +144,7 @@ export async function POST(req: NextRequest) {
           category: 'token_hygiene',
           reasonCode: 'rapid_session_quits',
           title: 'Quit 3 live classes within a minute of starting (-10 FP)',
-          metadata: { quitsToday: count },
+          metadata: { quitsToday: count, ...shortMeta },
           idempotencyKey: `rapid_quits:${user.id}:${istDate}`,
           istDate,
         })
@@ -118,12 +167,16 @@ export async function POST(req: NextRequest) {
         const ai = new GoogleGenAI({ apiKey })
         const prompt = [
           `Module taught: ${moduleTitle}`,
-          `Active class time: ${Math.round(activeSeconds / 60)} min (${activeSeconds}s)`,
-          `Module completed: ${completedInSession ? 'Yes' : 'In progress'}`,
+          `Active class time: ${Math.max(1, Math.round(activeSeconds / 60))} min (${activeSeconds}s)`,
+          `Concepts completed: ${completedConceptsCount} of ${totalConcepts} (${Math.round((completedConceptsCount / totalConcepts) * 100)}%)`,
+          conceptsStudied.length > 0 ? `Concepts studied: ${conceptsStudied.join(', ')}` : 'Concepts studied: Introductory/none finished',
+          conceptsLeft.length > 0 ? `Concepts remaining/left: ${conceptsLeft.join(', ')}` : 'Concepts remaining/left: None (all done)',
+          `Student active spoken/text replies: ${studentTurnCount}`,
+          `Module completed: ${completedInSession ? 'Yes' : 'No (paused/exited early)'}`,
           `Conduct flags raised during session: ${conductFlags}`,
           transcriptSnippet ? `\nRecent classroom transcript:\n${transcriptSnippet}` : '',
           boardSummary ? `\nWhiteboard notes covered:\n${boardSummary}` : '',
-          `\nWrite an honest 1-10 student engagement/comprehension rating and a parent-facing 2-sentence remark grounded strictly in the transcript/notes above.`,
+          `\nWrite an honest 1-10 student engagement/comprehension rating and a parent-facing 2-sentence remark grounded strictly in concepts done vs left, class duration, participation, and transcript above.`,
         ]
           .filter(Boolean)
           .join('\n')
@@ -140,7 +193,7 @@ export async function POST(req: NextRequest) {
             temperature: 0.25,
             maxOutputTokens: 320,
             systemInstruction:
-              'You are a CBSE/ICSE senior academic mentor writing a brief, honest end-of-class evaluation for a student and their parent. Score 8-10 only when transcript shows active dialogue or completed mastery; score 4-6 for very brief/passive sessions; lower if conductFlags > 0.',
+              'You are a CBSE/ICSE senior academic mentor writing a brief, honest end-of-class evaluation for a student and their parent. Score 8-10 ONLY when concepts were completed with active student dialogue; score 4-6 when 0 concepts finished or the student remained passive; score lower if conductFlags > 0.',
           },
         })
 
@@ -165,19 +218,23 @@ export async function POST(req: NextRequest) {
 
   // Heuristic deterministic fallback if Gemini was unavailable or class ended cleanly
   if (!tutorRating || !tutorRemark) {
+    const mins = Math.max(1, Math.round(activeSeconds / 60))
     if (conductFlags > 0) {
       tutorRating = Math.max(3, 6 - conductFlags * 2)
-      tutorRemark = `Student attended ${moduleTitle} for ${Math.max(1, Math.round(activeSeconds / 60))} min with ${conductFlags} classroom conduct warning(s). Needs calmer focus and consistent step-by-step practice.`
+      tutorRemark = `Student attended ${moduleTitle} for ${mins} min with ${conductFlags} classroom conduct warning(s) (${completedConceptsCount}/${totalConcepts} concepts done). Needs calmer focus and consistent step-by-step practice.`
     } else if (completedInSession) {
-      tutorRating = 8
-      tutorRemark = `Completed ${moduleTitle} smoothly and covered the key concepts on the chalkboard. Review the saved notes once before attempting the next practice set.`
+      tutorRating = studentTurnCount >= 2 ? 9 : 8
+      tutorRemark = `Completed all ${totalConcepts} concepts of ${moduleTitle} smoothly in ${mins} min and covered the key notes on the chalkboard. Review the saved notes before practicing.`
+    } else if (completedConceptsCount === 0) {
+      tutorRating = studentTurnCount >= 2 ? 5 : 4
+      tutorRemark = `Attended ${moduleTitle} for ${mins} min without finishing a concept (${completedConceptsCount}/${totalConcepts} done). Actively answer checkpoints and finish the remaining topics next session.`
     } else {
-      tutorRating = activeSeconds >= 180 ? 7 : 6
-      tutorRemark = `Practiced ${moduleTitle} for ${Math.max(1, Math.round(activeSeconds / 60))} min and paused mid-lesson. Resume the remaining chalkboard steps to lock in the concept.`
+      tutorRating = studentTurnCount >= 2 ? 7 : 6
+      tutorRemark = `Covered ${completedConceptsCount} of ${totalConcepts} concepts in ${moduleTitle} over ${mins} min. Resume the remaining ${Math.max(0, totalConcepts - completedConceptsCount)} concept(s) soon.`
     }
   }
 
-  // Record tutor remark + rolling rating + tutor_remark Focus Points
+  // Record tutor remark + rolling rating + holistic multi-factor Focus Points
   const remarkRes = await recordTutorSessionRemark({
     userId: user.id,
     moduleId,
@@ -188,14 +245,20 @@ export async function POST(req: NextRequest) {
     improvements,
     activeSeconds,
     conductFlags,
+    completedInSession,
+    completedConceptsCount,
+    totalConcepts,
+    conceptsStudied,
+    conceptsLeft,
+    studentTurnCount,
     sessionIdKey: sessionKey,
   })
 
-  // Award active interactive class time Focus Points (+1 per 5 min, capped at +15/day)
+  // Award active interactive class time Focus Points ONLY when student genuinely participated and progressed
   const istDate = toISTDateString()
   let latestFocusPoints = remarkRes.focusPoints
-  const minutesBlocks = Math.floor(activeSeconds / 300)
-  if (minutesBlocks > 0) {
+  let bonusTokenAwarded = false
+  if (remarkRes.studyMinutesDelta > 0) {
     const admin = createAdminClient()
     const { data: todayStudyEvents } = await admin
       .from('focus_point_events')
@@ -206,16 +269,25 @@ export async function POST(req: NextRequest) {
 
     const earnedToday = (todayStudyEvents || []).reduce((acc, r) => acc + Math.max(0, Number(r.delta || 0)), 0)
     const remainingCap = Math.max(0, 15 - earnedToday)
-    const minuteDelta = Math.min(remainingCap, minutesBlocks)
+    const minuteDelta = Math.min(remainingCap, remarkRes.studyMinutesDelta)
     if (minuteDelta > 0) {
       const studyRes = await recordFocusEvent({
         userId: user.id,
         delta: minuteDelta,
         category: 'study',
         reasonCode: 'active_class_minutes',
-        title: `Focused interactive study (${Math.round(activeSeconds / 60)} min on ${moduleTitle})`,
+        title: `Focused interactive study (${Math.max(1, Math.round(activeSeconds / 60))} min on ${moduleTitle})`,
         moduleId,
-        metadata: { activeSeconds, blocks: minuteDelta },
+        metadata: {
+          activeSeconds,
+          durationMinutes: remarkRes.evalResult.durationMinutes,
+          blocks: minuteDelta,
+          rating: remarkRes.rating,
+          conceptsCompleted: completedConceptsCount,
+          totalConcepts,
+          conceptsStudied,
+          conceptsLeft,
+        },
         idempotencyKey: `study_mins:${user.id}:${sessionKey}`,
         istDate,
       })
@@ -223,7 +295,26 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Check rapid exit (< 45s without completing) combined with conduct flags or repeated skips
+  // Reward +1 Study Token on exemplary full-module mastery (9-10/10, completed, zero conduct warnings)
+  if (remarkRes.awardBonusToken) {
+    const email = (user.email || '').trim().toLowerCase()
+    const tokRes = await grantDailyStreakTokens({
+      userId: user.id,
+      email,
+      tokens: 1,
+      sourceKey: `exemplary_session:${user.id}:${istDate}`,
+      metadata: {
+        reason: 'exemplary_class_mastery',
+        moduleTitle,
+        rating: remarkRes.rating,
+        conceptsCompleted: completedConceptsCount,
+        totalConcepts,
+      },
+    }).catch(() => ({ granted: false }))
+    bonusTokenAwarded = Boolean(tokRes?.granted)
+  }
+
+  // Check rapid exit (< 45s without completing) combined with conduct flags
   if (!completedInSession && activeSeconds > 0 && activeSeconds < 45 && conductFlags > 0) {
     const abortRes = await recordFocusEvent({
       userId: user.id,
@@ -232,7 +323,12 @@ export async function POST(req: NextRequest) {
       reasonCode: 'rapid_session_abandon',
       title: `Abrupt exit from ${moduleTitle} after ${activeSeconds}s`,
       moduleId,
-      metadata: { activeSeconds },
+      metadata: {
+        activeSeconds,
+        conceptsCompleted: completedConceptsCount,
+        totalConcepts,
+        conceptsLeft,
+      },
       idempotencyKey: `rapid_abort:${user.id}:${sessionKey}`,
       istDate,
     })
@@ -248,5 +344,6 @@ export async function POST(req: NextRequest) {
     improvements,
     focusDelta: remarkRes.focusDelta,
     focusPoints: latestFocusPoints,
+    bonusTokenAwarded,
   })
 }
