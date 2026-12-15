@@ -750,13 +750,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
       const txt = (rawText || '').trim()
       if (!txt) return null
-      const fullMatch = txt.match(/\b(?:Exercise|Ex\.?)\s*(\d+(?:\.\d+)?)\s*(?:[,•\-:\s]*\b(?:Q\.?|Question)\s*(\d+(?:\([a-z0-9ivx]+\))?))?/i)
+      const fullMatch = txt.match(/\b(?:Exercise(?:\s+Set)?|Ex\.?)\s*(\d+(?:\.\d+)?)\s*(?:[,•\-:\s]*\b(?:Q\.?|Question)\s*(\d+(?:\([a-z0-9ivx]+\))?))?/i)
       if (fullMatch) {
         const ex = `EXERCISE ${fullMatch[1]}`
         return fullMatch[2] ? `${ex} • Q.${fullMatch[2].toUpperCase()}` : ex
       }
       const exampleMatch = txt.match(/\b(Example\s+\d+(?:\.\d+)?)\b/i)
       if (exampleMatch) return exampleMatch[1].toUpperCase()
+      const pyqMatch = txt.match(/\b(PYQ(?:\s*\d{4})?|NCERT\s+Pg\.?\s*\d+)\b/i)
+      if (pyqMatch) return pyqMatch[1].toUpperCase()
       const qMatch = txt.match(/^\s*(?:Q\.?|Question)\s*(\d+(?:\([a-z0-9ivx]+\))?)\b/i)
       if (qMatch) return `Q.${qMatch[1].toUpperCase()}`
       return null
@@ -2531,11 +2533,14 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         const problemScope = activeProblemKeyRef.current
 
         const exHeader = extractExerciseHeader(clean)
+        const conceptMatch = clean.match(/^\s*(?:Concept\s+\d+\s+Practice|Module\s+Practice(?:\s*·\s*Concept\s*\d+)?)\s*[:\-—]/i)
         const qHeaderText = exHeader
           ? `${exHeader} — QUESTION:`
+          : conceptMatch
+          ? `${conceptMatch[0].replace(/[:\-—]+$/, '').trim().toUpperCase()}:`
           : (/^\s*practice\s+(?:question|problem)\b/i.test(clean)
               ? 'PRACTICE QUESTION:'
-              : 'CHECKPOINT QUESTION:')
+              : 'CONCEPT CHECKPOINT:')
 
         await playTypingEffect(
           'Question',
@@ -6198,27 +6203,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       }
     }
 
-    // Draw Video Demonstration Card directly on Whiteboard
+    // Draw Video Demonstration Card directly on Whiteboard (direct non-YouTube streams only)
     const drawVideoCard = async (title: string, description = '', url = '', mimeType = 'video/mp4') => {
       if (!excalidrawAPI || !title?.trim()) return
 
-      // Dynamic video lookup if no URL provided
-      let resolvedUrl = (url || '').trim()
-      let resolvedMime = mimeType
-      if (!resolvedUrl) {
-        try {
-          const res = await fetch(`/api/diagram/search-video?query=${encodeURIComponent(title)}&limit=1`)
-          if (res.ok) {
-            const data = await res.json()
-            if (data.videos?.[0]?.url) {
-              resolvedUrl = data.videos[0].url
-              if (data.videos[0].mimeType) resolvedMime = data.videos[0].mimeType
-            }
-          }
-        } catch (vidLookupErr) {
-          console.warn('[drawVideoCard] Dynamic video discovery fallback warning:', vidLookupErr)
-        }
-      }
+      const rawUrl = (url || '').trim()
+      const isYoutube = /(?:youtube\.com|youtu\.be)/i.test(rawUrl)
+      const resolvedUrl = isYoutube ? '' : rawUrl
+      const resolvedMime = mimeType
+      if (!resolvedUrl) return
 
       // Real first frame for the thumbnail (falls back to the dark play tile)
       let frameFileId: any = null
@@ -6574,25 +6567,10 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 }
               }
             }
-            if (vidUrl) {
+            if (vidUrl && !/(?:youtube\.com|youtu\.be)/i.test(vidUrl)) {
               await drawVideoCard(vidTitle, vidDesc, vidUrl);
-            } else {
-              try {
-                const r = await fetch('/api/diagram/search-video', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ query: vidTitle }),
-                });
-                const data = await r.json();
-                const first = data.videos?.[0];
-                if (first?.url) {
-                  await drawVideoCard(first.title || vidTitle, vidDesc || first.description, first.url, first.mimeType);
-                } else {
-                  await drawVideoCard(vidTitle, vidDesc);
-                }
-              } catch {
-                await drawVideoCard(vidTitle, vidDesc);
-              }
+            } else if (vidTitle) {
+              await generateAndDrawCachedSvg(vidTitle, vidDesc, vidTitle);
             }
           } else if (action === 'draw_numerical' || action === 'numerical' || action === 'worked_example' || action === 'solve') {
             let numericalData: any = content;
@@ -6891,7 +6869,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             }
           } else if (tagType === 'VIDEO' || tagType === 'DRAW_VIDEO') {
             const [vidTitle, vidDesc] = payload.split('|').map((s) => s.trim())
-            await drawVideoCard(vidTitle || 'Visual Demonstration', vidDesc || '')
+            if (vidTitle) {
+              await generateAndDrawCachedSvg(vidTitle, vidDesc || '', vidTitle)
+            }
           }
           // 5. Questions and Progress
           else if (tagType === 'BOARD_QUESTION' || tagType === 'QUESTION') {
@@ -7190,10 +7170,11 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                           position: 'absolute',
                           left: 16,
                           top: 10,
-                          fontFamily: 'Excalifont, Xiaolai, sans-serif',
+                          fontFamily: 'Excalifont, "Xiaolai", sans-serif',
                           fontSize: '16px',
                           color: boxRect.strokeColor,
-                          fontWeight: 600,
+                          fontWeight: 400,
+                          fontSynthesis: 'none',
                         }}
                       >
                         {boxRect.headerLabel}
@@ -7242,12 +7223,13 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                       transformOrigin: 'top left',
                       zIndex: 25,
                       pointerEvents: 'none',
-                      fontFamily: 'Excalifont, Xiaolai, "Segoe UI Emoji", sans-serif',
+                      fontFamily: 'Excalifont, "Xiaolai", "Segoe UI Emoji", sans-serif',
                       fontSize: `${activeTyping.fontSize}px`,
-                      lineHeight: 1.38,
+                      fontWeight: 400,
+                      fontSynthesis: 'none',
+                      lineHeight: 1.25,
                       color: activeTyping.color,
                       whiteSpace: 'pre',
-                      filter: 'url(#chalk-grain-filter)',
                     }}
                     className="select-none chalk-live-overlay"
                   >
@@ -7590,9 +7572,8 @@ function ChalkboardVideoPlayerModal({
   const [hasError, setHasError] = useState<boolean>(false)
   const [posterUrl, setPosterUrl] = useState<string | null>(null)
 
-  // Show the video's first frame while it buffers instead of a black box
   useEffect(() => {
-    if (!activeUrl || extractYoutubeId(activeUrl)) return
+    if (!activeUrl) return
     let cancelled = false
     captureVideoFirstFrame(activeUrl).then((frame) => {
       if (!cancelled && frame) setPosterUrl(frame)
@@ -7601,46 +7582,15 @@ function ChalkboardVideoPlayerModal({
   }, [activeUrl])
 
   useEffect(() => {
-    if (modal.url) {
+    if (modal.url && !/(?:youtube\.com|youtu\.be)/i.test(modal.url)) {
       setActiveUrl(modal.url)
-      setLoading(false)
-      return
+      setHasError(false)
+    } else {
+      setActiveUrl('')
+      setHasError(true)
     }
-
-    let cancelled = false
-    setLoading(true)
-    setHasError(false)
-
-    fetch('/api/diagram/search-video', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: modal.title }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (cancelled) return
-        const foundUrl = data.videos?.[0]?.url
-        if (foundUrl) {
-          setActiveUrl(foundUrl)
-        } else {
-          setHasError(true)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setHasError(true)
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [modal.url, modal.title])
-
-  const ytId = extractYoutubeId(activeUrl)
-
-  const pageOrigin = typeof window !== 'undefined' ? encodeURIComponent(window.location.origin) : '';
+    setLoading(false)
+  }, [modal.url])
 
   return (
     <div
@@ -7673,18 +7623,6 @@ function ChalkboardVideoPlayerModal({
             <div className="flex items-center justify-center p-8">
               <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
             </div>
-          ) : ytId ? (
-            <div className="relative w-full h-full flex flex-col items-center justify-center bg-black">
-              {/* Privacy-enhanced ad-free YouTube embed */}
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1${pageOrigin ? `&origin=${pageOrigin}` : ''}`}
-                title={modal.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="origin"
-                className="w-full h-full border-0"
-              />
-            </div>
           ) : activeUrl && !hasError ? (
             <video
               src={activeUrl}
@@ -7710,20 +7648,6 @@ function ChalkboardVideoPlayerModal({
             </div>
           )}
         </div>
-
-        {ytId && (
-          <div className="flex items-center justify-between px-5 py-2.5 bg-[#0e0f12] border-t border-white/[0.08] text-xs">
-            <span className="text-white/40">Having trouble playing?</span>
-            <a
-              href={`https://www.youtube.com/watch?v=${ytId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
-            >
-              Watch directly on YouTube ↗
-            </a>
-          </div>
-        )}
 
         {modal.description && (
           <p className="px-5 py-3.5 text-[13px] leading-relaxed text-white/60 border-t border-white/[0.08]">

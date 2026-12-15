@@ -1,0 +1,373 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Money and Banking",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Barter & Functions of Money",
+          "M₁ to M₄ Money Supply",
+          "Commercial Bank Credit Creation",
+          "Money Multiplier (1 ÷ CRR)",
+          "RBI Functions & Monetary Policy Tools"
+        ],
+        "summary_60s": [
+          "Money solves barter's 'double coincidence of wants' by functioning as Medium of Exchange, Unit of Account, and Store of Value.",
+          "Currency notes (issued by RBI) and coins (issued by Government of India) are fiat money and legal tender; cheques/demand deposits are money but not legal tender.",
+          "Money Supply is a stock variable: M₁ = CU + DD (most liquid, narrow); M₂ = M₁ + Post Office savings deposits; M₃ = M₁ + Net time deposits (broad money / aggregate monetary resources); M₄ = M₃ + Total Post Office deposits excluding NSC.",
+          "Commercial banks expand credit up to Total Deposits = Initial Reserves × (1 ÷ CRR), where Money Multiplier = 1 ÷ CRR and Total Loans = Total Deposits − Initial Reserves.",
+          "RBI (established 1935) serves as Bank of Issue, Government's Bank, Banker's Bank, Custodian of Forex, and Lender of Last Resort.",
+          "Anti-inflation (contractionary) RBI moves: raise CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, Margin Requirements, or sell government bonds in OMO; reverse all tools to combat deflation."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "With initial bank reserves of ₹100 crore and CRR = 20%, calculate the money multiplier and maximum total deposits created.",
+            "answer": "Money Multiplier = 1 ÷ 0.20 = 5; Maximum Total Deposits = 5 × ₹100 crore = ₹500 crore.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m multiplier = 5",
+              "0.5m total deposits = ₹500 crore"
+            ]
+          },
+          {
+            "question": "Why are demand deposits in commercial banks NOT treated as legal tender?",
+            "answer": "Because any payee can lawfully refuse a cheque drawn on a demand deposit, whereas currency notes and coins cannot be refused for settling transactions.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact legal distinction"
+            ]
+          },
+          {
+            "question": "How does RBI's purchase of government bonds under Open Market Operations affect the money supply?",
+            "answer": "It increases money supply because RBI pays via cheque, adding fresh reserves to commercial banks and triggering multiplied deposit creation.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m increases money supply",
+              "0.5m reserve injection"
+            ]
+          },
+          {
+            "question": "Which money supply measure is termed 'Aggregate Monetary Resources'?",
+            "answer": "M₃ (M₁ + Net time deposits of commercial banks).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m M₃"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "3.1 Functions of Money & 3.2 Supply of Money",
+          "description": "Shows how money overcomes barter trade frictions and explains currency, net demand deposits, fiat money, and legal tender. Organises RBI's four monetary aggregates (M₁–M₄) by liquidity and covers demonetisation's formalisation effects.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Barter Drawbacks & Double Coincidence of Wants",
+            "Primary & Secondary Functions of Money",
+            "Fiat Money vs Legal Tender",
+            "Money Supply Measures (M₁, M₂, M₃, M₄) & High Powered Money"
+          ],
+          "subtopics": [
+            "Medium of exchange, unit of account, store of value",
+            "Cashless payments & financial inclusion (Jan Dhan, AEPS, e-Wallets)",
+            "Narrow money (M₁, M₂) vs Broad money (M₃, M₄)",
+            "Demonetisation (Nov 2016) overview"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fiat Money",
+              "definition": "Currency notes and coins whose intrinsic material value is negligible and whose purchasing power rests on the issuing authority's guarantee.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Legal Tender",
+              "definition": "Money (currency notes and coins) that no citizen can legally refuse in settlement of any transaction.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Money Supply (M₁)",
+              "definition": "Stock of money held by the public at a point in time: M₁ = CU + DD, where CU is currency with the public and DD is net demand deposits (excluding inter-bank deposits).",
+              "si_units": "₹ crore (stock)"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating money supply as a flow; money supply is always a stock measured at a specific instant.",
+            "Including inter-bank deposits inside DD; 'net' strictly excludes deposits held by one commercial bank in another.",
+            "Stating RBI issues all currency including coins; RBI issues currency notes while the Government of India issues coins and ₹1 notes."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 3 Q.4 & Q.5",
+              "problem": "State the four legal definitions of money supply published by the RBI and distinguish between fiat money and legal tender.",
+              "given": "RBI monetary aggregates M₁, M₂, M₃, M₄ and properties of currency notes/coins vs cheques.",
+              "formula": "M₁ = CU + DD; M₂ = M₁ + PO Savings; M₃ = M₁ + Net Time Deposits; M₄ = M₃ + Total PO Deposits (excl. NSC)",
+              "substitution": "Narrow money: M₁, M₂. Broad money: M₃, M₄. Liquidity order: M₁ > M₂ > M₃ > M₄.",
+              "calculation": "Step 1: Define money supply as a stock variable and write all four equations specifying net DD. Step 2: Rank liquidity from M₁ (highest) to M₄ (lowest) and note M₃ = Aggregate Monetary Resources. Step 3: Explain fiat money (no intrinsic value, backed by authority) vs legal tender (cannot be refused in payment; excludes cheques).",
+              "finalAnswer": "M₁ = CU + DD, M₂ = M₁ + Post Office savings, M₃ = M₁ + Net time deposits, M₄ = M₃ + Total Post Office deposits (excl. NSC); currency notes and coins are both fiat money and legal tender, whereas demand deposits are not legal tender.",
+              "unit": "Stock definitions (₹ crore)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-row table mapping M₁, M₂, M₃, M₄ with Formula, Category (Narrow/Broad), and Liquidity Rank."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do rising prices undermine money's effectiveness as a store of value?",
+            "What does the word 'net' signify in 'net demand deposits' inside M₁?",
+            "Why is M₃ larger than M₁ in RBI's monetary statistics?",
+            "How do Jan Dhan accounts and electronic wallets support a less-cash economy?"
+          ],
+          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.3 Money Creation by the Commercial Banking System",
+          "description": "Uses a commercial bank T-account (Assets = Reserves + Loans; Liabilities = Deposits + Net Worth) to trace multi-round deposit expansion under fractional reserves. Proves how CRR caps credit creation through the money multiplier.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Bank Spread & Balance Sheet Accounting (Net Worth = Assets − Liabilities)",
+            "Fractional Reserve Lending Process",
+            "Cash Reserve Ratio (CRR) & Statutory Liquidity Ratio (SLR)",
+            "Money Multiplier (1 ÷ CRR) & Infinite Geometric Series Sum"
+          ],
+          "subtopics": [
+            "3.3.1 Balance sheet of a fictional bank",
+            "3.3.2 Round-by-round credit creation schedule",
+            "Impact of changing CRR on maximum loans and deposits"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cash Reserve Ratio (CRR)",
+              "definition": "The legally mandated fraction of total bank deposits that commercial banks must hold as cash reserves with the Central Bank (RBI).",
+              "si_units": "%"
+            },
+            {
+              "concept": "Statutory Liquidity Ratio (SLR)",
+              "definition": "The minimum percentage of deposits that commercial banks must maintain in approved liquid assets in the short term.",
+              "si_units": "%"
+            },
+            {
+              "concept": "Money Multiplier",
+              "definition": "The reciprocal of the reserve ratio (1 ÷ CRR), measuring the maximum total deposits generated per unit of initial bank reserves.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Total Deposits Created (₹500) with Total Loans Extended (₹400 = Total Deposits − Initial Reserves).",
+            "Thinking commercial banks print cash to create money; they create money by crediting new demand deposits when advancing loans.",
+            "Forgetting that raising CRR shrinks the money multiplier and forces banks to contract credit."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Section 3.3.2 Credit Creation Numerical (Table 3.2 & 3.3)",
+              "problem": "A banking system starts with an initial cash deposit of ₹100 and faces a legally required CRR of 20%. Trace the first two rounds and final outcome of deposit creation, calculate the money multiplier, and prepare the final balance sheet.",
+              "given": "Initial Deposit = Initial Reserves = ₹100; CRR = 20% = 0.20.",
+              "formula": "Money Multiplier = 1 ÷ CRR; Final Deposits = Initial Reserves × (1 ÷ CRR); Total Loans = Final Deposits − Initial Reserves",
+              "substitution": "Multiplier = 1 ÷ 0.20 = 5. Round 1: Deposit = 100, Required Reserve = 20, Loan = 80. Round 2: Deposit = 180, Required Reserve = 20% of 180 = 36, New Loan = 100 − 36 = 64.",
+              "calculation": "Step 1: Lending continues until Required Reserves reach ₹100. Step 2: Final Deposits = 100 × 5 = ₹500. Step 3: Total Loans = 500 − 100 = ₹400. Step 4: Final Balance Sheet → Assets: Reserves ₹100 + Loans ₹400 = ₹500; Liabilities: Deposits ₹500.",
+              "finalAnswer": "Money Multiplier = 5; Final Deposits = ₹500; Total Loans = ₹400; M₁ expands from ₹100 to ₹500.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-column schedule (Round, Deposits, Required Reserve 20%, Loans) paired with final Assets/Liabilities T-Account balancing at ₹500."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Section 3.4 CRR Increase Effect (20% → 25%)",
+              "problem": "If initial reserves remain ₹100 but RBI increases the reserve ratio from 20% to 25%, compute the new money multiplier, new maximum deposits, and new maximum loans.",
+              "given": "Initial Reserves = ₹100; Old CRR = 0.20; New CRR = 0.25.",
+              "formula": "New Multiplier = 1 ÷ New CRR; New Deposits = Reserves × New Multiplier; New Loans = New Deposits − Reserves",
+              "substitution": "New Multiplier = 1 ÷ 0.25; New Deposits = 100 × 4; New Loans = 400 − 100.",
+              "calculation": "Step 1: Multiplier drops from 5 to 4. Step 2: Maximum deposits fall from ₹500 to ₹400. Step 3: Maximum loans shrink from ₹400 to ₹300, contracting money supply by ₹100.",
+              "finalAnswer": "Multiplier = 4; Maximum Deposits = ₹400; Maximum Loans = ₹300 (money supply contracts by ₹100).",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    550
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      500
+                    ],
+                    [
+                      2,
+                      400
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 500,
+                      "label": "CRR 20% (₹500)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 400,
+                      "label": "CRR 25% (₹400)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart comparing maximum bank deposits at CRR 20% (₹500) vs CRR 25% (₹400)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What is the banking 'spread' and how do commercial banks earn profit?",
+            "Why can commercial banks lend out most deposits safely without keeping 100% cash in vaults?",
+            "If initial deposits are ₹1,000 crore and CRR is 10%, how much total credit (loans) can the banking system create?",
+            "What happens to credit creation if households hold cash at home rather than redepositing loan proceeds in banks?"
+          ],
+          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.4 Central Bank Functions & Policy Tools to Control Money Supply",
+          "description": "Details RBI's statutory functions—Bank of Issue, Banker to Government, Banker's Bank, and Lender of Last Resort. Links every quantitative and qualitative monetary control instrument directly to inflation and deflation management.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Core Functions of the Central Bank (RBI)",
+            "Quantitative Instruments: CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, OMO",
+            "Qualitative Instruments: Margin Requirements & Moral Suasion",
+            "High Powered Money (Monetary Base)"
+          ],
+          "subtopics": [
+            "Bank of Issue, Government's Bank, Banker's Bank, Lender of Last Resort",
+            "Outright OMO vs Repo / Reverse Repo operations",
+            "Directional impact of every tool on excess demand and deficient demand"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Open Market Operations (OMO)",
+              "definition": "Purchase and sale of government securities by the Central Bank in the open market to permanently or temporarily expand or contract banking reserves.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Repo Rate and Reverse Repo Rate",
+              "definition": "Repo Rate is the rate at which RBI lends short-term funds to commercial banks against securities under a repurchase agreement; Reverse Repo Rate is the rate at which RBI absorbs liquidity from banks.",
+              "si_units": "% per annum"
+            },
+            {
+              "concept": "Lender of Last Resort",
+              "definition": "RBI's readiness to provide emergency liquidity to commercial banks facing temporary cash shortages, safeguarding public confidence in the banking system.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "High Powered Money (H)",
+              "definition": "Total monetary liabilities of the Central Bank, comprising currency held by the public plus vault cash and commercial bank reserves deposited with RBI.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Reversing OMO direction: selling bonds absorbs cash and lowers money supply; buying bonds injects reserves and raises money supply.",
+            "Treating Margin Requirement as a quantitative tool instead of a qualitative selective credit control.",
+            "Confusing Bank Rate (long-term rediscount/lending rate without collateral repo) with Repo Rate (short-term repurchase agreement rate)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 3 Q.9 & Q.11",
+              "problem": "Explain the quantitative and qualitative instruments of RBI's monetary policy and clarify RBI's role as 'Lender of Last Resort'.",
+              "given": "RBI credit-control toolkit from NCERT Section 3.4.",
+              "formula": "Credit Control = Quantitative Tools (CRR, SLR, Bank Rate, Repo, Reverse Repo, OMO) + Qualitative Tools (Margin Requirement, Moral Suasion)",
+              "substitution": "Inflation control → Raise CRR/SLR/Bank/Repo/Reverse Repo/Margin, Sell bonds in OMO. Recession control → Cut CRR/SLR/Bank/Repo/Reverse Repo/Margin, Buy bonds in OMO.",
+              "calculation": "Step 1: Distinguish quantitative tools (total volume of credit) from qualitative tools (allocation/direction of credit). Step 2: Explain each tool's transmission through bank reserves and borrowing cost. Step 3: Define Lender of Last Resort as RBI's backstop lending to solvent banks facing liquidity crunches.",
+              "finalAnswer": "RBI regulates credit volume via CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, and OMO, regulates credit direction via Margin Requirements and Moral Suasion, and acts as Lender of Last Resort by standing ready to lend to banks during liquidity shortages.",
+              "unit": "Policy matrix",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-column RBI Policy Matrix: Instrument | To Curb Inflation (Contract Money Supply) | To Cure Deflation (Expand Money Supply)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does raising the Repo Rate discourage commercial banks from expanding loans?",
+            "Why is an outright OMO purchase different from a 7-day repo operation?",
+            "If a bank's Margin Requirement is raised from 20% to 30%, how much loan can a borrower obtain against ₹10 lakh collateral?",
+            "Why does a single Central Bank hold the monopoly right of note issue?"
+          ],
+          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation."
+        }
+      ]
+    }
+  ]
+}

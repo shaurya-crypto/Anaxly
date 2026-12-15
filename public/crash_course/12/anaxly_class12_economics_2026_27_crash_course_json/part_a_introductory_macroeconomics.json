@@ -1,0 +1,2663 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Introduction",
+      "session_count": 2,
+      "ncert_pdf_filename": "leec101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 2,
+        "high_yield_tags": [
+          "Micro vs Macroeconomics",
+          "Great Depression 1929",
+          "Keynesian Theory 1936",
+          "Capitalist Economy Features",
+          "Four Macroeconomic Sectors"
+        ],
+        "summary_60s": [
+          "Macroeconomics analyses economy-wide aggregates (aggregate output, general price level, total employment) and cross-sector linkages, whereas microeconomics studies individual markets holding the rest of the economy unchanged.",
+          "Macroeconomics emerged as a distinct field after John Maynard Keynes published 'The General Theory of Employment, Interest and Money' (1936) in response to the Great Depression of 1929.",
+          "Between 1929 and 1933 in the USA, the unemployment rate surged from 3% to 25% and aggregate output dropped by nearly 33%, challenging the classical doctrine of automatic full employment.",
+          "A capitalist economy is defined by private ownership of productive means, market-oriented production, and exchange of labour services for a wage rate.",
+          "Four factor inputs earn four factor rewards: Land → Rent, Labour → Wages, Capital → Interest, Entrepreneurship → Profit; reinvested profits expanding capacity constitute investment expenditure.",
+          "An open economy comprises four macroeconomic sectors: Households, Firms, Government (State), and the External Sector (exports, imports, and cross-border capital flows)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Identify the landmark 1936 treatise by John Maynard Keynes that established macroeconomics as an independent discipline.",
+            "answer": "The General Theory of Employment, Interest and Money (1936).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m exact book title",
+              "0.5m correct publication year"
+            ]
+          },
+          {
+            "question": "Assertion (A): Classical economists assumed persistent involuntary unemployment could not exist. Reason (R): During 1929–1933 in the USA, unemployment rose from 3% to 25% while output fell by 33%.",
+            "answer": "Both (A) and (R) are true, but (R) is not the correct explanation of (A); instead, (R) empirically refuted (A).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m both statements true",
+              "0.5m non-explanatory relationship"
+            ]
+          },
+          {
+            "question": "Write the standard formula for calculating the Unemployment Rate.",
+            "answer": "Unemployment Rate = (Jobless persons actively seeking work ÷ Total persons working or actively seeking work) × 100.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m numerator",
+              "0.5m denominator"
+            ]
+          },
+          {
+            "question": "What term denotes expenditure by producers on new machines or factory buildings that expands productive capacity?",
+            "answer": "Investment expenditure.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact economic term"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1.1 Emergence of Macroeconomics",
+          "description": "Contrasts individual-market microeconomics with aggregate-level macroeconomics and explains why public bodies like the State and RBI pursue economy-wide goals. Traces the collapse of classical full-employment beliefs during the 1929 Great Depression and the rise of Keynesian economics in 1936.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Microeconomics vs Macroeconomics Scope and Agents",
+            "Co-movement of Output, Prices, and Employment",
+            "Classical Tradition of Full Capacity and Employment",
+            "Great Depression (1929–1933) and Keynes (1936)"
+          ],
+          "subtopics": [
+            "Individual economic agents vs macroeconomic decision-makers (State, RBI, SEBI)",
+            "Representative commodity simplification and its limits",
+            "Pre-Keynesian classical assumptions",
+            "Empirical shock of 1929–1933 and birth of macroeconomics"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Macroeconomics",
+              "definition": "The branch of economics examining economy-wide aggregate variables (output, general price level, aggregate employment) and inter-sectoral relationships.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Economic Agents",
+              "definition": "Individuals or institutions (consumers, firms, government, banks) that take economic decisions on consumption, production, spending, taxation, or credit.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Unemployment Rate",
+              "definition": "The ratio of persons not working and actively looking for jobs to the total labour force (those working plus those looking for jobs), expressed as a percentage.",
+              "si_units": "%"
+            }
+          ],
+          "common_misconceptions": [
+            "Claiming microeconomics studies small businesses while macroeconomics studies big corporations; even a giant corporation is a micro agent maximising shareholder profit.",
+            "Mixing up the start of the Great Depression (1929) with the publication of Keynes's General Theory (1936).",
+            "Counting discouraged non-job-seekers inside the unemployment rate numerator."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.1",
+              "problem": "Contrast microeconomics and macroeconomics across scope, decision-making agents, core variables, and underlying assumptions.",
+              "given": "Introductory economic framework comparing micro-level and macro-level analysis.",
+              "formula": "4-Point Comparative Framework: Scope, Agents, Variables, Assumption",
+              "substitution": "Scope: individual markets vs entire economy; Agents: consumers/firms (private welfare/profit) vs State/RBI/SEBI (social welfare); Variables: single product price/output vs GDP/general price level/aggregate employment; Assumption: rest of economy constant vs inter-sectoral interdependence.",
+              "calculation": "Step 1: Define microeconomics as partial analysis of single markets driven by individual self-interest. Step 2: Define macroeconomics as holistic analysis of aggregate variables driven by public welfare goals. Step 3: Highlight why market failure and social goals require macroeconomic intervention.",
+              "finalAnswer": "Microeconomics studies individual buyers, sellers, and single markets holding other sectors constant, whereas macroeconomics studies aggregate output, price levels, employment, and cross-sector linkages guided by public policy institutions.",
+              "unit": "Conceptual comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column comparison table: Basis (Scope, Key Agents, Core Variables, Core Assumption) comparing Microeconomics vs Macroeconomics."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.4",
+              "problem": "Summarise the causes, quantitative severity in the USA, and theoretical significance of the Great Depression of 1929.",
+              "given": "Period: 1929–1933; US unemployment jump: 3% → 25%; US aggregate output contraction: −33%.",
+              "formula": "Macroeconomic Contraction Chain: Low Aggregate Demand → Idle Capacity → Mass Job Losses → Rejection of Classical Self-Correction",
+              "substitution": "Change in US unemployment = 25% − 3% = +22 percentage points; Change in US real output = −33%.",
+              "calculation": "Step 1: Identify the trigger period (1929–1933) across North America, Europe, and linked global economies. Step 2: Cite the quantitative shock: US unemployment surged from 3% to 25% and output declined by roughly 33%. Step 3: Explain the theoretical turning point: prolonged unemployment disproved classical full-employment doctrine and inspired Keynes's 1936 General Theory.",
+              "finalAnswer": "The Great Depression (1929–1933) featured collapsed demand, idle factories, a jump in US unemployment from 3% to 25%, and a 33% output fall, overturning classical theory and establishing Keynesian macroeconomics.",
+              "unit": "Analytical response",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    36
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      25
+                    ],
+                    [
+                      3,
+                      33
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 3,
+                      "label": "US Unemp 1929 (3%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 25,
+                      "label": "US Unemp 1933 (25%)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 33,
+                      "label": "US Output Drop (33%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart comparing 1929 US unemployment (3%), 1933 US unemployment (25%), and aggregate output contraction (33%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do output, general prices, and employment across different industries tend to move together?",
+            "How do the objectives of macroeconomic players like the RBI differ from those of a private corporation?",
+            "Why did the Great Depression refute the classical claim that factories automatically run at full capacity?",
+            "If 80 million people are employed and 20 million are jobless while actively seeking work, compute the unemployment rate."
+          ],
+          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "1.2 Context of the Present Book of Macroeconomics",
+          "description": "Defines the institutional features of a capitalist economy and contrasts them with family-labour peasant farms and communal tribal economies. Maps the economic functions of the four macroeconomic sectors: households, firms, government, and the external sector.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Defining Features of a Capitalist Economy",
+            "Factors of Production, Revenue, Profit & Investment Expenditure",
+            "Capitalist Firms vs Peasant and Tribal Societies",
+            "Four Macroeconomic Sectors (Households, Firms, Government, External)"
+          ],
+          "subtopics": [
+            "Private ownership, market-sale production, and wage labour",
+            "Factor incomes: rent, wages, interest, and profit",
+            "Economic role of the State and Households",
+            "External sector: exports, imports, and international capital flows"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Capitalist Economy",
+              "definition": "An economic system characterised by private ownership of productive assets, production meant for market sale, and hiring of wage labour at a wage rate.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Investment Expenditure",
+              "definition": "Spending by producers (often funded from profits) on new machinery, equipment, or factory buildings that increases future productive capacity.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "External Sector",
+              "definition": "The sector capturing economic interactions with the rest of the world through exports, imports, and inflows or outflows of foreign capital.",
+              "si_units": "₹ or foreign currency"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating the external sector as exports and imports only while omitting international capital inflows and outflows.",
+            "Equating firm revenue with profit; profit is the residual left after paying rent, wages, and interest.",
+            "Assuming all developing-country agriculture operates on pure capitalist wage-labour lines."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.2",
+              "problem": "Outline the core defining characteristics of a capitalist economy and note why peasant and tribal economies differ from it.",
+              "given": "Institutional criteria of capitalist enterprises vs non-capitalist production units.",
+              "formula": "Capitalism = Private Ownership + Market-Oriented Output + Wage Labour + Entrepreneurial Risk & Reinvestment",
+              "substitution": "1. Private ownership of means of production. 2. Production intended for sale in markets. 3. Sale/purchase of labour against a wage rate. 4. Profit-driven risk-taking and capital accumulation.",
+              "calculation": "Step 1: List the three institutional features of capitalism clearly. Step 2: Explain how entrepreneurs pay rent, wages, and interest out of revenue and reinvest residual profits. Step 3: Contrast with peasant households (family labour, self-consumption) and tribal societies (communal land ownership).",
+              "finalAnswer": "A capitalist economy exhibits private ownership of means of production, market-oriented production, wage labour, and profit-seeking entrepreneurs, unlike peasant farms using family labour for self-consumption or tribal communities holding land collectively.",
+              "unit": "Conceptual analysis",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Entrepreneur hires Land (Rent), Labour (Wages), Capital (Interest) → Market Sale → Revenue → Profit → Investment Expenditure (Capacity Expansion)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.3",
+              "problem": "Describe the four major sectors of an economy from a macroeconomic standpoint.",
+              "given": "Four-sector macroeconomic classification: Households, Firms, Government, External Sector.",
+              "formula": "Macroeconomy = Households + Firms + Government (State) + External Sector",
+              "substitution": "Households: consumption, saving, tax payment, factor supply; Firms: hiring factors, output production, profit earning, investment; Government: law enforcement, taxation, public infrastructure/education/health, public production; External Sector: exports, imports, capital inflows/outflows.",
+              "calculation": "Step 1: Name all four sectors distinctly. Step 2: State each sector's primary income/expenditure role. Step 3: Highlight how the external sector adds both trade flows and cross-border capital flows.",
+              "finalAnswer": "The four macroeconomic sectors are Households (consumers and factor owners), Firms (production and investment units), Government (regulator, tax collector, and public goods provider), and the External Sector (exports, imports, and foreign capital flows).",
+              "unit": "4-sector classification",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Hub-and-spoke diagram linking Households, Firms, Government, and External Sector with labelled bidirectional economic flows."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does firm revenue differ from entrepreneurial profit?",
+            "Why are tribal and subsistence peasant societies outside the strict definition of a capitalist economy?",
+            "Besides merchandise trade, what third linkage connects the domestic economy to the external sector?",
+            "What economic functions does the State perform beyond maintaining law and order?"
+          ],
+          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors."
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "National Income Accounting",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Final vs Intermediate Goods",
+          "Stocks vs Flows & Depreciation",
+          "Three Methods of GDP Calculation",
+          "8 Aggregates + PI & PDI",
+          "Real vs Nominal GDP & Deflator",
+          "GDP and Welfare Limitations"
+        ],
+        "summary_60s": [
+          "End-use decides classification: final goods (consumption or capital goods) leave the production chain; intermediate goods are used up within the year and excluded from GDP to prevent double counting.",
+          "Stocks have no time dimension (capital, wealth, closing inventory); flows occur over a time period (GDP, net investment, depreciation, change in inventory).",
+          "Three equivalent GDP identities: GDP ≡ ∑GVAᵢ ≡ C + I + G + X − M ≡ W + P + In + R (Product = Expenditure = Income method).",
+          "Core aggregate bridges: Net = Gross − Depreciation; National = Domestic + NFIA; Factor Cost = Market Price − Net Indirect Taxes (Indirect Taxes − Subsidies).",
+          "CSO valuation bridge: GVA at Factor Cost + Net Production Taxes = GVA at Basic Prices; GVA at Basic Prices + Net Product Taxes = GVA at Market Prices (GDP).",
+          "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100. GDP fails as a complete welfare measure due to unequal income distribution, non-monetary exchanges, and externalities."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Classify (i) inventory on 31 March and (ii) change in inventory during a financial year into stock or flow.",
+            "answer": "(i) Inventory on 31 March is a stock variable; (ii) change in inventory during the year is a flow variable.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m stock",
+              "0.5m flow"
+            ]
+          },
+          {
+            "question": "If Nominal GDP = ₹1,650 crore and Real GDP = ₹1,100 crore, find the GDP Deflator (%).",
+            "answer": "GDP Deflator = (1,650 ÷ 1,100) × 100 = 150%.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m value 150%"
+            ]
+          },
+          {
+            "question": "Why is a sewing machine purchased by a tailor a final good while cloth purchased by the same tailor is an intermediate good?",
+            "answer": "The sewing machine is a capital good retained across production cycles, whereas cloth is completely used up as raw material in stitching garments.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m capital good logic",
+              "0.5m raw material used up"
+            ]
+          },
+          {
+            "question": "Write the macroeconomic identity linking Private Investment–Saving gap, Budget Deficit, and Trade Deficit.",
+            "answer": "(I − S) + (G − T) ≡ M − X.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact identity"
+            ]
+          },
+          {
+            "question": "How is GVA at Market Prices obtained from GVA at Basic Prices?",
+            "answer": "GVA at Market Prices = GVA at Basic Prices + Net Product Taxes (Product Taxes − Product Subsidies).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact conversion"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "2.1 Some Basic Concepts of Macroeconomics",
+          "description": "Separates final goods (consumption durables, non-durables, and capital goods) from intermediate inputs using the end-use rule. Clarifies stocks versus flows through the water-tank analogy and defines depreciation as annual consumption of fixed capital.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "End-Use Criterion: Final vs Intermediate Goods",
+            "Consumption Goods (Durables & Non-Durables) vs Capital Goods",
+            "Stock vs Flow Variables",
+            "Gross Investment, Depreciation & Net Investment"
+          ],
+          "subtopics": [
+            "Why GDP counts only final goods (avoiding double counting)",
+            "Consumer durables vs capital goods",
+            "Point-of-time stocks vs period-of-time flows",
+            "Normal wear and tear (depreciation) vs unexpected capital loss"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Final Good",
+              "definition": "A good or service intended for final consumption or capital formation that will undergo no further transformation by any producer.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Intermediate Good",
+              "definition": "A material input purchased by one firm from another and completely used up in producing other goods during the same accounting year.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Depreciation",
+              "definition": "An annual accounting allowance for normal wear and tear of fixed capital goods: Depreciation = Gross Investment − Net Investment.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "Stock and Flow",
+              "definition": "A stock is measured at a specific instant of time; a flow is measured over an interval of time (such as per month or per year).",
+              "si_units": "Stock: ₹; Flow: ₹ per period"
+            }
+          ],
+          "common_misconceptions": [
+            "Classifying goods by physical appearance rather than end-use (e.g., milk bought by a household is final, while milk bought by a sweet shop is intermediate).",
+            "Confusing financial investment (buying shares or bonds) with economic investment (addition to physical capital stock).",
+            "Including accidental damage from floods or fires in depreciation; depreciation accounts only for expected wear and tear."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.3",
+              "problem": "Differentiate between stock and flow variables. Identify whether capital and net investment are stocks or flows, and illustrate using the water-tank analogy.",
+              "given": "Variables: Capital, Net Investment; Analogy: Water level in tank vs tap inflow per minute.",
+              "formula": "Net Investment (Flow) = Gross Investment − Depreciation = ΔCapital ÷ Time",
+              "substitution": "Water stored in tank at 12 noon → Capital (Stock); Water flowing from tap per minute → Net Investment (Flow).",
+              "calculation": "Step 1: State stock = point-of-time quantity (no time dimension) and flow = period-of-time rate (has time dimension). Step 2: Classify Capital as a stock (existing machinery/buildings at a date) and Net Investment as a flow (new additions per year). Step 3: Map both directly to stored water vs inflow rate.",
+              "finalAnswer": "Capital is a stock (analogous to water present in a tank at a given instant), whereas net investment is a flow (analogous to water flowing into the tank per minute).",
+              "unit": "Conceptual distinction",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Tank diagram: Inflow pipe = Gross Investment (Flow), drain leak = Depreciation (Flow), net rise per year = Net Investment (Flow), standing water height = Capital Stock (Stock)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain with an example why the same commodity (tea leaves or sugar) can be final in one setting and intermediate in another.",
+            "Why is there a short-run trade-off between producing consumer goods and capital goods, yet higher capital-goods output raises future consumption?",
+            "If a factory installs a machine worth ₹10 lakh with a 20-year useful life, what is its annual straight-line depreciation?",
+            "Why are household cars classified as consumer durables rather than capital goods?"
+          ],
+          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "2.2 Circular Flow of Income and Three Methods of Calculating GDP",
+          "description": "Proves why Product (Value Added), Expenditure, and Income approaches always yield identical GDP in a circular-flow economy. Covers inventory changes (planned vs unplanned) and the CSO bridge among Factor Cost, Basic Prices, and Market Prices.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two-Sector Circular Flow (Real Flows vs Money Flows)",
+            "Product / Value Added Method (GVAᵢ = Sales + ΔInventory − Intermediate Goods)",
+            "Planned vs Unplanned Inventory Changes",
+            "Expenditure Method (C + I + G + X − M) & Income Method (W + P + In + R)",
+            "Factor Cost, Basic Prices & Market Prices (Net Production vs Product Taxes)"
+          ],
+          "subtopics": [
+            "2.2.1 Value Added Method and elimination of double counting",
+            "2.2.2 Final Expenditure components and treatment of imports",
+            "2.2.3 Distribution of factor incomes",
+            "2.2.4 CSO Jan 2015 valuation framework"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gross Value Added (GVAᵢ)",
+              "definition": "A firm's net production contribution: Value of Sales + Change in Inventories − Value of Intermediate Goods used.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "Change in Inventories",
+              "definition": "Production during the year minus sales during the year (Closing Stock − Opening Stock), treated as inventory investment.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "GVA at Basic Prices",
+              "definition": "GVA at Factor Cost plus Net Production Taxes (production taxes like land revenue/stamp fees minus production subsidies).",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Summing gross sales of all firms (e.g., ₹50 cotton + ₹200 cloth = ₹250) instead of value added (₹50 + ₹150 = ₹200), leading to double counting.",
+            "Ignoring unsold output (change in inventories) when calculating Value of Output from Sales.",
+            "Mixing up Production Taxes (independent of output quantity) with Product Taxes (levied per unit produced/sold)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Section 2.2.3 Three-Method Reconciliation (Firms A and B)",
+              "problem": "Firm A uses zero raw materials to produce cotton worth ₹50 and sells it to Firm B, paying ₹20 in wages and retaining ₹30 as profit. Firm B converts the cotton into cloth sold to final consumers for ₹200, paying ₹60 in wages and keeping ₹90 as profit. Verify that all three methods give the same GDP.",
+              "given": "Firm A: Sales = ₹50, IC = ₹0, Wages = ₹20, Profit = ₹30. Firm B: Sales = ₹200, IC = ₹50, Wages = ₹60, Profit = ₹90.",
+              "formula": "GDP ≡ ∑GVAᵢ ≡ Final Expenditure ≡ ∑(Wages + Rent + Interest + Profit)",
+              "substitution": "Product: VA_A = 50 − 0, VA_B = 200 − 50. Expenditure: Final consumer spending on cloth = 200. Income: Total Wages = 20 + 60, Total Profit = 30 + 90.",
+              "calculation": "1. Product Method: VA_A = ₹50; VA_B = ₹150; GDP = 50 + 150 = ₹200. 2. Expenditure Method: Final spending = ₹200 (₹50 cotton is intermediate, excluded). 3. Income Method: Total Wages = ₹80; Total Profits = ₹120; GDP = 80 + 120 = ₹200.",
+              "finalAnswer": "GDP = ₹200 across Product, Expenditure, and Income methods.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Reconciliation table showing Product (50 + 150 = 200), Expenditure (200), and Income (80 + 120 = 200)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 2.2.1 Planned vs Unplanned Inventory Numerical",
+              "problem": "A shirt manufacturer begins the year with 100 shirts in inventory, expects sales of 1,000 shirts, and produces 1,000 shirts. Find closing inventory and classify the inventory change if actual sales are (a) 600 shirts, (b) 1,050 shirts.",
+              "given": "Opening inventory = 100 shirts; Production = 1,000 shirts; Expected sales = 1,000 shirts.",
+              "formula": "ΔInventory ≡ Production − Sales; Closing Inventory = Opening Inventory + ΔInventory",
+              "substitution": "(a) ΔInventory = 1,000 − 600; (b) ΔInventory = 1,000 − 1,050.",
+              "calculation": "(a) ΔInventory = +400 shirts; Closing Inventory = 100 + 400 = 500 shirts (unplanned accumulation of 400 shirts). (b) ΔInventory = −50 shirts; Closing Inventory = 100 − 50 = 50 shirts (unplanned decumulation of 50 shirts).",
+              "finalAnswer": "(a) Closing inventory = 500 shirts (unplanned accumulation of 400); (b) Closing inventory = 50 shirts (unplanned decumulation of 50).",
+              "unit": "shirts",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-branch diagram from Opening 100 + Production 1,000: Branch A (Sales 600 → +400 Unplanned Accumulation, Closing 500); Branch B (Sales 1,050 → −50 Unplanned Decumulation, Closing 50)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the value of intermediate wheat subtracted from the baker's output in the Value Added method?",
+            "How do we distinguish an accounting identity (≡) from a conditional equation (=)?",
+            "Why are imports (M) subtracted in the Expenditure identity GDP ≡ C + I + G + X − M?",
+            "How do Net Production Taxes differ from Net Product Taxes?"
+          ],
+          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "2.3 Macroeconomic Identities (8 Aggregates, PI, PDI & Deficit Identity)",
+          "description": "Systematises conversions across all 8 national income aggregates (Gross/Net, Domestic/National, MP/FC) along with Personal Income and Personal Disposable Income. Solves every core NCERT numerical exercise step-by-step.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gross ↔ Net via Depreciation",
+            "Domestic ↔ National via NFIA",
+            "Market Price ↔ Factor Cost via Net Indirect Taxes",
+            "National Income → Personal Income → Personal Disposable Income",
+            "Macroeconomic Deficit Identity: (I − S) + (G − T) ≡ M − X"
+          ],
+          "subtopics": [
+            "GDP_MP, GNP_MP, NDP_MP, NNP_MP and Factor Cost counterparts",
+            "Undistributed profits, corporate tax, net household interest, and transfers",
+            "National Disposable Income and Private Income",
+            "Solved NCERT Exercises Q.6, Q.7, Q.8, Q.9, Q.10"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Net Factor Income from Abroad (NFIA)",
+              "definition": "Factor income earned by domestic factors employed abroad minus factor income earned by foreign factors employed within domestic territory.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "National Income (NNP_FC)",
+              "definition": "Net National Product at Factor Cost, equal to NNP_MP minus Net Indirect Taxes (Indirect Taxes − Subsidies).",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Personal Income (PI)",
+              "definition": "NI − Undistributed Profits − Net Interest Payments made by Households − Corporate Tax + Transfer Payments to Households.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Personal Disposable Income (PDI)",
+              "definition": "Personal Income minus Personal Tax Payments and Non-Tax Payments (such as fines).",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Adding Net Indirect Taxes instead of subtracting them when converting Market Price to Factor Cost.",
+            "Forgetting to subtract Corporate Tax and Undistributed Profits when moving from National Income to Personal Income.",
+            "Mishandling negative Net Interest Paid by Households when Interest Received exceeds Interest Paid."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.6",
+              "problem": "Define budget deficit and trade deficit. Given that private investment exceeds private saving by ₹2,000 crore and the budget deficit is −₹1,500 crore, find the volume of trade deficit.",
+              "given": "(I − S) = ₹2,000 crore; Budget Deficit (G − T) = −₹1,500 crore.",
+              "formula": "(I − S) + (G − T) ≡ M − X (Trade Deficit)",
+              "substitution": "Trade Deficit = 2,000 + (−1,500)",
+              "calculation": "Step 1: Budget deficit = G − T; Trade deficit = M − X. Step 2: M − X = 2,000 − 1,500 = ₹500 crore.",
+              "finalAnswer": "₹500 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Identity block: (I − S) [₹2,000 Cr] + (G − T) [−₹1,500 Cr] = Trade Deficit [₹500 Cr]."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.7",
+              "problem": "In a given year, GDP_MP = ₹1,100 crore, NFIA = ₹100 crore, Net Indirect Taxes = ₹150 crore, and National Income = ₹850 crore. Calculate aggregate depreciation.",
+              "given": "GDP_MP = ₹1,100 crore; NFIA = ₹100 crore; NIT = ₹150 crore; NNP_FC = ₹850 crore.",
+              "formula": "NNP_FC = GDP_MP + NFIA − Depreciation − NIT",
+              "substitution": "850 = 1,100 + 100 − Depreciation − 150",
+              "calculation": "Step 1: GNP_MP = 1,100 + 100 = ₹1,200 crore. Step 2: GNP_FC = 1,200 − 150 = ₹1,050 crore. Step 3: Depreciation = GNP_FC − NNP_FC = 1,050 − 850 = ₹200 crore.",
+              "finalAnswer": "₹200 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Conversion bridge: GDP_MP (1,100) + NFIA (100) → GNP_MP (1,200) − NIT (150) → GNP_FC (1,050) − Dep (200) → NNP_FC (850)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.8",
+              "problem": "Given NNP_FC = ₹1,900 crore, zero interest payments between households and firms/government, Personal Disposable Income = ₹1,200 crore, Personal Income Tax = ₹600 crore, and Retained Earnings = ₹200 crore, find Transfer Payments received by households.",
+              "given": "NNP_FC = ₹1,900 crore; PDI = ₹1,200 crore; Personal Tax = ₹600 crore; Retained Earnings = ₹200 crore; Net Interest = ₹0; Corporate Tax = ₹0.",
+              "formula": "PI = PDI + Personal Tax; PI = NNP_FC − Retained Earnings + Transfer Payments",
+              "substitution": "PI = 1,200 + 600 = 1,800; 1,800 = 1,900 − 200 + Transfer Payments",
+              "calculation": "Step 1: PI = 1,200 + 600 = ₹1,800 crore. Step 2: 1,900 − 200 = ₹1,700 crore. Step 3: Transfer Payments = 1,800 − 1,700 = ₹100 crore.",
+              "finalAnswer": "₹100 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Reverse bridge: PDI (1,200) + Personal Tax (600) → PI (1,800) vs NNP_FC − RE (1,700) ⇒ Transfers = ₹100 crore."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.9",
+              "problem": "Compute Personal Income and Personal Disposable Income from: NDP_FC = ₹8,000 cr, NFIA = ₹200 cr, Undisbursed Profit = ₹1,000 cr, Corporate Tax = ₹500 cr, Interest Received by Households = ₹1,500 cr, Interest Paid by Households = ₹1,200 cr, Transfer Income = ₹300 cr, Personal Tax = ₹500 cr.",
+              "given": "NDP_FC = 8,000; NFIA = 200; UP = 1,000; CT = 500; Int_Rec = 1,500; Int_Paid = 1,200; TR = 300; PT = 500 (₹ crore).",
+              "formula": "NI = NDP_FC + NFIA; PI = NI − UP − CT − (Int_Paid − Int_Rec) + TR; PDI = PI − PT",
+              "substitution": "NI = 8,000 + 200 = 8,200; Net Interest Paid = 1,200 − 1,500 = −300; PI = 8,200 − 1,000 − 500 − (−300) + 300; PDI = PI − 500.",
+              "calculation": "Step 1: NI = ₹8,200 crore. Step 2: Subtract UP and CT: 8,200 − 1,000 − 500 = ₹6,700 crore. Step 3: Subtract negative net interest paid (−(−300) = +300) and add transfers (+300): PI = 6,700 + 300 + 300 = ₹7,300 crore. Step 4: PDI = 7,300 − 500 = ₹6,800 crore.",
+              "finalAnswer": "Personal Income = ₹7,300 crore; Personal Disposable Income = ₹6,800 crore.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Step-by-step waterfall table from NDP_FC (8,000) → NI (8,200) → PI (7,300) → PDI (6,800)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.10",
+              "problem": "A barber earns ₹500 in a day; his equipment depreciates by ₹50. From the rest, he pays ₹30 as sales tax, retains ₹220 for buying new equipment, takes home ₹200, and pays ₹20 as income tax. Calculate his contribution to (a) GDP, (b) NNP_MP, (c) NNP_FC, (d) Personal Income, and (e) Personal Disposable Income.",
+              "given": "Gross value of haircuts = ₹500; Dep = ₹50; Sales Tax = ₹30; Retained Earnings = ₹220; Income Tax = ₹20; NFIA = ₹0.",
+              "formula": "NNP_MP = GDP − Dep; NNP_FC = NNP_MP − NIT; PI = NNP_FC − Retained Earnings; PDI = PI − Income Tax",
+              "substitution": "(a) GDP = 500; (b) 500 − 50; (c) 450 − 30; (d) 420 − 220; (e) 200 − 20.",
+              "calculation": "(a) GDP = ₹500. (b) NNP_MP = 500 − 50 = ₹450. (c) NNP_FC = 450 − 30 = ₹420. (d) PI = 420 − 220 = ₹200. (e) PDI = 200 − 20 = ₹180.",
+              "finalAnswer": "(a) ₹500, (b) ₹450, (c) ₹420, (d) ₹200, (e) ₹180.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Vertical deduction ladder: ₹500 (GDP) − ₹50 → ₹450 (NNP_MP) − ₹30 → ₹420 (NNP_FC) − ₹220 → ₹200 (PI) − ₹20 → ₹180 (PDI)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are profits earned by a foreign company's factory in India counted in India's GDP but subtracted when computing India's GNP?",
+            "Under what condition is a nation's GNP less than its GDP?",
+            "Why are scholarships and pensions excluded from National Income yet added to Personal Income?",
+            "How does National Disposable Income differ from Personal Disposable Income?"
+          ],
+          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "2.4 Nominal vs Real GDP, Price Indices & 2.5 GDP and Welfare",
+          "description": "Separates physical output growth (Real GDP at constant base-year prices) from price-level inflation (Nominal GDP) via the GDP Deflator, CPI, and WPI. Evaluates the three major reasons GDP is an imperfect index of human welfare.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Nominal GDP (Current Prices) vs Real GDP (Base-Year Constant Prices)",
+            "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100",
+            "Consumer Price Index (CPI) vs Wholesale Price Index (WPI) vs GDP Deflator",
+            "Three Limitations of GDP as a Welfare Index (Distribution, Non-Monetary Exchanges, Externalities)"
+          ],
+          "subtopics": [
+            "Numerical comparison of Nominal and Real GDP",
+            "Fixed-basket CPI calculation and 3 distinctions from GDP Deflator",
+            "Income inequality illustration, barter/homemaker services, and positive/negative externalities"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Real GDP",
+              "definition": "Total final output evaluated at constant base-year prices so changes purely reflect variations in physical volume of production.",
+              "si_units": "₹ crore (constant prices)"
+            },
+            {
+              "concept": "GDP Deflator",
+              "definition": "A broad price index given by the ratio of Nominal GDP to Real GDP, often multiplied by 100 to express percentage price change since the base year.",
+              "si_units": "Index / %"
+            },
+            {
+              "concept": "Externalities",
+              "definition": "Unpriced benefits (positive externalities) or harms (negative externalities) imposed by an economic agent on others without payment or compensation.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Inverting the GDP Deflator ratio as Real ÷ Nominal instead of Nominal ÷ Real.",
+            "Assuming GDP Deflator tracks imported consumer goods; CPI includes imports bought by consumers while GDP Deflator covers only domestic production.",
+            "Concluding that a GDP Deflator of 83.33% means output dropped; it means the general price level fell below the base year."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 2 Q.11",
+              "problem": "Nominal GNP of an economy in a year is ₹2,500 crore, while Real GNP at base-year prices for the same year is ₹3,000 crore. Calculate the GNP Deflator in percentage terms and state whether the price level rose compared to the base year.",
+              "given": "Nominal GNP = ₹2,500 crore; Real GNP = ₹3,000 crore.",
+              "formula": "GNP Deflator (%) = (Nominal GNP ÷ Real GNP) × 100",
+              "substitution": "GNP Deflator = (2,500 ÷ 3,000) × 100",
+              "calculation": "Step 1: 2,500 ÷ 3,000 = 5 ÷ 6 ≈ 0.8333. Step 2: 0.8333 × 100 = 83.33%. Step 3: Because 83.33% < 100%, the general price level has declined by 16.67% relative to the base year (it has NOT risen).",
+              "finalAnswer": "GNP Deflator = 83.33%; No, the price level has fallen between the base year and the given year.",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    120
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      83.33
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      1,
+                      100,
+                      2,
+                      83.33
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 100,
+                      "label": "Base Year (100%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 83.33,
+                      "label": "Given Year (83.33%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar comparison illustrating price index decline from 100% (base year) to 83.33% (current year)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Section 2.4 CPI Basket Calculation",
+              "problem": "A representative consumer buys 90 kg of rice and 5 pieces of cloth annually. Prices in base year 2000 were ₹10 per kg of rice and ₹100 per cloth piece; in 2005 they rose to ₹15 and ₹120 respectively. Calculate the Consumer Price Index for 2005.",
+              "given": "Quantities: 90 kg rice, 5 pieces cloth. Base prices (2000): ₹10, ₹100. Current prices (2005): ₹15, ₹120.",
+              "formula": "CPI = (Current-Year Basket Cost ÷ Base-Year Basket Cost) × 100",
+              "substitution": "Base Cost = (10 × 90) + (100 × 5); Current Cost = (15 × 90) + (120 × 5).",
+              "calculation": "Step 1: Base Cost = 900 + 500 = ₹1,400. Step 2: Current Cost = 1,350 + 600 = ₹1,950. Step 3: CPI = (1,950 ÷ 1,400) × 100 = 195,000 ÷ 1,400 ≈ 139.29.",
+              "finalAnswer": "CPI ≈ 139.29",
+              "unit": "Index (%)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Basket calculation table: Rice (₹900 → ₹1,350), Cloth (₹500 → ₹600), Total (₹1,400 → ₹1,950), CPI = 139.29."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is Real GDP superior to Nominal GDP when comparing output across two different years?",
+            "List three structural differences between the Consumer Price Index (CPI) and the GDP Deflator.",
+            "How does an industrial plant polluting a river cause GDP to overestimate true social welfare?",
+            "Give an example of rising GDP accompanied by declining welfare for 90% of the population."
+          ],
+          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure."
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Money and Banking",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-22",
+          "2026-12-23",
+          "2026-12-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Barter & Functions of Money",
+          "M₁ to M₄ Money Supply",
+          "Commercial Bank Credit Creation",
+          "Money Multiplier (1 ÷ CRR)",
+          "RBI Functions & Monetary Policy Tools"
+        ],
+        "summary_60s": [
+          "Money solves barter's 'double coincidence of wants' by functioning as Medium of Exchange, Unit of Account, and Store of Value.",
+          "Currency notes (issued by RBI) and coins (issued by Government of India) are fiat money and legal tender; cheques/demand deposits are money but not legal tender.",
+          "Money Supply is a stock variable: M₁ = CU + DD (most liquid, narrow); M₂ = M₁ + Post Office savings deposits; M₃ = M₁ + Net time deposits (broad money / aggregate monetary resources); M₄ = M₃ + Total Post Office deposits excluding NSC.",
+          "Commercial banks expand credit up to Total Deposits = Initial Reserves × (1 ÷ CRR), where Money Multiplier = 1 ÷ CRR and Total Loans = Total Deposits − Initial Reserves.",
+          "RBI (established 1935) serves as Bank of Issue, Government's Bank, Banker's Bank, Custodian of Forex, and Lender of Last Resort.",
+          "Anti-inflation (contractionary) RBI moves: raise CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, Margin Requirements, or sell government bonds in OMO; reverse all tools to combat deflation."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "With initial bank reserves of ₹100 crore and CRR = 20%, calculate the money multiplier and maximum total deposits created.",
+            "answer": "Money Multiplier = 1 ÷ 0.20 = 5; Maximum Total Deposits = 5 × ₹100 crore = ₹500 crore.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m multiplier = 5",
+              "0.5m total deposits = ₹500 crore"
+            ]
+          },
+          {
+            "question": "Why are demand deposits in commercial banks NOT treated as legal tender?",
+            "answer": "Because any payee can lawfully refuse a cheque drawn on a demand deposit, whereas currency notes and coins cannot be refused for settling transactions.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact legal distinction"
+            ]
+          },
+          {
+            "question": "How does RBI's purchase of government bonds under Open Market Operations affect the money supply?",
+            "answer": "It increases money supply because RBI pays via cheque, adding fresh reserves to commercial banks and triggering multiplied deposit creation.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m increases money supply",
+              "0.5m reserve injection"
+            ]
+          },
+          {
+            "question": "Which money supply measure is termed 'Aggregate Monetary Resources'?",
+            "answer": "M₃ (M₁ + Net time deposits of commercial banks).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m M₃"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "3.1 Functions of Money & 3.2 Supply of Money",
+          "description": "Shows how money overcomes barter trade frictions and explains currency, net demand deposits, fiat money, and legal tender. Organises RBI's four monetary aggregates (M₁–M₄) by liquidity and covers demonetisation's formalisation effects.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Barter Drawbacks & Double Coincidence of Wants",
+            "Primary & Secondary Functions of Money",
+            "Fiat Money vs Legal Tender",
+            "Money Supply Measures (M₁, M₂, M₃, M₄) & High Powered Money"
+          ],
+          "subtopics": [
+            "Medium of exchange, unit of account, store of value",
+            "Cashless payments & financial inclusion (Jan Dhan, AEPS, e-Wallets)",
+            "Narrow money (M₁, M₂) vs Broad money (M₃, M₄)",
+            "Demonetisation (Nov 2016) overview"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fiat Money",
+              "definition": "Currency notes and coins whose intrinsic material value is negligible and whose purchasing power rests on the issuing authority's guarantee.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Legal Tender",
+              "definition": "Money (currency notes and coins) that no citizen can legally refuse in settlement of any transaction.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Money Supply (M₁)",
+              "definition": "Stock of money held by the public at a point in time: M₁ = CU + DD, where CU is currency with the public and DD is net demand deposits (excluding inter-bank deposits).",
+              "si_units": "₹ crore (stock)"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating money supply as a flow; money supply is always a stock measured at a specific instant.",
+            "Including inter-bank deposits inside DD; 'net' strictly excludes deposits held by one commercial bank in another.",
+            "Stating RBI issues all currency including coins; RBI issues currency notes while the Government of India issues coins and ₹1 notes."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 3 Q.4 & Q.5",
+              "problem": "State the four legal definitions of money supply published by the RBI and distinguish between fiat money and legal tender.",
+              "given": "RBI monetary aggregates M₁, M₂, M₃, M₄ and properties of currency notes/coins vs cheques.",
+              "formula": "M₁ = CU + DD; M₂ = M₁ + PO Savings; M₃ = M₁ + Net Time Deposits; M₄ = M₃ + Total PO Deposits (excl. NSC)",
+              "substitution": "Narrow money: M₁, M₂. Broad money: M₃, M₄. Liquidity order: M₁ > M₂ > M₃ > M₄.",
+              "calculation": "Step 1: Define money supply as a stock variable and write all four equations specifying net DD. Step 2: Rank liquidity from M₁ (highest) to M₄ (lowest) and note M₃ = Aggregate Monetary Resources. Step 3: Explain fiat money (no intrinsic value, backed by authority) vs legal tender (cannot be refused in payment; excludes cheques).",
+              "finalAnswer": "M₁ = CU + DD, M₂ = M₁ + Post Office savings, M₃ = M₁ + Net time deposits, M₄ = M₃ + Total Post Office deposits (excl. NSC); currency notes and coins are both fiat money and legal tender, whereas demand deposits are not legal tender.",
+              "unit": "Stock definitions (₹ crore)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-row table mapping M₁, M₂, M₃, M₄ with Formula, Category (Narrow/Broad), and Liquidity Rank."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do rising prices undermine money's effectiveness as a store of value?",
+            "What does the word 'net' signify in 'net demand deposits' inside M₁?",
+            "Why is M₃ larger than M₁ in RBI's monetary statistics?",
+            "How do Jan Dhan accounts and electronic wallets support a less-cash economy?"
+          ],
+          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.3 Money Creation by the Commercial Banking System",
+          "description": "Uses a commercial bank T-account (Assets = Reserves + Loans; Liabilities = Deposits + Net Worth) to trace multi-round deposit expansion under fractional reserves. Proves how CRR caps credit creation through the money multiplier.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Bank Spread & Balance Sheet Accounting (Net Worth = Assets − Liabilities)",
+            "Fractional Reserve Lending Process",
+            "Cash Reserve Ratio (CRR) & Statutory Liquidity Ratio (SLR)",
+            "Money Multiplier (1 ÷ CRR) & Infinite Geometric Series Sum"
+          ],
+          "subtopics": [
+            "3.3.1 Balance sheet of a fictional bank",
+            "3.3.2 Round-by-round credit creation schedule",
+            "Impact of changing CRR on maximum loans and deposits"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cash Reserve Ratio (CRR)",
+              "definition": "The legally mandated fraction of total bank deposits that commercial banks must hold as cash reserves with the Central Bank (RBI).",
+              "si_units": "%"
+            },
+            {
+              "concept": "Statutory Liquidity Ratio (SLR)",
+              "definition": "The minimum percentage of deposits that commercial banks must maintain in approved liquid assets in the short term.",
+              "si_units": "%"
+            },
+            {
+              "concept": "Money Multiplier",
+              "definition": "The reciprocal of the reserve ratio (1 ÷ CRR), measuring the maximum total deposits generated per unit of initial bank reserves.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Total Deposits Created (₹500) with Total Loans Extended (₹400 = Total Deposits − Initial Reserves).",
+            "Thinking commercial banks print cash to create money; they create money by crediting new demand deposits when advancing loans.",
+            "Forgetting that raising CRR shrinks the money multiplier and forces banks to contract credit."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Section 3.3.2 Credit Creation Numerical (Table 3.2 & 3.3)",
+              "problem": "A banking system starts with an initial cash deposit of ₹100 and faces a legally required CRR of 20%. Trace the first two rounds and final outcome of deposit creation, calculate the money multiplier, and prepare the final balance sheet.",
+              "given": "Initial Deposit = Initial Reserves = ₹100; CRR = 20% = 0.20.",
+              "formula": "Money Multiplier = 1 ÷ CRR; Final Deposits = Initial Reserves × (1 ÷ CRR); Total Loans = Final Deposits − Initial Reserves",
+              "substitution": "Multiplier = 1 ÷ 0.20 = 5. Round 1: Deposit = 100, Required Reserve = 20, Loan = 80. Round 2: Deposit = 180, Required Reserve = 20% of 180 = 36, New Loan = 100 − 36 = 64.",
+              "calculation": "Step 1: Lending continues until Required Reserves reach ₹100. Step 2: Final Deposits = 100 × 5 = ₹500. Step 3: Total Loans = 500 − 100 = ₹400. Step 4: Final Balance Sheet → Assets: Reserves ₹100 + Loans ₹400 = ₹500; Liabilities: Deposits ₹500.",
+              "finalAnswer": "Money Multiplier = 5; Final Deposits = ₹500; Total Loans = ₹400; M₁ expands from ₹100 to ₹500.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-column schedule (Round, Deposits, Required Reserve 20%, Loans) paired with final Assets/Liabilities T-Account balancing at ₹500."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Section 3.4 CRR Increase Effect (20% → 25%)",
+              "problem": "If initial reserves remain ₹100 but RBI increases the reserve ratio from 20% to 25%, compute the new money multiplier, new maximum deposits, and new maximum loans.",
+              "given": "Initial Reserves = ₹100; Old CRR = 0.20; New CRR = 0.25.",
+              "formula": "New Multiplier = 1 ÷ New CRR; New Deposits = Reserves × New Multiplier; New Loans = New Deposits − Reserves",
+              "substitution": "New Multiplier = 1 ÷ 0.25; New Deposits = 100 × 4; New Loans = 400 − 100.",
+              "calculation": "Step 1: Multiplier drops from 5 to 4. Step 2: Maximum deposits fall from ₹500 to ₹400. Step 3: Maximum loans shrink from ₹400 to ₹300, contracting money supply by ₹100.",
+              "finalAnswer": "Multiplier = 4; Maximum Deposits = ₹400; Maximum Loans = ₹300 (money supply contracts by ₹100).",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    550
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      500
+                    ],
+                    [
+                      2,
+                      400
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 500,
+                      "label": "CRR 20% (₹500)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 400,
+                      "label": "CRR 25% (₹400)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart comparing maximum bank deposits at CRR 20% (₹500) vs CRR 25% (₹400)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What is the banking 'spread' and how do commercial banks earn profit?",
+            "Why can commercial banks lend out most deposits safely without keeping 100% cash in vaults?",
+            "If initial deposits are ₹1,000 crore and CRR is 10%, how much total credit (loans) can the banking system create?",
+            "What happens to credit creation if households hold cash at home rather than redepositing loan proceeds in banks?"
+          ],
+          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.4 Central Bank Functions & Policy Tools to Control Money Supply",
+          "description": "Details RBI's statutory functions—Bank of Issue, Banker to Government, Banker's Bank, and Lender of Last Resort. Links every quantitative and qualitative monetary control instrument directly to inflation and deflation management.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Core Functions of the Central Bank (RBI)",
+            "Quantitative Instruments: CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, OMO",
+            "Qualitative Instruments: Margin Requirements & Moral Suasion",
+            "High Powered Money (Monetary Base)"
+          ],
+          "subtopics": [
+            "Bank of Issue, Government's Bank, Banker's Bank, Lender of Last Resort",
+            "Outright OMO vs Repo / Reverse Repo operations",
+            "Directional impact of every tool on excess demand and deficient demand"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Open Market Operations (OMO)",
+              "definition": "Purchase and sale of government securities by the Central Bank in the open market to permanently or temporarily expand or contract banking reserves.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Repo Rate and Reverse Repo Rate",
+              "definition": "Repo Rate is the rate at which RBI lends short-term funds to commercial banks against securities under a repurchase agreement; Reverse Repo Rate is the rate at which RBI absorbs liquidity from banks.",
+              "si_units": "% per annum"
+            },
+            {
+              "concept": "Lender of Last Resort",
+              "definition": "RBI's readiness to provide emergency liquidity to commercial banks facing temporary cash shortages, safeguarding public confidence in the banking system.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "High Powered Money (H)",
+              "definition": "Total monetary liabilities of the Central Bank, comprising currency held by the public plus vault cash and commercial bank reserves deposited with RBI.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Reversing OMO direction: selling bonds absorbs cash and lowers money supply; buying bonds injects reserves and raises money supply.",
+            "Treating Margin Requirement as a quantitative tool instead of a qualitative selective credit control.",
+            "Confusing Bank Rate (long-term rediscount/lending rate without collateral repo) with Repo Rate (short-term repurchase agreement rate)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 3 Q.9 & Q.11",
+              "problem": "Explain the quantitative and qualitative instruments of RBI's monetary policy and clarify RBI's role as 'Lender of Last Resort'.",
+              "given": "RBI credit-control toolkit from NCERT Section 3.4.",
+              "formula": "Credit Control = Quantitative Tools (CRR, SLR, Bank Rate, Repo, Reverse Repo, OMO) + Qualitative Tools (Margin Requirement, Moral Suasion)",
+              "substitution": "Inflation control → Raise CRR/SLR/Bank/Repo/Reverse Repo/Margin, Sell bonds in OMO. Recession control → Cut CRR/SLR/Bank/Repo/Reverse Repo/Margin, Buy bonds in OMO.",
+              "calculation": "Step 1: Distinguish quantitative tools (total volume of credit) from qualitative tools (allocation/direction of credit). Step 2: Explain each tool's transmission through bank reserves and borrowing cost. Step 3: Define Lender of Last Resort as RBI's backstop lending to solvent banks facing liquidity crunches.",
+              "finalAnswer": "RBI regulates credit volume via CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, and OMO, regulates credit direction via Margin Requirements and Moral Suasion, and acts as Lender of Last Resort by standing ready to lend to banks during liquidity shortages.",
+              "unit": "Policy matrix",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-column RBI Policy Matrix: Instrument | To Curb Inflation (Contract Money Supply) | To Cure Deflation (Expand Money Supply)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does raising the Repo Rate discourage commercial banks from expanding loans?",
+            "Why is an outright OMO purchase different from a 7-day repo operation?",
+            "If a bank's Margin Requirement is raised from 20% to 30%, how much loan can a borrower obtain against ₹10 lakh collateral?",
+            "Why does a single Central Bank hold the monopoly right of note issue?"
+          ],
+          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation."
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Determination of Income and Employment",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 12,
+        "high_yield_tags": [
+          "Ex-Ante vs Ex-Post Variables",
+          "APC, APS, MPC & MPS",
+          "Short-Run Equilibrium (AD = AS, S = I)",
+          "Investment Multiplier Mechanism",
+          "Paradox of Thrift",
+          "Excess & Deficient Demand Correction"
+        ],
+        "summary_60s": [
+          "Ex-ante variables reflect planned spending/output; ex-post variables reflect realised accounting outcomes. Equilibrium occurs where ex-ante AD = ex-ante AS (Y).",
+          "Consumption function: C = C̄ + cY; Saving function: S = −C̄ + (1 − c)Y, where c = MPC = ΔC ÷ ΔY and s = MPS = ΔS ÷ ΔY.",
+          "Propensity laws: MPC + MPS = 1 (0 ≤ MPC ≤ 1); APC + APS = 1 (APC = C ÷ Y, APS = S ÷ Y; APS < 0 whenever C > Y).",
+          "Two-sector equilibrium income: Yₑ = (C̄ + Ī) ÷ (1 − c) = Ā ÷ (1 − c), graphed at the intersection of AD = Ā + cY and the 45° line (AS = Y).",
+          "Investment Multiplier: k = ΔY ÷ ΔI = 1 ÷ (1 − MPC) = 1 ÷ MPS. Range: k = 1 when MPC = 0 up to k = ∞ when MPC = 1.",
+          "Paradox of Thrift: A collective increase in MPS rotates AD downward, slashing equilibrium income so total savings either stay constant or fall."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Given MPC = 0.8, find MPS and the Investment Multiplier (k).",
+            "answer": "MPS = 1 − 0.8 = 0.2; Investment Multiplier k = 1 ÷ 0.2 = 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m MPS = 0.2",
+              "0.5m k = 5"
+            ]
+          },
+          {
+            "question": "Can APC exceed 1? What is the sign of APS at that income level?",
+            "answer": "Yes, APC > 1 when consumption exceeds income (below break-even income), and APS is negative.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Yes, when C > Y",
+              "0.5m APS < 0"
+            ]
+          },
+          {
+            "question": "What happens to firm inventories if ex-ante AS exceeds ex-ante AD?",
+            "answer": "Unplanned accumulation of inventories takes place, inducing firms to cut planned output and employment until AD = AS.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m unplanned inventory build-up",
+              "0.5m output reduction"
+            ]
+          },
+          {
+            "question": "Define involuntary unemployment.",
+            "answer": "A situation in which people who are able and willing to work at the prevailing wage rate fail to find employment.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact definition"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "4.1 Aggregate Demand and Its Components (C, S & I)",
+          "description": "Distinguishes ex-ante (planned) variables from ex-post (actual) variables and constructs linear Consumption and Saving schedules alongside autonomous Investment. Establishes algebraic proofs for APC + APS = 1 and MPC + MPS = 1.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ex-Ante vs Ex-Post Consumption and Investment",
+            "Consumption Function (C = C̄ + cY) & Saving Function (S = −C̄ + sY)",
+            "APC, APS, MPC, MPS Identities and Value Ranges",
+            "Autonomous Investment (I = Ī)"
+          ],
+          "subtopics": [
+            "4.1.1 Consumption and Savings",
+            "4.1.2 Investment",
+            "Break-even income point (Y = C, S = 0, APC = 1, APS = 0)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Propensity to Consume (MPC)",
+              "definition": "Change in planned consumption per unit change in income: c = ΔC ÷ ΔY, bounded by 0 ≤ c ≤ 1.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Marginal Propensity to Save (MPS)",
+              "definition": "Change in planned saving per unit change in income: s = ΔS ÷ ΔY = 1 − c, so MPC + MPS = 1.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Average Propensity to Consume (APC) & Save (APS)",
+              "definition": "APC = C ÷ Y and APS = S ÷ Y, satisfying APC + APS = 1 at every positive income level.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing MPC (bounded between 0 and 1) with APC (which can exceed 1 when C > Y).",
+            "Forgetting the negative sign on the saving-function intercept (−C̄) representing dissaving at zero income.",
+            "Equating ex-post accounting equality (actual S ≡ actual I) with ex-ante equilibrium (planned S = planned I)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Section 4.1.1 Consumption & Saving Function Derivation",
+              "problem": "An economy has the consumption function C = 100 + 0.8Y. Identify autonomous consumption, MPC, MPS, derive the saving function, find the break-even income, and calculate ΔC when income rises by ₹100.",
+              "given": "C = 100 + 0.8Y; ΔY = ₹100.",
+              "formula": "C = C̄ + cY; s = 1 − c; S = −C̄ + sY; Break-even: C = Y (or S = 0); ΔC = c × ΔY",
+              "substitution": "C̄ = 100; c = 0.8; s = 1 − 0.8 = 0.2; S = −100 + 0.2Y; Break-even: −100 + 0.2Y = 0; ΔC = 0.8 × 100.",
+              "calculation": "Step 1: C̄ = ₹100; MPC = 0.8; MPS = 0.2. Step 2: S = Y − (100 + 0.8Y) = −100 + 0.2Y. Step 3: Break-even Y = 100 ÷ 0.2 = ₹500 (at Y = 500, C = 500, S = 0, APC = 1, APS = 0). Step 4: ΔC = 0.8 × 100 = ₹80 (and ΔS = ₹20).",
+              "finalAnswer": "C̄ = ₹100; MPC = 0.8; MPS = 0.2; S = −100 + 0.2Y; Break-even Y = ₹500; ΔC = ₹80.",
+              "unit": "₹ and ratios",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    700
+                  ],
+                  "range": [
+                    -120,
+                    700
+                  ],
+                  "formulas": [
+                    "100 + 0.8x",
+                    "-100 + 0.2x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      100
+                    ],
+                    [
+                      500,
+                      500
+                    ],
+                    [
+                      0,
+                      -100
+                    ],
+                    [
+                      500,
+                      0
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Graph of C = 100 + 0.8Y, 45° line Y = C intersecting at break-even (500, 500), and S = −100 + 0.2Y crossing x-axis at (500, 0)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does autonomous consumption remain positive even when current income is zero?",
+            "Prove algebraically that ΔC ÷ ΔY + ΔS ÷ ΔY = 1.",
+            "If a producer plans ₹100 of inventory addition but unexpected extra sales drain ₹30 from stock, compare ex-ante vs ex-post investment.",
+            "Why is autonomous investment drawn as a horizontal straight line against income?"
+          ],
+          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "4.2 & 4.3.1 Short-Run Equilibrium Output (AD = AS and S = I)",
+          "description": "Combines ex-ante AD = C̄ + Ī + cY with the 45° fixed-price Aggregate Supply line to determine short-run equilibrium output graphically and algebraically. Explains how unplanned inventory changes pull output back to equilibrium whenever AD ≠ Y.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Vertical Addition of C and Ī to Obtain AD",
+            "45° Aggregate Supply Line (Fixed-Price Unused-Resources Assumption)",
+            "Algebraic Solution: Yₑ = (C̄ + Ī) ÷ (1 − c)",
+            "Equilibrium Restoration via Unplanned Inventory Adjustment"
+          ],
+          "subtopics": [
+            "Effective Demand Principle",
+            "Equivalence of AD = AS and Planned S = Planned I",
+            "Testing disequilibrium numerically (NCERT Exercise Q.5)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Effective Demand Principle",
+              "definition": "Under a fixed price level and perfectly elastic short-run aggregate supply, equilibrium output is determined entirely by ex-ante aggregate demand.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Equilibrium Income (Yₑ)",
+              "definition": "The income level where ex-ante aggregate demand equals ex-ante aggregate supply (AD = Y), equivalently Planned S = Planned I, with zero unplanned inventory change.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Starting the AD curve at the origin instead of positive intercept Ā = C̄ + Ī.",
+            "Drawing AD with a different slope from C; both share slope c = MPC because Ī is autonomous.",
+            "Confusing actual income Y with equilibrium income Yₑ without checking whether AD = Y."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 4 Q.5",
+              "problem": "Calculate ex-ante aggregate demand when autonomous spending Ā = ₹50 crore, MPS = 0.2, and current income Y = ₹4,000 crore. Determine whether the economy is in equilibrium and state the reason.",
+              "given": "Ā = ₹50 crore; MPS = 0.2; Y = ₹4,000 crore.",
+              "formula": "MPC = 1 − MPS; AD = Ā + cY; Equilibrium requires AD = Y",
+              "substitution": "c = 1 − 0.2 = 0.8; AD = 50 + 0.8 × 4,000.",
+              "calculation": "Step 1: 0.8 × 4,000 = 3,200. Step 2: AD = 50 + 3,200 = ₹3,250 crore. Step 3: Compare AD (₹3,250 crore) with Y (₹4,000 crore): AD < Y by ₹750 crore. Step 4: Because ex-ante supply exceeds ex-ante demand, inventories pile up unintentionally; firms will cut output toward Yₑ = 50 ÷ 0.2 = ₹250 crore.",
+              "finalAnswer": "Ex-ante AD = ₹3,250 crore; the economy is NOT in equilibrium because AD (₹3,250 crore) < Y (₹4,000 crore), causing unplanned inventory accumulation.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4500
+                  ],
+                  "range": [
+                    0,
+                    4500
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      4000,
+                      3250
+                    ],
+                    [
+                      4000,
+                      4000
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      4000,
+                      3250,
+                      4000,
+                      4000
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD = 50 + 0.8Y and 45° line AS = Y intersecting at (250, 250); vertical gap at Y = 4,000 marks ₹750 crore excess supply."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the short-run aggregate supply curve drawn at 45° to the horizontal axis?",
+            "Explain step-by-step what happens in the economy when ex-ante S < ex-ante I.",
+            "How does a parametric shift in slope (c) differ graphically from a parametric shift in intercept (Ā)?",
+            "Why does the fixed-price assumption rely on the existence of unused resources in the short run?"
+          ],
+          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "4.3.2–4.3.3 Investment Multiplier Mechanism & Paradox of Thrift",
+          "description": "Demonstrates round-by-round how an initial rise in autonomous investment multiplies equilibrium income through induced consumption rounds. Proves the Paradox of Thrift numerically and graphically using a downward rotation of the AD curve.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Parallel Upward Shift of AD from ΔĪ",
+            "Round-by-Round Multiplier Table & Geometric Series",
+            "Multiplier Formula: k = ΔY ÷ ΔI = 1 ÷ (1 − c) = 1 ÷ s",
+            "Paradox of Thrift (Downward Swing of AD Line)"
+          ],
+          "subtopics": [
+            "Direct relation between MPC and k; inverse relation between MPS and k",
+            "Numerical proof with C = 40 + 0.8Y and ΔI = 10",
+            "Paradox of Thrift numerical proof when MPC falls from 0.8 to 0.5"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Investment Multiplier (k)",
+              "definition": "Ratio of total change in equilibrium national income to initial change in autonomous investment: k = ΔY ÷ ΔI = 1 ÷ (1 − MPC) = 1 ÷ MPS.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Paradox of Thrift",
+              "definition": "The macroeconomic phenomenon whereby a simultaneous increase in the marginal propensity to save by all households reduces aggregate demand and equilibrium income, leaving aggregate savings unchanged or lower.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing k = 1 ÷ MPC instead of 1 ÷ (1 − MPC) = 1 ÷ MPS.",
+            "Drawing a change in MPC as a parallel shift of AD instead of a rotation around vertical intercept Ā.",
+            "Believing the multiplier only works upward; a fall in investment contracts income by the same multiple."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Section 4.3.2–4.3.3 Multiplier Mechanism (Table 4.1)",
+              "problem": "Given C = 40 + 0.8Y and initial I = 10, find initial equilibrium income. When autonomous investment increases to 20 (ΔI = 10), compute the new equilibrium income and illustrate the round-by-round multiplier process.",
+              "given": "C̄ = 40; c = 0.8; I₁ = 10; I₂ = 20 ⇒ ΔI = 10.",
+              "formula": "Yₑ = (C̄ + Ī) ÷ (1 − c); k = 1 ÷ (1 − c); ΔY = k × ΔI",
+              "substitution": "Y₁ = (40 + 10) ÷ (1 − 0.8); k = 1 ÷ 0.2; ΔY = 10 + 0.8(10) + (0.8)²(10) + …",
+              "calculation": "Step 1: Y₁ = 50 ÷ 0.2 = 250. Step 2: k = 1 ÷ 0.2 = 5. Step 3: Round 1 ΔY = 10; Round 2 ΔC = ΔY = 8; Round 3 ΔC = ΔY = 6.4; Round 4 ΔC = ΔY = 5.12; Infinite sum = 10 ÷ (1 − 0.8) = 50. Step 4: New Y₂ = 250 + 50 = 300.",
+              "finalAnswer": "Initial Y₁ = 250; Multiplier k = 5; Total ΔY = 50; New Equilibrium Y₂ = 300.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    350
+                  ],
+                  "range": [
+                    0,
+                    350
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "60 + 0.8x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      250,
+                      260
+                    ],
+                    [
+                      300,
+                      300
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      250,
+                      250,
+                      250,
+                      260
+                    ],
+                    [
+                      250,
+                      250,
+                      300,
+                      250
+                    ],
+                    [
+                      300,
+                      250,
+                      300,
+                      300
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD₁ = 50 + 0.8Y shifting upward by ΔI = 10 to AD₂ = 60 + 0.8Y, moving equilibrium along 45° line from E₁ (250, 250) to E₂ (300, 300)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 4.3.3 Paradox of Thrift Numerical (Fig. 4.8)",
+              "problem": "Starting from C = 40 + 0.8Y and I = 10 (Y₁ = 250), suppose households become thriftier so MPC drops from 0.8 to 0.5 (MPS rises from 0.2 to 0.5). Compute the new equilibrium income and verify what happens to aggregate savings.",
+              "given": "Ā = 50 (C̄ = 40, Ī = 10); c₁ = 0.8; c₂ = 0.5.",
+              "formula": "Yₑ = Ā ÷ (1 − c); Sₑ = Yₑ − (C̄ + cYₑ)",
+              "substitution": "Y₁ = 50 ÷ (1 − 0.8) = 250; Y₂ = 50 ÷ (1 − 0.5). S₁ = 250 − (40 + 0.8 × 250); S₂ = 100 − (40 + 0.5 × 100).",
+              "calculation": "Step 1: Initial drop in AD at Y = 250 is (0.8 − 0.5) × 250 = 75. Step 2: Total drop in Y = 75 ÷ (1 − 0.5) = 150, yielding Y₂ = 250 − 150 = 100 (also 50 ÷ 0.5 = 100). Step 3: Initial Savings S₁ = 250 − 240 = 10. Step 4: New Savings S₂ = 100 − 90 = 10 (unchanged despite higher MPS).",
+              "finalAnswer": "Equilibrium output falls from 250 to 100 while total aggregate savings remain unchanged at 10.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    300
+                  ],
+                  "range": [
+                    0,
+                    300
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "50 + 0.5x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      50
+                    ],
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Downward swing of AD around intercept (0, 50) from slope 0.8 to 0.5, dropping equilibrium from E₁ (250, 250) to E₂ (100, 100)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is an additional ₹10 crore of investment capable of raising GDP by ₹50 crore when MPC = 0.8?",
+            "If an investment rise of ₹300 crore boosts national income by ₹1,200 crore, find k, MPS, and MPC.",
+            "Explain why collective thrift reduces equilibrium income in a demand-constrained economy.",
+            "What are the minimum and maximum theoretical values of the investment multiplier?"
+          ],
+          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "4.4 Full Employment, Excess Demand, Deficient Demand & Remedies",
+          "description": "Contrasts full-employment income against under-employment equilibrium (deficient demand / deflationary gap) and over-full-employment demand (excess demand / inflationary gap). Prescribes fiscal (G, T) and monetary (RBI tools) policies to restore full employment.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Full Employment & Involuntary Unemployment",
+            "Deficient Demand (Deflationary Gap) — Output, Employment & Price Effects",
+            "Excess Demand (Inflationary Gap) — Price-Only Effect",
+            "Fiscal & Monetary Measures to Correct AD Gaps"
+          ],
+          "subtopics": [
+            "Why AD = AS equilibrium can coexist with unemployment",
+            "Inflationary gap vs deflationary gap diagrams",
+            "Changes in government spending, taxes, and money supply"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Full Employment Level of Income",
+              "definition": "The output level at which all factors of production willing and able to work at prevailing rates are fully utilised.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Deficient Demand (Deflationary Gap)",
+              "definition": "Shortfall of actual aggregate demand below the aggregate demand needed to maintain full-employment output, causing involuntary unemployment and downward price pressure.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Excess Demand (Inflationary Gap)",
+              "definition": "Excess of actual aggregate demand above the full-employment output level, causing general price inflation without raising real output.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Claiming real output rises during excess demand; at full employment no idle resources exist, so only prices rise.",
+            "Prescribing higher taxes or higher Repo Rate to cure deficient demand; deficient demand requires lower taxes, higher G, and lower interest/reserve ratios.",
+            "Assuming full employment implies zero frictional or structural unemployment."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Section 4.4 Excess / Deficient Demand Board Numerical",
+              "problem": "An economy's equilibrium output is ₹800 crore while its full-employment output is ₹1,000 crore, and MPC = 0.75. Identify the demand gap, calculate the increase in autonomous government spending required to achieve full employment, and specify two RBI monetary actions.",
+              "given": "Yₑ = ₹800 crore; Y_f = ₹1,000 crore; MPC = 0.75.",
+              "formula": "Required ΔY = Y_f − Yₑ; k = 1 ÷ (1 − MPC); ΔG = ΔY ÷ k",
+              "substitution": "ΔY = 1,000 − 800 = 200; k = 1 ÷ (1 − 0.75) = 4; ΔG = 200 ÷ 4.",
+              "calculation": "Step 1: Since Yₑ < Y_f, the economy faces Deficient Demand (Deflationary Gap). Step 2: k = 1 ÷ 0.25 = 4. Step 3: Required ΔG = 200 ÷ 4 = ₹50 crore. Step 4: Expansionary RBI tools: (i) lower Repo Rate, Bank Rate, and CRR/SLR; (ii) purchase government securities via OMO and cut Margin Requirements.",
+              "finalAnswer": "Deficient Demand; raise government spending by ₹50 crore; RBI should reduce Repo Rate/CRR and purchase government bonds in OMO.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    1200
+                  ],
+                  "range": [
+                    0,
+                    1200
+                  ],
+                  "formulas": [
+                    "200 + 0.75x",
+                    "250 + 0.75x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      800,
+                      800
+                    ],
+                    [
+                      1000,
+                      950
+                    ],
+                    [
+                      1000,
+                      1000
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      1000,
+                      950,
+                      1000,
+                      1000
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD–AS diagram highlighting Deflationary Gap of ₹50 crore at full-employment output Y_f = 1,000."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does excess demand raise the general price level instead of expanding real GDP?",
+            "Explain how raising CRR and selling bonds in OMO eliminates an inflationary gap.",
+            "Compare the impact of a tax cut vs an increase in government spending on deficient demand.",
+            "Can an economy remain stuck in equilibrium below full employment without policy intervention?"
+          ],
+          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies."
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 5,
+      "chapter_title": "Government Budget and the Economy",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Budget Objectives (Allocation, Redistribution, Stabilisation)",
+          "Revenue vs Capital Receipts",
+          "Revenue vs Capital Expenditure",
+          "Revenue, Fiscal & Primary Deficit",
+          "Fiscal Multipliers & GST"
+        ],
+        "summary_60s": [
+          "Under Article 112, the Union Government presents the Annual Financial Statement (Budget) for the financial year 1 April to 31 March, pursuing Allocation (public goods), Redistribution (progressive taxes & transfers), and Stabilisation.",
+          "Public goods are non-rivalrous and non-excludable (creating free-riders), requiring government provision; public provision differs from public production.",
+          "Revenue Receipts neither create liability nor reduce assets (direct/indirect taxes, interest, dividends, fees); Capital Receipts either create liability (borrowings) or reduce assets (PSU disinvestment, loan recovery).",
+          "Revenue Expenditure creates no assets and reduces no liabilities (salaries, interest payments, subsidies, grants to states); Capital Expenditure creates assets or reduces liabilities (roads, shares, loans given, loan repayment).",
+          "Three deficit formulas: Revenue Deficit = Rev Exp − Rev Rec; Fiscal Deficit = Total Exp − (Rev Rec + Non-debt Capital Rec) = Total Borrowing Requirement; Primary Deficit = Fiscal Deficit − Interest Payments.",
+          "Lump-sum multipliers: Government Spending k_G = 1 ÷ (1 − c); Tax k_T = −c ÷ (1 − c); Balanced Budget Multiplier = 1. Proportional tax multiplier = 1 ÷ [1 − c(1 − t)]."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are grants given by the Central Government to State Governments classified as Revenue Expenditure even if states build roads with them?",
+            "answer": "Because grants do not create any physical or financial asset for the Central Government itself nor reduce its liabilities.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact asset/liability rule"
+            ]
+          },
+          {
+            "question": "If Fiscal Deficit is ₹5,600 crore and Interest Payments are ₹3,600 crore, find the Primary Deficit.",
+            "answer": "Primary Deficit = 5,600 − 3,600 = ₹2,000 crore.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m ₹2,000 crore"
+            ]
+          },
+          {
+            "question": "Classify 'recovery of loans' and 'PSU disinvestment' as debt-creating or non-debt-creating capital receipts.",
+            "answer": "Both are non-debt-creating capital receipts because they reduce financial assets without creating fresh debt liability.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m non-debt-creating capital receipt",
+              "0.5m reduces assets without debt"
+            ]
+          },
+          {
+            "question": "What does a Zero Primary Deficit signify?",
+            "answer": "It signifies that the government's current borrowing is solely to pay interest on past accumulated debt, with zero borrowing for current non-interest spending.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact fiscal interpretation"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "5.1 Meaning, Objectives & Components of Government Budget",
+          "description": "Explains the constitutional Annual Financial Statement and its three core macroeconomic objectives: allocation of non-rivalrous, non-excludable public goods, redistribution of income, and economic stabilisation. Classifies every budget item cleanly into Revenue vs Capital Receipts and Expenditures.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Article 112 Annual Financial Statement & Three Budget Objectives",
+            "Public Goods (Non-Rivalrous, Non-Excludable, Free-Riders) vs Private Goods",
+            "Revenue Receipts vs Capital Receipts (Debt vs Non-Debt Creating)",
+            "Revenue Expenditure vs Capital Expenditure"
+          ],
+          "subtopics": [
+            "5.1.1 Allocation, Redistribution, and Stabilisation functions",
+            "5.1.2 Tax (Direct/Indirect) & Non-Tax Revenue vs Capital Receipts",
+            "5.1.3 Revenue Expenditure vs Capital Expenditure",
+            "GST (Box 5.3): One Nation, One Tax, Input Tax Credit"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Public Goods",
+              "definition": "Goods whose consumption is non-rivalrous (one person's use does not reduce availability to others) and non-excludable (non-payers cannot be prevented from enjoying benefits).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Revenue Receipts vs Capital Receipts",
+              "definition": "Revenue receipts are non-redeemable inflows that neither create liabilities nor reduce assets; capital receipts either create a liability (borrowings) or reduce financial assets (disinvestment, loan recovery).",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Revenue Expenditure vs Capital Expenditure",
+              "definition": "Revenue expenditure neither creates physical/financial assets nor reduces liabilities; capital expenditure creates physical/financial assets or reduces financial liabilities.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Misclassifying interest received on loans as a capital receipt; interest received is a Non-Tax Revenue Receipt, whereas principal loan recovery is a Capital Receipt.",
+            "Misclassifying repayment of past debt as revenue expenditure; repaying principal reduces liability, making it Capital Expenditure, while paying interest is Revenue Expenditure.",
+            "Confusing public provision (budget-financed, free direct access) with public production (directly manufactured by government enterprises)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 5 Q.1 & Q.2",
+              "problem": "(a) Explain why public goods must be provided by the government. (b) Distinguish between revenue expenditure and capital expenditure with two examples each.",
+              "given": "Characteristics of public vs private goods and asset/liability classification of government spending.",
+              "formula": "Public Goods = Non-Rivalrous + Non-Excludable ⇒ Free-Rider Problem; Expenditure Test = Asset Creation / Liability Reduction",
+              "substitution": "Public goods: national defence, street lighting, public parks. Revenue Exp: salaries, interest payments, subsidies. Capital Exp: highway construction, purchasing PSU shares, loan repayment.",
+              "calculation": "Step 1: Explain non-rivalry and non-excludability, noting free-riders prevent private markets from charging fees, breaking the price link. Step 2: Define Revenue Expenditure (no asset created, no liability cut) vs Capital Expenditure (creates assets or cuts liabilities). Step 3: Cite two clean NCERT examples for each.",
+              "finalAnswer": "Government must provide public goods because non-rivalry and non-excludability cause free-riding; revenue expenditure covers recurring operations without altering assets/liabilities, whereas capital expenditure creates assets or reduces liabilities.",
+              "unit": "Conceptual distinction",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2×2 Classification Grid: Receipts (Revenue vs Capital) and Expenditure (Revenue vs Capital) with asset/liability rules and 3 examples per cell."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How do progressive income taxes and subsidies work together to achieve the redistribution objective?",
+            "Classify: (i) Corporate tax, (ii) Borrowing from World Bank, (iii) Dividends from PSUs, (iv) Purchase of metro coaches.",
+            "How does Input Tax Credit under GST eliminate the cascading effect of older indirect taxes?",
+            "Why are wealth tax and gift tax historically referred to as 'paper taxes'?"
+          ],
+          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5.2 Balanced, Surplus & Deficit Budget — Measures of Government Deficit",
+          "description": "Defines balanced, surplus, and deficit budgets and derives the exact equations and economic implications of Revenue Deficit, Fiscal Deficit, and Primary Deficit. Explains public debt, crowding out, Ricardian equivalence, and FRBMA 2003.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Revenue Deficit (Government Dissaving & Implications)",
+            "Fiscal Deficit (Total Borrowing Requirement & Financing Sources)",
+            "Primary Deficit (Fiscal Deficit − Net Interest Liabilities)",
+            "Deficit (Flow) vs Public Debt (Stock), Crowding Out & FRBMA 2003"
+          ],
+          "subtopics": [
+            "5.2.1 Revenue, Fiscal, and Primary Deficit formulas and Table 5.1 (2024–25 PA)",
+            "Relationship between Revenue Deficit and Fiscal Deficit",
+            "Government debt burden, Ricardian equivalence, and deficit reduction"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Revenue Deficit",
+              "definition": "Excess of government's revenue expenditure over revenue receipts: Revenue Deficit = Revenue Expenditure − Revenue Receipts.",
+              "si_units": "₹ crore or % of GDP"
+            },
+            {
+              "concept": "Gross Fiscal Deficit",
+              "definition": "Excess of total government expenditure over total non-borrowing receipts: Total Expenditure − (Revenue Receipts + Non-Debt Creating Capital Receipts).",
+              "si_units": "₹ crore or % of GDP"
+            },
+            {
+              "concept": "Gross Primary Deficit",
+              "definition": "Gross Fiscal Deficit minus Net Interest Liabilities, isolating current-year borrowing excluding past debt-service obligations.",
+              "si_units": "₹ crore or % of GDP"
+            }
+          ],
+          "common_misconceptions": [
+            "Subtracting ALL capital receipts (including borrowings) when computing Fiscal Deficit—that would always give zero! Only non-debt-creating capital receipts are subtracted.",
+            "Confusing deficit (annual flow) with public debt (accumulated stock).",
+            "Thinking every fiscal deficit is automatically inflationary; when unused resources exist, deficit spending can expand real output without inflation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Table 5.1 Central Government Deficit Calculation (2024–25 PA, % of GDP)",
+              "problem": "From India's Central Government 2024–25 (PA) figures (% of GDP): Revenue Receipts = 9.2%, Revenue Expenditure = 11.8%, Interest Payments = 3.6%, Recovery of Loans = 0.1%, PSU Disinvestment = 0.1%, Capital Expenditure = 3.2%. Compute Revenue Deficit, Non-Debt Receipts, Fiscal Deficit, and Primary Deficit.",
+              "given": "RR = 9.2%; RE = 11.8%; Interest = 3.6%; Loan Recovery = 0.1%; Disinvestment = 0.1%; CE = 3.2% (all % of GDP).",
+              "formula": "RD = RE − RR; Non-Debt Rec = RR + Loan Recovery + Disinvestment; Total Exp = RE + CE; FD = Total Exp − Non-Debt Rec; PD = FD − Interest Payments",
+              "substitution": "RD = 11.8 − 9.2; Non-Debt Rec = 9.2 + 0.1 + 0.1; Total Exp = 11.8 + 3.2; FD = 15.0 − 9.4; PD = 5.6 − 3.6.",
+              "calculation": "Step 1: Revenue Deficit = 11.8 − 9.2 = 2.6% of GDP. Step 2: Non-Debt Receipts = 9.2 + 0.1 + 0.1 = 9.4% of GDP. Step 3: Total Expenditure = 11.8 + 3.2 = 15.0% of GDP. Step 4: Fiscal Deficit = 15.0 − 9.4 = 5.6% of GDP (equals Borrowings). Step 5: Primary Deficit = 5.6 − 3.6 = 2.0% of GDP.",
+              "finalAnswer": "Revenue Deficit = 2.6% of GDP; Fiscal Deficit = 5.6% of GDP; Primary Deficit = 2.0% of GDP.",
+              "unit": "% of GDP",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      2.6
+                    ],
+                    [
+                      2,
+                      5.6
+                    ],
+                    [
+                      3,
+                      2.0
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 2.6,
+                      "label": "Revenue Deficit (2.6%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 5.6,
+                      "label": "Fiscal Deficit (5.6%)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 2.0,
+                      "label": "Primary Deficit (2.0%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart displaying 2024–25 PA central deficits as % of GDP: Revenue (2.6%), Fiscal (5.6%), Primary (2.0%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does a high share of revenue deficit inside fiscal deficit indicate deteriorating expenditure quality?",
+            "Show algebraically how Fiscal Deficit relates to Revenue Deficit, Capital Expenditure, and Non-Debt Capital Receipts.",
+            "Explain the 'crowding-out' effect and when public infrastructure spending avoids becoming a burden on future generations.",
+            "What is Ricardian Equivalence?"
+          ],
+          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Box 5.1 Fiscal Policy Multipliers (Lump-Sum & Proportional Taxes)",
+          "description": "Extends the Keynesian income model to include government purchases (G), lump-sum or proportional taxes (T), and transfer payments (TR). Solves NCERT Examples 5.1–5.3 and Exercises Q.5–Q.9 step-by-step.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Government Expenditure Multiplier: k_G = 1 ÷ (1 − c)",
+            "Tax Multiplier: k_T = −c ÷ (1 − c) & Transfer Multiplier: k_TR = c ÷ (1 − c)",
+            "Balanced Budget Multiplier = 1 (when ΔG = ΔT)",
+            "Proportional Tax Multiplier: 1 ÷ [1 − c(1 − t)] as Automatic Stabiliser"
+          ],
+          "subtopics": [
+            "Why |k_T| < k_G by exactly 1",
+            "Automatic stabilisers vs discretionary fiscal policy",
+            "Worked numericals: NCERT Examples 5.1–5.3 and Exercises Q.5, Q.6, Q.8, Q.9"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balanced Budget Multiplier",
+              "definition": "The sum of the government spending multiplier and lump-sum tax multiplier, equal to 1: [1 ÷ (1 − c)] + [−c ÷ (1 − c)] = 1, meaning equal ΔG and ΔT raise income by ΔG.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Automatic Stabiliser",
+              "definition": "Built-in fiscal mechanisms (such as proportional income taxes and welfare transfers) that automatically dampen GDP booms and recessions without fresh legislative action.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying the government spending multiplier 1 ÷ (1 − c) to taxes or transfers instead of −c ÷ (1 − c) and +c ÷ (1 − c).",
+            "Forgetting that proportional taxes flatten the AD slope from c to c(1 − t), reducing the multiplier.",
+            "Forgetting to subtract T (or add TR) inside disposable income Y_D = Y − T + TR."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 5 Q.5",
+              "problem": "In an economy, I = 200, G = 150, net lump-sum taxes T = 100, and C = 100 + 0.75Y_D. Find (a) equilibrium income, (b) government expenditure multiplier and tax multiplier, and (c) change in equilibrium income if G rises by 200.",
+              "given": "C̄ = 100; c = 0.75; I = 200; G = 150; T = 100; ΔG = 200.",
+              "formula": "Y = C̄ + c(Y − T) + I + G; k_G = 1 ÷ (1 − c); k_T = −c ÷ (1 − c); ΔY = k_G × ΔG",
+              "substitution": "Y = 100 + 0.75(Y − 100) + 200 + 150; k_G = 1 ÷ (1 − 0.75); k_T = −0.75 ÷ (1 − 0.75); ΔY = 4 × 200.",
+              "calculation": "(a) Y = 100 + 0.75Y − 75 + 350 = 375 + 0.75Y ⇒ 0.25Y = 375 ⇒ Y = 375 ÷ 0.25 = 1,500. (b) k_G = 1 ÷ 0.25 = 4; k_T = −0.75 ÷ 0.25 = −3. (c) ΔY = 4 × 200 = +800 (new Y = 2,300).",
+              "finalAnswer": "(a) Yₑ = 1,500; (b) k_G = 4, k_T = −3; (c) ΔY = +800.",
+              "unit": "₹ (units) and ratios",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    2600
+                  ],
+                  "range": [
+                    0,
+                    2600
+                  ],
+                  "formulas": [
+                    "375 + 0.75x",
+                    "575 + 0.75x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      1500,
+                      1500
+                    ],
+                    [
+                      2300,
+                      2300
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD₁ = 375 + 0.75Y shifting up by ΔG = 200 to AD₂ = 575 + 0.75Y, moving equilibrium from (1500, 1500) to (2300, 2300)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 5 Q.6",
+              "problem": "Given C = 20 + 0.80Y_D, I = 30, G = 50, TR = 100 (T = 0): (a) find equilibrium income and autonomous expenditure multiplier; (b) find impact on equilibrium income if G rises by 30; (c) find net change if a lump-sum tax of 30 is imposed to finance that ΔG = 30.",
+              "given": "C̄ = 20; c = 0.80; I = 30; G = 50; TR = 100; ΔG = 30; ΔT = 30.",
+              "formula": "Y = C̄ + c(Y + TR) + I + G; k = 1 ÷ (1 − c); Balanced Budget ΔY = 1 × ΔG",
+              "substitution": "(a) Y = 20 + 0.80(Y + 100) + 30 + 50; k = 1 ÷ (1 − 0.80). (b) ΔY = 5 × 30. (c) ΔY_net = (5 × 30) + (−4 × 30).",
+              "calculation": "(a) Y = 20 + 0.80Y + 80 + 80 = 180 + 0.80Y ⇒ 0.20Y = 180 ⇒ Y = 900; k = 1 ÷ 0.20 = 5. (b) ΔY = 5 × 30 = +150 (Y rises to 1,050). (c) Tax cut effect = −4 × 30 = −120; Net ΔY = 150 − 120 = +30 (Y rises from 900 to 930).",
+              "finalAnswer": "(a) Yₑ = 900, k = 5; (b) ΔY = +150 (Y = 1,050); (c) Net ΔY = +30 (Y = 930).",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison summary: Baseline Y = 900 | Deficit-financed ΔG = 30 → Y = 1,050 | Tax-financed ΔG = ΔT = 30 → Y = 930."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 5 Q.8 & Q.9",
+              "problem": "Q.8: Given C = 70 + 0.70Y_D, I = 90, G = 100, T = 0.10Y, find equilibrium income, tax revenue, and budget status. Q.9: If c = 0.75 and proportional tax rate t = 0.20, find ΔY when (a) G increases by 20, (b) Transfers decrease by 20.",
+              "given": "Q.8: C̄ = 70, c = 0.70, I = 90, G = 100, t = 0.10. Q.9: c = 0.75, t = 0.20, ΔG = +20, ΔTR = −20.",
+              "formula": "Y = Ā ÷ [1 − c(1 − t)]; k_G = 1 ÷ [1 − c(1 − t)]; k_TR = c ÷ [1 − c(1 − t)]",
+              "substitution": "Q.8: Y = 70 + 0.70(0.90Y) + 90 + 100. Q.9: c(1 − t) = 0.75 × 0.80 = 0.60 ⇒ 1 − c(1 − t) = 0.40.",
+              "calculation": "Q.8: Y = 260 + 0.63Y ⇒ 0.37Y = 260 ⇒ Y = 260 ÷ 0.37 ≈ 702.70; Tax Revenue T = 0.10 × 702.70 = 70.27; Since G (100) > T (70.27), budget is in deficit of 29.73. Q.9: k_G = 1 ÷ 0.40 = 2.5 ⇒ (a) ΔY = 2.5 × 20 = +50; k_TR = 0.75 ÷ 0.40 = 1.875 ⇒ (b) ΔY = 1.875 × (−20) = −37.5.",
+              "finalAnswer": "Q.8: Yₑ ≈ 702.70, T ≈ 70.27, Budget Deficit ≈ 29.73. Q.9: (a) ΔY = +50; (b) ΔY = −37.5.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-panel solution card showing Q.8 proportional-tax equilibrium & deficit and Q.9 multiplier changes."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the tax multiplier always smaller in absolute magnitude than the government expenditure multiplier by 1?",
+            "How does a proportional income tax act as an automatic shock absorber during both booms and recessions?",
+            "In Example 5.3 (c = 0.75), why does a ₹20 rise in G increase income by ₹80 while a ₹20 rise in transfers raises income by only ₹60?",
+            "Why can a budget deficit widen automatically during a recession even when the government does not change tax rates or spending laws?"
+          ],
+          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G."
+        }
+      ]
+    },
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Open Economy Macroeconomics",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-03"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "BoP Current vs Capital Account",
+          "Balance of Trade vs Current Account",
+          "Autonomous vs Accommodating Items",
+          "Fixed, Flexible & Managed Floating Rates",
+          "Depreciation vs Devaluation",
+          "Real Exchange Rate & Open Multiplier"
+        ],
+        "summary_60s": [
+          "Balance of Payments (BoP) records all economic transactions in goods, services, transfers, and assets between domestic residents and the rest of the world during a year.",
+          "Current Account = Balance of Trade (goods exports − imports) + Net Invisibles (factor & non-factor services + unilateral transfers like gifts/remittances). Capital Account records asset transactions (FDI, FII/Portfolio, External Borrowings & Assistance).",
+          "Autonomous ('above the line') transactions are profit-driven and independent of BoP status; Accommodating ('below the line') official reserve transactions bridge any BoP surplus or deficit.",
+          "Flexible exchange rate is set by forex demand and supply (market-driven Depreciation vs Appreciation); Fixed exchange rate is pegged by government/central bank (policy-driven Devaluation vs Revaluation).",
+          "Managed Floating ('dirty floating') blends market determination with selective central bank forex intervention to moderate excessive volatility.",
+          "Real Exchange Rate R = (e × P_f) ÷ P; Open-economy multiplier k_open = 1 ÷ (1 − c + m), smaller than closed-economy 1 ÷ (1 − c) because marginal propensity to import (m) creates an extra leakage."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Depreciation and Devaluation of domestic currency.",
+            "answer": "Depreciation is a market-driven fall in domestic currency value under a flexible exchange rate; Devaluation is a deliberate official reduction in currency value by the government under a fixed exchange rate.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m depreciation (flexible/market)",
+              "0.5m devaluation (fixed/government)"
+            ]
+          },
+          {
+            "question": "Where are (i) remittances sent by Indians abroad and (ii) purchase of a foreign factory by an Indian firm recorded in BoP?",
+            "answer": "(i) Credit item in Current Account (unilateral transfers); (ii) Debit item in Capital Account (outward FDI).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Current Account credit",
+              "0.5m Capital Account debit"
+            ]
+          },
+          {
+            "question": "Why are official reserve transactions termed 'accommodating' or 'below the line' items?",
+            "answer": "Because they are undertaken solely to finance or absorb a deficit or surplus created by autonomous transactions, rather than for independent commercial profit.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact reason"
+            ]
+          },
+          {
+            "question": "Given c = 0.8 and marginal propensity to import m = 0.3, compute the open-economy multiplier.",
+            "answer": "k_open = 1 ÷ (1 − 0.8 + 0.3) = 1 ÷ 0.5 = 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m value 2"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "6.1 The Balance of Payments (Current, Capital & Official Reserves)",
+          "description": "Explains the three open-economy linkages (output, financial, labour markets) and builds the double-entry BoP structure across Current Account, Capital Account, and Errors & Omissions. Clarifies BoP equilibrium, surplus, deficit, and autonomous versus accommodating transactions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Current Account: Balance of Trade + Net Invisibles",
+            "Capital Account: FDI, FII/Portfolio, External Borrowings & Assistance",
+            "BoP Deficit, Surplus & Official Reserve Transactions",
+            "Autonomous ('Above the Line') vs Accommodating ('Below the Line') Items"
+          ],
+          "subtopics": [
+            "6.1.1 Current Account components (Goods, Factor & Non-Factor Services, Transfers)",
+            "6.1.2 Capital Account components (Assets: Credit vs Debit entries)",
+            "6.1.3 BoP equilibrium and Table 6.1 interpretation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balance of Trade (BOT)",
+              "definition": "The difference between the value of merchandise exports (credit) and merchandise imports (debit) of a country during a specified period.",
+              "si_units": "₹ crore or Million USD"
+            },
+            {
+              "concept": "Current Account Balance",
+              "definition": "Sum of Balance of Trade and Net Invisibles (net factor services, net non-factor services like IT/tourism/shipping, and net transfer payments).",
+              "si_units": "Million USD"
+            },
+            {
+              "concept": "Autonomous vs Accommodating Transactions",
+              "definition": "Autonomous transactions occur independently of BoP status (e.g., for profit); accommodating transactions (official reserve sales/purchases) occur specifically to close the BoP gap.",
+              "si_units": "Million USD"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating Balance of Trade (goods only) with Current Account Balance (goods + services + transfers).",
+            "Recording purchase of a foreign company as a credit in the Capital Account; buying foreign assets causes forex outflow, so it is a Debit item.",
+            "Confusing accounting BoP identity (always sums to zero including reserves) with economic BoP deficit (autonomous receipts < autonomous payments, causing reserve decline)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Table 6.1 India BoP Reconciliation & Exercise 6 Q.1",
+              "problem": "Given Exports of goods = $150M, Imports of goods = $240M, Net Non-factor Services = +$30M, Net Factor Income = −$10M, Net Transfers = +$32M, Capital Account Balance = +$41.15M, and Errors & Omissions = −$3.15M, compute Trade Balance, Net Invisibles, Current Account Balance, and Overall Balance.",
+              "given": "X_goods = 150; M_goods = 240; Non-factor = +30; Income = −10; Transfers = +32; Capital Acct = +41.15; E&O = −3.15 (Million USD).",
+              "formula": "BOT = X − M; Net Invisibles = Services + Income + Transfers; CAB = BOT + Net Invisibles; Overall Balance = CAB + Capital Balance + E&O",
+              "substitution": "BOT = 150 − 240; Net Invisibles = 30 + (−10) + 32; CAB = −90 + 52; Overall = −38 + 41.15 − 3.15.",
+              "calculation": "Step 1: BOT = 150 − 240 = −$90M (Trade Deficit). Step 2: Net Invisibles = 30 − 10 + 32 = +$52M. Step 3: Current Account Balance = −90 + 52 = −$38M (Current Account Deficit). Step 4: Overall Balance = −38 + 41.15 − 3.15 = $0M (Balanced BoP; Reserve Change = 0).",
+              "finalAnswer": "BOT = −$90M; Net Invisibles = +$52M; Current Account Balance = −$38M; Overall BoP Balance = $0M (CAD financed by Capital Account Surplus).",
+              "unit": "Million USD",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Structured BoP T-summary showing Trade Deficit (−90) + Net Invisibles (+52) = CAD (−38), offset by Capital Surplus (+41.15) & E&O (−3.15) = Overall 0."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Can a country have a Trade Deficit yet still run a Current Account Surplus? How?",
+            "Why is an Indian resident buying shares in a US firm entered on the debit side of India's Capital Account?",
+            "How does IMF's BPM6 three-account split differ from the traditional two-account BoP presentation?",
+            "Is a Current Account Deficit always alarming? Explain when it can be growth-enhancing."
+          ],
+          "success_criteria": "Student classifies any international transaction into Current/Capital and Credit/Debit accurately and distinguishes autonomous from accommodating items."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "6.2 The Foreign Exchange Market & Exchange Rate Regimes",
+          "description": "Derives free-market foreign exchange equilibrium from downward-sloping forex demand and upward-sloping forex supply. Compares Flexible, Fixed, and Managed Floating systems, their merits/demerits, Purchasing Power Parity, and Depreciation vs Devaluation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Demand for & Supply of Foreign Exchange (Inverse vs Direct Price Relations)",
+            "Flexible Exchange Rate: Market Equilibrium, Depreciation & Appreciation",
+            "Fixed Exchange Rate: Official Intervention, Devaluation, Revaluation & Speculative Attacks",
+            "Managed Floating ('Dirty Floating') & Purchasing Power Parity (PPP)"
+          ],
+          "subtopics": [
+            "6.2.1 Sources of demand and supply of foreign exchange",
+            "6.2.2 Effect of imports, speculation, interest differentials, income, and PPP",
+            "6.2.3 Merits and demerits of Fixed vs Flexible regimes",
+            "6.2.4 Managed Floating system"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Foreign Exchange Rate",
+              "definition": "The price of one national currency expressed in terms of another currency (e.g., ₹ per US dollar).",
+              "si_units": "₹ per foreign currency unit"
+            },
+            {
+              "concept": "Depreciation vs Appreciation",
+              "definition": "In a flexible regime, a rise in exchange rate (more rupees per dollar) is depreciation of domestic currency; a fall (fewer rupees per dollar) is appreciation.",
+              "si_units": "₹ per $"
+            },
+            {
+              "concept": "Managed Floating (Dirty Floating)",
+              "definition": "A hybrid regime where exchange rates are primarily market-determined, but the central bank selectively buys or sells foreign currency to smooth sharp fluctuations.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a rise in the ₹/$ rate from ₹50 to ₹70 means the rupee appreciated; paying MORE rupees per dollar means the rupee DEPRECIATED.",
+            "Assuming official reserve transactions are zero in Managed Floating; they are zero only under a pure Flexible float, not Managed Floating.",
+            "Forgetting how currency depreciation helps domestic exports (making them cheaper in foreign currency) while making imports costlier."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 6.1 & Exercise 6 Q.15 (Purchasing Power Parity)",
+              "problem": "Part A (Example 6.1): A shirt costs $8 in the US and ₹400 in India. Find the PPP exchange rate. If Indian prices rise 20% while US prices rise 50%, find the new PPP rate and state which currency depreciated. Part B (Exercise Q.15): If ₹30 = $1 in 2010 and Indian prices double over 20 years while US prices stay constant, find the 2030 PPP rate.",
+              "given": "Part A: P_India = ₹400, P_US = $8; ΔP_India = +20%, ΔP_US = +50%. Part B: e₂₀₁₀ = ₹30 per $; P_India doubles (×2), P_US unchanged.",
+              "formula": "PPP Condition: e × P_foreign = P_domestic ⇒ e = P_domestic ÷ P_foreign",
+              "substitution": "Part A: e₀ = 400 ÷ 8; New P_India = 400 × 1.20, New P_US = 8 × 1.50; e₁ = 480 ÷ 12. Part B: e₂₀₃₀ = 30 × (2 ÷ 1).",
+              "calculation": "Part A: Initial e₀ = ₹50 per $. After inflation: P_India = ₹480; P_US = $12; New e₁ = 480 ÷ 12 = ₹40 per $. Fewer rupees per dollar means the US dollar depreciated (and the rupee appreciated). Part B: e₂₀₃₀ = 30 × 2 = ₹60 per $ (rupee depreciated).",
+              "finalAnswer": "Part A: Initial ₹50/$, new ₹40/$ (dollar depreciated); Part B: ₹60 = $1 in 2030.",
+              "unit": "₹ per $",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    10
+                  ],
+                  "range": [
+                    0,
+                    90
+                  ],
+                  "formulas": [
+                    "80 - 6x",
+                    "20 + 6x",
+                    "95 - 6x"
+                  ],
+                  "points": [
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6.25,
+                      57.5
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Forex market diagram (₹/$ on y-axis, $ quantity on x-axis) showing rightward shift of demand D → D' raising equilibrium rate e₀ → e₁ (rupee depreciation)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.4 (Real Exchange Rate)",
+              "problem": "If it takes 1.25 yen to buy ₹1, Japan's price level is 3, and India's price level is 1.2, calculate the real exchange rate between India and Japan (price of Japanese goods in terms of Indian goods).",
+              "given": "1.25 yen = ₹1; P_Japan (P_f) = 3; P_India (P) = 1.2.",
+              "formula": "Nominal rate e (₹ per yen) = 1 ÷ 1.25; Real Exchange Rate R = (e × P_f) ÷ P",
+              "substitution": "e = 1 ÷ 1.25 = ₹0.80 per yen; R = (0.80 × 3) ÷ 1.2.",
+              "calculation": "Step 1: Nominal exchange rate e = 1 ÷ 1.25 = ₹0.80 per yen. Step 2: Numerator e × P_f = 0.80 × 3 = 2.4. Step 3: R = 2.4 ÷ 1.2 = 2.",
+              "finalAnswer": "Real Exchange Rate R = 2 (Japanese goods are twice as expensive as Indian goods).",
+              "unit": "Relative price ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step box: Step 1 Invert quote (₹0.80/yen) → Step 2 Multiply by P_f (2.4) → Step 3 Divide by P (R = 2)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the demand curve for foreign exchange downward-sloping while its supply curve is upward-sloping?",
+            "How does a rise in domestic interest rates relative to foreign rates affect the domestic exchange rate?",
+            "Explain why fixing the exchange rate below market equilibrium (e₂ < e) can trigger a black market for dollars.",
+            "State two merits of a flexible exchange rate regime over a fixed exchange rate regime."
+          ],
+          "success_criteria": "Student analyses forex demand/supply shifts graphically, computes PPP and real exchange rates, and compares all three exchange rate regimes."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Appendix 6.1 Open-Economy Equilibrium Income & Multiplier",
+          "description": "Incorporates exports (X̄) and induced imports (M = M̄ + mY) into the income-expenditure model and proves why the open-economy multiplier is smaller than the closed-economy multiplier. Solves NCERT Example 6.2 and Exercises Q.13, Q.14, and Q.18 completely.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Demand for Domestic Goods vs Domestic Demand for Goods",
+            "Import Function (M = M̄ + mY) & Marginal Propensity to Import (m)",
+            "Open-Economy Multiplier: k_open = 1 ÷ (1 − c + m)",
+            "Export Multiplier (+k_open) vs Autonomous Import Multiplier (−k_open)"
+          ],
+          "subtopics": [
+            "Why import leakage shrinks the multiplier",
+            "Impact of ΔG and ΔX on equilibrium income and Net Exports (NX)",
+            "Open-economy equilibrium with proportional taxes (Exercise Q.18)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Propensity to Import (m)",
+              "definition": "The fraction of each additional rupee of domestic income spent on imported goods and services: m = ΔM ÷ ΔY (0 < m < 1).",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Open-Economy Multiplier",
+              "definition": "The ratio ΔY ÷ ΔĀ = 1 ÷ (1 − c + m), smaller than the closed-economy multiplier 1 ÷ (1 − c) because part of induced spending leaks abroad via imports.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Subtracting m in the denominator as 1 ÷ (1 − c − m) instead of adding it as 1 ÷ (1 − c + m).",
+            "Assuming higher government spending improves Net Exports; higher G raises Y, which boosts induced imports mY and worsens NX.",
+            "Forgetting to include both c(1 − t) and m when proportional taxes and imports coexist."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.13 & Q.14",
+              "problem": "Given C = 40 + 0.8Y_D, T = 50, I = 60, G = 40, X = 90, M = 50 + 0.05Y: (a) find equilibrium income; (b) find net export balance; (c) find new Y and NX if G increases from 40 to 50; (d) starting from initial values, find ΔY and ΔNX if exports rise from 90 to 100.",
+              "given": "C̄ = 40; c = 0.8; T = 50; I = 60; G = 40; X = 90; M̄ = 50; m = 0.05.",
+              "formula": "Y = C + I + G + X − M; k_open = 1 ÷ (1 − c + m); NX = X − (M̄ + mY)",
+              "substitution": "Ā = 40 − 0.8(50) + 60 + 40 + 90 − 50 = 140; 1 − c + m = 1 − 0.8 + 0.05 = 0.25 ⇒ k_open = 4.",
+              "calculation": "(a) Yₑ = 140 ÷ 0.25 = 560. (b) M = 50 + 0.05(560) = 50 + 28 = 78 ⇒ NX = 90 − 78 = +12 (Trade Surplus). (c) For ΔG = +10: ΔY = 4 × 10 = +40 ⇒ Y_new = 600; M_new = 50 + 0.05(600) = 80 ⇒ NX_new = 90 − 80 = +10 (surplus falls by 2). (d) For ΔX = +10: ΔY = 4 × 10 = +40 (Y = 600); ΔM = 0.05 × 40 = 2 ⇒ ΔNX = ΔX − ΔM = 10 − 2 = +8 (NX rises to +20).",
+              "finalAnswer": "(a) Yₑ = 560; (b) NX = +12; (c) Y = 600, NX = +10; (d) ΔY = +40, ΔNX = +8 (NX = +20).",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Scenario table comparing Baseline (Y=560, NX=+12), ΔG=+10 (Y=600, NX=+10), and ΔX=+10 (Y=600, NX=+20)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.18",
+              "problem": "Given C = 100 + 0.75Y_D, I = 500, G = 750, proportional tax rate t = 20% (T = 0.2Y), X = 150, and M = 100 + 0.2Y, calculate equilibrium income, budget balance, and trade balance.",
+              "given": "C̄ = 100; c = 0.75; I = 500; G = 750; t = 0.20; X = 150; M̄ = 100; m = 0.20.",
+              "formula": "Y = Ā ÷ [1 − c(1 − t) + m]; Budget Balance = T − G; Trade Balance = X − M",
+              "substitution": "Ā = 100 + 500 + 750 + 150 − 100 = 1,400; c(1 − t) = 0.75 × 0.80 = 0.60; Denominator = 1 − 0.60 + 0.20 = 0.60.",
+              "calculation": "Step 1: Yₑ = 1,400 ÷ 0.60 = 2,333.33. Step 2: Tax Revenue T = 0.20 × 2,333.33 = 466.67; Budget Balance = 466.67 − 750 = −283.33 (Budget Deficit of 283.33). Step 3: Imports M = 100 + 0.20(2,333.33) = 100 + 466.67 = 566.67; Trade Balance = 150 − 566.67 = −416.67 (Trade Deficit of 416.67).",
+              "finalAnswer": "Yₑ ≈ 2,333.33; Budget Deficit ≈ 283.33; Trade Deficit ≈ 416.67.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary card: Yₑ = 2,333.33 | T = 466.67 vs G = 750 (Budget Deficit 283.33) | X = 150 vs M = 566.67 (Trade Deficit 416.67)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the open-economy multiplier always smaller than the closed-economy multiplier when m > 0?",
+            "How does an increase in government spending affect Net Exports in an open economy?",
+            "Why does a ₹10 increase in exports improve Net Exports by LESS than ₹10?",
+            "Distinguish between 'domestic demand for goods' and 'demand for domestic goods'."
+          ],
+          "success_criteria": "Student solves open-economy equilibrium income, budget balance, and trade balance problems with both lump-sum and proportional taxes."
+        }
+      ]
+    }
+  ]
+}

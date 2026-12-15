@@ -1,0 +1,466 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Chemical Kinetics",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Order vs Molecularity & Units of k",
+          "Zero & First Order Integrated Rate Laws",
+          "Half-Life (t_½) & Percentage Completion Proofs",
+          "Pseudo First Order Reactions",
+          "Arrhenius Equation & Activation Energy (E_a)",
+          "Collision Theory & Catalyst Effect"
+        ],
+        "summary_60s": [
+          "For aA + bB → cC + dD: Rate = −(1 ÷ a)(d[A] ÷ dt) = +(1 ÷ c)(d[C] ÷ dt); units of k for nth order = (mol L⁻¹)¹⁻ⁿ s⁻¹.",
+          "Order is experimental (can be 0, integer, or fractional) and applies to elementary & complex reactions; molecularity is theoretical (only 1, 2, or 3) and applies only to elementary steps.",
+          "Zero order: k = ([R]₀ − [R]) ÷ t; t_½ = [R]₀ ÷ (2k) (proportional to [R]₀); linear plot: [R] vs t (slope = −k).",
+          "First order: k = (2.303 ÷ t) log([R]₀ ÷ [R]); t_½ = 0.693 ÷ k (independent of [R]₀); for gas phase A(g) → B(g) + C(g), k = (2.303 ÷ t) log(p_i ÷ (2p_i − p_t)).",
+          "Arrhenius equation: k = A × exp(−E_a ÷ RT) ⇒ log(k₂ ÷ k₁) = (E_a ÷ (2.303 R)) × ((T₂ − T₁) ÷ (T₁ × T₂)); linear plot: ln k vs 1 ÷ T has slope = −E_a ÷ R.",
+          "Catalyst increases rate by providing an alternate pathway of lower activation energy E_a without changing ΔG or equilibrium constant; Collision theory: Rate = P × Z_AB × exp(−E_a ÷ RT)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Identify the order of a reaction whose rate constant is k = 2.3 × 10⁻⁵ L mol⁻¹ s⁻¹.",
+            "answer": "Second order reaction (since general unit of k is (mol L⁻¹)¹⁻ⁿ s⁻¹; for n = 2, unit is L mol⁻¹ s⁻¹).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Second order",
+              "0.5m Unit L mol⁻¹ s⁻¹ matches n = 2"
+            ]
+          },
+          {
+            "question": "State the condition under which a bimolecular reaction behaves as a first order reaction (pseudo first order).",
+            "answer": "When one of the two reactants is present in large excess so that its concentration remains practically constant during the course of the reaction (e.g., acid hydrolysis of ethyl acetate).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m One reactant in large excess",
+              "0.5m Its concentration stays nearly constant"
+            ]
+          },
+          {
+            "question": "For a reaction R → P, a plot of [R] versus time t is a straight line with negative slope. What is the order of the reaction and what does the slope represent?",
+            "answer": "Zero order reaction; slope = −k.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Zero order",
+              "0.5m Slope = −k"
+            ]
+          },
+          {
+            "question": "What is the effect of adding a catalyst on (i) activation energy E_a and (ii) Gibbs energy change ΔG of a reaction?",
+            "answer": "(i) Catalyst lowers the activation energy E_a; (ii) ΔG remains unchanged.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m E_a decreases",
+              "0.5m ΔG unchanged"
+            ]
+          },
+          {
+            "question": "A first order reaction has a half-life of 69.3 s. Calculate its rate constant k.",
+            "answer": "k = 0.693 ÷ t_½ = 0.693 ÷ 69.3 = 0.01 s⁻¹ = 10⁻² s⁻¹.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Formula k = 0.693 ÷ t_½",
+              "0.5m 0.01 s⁻¹"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "3.1–3.2 Rate of Reaction, Rate Law, Order & Molecularity",
+          "description": "Establishes average and instantaneous rates with stoichiometric normalisation and defines rate law, order, and units of rate constant k. Contrasts order vs molecularity and builds initial-rate data analysis skills.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Average rate (−Δ[R] ÷ Δt) vs instantaneous rate (−d[R] ÷ dt) and stoichiometric division",
+            "Rate law expression Rate = k[A]ˣ[B]ʸ determined strictly experimentally",
+            "Order of reaction (x + y) and general unit of k = (mol L⁻¹)¹⁻ⁿ s⁻¹",
+            "Elementary vs complex reactions; rate-determining step (slowest step)",
+            "Distinction between Order and Molecularity (4 CBSE board comparison points)"
+          ],
+          "subtopics": [
+            "3.1 Rate of a Chemical Reaction",
+            "3.2 Factors Influencing Rate of a Reaction",
+            "3.2.1 Dependence of Rate on Concentration",
+            "3.2.2 Rate Expression and Rate Constant",
+            "3.2.3 Order of a Reaction",
+            "3.2.4 Molecularity of a Reaction"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Order of a Reaction",
+              "definition": "The sum of powers of the concentration of the reactants in the experimentally determined rate law expression.",
+              "si_units": "dimensionless"
+            },
+            {
+              "concept": "Molecularity of a Reaction",
+              "definition": "The number of reacting species (atoms, ions, or molecules) taking part in an elementary reaction which must collide simultaneously in order to bring about a chemical reaction.",
+              "si_units": "dimensionless (positive integer 1, 2, or 3)"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to divide by stoichiometric coefficients when relating rate of reaction to rate of appearance/disappearance of individual species.",
+            "Assuming exponents in the rate law equal the stoichiometric coefficients of a balanced overall equation.",
+            "Confusing rate of disappearance of reactant with overall rate of reaction in Example 3.2 and Intext 3.2."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 3.2",
+              "problem": "The decomposition of N₂O₅ in CCl₄ at 318 K has been studied by monitoring the concentration of N₂O₅ in the solution. Initially the concentration of N₂O₅ is 2.33 mol L⁻¹ and after 184 minutes, it is reduced to 2.08 mol L⁻¹. The reaction takes place according to the equation 2N₂O₅(g) → 4NO₂(g) + O₂(g). Calculate the average rate of this reaction in terms of hours, minutes and seconds. What is the rate of production of NO₂ during this period?",
+              "given": "[N₂O₅]₁ = 2.33 mol L⁻¹; [N₂O₅]₂ = 2.08 mol L⁻¹; Δt = 184 min.",
+              "formula": "Average Rate = −(1 ÷ 2)(Δ[N₂O₅] ÷ Δt) = +(1 ÷ 4)(Δ[NO₂] ÷ Δt)",
+              "substitution": "Rate = −(1 ÷ 2) × ((2.08 − 2.33) ÷ 184)",
+              "calculation": "Δ[N₂O₅] = −0.25 mol L⁻¹. Rate = 0.25 ÷ (2 × 184) = 0.25 ÷ 368 = 6.79 × 10⁻⁴ mol L⁻¹ min⁻¹. In hours: 6.79 × 10⁻⁴ × 60 = 4.07 × 10⁻² mol L⁻¹ h⁻¹. In seconds: 6.79 × 10⁻⁴ ÷ 60 = 1.13 × 10⁻⁵ mol L⁻¹ s⁻¹. Rate of production of NO₂ = 4 × Rate = 4 × 6.79 × 10⁻⁴ = 2.72 × 10⁻³ mol L⁻¹ min⁻¹.",
+              "finalAnswer": "Rate = 6.79 × 10⁻⁴ mol L⁻¹ min⁻¹ (4.07 × 10⁻² mol L⁻¹ h⁻¹, 1.13 × 10⁻⁵ mol L⁻¹ s⁻¹); Rate of NO₂ production = 2.72 × 10⁻³ mol L⁻¹ min⁻¹",
+              "unit": "mol L⁻¹ min⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Stoichiometric rate relation box: Rate = −½ Δ[N₂O₅]/Δt = +¼ Δ[NO₂]/Δt = +Δ[O₂]/Δt with computed numerical values."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 3.11",
+              "problem": "The following results have been obtained during the kinetic studies of the reaction: 2A + B → C + D. Exp I: [A] = 0.1, [B] = 0.1, rate = 6.0 × 10⁻³; Exp II: [A] = 0.3, [B] = 0.2, rate = 7.2 × 10⁻²; Exp III: [A] = 0.3, [B] = 0.4, rate = 2.88 × 10⁻¹; Exp IV: [A] = 0.4, [B] = 0.1, rate = 2.40 × 10⁻² (all rates in mol L⁻¹ min⁻¹). Determine the rate law and the rate constant for the reaction.",
+              "given": "Four initial-rate experiments with [A], [B] in mol L⁻¹ and initial rate of formation of D in mol L⁻¹ min⁻¹.",
+              "formula": "Rate = k[A]ˣ[B]ʸ",
+              "substitution": "Compare Exp IV ÷ Exp I (constant [B] = 0.1): (2.40 × 10⁻²) ÷ (6.0 × 10⁻³) = (0.4 ÷ 0.1)ˣ. Compare Exp III ÷ Exp II (constant [A] = 0.3): (2.88 × 10⁻¹) ÷ (7.2 × 10⁻²) = (0.4 ÷ 0.2)ʸ.",
+              "calculation": "4 = 4ˣ ⇒ x = 1. 4 = 2ʸ ⇒ y = 2. Therefore Rate = k[A]¹[B]² (overall order = 3). Using Exp I: 6.0 × 10⁻³ = k × (0.1) × (0.1)² = k × 0.001 ⇒ k = 6.0 L² mol⁻² min⁻¹.",
+              "finalAnswer": "Rate = k[A][B]²; k = 6.0 L² mol⁻² min⁻¹",
+              "unit": "L² mol⁻² min⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Initial-rate method table highlighting pair IV/I (x = 1) and pair III/II (y = 2) with k = 6.0 L² mol⁻² min⁻¹."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are reactions of molecularity greater than 3 extremely rare?",
+            "For the reaction A + B → Product with Rate = k[A]¹/²[B]², what is the overall order of the reaction?",
+            "Why does decomposition of NH₃ on a hot platinum surface follow zero-order kinetics at high pressure?",
+            "If the concentration of reactant X in a second-order reaction is tripled, by what factor does the rate increase?"
+          ],
+          "success_criteria": "Student determines order and k from initial-rate tables and units, and clearly contrasts order and molecularity."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.3 Integrated Rate Equations & Half-Life (Zero & First Order)",
+          "description": "Derives and applies integrated rate equations, straight-line plots, and half-life expressions for zero-order and first-order reactions, including gas-phase pressure kinetics and pseudo first-order hydrolysis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Zero order integrated law: k = ([R]₀ − [R]) ÷ t; t_½ = [R]₀ ÷ (2k); graph [R] vs t",
+            "First order integrated law: k = (2.303 ÷ t) log([R]₀ ÷ [R]); graph log([R]₀ ÷ [R]) vs t (slope = k ÷ 2.303)",
+            "First order half-life: t_½ = 0.693 ÷ k (independent of initial concentration [R]₀)",
+            "Gas-phase first order kinetics using total pressure p_t: k = (2.303 ÷ t) log(p_i ÷ (2p_i − p_t))",
+            "Pseudo first order reactions: inversion of cane sugar and acid hydrolysis of ethyl acetate"
+          ],
+          "subtopics": [
+            "3.3 Integrated Rate Equations",
+            "3.3.1 Zero Order Reactions",
+            "3.3.2 First Order Reactions",
+            "3.3.3 Half-Life of a Reaction"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Half-Life of a Reaction (t_½)",
+              "definition": "The time in which the concentration of a reactant is reduced to one half of its initial concentration.",
+              "si_units": "s (or min, h, yr)"
+            },
+            {
+              "concept": "Pseudo First Order Reaction",
+              "definition": "A higher-order reaction that behaves as a first-order reaction because all reactants except one are present in large excess so their concentrations remain practically unchanged.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using percentage reacted instead of percentage remaining as [R] in log([R]₀ ÷ [R]) — for 30% decomposition, [R] = 70% (NOT 30%).",
+            "Forgetting the factor 2.303 when converting ln to log₁₀.",
+            "Misapplying p_A = 2p_i − p_t when stoichiometry is NOT 1 → 2 (e.g., in 2N₂O₅ → 2N₂O₄ + O₂, p(N₂O₅) = 3p_i − 2p_t)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 3.5",
+              "problem": "The initial concentration of N₂O₅ in the following first order reaction N₂O₅(g) → 2NO₂(g) + ½O₂(g) was 1.24 × 10⁻² mol L⁻¹ at 318 K. The concentration of N₂O₅ after 60 minutes was 0.20 × 10⁻² mol L⁻¹. Calculate the rate constant of the reaction at 318 K.",
+              "given": "[R]₁ = 1.24 × 10⁻² mol L⁻¹; [R]₂ = 0.20 × 10⁻² mol L⁻¹; t = 60 min.",
+              "formula": "k = (2.303 ÷ t) × log([R]₁ ÷ [R]₂)",
+              "substitution": "k = (2.303 ÷ 60) × log((1.24 × 10⁻²) ÷ (0.20 × 10⁻²))",
+              "calculation": "1.24 ÷ 0.20 = 6.2. log(6.2) = 0.7924. k = (2.303 × 0.7924) ÷ 60 = 1.8249 ÷ 60 = 0.0304 min⁻¹.",
+              "finalAnswer": "0.0304",
+              "unit": "min⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    80
+                  ],
+                  "range": [
+                    0,
+                    1.2
+                  ],
+                  "formulas": [
+                    "y = (0.0304 ÷ 2.303) × x"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      60,
+                      0.7924
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "First-order linear plot of log([R]₀ ÷ [R]) vs t (min) passing through origin with slope k ÷ 2.303 = 0.0132 min⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 3.8",
+              "problem": "Show that in a first order reaction, time required for completion of 99.9% is 10 times of half-life (t_½) of the reaction.",
+              "given": "For 99.9% completion: [R] = [R]₀ − 0.999[R]₀ = 0.001[R]₀ = 10⁻³[R]₀.",
+              "formula": "t = (2.303 ÷ k) log([R]₀ ÷ [R]); t_½ = 0.693 ÷ k",
+              "substitution": "t_99.9% = (2.303 ÷ k) log([R]₀ ÷ (10⁻³[R]₀)) = (2.303 ÷ k) log(10³).",
+              "calculation": "log(10³) = 3. t_99.9% = (2.303 × 3) ÷ k = 6.909 ÷ k. Dividing by t_½ = 0.693 ÷ k: t_99.9% ÷ t_½ = (6.909 ÷ k) ÷ (0.693 ÷ k) = 6.909 ÷ 0.693 = 9.97 ≈ 10. Hence t_99.9% = 10 × t_½.",
+              "finalAnswer": "t_99.9% = 10 × t_½ (proved)",
+              "unit": "dimensionless ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table of first-order milestones: 50% = 1 t_½, 75% = 2 t_½, 90% = 3.32 t_½, 99% = 6.64 t_½, 99.9% = 10 t_½."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise 3.19",
+              "problem": "A first order reaction takes 40 min for 30% decomposition. Calculate t_½.",
+              "given": "t = 40 min; [R]₀ = 100; 30% decomposed ⇒ [R] = 100 − 30 = 70.",
+              "formula": "k = (2.303 ÷ t) log([R]₀ ÷ [R]); t_½ = 0.693 ÷ k",
+              "substitution": "k = (2.303 ÷ 40) log(100 ÷ 70); t_½ = 0.693 ÷ k.",
+              "calculation": "100 ÷ 70 = 1.4286. log(1.4286) = 0.1549. k = (2.303 × 0.1549) ÷ 40 = 0.3567 ÷ 40 = 0.008918 min⁻¹. t_½ = 0.693 ÷ 0.008918 = 77.7 min.",
+              "finalAnswer": "77.7",
+              "unit": "min",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-stage flow: 30% decomposed → [R] = 70% → k = 0.008918 min⁻¹ → t_½ = 0.693 ÷ k = 77.7 min."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove that for a first-order reaction, time required for 99% completion is twice the time required for 90% completion.",
+            "How does the half-life of a zero-order reaction change if initial concentration is doubled?",
+            "All natural and artificial radioactive decays follow which order of kinetics?",
+            "In Example 3.6 (2N₂O₅ → 2N₂O₄ + O₂), why is the partial pressure of N₂O₅ equal to (3p_i − 2p_t) instead of (2p_i − p_t)?"
+          ],
+          "success_criteria": "Student solves first-order concentration, gas-pressure, and percentage-completion problems fluently and identifies reaction order from linear graphs."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.4–3.5 Temperature Dependence, Arrhenius Equation & Collision Theory",
+          "description": "Explains why a 10°C rise nearly doubles reaction rate via the Maxwell–Boltzmann distribution and quantifies activation energy E_a using the two-temperature Arrhenius equation. Connects catalyst action and orientation factor P in collision theory.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Maxwell–Boltzmann energy distribution: at T + 10 K, the shaded area of molecules with E ≥ E_a nearly doubles",
+            "Arrhenius equation: k = A × exp(−E_a ÷ RT); ln k = ln A − E_a ÷ (RT); slope of ln k vs 1 ÷ T is −E_a ÷ R",
+            "Two-temperature form: log(k₂ ÷ k₁) = (E_a ÷ (2.303 R)) × ((T₂ − T₁) ÷ (T₁ × T₂))",
+            "Effect of catalyst: lowers E_a equally for forward and reverse reactions without altering ΔG or K_eq",
+            "Collision theory: Rate = P × Z_AB × exp(−E_a ÷ RT); effective collisions require both threshold energy and proper orientation"
+          ],
+          "subtopics": [
+            "3.4 Temperature Dependence of the Rate of a Reaction",
+            "3.4.1 Effect of Catalyst",
+            "3.5 Collision Theory of Chemical Reactions"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Activation Energy (E_a)",
+              "definition": "The minimum extra energy required by reactant molecules to cross the energy barrier and form the activated complex (intermediate) leading to products.",
+              "si_units": "J mol⁻¹ or kJ mol⁻¹"
+            },
+            {
+              "concept": "Collision Frequency (Z)",
+              "definition": "The number of collisions per second per unit volume of the reaction mixture.",
+              "si_units": "s⁻¹ m⁻³ (or s⁻¹ cm⁻³)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using R = 8.314 J K⁻¹ mol⁻¹ while plugging E_a in kJ mol⁻¹ — ALWAYS convert E_a to J mol⁻¹ (× 1000) before substituting with R = 8.314.",
+            "Leaving temperatures in °C instead of Kelvin (K = °C + 273).",
+            "Thinking a catalyst shifts the position of equilibrium — a catalyst only helps attain equilibrium faster by accelerating both forward and reverse rates equally."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 3.9",
+              "problem": "The rate constants of a reaction at 500 K and 700 K are 0.02 s⁻¹ and 0.07 s⁻¹ respectively. Calculate the values of E_a and A.",
+              "given": "T₁ = 500 K, k₁ = 0.02 s⁻¹; T₂ = 700 K, k₂ = 0.07 s⁻¹; R = 8.314 J K⁻¹ mol⁻¹.",
+              "formula": "log(k₂ ÷ k₁) = (E_a ÷ (2.303 R)) × ((T₂ − T₁) ÷ (T₁ × T₂)); k₁ = A × exp(−E_a ÷ (R × T₁))",
+              "substitution": "log(0.07 ÷ 0.02) = (E_a ÷ (2.303 × 8.314)) × ((700 − 500) ÷ (500 × 700))",
+              "calculation": "log(3.5) = 0.5441. 2.303 × 8.314 = 19.147. (700 − 500) ÷ 350000 = 200 ÷ 350000 = 5.714 × 10⁻⁴. E_a = (0.5441 × 19.147) ÷ (5.714 × 10⁻⁴) = 18230.8 J mol⁻¹ = 18.23 kJ mol⁻¹. For A: −E_a ÷ (R × T₁) = −18230.8 ÷ (8.314 × 500) = −4.3856. exp(−4.3856) = 0.01245. A = 0.02 ÷ 0.01245 = 1.61 s⁻¹.",
+              "finalAnswer": "E_a = 18230.8 J mol⁻¹ (18.23 kJ mol⁻¹); A = 1.61 s⁻¹",
+              "unit": "J mol⁻¹ and s⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0.001,
+                    0.0025
+                  ],
+                  "range": [
+                    -5,
+                    1
+                  ],
+                  "formulas": [
+                    "y = 0.476 - 2192.8 × x"
+                  ],
+                  "points": [
+                    [
+                      0.002,
+                      -3.912
+                    ],
+                    [
+                      0.001429,
+                      -2.659
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Arrhenius plot of ln k vs 1 ÷ T (K⁻¹) showing straight line with negative slope −E_a ÷ R = −2192.8 K and y-intercept ln A = 0.476."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 3.30",
+              "problem": "The rate of a reaction quadruples when the temperature changes from 293 K to 313 K. Calculate the energy of activation of the reaction assuming that it does not change with temperature.",
+              "given": "k₂ ÷ k₁ = 4; T₁ = 293 K; T₂ = 313 K; R = 8.314 J K⁻¹ mol⁻¹.",
+              "formula": "log(k₂ ÷ k₁) = (E_a ÷ (2.303 R)) × ((T₂ − T₁) ÷ (T₁ × T₂))",
+              "substitution": "log(4) = (E_a ÷ (2.303 × 8.314)) × ((313 − 293) ÷ (293 × 313))",
+              "calculation": "log(4) = 0.6021. 2.303 × 8.314 = 19.147. 313 − 293 = 20. 293 × 313 = 91709. E_a = (0.6021 × 19.147 × 91709) ÷ 20 = 1057259 ÷ 20 = 52863 J mol⁻¹ = 52.86 kJ mol⁻¹.",
+              "finalAnswer": "52.86",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Maxwell–Boltzmann distribution curves at 293 K and 313 K with vertical threshold line E_a showing larger shaded fraction of active molecules at 313 K."
+              }
+            }
+          ],
+          "concept_questions": [
+            "In the equation log k = 14.34 − (1.25 × 10⁴ K) ÷ T (Exercise 3.27), how do you directly read off E_a?",
+            "Why does not every collision with energy ≥ E_a result in product formation?",
+            "Explain with an energy profile diagram how a catalyst accelerates a chemical reaction.",
+            "What does the factor exp(−E_a ÷ RT) physically represent in the Arrhenius equation?"
+          ],
+          "success_criteria": "Student solves two-temperature Arrhenius numericals cleanly in J mol⁻¹ and kJ mol⁻¹, interprets ln k vs 1 ÷ T slopes, and explains catalyst and orientation factors."
+        }
+      ]
+    }
+  ]
+}

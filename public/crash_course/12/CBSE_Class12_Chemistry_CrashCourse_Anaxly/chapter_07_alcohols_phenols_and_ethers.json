@@ -1,0 +1,397 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Alcohols, Phenols and Ethers",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-25",
+          "2027-01-26",
+          "2027-01-27"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Mechanisms: Hydration of Alkenes & Dehydration of Ethanol",
+          "Cumene Process for Phenol & Grignard Synthesis",
+          "Acidity of Phenols vs Alcohols (Substituent Effects)",
+          "Kolbe's, Reimer–Tiemann & Aspirin Synthesis",
+          "Lucas Test & Oxidation of 1°/2°/3° Alcohols",
+          "Williamson Ether Synthesis & HI Cleavage of Ethers"
+        ],
+        "summary_60s": [
+          "3 mandatory CBSE mechanisms: (1) acid-catalysed hydration of alkene to alcohol, (2) acid-catalysed dehydration of ethanol to ethene at 443 K, (3) acid-catalysed dehydration of ethanol to ethoxyethane at 413 K.",
+          "Hydroboration–oxidation of propene gives anti-Markovnikov propan-1-ol; Grignard reagent + HCHO → 1° alcohol, other RCHO → 2° alcohol, ketone → 3° alcohol.",
+          "Phenol is far more acidic than alcohols (pK_a 10.0 vs 15.9) because phenoxide ion is resonance-stabilised; electron-withdrawing −NO₂ at o/p increases acidity (picric acid strongest), while −CH₃ decreases it.",
+          "Named phenol reactions: Kolbe's (NaOH + CO₂ → salicylic acid), Reimer–Tiemann (CHCl₃ + aq. NaOH → salicylaldehyde), Zn dust → benzene, Br₂/H₂O → 2,4,6-tribromophenol (white ppt) vs Br₂/CS₂ at 273 K → p-bromophenol.",
+          "Lucas test (conc. HCl + anhyd. ZnCl₂): 3° alcohol gives immediate turbidity, 2° in ~5 min, 1° no turbidity at room temperature; Cu at 573 K oxidises 1° → aldehyde, 2° → ketone, dehydrates 3° → alkene.",
+          "Williamson synthesis (R–X + R'–ONa → R–O–R') requires 1° alkyl halide (3° alkyl halide gives alkene via elimination); HI cleavage of unsymmetrical ethers follows SN2 (smaller R gives RI) EXCEPT when a 3°/benzylic group is present (SN1 gives 3° RI + 1° ROH); anisole + HI ALWAYS gives phenol + CH₃I."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is ortho-nitrophenol steam volatile whereas para-nitrophenol is less volatile?",
+            "answer": "o-Nitrophenol forms intramolecular hydrogen bonding (chelation), whereas p-nitrophenol forms intermolecular hydrogen bonding leading to molecular association and higher boiling point.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m o-Nitrophenol: intramolecular H-bonding",
+              "0.5m p-Nitrophenol: intermolecular H-bonding"
+            ]
+          },
+          {
+            "question": "Write the product obtained when phenol is treated with (i) Br₂ in CS₂ at 273 K and (ii) Br₂ water.",
+            "answer": "(i) p-Bromophenol (major) + o-bromophenol; (ii) 2,4,6-Tribromophenol (white precipitate).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Monobromophenol (para major) in CS₂",
+              "0.5m 2,4,6-Tribromophenol white ppt in water"
+            ]
+          },
+          {
+            "question": "Why does C–O–C bond angle in methoxymethane (111.7°) exceed the tetrahedral angle (109.5°) whereas in methanol (108.9°) it is slightly less?",
+            "answer": "In methoxymethane, repulsive interaction between the two bulky −CH₃ groups opens the C–O–C angle to 111.7°; in methanol, lone pair–lone pair repulsion on oxygen compresses the C–O–H angle to 108.9°.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Bulky −CH₃ repulsion in ether widens angle",
+              "0.5m Lone pair–lone pair repulsion compresses alcohol angle"
+            ]
+          },
+          {
+            "question": "What happens when tert-butyl methyl ether reacts with HI?",
+            "answer": "It undergoes SN1 cleavage via stable tert-butyl carbocation to form tert-butyl iodide ((CH₃)₃C–I) and methanol (CH₃OH).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m tert-Butyl iodide + methanol",
+              "0.5m Driven by stable 3° carbocation (SN1)"
+            ]
+          },
+          {
+            "question": "How is phenol manufactured commercially from cumene?",
+            "answer": "Cumene (isopropylbenzene) is oxidised by air to cumene hydroperoxide, which on treatment with dilute H₂SO₄ yields phenol and acetone (valuable by-product).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Air oxidation to cumene hydroperoxide",
+              "0.5m Dilute acid hydrolysis to phenol + acetone"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "7.1–7.4.3 Nomenclature, Structures, Preparation & Physical Properties of Alcohols and Phenols",
+          "description": "Covers IUPAC naming, C–O bond lengths (136 pm in phenol vs 142 pm in methanol), all synthetic routes to alcohols (hydration, hydroboration–oxidation, carbonyl reduction, Grignard) and phenols (Dow's, benzenesulphonic acid, diazonium, cumene), and boiling point/solubility trends.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification (1°, 2°, 3°, allylic, benzylic, vinylic) and functional group geometries (108.9° methanol, 109° phenol with 136 pm C–O, 111.7° ether)",
+            "Alcohol preparation from alkenes: acid-catalysed hydration (Markovnikov + 3-step mechanism) and hydroboration–oxidation (anti-Markovnikov)",
+            "Alcohol preparation from aldehydes/ketones/acids (H₂/Pd, NaBH₄, LiAlH₄) and Grignard reagents",
+            "Phenol preparation: chlorobenzene (Dow's 623 K, 300 atm), oleum/NaOH fusion, benzenediazonium chloride + warm H₂O, and cumene process",
+            "Physical properties: intermolecular H-bonding drives high boiling points (alcohols > aldehydes > ethers > alkanes) and water miscibility of lower alcohols"
+          ],
+          "subtopics": [
+            "7.1 Classification & 7.2 Nomenclature & 7.3 Structures of Functional Groups",
+            "7.4.1 Preparation of Alcohols",
+            "7.4.2 Preparation of Phenols",
+            "7.4.3 Physical Properties"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Hydroboration–Oxidation",
+              "definition": "Addition of diborane (B₂H₆) to an alkene to form trialkylborane followed by oxidation with H₂O₂ in aqueous NaOH to yield an alcohol corresponding to anti-Markovnikov addition of water.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using NaBH₄ to reduce carboxylic acids — NaBH₄ reduces aldehydes and ketones, NOT carboxylic acids or esters; LiAlH₄ (or converting acid to ester then H₂/catalyst) is required.",
+            "Forgetting that phenol's C–O bond (136 pm) is shorter than methanol's (142 pm) due to BOTH partial double-bond resonance character AND sp² hybridisation of ring carbon."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 7.2",
+              "problem": "Give the structures and IUPAC names of the products expected from the following reactions: (a) Catalytic reduction of butanal. (b) Hydration of propene in the presence of dilute sulphuric acid. (c) Reaction of propanone with methylmagnesium bromide followed by hydrolysis.",
+              "given": "(a) CH₃CH₂CH₂CHO + H₂/Pd; (b) CH₃CH=CH₂ + H₂O/H⁺; (c) CH₃COCH₃ + CH₃MgBr then H₂O/H⁺.",
+              "formula": "Aldehyde reduction → 1° alcohol; Markovnikov hydration → 2° alcohol; Ketone + Grignard → 3° alcohol.",
+              "substitution": "(a) CH₃CH₂CH₂CHO + H₂ → CH₃CH₂CH₂CH₂OH. (b) CH₃CH=CH₂ + H₂O (H⁺) → CH₃CH(OH)CH₃. (c) CH₃COCH₃ + CH₃MgBr → (CH₃)₃C–OMgBr → (CH₃)₃C–OH.",
+              "calculation": "(a) Butan-1-ol (CH₃CH₂CH₂CH₂OH). (b) Propan-2-ol (CH₃CH(OH)CH₃, via more stable 2° isopropyl carbocation). (c) 2-Methylpropan-2-ol ((CH₃)₃COH).",
+              "finalAnswer": "(a) Butan-1-ol; (b) Propan-2-ol; (c) 2-Methylpropan-2-ol.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step mechanism box for acid-catalysed hydration of propene: Step 1 H₃O⁺ protonation to 2° carbocation → Step 2 H₂O nucleophilic attack → Step 3 Deprotonation to propan-2-ol."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 7.3",
+              "problem": "Arrange the following sets of compounds in order of their increasing boiling points: (a) Pentan-1-ol, butan-1-ol, butan-2-ol, ethanol, propan-1-ol, methanol. (b) Pentan-1-ol, n-butane, pentanal, ethoxyethane.",
+              "given": "Set (a): homologous 1° alcohols + branched 2° alcohol; Set (b): comparable molar mass (~72–88) alkane, ether, aldehyde, alcohol.",
+              "formula": "Boiling point increases with molecular mass, decreases with branching, and follows H-bonding > dipole-dipole > van der Waals.",
+              "substitution": "Compare chain length & branching in (a); compare intermolecular forces in (b).",
+              "calculation": "(a) Methanol < ethanol < propan-1-ol < butan-2-ol (branched, lower surface area) < butan-1-ol < pentan-1-ol. (b) n-Butane (weak dispersion) < ethoxyethane (weak dipole) < pentanal (stronger C=O dipole) < pentan-1-ol (intermolecular H-bonding).",
+              "finalAnswer": "(a) Methanol < ethanol < propan-1-ol < butan-2-ol < butan-1-ol < pentan-1-ol; (b) n-Butane < ethoxyethane < pentanal < pentan-1-ol.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Intermolecular force ranking table for n-butane, ethoxyethane, pentanal, and pentan-1-ol."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Write the three steps of the mechanism for acid-catalysed hydration of ethene to ethanol.",
+            "Why is the boiling point of propan-1-ol much higher than that of butane despite similar molar mass?",
+            "How do you convert propene to propan-1-ol in one synthetic sequence?",
+            "Write the chemical equation for manufacturing phenol from cumene."
+          ],
+          "success_criteria": "Student writes the alkene hydration mechanism, selects Grignard/carbonyl pairs for 1°/2°/3° alcohols, and writes all four phenol preparations."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "7.4.4–7.5 Chemical Reactions of Alcohols & Phenols and Commercial Alcohols",
+          "description": "Contrasts O–H vs C–O bond cleavage reactions in alcohols, explains phenol acidity via phenoxide resonance, and covers every named board reaction: esterification (aspirin), dehydration mechanism, Lucas test, oxidation (PCC, CrO₃, Cu/573 K), Kolbe's, Reimer–Tiemann, and nitration/bromination.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Acidity order: phenols > H₂O > 1° alcohols > 2° alcohols > 3° alcohols; EWG (−NO₂) enhances and EDG (−CH₃) lowers phenol acidity",
+            "Esterification (acid/anhydride/acid chloride) including salicylic acid + (CH₃CO)₂O → aspirin (acetylsalicylic acid)",
+            "C–O cleavage: Lucas test (3° > 2° > 1°), dehydration of ethanol to ethene (conc. H₂SO₄, 443 K; 3-step mechanism), oxidation (PCC → aldehyde, KMnO₄ → acid, Cu/573 K)",
+            "Electrophilic substitution of phenol: dil. HNO₃ (o/p-nitrophenol, separated by steam distillation) vs conc. HNO₃ (picric acid); Br₂/CS₂ vs Br₂/H₂O",
+            "Named phenol reactions: Kolbe's (salicylic acid), Reimer–Tiemann (salicylaldehyde), Zn dust (benzene), Na₂Cr₂O₇/H₂SO₄ (benzoquinone); wood spirit (CH₃OH) and fermentation/denaturation of C₂H₅OH"
+          ],
+          "subtopics": [
+            "7.4.4 Chemical Reactions (O–H cleavage, C–O cleavage, Reactions of Phenols)",
+            "7.5 Some Commercially Important Alcohols (Methanol & Ethanol)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Kolbe's Reaction",
+              "definition": "Reaction of sodium phenoxide (formed from phenol + NaOH) with CO₂ followed by acidification to yield 2-hydroxybenzoic acid (salicylic acid) as the major product.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Reimer–Tiemann Reaction",
+              "definition": "Treatment of phenol with chloroform (CHCl₃) in the presence of aqueous NaOH followed by acidification to introduce a −CHO group at the ortho position, forming salicylaldehyde.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Kolbe's product (salicylic acid, −COOH) with Reimer–Tiemann product (salicylaldehyde, −CHO).",
+            "Thinking alcohols are stronger acids than water — except methanol (marginally comparable), alcohols are WEAKER acids than water due to the +I effect of alkyl groups; alkoxide ion is a stronger base than OH⁻.",
+            "Forgetting that passing vapours of a 3° alcohol over heated Cu at 573 K causes DEHYDRATION to an alkene, NOT dehydrogenation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Example 7.4",
+              "problem": "Arrange the following compounds in increasing order of their acid strength: Propan-1-ol, 2,4,6-trinitrophenol, 3-nitrophenol, 3,5-dinitrophenol, phenol, 4-methylphenol.",
+              "given": "One aliphatic alcohol (propan-1-ol), phenol, methyl-substituted phenol (+I), and mono-, di-, tri-nitrophenols (−I/−R).",
+              "formula": "Acidity ∝ stability of conjugate base (alkoxide vs substituted phenoxide); lower pK_a = stronger acid.",
+              "substitution": "Aliphatic alcohol (no resonance) < electron-donating −CH₃ phenol < unsubstituted phenol < meta-NO₂ (−I only) < 3,5-di-NO₂ (double −I) < 2,4,6-tri-NO₂ (strong −I + −R at o/p).",
+              "calculation": "Increasing order of acid strength: Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.",
+              "finalAnswer": "Propan-1-ol < 4-methylphenol < phenol < 3-nitrophenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Resonance structures of phenoxide ion showing negative charge delocalised onto ortho and para ring carbons, contrasting with localised negative charge on alkoxide ion."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "NCERT Section 7.4.4 Dehydration Mechanism of Ethanol",
+              "problem": "Write the step-by-step mechanism of acid-catalysed dehydration of ethanol to ethene at 443 K.",
+              "given": "CH₃CH₂OH heated with conc. H₂SO₄ at 443 K → CH₂=CH₂ + H₂O.",
+              "formula": "3-step E1-type acid-catalysed dehydration: Protonation → Carbocation formation (slow, RDS) → Elimination of proton.",
+              "substitution": "Step 1 (fast): CH₃CH₂OH + H⁺ ⇌ CH₃CH₂–O⁺H₂ (protonated ethanol). Step 2 (slow, RDS): CH₃CH₂–O⁺H₂ → CH₃CH₂⁺ + H₂O. Step 3 (fast): H–CH₂–CH₂⁺ → CH₂=CH₂ + H⁺.",
+              "calculation": "Summing all 3 steps cancels H⁺ (catalyst regenerated) and intermediates, yielding net reaction: CH₃CH₂OH → CH₂=CH₂ + H₂O.",
+              "finalAnswer": "3-step mechanism via protonated ethanol and ethyl carbocation yielding ethene + H₂O (catalyst H⁺ regenerated).",
+              "unit": "K (443 K)",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step curved-arrow mechanism diagram: Ethanol + H⁺ → Ethyl oxonium ion → (−H₂O, slow) Ethyl carbocation → (−H⁺) Ethene."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain why phenol gives a white precipitate of 2,4,6-tribromophenol with bromine water without needing FeBr₃ catalyst.",
+            "How are o-nitrophenol and p-nitrophenol separated from their mixture?",
+            "Why is pyridine added during acetylation of alcohols/phenols with acetyl chloride?",
+            "What reagent oxidises a primary alcohol selectively to an aldehyde without over-oxidation to carboxylic acid?"
+          ],
+          "success_criteria": "Student writes ethanol dehydration mechanism, ranks substituted phenol acidities, and executes Kolbe's, Reimer–Tiemann, and aspirin reactions."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "7.6 Ethers: Preparation, Physical Properties & Chemical Reactions",
+          "description": "Covers dehydration of ethanol at 413 K (SN2 mechanism), Williamson synthesis (choosing 1° halide + 3° alkoxide to avoid elimination), HI cleavage selectivity (SN2 vs SN1), and electrophilic substitution of anisole.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Dehydration of ethanol at 413 K (excess ethanol + H₂SO₄) → ethoxyethane via SN2 mechanism (vs 443 K → ethene)",
+            "Williamson synthesis (R–X + R'–ONa → R–O–R'): R–X MUST be primary; 3° halide + alkoxide undergoes elimination to alkene",
+            "Cleavage of C–O bond by HX (reactivity HI > HBr > HCl): SN2 gives smaller R–I when both groups are 1°/2°; SN1 gives 3°/benzylic R–I when one group is 3°/benzylic",
+            "Cleavage of alkyl aryl ethers (anisole + HI → phenol + CH₃I exclusively; sp² Ar–O bond resists cleavage)",
+            "Electrophilic substitution of anisole (−OCH₃ is activating, o/p-directing): Br₂/CH₃COOH (no FeBr₃, 90% p-bromoanisole), Friedel–Crafts alkylation/acylation, nitration"
+          ],
+          "subtopics": [
+            "7.6.1 Preparation of Ethers (Dehydration of Alcohols & Williamson Synthesis)",
+            "7.6.2 Physical Properties",
+            "7.6.3 Chemical Reactions (Cleavage of C–O bond & Electrophilic Substitution)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Williamson Synthesis",
+              "definition": "An SN2 nucleophilic substitution reaction of a primary alkyl halide with sodium alkoxide (or phenoxide) to prepare symmetrical or unsymmetrical ethers: R–X + R'–ONa → R–O–R' + NaX.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using tert-butyl bromide + sodium ethoxide to make tert-butyl ethyl ether — that gives 2-methylpropene (elimination); you MUST use sodium tert-butoxide + ethyl bromide.",
+            "Predicting iodobenzene + methanol from anisole + HI — the phenyl–O bond has partial double-bond character and sp² carbon, so cleavage ALWAYS occurs at the O–CH₃ bond giving phenol + CH₃I."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 24,
+              "exact_heading": "Example 7.6",
+              "problem": "The reaction CH₃CH₂ONa + (CH₃)₃C–Br → is not an appropriate reaction for the preparation of t-butyl ethyl ether. (i) What would be the major product of this reaction? (ii) Write a suitable reaction for the preparation of t-butyl ethyl ether.",
+              "given": "Reactants: sodium ethoxide (strong base + nucleophile) and 3° alkyl halide (CH₃)₃C–Br.",
+              "formula": "Williamson synthesis requires 1° alkyl halide; 3° halide undergoes β-elimination with alkoxide.",
+              "substitution": "(i) CH₃CH₂ONa + (CH₃)₃C–Br → (CH₃)₂C=CH₂ + CH₃CH₂OH + NaBr. (ii) Swap roles: (CH₃)₃C–ONa + CH₃CH₂Br → (CH₃)₃C–O–CH₂CH₃ + NaBr.",
+              "calculation": "(i) Elimination dominates over SN2 because (CH₃)₃C–Br is sterically hindered and C₂H₅O⁻ is a strong base → major product is 2-methylprop-1-ene. (ii) Using primary halide C₂H₅Br with sodium tert-butoxide allows clean SN2 attack → t-butyl ethyl ether.",
+              "finalAnswer": "(i) 2-Methylprop-1-ene; (ii) (CH₃)₃C–ONa + CH₃CH₂Br → (CH₃)₃C–O–CH₂CH₃ + NaBr.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Decision rule box for Williamson synthesis: Always put the 3°/bulky group on −ONa and the 1°/unhindered group on −X."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Example 7.7",
+              "problem": "Give the major products that are formed by heating each of the following ethers with HI: (i) CH₃CH₂CH(CH₃)CH₂–O–CH₂CH₃; (ii) CH₃CH₂CH₂–O–C(CH₃)₂CH₂CH₃; (iii) C₆H₅CH₂–O–C₆H₅.",
+              "given": "Three unsymmetrical ethers cleaved with HI under heating.",
+              "formula": "Both 1°/2° → SN2 (I⁻ attacks less hindered carbon); 3° or benzylic → SN1 (stable carbocation takes I⁻); aryl–O never breaks.",
+              "substitution": "(i) Both groups 1° → SN2 at smaller ethyl carbon. (ii) One group is 3° (2-methylbutan-2-yl) → SN1 cleavage. (iii) Benzyl vs phenyl → benzyl carbocation (SN1) + phenol.",
+              "calculation": "(i) CH₃CH₂I + CH₃CH₂CH(CH₃)CH₂OH. (ii) CH₃CH₂CH₂OH + CH₃CH₂C(CH₃)₂I. (iii) C₆H₅CH₂I (benzyl iodide) + C₆H₅OH (phenol).",
+              "finalAnswer": "(i) CH₃CH₂I + 2-methylbutan-1-ol; (ii) Propan-1-ol + 2-iodo-2-methylbutane; (iii) Benzyl iodide + phenol.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "HI cleavage rules table: 1°/1° or 1°/2° (SN2, smaller RI) | 3° or benzylic (SN1, 3°/benzylic RI) | Alkyl–aryl (phenol + alkyl iodide)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Write the 3-step mechanism for the formation of ethoxyethane from ethanol with conc. H₂SO₄ at 413 K.",
+            "Why does anisole undergo bromination with Br₂ in ethanoic acid even in the absence of FeBr₃?",
+            "Why is the boiling point of ethoxyethane (307.6 K) much lower than that of its isomer butan-1-ol (390 K)?",
+            "Predict the products when anisole reacts with (i) CH₃Cl ÷ anhyd. AlCl₃ and (ii) conc. HNO₃ ÷ conc. H₂SO₄."
+          ],
+          "success_criteria": "Student designs valid Williamson syntheses, predicts HI cleavage products across SN1/SN2/aryl cases, and writes ethanol-to-ether and anisole reactions."
+        }
+      ]
+    }
+  ]
+}

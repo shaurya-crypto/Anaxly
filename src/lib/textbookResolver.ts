@@ -123,7 +123,11 @@ export function extractChapterNumber(input: string): number | null {
       if (code === 'leph') return 8 + chInPt
       if (code === 'lech') return 5 + chInPt
       if (code === 'iemh') return 8 + chInPt
+      if (code === 'leec') return 8 + chInPt // Class 11 Eco Part B: Microeconomics (after Stats 1..8)
+      if (code === 'keac') return 7 + chInPt
+      if (code === 'leac') return 5 + chInPt
     }
+    if (pt === 1 && fnMatch[1].toLowerCase() === 'keec') return 6 + chInPt // Class 12 Eco Part B: IED (after Macro 1..6)
     return chInPt
   }
 
@@ -242,6 +246,18 @@ export function constructNcertPdfUrl(
     if (sub === 'biology' || sub === 'science') {
       return 'https://ncert.nic.in/textbook/pdf/kebo1' + pad(ch) + '.pdf'
     }
+    if (sub === 'economics') {
+      // Class 11 CBSE 2026-27: Ch 1-8 Statistics (kest101..108), Ch 9-13 Microeconomics (leec201..205)
+      if (ch <= 8) return 'https://ncert.nic.in/textbook/pdf/kest1' + pad(ch) + '.pdf'
+      return 'https://ncert.nic.in/textbook/pdf/leec2' + pad(ch - 8) + '.pdf'
+    }
+    if (sub === 'accountancy') {
+      if (ch <= 7) return 'https://ncert.nic.in/textbook/pdf/keac1' + pad(ch) + '.pdf'
+      return 'https://ncert.nic.in/textbook/pdf/keac2' + pad(ch - 7) + '.pdf'
+    }
+    if (sub === 'business studies') {
+      return 'https://ncert.nic.in/textbook/pdf/kebs1' + pad(ch) + '.pdf'
+    }
   }
 
   // Class 12
@@ -260,6 +276,19 @@ export function constructNcertPdfUrl(
     }
     if (sub === 'biology' || sub === 'science') {
       return 'https://ncert.nic.in/textbook/pdf/lebo1' + pad(ch) + '.pdf'
+    }
+    if (sub === 'economics') {
+      // Class 12 CBSE 2026-27: Ch 1-6 Macroeconomics (leec101..106), Ch 7-14 Indian Economic Development (keec101..108)
+      if (ch <= 6) return 'https://ncert.nic.in/textbook/pdf/leec1' + pad(ch) + '.pdf'
+      return 'https://ncert.nic.in/textbook/pdf/keec1' + pad(ch - 6) + '.pdf'
+    }
+    if (sub === 'accountancy') {
+      if (ch <= 5) return 'https://ncert.nic.in/textbook/pdf/leac1' + pad(ch) + '.pdf'
+      return 'https://ncert.nic.in/textbook/pdf/leac2' + pad(ch - 5) + '.pdf'
+    }
+    if (sub === 'business studies') {
+      if (ch <= 8) return 'https://ncert.nic.in/textbook/pdf/lebs1' + pad(ch) + '.pdf'
+      return 'https://ncert.nic.in/textbook/pdf/lebs2' + pad(ch - 8) + '.pdf'
     }
   }
 

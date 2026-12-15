@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 // SSRF Safety Guard: Disallow private IP ranges and local hostnames
 function isAllowedUrl(urlString: string): boolean {
@@ -73,6 +74,14 @@ function getUpstreamUserAgent(targetUrl: string): string {
 
 export async function GET(req: NextRequest) {
   try {
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'diagram_proxy',
+      ipLimit: 45,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
+
     const { searchParams } = new URL(req.url)
     const targetUrl = searchParams.get('url')
     const returnDataUrl = searchParams.get('dataUrl') === 'true'

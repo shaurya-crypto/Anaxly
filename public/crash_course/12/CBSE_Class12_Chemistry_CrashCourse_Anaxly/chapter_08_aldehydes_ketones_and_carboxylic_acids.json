@@ -1,0 +1,515 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Aldehydes, Ketones and Carboxylic Acids",
+      "session_count": 4,
+      "ncert_pdf_filename": "lech203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-28",
+          "2027-01-29",
+          "2027-01-30",
+          "2027-01-31"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Named Preparations: Rosenmund, Stephen, Etard, Gattermann–Koch",
+          "Nucleophilic Addition Reactivity & 2,4-DNP ÷ Cyanohydrin",
+          "Distinction Tests: Tollens', Fehling's & Iodoform",
+          "Aldol, Cross-Aldol & Cannizzaro Reactions",
+          "Clemmensen & Wolff–Kishner Reductions",
+          "Carboxylic Acid Acidity, HVZ & Decarboxylation"
+        ],
+        "summary_60s": [
+          "Aldehyde preparations: Rosenmund (RCOCl + H₂/Pd–BaSO₄), Stephen (RCN + SnCl₂/HCl then H₃O⁺), DIBAL-H (nitriles/esters → RCHO), Etard (toluene + CrO₂Cl₂ → PhCHO), Gattermann–Koch (C₆H₆ + CO/HCl/AlCl₃ → PhCHO).",
+          "Aldehydes are more reactive than ketones towards nucleophilic addition due to less steric hindrance and lower +I electron donation; benzaldehyde is less reactive than propanal due to resonance.",
+          "Reduction to CH₂: Clemmensen (Zn–Hg/conc. HCl, avoid acid-sensitive groups) and Wolff–Kishner (NH₂NH₂ then KOH/ethylene glycol, heat).",
+          "Board distinction tests: Tollens' (silver mirror: aliphatic & aromatic aldehydes), Fehling's (reddish-brown Cu₂O: aliphatic aldehydes ONLY, NOT benzaldehyde), Iodoform (yellow CHI₃ ppt: CH₃CO− or CH₃CH(OH)−).",
+          "α-Hydrogen reactions: Aldol condensation (dil. NaOH, needs α-H → β-hydroxy carbonyl → α,β-unsaturated carbonyl); Cannizzaro (conc. NaOH, NO α-H like HCHO, PhCHO → disproportionation to alcohol + carboxylate salt).",
+          "Carboxylic acids are stronger acids than phenols because carboxylate ion has TWO equivalent resonance structures with negative charge on electronegative O atoms; EWG (−F, −Cl, −NO₂) increases acidity (CF₃COOH > CCl₃COOH > CHCl₂COOH > CH₂ClCOOH > CH₃COOH); HVZ (X₂/red P) halogenates α-carbon."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Give a simple chemical test to distinguish between propanal and propanone.",
+            "answer": "Tollens' test (or Fehling's test): propanal gives a silver mirror with ammoniacal AgNO₃ (and reddish-brown ppt with Fehling's), whereas propanone gives no reaction. Alternatively, propanone gives yellow CHI₃ ppt in iodoform test while propanal does not.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Valid test named (Tollens'/Fehling's/Iodoform)",
+              "0.5m Correct positive vs negative observation"
+            ]
+          },
+          {
+            "question": "Give a chemical test to distinguish between acetophenone and benzophenone.",
+            "answer": "Iodoform test (NaOH + I₂ ÷ NaOI): acetophenone (C₆H₅COCH₃) has a CH₃CO− group and forms a yellow precipitate of CHI₃, whereas benzophenone (C₆H₅COC₆H₅) does not.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Iodoform test (NaOH + I₂)",
+              "0.5m Acetophenone gives yellow ppt CHI₃; benzophenone does not"
+            ]
+          },
+          {
+            "question": "Why does benzaldehyde fail to give a positive Fehling's test while ethanal responds positively?",
+            "answer": "Fehling's solution is a weaker oxidising agent than Tollens' reagent and cannot oxidise aromatic aldehydes like benzaldehyde (resonance stabilises the carbonyl group).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Aromatic aldehydes do not respond to Fehling's",
+              "0.5m Weak oxidising power + resonance stabilisation of PhCHO"
+            ]
+          },
+          {
+            "question": "Why does only one −NH₂ group of semicarbazide (H₂N–NH–CO–NH₂) participate in semicarbazone formation?",
+            "answer": "The −NH₂ group directly attached to the C=O group has its lone pair delocalised into the carbonyl group by resonance, making it non-nucleophilic; hence only the terminal hydrazine −NH₂ attacks.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Lone pair of amide −NH₂ delocalised with C=O",
+              "0.5m Only remote −NH₂ remains nucleophilic"
+            ]
+          },
+          {
+            "question": "Why do carboxylic acids not undergo Friedel–Crafts reactions?",
+            "answer": "The −COOH group is strongly deactivating and the Lewis acid catalyst anhyd. AlCl₃ gets bonded to the carboxyl group.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m −COOH is strongly deactivating",
+              "0.5m Anhyd. AlCl₃ coordinates with −COOH"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "8.1–8.3 Nomenclature, Carbonyl Structure, Preparation & Physical Properties of Aldehydes & Ketones",
+          "description": "Covers carbonyl sp² polarity, IUPAC names (carbaldehyde suffix for rings), every named aldehyde and ketone preparation (Rosenmund, Stephen, DIBAL-H, Etard, Gattermann–Koch, dialkylcadmium, nitriles + Grignard, Friedel–Crafts acylation), and dipole-driven boiling points.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Carbonyl sp² planar structure (120°) with polar C(δ⁺)=O(δ⁻) resonance hybrid",
+            "Common preparations: alcohol oxidation/dehydrogenation (Cu/573 K), ozonolysis of alkenes, hydration of alkynes (HgSO₄/H₂SO₄)",
+            "Aldehyde-only syntheses: Rosenmund (H₂/Pd–BaSO₄), Stephen (SnCl₂/HCl), DIBAL-H, Etard (CrO₂Cl₂), CrO₃/(CH₃CO)₂O, side-chain chlorination + hydrolysis, Gattermann–Koch (CO, HCl, AlCl₃/CuCl)",
+            "Ketone-only syntheses: RCOCl + R₂Cd, RCN + R'MgX then H₃O⁺, Friedel–Crafts acylation (ArH + RCOCl/AlCl₃)",
+            "Physical properties: boiling points higher than alkanes/ethers (dipole–dipole) but lower than alcohols (no intermolecular H-bonding); lower members water-miscible"
+          ],
+          "subtopics": [
+            "8.1 Nomenclature and Structure of Carbonyl Group",
+            "8.2.1 Preparation of Aldehydes and Ketones",
+            "8.2.2 Preparation of Aldehydes",
+            "8.2.3 Preparation of Ketones",
+            "8.3 Physical Properties"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Rosenmund Reduction",
+              "definition": "Selective hydrogenation of an acyl chloride (RCOCl) over palladium supported on barium sulphate (Pd–BaSO₄) to produce the corresponding aldehyde (RCHO).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Etard Reaction",
+              "definition": "Oxidation of toluene (methylbenzene) using chromyl chloride (CrO₂Cl₂) in CS₂ to form a brown chromium complex, which on hydrolysis gives benzaldehyde.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using CrO₃ without acetic anhydride on toluene — strong oxidation converts toluene all the way to benzoic acid; acetic anhydride traps the aldehyde as benzylidene diacetate.",
+            "Confusing Stephen reaction (SnCl₂ + HCl on nitriles) with Etard reaction (CrO₂Cl₂ on toluene)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 8.1",
+              "problem": "Give names of the reagents to bring about the following transformations: (i) Hexan-1-ol to hexanal; (ii) Cyclohexanol to cyclohexanone; (iii) p-Fluorotoluene to p-fluorobenzaldehyde; (iv) Ethanenitrile to ethanal; (v) Allyl alcohol to propenal; (vi) But-2-ene to ethanal.",
+              "given": "Six selective functional group transformations into aldehydes or ketones.",
+              "formula": "Match reagent selectivity so aldehydes do not over-oxidise and double bonds stay intact.",
+              "substitution": "(i) PCC; (ii) Anhydrous CrO₃; (iii) CrO₃/(CH₃CO)₂O or CrO₂Cl₂ then H₃O⁺; (iv) DIBAL-H then H₂O (or SnCl₂/HCl); (v) PCC; (vi) O₃ followed by Zn/H₂O.",
+              "calculation": "(i) C₅H₅NH⁺CrO₃Cl⁻ (PCC) stops at hexanal. (ii) Anhydrous CrO₃ oxidises 2° cyclohexanol to cyclohexanone. (iii) Etard (CrO₂Cl₂, then H₃O⁺) or CrO₃/(CH₃CO)₂O oxidises −CH₃ to −CHO. (iv) DIBAL-H reduces −CN cleanly to −CHO. (v) PCC oxidises allylic −OH without affecting C=C. (vi) Reductive ozonolysis (O₃ ÷ H₂O–Zn dust) cleaves CH₃CH=CHCH₃ into two molecules of CH₃CHO.",
+              "finalAnswer": "(i) PCC; (ii) Anhydrous CrO₃; (iii) CrO₂Cl₂/H₃O⁺ or CrO₃/(CH₃CO)₂O; (iv) DIBAL-H; (v) PCC; (vi) O₃ ÷ H₂O–Zn dust.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master reagent summary table for all 6 transformations in Example 8.1 showing Substrate | Reagent | Product."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 8.2",
+              "problem": "Arrange the following compounds in the increasing order of their boiling points: CH₃CH₂CH₂CHO, CH₃CH₂CH₂CH₂OH, H₅C₂–O–C₂H₅, CH₃CH₂CH₂CH₃.",
+              "given": "Four compounds of comparable molar mass (72–74 g mol⁻¹): butane, ethoxyethane, butanal, butan-1-ol.",
+              "formula": "Boiling point order: dispersion (alkane) < weak dipole (ether) < strong C=O dipole (aldehyde) < intermolecular H-bonding (alcohol).",
+              "substitution": "Compare intermolecular forces across all four.",
+              "calculation": "n-Butane (weak van der Waals) < ethoxyethane (weakly polar) < butanal (polar C=O dipole–dipole) < butan-1-ol (extensive intermolecular H-bonding).",
+              "finalAnswer": "CH₃CH₂CH₂CH₃ < H₅C₂–O–C₂H₅ < CH₃CH₂CH₂CHO < CH₃CH₂CH₂CH₂OH.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Ascending arrow ranking butane → ethoxyethane → butanal → butan-1-ol with dominant intermolecular force beneath each."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the C=O double bond polar whereas a C=C double bond is non-polar?",
+            "How is benzaldehyde prepared from benzene in a single step? Name the reaction.",
+            "Why is dialkylcadmium (R₂Cd) used instead of Grignard reagent directly with acid chlorides to prepare ketones?",
+            "What is the product when propyne is hydrated in the presence of HgSO₄ and dilute H₂SO₄?"
+          ],
+          "success_criteria": "Student recalls all named preparations of aldehydes and ketones and chooses exact selective reagents like PCC, DIBAL-H, and CrO₂Cl₂."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "8.4 (Part 1) Nucleophilic Addition, Reduction & Oxidation (Tollens', Fehling's, Iodoform)",
+          "description": "Covers nucleophilic addition mechanism and reactivity trends, ammonia derivatives (2,4-DNP, oxime, semicarbazone), Clemmensen and Wolff–Kishner reductions, and board-defining structure-elucidation tests (Tollens', Fehling's, Haloform).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Nucleophilic addition mechanism: perpendicular Nu⁻ attack on sp² C → sp³ tetrahedral alkoxide → protonation",
+            "Reactivity: HCHO > RCHO > ArCHO > RCOR' (steric + electronic + resonance factors)",
+            "Additions: HCN (cyanohydrin, base-catalysed), NaHSO₃ (crystalline adduct for purification), ROH/dry HCl (hemiacetal/acetal; ketal with ethylene glycol), NH₂–Z derivatives (controlled pH)",
+            "Reductions: to alcohols (NaBH₄/LiAlH₄) and to hydrocarbons (Clemmensen Zn–Hg/HCl; Wolff–Kishner NH₂NH₂, KOH/glycol)",
+            "Oxidations & Tests: Tollens' ([Ag(NH₃)₂]⁺ → Ag mirror), Fehling's (Cu²⁺ → Cu₂O red ppt, aliphatic aldehydes only), Haloform (NaOX → CHI₃ yellow ppt for CH₃CO−)"
+          ],
+          "subtopics": [
+            "8.4.1 Nucleophilic Addition Reactions (HCN, NaHSO₃, Grignard, Alcohols, NH₃ derivatives)",
+            "8.4.2 Reduction (Clemmensen & Wolff–Kishner)",
+            "8.4.3 Oxidation (Tollens', Fehling's & Haloform)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Clemmensen Reduction",
+              "definition": "Reduction of the carbonyl group (>C=O) of aldehydes and ketones to a methylene group (>CH₂) on treatment with zinc amalgam (Zn–Hg) and concentrated hydrochloric acid.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Wolff–Kishner Reduction",
+              "definition": "Reduction of the carbonyl group of aldehydes and ketones to >CH₂ by treating with hydrazine (NH₂NH₂) followed by heating with KOH/NaOH in a high-boiling solvent like ethylene glycol.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Clemmensen reduction on a compound with an acid-sensitive group (like −OH or C=C) — use Wolff–Kishner (basic conditions) instead.",
+            "Assuming Fehling's test works on benzaldehyde — ONLY Tollens' reagent oxidises benzaldehyde; Fehling's is positive only for aliphatic aldehydes.",
+            "Forgetting that during 2,4-DNP/oxime formation, pH must be carefully controlled (weakly acidic): too acidic protonates NH₂–Z destroying nucleophilicity; too basic fails to protonate C=O."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 8.3",
+              "problem": "Would you expect benzaldehyde to be more reactive or less reactive in nucleophilic addition reactions than propanal? Explain your answer.",
+              "given": "Benzaldehyde (C₆H₅CHO) vs Propanal (CH₃CH₂CHO).",
+              "formula": "Nucleophilic addition rate ∝ electrophilicity (δ⁺) of carbonyl carbon.",
+              "substitution": "In benzaldehyde, π electrons of the benzene ring delocalise into the C=O group via resonance, reducing the positive charge (electrophilicity) on the carbonyl carbon.",
+              "calculation": "Because resonance lowers the electrophilicity of the carbonyl carbon in benzaldehyde (and the phenyl ring adds steric bulk), benzaldehyde is LESS reactive than propanal toward nucleophilic addition.",
+              "finalAnswer": "Benzaldehyde is less reactive than propanal due to resonance reducing the polarity/electrophilicity of the carbonyl carbon.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Resonance structures of benzaldehyde showing electron donation from benzene ring to C=O (putting δ⁺ on o/p ring carbons and reducing δ⁺ on carbonyl carbon)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 8.4",
+              "problem": "An organic compound (A) with molecular formula C₈H₈O forms an orange-red precipitate with 2,4-DNP reagent and gives yellow precipitate on heating with iodine in the presence of sodium hydroxide. It neither reduces Tollens' or Fehling's reagent, nor does it decolourise bromine water or Baeyer's reagent. On drastic oxidation with chromic acid, it gives a carboxylic acid (B) having molecular formula C₇H₆O₂. Identify the compounds (A) and (B) and explain the reactions involved.",
+              "given": "(A) = C₈H₈O; +ve 2,4-DNP; +ve Iodoform; −ve Tollens'/Fehling's; −ve Br₂/Baeyer's; CrO₃ oxidation → (B) C₇H₆O₂.",
+              "formula": "Systematic qualitative deduction from CBSE functional group tests.",
+              "substitution": "1. +ve 2,4-DNP ⇒ carbonyl compound. 2. −ve Tollens'/Fehling's ⇒ ketone (not aldehyde). 3. +ve Iodoform ⇒ methyl ketone (−COCH₃). 4. High C:H ratio but −ve Br₂/Baeyer's ⇒ benzene ring (no alkene). 5. (B) C₇H₆O₂ = benzoic acid (C₆H₅COOH).",
+              "calculation": "Combining C₆H₅− ring with −COCH₃ gives C₆H₅COCH₃ (C₈H₈O, acetophenone). Reactions: C₆H₅COCH₃ + I₂/NaOH → C₆H₅COONa + CHI₃↓ (yellow); C₆H₅COCH₃ + H₂CrO₄ (drastic oxidation) → C₆H₅COOH (B).",
+              "finalAnswer": "(A) Acetophenone (C₆H₅COCH₃); (B) Benzoic acid (C₆H₅COOH).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Deduction tree for C₈H₈O: 2,4-DNP (+) → C=O; Tollens' (−) → Ketone; Iodoform (+) → −COCH₃; CrO₃ → C₆H₅COOH → Acetophenone."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does cyclohexanone form cyanohydrin in good yield whereas 2,2,6-trimethylcyclohexanone does not?",
+            "Arrange ethanal, propanal, propanone, and butanone in increasing order of reactivity toward HCN.",
+            "How does NaHSO₃ help in the separation and purification of aldehydes?",
+            "Does the haloform reaction affect a carbon–carbon double bond present in an α,β-unsaturated methyl ketone?"
+          ],
+          "success_criteria": "Student solves 5-mark board structure-elucidation problems using 2,4-DNP, Tollens', Fehling's, and iodoform clues and writes Clemmensen/Wolff–Kishner reductions."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "8.4 (Part 2) Reactions Due to α-Hydrogen (Aldol, Cross-Aldol), Cannizzaro & Ring Substitution",
+          "description": "Masters the highest-scoring carbonyl reactions in CBSE boards: α-hydrogen acidity, self-aldol and 4-product cross-aldol condensations, Cannizzaro disproportionation of α-H-free aldehydes, and meta-directing electrophilic substitution of benzaldehyde.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Acidity of α-hydrogen: strong −I effect of C=O and resonance stabilisation of the enolate anion",
+            "Aldol condensation (dil. NaOH, ≥ 1 α-H): ethanal → 3-hydroxybutanal (aldol) → (−H₂O, Δ) → but-2-enal; propanone → 4-methylpent-3-en-2-one",
+            "Cross-aldol condensation: two different α-H aldehydes give 4 products (2 self + 2 cross); PhCHO + PhCOCH₃ gives single major product (benzalacetophenone)",
+            "Cannizzaro reaction (conc. NaOH, NO α-H): 2HCHO → CH₃OH + HCOONa; 2C₆H₅CHO → C₆H₅CH₂OH + C₆H₅COONa",
+            "Electrophilic substitution in benzaldehyde: −CHO is meta-directing and deactivating (nitration gives m-nitrobenzaldehyde)"
+          ],
+          "subtopics": [
+            "8.4.4 Reactions due to α-hydrogen (Aldol & Cross-Aldol Condensation)",
+            "8.4.5 Other Reactions (Cannizzaro Reaction & Electrophilic Substitution)",
+            "8.5 Uses of Aldehydes and Ketones"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Aldol Condensation",
+              "definition": "Reaction of aldehydes or ketones having at least one α-hydrogen in the presence of dilute alkali as catalyst to form β-hydroxy aldehydes (aldols) or β-hydroxy ketones (ketols), which lose water on heating to give α,β-unsaturated carbonyl compounds.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Cannizzaro Reaction",
+              "definition": "Self-oxidation and reduction (disproportionation) reaction undergone by aldehydes lacking an α-hydrogen atom on heating with concentrated alkali to form one molecule of alcohol and one molecule of carboxylic acid salt.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using dilute NaOH for Cannizzaro or concentrated NaOH for Aldol — Aldol uses DILUTE alkali (with α-H); Cannizzaro uses CONCENTRATED alkali (NO α-H).",
+            "Thinking 2-methylpropanal cannot undergo aldol — it HAS one α-H on C2, so it DOES undergo aldol; whereas 2,2-dimethylpropanal (no α-H) undergoes Cannizzaro.",
+            "Forgetting that ketones like benzophenone (no α-H) undergo NEITHER aldol NOR Cannizzaro."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Exercise 8.8",
+              "problem": "How will you convert ethanal into the following compounds? (i) Butane-1,3-diol; (ii) But-2-enal; (iii) But-2-enoic acid.",
+              "given": "Starting material: ethanal (CH₃CHO, has 3 α-hydrogens).",
+              "formula": "Dilute NaOH aldol condensation of ethanal forms 3-hydroxybutanal (common intermediate).",
+              "substitution": "2CH₃CHO + dil. NaOH → CH₃–CH(OH)–CH₂–CHO (3-hydroxybutanal).",
+              "calculation": "(i) Reduce 3-hydroxybutanal with NaBH₄ (or H₂/Ni): CH₃CH(OH)CH₂CHO → CH₃CH(OH)CH₂CH₂OH (butane-1,3-diol). (ii) Heat 3-hydroxybutanal with dil. acid/heat (−H₂O): CH₃CH(OH)CH₂CHO → CH₃CH=CHCHO (but-2-enal). (iii) Mildly oxidise but-2-enal with Tollens' reagent (does not cleave C=C): CH₃CH=CHCHO → CH₃CH=CHCOOH (but-2-enoic acid).",
+              "finalAnswer": "All three via 3-hydroxybutanal: (i) NaBH₄; (ii) Δ (−H₂O); (iii) Δ (−H₂O) then Tollens' reagent.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Hub-and-spoke synthesis tree from 2 CH₃CHO → 3-hydroxybutanal branching to butane-1,3-diol (NaBH₄), but-2-enal (Δ), and but-2-enoic acid (Tollens')."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Exercise 8.10",
+              "problem": "An organic compound with the molecular formula C₉H₁₀O forms 2,4-DNP derivative, reduces Tollens' reagent and undergoes Cannizzaro reaction. On vigorous oxidation, it gives 1,2-benzenedicarboxylic acid. Identify the compound.",
+              "given": "Formula C₉H₁₀O; +ve 2,4-DNP; +ve Tollens'; +ve Cannizzaro; vigorous oxidation → phthalic acid (1,2-benzenedicarboxylic acid).",
+              "formula": "Combine functional clues: aldehyde (−CHO) with NO α-H, ortho-disubstituted benzene ring.",
+              "substitution": "1. +ve 2,4-DNP & Tollens' ⇒ aldehyde. 2. +ve Cannizzaro ⇒ no α-H (−CHO attached directly to benzene ring). 3. Oxidation gives 1,2-benzenedicarboxylic acid ⇒ ortho-disubstituted benzene.",
+              "calculation": "Formula C₉H₁₀O minus C₆H₄(CHO) (C₇H₅O) leaves C₂H₅ (ethyl group) at the ortho (2-) position. Therefore, the compound is 2-ethylbenzaldehyde (o-ethylbenzaldehyde).",
+              "finalAnswer": "2-Ethylbenzaldehyde (o-ethylbenzaldehyde).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Structure of 2-ethylbenzaldehyde converting under vigorous KMnO₄/H⁺ oxidation to 1,2-benzenedicarboxylic acid (phthalic acid)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Classify methanal, benzaldehyde, cyclohexanone, benzophenone, and 2,2-dimethylbutanal into aldol, Cannizzaro, or neither.",
+            "Write the four cross-aldol condensation products formed from a mixture of propanal and butanal.",
+            "Why is the α-hydrogen of an aldehyde acidic enough to be abstracted by dilute NaOH?",
+            "What is formalin and what is its main practical use?"
+          ],
+          "success_criteria": "Student distinguishes aldol vs Cannizzaro substrates instantaneously, writes all cross-aldol products, and converts ethanal through aldol pathways."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "8.6–8.10 Carboxylic Acids: Structure, Preparation, Acidity & Reactions",
+          "description": "Covers carboxyl group resonance, hydrogen-bonded dimers, all 6 preparations of carboxylic acids, acidity trends (substituent −I/+I effects and comparison with phenols), esterification, decarboxylation, Hell–Volhard–Zelinsky (HVZ) reaction, and ring nitration/bromination.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Preparation of RCOOH: 1° alcohol/aldehyde oxidation (KMnO₄, Jones reagent), alkylbenzene side-chain oxidation (KMnO₄/KOH → benzoic acid regardless of chain length), nitrile/amide hydrolysis, Grignard + CO₂ (dry ice), acyl halide/anhydride/ester hydrolysis",
+            "Physical properties: higher boiling points than alcohols of comparable mass due to cyclic H-bonded dimers even in vapour/aprotic phase",
+            "Acidity: RCOOH > phenol > ROH because carboxylate ion has 2 equivalent resonance forms; EWG (−F, −Cl, −CN, −NO₂) increases acidity (stronger when closer to −COOH); PhCOOH > CH₃COOH due to sp² carbon",
+            "Reactions: Na/NaOH/NaHCO₃ (effervescence of CO₂ distinguishes acids from phenols!), PCl₅/PCl₃/SOCl₂, esterification, NH₃ + Δ → amide (phthalimide from phthalic acid), LiAlH₄ reduction (NaBH₄ does NOT reduce RCOOH)",
+            "Decarboxylation (soda lime NaOH + CaO, Δ; Kolbe electrolysis) and Hell–Volhard–Zelinsky (X₂/red P then H₂O → α-halo acid); benzoic acid undergoes m-nitration/m-bromination (NO Friedel–Crafts)"
+          ],
+          "subtopics": [
+            "8.6 Nomenclature and Structure of Carboxyl Group",
+            "8.7 Methods of Preparation of Carboxylic Acids",
+            "8.8 Physical Properties",
+            "8.9 Chemical Reactions (O–H cleavage, C–OH cleavage, −COOH reactions, HVZ, Ring substitution)",
+            "8.10 Uses of Carboxylic Acids"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Hell–Volhard–Zelinsky (HVZ) Reaction",
+              "definition": "Halogenation at the α-position of carboxylic acids having an α-hydrogen on treatment with chlorine or bromine in the presence of a small amount of red phosphorus, followed by hydrolysis, to give α-halocarboxylic acids.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying phenoxide is more stable than carboxylate because phenoxide has 5 resonance structures while carboxylate has only 2 — carboxylate's 2 structures are EQUIVALENT with negative charge solely on electronegative O atoms, whereas phenoxide puts negative charge on less electronegative C atoms.",
+            "Using NaHCO₃ to distinguish phenol from ethanol — NEITHER phenol nor ethanol gives CO₂ effervescence with NaHCO₃; NaHCO₃ specifically distinguishes CARBOXYLIC ACIDS from phenols.",
+            "Thinking −OH or −OCH₃ on benzoic acid always increases acidity — p-methoxybenzoic acid is WEAKER than benzoic acid due to +R electron donation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 8.5",
+              "problem": "Write chemical reactions to affect the following transformations: (i) Butan-1-ol to butanoic acid; (ii) Benzyl alcohol to phenylethanoic acid; (iii) 3-Nitrobromobenzene to 3-nitrobenzoic acid; (iv) 4-Methylacetophenone to benzene-1,4-dicarboxylic acid; (v) Cyclohexene to hexane-1,6-dioic acid; (vi) Butanal to butanoic acid.",
+              "given": "Six classic CBSE carboxylic acid syntheses including chain-ascent (via KCN and via Grignard + CO₂) and oxidative cleavage.",
+              "formula": "Choose oxidation (CrO₃/H₂SO₄, KMnO₄/KOH, Tollens') or 1-carbon ascent (HBr → KCN → H₃O⁺ or Mg → CO₂ → H₃O⁺).",
+              "substitution": "(i) CrO₃–H₂SO₄ (Jones reagent). (ii) HBr → KCN → H₃O⁺. (iii) Mg/dry ether → CO₂ → H₃O⁺. (iv) KMnO₄–KOH/Δ then H₃O⁺. (v) KMnO₄–H₂SO₄/Δ. (vi) Ammoniacal AgNO₃ (Tollens') or KMnO₄/H⁺.",
+              "calculation": "(i) CH₃CH₂CH₂CH₂OH → [CrO₃/H₂SO₄] → CH₃CH₂CH₂COOH. (ii) PhCH₂OH → [HBr] → PhCH₂Br → [KCN] → PhCH₂CN → [H₃O⁺] → PhCH₂COOH. (iii) m-NO₂C₆H₄Br → [Mg/ether] → m-NO₂C₆H₄MgBr → [CO₂, then H₃O⁺] → m-NO₂C₆H₄COOH. (iv) p-CH₃C₆H₄COCH₃ → [KMnO₄/KOH, Δ; H₃O⁺] → p-HOOC–C₆H₄–COOH (terephthalic acid). (v) Cyclohexene → [KMnO₄/H₂SO₄, Δ] → HOOC(CH₂)₄COOH (adipic acid). (vi) CH₃CH₂CH₂CHO → [Tollens' ÷ H₃O⁺] → CH₃CH₂CH₂COOH.",
+              "finalAnswer": "All six multi-step transformations with exact CBSE reagents.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two 1-carbon ascent routes to RCOOH: Route A (RX + KCN → RCN → H₃O⁺ → RCOOH) and Route B (RX + Mg → RMgX + CO₂ → H₃O⁺ → RCOOH)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 31,
+              "exact_heading": "Exercise 8.20",
+              "problem": "Although phenoxide ion has more number of resonating structures than carboxylate ion, carboxylic acid is a stronger acid than phenol. Why?",
+              "given": "Phenoxide ion (C₆H₅O⁻, 5 canonical structures) vs Carboxylate ion (RCOO⁻, 2 equivalent canonical structures).",
+              "formula": "Quality (equivalence & electronegativity of charge-bearing atoms) outweighs mere count of resonance structures.",
+              "substitution": "In RCOO⁻, negative charge is equally shared by TWO electronegative oxygen atoms. In C₆H₅O⁻, three of the resonance structures place negative charge on less electronegative carbon atoms, and phenol itself has charge-separated resonance.",
+              "calculation": "Equivalent O-centred resonance makes RCOO⁻ far more stable than C₆H₅O⁻, shifting RCOOH ⇌ RCOO⁻ + H⁺ further forward (pK_a ~ 4–5 vs ~10 for phenol).",
+              "finalAnswer": "Carboxylate ion is stabilised by two equivalent resonance structures with negative charge solely on electronegative O atoms, whereas phenoxide puts negative charge on less electronegative C atoms.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side resonance hybrid comparison: equivalent carboxylate ion (negative charge on both O atoms) vs non-equivalent phenoxide ion (negative charge on ring C atoms)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does fluoroacetic acid (FCH₂COOH) have a lower pK_a than chloroacetic acid (ClCH₂COOH) and acetic acid?",
+            "How will you distinguish chemically between benzoic acid and phenol?",
+            "Write the equation for the Hell–Volhard–Zelinsky reaction of propanoic acid with Br₂/red P.",
+            "Why is water or ester continuously removed during acid-catalysed esterification?"
+          ],
+          "success_criteria": "Student explains carboxylic acid acidity quantitatively via −I/+I and resonance, performs 1-carbon ascent syntheses, and writes HVZ, decarboxylation, and NaHCO₃ tests."
+        }
+      ]
+    }
+  ]
+}

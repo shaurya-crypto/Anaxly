@@ -2,6 +2,10 @@ import 'server-only'
 
 import nodemailer from 'nodemailer'
 import { getDashboardTokenPack } from '@/lib/tokens/tokenPricing'
+import {
+  renderAnaxlyDetailTable,
+  renderAnaxlyEmailShell,
+} from '@/lib/email/anaxlyEmailTemplate'
 
 const esc = (s: string) =>
   String(s || '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -42,50 +46,25 @@ export async function sendTokenReceiptEmail(input: TokenPurchaseReceiptInput): P
     const greetingName = esc(input.studentName?.trim() || input.toEmail.split('@')[0] || 'Student')
     const subject = `Receipt: +${input.tokensGranted} Anaxly Study Tokens (${packName})`
 
-    const html = `
-      <div style="font-family: Georgia, serif; background:#FAF8F3; color:#1F3852; padding:32px 20px;">
-        <div style="max-width:560px; margin:0 auto; background:#FFFFFF; border:1px solid #E5E0D5; border-radius:16px; padding:28px;">
-          <p style="margin:0 0 8px; font-size:13px; color:#2E6347; font-family:system-ui,sans-serif; font-weight:600;">
-            Anaxly Study Tokens · Payment Receipt
-          </p>
-          <h1 style="margin:0 0 16px; font-size:24px; line-height:1.25; color:#1F3852;">
-            +${input.tokensGranted} tokens added to your account
-          </h1>
-          <p style="margin:0 0 20px; font-size:15px; line-height:1.6; font-family:system-ui,sans-serif; color:#334155;">
-            Hi ${greetingName}, thank you for topping up your Anaxly study wallet. Your purchased tokens never expire.
-          </p>
-          <table style="width:100%; border-collapse:collapse; font-family:system-ui,sans-serif; font-size:14px; margin-bottom:20px;">
-            <tr>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; color:#64748B;">Pack</td>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; text-align:right; font-weight:600;">${esc(packName)}</td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; color:#64748B;">Tokens Credited</td>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; text-align:right; font-weight:600;">+${input.tokensGranted} tokens</td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; color:#64748B;">New Balance</td>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; text-align:right; font-weight:600; color:#2E6347;">${input.newBalance.toLocaleString('en-IN')} tokens</td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; color:#64748B;">Amount Paid</td>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; text-align:right; font-weight:600;">${inrAmount}</td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; color:#64748B;">Payment ID</td>
-              <td style="padding:8px 0; border-bottom:1px solid #EFECE3; text-align:right; font-family:monospace; font-size:12px;">${esc(input.paymentId)}</td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0; color:#64748B;">Order ID</td>
-              <td style="padding:8px 0; text-align:right; font-family:monospace; font-size:12px;">${esc(input.orderId)}</td>
-            </tr>
-          </table>
-          <p style="margin:0; font-size:12px; font-family:system-ui,sans-serif; color:#64748B;">
-            Questions? Reply directly to <a href="mailto:billing@anaxly.in" style="color:#1F3852;">billing@anaxly.in</a>.
-          </p>
-        </div>
-      </div>
-    `
+    const html = renderAnaxlyEmailShell({
+      subjectTitle: subject,
+      preheader: `+${input.tokensGranted} Anaxly Study Tokens credited (${inrAmount}).`,
+      categoryLabel: 'Token Wallet Receipt',
+      statusBadge: { label: 'Payment confirmed', tone: 'sage' },
+      titleHtml: `+${input.tokensGranted} study tokens added`,
+      subtitleHtml: `${esc(packName)} · ${esc(inrAmount)}`,
+      greetingHtml: `Hi ${greetingName},`,
+      leadHtml: 'Thank you for topping up your Anaxly study wallet. Your tokens are active immediately and never expire.',
+      bodyHtml: renderAnaxlyDetailTable([
+        { label: 'Token pack', value: packName },
+        { label: 'Tokens credited', value: `+${input.tokensGranted} tokens`, tone: 'sage' },
+        { label: 'Updated wallet balance', value: `${input.newBalance.toLocaleString('en-IN')} tokens`, tone: 'sage' },
+        { label: 'Amount paid', value: inrAmount },
+        { label: 'Payment ID', value: input.paymentId, monospace: true },
+        { label: 'Order ID', value: input.orderId, monospace: true },
+      ]),
+      footerHtml: 'Questions about this transaction? Reply directly to <a href="mailto:billing@anaxly.in" style="color:#1F3852;text-decoration:underline;">billing@anaxly.in</a>.',
+    })
 
     if (brevoSmtpKey) {
       const transporter = nodemailer.createTransport({

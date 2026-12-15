@@ -3,6 +3,7 @@ import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { notifyParentOfScore } from '@/lib/parent/parentNotifications'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +15,16 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limited = await enforceApiRateLimit({
+    req,
+    routeKey: 'focus_practice_score',
+    userId: user.id,
+    ipLimit: 30,
+    userLimit: 20,
+    windowSeconds: 60,
+  })
+  if (limited) return limited
 
   let body: any = {}
   try {

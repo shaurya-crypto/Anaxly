@@ -662,20 +662,19 @@ const COMMERCE_11_TRACKS: Array<{ subject: string; chapters: string[] }> = [
   {
     subject: 'Economics',
     chapters: [
-      'Ch 1: Indian Economy on the Eve of Independence',
-      'Ch 2: Indian Economy 1950-1990',
-      'Ch 3: Liberalisation, Privatisation and Globalisation: An Appraisal',
-      'Ch 4: Human Capital Formation in India',
-      'Ch 5: Rural Development',
-      'Ch 6: Employment: Growth, Informalisation and Other Issues',
-      'Ch 7: Introduction',
-      'Ch 8: Collection of Data',
-      'Ch 9: Organisation of Data',
-      'Ch 10: Presentation of Data',
-      'Ch 11: Measures of Central Tendency',
-      'Ch 12: Correlation',
-      'Ch 13: Index Numbers',
-      'Ch 14: Use of Statistical Tools',
+      'Ch 1: Introduction',
+      'Ch 2: Collection of Data',
+      'Ch 3: Organisation of Data',
+      'Ch 4: Presentation of Data',
+      'Ch 5: Measures of Central Tendency',
+      'Ch 6: Correlation',
+      'Ch 7: Index Numbers',
+      'Ch 8: Use of Statistical Tools',
+      'Ch 9: Introduction to Microeconomics',
+      'Ch 10: Theory of Consumer Behaviour',
+      'Ch 11: Production and Costs',
+      'Ch 12: Theory of the Firm under Perfect Competition',
+      'Ch 13: Market Equilibrium',
     ],
   },
 ]
@@ -712,6 +711,25 @@ const COMMERCE_12_TRACKS: Array<{ subject: string; chapters: string[] }> = [
       'Ch 11: Consumer Protection',
     ],
   },
+  {
+    subject: 'Economics',
+    chapters: [
+      'Ch 1: Introduction to Macroeconomics',
+      'Ch 2: National Income Accounting',
+      'Ch 3: Money and Banking',
+      'Ch 4: Determination of Income and Employment',
+      'Ch 5: Government Budget and the Economy',
+      'Ch 6: Open Economy Macroeconomics',
+      'Ch 7: Indian Economy on the Eve of Independence',
+      'Ch 8: Indian Economy 1950–1990',
+      'Ch 9: Economic Reforms Since 1991',
+      'Ch 10: Human Capital Formation in India',
+      'Ch 11: Rural Development',
+      'Ch 12: Employment: Growth, Informalisation and Other Issues',
+      'Ch 13: Environment and Sustainable Development',
+      'Ch 14: Comparative Development Experiences of India and Its Neighbours',
+    ],
+  },
 ]
 
 function buildCommerceCrashDays(isClass12: boolean, includeMaths: boolean): CrashCourseDaySpec[] {
@@ -744,8 +762,8 @@ function buildCommerceCrashDays(isClass12: boolean, includeMaths: boolean): Cras
       weekNum += 1
       const subjectList = isClass12
         ? includeMaths
-          ? ['Accountancy', 'Business Studies', 'Maths']
-          : ['Accountancy', 'Business Studies']
+          ? ['Accountancy', 'Business Studies', 'Economics', 'Maths']
+          : ['Accountancy', 'Business Studies', 'Economics']
         : includeMaths
           ? ['Accountancy', 'Business Studies', 'Economics', 'Maths']
           : ['Accountancy', 'Business Studies', 'Economics']
@@ -888,12 +906,140 @@ export function matchModuleForCrashSession(
   return null
 }
 
-const SESSION_CLASS_TIMES = ['16:00', '17:00', '18:00', '19:00']
-const SESSION_PRACTICE_TIMES = ['19:30', '20:00', '20:30', '21:00']
+export type CohortStreamKey =
+  | 'general'
+  | 'pcm'
+  | 'pcb'
+  | 'commerce_maths'
+  | 'commerce_no_maths'
+
+export const ALL_CRASH_COHORTS: ReadonlyArray<{ classLevel: string; stream: CohortStreamKey }> = [
+  { classLevel: 'Class 9', stream: 'general' },
+  { classLevel: 'Class 10', stream: 'general' },
+  { classLevel: 'Class 11', stream: 'pcm' },
+  { classLevel: 'Class 11', stream: 'pcb' },
+  { classLevel: 'Class 11', stream: 'commerce_maths' },
+  { classLevel: 'Class 11', stream: 'commerce_no_maths' },
+  { classLevel: 'Class 12', stream: 'pcm' },
+  { classLevel: 'Class 12', stream: 'pcb' },
+  { classLevel: 'Class 12', stream: 'commerce_maths' },
+  { classLevel: 'Class 12', stream: 'commerce_no_maths' },
+]
+
+export function normalizeCohortStream(
+  classLevel?: string | null,
+  stream?: string | null
+): CohortStreamKey {
+  if (!isSeniorSecondaryClass(classLevel)) return 'general'
+  return normalizeStreamId(stream) || 'pcm'
+}
+
+export function buildWeeklyTestExamKey(
+  classLevel?: string | null,
+  stream?: string | null,
+  dayNumber = 5
+): string {
+  const clsNorm = (classLevel || 'Class 9').toLowerCase()
+  const classTag = clsNorm.includes('12')
+    ? 'c12'
+    : clsNorm.includes('11')
+      ? 'c11'
+      : clsNorm.includes('10')
+        ? 'c10'
+        : 'c9'
+  const cohortStream = normalizeCohortStream(classLevel, stream)
+  return `cc-${classTag}-${cohortStream}-d${String(dayNumber).padStart(2, '0')}-weekly-test`
+}
+
+export interface WeekTestChapterSpec {
+  subject: string
+  chapterLabel: string
+  chapterNumber: number
+}
+
+export interface WeekTestScheduleInfo {
+  examKey: string
+  classLevel: string
+  stream: CohortStreamKey
+  dayNumber: number
+  weekNumber: number
+  scheduledDate: string
+  isFinalMock: boolean
+  subjects: string[]
+  chapters: WeekTestChapterSpec[]
+}
+
+export function getScheduledWeeklyTestDays(
+  classLevel?: string | null,
+  stream?: string | null
+): CrashCourseDaySpec[] {
+  return getCrashCourseDays(classLevel, stream).filter(
+    (d) => d.type === 'sunday_practice' || d.type === 'mock'
+  )
+}
 
 /**
- * Generates deterministic Crash Course tasks (both live classes and daily practice sets,
- * plus 3-hour Sunday mock exams) across all 45 days, preserving existing `done` state.
+ * Collects all distinct chapters taught strictly during the week leading up to a Sunday
+ * Weekly Combined Test (or Final Mock), so the test mixes every chapter covered that week.
+ */
+export function getWeekChaptersForTestDay(
+  classLevel?: string | null,
+  stream?: string | null,
+  testDayNumber?: number
+): WeekTestScheduleInfo | null {
+  const days = getCrashCourseDays(classLevel, stream)
+  const testDays = days.filter((d) => d.type === 'sunday_practice' || d.type === 'mock')
+  const targetIdx =
+    testDayNumber != null
+      ? testDays.findIndex((d) => d.dayNumber === testDayNumber)
+      : 0
+  const resolvedIdx = targetIdx >= 0 ? targetIdx : 0
+  const targetDay = testDays[resolvedIdx]
+  if (!targetDay) return null
+
+  const prevTestDayNumber = resolvedIdx > 0 ? testDays[resolvedIdx - 1].dayNumber : 0
+  const weekClassDays = days.filter(
+    (d) => d.type === 'class' && d.dayNumber > prevTestDayNumber && d.dayNumber < targetDay.dayNumber
+  )
+
+  const seen = new Set<string>()
+  const chapters: WeekTestChapterSpec[] = []
+  const subjectSet = new Set<string>()
+
+  for (const d of weekClassDays) {
+    for (const s of d.sessions) {
+      const key = `${s.subject}::${s.chapterLabel}`
+      subjectSet.add(s.subject)
+      if (seen.has(key)) continue
+      seen.add(key)
+      const chMatch = s.chapterLabel.match(/ch\.?\s*(\d+)/i)
+      chapters.push({
+        subject: s.subject,
+        chapterLabel: s.chapterLabel,
+        chapterNumber: chMatch ? parseInt(chMatch[1], 10) : 1,
+      })
+    }
+  }
+
+  const cohortStream = normalizeCohortStream(classLevel, stream)
+  return {
+    examKey: buildWeeklyTestExamKey(classLevel, stream, targetDay.dayNumber),
+    classLevel: classLevel?.trim() || 'Class 9',
+    stream: cohortStream,
+    dayNumber: targetDay.dayNumber,
+    weekNumber: resolvedIdx + 1,
+    scheduledDate: targetDay.date,
+    isFinalMock: targetDay.type === 'mock',
+    subjects: Array.from(subjectSet),
+    chapters,
+  }
+}
+
+const SESSION_CLASS_TIMES = ['16:00', '17:00', '18:00', '19:00']
+
+/**
+ * Generates deterministic Crash Course tasks (weekday live classes + Sunday Weekly Combined Tests
+ * generated from that week's chapters), preserving existing `done` state.
  */
 export function buildCrashCourseTasks(opts: {
   classLevel?: string | null
@@ -930,34 +1076,24 @@ export function buildCrashCourseTasks(opts: {
     if (day.type === 'holiday') continue
     const isFutureDay = day.date > todayIso
 
-    if (day.type === 'sunday_practice') {
-      const practiceId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-sunday-practice`
+    if (day.type === 'sunday_practice' || day.type === 'mock') {
+      const weekInfo = getWeekChaptersForTestDay(opts.classLevel, opts.stream, day.dayNumber)
+      const weeklyId =
+        weekInfo?.examKey || buildWeeklyTestExamKey(opts.classLevel, opts.stream, day.dayNumber)
+      const weekNum = weekInfo?.weekNumber || 1
       generated.push({
-        id: practiceId,
+        id: weeklyId,
         date: day.date,
         start: '10:00',
-        durationMin: 0,
-        title: `Sunday Combined Practice (No Time Limit): ${day.mockScope}`,
-        subject: 'All Subjects',
-        kind: 'practice',
-        moduleId: null,
-        done: isFutureDay ? false : (doneById.get(practiceId) ?? false),
-      })
-      continue
-    }
-
-    if (day.type === 'mock') {
-      const mockId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-mock`
-      generated.push({
-        id: mockId,
-        date: day.date,
-        start: '10:00',
-        durationMin: 180,
-        title: `3-Hour Final Mock Exam: ${day.mockScope}`,
+        durationMin: day.type === 'mock' ? 180 : 90,
+        title:
+          day.type === 'mock'
+            ? `Final Weekly Mock Test: ${day.mockScope}`
+            : `Weekly Combined Test (Week ${weekNum}): ${day.mockScope}`,
         subject: 'All Subjects',
         kind: 'mock',
         moduleId: null,
-        done: isFutureDay ? false : (doneById.get(mockId) ?? false),
+        done: isFutureDay ? false : (doneById.get(weeklyId) ?? false),
       })
       continue
     }
@@ -965,7 +1101,6 @@ export function buildCrashCourseTasks(opts: {
     day.sessions.forEach((sess, idx) => {
       const modId = matchModuleForCrashSession(sess, candidates)
       const classId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-s${idx + 1}-class`
-      const pracId = `cc-${classTag}-d${String(day.dayNumber).padStart(2, '0')}-s${idx + 1}-practice`
       const sessionSuffix = sess.sessionLabel ? ` (${sess.sessionLabel})` : ''
       const autoDoneClass = Boolean(modId && completedModuleSet.has(modId))
 
@@ -980,18 +1115,6 @@ export function buildCrashCourseTasks(opts: {
         moduleId: modId,
         // Real DB completion drives lesson status so future/unstarted days are never pre-marked done
         done: modId ? autoDoneClass : false,
-      })
-
-      generated.push({
-        id: pracId,
-        date: day.date,
-        start: SESSION_PRACTICE_TIMES[idx] || '20:45',
-        durationMin: 20,
-        title: `Daily Questions: ${sess.subject} – ${sess.chapterLabel}${sessionSuffix}`,
-        subject: sess.subject,
-        kind: 'practice',
-        moduleId: modId,
-        done: isFutureDay ? false : (doneById.get(pracId) ?? false),
       })
     })
   }

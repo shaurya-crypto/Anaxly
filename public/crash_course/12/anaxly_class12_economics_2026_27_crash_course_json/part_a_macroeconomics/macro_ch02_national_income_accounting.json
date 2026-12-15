@@ -1,0 +1,635 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "National Income Accounting",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20",
+          "2026-12-21"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Final vs Intermediate Goods",
+          "Stocks vs Flows & Depreciation",
+          "Three Methods of GDP Calculation",
+          "8 Aggregates + PI & PDI",
+          "Real vs Nominal GDP & Deflator",
+          "GDP and Welfare Limitations"
+        ],
+        "summary_60s": [
+          "End-use decides classification: final goods (consumption or capital goods) leave the production chain; intermediate goods are used up within the year and excluded from GDP to prevent double counting.",
+          "Stocks have no time dimension (capital, wealth, closing inventory); flows occur over a time period (GDP, net investment, depreciation, change in inventory).",
+          "Three equivalent GDP identities: GDP ≡ ∑GVAᵢ ≡ C + I + G + X − M ≡ W + P + In + R (Product = Expenditure = Income method).",
+          "Core aggregate bridges: Net = Gross − Depreciation; National = Domestic + NFIA; Factor Cost = Market Price − Net Indirect Taxes (Indirect Taxes − Subsidies).",
+          "CSO valuation bridge: GVA at Factor Cost + Net Production Taxes = GVA at Basic Prices; GVA at Basic Prices + Net Product Taxes = GVA at Market Prices (GDP).",
+          "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100. GDP fails as a complete welfare measure due to unequal income distribution, non-monetary exchanges, and externalities."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Classify (i) inventory on 31 March and (ii) change in inventory during a financial year into stock or flow.",
+            "answer": "(i) Inventory on 31 March is a stock variable; (ii) change in inventory during the year is a flow variable.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m stock",
+              "0.5m flow"
+            ]
+          },
+          {
+            "question": "If Nominal GDP = ₹1,650 crore and Real GDP = ₹1,100 crore, find the GDP Deflator (%).",
+            "answer": "GDP Deflator = (1,650 ÷ 1,100) × 100 = 150%.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m value 150%"
+            ]
+          },
+          {
+            "question": "Why is a sewing machine purchased by a tailor a final good while cloth purchased by the same tailor is an intermediate good?",
+            "answer": "The sewing machine is a capital good retained across production cycles, whereas cloth is completely used up as raw material in stitching garments.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m capital good logic",
+              "0.5m raw material used up"
+            ]
+          },
+          {
+            "question": "Write the macroeconomic identity linking Private Investment–Saving gap, Budget Deficit, and Trade Deficit.",
+            "answer": "(I − S) + (G − T) ≡ M − X.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact identity"
+            ]
+          },
+          {
+            "question": "How is GVA at Market Prices obtained from GVA at Basic Prices?",
+            "answer": "GVA at Market Prices = GVA at Basic Prices + Net Product Taxes (Product Taxes − Product Subsidies).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact conversion"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "2.1 Some Basic Concepts of Macroeconomics",
+          "description": "Separates final goods (consumption durables, non-durables, and capital goods) from intermediate inputs using the end-use rule. Clarifies stocks versus flows through the water-tank analogy and defines depreciation as annual consumption of fixed capital.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "End-Use Criterion: Final vs Intermediate Goods",
+            "Consumption Goods (Durables & Non-Durables) vs Capital Goods",
+            "Stock vs Flow Variables",
+            "Gross Investment, Depreciation & Net Investment"
+          ],
+          "subtopics": [
+            "Why GDP counts only final goods (avoiding double counting)",
+            "Consumer durables vs capital goods",
+            "Point-of-time stocks vs period-of-time flows",
+            "Normal wear and tear (depreciation) vs unexpected capital loss"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Final Good",
+              "definition": "A good or service intended for final consumption or capital formation that will undergo no further transformation by any producer.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Intermediate Good",
+              "definition": "A material input purchased by one firm from another and completely used up in producing other goods during the same accounting year.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Depreciation",
+              "definition": "An annual accounting allowance for normal wear and tear of fixed capital goods: Depreciation = Gross Investment − Net Investment.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "Stock and Flow",
+              "definition": "A stock is measured at a specific instant of time; a flow is measured over an interval of time (such as per month or per year).",
+              "si_units": "Stock: ₹; Flow: ₹ per period"
+            }
+          ],
+          "common_misconceptions": [
+            "Classifying goods by physical appearance rather than end-use (e.g., milk bought by a household is final, while milk bought by a sweet shop is intermediate).",
+            "Confusing financial investment (buying shares or bonds) with economic investment (addition to physical capital stock).",
+            "Including accidental damage from floods or fires in depreciation; depreciation accounts only for expected wear and tear."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.3",
+              "problem": "Differentiate between stock and flow variables. Identify whether capital and net investment are stocks or flows, and illustrate using the water-tank analogy.",
+              "given": "Variables: Capital, Net Investment; Analogy: Water level in tank vs tap inflow per minute.",
+              "formula": "Net Investment (Flow) = Gross Investment − Depreciation = ΔCapital ÷ Time",
+              "substitution": "Water stored in tank at 12 noon → Capital (Stock); Water flowing from tap per minute → Net Investment (Flow).",
+              "calculation": "Step 1: State stock = point-of-time quantity (no time dimension) and flow = period-of-time rate (has time dimension). Step 2: Classify Capital as a stock (existing machinery/buildings at a date) and Net Investment as a flow (new additions per year). Step 3: Map both directly to stored water vs inflow rate.",
+              "finalAnswer": "Capital is a stock (analogous to water present in a tank at a given instant), whereas net investment is a flow (analogous to water flowing into the tank per minute).",
+              "unit": "Conceptual distinction",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Tank diagram: Inflow pipe = Gross Investment (Flow), drain leak = Depreciation (Flow), net rise per year = Net Investment (Flow), standing water height = Capital Stock (Stock)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain with an example why the same commodity (tea leaves or sugar) can be final in one setting and intermediate in another.",
+            "Why is there a short-run trade-off between producing consumer goods and capital goods, yet higher capital-goods output raises future consumption?",
+            "If a factory installs a machine worth ₹10 lakh with a 20-year useful life, what is its annual straight-line depreciation?",
+            "Why are household cars classified as consumer durables rather than capital goods?"
+          ],
+          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "2.2 Circular Flow of Income and Three Methods of Calculating GDP",
+          "description": "Proves why Product (Value Added), Expenditure, and Income approaches always yield identical GDP in a circular-flow economy. Covers inventory changes (planned vs unplanned) and the CSO bridge among Factor Cost, Basic Prices, and Market Prices.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two-Sector Circular Flow (Real Flows vs Money Flows)",
+            "Product / Value Added Method (GVAᵢ = Sales + ΔInventory − Intermediate Goods)",
+            "Planned vs Unplanned Inventory Changes",
+            "Expenditure Method (C + I + G + X − M) & Income Method (W + P + In + R)",
+            "Factor Cost, Basic Prices & Market Prices (Net Production vs Product Taxes)"
+          ],
+          "subtopics": [
+            "2.2.1 Value Added Method and elimination of double counting",
+            "2.2.2 Final Expenditure components and treatment of imports",
+            "2.2.3 Distribution of factor incomes",
+            "2.2.4 CSO Jan 2015 valuation framework"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gross Value Added (GVAᵢ)",
+              "definition": "A firm's net production contribution: Value of Sales + Change in Inventories − Value of Intermediate Goods used.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "Change in Inventories",
+              "definition": "Production during the year minus sales during the year (Closing Stock − Opening Stock), treated as inventory investment.",
+              "si_units": "₹ per year"
+            },
+            {
+              "concept": "GVA at Basic Prices",
+              "definition": "GVA at Factor Cost plus Net Production Taxes (production taxes like land revenue/stamp fees minus production subsidies).",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Summing gross sales of all firms (e.g., ₹50 cotton + ₹200 cloth = ₹250) instead of value added (₹50 + ₹150 = ₹200), leading to double counting.",
+            "Ignoring unsold output (change in inventories) when calculating Value of Output from Sales.",
+            "Mixing up Production Taxes (independent of output quantity) with Product Taxes (levied per unit produced/sold)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Section 2.2.3 Three-Method Reconciliation (Firms A and B)",
+              "problem": "Firm A uses zero raw materials to produce cotton worth ₹50 and sells it to Firm B, paying ₹20 in wages and retaining ₹30 as profit. Firm B converts the cotton into cloth sold to final consumers for ₹200, paying ₹60 in wages and keeping ₹90 as profit. Verify that all three methods give the same GDP.",
+              "given": "Firm A: Sales = ₹50, IC = ₹0, Wages = ₹20, Profit = ₹30. Firm B: Sales = ₹200, IC = ₹50, Wages = ₹60, Profit = ₹90.",
+              "formula": "GDP ≡ ∑GVAᵢ ≡ Final Expenditure ≡ ∑(Wages + Rent + Interest + Profit)",
+              "substitution": "Product: VA_A = 50 − 0, VA_B = 200 − 50. Expenditure: Final consumer spending on cloth = 200. Income: Total Wages = 20 + 60, Total Profit = 30 + 90.",
+              "calculation": "1. Product Method: VA_A = ₹50; VA_B = ₹150; GDP = 50 + 150 = ₹200. 2. Expenditure Method: Final spending = ₹200 (₹50 cotton is intermediate, excluded). 3. Income Method: Total Wages = ₹80; Total Profits = ₹120; GDP = 80 + 120 = ₹200.",
+              "finalAnswer": "GDP = ₹200 across Product, Expenditure, and Income methods.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Reconciliation table showing Product (50 + 150 = 200), Expenditure (200), and Income (80 + 120 = 200)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 2.2.1 Planned vs Unplanned Inventory Numerical",
+              "problem": "A shirt manufacturer begins the year with 100 shirts in inventory, expects sales of 1,000 shirts, and produces 1,000 shirts. Find closing inventory and classify the inventory change if actual sales are (a) 600 shirts, (b) 1,050 shirts.",
+              "given": "Opening inventory = 100 shirts; Production = 1,000 shirts; Expected sales = 1,000 shirts.",
+              "formula": "ΔInventory ≡ Production − Sales; Closing Inventory = Opening Inventory + ΔInventory",
+              "substitution": "(a) ΔInventory = 1,000 − 600; (b) ΔInventory = 1,000 − 1,050.",
+              "calculation": "(a) ΔInventory = +400 shirts; Closing Inventory = 100 + 400 = 500 shirts (unplanned accumulation of 400 shirts). (b) ΔInventory = −50 shirts; Closing Inventory = 100 − 50 = 50 shirts (unplanned decumulation of 50 shirts).",
+              "finalAnswer": "(a) Closing inventory = 500 shirts (unplanned accumulation of 400); (b) Closing inventory = 50 shirts (unplanned decumulation of 50).",
+              "unit": "shirts",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-branch diagram from Opening 100 + Production 1,000: Branch A (Sales 600 → +400 Unplanned Accumulation, Closing 500); Branch B (Sales 1,050 → −50 Unplanned Decumulation, Closing 50)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the value of intermediate wheat subtracted from the baker's output in the Value Added method?",
+            "How do we distinguish an accounting identity (≡) from a conditional equation (=)?",
+            "Why are imports (M) subtracted in the Expenditure identity GDP ≡ C + I + G + X − M?",
+            "How do Net Production Taxes differ from Net Product Taxes?"
+          ],
+          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "2.3 Macroeconomic Identities (8 Aggregates, PI, PDI & Deficit Identity)",
+          "description": "Systematises conversions across all 8 national income aggregates (Gross/Net, Domestic/National, MP/FC) along with Personal Income and Personal Disposable Income. Solves every core NCERT numerical exercise step-by-step.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gross ↔ Net via Depreciation",
+            "Domestic ↔ National via NFIA",
+            "Market Price ↔ Factor Cost via Net Indirect Taxes",
+            "National Income → Personal Income → Personal Disposable Income",
+            "Macroeconomic Deficit Identity: (I − S) + (G − T) ≡ M − X"
+          ],
+          "subtopics": [
+            "GDP_MP, GNP_MP, NDP_MP, NNP_MP and Factor Cost counterparts",
+            "Undistributed profits, corporate tax, net household interest, and transfers",
+            "National Disposable Income and Private Income",
+            "Solved NCERT Exercises Q.6, Q.7, Q.8, Q.9, Q.10"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Net Factor Income from Abroad (NFIA)",
+              "definition": "Factor income earned by domestic factors employed abroad minus factor income earned by foreign factors employed within domestic territory.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "National Income (NNP_FC)",
+              "definition": "Net National Product at Factor Cost, equal to NNP_MP minus Net Indirect Taxes (Indirect Taxes − Subsidies).",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Personal Income (PI)",
+              "definition": "NI − Undistributed Profits − Net Interest Payments made by Households − Corporate Tax + Transfer Payments to Households.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Personal Disposable Income (PDI)",
+              "definition": "Personal Income minus Personal Tax Payments and Non-Tax Payments (such as fines).",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Adding Net Indirect Taxes instead of subtracting them when converting Market Price to Factor Cost.",
+            "Forgetting to subtract Corporate Tax and Undistributed Profits when moving from National Income to Personal Income.",
+            "Mishandling negative Net Interest Paid by Households when Interest Received exceeds Interest Paid."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.6",
+              "problem": "Define budget deficit and trade deficit. Given that private investment exceeds private saving by ₹2,000 crore and the budget deficit is −₹1,500 crore, find the volume of trade deficit.",
+              "given": "(I − S) = ₹2,000 crore; Budget Deficit (G − T) = −₹1,500 crore.",
+              "formula": "(I − S) + (G − T) ≡ M − X (Trade Deficit)",
+              "substitution": "Trade Deficit = 2,000 + (−1,500)",
+              "calculation": "Step 1: Budget deficit = G − T; Trade deficit = M − X. Step 2: M − X = 2,000 − 1,500 = ₹500 crore.",
+              "finalAnswer": "₹500 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Identity block: (I − S) [₹2,000 Cr] + (G − T) [−₹1,500 Cr] = Trade Deficit [₹500 Cr]."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.7",
+              "problem": "In a given year, GDP_MP = ₹1,100 crore, NFIA = ₹100 crore, Net Indirect Taxes = ₹150 crore, and National Income = ₹850 crore. Calculate aggregate depreciation.",
+              "given": "GDP_MP = ₹1,100 crore; NFIA = ₹100 crore; NIT = ₹150 crore; NNP_FC = ₹850 crore.",
+              "formula": "NNP_FC = GDP_MP + NFIA − Depreciation − NIT",
+              "substitution": "850 = 1,100 + 100 − Depreciation − 150",
+              "calculation": "Step 1: GNP_MP = 1,100 + 100 = ₹1,200 crore. Step 2: GNP_FC = 1,200 − 150 = ₹1,050 crore. Step 3: Depreciation = GNP_FC − NNP_FC = 1,050 − 850 = ₹200 crore.",
+              "finalAnswer": "₹200 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Conversion bridge: GDP_MP (1,100) + NFIA (100) → GNP_MP (1,200) − NIT (150) → GNP_FC (1,050) − Dep (200) → NNP_FC (850)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.8",
+              "problem": "Given NNP_FC = ₹1,900 crore, zero interest payments between households and firms/government, Personal Disposable Income = ₹1,200 crore, Personal Income Tax = ₹600 crore, and Retained Earnings = ₹200 crore, find Transfer Payments received by households.",
+              "given": "NNP_FC = ₹1,900 crore; PDI = ₹1,200 crore; Personal Tax = ₹600 crore; Retained Earnings = ₹200 crore; Net Interest = ₹0; Corporate Tax = ₹0.",
+              "formula": "PI = PDI + Personal Tax; PI = NNP_FC − Retained Earnings + Transfer Payments",
+              "substitution": "PI = 1,200 + 600 = 1,800; 1,800 = 1,900 − 200 + Transfer Payments",
+              "calculation": "Step 1: PI = 1,200 + 600 = ₹1,800 crore. Step 2: 1,900 − 200 = ₹1,700 crore. Step 3: Transfer Payments = 1,800 − 1,700 = ₹100 crore.",
+              "finalAnswer": "₹100 crore",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Reverse bridge: PDI (1,200) + Personal Tax (600) → PI (1,800) vs NNP_FC − RE (1,700) ⇒ Transfers = ₹100 crore."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.9",
+              "problem": "Compute Personal Income and Personal Disposable Income from: NDP_FC = ₹8,000 cr, NFIA = ₹200 cr, Undisbursed Profit = ₹1,000 cr, Corporate Tax = ₹500 cr, Interest Received by Households = ₹1,500 cr, Interest Paid by Households = ₹1,200 cr, Transfer Income = ₹300 cr, Personal Tax = ₹500 cr.",
+              "given": "NDP_FC = 8,000; NFIA = 200; UP = 1,000; CT = 500; Int_Rec = 1,500; Int_Paid = 1,200; TR = 300; PT = 500 (₹ crore).",
+              "formula": "NI = NDP_FC + NFIA; PI = NI − UP − CT − (Int_Paid − Int_Rec) + TR; PDI = PI − PT",
+              "substitution": "NI = 8,000 + 200 = 8,200; Net Interest Paid = 1,200 − 1,500 = −300; PI = 8,200 − 1,000 − 500 − (−300) + 300; PDI = PI − 500.",
+              "calculation": "Step 1: NI = ₹8,200 crore. Step 2: Subtract UP and CT: 8,200 − 1,000 − 500 = ₹6,700 crore. Step 3: Subtract negative net interest paid (−(−300) = +300) and add transfers (+300): PI = 6,700 + 300 + 300 = ₹7,300 crore. Step 4: PDI = 7,300 − 500 = ₹6,800 crore.",
+              "finalAnswer": "Personal Income = ₹7,300 crore; Personal Disposable Income = ₹6,800 crore.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Step-by-step waterfall table from NDP_FC (8,000) → NI (8,200) → PI (7,300) → PDI (6,800)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Exercise 2 Q.10",
+              "problem": "A barber earns ₹500 in a day; his equipment depreciates by ₹50. From the rest, he pays ₹30 as sales tax, retains ₹220 for buying new equipment, takes home ₹200, and pays ₹20 as income tax. Calculate his contribution to (a) GDP, (b) NNP_MP, (c) NNP_FC, (d) Personal Income, and (e) Personal Disposable Income.",
+              "given": "Gross value of haircuts = ₹500; Dep = ₹50; Sales Tax = ₹30; Retained Earnings = ₹220; Income Tax = ₹20; NFIA = ₹0.",
+              "formula": "NNP_MP = GDP − Dep; NNP_FC = NNP_MP − NIT; PI = NNP_FC − Retained Earnings; PDI = PI − Income Tax",
+              "substitution": "(a) GDP = 500; (b) 500 − 50; (c) 450 − 30; (d) 420 − 220; (e) 200 − 20.",
+              "calculation": "(a) GDP = ₹500. (b) NNP_MP = 500 − 50 = ₹450. (c) NNP_FC = 450 − 30 = ₹420. (d) PI = 420 − 220 = ₹200. (e) PDI = 200 − 20 = ₹180.",
+              "finalAnswer": "(a) ₹500, (b) ₹450, (c) ₹420, (d) ₹200, (e) ₹180.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Vertical deduction ladder: ₹500 (GDP) − ₹50 → ₹450 (NNP_MP) − ₹30 → ₹420 (NNP_FC) − ₹220 → ₹200 (PI) − ₹20 → ₹180 (PDI)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are profits earned by a foreign company's factory in India counted in India's GDP but subtracted when computing India's GNP?",
+            "Under what condition is a nation's GNP less than its GDP?",
+            "Why are scholarships and pensions excluded from National Income yet added to Personal Income?",
+            "How does National Disposable Income differ from Personal Disposable Income?"
+          ],
+          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "2.4 Nominal vs Real GDP, Price Indices & 2.5 GDP and Welfare",
+          "description": "Separates physical output growth (Real GDP at constant base-year prices) from price-level inflation (Nominal GDP) via the GDP Deflator, CPI, and WPI. Evaluates the three major reasons GDP is an imperfect index of human welfare.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Nominal GDP (Current Prices) vs Real GDP (Base-Year Constant Prices)",
+            "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100",
+            "Consumer Price Index (CPI) vs Wholesale Price Index (WPI) vs GDP Deflator",
+            "Three Limitations of GDP as a Welfare Index (Distribution, Non-Monetary Exchanges, Externalities)"
+          ],
+          "subtopics": [
+            "Numerical comparison of Nominal and Real GDP",
+            "Fixed-basket CPI calculation and 3 distinctions from GDP Deflator",
+            "Income inequality illustration, barter/homemaker services, and positive/negative externalities"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Real GDP",
+              "definition": "Total final output evaluated at constant base-year prices so changes purely reflect variations in physical volume of production.",
+              "si_units": "₹ crore (constant prices)"
+            },
+            {
+              "concept": "GDP Deflator",
+              "definition": "A broad price index given by the ratio of Nominal GDP to Real GDP, often multiplied by 100 to express percentage price change since the base year.",
+              "si_units": "Index / %"
+            },
+            {
+              "concept": "Externalities",
+              "definition": "Unpriced benefits (positive externalities) or harms (negative externalities) imposed by an economic agent on others without payment or compensation.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Inverting the GDP Deflator ratio as Real ÷ Nominal instead of Nominal ÷ Real.",
+            "Assuming GDP Deflator tracks imported consumer goods; CPI includes imports bought by consumers while GDP Deflator covers only domestic production.",
+            "Concluding that a GDP Deflator of 83.33% means output dropped; it means the general price level fell below the base year."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Exercise 2 Q.11",
+              "problem": "Nominal GNP of an economy in a year is ₹2,500 crore, while Real GNP at base-year prices for the same year is ₹3,000 crore. Calculate the GNP Deflator in percentage terms and state whether the price level rose compared to the base year.",
+              "given": "Nominal GNP = ₹2,500 crore; Real GNP = ₹3,000 crore.",
+              "formula": "GNP Deflator (%) = (Nominal GNP ÷ Real GNP) × 100",
+              "substitution": "GNP Deflator = (2,500 ÷ 3,000) × 100",
+              "calculation": "Step 1: 2,500 ÷ 3,000 = 5 ÷ 6 ≈ 0.8333. Step 2: 0.8333 × 100 = 83.33%. Step 3: Because 83.33% < 100%, the general price level has declined by 16.67% relative to the base year (it has NOT risen).",
+              "finalAnswer": "GNP Deflator = 83.33%; No, the price level has fallen between the base year and the given year.",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    3
+                  ],
+                  "range": [
+                    0,
+                    120
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      100
+                    ],
+                    [
+                      2,
+                      83.33
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      1,
+                      100,
+                      2,
+                      83.33
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 100,
+                      "label": "Base Year (100%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 83.33,
+                      "label": "Given Year (83.33%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar comparison illustrating price index decline from 100% (base year) to 83.33% (current year)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Section 2.4 CPI Basket Calculation",
+              "problem": "A representative consumer buys 90 kg of rice and 5 pieces of cloth annually. Prices in base year 2000 were ₹10 per kg of rice and ₹100 per cloth piece; in 2005 they rose to ₹15 and ₹120 respectively. Calculate the Consumer Price Index for 2005.",
+              "given": "Quantities: 90 kg rice, 5 pieces cloth. Base prices (2000): ₹10, ₹100. Current prices (2005): ₹15, ₹120.",
+              "formula": "CPI = (Current-Year Basket Cost ÷ Base-Year Basket Cost) × 100",
+              "substitution": "Base Cost = (10 × 90) + (100 × 5); Current Cost = (15 × 90) + (120 × 5).",
+              "calculation": "Step 1: Base Cost = 900 + 500 = ₹1,400. Step 2: Current Cost = 1,350 + 600 = ₹1,950. Step 3: CPI = (1,950 ÷ 1,400) × 100 = 195,000 ÷ 1,400 ≈ 139.29.",
+              "finalAnswer": "CPI ≈ 139.29",
+              "unit": "Index (%)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Basket calculation table: Rice (₹900 → ₹1,350), Cloth (₹500 → ₹600), Total (₹1,400 → ₹1,950), CPI = 139.29."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is Real GDP superior to Nominal GDP when comparing output across two different years?",
+            "List three structural differences between the Consumer Price Index (CPI) and the GDP Deflator.",
+            "How does an industrial plant polluting a river cause GDP to overestimate true social welfare?",
+            "Give an example of rising GDP accompanied by declining welfare for 90% of the population."
+          ],
+          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure."
+        }
+      ]
+    }
+  ]
+}

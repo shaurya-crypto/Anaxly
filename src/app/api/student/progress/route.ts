@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import { calculateStudentProgress } from '@/lib/studentProgressService'
 import {
   getCachedCurriculumModuleCounts,
@@ -140,6 +141,16 @@ export async function POST(req: NextRequest) {
     if (user.id !== userId) {
       return NextResponse.json({ error: 'Unauthorized user operation' }, { status: 403 })
     }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'student_progress_post',
+      userId: user.id,
+      ipLimit: 60,
+      userLimit: 40,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
 
     const clientToUse = supabase
 

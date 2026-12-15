@@ -1,0 +1,431 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "The d- and f-Block Elements",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-16",
+          "2027-01-17",
+          "2027-01-18"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "3d Electronic Configurations & Exceptions (Cr, Cu)",
+          "Trends in E°(M²⁺/M) & E°(M³⁺/M²⁺)",
+          "Spin-Only Magnetic Moment μ = √(n(n + 2)) BM",
+          "K₂Cr₂O₇ & KMnO₄ Preparation and Redox Equations",
+          "Lanthanoid Contraction & Consequences",
+          "Actinoids vs Lanthanoids Comparison"
+        ],
+        "summary_60s": [
+          "Transition elements have incompletely filled d orbitals in ground state or common oxidation state; Zn, Cd, Hg (d¹⁰) are d-block but NOT transition metals, whereas Ag (4d¹⁰5s¹, +2 gives 4d⁹) IS a transition metal.",
+          "High melting points and enthalpies of atomisation arise from strong metallic bonding involving both ns and unpaired (n − 1)d electrons; Zn has lowest Δ_a H° in 3d series (no unpaired d electrons).",
+          "Cu has positive E°(Cu²⁺/Cu) = +0.34 V because high Δ_a H° + Δ_i H is not compensated by Δ_hyd H°; Cr²⁺ (d⁴ → d³ half-filled t₂g) is reducing while Mn³⁺ (d⁴ → d⁵ half-filled) is oxidising.",
+          "Spin-only magnetic moment: μ = √(n(n + 2)) BM (n = unpaired electrons; e.g., Mn²⁺ has n = 5 → μ = 5.92 BM); colour arises from d–d transitions (d⁰ and d¹⁰ ions are colourless).",
+          "Chromate–dichromate pH equilibrium: 2CrO₄²⁻ (yellow) + 2H⁺ ⇌ Cr₂O₇²⁻ (orange) + H₂O; acidified KMnO₄ reduces MnO₄⁻ → Mn²⁺ (5e⁻), neutral/faintly alkaline reduces MnO₄⁻ → MnO₂ (3e⁻).",
+          "Lanthanoid contraction (poor shielding of 4f electrons) causes nearly identical radii for 4d and 5d pairs (Zr ≈ Hf) and decreases basicity from La(OH)₃ to Lu(OH)₃; actinoids show wider oxidation states due to comparable 5f, 6d, 7s energies."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is Zn (Z = 30) not regarded as a transition element whereas Sc (Z = 21) is?",
+            "answer": "Sc has incompletely filled 3d orbitals in its ground state (3d¹ 4s²), whereas Zn has completely filled 3d¹⁰ orbitals in both ground state and its common +2 oxidation state.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Sc has incomplete 3d¹ orbital",
+              "0.5m Zn has completely filled 3d¹⁰ in ground and +2 states"
+            ]
+          },
+          {
+            "question": "Calculate the spin-only magnetic moment of a M²⁺(aq) ion with atomic number Z = 27.",
+            "answer": "Co²⁺ (Z = 27) has [Ar] 3d⁷ configuration with n = 3 unpaired electrons; μ = √(3(3 + 2)) = √15 = 3.87 BM.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 3d⁷ gives n = 3 unpaired electrons",
+              "0.5m μ = √15 = 3.87 BM"
+            ]
+          },
+          {
+            "question": "Why is Cu⁺ ion unstable in aqueous solution?",
+            "answer": "Cu⁺ undergoes disproportionation in water (2Cu⁺ → Cu²⁺ + Cu) because the much more negative hydration enthalpy of Cu²⁺ more than compensates for the second ionisation enthalpy of Cu.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Disproportionation 2Cu⁺ → Cu²⁺ + Cu",
+              "0.5m High negative Δ_hyd H° of Cu²⁺ compensates IE₂"
+            ]
+          },
+          {
+            "question": "Why does oxygen stabilise higher oxidation states of transition metals even better than fluorine (e.g., Mn₂O₇ vs MnF₄)?",
+            "answer": "Oxygen has the ability to form multiple bonds (pπ–dπ) with transition metals, whereas fluorine can only form single bonds.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Ability of oxygen to form multiple bonds",
+              "0.5m Example Mn₂O₇ (+7) vs MnF₄ (+4)"
+            ]
+          },
+          {
+            "question": "Name the member of the lanthanoid series which is well known to exhibit +4 oxidation state.",
+            "answer": "Cerium (Ce, Z = 58), because Ce⁴⁺ attains the noble gas configuration [Xe] 4f⁰ (also acts as a strong oxidising agent).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Cerium (Ce)",
+              "0.5m Noble gas [Xe] 4f⁰ stability"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "4.1–4.3 Electronic Configuration & General Properties of Transition Elements",
+          "description": "Connects the partially filled (n − 1)d subshell to every signature property of 3d metals: melting points, enthalpies of atomisation, variable oxidation states, electrode potentials, paramagnetism, colour, catalysis, and alloy/interstitial formation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "3d electronic configurations including Cr ([Ar] 3d⁵ 4s¹) and Cu ([Ar] 3d¹⁰ 4s¹); ns electrons lost first on ionisation",
+            "Trends in atomic radii, Δ_a H° (max at Cr/V, min at Zn), and irregular IE₁/IE₂/IE₃ trends",
+            "Variable oxidation states (Sc +3 to Mn +7), E°(M²⁺/M) anomalies (Mn, Ni, Zn, Cu), and E°(M³⁺/M²⁺) (Cr²⁺ reducing vs Mn³⁺ oxidising)",
+            "Magnetic moment μ = √(n(n + 2)) BM, coloured ions (d–d transitions), and complex formation",
+            "Catalytic activity (variable oxidation states + surface area), interstitial compounds (TiC, Mn₄N, Fe₃H), and alloys"
+          ],
+          "subtopics": [
+            "4.1 Position in the Periodic Table",
+            "4.2 Electronic Configurations of the d-Block Elements",
+            "4.3 General Properties of the Transition Elements (d-Block)",
+            "4.3.1–4.3.14 Physical, Ionisation, Oxidation States, Electrode Potentials, Magnetic, Colour, Catalytic, Interstitial & Alloy Properties"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Transition Element",
+              "definition": "A d-block element which has incompletely filled d orbitals in its ground state or in any one of its oxidation states.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Interstitial Compounds",
+              "definition": "Compounds formed when small atoms like H, C, or N are trapped inside the crystal lattices of transition metals; they are usually non-stoichiometric, hard, chemically inert, and retain metallic conductivity.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Removing 3d electrons before 4s electrons when writing cation configurations — ALWAYS remove 4s electrons first (e.g., Fe²⁺ is [Ar] 3d⁶, NOT [Ar] 3d⁴ 4s²).",
+            "Claiming Sc³⁺ (3d⁰), Ti⁴⁺ (3d⁰), Cu⁺ (3d¹⁰), or Zn²⁺ (3d¹⁰) are coloured in aqueous solution — all are colourless because no d–d transition is possible.",
+            "Confusing Cr²⁺ (reducing, d⁴ → d³ t₂g³) with Mn³⁺ (oxidising, d⁴ → d⁵)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 4.4",
+              "problem": "Why is Cr²⁺ reducing and Mn³⁺ oxidising when both have d⁴ configuration?",
+              "given": "Cr²⁺: [Ar] 3d⁴; Mn³⁺: [Ar] 3d⁴.",
+              "formula": "Electronic stability of half-filled t₂g (d³) and half-filled d subshell (d⁵)",
+              "substitution": "Cr²⁺ (d⁴) − e⁻ → Cr³⁺ (d³, t₂g³); Mn³⁺ (d⁴) + e⁻ → Mn²⁺ (d⁵).",
+              "calculation": "Step 1: Cr²⁺ readily loses one electron (acts as reducing agent) because its configuration changes from d⁴ to d³, which has a stable half-filled t₂g³ level in aqueous octahedral complexes. Step 2: Mn³⁺ readily gains one electron (acts as oxidising agent) because its configuration changes from d⁴ to d⁵, which attains extra stability of a half-filled d⁵ subshell.",
+              "finalAnswer": "Cr²⁺ oxidises to stable d³ (t₂g³) so it is reducing; Mn³⁺ reduces to stable half-filled d⁵ so it is oxidising.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table: Ion | Initial config | Change | Final config | Stabilising reason | Redox nature for Cr²⁺ and Mn³⁺."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 4.8",
+              "problem": "Calculate the magnetic moment of a divalent ion in aqueous solution if its atomic number is 25.",
+              "given": "Atomic number Z = 25 (Manganese, Mn); divalent ion = Mn²⁺.",
+              "formula": "Spin-only magnetic moment: μ = √(n(n + 2)) BM",
+              "substitution": "Mn (Z = 25) = [Ar] 3d⁵ 4s². Removing two 4s electrons gives Mn²⁺ = [Ar] 3d⁵, so number of unpaired electrons n = 5. μ = √(5 × (5 + 2)).",
+              "calculation": "n(n + 2) = 5 × 7 = 35. μ = √35 = 5.916 ≈ 5.92 BM.",
+              "finalAnswer": "5.92",
+              "unit": "BM (Bohr magneton)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Five 3d orbital boxes each containing one parallel upward arrow (↑ ↑ ↑ ↑ ↑) showing n = 5 and μ = √35 = 5.92 BM."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Example 4.9",
+              "problem": "What is meant by 'disproportionation' of an oxidation state? Give an example.",
+              "given": "An intermediate oxidation state becoming unstable relative to one higher and one lower oxidation state.",
+              "formula": "3MnO₄²⁻ (Mn +6) + 4H⁺ → 2MnO₄⁻ (Mn +7) + MnO₂ (Mn +4) + 2H₂O",
+              "substitution": "Manganese(VI) in MnO₄²⁻ undergoes simultaneous oxidation to Mn(VII) in MnO₄⁻ and reduction to Mn(IV) in MnO₂ in acidic medium.",
+              "calculation": "Oxidation half: Mn(+6) → Mn(+7) + 1e⁻ (× 2). Reduction half: Mn(+6) + 2e⁻ → Mn(+4) (× 1). Balanced ionic equation: 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O.",
+              "finalAnswer": "Disproportionation is simultaneous oxidation and reduction of an intermediate oxidation state to a higher and a lower state; e.g., 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Forked redox diagram: Mn(+6) in MnO₄²⁻ branching up (+1 oxidation) to Mn(+7) in MnO₄⁻ and down (−2 reduction) to Mn(+4) in MnO₂."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the E°(Mn³⁺/Mn²⁺) value (+1.57 V) much more positive than E°(Cr³⁺/Cr²⁺) (−0.41 V) or E°(Fe³⁺/Fe²⁺) (+0.77 V)?",
+            "Account for the increasing oxidising power in the series VO₂⁺ < Cr₂O₇²⁻ < MnO₄⁻.",
+            "Predict which of the following ions are coloured in aqueous solution: Ti³⁺, V³⁺, Cu⁺, Sc³⁺, Mn²⁺, Fe³⁺, Co²⁺.",
+            "Why do transition metals form numerous complex compounds and act as effective catalysts?"
+          ],
+          "success_criteria": "Student predicts electronic configurations, magnetic moments, colours, and redox trends across the 3d series with NCERT-exact explanations."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "4.4 Some Important Compounds of Transition Elements (K₂Cr₂O₇ & KMnO₄)",
+          "description": "Covers industrial preparation, tetrahedral structures, pH interconversion, and every high-frequency CBSE balanced ionic redox equation of potassium dichromate (K₂Cr₂O₇) and potassium permanganate (KMnO₄).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "K₂Cr₂O₇ preparation from chromite ore (FeCr₂O₄) in 3 steps: Na₂CrO₄ (yellow) → Na₂Cr₂O₇ (orange) → K₂Cr₂O₇ (less soluble)",
+            "Chromate (tetrahedral CrO₄²⁻) ↔ Dichromate (two corner-sharing tetrahedra Cr₂O₇²⁻, Cr–O–Cr = 126°) pH equilibrium",
+            "Acidified Cr₂O₇²⁻ (6e⁻ oxidiser) reactions with I⁻, H₂S, Sn²⁺, and Fe²⁺",
+            "KMnO₄ preparation from pyrolusite (MnO₂): alkaline oxidative fusion → K₂MnO₄ (dark green) → electrolytic/acid disproportionation → KMnO₄ (dark purple)",
+            "Oxidising reactions of KMnO₄ in acidic medium (Fe²⁺, C₂O₄²⁻, I⁻, NO₂⁻, SO₃²⁻, H₂S) and neutral/faintly alkaline medium (I⁻ → IO₃⁻, S₂O₃²⁻ → SO₄²⁻, Mn²⁺ → MnO₂)"
+          ],
+          "subtopics": [
+            "4.4.1 Oxides and Oxoanions of Metals",
+            "Potassium dichromate (K₂Cr₂O₇)",
+            "Potassium permanganate (KMnO₄)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Chromate–Dichromate Equilibrium",
+              "definition": "The pH-dependent interconversion between yellow chromate ion (CrO₄²⁻) in alkaline medium and orange dichromate ion (Cr₂O₇²⁻) in acidic medium: 2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the oxidation product of I⁻ with KMnO₄ in acidic vs neutral/alkaline medium: acidic medium gives I₂, whereas neutral/faintly alkaline medium oxidises I⁻ to iodate IO₃⁻.",
+            "Forgetting that MnO₄⁻ is diamagnetic (Mn⁷⁺, d⁰) while MnO₄²⁻ is paramagnetic (Mn⁶⁺, d¹) and that their intense colours come from ligand-to-metal charge transfer, NOT d–d transitions.",
+            "Writing incorrect H⁺ count in acidified MnO₄⁻ half-reaction: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (8 H⁺ and 5 e⁻)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 4.16",
+              "problem": "Describe the preparation of potassium permanganate. How does the acidified permanganate solution react with (i) iron(II) ions (ii) SO₂ and (iii) oxalic acid? Write the ionic equations for the reactions.",
+              "given": "Starting ore: Pyrolusite (MnO₂), KOH, oxidising agent (O₂ or KNO₃); acidified KMnO₄ half-reaction: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O.",
+              "formula": "Step 1: 2MnO₂ + 4KOH + O₂ → 2K₂MnO₄ + 2H₂O; Step 2: 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O",
+              "substitution": "Balance electrons with (i) Fe²⁺ → Fe³⁺ + e⁻ (× 5); (ii) SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻ (× 5 with 2 MnO₄⁻); (iii) C₂O₄²⁻ → 2CO₂ + 2e⁻ (× 5 with 2 MnO₄⁻).",
+              "calculation": "(i) MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O. (ii) 2MnO₄⁻ + 5SO₂ + 2H₂O → 2Mn²⁺ + 5SO₄²⁻ + 4H⁺. (iii) 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O.",
+              "finalAnswer": "Preparation via K₂MnO₄ disproportionation; balanced equations: (i) MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O; (ii) 2MnO₄⁻ + 5SO₂ + 2H₂O → 2Mn²⁺ + 5SO₄²⁻ + 4H⁺; (iii) 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Tetrahedral structures of MnO₄²⁻ (green, paramagnetic) and MnO₄⁻ (purple, diamagnetic), plus corner-sharing Cr₂O₇²⁻ with Cr–O terminal 163 pm, Cr–O bridge 179 pm, angle 126°."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "NCERT Section 4.4.1 K₂Cr₂O₇ Preparation & Oxidising Reactions",
+              "problem": "Write the balanced chemical equations for the preparation of K₂Cr₂O₇ from chromite ore (FeCr₂O₄) and its acidified ionic reactions with I⁻ and Fe²⁺.",
+              "given": "Chromite ore FeCr₂O₄ fused with Na₂CO₃ in free access of air; acidified Cr₂O₇²⁻ half-reaction: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O.",
+              "formula": "Fusion → Acidification → Double decomposition with KCl; 6e⁻ redox balancing",
+              "substitution": "Step 1: 4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂. Step 2: 2Na₂CrO₄ + 2H⁺ → Na₂Cr₂O₇ + 2Na⁺ + H₂O. Step 3: Na₂Cr₂O₇ + 2KCl → K₂Cr₂O₇ + 2NaCl.",
+              "calculation": "With I⁻ (2I⁻ → I₂ + 2e⁻, × 3): Cr₂O₇²⁻ + 14H⁺ + 6I⁻ → 2Cr³⁺ + 3I₂ + 7H₂O. With Fe²⁺ (Fe²⁺ → Fe³⁺ + e⁻, × 6): Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O.",
+              "finalAnswer": "3-step chromite-to-K₂Cr₂O₇ sequence plus balanced ionic equations with 6I⁻ and 6Fe²⁺.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-box industrial flowchart: FeCr₂O₄ + Na₂CO₃ + O₂ → Na₂CrO₄ (yellow) → + H₂SO₄ → Na₂Cr₂O₇ (orange) → + KCl → K₂Cr₂O₇ crystals."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is Na₂Cr₂O₇ converted to K₂Cr₂O₇ before use as a primary standard in volumetric analysis?",
+            "What happens when KMnO₄ is heated to 513 K? Write the balanced equation.",
+            "Why is HCl not used to acidify KMnO₄ solution in volumetric titrations?",
+            "Write the balanced ionic equation for the reaction of KMnO₄ with I⁻ in neutral/faintly alkaline medium."
+          ],
+          "success_criteria": "Student writes all 3 preparation steps of K₂Cr₂O₇, 2 steps of KMnO₄, and balances every NCERT acidic and alkaline ionic redox equation accurately."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "4.5–4.7 The Lanthanoids, The Actinoids & Applications",
+          "description": "Covers electronic configurations, +3 predominant oxidation state, +2/+4 exceptions (Eu²⁺, Yb²⁺, Ce⁴⁺, Tb⁴⁺), lanthanoid contraction and its consequences, and a crisp point-by-point comparison of actinoids with lanthanoids.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Lanthanoids (4f series, Ce 58 to Lu 71): common +3 state; Eu²⁺ (4f⁷) and Yb²⁺ (4f¹⁴) reducing; Ce⁴⁺ (4f⁰) and Tb⁴⁺ (4f⁷) oxidising",
+            "Lanthanoid contraction: steady decrease in atomic/ionic radii from La³⁺ to Lu³⁺ due to poor shielding by 4f electrons",
+            "Consequences of lanthanoid contraction: almost identical 4d/5d radii (Zr 160 pm ≈ Hf 159 pm), difficult separation, decreasing basicity La(OH)₃ > Lu(OH)₃",
+            "Mischmetall alloy (~95% lanthanoid metal, ~5% Fe, traces of S, C, Ca, Al) used in Mg-based bullets and lighter flints",
+            "Actinoids (5f series, Th 90 to Lr 103): radioactive, greater actinoid contraction, wider oxidation states (+3 to +7) due to small energy gap between 5f, 6d, and 7s"
+          ],
+          "subtopics": [
+            "4.5 The Lanthanoids",
+            "4.6 The Actinoids",
+            "4.7 Some Applications of d- and f-Block Elements"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lanthanoid Contraction",
+              "definition": "The overall steady decrease in atomic and ionic radii from lanthanum to lutetium across the 4f series, caused by the imperfect shielding of one 4f electron by another in the same subshell.",
+              "si_units": "pm (picometre)"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing that Eu²⁺ is an oxidising agent — Eu²⁺ readily loses an electron to revert to the stable +3 state, so Eu²⁺ is a strong REDUCING agent, whereas Ce⁴⁺ is a strong OXIDISING agent.",
+            "Stating that actinoid contraction is smaller than lanthanoid contraction — actinoid contraction is GREATER from element to element because 5f electrons shield even more poorly than 4f electrons.",
+            "Writing La(OH)₃ is less basic than Lu(OH)₃ — basicity DECREASES from La(OH)₃ to Lu(OH)₃ because smaller Lu³⁺ increases covalent character (Fajans' rule)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Example 4.10",
+              "problem": "Name a member of the lanthanoid series which is well known to exhibit +4 oxidation state.",
+              "given": "Lanthanoid series elements from Ce (Z = 58) to Lu (Z = 71).",
+              "formula": "Electronic configuration stability of empty (4f⁰) or half-filled (4f⁷) f-subshell",
+              "substitution": "Ce (Z = 58) = [Xe] 4f¹ 5d¹ 6s² ⇒ Ce⁴⁺ = [Xe] 4f⁰.",
+              "calculation": "Removing 4 valence electrons from Ce yields the noble gas [Xe] configuration (4f⁰), making Ce(+4) well known in aqueous solution (E°(Ce⁴⁺/Ce³⁺) = +1.74 V, making it a strong oxidising agent).",
+              "finalAnswer": "Cerium (Z = 58)",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table of exceptional lanthanoid oxidation states: Ce⁴⁺ (4f⁰, oxidising), Tb⁴⁺ (4f⁷, oxidising), Eu²⁺ (4f⁷, reducing), Yb²⁺ (4f¹⁴, reducing)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 4.20",
+              "problem": "Compare the chemistry of actinoids with that of the lanthanoids with special reference to: (i) electronic configuration, (ii) atomic and ionic sizes, (iii) oxidation state, and (iv) chemical reactivity.",
+              "given": "Lanthanoids (4f¹⁻¹⁴ 5d⁰⁻¹ 6s²) vs Actinoids (5f¹⁻¹⁴ 6d⁰⁻¹ 7s²).",
+              "formula": "Systematic 4-parameter CBSE comparison framework",
+              "substitution": "Compare shielding (4f vs 5f), subshell energy gap (4f–5d vs 5f–6d–7s), and radioactivity.",
+              "calculation": "(i) Electronic configuration: Lanthanoids progressively fill 4f orbitals; actinoids progressively fill 5f orbitals. (ii) Atomic/ionic sizes: Both show steady contraction, but actinoid contraction is greater due to poorer shielding by 5f electrons. (iii) Oxidation states: Lanthanoids show mainly +3 (limited +2, +4); actinoids show wider range (+3 to +7, e.g., Np, Pu) because 5f, 6d, and 7s levels have comparable energies. (iv) Chemical reactivity: Actinoids are more reactive (especially finely divided), radioactive, and form oxocations (UO₂²⁺, PuO₂²⁺), unlike lanthanoids.",
+              "finalAnswer": "Structured 4-point comparison across configuration, contraction, oxidation state range, and reactivity.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side 4-row table comparing Lanthanoids vs Actinoids on Configuration, Contraction, Oxidation States, and Chemical Reactivity."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are Zr (Z = 40) and Hf (Z = 72) almost identical in atomic radius and difficult to separate?",
+            "Why is chemistry of all lanthanoids so identical?",
+            "Why do actinoids exhibit a greater range of oxidation states than lanthanoids?",
+            "What is Mischmetall and mention one of its practical uses?"
+          ],
+          "success_criteria": "Student explains lanthanoid contraction and its 3 board-exam consequences, justifies Eu²⁺/Ce⁴⁺ stability, and contrasts actinoids with lanthanoids."
+        }
+      ]
+    }
+  ]
+}

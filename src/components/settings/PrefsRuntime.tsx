@@ -59,7 +59,7 @@ function checkReminders(p: LocalPrefs) {
   const mins = now.getHours() * 60 + now.getMinutes()
 
   if (p.reminders && mins >= minutesOf(p.reminderTime) && !firedToday('daily')) {
-    notify('daily', 'Time to study', 'Your daily class is waiting. Pick up where you left off.', userPath('learn'))
+    notify('daily', 'Time to study', 'Your daily class is waiting. Pick up where you left off.', userPath('schedule'))
   }
 
   if (p.streakAlerts && mins >= minutesOf(STREAK_ALERT_TIME) && !firedToday('streak')) {
@@ -67,7 +67,7 @@ function checkReminders(p: LocalPrefs) {
     try {
       studied = localStorage.getItem(LAST_STUDY_DAY_KEY) === localDayKey()
     } catch {}
-    if (!studied) notify('streak', "Don't lose your streak", 'A short class today keeps your streak going.', userPath('learn'))
+    if (!studied) notify('streak', "Don't lose your streak", 'A short class today keeps your streak going.', userPath('schedule'))
   }
 
   if (p.weeklyReport && now.getDay() === 0 && mins >= minutesOf(WEEKLY_REPORT_TIME) && !firedToday('weekly')) {

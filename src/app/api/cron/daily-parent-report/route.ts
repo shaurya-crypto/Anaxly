@@ -3,6 +3,7 @@ import { runDailyParentReportBatch } from '@/lib/parent/dailyParentReport'
 import { toISTDateString } from '@/lib/focus/focusScoring'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 function isAuthorizedCron(req: NextRequest): boolean {
   const secret = (process.env.CRON_SECRET || '').trim()
@@ -12,6 +13,8 @@ function isAuthorizedCron(req: NextRequest): boolean {
   }
   const auth = req.headers.get('authorization') || ''
   if (auth === `Bearer ${secret}`) return true
+  const headerSecret = req.headers.get('x-cron-secret') || ''
+  if (headerSecret === secret) return true
   const qp = req.nextUrl.searchParams.get('secret') || ''
   return qp === secret
 }

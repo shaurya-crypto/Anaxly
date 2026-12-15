@@ -1405,22 +1405,77 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
             })()}
 
             {/* NOTIFICATIONS */}
-            {activeTab === 'notifications' && (
-              <Section title="Reminders" desc="Browser notifications on this device, shown while Anaxly is open in a tab.">
-                <Row label="Daily study reminder" desc="A browser notification at your chosen time.">
-                  <div className="flex items-center gap-3">
-                    {prefs.reminders && <input type="time" value={prefs.reminderTime} onChange={(e) => setPref('reminderTime', e.target.value)} className={`${inputClass} w-32 py-1.5`} />}
-                    <Toggle label="Daily study reminder" checked={prefs.reminders} onChange={(v) => setNotifyPref('reminders', v)} />
-                  </div>
-                </Row>
-                <Row label="Streak alerts" desc="At 8 pm if you haven't opened a class today.">
-                  <Toggle label="Streak alerts" checked={prefs.streakAlerts} onChange={(v) => setNotifyPref('streakAlerts', v)} />
-                </Row>
-                <Row label="Weekly progress report" desc="Sunday 6 pm: a link to your progress page.">
-                  <Toggle label="Weekly report" checked={prefs.weeklyReport} onChange={(v) => setNotifyPref('weeklyReport', v)} />
-                </Row>
-              </Section>
-            )}
+            {activeTab === 'notifications' && (() => {
+              const notifSupported = mounted && typeof window !== 'undefined' && 'Notification' in window
+              const notifPerm = notifSupported ? Notification.permission : 'default'
+              const granted = notifSupported && notifPerm === 'granted'
+              return (
+                <Section title="Reminders" desc="Browser notifications on this device, shown while Anaxly is open in a tab.">
+                  <Row
+                    label="Browser permission"
+                    desc={
+                      !notifSupported
+                        ? 'This browser does not support desktop alerts.'
+                        : notifPerm === 'granted'
+                        ? 'Allowed — alerts will appear while this tab or app is open.'
+                        : notifPerm === 'denied'
+                        ? 'Blocked in browser site settings — allow notifications in the address bar lock icon to enable toggles.'
+                        : 'Not enabled yet — turning any toggle on will ask your browser for permission.'
+                    }
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                          granted
+                            ? 'bg-accent-sage-soft text-accent-sage'
+                            : notifPerm === 'denied'
+                            ? 'bg-destructive/10 text-destructive'
+                            : 'bg-canvas-soft text-ink-secondary'
+                        }`}
+                      >
+                        {granted ? 'Allowed' : notifPerm === 'denied' ? 'Blocked' : notifSupported ? 'Not allowed yet' : 'Unsupported'}
+                      </span>
+                      {notifSupported && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
+                            if (perm === 'granted') {
+                              try {
+                                new Notification('Anaxly reminders ready', {
+                                  body: 'Browser reminders will notify you on schedule while Anaxly is open.',
+                                  icon: '/favicon.ico',
+                                })
+                                flash('success', 'Test reminder notification sent')
+                              } catch {
+                                flash('error', 'Browser blocked test alert popup')
+                              }
+                            } else {
+                              flash('error', 'Allow browser notifications in site settings to test reminders')
+                            }
+                          }}
+                          className="cursor-pointer rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
+                        >
+                          Send test alert
+                        </button>
+                      )}
+                    </div>
+                  </Row>
+                  <Row label="Daily study reminder" desc="A browser notification at your chosen time.">
+                    <div className="flex items-center gap-3">
+                      {granted && prefs.reminders && <input type="time" value={prefs.reminderTime} onChange={(e) => setPref('reminderTime', e.target.value)} className={`${inputClass} w-32 py-1.5`} />}
+                      <Toggle label="Daily study reminder" checked={granted && prefs.reminders} onChange={(v) => setNotifyPref('reminders', v)} />
+                    </div>
+                  </Row>
+                  <Row label="Streak alerts" desc="At 8 pm if you haven't opened a class today.">
+                    <Toggle label="Streak alerts" checked={granted && prefs.streakAlerts} onChange={(v) => setNotifyPref('streakAlerts', v)} />
+                  </Row>
+                  <Row label="Weekly progress report" desc="Sunday 6 pm: a link to your progress page.">
+                    <Toggle label="Weekly report" checked={granted && prefs.weeklyReport} onChange={(v) => setNotifyPref('weeklyReport', v)} />
+                  </Row>
+                </Section>
+              )
+            })()}
 
             {/* APPEARANCE */}
             {activeTab === 'appearance' && (

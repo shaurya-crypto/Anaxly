@@ -4,6 +4,7 @@ import { createAdminClient } from '@/utils/supabase/admin'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { grantDailyStreakTokens } from '@/lib/tokens/serverTokenWallet'
 import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
@@ -151,12 +152,22 @@ export async function GET() {
   return NextResponse.json({ ok: true, ...state }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
-export async function POST() {
+export async function POST(req: Request) {
   const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const limited = await enforceApiRateLimit({
+    req,
+    routeKey: 'focus_checkin',
+    userId: user.id,
+    ipLimit: 20,
+    userLimit: 10,
+    windowSeconds: 60,
+  })
+  if (limited) return limited
 
   const admin = createAdminClient()
   const todayIst = toISTDateString()

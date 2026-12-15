@@ -3,6 +3,7 @@ import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { resilientGenerateContent } from '@/lib/geminiResilientGenerate'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
   recordFocusEvent,
   recordTutorSessionRemark,
@@ -11,6 +12,7 @@ import {
 import { grantDailyStreakTokens } from '@/lib/tokens/serverTokenWallet'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 const SESSION_REMARK_SCHEMA = {
   type: Type.OBJECT,
@@ -43,6 +45,16 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limited = await enforceApiRateLimit({
+    req,
+    routeKey: 'focus_session_end',
+    userId: user.id,
+    ipLimit: 30,
+    userLimit: 15,
+    windowSeconds: 60,
+  })
+  if (limited) return limited
 
   let body: any = {}
   try {
@@ -85,8 +97,11 @@ export async function POST(req: NextRequest) {
     : ''
   const boardSummary = String(body.boardSummary || '').slice(0, 1200)
 
-  // Short, unfinished sessions (< 3 min): penalize early walkouts (>= 45s) & repeated < 60s quits.
-  if (!completedInSession && !body.tutorRemark && activeSeconds < 180) {
+  const hasRealEngagement =
+    studentTurnCount >= 1 || transcriptSnippet.length >= 30 || completedConceptsCount >= 1
+
+  // Short, unfinished sessions with zero real engagement: penalize early walkouts (>= 45s) & repeated < 60s quits.
+  if (!completedInSession && !body.tutorRemark && (activeSeconds < 45 || (!hasRealEngagement && activeSeconds < 90))) {
     const admin = createAdminClient()
     const istDate = toISTDateString()
     const uuidOk = moduleId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(moduleId)
@@ -183,7 +198,7 @@ export async function POST(req: NextRequest) {
 
         const result = await resilientGenerateContent(ai, {
           contents: prompt,
-          preferredModels: ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.5-flash'],
+          preferredModels: ['gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'],
           maxRounds: 1,
           timeoutMs: 12000,
           label: 'FocusSessionRemark',

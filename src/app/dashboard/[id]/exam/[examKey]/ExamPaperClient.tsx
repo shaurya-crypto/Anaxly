@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { markPracticeScheduleTaskDone } from '@/lib/schedule/scheduleStore'
 
 export interface ExamPaperQuestion {
   id: string
@@ -45,6 +46,8 @@ interface InitialAttempt {
   current_question_index: number
   status: 'in_progress' | 'submitted'
   submitted_at?: string | null
+  score_percent?: number | null
+  earned_marks?: number | null
 }
 
 function formatTimer(totalSec: number): string {
@@ -93,6 +96,26 @@ export function ExamPaperClient({
     typeof initialAttempt?.remaining_seconds === 'number' ? initialAttempt.remaining_seconds : durationSeconds
   )
   const [status, setStatus] = useState<'in_progress' | 'submitted'>(initialAttempt?.status || 'in_progress')
+  const [hasStarted, setHasStarted] = useState<boolean>(
+    () =>
+      initialAttempt?.status === 'submitted' ||
+      Object.keys(initialAttempt?.answers || {}).length > 0
+  )
+  const [showCorrections, setShowCorrections] = useState<boolean>(false)
+  const [scoreSummary, setScoreSummary] = useState<{
+    scorePercent: number
+    earnedMarks: number
+    totalMarks: number
+    focusDelta?: number
+  } | null>(() =>
+    initialAttempt?.status === 'submitted' && typeof initialAttempt?.score_percent === 'number'
+      ? {
+          scorePercent: initialAttempt.score_percent,
+          earnedMarks: Number(initialAttempt.earned_marks ?? 0),
+          totalMarks: paper?.totalMarks || flatQuestions.reduce((s, q) => s + (q.marks || 1), 0),
+        }
+      : null
+  )
   const [savingState, setSavingState] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [choiceUseOr, setChoiceUseOr] = useState<Record<string, boolean>>({})
 
@@ -104,6 +127,37 @@ export function ExamPaperClient({
     status,
   })
   latestRef.current = { answers, marked, idx, remainingSeconds, status }
+
+  const normOpt = (s: string) => s.toLowerCase().replace(/^[a-d][\)\.\:\s]+/i, '').replace(/\s+/g, ' ').trim()
+
+  const computeLocalScore = useCallback(
+    (ansMap: Record<string, string>): {
+      scorePercent: number
+      earnedMarks: number
+      totalMarks: number
+      focusDelta?: number
+    } => {
+      let total = 0
+      let earned = 0
+      for (const q of flatQuestions) {
+        const marks = Math.max(1, Number(q.marks ?? 1) || 1)
+        const given = (ansMap[q.id] || '').trim()
+        total += marks
+        if (Array.isArray(q.options) && q.options.length > 0 && q.answer) {
+          const gN = normOpt(given)
+          const eN = normOpt(q.answer)
+          if (given && (gN === eN || (eN.length >= 2 && (gN.includes(eN) || eN.includes(gN))))) {
+            earned += marks
+          }
+        } else if (given.length >= 12) {
+          earned += Math.round(marks * 0.7)
+        }
+      }
+      const pct = total > 0 ? Math.round((earned / total) * 100) : 0
+      return { scorePercent: pct, earnedMarks: earned, totalMarks: total }
+    },
+    [flatQuestions]
+  )
 
   const persistAttempt = useCallback(
     async (nextStatus?: 'in_progress' | 'submitted', useBeacon = false) => {
@@ -122,6 +176,17 @@ export function ExamPaperClient({
         markedForReview: snap.marked,
         currentQuestionIndex: snap.idx,
         status: finalStatus,
+        ...(finalStatus === 'submitted'
+          ? {
+              questions: flatQuestions.map((q) => ({
+                id: q.id,
+                marks: q.marks,
+                options: q.options || [],
+                answer: q.answer || '',
+                correctAnswer: q.answer || '',
+              })),
+            }
+          : {}),
       })
 
       if (useBeacon && typeof navigator !== 'undefined' && navigator.sendBeacon) {
@@ -131,23 +196,56 @@ export function ExamPaperClient({
 
       setSavingState('saving')
       try {
-        await fetch('/api/exam/attempt', {
+        const res = await fetch('/api/exam/attempt', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body,
           keepalive: true,
         })
+        const json = await res.json().catch(() => null)
+        if (finalStatus === 'submitted') {
+          const fallback = computeLocalScore(snap.answers)
+          const resolvedPct = typeof json?.scorePercent === 'number' ? json.scorePercent : fallback.scorePercent
+          const resolvedEarned = typeof json?.earnedMarks === 'number' ? json.earnedMarks : fallback.earnedMarks
+          setScoreSummary({
+            scorePercent: resolvedPct,
+            earnedMarks: resolvedEarned,
+            totalMarks: fallback.totalMarks,
+            focusDelta: typeof json?.focusAward?.delta === 'number' ? json.focusAward.delta : undefined,
+          })
+          markPracticeScheduleTaskDone(userId, {
+            examKey,
+            title: paper.title || examTitle,
+            subject: paper.subject || subject,
+            scorePercent: resolvedPct,
+          })
+          if (json?.focusAward?.focusPoints != null && typeof window !== 'undefined') {
+            window.dispatchEvent(
+              new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: json.focusAward.focusPoints } })
+            )
+          }
+        }
         setSavingState('saved')
       } catch {
         setSavingState('idle')
+        if (finalStatus === 'submitted') {
+          const fallback = computeLocalScore(snap.answers)
+          setScoreSummary(fallback)
+          markPracticeScheduleTaskDone(userId, {
+            examKey,
+            title: paper.title || examTitle,
+            subject: paper.subject || subject,
+            scorePercent: fallback.scorePercent,
+          })
+        }
       }
     },
-    [paper, examKey, examTitle, subject, classLevel, mode, durationSeconds]
+    [paper, examKey, examTitle, subject, classLevel, mode, durationSeconds, flatQuestions, computeLocalScore, userId]
   )
 
-  // Countdown timer for 3-hour timed exams
+  // Countdown timer for timed exams (only starts once student clicks Start)
   useEffect(() => {
-    if (!paper || mode !== 'exam' || status === 'submitted') return
+    if (!paper || mode !== 'exam' || !hasStarted || status === 'submitted') return
     const timer = setInterval(() => {
       setRemainingSeconds((prev) => {
         if (prev <= 1) {
@@ -160,11 +258,11 @@ export function ExamPaperClient({
       })
     }, 1000)
     return () => clearInterval(timer)
-  }, [paper, mode, status, persistAttempt])
+  }, [paper, mode, hasStarted, status, persistAttempt])
 
   // Periodic DB auto-save every 10 seconds + save on page hide/unload
   useEffect(() => {
-    if (!paper || status === 'submitted') return
+    if (!paper || !hasStarted || status === 'submitted') return
     const saveTimer = setInterval(() => {
       void persistAttempt('in_progress')
     }, 10000)
@@ -178,7 +276,7 @@ export function ExamPaperClient({
       window.removeEventListener('pagehide', onUnload)
       window.removeEventListener('beforeunload', onUnload)
     }
-  }, [paper, status, persistAttempt])
+  }, [paper, hasStarted, status, persistAttempt])
 
   const currentQ = flatQuestions[idx] || null
   const answeredCount = flatQuestions.filter((q) => (answers[q.id] || '').trim().length > 0).length
@@ -200,11 +298,7 @@ export function ExamPaperClient({
           </div>
           <h1 className="font-editorial text-2xl text-ink-primary">{examTitle}</h1>
           <p className="text-sm leading-relaxed text-ink-secondary">
-            This exam hall is ready for your board-pattern paper. Add the generated JSON paper at{' '}
-            <code className="rounded bg-canvas-soft px-1.5 py-0.5 font-mono text-xs text-ink-primary">
-              public/mock_papers/{examKey}.json
-            </code>{' '}
-            and refresh to begin. All answers and remaining time auto-save to your account so you can pause and resume anytime.
+            This weekly test paper is not ready yet for your account. Refresh in a moment or return to the Practice page to generate it from this week&apos;s chapters.
           </p>
         </div>
       </main>
@@ -265,11 +359,12 @@ export function ExamPaperClient({
               Save &amp; exit
             </button>
 
-            {status !== 'submitted' && (
+            {status !== 'submitted' && hasStarted && (
               <button
                 type="button"
                 onClick={async () => {
                   setStatus('submitted')
+                  setShowCorrections(false)
                   await persistAttempt('submitted')
                 }}
                 className="inline-flex min-h-9 cursor-pointer items-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-white hover:bg-accent-hover"
@@ -281,6 +376,189 @@ export function ExamPaperClient({
         </div>
       </header>
 
+      {!hasStarted && status !== 'submitted' ? (
+        <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+          <div className="space-y-6 rounded-2xl border border-border-subtle bg-surface p-8 shadow-soft">
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-ink-muted">
+                {paper.classLevel} · {paper.subject} · {paper.totalMarks} Marks
+              </p>
+              <h2 className="font-editorial text-2xl text-ink-primary">{paper.title}</h2>
+              <p className="text-sm leading-relaxed text-ink-secondary">
+                {flatQuestions.length} questions · {mode === 'exam' ? `${paper.durationMinutes} minute timer starts when you click below` : 'Untimed board practice paper'}.
+              </p>
+            </div>
+            {Array.isArray(paper.generalInstructions) && paper.generalInstructions.length > 0 && (
+              <ul className="list-disc space-y-1.5 rounded-xl border border-border-subtle bg-canvas-soft/60 p-4 pl-8 text-xs text-ink-secondary">
+                {paper.generalInstructions.map((inst, i) => (
+                  <li key={i}>{inst}</li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setHasStarted(true)}
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white hover:bg-accent-hover"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-lg">play_arrow</span>
+                <span>{mode === 'exam' ? 'Start exam' : 'Start practice paper'}</span>
+              </button>
+              <Link
+                href={examKey.startsWith('paper-') ? `/dashboard/${userId}/tool/practice-paper` : `/dashboard/${userId}/practice`}
+                className="inline-flex min-h-11 items-center rounded-lg border border-border-subtle bg-surface px-4 text-sm font-medium text-ink-primary hover:bg-canvas-soft"
+              >
+                Back
+              </Link>
+            </div>
+          </div>
+        </main>
+      ) : status === 'submitted' && !showCorrections ? (
+        (() => {
+          const summary = scoreSummary || computeLocalScore(answers)
+          return (
+            <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+              <div className="space-y-6 rounded-2xl border border-border-subtle bg-surface p-8 text-center shadow-soft">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-sage-soft text-accent-sage">
+                  <span aria-hidden="true" className="material-symbols-outlined text-2xl">check_circle</span>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold text-accent-sage">Submitted successfully</p>
+                  <h2 className="font-editorial text-4xl tabular-nums text-ink-primary">
+                    {summary.scorePercent}%
+                  </h2>
+                  <p className="text-sm text-ink-secondary tabular-nums">
+                    Estimated score: {summary.earnedMarks} / {summary.totalMarks} marks · {answeredCount} of {flatQuestions.length} questions answered
+                  </p>
+                  {typeof summary.focusDelta === 'number' && (
+                    <p className="text-xs font-semibold text-primary tabular-nums">
+                      Focus Points earned: {summary.focusDelta >= 0 ? `+${summary.focusDelta}` : summary.focusDelta} FP
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowCorrections(true)}
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white hover:bg-accent-hover"
+                  >
+                    <span aria-hidden="true" className="material-symbols-outlined text-lg">fact_check</span>
+                    <span>Check answers &amp; corrections</span>
+                  </button>
+                  <Link
+                    href={examKey.startsWith('paper-') ? `/dashboard/${userId}/tool/practice-paper` : `/dashboard/${userId}/practice`}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-border-subtle bg-surface px-4 text-sm font-medium text-ink-primary hover:bg-canvas-soft"
+                  >
+                    Back to practice
+                  </Link>
+                </div>
+              </div>
+            </main>
+          )
+        })()
+      ) : status === 'submitted' && showCorrections ? (
+        <main className="mx-auto max-w-4xl space-y-5 px-4 py-8 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface p-5">
+            <div>
+              <h2 className="font-editorial text-xl text-ink-primary">Answer key &amp; your responses</h2>
+              <p className="text-xs text-ink-secondary tabular-nums">
+                Score: {(scoreSummary || computeLocalScore(answers)).scorePercent}% · {answeredCount} of {flatQuestions.length} answered
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setShowCorrections(false)}
+                className="inline-flex min-h-9 cursor-pointer items-center rounded-lg border border-border-subtle bg-surface px-3.5 text-xs font-medium text-ink-primary hover:bg-canvas-soft"
+              >
+                Back to score summary
+              </button>
+              <Link
+                href={examKey.startsWith('paper-') ? `/dashboard/${userId}/tool/practice-paper` : `/dashboard/${userId}/practice`}
+                className="inline-flex min-h-9 items-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-white hover:bg-accent-hover"
+              >
+                Done
+              </Link>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {flatQuestions.map((q) => {
+              const userAns = (answers[q.id] || '').trim()
+              const isMcq = Array.isArray(q.options) && q.options.length > 0 && Boolean(q.answer)
+              const isCorrectMcq =
+                isMcq &&
+                userAns.length > 0 &&
+                (normOpt(userAns) === normOpt(q.answer || '') ||
+                  (normOpt(q.answer || '').length >= 2 &&
+                    (normOpt(userAns).includes(normOpt(q.answer || '')) ||
+                      normOpt(q.answer || '').includes(normOpt(userAns)))))
+              return (
+                <article key={q.id} className="space-y-3 rounded-2xl border border-border-subtle bg-surface p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-xs text-ink-muted">{q.sectionTitle}</p>
+                      <h3 className="text-sm font-semibold text-ink-primary">
+                        Q{q.number}. {q.prompt}
+                      </h3>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                        !userAns
+                          ? 'bg-canvas-soft text-ink-muted'
+                          : isMcq
+                          ? isCorrectMcq
+                            ? 'bg-accent-sage-soft text-accent-sage'
+                            : 'bg-destructive/10 text-destructive'
+                          : 'bg-primary/10 text-primary'
+                      }`}
+                    >
+                      {!userAns
+                        ? 'Unanswered'
+                        : isMcq
+                        ? isCorrectMcq
+                          ? `Correct (+${q.marks}m)`
+                          : 'Needs correction'
+                        : `Attempted (${q.marks}m)`}
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl border border-border-subtle bg-canvas-soft/60 p-3.5 text-xs">
+                    <p className="font-semibold text-ink-secondary">Your answer</p>
+                    <p className="mt-1 whitespace-pre-wrap text-ink-primary">
+                      {userAns || 'No answer written'}
+                    </p>
+                  </div>
+
+                  {(q.answer || q.solution || q.markingScheme || q.pageReference) && (
+                    <div className="space-y-2 rounded-xl border border-accent-sage/35 bg-accent-sage-soft/45 p-4 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-accent-sage">Correct answer &amp; board solution</span>
+                        {q.pageReference && <span className="text-ink-muted">{q.pageReference}</span>}
+                      </div>
+                      {q.answer && <p className="font-semibold text-ink-primary">{q.answer}</p>}
+                      {q.solution && <p className="whitespace-pre-wrap leading-relaxed text-ink-secondary">{q.solution}</p>}
+                      {Array.isArray(q.markingScheme) && q.markingScheme.length > 0 && (
+                        <ul className="space-y-1 border-t border-border-subtle pt-2 text-ink-secondary">
+                          {q.markingScheme.map((m, mIdx) => (
+                            <li key={mIdx} className="flex justify-between gap-3">
+                              <span>• {m.step}</span>
+                              <span className="shrink-0 font-mono">({m.marks}m)</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {typeof q.markingScheme === 'string' && q.markingScheme.trim() && (
+                        <p className="border-t border-border-subtle pt-2 text-ink-secondary">{q.markingScheme}</p>
+                      )}
+                    </div>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+        </main>
+      ) : (
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
         {/* Main Question Sheet */}
         <section className="space-y-5 lg:col-span-8">
@@ -535,6 +813,7 @@ export function ExamPaperClient({
           </div>
         </aside>
       </main>
+      )}
     </div>
   )
 }

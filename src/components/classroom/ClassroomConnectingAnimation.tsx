@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useRef, useState, useEffect } from 'react'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 
 export interface ClassroomConnectingAnimationProps {
   stageText?: string
@@ -231,8 +232,9 @@ export function ClassroomConnectingAnimation({
           <p className="text-xs sm:text-sm font-medium text-[#1F3852] animate-pulse">
             {activeMessage}
           </p>
-          <span className="text-xs font-mono text-[#64748B]">
-            Anaxly · Classes 6–12
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#64748B]">
+            <AnaxlyLogoMark className="h-4 w-4 shrink-0" />
+            <span>Anaxly · Classes 9–12</span>
           </span>
         </div>
       </div>

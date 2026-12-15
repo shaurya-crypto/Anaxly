@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
 import { verifyRazorpayHmacSignature } from '@/lib/tokens/razorpaySignature'
 import { getRazorpayCredentials, razorpayBasicAuthHeader } from '@/lib/tokens/serverTokenWallet'
@@ -19,6 +20,16 @@ export async function POST(req: Request) {
     if (authErr || !user || !user.email) {
       return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
     }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'rzp_tokens_verify',
+      userId: user.id,
+      ipLimit: 20,
+      userLimit: 10,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
     const orderId = typeof body?.razorpay_order_id === 'string' ? body.razorpay_order_id.trim() : ''

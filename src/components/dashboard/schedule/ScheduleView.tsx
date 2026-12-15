@@ -37,7 +37,6 @@ import {
   subscribeScheduleSyncStatus,
   syncCompletedModulesIntoSchedule,
   toISODate,
-  todayISO,
   uid,
 } from '@/lib/schedule/scheduleStore'
 import {
@@ -50,6 +49,7 @@ import {
   evaluateCrashDayUnlock,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
+  todayIST,
 } from '@/lib/programAccess'
 
 export interface ScheduleChapter {
@@ -107,7 +107,7 @@ export function ScheduleView({
   stream = null,
   entitlement = null,
 }: ScheduleViewProps) {
-  const today = todayISO()
+  const today = todayIST()
   const initialSelected = defaultCrashCourseSelectedDate(today)
   const mainLaunched = isMainCourseLaunched()
 
@@ -274,8 +274,8 @@ export function ScheduleView({
   const dayDoneCount = dayTasks.filter((t) => t.done).length
   const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
 
-  const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll)
-  const unlockAllCrashDays = Boolean(entitlement?.testUnlockAll)
+  const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
+  const unlockAllCrashDays = false
   // Crash course items on a day that has not unlocked yet cannot be ticked off: the class
   // has not happened. Same rule the "Start class" button uses.
   const selectedDayLocked =
@@ -460,9 +460,9 @@ export function ScheduleView({
                       ccDay?.type === 'holiday'
                         ? ccDay.holidayTitle
                         : ccDay?.type === 'mock'
-                        ? `3-hr final mock · ${ccDay.mockScope}`
+                        ? `Final weekly mock test · ${ccDay.mockScope}`
                         : ccDay?.type === 'sunday_practice'
-                        ? `Sunday practice (no time limit) · ${ccDay.mockScope}`
+                        ? `Weekly combined test · ${ccDay.mockScope}`
                         : tasks.map((t) => t.title.replace(/^([A-Za-z]+)\s–\s/, '$1: ')).join(' · ')
                     return (
                       <li key={cell.iso}>
@@ -788,7 +788,7 @@ export function ScheduleView({
             {(crashClassTasks.length > 0 || crashQuestionAndMockTasks.length > 0) && (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {crashClassTasks.length > 0 && (
-                  <div className="space-y-3 lg:col-span-7">
+                  <div className={`space-y-3 ${crashQuestionAndMockTasks.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
                     <h3 className="text-base font-semibold text-ink-primary">
                       Scheduled classes ({crashClassTasks.filter((t) => t.done).length}/{crashClassTasks.length} done)
                     </h3>
@@ -887,16 +887,16 @@ export function ScheduleView({
                   <div className={`space-y-3 ${crashClassTasks.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
                     <h3 className="text-base font-semibold text-ink-primary">
                       {selectedCrashDay?.type === 'mock'
-                        ? `Sunday mock exam & review (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`
-                        : `Practice questions for this day (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`}
+                        ? `Sunday weekly mock test & review (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`
+                        : `Weekly combined test (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`}
                     </h3>
                     <ol className="space-y-3">
                       {crashQuestionAndMockTasks.map((t) => {
                         const isMock = t.kind === 'mock'
-                        const isExamPaper = isMock || t.id.includes('sunday-practice')
+                        const isExamPaper = isMock || t.id.includes('sunday-practice') || t.id.includes('weekly-test')
                         const targetHref = isExamPaper
                           ? `/dashboard/${userId}/exam/${encodeURIComponent(t.id)}`
-                          : `/dashboard/${userId}/practice?date=${selected}`
+                          : `/dashboard/${userId}/practice`
                         const dayUnlock = evaluateCrashDayUnlock({
                           dayNumber: selectedCrashDay?.dayNumber ?? 1,
                           date: selected,
@@ -1231,7 +1231,7 @@ function ExamDialog({
   const wasOpenRef = useRef(false)
   useEffect(() => {
     if (open && !wasOpenRef.current) {
-      setList(exams.length ? exams : [{ id: uid(), name: '', date: addDays(todayISO(), 30) }])
+      setList(exams.length ? exams : [{ id: uid(), name: '', date: addDays(todayIST(), 30) }])
       setOff(offDays)
     }
     wasOpenRef.current = open
@@ -1291,7 +1291,7 @@ function ExamListEditor({ list, setList }: { list: ExamEntry[]; setList: (l: Exa
       <button
         type="button"
         className={btnGhost}
-        onClick={() => setList([...list, { id: uid(), name: '', date: addDays(todayISO(), 30) }])}
+        onClick={() => setList([...list, { id: uid(), name: '', date: addDays(todayIST(), 30) }])}
       >
         <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
         Add exam
@@ -1362,7 +1362,7 @@ function AiPlanDialog({
   useEffect(() => {
     if (open && !wasOpenRef.current) {
       setStep(0)
-      setExams(initialExams.length ? initialExams : [{ id: uid(), name: 'Board exam', date: addDays(todayISO(), 30) }])
+      setExams(initialExams.length ? initialExams : [{ id: uid(), name: 'Board exam', date: addDays(todayIST(), 30) }])
       setOff(initialOffDays)
       setHours(initialDailyMinutes ? Math.max(0.5, Math.min(6, Math.round((initialDailyMinutes / 60) * 2) / 2)) : 1.5)
       setStartTime(initialStartTime || '07:30')
@@ -1404,7 +1404,7 @@ function AiPlanDialog({
           dailyMinutes,
           startTime,
           offDays: off,
-          today: todayISO(),
+          today: todayIST(),
         }),
       })
       const json = await res.json().catch(() => null)

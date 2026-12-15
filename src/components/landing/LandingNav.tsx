@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, X } from 'lucide-react'
 import { useAuthUserId } from '@/hooks/useAuthUserId'
 import { toAppUrl } from '@/lib/appUrls'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 
 export function LandingNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -94,9 +95,10 @@ export function LandingNav() {
           {/* Brand - Prestigious Instrument Serif Dimensional Wordmark */}
           <Link
             href="/"
-            className="group flex items-center gap-2 transition-opacity hover:opacity-85 select-none"
+            className="group flex items-center gap-2.5 transition-opacity hover:opacity-85 select-none"
             aria-label="Anaxly home"
           >
+            <AnaxlyLogoMark className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 transition-transform group-hover:scale-105" />
             <span
               className="font-serif text-[24px] sm:text-[27px] tracking-[-0.015em] text-ink-primary font-normal leading-none"
               style={{ filter: 'url(#aristotle-wordmark-filter)' }}
@@ -185,10 +187,11 @@ export function LandingNav() {
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="font-serif text-[24px] tracking-tight text-ink-primary font-normal"
+              className="flex items-center gap-2.5 font-serif text-[24px] tracking-tight text-ink-primary font-normal"
               style={{ filter: 'url(#aristotle-wordmark-filter)' }}
             >
-              Anaxly
+              <AnaxlyLogoMark className="h-7 w-7 shrink-0" />
+              <span>Anaxly</span>
             </Link>
 
             <button

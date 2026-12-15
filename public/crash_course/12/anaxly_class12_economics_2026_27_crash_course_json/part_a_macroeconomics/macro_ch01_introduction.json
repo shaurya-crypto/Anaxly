@@ -1,0 +1,329 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Introduction",
+      "session_count": 2,
+      "ncert_pdf_filename": "leec101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-16",
+          "2026-12-17"
+        ],
+        "board_weightage_marks": 2,
+        "high_yield_tags": [
+          "Micro vs Macroeconomics",
+          "Great Depression 1929",
+          "Keynesian Theory 1936",
+          "Capitalist Economy Features",
+          "Four Macroeconomic Sectors"
+        ],
+        "summary_60s": [
+          "Macroeconomics analyses economy-wide aggregates (aggregate output, general price level, total employment) and cross-sector linkages, whereas microeconomics studies individual markets holding the rest of the economy unchanged.",
+          "Macroeconomics emerged as a distinct field after John Maynard Keynes published 'The General Theory of Employment, Interest and Money' (1936) in response to the Great Depression of 1929.",
+          "Between 1929 and 1933 in the USA, the unemployment rate surged from 3% to 25% and aggregate output dropped by nearly 33%, challenging the classical doctrine of automatic full employment.",
+          "A capitalist economy is defined by private ownership of productive means, market-oriented production, and exchange of labour services for a wage rate.",
+          "Four factor inputs earn four factor rewards: Land → Rent, Labour → Wages, Capital → Interest, Entrepreneurship → Profit; reinvested profits expanding capacity constitute investment expenditure.",
+          "An open economy comprises four macroeconomic sectors: Households, Firms, Government (State), and the External Sector (exports, imports, and cross-border capital flows)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Identify the landmark 1936 treatise by John Maynard Keynes that established macroeconomics as an independent discipline.",
+            "answer": "The General Theory of Employment, Interest and Money (1936).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m exact book title",
+              "0.5m correct publication year"
+            ]
+          },
+          {
+            "question": "Assertion (A): Classical economists assumed persistent involuntary unemployment could not exist. Reason (R): During 1929–1933 in the USA, unemployment rose from 3% to 25% while output fell by 33%.",
+            "answer": "Both (A) and (R) are true, but (R) is not the correct explanation of (A); instead, (R) empirically refuted (A).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m both statements true",
+              "0.5m non-explanatory relationship"
+            ]
+          },
+          {
+            "question": "Write the standard formula for calculating the Unemployment Rate.",
+            "answer": "Unemployment Rate = (Jobless persons actively seeking work ÷ Total persons working or actively seeking work) × 100.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m numerator",
+              "0.5m denominator"
+            ]
+          },
+          {
+            "question": "What term denotes expenditure by producers on new machines or factory buildings that expands productive capacity?",
+            "answer": "Investment expenditure.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact economic term"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1.1 Emergence of Macroeconomics",
+          "description": "Contrasts individual-market microeconomics with aggregate-level macroeconomics and explains why public bodies like the State and RBI pursue economy-wide goals. Traces the collapse of classical full-employment beliefs during the 1929 Great Depression and the rise of Keynesian economics in 1936.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Microeconomics vs Macroeconomics Scope and Agents",
+            "Co-movement of Output, Prices, and Employment",
+            "Classical Tradition of Full Capacity and Employment",
+            "Great Depression (1929–1933) and Keynes (1936)"
+          ],
+          "subtopics": [
+            "Individual economic agents vs macroeconomic decision-makers (State, RBI, SEBI)",
+            "Representative commodity simplification and its limits",
+            "Pre-Keynesian classical assumptions",
+            "Empirical shock of 1929–1933 and birth of macroeconomics"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Macroeconomics",
+              "definition": "The branch of economics examining economy-wide aggregate variables (output, general price level, aggregate employment) and inter-sectoral relationships.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Economic Agents",
+              "definition": "Individuals or institutions (consumers, firms, government, banks) that take economic decisions on consumption, production, spending, taxation, or credit.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Unemployment Rate",
+              "definition": "The ratio of persons not working and actively looking for jobs to the total labour force (those working plus those looking for jobs), expressed as a percentage.",
+              "si_units": "%"
+            }
+          ],
+          "common_misconceptions": [
+            "Claiming microeconomics studies small businesses while macroeconomics studies big corporations; even a giant corporation is a micro agent maximising shareholder profit.",
+            "Mixing up the start of the Great Depression (1929) with the publication of Keynes's General Theory (1936).",
+            "Counting discouraged non-job-seekers inside the unemployment rate numerator."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.1",
+              "problem": "Contrast microeconomics and macroeconomics across scope, decision-making agents, core variables, and underlying assumptions.",
+              "given": "Introductory economic framework comparing micro-level and macro-level analysis.",
+              "formula": "4-Point Comparative Framework: Scope, Agents, Variables, Assumption",
+              "substitution": "Scope: individual markets vs entire economy; Agents: consumers/firms (private welfare/profit) vs State/RBI/SEBI (social welfare); Variables: single product price/output vs GDP/general price level/aggregate employment; Assumption: rest of economy constant vs inter-sectoral interdependence.",
+              "calculation": "Step 1: Define microeconomics as partial analysis of single markets driven by individual self-interest. Step 2: Define macroeconomics as holistic analysis of aggregate variables driven by public welfare goals. Step 3: Highlight why market failure and social goals require macroeconomic intervention.",
+              "finalAnswer": "Microeconomics studies individual buyers, sellers, and single markets holding other sectors constant, whereas macroeconomics studies aggregate output, price levels, employment, and cross-sector linkages guided by public policy institutions.",
+              "unit": "Conceptual comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-column comparison table: Basis (Scope, Key Agents, Core Variables, Core Assumption) comparing Microeconomics vs Macroeconomics."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.4",
+              "problem": "Summarise the causes, quantitative severity in the USA, and theoretical significance of the Great Depression of 1929.",
+              "given": "Period: 1929–1933; US unemployment jump: 3% → 25%; US aggregate output contraction: −33%.",
+              "formula": "Macroeconomic Contraction Chain: Low Aggregate Demand → Idle Capacity → Mass Job Losses → Rejection of Classical Self-Correction",
+              "substitution": "Change in US unemployment = 25% − 3% = +22 percentage points; Change in US real output = −33%.",
+              "calculation": "Step 1: Identify the trigger period (1929–1933) across North America, Europe, and linked global economies. Step 2: Cite the quantitative shock: US unemployment surged from 3% to 25% and output declined by roughly 33%. Step 3: Explain the theoretical turning point: prolonged unemployment disproved classical full-employment doctrine and inspired Keynes's 1936 General Theory.",
+              "finalAnswer": "The Great Depression (1929–1933) featured collapsed demand, idle factories, a jump in US unemployment from 3% to 25%, and a 33% output fall, overturning classical theory and establishing Keynesian macroeconomics.",
+              "unit": "Analytical response",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    36
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      25
+                    ],
+                    [
+                      3,
+                      33
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 3,
+                      "label": "US Unemp 1929 (3%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 25,
+                      "label": "US Unemp 1933 (25%)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 33,
+                      "label": "US Output Drop (33%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart comparing 1929 US unemployment (3%), 1933 US unemployment (25%), and aggregate output contraction (33%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do output, general prices, and employment across different industries tend to move together?",
+            "How do the objectives of macroeconomic players like the RBI differ from those of a private corporation?",
+            "Why did the Great Depression refute the classical claim that factories automatically run at full capacity?",
+            "If 80 million people are employed and 20 million are jobless while actively seeking work, compute the unemployment rate."
+          ],
+          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "1.2 Context of the Present Book of Macroeconomics",
+          "description": "Defines the institutional features of a capitalist economy and contrasts them with family-labour peasant farms and communal tribal economies. Maps the economic functions of the four macroeconomic sectors: households, firms, government, and the external sector.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Defining Features of a Capitalist Economy",
+            "Factors of Production, Revenue, Profit & Investment Expenditure",
+            "Capitalist Firms vs Peasant and Tribal Societies",
+            "Four Macroeconomic Sectors (Households, Firms, Government, External)"
+          ],
+          "subtopics": [
+            "Private ownership, market-sale production, and wage labour",
+            "Factor incomes: rent, wages, interest, and profit",
+            "Economic role of the State and Households",
+            "External sector: exports, imports, and international capital flows"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Capitalist Economy",
+              "definition": "An economic system characterised by private ownership of productive assets, production meant for market sale, and hiring of wage labour at a wage rate.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Investment Expenditure",
+              "definition": "Spending by producers (often funded from profits) on new machinery, equipment, or factory buildings that increases future productive capacity.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "External Sector",
+              "definition": "The sector capturing economic interactions with the rest of the world through exports, imports, and inflows or outflows of foreign capital.",
+              "si_units": "₹ or foreign currency"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating the external sector as exports and imports only while omitting international capital inflows and outflows.",
+            "Equating firm revenue with profit; profit is the residual left after paying rent, wages, and interest.",
+            "Assuming all developing-country agriculture operates on pure capitalist wage-labour lines."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.2",
+              "problem": "Outline the core defining characteristics of a capitalist economy and note why peasant and tribal economies differ from it.",
+              "given": "Institutional criteria of capitalist enterprises vs non-capitalist production units.",
+              "formula": "Capitalism = Private Ownership + Market-Oriented Output + Wage Labour + Entrepreneurial Risk & Reinvestment",
+              "substitution": "1. Private ownership of means of production. 2. Production intended for sale in markets. 3. Sale/purchase of labour against a wage rate. 4. Profit-driven risk-taking and capital accumulation.",
+              "calculation": "Step 1: List the three institutional features of capitalism clearly. Step 2: Explain how entrepreneurs pay rent, wages, and interest out of revenue and reinvest residual profits. Step 3: Contrast with peasant households (family labour, self-consumption) and tribal societies (communal land ownership).",
+              "finalAnswer": "A capitalist economy exhibits private ownership of means of production, market-oriented production, wage labour, and profit-seeking entrepreneurs, unlike peasant farms using family labour for self-consumption or tribal communities holding land collectively.",
+              "unit": "Conceptual analysis",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Entrepreneur hires Land (Rent), Labour (Wages), Capital (Interest) → Market Sale → Revenue → Profit → Investment Expenditure (Capacity Expansion)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.3",
+              "problem": "Describe the four major sectors of an economy from a macroeconomic standpoint.",
+              "given": "Four-sector macroeconomic classification: Households, Firms, Government, External Sector.",
+              "formula": "Macroeconomy = Households + Firms + Government (State) + External Sector",
+              "substitution": "Households: consumption, saving, tax payment, factor supply; Firms: hiring factors, output production, profit earning, investment; Government: law enforcement, taxation, public infrastructure/education/health, public production; External Sector: exports, imports, capital inflows/outflows.",
+              "calculation": "Step 1: Name all four sectors distinctly. Step 2: State each sector's primary income/expenditure role. Step 3: Highlight how the external sector adds both trade flows and cross-border capital flows.",
+              "finalAnswer": "The four macroeconomic sectors are Households (consumers and factor owners), Firms (production and investment units), Government (regulator, tax collector, and public goods provider), and the External Sector (exports, imports, and foreign capital flows).",
+              "unit": "4-sector classification",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Hub-and-spoke diagram linking Households, Firms, Government, and External Sector with labelled bidirectional economic flows."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does firm revenue differ from entrepreneurial profit?",
+            "Why are tribal and subsistence peasant societies outside the strict definition of a capitalist economy?",
+            "Besides merchandise trade, what third linkage connects the domestic economy to the external sector?",
+            "What economic functions does the State perform beyond maintaining law and order?"
+          ],
+          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors."
+        }
+      ]
+    }
+  ]
+}

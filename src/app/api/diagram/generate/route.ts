@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkAndRecordPayloadAbuse } from '@/lib/abuseAndSessionLimits'
 import { generateOrRefineDiagramWithTier2 } from '@/services/tier2DiagramRefiner'
 import {
   findMatchingSvgInVectorDb,
@@ -14,6 +15,9 @@ import { createAdminClient } from '@/utils/supabase/admin'
 import { createClient } from '@/utils/supabase/server'
 import { isRequestAuthorizedAdmin } from '@/lib/adminAuth'
 import { getCachedSyllabusModule, invalidateModuleCache } from '@/lib/cache/dataCache'
+
+export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 // In-memory LRU cache and concurrent single-flight dedupe for generated SVGs
 const svgCache = new Map<
@@ -41,25 +45,41 @@ const inFlightGenerations = new Map<string, Promise<any>>()
 export async function POST(req: Request) {
   try {
     const isAdmin = await isRequestAuthorizedAdmin(req)
+    let authedUserId: string | null = null
     if (!isAdmin) {
       const supabase = await createClient()
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
       }
+      authedUserId = user.id
     }
 
-    const ip = getClientIp(req)
-    const ipLimit = checkRateLimit({
-      key: `diagram_ip:${ip}`,
-      maxRequests: 60,
-      windowMs: 60 * 1000,
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'diagram_generate',
+      userId: authedUserId,
+      ipLimit: isAdmin ? 120 : 40,
+      userLimit: isAdmin ? undefined : 20,
+      windowSeconds: 60,
+      errorMessage: 'Too many diagram requests. Please wait a moment.',
     })
-    if (!ipLimit.success) {
-      return NextResponse.json({ error: 'Too many diagram requests. Please wait a moment.' }, { status: 429 })
-    }
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
+    if (authedUserId && !isAdmin) {
+      const abuseGuard = await checkAndRecordPayloadAbuse({
+        userId: authedUserId,
+        text: [body?.title, body?.prompt, body?.questionContext, body?.whatToMake, body?.refinementPrompt]
+          .filter(Boolean)
+          .join('\n'),
+        source: 'diagram-generate',
+        moduleId: typeof body?.moduleId === 'string' ? body.moduleId : null,
+      })
+      if (!abuseGuard.allowed) {
+        return NextResponse.json({ error: abuseGuard.message, code: abuseGuard.reason }, { status: abuseGuard.status })
+      }
+    }
     let {
       title: rawTitle = '',
       domain = '',

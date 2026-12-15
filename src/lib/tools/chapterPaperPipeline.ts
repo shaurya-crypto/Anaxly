@@ -1,23 +1,20 @@
 import crypto from 'node:crypto'
-import { createPartFromUri, GoogleGenAI, Type } from '@google/genai'
+import { GoogleGenAI, Type } from '@google/genai'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import { resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import { findChapterPdfCandidate } from '@/lib/localPdfFinder'
 import {
-  findChapterPdfCandidate,
-  loadChapterPdfBuffer,
-  type ChapterPdfCandidate,
-} from '@/lib/localPdfFinder'
+  CONTEXT_CACHE_MODEL,
+  generateWithCachedChapterPdf,
+  getOrCreateChapterPdfContext,
+  type ChapterPdfContextResult,
+} from '@/lib/gemini/ncertPdfCache'
 
 export const PRACTICE_PAPER_MODEL_CASCADE = [
+  CONTEXT_CACHE_MODEL,
   'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
   'gemini-2.5-flash-lite',
-  'gemini-2.5-flash',
 ]
-
-const FILES_API_REFRESH_MS = 46 * 60 * 60 * 1000 // Refresh before 48h Gemini Files API expiration
-const CACHE_BUFFER_MS = 10 * 60 * 1000
-const MIN_CONTEXT_CACHE_TOKENS = 32768
 
 const CBSE_PDF_SYSTEM_INSTRUCTION = `Senior CBSE Board Exam paper setter. Return ONLY valid compact JSON matching schema.
 RULES:
@@ -129,140 +126,8 @@ function hashQuestion(chapterKey: string, qText: string): string {
   return crypto.createHash('sha256').update(norm).digest('hex').slice(0, 32)
 }
 
-async function sleep(ms: number) {
-  return new Promise((r) => setTimeout(r, ms))
-}
-
 /**
- * Stage 1: Ensure CBSE PDF is registered in DB, uploaded to Gemini Files API (<46h TTL),
- * and optionally wrapped in an explicit Gemini Context Cache when >= 32,768 tokens.
- */
-async function ensureChapterPdfContext(
-  ai: GoogleGenAI,
-  candidate: ChapterPdfCandidate
-): Promise<{
-  fileUri: string | null
-  cacheName: string | null
-  cacheHit: boolean
-}> {
-  const admin = createAdminClient()
-  const now = Date.now()
-
-  const { data: existing } = await admin
-    .from('cbse_chapter_pdf_registry')
-    .select('*')
-    .eq('chapter_key', candidate.chapterKey)
-    .maybeSingle()
-
-  let fileUri: string | null = existing?.file_uri || null
-  let geminiFileName: string | null = existing?.gemini_file_name || null
-  let uploadedAtMs = existing?.uploaded_at ? new Date(existing.uploaded_at).getTime() : 0
-  let cacheName: string | null = existing?.cache_name || null
-  let cacheExpiresMs = existing?.cache_expires_at
-    ? new Date(existing.cache_expires_at).getTime()
-    : 0
-  let tokenCount: number | null = existing?.token_count ?? null
-
-  const fileFresh = Boolean(fileUri && uploadedAtMs && now - uploadedAtMs < FILES_API_REFRESH_MS)
-  const cacheFresh = Boolean(cacheName && cacheExpiresMs && cacheExpiresMs - now > CACHE_BUFFER_MS)
-
-  if (fileFresh && cacheFresh) {
-    return { fileUri, cacheName, cacheHit: true }
-  }
-
-  // Upload PDF to Gemini Files API if missing or expired
-  if (!fileFresh) {
-    const pdfBuf = await loadChapterPdfBuffer(candidate)
-    if (!pdfBuf) {
-      return { fileUri: null, cacheName: null, cacheHit: false }
-    }
-
-    const blob = new Blob([new Uint8Array(pdfBuf)], { type: 'application/pdf' })
-    const uploaded = await ai.files.upload({
-      file: blob,
-      config: {
-        mimeType: 'application/pdf',
-        displayName: `${candidate.classLevel} ${candidate.subject} - ${candidate.chapterTitle}`.slice(
-          0,
-          120
-        ),
-      },
-    })
-
-    fileUri = uploaded.uri || null
-    geminiFileName = uploaded.name || null
-    uploadedAtMs = Date.now()
-
-    if (geminiFileName) {
-      for (let i = 0; i < 8; i++) {
-        const info = await ai.files.get({ name: geminiFileName }).catch(() => null)
-        if (!info || info.state !== 'PROCESSING') {
-          if (info?.uri) fileUri = info.uri
-          break
-        }
-        await sleep(1200)
-      }
-    }
-
-    cacheName = null
-    cacheExpiresMs = 0
-  }
-
-  // Count tokens and create explicit Gemini Context Cache when large enough (>= 32,768 tokens)
-  if (fileUri && !cacheFresh) {
-    try {
-      const pdfPart = createPartFromUri(fileUri, 'application/pdf')
-      if (tokenCount == null) {
-        const counted = await ai.models.countTokens({
-          model: PRACTICE_PAPER_MODEL_CASCADE[0],
-          contents: [pdfPart],
-        })
-        tokenCount = counted.totalTokens ?? null
-      }
-
-      if (tokenCount && tokenCount >= MIN_CONTEXT_CACHE_TOKENS) {
-        const createdCache = await ai.caches.create({
-          model: PRACTICE_PAPER_MODEL_CASCADE[0],
-          config: {
-            contents: [pdfPart],
-            systemInstruction: CBSE_PDF_SYSTEM_INSTRUCTION,
-            ttl: '172800s', // 48 hours
-            displayName: candidate.chapterKey.slice(0, 120),
-          },
-        })
-        if (createdCache?.name) {
-          cacheName = createdCache.name
-          cacheExpiresMs = Date.now() + 47 * 60 * 60 * 1000
-        }
-      }
-    } catch (cacheErr) {
-      console.warn('[PracticePaperPipeline] Context Cache skipped:', cacheErr)
-    }
-  }
-
-  await admin.from('cbse_chapter_pdf_registry').upsert(
-    {
-      chapter_key: candidate.chapterKey,
-      class_level: candidate.classLevel,
-      subject: candidate.subject,
-      chapter_title: candidate.chapterTitle,
-      local_pdf_path: candidate.publicRelPath || candidate.filename,
-      file_uri: fileUri,
-      gemini_file_name: geminiFileName,
-      uploaded_at: uploadedAtMs ? new Date(uploadedAtMs).toISOString() : null,
-      cache_name: cacheName,
-      cache_expires_at: cacheExpiresMs ? new Date(cacheExpiresMs).toISOString() : null,
-      token_count: tokenCount,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: 'chapter_key' }
-  )
-
-  return { fileUri, cacheName, cacheHit: fileFresh }
-}
-
-/**
- * Stage 2: Structured Output generation strictly grounded in the CBSE/NCERT PDF.
+ * Stage 2: Structured Output generation strictly grounded in the cached CBSE/NCERT PDF.
  * Caps each request to <= 8 questions with concise topper fields so output never truncates.
  */
 async function generateChapterQuestionsBatch(params: {
@@ -277,8 +142,7 @@ async function generateChapterQuestionsBatch(params: {
   targetMarks?: number
   focusTopic?: string
   batchSeedLabel?: string
-  fileUri: string | null
-  cacheName: string | null
+  pdfContext: ChapterPdfContextResult | null
   fallbackContextText?: string
 }): Promise<GeneratedBankQuestion[]> {
   const {
@@ -293,8 +157,7 @@ async function generateChapterQuestionsBatch(params: {
     targetMarks,
     focusTopic,
     batchSeedLabel,
-    fileUri,
-    cacheName,
+    pdfContext,
     fallbackContextText,
   } = params
 
@@ -313,7 +176,7 @@ async function generateChapterQuestionsBatch(params: {
     `Mix: ${patternDirective}`,
     focusTopic ? `STUDENT CUSTOM FOCUS: ${focusTopic}` : '',
     `TOKEN EFFICIENCY: Keep question_text sharp, options=["A","B","C","D"] ONLY for MCQ/Assertion-Reason ([] for VSA/SA/LA/Case-Based), and concise topper steps in explanation.`,
-    fileUri
+    pdfContext?.fileUri
       ? `Ground strictly in the attached NCERT/CBSE PDF chapter; cite page_reference cleanly (e.g. "p. 14, Ex 1.2 Q3").`
       : `Ground strictly in these chapter syllabus notes:\n${(fallbackContextText || '').slice(0, 4500)}`,
   ]
@@ -330,42 +193,16 @@ async function generateChapterQuestionsBatch(params: {
       }
     })
 
-  // Fast path: use explicit Gemini Context Cache if available (no systemInstruction in config)
-  if (cacheName) {
-    try {
-      const resp = await ai.models.generateContent({
-        model: PRACTICE_PAPER_MODEL_CASCADE[0],
-        contents: prompt,
-        config: {
-          cachedContent: cacheName,
-          responseMimeType: 'application/json',
-          responseSchema: QUESTION_BATCH_RESPONSE_SCHEMA,
-          temperature: 0.35,
-          maxOutputTokens: 16384,
-        },
-      })
-      const text = resp.text || ''
-      const parsed = resilientJsonParse<any>(text, 'practice-paper-cached')
-      if (Array.isArray(parsed?.questions) && parsed.questions.length > 0) {
-        return normalizeRawQuestions(parsed.questions)
-      }
-    } catch (err) {
-      console.warn('[PracticePaperPipeline] Cached generation failed, falling back to fileUri:', err)
-    }
-  }
-
-  const contents: any[] = fileUri
-    ? [createPartFromUri(fileUri, 'application/pdf'), { text: prompt }]
-    : [{ text: prompt }]
-
-  const response = await resilientGenerateContent(ai, {
-    contents,
-    preferredModels: PRACTICE_PAPER_MODEL_CASCADE,
-    maxRounds: 2,
+  const response = await generateWithCachedChapterPdf({
+    ai,
+    chapterRef: { classLevel, subject, chapterTitle },
+    preResolvedCtx: pdfContext,
+    prompt,
+    taskSystemInstruction: CBSE_PDF_SYSTEM_INSTRUCTION,
+    preferredFallbackModels: PRACTICE_PAPER_MODEL_CASCADE,
     timeoutMs: 36000,
     label: 'practice-paper-stage2',
     config: {
-      systemInstruction: CBSE_PDF_SYSTEM_INSTRUCTION,
       responseMimeType: 'application/json',
       responseSchema: QUESTION_BATCH_RESPONSE_SCHEMA,
       temperature: 0.35,
@@ -555,7 +392,14 @@ export async function runChapterPracticePaperPipeline(
   } else {
     // Stage 1: Ensure chapter PDF is registered & cached in Gemini Files API / Context Cache
     const ai = new GoogleGenAI({ apiKey })
-    const pdfCtx = await ensureChapterPdfContext(ai, candidate)
+    const pdfCtx = await getOrCreateChapterPdfContext({
+      ai,
+      chapterRef: {
+        classLevel: input.classLevel,
+        subject: input.subject,
+        chapterTitle: input.chapterTitle,
+      },
+    })
     cacheHit = pdfCtx.cacheHit
     if (!pdfCtx.fileUri) {
       pdfSource = 'Syllabus & Crash Course Context'
@@ -588,8 +432,7 @@ export async function runChapterPracticePaperPipeline(
           targetMarks: input.targetMarks,
           focusTopic: input.focusTopic,
           batchSeedLabel: batchCounts.length > 1 ? `Part ${bIdx + 1} of ${batchCounts.length}` : undefined,
-          fileUri: pdfCtx.fileUri,
-          cacheName: pdfCtx.cacheName,
+          pdfContext: pdfCtx,
           fallbackContextText: input.fallbackContextText,
         })
       )

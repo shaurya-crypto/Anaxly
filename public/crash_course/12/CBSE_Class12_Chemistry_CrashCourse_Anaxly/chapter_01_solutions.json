@@ -1,0 +1,722 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Solutions",
+      "session_count": 4,
+      "ncert_pdf_filename": "lech101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Henry's Law & Applications",
+          "Raoult's Law & Ideal/Non-Ideal Solutions",
+          "Colligative Properties & Molar Mass",
+          "van't Hoff Factor & Abnormal Molar Mass",
+          "Azeotropes (Minimum & Maximum Boiling)",
+          "Osmotic Pressure & Reverse Osmosis"
+        ],
+        "summary_60s": [
+          "Temperature-independent concentration units: mass %, ppm, mole fraction (x), and molality (m); molarity (M) depends on temperature because volume changes with temperature.",
+          "Henry's Law: p = K_H × x; higher K_H means lower gas solubility at a given pressure, and K_H increases with temperature (aquatic life prefers cold water).",
+          "Raoult's Law for volatile liquids: p_total = p₁° + (p₂° − p₁°)x₂; positive deviation (Δ_mix H > 0, Δ_mix V > 0) gives minimum-boiling azeotropes (ethanol + water); negative deviation (Δ_mix H < 0, Δ_mix V < 0) gives maximum-boiling azeotropes (HNO₃ + water).",
+          "Four Colligative Properties depend only on solute particle count: (p₁° − p₁) ÷ p₁° = i × x₂; ΔT_b = i × K_b × m; ΔT_f = i × K_f × m; π = i × C × R × T.",
+          "Osmotic pressure is preferred for determining molar masses of polymers and proteins because measurements occur at room temperature and yield large measurable values even for dilute solutions.",
+          "van't Hoff factor i = Normal molar mass ÷ Abnormal molar mass = Observed colligative property ÷ Calculated colligative property; i > 1 for dissociation (α = (i − 1) ÷ (n − 1)) and i < 1 for association (α = (1 − i) ÷ (1 − 1 ÷ n))."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are aquatic species more comfortable in cold water than in warm water?",
+            "answer": "Henry's law constant K_H increases with rise in temperature, so solubility of dissolved O₂ in water decreases as temperature increases.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m K_H increases with temperature",
+              "0.5m O₂ solubility decreases in warm water"
+            ]
+          },
+          {
+            "question": "Which concentration term out of molarity and molality is preferred to express concentration at varying temperatures and why?",
+            "answer": "Molality is preferred because it depends on mass of solvent, which does not change with temperature, whereas molarity depends on volume of solution which varies with temperature.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Molality identified",
+              "0.5m Mass is temperature-independent while volume changes with temperature"
+            ]
+          },
+          {
+            "question": "What type of azeotrope is formed by a mixture of ethanol and water? State the sign of Δ_mix H for this mixture.",
+            "answer": "Minimum boiling azeotrope (positive deviation from Raoult's law); Δ_mix H > 0 (endothermic mixing).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Minimum boiling azeotrope",
+              "0.5m Δ_mix H > 0"
+            ]
+          },
+          {
+            "question": "Assertion (A): Benzoic acid dissolved in benzene shows a molar mass nearly double its formula mass. Reason (R): Benzoic acid undergoes dimerisation in benzene due to hydrogen bonding.",
+            "answer": "Both A and R are true and R is the correct explanation of A.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Both A and R true",
+              "0.5m R correctly explains A (i ≈ 0.5, M_obs ≈ 244 g mol⁻¹)"
+            ]
+          },
+          {
+            "question": "State the condition under which reverse osmosis occurs.",
+            "answer": "Reverse osmosis occurs when a pressure greater than the osmotic pressure (P > π) is applied on the solution side separated from pure solvent by a semipermeable membrane.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Applied pressure > osmotic pressure",
+              "0.5m Applied on solution side across semipermeable membrane"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "1.1–1.3 Types of Solutions, Concentration Terms & Henry's Law",
+          "description": "Builds concentration calculations from everyday mass percentages to molarity, molality, and mole fraction before linking gas solubility to pressure and temperature through Henry's Law. Equips students to handle board numericals with strict unit discipline and conceptual questions on bends, anoxia, and soda bottles.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Binary solution classification by physical state of solute and solvent (9 types)",
+            "Mass %, volume %, ppm, mole fraction (x), molarity (M), and molality (m)",
+            "Temperature dependence of molarity vs temperature independence of molality and mole fraction",
+            "Solubility of solids in liquids (Le Chatelier's principle for Δ_sol H)",
+            "Henry's Law (p = K_H × x), effect of temperature on K_H, and biological/industrial applications"
+          ],
+          "subtopics": [
+            "1.1 Types of Solutions",
+            "1.2 Expressing Concentration of Solutions",
+            "1.3 Solubility",
+            "1.3.1 Solubility of a Solid in a Liquid",
+            "1.3.2 Solubility of a Gas in a Liquid"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Molarity (M)",
+              "definition": "Number of moles of solute dissolved in one litre (or one cubic decimetre) of solution: M = Moles of solute ÷ Volume of solution in litre.",
+              "si_units": "mol L⁻¹ or mol dm⁻³"
+            },
+            {
+              "concept": "Molality (m)",
+              "definition": "Number of moles of the solute per kilogram (kg) of the solvent: m = Moles of solute ÷ Mass of solvent in kg.",
+              "si_units": "mol kg⁻¹"
+            },
+            {
+              "concept": "Henry's Law",
+              "definition": "At a constant temperature, the partial pressure of a gas in vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution: p = K_H × x, where K_H is Henry's law constant.",
+              "si_units": "bar or Pa (same unit as pressure p)"
+            }
+          ],
+          "common_misconceptions": [
+            "Using mass of solution instead of mass of solvent in the denominator of molality (m = n_solute ÷ mass of solvent in kg).",
+            "Forgetting to convert kbar to bar (1 kbar = 1000 bar) when applying p = K_H × x.",
+            "Thinking higher K_H means higher solubility — in reality, x = p ÷ K_H, so higher K_H means lower solubility."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 1.1",
+              "problem": "Calculate the mole fraction of ethylene glycol (C₂H₆O₂) in a solution containing 20% of C₂H₆O₂ by mass.",
+              "given": "Mass percentage of C₂H₆O₂ = 20% w/w. Assume total mass of solution = 100 g. Therefore, mass of C₂H₆O₂ (w₂) = 20 g; mass of H₂O (w₁) = 100 g − 20 g = 80 g.",
+              "formula": "Mole fraction of component A: x_A = n_A ÷ (n_A + n_B), where n = mass ÷ molar mass",
+              "substitution": "M(C₂H₆O₂) = (12 × 2) + (1 × 6) + (16 × 2) = 62 g mol⁻¹; M(H₂O) = 18 g mol⁻¹. n(C₂H₆O₂) = 20 ÷ 62; n(H₂O) = 80 ÷ 18.",
+              "calculation": "n(C₂H₆O₂) = 20 ÷ 62 = 0.322 mol. n(H₂O) = 80 ÷ 18 = 4.444 mol. Total moles = 0.322 + 4.444 = 4.766 mol. x(glycol) = 0.322 ÷ 4.766 = 0.068. x(water) = 1 − 0.068 = 0.932.",
+              "finalAnswer": "x(ethylene glycol) = 0.068; x(water) = 0.932",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table with columns: Component | Mass (g) | Molar Mass (g mol⁻¹) | Moles (mol) | Mole Fraction; rows for C₂H₆O₂ (20, 62, 0.322, 0.068) and H₂O (80, 18, 4.444, 0.932)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 1.3",
+              "problem": "Calculate molality of 2.5 g of ethanoic acid (CH₃COOH) in 75 g of benzene.",
+              "given": "Mass of ethanoic acid (w₂) = 2.5 g; Mass of benzene solvent (w₁) = 75 g = 75 ÷ 1000 kg = 0.075 kg.",
+              "formula": "Molality (m) = Moles of solute ÷ Mass of solvent in kg",
+              "substitution": "M(CH₃COOH) = (12 × 2) + (1 × 4) + (16 × 2) = 60 g mol⁻¹. n(CH₃COOH) = 2.5 g ÷ 60 g mol⁻¹. m = (2.5 ÷ 60) ÷ 0.075.",
+              "calculation": "n(CH₃COOH) = 2.5 ÷ 60 = 0.0417 mol. m = (0.0417 mol × 1000 g kg⁻¹) ÷ 75 g = 41.7 ÷ 75 = 0.556 mol kg⁻¹.",
+              "finalAnswer": "0.556",
+              "unit": "mol kg⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step horizontal flow: Mass of CH₃COOH (2.5 g) ÷ 60 → 0.0417 mol → Divide by 0.075 kg benzene → 0.556 mol kg⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 1.4",
+              "problem": "If N₂ gas is bubbled through water at 293 K, how many millimoles of N₂ gas would dissolve in 1 litre of water? Assume that N₂ exerts a partial pressure of 0.987 bar. Given that Henry's law constant for N₂ at 293 K is 76.48 kbar.",
+              "given": "p(N₂) = 0.987 bar; K_H = 76.48 kbar = 76.48 × 1000 bar = 76480 bar; Volume of water = 1 L ≈ 1000 g → n(H₂O) = 1000 ÷ 18 = 55.5 mol.",
+              "formula": "Henry's Law: p = K_H × x(N₂) and x(N₂) = n ÷ (n + 55.5) ≈ n ÷ 55.5 (since n ≪ 55.5)",
+              "substitution": "x(N₂) = 0.987 bar ÷ 76480 bar; n = x(N₂) × 55.5 mol",
+              "calculation": "x(N₂) = 0.987 ÷ 76480 = 1.29 × 10⁻⁵. n = 1.29 × 10⁻⁵ × 55.5 = 7.16 × 10⁻⁴ mol. Converting to millimoles: 7.16 × 10⁻⁴ mol × 1000 mmol mol⁻¹ = 0.716 mmol.",
+              "finalAnswer": "0.716",
+              "unit": "mmol",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    2e-05
+                  ],
+                  "range": [
+                    0,
+                    1.5
+                  ],
+                  "formulas": [
+                    "y = 76480 × x"
+                  ],
+                  "points": [
+                    [
+                      1.29e-05,
+                      0.987
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Linear Henry's law plot of partial pressure p (bar) on y-axis vs mole fraction x(N₂) on x-axis with slope K_H = 76480 bar and marked point (1.29 × 10⁻⁵, 0.987 bar)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 1.8",
+              "problem": "An antifreeze solution is prepared from 222.6 g of ethylene glycol (C₂H₆O₂) and 200 g of water. Calculate the molality of the solution. If the density of the solution is 1.072 g mL⁻¹, then what shall be the molarity of the solution?",
+              "given": "w₂ (C₂H₆O₂) = 222.6 g; M₂ = 62 g mol⁻¹; w₁ (H₂O) = 200 g = 0.200 kg; Total mass of solution = 222.6 + 200 = 422.6 g; density d = 1.072 g mL⁻¹.",
+              "formula": "m = n₂ ÷ w₁(kg); V(solution) = Total mass ÷ density; M = n₂ ÷ V(L)",
+              "substitution": "n₂ = 222.6 ÷ 62; m = n₂ ÷ 0.200; V = 422.6 ÷ 1.072 mL; M = n₂ ÷ (V ÷ 1000).",
+              "calculation": "n₂ = 222.6 ÷ 62 = 3.590 mol. Molality m = 3.590 ÷ 0.200 = 17.95 mol kg⁻¹. Volume of solution V = 422.6 ÷ 1.072 = 394.22 mL = 0.39422 L. Molarity M = 3.590 ÷ 0.39422 = 9.11 mol L⁻¹.",
+              "finalAnswer": "Molality = 17.95 mol kg⁻¹; Molarity = 9.11 mol L⁻¹",
+              "unit": "mol kg⁻¹ and mol L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table showing intermediate values: Moles of glycol = 3.590 mol, Mass of solvent = 0.200 kg, Total mass = 422.6 g, Volume = 0.3942 L, Molality = 17.95 m, Molarity = 9.11 M."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does scuba divers' breathing gas mixture get diluted with helium (11.7% He, 56.2% N₂, 32.1% O₂)?",
+            "If two gases A and B have K_H values 40.3 kbar and 1.67 kbar respectively in water at 298 K, which gas is more soluble at the same partial pressure?",
+            "Why does solubility of an endothermic solid dissolution increase when temperature is raised?",
+            "What is anoxia and how is it explained using Henry's law at high altitudes?",
+            "Why is 1 molar aqueous solution always more concentrated than 1 molal aqueous solution for solutes with density around 1 g mL⁻¹?"
+          ],
+          "success_criteria": "Student accurately computes mole fraction, molarity, molality, and Henry's law gas solubility with zero unit conversion errors and explains all three NCERT applications of Henry's law."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "1.4–1.5 Vapour Pressure of Liquid Solutions, Raoult's Law & Azeotropes",
+          "description": "Connects Raoult's law for volatile binary mixtures and non-volatile solutes with Dalton's law of partial pressures to predict liquid and vapour compositions. Differentiates ideal solutions from positive and negative non-ideal deviations and explains azeotropic behaviour.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Raoult's law for liquid-liquid solutions: p₁ = p₁°x₁, p₂ = p₂°x₂, p_total = p₁° + (p₂° − p₁°)x₂",
+            "Vapour phase composition using Dalton's law: yᵢ = pᵢ ÷ p_total (vapour is richer in the more volatile component)",
+            "Raoult's law as a special case of Henry's law (when K_H = p₁°)",
+            "Ideal solutions (Δ_mix H = 0, Δ_mix V = 0; A–B ≈ A–A, B–B) vs Non-ideal positive and negative deviations",
+            "Minimum boiling azeotropes (positive deviation) and maximum boiling azeotropes (negative deviation)"
+          ],
+          "subtopics": [
+            "1.4 Vapour Pressure of Liquid Solutions",
+            "1.4.1 Vapour Pressure of Liquid-Liquid Solutions",
+            "1.4.2 Raoult's Law as a Special Case of Henry's Law",
+            "1.4.3 Vapour Pressure of Solutions of Solids in Liquids",
+            "1.5 Ideal and Non-ideal Solutions",
+            "1.5.1 Ideal Solutions",
+            "1.5.2 Non-ideal Solutions"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Raoult's Law (Volatile Liquids)",
+              "definition": "For a solution of volatile liquids, the partial vapour pressure of each component of the solution is directly proportional to its mole fraction present in solution: p₁ = p₁° × x₁ and p₂ = p₂° × x₂.",
+              "si_units": "mm Hg, bar, or Pa"
+            },
+            {
+              "concept": "Ideal Solution",
+              "definition": "A solution which obeys Raoult's law over the entire range of concentration, having Δ_mix H = 0 and Δ_mix V = 0, because A–B intermolecular interactions are nearly equal to A–A and B–B interactions.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Azeotropes",
+              "definition": "Binary mixtures having the same composition in liquid and vapour phase and boiling at a constant temperature; their components cannot be separated by fractional distillation.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing mole fraction in liquid phase (xᵢ) with mole fraction in vapour phase (yᵢ) when asked for vapour composition.",
+            "Reversing the azeotrope type: positive deviation lowers boiling point (gives minimum-boiling azeotrope), while negative deviation raises boiling point (gives maximum-boiling azeotrope).",
+            "Assuming acetone + chloroform shows positive deviation — they form intermolecular H-bonds (C–H···O), causing stronger A–B attraction and negative deviation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 1.5",
+              "problem": "Vapour pressure of chloroform (CHCl₃) and dichloromethane (CH₂Cl₂) at 298 K are 200 mm Hg and 415 mm Hg respectively. (i) Calculate the vapour pressure of the solution prepared by mixing 25.5 g of CHCl₃ and 40 g of CH₂Cl₂ at 298 K and, (ii) mole fractions of each component in vapour phase.",
+              "given": "p°(CHCl₃) = 200 mm Hg; p°(CH₂Cl₂) = 415 mm Hg; w(CHCl₃) = 25.5 g; w(CH₂Cl₂) = 40 g; M(CH₂Cl₂) = 85 g mol⁻¹; M(CHCl₃) = 119.5 g mol⁻¹.",
+              "formula": "Raoult's Law: p_total = p₁° + (p₂° − p₁°)x₂; Dalton's Law: yᵢ = pᵢ ÷ p_total",
+              "substitution": "n(CH₂Cl₂) = 40 ÷ 85; n(CHCl₃) = 25.5 ÷ 119.5; p_total = 200 + (415 − 200) × x(CH₂Cl₂).",
+              "calculation": "n(CH₂Cl₂) = 40 ÷ 85 = 0.47 mol. n(CHCl₃) = 25.5 ÷ 119.5 = 0.213 mol. Total moles = 0.47 + 0.213 = 0.683 mol. x(CH₂Cl₂) = 0.47 ÷ 0.683 = 0.688; x(CHCl₃) = 1.00 − 0.688 = 0.312. (i) p_total = 200 + (215 × 0.688) = 200 + 147.9 = 347.9 mm Hg. (ii) p(CH₂Cl₂) = 0.688 × 415 = 285.5 mm Hg; p(CHCl₃) = 0.312 × 200 = 62.4 mm Hg. y(CH₂Cl₂) = 285.5 ÷ 347.9 = 0.82; y(CHCl₃) = 62.4 ÷ 347.9 = 0.18.",
+              "finalAnswer": "(i) p_total = 347.9 mm Hg; (ii) y(CH₂Cl₂) = 0.82, y(CHCl₃) = 0.18",
+              "unit": "mm Hg and dimensionless",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    1
+                  ],
+                  "range": [
+                    0,
+                    450
+                  ],
+                  "formulas": [
+                    "y = 415 × x",
+                    "y = 200 × (1 - x)",
+                    "y = 200 + 215 × x"
+                  ],
+                  "points": [
+                    [
+                      0.688,
+                      347.9
+                    ],
+                    [
+                      0.688,
+                      285.5
+                    ],
+                    [
+                      0.688,
+                      62.4
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Ideal Raoult's law diagram plotting p(CH₂Cl₂), p(CHCl₃), and p_total vs x(CH₂Cl₂) from 0 to 1, highlighting x = 0.688 with p_total = 347.9 mm Hg."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Exercise 1.38",
+              "problem": "Benzene and toluene form ideal solution over the entire range of composition. The vapour pressure of pure benzene and toluene at 300 K are 50.71 mm Hg and 32.06 mm Hg respectively. Calculate the mole fraction of benzene in vapour phase if 80 g of benzene is mixed with 100 g of toluene.",
+              "given": "p°(benzene) = 50.71 mm Hg; p°(toluene) = 32.06 mm Hg; w(C₆H₆) = 80 g, M(C₆H₆) = 78 g mol⁻¹; w(C₇H₈) = 100 g, M(C₇H₈) = 92 g mol⁻¹.",
+              "formula": "p_benzene = p°_benzene × x_benzene; p_total = p_benzene + p_toluene; y_benzene = p_benzene ÷ p_total",
+              "substitution": "n(benzene) = 80 ÷ 78; n(toluene) = 100 ÷ 92.",
+              "calculation": "n(benzene) = 80 ÷ 78 = 1.026 mol. n(toluene) = 100 ÷ 92 = 1.087 mol. Total moles = 1.026 + 1.087 = 2.113 mol. x(benzene) = 1.026 ÷ 2.113 = 0.486; x(toluene) = 1 − 0.486 = 0.514. p(benzene) = 50.71 × 0.486 = 24.65 mm Hg. p(toluene) = 32.06 × 0.514 = 16.48 mm Hg. p_total = 24.65 + 16.48 = 41.13 mm Hg. y(benzene) = 24.65 ÷ 41.13 = 0.60.",
+              "finalAnswer": "0.60",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table comparing liquid mole fraction (0.486 vs 0.514), partial pressure (24.65 vs 16.48 mm Hg), and vapour mole fraction (0.60 vs 0.40) for benzene and toluene."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the vapour phase always richer in the more volatile component in a binary liquid solution?",
+            "How does adding acetone to ethanol break hydrogen bonds and cause a positive deviation from Raoult's law?",
+            "Why does mixing chloroform and acetone release heat (Δ_mix H < 0)?",
+            "Can a 95% ethanol-water azeotropic mixture be separated into 100% pure ethanol by fractional distillation? Explain.",
+            "Under what condition does Henry's law become identical to Raoult's law?"
+          ],
+          "success_criteria": "Student sketches vapour pressure vs mole fraction diagrams for ideal, positive-deviation, and negative-deviation mixtures, identifies azeotrope types, and solves Raoult + Dalton numericals."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "1.6 Colligative Properties and Determination of Molar Mass",
+          "description": "Covers all four colligative properties — relative lowering of vapour pressure, boiling point elevation, freezing point depression, and osmotic pressure — along with molar mass determination formulas. Includes biological osmosis (isotonic, hypertonic, hypotonic) and desalination by reverse osmosis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Relative lowering of vapour pressure: (p₁° − p₁) ÷ p₁° = x₂ ≈ (w₂ × M₁) ÷ (M₂ × w₁)",
+            "Elevation of boiling point: ΔT_b = T_b − T_b° = K_b × m = (K_b × w₂ × 1000) ÷ (M₂ × w₁)",
+            "Depression of freezing point: ΔT_f = T_f° − T_f = K_f × m = (K_f × w₂ × 1000) ÷ (M₂ × w₁)",
+            "Osmotic pressure: π = C × R × T = (w₂ × R × T) ÷ (M₂ × V); advantage for macromolecules",
+            "Isotonic (0.9% w/v NaCl), hypertonic (cell shrinkage), hypotonic (cell swelling), and reverse osmosis"
+          ],
+          "subtopics": [
+            "1.6.1 Relative Lowering of Vapour Pressure",
+            "1.6.2 Elevation of Boiling Point",
+            "1.6.3 Depression of Freezing Point",
+            "1.6.4 Osmosis and Osmotic Pressure",
+            "1.6.5 Reverse Osmosis and Water Purification"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Colligative Properties",
+              "definition": "Properties of dilute solutions that depend only on the number of solute particles irrespective of their nature relative to the total number of particles present in the solution.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Molal Elevation Constant (K_b)",
+              "definition": "The elevation in boiling point produced when one mole of a non-volatile, non-electrolyte solute is dissolved in one kilogram of solvent.",
+              "si_units": "K kg mol⁻¹"
+            },
+            {
+              "concept": "Osmotic Pressure (π)",
+              "definition": "The extra hydrostatic pressure that must be applied to the solution side to just stop the flow of solvent molecules into the solution across a semipermeable membrane.",
+              "si_units": "Pa or bar or atm"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing ΔT_f = T_f − T_f° instead of T_f° − T_f, yielding a negative depression or wrong freezing point.",
+            "Using R = 8.314 J K⁻¹ mol⁻¹ with pressure in bar and volume in litres — use R = 0.083 L bar K⁻¹ mol⁻¹ for bar, or R = 0.0821 L atm K⁻¹ mol⁻¹ for atm.",
+            "Forgetting to convert volume from cm³ (mL) to litres in π = (w₂ × R × T) ÷ (M₂ × V)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Example 1.6",
+              "problem": "The vapour pressure of pure benzene at a certain temperature is 0.850 bar. A non-volatile, non-electrolyte solid weighing 0.5 g when added to 39.0 g of benzene (molar mass 78 g mol⁻¹). Vapour pressure of the solution, then, is 0.845 bar. What is the molar mass of the solid substance?",
+              "given": "p₁° = 0.850 bar; p₁ = 0.845 bar; w₂ = 0.5 g; w₁ = 39.0 g; M₁ = 78 g mol⁻¹.",
+              "formula": "Relative lowering of vapour pressure (dilute solution): (p₁° − p₁) ÷ p₁° = (w₂ × M₁) ÷ (M₂ × w₁)",
+              "substitution": "(0.850 − 0.845) ÷ 0.850 = (0.5 × 78) ÷ (M₂ × 39.0)",
+              "calculation": "0.005 ÷ 0.850 = 39.0 ÷ (39.0 × M₂) = 1 ÷ M₂. Therefore, M₂ = 0.850 ÷ 0.005 = 170 g mol⁻¹.",
+              "finalAnswer": "170",
+              "unit": "g mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Δp = 0.005 bar → Δp ÷ p₁° = 0.00588 → Equate to (0.5 × 78) ÷ (39 × M₂) → M₂ = 170 g mol⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Example 1.8",
+              "problem": "The boiling point of benzene is 353.23 K. When 1.80 g of a non-volatile solute was dissolved in 90 g of benzene, the boiling point is raised to 354.11 K. Calculate the molar mass of the solute. K_b for benzene is 2.53 K kg mol⁻¹.",
+              "given": "T_b° = 353.23 K; T_b = 354.11 K; w₂ = 1.80 g; w₁ = 90 g; K_b = 2.53 K kg mol⁻¹.",
+              "formula": "ΔT_b = T_b − T_b°; M₂ = (K_b × w₂ × 1000) ÷ (ΔT_b × w₁)",
+              "substitution": "ΔT_b = 354.11 − 353.23 = 0.88 K. M₂ = (2.53 × 1.80 × 1000) ÷ (0.88 × 90).",
+              "calculation": "Numerator = 2.53 × 1800 = 4554. Denominator = 0.88 × 90 = 79.2. M₂ = 4554 ÷ 79.2 = 57.5 ≈ 58 g mol⁻¹.",
+              "finalAnswer": "58",
+              "unit": "g mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Vapour pressure vs Temperature curves for pure benzene (reaches 1.013 bar at 353.23 K) and solution (reaches 1.013 bar at 354.11 K), with horizontal bracket labelled ΔT_b = 0.88 K."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 1.9",
+              "problem": "45 g of ethylene glycol (C₂H₆O₂) is mixed with 600 g of water. Calculate (a) the freezing point depression and (b) the freezing point of the solution.",
+              "given": "w₂ = 45 g; M₂(C₂H₆O₂) = 62 g mol⁻¹; w₁ = 600 g = 0.60 kg; K_f(water) = 1.86 K kg mol⁻¹; T_f°(water) = 273.15 K.",
+              "formula": "m = n₂ ÷ w₁(kg); ΔT_f = K_f × m; T_f = T_f° − ΔT_f",
+              "substitution": "n₂ = 45 ÷ 62; m = n₂ ÷ 0.60; ΔT_f = 1.86 × m.",
+              "calculation": "n₂ = 45 ÷ 62 = 0.7258 ≈ 0.73 mol. m = 0.73 ÷ 0.60 = 1.217 ≈ 1.2 mol kg⁻¹. (a) ΔT_f = 1.86 × 1.2 = 2.2 K. (b) T_f = 273.15 − 2.2 = 270.95 K.",
+              "finalAnswer": "(a) ΔT_f = 2.2 K; (b) T_f = 270.95 K",
+              "unit": "K",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Freezing point depression plot showing solid solvent, pure liquid water (intersection at 273.15 K), and glycol solution (intersection at 270.95 K) with ΔT_f = 2.2 K."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Example 1.11",
+              "problem": "200 cm³ of an aqueous solution of a protein contains 1.26 g of the protein. The osmotic pressure of such a solution at 300 K is found to be 2.57 × 10⁻³ bar. Calculate the molar mass of the protein.",
+              "given": "V = 200 cm³ = 0.200 L; w₂ = 1.26 g; T = 300 K; π = 2.57 × 10⁻³ bar; R = 0.083 L bar K⁻¹ mol⁻¹.",
+              "formula": "π = (w₂ × R × T) ÷ (M₂ × V) ⇒ M₂ = (w₂ × R × T) ÷ (π × V)",
+              "substitution": "M₂ = (1.26 × 0.083 × 300) ÷ (2.57 × 10⁻³ × 0.200)",
+              "calculation": "Numerator = 1.26 × 24.9 = 31.374. Denominator = 5.14 × 10⁻⁴. M₂ = 31.374 ÷ (5.14 × 10⁻⁴) = 61038.9 ≈ 61022 g mol⁻¹ (using R = 0.083 and NCERT rounding).",
+              "finalAnswer": "61022",
+              "unit": "g mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Osmometer U-tube with semipermeable membrane separating pure water and protein solution, showing applied pressure π = 2.57 × 10⁻³ bar on solution side."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does adding a non-volatile solute elevate the boiling point and depress the freezing point of a pure solvent?",
+            "Why is osmotic pressure preferred over boiling point elevation for determining the molar mass of proteins?",
+            "What happens to red blood cells if placed in a 1.5% (w/v) NaCl solution? Name the type of solution.",
+            "Why do people consuming excessive salty food suffer from edema (tissue swelling)?",
+            "Which semipermeable membrane material is commonly used in desalination plants for reverse osmosis?"
+          ],
+          "success_criteria": "Student derives and computes molar mass from all four colligative properties and explains osmosis, isotonicity, and reverse osmosis."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "1.7 Abnormal Molar Masses & van't Hoff Factor",
+          "description": "Resolves why electrolytes and associating solutes deviate from normal colligative predictions by introducing the van't Hoff factor (i). Trains students on high-weightage CBSE board numericals computing degree of association (α) and dissociation constant (K_a).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Abnormal molar mass: dissociation lowers observed molar mass (i > 1), association increases it (i < 1)",
+            "Three equivalent definitions of van't Hoff factor i (normal/abnormal M, observed/calculated colligative property, total moles after/before)",
+            "Modified colligative equations incorporating i",
+            "Degree of dissociation: i = 1 + (n − 1)α and acid dissociation constant K_a = (c × α²) ÷ (1 − α)",
+            "Degree of association (dimerisation n = 2): i = 1 − α ÷ 2"
+          ],
+          "subtopics": [
+            "1.7 Abnormal Molar Masses",
+            "van't Hoff Factor (i)",
+            "Modified Colligative Equations"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Abnormal Molar Mass",
+              "definition": "A molar mass determined from colligative properties that is either lower or higher than the expected or normal value due to dissociation or association of solute molecules in solution.",
+              "si_units": "g mol⁻¹"
+            },
+            {
+              "concept": "van't Hoff Factor (i)",
+              "definition": "The ratio of normal molar mass to abnormal molar mass, equivalently the ratio of observed colligative property to calculated colligative property, or total moles of particles after association/dissociation to moles before.",
+              "si_units": "dimensionless"
+            }
+          ],
+          "common_misconceptions": [
+            "Inverting the molar mass ratio: i = Normal M ÷ Abnormal M (NOT Abnormal ÷ Normal).",
+            "Using α = i − 1 for salts like CaCl₂ or K₂SO₄ where n = 3; correct relation is α = (i − 1) ÷ (n − 1).",
+            "Forgetting to include i in Exercise 1.40 when CaCl₂ (i = 2.47) is used in π = i × C × R × T."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 25,
+              "exact_heading": "Example 1.12",
+              "problem": "2 g of benzoic acid (C₆H₅COOH) dissolved in 25 g of benzene shows a depression in freezing point equal to 1.62 K. Molal depression constant for benzene is 4.9 K kg mol⁻¹. What is the percentage association of acid if it forms dimer in solution?",
+              "given": "w₂ = 2 g; w₁ = 25 g; ΔT_f = 1.62 K; K_f = 4.9 K kg mol⁻¹; Normal molar mass of C₆H₅COOH = 122 g mol⁻¹.",
+              "formula": "M₂(obs) = (K_f × w₂ × 1000) ÷ (ΔT_f × w₁); i = M_normal ÷ M_obs; for dimerisation 2A ⇌ A₂, i = 1 − x ÷ 2",
+              "substitution": "M₂(obs) = (4.9 × 2 × 1000) ÷ (1.62 × 25); i = 122 ÷ M₂(obs); 1 − x ÷ 2 = i.",
+              "calculation": "M₂(obs) = 9800 ÷ 40.5 = 241.98 g mol⁻¹. i = 122 ÷ 241.98 = 0.504. Therefore, x ÷ 2 = 1 − 0.504 = 0.496. x = 2 × 0.496 = 0.992. Percentage association = 0.992 × 100 = 99.2%.",
+              "finalAnswer": "99.2%",
+              "unit": "%",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Hydrogen-bonded cyclic dimer of two C₆H₅COOH molecules in benzene showing 2 C₆H₅COOH ⇌ (C₆H₅COOH)₂ with equilibrium moles (1 − x) and x ÷ 2."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 26,
+              "exact_heading": "Example 1.13",
+              "problem": "0.6 mL of acetic acid (CH₃COOH), having density 1.06 g mL⁻¹, is dissolved in 1 litre of water. The depression in freezing point observed for this strength of acid was 0.0205°C. Calculate the van't Hoff factor and the dissociation constant of acid.",
+              "given": "V(acid) = 0.6 mL; d = 1.06 g mL⁻¹; M(CH₃COOH) = 60 g mol⁻¹; V(water) = 1 L = 1000 g = 1 kg; ΔT_f(obs) = 0.0205 K; K_f(water) = 1.86 K kg mol⁻¹.",
+              "formula": "m = n ÷ w₁(kg); ΔT_f(calc) = K_f × m; i = ΔT_f(obs) ÷ ΔT_f(calc); x = i − 1; K_a = (c × x²) ÷ (1 − x)",
+              "substitution": "mass of acid = 0.6 × 1.06 = 0.636 g; n = 0.636 ÷ 60; ΔT_f(calc) = 1.86 × m.",
+              "calculation": "n = 0.636 ÷ 60 = 0.0106 mol. Molality m = 0.0106 ÷ 1 = 0.0106 mol kg⁻¹. ΔT_f(calc) = 1.86 × 0.0106 = 0.0197 K. i = 0.0205 ÷ 0.0197 = 1.041. Degree of dissociation x = 1.041 − 1.000 = 0.041. K_a = (0.0106 × 0.041 × 0.041) ÷ (1 − 0.041) = (1.7819 × 10⁻⁵) ÷ 0.959 = 1.86 × 10⁻⁵.",
+              "finalAnswer": "i = 1.041; K_a = 1.86 × 10⁻⁵",
+              "unit": "dimensionless and mol L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "ICE equilibrium table for CH₃COOH ⇌ H⁺ + CH₃COO⁻ showing initial moles n, equilibrium moles n(1 − x), nx, nx, and total moles n(1 + x)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Exercise 1.40",
+              "problem": "Determine the amount of CaCl₂ (i = 2.47) dissolved in 2.5 litre of water such that its osmotic pressure is 0.75 atm at 27°C.",
+              "given": "i = 2.47; V = 2.5 L; π = 0.75 atm; T = 27 + 273 = 300 K; R = 0.0821 L atm K⁻¹ mol⁻¹; M(CaCl₂) = 40 + (2 × 35.5) = 111 g mol⁻¹.",
+              "formula": "π = i × (w₂ ÷ M₂) × (R × T ÷ V) ⇒ w₂ = (π × V × M₂) ÷ (i × R × T)",
+              "substitution": "w₂ = (0.75 × 2.5 × 111) ÷ (2.47 × 0.0821 × 300)",
+              "calculation": "Numerator = 0.75 × 2.5 × 111 = 208.125. Denominator = 2.47 × 24.63 = 60.8361. w₂ = 208.125 ÷ 60.8361 = 3.42 g.",
+              "finalAnswer": "3.42",
+              "unit": "g",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Step flow: Convert 27°C → 300 K → Compute M(CaCl₂) = 111 g mol⁻¹ → Rearrange πV = i(w₂ ÷ M₂)RT → w₂ = 3.42 g."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What is the theoretical van't Hoff factor i for complete dissociation of K₂SO₄, Al₂(SO₄)₃, and MgSO₄?",
+            "Why is the experimental value of i for 0.1 m NaCl (1.87) slightly less than 2.00, while at 0.001 m it approaches 1.97?",
+            "Between 0.1 M urea, 0.1 M NaCl, and 0.1 M BaCl₂, which aqueous solution has the lowest freezing point and why?",
+            "Why does acetic acid give i ≈ 0.5 in benzene but i > 1 in water?"
+          ],
+          "success_criteria": "Student computes i, α, K_a, and abnormal molar masses for both dissociating electrolytes and associating carboxylic acids."
+        }
+      ]
+    }
+  ]
+}

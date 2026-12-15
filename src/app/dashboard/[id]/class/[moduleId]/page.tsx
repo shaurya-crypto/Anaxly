@@ -63,6 +63,7 @@ import {
   StudentProfilePromptContext,
   ToolArtifactPromptContext,
 } from '@/lib/livePromptModes'
+import { isMermaidSyntax } from '@/lib/mermaidRenderer'
 import { getPersistedToolArtifact, listPersistedToolArtifacts, savePersistedToolArtifact } from '@/lib/tools/toolsCatalog'
 import { renderSketchToDataUrl, SketchPadArtifactPayload } from '@/lib/tools/sketchPadRenderer'
 import { dispatchTokenBalanceSync, LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN } from '@/lib/tokens/tokenPricing'
@@ -738,28 +739,46 @@ function buildConceptMicroDossiers(
       matchedCv.interactive_math_formula !== 'linear' &&
       matchedCv.interactive_math_formula.trim() !== 'x'
     )
+    const preferredTool = String(matchedCv?.preferred_tool || '').trim()
+    const isTable = Boolean(matchedCv && (matchedCv.diagram_type === 'draw_table' || preferredTool === 'draw_table'))
     const isGraph = Boolean(matchedCv && hasValidMathFormula && isLegitGraph)
-    const isFlowchart = Boolean(matchedCv && matchedCv.diagram_type === 'draw_flowchart')
-    const isImage = Boolean(matchedCv && (matchedCv.diagram_type === 'image' || matchedCv.image_url || matchedCv.image_search_query))
+    const isFlowchart = Boolean(
+      matchedCv &&
+      (matchedCv.diagram_type === 'draw_flowchart' ||
+        preferredTool === 'draw_flowchart' ||
+        (matchedCv.what_to_make && isMermaidSyntax(matchedCv.what_to_make)))
+    )
+    const isImage = Boolean(
+      matchedCv &&
+      !isFlowchart &&
+      !isTable &&
+      !isGraph &&
+      (matchedCv.diagram_type === 'image' ||
+        preferredTool === 'render_svg_diagram' ||
+        matchedCv.image_url ||
+        matchedCv.image_search_query)
+    )
 
     let visualDirective = ''
-    if (matchedCv && (hasExistingSvg || isGraph || isFlowchart || isImage)) {
+    if (matchedCv && (hasExistingSvg || isGraph || isFlowchart || isTable || isImage)) {
       const isAnim = matchedCv.visual_type === 'animation' || /wave|current|flow|circuit|motion/i.test(matchedCv.diagram_title || '')
       const imgUrl = matchedCv.image_url || ''
       const searchQuery = matchedCv.image_search_query || matchedCv.diagram_title || conceptName
       const actionCue = isGraph && matchedCv.interactive_math_formula
         ? `plot_mathematical_graph(formula="${matchedCv.interactive_math_formula}", title="${matchedCv.diagram_title || conceptName}")`
+        : isTable
+        ? `write_chalkboard(action="draw_table", content="${(matchedCv.what_to_make || conceptName).slice(0, 220)}")`
         : isFlowchart
         ? `write_chalkboard(action="draw_flowchart", content="${matchedCv.what_to_make || conceptName}")`
         : isImage
         ? (imgUrl
             ? `write_chalkboard(action="draw_image", content="${imgUrl} | ${matchedCv.diagram_title || conceptName} | ${(matchedCv.what_to_make || conceptName).slice(0, 100)}")`
-            : `render_svg_diagram(title="${matchedCv.diagram_title || conceptName}", what="${(matchedCv.what_to_make || searchQuery || conceptName).slice(0, 160)}", question_context="${conceptName}")`)
-        : `render_svg_diagram("${matchedCv.diagram_title || matchedCv.concept_title || conceptName}", caption="${matchedCv.what_to_explain || matchedCv.what_to_make || conceptName}")`
+            : `render_svg_diagram(title="${matchedCv.diagram_title || conceptName}", what="${(matchedCv.what_to_make || searchQuery || conceptName).slice(0, 180)}", question_context="${conceptName}")`)
+        : `render_svg_diagram("${matchedCv.diagram_title || matchedCv.concept_title || conceptName}", what="${(matchedCv.what_to_make || matchedCv.what_to_explain || conceptName).slice(0, 180)}", question_context="${conceptName}")`
 
-      visualDirective = `\n   * Pedagogical Visual Blueprint (${matchedCv.refined_by_tier2 ? 'Tier 2 Publication Grade' : isImage ? 'Authentic Scientific Vector Visual' : 'Tier 1 Blueprint'}):
+      visualDirective = `\n   * Pedagogical Visual Blueprint (${matchedCv.refined_by_tier2 ? 'Tier 2 Publication Grade' : isImage ? 'Realistic Vector Scientific Illustration' : 'Tier 1 Blueprint'}):
      - Diagram Title: "${matchedCv.diagram_title || matchedCv.concept_title || conceptName}"
-     - Visual Type: ${isGraph ? 'Interactive Coordinate Graph' : isAnim ? 'Animated Vector Visual' : isImage ? 'Realistic Vector Scientific Illustration' : (matchedCv.diagram_type || diagramType)}
+     - Visual Type: ${isGraph ? 'Interactive Coordinate Graph' : isTable ? 'Topper Comparison Table' : isFlowchart ? `Mermaid Diagram (${matchedCv.mermaid_kind || 'diagram'})` : isAnim ? 'Animated Vector Visual' : isImage ? 'Realistic Vector Scientific Illustration' : (matchedCv.diagram_type || diagramType)}
      - Why Needed: ${matchedCv.why_needed || 'Pedagogical grounding of core principles and formulas'}
      - What to Explain Step-by-Step: ${matchedCv.what_to_explain || matchedCv.what_to_make || whatToMake || 'Point out key components, labels, and physical intuition to the student'}
      - Action Cue: Call ${actionCue}${matchedCv.interactive_math_formula ? `\n     - Interactive Coordinate Function: ${matchedCv.interactive_math_formula}` : ''}${isImage ? `\n     - Hesitation Recovery: If student hesitates, call render_svg_diagram(title="${matchedCv.diagram_title || conceptName}", what="${searchQuery}", question_context="${conceptName}")` : ''}
@@ -1191,10 +1210,9 @@ function buildSingleConceptMicroDossier(
   } else if (isSvgVisual) {
     visualDirective = `\n   * REALISTIC VECTOR SVG ILLUSTRATION: Call render_svg_diagram(title="${diagramTitle}", what="${whatSpec.slice(0, 180)}", question_context="${conceptName}") as your primary visual.`
   } else {
-    visualDirective = `\n   * VISUAL-FIRST CONCEPT TEACHING (NO UNPROMPTED VIDEO AT STARTUP):
+    visualDirective = `\n   * VISUAL-FIRST CONCEPT TEACHING:
      1. Render ONE crisp primary visual on Turn 1 using render_svg_diagram(title="${diagramTitle}", what="${fullImgQuery || whatSpec.slice(0, 160)}", question_context="${conceptName}")${isLegitimateGraphTopic(conceptName, resolvedSubject) ? ` OR plot_mathematical_graph(..., title="${diagramTitle}")` : ''} OR draw_flowchart (Mermaid v11) while explaining it aloud!
-     2. Do NOT call search_and_show_video on Turn 1 unless the student asks for a video or gets confused later.
-     3. ONLY if the student expresses confusion ("I didn't understand", "samajh nahi aaya"), asks to explain again, or asks for a video, IMMEDIATELY unlock search_and_show_video(query="${fullVidQuery}", title="${diagramTitle}", description="Demonstration video") or extra diagrams/graphs to explain simply!
+     2. If the student expresses confusion ("I didn't understand", "samajh nahi aaya") or asks to explain again, draw a simpler visual using render_svg_diagram, plot_mathematical_graph, or draw_flowchart right away!
    * MANDATORY GRAPH & REALISTIC SVG CALL (WHEN EXPLAINING OR SOLVING):
      - If this concept or any question/worked-example involves coordinate geometry, circles, triangles, functions, kinematics (s-t, v-t, a-t), Ohm's law (V-I), thermodynamics (P-V), statistics (bar graphs, histograms), vectors, or bounded line segments: CALL plot_mathematical_graph(...) first with that exact question's values! If a 2D graph is not possible (e.g., ray optics mirrors/lenses, circuits, lab apparatus, biological structures, or 3D solids), flexibly call render_svg_diagram(title, what, question_context) tailored to the question.`
   }
@@ -1365,6 +1383,7 @@ export default function ModuleClassroomPage() {
   }, [connectionState])
 
   const leaveTo = (path: string) => {
+    dispatchFocusSessionEndRef.current?.(false)
     endCall()
     router.refresh()
     if (!path || path.includes('undefined') || path.includes('null')) {
@@ -1401,6 +1420,16 @@ export default function ModuleClassroomPage() {
     scheduledDate?: string
     courseMode?: string
   } | null>(null)
+  const [accessChecked, setAccessChecked] = useState<boolean>(false)
+  const [sessionLimits, setSessionLimits] = useState<{
+    sessionMaxDurationSeconds: number
+    dailySessionsUsed: number
+    dailySessionsLimit: number
+    dailyMinutesUsed: number
+    dailyMinutesLimit: number
+  } | null>(null)
+  const [conductNotice, setConductNotice] = useState<string | null>(null)
+  const [sessionLimitNotice, setSessionLimitNotice] = useState<string | null>(null)
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -1853,8 +1882,27 @@ export default function ModuleClassroomPage() {
           if (res?.focusPoints != null && typeof window !== 'undefined') {
             window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: res.focusPoints } }))
           }
+          if (res?.blocked) {
+            isUserTerminatedRef.current = true
+            hasSessionStartedRef.current = false
+            const freshNotes = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').trim()
+            void saveNotesToSupabase(freshNotes, 'in_progress', true)
+            dispatchFocusSessionEndRef.current?.(false)
+            endCall()
+            setAccessBlock({
+              reason: 'abuse_blocked',
+              message: res.message || 'Classroom access has been temporarily paused due to repeated conduct or misuse violations.',
+            })
+          } else if (res?.flagged && res?.message) {
+            setConductNotice(res.message)
+          }
         })
         .catch(() => {})
+
+      if (conductCheckText.severity === 'severe') {
+        setConductNotice('Inappropriate language or instruction bypass is blocked. Please ask a genuine study question.')
+        return
+      }
     }
 
     // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
@@ -1902,7 +1950,7 @@ export default function ModuleClassroomPage() {
         `[STUDENT REQUEST - EXPLAIN WHOLE CONCEPT AGAIN / REPEAT]: The student requested: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. The student did not understand or wants it explained simply. Drop heavy jargon and teach in the simplest everyday language with a relatable daily-life analogy!
-2. USE VISUAL TOOLS: Open or draw a visual on the board (plot_mathematical_graph, render_svg_diagram, write_chalkboard draw_flowchart/draw_note, or search_and_show_video) while you explain step-by-step in 2 to 3 crisp sentences at a time.
+2. USE VISUAL TOOLS: Open or draw a visual on the board (plot_mathematical_graph, render_svg_diagram, or write_chalkboard draw_flowchart/draw_note) while you explain step-by-step in 2 to 3 crisp sentences at a time.
 3. STRICT LOCK: Stay on the CURRENT concept and current chalkboard page. DO NOT advance or call concept_completed!
 4. HARD STOP: Ask if this simpler explanation makes sense and wait for the student's response!`,
         cleanAnswer
@@ -1950,7 +1998,7 @@ CRITICAL DIRECTIVE:
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. Answer the student's question directly in simple, everyday language with a relatable example.
-2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use write_chalkboard, plot_mathematical_graph, render_svg_diagram, or search_and_show_video so the student sees the answer clearly on the board as you speak.
+2. WRITE OR VISUALIZE AS YOU EXPLAIN: Use write_chalkboard, plot_mathematical_graph, or render_svg_diagram so the student sees the answer clearly on the board as you speak.
 3. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
 4. Keep helping on the CURRENT concept until the student's doubt is completely cleared.`,
         cleanAnswer
@@ -2067,7 +2115,7 @@ CRITICAL DIRECTIVE:
 CRITICAL DIRECTIVE:
 1. Be warm and reassuring ("No worries at all! Let me make this super simple with an everyday example").
 2. DO NOT repeat textbook wording or ask about "definitions". Use the easiest everyday language and a relatable real-life example.
-3. USE YOUR VISUAL TOOLS RIGHT NOW: Plot on the graph (plot_mathematical_graph), render a realistic vector diagram (render_svg_diagram), unlock a clarifying video (search_and_show_video), or write simple step-by-step notes as you speak!
+3. USE YOUR VISUAL TOOLS RIGHT NOW: Plot on the graph (plot_mathematical_graph), render a realistic vector diagram (render_svg_diagram), draw a Mermaid visual, or write simple step-by-step notes as you speak!
 4. STRICT LOCK: Stay on the current concept! HARD STOP: Ask if this simpler visual angle makes sense and wait for the student!`,
         cleanAnswer
       )
@@ -2165,8 +2213,26 @@ CRITICAL DIRECTIVE:
           if (res?.focusPoints != null && typeof window !== 'undefined') {
             window.dispatchEvent(new CustomEvent('anaxly:focus-updated', { detail: { focusPoints: res.focusPoints } }))
           }
+          if (res?.blocked) {
+            isUserTerminatedRef.current = true
+            hasSessionStartedRef.current = false
+            const freshNotes = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').trim()
+            void saveNotesToSupabase(freshNotes, 'in_progress', true)
+            dispatchFocusSessionEndRef.current?.(false)
+            endCall()
+            setAccessBlock({
+              reason: 'abuse_blocked',
+              message: res.message || 'Classroom access has been temporarily paused due to repeated conduct or misuse violations.',
+            })
+          } else if (res?.flagged && res?.message) {
+            setConductNotice(res.message)
+          }
         })
         .catch(() => {})
+
+      if (conductCheckVoice.severity === 'severe') {
+        return
+      }
     }
 
     // Explicit open textbook / show question intent -> open SideBookViewer to exact page cleanly
@@ -2214,7 +2280,7 @@ CRITICAL DIRECTIVE:
         `[STUDENT REQUEST - EXPLAIN WHOLE CONCEPT AGAIN / REPEAT]: The student requested: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. Drop jargon and re-explain from scratch in the simplest everyday words with a relatable student-life example!
-2. USE VISUAL TOOLS: Plot on the graph, draw shapes/steps, or use video/follow-up image as you explain.
+2. USE VISUAL TOOLS: Plot on the graph, draw shapes/steps, or generate a clear diagram as you explain.
 3. STRICT LOCK: Stay on the CURRENT concept and current chalkboard page. DO NOT advance or call concept_completed!
 4. HARD STOP: Check if it makes sense now and wait for the student's response!`
       )
@@ -2260,7 +2326,7 @@ CRITICAL DIRECTIVE:
       sendTextMessage(
         `[STUDENT QUESTION / DOUBT ON CURRENT CONCEPT]: The student asked: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
-1. Answer clearly in simple everyday language while writing/visualizing on the chalkboard (write_chalkboard, plot_mathematical_graph, render_svg_diagram, or search_and_show_video).
+1. Answer clearly in simple everyday language while writing/visualizing on the chalkboard (write_chalkboard, plot_mathematical_graph, or render_svg_diagram).
 2. STRICT LOCK: DO NOT evaluate this as a test answer, and DO NOT call concept_completed or advance to the next concept.
 3. Keep answering on the CURRENT concept until the student's doubt is completely cleared.`
       )
@@ -2371,7 +2437,7 @@ CRITICAL DIRECTIVE:
         `[STUDENT STRUGGLE - CONCEPT NOT CLEAR]: The student stated: "${cleanAnswer}".
 CRITICAL DIRECTIVE:
 1. Be warm and patient. Explain in the easiest everyday words with a relatable real-life student example (never repeat jargon or talk about "definitions").
-2. USE VISUAL TOOLS NOW: Open or plot on the graph (plot_mathematical_graph), generate a realistic vector diagram (render_svg_diagram), show a clarifying animation video, or write simple step-by-step notes on the board!
+2. USE VISUAL TOOLS NOW: Open or plot on the graph (plot_mathematical_graph), generate a realistic vector diagram (render_svg_diagram), or write simple step-by-step notes on the board!
 3. HARD STOP: Ask if this simpler angle makes sense and wait for student response!`
       )
       return
@@ -2603,6 +2669,7 @@ CRITICAL DIRECTIVE:
   const sessionStartedAtRef = useRef<number>(Date.now())
   const sessionFocusKeyRef = useRef<string>(`${Date.now()}_${Math.random().toString(36).slice(2, 8)}`)
   const sessionFocusSubmittedRef = useRef<boolean>(false)
+  const dispatchFocusSessionEndRef = useRef<(completedInSession: boolean, useBeacon?: boolean) => void>(() => {})
   const conductFlagsCountRef = useRef<number>(0)
   const sessionTutorEvalRef = useRef<{
     tutorRating?: number
@@ -2972,6 +3039,9 @@ CRITICAL DIRECTIVE:
               setLiveTokenBalance(accessJson.tokenBalance)
               dispatchTokenBalanceSync(accessJson.tokenBalance)
             }
+            if (accessJson?.sessionLimits) {
+              setSessionLimits(accessJson.sessionLimits)
+            }
             if (accessJson && accessJson.allowed === false) {
               setAccessBlock({
                 reason: accessJson.reason || 'blocked',
@@ -2980,10 +3050,14 @@ CRITICAL DIRECTIVE:
                 courseMode: accessJson.courseMode,
               })
               setIsLoadingLesson(false)
+              setAccessChecked(true)
               return
             }
           }
         } catch {}
+        finally {
+          setAccessChecked(true)
+        }
 
         // Dedicated study tools (Sketch Pad, Flowcharts, Flashcards, Quick Practice Cards, 3D Models)
         // must NEVER load a Crash Course syllabus module's notes, textbook pages, or resumption state.
@@ -3518,6 +3592,7 @@ CRITICAL DIRECTIVE:
           } catch {}
         }
       }
+      dispatchFocusSessionEndRef.current?.(Boolean(isCompletedBefore || moduleCompletedSuccess), true)
     }
 
     window.addEventListener('beforeunload', handleUnload)
@@ -3880,9 +3955,7 @@ CRITICAL DIRECTIVE:
       if (typeof stepIdx === 'number' && lessonManifest && stepIdx >= 0 && stepIdx < lessonManifest.steps.length) {
         setActiveVisualStepIndex(stepIdx)
         const step = lessonManifest.steps[stepIdx]
-        if (step.type === 'VIDEO' && step.content.video) {
-          chalkboardRef.current?.drawVideoCard?.(step.title, step.content.video.description)
-        } else if (step.type === 'GRAPH') {
+        if (step.type === 'GRAPH') {
           const gExpr = step.content.graph?.expression || (activeModule?.visual_lesson_plan as any)?.interactive_math_formula || 'x^2 - 3x - 4'
           const cleanFormula = gExpr.replace(/^(?:y|f\(x\))\s*=\s*/i, '').trim()
           const domain = step.content.graph?.domain || [-4, 6]
@@ -3941,55 +4014,9 @@ CRITICAL DIRECTIVE:
     []
   )
 
-  // Unlock video demonstration and follow-up visual support ONLY when student is confused, asks doubt/repeat, or explicitly requests video
-  const unlockConfusionVisualsForConcept = (conceptIdx: number, _reasonText?: string) => {
-    if (typeof window === 'undefined') return
-    if (videosUnlockedPerConceptRef.current.has(conceptIdx)) return
-    videosUnlockedPerConceptRef.current.add(conceptIdx)
-
-    const keyConceptsList: string[] = parseKeyConcepts(activeModule?.key_concepts)
-    const targetConcept = keyConceptsList[conceptIdx] || activeModule?.title || ''
-    if (!targetConcept) return
-
-    const customPlan = activeModule?.visual_lesson_plan
-    const conceptVisuals: any[] = Array.isArray(customPlan?.concept_visuals)
-      ? customPlan.concept_visuals
-      : Array.isArray(activeModule?.concept_visuals)
-      ? activeModule.concept_visuals
-      : []
-    const matchedConceptVisual = findMatchingConceptVisual(
-      conceptVisuals,
-      targetConcept,
-      keyConceptsList,
-      conceptIdx
-    )
-
-    const { video_search_query: vidQuery } = buildDetailedEducationalQueries(
-      targetConcept,
-      activeCurriculum?.title || resolvedTitle,
-      matchedConceptVisual,
-      resolvedSubject
-    )
-    if (vidQuery) {
-      fetch('/api/diagram/search-video', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: vidQuery }),
-      })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((vData) => {
-          const firstVid = vData?.videos?.[0]
-          if (firstVid && chalkboardRef.current) {
-            chalkboardRef.current.drawVideoCard?.(
-              firstVid.title || targetConcept,
-              firstVid.description || 'Visual demonstration',
-              firstVid.url,
-              firstVid.mimeType || 'video/mp4'
-            )
-          }
-        })
-        .catch(() => {})
-    }
+  // Unlock follow-up diagram support when student feels stuck (YouTube search disabled)
+  const unlockConfusionVisualsForConcept = (_conceptIdx: number, _reasonText?: string) => {
+    return
   }
 
   // 2b. Automatically trigger and guarantee Image-First visualization for the active concept
@@ -4043,7 +4070,16 @@ CRITICAL DIRECTIVE:
         (matchedConceptVisual.diagram_type === 'graph' || matchedConceptVisual.interactive_math_formula) &&
         isLegitGraph
       )
-      const isFlowchart = Boolean(matchedConceptVisual && matchedConceptVisual.diagram_type === 'draw_flowchart')
+      const isTable = Boolean(
+        matchedConceptVisual &&
+        (matchedConceptVisual.diagram_type === 'draw_table' || matchedConceptVisual.preferred_tool === 'draw_table')
+      )
+      const isFlowchart = Boolean(
+        matchedConceptVisual &&
+        (matchedConceptVisual.diagram_type === 'draw_flowchart' ||
+          matchedConceptVisual.preferred_tool === 'draw_flowchart' ||
+          (matchedConceptVisual.what_to_make && isMermaidSyntax(matchedConceptVisual.what_to_make)))
+      )
 
       // Image-First visual guarantee: ONLY 1 clean authentic image per concept page unless student asks
       const prefetchedImg = prefetchedImagesRef.current[conceptIdx]
@@ -4062,6 +4098,11 @@ CRITICAL DIRECTIVE:
       if (isGraph) {
         // Do NOT auto-popup graph before initial image; tutor opens MafsGraphCanvas dynamically via plot_mathematical_graph.
         triggerBackgroundSvgPregeneration(conceptIdx)
+        return
+      }
+
+      if (isTable) {
+        // Tables render synchronously when spoken + drawn via write_chalkboard(draw_table)
         return
       }
 
@@ -4724,8 +4765,9 @@ CRITICAL DIRECTIVE:
       : `render_svg_diagram(title="${nextConceptTitle}", what="Realistic textbook illustration for ${nextConceptTitle}", question_context="${nextConceptTitle}")`
 
     const isNextMath = (resolvedSubject || '').toLowerCase().includes('math')
-    // Notify Gemini Live with single concept micro-dossier and instructions
-    sendTextMessage(
+    // Respect Pause Lock: never kick off an automatic prompt while the class is paused
+    if (!isPausedRef.current) {
+      sendTextMessage(
       `[TEACHING STATE: Active Concept ${nextIdx + 1} of ${keyConcepts.length} ("${nextConceptTitle}")]
 [TRANSITION TO NEXT CONCEPT - PAGE ${nextIdx + 1}]:
 We are now teaching Concept ${nextIdx + 1} of ${keyConcepts.length}: "${nextConceptTitle}".
@@ -4742,7 +4784,8 @@ PEDAGOGICAL GUIDANCE (TEACHER FIRST + VISUALIZATION):
 4. ${isNextMath ? 'NEVER ask "did you understand the definition?" in Maths — ask "Did you follow that concept / method?"' : 'Check understanding after explaining; keep conversational check-ins spoken aloud ONLY (never write check-ins into draw_question).'}
 
 ${nextDossier}`
-    )
+      )
+    }
   }
 
   // 6. Rewind / Concept Jump Navigation (Bidirectional sync with Supabase and UI)
@@ -4812,7 +4855,7 @@ ${nextDossier}`
     // Whiteboard 1-Concept-Per-Page: Switch to concept's dedicated page silently (never auto-trigger AI teaching)
     chalkboardRef.current?.goToPage?.(targetIdx, targetConceptName)
     const updatedBoardContext = chalkboardRef.current?.getCompactBoardContext?.(targetIdx)
-    if (updatedBoardContext && connectionState !== 'DISCONNECTED' && connectionState !== 'ERROR') {
+    if (updatedBoardContext && !isPausedRef.current && connectionState !== 'DISCONNECTED' && connectionState !== 'ERROR') {
       sendBoardContext(updatedBoardContext)
     }
 
@@ -5157,12 +5200,43 @@ ${nextDossier}`
     connectionState === 'TEACHER_SPEAKING' ||
     connectionState === 'MUTED' ||
     connectionState === 'CONNECTING'
-  // Meet-style elapsed-time counter for the control bar
+  // Meet-style elapsed-time counter & per-session duration cap for abuse prevention
   useEffect(() => {
-    if (!isCallActive) return
-    const t = setInterval(() => setElapsedSec((s) => s + 1), 1000)
+    if (!isCallActive || isPaused) return
+    const perSittingCap =
+      sessionLimits?.sessionMaxDurationSeconds || (liveMode.kind === 'tool' ? 25 * 60 : 45 * 60)
+    const dailyRemainingCap = sessionLimits
+      ? Math.max(180, (sessionLimits.dailyMinutesLimit - sessionLimits.dailyMinutesUsed) * 60)
+      : perSittingCap
+    const effectiveMaxSecs = Math.min(perSittingCap, dailyRemainingCap)
+
+    const t = setInterval(() => {
+      setElapsedSec((prev) => {
+        const next = prev + 1
+        const left = effectiveMaxSecs - next
+        if (left === 120) {
+          setSessionLimitNotice(
+            '2 minutes left in this live sitting. Save your work or wrap up this concept cleanly.'
+          )
+        }
+        if (next >= effectiveMaxSecs) {
+          isUserTerminatedRef.current = true
+          hasSessionStartedRef.current = false
+          const freshNotes = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').trim()
+          void saveNotesToSupabase(freshNotes, isCompletedBefore || moduleCompletedSuccess ? 'completed' : 'in_progress', true)
+          dispatchFocusSessionEndRef.current?.(Boolean(isCompletedBefore || moduleCompletedSuccess))
+          endCall()
+          setAccessBlock({
+            reason: 'session_limit_reached',
+            message:
+              'You reached the time limit for this live classroom sitting. Your chalkboard notes and Focus Points have been saved.',
+          })
+        }
+        return next
+      })
+    }, 1000)
     return () => clearInterval(t)
-  }, [isCallActive])
+  }, [isCallActive, isPaused, sessionLimits, liveMode.kind, isCompletedBefore, moduleCompletedSuccess])
 
   const handlePauseClass = () => {
     console.log('[Classroom] Student paused lesson. Preserving exact position in DB and halting audio.')
@@ -5485,7 +5559,7 @@ ${nextDossier}`
         resolvedSubject,
         resolvedClassLevel
       )
-      return `    - Visual [${subLabel}]: Vector-Cached Realistic Educational Visual\n      * Realistic SVG Cue: render_svg_diagram(title="${vTitle}", what="${explain || why}", question_context="${conceptName}")\n      * Confusion/Request Video Cue (ONLY if student asks for video or feels stuck): search_and_show_video(query="${fullVidQ}", title="${vTitle}")\n      * Timing: ${timing}`
+      return `    - Visual [${subLabel}]: Vector-Cached Realistic Educational Visual\n      * Realistic SVG Cue: render_svg_diagram(title="${vTitle}", what="${explain || why}", question_context="${conceptName}")\n      * Timing: ${timing}`
     }
 
     // Strict Single-Concept Isolation: build visual roadmap ONLY for the currently active concept (zero future concept leakage!)
@@ -5510,7 +5584,7 @@ ${nextDossier}`
       : ''
 
     const visualRoadmap =
-      `VISUAL FREEDOM DIRECTIVE (CURRENT CONCEPT ONLY): You are NOT limited to 1 or 2 graphs or visuals for "${currentConcept}". Actively use \`draw_flowchart\` (full Mermaid v11 toolkit), \`draw_table\`, \`plot_mathematical_graph\` (curves, vectors, polygons, bar/pie charts, line graphs, color fills), \`render_svg_diagram\` (vector-cached realistic textbook illustrations), \`open_interactive_simulation\` (3D solids), \`search_and_show_video\` (animated videos on request/confusion), and step-by-step chalkboard calculations whenever helpful.\n` +
+      `VISUAL FREEDOM DIRECTIVE (CURRENT CONCEPT ONLY): You are NOT limited to 1 or 2 graphs or visuals for "${currentConcept}". Actively use \`draw_flowchart\` (full Mermaid v11 toolkit), \`draw_table\`, \`plot_mathematical_graph\` (curves, vectors, polygons, bar/pie charts, line graphs, color fills), \`render_svg_diagram\` (vector-cached realistic textbook illustrations), \`open_interactive_simulation\` (3D solids), and step-by-step chalkboard calculations whenever helpful.\n` +
       activeConceptVisualRoadmap +
       easyIntuitionText
 
@@ -5975,7 +6049,6 @@ Simple Core Principle: **Tutor Teaches Deeply & Easily First -> Explains Every V
    - **Formulas, Motion Curves, Coordinates, Polygons & Charts**: Plot dynamically with **Mafs** via \`plot_mathematical_graph(...)\`.
    - **Realistic Physical Scenes, Ray Optics, Circuits & Anatomy (Vector-Cached)**: Call \`render_svg_diagram(title, what, question_context)\` with full realistic details (shaded glass/metal/organic contours, exact angles, numbers, object positions like \`"object beyond C"\`, arrows, and non-overlapping labels) + \`question_context\` matching the exact problem!
    - **NARRATE EVERY VISUAL ALOUD & TELL GRAPH COLORS**: Whenever ANY Mermaid diagram, Mafs graph, table, or SVG appears on the board, NEVER move on silently—point out every key arrow, layer, ray intersection, slope, or intercept aloud while spotlighting terms with \`highlight_text\`. For \`plot_mathematical_graph\`, read \`renderedGraphSummary\` from the tool response (or default palette: 1st Royal Blue, 2nd Crimson Red, 3rd Emerald Green, 4th Warm Amber, 5th Vivid Violet, 6th Deep Cyan; polygons = Vivid Violet; circles = Royal Blue) and explicitly say the colors aloud (*"Look at the Royal Blue curve..."*, *"See the Crimson Red point..."*).
-   - **Animated Videos on Doubt/Motion**: Unlock \`search_and_show_video\` when dynamic 3D motion clarifies confusion.
 
 2. Tutor-Teaches-First & Clean Multi-Color Topper Notes (Never Box Regular Notes!):
    - Always explain first—deeply, calmly, and in the simplest everyday Indian words, assuming zero prior recall. Never push the student to explain an untaught idea!
@@ -5995,7 +6068,9 @@ Simple Core Principle: **Tutor Teaches Deeply & Easily First -> Explains Every V
    - Solve Worked Example #1 completely step-by-step via \`draw_numerical\` (\`Given with SI conversions -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation Step -> Verification -> Boxed Final Answer\`) while walking through every step + visual aloud.
    - Once confirmed, pose Practice Question #2 with \`draw_question\`, read it in 1–2 sentences, and pause silently for the student's try (offer a focused hint if asked; write full topper steps if still needed).
    - If the student asks to tweak a graph/board ("join points", "zoom in") or needs time ("one minute"), fulfill the visual tweak cleanly and pause patiently.
-   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (Mermaid/Mafs/realistic SVG/videos), and only call \`concept_completed\` after genuine mastery or explicit student request (\`conclude_and_open_quiz\` when all concepts conclude).
+   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (Mermaid/Mafs/realistic SVG), and only call \`concept_completed\` after genuine mastery or explicit student request (\`conclude_and_open_quiz\` when all concepts conclude).
+5. Question-Final Teaching Cadence (Keep It Interactive!):
+   - End almost every teaching turn (~85%+) with ONE crisp, direct question aloud (e.g., an understanding check like *"Did you follow that concept?"*, a prediction, or asking the next tiny calculation step) and STOP speaking to wait for the student's response. Never stack multiple questions or monologue for paragraphs without checking in!
 
 ${fullChapterBookBlock ? `\n========================================================================================\n${fullChapterBookBlock}\n========================================================================================\n` : ''}${verifiedAssetsDirectives ? `\n========================================================================================\n${verifiedAssetsDirectives}\n` : ''}
 
@@ -6154,7 +6229,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             setGeneratingDiagramTitle(targetConceptTitle)
 
             const genController = new AbortController()
-            const genTimer = setTimeout(() => genController.abort(), 27000)
+            const genTimer = setTimeout(
+              () => genController.abort(new DOMException('Diagram generation timed out', 'TimeoutError')),
+              55000
+            )
             const elapsedSeconds = sessionConnectedAtRef.current
               ? Math.max(0, Math.round((Date.now() - sessionConnectedAtRef.current) / 1000))
               : 0
@@ -6229,9 +6307,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 }
               })
               .catch((err) => {
+                clearTimeout(genTimer)
                 setGeneratingDiagramTitle(null)
                 chalkboardRef.current?.clearDiagramSkeleton?.(targetConceptTitle)
-                console.warn('[Classroom] Live diagram generation failed:', err)
+                const reasonText = err instanceof Error ? err.message : String(err)
+                console.warn('[Classroom] Live diagram generation failed:', reasonText)
               })
           }
 
@@ -6327,19 +6407,52 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             let questionPayload = stringContent
             const bookPages = chapterTextbookPagesRef.current
             const bookVerify = bookPages.length > 0 ? verifyQuestionAgainstBook(bookPages, stringContent) : { isTextbook: false }
-            if (bookPages.length > 0 && !bookVerify.isTextbook) {
-              // Extra/synthetic question must be labeled Practice Question (never fake Exercise X.Y or Textbook)
-              const strippedQ = stringContent
-                .replace(/^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i, '')
-                .trim()
-              questionPayload = `Practice Question: ${strippedQ || stringContent}`
-            } else if (bookVerify.isTextbook) {
-              const targetPage = bookVerify.matchedPage || qSmart.page
+            const qNormWords = stringContent
+              .toLowerCase()
+              .replace(/[^a-z0-9\s]/g, ' ')
+              .split(/\s+/)
+              .filter((w: string) => w.length >= 4)
+            const moduleQuestionEntries: any[] = [
+              ...((activeModule?.visual_lesson_plan as any)?.concept_questions || []),
+              ...((activeModule?.visual_lesson_plan as any)?.practice_problems || []),
+            ]
+            const matchedModuleQ = moduleQuestionEntries.find((entry: any) => {
+              const entryText = String(entry?.question || entry?.problem || '').toLowerCase()
+              if (!entryText || qNormWords.length < 3) return false
+              const hits = qNormWords.slice(0, 8).filter((w: string) => entryText.includes(w)).length
+              return hits >= Math.min(3, qNormWords.length)
+            })
+            const hasExplicitCitation =
+              /\b(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|ex\.?\s*\d+(?:\.\d+)?|example\s+\d+(?:\.\d+)?|pyq(?:\s*\d{4})?|ncert\s*(?:pg\.?|page)?\s*\d+|concept\s+\d+\s+practice|module\s+practice)\b/i.test(
+                stringContent
+              )
+            const strippedPracticeBody = stringContent
+              .replace(
+                /^(?:textbook(?:\s*pg\.?\s*\d+)?\s*[•:\-\s]*)?(?:exercise(?:\s*set)?\s*\d+(?:\.\d+)?|end-of-chapter\s+exercises?|practice\s+(?:question|problem))(?:\s*[•,:\-\s]*q\.?\s*(?:\d+|\([a-z0-9ivx]+\))(?:\([a-z0-9ivx]+\))?)?\s*[•:\-—]*/i,
+                ''
+              )
+              .trim()
+
+            if (bookVerify.isTextbook || matchedModuleQ) {
+              const targetPage = bookVerify.matchedPage || matchedModuleQ?.pdf_page || qSmart.page
               if (targetPage >= 1) {
                 manualBookPageLockRef.current = false
                 setBookCurrentPage((prev) => (prev === targetPage ? prev : targetPage))
               }
+              if (!hasExplicitCitation) {
+                const sourcePrefix = matchedModuleQ?.source
+                  ? String(matchedModuleQ.source).trim()
+                  : targetPage >= 1
+                  ? `NCERT Pg. ${targetPage}`
+                  : `Module Practice · Concept ${cIdx + 1}`
+                questionPayload = `${sourcePrefix} — ${strippedPracticeBody || stringContent}`
+              }
+            } else if (bookPages.length > 0) {
+              questionPayload = `Concept ${cIdx + 1} Practice: ${strippedPracticeBody || stringContent}`
             } else {
+              if (!hasExplicitCitation) {
+                questionPayload = `Concept ${cIdx + 1} Practice: ${strippedPracticeBody || stringContent}`
+              }
               if (qSmart.page >= 1) {
                 manualBookPageLockRef.current = false
                 setBookCurrentPage((prev) => (prev === qSmart.page ? prev : qSmart.page))
@@ -6748,24 +6861,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               }
             }
 
-            if (vidUrl) {
+            if (vidUrl && !/(?:youtube\.com|youtu\.be)/i.test(vidUrl)) {
               chalkboardRef.current?.drawVideoCard?.(vidTitle, vidDesc, vidUrl, vidMime)
-            } else {
-              fetch('/api/diagram/search-video', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query: vidTitle }),
-              })
-                .then((r) => r.json())
-                .then((data) => {
-                  const first = data.videos?.[0]
-                  if (first?.url) {
-                    chalkboardRef.current?.drawVideoCard?.(first.title || vidTitle, vidDesc || first.description, first.url, first.mimeType || 'video/mp4')
-                  } else {
-                    chalkboardRef.current?.drawVideoCard?.(vidTitle, vidDesc)
-                  }
-                })
-                .catch(() => chalkboardRef.current?.drawVideoCard?.(vidTitle, vidDesc))
+            } else if (vidTitle) {
+              chalkboardRef.current?.handleAiDirective?.(`[DIAGRAM: ${vidTitle} | ${vidDesc || vidTitle}]`)
             }
           }
           else if (action === 'draw_image' || action === 'image') {
@@ -7266,7 +7365,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     }
   }, [connectionState, errorMessage])
 
-  const dispatchFocusSessionEnd = (completedInSession: boolean) => {
+  const dispatchFocusSessionEnd = (completedInSession: boolean, useBeacon = false) => {
     if (sessionFocusSubmittedRef.current) return
     const activeSeconds = Math.max(1, Math.round((Date.now() - sessionStartedAtRef.current) / 1000))
     const hasSignal =
@@ -7301,28 +7400,36 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     const studentTurnCount = (transcriptsRef.current || []).filter(
       (m: any) => m?.sender === 'student' && String(m?.text || '').trim().length > 0
     ).length
+    const jsonBody = JSON.stringify({
+      sessionKey: sessionFocusKeyRef.current,
+      moduleId: activeModule?.id || moduleId,
+      moduleTitle: activeModule?.title || 'Live Class',
+      activeSeconds,
+      conductFlags: conductFlagsCountRef.current,
+      completedInSession,
+      completedConceptsCount: conceptsDoneCount,
+      totalConcepts: totalConceptsCount,
+      conceptsStudied: conceptsStudiedList,
+      conceptsLeft: conceptsLeftList,
+      studentTurnCount,
+      tutorRating: evalData?.tutorRating,
+      tutorRemark: evalData?.tutorRemark,
+      strengths: evalData?.strengths,
+      improvements: evalData?.improvements,
+      transcript: (transcriptsRef.current || []).slice(-12),
+      boardSummary: boardSummaryText,
+    })
+    if (useBeacon && typeof navigator !== 'undefined' && navigator.sendBeacon) {
+      try {
+        const ok = navigator.sendBeacon('/api/focus/session-end', new Blob([jsonBody], { type: 'application/json' }))
+        if (ok) return
+      } catch {}
+    }
     void fetch('/api/focus/session-end', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionKey: sessionFocusKeyRef.current,
-        moduleId: activeModule?.id || moduleId,
-        moduleTitle: activeModule?.title || 'Live Class',
-        activeSeconds,
-        conductFlags: conductFlagsCountRef.current,
-        completedInSession,
-        completedConceptsCount: conceptsDoneCount,
-        totalConcepts: totalConceptsCount,
-        conceptsStudied: conceptsStudiedList,
-        conceptsLeft: conceptsLeftList,
-        studentTurnCount,
-        tutorRating: evalData?.tutorRating,
-        tutorRemark: evalData?.tutorRemark,
-        strengths: evalData?.strengths,
-        improvements: evalData?.improvements,
-        transcript: (transcriptsRef.current || []).slice(-12),
-        boardSummary: boardSummaryText,
-      }),
+      keepalive: useBeacon,
+      body: jsonBody,
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
@@ -7332,6 +7439,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       })
       .catch(() => {})
   }
+  dispatchFocusSessionEndRef.current = dispatchFocusSessionEnd
 
   const handleEndClass = () => {
     if (saveTimeoutRef.current) {
@@ -7396,6 +7504,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       clearTimeout(reconnectAttemptTimerRef.current)
       reconnectAttemptTimerRef.current = null
     }
+    dispatchFocusSessionEnd(Boolean(isCompletedBefore || moduleCompletedSuccess), true)
     endCall()
     router.refresh()
     router.push(liveMode.kind === 'tool' ? `/dashboard/${userId}/tool/${liveMode.toolSlug}` : `/dashboard/${userId}`)
@@ -7418,6 +7527,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       clearTimeout(reconnectAttemptTimerRef.current)
       reconnectAttemptTimerRef.current = null
     }
+    dispatchFocusSessionEnd(Boolean(isCompletedBefore || moduleCompletedSuccess), true)
     endCall()
     router.push(`/dashboard/${userId}/settings?tab=avatars`)
   }
@@ -7510,21 +7620,45 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
     setChatDraft('')
   }
 
+  if (!accessChecked && !accessBlock) {
+    return (
+      <main className="min-h-[100dvh] w-full bg-[#202124] text-[#E8EAED] flex items-center justify-center p-6">
+        <div className="flex items-center gap-3 text-sm text-[#9AA0A6]">
+          <span aria-hidden="true" className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent" />
+          <span>Verifying lesson access...</span>
+        </div>
+      </main>
+    )
+  }
+
   if (accessBlock) {
     const isMainComingSoon = accessBlock.reason === 'main_coming_soon'
     const isUpgradeRequired = accessBlock.reason === 'crash_upgrade_required'
+    const isAbuseBlocked = accessBlock.reason === 'abuse_blocked'
+    const isSessionLimit =
+      accessBlock.reason === 'session_limit_reached' ||
+      accessBlock.reason === 'daily_class_limit_reached' ||
+      accessBlock.reason === 'rate_limited'
     return (
       <main className="min-h-[100dvh] w-full bg-canvas text-ink-primary flex items-center justify-center p-6">
         <DashCard size="lg" className="max-w-md w-full space-y-5 p-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-canvas-soft text-ink-secondary">
+          <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-xl border ${isAbuseBlocked ? 'border-destructive/30 bg-destructive/10 text-destructive' : 'border-border-subtle bg-canvas-soft text-ink-secondary'}`}>
             <span aria-hidden="true" className="material-symbols-outlined text-2xl">
-              {isMainComingSoon ? 'schedule' : 'lock'}
+              {isMainComingSoon || isSessionLimit ? 'schedule' : isAbuseBlocked ? 'gpp_maybe' : 'lock'}
             </span>
           </div>
           <div className="space-y-2">
             <h1 className="font-editorial text-3xl leading-tight text-ink-primary">
               {isMainComingSoon
                 ? 'Full-Year Syllabus — Coming soon'
+                : isAbuseBlocked
+                ? 'Classroom access paused'
+                : accessBlock.reason === 'session_limit_reached'
+                ? 'Live session limit reached'
+                : accessBlock.reason === 'daily_class_limit_reached'
+                ? 'Daily live class limit reached'
+                : accessBlock.reason === 'rate_limited'
+                ? 'Too many session requests'
                 : isUpgradeRequired
                 ? 'Crash Course enrollment required'
                 : 'Class unlocks on scheduled day'}
@@ -7648,6 +7782,24 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               <button
                 type="button"
                 onClick={() => setTokenMeterNotice(null)}
+                className="cursor-pointer rounded-lg px-2 py-1 text-xs text-ink-muted hover:text-ink-primary"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+          {(conductNotice || sessionLimitNotice) && (
+            <div
+              role="alert"
+              className="absolute top-3 left-1/2 -translate-x-1/2 z-50 flex flex-wrap items-center gap-3 rounded-xl border border-amber-300 bg-surface px-4 py-2.5 shadow-lg text-xs sm:text-sm"
+            >
+              <span className="font-medium text-ink-primary">{conductNotice || sessionLimitNotice}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setConductNotice(null)
+                  setSessionLimitNotice(null)
+                }}
                 className="cursor-pointer rounded-lg px-2 py-1 text-xs text-ink-muted hover:text-ink-primary"
               >
                 Dismiss
@@ -7788,7 +7940,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 })
               }
               const updatedContext = chalkboardRef.current?.getCompactBoardContext?.(pageIdx)
-              if (updatedContext && connectionState !== 'DISCONNECTED' && connectionState !== 'ERROR') {
+              if (updatedContext && !isPausedRef.current && connectionState !== 'DISCONNECTED' && connectionState !== 'ERROR') {
                 sendBoardContext(updatedContext)
               }
             }}

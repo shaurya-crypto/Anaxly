@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import { GoogleGenAI } from '@google/genai'
 import { evaluate, derivative as mathDerivative } from 'mathjs'
-import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import { resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import {
+  generateWithCachedChapterPdf,
+  getOrCreateChapterPdfContext,
+} from '@/lib/gemini/ncertPdfCache'
 import {
   hybridRetrieveTextbookChunks,
   lookupConceptPrerequisites,
@@ -295,14 +299,27 @@ PREREQUISITE LINKS:
 ${prereqContext}`
 
   const ai = new GoogleGenAI({ apiKey })
-  const { text, modelUsed } = await resilientGenerateContent(ai, {
-    contents: userPrompt,
-    preferredModels: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'],
-    maxRounds: 1,
+  const chapterRef = {
+    classLevel: `Class ${classInt}`,
+    subject: subjectNorm,
+    chapterTitle: input.questionOrTopic,
+    chapterOrderIndex: input.chapterNumber ?? ragChunks[0]?.chapterNumber ?? null,
+    notesSourceFilename: ragChunks[0]?.bookCode ? `${ragChunks[0].bookCode}.pdf` : null,
+  }
+  const preResolvedCtx = await Promise.race([
+    getOrCreateChapterPdfContext({ ai, chapterRef }).catch(() => null),
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 3200)),
+  ])
+  const { text, modelUsed } = await generateWithCachedChapterPdf({
+    ai,
+    chapterRef,
+    preResolvedCtx,
+    prompt: userPrompt,
+    taskSystemInstruction: systemPrompt,
+    preferredFallbackModels: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'],
     timeoutMs: 12000,
     label: 'TutorThinkCoPilot',
     config: {
-      systemInstruction: systemPrompt,
       responseMimeType: 'application/json',
       temperature: 0.35,
       maxOutputTokens: 2048,

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { BookOpen, ArrowLeft, ShieldCheck, Mail } from 'lucide-react'
 import { LandingFooter } from '@/components/landing/LandingFooter'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Anaxly',
@@ -16,9 +17,7 @@ export default function TermsOfServicePage() {
       <header className="sticky top-0 z-30 w-full border-b border-[#E8E4DC] bg-[#FAF8F4]/80 backdrop-blur-md">
         <div className="mx-auto max-w-5xl px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
-            <div className="w-8 h-8 rounded-full bg-[#1B3B2B] text-white flex items-center justify-center shadow-xs">
-              <BookOpen className="w-4 h-4" />
-            </div>
+            <AnaxlyLogoMark className="h-8 w-8 shrink-0" />
             <span className="font-serif text-xl font-bold tracking-tight text-[#1B3B2B]">
               Anaxly
             </span>

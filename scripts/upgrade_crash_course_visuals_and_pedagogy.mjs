@@ -28,17 +28,7 @@ if (!apiKey) {
 
 const ai = new GoogleGenAI({ apiKey })
 
-const STAT_CHAPTER_MAP = {
-  'stat_ch01_introduction.json': 7,
-  'stat_ch02_collection_of_data.json': 8,
-  'stat_ch03_organisation_of_data.json': 9,
-  'stat_ch04_presentation_of_data.json': 10,
-  'stat_ch05_measures_of_central_tendency.json': 11,
-  'stat_ch06_correlation.json': 12,
-  'stat_ch07_index_numbers.json': 13,
-  'stat_ch08_use_of_statistical_tools.json': 14,
-}
-
+// Class 11 CBSE 2026-27 Statistics chapters are numbered 1..8 (Part A) followed by Microeconomics 9..13 (Part B).
 const UNICODE_EXP_MAP = {
   '-1': '⁻¹',
   '-2': '⁻²',
@@ -173,7 +163,8 @@ function findMatchedConceptVisual(existingVisuals, conceptTitle) {
   )
 }
 
-function moduleNeedsUpgrade(ch, mod) {
+function moduleNeedsUpgrade(ch, mod, options = {}) {
+  if (options.forceVisuals) return true
   if (!ch.crash_course_meta?.chapter_mermaid_overview) return true
   if (!mod.easy_intuition?.everyday_hook || !mod.easy_intuition?.simple_rule_of_thumb) return true
   const kcs = Array.isArray(mod.key_concepts) ? mod.key_concepts : []
@@ -182,6 +173,7 @@ function moduleNeedsUpgrade(ch, mod) {
   for (const kc of kcs) {
     const cv = findMatchedConceptVisual(cvs, kc)
     if (!cv || !cv.what_to_explain || !cv.easy_analogy || !cv.preferred_tool) return true
+    if (cv.preferred_tool === 'search_and_show_image' || cv.diagram_type === 'search_and_show_image') return true
   }
   return false
 }
@@ -220,7 +212,6 @@ const CHAPTER_UPGRADE_SCHEMA = {
                     'plot_mathematical_graph',
                     'draw_shape',
                     'render_svg_diagram',
-                    'search_and_show_image',
                   ],
                 },
                 diagram_type: { type: Type.STRING },
@@ -292,8 +283,6 @@ const CHAPTER_UPGRADE_SCHEMA = {
                 'what_to_explain',
                 'timing_and_cue',
                 'easy_analogy',
-                'search_image_query',
-                'search_video_query',
               ],
             },
           },
@@ -343,16 +332,14 @@ STRICT RULES:
      * "board_flow": Exact 3-step live chalkboard order ("Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check").
    - "concept_visuals": Produce ONE entry for EVERY item in module.key_concepts, matching its exact string in "concept_title"!
      * Choose the BEST "preferred_tool" for that concept:
-       - Maths functions/coordinate/calculus/conics/statistics/economics curves/kinematics s-t, v-t, P-V -> "plot_mathematical_graph" (MUST supply valid non-empty "mafs_graph_config" with domain, range, and formulas/points/segments/bars! Use pure JS math expressions like "x*x - 4", "2*x + 1" in formulas[].expr).
-       - Classification trees, decision rules, mechanisms, cycles, accounting/commerce workflows, proof steps -> "draw_flowchart" (put VALID Mermaid v12 code in "what_to_make", with "mermaid_kind": "flowchart TD" | "flowchart LR" | "mindmap" | "quadrantChart", quoting all node text inside ["..."]).
+       - Maths functions/coordinate/calculus/conics/statistics/economics curves (Demand/Supply/IC/MPC/AD-AS/Phillips)/kinematics s-t, v-t, P-V -> "plot_mathematical_graph" (MUST supply valid non-empty "mafs_graph_config" with domain, range, and formulas/points/segments/bars! Use pure JS math expressions like "x*x - 4", "2*x + 1" in formulas[].expr).
+       - Classification trees, decision rules, mechanisms, cycles, accounting/commerce workflows, proof steps -> "draw_flowchart" choosing the BEST diagram across ALL Mermaid v11 types (NEVER use "flowchart TD" for everything!): pick from "mindmap", "stateDiagram-v2", "sequenceDiagram", "timeline", "erDiagram", "classDiagram", "quadrantChart", "pie", "xychart-beta", "sankey-beta", "block-beta", or "flowchart TD"/"flowchart LR", putting VALID Mermaid v11 code in "what_to_make" and matching "mermaid_kind" (always double-quoting labels containing spaces, units, or math).
        - Accounting T-accounts, Trial Balance, Journal entries, comparison differences (e.g., Proprietorship vs Company, Direct vs Indirect, Solids vs Liquids) -> "draw_table" ("what_to_make": exact column headers + 3–5 concrete sample rows).
-       - Geometric figures/partitions -> "draw_shape" (or "render_svg_diagram" for clean physics ray/circuit/anatomy schematic).
-       - Biology/real-world apparatus/historical specimens -> "search_and_show_image" (concise 2–5 word "search_image_query").
+       - Geometric figures/partitions -> "draw_shape".
+       - Realistic physical apparatus, optics ray setups, galvanic cells, anatomical structures (chloroplast Z-scheme, nephron, synapse, heart), circular income flows -> "render_svg_diagram" ("what_to_make" MUST be a rich 25–45 word textbook illustration brief specifying spatial layout, 3D shading, colors, pointer callout labels, and exact values).
      * "what_to_explain": 1–2 short spoken sentences explaining what the tutor points to on this visual.
      * "timing_and_cue": e.g. "Step 1: Draw before equations to build intuition".
      * "easy_analogy": Short everyday analogy tied directly to this concept.
-     * "search_image_query": 2–5 clean academic words.
-     * "search_video_query": "animated short video <2-5 topic words>".
 
 Chapter Input JSON:
 ${JSON.stringify(payload)}`
@@ -410,16 +397,6 @@ async function processFile(filePath, options) {
   for (const origCh of chapters) {
     let ch = cleanUnicodeMath(origCh)
 
-    // 1. Fix Economics Statistics chapter_number collision (1..8 -> 7..14, Final-Term)
-    if (STAT_CHAPTER_MAP[filename]) {
-      const targetNum = STAT_CHAPTER_MAP[filename]
-      if (ch.chapter_number !== targetNum || ch.term !== 'Final-Term') {
-        ch.chapter_number = targetNum
-        ch.term = 'Final-Term'
-        dirty = true
-      }
-    }
-
     // 1.5 Fix malformed double-dot PDF filenames like "leac101..pdf"
     if (typeof ch.ncert_pdf_filename === 'string' && /\.{2,}pdf$/i.test(ch.ncert_pdf_filename)) {
       ch.ncert_pdf_filename = ch.ncert_pdf_filename.replace(/\.+pdf$/i, '.pdf')
@@ -436,6 +413,11 @@ async function processFile(filePath, options) {
     for (const m of ch.modules || []) {
       if (Array.isArray(m.concept_visuals)) {
         for (const cv of m.concept_visuals) {
+          if (cv.preferred_tool === 'search_and_show_image' || cv.diagram_type === 'search_and_show_image') {
+            cv.preferred_tool = 'render_svg_diagram'
+            cv.diagram_type = 'render_svg_diagram'
+            dirty = true
+          }
           if (cv.preferred_tool === 'draw_flowchart' && typeof cv.what_to_make === 'string') {
             const fixed = sanitizeMermaidBlock(cv.what_to_make)
             if (fixed !== cv.what_to_make) {
@@ -447,7 +429,7 @@ async function processFile(filePath, options) {
       }
     }
 
-    const needsAi = (ch.modules || []).some((m) => moduleNeedsUpgrade(ch, m))
+    const needsAi = (ch.modules || []).some((m) => moduleNeedsUpgrade(ch, m, options))
     if (needsAi && !options.skipAi) {
       const aiData = await generateUpgradeWithRetry(ch)
       if (!ch.crash_course_meta) ch.crash_course_meta = {}
@@ -474,8 +456,11 @@ async function processFile(filePath, options) {
           const existing = findMatchedConceptVisual(existingVisuals, kc)
           const generated = findMatchedConceptVisual(aiVisuals, kc) || aiVisuals[i] || null
 
-          let chosen = existing ? { ...existing } : generated ? { ...generated } : null
+          let chosen = existing && !options.forceVisuals ? { ...existing } : generated ? { ...generated } : existing ? { ...existing } : null
           if (!chosen) continue
+          if (chosen.preferred_tool === 'search_and_show_image') {
+            chosen.preferred_tool = generated?.preferred_tool || 'render_svg_diagram'
+          }
 
           if (generated) {
             chosen.concept_title = kc
@@ -535,6 +520,7 @@ async function main() {
   const args = process.argv.slice(2)
   const dryRun = args.includes('--dry-run')
   const skipAi = args.includes('--skip-ai')
+  const forceVisuals = args.includes('--force-visuals')
   const filterArg = args.find((a) => a.startsWith('--filter='))?.split('=')[1]
   const limitArg = Number(args.find((a) => a.startsWith('--limit='))?.split('=')[1] || '0')
   const concurrency = Math.max(1, Number(args.find((a) => a.startsWith('--concurrency='))?.split('=')[1] || '3'))
@@ -547,7 +533,7 @@ async function main() {
     files = files.slice(0, limitArg)
   }
 
-  console.log(`Processing ${files.length} crash course files (concurrency=${concurrency}, dryRun=${dryRun}, skipAi=${skipAi})...`)
+  console.log(`Processing ${files.length} crash course files (concurrency=${concurrency}, dryRun=${dryRun}, skipAi=${skipAi}, forceVisuals=${forceVisuals})...`)
 
   let idx = 0
   let updatedCount = 0
@@ -559,7 +545,7 @@ async function main() {
       const f = files[myIdx]
       const rel = path.relative('public/crash_course', f)
       try {
-        const res = await processFile(f, { dryRun, skipAi })
+        const res = await processFile(f, { dryRun, skipAi, forceVisuals })
         if (res.updated) updatedCount++
         console.log(`[${myIdx + 1}/${files.length}] OK ${rel} (updated=${res.updated})`)
       } catch (err) {

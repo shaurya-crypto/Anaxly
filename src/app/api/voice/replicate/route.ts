@@ -1,21 +1,35 @@
 import { NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkUserAbuseStatus } from '@/lib/abuseAndSessionLimits'
 
 export async function POST(req: Request) {
   try {
-    const ip = getClientIp(req)
-    const ipLimit = checkRateLimit({
-      key: `voice_replicate_ip:${ip}`,
-      maxRequests: 10,
-      windowMs: 60 * 1000,
+    const supabase = await createClient()
+    const {
+      data: { user },
+      error: authErr,
+    } = await supabase.auth.getUser()
+
+    if (authErr || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'voice_replicate',
+      userId: user.id,
+      ipLimit: 10,
+      userLimit: 5,
+      windowSeconds: 60,
+      errorMessage: 'Too many voice cloning requests. Please wait a minute.',
     })
-    if (!ipLimit.success) {
-      return NextResponse.json(
-        { error: 'Too many voice cloning requests. Please wait a minute.' },
-        { status: 429 }
-      )
+    if (limited) return limited
+
+    const abuse = await checkUserAbuseStatus(user.id)
+    if (abuse.blocked) {
+      return NextResponse.json({ error: abuse.message, code: 'ABUSE_BLOCKED' }, { status: 403 })
     }
 
     let body: any

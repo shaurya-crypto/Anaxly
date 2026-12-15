@@ -14,6 +14,7 @@ import { Loader2, ArrowLeft, Check, CheckCircle2, AlertCircle, ShieldCheck } fro
 import { MailSentCard } from '@/components/auth/MailSentCard'
 import { triggerCompanionGuidance } from '@/components/mascot/companionEvents'
 import { toMarketingHomeUrl } from '@/lib/appUrls'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 interface SixDigitOtpInputProps {
@@ -444,8 +445,9 @@ function LoginForm() {
       <div className="flex w-full flex-col justify-between p-8 md:w-1/2 md:p-12 lg:w-[46%] lg:p-16">
         {/* Brand Header */}
         <div className="flex items-center justify-between">
-          <Link href={toMarketingHomeUrl()} className="font-serif text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
-            Anaxly
+          <Link href={toMarketingHomeUrl()} className="inline-flex items-center gap-2.5 font-serif text-2xl font-normal tracking-tight text-[var(--ink-primary)]">
+            <AnaxlyLogoMark className="h-8 w-8 shrink-0" />
+            <span>Anaxly</span>
           </Link>
         </div>
 

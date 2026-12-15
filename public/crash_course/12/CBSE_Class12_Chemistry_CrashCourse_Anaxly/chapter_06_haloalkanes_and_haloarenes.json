@@ -1,0 +1,442 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Haloalkanes and Haloarenes",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-22",
+          "2027-01-23",
+          "2027-01-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Preparation: SOCl₂, Finkelstein, Swarts & Sandmeyer",
+          "SN1 vs SN2 Mechanism & Stereochemistry",
+          "Ambident Nucleophiles (KCN vs AgCN, KNO₂ vs AgNO₂)",
+          "Zaitsev Elimination (alc. KOH) & Grignard/Wurtz",
+          "Low Reactivity of Haloarenes Towards Nucleophilic Substitution",
+          "Electrophilic Substitution & Polyhalogen Compounds"
+        ],
+        "summary_60s": [
+          "Best preparation of R–Cl from alcohol: SOCl₂ (Darzen's) because SO₂ and HCl escape as gases; halogen exchange: Finkelstein (NaI/dry acetone → R–I) and Swarts (AgF/Hg₂F₂ → R–F).",
+          "SN2: single-step, bimolecular (Rate = k[RX][Nu⁻]), backside attack → 100% Walden inversion; reactivity 1° > 2° > 3° (steric hindrance).",
+          "SN1: two-step via planar carbocation intermediate, unimolecular (Rate = k[RX]) → racemisation; reactivity 3° > 2° > 1°, allylic & benzylic very fast; for same R: R–I > R–Br > R–Cl ≫ R–F in both SN1 & SN2.",
+          "Ambident nucleophiles: KCN (ionic) → alkyl cyanide (R–CN) while AgCN (covalent) → isocyanide (R–NC); KNO₂ → R–O–N=O while AgNO₂ → R–NO₂.",
+          "Dehydrohalogenation (alc. KOH) follows Zaitsev's rule (more substituted alkene is major product); Grignard reagents (R–MgX) require anhydrous ether because moisture converts them to alkanes (R–H).",
+          "Haloarenes resist nucleophilic substitution due to (i) resonance (partial double-bond C–X), (ii) sp² carbon (shorter bond), (iii) unstable phenyl cation, (iv) electronic repulsion; −NO₂ at o/p positions accelerates substitution; halogen is deactivating (−I) yet o/p-directing (+R)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is thionyl chloride (SOCl₂) preferred over PCl₅ or PCl₃ for converting alcohols to alkyl chlorides?",
+            "answer": "Because the two by-products, SO₂ and HCl, are escapable gases, leaving behind pure alkyl chloride.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m By-products SO₂ and HCl are gases",
+              "0.5m Pure R–Cl is easily obtained"
+            ]
+          },
+          {
+            "question": "Why is sulphuric acid not used during the reaction of alcohols with KI?",
+            "answer": "H₂SO₄ is an oxidising agent that oxidises HI (formed in situ from KI) to I₂, preventing the formation of alkyl iodide; H₃PO₄ is used instead.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m H₂SO₄ oxidises HI to I₂",
+              "0.5m Prevents R–I formation (use H₃PO₄)"
+            ]
+          },
+          {
+            "question": "Out of CH₃CH₂CH₂CH₂Br and (CH₃)₃CBr, which undergoes SN2 faster and which undergoes SN1 faster?",
+            "answer": "CH₃CH₂CH₂CH₂Br (1°) undergoes SN2 faster (least steric hindrance); (CH₃)₃CBr (3°) undergoes SN1 faster (most stable 3° carbocation).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 1° faster in SN2 (less steric hindrance)",
+              "0.5m 3° faster in SN1 (stable 3° carbocation)"
+            ]
+          },
+          {
+            "question": "Why are Grignard reagents prepared under strictly anhydrous conditions?",
+            "answer": "Grignard reagents are highly reactive and react with even traces of moisture/water to form hydrocarbons (R–MgX + H₂O → R–H + Mg(OH)X).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Reacts with water/moisture",
+              "0.5m Forms alkane R–H"
+            ]
+          },
+          {
+            "question": "Why is chloroform stored in dark coloured bottles completely filled up to the brim?",
+            "answer": "To prevent slow oxidation by air in the presence of light into extremely poisonous phosgene gas (COCl₂): 2CHCl₃ + O₂ → 2COCl₂ + 2HCl.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Prevents photo-oxidation to poisonous phosgene (COCl₂)",
+              "0.5m Balanced equation or exclusion of air/light"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "6.1–6.6 Classification, Nomenclature, Nature of C–X Bond, Preparation & Physical Properties",
+          "description": "Covers allylic/benzylic/vinylic/aryl classification, IUPAC naming, C–X bond polarity, all NCERT methods of preparing haloalkanes and haloarenes, and melting/boiling point trends (including p-dichlorobenzene symmetry).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification: sp³ C–X (1°, 2°, 3°, allylic, benzylic) vs sp² C–X (vinylic, aryl); gem-dihalides vs vic-dihalides",
+            "Preparation from alcohols (HX/ZnCl₂, PBr₃, PI₃, SOCl₂), hydrocarbons (free-radical halogenation, Markovnikov addition, Br₂/CCl₄ test), and halogen exchange (Finkelstein & Swarts)",
+            "Preparation of haloarenes: electrophilic halogenation (Fe/FeCl₃ in dark) and Sandmeyer reaction (ArN₂⁺Cl⁻ + Cu₂X₂; KI for ArI)",
+            "Boiling point trends: R–I > R–Br > R–Cl > R–F; decreases with branching; p-dichlorobenzene has higher melting point than o- and m-isomers due to tighter crystal packing",
+            "Water insolubility despite polarity (cannot break water H-bonds or form strong new H-bonds)"
+          ],
+          "subtopics": [
+            "6.1 Classification & 6.2 Nomenclature",
+            "6.3 Nature of C–X Bond",
+            "6.4 Methods of Preparation of Haloalkanes (Alcohols, Hydrocarbons, Halogen Exchange)",
+            "6.5 Preparation of Haloarenes",
+            "6.6 Physical Properties"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Finkelstein Reaction",
+              "definition": "The halogen exchange preparation of alkyl iodides by reacting alkyl chlorides or bromides with NaI in dry acetone, driven forward by precipitation of NaCl/NaBr.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Sandmeyer's Reaction",
+              "definition": "Replacement of the diazonium group in freshly prepared benzenediazonium halide with Cl or Br using cuprous chloride (Cu₂Cl₂) or cuprous bromide (Cu₂Br₂) to form aryl halides.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using Lucas reagent (conc. HCl + anhyd. ZnCl₂) on phenols to make chlorobenzene — C–O bond in phenol has partial double-bond character and CANNOT be replaced by Cl⁻.",
+            "Thinking p-dichlorobenzene has a much higher boiling point than o-dichlorobenzene — their boiling points are nearly equal, it is the MELTING POINT of p-isomer that is significantly higher due to symmetry and crystal packing.",
+            "Confusing gem-dihalide (two halogens on same carbon) with vic-dihalide (two halogens on adjacent carbons)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 4,
+              "exact_heading": "Example 6.1",
+              "problem": "Draw the structures of all the eight structural isomers that have the molecular formula C₅H₁₁Br. Name each isomer according to IUPAC system and classify them as primary, secondary or tertiary bromide.",
+              "given": "Molecular formula C₅H₁₁Br (saturated monobromoalkane, derived from pentane, 2-methylbutane, and 2,2-dimethylpropane skeletons).",
+              "formula": "Systematic enumeration across n-pentane (3), isopentane (4), and neopentane (1) carbon skeletons = 8 isomers.",
+              "substitution": "From n-pentane: C1, C2, C3 substitution. From 2-methylbutane: 4 distinct H environments. From neopentane: 1 unique H environment.",
+              "calculation": "1. CH₃CH₂CH₂CH₂CH₂Br: 1-Bromopentane (1°). 2. CH₃CH₂CH₂CH(Br)CH₃: 2-Bromopentane (2°). 3. CH₃CH₂CH(Br)CH₂CH₃: 3-Bromopentane (2°). 4. (CH₃)₂CHCH₂CH₂Br: 1-Bromo-3-methylbutane (1°). 5. (CH₃)₂CHCH(Br)CH₃: 2-Bromo-3-methylbutane (2°). 6. (CH₃)₂C(Br)CH₂CH₃: 2-Bromo-2-methylbutane (3°). 7. CH₃CH₂CH(CH₃)CH₂Br: 1-Bromo-2-methylbutane (1°). 8. (CH₃)₃CCH₂Br: 1-Bromo-2,2-dimethylpropane (1°).",
+              "finalAnswer": "8 structural isomers: four 1°, three 2°, and one 3° bromides listed above.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "8-row table listing Structure | IUPAC Name | Degree (1°, 2°, 3°) grouped by parent chain (pentane, butane, propane)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Intext Question 6.4",
+              "problem": "Among the isomeric alkanes of molecular formula C₅H₁₂, identify the one that on photochemical chlorination yields (i) A single monochloride, (ii) Three isomeric monochlorides, (iii) Four isomeric monochlorides.",
+              "given": "Three structural isomers of C₅H₁₂: neopentane (2,2-dimethylpropane), n-pentane, and isopentane (2-methylbutane).",
+              "formula": "Number of monochloro isomers = number of sets of chemically non-equivalent H atoms.",
+              "substitution": "Inspect symmetry of each C₅H₁₂ isomer.",
+              "calculation": "(i) Neopentane, C(CH₃)₄: all 12 H atoms are equivalent → gives ONLY 1 monochloride (1-chloro-2,2-dimethylpropane). (ii) n-Pentane, CH₃–CH₂–CH₂–CH₂–CH₃: 3 sets of equivalent H atoms (C1/C5, C2/C4, C3) → gives 3 monochlorides. (iii) Isopentane, (CH₃)₂CH–CH₂–CH₃: 4 distinct sets of H atoms → gives 4 monochlorides.",
+              "finalAnswer": "(i) Neopentane; (ii) n-Pentane; (iii) Isopentane (2-methylbutane).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three C₅H₁₂ carbon skeletons with non-equivalent hydrogen sets labelled a; a,b,c; and a,b,c,d."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is an oxidising agent like HIO₃ or HNO₃ added during direct iodination of benzene?",
+            "Why does p-dichlorobenzene have a higher melting point than its ortho and meta isomers?",
+            "Write the chemical equation for Swarts reaction to prepare CH₃F from CH₃Br.",
+            "Although haloalkanes are polar, why are they immiscible with water?"
+          ],
+          "success_criteria": "Student writes IUPAC names, distinguishes allylic/benzylic/vinylic halides, and recalls Darzen's, Finkelstein, Swarts, and Sandmeyer preparations."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "6.7.1 Reactions of Haloalkanes: SN1, SN2, Stereochemistry, Elimination & Metals",
+          "description": "Deep-dives into nucleophilic substitution (SN1 vs SN2 kinetics, reactivity order, chirality, inversion, and racemisation), ambident nucleophiles, Zaitsev β-elimination, and reactions with Mg and Na.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "SN2 mechanism: concerted backside attack, pentavalent transition state, 2nd order, Walden inversion, 1° > 2° > 3°",
+            "SN1 mechanism: two-step via planar carbocation, 1st order, racemisation, 3° > 2° > 1° (allylic & benzylic stabilised by resonance)",
+            "Optical activity essentials: chiral carbon, enantiomers, plane-polarised light, racemic mixture (±), retention vs inversion vs racemisation",
+            "Ambident nucleophiles: KCN vs AgCN, KNO₂ vs AgNO₂",
+            "β-Elimination (alc. KOH, Zaitsev's rule) vs aqueous KOH substitution; Grignard reagent (R–MgX) and Wurtz reaction (2RX + 2Na → R–R)"
+          ],
+          "subtopics": [
+            "6.7.1 Reactions of Haloalkanes",
+            "1. Nucleophilic Substitution (SN2, SN1 & Stereochemical Aspects)",
+            "2. Elimination Reactions (Zaitsev's Rule)",
+            "3. Reaction with Metals (Grignard & Wurtz)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Racemic Mixture",
+              "definition": "An equimolar mixture of two enantiomers (d and l) having zero optical rotation because the rotation due to one isomer is cancelled by the equal and opposite rotation of the other.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Zaitsev's Rule",
+              "definition": "In dehydrohalogenation reactions, the preferred (major) product is that alkene which has the greater number of alkyl groups attached to the doubly bonded carbon atoms.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming aqueous KOH and alcoholic KOH give the same product — aq. KOH gives substitution (alcohol), whereas alc. KOH gives elimination (alkene) because alkoxide RO⁻ is a strong base.",
+            "Ranking C₆H₅CH(C₆H₅)Br slower than C₆H₅CH₂Br in SN1 — extra phenyl/methyl groups stabilise the carbocation, making C₆H₅C(CH₃)(C₆H₅)Br fastest in SN1 and slowest in SN2.",
+            "Confusing dextrorotatory (+) with retention of configuration — sign of optical rotation is NOT necessarily linked to absolute configuration."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Example 6.5",
+              "problem": "Haloalkanes react with KCN to form alkyl cyanides as main product while AgCN forms isocyanides as the chief product. Explain.",
+              "given": "Ambident nucleophile CN⁻ reacting with R–X in the presence of ionic KCN vs covalent AgCN.",
+              "formula": "Bonding nature (ionic vs covalent) + C–C vs C–N bond stability",
+              "substitution": "KCN → K⁺ + :C≡N:⁻ (both C and N donor sites available); Ag–C≡N: (Ag–C covalent bond blocks C, leaving N lone pair free).",
+              "calculation": "Step 1: With ionic KCN, free CN⁻ attacks predominantly through carbon because the resulting C–C bond in R–CN is more stable than the C–N bond. Step 2: With covalent AgCN, carbon is covalently bound to Ag, so attack occurs through the free lone pair on nitrogen forming alkyl isocyanide (R–NC).",
+              "finalAnswer": "KCN is ionic so attack occurs via C (stronger C–C bond → R–CN); AgCN is covalent so only N lone pair is free to attack (→ R–NC).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Split pathway from R–X: upper branch + KCN (ionic) → R–C≡N; lower branch + AgCN (covalent) → R–N⁺≡C⁻."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Example 6.7",
+              "problem": "Predict the order of reactivity of the following compounds in SN1 and SN2 reactions: (i) The four isomeric bromobutanes; (ii) C₆H₅CH₂Br, C₆H₅CH(C₆H₅)Br, C₆H₅CH(CH₃)Br, C₆H₅C(CH₃)(C₆H₅)Br.",
+              "given": "(i) CH₃CH₂CH₂CH₂Br (1°), (CH₃)₂CHCH₂Br (1° branched), CH₃CH₂CH(Br)CH₃ (2°), (CH₃)₃CBr (3°). (ii) Four benzylic bromides of increasing substitution.",
+              "formula": "SN2 reactivity ∝ 1 ÷ steric hindrance; SN1 reactivity ∝ carbocation stability",
+              "substitution": "Rank steric crowding at α/β carbon for SN2 and resonance/hyperconjugation stability of carbocation for SN1.",
+              "calculation": "(i) SN2 order: CH₃CH₂CH₂CH₂Br > (CH₃)₂CHCH₂Br > CH₃CH₂CH(Br)CH₃ > (CH₃)₃CBr (reverse order for SN1). (ii) Carbocation stability: C₆H₅C⁺(CH₃)(C₆H₅) (3° + 2 rings) > C₆H₅C⁺H(C₆H₅) (2° + 2 rings) > C₆H₅C⁺H(CH₃) (2° + 1 ring) > C₆H₅CH₂⁺ (1° + 1 ring). Thus SN1 order: C₆H₅C(CH₃)(C₆H₅)Br > C₆H₅CH(C₆H₅)Br > C₆H₅CH(CH₃)Br > C₆H₅CH₂Br; SN2 order is exact reverse.",
+              "finalAnswer": "(i) SN2: 1-bromobutane > 1-bromo-2-methylpropane > 2-bromobutane > 2-bromo-2-methylpropane (SN1 reverse); (ii) SN1: C₆H₅C(CH₃)(C₆H₅)Br > C₆H₅CH(C₆H₅)Br > C₆H₅CH(CH₃)Br > C₆H₅CH₂Br (SN2 reverse).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison matrix contrasting SN1 vs SN2 across Kinetics, Steps, Intermediate, Stereochemistry, Solvent, and Reactivity Order."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 6.21",
+              "problem": "Primary alkyl halide C₄H₉Br (a) reacted with alcoholic KOH to give compound (b). Compound (b) is reacted with HBr to give (c) which is an isomer of (a). When (a) is reacted with sodium metal it gives compound (d), C₈H₁₈ which is different from the compound formed when n-butyl bromide is reacted with sodium. Give the structural formula of (a) and write the equations for all the reactions.",
+              "given": "(a) is a primary C₄H₉Br isomer other than n-butyl bromide ⇒ (a) must be isobutyl bromide, (CH₃)₂CHCH₂Br.",
+              "formula": "Elimination (alc. KOH) → Markovnikov addition (HBr) → Wurtz coupling (Na ÷ dry ether)",
+              "substitution": "(a) = (CH₃)₂CHCH₂Br (1-bromo-2-methylpropane).",
+              "calculation": "1. (CH₃)₂CHCH₂Br + alc. KOH → (CH₃)₂C=CH₂ (2-methylpropene, compound b) + KBr + H₂O. 2. (CH₃)₂C=CH₂ + HBr → (CH₃)₃CBr (2-bromo-2-methylpropane, compound c, positional isomer of a). 3. 2(CH₃)₂CHCH₂Br + 2Na (dry ether) → (CH₃)₂CHCH₂CH₂CH(CH₃)₂ (2,5-dimethylhexane, compound d, different from n-octane formed by n-butyl bromide) + 2NaBr.",
+              "finalAnswer": "(a) (CH₃)₂CHCH₂Br; (b) (CH₃)₂C=CH₂; (c) (CH₃)₃CBr; (d) 2,5-dimethylhexane.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Reaction roadmap from (a) isobutyl bromide branching to (b) 2-methylpropene → (c) tert-butyl bromide, and via Na/dry ether to (d) 2,5-dimethylhexane."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does 2-bromopentane with alcoholic KOH give pent-2-ene as the major product instead of pent-1-ene?",
+            "Why is an SN1 reaction of an optically active alkyl halide accompanied by racemisation?",
+            "Why does allylic chloride react much faster than n-propyl chloride in an SN1 reaction?",
+            "How does the reaction of alkyl chloride with aqueous KOH differ from alcoholic KOH?"
+          ],
+          "success_criteria": "Student predicts SN1/SN2 rates and stereochemical outcomes, resolves ambident nucleophile products, and solves multi-step haloalkane roadmaps."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "6.7.2–6.8 Reactions of Haloarenes & Polyhalogen Compounds",
+          "description": "Explains the four NCERT reasons for haloarene inertness toward nucleophilic substitution, the activating effect of o/p-NO₂ groups, electrophilic substitution orientation, Wurtz–Fittig/Fittig reactions, and environmental impacts of polyhalogen compounds.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Four reasons haloarenes resist nucleophilic substitution: resonance (partial C=X double bond), sp² carbon (shorter 169 pm C–Cl bond), unstable phenyl cation, electron-rich ring repulsion",
+            "Dow's process (623 K, 300 atm) and progressive facilitation by o/p −NO₂ groups (2,4,6-trinitrochlorobenzene hydrolyses with warm H₂O alone); NO effect of m-NO₂",
+            "Electrophilic substitution of chlorobenzene: halogenation, nitration, sulphonation, Friedel–Crafts alkylation & acylation (para major)",
+            "Wurtz–Fittig (ArX + RX + 2Na → Ar–R) and Fittig reaction (2ArX + 2Na → Ar–Ar diphenyl)",
+            "Polyhalogen compounds: CH₂Cl₂, CHCl₃ (phosgene oxidation), CHI₃ (antiseptic via liberated I₂), CCl₄ (ozone depletion), Freon-12 (CCl₂F₂), DDT (non-biodegradable)"
+          ],
+          "subtopics": [
+            "6.7.2 Reactions of Haloarenes (Nucleophilic Substitution, Electrophilic Substitution, Reaction with Metals)",
+            "6.8 Polyhalogen Compounds (CH₂Cl₂, CHCl₃, CHI₃, CCl₄, Freons, DDT)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Wurtz–Fittig Reaction",
+              "definition": "A reaction in which a mixture of an alkyl halide and an aryl halide reacts with sodium in dry ether to give an alkylarene.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Fittig Reaction",
+              "definition": "A reaction in which two molecules of an aryl halide react with sodium in dry ether to join two aryl rings, yielding a diaryl compound (e.g., diphenyl).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming −NO₂ at the meta position also accelerates nucleophilic substitution of chlorobenzene — resonance stabilisation of the carbanion intermediate occurs ONLY when −NO₂ is at ortho or para positions.",
+            "Thinking haloarenes are activating towards electrophilic substitution because they are o/p-directing — they are DEACTIVATING overall (−I > +R) while resonance controls o/p orientation.",
+            "Forgetting that iodoform's antiseptic property is due to the liberation of free iodine, NOT iodoform itself."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Example 6.9",
+              "problem": "Although chlorine is an electron withdrawing group, yet it is ortho-, para- directing in electrophilic aromatic substitution reactions. Why?",
+              "given": "Chlorobenzene undergoing electrophilic aromatic substitution (E⁺ attack).",
+              "formula": "Competition between Inductive effect (−I, withdraws electrons) and Resonance effect (+R, donates lone pair to o/p positions).",
+              "substitution": "−I effect destabilises the intermediate carbocation at all positions (net deactivation). +R effect delocalises positive charge specifically for ortho and para attack.",
+              "calculation": "Step 1: The −I effect of Cl is stronger than its +R effect, causing net electron withdrawal from the benzene ring and overall deactivation (reactivity controlled by −I). Step 2: For attack at ortho and para positions, the +R effect opposes −I and stabilises the arenium carbocation, making deactivation less severe at o/p than at meta (orientation controlled by +R).",
+              "finalAnswer": "Reactivity (deactivation) is controlled by the stronger −I effect, while ortho/para orientation is controlled by the +R resonance effect.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Four resonance structures of chlorobenzene showing partial negative charges (δ⁻) at ortho and para positions and partial C=Cl⁺ double bond."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 33,
+              "exact_heading": "Exercise 6.19 (v, viii, xv, xviii)",
+              "problem": "How will you bring about the following conversions? (v) Benzene to 4-bromonitrobenzene; (viii) Aniline to chlorobenzene; (xv) Chlorobenzene to p-nitrophenol; (xviii) Benzene to diphenyl.",
+              "given": "Standard CBSE aromatic conversions using Sandmeyer, electrophilic substitution, Dow/nitration, and Fittig reactions.",
+              "formula": "Order of substitution controls regioselectivity (Br is o/p-directing; NO₂ is m-directing).",
+              "substitution": "(v) Brominate FIRST, then nitrate (reversing order gives m-bromonitrobenzene). (viii) Diazotise at 273–278 K then Cu₂Cl₂/HCl. (xv) Nitrate chlorobenzene → separate p-nitrochlorobenzene → NaOH (443 K) then H⁺. (xviii) Brominate benzene → Fittig reaction with Na/dry ether.",
+              "calculation": "(v) C₆H₆ + Br₂/FeBr₃ → C₆H₅Br → conc. HNO₃ + conc. H₂SO₄ → 4-bromonitrobenzene (major). (viii) C₆H₅NH₂ + NaNO₂/HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ → Cu₂Cl₂/HCl → C₆H₅Cl. (xv) C₆H₅Cl + conc. HNO₃/H₂SO₄ → p-ClC₆H₄NO₂ → (i) 15% NaOH, 443 K (ii) H⁺ → p-nitrophenol. (xviii) C₆H₆ + Br₂/FeBr₃ → C₆H₅Br → 2C₆H₅Br + 2Na (dry ether) → C₆H₅–C₆H₅ (diphenyl) + 2NaBr.",
+              "finalAnswer": "All four multi-step CBSE conversions with exact reagents and temperatures.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-track conversion chart showing Benzene → 4-bromonitrobenzene, Aniline → Chlorobenzene, Chlorobenzene → p-nitrophenol, and Benzene → Diphenyl."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain why chlorobenzene requires 623 K and 300 atm for hydrolysis with NaOH, whereas 2,4,6-trinitrochlorobenzene hydrolyses simply on warming with water.",
+            "Why does presence of −NO₂ at the meta position fail to increase the reactivity of chlorobenzene toward NaOH?",
+            "How do Freons (CFCs) deplete the stratospheric ozone layer?",
+            "Why was the use of DDT banned in many countries despite its effectiveness against mosquitoes?"
+          ],
+          "success_criteria": "Student explains haloarene reactivity and o/p-directing behaviour using resonance structures, executes Wurtz–Fittig/Fittig conversions, and states hazards of CHCl₃, Freons, and DDT."
+        }
+      ]
+    }
+  ]
+}

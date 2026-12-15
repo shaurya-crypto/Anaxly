@@ -72,6 +72,15 @@ export function HomeExtras({
   const focusTasks = sortTasks(schedule.tasks.filter((t) => t.date === focusDate && t.id.startsWith('cc-')))
   const focusDone = focusTasks.filter((t) => t.done).length
   const dayNum = ccDay?.dayNumber ?? 1
+  const heroDayUnlock = evaluateCrashDayUnlock({
+    dayNumber: dayNum,
+    date: focusDate,
+    hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
+    purchasedClassLevel: entitlement?.lockedClassLevel,
+    targetClassLevel: classLevel,
+    todayIso: today,
+    unlockAllCrashDays: false,
+  })
 
   const toggleTaskDone = (taskId: string) => {
     const next = saveSchedule(userId, {
@@ -120,11 +129,11 @@ export function HomeExtras({
                 const unlock = evaluateCrashDayUnlock({
                   dayNumber: dayNum,
                   date: t.date,
-                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse || entitlement?.testUnlockAll),
+                  hasCrashCourse: Boolean(entitlement?.hasCrashCourse),
                   purchasedClassLevel: entitlement?.lockedClassLevel,
                   targetClassLevel: classLevel,
                   todayIso: today,
-                  unlockAllCrashDays: Boolean(entitlement?.testUnlockAll),
+                  unlockAllCrashDays: false,
                 })
                 const isLocked = !unlock.unlocked
                 return (
@@ -230,33 +239,63 @@ export function HomeExtras({
             </div>
             <div className="space-y-2">
               {activeModuleId && onOpenQuiz && (
-                <button
-                  type="button"
-                  onClick={onOpenQuiz}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-                >
-                  <span className="truncate pr-2">
-                    Chapter quiz{activeModuleTitle ? `: ${activeModuleTitle.split(':')[0]}` : ''}
-                  </span>
-                  <span aria-hidden="true" className="material-symbols-outlined text-base text-secondary">quiz</span>
-                </button>
+                heroDayUnlock.unlocked ? (
+                  <button
+                    type="button"
+                    onClick={onOpenQuiz}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                  >
+                    <span className="truncate pr-2">
+                      Chapter quiz{activeModuleTitle ? `: ${activeModuleTitle.split(':')[0]}` : ''}
+                    </span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-base text-secondary">quiz</span>
+                  </button>
+                ) : (
+                  <div
+                    aria-disabled="true"
+                    title={heroDayUnlock.message}
+                    className="flex w-full cursor-not-allowed items-center justify-between rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5 text-left text-sm text-ink-muted"
+                  >
+                    <span className="truncate pr-2">
+                      Chapter quiz{activeModuleTitle ? `: ${activeModuleTitle.split(':')[0]}` : ''}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium">
+                      <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                      {focusDate}
+                    </span>
+                  </div>
+                )
               )}
-              <Link
-                href={
-                  activeModuleId
-                    ? `/dashboard/${userId}/class/${activeModuleId}?mode=review`
-                    : `/dashboard/${userId}/class?mode=review`
-                }
-                className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
-              >
-                <span>5-min flash review</span>
-                <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">history_edu</span>
-              </Link>
+              {heroDayUnlock.unlocked ? (
+                <Link
+                  href={
+                    activeModuleId
+                      ? `/dashboard/${userId}/class/${activeModuleId}?mode=review`
+                      : `/dashboard/${userId}/class?mode=review`
+                  }
+                  className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                >
+                  <span>5-min flash review</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">history_edu</span>
+                </Link>
+              ) : (
+                <div
+                  aria-disabled="true"
+                  title={heroDayUnlock.message}
+                  className="flex w-full cursor-not-allowed items-center justify-between rounded-xl border border-border-subtle bg-surface/60 px-3.5 py-2.5 text-sm text-ink-muted"
+                >
+                  <span>5-min flash review</span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium">
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
+                    {focusDate}
+                  </span>
+                </div>
+              )}
               <Link
                 href={`/dashboard/${userId}/practice`}
                 className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               >
-                <span>Due practice sets</span>
+                <span>Weekly tests &amp; tools</span>
                 <span aria-hidden="true" className="material-symbols-outlined text-base text-ink-muted">arrow_forward</span>
               </Link>
             </div>

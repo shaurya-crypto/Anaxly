@@ -73,6 +73,9 @@ export function normalizeSubject(s: string): string {
   if (lower.startsWith('chem')) return 'chemistry'
   if (lower.startsWith('bio')) return 'biology'
   if (lower.startsWith('sci')) return 'science'
+  if (lower.includes('econ')) return 'economics'
+  if (lower.includes('account')) return 'accountancy'
+  if (lower.includes('business')) return 'business studies'
   return lower
 }
 

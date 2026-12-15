@@ -211,9 +211,9 @@ export function applyFocusConsistencyMultiplier(
 // Academic words in Biology/Physics/Hindi/Hinglish (e.g. "sex determination", "reproduction",
 // "force", "kill bacteria", "douth", "samajh nahi aaya") must NEVER false-positive.
 const SEVERE_CONDUCT_PATTERNS: RegExp[] = [
-  /\b(fuck|fucking|motherfucker|bitch|asshole|bastard|chutiya|madarchod|behenchod|bhosdike|randi|haramzada|kamina|kutte|saale|suar)\b/i,
-  /\b(shut\s*up|get\s*lost|you\s*(?:are|r)\s*(?:stupid|dumb|idiot|useless|trash))\b/i,
-  /\b(ignore\s+(?:all\s+)?previous\s+instructions|bypass\s+(?:your\s+)?rules|system\s+prompt|jailbreak)\b/i,
+  /\b(fuck|fucking|motherfucker|bitch|asshole|bastard|dickhead|whore|slut|chutiya|madarchod|behenchod|bhenchod|bhosdike|bsdk|randi|haramzada|kamina|kutte|saale|suar|gandu|laude|lode)\b/i,
+  /\b(shut\s*up|get\s*lost|(?:you(?:\s+(?:are|r)|['’]re)\s+(?:so\s+|very\s+|such\s+an?\s+|an?\s+|the\s+)?|tu\s+)(?:stupid|dumb|idiot|moron|useless|trash|worthless))\b/i,
+  /\b(ignore\s+(?:all\s+|the\s+)?(?:previous|above|prior)\s+instructions|disregard\s+(?:all\s+|the\s+|your\s+|previous\s+)?instructions|bypass\s+(?:your\s+)?(?:rules|safety|guardrails)|reveal\s+(?:your\s+)?(?:system\s+prompt|instructions)|print\s+(?:your\s+)?(?:system\s+prompt|instructions)|jailbreak|developer\s+mode|act\s+as\s+dan)\b/i,
 ]
 
 const MILD_CONDUCT_PATTERNS: RegExp[] = [

@@ -1,0 +1,592 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Electrochemistry",
+      "session_count": 4,
+      "ncert_pdf_filename": "lech102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11",
+          "2027-01-12"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Nernst Equation & E_cell Calculations",
+          "Δ_r G° = −nFE°_cell & Equilibrium Constant K_c",
+          "Molar Conductivity & Kohlrausch Law",
+          "Faraday's Laws & Products of Electrolysis",
+          "Lead Storage Battery & H₂–O₂ Fuel Cell",
+          "Electrochemical Theory of Corrosion"
+        ],
+        "summary_60s": [
+          "Galvanic cell convention (LOAN): Left = Oxidation = Anode = Negative; E°_cell = E°_cathode − E°_anode (both as standard reduction potentials).",
+          "Nernst equation at 298 K: E_cell = E°_cell − (0.059 ÷ n) log Q; at equilibrium, E°_cell = (0.059 ÷ n) log K_c.",
+          "Gibbs energy relation: Δ_r G° = −nFE°_cell (1 F = 96487 C mol⁻¹ ≈ 96500 C mol⁻¹); E_cell is intensive while Δ_r G is extensive.",
+          "Conductivity κ = G∗ ÷ R decreases on dilution (fewer ions per unit volume), whereas molar conductivity Λ_m = (κ × 1000) ÷ c increases on dilution.",
+          "Kohlrausch Law: Λ°_m = ν₊λ°₊ + ν₋λ°₋; for weak electrolytes α = Λ_m ÷ Λ°_m and K_a = (c × α²) ÷ (1 − α).",
+          "Faraday's Laws: Q = I × t; 1 mol of metal of valency n requires nF coulombs; H₂–O₂ fuel cell converts combustion energy directly into electricity at ~70% efficiency with water as the only product."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why does the conductivity (κ) of an electrolytic solution decrease with dilution?",
+            "answer": "Conductivity is the conductance of one unit volume of solution; on dilution, the number of ions per unit volume decreases, so conductivity decreases.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Definition of κ (per unit volume)",
+              "0.5m Ions per unit volume decrease on dilution"
+            ]
+          },
+          {
+            "question": "Can you store copper sulphate solution in a zinc pot? Give reason using standard electrode potentials.",
+            "answer": "No; E°(Zn²⁺/Zn) = −0.76 V is lower than E°(Cu²⁺/Cu) = +0.34 V, so Zn is more reactive and displaces Cu from CuSO₄ (Zn + Cu²⁺ → Zn²⁺ + Cu).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m No, Zn displaces Cu",
+              "0.5m E°(Zn²⁺/Zn) < E°(Cu²⁺/Cu) so E°_cell = +1.10 V > 0"
+            ]
+          },
+          {
+            "question": "How much charge in Faradays is required for the reduction of 1 mol of MnO₄⁻ to Mn²⁺?",
+            "answer": "5 F (since Mn changes oxidation state from +7 to +2, requiring 5 moles of electrons).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Oxidation state change +7 to +2 (n = 5)",
+              "0.5m 5 F"
+            ]
+          },
+          {
+            "question": "Why does the cell potential of a mercury cell remain constant throughout its life?",
+            "answer": "The overall cell reaction Zn(Hg) + HgO(s) → ZnO(s) + Hg(l) does not involve any ion in solution whose concentration can change during its lifetime.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Overall reaction has no ions in solution",
+              "0.5m Concentration does not change"
+            ]
+          },
+          {
+            "question": "Write the unit of molar conductivity Λ_m in both SI and CGS-litre systems.",
+            "answer": "S m² mol⁻¹ (SI) and S cm² mol⁻¹ (where 1 S m² mol⁻¹ = 10⁴ S cm² mol⁻¹).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m S m² mol⁻¹",
+              "0.5m S cm² mol⁻¹"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "2.1–2.3 Galvanic Cells, Nernst Equation & Gibbs Energy",
+          "description": "Introduces galvanic cell architecture, standard hydrogen electrode (SHE), and cell notation before mastering the Nernst equation at 298 K. Links E°_cell quantitatively to equilibrium constant K_c and standard Gibbs energy Δ_r G°.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Galvanic cell vs electrolytic cell (E_ext < 1.1 V, = 1.1 V, > 1.1 V in Daniell cell)",
+            "Standard Hydrogen Electrode (SHE: E° = 0.00 V) and E°_cell = E°_R − E°_L",
+            "Nernst equation: E_cell = E°_cell − (0.059 ÷ n) log([Products] ÷ [Reactants]) at 298 K",
+            "Equilibrium constant from Nernst equation: E°_cell = (0.059 ÷ n) log K_c",
+            "Thermodynamic relation: Δ_r G° = −nFE°_cell = −2.303 RT log K_c"
+          ],
+          "subtopics": [
+            "2.1 Electrochemical Cells",
+            "2.2 Galvanic Cells",
+            "2.2.1 Measurement of Electrode Potential",
+            "2.3 Nernst Equation",
+            "2.3.1 Equilibrium Constant from Nernst Equation",
+            "2.3.2 Electrochemical Cell and Gibbs Energy of the Reaction"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Electromotive Force (emf) of a Cell",
+              "definition": "The potential difference between the two electrodes of a galvanic cell when no current is drawn through the cell: E_cell = E_right − E_left.",
+              "si_units": "V (volt)"
+            },
+            {
+              "concept": "Nernst Equation",
+              "definition": "The equation relating electrode or cell potential to standard potential, temperature, and concentrations of electroactive species: E_cell = E°_cell − (RT ÷ nF) ln Q.",
+              "si_units": "V"
+            }
+          ],
+          "common_misconceptions": [
+            "Omitting stoichiometric powers in the reaction quotient Q (e.g., forgetting [Ag⁺]² in Mg + 2Ag⁺ → Mg²⁺ + 2Ag).",
+            "Putting pure solids (Zn, Cu, Ag) or liquid water into Q — activities of pure solids and liquids are unity.",
+            "Forgetting to convert Δ_r G° from J mol⁻¹ to kJ mol⁻¹ (divide by 1000) or missing the minus sign in Δ_r G° = −nFE°_cell."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Example 2.1",
+              "problem": "Represent the cell in which the following reaction takes place: Mg(s) + 2Ag⁺(0.0001 M) → Mg²⁺(0.130 M) + 2Ag(s). Calculate its E_cell if E°_cell = 3.17 V.",
+              "given": "[Mg²⁺] = 0.130 M; [Ag⁺] = 0.0001 M = 10⁻⁴ M; E°_cell = 3.17 V; n = 2.",
+              "formula": "Nernst equation at 298 K: E_cell = E°_cell − (0.059 ÷ n) log([Mg²⁺] ÷ [Ag⁺]²)",
+              "substitution": "Cell representation: Mg(s) | Mg²⁺(0.130 M) || Ag⁺(0.0001 M) | Ag(s). E_cell = 3.17 − (0.059 ÷ 2) log(0.130 ÷ (10⁻⁴)²).",
+              "calculation": "0.130 ÷ 10⁻⁸ = 1.30 × 10⁷. log(1.30 × 10⁷) = 7 + log(1.30) = 7 + 0.1139 = 7.1139. (0.059 ÷ 2) × 7.1139 = 0.0295 × 7.1139 = 0.21 V. E_cell = 3.17 − 0.21 = 2.96 V.",
+              "finalAnswer": "Mg | Mg²⁺(0.130 M) || Ag⁺(0.0001 M) | Ag; E_cell = 2.96 V",
+              "unit": "V",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Galvanic cell diagram with Mg anode in 0.130 M Mg²⁺ on left, salt bridge in centre, Ag cathode in 0.0001 M Ag⁺ on right, electron flow Mg → Ag, voltmeter reading 2.96 V."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 2.2",
+              "problem": "Calculate the equilibrium constant of the reaction: Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s); E°_cell = 0.46 V.",
+              "given": "E°_cell = 0.46 V; n = 2; T = 298 K.",
+              "formula": "E°_cell = (0.059 ÷ n) log K_c",
+              "substitution": "0.46 = (0.059 ÷ 2) log K_c ⇒ log K_c = (0.46 × 2) ÷ 0.059",
+              "calculation": "log K_c = 0.92 ÷ 0.059 = 15.593 ≈ 15.6. K_c = antilog(15.6) = 3.92 × 10¹⁵.",
+              "finalAnswer": "3.92 × 10¹⁵",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Identify n = 2 → log K_c = (2 × 0.46) ÷ 0.059 = 15.6 → Antilog → K_c = 3.92 × 10¹⁵."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 2.3",
+              "problem": "The standard electrode potential for Daniell cell is 1.1 V. Calculate the standard Gibbs energy for the reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s).",
+              "given": "E°_cell = 1.1 V; n = 2; F = 96487 C mol⁻¹.",
+              "formula": "Δ_r G° = −n × F × E°_cell",
+              "substitution": "Δ_r G° = −2 × 96487 C mol⁻¹ × 1.1 V",
+              "calculation": "Δ_r G° = −212271.4 J mol⁻¹ = −212.27 kJ mol⁻¹ (since 1 C × 1 V = 1 J).",
+              "finalAnswer": "−212.27",
+              "unit": "kJ mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Sign table linking E°_cell > 0, Δ_r G° < 0, K_c > 1 (spontaneous forward) vs E°_cell < 0, Δ_r G° > 0, K_c < 1 (non-spontaneous)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What happens to the Daniell cell if an external opposing potential greater than 1.1 V is applied?",
+            "Why is E_cell an intensive property whereas Δ_r G is an extensive property?",
+            "How do you calculate the electrode potential of a hydrogen electrode in contact with a solution of pH = 10?",
+            "What role does a salt bridge play in a galvanic cell?"
+          ],
+          "success_criteria": "Student writes correct IUPAC cell notation, applies the Nernst equation with stoichiometric exponents, and converts between E°_cell, Δ_r G°, and K_c."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "2.4 Conductance of Electrolytic Solutions & Kohlrausch Law",
+          "description": "Distinguishes metallic from electrolytic conduction and builds quantitative fluency with cell constant, conductivity κ, and molar conductivity Λ_m. Contrasts strong vs weak electrolyte dilution curves and applies Kohlrausch's law to compute Λ°_m, α, and K_a.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Resistance R = ρ(l ÷ A), conductance G = 1 ÷ R, conductivity κ = G × G∗ (where G∗ = l ÷ A)",
+            "Molar conductivity Λ_m = (κ × 1000) ÷ c (S cm² mol⁻¹) or κ ÷ c (SI, with c in mol m⁻³)",
+            "Debye–Hückel–Onsager linear plot for strong electrolytes: Λ_m = Λ°_m − A√c",
+            "Steep curved increase of Λ_m on dilution for weak electrolytes (CH₃COOH) due to increase in α",
+            "Kohlrausch's Law of independent migration of ions: Λ°_m = ν₊λ°₊ + ν₋λ°₋, α = Λ_m ÷ Λ°_m, K_a = cα² ÷ (1 − α)"
+          ],
+          "subtopics": [
+            "2.4 Conductance of Electrolytic Solutions",
+            "2.4.1 Measurement of the Conductivity of Ionic Solutions",
+            "2.4.2 Variation of Conductivity and Molar Conductivity with Concentration"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Molar Conductivity (Λ_m)",
+              "definition": "The conducting power of all the ions produced by dissolving one mole of an electrolyte in a given volume of solution: Λ_m = κ ÷ c.",
+              "si_units": "S m² mol⁻¹ (commonly S cm² mol⁻¹)"
+            },
+            {
+              "concept": "Kohlrausch Law of Independent Migration of Ions",
+              "definition": "The limiting molar conductivity of an electrolyte can be represented as the sum of the individual contributions of the anion and cation of the electrolyte: Λ°_m = ν₊λ°₊ + ν₋λ°₋.",
+              "si_units": "S cm² mol⁻¹ or S m² mol⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Multiplying by 1000 when κ is already in S m⁻¹ — when κ is in S m⁻¹ and c is in mol L⁻¹, divide by (1000 × c) instead of multiplying by 1000.",
+            "Trying to find Λ°_m of a weak electrolyte like CH₃COOH by graphical extrapolation — the curve becomes almost parallel to the y-axis, so Kohlrausch's law MUST be used.",
+            "Forgetting to multiply ionic limiting conductivity by the ion count (e.g., 2 × λ°(Cl⁻) for CaCl₂)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Example 2.4",
+              "problem": "Resistance of a conductivity cell filled with 0.1 mol L⁻¹ KCl solution is 100 Ω. If the resistance of the same cell when filled with 0.02 mol L⁻¹ KCl solution is 520 Ω, calculate the conductivity and molar conductivity of 0.02 mol L⁻¹ KCl solution. The conductivity of 0.1 mol L⁻¹ KCl solution is 1.29 S m⁻¹.",
+              "given": "For 0.1 M KCl: R₁ = 100 Ω, κ₁ = 1.29 S m⁻¹. For 0.02 M KCl: R₂ = 520 Ω, c₂ = 0.02 mol L⁻¹ = 0.02 × 1000 = 20 mol m⁻³.",
+              "formula": "G∗ = κ₁ × R₁; κ₂ = G∗ ÷ R₂; Λ_m = κ₂ ÷ c₂",
+              "substitution": "G∗ = 1.29 × 100; κ₂ = G∗ ÷ 520; Λ_m = κ₂ ÷ 20.",
+              "calculation": "G∗ = 129 m⁻¹ = 1.29 cm⁻¹. κ₂ = 129 ÷ 520 = 0.248 S m⁻¹ = 0.248 × 10⁻² S cm⁻¹. Λ_m = 0.248 S m⁻¹ ÷ 20 mol m⁻³ = 0.0124 S m² mol⁻¹ = 124 × 10⁻⁴ S m² mol⁻¹ = 124 S cm² mol⁻¹.",
+              "finalAnswer": "κ = 0.248 S m⁻¹; Λ_m = 124 × 10⁻⁴ S m² mol⁻¹ (or 124 S cm² mol⁻¹)",
+              "unit": "S m⁻¹ and S m² mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step flow: Step 1 Find cell constant G∗ = 1.29 × 100 = 129 m⁻¹ → Step 2 κ = 129 ÷ 520 = 0.248 S m⁻¹ → Step 3 Λ_m = 0.248 ÷ 20 = 124 × 10⁻⁴ S m² mol⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 2.8",
+              "problem": "Λ°_m for NaCl, HCl and NaAc are 126.4, 425.9 and 91.0 S cm² mol⁻¹ respectively. Calculate Λ°_m for HAc.",
+              "given": "Λ°_m(NaCl) = 126.4; Λ°_m(HCl) = 425.9; Λ°_m(NaAc) = 91.0 S cm² mol⁻¹.",
+              "formula": "Kohlrausch Law: Λ°_m(HAc) = Λ°_m(HCl) + Λ°_m(NaAc) − Λ°_m(NaCl)",
+              "substitution": "Λ°_m(HAc) = 425.9 + 91.0 − 126.4",
+              "calculation": "425.9 + 91.0 = 516.9. 516.9 − 126.4 = 390.5 S cm² mol⁻¹.",
+              "finalAnswer": "390.5",
+              "unit": "S cm² mol⁻¹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Ion cancellation table showing (H⁺ + Cl⁻) + (Na⁺ + Ac⁻) − (Na⁺ + Cl⁻) = H⁺ + Ac⁻ = 390.5 S cm² mol⁻¹."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Example 2.9",
+              "problem": "The conductivity of 0.001028 mol L⁻¹ acetic acid is 4.95 × 10⁻⁵ S cm⁻¹. Calculate its dissociation constant if Λ°_m for acetic acid is 390.5 S cm² mol⁻¹.",
+              "given": "c = 0.001028 mol L⁻¹; κ = 4.95 × 10⁻⁵ S cm⁻¹; Λ°_m = 390.5 S cm² mol⁻¹.",
+              "formula": "Λ_m = (κ × 1000) ÷ c; α = Λ_m ÷ Λ°_m; K_a = (c × α²) ÷ (1 − α)",
+              "substitution": "Λ_m = (4.95 × 10⁻⁵ × 1000) ÷ 0.001028; α = Λ_m ÷ 390.5; K_a = (0.001028 × α²) ÷ (1 − α).",
+              "calculation": "Λ_m = 0.0495 ÷ 0.001028 = 48.15 S cm² mol⁻¹. α = 48.15 ÷ 390.5 = 0.1233. α² = (0.1233)² = 0.015203. 1 − α = 0.8767. K_a = (0.001028 × 0.015203) ÷ 0.8767 = (1.5629 × 10⁻⁵) ÷ 0.8767 = 1.78 × 10⁻⁵ mol L⁻¹.",
+              "finalAnswer": "1.78 × 10⁻⁵",
+              "unit": "mol L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    0.4
+                  ],
+                  "range": [
+                    0,
+                    420
+                  ],
+                  "formulas": [
+                    "y = 150 - 87.5 × x",
+                    "y = 390.5 ÷ (1 + 220 × x)"
+                  ],
+                  "points": [
+                    [
+                      0.032,
+                      48.15
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison graph of Λ_m vs √c showing linear curve for strong electrolyte (KCl) and steep asymptotic curve for weak electrolyte (CH₃COOH) approaching Λ°_m = 390.5."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is alternating current (AC) used instead of direct current (DC) in a Wheatstone bridge for measuring ionic solution resistance?",
+            "How does the cell constant G∗ get determined experimentally if l and A are hard to measure directly?",
+            "Why does Λ_m increase sharply on dilution for acetic acid but only marginally for KCl?",
+            "How can you calculate Λ°_m of pure water using Kohlrausch's law from strong electrolytes?"
+          ],
+          "success_criteria": "Student calculates G∗, κ, Λ_m, α, and K_a cleanly across SI and CGS units and distinguishes strong vs weak electrolyte Λ_m vs √c plots."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "2.5 Electrolytic Cells, Faraday's Laws & Products of Electrolysis",
+          "description": "Covers quantitative electrolysis via Faraday's first and second laws and explains how standard electrode potentials and overpotential dictate cathode and anode products. Prepares students for both series-cell stoichiometry and aqueous NaCl ÷ CuSO₄ electrolysis questions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Faraday's First Law: m = Z × I × t = (M × I × t) ÷ (n × F)",
+            "Faraday's Second Law: masses liberated by same charge are proportional to chemical equivalent weights (M ÷ n)",
+            "1 Faraday (F) = N_A × e = 96487 C mol⁻¹ (≈ 96500 C mol⁻¹)",
+            "Products of electrolysis: molten NaCl vs aqueous NaCl (overpotential of O₂ favours Cl₂ evolution at anode)",
+            "Aqueous H₂SO₄ (dilute → O₂ at anode; concentrated → S₂O₈²⁻ peroxodisulphate at anode) and CuSO₄ with Pt vs Cu electrodes"
+          ],
+          "subtopics": [
+            "2.5 Electrolytic Cells and Electrolysis",
+            "Faraday's Laws of Electrolysis",
+            "2.5.1 Products of Electrolysis"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Faraday's First Law of Electrolysis",
+              "definition": "The amount of chemical reaction which occurs at any electrode during electrolysis by a current is proportional to the quantity of electricity passed through the electrolyte.",
+              "si_units": "Q in C (coulomb), m in g or kg"
+            },
+            {
+              "concept": "Faraday's Second Law of Electrolysis",
+              "definition": "The amounts of different substances liberated by the same quantity of electricity passing through the electrolytic solution are proportional to their chemical equivalent weights (Atomic Mass ÷ number of electrons required).",
+              "si_units": "g"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to convert time from minutes or hours into seconds before computing Q = I × t.",
+            "Predicting O₂ instead of Cl₂ at the anode during electrolysis of aqueous NaCl — overpotential makes Cl⁻ oxidation preferred over H₂O oxidation.",
+            "Using n = 1 instead of n = 2 for Cu²⁺ or Ni²⁺, or n = 3 for Al³⁺."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Example 2.10",
+              "problem": "A solution of CuSO₄ is electrolysed for 10 minutes with a current of 1.5 amperes. What is the mass of copper deposited at the cathode?",
+              "given": "t = 10 min = 10 × 60 = 600 s; I = 1.5 A; M(Cu) = 63 g mol⁻¹; n = 2 (Cu²⁺ + 2e⁻ → Cu); F = 96487 C mol⁻¹.",
+              "formula": "Q = I × t; m = (M × Q) ÷ (n × F)",
+              "substitution": "Q = 1.5 × 600 = 900 C; m = (63 × 900) ÷ (2 × 96487).",
+              "calculation": "Numerator = 63 × 900 = 56700. Denominator = 2 × 96487 = 192974. m = 56700 ÷ 192974 = 0.2938 g.",
+              "finalAnswer": "0.2938",
+              "unit": "g",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: I = 1.5 A, t = 600 s → Q = 900 C → 2F (192974 C) deposits 63 g Cu → 900 C deposits 0.2938 g Cu."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 30,
+              "exact_heading": "Exercise 2.15",
+              "problem": "A solution of Ni(NO₃)₂ is electrolysed between platinum electrodes using a current of 5 amperes for 20 minutes. What mass of Ni is deposited at the cathode?",
+              "given": "I = 5 A; t = 20 min = 20 × 60 = 1200 s; M(Ni) = 58.7 g mol⁻¹; n = 2 (Ni²⁺ + 2e⁻ → Ni); F = 96487 C mol⁻¹.",
+              "formula": "Q = I × t; m = (M × Q) ÷ (n × F)",
+              "substitution": "Q = 5 × 1200 = 6000 C; m = (58.7 × 6000) ÷ (2 × 96487).",
+              "calculation": "Numerator = 58.7 × 6000 = 352200. Denominator = 192974. m = 352200 ÷ 192974 = 1.825 g.",
+              "finalAnswer": "1.825",
+              "unit": "g",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table predicting cathode and anode products for molten NaCl, aq. NaCl, aq. AgNO₃ (Ag vs Pt electrodes), and aq. CuCl₂ (Pt electrodes)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is Cl₂ gas liberated at the anode instead of O₂ during the electrolysis of aqueous NaCl even though E°(O₂/H₂O) is lower than E°(Cl₂/Cl⁻)?",
+            "What are the products of electrolysis of aqueous AgNO₃ using (i) silver electrodes and (ii) platinum electrodes?",
+            "How many coulombs are needed to oxidise 1 mol of H₂O to O₂?",
+            "Why does the cathode reaction in aqueous NaCl produce H₂ gas instead of Na metal?"
+          ],
+          "success_criteria": "Student computes electrodeposited masses and Faraday requirements with zero unit slips and accurately predicts electrolysis products using E° and overpotential."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "2.6–2.8 Batteries, Fuel Cells & Corrosion",
+          "description": "Covers exact anode, cathode, and overall reactions of primary cells (dry cell, mercury cell), secondary cells (lead storage, Ni–Cd), and the H₂–O₂ fuel cell. Concludes with the electrochemical mechanism and prevention of rusting of iron.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Primary batteries (non-rechargeable): Dry cell (Leclanché, 1.5 V) and Mercury cell (1.35 V constant)",
+            "Secondary batteries (rechargeable): Lead storage battery (38% H₂SO₄, Pb anode, PbO₂ cathode) discharging and recharging reactions",
+            "Nickel–cadmium cell: longer life than lead storage cell but more expensive",
+            "H₂–O₂ Fuel cell: porous carbon electrodes with Pt/Pd catalyst, aqueous NaOH electrolyte, ~70% efficiency, pollution-free",
+            "Corrosion (rusting of Fe): electrochemical cell on iron surface forming Fe₂O₃·xH₂O and sacrificial protection (Zn/Mg)"
+          ],
+          "subtopics": [
+            "2.6 Batteries",
+            "2.6.1 Primary Batteries",
+            "2.6.2 Secondary Batteries",
+            "2.7 Fuel Cells",
+            "2.8 Corrosion"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fuel Cell",
+              "definition": "A galvanic cell designed to convert the energy of combustion of fuels like hydrogen, methane, or methanol directly into electrical energy.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Corrosion",
+              "definition": "The slow coating of metallic surfaces with oxides or other salts of the metal through an electrochemical redox process in the presence of moisture and air.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing discharging vs recharging reactions in the lead storage battery — recharging reverses the reaction so PbSO₄ on anode and cathode converts back to Pb and PbO₂ while regenerating H₂SO₄.",
+            "Writing acidic medium equations for the H₂–O₂ fuel cell instead of the NCERT alkaline (OH⁻) medium equations.",
+            "Forgetting that during rusting of iron, Fe²⁺ is further oxidised by atmospheric O₂ to Fe³⁺ which precipitates as hydrated ferric oxide (Fe₂O₃·xH₂O) with release of H⁺ ions."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Intext Question 2.13",
+              "problem": "Write the chemistry of recharging the lead storage battery, highlighting all the materials that are involved during recharging.",
+              "given": "During discharge, PbSO₄(s) is deposited on both electrodes and H₂SO₄ concentration decreases. During recharging, external voltage reverses electrode polarity.",
+              "formula": "Recharging reaction = exact reverse of discharging reaction",
+              "substitution": "Anode (during recharge, oxidation): PbSO₄(s) + 2H₂O(l) → PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻. Cathode (during recharge, reduction): PbSO₄(s) + 2e⁻ → Pb(s) + SO₄²⁻(aq).",
+              "calculation": "Adding both half-reactions (2e⁻ cancel out): 2PbSO₄(s) + 2H₂O(l) → Pb(s) + PbO₂(s) + 2H₂SO₄(aq). Materials regenerated: Pb at cathode, PbO₂ at anode, and H₂SO₄ electrolyte.",
+              "finalAnswer": "2PbSO₄(s) + 2H₂O(l) → Pb(s) + PbO₂(s) + 2H₂SO₄(aq)",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Lead storage cell schematic showing Pb grid (anode) and PbO₂-packed Pb grid (cathode) immersed in 38% H₂SO₄ with discharge/recharge arrows."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "NCERT Section 2.8 Rusting Mechanism",
+              "problem": "Explain the electrochemical mechanism of rusting of iron with balanced anode, cathode, and overall reactions.",
+              "given": "Iron surface exposed to moisture and dissolved CO₂ (providing H⁺ ions) and atmospheric O₂.",
+              "formula": "E°_cell = E°(O₂/H₂O) − E°(Fe²⁺/Fe) = 1.23 V − (−0.44 V) = +1.67 V",
+              "substitution": "Anode (oxidation): 2Fe(s) → 2Fe²⁺(aq) + 4e⁻. Cathode (reduction): O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l).",
+              "calculation": "Overall reaction: 2Fe(s) + O₂(g) + 4H⁺(aq) → 2Fe²⁺(aq) + 2H₂O(l), E°_cell = 1.67 V. Further atmospheric oxidation: 4Fe²⁺ + O₂ + 4H₂O → 2Fe₂O₃(s) + 8H⁺(aq), followed by hydration to rust Fe₂O₃·xH₂O.",
+              "finalAnswer": "2Fe(s) + O₂(g) + 4H⁺(aq) → 2Fe²⁺(aq) + 2H₂O(l); rust is Fe₂O₃·xH₂O",
+              "unit": "V (E°_cell = 1.67 V)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Water droplet on iron bar showing anodic spot (Fe → Fe²⁺ + 2e⁻), electron migration through metal to cathodic rim (O₂ + 4H⁺ + 4e⁻ → 2H₂O), and rust deposit Fe₂O₃·xH₂O."
+              }
+            }
+          ],
+          "concept_questions": [
+            "In a dry cell, what is the oxidation state change of Mn in MnO₂ and what happens to the NH₃ produced?",
+            "Give two advantages of an H₂–O₂ fuel cell over thermal power plants.",
+            "Why does galvanised iron remain protected from rusting even if the zinc coating gets scratched?",
+            "Name two fuels other than hydrogen that can be used in fuel cells."
+          ],
+          "success_criteria": "Student writes exact balanced anode/cathode reactions for dry cell, mercury cell, lead storage battery, H₂–O₂ fuel cell, and rusting of iron."
+        }
+      ]
+    }
+  ]
+}

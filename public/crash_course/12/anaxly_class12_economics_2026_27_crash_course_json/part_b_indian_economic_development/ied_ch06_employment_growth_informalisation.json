@@ -1,0 +1,388 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Indian Economic Development)",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Employment: Growth, Informalisation and Other Issues",
+      "session_count": 3,
+      "ncert_pdf_filename": "keec106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-20",
+          "2027-01-21",
+          "2027-01-22"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Worker & Worker-Population Ratio (WPR)",
+          "Self-Employed, Regular Salaried & Casual Workers",
+          "Sectoral Shifts & Jobless Growth",
+          "Casualisation & Informalisation (Formal ≥ 10 Hired Workers)",
+          "Open, Disguised & Seasonal Unemployment",
+          "MGNREGA 2005 & Direct/Indirect State Employment"
+        ],
+        "summary_60s": [
+          "Anyone engaged in economic activities contributing to GNP—including self-employed owners, unpaid helpers on family farms/shops, and those temporarily absent due to illness/festivals—is a worker; India's workforce was ≈ 545 million (2022–23), two-thirds rural and ≈ 77% male.",
+          "Worker-Population Ratio (WPR) = (Total Workers ÷ Total Population) × 100. In 2023–24 (Table 6.1): Total 43.7%, Rural 45.6%, Urban 38.9%; Men 56.4% vs Women 30.7% (Rural women 34.8% vs Urban women 20.7%).",
+          "Employment status (2023–24, Table 6.3): Self-employed 58.4% (largest), Regular salaried 21.7% (urban 48% vs rural 13%), Casual wage labourers 19.9%; Sectoral share: Primary fell 74.3% (1972–73) → 46.1% (2023–24), Secondary rose 10.9% → 24.1%, Services rose 14.8% → 29.8%.",
+          "Jobless growth denotes widening gap between rapid GDP growth and sluggish employment growth (< 2% in most decades during 1951–2023); casualisation shifts workers into vulnerable daily-wage work.",
+          "Formal (organised) sector covers ALL public-sector units and private enterprises employing 10 or more hired workers (enjoying labour laws, unions, PF/pension/maternity benefits); in 2019–20, only ≈ 11% (59M of 535M) worked in the formal sector and ≈ 89% (476M) in the informal sector.",
+          "Three main unemployment types: Open, Disguised (extra farm workers with zero marginal contribution—≈ one-third in 1950s study), and Seasonal; Government boosts jobs directly (public enterprises/departments, MGNREGA 2005 guaranteeing 100 days rural wage work) and indirectly via private linkages."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the formula for Worker-Population Ratio (WPR) and explain why Rural WPR exceeds Urban WPR in India.",
+            "answer": "WPR = (Total Workers ÷ Total Population) × 100. Rural WPR is higher because lower rural incomes and fewer schooling options compel people to join work early rather than stay in education or wait for suited jobs.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m exact formula",
+              "0.5m economic compulsion/schooling reason"
+            ]
+          },
+          {
+            "question": "A private hotel employs 7 hired workers and 3 unpaid family members. Does it belong to the formal or informal sector?",
+            "answer": "Informal sector, because formal private establishments must employ at least 10 HIRED workers (7 < 10).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m informal sector",
+              "0.5m fewer than 10 hired workers"
+            ]
+          },
+          {
+            "question": "Define 'Jobless Growth'.",
+            "answer": "A situation in which an economy achieves steady growth in Gross Domestic Product (goods and services) without generating a commensurate increase in employment opportunities.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact definition"
+            ]
+          },
+          {
+            "question": "Is a beggar, thief, smuggler, or gambler classified as a 'worker' in economics? Why?",
+            "answer": "No, because none of these activities are legal productive economic activities contributing to Gross National Product.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m No",
+              "0.5m no contribution to GNP"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "6.1–6.5 Workers, Participation Ratio (WPR), Employment Status & Industry Share",
+          "description": "Defines economic activities, workers, and the Worker-Population Ratio, explaining rural–urban and male–female participation gaps. Analyses employment status (self-employed, regular salaried, casual) and sectoral distribution across Primary, Secondary, and Tertiary industries using 2023–24 NCERT data.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Economic Activity, Worker Definition & Unpaid Family Helpers",
+            "Worker-Population Ratio (WPR) Formula & Rural/Urban/Gender Gaps (Table 6.1)",
+            "Three Status Categories: Self-Employed, Regular Salaried, Casual Wage Labourers",
+            "Eight Industrial Divisions Grouped into Primary, Secondary & Service Sectors (Table 6.2)"
+          ],
+          "subtopics": [
+            "Why rural women participate more than urban women (34.8% vs 20.7%) and underestimation of women's domestic work",
+            "Why regular salaried jobs concentrate in urban areas (48% urban vs 13% rural)",
+            "Worked numerical calculation of workforce from Population and WPR (Exercise Q.12)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Worker",
+              "definition": "Any person engaged in productive economic activities contributing to GNP—including self-employed persons, helpers assisting main workers, and those temporarily absent due to illness, weather, or festivals.",
+              "si_units": "Number of persons (millions / crores)"
+            },
+            {
+              "concept": "Worker-Population Ratio (WPR)",
+              "definition": "Percentage of a country's total population actively engaged in producing goods and services: WPR = (Total Number of Workers ÷ Total Population) × 100.",
+              "si_units": "%"
+            },
+            {
+              "concept": "Casual Wage Labourer",
+              "definition": "A worker casually hired on others' farms or enterprises for daily/piece wages without regular employment security or social benefits.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Excluding a housewife who also helps regularly in her husband's cloth shop (Exercise Q.9) or a schoolboy working on his family farm (Exercise Q.7); both ARE workers because they assist in GNP-contributing economic activities.",
+            "Assuming rural women's higher WPR means higher empowerment; it often reflects poverty compulsion and lower schooling access, while many urban women's unpaid household labour goes uncounted.",
+            "Misclassifying Mining & Quarrying into the Secondary sector; NCERT groups (i) Agriculture and (ii) Mining & Quarrying into the Primary sector, while Manufacturing, Electricity/Gas/Water, and Construction form the Secondary sector."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Exercise 6 Q.12 (Workforce Estimation Numerical)",
+              "problem": "Using India's 1999–2000 data: Rural Population = 71.88 crore (WPR = 41.9%, Workers = 30.12 crore); Urban Population = 28.52 crore (WPR = 33.7%); Total Population = 100.40 crore (WPR = 39.5%). Estimate the Urban workforce and Total workforce in crores.",
+              "given": "Urban Pop = 28.52 cr, Urban WPR = 33.7%; Total Pop = 100.40 cr, Total WPR = 39.5%.",
+              "formula": "Estimated Workers = (Population × Worker-Population Ratio) ÷ 100",
+              "substitution": "Urban Workers = (28.52 × 33.7) ÷ 100; Total Workers = (100.40 × 39.5) ÷ 100.",
+              "calculation": "Step 1: Urban Workers = 961.124 ÷ 100 ≈ 9.61 crores. Step 2: Total Workers = 3,965.80 ÷ 100 ≈ 39.66 crores (note: 30.12 + 9.61 = 39.73 differs slightly from 39.66 solely due to rounding of published WPR figures).",
+              "finalAnswer": "Estimated Urban Workforce ≈ 9.61 crores; Estimated Total Workforce ≈ 39.66 crores.",
+              "unit": "crores",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Completed 4-column table showing Rural (30.12 cr), Urban (9.61 cr), and Total (39.66 cr) workforce estimates."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 20,
+              "exact_heading": "Exercise 6 Q.4, Q.7, Q.9 & Q.10 (Classification Check)",
+              "problem": "(a) Classify Meena (housewife who also helps in her husband's cloth shop) and Raj (schoolboy working on his family farm after school) as workers or non-workers. (b) Identify the odd one out in: (i) saloon owner, (ii) cobbler, (iii) Mother Dairy cashier, (iv) tuition master, (v) transport operator, (vi) construction worker.",
+              "given": "NCERT worker definition (GNP contribution + family helpers) and status categories.",
+              "formula": "Worker Test = Engages in GNP-Contributing Activity (Paid or Unpaid Family Enterprise Helper)",
+              "substitution": "(a) Both Meena and Raj help in family economic enterprises producing market goods/services → both are workers. (b) Saloon owner, cobbler, tuition master, transport operator are self-employed; construction worker is casual; Mother Dairy cashier is the ONLY regular salaried formal-sector employee (or construction worker if grouped by casual vulnerability—specify regular salaried Mother Dairy cashier clearly).",
+              "calculation": "Step 1: Apply NCERT helper-worker rule to Meena and Raj. Step 2: Classify all six occupations by employment status so the regular salaried employee (Mother Dairy cashier) stands out clearly.",
+              "finalAnswer": "(a) Both Meena and Raj are workers because they assist in family economic activities contributing to GNP. (b) Cashier in Mother Dairy / Milk Cooperative Society is the odd one out as a regular salaried employee (others are self-employed/casual).",
+              "unit": "Applied classification",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Occupation classification grid sorting examples into Self-Employed, Regular Salaried, and Casual Wage Labourers."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are fewer women engaged in regular salaried employment than men in India?",
+            "Why does urban India have a much higher share of regular salaried employees (48%) than rural India (13%)?",
+            "Using Table 6.2 (2023–24), contrast the primary-sector concentration of female workers (64.4%) vs male workers (36.3%).",
+            "Why do economists argue that unpaid domestic and farm work performed by women leads to underestimation of India's female workforce?"
+          ],
+          "success_criteria": "Student calculates WPR and workforce counts accurately, classifies edge-case workers cleanly, and interprets Tables 6.1 and 6.2."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "6.6 Jobless Growth, Casualisation & 6.7 Informalisation of Workforce",
+          "description": "Examines the widening gap between GDP growth and sub-2% employment growth (1951–2023), long-term farm-to-non-farm shifts (Table 6.3), and casualisation. Distinguishes formal vs informal sectors (10-hired-worker threshold) and analyses why 89% of Indian workers remain in vulnerable informal jobs.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Jobless Growth Trend (Chart 6.3: 1951–2023)",
+            "Sectoral & Status Shifts (Table 6.3: 1972–73 to 2023–24)",
+            "Casualisation of Workforce",
+            "Formal (Organised) vs Informal (Unorganised) Sector (10-Hired-Worker Rule)",
+            "Ahmedabad Textile Mill Case (Box 6.2) & ILO Modernisation Push"
+          ],
+          "subtopics": [
+            "Chart 6.4 Formal vs Informal workforce (2011–12: 30M vs 443M; 2019–20: 59M vs 476M → 11% vs 89%)",
+            "Box 6.1 Public sector as largest formal employer (18M of 30M in 2012)",
+            "Social security, labour laws, trade unions vs dismissal without compensation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Formal (Organised) Sector",
+              "definition": "All public-sector establishments and all private-sector establishments employing 10 or more hired workers, where workers enjoy labour-law protection, trade unions, and social security benefits.",
+              "si_units": "≥ 10 hired workers"
+            },
+            {
+              "concept": "Casualisation of Workforce",
+              "definition": "The process by which workers move out of self-employment and regular salaried jobs into insecure daily/casual wage labour.",
+              "si_units": "% of workforce"
+            },
+            {
+              "concept": "Informalisation of Workforce",
+              "definition": "A trend in which the proportion of total workforce employed in the informal (unorganised) sector without social security, regular pay, or labour protection rises or persists overwhelmingly.",
+              "si_units": "% of workforce"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Casualisation (shift in employment STATUS toward daily wage work) with Informalisation (shift in SECTOR toward unorganised enterprises lacking social security and ≥ 10 hired workers).",
+            "Thinking a government office worker on a small branch with 5 employees is informal; ALL public-sector establishments belong to the formal sector regardless of size.",
+            "Missing the 2019–20 formal/informal ratio in the 2026–27 NCERT reprint: 59M ÷ 535M ≈ 11% formal and 89% informal (up from 30M ÷ 473M ≈ 6.3% in 2011–12)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Chart 6.4 Share Calculation & Exercise 6 Q.17, Q.18 & Q.22",
+              "problem": "(a) Using Chart 6.4 (2019–20: Formal = 59 million, Informal = 476 million), calculate the percentage of India's workforce in the formal and informal sectors. (b) Explain why generating formal-sector jobs is preferable to informal jobs and state four ways to identify an informal-sector worker.",
+              "given": "Formal workers = 59 million; Informal workers = 476 million; Total = 535 million (2019–20).",
+              "formula": "Formal Share (%) = (Formal ÷ Total) × 100; Informal Share (%) = 100% − Formal Share",
+              "substitution": "Total = 59 + 476 = 535 million; Formal % = (59 ÷ 535) × 100; Informal % = (476 ÷ 535) × 100.",
+              "calculation": "Step 1: Formal Share = 5,900 ÷ 535 ≈ 11.03% (≈ 11%). Step 2: Informal Share = 47,600 ÷ 535 ≈ 88.97% (≈ 89%). Step 3: Formal jobs provide regular wages, maternity benefits, PF, gratuity, pension, legal protection, and unions; informal workers work in private units with < 10 hired workers, receive irregular pay, lack social security, face dismissal without compensation, and use outdated tech without formal accounts.",
+              "finalAnswer": "In 2019–20, ≈ 11% worked in the formal sector and ≈ 89% in the informal sector; expanding formal jobs guarantees regular income, labour-law protection, and social security benefits absent in the informal sector.",
+              "unit": "% and policy evaluation",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    0,
+                    520
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      30
+                    ],
+                    [
+                      1.5,
+                      443
+                    ],
+                    [
+                      3,
+                      59
+                    ],
+                    [
+                      3.5,
+                      476
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 30,
+                      "label": "2011–12 Formal (30M)"
+                    },
+                    {
+                      "x": 1.5,
+                      "height": 443,
+                      "label": "2011–12 Informal (443M)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 59,
+                      "label": "2019–20 Formal (59M)"
+                    },
+                    {
+                      "x": 3.5,
+                      "height": 476,
+                      "label": "2019–20 Informal (476M)"
+                    }
+                  ]
+                },
+                "svg_spec": "Clustered bar chart reproducing Chart 6.4 comparing Formal vs Informal workers in 2011–12 and 2019–20 (millions)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What lessons about the social cost of informalisation emerge from the Ahmedabad textile mill closures (Box 6.2)?",
+            "From Table 6.3, how did India's sectoral workforce distribution change between 1972–73 and 2023–24?",
+            "How did ILO efforts influence Indian policy toward informal-sector enterprises and workers?",
+            "During which two intervals in Chart 6.3 (1951–2023) did India's employment growth exceed 2%?"
+          ],
+          "success_criteria": "Student differentiates casualisation and informalisation precisely, applies the 10-hired-worker rule to any workplace, and cites Chart 6.4 and Table 6.3 trends."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "6.8 Unemployment Types & 6.9 Government Employment Generation",
+          "description": "Defines unemployment (NSO & economist 1-hour-in-half-day criteria), lists India's three official unemployment data sources, and distinguishes Open, Disguised, and Seasonal unemployment. Explains direct vs indirect government employment generation and MGNREGA 2005.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "NSO & Economists' Definitions of Unemployment + 3 Data Sources",
+            "Open Unemployment vs Disguised Unemployment vs Seasonal Unemployment",
+            "Direct vs Indirect Government Employment Generation",
+            "MGNREGA 2005 (100 Days Guaranteed Wage Work) & Asset-Building Programmes"
+          ],
+          "subtopics": [
+            "Census of India, NSO/PLFS Reports, Directorate General of Employment & Training",
+            "Why desperate poverty prevents long-term total unemployment in India",
+            "Worked case: Victor getting 2 hours of work per day (Exercise Q.19)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Disguised Unemployment",
+              "definition": "A situation—widespread on Indian farms—where more workers are engaged in a task than actually required, so removing surplus workers does not reduce total output.",
+              "si_units": "Number of surplus workers"
+            },
+            {
+              "concept": "Seasonal Unemployment",
+              "definition": "Unemployment occurring during slack off-seasons in weather-dependent activities like agriculture when workers lack farm work for several months each year.",
+              "si_units": "Months per year"
+            },
+            {
+              "concept": "MGNREGA 2005",
+              "definition": "Mahatma Gandhi National Rural Employment Guarantee Act 2005, promising 100 days of guaranteed wage employment per year to every rural household volunteering for unskilled manual work.",
+              "si_units": "100 days per year"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Victor (Exercise Q.19, working 2 hours a day) is strictly classified as unemployed under the economists' threshold; economists define an unemployed person as someone unable to get even ONE hour of work in half a day, so Victor is technically 'employed' (severely underemployed/casual).",
+            "Confusing direct government employment (hiring staff in ministries, railways, PSUs) with indirect employment (private firms expanding output and hiring because a state steel plant supplied them steel).",
+            "Mixing up disguised unemployment (excess workers present year-round with zero marginal product) with seasonal unemployment (workers idle during non-cropping months)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Exercise 6 Q.19 & Section 6.9 Direct vs Indirect Employment",
+              "problem": "(a) Victor manages to get work for only two hours a day and searches for work the rest of the day. Is he unemployed according to the economist's definition? Explain. (b) Distinguish between direct and indirect employment generation by the government with an example.",
+              "given": "Economist's criterion: unemployed = unable to get even 1 hour of employment in half a day (4 hours); Section 6.9 government steel-plant illustration.",
+              "formula": "Unemployment Threshold: Work Hours < 1 hr per half-day; Govt Employment = Direct (Public Payroll) + Indirect (Private Supply-Chain Spillover)",
+              "substitution": "(a) Victor works 2 hours/day (≥ 1 hour in half a day) ⇒ technically classified as employed (underemployed casual worker, e.g., delivery helper, street vendor, courier, part-time cleaner), NOT strictly unemployed. (b) Direct: Government hires workers in departments, public transport, hotels, or a state-owned steel company. Indirect: Higher output from the state steel company boosts supply of steel inputs to private manufacturing firms, enabling those private firms to raise production and hire additional workers.",
+              "calculation": "Step 1: Compare Victor's 2 hours against the 1-hour-in-half-day rule. Step 2: Label his true status as underemployed and give realistic job examples. Step 3: Contrast direct payroll jobs vs indirect linkage jobs with the NCERT steel-company example.",
+              "finalAnswer": "(a) Strictly speaking, Victor is NOT unemployed under the economist's 1-hour-in-half-day definition—he is underemployed (likely doing casual gig/part-time work). (b) Government generates employment directly by hiring in public departments/enterprises and indirectly when expanded public-sector input output (e.g., steel) stimulates output and hiring in downstream private firms.",
+              "unit": "Conceptual application",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-branch diagram from Govt Investment: Branch 1 → Direct Jobs (Public Steel Plant/Admin/MGNREGA); Branch 2 → Private Firms Buying Steel → Higher Private Output → Indirect Jobs."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the three official sources of unemployment data in India.",
+            "Why did a 1950s study find nearly one-third of Indian agricultural workers disguisedly unemployed?",
+            "Why do rural workers migrate temporarily to cities and return to villages at the onset of the monsoon?",
+            "Besides wage income, what rural community assets do government employment generation programmes create?"
+          ],
+          "success_criteria": "Student distinguishes open, disguised, and seasonal unemployment accurately, applies the 1-hour threshold, and explains MGNREGA plus direct/indirect public job creation."
+        }
+      ]
+    }
+  ]
+}

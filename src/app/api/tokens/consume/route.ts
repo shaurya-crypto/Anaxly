@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN } from '@/lib/tokens/tokenPricing'
 import { chargeUserTokens } from '@/lib/tokens/serverTokenWallet'
@@ -19,10 +19,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
     }
 
-    const rl = checkRateLimit({ key: `token-consume:${user.id}`, maxRequests: 60, windowMs: 60_000 })
-    if (!rl.success) {
-      return NextResponse.json({ ok: false, error: 'Too many billing requests.' }, { status: 429 })
-    }
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'tokens_consume',
+      userId: user.id,
+      ipLimit: 60,
+      userLimit: 30,
+      windowSeconds: 60,
+      errorMessage: 'Too many billing requests.',
+    })
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
     const reason = String(body?.reason || '').trim()

@@ -6,6 +6,7 @@ import {
 } from '@/lib/crashCourseData'
 import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
 import { InMemoryTTLStore } from '@/lib/cache/dataCache'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
@@ -176,6 +177,16 @@ export async function GET(req: Request) {
     if (error || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'crash_course_context',
+      userId: user.id,
+      ipLimit: 60,
+      userLimit: 30,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
 
     const { data: userProf } = await supabase
       .from('profiles')

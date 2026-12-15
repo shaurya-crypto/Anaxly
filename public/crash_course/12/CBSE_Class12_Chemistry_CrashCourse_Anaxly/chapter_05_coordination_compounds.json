@@ -1,0 +1,415 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Mid-Term",
+      "chapter_number": 5,
+      "chapter_title": "Coordination Compounds",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-19",
+          "2027-01-20",
+          "2027-01-21"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Werner's Theory & Double Salt vs Complex",
+          "IUPAC Nomenclature & Formula Writing",
+          "Geometrical, Optical & Structural Isomerism",
+          "Valence Bond Theory (Hybridisation & Magnetism)",
+          "Crystal Field Theory (Δ_o, Δ_t, Spectrochemical Series)",
+          "Synergic Bonding in Metal Carbonyls"
+        ],
+        "summary_60s": [
+          "Werner's Theory: Primary valence = ionisable (oxidation state); Secondary valence = non-ionisable (coordination number, fixed spatial geometry).",
+          "IUPAC naming: cation first then anion; ligands alphabetically (ignore numerical prefixes di/tri); anionic complex ends with -ate (ferrate, argentate, cuprate, plumbate); oxidation state in Roman numerals.",
+          "Isomerism: Structural (linkage, coordination, ionisation, solvate) and Stereoisomerism (cis/trans, fac/mer; optical isomers in [M(AA)₃] and cis-[MX₂(AA)₂] only; tetrahedral complexes show NO geometrical isomerism).",
+          "VBT: CN 6 gives d²sp³ (inner orbital, low spin) or sp³d² (outer orbital, high spin); CN 4 gives sp³ (tetrahedral, e.g., [NiCl₄]²⁻ paramagnetic) or dsp² (square planar, e.g., [Ni(CN)₄]²⁻ diamagnetic).",
+          "CFT: Octahedral splitting puts t₂g (−⅖Δ_o) below e_g (+⅗Δ_o); if Δ_o < P (weak field) → high spin t₂g³ e_g¹; if Δ_o > P (strong field) → low spin t₂g⁴ e_g⁰; tetrahedral splitting is inverted with Δ_t = (4 ÷ 9)Δ_o.",
+          "Metal carbonyls (e.g., [Ni(CO)₄], [Fe(CO)₅], [Cr(CO)₆]) exhibit synergic bonding: σ donation (CO → M) + π back-donation (filled M d-orbital → vacant π∗ orbital of CO)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Write the IUPAC name of K₃[Cr(C₂O₄)₃].",
+            "answer": "Potassium trioxalatochromate(III).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Potassium trioxalatochromate",
+              "0.5m Correct oxidation state (III)"
+            ]
+          },
+          {
+            "question": "Why is geometrical isomerism not possible in tetrahedral complexes of type [MA₂B₂]?",
+            "answer": "Because the relative positions of all four unidentate ligands attached to the central metal atom in a tetrahedron are identical with respect to each other.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m All positions equivalent in tetrahedron",
+              "0.5m Same relative bond angles (109.5°)"
+            ]
+          },
+          {
+            "question": "Out of [Ni(CN)₄]²⁻ and [NiCl₄]²⁻, which is diamagnetic and what is its geometry?",
+            "answer": "[Ni(CN)₄]²⁻ is diamagnetic and square planar (dsp² hybridisation) because CN⁻ is a strong field ligand that pairs the 3d⁸ electrons.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m [Ni(CN)₄]²⁻ is diamagnetic",
+              "0.5m Square planar (dsp²)"
+            ]
+          },
+          {
+            "question": "Give a chemical test to distinguish between the ionisation isomers [Co(NH₃)₅Br]SO₄ and [Co(NH₃)₅(SO₄)]Br.",
+            "answer": "[Co(NH₃)₅Br]SO₄ gives a white precipitate of BaSO₄ with BaCl₂ (no ppt with AgNO₃), whereas [Co(NH₃)₅(SO₄)]Br gives a pale yellow precipitate of AgBr with AgNO₃ (no ppt with BaCl₂).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m BaCl₂ gives white ppt BaSO₄ with first",
+              "0.5m AgNO₃ gives pale yellow ppt AgBr with second"
+            ]
+          },
+          {
+            "question": "Write the electronic configuration of a d⁴ ion in an octahedral crystal field when Δ_o < P.",
+            "answer": "t₂g³ e_g¹ (high-spin complex, 4 unpaired electrons).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m t₂g³ e_g¹",
+              "0.5m High-spin weak field case"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "5.1–5.3 Werner's Theory, Definitions & IUPAC Nomenclature",
+          "description": "Distinguishes double salts from coordination complexes via Werner's primary and secondary valences, defines ligand denticity and chelation, and builds error-free IUPAC naming and formula writing.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Werner's postulates: primary (ionisable, oxidation state) vs secondary (non-ionisable, coordination number) valence; AgCl precipitation stoichiometry",
+            "Double salts (Mohr's salt, carnallite, potash alum) vs coordination complexes (K₄[Fe(CN)₆])",
+            "Ligands: unidentate, didentate (en, C₂O₄²⁻), hexadentate (EDTA⁴⁻), ambidentate (NO₂⁻/ONO⁻, SCN⁻/NCS⁻), chelate effect",
+            "Homoleptic vs heteroleptic complexes; coordination polyhedron and oxidation number calculation",
+            "IUPAC rules: alphabetical ligand order, bis/tris/tetrakis for ligands with numerical prefixes, anionic -ate suffix"
+          ],
+          "subtopics": [
+            "5.1 Werner's Theory of Coordination Compounds",
+            "5.2 Definitions of Some Important Terms Pertaining to Coordination Compounds",
+            "5.3 Nomenclature of Coordination Compounds",
+            "5.3.1 Formulas of Mononuclear Coordination Entities",
+            "5.3.2 Naming of Mononuclear Coordination Compounds"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ambidentate Ligand",
+              "definition": "A unidentate ligand which can ligate through two different donor atoms (e.g., NO₂⁻ through N or O; SCN⁻ through S or N).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Coordination Number (CN)",
+              "definition": "The number of ligand donor atoms to which the central metal atom or ion is directly bonded.",
+              "si_units": "dimensionless integer"
+            }
+          ],
+          "common_misconceptions": [
+            "Counting number of ligand molecules instead of donor atoms for CN — in [Co(en)₃]³⁺, en is didentate so CN = 6 (NOT 3).",
+            "Writing 'amine' (single m) instead of 'ammine' (double m) for NH₃ ligand in IUPAC names.",
+            "Including numerical prefixes like 'di-' or 'tri-' when alphabetising ligands — 'diammine' comes before 'chlorido' because 'a' (ammine) precedes 'c' (chlorido)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 5.1",
+              "problem": "On the basis of the following observations made with aqueous solutions, assign secondary valences to metals in the following compounds: (i) PdCl₂·4NH₃ (2 mol AgCl); (ii) NiCl₂·6H₂O (2 mol AgCl); (iii) PtCl₄·2HCl (0 mol AgCl); (iv) CoCl₃·4NH₃ (1 mol AgCl); (v) PtCl₂·2NH₃ (0 mol AgCl).",
+              "given": "Moles of AgCl precipitated per mole of complex with excess AgNO₃ equals the number of ionisable Cl⁻ ions outside the coordination sphere.",
+              "formula": "Secondary valence (CN) = total ligands remaining inside the square bracket [ ]",
+              "substitution": "(i) [Pd(NH₃)₄]Cl₂; (ii) [Ni(H₂O)₆]Cl₂; (iii) H₂[PtCl₆]; (iv) [Co(NH₃)₄Cl₂]Cl; (v) [Pt(NH₃)₂Cl₂].",
+              "calculation": "(i) 4 NH₃ inside → Secondary valence = 4. (ii) 6 H₂O inside → Secondary valence = 6. (iii) 6 Cl⁻ inside (0 ppt) → Secondary valence = 6. (iv) 4 NH₃ + 2 Cl⁻ inside (1 Cl⁻ outside) → Secondary valence = 6. (v) 2 NH₃ + 2 Cl⁻ inside (0 ppt) → Secondary valence = 4.",
+              "finalAnswer": "(i) 4; (ii) 6; (iii) 6; (iv) 6; (v) 4",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table with columns: Empirical Formula | AgCl Precipitated | Werner Complex Formula | Secondary Valence (CN)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Example 5.2 & 5.3",
+              "problem": "Write the formulas for: (a) tetraammineaquachloridocobalt(III) chloride, (b) potassium tetrahydroxidozincate(II), (c) potassium trioxalatoaluminate(III), (d) dichloridobis(ethane-1,2-diamine)cobalt(III), (e) tetracarbonylnickel(0). Also write the IUPAC name of [Pt(NH₃)₂Cl(NO₂)].",
+              "given": "Standard ligand charges: NH₃ = 0, H₂O = 0, Cl⁻ = −1, OH⁻ = −1, C₂O₄²⁻ = −2, en = 0, CO = 0, NO₂⁻ = −1.",
+              "formula": "Charge balance: (Oxidation state of M) + Σ(ligand charges) = charge on complex sphere",
+              "substitution": "(a) Co(+3) + 4(0) + 0 + (−1) = +2 ⇒ needs 2 Cl⁻ counter ions. (b) Zn(+2) + 4(−1) = −2 ⇒ needs 2 K⁺. (c) Al(+3) + 3(−2) = −3 ⇒ needs 3 K⁺. (d) Co(+3) + 2(−1) + 2(0) = +1. (e) Ni(0) + 4(0) = 0.",
+              "calculation": "(a) [Co(NH₃)₄(H₂O)Cl]Cl₂; (b) K₂[Zn(OH)₄]; (c) K₃[Al(C₂O₄)₃]; (d) [CoCl₂(en)₂]⁺; (e) [Ni(CO)₄]. For [Pt(NH₃)₂Cl(NO₂)]: x + 0 − 1 − 1 = 0 ⇒ x = +2; alphabetical ligands: ammine, chlorido, nitrito-N → diamminechloridonitrito-N-platinum(II).",
+              "finalAnswer": "(a) [Co(NH₃)₄(H₂O)Cl]Cl₂; (b) K₂[Zn(OH)₄]; (c) K₃[Al(C₂O₄)₃]; (d) [CoCl₂(en)₂]⁺; (e) [Ni(CO)₄]; Name: diamminechloridonitrito-N-platinum(II)",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "IUPAC naming decision pipeline: Cation first → Alphabetise ligands → Metal name (+ '-ate' if anionic) → Roman oxidation state → Counter anion."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does Mohr's salt FeSO₄·(NH₄)₂SO₄·6H₂O give positive test for Fe²⁺ ions in water whereas K₄[Fe(CN)₆] does not?",
+            "What is the denticity of EDTA⁴⁻ and why is it used to estimate water hardness (Ca²⁺/Mg²⁺)?",
+            "Write the IUPAC name of [Co(NH₃)₅(CO₃)]Cl and Hg[Co(SCN)₄].",
+            "Explain the difference between a homoleptic and a heteroleptic complex with one example each."
+          ],
+          "success_criteria": "Student translates smoothly between IUPAC names and formulas for neutral, cationic, and anionic complexes and determines primary/secondary valences."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5.4 Isomerism in Coordination Compounds",
+          "description": "Maps all structural isomerisms (linkage, coordination, ionisation, solvate) and stereoisomerisms (cis/trans, fac/mer, optical enantiomers) with exact NCERT complex examples and chirality tests.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Geometrical isomerism in square planar [MX₂L₂] (cis-platin vs trans-platin) and [MABCD] (3 isomers)",
+            "Geometrical isomerism in octahedral [MX₂L₄], [MX₂(AA)₂] (cis/trans), and [Ma₃b₃] (fac/mer)",
+            "Optical isomerism (non-superimposable mirror images d/l) in [Co(en)₃]³⁺ and cis-[CoCl₂(en)₂]⁺ (trans is optically inactive due to plane of symmetry)",
+            "Structural isomerism: Linkage (NO₂⁻ vs ONO⁻), Coordination ([Co(NH₃)₆][Cr(CN)₆]), Ionisation ([Co(NH₃)₅(SO₄)]Br), Solvate ([Cr(H₂O)₆]Cl₃ vs [Cr(H₂O)₅Cl]Cl₂·H₂O)"
+          ],
+          "subtopics": [
+            "5.4.1 Geometric Isomerism",
+            "5.4.2 Optical Isomerism",
+            "5.4.3 Linkage Isomerism",
+            "5.4.4 Coordination Isomerism",
+            "5.4.5 Ionisation Isomerism",
+            "5.4.6 Solvate Isomerism"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Enantiomers",
+              "definition": "Optical isomers which are non-superimposable mirror images of each other (chiral) and rotate plane-polarised light in opposite directions (dextro d and laevo l).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Linkage Isomerism",
+              "definition": "Structural isomerism arising in coordination compounds containing an ambidentate ligand capable of coordinating through two different donor atoms.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Drawing optical isomers for trans-[CoCl₂(en)₂]⁺ or trans-[CrCl₂(ox)₂]³⁻ — the trans isomer possesses a plane of symmetry and is ACHIRAL (only the cis isomer is optically active).",
+            "Confusing fac (three identical ligands on one triangular face, 90° to each other) with mer (three identical ligands around a meridian, two at 180°).",
+            "Mistaking solvate isomerism (H₂O inside vs outside sphere) for ionisation isomerism."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 5.5",
+              "problem": "Out of the following two coordination entities which is chiral (optically active)? (a) cis-[CrCl₂(ox)₂]³⁻ (b) trans-[CrCl₂(ox)₂]³⁻.",
+              "given": "Octahedral Cr(III) complexes with two unidentate Cl⁻ and two didentate oxalate (ox = C₂O₄²⁻) ligands.",
+              "formula": "Symmetry test: absence of plane/centre of symmetry ⇒ chiral (non-superimposable mirror image)",
+              "substitution": "In trans-[CrCl₂(ox)₂]³⁻, the two Cl⁻ are at 180° (axial) and both ox rings lie in the equatorial plane, giving a mirror plane. In cis-[CrCl₂(ox)₂]³⁻, the two Cl⁻ are at 90° and no plane of symmetry exists.",
+              "calculation": "Mirror image of trans-[CrCl₂(ox)₂]³⁻ is superimposable on itself (achiral). Mirror image of cis-[CrCl₂(ox)₂]³⁻ is non-superimposable, forming a d/l enantiomeric pair (chiral/optically active).",
+              "finalAnswer": "(a) cis-[CrCl₂(ox)₂]³⁻ is chiral (optically active).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side octahedral diagrams of cis-[CrCl₂(ox)₂]³⁻ with mirror plane showing non-superimposable d and l enantiomers, versus symmetric trans-[CrCl₂(ox)₂]³⁻."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 5.12",
+              "problem": "Write all the geometrical isomers of [Pt(NH₃)(Br)(Cl)(py)] and how many of these will exhibit optical isomers?",
+              "given": "Square planar Pt(II) complex of type [MABCD] with four different unidentate ligands: NH₃, Br⁻, Cl⁻, py.",
+              "formula": "Fix one ligand (NH₃) and place each of the remaining 3 ligands trans to it one by one → 3 geometrical isomers.",
+              "substitution": "Isomer 1: Br⁻ trans to NH₃ (Cl⁻ trans to py). Isomer 2: Cl⁻ trans to NH₃ (Br⁻ trans to py). Isomer 3: py trans to NH₃ (Br⁻ trans to Cl⁻).",
+              "calculation": "Total geometrical isomers = 3. Because all four ligands and the Pt atom lie in a single molecular plane (a plane of symmetry), NONE of the three square planar isomers is optically active (optical isomers = 0).",
+              "finalAnswer": "3 geometrical isomers; 0 optical isomers.",
+              "unit": "dimensionless",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three square planar structures around Pt with NH₃ fixed at top-left and Br, Cl, py systematically placed at the bottom-right (trans) corner."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Draw the facial (fac) and meridional (mer) isomers of [Co(NH₃)₃(NO₂)₃].",
+            "What type of isomerism is shown by [Cr(H₂O)₆]Cl₃ (violet) and [Cr(H₂O)₅Cl]Cl₂·H₂O (grey-green)?",
+            "Which isomer of [Pt(NH₃)₂Cl₂] is used in chemotherapy to inhibit tumour growth?",
+            "Why do [Co(NH₃)₅(NO₂)]Cl₂ yellow and red forms constitute linkage isomers?"
+          ],
+          "success_criteria": "Student classifies and draws all structural, geometrical (cis/trans, fac/mer), and optical isomers and correctly identifies chiral complexes."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "5.5–5.7 Bonding in Coordination Compounds (VBT, CFT), Metal Carbonyls & Applications",
+          "description": "Applies Valence Bond Theory and Crystal Field Theory to predict hybridisation, spin state, magnetic moment, and colour across octahedral and tetrahedral complexes. Concludes with synergic metal carbonyl bonding and biological/industrial applications.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "VBT hybridisation: [Co(NH₃)₆]³⁺ (d²sp³, diamagnetic, inner orbital) vs [CoF₆]³⁻ (sp³d², paramagnetic n = 4, outer orbital); [Ni(CN)₄]²⁻ (dsp²) vs [NiCl₄]²⁻ (sp³)",
+            "CFT Octahedral splitting: e_g (d_x²−y², d_z² at +⅗Δ_o) vs t₂g (d_xy, d_yz, d_zx at −⅖Δ_o); spectrochemical series I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < en < CN⁻ < CO",
+            "CFT Tetrahedral splitting: inverted (t₂ above e), Δ_t = (4 ÷ 9)Δ_o ⇒ Δ_t < P always, so tetrahedral complexes are almost always high-spin",
+            "Origin of colour via d–d transitions (e.g., [Ti(H₂O)₆]³⁺ purple, heating CuSO₄·5H₂O removes H₂O ligand → colourless) and limitations of VBT & CFT",
+            "Metal carbonyls (synergic σ + π back-bonding) and applications (chlorophyll Mg, haemoglobin Fe, vitamin B₁₂ Co, EDTA, Wilkinson catalyst, cis-platin)"
+          ],
+          "subtopics": [
+            "5.5.1 Valence Bond Theory & 5.5.2 Magnetic Properties & 5.5.3 Limitations",
+            "5.5.4 Crystal Field Theory (Octahedral & Tetrahedral)",
+            "5.5.5 Colour in Coordination Compounds & 5.5.6 Limitations",
+            "5.6 Bonding in Metal Carbonyls",
+            "5.7 Importance and Applications of Coordination Compounds"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Spectrochemical Series",
+              "definition": "An experimentally determined arrangement of ligands in order of increasing crystal field splitting strength (Δ): I⁻ < Br⁻ < SCN⁻ < Cl⁻ < S²⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < edta⁴⁻ < NH₃ < en < CN⁻ < CO.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Synergic Bonding",
+              "definition": "The mutually reinforcing bonding in metal carbonyls involving σ donation of lone pair from carbon of CO to vacant metal orbital and π back-donation from filled metal d-orbital into vacant antibonding π∗ orbital of CO.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing [Ni(CO)₄] (Ni⁰, 3d¹⁰, sp³ tetrahedral, diamagnetic) with [Ni(CN)₄]²⁻ (Ni²⁺, 3d⁸, dsp² square planar, diamagnetic) and [NiCl₄]²⁻ (Ni²⁺, 3d⁸, sp³ tetrahedral, paramagnetic n = 2).",
+            "Using octahedral splitting order (t₂g below e_g) for tetrahedral complexes — in tetrahedral fields, e is LOWER and t₂ is HIGHER (and no subscript 'g' because tetrahedron lacks a centre of inversion).",
+            "Thinking [Fe(CN)₆]³⁻ is diamagnetic — Fe³⁺ is 3d⁵, so even after strong-field pairing (t₂g⁵), 1 unpaired electron remains (paramagnetic, μ = 1.73 BM)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Example 5.7",
+              "problem": "The spin only magnetic moment of [MnBr₄]²⁻ is 5.9 BM. Predict the geometry of the complex ion.",
+              "given": "Complex ion = [MnBr₄]²⁻; CN = 4; spin-only μ = 5.9 BM.",
+              "formula": "μ = √(n(n + 2)) BM; VBT hybridisation for CN = 4 (sp³ tetrahedral vs dsp² square planar)",
+              "substitution": "Oxidation state of Mn: x + 4(−1) = −2 ⇒ x = +2 ⇒ Mn²⁺ is [Ar] 3d⁵. From μ = 5.9 BM, √(n(n + 2)) = 5.9 ⇒ n = 5 unpaired electrons.",
+              "calculation": "Because all five 3d orbitals are singly occupied (n = 5, no pairing by weak Br⁻ ligand), no inner 3d orbital is vacant for dsp² hybridisation. Mn²⁺ therefore uses one 4s and three 4p orbitals to form sp³ hybrid orbitals → tetrahedral geometry.",
+              "finalAnswer": "Tetrahedral geometry (sp³ hybridisation, 5 unpaired electrons).",
+              "unit": "BM (5.9 BM)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "VBT orbital box diagram of Mn²⁺ in [MnBr₄]²⁻: 3d (↑ ↑ ↑ ↑ ↑), vacant 4s and 4p filled by four Br⁻ lone pairs (×× ×× ×× ××) labelled sp³ tetrahedral."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 5.15 & 5.20",
+              "problem": "Discuss the nature of bonding in [Fe(CN)₆]⁴⁻ and [FeF₆]³⁻ on the basis of VBT, and explain why a solution of [Ni(H₂O)₆]²⁺ is green while [Ni(CN)₄]²⁻ is colourless.",
+              "given": "Fe²⁺ (3d⁶) with strong CN⁻; Fe³⁺ (3d⁵) with weak F⁻; Ni²⁺ (3d⁸) with weak H₂O vs strong CN⁻.",
+              "formula": "VBT inner (d²sp³) vs outer (sp³d²) orbital complexes; CFT d–d transition requirement",
+              "substitution": "(i) [Fe(CN)₆]⁴⁻: Fe²⁺ (3d⁶) pairs into 3 orbitals leaving two 3d empty → d²sp³, inner orbital, diamagnetic (n = 0). (ii) [FeF₆]³⁻: Fe³⁺ (3d⁵) stays unpaired with weak F⁻ → sp³d², outer orbital, paramagnetic (n = 5, μ = 5.92 BM).",
+              "calculation": "(iii) In [Ni(H₂O)₆]²⁺, weak H₂O leaves two unpaired electrons in e_g orbitals; absorption of red light causes d–d transition, transmitting complementary green colour. In [Ni(CN)₄]²⁻, strong CN⁻ pairs all 8 d-electrons (dsp², n = 0), so no d–d transition occurs in the visible region → colourless.",
+              "finalAnswer": "[Fe(CN)₆]⁴⁻: d²sp³, diamagnetic; [FeF₆]³⁻: sp³d², paramagnetic (n = 5); [Ni(H₂O)₆]²⁺ is green due to d–d transition of unpaired electrons, [Ni(CN)₄]²⁻ is colourless (all paired).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Octahedral crystal field splitting energy diagram showing barycentre, t₂g at −⅖Δ_o (3 orbitals), e_g at +⅗Δ_o (2 orbitals), and Δ_o arrow."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is [Co(NH₃)₆]³⁺ an inner orbital complex whereas [Ni(NH₃)₆]²⁺ is an outer orbital complex?",
+            "Why does anhydrous CuSO₄ appear white while CuSO₄·5H₂O appears blue?",
+            "Explain how synergic bonding strengthens the M–C bond and slightly weakens the C–O bond in metal carbonyls.",
+            "Why is tetrahedral crystal field splitting energy Δ_t only (4 ÷ 9)Δ_o?"
+          ],
+          "success_criteria": "Student predicts hybridisation, geometry, magnetic moment, and colour using both VBT and CFT and explains synergic bonding in metal carbonyls."
+        }
+      ]
+    }
+  ]
+}

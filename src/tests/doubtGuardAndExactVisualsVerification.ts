@@ -211,18 +211,25 @@ async function runVerification() {
   assert.ok(conceptCompletedMatch, 'concept_completed tool declaration found');
   assert.ok(conceptCompletedMatch[1].includes('NEVER call this tool when the student asks a question, raises a doubt'), 'concept_completed must instruct to stay on current concept during doubts');
 
-  // Check search_and_show_video mentions animated short video
-  const searchVideoMatch = gwsContent.match(/name:\s*"search_and_show_video"[\s\S]*?query:[\s\S]*?description:\s*"([\s\S]*?)"/);
-  assert.ok(searchVideoMatch, 'search_and_show_video tool declaration found');
-  assert.ok(searchVideoMatch[1].includes('animated short video showing animation to understand'), 'search_and_show_video query must mandate animated short video to understand');
+  // Check search_and_show_video has been removed cleanly (YouTube search disabled)
+  assert.strictEqual(
+    gwsContent.includes('name: "search_and_show_video"'),
+    false,
+    'search_and_show_video MUST NOT be declared to Gemini Live'
+  );
   console.log('  ✓ Test 5 passed: All tool declarations adhere strictly to invariants.\n');
 
-  // Test 6: Removed online image search + active pgvector realistic SVG cache & animated video filter
-  console.log('[Test 6] Testing Removal of Online Image Search, Vector SVG Cache & Video Filter...');
+  // Test 6: Removed online image & YouTube search + active pgvector realistic SVG cache
+  console.log('[Test 6] Testing Removal of Online Image/Video Search & Vector SVG Cache...');
   assert.strictEqual(
     fs.existsSync('src/app/api/diagram/search-image/route.ts'),
     false,
     'Online image search route MUST be deleted'
+  );
+  assert.strictEqual(
+    fs.existsSync('src/app/api/diagram/search-video/route.ts'),
+    false,
+    'YouTube video search route MUST be deleted'
   );
   assert.strictEqual(
     fs.existsSync('src/app/api/diagram/verify-assets/route.ts'),
@@ -236,17 +243,15 @@ async function runVerification() {
     false,
     'search_and_show_image MUST NOT be declared to Gemini Live'
   );
+  assert.strictEqual(
+    declBlockMatch![1].includes('search_and_show_video'),
+    false,
+    'search_and_show_video MUST NOT be declared to Gemini Live'
+  );
   assert.ok(fs.existsSync('src/services/svgVectorCache.ts'), 'svgVectorCache.ts must exist');
   const generateRoute = fs.readFileSync('src/app/api/diagram/generate/route.ts', 'utf8');
   assert.ok(generateRoute.includes('findMatchingSvgInVectorDb'), '/api/diagram/generate must check pgvector cache first');
-
-  const imageFilterLib = fs.readFileSync('src/lib/diagramImageFilter.ts', 'utf8');
-  assert.ok(imageFilterLib.includes('isEducationalVideoClean'), 'Video filter helper must remain intact');
-
-  const searchVideoRoute = fs.readFileSync('src/app/api/diagram/search-video/route.ts', 'utf8');
-  assert.ok(searchVideoRoute.includes('animated short video'), 'Video route must search animated short videos');
-  assert.ok(searchVideoRoute.includes('videos.sort'), 'Video route must sort animated concept videos first');
-  console.log('  ✓ Test 6 passed: Online image search removed; pgvector SVG cache and video ranking verified.\n');
+  console.log('  ✓ Test 6 passed: Online image & YouTube search removed; pgvector SVG cache verified.\n');
 
   console.log('================================================================');
   console.log('ALL PHASE 11 AUTOMATED VERIFICATION CHECKS PASSED SUCCESSFULLY!');

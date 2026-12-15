@@ -3,6 +3,7 @@ import { createClient } from '@/utils/supabase/server'
 import type { EmailOtpType } from '@supabase/supabase-js'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
+import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
 
 // In-memory sliding cache to deduplicate rapid dual clicks from email scanners or double-clicks (TTL: 60s)
 const processedExchangeCache = new Map<string, { destination: string; timestamp: number }>()
@@ -50,6 +51,10 @@ async function getPostAuthDestination(supabase: any, user: any, nextParam: strin
       })
       .eq('id', user.id)
     invalidateUserProfileCache(user.id)
+  }
+
+  if (user?.id && user?.email) {
+    await ensureAndGetUserWallet({ id: user.id, email: user.email }).catch(() => {})
   }
 
   if (nextParam) return nextParam

@@ -393,6 +393,51 @@ export function syncCompletedModulesIntoSchedule(
   return changed ? { ...state, tasks: nextTasks } : null
 }
 
+/**
+ * Marks a matching Crash Course practice or mock task as `done: true`
+ * right when a student submits a practice paper, mock exam, or quick practice deck.
+ */
+export function markPracticeScheduleTaskDone(
+  userId: string,
+  opts: { examKey?: string; title?: string; subject?: string; scorePercent?: number | null }
+): boolean {
+  if (typeof window === 'undefined' || !userId) return false
+  const current = loadSchedule(userId)
+  if (!current || current.tasks.length === 0) return false
+  const targetKey = (opts.examKey || '').trim().toLowerCase()
+  const titleWords = String(opts.title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 4)
+  const subjLower = String(opts.subject || '').toLowerCase()
+  let changed = false
+
+  const nextTasks = current.tasks.map((t) => {
+    if (t.done) return t
+    const taskExamKey = (t as { examKey?: string }).examKey
+    if (targetKey && taskExamKey && taskExamKey.toLowerCase() === targetKey) {
+      changed = true
+      return { ...t, done: true }
+    }
+    if (t.kind === 'practice' || t.kind === 'mock') {
+      const tTitleLower = String(t.title || '').toLowerCase()
+      const tSubjLower = String(t.subject || '').toLowerCase()
+      const subjMatch = !subjLower || !tSubjLower || tSubjLower.includes(subjLower) || subjLower.includes(tSubjLower)
+      const wordHits = titleWords.filter((w) => tTitleLower.includes(w)).length
+      if (subjMatch && (wordHits >= 2 || (targetKey && t.id.toLowerCase().includes(targetKey)))) {
+        changed = true
+        return { ...t, done: true }
+      }
+    }
+    return t
+  })
+
+  if (!changed) return false
+  saveSchedule(userId, { ...current, tasks: nextTasks })
+  return true
+}
+
 // ---------------------------------------------------------------- dates
 
 export function toISODate(d: Date): string {

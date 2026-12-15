@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server'
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { checkRateLimit } from '@/lib/rateLimit'
-import { resilientGenerateContent } from '@/lib/geminiResilientGenerate'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkUserAbuseStatus } from '@/lib/abuseAndSessionLimits'
+import { generateWithCachedChapterPdf } from '@/lib/gemini/ncertPdfCache'
 import { getCachedSyllabusModule, invalidateModuleCache } from '@/lib/cache/dataCache'
 
 export interface QuizQuestion {
@@ -13,6 +14,31 @@ export interface QuizQuestion {
   correctIndex: number
   explanation: string
   conceptTested: string
+}
+
+const QUIZ_RESPONSE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    questions: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          id: { type: Type.INTEGER },
+          question: { type: Type.STRING },
+          options: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+          },
+          correctIndex: { type: Type.INTEGER },
+          explanation: { type: Type.STRING },
+          conceptTested: { type: Type.STRING },
+        },
+        required: ['id', 'question', 'options', 'correctIndex', 'explanation', 'conceptTested'],
+      },
+    },
+  },
+  required: ['questions'],
 }
 
 function cleanJsonString(raw: string): string {
@@ -144,16 +170,20 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const rateLimit = checkRateLimit({
-      key: `quiz:${user.id}`,
-      maxRequests: 6,
-      windowMs: 60 * 1000,
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'class_quiz',
+      userId: user.id,
+      ipLimit: 20,
+      userLimit: 6,
+      windowSeconds: 60,
+      errorMessage: 'Quiz generation limit exceeded. Please wait a minute before requesting another quiz.',
     })
-    if (!rateLimit.success) {
-      return NextResponse.json(
-        { error: 'Quiz generation limit exceeded. Please wait a minute before requesting another quiz.' },
-        { status: 429 }
-      )
+    if (limited) return limited
+
+    const abuseStatus = await checkUserAbuseStatus(user.id)
+    if (abuseStatus.blocked) {
+      return NextResponse.json({ error: abuseStatus.message, code: 'ABUSE_BLOCKED' }, { status: 403 })
     }
 
     const body = await req.json()
@@ -189,12 +219,20 @@ export async function POST(req: Request) {
 
     const ai = new GoogleGenAI({ apiKey })
 
-    const curriculumTitle = Array.isArray(moduleData.curriculums)
-      ? moduleData.curriculums[0]?.title
-      : (moduleData.curriculums as any)?.title || 'Science'
+    const currObj = Array.isArray(moduleData.curriculums)
+      ? moduleData.curriculums[0]
+      : (moduleData.curriculums as any)
+    const curriculumTitle = currObj?.title || 'Science'
+    const subjectName = currObj?.category || curriculumTitle || 'Science'
+    const chapterOrderIndex =
+      typeof currObj?.order_index === 'number' ? currObj.order_index : null
+    const notesSourceFilename =
+      moduleData?.visual_lesson_plan?.ncert_pdf_filename ||
+      currObj?.notes_source_filename ||
+      null
 
-    const boardName = moduleData.board || (moduleData.curriculums as any)?.board || 'CBSE'
-    const classLevel = moduleData.class_level || (moduleData.curriculums as any)?.class_level || 'Class 10'
+    const boardName = moduleData.board || currObj?.board || 'CBSE'
+    const classLevel = moduleData.class_level || currObj?.class_level || 'Class 10'
 
     const existingQuestions: QuizQuestion[] = Array.isArray(moduleData.quiz_questions) ? moduleData.quiz_questions : []
     const existingStems = existingQuestions
@@ -207,15 +245,15 @@ export async function POST(req: Request) {
     const contextNotes = (moduleData.ai_system_prompt_context || moduleData.description || '').trim()
 
     const prompt = `You are a Senior Academic Board Examiner for ${boardName} (${classLevel}).
-Generate exactly 10 rigorous, high-quality multiple choice questions (MCQs) for the syllabus capsule:
-COURSE: ${curriculumTitle} | CAPSULE: "${moduleData.title}" | LEVEL: ${classLevel} | BOARD: ${boardName}
+Generate exactly 10 rigorous, high-quality multiple choice questions (MCQs) strictly grounded in the cached NCERT chapter PDF & syllabus capsule:
+COURSE: ${curriculumTitle} (${subjectName}) | CAPSULE: "${moduleData.title}" | LEVEL: ${classLevel} | BOARD: ${boardName}
 
 BOOK CONCEPTS & OFFICIAL SYLLABUS:
 - Key Concepts: ${(moduleData.key_concepts || []).join(', ')}
 ${moduleData.subtopics?.length ? `- Subtopics: ${JSON.stringify(moduleData.subtopics)}` : ''}
 ${moduleData.common_misconceptions?.length ? `- Common Misconceptions to address: ${(moduleData.common_misconceptions || []).join('; ')}` : ''}
-${chapterNotes ? `\nOFFICIAL CHAPTER NOTES & CORE LAWS:\n"""\n${chapterNotes.substring(0, 2000)}\n"""` : ''}
-${contextNotes ? `\nPEDAGOGICAL TEXTBOOK CONTEXT:\n"""\n${contextNotes.substring(0, 1500)}\n"""` : ''}
+${chapterNotes ? `\nOFFICIAL CHAPTER NOTES & CORE LAWS:\n"""\n${chapterNotes.substring(0, 1800)}\n"""` : ''}
+${contextNotes ? `\nPEDAGOGICAL TEXTBOOK CONTEXT:\n"""\n${contextNotes.substring(0, 1200)}\n"""` : ''}
 
 ${existingStems ? `CRITICAL - AVOID REPEATING PREVIOUS QUESTIONS:
 The student has already practiced these questions. You MUST generate 10 completely fresh, novel questions exploring DIFFERENT aspects, deeper intuition, numerical values, or real-life applications:
@@ -223,32 +261,24 @@ ${existingStems}
 ` : ''}
 
 REQUIREMENTS:
-1. Exactly 10 questions covering principles, applications, and authentic board-exam patterns.
-2. 4 options per question.
-3. Zero-indexed 'correctIndex' (0..3).
-4. Clear educational 'explanation' (concise, 1-2 sentences).
-5. Exact 'conceptTested' corresponding to one of the capsule's key concepts.
-6. Strictly ZERO emojis.
+1. Exactly 10 questions covering principles, NCERT examples/exercises, applications, and authentic board-exam patterns.
+2. 4 options per question; zero-indexed 'correctIndex' (0..3).
+3. Clear educational 'explanation' (concise, 1-2 sentences) in clean Unicode math/chemistry (², ³, √, ×, ÷, →, ⇌, no *, **, ^, or $).
+4. Exact 'conceptTested' matching one of the capsule's key concepts; strictly ZERO emojis.`
 
-OUTPUT FORMAT:
-JSON object only:
-{
-  "questions": [
-    {
-      "id": 1,
-      "question": "string",
-      "options": ["A", "B", "C", "D"],
-      "correctIndex": 0,
-      "explanation": "string",
-      "conceptTested": "string"
-    }
-  ]
-}`
-
-    const { text: rawText } = await resilientGenerateContent(ai, {
-      contents: prompt,
+    const { text: rawText, cacheHit: pdfCacheHit, cachedTokens } = await generateWithCachedChapterPdf({
+      ai,
+      chapterRef: {
+        classLevel,
+        subject: subjectName,
+        chapterTitle: curriculumTitle || moduleData.title,
+        chapterOrderIndex,
+        notesSourceFilename,
+      },
+      prompt,
       config: {
         responseMimeType: 'application/json',
+        responseSchema: QUIZ_RESPONSE_SCHEMA,
         maxOutputTokens: 4096,
         temperature: forceRefresh ? 0.75 : 0.4,
       },
@@ -276,6 +306,8 @@ JSON object only:
       topicTitle: moduleData.title,
       questions,
       cached: false,
+      pdfContextCached: pdfCacheHit,
+      cachedTokens,
     })
   } catch (err: any) {
     if (err?.code === 'ECONNRESET' || err?.name === 'AbortError' || err?.message?.includes('aborted')) {

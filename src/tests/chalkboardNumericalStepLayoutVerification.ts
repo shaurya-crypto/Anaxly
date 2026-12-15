@@ -450,16 +450,16 @@ async function runSuite7() {
     `resolveTextbookTarget for Origin Distance must resolve to Page 11 (got: ${originDistHit?.page})`
   )
 
-  // 3. Canonical Gemini Live tool count === 9 (visualization + teaching focused) and open_book_page inside write_chalkboard enum
+  // 3. Canonical Gemini Live tool count === 8 (visualization + teaching focused, YouTube search_and_show_video removed)
   const declBlockMatch = wsSource.match(/functionDeclarations:\s*\[([\s\S]*?)\n\s{12}\],/)
   assert(declBlockMatch, 'geminiWebSocket.ts must declare functionDeclarations block')
   const toolNames = Array.from(declBlockMatch![1].matchAll(/^ {16}name:\s*"([^"]+)"/gm)).map((m) => m[1])
   assert.strictEqual(
     toolNames.length,
-    9,
-    `Gemini Live canonical functionDeclarations must be 9 focused tools (found ${toolNames.length}: ${toolNames.join(', ')})`
+    8,
+    `Gemini Live canonical functionDeclarations must be 8 focused tools (found ${toolNames.length}: ${toolNames.join(', ')})`
   )
-  for (const removedTool of ['search_and_show_image', 'draw_shape', 'plan_teaching_move']) {
+  for (const removedTool of ['search_and_show_image', 'search_and_show_video', 'draw_shape', 'plan_teaching_move']) {
     assert.strictEqual(toolNames.includes(removedTool), false, `${removedTool} must be removed from functionDeclarations`)
   }
   assert(

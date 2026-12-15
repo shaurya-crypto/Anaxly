@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs'
 import path from 'path'
 import { Readable } from 'stream'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -270,7 +271,17 @@ async function tryUpstreamNcert(
   }
 }
 
-async function handlePdfRequest(req: NextRequest, isHead: boolean): Promise<NextResponse> {
+async function handlePdfRequest(req: NextRequest, isHead: boolean): Promise<Response> {
+  if (!isHead) {
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'pdf_proxy',
+      ipLimit: 40,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
+  }
+
   const fileParam = req.nextUrl.searchParams.get('file')
   const urlParam = req.nextUrl.searchParams.get('url')
   const raw = fileParam || urlParam || ''

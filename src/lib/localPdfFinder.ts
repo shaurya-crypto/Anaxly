@@ -98,6 +98,7 @@ export function findChapterPdfCandidate(params: {
   subject?: string | null
   chapterTitle?: string | null
   chapterOrderIndex?: number | null
+  notesSourceFilename?: string | null
 }): ChapterPdfCandidate {
   const classLevel = params.classLevel?.trim() || 'Class 9'
   const subject = params.subject?.trim() || 'Mathematics'
@@ -109,12 +110,16 @@ export function findChapterPdfCandidate(params: {
     subject,
     chapterTitle,
     chapterOrderIndex: chapterNum,
+    notesSourceFilename: params.notesSourceFilename || undefined,
   })
 
-  const remoteFallbackUrl = constructNcertPdfUrl(classLevel, subject, chapterNum)
+  const explicitFilename = params.notesSourceFilename ? extractFilenameFromUrl(params.notesSourceFilename) : null
+  const remoteFallbackUrl = explicitFilename
+    ? `https://ncert.nic.in/textbook/pdf/${explicitFilename}`
+    : constructNcertPdfUrl(classLevel, subject, chapterNum)
   const resolvedFilename = resolved ? extractFilenameFromUrl(resolved.pdfUrl) : null
   const remoteFilename = extractFilenameFromUrl(remoteFallbackUrl)
-  const filename = resolvedFilename || remoteFilename || 'iemh101.pdf'
+  const filename = explicitFilename || resolvedFilename || remoteFilename || 'iemh101.pdf'
 
   const pdfIndex = getPublicPdfIndex()
   const localFilePath =

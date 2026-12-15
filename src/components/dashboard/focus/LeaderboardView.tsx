@@ -63,7 +63,26 @@ export function LeaderboardView() {
   }, [mode])
 
   if (error) return <p className="text-sm text-ink-muted">Could not load the leaderboard. Please refresh.</p>
-  if (!data) return <p className="text-sm text-ink-muted">Loading leaderboard…</p>
+  if (!data) {
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading">
+        <span className="sr-only">Loading</span>
+        <div className="flex items-center justify-center py-6">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--tone-navy-border)] border-t-[var(--tone-navy-bg)]" />
+        </div>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-24 animate-pulse rounded-2xl border border-border-subtle bg-surface p-4" />
+          ))}
+        </div>
+        <div className="space-y-2 rounded-2xl border border-border-subtle bg-surface p-4" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((r) => (
+            <div key={r} className="h-11 animate-pulse rounded-xl bg-canvas-soft/75" />
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   const { me, leaderboard, series7d } = data
   const maxAbs = Math.max(10, ...series7d.map((d) => Math.abs(d.netDelta)))

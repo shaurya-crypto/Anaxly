@@ -142,3 +142,113 @@ export function getClientIp(req: Request): string {
   }
   return '127.0.0.1'
 }
+
+/**
+ * Distributed persistent rate limiter backed by Postgres (`public.edge_rate_limit_hit`)
+ * with an instant local in-memory fast-path so hammered serverless workers reject in 0ms
+ * and limits hold across deploys/instances.
+ */
+export async function checkDistributedRateLimit({
+  key,
+  maxRequests,
+  windowSeconds,
+}: {
+  key: string
+  maxRequests: number
+  windowSeconds: number
+}): Promise<{ success: boolean; retryAfterSeconds: number }> {
+  const windowMs = Math.max(1000, windowSeconds * 1000)
+  const local = checkRateLimit({ key: `dist:${key}`, maxRequests, windowMs })
+  if (!local.success) {
+    return {
+      success: false,
+      retryAfterSeconds: Math.max(1, Math.ceil(local.resetMs / 1000)),
+    }
+  }
+
+  try {
+    const { createAdminClient } = await import('@/utils/supabase/admin')
+    const admin = createAdminClient()
+    const { data: allowed, error } = await admin.rpc('edge_rate_limit_hit', {
+      p_bucket: key.slice(0, 180),
+      p_limit: Math.max(1, Math.round(maxRequests)),
+      p_window_seconds: Math.max(1, Math.round(windowSeconds)),
+    })
+    if (error) {
+      return { success: true, retryAfterSeconds: Math.max(1, windowSeconds) }
+    }
+    if (allowed === false) {
+      return { success: false, retryAfterSeconds: Math.max(1, windowSeconds) }
+    }
+    return { success: true, retryAfterSeconds: Math.max(1, windowSeconds) }
+  } catch {
+    return { success: true, retryAfterSeconds: Math.max(1, windowSeconds) }
+  }
+}
+
+/**
+ * Convenience guard for API routes: enforces per-IP and optional per-user persistent limits
+ * and returns a ready-to-return HTTP 429 Response with `Retry-After` if exceeded, else `null`.
+ */
+export async function enforceApiRateLimit(opts: {
+  req: Request
+  routeKey: string
+  userId?: string | null
+  ipLimit?: number
+  userLimit?: number
+  windowSeconds?: number
+  errorMessage?: string
+}): Promise<Response | null> {
+  const windowSec = Math.max(10, opts.windowSeconds ?? 60)
+  const ip = getClientIp(opts.req)
+
+  if (opts.ipLimit && opts.ipLimit > 0) {
+    const ipRes = await checkDistributedRateLimit({
+      key: `rl:${opts.routeKey}:ip:${ip}`,
+      maxRequests: opts.ipLimit,
+      windowSeconds: windowSec,
+    })
+    if (!ipRes.success) {
+      return new Response(
+        JSON.stringify({
+          error: opts.errorMessage || 'Too many requests from your network. Please wait a moment and try again.',
+          code: 'RATE_LIMITED',
+          retryAfterSeconds: ipRes.retryAfterSeconds,
+        }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': String(ipRes.retryAfterSeconds),
+          },
+        }
+      )
+    }
+  }
+
+  if (opts.userId && opts.userLimit && opts.userLimit > 0) {
+    const uRes = await checkDistributedRateLimit({
+      key: `rl:${opts.routeKey}:u:${opts.userId}`,
+      maxRequests: opts.userLimit,
+      windowSeconds: windowSec,
+    })
+    if (!uRes.success) {
+      return new Response(
+        JSON.stringify({
+          error: opts.errorMessage || 'Rate limit exceeded for your account. Please slow down briefly.',
+          code: 'RATE_LIMITED',
+          retryAfterSeconds: uRes.retryAfterSeconds,
+        }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': String(uRes.retryAfterSeconds),
+          },
+        }
+      )
+    }
+  }
+
+  return null
+}

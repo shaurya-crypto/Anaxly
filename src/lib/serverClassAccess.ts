@@ -15,47 +15,72 @@ import {
 } from '@/lib/programAccess'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
-import { hasValidTestUnlockCookie } from '@/lib/testUnlock'
+import {
+  evaluateLiveClassLimits,
+  type LiveSessionLimitsEvaluation,
+} from '@/lib/abuseAndSessionLimits'
 import type { ModuleCandidate } from '@/lib/schedule/crashCourseSchedule'
 
-export interface ServerModuleAccessResponse extends ModuleAccessResult {
+export interface ServerModuleAccessResponse extends Omit<ModuleAccessResult, 'reason'> {
+  reason: ModuleAccessResult['reason'] | 'abuse_blocked' | 'daily_class_limit_reached' | 'rate_limited'
   entitlement: WaitlistEntitlement
   moduleTitle?: string
   tokenBalance?: number
+  sessionLimits?: LiveSessionLimitsEvaluation
 }
 
 /**
  * Authoritative server-side classroom access evaluator.
  * Combines IST server clock, Main launch gate (`NEXT_PUBLIC_MAIN_SYLLABUS_LAUNCHED`),
- * waitlist Crash Course entitlement, Crash Course schedule date mapping, and Study Tool studio bypass.
+ * waitlist Crash Course entitlement, Crash Course schedule date mapping,
+ * live session limits, conduct/abuse blocking, and Study Tool studio bypass.
  */
 export async function checkServerModuleAccess(
   supabase: SupabaseClient<any, any, any>,
   user: User,
   moduleId: string,
-  opts?: { toolSlug?: string | null }
+  opts?: { toolSlug?: string | null; recordSessionStart?: boolean; isReconnect?: boolean }
 ): Promise<ServerModuleAccessResponse> {
   const canonicalTool = resolveCanonicalToolSlug(opts?.toolSlug)
   const isUuidModule = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
     moduleId
   )
 
-  const [profile, mod, waitlistEntitlement, wallet, testUnlockAll] = await Promise.all([
+  const [profile, mod, waitlistEntitlement, wallet] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     isUuidModule ? getCachedSyllabusModule(supabase, moduleId) : Promise.resolve(null),
     getWaitlistEntitlementForEmail(user.email),
     ensureAndGetUserWallet(user),
-    hasValidTestUnlockCookie(user.id),
   ])
   const profileHasCrash =
     typeof profile?.subscription_tier === 'string' &&
     /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
-  const baseEntitlement = profileHasCrash
-    ? { ...waitlistEntitlement, hasCrashCourse: true }
-    : waitlistEntitlement
-  const entitlement: WaitlistEntitlement = testUnlockAll
-    ? { ...baseEntitlement, hasCrashCourse: true, testUnlockAll: true }
-    : baseEntitlement
+  const entitlement: WaitlistEntitlement = profileHasCrash
+    ? { ...waitlistEntitlement, hasCrashCourse: true, testUnlockAll: false }
+    : { ...waitlistEntitlement, testUnlockAll: false }
+
+  const limits = await evaluateLiveClassLimits({
+    userId: user.id,
+    hasCrashCourse: Boolean(entitlement.hasCrashCourse),
+    isTestUser: false,
+    isToolSession: Boolean(canonicalTool),
+    profile,
+    isReconnect: Boolean(opts?.isReconnect),
+    recordStart: Boolean(opts?.recordSessionStart),
+  })
+
+  if (!limits.allowed) {
+    return {
+      allowed: false,
+      reason: limits.reason,
+      courseMode: mod ? getCurriculumCourseMode(Array.isArray(mod.curriculums) ? mod.curriculums[0] : mod.curriculums, mod) : 'crash_course',
+      message: limits.message,
+      entitlement,
+      moduleTitle: mod?.title || canonicalTool || 'Live Classroom',
+      tokenBalance: wallet.balance,
+      sessionLimits: limits,
+    }
+  }
 
   if (canonicalTool) {
     return {
@@ -66,6 +91,7 @@ export async function checkServerModuleAccess(
       entitlement,
       moduleTitle: mod?.title || canonicalTool,
       tokenBalance: wallet.balance,
+      sessionLimits: limits,
     }
   }
 
@@ -77,6 +103,7 @@ export async function checkServerModuleAccess(
       message: 'Lesson not found.',
       entitlement,
       tokenBalance: wallet.balance,
+      sessionLimits: limits,
     }
   }
 
@@ -125,5 +152,6 @@ export async function checkServerModuleAccess(
     entitlement,
     moduleTitle: mod.title,
     tokenBalance: wallet.balance,
+    sessionLimits: limits,
   }
 }

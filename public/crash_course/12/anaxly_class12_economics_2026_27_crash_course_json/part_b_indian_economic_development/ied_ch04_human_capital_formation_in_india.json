@@ -1,0 +1,422 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Indian Economic Development)",
+      "term": "Final-Term",
+      "chapter_number": 4,
+      "chapter_title": "Human Capital Formation in India",
+      "session_count": 3,
+      "ncert_pdf_filename": "keec104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-14",
+          "2027-01-15",
+          "2027-01-16"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "5 Sources of Human Capital Formation",
+          "Physical Capital vs Human Capital",
+          "Human Capital vs Human Development",
+          "Human Capital & Economic Growth (Two-Way Causality)",
+          "Education Expenditure (6% GDP Target & RTE 2009)",
+          "NEP 2020 & Gender/Higher Education Gaps"
+        ],
+        "summary_60s": [
+          "Human capital converts raw human resources into productive skilled professionals through five investment sources: Education, Health (preventive, curative, social, clean water/sanitation), On-the-Job Training, Migration, and Information.",
+          "Physical capital is tangible, separable, mobile across borders, and creates private benefits; human capital is intangible, inseparable from its owner, less mobile due to culture/nationality, and generates both private and external social benefits.",
+          "Human Capital views education and health as a MEANS to higher labour productivity; Human Development is broader, treating education and health as ENDS in themselves essential for human well-being and valued life choices.",
+          "Human capital and real per capita income exhibit two-way causality (reinforced by Table 4.1: literacy rose 16.67% in 1951 → 78% in 2018–22; IMR fell 146 → 28; real per capita income rose ₹7,651 → ₹94,054).",
+          "Government education spending rose during 1952–2020 from 7.92% to 16.54% of total public expenditure and from 0.64% to 4.47% of GDP—still below the Education Commission's (1964–66) 6% of GDP benchmark.",
+          "Key policy milestones & gaps: Tapas Majumdar Committee (1999: ₹1.37 lakh cr over 10 yrs), RTE Act (2009: free compulsory education for ages 6–14), 2% education cess, NEP 2020 knowledge-economy vision, wide inter-state gaps (Sikkim ₹96,968 vs Bihar ₹10,710 per capita in 2020–21), and steep higher-education pyramid with high graduate unemployment."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "List all five sources of Human Capital Formation recognised in NCERT.",
+            "answer": "Expenditure on (1) Education, (2) Health, (3) On-the-Job Training, (4) Migration, and (5) Information.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m any three sources",
+              "0.5m remaining two sources"
+            ]
+          },
+          {
+            "question": "What target percentage of GDP for education expenditure was recommended by the Education Commission (1964–66)?",
+            "answer": "At least 6% of GDP.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m 6% of GDP"
+            ]
+          },
+          {
+            "question": "State the core conceptual difference between Human Capital and Human Development.",
+            "answer": "Human Capital treats education and health as a means to raise labour productivity, whereas Human Development treats them as ends in themselves essential for human well-being regardless of output gain.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m means to productivity",
+              "0.5m ends in themselves"
+            ]
+          },
+          {
+            "question": "Name three apex regulatory bodies facilitating India's education sector and two in the health sector.",
+            "answer": "Education: NCERT, UGC, AICTE; Health: National Medical Commission (NMC) and ICMR.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m education bodies",
+              "0.5m health bodies"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "4.1–4.3 Human Capital, Five Sources & Physical vs Human Capital",
+          "description": "Explains how deliberate investments in education, health, on-the-job training, migration, and labour-market information turn human resources into human capital. Contrasts physical capital and human capital across tangibility, separability, mobility, depreciation, and social benefits.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Human Resource vs Human Capital Formation",
+            "Five Sources: Education, Health, On-the-Job Training, Migration, Information",
+            "Box 4.1 Comparison: Physical Capital vs Human Capital (5 Criteria)",
+            "Economic Returns Outweighing Training & Migration Costs"
+          ],
+          "subtopics": [
+            "Preventive, curative, and social medicine plus clean water/sanitation",
+            "In-house supervision vs off-campus on-the-job training",
+            "Transport, living, and psychic costs of rural-urban and international migration",
+            "Private benefits vs external social benefits of human capital"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Human Capital Formation",
+              "definition": "The process of acquiring and increasing the stock of skilled, educated, and healthy people through deliberate investments in education, health, training, migration, and information.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "On-the-Job Training",
+              "definition": "Skill enhancement provided by firms either inside the workplace under skilled supervision or off-campus, whose productivity returns exceed training costs.",
+              "si_units": "₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Listing only education and health as sources of human capital and omitting on-the-job training, migration, and information.",
+            "Thinking human capital cannot depreciate; it depreciates with ageing, though unlike machines, continuous investment in education and health slows depreciation and adapts to new technology.",
+            "Forgetting psychic costs (living in an unfamiliar socio-cultural setup) alongside transport and higher living costs in migration."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.9, Q.10 & Q.15 (Box 4.1 Integrated)",
+              "problem": "(a) Explain how health infrastructure, on-the-job training, migration, and acquiring market information each act as sources of human capital formation. (b) State four differences between Physical Capital and Human Capital.",
+              "given": "NCERT Section 4.3 & Box 4.1 comparative properties.",
+              "formula": "Human Capital Investment Criterion: Present Value of Enhanced Future Earnings / Productivity > Direct + Indirect Costs",
+              "substitution": "Sources: Health (preventive/curative/social medicine + clean water/sanitation cuts absenteeism and expands healthy labour supply); Training (in-firm/off-campus lifts productivity above cost, firms require service bond); Migration (higher wages in cities/abroad outweigh transport, living, and psychic costs); Information (reveals salaries, skill quality, and healthcare options for optimal human-capital allocation). Physical vs Human: Tangible/separable vs intangible/inseparable; internationally mobile vs culture/nationality constrained; machine obsolescence vs ageing offset by retraining; private benefit only vs private + external social benefits.",
+              "calculation": "Step 1: Give concrete mechanism for each of the four sources. Step 2: Construct a crisp 4-basis comparison table between Physical and Human Capital.",
+              "finalAnswer": "Health ensures uninterrupted productive labour, training elevates worker efficiency above firm outlay, migration shifts talent to higher-earning locations, and information guides optimal skill/job choices; unlike tangible, separable physical capital yielding private returns, human capital is intangible, inseparable from its owner, less mobile globally, and generates major social externalities.",
+              "unit": "Conceptual comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table: Basis (Tangibility, Separability, Global Mobility, Depreciation, Nature of Benefits) for Physical Capital vs Human Capital."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why do firms often insist that workers stay for a fixed period after receiving company-funded on-the-job training?",
+            "How does vaccination or health literacy generate external social benefits beyond the individual?",
+            "Why can physical capital be imported easily while human capital must largely be built domestically through conscious policy?",
+            "Distinguish between preventive medicine, curative medicine, and social medicine."
+          ],
+          "success_criteria": "Student explains all five sources of human capital formation and compares physical vs human capital across all five NCERT criteria."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "4.3–4.5 Human Capital, Economic Growth, Human Development & State Role",
+          "description": "Demonstrates the bidirectional link between human capital and real GDP growth (including NEP 2020's knowledge-economy roadmap) and separates Human Capital from the broader Human Development paradigm. Explains why irreversible long-term impacts, information asymmetry, and poverty require government intervention and regulation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two-Way Causality Between Human Capital and Economic Growth",
+            "NEP 2020 Vision & India as a Knowledge Economy (Box 4.2)",
+            "Human Capital (Means) vs Human Development (Ends in Themselves)",
+            "Rationale for Government Intervention & Regulatory Bodies (NCERT, UGC, AICTE, NMC, ICMR)"
+          ],
+          "subtopics": [
+            "Table 4.1 Simultaneous progress in income, mortality, life expectancy & literacy (1951–2022)",
+            "Seventh Five Year Plan quote on turning large population into an asset",
+            "Irreversibility, incomplete consumer information, private monopoly risk, and poverty"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Human Development",
+              "definition": "A broader welfare perspective holding that education and health are integral to human well-being and basic rights—treating human beings as ends in themselves, even if output does not directly rise.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming empirical causality runs strictly one way (human capital → growth); NCERT emphasises bidirectional causality where higher national income also funds better schools and healthcare.",
+            "Claiming private institutions should be banned from education/health; because both private and social benefits exist, both public and private providers coexist, with government regulating quality/fees and providing free access to the poor.",
+            "Confusing quantitative schooling indicators (years enrolled) with true learning quality."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 4 Q.4, Q.5, Q.16 & Q.18",
+              "problem": "(a) Distinguish between Human Capital and Human Development and explain why Human Development is broader. (b) Argue why government intervention and fee/quality regulation are indispensable in education and healthcare.",
+              "given": "NCERT Sections 4.4 and 4.5 + Table 4.1 trends (1951–2022).",
+              "formula": "Human Capital = Productivity Means; Human Development = Intrinsic Rights & Capabilities; State Role = Direct Provision + Quality/Fee Regulation",
+              "substitution": "(a) Human capital judges education/health investment unproductive unless goods/services output rises; Human development values literacy and healthy life intrinsically as universal rights enabling valued life choices (e.g., elderly healthcare or basic literacy). (b) Four reasons for state role: (1) long-term irreversible damage from poor schools/hospitals, (2) consumers lack full info on service quality/costs, (3) private providers can exploit monopoly power via high fees, (4) large BPL/oppressed populations cannot afford basic or super-specialty services.",
+              "calculation": "Step 1: Contrast means vs ends clearly. Step 2: Cite all four market-failure/equity justifications for government provision and regulation via NCERT, UGC, AICTE, NMC, and ICMR.",
+              "finalAnswer": "Human Development is broader because it values education and health as intrinsic human rights rather than mere productivity tools; government intervention and regulation are vital due to irreversibility, asymmetric consumer information, private monopoly exploitation, and widespread poverty.",
+              "unit": "Conceptual & policy argument",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    6
+                  ],
+                  "range": [
+                    0,
+                    90
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      16.67
+                    ],
+                    [
+                      2,
+                      43.57
+                    ],
+                    [
+                      3,
+                      52.21
+                    ],
+                    [
+                      4,
+                      65.2
+                    ],
+                    [
+                      5,
+                      78.0
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      1,
+                      16.67,
+                      2,
+                      43.57
+                    ],
+                    [
+                      2,
+                      43.57,
+                      3,
+                      52.21
+                    ],
+                    [
+                      3,
+                      52.21,
+                      4,
+                      65.2
+                    ],
+                    [
+                      4,
+                      65.2,
+                      5,
+                      78.0
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 16.67,
+                      "label": "1951 (16.7%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 43.57,
+                      "label": "1981 (43.6%)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 52.21,
+                      "label": "1991 (52.2%)"
+                    },
+                    {
+                      "x": 4,
+                      "height": 65.2,
+                      "label": "2001 (65.2%)"
+                    },
+                    {
+                      "x": 5,
+                      "height": 78.0,
+                      "label": "2018–22 (78%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Trend chart of India's Literacy Rate from Table 4.1 rising from 16.67% (1951) to 78% (2018–22)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does empirical proof of human capital causing economic growth appear nebulous across countries?",
+            "How does NEP 2020 link multidisciplinary STEM, AI/data science, climate science, and humanities to India's future growth?",
+            "Why is it risky to leave education and health fees completely unregulated by the government?",
+            "Give an example of health spending that raises Human Development even if it does not directly boost GDP."
+          ],
+          "success_criteria": "Student contrasts Human Capital vs Human Development cleanly, explains bidirectional growth links, and justifies state regulation in education/health."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "4.6 Education Sector in India & 4.7 Future Prospects",
+          "description": "Analyses public education expenditure as a share of total government spending (7.92% → 16.54%) and GDP (0.64% → 4.47%) against the 6% GDP target, RTE Act 2009, and inter-state disparities. Evaluates Table 4.2 educational achievements and three core challenges: absolute illiteracy, gender equity, and steep higher-education/graduate-unemployment gaps.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Two Measures of Public Education Spending (% of Govt Exp vs % of GDP)",
+            "Elementary vs Tertiary Spending Share & Per-Student Outlay",
+            "6% GDP Target (1964–66), Tapas Majumdar Committee (1999), RTE Act (2009) & 2% Cess",
+            "Table 4.2 Educational Attainment & Future Challenges (Women's Education & Graduate Unemployment)"
+          ],
+          "subtopics": [
+            "Inter-state disparity (2020–21): Sikkim ₹96,968 vs Bihar ₹10,710 per capita",
+            "Indicators: Adult literacy (15+), Primary completion rate, Youth literacy (15–24)",
+            "Why India's education pyramid is steep and educated unemployment is highest (rural female graduates ≈ 30% in 2011–12)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Right to Education (RTE) Act, 2009",
+              "definition": "Legislation making free and compulsory elementary education a fundamental right for all Indian children aged 6–14 years.",
+              "si_units": "Age 6–14 years"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming higher per-student spending in tertiary education means India should shift funds away from colleges to primary schools; NCERT explicitly warns that expanding schools requires more college-trained teachers, so outlays must rise at ALL levels.",
+            "Thinking rising literacy percentages mean the absolute number of illiterates is tiny; absolute illiterates still rival India's entire 1947 population.",
+            "Confusing the two expenditure ratios: % of total government expenditure shows government priority, while % of GDP shows how much of national income is committed to education."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Table 4.2 Data Interpretation & Exercise 4 Q.2, Q.3, Q.17 & Q.19",
+              "problem": "(a) Name the three indicators of educational achievement in Table 4.2 and summarise India's progress from 1990 to 2017–18. (b) Why must India promote women's education? (c) Identify four major problems of human capital formation in India.",
+              "given": "Table 4.2 (1990 → 2017–18): Adult Literacy Male 61.9% → 82%, Female 37.9% → 66%; Primary Completion Male 78% → 93%, Female 61% → 96%; Youth Literacy Male 76.6% → 93%, Female 54.2% → 90%.",
+              "formula": "Educational Assessment = Literacy/Completion Gains − (Underfunding + Regional Gaps + Gender Gap + Educated Unemployment)",
+              "substitution": "(a) All three indicators rose sharply and gender gaps narrowed (female primary completion 96% even surpassed male 93% by 2017–18), yet adult female literacy (66%) still lags male (82%) by 16 points. (b) Women's education improves economic independence, social status, lowers fertility rates, and improves maternal/child healthcare. (c) Four problems: (1) public spending (~4.47% GDP) below 6% target, (2) wide inter-state gaps (Sikkim ₹96,968 vs Bihar ₹10,710), (3) huge absolute illiterate count & gender gap, (4) steep education pyramid and severe educated unemployment (rural male grads 19%, urban 16%, rural female grads ≈ 30% in 2011–12; improved moderately by PLFS 2023–24).",
+              "calculation": "Step 1: Cite all three indicators and exact 1990 vs 2017–18 numbers from Table 4.2. Step 2: State four socio-economic benefits of promoting women's education. Step 3: Enumerate the four structural problems of human capital formation.",
+              "finalAnswer": "Adult literacy, primary completion, and youth literacy all surged during 1990–2017–18 with narrowing gender gaps; promoting women's education boosts independence, status, fertility control, and family health; key remaining hurdles are sub-6% GDP spending, vast regional disparities, high absolute illiteracy, and educated youth unemployment.",
+              "unit": "Data-backed analysis",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    105
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      82
+                    ],
+                    [
+                      1.4,
+                      66
+                    ],
+                    [
+                      2,
+                      93
+                    ],
+                    [
+                      2.4,
+                      96
+                    ],
+                    [
+                      3,
+                      93
+                    ],
+                    [
+                      3.4,
+                      90
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 82,
+                      "label": "Adult M 82%"
+                    },
+                    {
+                      "x": 1.4,
+                      "height": 66,
+                      "label": "Adult F 66%"
+                    },
+                    {
+                      "x": 2,
+                      "height": 93,
+                      "label": "Prim M 93%"
+                    },
+                    {
+                      "x": 2.4,
+                      "height": 96,
+                      "label": "Prim F 96%"
+                    },
+                    {
+                      "x": 3,
+                      "height": 93,
+                      "label": "Youth M 93%"
+                    },
+                    {
+                      "x": 3.4,
+                      "height": 90,
+                      "label": "Youth F 90%"
+                    }
+                  ]
+                },
+                "svg_spec": "Clustered bar chart of Table 4.2 (2017–18) Male vs Female rates across Adult Literacy, Primary Completion, and Youth Literacy."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What is the difference between education spending as a % of total government expenditure and as a % of GDP?",
+            "Why should funds NOT be diverted from higher education to elementary education even though per-student tertiary spending is higher?",
+            "What causes wide regional differences in educational attainment across Indian states?",
+            "Why is unemployment higher among college graduates than among primary-educated youth in India?"
+          ],
+          "success_criteria": "Student quotes exact public education spending benchmarks (1952–2020, 6% target, RTE 2009), interprets Table 4.2 accurately, and explains women's education and educated unemployment."
+        }
+      ]
+    }
+  ]
+}

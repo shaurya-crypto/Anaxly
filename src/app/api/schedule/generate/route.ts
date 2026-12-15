@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkAndRecordPayloadAbuse } from '@/lib/abuseAndSessionLimits'
 import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
 import { getCachedUserProfile } from '@/lib/cache/dataCache'
 import {
@@ -48,17 +49,30 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const ip = getClientIp(req)
-    const rl = checkRateLimit({ key: `schedule_ai:${user.id}:${ip}`, maxRequests: 10, windowMs: 60_000 })
-    if (!rl.success) {
-      return NextResponse.json(
-        { error: 'Too many plan requests. Please wait a moment and try again.' },
-        { status: 429 }
-      )
-    }
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'schedule_generate',
+      userId: user.id,
+      ipLimit: 20,
+      userLimit: 8,
+      windowSeconds: 60,
+      errorMessage: 'Too many plan requests. Please wait a moment and try again.',
+    })
+    if (limited) return limited
 
     const body = await req.json()
     const prompt = typeof body?.prompt === 'string' ? body.prompt.trim().slice(0, 800) : ''
+    const abuseGuard = await checkAndRecordPayloadAbuse({
+      userId: user.id,
+      text: prompt,
+      source: 'schedule-generate',
+    })
+    if (!abuseGuard.allowed) {
+      return NextResponse.json(
+        { error: abuseGuard.message, code: abuseGuard.reason },
+        { status: abuseGuard.status }
+      )
+    }
     const dailyMinutes = Math.min(600, Math.max(15, Math.round(Number(body?.dailyMinutes) || 90)))
     const startTime =
       typeof body?.startTime === 'string' && /^\d{2}:\d{2}$/.test(body.startTime)

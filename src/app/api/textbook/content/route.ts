@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
   extractPdfStem,
   findBestTextbookPage,
@@ -12,6 +13,14 @@ export const runtime = 'nodejs'
 
 export async function GET(req: NextRequest) {
   try {
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'textbook_content',
+      ipLimit: 45,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
+
     const sp = req.nextUrl.searchParams
     const fileParam = sp.get('file') || sp.get('url') || ''
     const pageParam = sp.get('page')

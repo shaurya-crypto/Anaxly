@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
   getCachedActiveStudyPlan,
   studyPlanCacheStore,
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic'
  * GET /api/schedule
  * Reads the student's active study plan + schedule from multi-tier server cache (`student_study_plans`).
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const supabase = await createClient()
     const {
@@ -26,6 +27,16 @@ export async function GET() {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'schedule_get',
+      userId: user.id,
+      ipLimit: 90,
+      userLimit: 60,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
 
     const plan = await getCachedActiveStudyPlan(supabase, user.id)
     return NextResponse.json(
@@ -64,6 +75,16 @@ export async function POST(req: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'schedule_post',
+      userId: user.id,
+      ipLimit: 40,
+      userLimit: 25,
+      windowSeconds: 60,
+    })
+    if (limited) return limited
 
     let body: any = {}
     const contentType = req.headers.get('content-type') || ''

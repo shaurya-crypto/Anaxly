@@ -248,10 +248,16 @@ export function NotificationsView({ userId }: { userId: string }) {
         const snapKey = `${LB_SNAPSHOT_PREFIX}${userId}`
         const rawPrev = window.localStorage.getItem(snapKey)
         const currentRank = json.summary.rank
-        const detectedAt = new Date().toISOString()
+        const nowIso = new Date().toISOString()
+        let nextShiftAt: string | null = null
         if (rawPrev) {
           const prev = JSON.parse(rawPrev)
           if (typeof prev?.rank === 'number' && currentRank > prev.rank) {
+            const stableShiftAt =
+              typeof prev?.shiftAt === 'string' && prev?.shiftTo === currentRank
+                ? prev.shiftAt
+                : nowIso
+            nextShiftAt = stableShiftAt
             const topAhead = json.items.find((i) => i.category === 'leaderboard')
             setRankShiftItem({
               id: `lb:rank-shift:${prev.rank}-to-${currentRank}`,
@@ -259,7 +265,7 @@ export function NotificationsView({ userId }: { userId: string }) {
               severity: 'warning',
               title: `Someone surpassed you on the leaderboard (#${prev.rank} → #${currentRank})`,
               summary: `${json.summary.cohortLabel} · Moved from #${prev.rank} to #${currentRank}`,
-              timestamp: detectedAt,
+              timestamp: stableShiftAt,
               deltaLabel: `#${prev.rank} → #${currentRank}`,
               reasonHeadline: 'Classmate overtook your leaderboard spot',
               reasonExplanation: topAhead
@@ -281,7 +287,12 @@ export function NotificationsView({ userId }: { userId: string }) {
         }
         window.localStorage.setItem(
           snapKey,
-          JSON.stringify({ rank: currentRank, weeklyFp: json.summary.weeklyFocusPoints, at: Date.now() })
+          JSON.stringify({
+            rank: currentRank,
+            weeklyFp: json.summary.weeklyFocusPoints,
+            at: Date.now(),
+            ...(nextShiftAt ? { shiftAt: nextShiftAt, shiftTo: currentRank } : {}),
+          })
         )
       } catch {}
     } catch (e: any) {

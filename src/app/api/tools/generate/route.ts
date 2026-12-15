@@ -2,8 +2,10 @@ import { NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit } from '@/lib/rateLimit'
-import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkAndRecordPayloadAbuse } from '@/lib/abuseAndSessionLimits'
+import { resilientJsonParse } from '@/lib/geminiResilientGenerate'
+import { generateWithCachedChapterPdf } from '@/lib/gemini/ncertPdfCache'
 import { hybridRetrieveTextbookChunks } from '@/lib/rag/textbookRag'
 import { CrashCourseChapterJson, findMatchingCrashCourseJson } from '@/lib/crashCourseData'
 import { getToolGenerationCost } from '@/lib/tokens/tokenPricing'
@@ -12,11 +14,13 @@ import { createToolArtifactId, resolveCanonicalToolSlug } from '@/lib/tools/tool
 import { runChapterPracticePaperPipeline } from '@/lib/tools/chapterPaperPipeline'
 import { checkAndRecordTokenWaste } from '@/lib/focus/focusPointsEngine'
 
+export const dynamic = 'force-dynamic'
+export const maxDuration = 60
+
 const TOOL_MODEL_CASCADE = [
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-2.5-flash-lite',
   'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash-lite',
 ]
 
 const FLOWCHART_SCHEMA = {
@@ -25,6 +29,23 @@ const FLOWCHART_SCHEMA = {
     chapterTitle: { type: Type.STRING },
     subject: { type: Type.STRING },
     complexity: { type: Type.STRING },
+    diagramKind: {
+      type: Type.STRING,
+      enum: [
+        'flowchart',
+        'mindmap',
+        'stateDiagram-v2',
+        'sequenceDiagram',
+        'timeline',
+        'erDiagram',
+        'classDiagram',
+        'quadrantChart',
+        'sankey-beta',
+        'pie',
+        'xychart-beta',
+        'block-beta',
+      ],
+    },
     summary: { type: Type.STRING },
     chalkboardSyntax: { type: Type.STRING },
     keyFormulas: {
@@ -63,7 +84,7 @@ const FLOWCHART_SCHEMA = {
       },
     },
   },
-  required: ['chapterTitle', 'subject', 'summary', 'chalkboardSyntax', 'nodes', 'edges'],
+  required: ['chapterTitle', 'subject', 'diagramKind', 'summary', 'chalkboardSyntax', 'nodes', 'edges'],
 }
 
 const FLASHCARDS_SCHEMA = {
@@ -102,6 +123,11 @@ const QUICK_PRACTICE_CARDS_SCHEMA = {
         properties: {
           id: { type: Type.STRING },
           question: { type: Type.STRING },
+          options: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: 'Include 4 crisp MCQ options on conceptual/1-mark cards; leave [] on open numerical/reasoning cards.',
+          },
           answer: { type: Type.STRING },
           marks: { type: Type.INTEGER },
           topicTag: { type: Type.STRING },
@@ -111,7 +137,7 @@ const QUICK_PRACTICE_CARDS_SCHEMA = {
             items: { type: Type.STRING },
           },
         },
-        required: ['id', 'question', 'answer', 'markingKey'],
+        required: ['id', 'question', 'options', 'answer', 'markingKey'],
       },
     },
   },
@@ -522,12 +548,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const rateKey = `tool-gen:${user.id}`
-    const rl = checkRateLimit({ key: rateKey, maxRequests: 15, windowMs: 60_000 })
-    if (!rl.success) {
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'tools_generate',
+      userId: user.id,
+      ipLimit: 25,
+      userLimit: 12,
+      windowSeconds: 60,
+      errorMessage: 'Please wait a moment before generating another study artifact.',
+    })
+    if (limited) return limited
+
+    const abuseGuard = await checkAndRecordPayloadAbuse({
+      userId: user.id,
+      text: [studentNotes, focusTopic, chapterTitle].filter(Boolean).join('\n'),
+      source: `tool:${tool}`,
+    })
+    if (!abuseGuard.allowed) {
       return NextResponse.json(
-        { error: 'Please wait a moment before generating another study artifact.' },
-        { status: 429 }
+        { success: false, error: abuseGuard.message, code: abuseGuard.reason },
+        { status: abuseGuard.status }
       )
     }
 
@@ -561,14 +601,27 @@ export async function POST(req: Request) {
     let dbModulesDetailed: any[] = []
     let dbCurriculumMeta: any = null
     try {
-      const subjNorm = subject.toLowerCase().includes('math')
+      const sLow = subject.toLowerCase()
+      const subjNorm = sLow.includes('math')
         ? 'Mathematics'
-        : subject.toLowerCase().includes('sci')
+        : sLow === 'science' || sLow === 'sci'
         ? 'Science'
+        : sLow.includes('phys')
+        ? 'Physics'
+        : sLow.includes('chem')
+        ? 'Chemistry'
+        : sLow.includes('bio')
+        ? 'Biology'
+        : sLow.includes('econ')
+        ? 'Economics'
+        : sLow.includes('account')
+        ? 'Accountancy'
+        : sLow.includes('business')
+        ? 'Business Studies'
         : subject
       const { data: currList } = await supabase
         .from('curriculums')
-        .select('id, title, category, class_level, board, order_index, notes_summary, course_mode')
+        .select('id, title, category, class_level, board, order_index, notes_summary, notes_source_filename, course_mode')
         .eq('class_level', classLevel)
         .eq('category', subjNorm)
         .order('order_index', { ascending: true })
@@ -882,18 +935,24 @@ export async function POST(req: Request) {
           : 'BALANCED BOARD ARCHITECTURE (9 to 13 nodes): Cover every major module, key formulas/laws, worked relationships, and core problem-solving path without overcrowding.'
       activeSchema = FLOWCHART_SCHEMA
       prompt = `ROLE: Master Academic Diagram Architect and Senior CBSE Curriculum Designer.
-TASK: Synthesize a complete, pedagogy-first Mermaid.js concept flowchart and structured node graph for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
+TASK: Synthesize a complete, pedagogy-first Mermaid v11 concept architecture and structured node outline for ${classLevel} Subject "${subject}", Chapter "${chapterTitle}".
 SELECTED COMPLEXITY: ${complexity.toUpperCase()} — ${complexitySpec}
 
+CHOOSE THE SINGLE BEST MERMAID v11 DIAGRAM TYPE FOR THIS CHAPTER ("diagramKind" MUST match the header on line 1 of "chalkboardSyntax" — DO NOT default everything to flowchart TD!):
+- "mindmap": Classifications, kingdoms, formula trees, whole-chapter taxonomy maps.
+- "stateDiagram-v2": Cycles, reversible equilibria, cell cycle, phase changes, market equilibrium transitions.
+- "sequenceDiagram": Enzyme/synapse signaling, electrochemical electron transfer, multiplier/money creation interactions over time.
+- "timeline": Chronological phases, atomic models, 1947-1991 economic policy evolution.
+- "erDiagram" / "classDiagram": Concept property hierarchies, biomolecules, IUPAC families, theorem-property links.
+- "sankey-beta": Energy flow, circular flow of income, budget allocations, loss breakdown.
+- "quadrantChart": 2x2 strategic comparisons (market forms, strong vs weak, solubility vs strength).
+- "pie" / "xychart-beta" / "block-beta": Composition shares, discrete trends, anatomical/apparatus stacks.
+- "flowchart" ("flowchart TD" / "flowchart LR"): Multi-path decision logic or derivation steps (quote ALL labels like A["Label (x, y)"] -->|"Rule"| B["Result"], never unquoted parentheses inside [...]).
+
 CONSTRAINTS:
-1. Ground strictly in the syllabus modules, formulas, definitions, and student notes below.
-2. Output authentic Unicode mathematics ONLY (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °). NEVER use raw markdown asterisks (*, **), carets (^), or LaTeX dollar delimiters ($). Zero emojis.
-3. For "chalkboardSyntax":
-   - Use clean valid Mermaid ("flowchart TD") syntax where every node ID matches the "nodes" array (e.g. n1, n2...) and every label is double-quoted: n1["Concept Title<br/>key formula"].
-   - Avoid unescaped brackets, parentheses inside unquoted labels, or semicolons inside node labels.
-   - Include connecting edge labels like n1 -->|"condition / rule"| n2.
-4. Populate "keyFormulas" (all critical formulas/laws from the chapter) and "examTraps" (top 3-5 board-exam pitfalls) so an interactive AI teacher can teach directly from this saved flowchart in class.
-5. Arrange "nodes" with logical topological "row" (0, 1, 2...) and "col" (0, 1, 2) coordinates and role ("focal", "standard", or "outcome").${setAngleHint ? `\n6. ${setAngleHint}` : ''}${priorExclusionBlock}
+1. Ground strictly in the cached NCERT chapter PDF (if attached), syllabus modules, formulas, definitions, and student notes below.
+2. Output authentic Unicode mathematics/chemistry ONLY (², ³, √, ×, ÷, π, Δ, θ, →, ⇌, ≤, ≥, ≠, ±, °, H₂O). NEVER use raw markdown asterisks (*, **), carets (^), or LaTeX dollar delimiters ($). Zero emojis.
+3. Also populate "nodes" (with topological row/col/role) & "edges", "keyFormulas" (all critical laws/formulas), and "examTraps" (top 3-5 board traps) so the AI tutor can teach branch-by-branch live.${setAngleHint ? `\n4. ${setAngleHint}` : ''}${priorExclusionBlock}
 
 ${ccContext}${notesContext}${ragContext}`
     } else if (tool === 'flashcards') {
@@ -928,9 +987,10 @@ DETAILING LEVEL: ${detailing.toUpperCase()} — ${qDetailingSpec}
 
 CONSTRAINTS:
 1. Each card MUST pose an authentic, self-contained exam question on "question" (with clear numbers, units, or assertion) and provide the exact worked answer on "answer" plus granular "markingKey" steps (e.g. ["Formula: v = u + at (0.5m)", "Substitution & unit: 24 m/s (1m)"]).
-2. Cover all modules and common exam traps evenly across the ${cardCount} cards.
-3. Use pure Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) — zero raw *, ^, or LaTeX $. Zero emojis.
-4. Set appropriate "marks" (1, 2, or 3) and "timeLimitSec" (30 to 90).${variationSeed || setNumber > 1 ? `\n5. Fresh Drill Set (Set #${setNumber}${variationSeed ? ` · ${variationSeed}` : ''}): ${setAngleHint || 'Use fresh numbers, equations, and conceptual angles.'}` : ''}${priorExclusionBlock}
+2. On at least HALF (~50%) of cards (conceptual checks, assertion/value picks, 1-mark items), populate "options" with 4 distinct multiple-choice strings and ensure "answer" matches one of those 4 options cleanly; set "options": [] for open numerical calculation cards.
+3. Cover all modules and common exam traps evenly across the ${cardCount} cards.
+4. Use pure Unicode math (², ³, √, ×, ÷, π, Δ, θ, →, ≤, ≥, ≠, ±, °) — zero raw *, ^, or LaTeX $. Zero emojis.
+5. Set appropriate "marks" (1, 2, or 3) and "timeLimitSec" (30 to 90).${variationSeed || setNumber > 1 ? `\n6. Fresh Drill Set (Set #${setNumber}${variationSeed ? ` · ${variationSeed}` : ''}): ${setAngleHint || 'Use fresh numbers, equations, and conceptual angles.'}` : ''}${priorExclusionBlock}
 
 ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
     } else {
@@ -945,10 +1005,25 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
       })
     }
 
+    const resolvedOrderIndex =
+      typeof dbCurriculumMeta?.order_index === 'number'
+        ? dbCurriculumMeta.order_index
+        : ccDoc?.chapter_number ?? null
+    const resolvedPdfFilename =
+      dbCurriculumMeta?.notes_source_filename || ccDoc?.ncert_pdf_filename || null
+
     try {
-      const { text } = await resilientGenerateContent(ai, {
-        contents: prompt,
-        preferredModels: TOOL_MODEL_CASCADE,
+      const { text, cacheHit: pdfCacheHit, cachedTokens } = await generateWithCachedChapterPdf({
+        ai,
+        chapterRef: {
+          classLevel,
+          subject,
+          chapterTitle,
+          chapterOrderIndex: resolvedOrderIndex,
+          notesSourceFilename: resolvedPdfFilename,
+        },
+        prompt,
+        preferredFallbackModels: TOOL_MODEL_CASCADE,
         config: {
           responseMimeType: 'application/json',
           ...(activeSchema ? { responseSchema: activeSchema } : {}),
@@ -962,8 +1037,7 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
               ? 0.55
               : 0.35,
         },
-        timeoutMs: 30_000,
-        maxRounds: 2,
+        timeoutMs: 32_000,
         label: `Tool:${tool}`,
       })
       const parsed = resilientJsonParse<any>(text, `Tool:${tool}`)
@@ -982,7 +1056,7 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
       const merged = { ...fallback, ...parsed, complexity, detailing, setNumber }
       const setLabel =
         tool === 'chapter-flowcharts'
-          ? `Map #${setNumber} · ${complexity}${Array.isArray(merged.nodes) ? ` (${merged.nodes.length} nodes)` : ''}`
+          ? `Map #${setNumber} · ${complexity}${parsed?.diagramKind && parsed.diagramKind !== 'flowchart' ? ` · ${parsed.diagramKind}` : ''}${Array.isArray(merged.nodes) ? ` (${merged.nodes.length} nodes)` : ''}`
           : `Set #${setNumber} · ${detailing} (${Array.isArray(merged.cards) ? merged.cards.length : cardCount} ${tool === 'quick-practice-cards' ? 'Qs' : 'cards'})${focusTopic ? ` · ${focusTopic.slice(0, 22)}` : ''}`
       merged.setName = setLabel
 
@@ -1026,6 +1100,8 @@ ${rawCrashCourseJsonContext || ccContext}${focusContext}${notesContext}`
         artifactId,
         data: merged,
         source: 'gemini',
+        pdfContextCached: pdfCacheHit,
+        cachedTokens,
         tokensCharged: charged,
         tokenBalance: currentTokenBalance,
       })

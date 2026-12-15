@@ -5,6 +5,7 @@ import {
   formatPrivacySafeDisplayName,
   toISTDateString,
 } from '@/lib/focus/focusScoring'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,6 +23,16 @@ export async function GET(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limited = await enforceApiRateLimit({
+    req,
+    routeKey: 'focus_leaderboard',
+    userId: user.id,
+    ipLimit: 45,
+    userLimit: 30,
+    windowSeconds: 60,
+  })
+  if (limited) return limited
 
   const mode = req.nextUrl.searchParams.get('mode') === 'all' ? 'all' : 'weekly'
   const admin = createAdminClient()

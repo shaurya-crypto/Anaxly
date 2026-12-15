@@ -11,6 +11,12 @@ import {
   getISTBoundsUtc,
   toISTDateString,
 } from '@/lib/focus/focusPointsEngine'
+import {
+  renderAnaxlyCallout,
+  renderAnaxlyEmailShell,
+  renderAnaxlyKpiStrip,
+  renderAnaxlySectionHeading,
+} from '@/lib/email/anaxlyEmailTemplate'
 
 const esc = (s: string) =>
   String(s || '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -257,11 +263,12 @@ export async function buildAndSendDailyParentReport(params: {
               leftList.length > 0
                 ? `<div style="margin-top:4px;font-size:12px;color:#64748B">Pending: ${esc(leftList.slice(0, 3).join(', '))}${leftList.length > 3 ? ` (+${leftList.length - 3} more)` : ''}</div>`
                 : ''
-            return `<div style="padding:10px 12px;border:1px solid #E5E0D5;border-radius:10px;background:#FAF8F3;margin-top:8px">
-              <div style="font-size:12px;font-weight:600;color:#1F3852">Tutor Rating: ${Number(l.tutor_rating || 0)}/10 · ${Number(l.duration_minutes || 0)} min${esc(conceptSummary)}</div>
-              <p style="margin:4px 0 0;font-size:13px;line-height:1.5;color:#334155">${esc(l.tutor_remark)}</p>
-              ${pendingHtml}
-            </div>`
+            return renderAnaxlyCallout({
+              tone: Number(l.tutor_rating || 0) >= 8 ? 'sage' : Number(l.tutor_rating || 0) <= 4 ? 'amber' : 'neutral',
+              label: `Tutor rating: ${Number(l.tutor_rating || 0)}/10 · ${Number(l.duration_minutes || 0)} min${conceptSummary}`,
+              bodyHtml: esc(l.tutor_remark),
+              subtextHtml: pendingHtml || undefined,
+            })
           })
           .join('')
       : `<p style="margin:6px 0 0;font-size:13px;color:#64748B">No live tutor remark recorded today.</p>`
@@ -303,12 +310,12 @@ export async function buildAndSendDailyParentReport(params: {
           new Set((weeklyLogs || []).flatMap((l: any) => (Array.isArray(l.improvements) ? l.improvements : [])).map((s: string) => String(s).trim()).filter(Boolean))
         ).slice(0, 4)
         const rankNow = (cohortAhead || 0) + 1
-        return `<div style="margin-top:18px;padding:14px;border-radius:12px;border:1px solid #D8E2DC;background:#F4F8F5">
-          <div style="font-size:12px;font-weight:700;color:#1F3852;letter-spacing:0.04em;text-transform:uppercase">Sunday Weekly Rollup (Last 7 Days)</div>
-          <p style="margin:6px 0 0;font-size:13px;color:#334155;line-height:1.55">
-            Weekly Focus Delta: <strong>${wNet >= 0 ? `+${wNet}` : wNet} FP</strong> (${diff >= 0 ? `+${diff}` : diff} vs last week) · Class rank this week: <strong>#${rankNow}</strong> · Weekly Sessions: <strong>${(weeklyLogs || []).length}</strong> · Avg Tutor Rating: <strong>${wAvg}/10</strong> · Missed Weekday Classes: <strong>${wMissed}</strong><br>Topics to revisit next week: <strong>${weak.length ? weak.map((w) => esc(w)).join('; ') : 'none flagged'}</strong>
-          </p>
-        </div>`
+        return renderAnaxlyCallout({
+          tone: 'sage',
+          label: 'Weekly summary (last 7 days)',
+          bodyHtml: `Weekly Focus Delta: <strong>${wNet >= 0 ? `+${wNet}` : wNet} FP</strong> (${diff >= 0 ? `+${diff}` : diff} vs last week) · Class rank: <strong>#${rankNow}</strong> · Sessions: <strong>${(weeklyLogs || []).length}</strong> · Avg Rating: <strong>${wAvg}/10</strong> · Missed weekday classes: <strong>${wMissed}</strong>`,
+          subtextHtml: `Topics to revisit next week: <strong>${weak.length ? weak.map((w) => esc(w)).join('; ') : 'none flagged'}</strong>`,
+        })
       })()
     : ''
 
@@ -316,76 +323,63 @@ export async function buildAndSendDailyParentReport(params: {
     params.userId
   )}&t=${encodeURIComponent(parentUnsubscribeToken(params.userId))}`
 
-  const badgeBg =
+  const verdictTone: 'neutral' | 'sage' | 'amber' | 'crimson' =
     dailySummaryVerdict.tone === 'sage'
-      ? '#ECFDF5;color:#15803D;border:1px solid #BBF7D0'
+      ? 'sage'
       : dailySummaryVerdict.tone === 'amber'
-        ? '#FFFBEB;color:#B45309;border:1px solid #FDE68A'
+        ? 'amber'
         : dailySummaryVerdict.tone === 'crimson'
-          ? '#FEF2F2;color:#B91C1C;border:1px solid #FECACA'
-          : '#F1F5F9;color:#1F3852;border:1px solid #CBD5E1'
+          ? 'crimson'
+          : 'neutral'
 
-  const html = `<!DOCTYPE html>
-<html>
-<body style="font-family:system-ui,-apple-system,sans-serif;background:#FAF8F3;margin:0;padding:24px;color:#1F3852">
-  <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E5E0D5;border-radius:16px;padding:26px">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EFECE6;padding-bottom:14px">
-      <div>
-        <div style="font-size:11px;font-weight:700;color:#475569;letter-spacing:0.06em;text-transform:uppercase">Anaxly Daily Study Report · 8:00 PM IST</div>
-        <h1 style="font-family:Georgia,serif;font-size:21px;margin:4px 0 0;color:#1F3852">${esc(studentFirst)}’s Study Summary — ${esc(readableDate)}</h1>
-      </div>
-    </div>
+  const digestBodyHtml = [
+    renderAnaxlyKpiStrip([
+      {
+        label: 'Focus Points',
+        value: String(Number(profile.focus_points ?? 100)),
+        hint: `${netFocusDelta >= 0 ? `+${netFocusDelta}` : netFocusDelta} today`,
+        tone: netFocusDelta >= 0 ? 'sage' : 'crimson',
+      },
+      {
+        label: 'Tutor Rating',
+        value: profile.avg_tutor_rating != null ? `${Number(profile.avg_tutor_rating).toFixed(1)}/10` : '—',
+        hint: 'Rolling average',
+      },
+      {
+        label: 'Study Time',
+        value: `${totalMinutesToday}m`,
+        hint: `${Number(profile.current_streak || 0)}d streak`,
+      },
+      {
+        label: 'Tokens Used',
+        value: String(tokensUsedToday),
+        hint: 'Study tools',
+      },
+    ]),
+    renderAnaxlySectionHeading('Schedule adherence'),
+    `<table role="presentation" style="width:100%;border-collapse:collapse;border:1px solid #EFECE6;border-radius:10px;background-color:#FAF9F5;">${scheduleRowsHtml}</table>`,
+    renderAnaxlySectionHeading('Chapters & practice covered'),
+    `<ul style="margin:6px 0 0;padding-left:18px;line-height:1.6;">${studiedItemsHtml.length > 0 ? studiedItemsHtml.join('') : '<li style="font-size:13px;color:#64748B;">No completed chapters or practice quizzes logged today.</li>'}</ul>`,
+    renderAnaxlySectionHeading('Tutor remarks'),
+    remarksHtml,
+    renderAnaxlySectionHeading(`Focus Points log (+${earnedFpToday} / -${lostFpToday})`),
+    `<ul style="margin:6px 0 0;padding-left:18px;line-height:1.6;">${focusEventsHtml}</ul>`,
+    weeklySectionHtml,
+  ].join('')
 
-    <p style="margin:14px 0 8px;font-size:14px;line-height:1.55">${parentGreeting}</p>
-    <div style="display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;background:${badgeBg}">${esc(dailySummaryVerdict.badge)}</div>
-    <p style="margin:8px 0 16px;font-size:14px;color:#334155;line-height:1.55">${esc(dailySummaryVerdict.headline)}</p>
-
-    <table role="presentation" style="width:100%;border-collapse:collapse;background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;margin-bottom:16px">
-      <tr>
-        <td style="padding:12px;text-align:center;border-right:1px solid #E5E0D5">
-          <div style="font-size:11px;color:#64748B">Focus Points</div>
-          <div style="font-size:20px;font-weight:700;color:#1F3852">${Number(profile.focus_points ?? 100)}</div>
-          <div style="font-size:11px;color:${netFocusDelta >= 0 ? '#15803D' : '#B91C1C'}">${netFocusDelta >= 0 ? `+${netFocusDelta}` : netFocusDelta} today</div>
-        </td>
-        <td style="padding:12px;text-align:center;border-right:1px solid #E5E0D5">
-          <div style="font-size:11px;color:#64748B">Avg Tutor Rating</div>
-          <div style="font-size:20px;font-weight:700;color:#1F3852">${profile.avg_tutor_rating != null ? `${Number(profile.avg_tutor_rating).toFixed(1)}/10` : '—'}</div>
-          <div style="font-size:11px;color:#64748B">Overall quality</div>
-        </td>
-        <td style="padding:12px;text-align:center;border-right:1px solid #E5E0D5">
-          <div style="font-size:11px;color:#64748B">Study Time</div>
-          <div style="font-size:20px;font-weight:700;color:#1F3852">${totalMinutesToday}m</div>
-          <div style="font-size:11px;color:#64748B">${Number(profile.current_streak || 0)}d streak</div>
-        </td>
-        <td style="padding:12px;text-align:center">
-          <div style="font-size:11px;color:#64748B">Tokens Used</div>
-          <div style="font-size:20px;font-weight:700;color:#1F3852">${tokensUsedToday}</div>
-          <div style="font-size:11px;color:#64748B">Tools today</div>
-        </td>
-      </tr>
-    </table>
-
-    <h2 style="font-size:14px;margin:16px 0 6px;color:#1F3852">Today’s Schedule Adherence</h2>
-    <table style="width:100%;border-collapse:collapse;border:1px solid #EFECE6;border-radius:8px">${scheduleRowsHtml}</table>
-
-    <h2 style="font-size:14px;margin:16px 0 6px;color:#1F3852">Chapters & Practice Covered</h2>
-    <ul style="margin:0;padding-left:18px">${studiedItemsHtml.length > 0 ? studiedItemsHtml.join('') : '<li style="font-size:13px;color:#64748B">No completed chapters or practice quizzes logged today.</li>'}</ul>
-
-    <h2 style="font-size:14px;margin:16px 0 6px;color:#1F3852">Tutor Remarks</h2>
-    ${remarksHtml}
-
-    <h2 style="font-size:14px;margin:16px 0 6px;color:#1F3852">Focus Points Breakdown (+${earnedFpToday} / -${lostFpToday})</h2>
-    <ul style="margin:0;padding-left:18px">${focusEventsHtml}</ul>
-
-    ${weeklySectionHtml}
-
-    <p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #EFECE6;font-size:12px;color:#64748B;line-height:1.5">
-      Sent daily at 8:00 PM IST when daily parent updates are enabled for ${esc(profile.class_level || 'Class 9')} (${esc(profile.target_board || 'CBSE')}).
-      <a href="${unsubscribeUrl}" style="color:#475569">Stop these emails</a>.
-    </p>
-  </div>
-</body>
-</html>`
+  const html = renderAnaxlyEmailShell({
+    subjectTitle: `${studentFirst}’s Study Summary — ${readableDate}`,
+    preheader: `${studentFirst} (${Number(profile.focus_points ?? 100)} Focus Pts): ${dailySummaryVerdict.headline}`,
+    categoryLabel: isPreview ? 'Daily 8:00 PM IST Digest · Preview' : 'Daily 8:00 PM IST Digest',
+    statusBadge: { label: dailySummaryVerdict.badge, tone: verdictTone },
+    titleHtml: `${esc(studentFirst)}’s daily study report`,
+    subtitleHtml: `${esc(readableDate)} · ${esc(profile.class_level || 'Class 9')} (${esc(profile.target_board || 'CBSE')})`,
+    greetingHtml: parentGreeting,
+    leadHtml: esc(dailySummaryVerdict.headline),
+    bodyHtml: digestBodyHtml,
+    footerHtml: `Sent at 8:00 PM IST while daily parent updates are enabled for ${esc(profile.class_level || 'Class 9')} (${esc(profile.target_board || 'CBSE')}). <a href="${unsubscribeUrl}" style="color:#1F3852;text-decoration:underline;margin-left:4px;">Stop these emails</a>`,
+    maxWidthPx: 600,
+  })
 
   const subjectPrefix = isPreview ? '[Preview] ' : ''
   const subject = `${subjectPrefix}Anaxly Daily Report: ${studentFirst} (${Number(profile.focus_points ?? 100)} Focus Pts · ${readableDate})`

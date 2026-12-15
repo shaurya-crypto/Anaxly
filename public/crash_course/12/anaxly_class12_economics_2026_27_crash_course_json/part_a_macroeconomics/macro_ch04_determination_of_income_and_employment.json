@@ -1,0 +1,541 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Determination of Income and Employment",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "board_weightage_marks": 12,
+        "high_yield_tags": [
+          "Ex-Ante vs Ex-Post Variables",
+          "APC, APS, MPC & MPS",
+          "Short-Run Equilibrium (AD = AS, S = I)",
+          "Investment Multiplier Mechanism",
+          "Paradox of Thrift",
+          "Excess & Deficient Demand Correction"
+        ],
+        "summary_60s": [
+          "Ex-ante variables reflect planned spending/output; ex-post variables reflect realised accounting outcomes. Equilibrium occurs where ex-ante AD = ex-ante AS (Y).",
+          "Consumption function: C = C̄ + cY; Saving function: S = −C̄ + (1 − c)Y, where c = MPC = ΔC ÷ ΔY and s = MPS = ΔS ÷ ΔY.",
+          "Propensity laws: MPC + MPS = 1 (0 ≤ MPC ≤ 1); APC + APS = 1 (APC = C ÷ Y, APS = S ÷ Y; APS < 0 whenever C > Y).",
+          "Two-sector equilibrium income: Yₑ = (C̄ + Ī) ÷ (1 − c) = Ā ÷ (1 − c), graphed at the intersection of AD = Ā + cY and the 45° line (AS = Y).",
+          "Investment Multiplier: k = ΔY ÷ ΔI = 1 ÷ (1 − MPC) = 1 ÷ MPS. Range: k = 1 when MPC = 0 up to k = ∞ when MPC = 1.",
+          "Paradox of Thrift: A collective increase in MPS rotates AD downward, slashing equilibrium income so total savings either stay constant or fall."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Given MPC = 0.8, find MPS and the Investment Multiplier (k).",
+            "answer": "MPS = 1 − 0.8 = 0.2; Investment Multiplier k = 1 ÷ 0.2 = 5.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m MPS = 0.2",
+              "0.5m k = 5"
+            ]
+          },
+          {
+            "question": "Can APC exceed 1? What is the sign of APS at that income level?",
+            "answer": "Yes, APC > 1 when consumption exceeds income (below break-even income), and APS is negative.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Yes, when C > Y",
+              "0.5m APS < 0"
+            ]
+          },
+          {
+            "question": "What happens to firm inventories if ex-ante AS exceeds ex-ante AD?",
+            "answer": "Unplanned accumulation of inventories takes place, inducing firms to cut planned output and employment until AD = AS.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m unplanned inventory build-up",
+              "0.5m output reduction"
+            ]
+          },
+          {
+            "question": "Define involuntary unemployment.",
+            "answer": "A situation in which people who are able and willing to work at the prevailing wage rate fail to find employment.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact definition"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "4.1 Aggregate Demand and Its Components (C, S & I)",
+          "description": "Distinguishes ex-ante (planned) variables from ex-post (actual) variables and constructs linear Consumption and Saving schedules alongside autonomous Investment. Establishes algebraic proofs for APC + APS = 1 and MPC + MPS = 1.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ex-Ante vs Ex-Post Consumption and Investment",
+            "Consumption Function (C = C̄ + cY) & Saving Function (S = −C̄ + sY)",
+            "APC, APS, MPC, MPS Identities and Value Ranges",
+            "Autonomous Investment (I = Ī)"
+          ],
+          "subtopics": [
+            "4.1.1 Consumption and Savings",
+            "4.1.2 Investment",
+            "Break-even income point (Y = C, S = 0, APC = 1, APS = 0)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Propensity to Consume (MPC)",
+              "definition": "Change in planned consumption per unit change in income: c = ΔC ÷ ΔY, bounded by 0 ≤ c ≤ 1.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Marginal Propensity to Save (MPS)",
+              "definition": "Change in planned saving per unit change in income: s = ΔS ÷ ΔY = 1 − c, so MPC + MPS = 1.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Average Propensity to Consume (APC) & Save (APS)",
+              "definition": "APC = C ÷ Y and APS = S ÷ Y, satisfying APC + APS = 1 at every positive income level.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing MPC (bounded between 0 and 1) with APC (which can exceed 1 when C > Y).",
+            "Forgetting the negative sign on the saving-function intercept (−C̄) representing dissaving at zero income.",
+            "Equating ex-post accounting equality (actual S ≡ actual I) with ex-ante equilibrium (planned S = planned I)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Section 4.1.1 Consumption & Saving Function Derivation",
+              "problem": "An economy has the consumption function C = 100 + 0.8Y. Identify autonomous consumption, MPC, MPS, derive the saving function, find the break-even income, and calculate ΔC when income rises by ₹100.",
+              "given": "C = 100 + 0.8Y; ΔY = ₹100.",
+              "formula": "C = C̄ + cY; s = 1 − c; S = −C̄ + sY; Break-even: C = Y (or S = 0); ΔC = c × ΔY",
+              "substitution": "C̄ = 100; c = 0.8; s = 1 − 0.8 = 0.2; S = −100 + 0.2Y; Break-even: −100 + 0.2Y = 0; ΔC = 0.8 × 100.",
+              "calculation": "Step 1: C̄ = ₹100; MPC = 0.8; MPS = 0.2. Step 2: S = Y − (100 + 0.8Y) = −100 + 0.2Y. Step 3: Break-even Y = 100 ÷ 0.2 = ₹500 (at Y = 500, C = 500, S = 0, APC = 1, APS = 0). Step 4: ΔC = 0.8 × 100 = ₹80 (and ΔS = ₹20).",
+              "finalAnswer": "C̄ = ₹100; MPC = 0.8; MPS = 0.2; S = −100 + 0.2Y; Break-even Y = ₹500; ΔC = ₹80.",
+              "unit": "₹ and ratios",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    700
+                  ],
+                  "range": [
+                    -120,
+                    700
+                  ],
+                  "formulas": [
+                    "100 + 0.8x",
+                    "-100 + 0.2x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      100
+                    ],
+                    [
+                      500,
+                      500
+                    ],
+                    [
+                      0,
+                      -100
+                    ],
+                    [
+                      500,
+                      0
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Graph of C = 100 + 0.8Y, 45° line Y = C intersecting at break-even (500, 500), and S = −100 + 0.2Y crossing x-axis at (500, 0)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does autonomous consumption remain positive even when current income is zero?",
+            "Prove algebraically that ΔC ÷ ΔY + ΔS ÷ ΔY = 1.",
+            "If a producer plans ₹100 of inventory addition but unexpected extra sales drain ₹30 from stock, compare ex-ante vs ex-post investment.",
+            "Why is autonomous investment drawn as a horizontal straight line against income?"
+          ],
+          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "4.2 & 4.3.1 Short-Run Equilibrium Output (AD = AS and S = I)",
+          "description": "Combines ex-ante AD = C̄ + Ī + cY with the 45° fixed-price Aggregate Supply line to determine short-run equilibrium output graphically and algebraically. Explains how unplanned inventory changes pull output back to equilibrium whenever AD ≠ Y.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Vertical Addition of C and Ī to Obtain AD",
+            "45° Aggregate Supply Line (Fixed-Price Unused-Resources Assumption)",
+            "Algebraic Solution: Yₑ = (C̄ + Ī) ÷ (1 − c)",
+            "Equilibrium Restoration via Unplanned Inventory Adjustment"
+          ],
+          "subtopics": [
+            "Effective Demand Principle",
+            "Equivalence of AD = AS and Planned S = Planned I",
+            "Testing disequilibrium numerically (NCERT Exercise Q.5)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Effective Demand Principle",
+              "definition": "Under a fixed price level and perfectly elastic short-run aggregate supply, equilibrium output is determined entirely by ex-ante aggregate demand.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Equilibrium Income (Yₑ)",
+              "definition": "The income level where ex-ante aggregate demand equals ex-ante aggregate supply (AD = Y), equivalently Planned S = Planned I, with zero unplanned inventory change.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Starting the AD curve at the origin instead of positive intercept Ā = C̄ + Ī.",
+            "Drawing AD with a different slope from C; both share slope c = MPC because Ī is autonomous.",
+            "Confusing actual income Y with equilibrium income Yₑ without checking whether AD = Y."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 4 Q.5",
+              "problem": "Calculate ex-ante aggregate demand when autonomous spending Ā = ₹50 crore, MPS = 0.2, and current income Y = ₹4,000 crore. Determine whether the economy is in equilibrium and state the reason.",
+              "given": "Ā = ₹50 crore; MPS = 0.2; Y = ₹4,000 crore.",
+              "formula": "MPC = 1 − MPS; AD = Ā + cY; Equilibrium requires AD = Y",
+              "substitution": "c = 1 − 0.2 = 0.8; AD = 50 + 0.8 × 4,000.",
+              "calculation": "Step 1: 0.8 × 4,000 = 3,200. Step 2: AD = 50 + 3,200 = ₹3,250 crore. Step 3: Compare AD (₹3,250 crore) with Y (₹4,000 crore): AD < Y by ₹750 crore. Step 4: Because ex-ante supply exceeds ex-ante demand, inventories pile up unintentionally; firms will cut output toward Yₑ = 50 ÷ 0.2 = ₹250 crore.",
+              "finalAnswer": "Ex-ante AD = ₹3,250 crore; the economy is NOT in equilibrium because AD (₹3,250 crore) < Y (₹4,000 crore), causing unplanned inventory accumulation.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4500
+                  ],
+                  "range": [
+                    0,
+                    4500
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      4000,
+                      3250
+                    ],
+                    [
+                      4000,
+                      4000
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      4000,
+                      3250,
+                      4000,
+                      4000
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD = 50 + 0.8Y and 45° line AS = Y intersecting at (250, 250); vertical gap at Y = 4,000 marks ₹750 crore excess supply."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the short-run aggregate supply curve drawn at 45° to the horizontal axis?",
+            "Explain step-by-step what happens in the economy when ex-ante S < ex-ante I.",
+            "How does a parametric shift in slope (c) differ graphically from a parametric shift in intercept (Ā)?",
+            "Why does the fixed-price assumption rely on the existence of unused resources in the short run?"
+          ],
+          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "4.3.2–4.3.3 Investment Multiplier Mechanism & Paradox of Thrift",
+          "description": "Demonstrates round-by-round how an initial rise in autonomous investment multiplies equilibrium income through induced consumption rounds. Proves the Paradox of Thrift numerically and graphically using a downward rotation of the AD curve.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Parallel Upward Shift of AD from ΔĪ",
+            "Round-by-Round Multiplier Table & Geometric Series",
+            "Multiplier Formula: k = ΔY ÷ ΔI = 1 ÷ (1 − c) = 1 ÷ s",
+            "Paradox of Thrift (Downward Swing of AD Line)"
+          ],
+          "subtopics": [
+            "Direct relation between MPC and k; inverse relation between MPS and k",
+            "Numerical proof with C = 40 + 0.8Y and ΔI = 10",
+            "Paradox of Thrift numerical proof when MPC falls from 0.8 to 0.5"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Investment Multiplier (k)",
+              "definition": "Ratio of total change in equilibrium national income to initial change in autonomous investment: k = ΔY ÷ ΔI = 1 ÷ (1 − MPC) = 1 ÷ MPS.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Paradox of Thrift",
+              "definition": "The macroeconomic phenomenon whereby a simultaneous increase in the marginal propensity to save by all households reduces aggregate demand and equilibrium income, leaving aggregate savings unchanged or lower.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing k = 1 ÷ MPC instead of 1 ÷ (1 − MPC) = 1 ÷ MPS.",
+            "Drawing a change in MPC as a parallel shift of AD instead of a rotation around vertical intercept Ā.",
+            "Believing the multiplier only works upward; a fall in investment contracts income by the same multiple."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Section 4.3.2–4.3.3 Multiplier Mechanism (Table 4.1)",
+              "problem": "Given C = 40 + 0.8Y and initial I = 10, find initial equilibrium income. When autonomous investment increases to 20 (ΔI = 10), compute the new equilibrium income and illustrate the round-by-round multiplier process.",
+              "given": "C̄ = 40; c = 0.8; I₁ = 10; I₂ = 20 ⇒ ΔI = 10.",
+              "formula": "Yₑ = (C̄ + Ī) ÷ (1 − c); k = 1 ÷ (1 − c); ΔY = k × ΔI",
+              "substitution": "Y₁ = (40 + 10) ÷ (1 − 0.8); k = 1 ÷ 0.2; ΔY = 10 + 0.8(10) + (0.8)²(10) + …",
+              "calculation": "Step 1: Y₁ = 50 ÷ 0.2 = 250. Step 2: k = 1 ÷ 0.2 = 5. Step 3: Round 1 ΔY = 10; Round 2 ΔC = ΔY = 8; Round 3 ΔC = ΔY = 6.4; Round 4 ΔC = ΔY = 5.12; Infinite sum = 10 ÷ (1 − 0.8) = 50. Step 4: New Y₂ = 250 + 50 = 300.",
+              "finalAnswer": "Initial Y₁ = 250; Multiplier k = 5; Total ΔY = 50; New Equilibrium Y₂ = 300.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    350
+                  ],
+                  "range": [
+                    0,
+                    350
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "60 + 0.8x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      250,
+                      260
+                    ],
+                    [
+                      300,
+                      300
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      250,
+                      250,
+                      250,
+                      260
+                    ],
+                    [
+                      250,
+                      250,
+                      300,
+                      250
+                    ],
+                    [
+                      300,
+                      250,
+                      300,
+                      300
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD₁ = 50 + 0.8Y shifting upward by ΔI = 10 to AD₂ = 60 + 0.8Y, moving equilibrium along 45° line from E₁ (250, 250) to E₂ (300, 300)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Section 4.3.3 Paradox of Thrift Numerical (Fig. 4.8)",
+              "problem": "Starting from C = 40 + 0.8Y and I = 10 (Y₁ = 250), suppose households become thriftier so MPC drops from 0.8 to 0.5 (MPS rises from 0.2 to 0.5). Compute the new equilibrium income and verify what happens to aggregate savings.",
+              "given": "Ā = 50 (C̄ = 40, Ī = 10); c₁ = 0.8; c₂ = 0.5.",
+              "formula": "Yₑ = Ā ÷ (1 − c); Sₑ = Yₑ − (C̄ + cYₑ)",
+              "substitution": "Y₁ = 50 ÷ (1 − 0.8) = 250; Y₂ = 50 ÷ (1 − 0.5). S₁ = 250 − (40 + 0.8 × 250); S₂ = 100 − (40 + 0.5 × 100).",
+              "calculation": "Step 1: Initial drop in AD at Y = 250 is (0.8 − 0.5) × 250 = 75. Step 2: Total drop in Y = 75 ÷ (1 − 0.5) = 150, yielding Y₂ = 250 − 150 = 100 (also 50 ÷ 0.5 = 100). Step 3: Initial Savings S₁ = 250 − 240 = 10. Step 4: New Savings S₂ = 100 − 90 = 10 (unchanged despite higher MPS).",
+              "finalAnswer": "Equilibrium output falls from 250 to 100 while total aggregate savings remain unchanged at 10.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    300
+                  ],
+                  "range": [
+                    0,
+                    300
+                  ],
+                  "formulas": [
+                    "50 + 0.8x",
+                    "50 + 0.5x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      0,
+                      50
+                    ],
+                    [
+                      250,
+                      250
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Downward swing of AD around intercept (0, 50) from slope 0.8 to 0.5, dropping equilibrium from E₁ (250, 250) to E₂ (100, 100)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is an additional ₹10 crore of investment capable of raising GDP by ₹50 crore when MPC = 0.8?",
+            "If an investment rise of ₹300 crore boosts national income by ₹1,200 crore, find k, MPS, and MPC.",
+            "Explain why collective thrift reduces equilibrium income in a demand-constrained economy.",
+            "What are the minimum and maximum theoretical values of the investment multiplier?"
+          ],
+          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically."
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "4.4 Full Employment, Excess Demand, Deficient Demand & Remedies",
+          "description": "Contrasts full-employment income against under-employment equilibrium (deficient demand / deflationary gap) and over-full-employment demand (excess demand / inflationary gap). Prescribes fiscal (G, T) and monetary (RBI tools) policies to restore full employment.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Full Employment & Involuntary Unemployment",
+            "Deficient Demand (Deflationary Gap) — Output, Employment & Price Effects",
+            "Excess Demand (Inflationary Gap) — Price-Only Effect",
+            "Fiscal & Monetary Measures to Correct AD Gaps"
+          ],
+          "subtopics": [
+            "Why AD = AS equilibrium can coexist with unemployment",
+            "Inflationary gap vs deflationary gap diagrams",
+            "Changes in government spending, taxes, and money supply"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Full Employment Level of Income",
+              "definition": "The output level at which all factors of production willing and able to work at prevailing rates are fully utilised.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Deficient Demand (Deflationary Gap)",
+              "definition": "Shortfall of actual aggregate demand below the aggregate demand needed to maintain full-employment output, causing involuntary unemployment and downward price pressure.",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Excess Demand (Inflationary Gap)",
+              "definition": "Excess of actual aggregate demand above the full-employment output level, causing general price inflation without raising real output.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Claiming real output rises during excess demand; at full employment no idle resources exist, so only prices rise.",
+            "Prescribing higher taxes or higher Repo Rate to cure deficient demand; deficient demand requires lower taxes, higher G, and lower interest/reserve ratios.",
+            "Assuming full employment implies zero frictional or structural unemployment."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Section 4.4 Excess / Deficient Demand Board Numerical",
+              "problem": "An economy's equilibrium output is ₹800 crore while its full-employment output is ₹1,000 crore, and MPC = 0.75. Identify the demand gap, calculate the increase in autonomous government spending required to achieve full employment, and specify two RBI monetary actions.",
+              "given": "Yₑ = ₹800 crore; Y_f = ₹1,000 crore; MPC = 0.75.",
+              "formula": "Required ΔY = Y_f − Yₑ; k = 1 ÷ (1 − MPC); ΔG = ΔY ÷ k",
+              "substitution": "ΔY = 1,000 − 800 = 200; k = 1 ÷ (1 − 0.75) = 4; ΔG = 200 ÷ 4.",
+              "calculation": "Step 1: Since Yₑ < Y_f, the economy faces Deficient Demand (Deflationary Gap). Step 2: k = 1 ÷ 0.25 = 4. Step 3: Required ΔG = 200 ÷ 4 = ₹50 crore. Step 4: Expansionary RBI tools: (i) lower Repo Rate, Bank Rate, and CRR/SLR; (ii) purchase government securities via OMO and cut Margin Requirements.",
+              "finalAnswer": "Deficient Demand; raise government spending by ₹50 crore; RBI should reduce Repo Rate/CRR and purchase government bonds in OMO.",
+              "unit": "₹ crore",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    1200
+                  ],
+                  "range": [
+                    0,
+                    1200
+                  ],
+                  "formulas": [
+                    "200 + 0.75x",
+                    "250 + 0.75x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      800,
+                      800
+                    ],
+                    [
+                      1000,
+                      950
+                    ],
+                    [
+                      1000,
+                      1000
+                    ]
+                  ],
+                  "segments": [
+                    [
+                      1000,
+                      950,
+                      1000,
+                      1000
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD–AS diagram highlighting Deflationary Gap of ₹50 crore at full-employment output Y_f = 1,000."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does excess demand raise the general price level instead of expanding real GDP?",
+            "Explain how raising CRR and selling bonds in OMO eliminates an inflationary gap.",
+            "Compare the impact of a tax cut vs an increase in government spending on deficient demand.",
+            "Can an economy remain stuck in equilibrium below full employment without policy intervention?"
+          ],
+          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies."
+        }
+      ]
+    }
+  ]
+}

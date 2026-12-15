@@ -1,27 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-import fs from 'node:fs'
-import path from 'node:path'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { notifyParentOfScore } from '@/lib/parent/parentNotifications'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 function sanitizeExamKey(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '')
-}
-
-function loadPaperFromDisk(examKey: string): any | null {
-  const safe = sanitizeExamKey(examKey)
-  if (!safe) return null
-  const filePath = path.join(process.cwd(), 'public', 'mock_papers', `${safe}.json`)
-  if (!fs.existsSync(filePath)) return null
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'))
-  } catch {
-    return null
-  }
 }
 
 export async function GET(req: NextRequest) {
@@ -32,6 +20,16 @@ export async function GET(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limitedGet = await enforceApiRateLimit({
+    req,
+    routeKey: 'exam_attempt_get',
+    userId: user.id,
+    ipLimit: 45,
+    userLimit: 30,
+    windowSeconds: 60,
+  })
+  if (limitedGet) return limitedGet
 
   const rawKey = req.nextUrl.searchParams.get('examKey')?.trim() || ''
   const examKey = sanitizeExamKey(rawKey)
@@ -50,8 +48,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
-  const paper = loadPaperFromDisk(examKey)
-  return NextResponse.json({ attempt: attempt || null, paper })
+  return NextResponse.json({ attempt: attempt || null, paper: null })
 }
 
 export async function POST(req: NextRequest) {
@@ -62,6 +59,16 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limitedPost = await enforceApiRateLimit({
+    req,
+    routeKey: 'exam_attempt_post',
+    userId: user.id,
+    ipLimit: 45,
+    userLimit: 25,
+    windowSeconds: 60,
+  })
+  if (limitedPost) return limitedPost
 
   let body: any = {}
   const ct = req.headers.get('content-type') || ''
@@ -93,16 +100,37 @@ export async function POST(req: NextRequest) {
     typeof body.earnedMarks === 'number' ? Number(body.earnedMarks) : null
 
   if (status === 'submitted' && scorePercent === null) {
-    const diskPaper = loadPaperFromDisk(examKey)
-    const rawQuestions: any[] = Array.isArray(diskPaper?.questions)
-      ? diskPaper.questions
-      : Array.isArray(body.questions)
-        ? body.questions
-        : []
+    let rawQuestions: any[] = Array.isArray(body.questions) ? body.questions : []
+    if (rawQuestions.length === 0 && examKey.startsWith('paper-')) {
+      try {
+        const { data: art } = await supabase
+          .from('user_tool_artifacts')
+          .select('payload')
+          .eq('user_id', user.id)
+          .eq('id', examKey)
+          .maybeSingle()
+        const sections = Array.isArray((art?.payload as any)?.sections) ? (art!.payload as any).sections : []
+        rawQuestions = sections.flatMap((sec: any) => (Array.isArray(sec?.questions) ? sec.questions : []))
+      } catch {}
+    } else if (rawQuestions.length === 0) {
+      try {
+        const admin = createAdminClient()
+        const { data: weekly } = await admin
+          .from('weekly_crash_tests')
+          .select('paper_payload')
+          .eq('exam_key', examKey)
+          .maybeSingle()
+        const sections = Array.isArray((weekly?.paper_payload as any)?.sections)
+          ? (weekly!.paper_payload as any).sections
+          : []
+        rawQuestions = sections.flatMap((sec: any) => (Array.isArray(sec?.questions) ? sec.questions : []))
+      } catch {}
+    }
     if (rawQuestions.length > 0) {
       let totalObjective = 0
       let earned = 0
       let attemptedCount = 0
+      const normOpt = (s: string) => s.toLowerCase().replace(/^[a-d][\)\.\:\s]+/i, '').replace(/\s+/g, ' ').trim()
       for (let i = 0; i < rawQuestions.length; i++) {
         const q = rawQuestions[i]
         const qKey = String(q.id || q.questionId || i)
@@ -112,7 +140,9 @@ export async function POST(req: NextRequest) {
         const expected = String(q.correctAnswer ?? q.correct_answer ?? q.answer ?? '').trim()
         if (Array.isArray(q.options) && q.options.length > 0 && expected) {
           totalObjective += marks
-          if (given && given.toLowerCase() === expected.toLowerCase()) {
+          const gNorm = normOpt(given)
+          const eNorm = normOpt(expected)
+          if (given && (gNorm === eNorm || (eNorm.length >= 2 && (gNorm.includes(eNorm) || eNorm.includes(gNorm))))) {
             earned += marks
           }
         } else if (expected) {

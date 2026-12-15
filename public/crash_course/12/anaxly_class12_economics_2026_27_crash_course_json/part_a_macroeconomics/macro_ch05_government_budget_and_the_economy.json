@@ -1,0 +1,416 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 5,
+      "chapter_title": "Government Budget and the Economy",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Budget Objectives (Allocation, Redistribution, Stabilisation)",
+          "Revenue vs Capital Receipts",
+          "Revenue vs Capital Expenditure",
+          "Revenue, Fiscal & Primary Deficit",
+          "Fiscal Multipliers & GST"
+        ],
+        "summary_60s": [
+          "Under Article 112, the Union Government presents the Annual Financial Statement (Budget) for the financial year 1 April to 31 March, pursuing Allocation (public goods), Redistribution (progressive taxes & transfers), and Stabilisation.",
+          "Public goods are non-rivalrous and non-excludable (creating free-riders), requiring government provision; public provision differs from public production.",
+          "Revenue Receipts neither create liability nor reduce assets (direct/indirect taxes, interest, dividends, fees); Capital Receipts either create liability (borrowings) or reduce assets (PSU disinvestment, loan recovery).",
+          "Revenue Expenditure creates no assets and reduces no liabilities (salaries, interest payments, subsidies, grants to states); Capital Expenditure creates assets or reduces liabilities (roads, shares, loans given, loan repayment).",
+          "Three deficit formulas: Revenue Deficit = Rev Exp − Rev Rec; Fiscal Deficit = Total Exp − (Rev Rec + Non-debt Capital Rec) = Total Borrowing Requirement; Primary Deficit = Fiscal Deficit − Interest Payments.",
+          "Lump-sum multipliers: Government Spending k_G = 1 ÷ (1 − c); Tax k_T = −c ÷ (1 − c); Balanced Budget Multiplier = 1. Proportional tax multiplier = 1 ÷ [1 − c(1 − t)]."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why are grants given by the Central Government to State Governments classified as Revenue Expenditure even if states build roads with them?",
+            "answer": "Because grants do not create any physical or financial asset for the Central Government itself nor reduce its liabilities.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact asset/liability rule"
+            ]
+          },
+          {
+            "question": "If Fiscal Deficit is ₹5,600 crore and Interest Payments are ₹3,600 crore, find the Primary Deficit.",
+            "answer": "Primary Deficit = 5,600 − 3,600 = ₹2,000 crore.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m ₹2,000 crore"
+            ]
+          },
+          {
+            "question": "Classify 'recovery of loans' and 'PSU disinvestment' as debt-creating or non-debt-creating capital receipts.",
+            "answer": "Both are non-debt-creating capital receipts because they reduce financial assets without creating fresh debt liability.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m non-debt-creating capital receipt",
+              "0.5m reduces assets without debt"
+            ]
+          },
+          {
+            "question": "What does a Zero Primary Deficit signify?",
+            "answer": "It signifies that the government's current borrowing is solely to pay interest on past accumulated debt, with zero borrowing for current non-interest spending.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact fiscal interpretation"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "5.1 Meaning, Objectives & Components of Government Budget",
+          "description": "Explains the constitutional Annual Financial Statement and its three core macroeconomic objectives: allocation of non-rivalrous, non-excludable public goods, redistribution of income, and economic stabilisation. Classifies every budget item cleanly into Revenue vs Capital Receipts and Expenditures.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Article 112 Annual Financial Statement & Three Budget Objectives",
+            "Public Goods (Non-Rivalrous, Non-Excludable, Free-Riders) vs Private Goods",
+            "Revenue Receipts vs Capital Receipts (Debt vs Non-Debt Creating)",
+            "Revenue Expenditure vs Capital Expenditure"
+          ],
+          "subtopics": [
+            "5.1.1 Allocation, Redistribution, and Stabilisation functions",
+            "5.1.2 Tax (Direct/Indirect) & Non-Tax Revenue vs Capital Receipts",
+            "5.1.3 Revenue Expenditure vs Capital Expenditure",
+            "GST (Box 5.3): One Nation, One Tax, Input Tax Credit"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Public Goods",
+              "definition": "Goods whose consumption is non-rivalrous (one person's use does not reduce availability to others) and non-excludable (non-payers cannot be prevented from enjoying benefits).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Revenue Receipts vs Capital Receipts",
+              "definition": "Revenue receipts are non-redeemable inflows that neither create liabilities nor reduce assets; capital receipts either create a liability (borrowings) or reduce financial assets (disinvestment, loan recovery).",
+              "si_units": "₹ crore"
+            },
+            {
+              "concept": "Revenue Expenditure vs Capital Expenditure",
+              "definition": "Revenue expenditure neither creates physical/financial assets nor reduces liabilities; capital expenditure creates physical/financial assets or reduces financial liabilities.",
+              "si_units": "₹ crore"
+            }
+          ],
+          "common_misconceptions": [
+            "Misclassifying interest received on loans as a capital receipt; interest received is a Non-Tax Revenue Receipt, whereas principal loan recovery is a Capital Receipt.",
+            "Misclassifying repayment of past debt as revenue expenditure; repaying principal reduces liability, making it Capital Expenditure, while paying interest is Revenue Expenditure.",
+            "Confusing public provision (budget-financed, free direct access) with public production (directly manufactured by government enterprises)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 5 Q.1 & Q.2",
+              "problem": "(a) Explain why public goods must be provided by the government. (b) Distinguish between revenue expenditure and capital expenditure with two examples each.",
+              "given": "Characteristics of public vs private goods and asset/liability classification of government spending.",
+              "formula": "Public Goods = Non-Rivalrous + Non-Excludable ⇒ Free-Rider Problem; Expenditure Test = Asset Creation / Liability Reduction",
+              "substitution": "Public goods: national defence, street lighting, public parks. Revenue Exp: salaries, interest payments, subsidies. Capital Exp: highway construction, purchasing PSU shares, loan repayment.",
+              "calculation": "Step 1: Explain non-rivalry and non-excludability, noting free-riders prevent private markets from charging fees, breaking the price link. Step 2: Define Revenue Expenditure (no asset created, no liability cut) vs Capital Expenditure (creates assets or cuts liabilities). Step 3: Cite two clean NCERT examples for each.",
+              "finalAnswer": "Government must provide public goods because non-rivalry and non-excludability cause free-riding; revenue expenditure covers recurring operations without altering assets/liabilities, whereas capital expenditure creates assets or reduces liabilities.",
+              "unit": "Conceptual distinction",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2×2 Classification Grid: Receipts (Revenue vs Capital) and Expenditure (Revenue vs Capital) with asset/liability rules and 3 examples per cell."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How do progressive income taxes and subsidies work together to achieve the redistribution objective?",
+            "Classify: (i) Corporate tax, (ii) Borrowing from World Bank, (iii) Dividends from PSUs, (iv) Purchase of metro coaches.",
+            "How does Input Tax Credit under GST eliminate the cascading effect of older indirect taxes?",
+            "Why are wealth tax and gift tax historically referred to as 'paper taxes'?"
+          ],
+          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5.2 Balanced, Surplus & Deficit Budget — Measures of Government Deficit",
+          "description": "Defines balanced, surplus, and deficit budgets and derives the exact equations and economic implications of Revenue Deficit, Fiscal Deficit, and Primary Deficit. Explains public debt, crowding out, Ricardian equivalence, and FRBMA 2003.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Revenue Deficit (Government Dissaving & Implications)",
+            "Fiscal Deficit (Total Borrowing Requirement & Financing Sources)",
+            "Primary Deficit (Fiscal Deficit − Net Interest Liabilities)",
+            "Deficit (Flow) vs Public Debt (Stock), Crowding Out & FRBMA 2003"
+          ],
+          "subtopics": [
+            "5.2.1 Revenue, Fiscal, and Primary Deficit formulas and Table 5.1 (2024–25 PA)",
+            "Relationship between Revenue Deficit and Fiscal Deficit",
+            "Government debt burden, Ricardian equivalence, and deficit reduction"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Revenue Deficit",
+              "definition": "Excess of government's revenue expenditure over revenue receipts: Revenue Deficit = Revenue Expenditure − Revenue Receipts.",
+              "si_units": "₹ crore or % of GDP"
+            },
+            {
+              "concept": "Gross Fiscal Deficit",
+              "definition": "Excess of total government expenditure over total non-borrowing receipts: Total Expenditure − (Revenue Receipts + Non-Debt Creating Capital Receipts).",
+              "si_units": "₹ crore or % of GDP"
+            },
+            {
+              "concept": "Gross Primary Deficit",
+              "definition": "Gross Fiscal Deficit minus Net Interest Liabilities, isolating current-year borrowing excluding past debt-service obligations.",
+              "si_units": "₹ crore or % of GDP"
+            }
+          ],
+          "common_misconceptions": [
+            "Subtracting ALL capital receipts (including borrowings) when computing Fiscal Deficit—that would always give zero! Only non-debt-creating capital receipts are subtracted.",
+            "Confusing deficit (annual flow) with public debt (accumulated stock).",
+            "Thinking every fiscal deficit is automatically inflationary; when unused resources exist, deficit spending can expand real output without inflation."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Table 5.1 Central Government Deficit Calculation (2024–25 PA, % of GDP)",
+              "problem": "From India's Central Government 2024–25 (PA) figures (% of GDP): Revenue Receipts = 9.2%, Revenue Expenditure = 11.8%, Interest Payments = 3.6%, Recovery of Loans = 0.1%, PSU Disinvestment = 0.1%, Capital Expenditure = 3.2%. Compute Revenue Deficit, Non-Debt Receipts, Fiscal Deficit, and Primary Deficit.",
+              "given": "RR = 9.2%; RE = 11.8%; Interest = 3.6%; Loan Recovery = 0.1%; Disinvestment = 0.1%; CE = 3.2% (all % of GDP).",
+              "formula": "RD = RE − RR; Non-Debt Rec = RR + Loan Recovery + Disinvestment; Total Exp = RE + CE; FD = Total Exp − Non-Debt Rec; PD = FD − Interest Payments",
+              "substitution": "RD = 11.8 − 9.2; Non-Debt Rec = 9.2 + 0.1 + 0.1; Total Exp = 11.8 + 3.2; FD = 15.0 − 9.4; PD = 5.6 − 3.6.",
+              "calculation": "Step 1: Revenue Deficit = 11.8 − 9.2 = 2.6% of GDP. Step 2: Non-Debt Receipts = 9.2 + 0.1 + 0.1 = 9.4% of GDP. Step 3: Total Expenditure = 11.8 + 3.2 = 15.0% of GDP. Step 4: Fiscal Deficit = 15.0 − 9.4 = 5.6% of GDP (equals Borrowings). Step 5: Primary Deficit = 5.6 − 3.6 = 2.0% of GDP.",
+              "finalAnswer": "Revenue Deficit = 2.6% of GDP; Fiscal Deficit = 5.6% of GDP; Primary Deficit = 2.0% of GDP.",
+              "unit": "% of GDP",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    4
+                  ],
+                  "range": [
+                    0,
+                    7
+                  ],
+                  "formulas": [],
+                  "points": [
+                    [
+                      1,
+                      2.6
+                    ],
+                    [
+                      2,
+                      5.6
+                    ],
+                    [
+                      3,
+                      2.0
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": [
+                    {
+                      "x": 1,
+                      "height": 2.6,
+                      "label": "Revenue Deficit (2.6%)"
+                    },
+                    {
+                      "x": 2,
+                      "height": 5.6,
+                      "label": "Fiscal Deficit (5.6%)"
+                    },
+                    {
+                      "x": 3,
+                      "height": 2.0,
+                      "label": "Primary Deficit (2.0%)"
+                    }
+                  ]
+                },
+                "svg_spec": "Bar chart displaying 2024–25 PA central deficits as % of GDP: Revenue (2.6%), Fiscal (5.6%), Primary (2.0%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does a high share of revenue deficit inside fiscal deficit indicate deteriorating expenditure quality?",
+            "Show algebraically how Fiscal Deficit relates to Revenue Deficit, Capital Expenditure, and Non-Debt Capital Receipts.",
+            "Explain the 'crowding-out' effect and when public infrastructure spending avoids becoming a burden on future generations.",
+            "What is Ricardian Equivalence?"
+          ],
+          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Box 5.1 Fiscal Policy Multipliers (Lump-Sum & Proportional Taxes)",
+          "description": "Extends the Keynesian income model to include government purchases (G), lump-sum or proportional taxes (T), and transfer payments (TR). Solves NCERT Examples 5.1–5.3 and Exercises Q.5–Q.9 step-by-step.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Government Expenditure Multiplier: k_G = 1 ÷ (1 − c)",
+            "Tax Multiplier: k_T = −c ÷ (1 − c) & Transfer Multiplier: k_TR = c ÷ (1 − c)",
+            "Balanced Budget Multiplier = 1 (when ΔG = ΔT)",
+            "Proportional Tax Multiplier: 1 ÷ [1 − c(1 − t)] as Automatic Stabiliser"
+          ],
+          "subtopics": [
+            "Why |k_T| < k_G by exactly 1",
+            "Automatic stabilisers vs discretionary fiscal policy",
+            "Worked numericals: NCERT Examples 5.1–5.3 and Exercises Q.5, Q.6, Q.8, Q.9"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balanced Budget Multiplier",
+              "definition": "The sum of the government spending multiplier and lump-sum tax multiplier, equal to 1: [1 ÷ (1 − c)] + [−c ÷ (1 − c)] = 1, meaning equal ΔG and ΔT raise income by ΔG.",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Automatic Stabiliser",
+              "definition": "Built-in fiscal mechanisms (such as proportional income taxes and welfare transfers) that automatically dampen GDP booms and recessions without fresh legislative action.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying the government spending multiplier 1 ÷ (1 − c) to taxes or transfers instead of −c ÷ (1 − c) and +c ÷ (1 − c).",
+            "Forgetting that proportional taxes flatten the AD slope from c to c(1 − t), reducing the multiplier.",
+            "Forgetting to subtract T (or add TR) inside disposable income Y_D = Y − T + TR."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 5 Q.5",
+              "problem": "In an economy, I = 200, G = 150, net lump-sum taxes T = 100, and C = 100 + 0.75Y_D. Find (a) equilibrium income, (b) government expenditure multiplier and tax multiplier, and (c) change in equilibrium income if G rises by 200.",
+              "given": "C̄ = 100; c = 0.75; I = 200; G = 150; T = 100; ΔG = 200.",
+              "formula": "Y = C̄ + c(Y − T) + I + G; k_G = 1 ÷ (1 − c); k_T = −c ÷ (1 − c); ΔY = k_G × ΔG",
+              "substitution": "Y = 100 + 0.75(Y − 100) + 200 + 150; k_G = 1 ÷ (1 − 0.75); k_T = −0.75 ÷ (1 − 0.75); ΔY = 4 × 200.",
+              "calculation": "(a) Y = 100 + 0.75Y − 75 + 350 = 375 + 0.75Y ⇒ 0.25Y = 375 ⇒ Y = 375 ÷ 0.25 = 1,500. (b) k_G = 1 ÷ 0.25 = 4; k_T = −0.75 ÷ 0.25 = −3. (c) ΔY = 4 × 200 = +800 (new Y = 2,300).",
+              "finalAnswer": "(a) Yₑ = 1,500; (b) k_G = 4, k_T = −3; (c) ΔY = +800.",
+              "unit": "₹ (units) and ratios",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    2600
+                  ],
+                  "range": [
+                    0,
+                    2600
+                  ],
+                  "formulas": [
+                    "375 + 0.75x",
+                    "575 + 0.75x",
+                    "x"
+                  ],
+                  "points": [
+                    [
+                      1500,
+                      1500
+                    ],
+                    [
+                      2300,
+                      2300
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "AD₁ = 375 + 0.75Y shifting up by ΔG = 200 to AD₂ = 575 + 0.75Y, moving equilibrium from (1500, 1500) to (2300, 2300)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 5 Q.6",
+              "problem": "Given C = 20 + 0.80Y_D, I = 30, G = 50, TR = 100 (T = 0): (a) find equilibrium income and autonomous expenditure multiplier; (b) find impact on equilibrium income if G rises by 30; (c) find net change if a lump-sum tax of 30 is imposed to finance that ΔG = 30.",
+              "given": "C̄ = 20; c = 0.80; I = 30; G = 50; TR = 100; ΔG = 30; ΔT = 30.",
+              "formula": "Y = C̄ + c(Y + TR) + I + G; k = 1 ÷ (1 − c); Balanced Budget ΔY = 1 × ΔG",
+              "substitution": "(a) Y = 20 + 0.80(Y + 100) + 30 + 50; k = 1 ÷ (1 − 0.80). (b) ΔY = 5 × 30. (c) ΔY_net = (5 × 30) + (−4 × 30).",
+              "calculation": "(a) Y = 20 + 0.80Y + 80 + 80 = 180 + 0.80Y ⇒ 0.20Y = 180 ⇒ Y = 900; k = 1 ÷ 0.20 = 5. (b) ΔY = 5 × 30 = +150 (Y rises to 1,050). (c) Tax cut effect = −4 × 30 = −120; Net ΔY = 150 − 120 = +30 (Y rises from 900 to 930).",
+              "finalAnswer": "(a) Yₑ = 900, k = 5; (b) ΔY = +150 (Y = 1,050); (c) Net ΔY = +30 (Y = 930).",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison summary: Baseline Y = 900 | Deficit-financed ΔG = 30 → Y = 1,050 | Tax-financed ΔG = ΔT = 30 → Y = 930."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 5 Q.8 & Q.9",
+              "problem": "Q.8: Given C = 70 + 0.70Y_D, I = 90, G = 100, T = 0.10Y, find equilibrium income, tax revenue, and budget status. Q.9: If c = 0.75 and proportional tax rate t = 0.20, find ΔY when (a) G increases by 20, (b) Transfers decrease by 20.",
+              "given": "Q.8: C̄ = 70, c = 0.70, I = 90, G = 100, t = 0.10. Q.9: c = 0.75, t = 0.20, ΔG = +20, ΔTR = −20.",
+              "formula": "Y = Ā ÷ [1 − c(1 − t)]; k_G = 1 ÷ [1 − c(1 − t)]; k_TR = c ÷ [1 − c(1 − t)]",
+              "substitution": "Q.8: Y = 70 + 0.70(0.90Y) + 90 + 100. Q.9: c(1 − t) = 0.75 × 0.80 = 0.60 ⇒ 1 − c(1 − t) = 0.40.",
+              "calculation": "Q.8: Y = 260 + 0.63Y ⇒ 0.37Y = 260 ⇒ Y = 260 ÷ 0.37 ≈ 702.70; Tax Revenue T = 0.10 × 702.70 = 70.27; Since G (100) > T (70.27), budget is in deficit of 29.73. Q.9: k_G = 1 ÷ 0.40 = 2.5 ⇒ (a) ΔY = 2.5 × 20 = +50; k_TR = 0.75 ÷ 0.40 = 1.875 ⇒ (b) ΔY = 1.875 × (−20) = −37.5.",
+              "finalAnswer": "Q.8: Yₑ ≈ 702.70, T ≈ 70.27, Budget Deficit ≈ 29.73. Q.9: (a) ΔY = +50; (b) ΔY = −37.5.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-panel solution card showing Q.8 proportional-tax equilibrium & deficit and Q.9 multiplier changes."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the tax multiplier always smaller in absolute magnitude than the government expenditure multiplier by 1?",
+            "How does a proportional income tax act as an automatic shock absorber during both booms and recessions?",
+            "In Example 5.3 (c = 0.75), why does a ₹20 rise in G increase income by ₹80 while a ₹20 rise in transfers raises income by only ₹60?",
+            "Why can a budget deficit widen automatically during a recession even when the government does not change tax rates or spending laws?"
+          ],
+          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G."
+        }
+      ]
+    }
+  ]
+}

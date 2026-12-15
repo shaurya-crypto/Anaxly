@@ -1,0 +1,389 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Economics (Introductory Macroeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Open Economy Macroeconomics",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-03"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "BoP Current vs Capital Account",
+          "Balance of Trade vs Current Account",
+          "Autonomous vs Accommodating Items",
+          "Fixed, Flexible & Managed Floating Rates",
+          "Depreciation vs Devaluation",
+          "Real Exchange Rate & Open Multiplier"
+        ],
+        "summary_60s": [
+          "Balance of Payments (BoP) records all economic transactions in goods, services, transfers, and assets between domestic residents and the rest of the world during a year.",
+          "Current Account = Balance of Trade (goods exports − imports) + Net Invisibles (factor & non-factor services + unilateral transfers like gifts/remittances). Capital Account records asset transactions (FDI, FII/Portfolio, External Borrowings & Assistance).",
+          "Autonomous ('above the line') transactions are profit-driven and independent of BoP status; Accommodating ('below the line') official reserve transactions bridge any BoP surplus or deficit.",
+          "Flexible exchange rate is set by forex demand and supply (market-driven Depreciation vs Appreciation); Fixed exchange rate is pegged by government/central bank (policy-driven Devaluation vs Revaluation).",
+          "Managed Floating ('dirty floating') blends market determination with selective central bank forex intervention to moderate excessive volatility.",
+          "Real Exchange Rate R = (e × P_f) ÷ P; Open-economy multiplier k_open = 1 ÷ (1 − c + m), smaller than closed-economy 1 ÷ (1 − c) because marginal propensity to import (m) creates an extra leakage."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Distinguish between Depreciation and Devaluation of domestic currency.",
+            "answer": "Depreciation is a market-driven fall in domestic currency value under a flexible exchange rate; Devaluation is a deliberate official reduction in currency value by the government under a fixed exchange rate.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m depreciation (flexible/market)",
+              "0.5m devaluation (fixed/government)"
+            ]
+          },
+          {
+            "question": "Where are (i) remittances sent by Indians abroad and (ii) purchase of a foreign factory by an Indian firm recorded in BoP?",
+            "answer": "(i) Credit item in Current Account (unilateral transfers); (ii) Debit item in Capital Account (outward FDI).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Current Account credit",
+              "0.5m Capital Account debit"
+            ]
+          },
+          {
+            "question": "Why are official reserve transactions termed 'accommodating' or 'below the line' items?",
+            "answer": "Because they are undertaken solely to finance or absorb a deficit or surplus created by autonomous transactions, rather than for independent commercial profit.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact reason"
+            ]
+          },
+          {
+            "question": "Given c = 0.8 and marginal propensity to import m = 0.3, compute the open-economy multiplier.",
+            "answer": "k_open = 1 ÷ (1 − 0.8 + 0.3) = 1 ÷ 0.5 = 2.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula",
+              "0.5m value 2"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "6.1 The Balance of Payments (Current, Capital & Official Reserves)",
+          "description": "Explains the three open-economy linkages (output, financial, labour markets) and builds the double-entry BoP structure across Current Account, Capital Account, and Errors & Omissions. Clarifies BoP equilibrium, surplus, deficit, and autonomous versus accommodating transactions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Current Account: Balance of Trade + Net Invisibles",
+            "Capital Account: FDI, FII/Portfolio, External Borrowings & Assistance",
+            "BoP Deficit, Surplus & Official Reserve Transactions",
+            "Autonomous ('Above the Line') vs Accommodating ('Below the Line') Items"
+          ],
+          "subtopics": [
+            "6.1.1 Current Account components (Goods, Factor & Non-Factor Services, Transfers)",
+            "6.1.2 Capital Account components (Assets: Credit vs Debit entries)",
+            "6.1.3 BoP equilibrium and Table 6.1 interpretation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Balance of Trade (BOT)",
+              "definition": "The difference between the value of merchandise exports (credit) and merchandise imports (debit) of a country during a specified period.",
+              "si_units": "₹ crore or Million USD"
+            },
+            {
+              "concept": "Current Account Balance",
+              "definition": "Sum of Balance of Trade and Net Invisibles (net factor services, net non-factor services like IT/tourism/shipping, and net transfer payments).",
+              "si_units": "Million USD"
+            },
+            {
+              "concept": "Autonomous vs Accommodating Transactions",
+              "definition": "Autonomous transactions occur independently of BoP status (e.g., for profit); accommodating transactions (official reserve sales/purchases) occur specifically to close the BoP gap.",
+              "si_units": "Million USD"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating Balance of Trade (goods only) with Current Account Balance (goods + services + transfers).",
+            "Recording purchase of a foreign company as a credit in the Capital Account; buying foreign assets causes forex outflow, so it is a Debit item.",
+            "Confusing accounting BoP identity (always sums to zero including reserves) with economic BoP deficit (autonomous receipts < autonomous payments, causing reserve decline)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Table 6.1 India BoP Reconciliation & Exercise 6 Q.1",
+              "problem": "Given Exports of goods = $150M, Imports of goods = $240M, Net Non-factor Services = +$30M, Net Factor Income = −$10M, Net Transfers = +$32M, Capital Account Balance = +$41.15M, and Errors & Omissions = −$3.15M, compute Trade Balance, Net Invisibles, Current Account Balance, and Overall Balance.",
+              "given": "X_goods = 150; M_goods = 240; Non-factor = +30; Income = −10; Transfers = +32; Capital Acct = +41.15; E&O = −3.15 (Million USD).",
+              "formula": "BOT = X − M; Net Invisibles = Services + Income + Transfers; CAB = BOT + Net Invisibles; Overall Balance = CAB + Capital Balance + E&O",
+              "substitution": "BOT = 150 − 240; Net Invisibles = 30 + (−10) + 32; CAB = −90 + 52; Overall = −38 + 41.15 − 3.15.",
+              "calculation": "Step 1: BOT = 150 − 240 = −$90M (Trade Deficit). Step 2: Net Invisibles = 30 − 10 + 32 = +$52M. Step 3: Current Account Balance = −90 + 52 = −$38M (Current Account Deficit). Step 4: Overall Balance = −38 + 41.15 − 3.15 = $0M (Balanced BoP; Reserve Change = 0).",
+              "finalAnswer": "BOT = −$90M; Net Invisibles = +$52M; Current Account Balance = −$38M; Overall BoP Balance = $0M (CAD financed by Capital Account Surplus).",
+              "unit": "Million USD",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Structured BoP T-summary showing Trade Deficit (−90) + Net Invisibles (+52) = CAD (−38), offset by Capital Surplus (+41.15) & E&O (−3.15) = Overall 0."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Can a country have a Trade Deficit yet still run a Current Account Surplus? How?",
+            "Why is an Indian resident buying shares in a US firm entered on the debit side of India's Capital Account?",
+            "How does IMF's BPM6 three-account split differ from the traditional two-account BoP presentation?",
+            "Is a Current Account Deficit always alarming? Explain when it can be growth-enhancing."
+          ],
+          "success_criteria": "Student classifies any international transaction into Current/Capital and Credit/Debit accurately and distinguishes autonomous from accommodating items."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "6.2 The Foreign Exchange Market & Exchange Rate Regimes",
+          "description": "Derives free-market foreign exchange equilibrium from downward-sloping forex demand and upward-sloping forex supply. Compares Flexible, Fixed, and Managed Floating systems, their merits/demerits, Purchasing Power Parity, and Depreciation vs Devaluation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Demand for & Supply of Foreign Exchange (Inverse vs Direct Price Relations)",
+            "Flexible Exchange Rate: Market Equilibrium, Depreciation & Appreciation",
+            "Fixed Exchange Rate: Official Intervention, Devaluation, Revaluation & Speculative Attacks",
+            "Managed Floating ('Dirty Floating') & Purchasing Power Parity (PPP)"
+          ],
+          "subtopics": [
+            "6.2.1 Sources of demand and supply of foreign exchange",
+            "6.2.2 Effect of imports, speculation, interest differentials, income, and PPP",
+            "6.2.3 Merits and demerits of Fixed vs Flexible regimes",
+            "6.2.4 Managed Floating system"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Foreign Exchange Rate",
+              "definition": "The price of one national currency expressed in terms of another currency (e.g., ₹ per US dollar).",
+              "si_units": "₹ per foreign currency unit"
+            },
+            {
+              "concept": "Depreciation vs Appreciation",
+              "definition": "In a flexible regime, a rise in exchange rate (more rupees per dollar) is depreciation of domestic currency; a fall (fewer rupees per dollar) is appreciation.",
+              "si_units": "₹ per $"
+            },
+            {
+              "concept": "Managed Floating (Dirty Floating)",
+              "definition": "A hybrid regime where exchange rates are primarily market-determined, but the central bank selectively buys or sells foreign currency to smooth sharp fluctuations.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a rise in the ₹/$ rate from ₹50 to ₹70 means the rupee appreciated; paying MORE rupees per dollar means the rupee DEPRECIATED.",
+            "Assuming official reserve transactions are zero in Managed Floating; they are zero only under a pure Flexible float, not Managed Floating.",
+            "Forgetting how currency depreciation helps domestic exports (making them cheaper in foreign currency) while making imports costlier."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Example 6.1 & Exercise 6 Q.15 (Purchasing Power Parity)",
+              "problem": "Part A (Example 6.1): A shirt costs $8 in the US and ₹400 in India. Find the PPP exchange rate. If Indian prices rise 20% while US prices rise 50%, find the new PPP rate and state which currency depreciated. Part B (Exercise Q.15): If ₹30 = $1 in 2010 and Indian prices double over 20 years while US prices stay constant, find the 2030 PPP rate.",
+              "given": "Part A: P_India = ₹400, P_US = $8; ΔP_India = +20%, ΔP_US = +50%. Part B: e₂₀₁₀ = ₹30 per $; P_India doubles (×2), P_US unchanged.",
+              "formula": "PPP Condition: e × P_foreign = P_domestic ⇒ e = P_domestic ÷ P_foreign",
+              "substitution": "Part A: e₀ = 400 ÷ 8; New P_India = 400 × 1.20, New P_US = 8 × 1.50; e₁ = 480 ÷ 12. Part B: e₂₀₃₀ = 30 × (2 ÷ 1).",
+              "calculation": "Part A: Initial e₀ = ₹50 per $. After inflation: P_India = ₹480; P_US = $12; New e₁ = 480 ÷ 12 = ₹40 per $. Fewer rupees per dollar means the US dollar depreciated (and the rupee appreciated). Part B: e₂₀₃₀ = 30 × 2 = ₹60 per $ (rupee depreciated).",
+              "finalAnswer": "Part A: Initial ₹50/$, new ₹40/$ (dollar depreciated); Part B: ₹60 = $1 in 2030.",
+              "unit": "₹ per $",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    10
+                  ],
+                  "range": [
+                    0,
+                    90
+                  ],
+                  "formulas": [
+                    "80 - 6x",
+                    "20 + 6x",
+                    "95 - 6x"
+                  ],
+                  "points": [
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6.25,
+                      57.5
+                    ]
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Forex market diagram (₹/$ on y-axis, $ quantity on x-axis) showing rightward shift of demand D → D' raising equilibrium rate e₀ → e₁ (rupee depreciation)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.4 (Real Exchange Rate)",
+              "problem": "If it takes 1.25 yen to buy ₹1, Japan's price level is 3, and India's price level is 1.2, calculate the real exchange rate between India and Japan (price of Japanese goods in terms of Indian goods).",
+              "given": "1.25 yen = ₹1; P_Japan (P_f) = 3; P_India (P) = 1.2.",
+              "formula": "Nominal rate e (₹ per yen) = 1 ÷ 1.25; Real Exchange Rate R = (e × P_f) ÷ P",
+              "substitution": "e = 1 ÷ 1.25 = ₹0.80 per yen; R = (0.80 × 3) ÷ 1.2.",
+              "calculation": "Step 1: Nominal exchange rate e = 1 ÷ 1.25 = ₹0.80 per yen. Step 2: Numerator e × P_f = 0.80 × 3 = 2.4. Step 3: R = 2.4 ÷ 1.2 = 2.",
+              "finalAnswer": "Real Exchange Rate R = 2 (Japanese goods are twice as expensive as Indian goods).",
+              "unit": "Relative price ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-step box: Step 1 Invert quote (₹0.80/yen) → Step 2 Multiply by P_f (2.4) → Step 3 Divide by P (R = 2)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the demand curve for foreign exchange downward-sloping while its supply curve is upward-sloping?",
+            "How does a rise in domestic interest rates relative to foreign rates affect the domestic exchange rate?",
+            "Explain why fixing the exchange rate below market equilibrium (e₂ < e) can trigger a black market for dollars.",
+            "State two merits of a flexible exchange rate regime over a fixed exchange rate regime."
+          ],
+          "success_criteria": "Student analyses forex demand/supply shifts graphically, computes PPP and real exchange rates, and compares all three exchange rate regimes."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Appendix 6.1 Open-Economy Equilibrium Income & Multiplier",
+          "description": "Incorporates exports (X̄) and induced imports (M = M̄ + mY) into the income-expenditure model and proves why the open-economy multiplier is smaller than the closed-economy multiplier. Solves NCERT Example 6.2 and Exercises Q.13, Q.14, and Q.18 completely.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Demand for Domestic Goods vs Domestic Demand for Goods",
+            "Import Function (M = M̄ + mY) & Marginal Propensity to Import (m)",
+            "Open-Economy Multiplier: k_open = 1 ÷ (1 − c + m)",
+            "Export Multiplier (+k_open) vs Autonomous Import Multiplier (−k_open)"
+          ],
+          "subtopics": [
+            "Why import leakage shrinks the multiplier",
+            "Impact of ΔG and ΔX on equilibrium income and Net Exports (NX)",
+            "Open-economy equilibrium with proportional taxes (Exercise Q.18)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Marginal Propensity to Import (m)",
+              "definition": "The fraction of each additional rupee of domestic income spent on imported goods and services: m = ΔM ÷ ΔY (0 < m < 1).",
+              "si_units": "Dimensionless ratio"
+            },
+            {
+              "concept": "Open-Economy Multiplier",
+              "definition": "The ratio ΔY ÷ ΔĀ = 1 ÷ (1 − c + m), smaller than the closed-economy multiplier 1 ÷ (1 − c) because part of induced spending leaks abroad via imports.",
+              "si_units": "Dimensionless ratio"
+            }
+          ],
+          "common_misconceptions": [
+            "Subtracting m in the denominator as 1 ÷ (1 − c − m) instead of adding it as 1 ÷ (1 − c + m).",
+            "Assuming higher government spending improves Net Exports; higher G raises Y, which boosts induced imports mY and worsens NX.",
+            "Forgetting to include both c(1 − t) and m when proportional taxes and imports coexist."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.13 & Q.14",
+              "problem": "Given C = 40 + 0.8Y_D, T = 50, I = 60, G = 40, X = 90, M = 50 + 0.05Y: (a) find equilibrium income; (b) find net export balance; (c) find new Y and NX if G increases from 40 to 50; (d) starting from initial values, find ΔY and ΔNX if exports rise from 90 to 100.",
+              "given": "C̄ = 40; c = 0.8; T = 50; I = 60; G = 40; X = 90; M̄ = 50; m = 0.05.",
+              "formula": "Y = C + I + G + X − M; k_open = 1 ÷ (1 − c + m); NX = X − (M̄ + mY)",
+              "substitution": "Ā = 40 − 0.8(50) + 60 + 40 + 90 − 50 = 140; 1 − c + m = 1 − 0.8 + 0.05 = 0.25 ⇒ k_open = 4.",
+              "calculation": "(a) Yₑ = 140 ÷ 0.25 = 560. (b) M = 50 + 0.05(560) = 50 + 28 = 78 ⇒ NX = 90 − 78 = +12 (Trade Surplus). (c) For ΔG = +10: ΔY = 4 × 10 = +40 ⇒ Y_new = 600; M_new = 50 + 0.05(600) = 80 ⇒ NX_new = 90 − 80 = +10 (surplus falls by 2). (d) For ΔX = +10: ΔY = 4 × 10 = +40 (Y = 600); ΔM = 0.05 × 40 = 2 ⇒ ΔNX = ΔX − ΔM = 10 − 2 = +8 (NX rises to +20).",
+              "finalAnswer": "(a) Yₑ = 560; (b) NX = +12; (c) Y = 600, NX = +10; (d) ΔY = +40, ΔNX = +8 (NX = +20).",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Scenario table comparing Baseline (Y=560, NX=+12), ΔG=+10 (Y=600, NX=+10), and ΔX=+10 (Y=600, NX=+20)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 6 Q.18",
+              "problem": "Given C = 100 + 0.75Y_D, I = 500, G = 750, proportional tax rate t = 20% (T = 0.2Y), X = 150, and M = 100 + 0.2Y, calculate equilibrium income, budget balance, and trade balance.",
+              "given": "C̄ = 100; c = 0.75; I = 500; G = 750; t = 0.20; X = 150; M̄ = 100; m = 0.20.",
+              "formula": "Y = Ā ÷ [1 − c(1 − t) + m]; Budget Balance = T − G; Trade Balance = X − M",
+              "substitution": "Ā = 100 + 500 + 750 + 150 − 100 = 1,400; c(1 − t) = 0.75 × 0.80 = 0.60; Denominator = 1 − 0.60 + 0.20 = 0.60.",
+              "calculation": "Step 1: Yₑ = 1,400 ÷ 0.60 = 2,333.33. Step 2: Tax Revenue T = 0.20 × 2,333.33 = 466.67; Budget Balance = 466.67 − 750 = −283.33 (Budget Deficit of 283.33). Step 3: Imports M = 100 + 0.20(2,333.33) = 100 + 466.67 = 566.67; Trade Balance = 150 − 566.67 = −416.67 (Trade Deficit of 416.67).",
+              "finalAnswer": "Yₑ ≈ 2,333.33; Budget Deficit ≈ 283.33; Trade Deficit ≈ 416.67.",
+              "unit": "₹ (units)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary card: Yₑ = 2,333.33 | T = 466.67 vs G = 750 (Budget Deficit 283.33) | X = 150 vs M = 566.67 (Trade Deficit 416.67)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the open-economy multiplier always smaller than the closed-economy multiplier when m > 0?",
+            "How does an increase in government spending affect Net Exports in an open economy?",
+            "Why does a ₹10 increase in exports improve Net Exports by LESS than ₹10?",
+            "Distinguish between 'domestic demand for goods' and 'demand for domestic goods'."
+          ],
+          "success_criteria": "Student solves open-economy equilibrium income, budget balance, and trade balance problems with both lump-sum and proportional taxes."
+        }
+      ]
+    }
+  ]
+}

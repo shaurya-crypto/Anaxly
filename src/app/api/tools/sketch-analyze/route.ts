@@ -2,7 +2,8 @@ import { createHash } from 'crypto'
 import { NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkAndRecordPayloadAbuse } from '@/lib/abuseAndSessionLimits'
 import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
 import { TOOL_TOKEN_COSTS } from '@/lib/tokens/tokenPricing'
 import { chargeUserTokens, ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
@@ -21,17 +22,32 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
     }
 
-    const rl = checkRateLimit({ key: `sketch-ocr:${user.id}`, maxRequests: 20, windowMs: 60_000 })
-    if (!rl.success) {
-      return NextResponse.json(
-        { ok: false, error: 'Too many sketch scans. Please wait a moment.' },
-        { status: 429 }
-      )
-    }
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'sketch_ocr',
+      userId: user.id,
+      ipLimit: 30,
+      userLimit: 15,
+      windowSeconds: 60,
+      errorMessage: 'Too many sketch scans. Please wait a moment.',
+    })
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
     const imageDataUrl = typeof body?.imageDataUrl === 'string' ? body.imageDataUrl.trim() : ''
     const problemText = typeof body?.problemText === 'string' ? body.problemText.trim() : ''
+
+    const abuseGuard = await checkAndRecordPayloadAbuse({
+      userId: user.id,
+      text: problemText,
+      source: 'sketch-pad',
+    })
+    if (!abuseGuard.allowed) {
+      return NextResponse.json(
+        { ok: false, error: abuseGuard.message, code: abuseGuard.reason },
+        { status: abuseGuard.status }
+      )
+    }
     const subject = typeof body?.subject === 'string' ? body.subject.trim() : 'Mathematics'
     const paper = typeof body?.paper === 'string' ? body.paper.trim() : 'grid'
     const artifactId = String(body?.artifactId || 'sketch')

@@ -405,13 +405,7 @@ export function ToolWorkspaceClient({
         }
         if (toolSlug === 'practice-paper') setPipelineStage(5)
 
-        // Anything not produced by the AI model or CBSE pipeline is a built-in sample; flag it so the UI says so.
-        const isModelBacked =
-          json.source === 'gemini' ||
-          json.source === 'cbse-pdf-pipeline' ||
-          !json.data ||
-          typeof json.data !== 'object'
-        const payload = isModelBacked ? json.data : { ...json.data, _sampleMode: true }
+        const payload = json.data
         const newId = json.artifactId || createToolArtifactId(toolSlug.slice(0, 4))
         const setNameFromPayload = payload?.setName ? ` — ${payload.setName}` : ''
         const artifact: PersistedToolArtifact = {
@@ -489,17 +483,7 @@ export function ToolWorkspaceClient({
         return
       }
     }
-    if (toolSlug !== '3d-models' && toolSlug !== 'sketch-pad') {
-      const existingList = listPersistedToolArtifacts(userId, toolSlug)
-      // When opened for a specific chapter (e.g. from the schedule), only resume a run for that chapter.
-      const wanted = initialQuery.topic ? activeChapter?.title : null
-      const resume = wanted ? existingList.find((a) => a.chapterTitle === wanted) : existingList[0]
-      if (resume) {
-        openSavedArtifact(resume)
-        if (toolSlug === 'practice-paper') setPipelineStage(5)
-      }
-    }
-    // Runs once on mount (guarded by didInitRef); chapter/query values are read at that moment.
+    // Never auto-open a previously saved run on mount — user clicks a saved card or clicks Generate.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [generatedId, userId, toolSlug, refreshSavedList])
 
@@ -867,26 +851,60 @@ export function ToolWorkspaceClient({
                 <span>Start rapid revision in classroom</span>
               </Link>
             ) : (
-              (data || loading) && (
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => void generateContent({ forceNew: true })}
-                  className={btnPrimary}
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => void generateContent({ forceNew: true })}
+                className={btnPrimary}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`material-symbols-outlined text-lg ${loading ? 'animate-spin' : ''}`}
                 >
-                  <span aria-hidden="true" className="material-symbols-outlined text-lg">
-                    {loading ? 'progress_activity' : 'refresh'}
-                  </span>
-                  <span>
-                    {loading
-                      ? 'Generating…'
-                      : toolPricing.generateTokens > 0
+                  {loading ? 'progress_activity' : data ? 'refresh' : 'auto_awesome'}
+                </span>
+                <span>
+                  {loading
+                    ? 'Generating…'
+                    : data
+                    ? toolPricing.generateTokens > 0
                       ? `New · ${toolPricing.generateTokens} ${toolPricing.generateTokens === 1 ? 'token' : 'tokens'}`
-                      : 'New for chapter'}
-                  </span>
-                </button>
-              )
+                      : 'New for chapter'
+                    : toolPricing.generateTokens > 0
+                    ? `Generate · ${toolPricing.generateTokens} ${toolPricing.generateTokens === 1 ? 'token' : 'tokens'}`
+                    : 'Generate'}
+                </span>
+              </button>
             )}
+          </DashCard>
+        )}
+
+        {loading && (
+          <DashCard
+            size="md"
+            role="status"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-4 border-primary/25 bg-accent-primary-soft/45"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                <span aria-hidden="true" className="material-symbols-outlined animate-spin text-xl">
+                  progress_activity
+                </span>
+              </div>
+              <div className="space-y-0.5">
+                <p className="text-sm font-semibold text-ink-primary">
+                  Generating {tool.shortLabel.toLowerCase()} for{' '}
+                  {activeChapter?.title || subjectLabel(selectedSubject)}…
+                </p>
+                <p className="text-xs text-ink-secondary">
+                  {toolSlug === 'practice-paper'
+                    ? PAPER_STAGES[Math.max(0, Math.min(PAPER_STAGES.length - 1, pipelineStage - 1))]
+                    : 'Pulling NCERT chapter context and preparing your study set.'}
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-medium text-primary">Please wait</span>
           </DashCard>
         )}
 
@@ -1163,9 +1181,10 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
-        {/* Ready-to-Generate State (prevents silent token spend before student clicks Generate) */}
+        {/* Ready-to-Generate State (shown only when there are no saved sets yet) */}
         {!loading &&
           !data &&
+          savedList.length === 0 &&
           toolSlug !== '3d-models' &&
           toolSlug !== 'sketch-pad' &&
           toolSlug !== 'mock-test' &&
@@ -1204,28 +1223,6 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
-        {!loading && data?._sampleMode && (
-          <DashCard tone="soft" size="sm" role="status" className="flex flex-wrap items-center justify-between gap-3 border-accent-warm-border bg-accent-warm-soft">
-            <div className="space-y-0.5 text-sm">
-              <p className="font-semibold text-ink-primary">This is a built-in sample, not your generated {tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}</p>
-              <p className="text-xs text-ink-secondary">The AI generator couldn&apos;t run just now, so no tokens were charged.</p>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                void generateContent({
-                  forceNew: true,
-                  customScope: toolSlug === 'mock-test' ? mockScope : undefined,
-                })
-              }
-              className={btnPrimary}
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">refresh</span>
-              <span>Try again</span>
-            </button>
-          </DashCard>
-        )}
-
         {/* Render Active Tool Body */}
         {toolSlug === 'chapter-flowcharts' && (
           <ChapterFlowchartStudio
@@ -1240,6 +1237,8 @@ export function ToolWorkspaceClient({
 
         {toolSlug === 'practice-paper' && (
           <PracticePaperPipelineStudio
+            userId={userId}
+            artifactId={activeArtifactId}
             data={data}
             loading={loading}
             pipelineStage={pipelineStage}
@@ -1282,7 +1281,7 @@ export function ToolWorkspaceClient({
         )}
 
         {toolSlug === 'quick-practice-cards' && (
-          <QuickPracticeSprintStudio data={data} loading={loading} />
+          <QuickPracticeSprintStudio data={data} loading={loading} artifactId={activeArtifactId} />
         )}
 
         {toolSlug === 'sketch-pad' && (
@@ -1665,9 +1664,12 @@ function ChapterFlowchartStudio({
     }
     setMermaidError(null)
     // Per-diagram config: wider text wrapping so long concept names do not become thin, tall
-    // columns with split words (AGENTS.md invariant 8). Scoped to this chart, not the global init.
+    // columns with split words (AGENTS.md invariant 8). Apply flowchart init only for flowchart/graph diagrams
+    // so non-flowchart Mermaid v11 types (mindmap, stateDiagram-v2, sequenceDiagram, timeline, etc.) render cleanly.
+    const trimmedMermaid = mermaidSource.trimStart()
+    const isFlowchartGraph = /^(?:flowchart|graph)\b/i.test(trimmedMermaid)
     const source =
-      mermaidSource.trimStart().startsWith('%%{') || !isMermaidSyntax(mermaidSource)
+      trimmedMermaid.startsWith('%%{') || !isFlowchartGraph || !isMermaidSyntax(mermaidSource)
         ? mermaidSource
       : `%%{init: {"flowchart": {"wrappingWidth": 280, "nodeSpacing": 48, "rankSpacing": 52}}}%%
 ${mermaidSource}`
@@ -1791,10 +1793,14 @@ const PAPER_STAGES = [
 ]
 
 function PracticePaperPipelineStudio({
+  userId,
+  artifactId,
   data,
   loading,
   pipelineStage,
 }: {
+  userId: string
+  artifactId?: string | null
   data: any
   loading: boolean
   pipelineStage: number
@@ -1917,14 +1923,23 @@ function PracticePaperPipelineStudio({
                     Maximum Marks: {paperMarks || data.totalMarks || 40} · Time Allowed: {data.durationMinutes || 90} Minutes
                   </p>
                 </div>
-                <div className="flex items-center gap-2 print:hidden">
+                <div className="flex flex-wrap items-center gap-2 print:hidden">
+                  {artifactId && (
+                    <Link
+                      href={getArtifactOpenHref(userId, 'practice-paper', artifactId)}
+                      className={btnPrimary}
+                    >
+                      <span aria-hidden="true" className="material-symbols-outlined text-lg">edit_document</span>
+                      <span>Solve online</span>
+                    </Link>
+                  )}
                   <button type="button" onClick={() => setShowKey((v) => !v)} className={btnGhost}>
                     <span>{showKey ? 'Hide marking key' : 'Show marking key'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => typeof window !== 'undefined' && window.print()}
-                    className={btnPrimary}
+                    className={artifactId ? btnGhost : btnPrimary}
                   >
                     <span aria-hidden="true" className="material-symbols-outlined text-lg">print</span>
                     <span>Print / Save PDF</span>
@@ -2471,20 +2486,33 @@ function FlashcardsDeckStudio({
 /* ============================================================================
  * 7. QUICK LAST MINUTE QUESTION PRACTICE CARDS
  * ============================================================================ */
-function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: boolean }) {
+function QuickPracticeSprintStudio({
+  data,
+  loading,
+  artifactId,
+}: {
+  data: any
+  loading: boolean
+  artifactId?: string | null
+}) {
   const cards: Array<{
     id: string
     question: string
+    options?: string[]
     answer: string
+    marks?: number
     timeLimitSec: number
     markingKey: string[]
   }> = data?.cards || []
+  const [started, setStarted] = useState(false)
   const [idx, setIdx] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [timeLeft, setTimeLeft] = useState(45)
   const [streak, setStreak] = useState(0)
   const [timedOut, setTimedOut] = useState(false)
   const [results, setResults] = useState<Record<number, boolean>>({})
+  const [selectedOptions, setSelectedOptions] = useState<Record<number, string>>({})
+  const [showCorrections, setShowCorrections] = useState(false)
 
   const current = cards[idx]
 
@@ -2496,14 +2524,17 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
   }
 
   useEffect(() => {
+    setStarted(false)
     setResults({})
+    setSelectedOptions({})
+    setShowCorrections(false)
     setStreak(0)
     startCard(0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.chapterTitle, cards])
 
   useEffect(() => {
-    if (!current || revealed) return
+    if (!started || !current || revealed) return
     const id = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
@@ -2515,12 +2546,35 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
       })
     }, 1000)
     return () => clearInterval(id)
-  }, [current, revealed])
+  }, [started, current, revealed])
+
+  const recordedCompletionRef = useRef<string | null>(null)
+  useEffect(() => {
+    const done = started && cards.length > 0 && Object.keys(results).length >= cards.length
+    if (!done || !artifactId) return
+    const key = `${artifactId}:${cards.length}`
+    if (recordedCompletionRef.current === key) return
+    recordedCompletionRef.current = key
+    const gotIt = Object.values(results).filter(Boolean).length
+    void fetch('/api/focus/practice-score', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cardId: artifactId,
+        title: data?.chapterTitle || 'Quick Practice Cards',
+        gotItCount: gotIt,
+        totalCount: cards.length,
+      }),
+    }).catch(() => {})
+  }, [started, cards.length, results, artifactId, data?.chapterTitle])
 
   if (loading) {
     return (
-      <DashCard size="md" className="py-16 text-center text-sm text-ink-muted">
-        Loading 45-second exam-eve sprint cards…
+      <DashCard size="md" className="py-12 text-center text-sm text-ink-muted">
+        <span aria-hidden="true" className="material-symbols-outlined mr-2 inline-block align-middle animate-spin text-primary">
+          progress_activity
+        </span>
+        Preparing 45-second exam-eve practice cards…
       </DashCard>
     )
   }
@@ -2529,34 +2583,87 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
 
   const solvedCount = Object.values(results).filter(Boolean).length
   const missedIdx = cards.map((_, i) => i).filter((i) => results[i] === false)
-  const sprintDone = Object.keys(results).length >= cards.length
+  const sprintDone = started && Object.keys(results).length >= cards.length
   const clock = `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(timeLeft % 60).padStart(2, '0')}`
+  const mcqCount = cards.filter((c) => Array.isArray(c.options) && c.options.length > 0).length
+
+  if (!started) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <DashCard size="lg" className="space-y-4">
+          <div className="space-y-1">
+            <h3 className="font-editorial text-2xl text-ink-primary">
+              {data?.chapterTitle || 'Quick practice deck'}
+            </h3>
+            <p className="text-sm text-ink-secondary">
+              {cards.length} timed practice cards
+              {mcqCount > 0 ? ` (${mcqCount} MCQ + ${cards.length - mcqCount} rapid problems)` : ''} · click Start practice when you are ready.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setStarted(true)
+              startCard(0)
+            }}
+            className={btnPrimary}
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">play_arrow</span>
+            <span>Start practice</span>
+          </button>
+        </DashCard>
+      </div>
+    )
+  }
 
   const goNext = (gotIt: boolean) => {
     setStreak((s) => (gotIt ? s + 1 : 0))
     const nextResults = { ...results, [idx]: gotIt }
     setResults(nextResults)
-    // Next unanswered card; when none are left the summary takes over.
     for (let step = 1; step <= cards.length; step++) {
       const i = (idx + step) % cards.length
       if (nextResults[i] === undefined) return startCard(i)
     }
   }
 
+  const normalizeMatch = (s: string) => s.toLowerCase().replace(/^[a-d][\)\.\:\s]+/i, '').replace(/\s+/g, ' ').trim()
+
+  const handleSelectOption = (opt: string) => {
+    if (revealed) return
+    setSelectedOptions((prev) => ({ ...prev, [idx]: opt }))
+    setRevealed(true)
+  }
+
+  const selectedOpt = selectedOptions[idx]
+  const currentHasOptions = Array.isArray(current.options) && current.options.length > 0
+  const selectedMatchesAnswer =
+    currentHasOptions && selectedOpt
+      ? normalizeMatch(selectedOpt) === normalizeMatch(current.answer) ||
+        normalizeMatch(current.answer).includes(normalizeMatch(selectedOpt))
+      : null
+
   if (sprintDone) {
+    const scorePct = Math.round((solvedCount / Math.max(1, cards.length)) * 100)
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl space-y-4">
         <DashCard size="lg" className="space-y-4 text-center" role="status">
-          <p className="text-xs font-medium text-ink-secondary">Sprint complete</p>
+          <p className="text-xs font-medium text-ink-secondary">Practice complete</p>
           <p className="font-editorial text-3xl tabular-nums text-ink-primary">
-            {solvedCount} / {cards.length} solved in time
+            {solvedCount} / {cards.length} correct ({scorePct}%)
           </p>
           <p className="text-sm text-ink-secondary">
             {missedIdx.length === 0
               ? 'Every card inside the clock. You are exam-ready on this chapter.'
-              : `${missedIdx.length} ${missedIdx.length === 1 ? 'card needs' : 'cards need'} another go.`}
+              : `${missedIdx.length} ${missedIdx.length === 1 ? 'card needs' : 'cards need'} another look.`}
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowCorrections((v) => !v)}
+              className={btnPrimary}
+            >
+              <span>{showCorrections ? 'Hide answers & corrections' : 'Check answers & corrections'}</span>
+            </button>
             {missedIdx.length > 0 && (
               <button
                 type="button"
@@ -2566,10 +2673,11 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
                     for (const i of missedIdx) delete next[i]
                     return next
                   })
+                  setShowCorrections(false)
                   setStreak(0)
                   startCard(missedIdx[0])
                 }}
-                className={btnPrimary}
+                className={btnGhost}
               >
                 Retry missed cards
               </button>
@@ -2578,6 +2686,8 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
               type="button"
               onClick={() => {
                 setResults({})
+                setSelectedOptions({})
+                setShowCorrections(false)
                 setStreak(0)
                 startCard(0)
               }}
@@ -2587,6 +2697,48 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
             </button>
           </div>
         </DashCard>
+
+        {showCorrections && (
+          <div className="space-y-3">
+            {cards.map((c, cIdx) => {
+              const wasRight = Boolean(results[cIdx])
+              const chosen = selectedOptions[cIdx]
+              return (
+                <DashCard key={c.id || cIdx} size="sm" className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm font-medium text-ink-primary">
+                      Q{cIdx + 1}. {c.question}
+                    </p>
+                    <span
+                      className={`shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold ${
+                        wasRight ? 'bg-accent-sage-soft text-accent-sage' : 'bg-destructive/10 text-destructive'
+                      }`}
+                    >
+                      {wasRight ? 'Correct' : 'Review'}
+                    </span>
+                  </div>
+                  {chosen && (
+                    <p className="text-xs text-ink-secondary">
+                      <span className="font-semibold">Your answer: </span>
+                      {chosen}
+                    </p>
+                  )}
+                  <p className="text-xs text-accent-sage">
+                    <span className="font-semibold">Correct answer: </span>
+                    {c.answer}
+                  </p>
+                  {Array.isArray(c.markingKey) && c.markingKey.length > 0 && (
+                    <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-ink-muted">
+                      {c.markingKey.map((step, sIdx) => (
+                        <li key={sIdx}>{step}</li>
+                      ))}
+                    </ul>
+                  )}
+                </DashCard>
+              )
+            })}
+          </div>
+        )}
       </div>
     )
   }
@@ -2609,6 +2761,38 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
 
         <p className="font-editorial text-2xl leading-snug text-ink-primary">{current.question}</p>
 
+        {currentHasOptions && (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label="Answer options">
+            {current.options!.map((opt, oIdx) => {
+              const isSelected = selectedOpt === opt
+              const isCorrectOpt =
+                normalizeMatch(opt) === normalizeMatch(current.answer) ||
+                normalizeMatch(current.answer).includes(normalizeMatch(opt))
+              let optClass =
+                'border-border-subtle bg-canvas text-ink-primary hover:border-border-strong hover:bg-surface'
+              if (revealed) {
+                if (isCorrectOpt) {
+                  optClass = 'border-accent-sage bg-accent-sage-soft text-accent-sage font-medium'
+                } else if (isSelected) {
+                  optClass = 'border-destructive bg-destructive/10 text-destructive'
+                }
+              }
+              return (
+                <button
+                  key={oIdx}
+                  type="button"
+                  disabled={revealed}
+                  onClick={() => handleSelectOption(opt)}
+                  className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer disabled:cursor-default ${optClass}`}
+                >
+                  <span className="font-mono text-xs font-semibold opacity-70">{String.fromCharCode(65 + oIdx)}.</span>
+                  <span>{opt}</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+
         {!revealed ? (
           <button type="button" onClick={() => setRevealed(true)} className={btnPrimary}>
             <span>Check answer &amp; marking key</span>
@@ -2618,6 +2802,11 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
             {timedOut && (
               <p role="status" className="text-xs font-semibold text-destructive">
                 Time&apos;s up. Here is the answer.
+              </p>
+            )}
+            {selectedOpt && (
+              <p className={`text-xs font-semibold ${selectedMatchesAnswer ? 'text-accent-sage' : 'text-destructive'}`}>
+                {selectedMatchesAnswer ? 'Correct choice!' : `Your choice: ${selectedOpt}`}
               </p>
             )}
             <div>
@@ -2632,14 +2821,26 @@ function QuickPracticeSprintStudio({ data, loading }: { data: any; loading: bool
               </ul>
             )}
             <div className="flex flex-wrap gap-2 pt-2">
-              {!timedOut && (
-                <button type="button" onClick={() => goNext(true)} className={btnPrimary}>
-                  Solved in time — Next card
+              {selectedOpt ? (
+                <button
+                  type="button"
+                  onClick={() => goNext(Boolean(selectedMatchesAnswer && !timedOut))}
+                  className={btnPrimary}
+                >
+                  Next card
                 </button>
+              ) : (
+                <>
+                  {!timedOut && (
+                    <button type="button" onClick={() => goNext(true)} className={btnPrimary}>
+                      Solved in time — Next card
+                    </button>
+                  )}
+                  <button type="button" onClick={() => goNext(false)} className={timedOut ? btnPrimary : btnGhost}>
+                    {timedOut ? 'Next card' : 'Missed — Next card'}
+                  </button>
+                </>
               )}
-              <button type="button" onClick={() => goNext(false)} className={timedOut ? btnPrimary : btnGhost}>
-                {timedOut ? 'Next card' : 'Missed — Next card'}
-              </button>
             </div>
           </div>
         )}

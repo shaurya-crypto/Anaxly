@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { isMainCourseLaunched } from '@/lib/programAccess'
 import { STUDY_TOOLS_CATALOG, getToolHref } from '@/lib/tools/toolsCatalog'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 
 /**
  * Dashboard side navigation for pages that live outside StitchDashboardView
@@ -118,9 +119,7 @@ export function AppSideNav({
             href={`/dashboard/${userId}`}
             className="group flex shrink-0 items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface shadow-xs transition-transform group-hover:scale-105">
-              <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
-            </div>
+            <AnaxlyLogoMark className="h-9 w-9 shrink-0 transition-transform group-hover:scale-105" />
             <p className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</p>
           </Link>
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overflow-x-hidden pr-1">
@@ -148,8 +147,8 @@ export function AppSideNav({
       >
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
           <div className="flex shrink-0 items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
+            <div className="flex items-center gap-2.5">
+              <AnaxlyLogoMark className="h-8 w-8 shrink-0" />
               <span className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</span>
             </div>
             <button

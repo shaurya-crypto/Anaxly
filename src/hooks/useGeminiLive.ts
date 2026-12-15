@@ -157,7 +157,7 @@ export function useGeminiLive() {
     }
   }, [flushTranscripts]);
 
-  const fetchSessionConfig = useCallback(async (forceFresh = false) => {
+  const fetchSessionConfig = useCallback(async (forceFresh = false, isReconnect = false) => {
     const cached = tokenCacheRef.current;
     if (
       !forceFresh &&
@@ -178,6 +178,7 @@ export function useGeminiLive() {
     const sessionParams = new URLSearchParams();
     if (routeModuleId) sessionParams.set("moduleId", routeModuleId);
     if (routeToolSlug) sessionParams.set("tool", routeToolSlug);
+    if (isReconnect) sessionParams.set("reconnect", "1");
     const sessionUrl = sessionParams.toString()
       ? `/api/session?${sessionParams.toString()}`
       : "/api/session";
@@ -187,7 +188,7 @@ export function useGeminiLive() {
       const err: Error & { nonRetriable?: boolean; reason?: string } = new Error(
         errJson.error || "Failed to initialize live session configuration"
       );
-      if (res.status === 401 || res.status === 403) {
+      if (res.status === 401 || res.status === 403 || res.status === 429) {
         err.nonRetriable = true;
         err.reason = errJson.reason;
       }
@@ -266,7 +267,7 @@ export function useGeminiLive() {
             return;
           }
           try {
-            const freshConfig = await fetchSessionConfig();
+            const freshConfig = await fetchSessionConfig(true, true);
             const savedOpts = activeSessionOptionsRef.current;
             if (!savedOpts || isManualEndRef.current) {
               isTransparentReconnectingRef.current = false;
@@ -275,12 +276,15 @@ export function useGeminiLive() {
             // Clear reconnecting lock before connect so onError/onClose from this attempt can schedule the next retry instead of deadlocking
             isTransparentReconnectingRef.current = false;
             await connectClientInstance(freshConfig, savedOpts, true, targetGeneration);
-          } catch (reconnErr) {
+          } catch (reconnErr: any) {
             console.warn("[useGeminiLive] Transparent reconnect attempt failed:", reconnErr);
             isTransparentReconnectingRef.current = false;
-            if (transparentReconnectAttemptsRef.current < 3 && !isManualEndRef.current) {
+            if (!reconnErr?.nonRetriable && transparentReconnectAttemptsRef.current < 3 && !isManualEndRef.current) {
               triggerTransparentReconnect("retry");
             } else {
+              if (reconnErr?.nonRetriable) {
+                setErrorMessage(reconnErr.message || "Live session access paused.");
+              }
               setConnectionState("DISCONNECTED");
               endCallRef.current();
             }
@@ -696,12 +700,14 @@ export function useGeminiLive() {
   }, []);
 
   const pauseClass = useCallback(async () => {
+    geminiClientRef.current?.setPaused(true);
     if (audioPlayerRef.current) {
       await audioPlayerRef.current.pause();
     }
   }, []);
 
   const resumeClass = useCallback(async () => {
+    geminiClientRef.current?.setPaused(false);
     if (audioPlayerRef.current) {
       await audioPlayerRef.current.resume();
     }

@@ -231,6 +231,10 @@ export interface PersistedToolArtifact<T = any> {
   subject?: string
   createdAt: string
   payload: T
+  solved?: boolean
+  scorePercent?: number | null
+  earnedMarks?: number | null
+  solvedAt?: string | null
 }
 
 const artifactStorageKey = (userId: string, slug: CanonicalToolSlug) =>

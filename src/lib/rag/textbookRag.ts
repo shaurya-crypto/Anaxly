@@ -144,6 +144,9 @@ export function canonicalSubjectForRag(subject: string | undefined, classLevel?:
   if (norm === 'chemistry') return 'Chemistry'
   if (norm === 'biology') return classLevel && classLevel <= 10 ? 'Science' : 'Biology'
   if (norm === 'science') return 'Science'
+  if (norm === 'economics') return 'Economics'
+  if (norm === 'accountancy') return 'Accountancy'
+  if (norm === 'business studies') return 'Business Studies'
   return subject?.trim() || 'Science'
 }
 

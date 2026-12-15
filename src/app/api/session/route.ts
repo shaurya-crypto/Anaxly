@@ -1,26 +1,29 @@
 import { NextResponse } from 'next/server'
 import { GoogleGenAI } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import { getLanguageVoiceConfig } from '@/lib/voiceAndLanguageConfig'
 import { getCachedUserProfile } from '@/lib/cache/dataCache'
 import { checkServerModuleAccess } from '@/lib/serverClassAccess'
+import {
+  evaluateLiveClassLimits,
+  MAX_CLASS_DURATION_SECONDS,
+} from '@/lib/abuseAndSessionLimits'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
   try {
-    // 1. IP rate check
-    const ip = getClientIp(req)
-    const ipLimit = checkRateLimit({
-      key: `session_ip:${ip}`,
-      maxRequests: 30,
-      windowMs: 60 * 1000,
+    // 1. Distributed IP rate check (prevents unauthenticated floods)
+    const ipBlocked = await enforceApiRateLimit({
+      req,
+      routeKey: 'live_session_ip',
+      ipLimit: 20,
+      windowSeconds: 60,
+      errorMessage: 'Too many live session requests from this network. Please wait a moment.',
     })
-    if (!ipLimit.success) {
-      return NextResponse.json(
-        { error: 'Too many session requests from this IP. Please wait a moment.' },
-        { status: 429 }
-      )
-    }
+    if (ipBlocked) return ipBlocked
 
     // 2. Authenticate the student
     const supabase = await createClient()
@@ -36,34 +39,70 @@ export async function GET(req: Request) {
       )
     }
 
-    // 3. Per-student rate limiter: max 10 mints per minute
-    const userLimit = checkRateLimit({
-      key: `session_user:${user.id}`,
-      maxRequests: 10,
-      windowMs: 60 * 1000,
+    // 3. Per-student persistent burst rate limiter
+    const userBlocked = await enforceApiRateLimit({
+      req,
+      routeKey: 'live_session_user',
+      userId: user.id,
+      userLimit: 4,
+      windowSeconds: 60,
+      errorMessage: 'Session start rate limit exceeded. Please wait a minute before reconnecting.',
     })
-    if (!userLimit.success) {
-      return NextResponse.json(
-        { error: 'Session request limit exceeded. Please wait a minute.' },
-        { status: 429 }
-      )
-    }
+    if (userBlocked) return userBlocked
 
-    // 3b. Enforce Main Course lock & Crash Course day-by-day drip lock server-side before minting a token
+    // 3b. Enforce Main Course lock, Crash Course day-by-day drip lock, abuse blocks,
+    // and daily/hourly live session caps before minting an ephemeral Gemini Live token.
     const url = new URL(req.url)
     const moduleId = url.searchParams.get('moduleId')?.trim()
     const toolSlug = url.searchParams.get('tool')?.trim() || null
+    const isReconnect = url.searchParams.get('reconnect') === '1'
+    let sessionLimits: any = null
+
+    const profile = await getCachedUserProfile(supabase, user.id)
+
     if (moduleId) {
-      const access = await checkServerModuleAccess(supabase, user, moduleId, { toolSlug })
+      const access = await checkServerModuleAccess(supabase, user, moduleId, {
+        toolSlug,
+        recordSessionStart: true,
+        isReconnect,
+      })
+      sessionLimits = access.sessionLimits || null
       if (!access.allowed) {
+        const statusCode = access.reason === 'rate_limited' ? 429 : 403
         return NextResponse.json(
           {
             error: access.message,
             reason: access.reason,
             scheduledDate: access.scheduledDate,
             courseMode: access.courseMode,
+            sessionLimits,
           },
-          { status: 403 }
+          { status: statusCode }
+        )
+      }
+    } else {
+      const entitlement = await getWaitlistEntitlementForEmail(user.email)
+      const profileHasCrash =
+        typeof profile?.subscription_tier === 'string' &&
+        /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
+      const limits = await evaluateLiveClassLimits({
+        userId: user.id,
+        hasCrashCourse: Boolean(entitlement.hasCrashCourse || profileHasCrash),
+        isTestUser: false,
+        isToolSession: Boolean(toolSlug),
+        profile,
+        isReconnect,
+        recordStart: true,
+      })
+      sessionLimits = limits
+      if (!limits.allowed) {
+        return NextResponse.json(
+          {
+            error: limits.message,
+            reason: limits.reason,
+            sessionLimits: limits,
+          },
+          { status: limits.reason === 'rate_limited' ? 429 : 403 }
         )
       }
     }
@@ -79,7 +118,6 @@ export async function GET(req: Request) {
     // 4. Fetch student's preferred teacher voice, language & full onboarding dossier from cached profile
     let voiceName = 'Leda'
     let preferredLanguage = 'English'
-    const profile = await getCachedUserProfile(supabase, user.id)
 
     if (profile?.preferred_teacher_voice) {
       voiceName = profile.preferred_teacher_voice
@@ -103,13 +141,17 @@ export async function GET(req: Request) {
     const langVoiceConfig = getLanguageVoiceConfig(preferredLanguage)
     const supportedLanguages = langVoiceConfig.supportedLanguageCodes || ['en-IN', 'hi-IN']
     const languageCode = langVoiceConfig.primaryLanguageCode || 'en-IN'
+    const tokenLifespanMs = Math.min(
+      30 * 60 * 1000,
+      Math.max(5 * 60 * 1000, (sessionLimits?.sessionMaxDurationSeconds || MAX_CLASS_DURATION_SECONDS) * 1000)
+    )
 
     // 5. Mint single-use ephemeral auth token for live classroom session (v1alpha required by @google/genai@2.27.0)
     const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1alpha' } })
     const token = await ai.authTokens.create({
       config: {
         uses: 1, // Single-use session token
-        expireTime: new Date(Date.now() + 30 * 60 * 1000).toISOString(), // 30-min lifespan
+        expireTime: new Date(Date.now() + tokenLifespanMs).toISOString(),
         newSessionExpireTime: new Date(Date.now() + 60 * 1000).toISOString(), // 60s connection window
       },
     })
@@ -122,7 +164,7 @@ export async function GET(req: Request) {
     const liveModel = 'gemini-3.8-live'
     const thinkingLevel = undefined
 
-    // ZERO API KEY EXPOSURE: Return only the temporary ephemeral token with student profile
+    // ZERO API KEY EXPOSURE: Return only the temporary ephemeral token with student profile & session limits
     return NextResponse.json({
       token: token.name,
       model: liveModel,
@@ -132,6 +174,7 @@ export async function GET(req: Request) {
       supportedLanguages,
       languageCode,
       studentProfile,
+      sessionLimits,
     })
   } catch (err: any) {
     console.error('[Session API] Error minting ephemeral token:', err)

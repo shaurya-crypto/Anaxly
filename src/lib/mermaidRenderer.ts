@@ -464,7 +464,9 @@ export function applyMermaidStepAnimation(
   if (!svg) return 0
 
   const rawNodes = Array.from(
-    svg.querySelectorAll<SVGGraphicsElement>('g.node, g.mindmap-node, g.timeline-node')
+    svg.querySelectorAll<SVGGraphicsElement>(
+      'g.node, g.mindmap-node, g.timeline-node, g.statediagram-state, g.actor, g.classGroup, g.er.entityBox, g.section, .pieCircle, .quadrant, .node'
+    )
   )
   const nodes =
     rawNodes.length > 0

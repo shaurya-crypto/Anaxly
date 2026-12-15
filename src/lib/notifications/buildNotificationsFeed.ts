@@ -252,7 +252,7 @@ export async function buildNotificationsFeed(user: {
       myFocusPoints: Number(meProfile?.focus_points ?? 100),
       cohortRows,
       recentNegativeEvents,
-      meUpdatedAt: meProfile?.updated_at || null,
+      meUpdatedAt: focusEvents[0]?.created_at || null,
     })
   )
 
@@ -289,7 +289,7 @@ export async function buildNotificationsFeed(user: {
       recoveryTimestamp,
       latestRemarkTimestamp: sessionRemarks[0]?.completed_at || null,
       latestTokenTimestamp: tokenTxs[0]?.created_at || null,
-      profileUpdatedAt: meProfile?.updated_at || null,
+      profileUpdatedAt: focusEvents[0]?.created_at || tokenTxs[0]?.created_at || null,
       needsReviewModules,
     })
   )

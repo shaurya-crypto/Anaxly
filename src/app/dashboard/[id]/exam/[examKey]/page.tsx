@@ -1,31 +1,19 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
-import { getCachedUserProfile } from '@/lib/cache/dataCache'
+import { createAdminClient } from '@/utils/supabase/admin'
+import { getCachedUserProfile, getCachedUserEnrollments } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
-import { evaluateCrashDayUnlock } from '@/lib/programAccess'
-import { hasValidTestUnlockCookie } from '@/lib/testUnlock'
-import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
+import { evaluateCrashDayUnlock, todayIST } from '@/lib/programAccess'
+import { getCrashCourseDays, normalizeCohortStream } from '@/lib/schedule/crashCourseSchedule'
+import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
+import { ensureWeeklyTestPaper } from '@/lib/exam/weeklyTestGenerator'
 import { ExamPaperClient, type ExamPaperData, type ExamPaperQuestion } from './ExamPaperClient'
 
 export const dynamic = 'force-dynamic'
 
 function sanitizeExamKey(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '')
-}
-
-function loadPaperFromDisk(examKey: string): ExamPaperData | null {
-  const safe = sanitizeExamKey(examKey)
-  if (!safe) return null
-  const filePath = path.join(process.cwd(), 'public', 'mock_papers', `${safe}.json`)
-  if (!fs.existsSync(filePath)) return null
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'))
-  } catch {
-    return null
-  }
 }
 
 function normalizeArtifactToExamPaper(artifactRow: any): ExamPaperData | null {
@@ -103,10 +91,10 @@ export default async function ExamPaperPage({
   const sourceParam = typeof sp?.source === 'string' ? sp.source : ''
   const isChapterPracticeArtifact = examKey.startsWith('paper-') || sourceParam === 'practice-paper'
 
-  const [profile, entitlement, testUnlockAll, attemptRes, artifactRes] = await Promise.all([
+  const [profile, entitlement, enrollments, attemptRes, artifactRes] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getWaitlistEntitlementForEmail(user.email),
-    hasValidTestUnlockCookie(user.id),
+    getCachedUserEnrollments(supabase, user.id),
     supabase
       .from('mock_exam_attempts')
       .select('*')
@@ -124,20 +112,33 @@ export default async function ExamPaperPage({
   ])
 
   const classLevel = entitlement.lockedClassLevel || profile?.class_level || 'Class 9'
-  const dayMatch = examKey.match(/-d(\d{2})-/i)
-  const dayNumber = dayMatch ? Number(dayMatch[1]) : 41
-  const crashDay = getCrashCourseDays(classLevel).find((d) => d.dayNumber === dayNumber)
-  const scheduledDate = crashDay?.date || '2027-01-24'
-  const isPracticeMode = isChapterPracticeArtifact || examKey.includes('sunday-practice')
+  const enrolledSubjects = (enrollments || [])
+    .map((e: any) => {
+      const c = Array.isArray(e?.curriculums) ? e.curriculums[0] : e?.curriculums
+      return c?.category || ''
+    })
+    .filter(Boolean)
+  const stream = isSeniorSecondaryClass(classLevel)
+    ? profile?.stream || inferStreamFromSubjects(enrolledSubjects) || 'pcm'
+    : 'general'
+  const cohortStream = normalizeCohortStream(classLevel, stream)
 
+  const dayMatch = examKey.match(/-d(\d{2})-/i)
+  const dayNumber = dayMatch ? Number(dayMatch[1]) : 5
+  const crashDay = getCrashCourseDays(classLevel, cohortStream).find((d) => d.dayNumber === dayNumber)
+  const scheduledDate = crashDay?.date || '2026-12-20'
+  const isPracticeMode = isChapterPracticeArtifact
+
+  let weeklyRow: any = null
   if (!isChapterPracticeArtifact) {
     const access = evaluateCrashDayUnlock({
       dayNumber,
       date: scheduledDate,
-      hasCrashCourse: Boolean(entitlement.hasCrashCourse || testUnlockAll),
+      hasCrashCourse: Boolean(entitlement.hasCrashCourse),
       purchasedClassLevel: entitlement.lockedClassLevel,
       targetClassLevel: classLevel,
-      unlockAllCrashDays: testUnlockAll,
+      todayIso: todayIST(),
+      unlockAllCrashDays: false,
     })
 
     if (!access.unlocked) {
@@ -145,28 +146,45 @@ export default async function ExamPaperPage({
         <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
           <div className="space-y-4 rounded-2xl border border-border-subtle bg-surface p-8">
             <p className="text-xs font-medium text-ink-muted">{classLevel} · Crash Course</p>
-            <h1 className="font-editorial text-2xl text-ink-primary">Exam not unlocked yet</h1>
+            <h1 className="font-editorial text-2xl text-ink-primary">Weekly test not unlocked yet</h1>
             <p className="text-sm text-ink-secondary">{access.message}</p>
             <Link
-              href={`/dashboard/${user.id}/schedule`}
+              href={`/dashboard/${user.id}/practice`}
               className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-accent-hover"
             >
-              Back to schedule
+              Back to practice
             </Link>
           </div>
         </main>
       )
     }
+
+    const admin = createAdminClient()
+    const { data: existingWeekly } = await admin
+      .from('weekly_crash_tests')
+      .select('*')
+      .eq('exam_key', examKey)
+      .maybeSingle()
+
+    if (existingWeekly?.status === 'ready' && existingWeekly.paper_payload?.sections?.length) {
+      weeklyRow = existingWeekly
+    } else {
+      weeklyRow = await ensureWeeklyTestPaper({
+        classLevel,
+        stream: cohortStream,
+        dayNumber,
+      })
+    }
   }
 
-  const paper = artifactRes.data
+  const paper: ExamPaperData | null = artifactRes.data
     ? normalizeArtifactToExamPaper(artifactRes.data)
-    : loadPaperFromDisk(examKey)
+    : (weeklyRow?.paper_payload as ExamPaperData | null) || null
   const examTitle =
     paper?.title ||
     (isPracticeMode
       ? `Practice Paper (${crashDay?.mockScope || 'Selected Chapter'})`
-      : `3-Hour Final Mock Exam (${crashDay?.mockScope || 'Full Syllabus'})`)
+      : `Weekly Combined Test (${crashDay?.mockScope || 'Weekly Syllabus'})`)
 
   return (
     <ExamPaperClient

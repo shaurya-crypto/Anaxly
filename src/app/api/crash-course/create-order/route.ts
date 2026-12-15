@@ -2,7 +2,7 @@ import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { checkRateLimit } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { getRazorpayCredentials, razorpayBasicAuthHeader } from '@/lib/tokens/serverTokenWallet'
 
@@ -32,13 +32,16 @@ export async function POST(req: Request) {
       )
     }
 
-    const rl = checkRateLimit({ key: `rzp-cc-order:${user.id}`, maxRequests: 15, windowMs: 60_000 })
-    if (!rl.success) {
-      return NextResponse.json(
-        { ok: false, error: 'Too many checkout attempts. Please wait a minute and try again.' },
-        { status: 429 }
-      )
-    }
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'rzp_cc_order',
+      userId: user.id,
+      ipLimit: 20,
+      userLimit: 10,
+      windowSeconds: 60,
+      errorMessage: 'Too many checkout attempts. Please wait a minute and try again.',
+    })
+    if (limited) return limited
 
     const body = await req.json().catch(() => ({}))
     const rawPlanId = typeof body?.planId === 'string' ? body.planId.trim() : ''

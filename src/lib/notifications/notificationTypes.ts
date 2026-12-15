@@ -587,7 +587,7 @@ export function buildLeaderboardNotifications(params: {
       const peerTotal = Number(peer.focus_points ?? 100)
       const weeklyGap = Math.max(0, peerWeekly - myWeeklyFp)
       const totalGap = Math.max(0, peerTotal - myFocusPoints)
-      const peerUpdatedAt = peer.updated_at || meUpdatedAt || new Date().toISOString()
+      const peerUpdatedAt = peer.updated_at || meUpdatedAt || `${toISTDateString()}T08:00:00+05:30`
       const hadDrop = Boolean(latestDrop && new Date(latestDrop.created_at).getTime() >= recentThresholdMs)
       const peerRecentlyActive = Boolean(
         peer.updated_at &&
@@ -644,7 +644,7 @@ export function buildLeaderboardNotifications(params: {
     const second = cohortRows[1]
     const secondName = formatPrivacySafeDisplayName(second.full_name)
     const lead = Math.max(0, myWeeklyFp - Number(second.weekly_focus_points ?? 0))
-    const anchorTs = meUpdatedAt || second.updated_at || `${toISTDateString()}T08:00:00+05:30`
+    const anchorTs = meUpdatedAt || `${toISTDateString()}T08:00:00+05:30`
     items.push({
       id: `lb:leader:${cohortLabel}`,
       category: 'leaderboard',

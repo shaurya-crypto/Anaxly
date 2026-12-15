@@ -28,6 +28,7 @@ import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { UserMenu } from './UserMenu'
 import { HistoryPanel } from './HistoryPanel'
+import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 import { DailyActivityChart } from './DailyActivityChart'
 import { DashCard, StatTile, SectionHeader } from './primitives'
 import { TokenBalancePill } from './tokens/TokenBalancePill'
@@ -173,7 +174,7 @@ const VIEW_META: Record<DashboardViewId, { title: string; subtitle: string }> = 
   tools: { title: 'Tools', subtitle: '' },
   tokens: { title: 'Study Tokens', subtitle: '' },
   progress: { title: 'Progress', subtitle: '' },
-  leaderboard: { title: 'Leaderboard', subtitle: 'Focus Points ranking in your class' },
+  leaderboard: { title: 'Leaderboard', subtitle: '' },
   notifications: { title: 'Notifications', subtitle: '' },
   learn: { title: 'Syllabus', subtitle: '' },
 }
@@ -794,15 +795,14 @@ export function StitchDashboardView({
       ? `/dashboard/${user.id}/class/${todayHeroModuleId}?crashcourse&day=${todayCrashDayNumber}`
       : `/dashboard/${user.id}/class?crashcourse&day=${todayCrashDayNumber}`
   const hasPurchasedCrashCourse = Boolean(entitlement?.hasCrashCourse)
-  const testUnlockActive = Boolean(entitlement?.testUnlockAll)
   const todayHeroUnlock = evaluateCrashDayUnlock({
     dayNumber: todayCrashDayNumber,
     date: focusCrashDate,
-    hasCrashCourse: hasPurchasedCrashCourse || testUnlockActive,
+    hasCrashCourse: hasPurchasedCrashCourse,
     purchasedClassLevel: entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClassLevel,
     todayIso: todayIsoDate,
-    unlockAllCrashDays: testUnlockActive,
+    unlockAllCrashDays: false,
   })
 
   const itemsBeforeAndTools: NavItem[] = [
@@ -891,9 +891,7 @@ export function StitchDashboardView({
             href={`/dashboard/${user.id}`}
             className="group flex shrink-0 items-center gap-3 rounded-lg px-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface text-secondary shadow-xs transition-transform group-hover:scale-105">
-              <span aria-hidden="true" className="material-symbols-outlined text-2xl text-secondary">eco</span>
-            </div>
+            <AnaxlyLogoMark className="h-9 w-9 shrink-0 shadow-xs transition-transform group-hover:scale-105" />
             <div>
               <p className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</p>
             </div>
@@ -1089,19 +1087,6 @@ export function StitchDashboardView({
                       </Link>
                     )}
 
-                    {testUnlockActive && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await fetch('/api/test/unlock', { method: 'DELETE' }).catch(() => {})
-                          router.refresh()
-                        }}
-                        className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-white/25 bg-transparent px-3 py-2 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white"
-                      >
-                        <span aria-hidden="true" className="material-symbols-outlined text-sm">lock</span>
-                        <span>Lock test preview</span>
-                      </button>
-                    )}
                   </div>
                 </div>
 
@@ -2372,8 +2357,8 @@ export function StitchDashboardView({
       >
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden">
           <div className="flex shrink-0 items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-secondary text-2xl">eco</span>
+            <div className="flex items-center gap-2.5">
+              <AnaxlyLogoMark className="h-8 w-8 shrink-0" />
               <span className="font-editorial text-2xl leading-none text-ink-primary">Anaxly</span>
             </div>
             <button

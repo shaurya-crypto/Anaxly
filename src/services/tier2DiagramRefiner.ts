@@ -57,8 +57,12 @@ CRITICAL VECTOR DESIGN & REALISM SPECIFICATIONS:
      * Liquids, Flames & Beams: Semi-transparent fluid gradients, glowing concentric flame envelopes (blue inner cone + amber outer cone), directional light rays with arrowheads.
    - 30° AXONOMETRIC 3D DEPTH FOR PHYSICAL APPARATUS & MECHANICS:
      * Draw rectangular blocks, glass slabs, prisms, circuits, ramps, and vessels with 3D Top, Front-Left, and Front-Right faces or rounded isometric ellipses so they never look like flat 2D boxes.
-   - ORGANIC REALISM FOR BIOLOGY & NATURAL SCIENCE:
-     * Cells, chloroplasts, mitochondria, nephrons, neurons, heart chambers, plant tissues, and flowers MUST use smooth layered cubic Bézier curves (C/S paths), concentric membrane bilayers, radial gradient organelles, cilia/cristae texture, and natural anatomical proportions—NEVER crude circles/boxes as organs.
+   - ORGANIC REALISM FOR BIOLOGY & NATURAL SCIENCE (CLASSES 9–12):
+     * Cells, chloroplasts (Z-scheme thylakoid stacks, stroma lamellae, ATP synthase F0-F1 complexes), mitochondria (cristae folds), nephrons (Bowman's capsule capillary tuft / glomerulus, PCT, Loop of Henle hairpin countercurrent, DCT, collecting duct with vasa recta), synapses (presynaptic vesicles, synaptic cleft, ligand-gated receptors), and cardiac cycles (4-chambered heart with SA/AV nodes, valves, oxygenated red #DC2626 vs deoxygenated blue #2563EB blood flows) MUST use smooth layered cubic Bézier curves (C/S paths), concentric membrane bilayers, radial gradient organelles, and natural anatomical proportions—NEVER crude circles/boxes as organs.
+   - CHEMISTRY & ELECTROCHEMISTRY REALISM (CLASSES 11–12):
+     * Galvanic/Daniell cells, salt bridges (KCl/KNO₃ agar U-tube), zinc/copper half-cell beakers with translucent electrolyte gradients, electron flow along external voltmeter circuit, 3D coordination complexes (octahedral/tetrahedral metal centers with shaded d-orbital lobes and dashed/wedged ligand bonds), orbital hybridisation, and activation energy reaction-coordinate curves (Eₐ with & without catalyst) MUST show clean 3D depth, partial charges (δ⁺/δ⁻), and authentic IUPAC notation.
+   - ECONOMICS & QUANTITATIVE SCHEMATICS (CLASSES 11–12):
+     * Circular Flow of Income (households, firms, factor market, product market, injections I/G/X vs leakages S/T/M as weighted curved flow ribbons), Money Multiplier & RBI Credit Control hydraulics (High-Powered Money H = C + R, CRR/SLR/Repo valves regulating commercial credit expansion), Consumer Budget Constraint vs Indifference Curves (convex IC₁/IC₂ tangent at MRS = Pₓ/Pᵧ), AD-AS / Multiplier equilibrium, and Indian Five-Year Plan / LPG 1991 institutional maps MUST look like The Economist / NCERT editorial infographics, never crude boxes.
    - EXACT SITUATION & NUMERICAL FIDELITY:
      * Faithfully depict EVERY specified numerical quantity, angle, distance, resistor value, or optical regime (e.g., object beyond C vs between F and P, exact ray intersections at F/2F/image point, exact angle labels).
 
@@ -134,10 +138,10 @@ REALISM & DESIGN INVARIANTS:
 
   const isLive = Boolean(input.isLiveClass || input.source === 'live_classroom')
   const preferredModels = isLive
-    ? ['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-2.5-flash-lite']
+    ? ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']
     : undefined
-  const timeoutMs = isLive ? 25000 : 90000
-  const thinkingBudget = isLive ? 512 : 2048
+  const timeoutMs = isLive ? 18000 : 90000
+  const thinkingBudget = isLive ? 0 : 2048
 
   const { text: rawOutput, modelUsed } = await resilientGenerateContent(ai, {
     contents: [{ role: 'user', parts: [{ text: userPromptText }] }],
@@ -146,7 +150,7 @@ REALISM & DESIGN INVARIANTS:
     config: {
       systemInstruction: TIER2_SYSTEM_INSTRUCTION,
       temperature: 0.15,
-      maxOutputTokens: 16384,
+      maxOutputTokens: isLive ? 8192 : 16384,
       thinkingConfig: {
         thinkingBudget,
       },

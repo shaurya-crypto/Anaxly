@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { resolveCanonicalToolSlug, type PersistedToolArtifact } from '@/lib/tools/toolsCatalog'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,8 +26,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  const limitedGet = await enforceApiRateLimit({
+    req,
+    routeKey: 'tools_artifacts_get',
+    userId: user.id,
+    ipLimit: 90,
+    userLimit: 60,
+    windowSeconds: 60,
+  })
+  if (limitedGet) return limitedGet
+
   const id = req.nextUrl.searchParams.get('id')?.trim()
   const rawSlug = req.nextUrl.searchParams.get('toolSlug')?.trim()
+  const rawSlugs = req.nextUrl.searchParams.get('toolSlugs')?.trim()
+  const includeSolved = req.nextUrl.searchParams.get('includeSolved') === '1'
   const limitParam = Number(req.nextUrl.searchParams.get('limit') || '30')
   const limit = Number.isFinite(limitParam) ? Math.min(100, Math.max(1, Math.round(limitParam))) : 30
 
@@ -57,7 +70,15 @@ export async function GET(req: NextRequest) {
     .order('created_at', { ascending: false })
     .limit(limit)
 
-  if (rawSlug) {
+  if (rawSlugs) {
+    const slugs = rawSlugs
+      .split(',')
+      .map((s) => resolveCanonicalToolSlug(s) || s.trim())
+      .filter(Boolean)
+    if (slugs.length > 0) {
+      query = query.in('tool_slug', slugs)
+    }
+  } else if (rawSlug) {
     const canonical = resolveCanonicalToolSlug(rawSlug) || rawSlug
     query = query.eq('tool_slug', canonical)
   }
@@ -67,7 +88,72 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
-  const artifacts = (data || []).map(mapRowToArtifact)
+  let artifacts = (data || []).map(mapRowToArtifact)
+
+  if (includeSolved && artifacts.length > 0) {
+    const [examRes, cardFocusRes] = await Promise.all([
+      supabase
+        .from('mock_exam_attempts')
+        .select('exam_key, score_percent, earned_marks, submitted_at, status')
+        .eq('user_id', user.id)
+        .eq('status', 'submitted'),
+      supabase
+        .from('focus_point_events')
+        .select('metadata, created_at')
+        .eq('user_id', user.id)
+        .eq('reason_code', 'quick_practice_cards_completed'),
+    ])
+
+    const solvedByKey = new Map<
+      string,
+      { scorePercent: number | null; earnedMarks: number | null; solvedAt: string | null }
+    >()
+
+    for (const row of examRes.data || []) {
+      const k = String(row.exam_key || '').trim()
+      if (!k) continue
+      solvedByKey.set(k, {
+        scorePercent: typeof row.score_percent === 'number' ? row.score_percent : null,
+        earnedMarks: typeof row.earned_marks === 'number' ? Number(row.earned_marks) : null,
+        solvedAt: row.submitted_at || null,
+      })
+    }
+
+    for (const ev of cardFocusRes.data || []) {
+      const meta = (ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {}) as Record<string, any>
+      const cardId = String(meta.cardId || '').trim()
+      if (!cardId) continue
+      const existing = solvedByKey.get(cardId)
+      const acc = typeof meta.accuracy === 'number' ? meta.accuracy : null
+      if (!existing || (acc !== null && (existing.scorePercent === null || acc > existing.scorePercent))) {
+        solvedByKey.set(cardId, {
+          scorePercent: acc,
+          earnedMarks: typeof meta.gotItCount === 'number' ? meta.gotItCount : null,
+          solvedAt: ev.created_at || null,
+        })
+      }
+    }
+
+    artifacts = artifacts.map((art) => {
+      const hit = solvedByKey.get(art.id)
+      return hit
+        ? {
+            ...art,
+            solved: true,
+            scorePercent: hit.scorePercent,
+            earnedMarks: hit.earnedMarks,
+            solvedAt: hit.solvedAt,
+          }
+        : {
+            ...art,
+            solved: false,
+            scorePercent: null,
+            earnedMarks: null,
+            solvedAt: null,
+          }
+    })
+  }
+
   return NextResponse.json({ artifacts }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
@@ -79,6 +165,16 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limitedPost = await enforceApiRateLimit({
+    req,
+    routeKey: 'tools_artifacts_post',
+    userId: user.id,
+    ipLimit: 40,
+    userLimit: 25,
+    windowSeconds: 60,
+  })
+  if (limitedPost) return limitedPost
 
   const body = await req.json().catch(() => null)
   if (!body || typeof body !== 'object') {
@@ -133,6 +229,16 @@ export async function DELETE(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+
+  const limitedDelete = await enforceApiRateLimit({
+    req,
+    routeKey: 'tools_artifacts_delete',
+    userId: user.id,
+    ipLimit: 40,
+    userLimit: 25,
+    windowSeconds: 60,
+  })
+  if (limitedDelete) return limitedDelete
 
   const id = req.nextUrl.searchParams.get('id')?.trim()
   if (!id) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { checkAndRecordPayloadAbuse } from '@/lib/abuseAndSessionLimits'
 import { runPedagogicalThinkEngine, TutorThinkInputSchema } from '@/lib/tutor/thinkEngine'
 
 export const dynamic = 'force-dynamic'
@@ -8,19 +9,6 @@ export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = getClientIp(req)
-    const ipLimit = checkRateLimit({
-      key: `tutor_think_ip:${ip}`,
-      maxRequests: 60,
-      windowMs: 60 * 1000,
-    })
-    if (!ipLimit.success) {
-      return NextResponse.json(
-        { error: 'Too many tutor reasoning requests. Please pause briefly.' },
-        { status: 429 }
-      )
-    }
-
     const supabase = await createClient()
     const {
       data: { user },
@@ -34,17 +22,16 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const userLimit = checkRateLimit({
-      key: `tutor_think_user:${user.id}`,
-      maxRequests: 30,
-      windowMs: 60 * 1000,
+    const limited = await enforceApiRateLimit({
+      req,
+      routeKey: 'tutor_think',
+      userId: user.id,
+      ipLimit: 50,
+      userLimit: 25,
+      windowSeconds: 60,
+      errorMessage: 'Tutor think rate limit exceeded. Please wait a moment.',
     })
-    if (!userLimit.success) {
-      return NextResponse.json(
-        { error: 'Tutor think rate limit exceeded. Please wait a moment.' },
-        { status: 429 }
-      )
-    }
+    if (limited) return limited
 
     const body = await req.json()
     const parsed = TutorThinkInputSchema.safeParse(body)
@@ -53,6 +40,15 @@ export async function POST(req: NextRequest) {
         { error: 'Invalid think payload', details: parsed.error.flatten() },
         { status: 400 }
       )
+    }
+
+    const abuseGuard = await checkAndRecordPayloadAbuse({
+      userId: user.id,
+      text: [parsed.data.studentMessage, parsed.data.questionOrTopic].filter(Boolean).join('\n'),
+      source: 'tutor-think',
+    })
+    if (!abuseGuard.allowed) {
+      return NextResponse.json({ error: abuseGuard.message, code: abuseGuard.reason }, { status: abuseGuard.status })
     }
 
     const plan = await runPedagogicalThinkEngine(parsed.data)

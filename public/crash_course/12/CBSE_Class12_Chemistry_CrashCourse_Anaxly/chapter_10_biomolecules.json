@@ -1,0 +1,416 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 12",
+      "subject": "Chemistry",
+      "term": "Final-Term",
+      "chapter_number": 10,
+      "chapter_title": "Biomolecules",
+      "session_count": 3,
+      "ncert_pdf_filename": "lech205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-04",
+          "2027-02-05",
+          "2027-02-06"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "D-Glucose Open-Chain Reactions & Cyclic Anomers",
+          "Disaccharides (Sucrose, Maltose, Lactose) & Invert Sugar",
+          "Starch (Amylose/Amylopectin), Cellulose & Glycogen",
+          "Amino Acids (Zwitterion), Peptide Bond & Protein Denaturation",
+          "Vitamins Classification & Deficiency Diseases",
+          "DNA vs RNA, Nucleoside vs Nucleotide & Hormones"
+        ],
+        "summary_60s": [
+          "D-Glucose reactions proving open chain: HI/Δ → n-hexane; NH₂OH → oxime; HCN → cyanohydrin; Br₂ water → gluconic acid (−CHO); Ac₂O → pentaacetate (5 −OH); HNO₃ → saccharic acid (1° −OH).",
+          "Cyclic pyranose evidence: glucose fails Schiff's, NaHSO₃, and pentaacetate fails NH₂OH; α- and β-D-glucose are C1 anomers.",
+          "Disaccharides: Sucrose (α-D-glucose C1–C2 β-D-fructose, NON-REDUCING, invert sugar); Maltose (α-D-glucose C1–C4 α-D-glucose, reducing); Lactose (β-D-galactose C1–C4 β-D-glucose, reducing). Starch = amylose (15–20%, water-soluble, C1–C4 α) + amylopectin (80–85%, branched C1–C4 & C1–C6 α); Cellulose = linear β-D-glucose (C1–C4).",
+          "Amino acids exist as dipolar zwitterions (high m.p., water-soluble, amphoteric); essential amino acids cannot be synthesised by the body; proteins have fibrous (keratin, myosin — insoluble) vs globular (insulin, albumin — soluble) types.",
+          "Protein denaturation (heat/pH change) unfolds 2° and 3° structures (coagulation of egg white, curdling of milk) while PRIMARY structure (peptide sequence) remains intact.",
+          "Vitamins: fat-soluble (A, D, E, K — stored in liver/adipose) vs water-soluble (B-group, C — excreted in urine, except B₁₂); DNA has 2-deoxyribose + A, G, C, T (double helix, A=T, G≡C) while RNA has ribose + A, G, C, U (single strand); Hormones act as intercellular messengers."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Why is sucrose a non-reducing sugar whereas maltose and lactose are reducing sugars?",
+            "answer": "In sucrose, the reducing groups of both glucose (C1) and fructose (C2) are tied up in the glycosidic bond, whereas in maltose and lactose the C1 aldehydic group of one monosaccharide unit remains free.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m C1 of glucose and C2 of fructose both locked in glycosidic bond",
+              "0.5m Free C1 group present in maltose/lactose"
+            ]
+          },
+          {
+            "question": "What happens to the primary, secondary, and tertiary structures of a protein during denaturation?",
+            "answer": "Secondary and tertiary structures are destroyed (hydrogen bonds break and globules unfold), while the primary structure (sequence of amino acids) remains intact.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 2° and 3° structures destroyed",
+              "0.5m 1° structure remains intact"
+            ]
+          },
+          {
+            "question": "Why cannot vitamin C be stored in our body?",
+            "answer": "Vitamin C (ascorbic acid) is water-soluble, so it is readily excreted in urine and cannot be stored in the body; hence it must be supplied regularly in the diet.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Water-soluble vitamin",
+              "0.5m Readily excreted in urine"
+            ]
+          },
+          {
+            "question": "Write the name of the linkage joining two nucleotides in a nucleic acid chain.",
+            "answer": "Phosphodiester linkage (between 5′ and 3′ carbon atoms of the pentose sugar).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Phosphodiester linkage",
+              "0.5m Between 5′ and 3′ carbons"
+            ]
+          },
+          {
+            "question": "Why are amino acids amphoteric in behaviour?",
+            "answer": "In aqueous solution, amino acids form a dipolar zwitterion (⁺H₃N–CHR–COO⁻); the −COO⁻ group accepts H⁺ in acidic medium and the −NH₃⁺ group donates H⁺ in basic medium.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Zwitterion formation",
+              "0.5m Reacts with both acids and bases"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "10.1 Carbohydrates: Glucose, Fructose, Disaccharides & Polysaccharides",
+          "description": "Covers monosaccharide classification, every structural proof and limitation of open-chain D-glucose, cyclic Haworth anomers, invert sugar, reducing vs non-reducing disaccharides, and starch vs cellulose vs glycogen.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Classification: monosaccharides, oligosaccharides (disaccharides), polysaccharides; reducing vs non-reducing sugars",
+            "D-Glucose open-chain structural proofs (HI, NH₂OH, HCN, Br₂ water, Ac₂O, HNO₃) and D/L configuration relative to (+)-glyceraldehyde",
+            "Cyclic hemiacetal (pyranose) structure of D-glucose: α- and β-anomers differing at C1; 3 reactions open-chain fails to explain",
+            "Disaccharides & glycosidic linkages: Sucrose (α-C1 to β-C2, invert sugar), Maltose (α-C1 to C4), Lactose (β-galactose C1 to β-glucose C4)",
+            "Polysaccharides: Starch (amylose linear α-1,4 + amylopectin branched α-1,4/α-1,6), Cellulose (linear β-1,4), Glycogen (animal starch, more branched than amylopectin)"
+          ],
+          "subtopics": [
+            "10.1.1 Classification of Carbohydrates",
+            "10.1.2 Monosaccharides (10.1.2.1 Glucose & 10.1.2.2 Fructose)",
+            "10.1.3 Disaccharides (Sucrose, Maltose, Lactose)",
+            "10.1.4 Polysaccharides (Starch, Cellulose, Glycogen)",
+            "10.1.5 Importance of Carbohydrates"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Anomers",
+              "definition": "A pair of cyclic stereoisomers of a sugar (such as α-D-(+)-glucose and β-D-(+)-glucose) that differ only in the configuration of the hydroxyl group at the anomeric carbon (C1 in aldoses, C2 in ketoses).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Glycosidic Linkage",
+              "definition": "An oxide (ether) linkage formed between two monosaccharide units through an oxygen atom with the loss of a water molecule.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Invert Sugar",
+              "definition": "The equimolar mixture of D-(+)-glucose (+52.5°) and D-(−)-fructose (−92.4°) obtained on hydrolysis of dextrorotatory sucrose (+66.5°), which is laevorotatory overall.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing D/L notation with optical rotation (+)/(−) — D/L refers ONLY to the relative configuration of the lowest chiral carbon (C5 in glucose) matching D-(+)-glyceraldehyde; D-(−)-fructose is D-configured yet laevorotatory!",
+            "Thinking amylose is water-insoluble and makes up 80% of starch — amylose is WATER-SOLUBLE (15–20%), whereas branched amylopectin is WATER-INSOLUBLE (80–85%).",
+            "Writing that glucose reacts with Br₂ water to give saccharic acid — mild Br₂ water oxidises ONLY −CHO to gluconic acid; strong HNO₃ oxidises BOTH −CHO and −CH₂OH to saccharic acid."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 10.9 & 10.10",
+              "problem": "(a) What happens when D-glucose is treated with (i) HI, (ii) Bromine water, (iii) HNO₃? (b) Enumerate the reactions of D-glucose which cannot be explained by its open-chain structure.",
+              "given": "D-Glucose (C₆H₁₂O₆) undergoing diagnostic structure-determination reactions.",
+              "formula": "Open-chain proofs vs cyclic hemiacetal anomalies.",
+              "substitution": "(a) (i) HI, Δ → n-hexane (all 6 C in straight chain); (ii) Br₂ water → gluconic acid (carbonyl is −CHO); (iii) conc. HNO₃ → saccharic acid (presence of 1° −OH group).",
+              "calculation": "(b) Reactions NOT explained by open-chain structure: 1. Despite having −CHO, glucose does NOT give Schiff's test and does NOT form hydrogensulphite addition product with NaHSO₃. 2. Glucose pentaacetate does NOT react with hydroxylamine (NH₂OH), showing absence of a free −CHO group. 3. Glucose exists in two crystalline anomeric forms (α, m.p. 419 K and β, m.p. 423 K) formed by intramolecular hemiacetal cyclisation between C1–CHO and C5–OH.",
+              "finalAnswer": "(a) (i) n-Hexane, (ii) Gluconic acid, (iii) Saccharic acid; (b) Fails Schiff's/NaHSO₃, pentaacetate fails NH₂OH, and exists as α/β crystalline anomers.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table of all 6 D-glucose diagnostic reactions (Reagent | Product | Structural Inference) + α/β-D-glucopyranose Haworth rings."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 10.7 & 10.8",
+              "problem": "(a) What are the hydrolysis products of (i) sucrose and (ii) lactose? (b) What is the basic structural difference between starch and cellulose?",
+              "given": "Disaccharide hydrolysis and polysaccharide glycosidic architecture.",
+              "formula": "Hydrolysis cleaves glycosidic bonds into constituent monosaccharides.",
+              "substitution": "(a) (i) C₁₂H₂₂O₁₁ (sucrose) + H₂O → D-(+)-glucose + D-(−)-fructose. (ii) C₁₂H₂₂O₁₁ (lactose) + H₂O → β-D-galactose + β-D-glucose.",
+              "calculation": "(b) Starch is a polymer of α-D-glucose consisting of linear amylose (α-1,4 linkages) and branched amylopectin (α-1,4 and α-1,6 linkages). Cellulose is a straight-chain polymer of β-D-glucose units joined exclusively by β-1,4 glycosidic linkages.",
+              "finalAnswer": "(a) (i) D-(+)-glucose + D-(−)-fructose; (ii) β-D-galactose + β-D-glucose. (b) Starch is made of α-D-glucose (amylose + branched amylopectin); cellulose is linear β-D-glucose (β-1,4).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master carbohydrate comparison table: Sucrose, Maltose, Lactose, Amylose, Amylopectin, Cellulose, Glycogen (Monomers | Linkage | Reducing?)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is glucose soluble in water whereas cyclohexane and benzene of similar ring size are insoluble?",
+            "How does the hydrolysis of sucrose cause an inversion in the sign of optical rotation?",
+            "What is the structural difference between glycogen and amylopectin?",
+            "Why does fructose (a ketohexose) form a five-membered furanose ring?"
+          ],
+          "success_criteria": "Student writes all 6 open-chain reactions and 3 cyclic proofs of glucose, predicts disaccharide hydrolysis products, and contrasts starch, cellulose, and glycogen."
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "10.2–10.3 Proteins & Enzymes",
+          "description": "Covers α-amino acids (essential vs non-essential, acidic/basic/neutral, zwitterion), peptide linkage, fibrous vs globular proteins, all four levels of protein structure (α-helix & β-pleated sheet), denaturation, and enzyme catalysis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "α-Amino acids: glycine (only optically inactive), acidic/basic/neutral, essential (10, e.g., valine, leucine, lysine) vs non-essential (glycine, alanine); zwitterion explains high m.p. and amphoteric nature",
+            "Peptide linkage (−CO−NH−) formed between −COOH of one amino acid and −NH₂ of another (polypeptides > 100 amino acids ÷ M > 10000 u = proteins; insulin = 51 amino acids)",
+            "Fibrous proteins (parallel chains held by H and disulphide bonds, water-insoluble: keratin, myosin) vs Globular proteins (spherical coiled, water-soluble: insulin, albumins)",
+            "4 levels of protein structure: 1° (amino acid sequence), 2° (α-helix via intramolecular H-bonds & β-pleated sheet via intermolecular H-bonds), 3° (overall 3D folding: H-bonds, disulphide, van der Waals, electrostatic), 4° (spatial arrangement of subunits)",
+            "Denaturation (destroys 2° & 3°, preserves 1°; boiled egg, curdling of milk) and Enzymes (globular biocatalysts, specific, lower E_a: e.g., invertase, maltase)"
+          ],
+          "subtopics": [
+            "10.2.1 Amino Acids & 10.2.2 Classification of Amino Acids",
+            "10.2.3 Structure of Proteins (Peptide linkage, Fibrous vs Globular, 1°–4° structures)",
+            "10.2.4 Denaturation of Proteins",
+            "10.3 Enzymes & 10.3.1 Mechanism of Enzyme Action"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Peptide Linkage",
+              "definition": "An amide bond (−CO−NH−) formed by the condensation of the −COOH group of one α-amino acid with the −NH₂ group of another α-amino acid with elimination of a water molecule.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Denaturation of Proteins",
+              "definition": "The loss of biological activity of a native protein caused by physical changes (temperature) or chemical changes (pH) that disrupt hydrogen bonds, unfolding secondary and tertiary structures while leaving primary structure intact.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking ALL natural α-amino acids are optically active — Glycine (H₂N–CH₂–COOH) lacks a chiral carbon and is optically INACTIVE.",
+            "Stating that denaturation breaks peptide bonds — denaturation disrupts ONLY non-covalent H-bonds/folding (2° & 3°), leaving covalent peptide bonds (1° structure) untouched."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Intext Questions 10.4 & 10.5",
+              "problem": "(a) The melting points and solubility in water of amino acids are generally higher than that of the corresponding halo acids. Explain. (b) Where does the water present in the egg go after boiling the egg?",
+              "given": "Comparison of α-amino acids vs α-halo acids; coagulation of egg white on heating.",
+              "formula": "Dipolar zwitterion electrostatic attraction; protein denaturation and H-bond trapping of water.",
+              "substitution": "(a) In aqueous/solid state, −COOH transfers H⁺ to −NH₂ forming dipolar zwitterion (⁺H₃N–CHR–COO⁻), giving strong salt-like electrostatic attractions and strong water solvation (absent in halo acids).",
+              "calculation": "(b) On boiling an egg, soluble globular proteins in egg white undergo denaturation and coagulate into an insoluble fibrous mass. The water initially present gets absorbed/trapped inside this coagulated protein network via hydrogen bonding.",
+              "finalAnswer": "(a) Zwitterion salt-like dipolar structure causes higher m.p. and water solubility; (b) Water gets absorbed/trapped in the denatured coagulated protein via H-bonding.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Equilibrium diagram of amino acid zwitterion: acidic cation (⁺H₃N–CHR–COOH) ⇌ zwitterion (⁺H₃N–CHR–COO⁻) ⇌ basic anion (H₂N–CHR–COO⁻)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 10.15 & 10.14",
+              "problem": "Differentiate between globular and fibrous proteins. What type of bonding helps in stabilising the α-helix structure of proteins?",
+              "given": "Classification by molecular shape + secondary structure stabilisation.",
+              "formula": "3-point CBSE comparison table + intramolecular H-bonding in α-helix.",
+              "substitution": "Compare chain arrangement, solubility in water, and NCERT examples.",
+              "calculation": "Fibrous: polypeptide chains run parallel held by H and disulphide bonds, fibre-like, insoluble in water (keratin, myosin). Globular: chains coil around to give spherical shape, usually soluble in water (insulin, albumins). α-Helix is stabilised by intramolecular hydrogen bonding between the −NH− group of each amino acid residue and the >C=O group of an adjacent turn of the helix.",
+              "finalAnswer": "Fibrous (parallel, insoluble: keratin, myosin) vs Globular (spherical, soluble: insulin, albumin); α-helix stabilised by intramolecular H-bonding between −NH− and >C=O.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table: Fibrous vs Globular proteins (Shape, Interchain forces, Water solubility, Examples)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is glycine the only naturally occurring α-amino acid that is optically inactive?",
+            "Name two essential and two non-essential amino acids.",
+            "How does a single amino acid change in haemoglobin cause sickle-cell anaemia? Which level of protein structure is altered?",
+            "How do enzymes accelerate biochemical reactions without being consumed?"
+          ],
+          "success_criteria": "Student explains zwitterion behaviour, distinguishes fibrous vs globular proteins and 1°–4° structures, and states exact effects of denaturation."
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "10.4–10.6 Vitamins, Nucleic Acids (DNA & RNA) & Hormones",
+          "description": "Covers fat- vs water-soluble vitamins and NCERT Table 10.3 deficiency diseases, nucleosides vs nucleotides, Watson–Crick DNA double helix vs RNA, DNA fingerprinting, and major steroid/polypeptide/amino-acid-derivative hormones.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Vitamins: Fat-soluble (A, D, E, K — stored in liver/adipose) vs Water-soluble (B-complex, C — excreted in urine, EXCEPT Vitamin B₁₂ stored in liver)",
+            "Key deficiency diseases (Table 10.3): A (xerophthalmia/night blindness), B₁ (beri-beri), B₂ (cheilosis), B₆ (convulsions), B₁₂ (pernicious anaemia), C (scurvy), D (rickets/osteomalacia), E (RBC fragility/muscular weakness), K (increased blood clotting time)",
+            "Nucleic acids: Nucleoside = Base + Pentose sugar; Nucleotide = Base + Sugar + Phosphate; joined by 5′–3′ phosphodiester linkage",
+            "DNA (β-D-2-deoxyribose; A, G, C, T; double helix with complementary H-bonds A=T, G≡C; self-replication) vs RNA (β-D-ribose; A, G, C, U; single strand; mRNA, rRNA, tRNA for protein synthesis)",
+            "Hormones (intercellular messengers): Steroids (testosterone, estradiol, progesterone, glucocorticoids/mineralocorticoids), Polypeptides (insulin, endorphins), Amino acid derivatives (epinephrine, thyroxine — low I₂ causes hypothyroidism/goitre)"
+          ],
+          "subtopics": [
+            "10.4 Vitamins & 10.4.1 Classification of Vitamins (Table 10.3)",
+            "10.5 Nucleic Acids (10.5.1 Chemical Composition, 10.5.2 Structure, 10.5.3 Biological Functions & DNA Fingerprinting)",
+            "10.6 Hormones"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Nucleoside vs Nucleotide",
+              "definition": "A nucleoside is formed by attaching a nitrogenous base to the 1′ position of a pentose sugar; when a nucleoside is linked to phosphoric acid at the 5′ position of the sugar moiety, it forms a nucleotide.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Hormones",
+              "definition": "Molecules produced by endocrine glands and poured directly into the bloodstream to act as intercellular chemical messengers regulating physiological processes.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying ALL B-group vitamins cannot be stored in the body — NCERT explicitly highlights that Vitamin B₁₂ IS an exception and CAN be stored in the body.",
+            "Calling the two strands of DNA 'identical' — they are COMPLEMENTARY (A pairs with T, G pairs with C), NOT identical.",
+            "Confusing Vitamin K (blood coagulation) with Vitamin D (rickets) or Vitamin E (RBC fragility)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Intext Questions 10.7 & 10.8",
+              "problem": "(a) What products would be formed when a nucleotide from DNA containing thymine is hydrolysed? (b) When RNA is hydrolysed, there is no relationship among the quantities of different bases obtained. What does this fact suggest about the structure of RNA?",
+              "given": "DNA nucleotide containing thymine; base composition of hydrolysed RNA.",
+              "formula": "Nucleotide hydrolysis → Pentose sugar + Nitrogenous base + Phosphoric acid; Chargaff's base-pairing rule (A = T, G = C in double-stranded DNA).",
+              "substitution": "(a) DNA sugar = 2-deoxy-D-ribose; base = thymine; phosphate = H₃PO₄. (b) In double-stranded DNA, complementary base pairing forces [A] = [T] and [G] = [C].",
+              "calculation": "(a) Complete hydrolysis of a thymine-containing DNA nucleotide yields: 2-deoxy-D-ribose + thymine + phosphoric acid (H₃PO₄). (b) The absence of any molar equivalence among A, U, G, and C on hydrolysis of RNA indicates that RNA does NOT have a complementary double-stranded structure — it has a single-stranded structure.",
+              "finalAnswer": "(a) 2-Deoxy-D-ribose, thymine, and phosphoric acid; (b) RNA has a single-stranded structure (not double-stranded).",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "DNA vs RNA comparison table: Pentose sugar, Pyrimidine bases (T vs U), Strands (double complementary vs single), Biological role."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 10.19 & 10.23",
+              "problem": "(a) How are vitamins classified? Name the vitamin responsible for the coagulation of blood. (b) The two strands in DNA are not identical but are complementary. Explain.",
+              "given": "Solubility-based vitamin classification + Watson–Crick DNA base pairing.",
+              "formula": "Fat-soluble (A, D, E, K) vs Water-soluble (B, C); Specific H-bonding A=T and G≡C.",
+              "substitution": "(a) Group I: Fat-soluble (A, D, E, K); Group II: Water-soluble (B-group, C). Blood coagulation vitamin: Vitamin K.",
+              "calculation": "(b) The two polynucleotide strands of the DNA double helix are held together by specific hydrogen bonds between complementary purine–pyrimidine pairs: Adenine (A) forms 2 H-bonds exclusively with Thymine (T), and Guanine (G) forms 3 H-bonds exclusively with Cytosine (C). Hence the base sequence of one strand automatically fixes the complementary (not identical) sequence of the other.",
+              "finalAnswer": "(a) Fat-soluble (A, D, E, K) and Water-soluble (B, C); Vitamin K is responsible for blood coagulation. (b) Specific H-bonding (A=T, G≡C) makes the two strands complementary rather than identical.",
+              "unit": "Not applicable",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "DNA double helix ladder showing sugar-phosphate backbones (5′→3′ and 3′→5′) bridged by A=T (2 H-bonds) and G≡C (3 H-bonds)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which vitamin deficiency causes (i) pernicious anaemia, (ii) scurvy, and (iii) rickets?",
+            "Name the three types of RNA found in a cell and state the main role of RNA.",
+            "How do insulin and glucagon work together to maintain blood glucose balance?",
+            "Why is sodium iodide added to commercial table salt ('iodised salt')?"
+          ],
+          "success_criteria": "Student matches all Table 10.3 vitamins to deficiency diseases, differentiates nucleoside/nucleotide and DNA/RNA, and classifies key hormones."
+        }
+      ]
+    }
+  ]
+}
