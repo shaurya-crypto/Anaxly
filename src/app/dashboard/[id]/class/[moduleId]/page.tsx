@@ -5,6 +5,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
 import { ClassroomAvatar } from '@/components/classroom/ClassroomAvatar'
+import { MobileDraggablePip } from '@/components/classroom/MobileDraggablePip'
 import { LiveAvatarConfig, isWaitOrMoreTimeRequest, isBoardOrGraphAdjustmentRequest } from '@/services/geminiWebSocket'
 import { classifyStudentConductMessage } from '@/lib/focus/focusScoring'
 import type { TalkingHeadAvatarController } from '@/services/talkingHeadAvatarService'
@@ -8091,9 +8092,9 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             onPagesStateChange={setBoardPagesState}
           />
 
-          {/* Mobile: floating tiles over the board */}
+          {/* Mobile: draggable floating tiles over the board */}
           {inSession && !isDesktopViewport && (
-            <div className="absolute right-2 top-2 z-40 flex flex-col gap-2 md:hidden">
+            <MobileDraggablePip>
               <div className="flex h-24 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#3C4043] shadow-lg">
                 <ClassroomAvatar
                   state={connectionState}
@@ -8113,7 +8114,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               {camera.isOn && (
                 <SelfViewTile stream={camera.stream} isMuted={isMuted} name="You" className="h-24 w-20 shadow-lg" />
               )}
-            </div>
+            </MobileDraggablePip>
           )}
         </section>
 
