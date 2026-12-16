@@ -3,6 +3,7 @@ import 'server-only'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
 import { getCrashCourseDayByDate } from '@/lib/schedule/crashCourseSchedule'
+import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import {
   applyFocusConsistencyMultiplier,
   computeSessionFocusEvaluation,
@@ -327,18 +328,29 @@ export async function checkAndRecordTokenWaste(userId: string): Promise<{
 export async function evaluateMissedScheduledSessionsForDate(
   userId: string,
   classLevel: string,
-  istDate: string = toISTDateString()
+  istDate: string = toISTDateString(),
+  stream?: string | null
 ): Promise<{ missedSubjects: string[]; penaltyApplied: number }> {
   if (istDate > toISTDateString()) {
     return { missedSubjects: [], penaltyApplied: 0 }
   }
 
-  const daySpec = getCrashCourseDayByDate(istDate, classLevel)
+  const admin = createAdminClient()
+  let resolvedStream = stream ?? null
+  if (!resolvedStream && isSeniorSecondaryClass(classLevel)) {
+    const { data: prof } = await admin
+      .from('profiles')
+      .select('stream, strong_subjects')
+      .eq('id', userId)
+      .maybeSingle()
+    resolvedStream = prof?.stream || inferStreamFromSubjects(prof?.strong_subjects)
+  }
+
+  const daySpec = getCrashCourseDayByDate(istDate, classLevel, resolvedStream)
   if (!daySpec || daySpec.type !== 'class' || !daySpec.sessions?.length) {
     return { missedSubjects: [], penaltyApplied: 0 }
   }
 
-  const admin = createAdminClient()
   const { startIso, endIso } = getISTBoundsUtc(istDate)
 
   const [{ data: logsToday }, { data: progressToday }] = await Promise.all([

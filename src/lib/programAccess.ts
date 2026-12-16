@@ -3,6 +3,7 @@ import {
   matchModuleForCrashSession,
   ModuleCandidate,
 } from '@/lib/schedule/crashCourseSchedule'
+import { isSeniorSecondaryClass } from '@/lib/streams'
 
 export type CourseMode = 'full_syllabus' | 'crash_course'
 
@@ -169,16 +170,26 @@ export function resolveCrashScheduleForModule(opts: {
   moduleId: string
   classLevel?: string | null
   stream?: string | null
+  subjectCategory?: string | null
   candidates: ModuleCandidate[]
   moduleMeta?: any
 }): { dayNumber: number; date: string } | null {
+  let effectiveStream = opts.stream || null
+  if (!effectiveStream && isSeniorSecondaryClass(opts.classLevel) && opts.subjectCategory) {
+    const cat = opts.subjectCategory.toLowerCase()
+    if (/account|business|econ/.test(cat)) effectiveStream = 'commerce_maths'
+    else if (/bio/.test(cat)) effectiveStream = 'pcb'
+  }
+
+  const rawExplicitDate =
+    opts.moduleMeta?.scheduled_date ||
+    opts.moduleMeta?.visual_lesson_plan?.scheduled_date
   const explicitDate =
-    typeof opts.moduleMeta?.scheduled_date === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(opts.moduleMeta.scheduled_date)
-      ? opts.moduleMeta.scheduled_date
+    typeof rawExplicitDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawExplicitDate)
+      ? rawExplicitDate
       : null
 
-  const days = getCrashCourseDays(opts.classLevel, opts.stream)
+  const days = getCrashCourseDays(opts.classLevel, effectiveStream)
 
   if (explicitDate) {
     const matchedDay = days.find((d) => d.date === explicitDate)
@@ -244,6 +255,7 @@ export function evaluateModuleClassAccess(opts: {
     moduleId: opts.module?.id,
     classLevel: effectiveClass,
     stream: opts.studentStream,
+    subjectCategory: curr?.category || opts.module?.subject || null,
     candidates: opts.crashCandidates || [],
     moduleMeta: opts.module,
   })

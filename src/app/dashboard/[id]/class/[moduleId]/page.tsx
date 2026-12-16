@@ -2598,6 +2598,7 @@ CRITICAL DIRECTIVE:
 
   const [isCompletedBefore, setIsCompletedBefore] = useState(false)
   const [studentProfileClassLevel, setStudentProfileClassLevel] = useState<string>('')
+  const [studentProfileStream, setStudentProfileStream] = useState<string>('')
   const [studentName, setStudentName] = useState<string>('')
   const [studentPreferredLanguage, setStudentPreferredLanguage] = useState<string>('English')
   const [studentStudyMedium, setStudentStudyMedium] = useState<string>('English')
@@ -3014,6 +3015,9 @@ CRITICAL DIRECTIVE:
         }
         if (profile?.class_level) {
           setStudentProfileClassLevel(profile.class_level)
+        }
+        if (profile?.stream) {
+          setStudentProfileStream(profile.stream)
         }
         const resolvedPrefLang = profile?.preferred_language || studentPreferredLanguage
         const faceId = typeof window !== 'undefined' ? localStorage.getItem('ai_tutor_selected_face_id') : null
@@ -5404,7 +5408,7 @@ ${nextDossier}`
       await crashCourseContextPromiseRef.current
     }
     const ccFetched = crashCourseContextRef.current
-    const inferredStream = inferStreamFromSubjects(studentStrongSubjects)
+    const inferredStream = studentProfileStream || inferStreamFromSubjects(studentStrongSubjects)
     const ccDayList = getCrashCourseDays(resolvedClassLevel || 'Class 9', inferredStream)
     const explicitDayNum = resolvedMode.kind === 'crashcourse' ? resolvedMode.dayNumber : null
     const matchedDaySpec =

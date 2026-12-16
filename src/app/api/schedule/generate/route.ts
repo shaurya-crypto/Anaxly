@@ -195,7 +195,7 @@ Return ONLY valid JSON matching this exact schema:
       },
       preferredModels: PLANNER_MODELS,
       maxRounds: 1,
-      timeoutMs: 12000,
+      timeoutMs: 25000,
       label: 'ScheduleAI',
     })
 

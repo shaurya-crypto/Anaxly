@@ -22,6 +22,7 @@ export interface ModuleCandidate {
   moduleId: string
   title: string
   subject?: string
+  category?: string
   chapterTitle?: string
   completed?: boolean
   orderIndex?: number
@@ -428,7 +429,6 @@ const RAW_CLASS_9_DAYS: CrashCourseDaySpec[] = [
 const HOLIDAY_BY_DATE = new Map<string, CrashCourseDaySpec>(
   RAW_CLASS_9_DAYS.filter((d) => d.type === 'holiday').map((d) => [d.date, d])
 )
-const NEW_DAY_TO_ORIG_DAY = new Map<number, number>()
 
 export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = (() => {
   const classQueue = RAW_CLASS_9_DAYS.filter((d) => d.type === 'class')
@@ -445,370 +445,453 @@ export const CLASS_9_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = (() => {
 
     const holiday = HOLIDAY_BY_DATE.get(dateIso)
     if (holiday) {
-      NEW_DAY_TO_ORIG_DAY.set(dayNumber, holiday.dayNumber)
       shifted.push({ ...holiday, dayNumber, date: dateIso })
       continue
     }
 
     if (dt.getUTCDay() === 0 && mIdx < mockQueue.length) {
       const m = mockQueue[mIdx++]
-      NEW_DAY_TO_ORIG_DAY.set(dayNumber, m.dayNumber)
       shifted.push({ ...m, dayNumber, date: dateIso })
       continue
     }
 
     if (cIdx < classQueue.length) {
       const c = classQueue[cIdx++]
-      NEW_DAY_TO_ORIG_DAY.set(dayNumber, c.dayNumber)
       shifted.push({ ...c, dayNumber, date: dateIso })
     }
   }
   return shifted
 })()
 
-/**
- * Class 10 45-Day Crash Course Schedule (from CBSE_Class_10_Crash_Course_Schedule.pdf)
- */
-const CLASS_10_DAILY_MAP: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }> = {
-  1: { sessions: [cs('Maths', 'Ch 1: Real Numbers', 'Session 1 of 3'), cs('Science', 'Ch 1: Chemical Reactions and Equations', 'Session 1 of 3')] },
-  2: { sessions: [cs('Maths', 'Ch 1: Real Numbers', 'Session 2 of 3'), cs('Maths', 'Ch 1: Real Numbers', 'Session 3 of 3'), cs('Science', 'Ch 1: Chemical Reactions and Equations', 'Session 2 of 3')] },
-  3: { sessions: [cs('Maths', 'Ch 2: Polynomials', 'Session 1 of 3'), cs('Science', 'Ch 1: Chemical Reactions and Equations', 'Session 3 of 3')] },
-  4: { sessions: [cs('Maths', 'Ch 2: Polynomials', 'Session 2 of 3'), cs('Science', 'Ch 2: Acids, Bases and Salts', 'Session 1 of 3')] },
-  5: { sessions: [cs('Maths', 'Ch 2: Polynomials', 'Session 3 of 3'), cs('Science', 'Ch 2: Acids, Bases and Salts', 'Session 2 of 3'), cs('Science', 'Ch 2: Acids, Bases and Salts', 'Session 3 of 3')] },
-  6: { mock: 'Maths 1, 2 | Science 1, 2' },
-  7: { sessions: [cs('Maths', 'Ch 3: Pair of Linear Equations in Two Variables', 'Session 1 of 4'), cs('Maths', 'Ch 3: Pair of Linear Equations in Two Variables', 'Session 2 of 4'), cs('Science', 'Ch 3: Metals and Non-metals', 'Session 1 of 3')] },
-  8: { sessions: [cs('Maths', 'Ch 3: Pair of Linear Equations in Two Variables', 'Session 3 of 4'), cs('Science', 'Ch 3: Metals and Non-metals', 'Session 2 of 3')] },
-  9: { sessions: [cs('Maths', 'Ch 3: Pair of Linear Equations in Two Variables', 'Session 4 of 4'), cs('Science', 'Ch 3: Metals and Non-metals', 'Session 3 of 3')] },
-  10: { sessions: [cs('Maths', 'Ch 4: Quadratic Equations', 'Session 1 of 4'), cs('Maths', 'Ch 4: Quadratic Equations', 'Session 2 of 4'), cs('Science', 'Ch 4: Carbon and its Compounds', 'Session 1 of 4')] },
-  12: { sessions: [cs('Maths', 'Ch 4: Quadratic Equations', 'Session 3 of 4'), cs('Science', 'Ch 4: Carbon and its Compounds', 'Session 2 of 4')] },
-  13: { mock: 'Maths 3, 4 | Science 3, 4' },
-  14: { sessions: [cs('Maths', 'Ch 4: Quadratic Equations', 'Session 4 of 4'), cs('Science', 'Ch 4: Carbon and its Compounds', 'Session 3 of 4')] },
-  15: { sessions: [cs('Maths', 'Ch 5: Arithmetic Progressions', 'Session 1 of 3'), cs('Science', 'Ch 4: Carbon and its Compounds', 'Session 4 of 4')] },
-  16: { sessions: [cs('Maths', 'Ch 5: Arithmetic Progressions', 'Session 2 of 3'), cs('Maths', 'Ch 5: Arithmetic Progressions', 'Session 3 of 3'), cs('Science', 'Ch 5: Life Processes', 'Session 1 of 4')] },
-  17: { sessions: [cs('Maths', 'Ch 6: Triangles', 'Session 1 of 4'), cs('Science', 'Ch 5: Life Processes', 'Session 2 of 4'), cs('Science', 'Ch 5: Life Processes', 'Session 3 of 4')] },
-  18: { sessions: [cs('Maths', 'Ch 6: Triangles', 'Session 2 of 4'), cs('Science', 'Ch 5: Life Processes', 'Session 4 of 4')] },
-  19: { sessions: [cs('Maths', 'Ch 6: Triangles', 'Session 3 of 4'), cs('Science', 'Ch 6: Control and Coordination', 'Session 1 of 3')] },
-  20: { mock: 'Maths 4, 5, 6 | Science 4, 5, 6' },
-  21: { sessions: [cs('Maths', 'Ch 6: Triangles', 'Session 4 of 4'), cs('Maths', 'Ch 7: Coordinate Geometry', 'Session 1 of 3'), cs('Science', 'Ch 6: Control and Coordination', 'Session 2 of 3')] },
-  22: { sessions: [cs('Maths', 'Ch 7: Coordinate Geometry', 'Session 2 of 3'), cs('Science', 'Ch 6: Control and Coordination', 'Session 3 of 3')] },
-  23: { sessions: [cs('Maths', 'Ch 7: Coordinate Geometry', 'Session 3 of 3'), cs('Science', 'Ch 7: How do Organisms Reproduce?', 'Session 1 of 2')] },
-  24: { sessions: [cs('Maths', 'Ch 8: Introduction to Trigonometry', 'Session 1 of 3'), cs('Maths', 'Ch 8: Introduction to Trigonometry', 'Session 2 of 3'), cs('Science', 'Ch 7: How do Organisms Reproduce?', 'Session 2 of 2')] },
-  25: { sessions: [cs('Maths', 'Ch 8: Introduction to Trigonometry', 'Session 3 of 3'), cs('Science', 'Ch 8: Heredity', 'Session 1 of 3')] },
-  26: { sessions: [cs('Maths', 'Ch 9: Some Applications of Trigonometry', 'Session 1 of 3'), cs('Science', 'Ch 8: Heredity', 'Session 2 of 3')] },
-  27: { mock: 'Maths 6, 7, 8, 9 | Science 6, 7, 8' },
-  28: { sessions: [cs('Maths', 'Ch 9: Some Applications of Trigonometry', 'Session 2 of 3'), cs('Science', 'Ch 8: Heredity', 'Session 3 of 3'), cs('Science', 'Ch 9: Light – Reflection and Refraction', 'Session 1 of 4')] },
-  29: { sessions: [cs('Maths', 'Ch 9: Some Applications of Trigonometry', 'Session 3 of 3'), cs('Maths', 'Ch 10: Circles', 'Session 1 of 3'), cs('Science', 'Ch 9: Light – Reflection and Refraction', 'Session 2 of 4')] },
-  30: { sessions: [cs('Maths', 'Ch 10: Circles', 'Session 2 of 3'), cs('Science', 'Ch 9: Light – Reflection and Refraction', 'Session 3 of 4')] },
-  32: { sessions: [cs('Maths', 'Ch 10: Circles', 'Session 3 of 3'), cs('Science', 'Ch 9: Light – Reflection and Refraction', 'Session 4 of 4')] },
-  33: { sessions: [cs('Maths', 'Ch 11: Areas Related to Circles', 'Session 1 of 3'), cs('Maths', 'Ch 11: Areas Related to Circles', 'Session 2 of 3'), cs('Science', 'Ch 10: The Human Eye and the Colourful World', 'Session 1 of 2')] },
-  34: { mock: 'Maths 9, 10, 11 | Science 8, 9, 10' },
-  35: { sessions: [cs('Maths', 'Ch 11: Areas Related to Circles', 'Session 3 of 3'), cs('Science', 'Ch 10: The Human Eye and the Colourful World', 'Session 2 of 2')] },
-  36: { sessions: [cs('Maths', 'Ch 12: Surface Areas and Volumes', 'Session 1 of 3'), cs('Science', 'Ch 11: Electricity', 'Session 1 of 4')] },
-  37: { sessions: [cs('Maths', 'Ch 12: Surface Areas and Volumes', 'Session 2 of 3'), cs('Science', 'Ch 11: Electricity', 'Session 2 of 4')] },
-  38: { sessions: [cs('Maths', 'Ch 12: Surface Areas and Volumes', 'Session 3 of 3'), cs('Maths', 'Ch 13: Statistics', 'Session 1 of 4'), cs('Science', 'Ch 11: Electricity', 'Session 3 of 4')] },
-  39: { sessions: [cs('Maths', 'Ch 13: Statistics', 'Session 2 of 4'), cs('Science', 'Ch 11: Electricity', 'Session 4 of 4'), cs('Science', 'Ch 12: Magnetic Effects of Electric Current', 'Session 1 of 3')] },
-  40: { sessions: [cs('Maths', 'Ch 13: Statistics', 'Session 3 of 4'), cs('Science', 'Ch 12: Magnetic Effects of Electric Current', 'Session 2 of 3')] },
-  41: { mock: 'Maths 11, 12, 13 | Science 10, 11, 12' },
-  42: { sessions: [cs('Maths', 'Ch 13: Statistics', 'Session 4 of 4'), cs('Science', 'Ch 12: Magnetic Effects of Electric Current', 'Session 3 of 3')] },
-  44: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 1 of 3'), cs('Maths', 'Ch 14: Probability', 'Session 2 of 3'), cs('Science', 'Ch 13: Our Environment', 'Session 1 of 2')] },
-  45: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 3 of 3'), cs('Science', 'Ch 13: Our Environment', 'Session 2 of 2')] },
+interface SubjectTrackChapter {
+  label: string
+  sessions: number
 }
 
-function applyDailyMap(dailyMap: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }>): CrashCourseDaySpec[] {
-  return CLASS_9_CRASH_COURSE_DAYS.map((base) => {
-    if (base.type === 'holiday') return base
-    const origDay = NEW_DAY_TO_ORIG_DAY.get(base.dayNumber) ?? base.dayNumber
-    const override = dailyMap[origDay]
-    if (!override) return base
-    if (base.type === 'mock' || base.type === 'sunday_practice') {
-      return { ...base, mockScope: override.mock || base.mockScope }
+interface SubjectTrackSpec {
+  subject: string
+  chapters: SubjectTrackChapter[]
+}
+
+const ch = (label: string, sessions: number): SubjectTrackChapter => ({ label, sessions })
+
+function canonicalScheduleSubject(subj: string): string {
+  const s = (subj || '').trim().toLowerCase()
+  if (!s) return ''
+  if (s === 'math' || s === 'maths' || s === 'mathematics') return 'mathematics'
+  if (s === 'science' || s === 'sci') return 'science'
+  if (s === 'phy' || s === 'physics') return 'physics'
+  if (s === 'chem' || s === 'chemistry') return 'chemistry'
+  if (s === 'bio' || s === 'biology') return 'biology'
+  if (s.includes('account')) return 'accountancy'
+  if (s.includes('business')) return 'business studies'
+  if (s.includes('econ')) return 'economics'
+  return s
+}
+
+function buildWeekMockScope(daysSlice: CrashCourseDaySpec[]): string {
+  const bySubj = new Map<string, string[]>()
+  for (const d of daysSlice) {
+    if (d.type !== 'class') continue
+    for (const s of d.sessions) {
+      const m = s.chapterLabel.match(/\bch\.?\s*(\d+)\b/i)
+      const chTag = m ? m[1] : s.chapterLabel
+      if (!bySubj.has(s.subject)) bySubj.set(s.subject, [])
+      const arr = bySubj.get(s.subject)!
+      if (!arr.includes(chTag)) arr.push(chTag)
     }
-    return { ...base, sessions: override.sessions || base.sessions }
-  })
+  }
+  return Array.from(bySubj.entries())
+    .map(([subj, nums]) => `${subj} ${nums.join(', ')}`)
+    .join(' | ')
 }
 
-export const CLASS_10_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_10_DAILY_MAP)
+function buildScheduleDaysFromTracks(tracks: SubjectTrackSpec[]): CrashCourseDaySpec[] {
+  const teachingDayIndices = CLASS_9_CRASH_COURSE_DAYS.map((d, i) => (d.type === 'class' ? i : -1)).filter(
+    (i) => i >= 0
+  )
+  const sessionsByDayIdx = new Map<number, CrashCourseSessionSpec[]>()
+  for (const idx of teachingDayIndices) sessionsByDayIdx.set(idx, [])
 
-/**
- * Class 11 45-Day Crash Course Schedule (from CBSE_Class_11_Crash_Course_Schedule.pdf)
- */
-const CLASS_11_DAILY_MAP: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }> = {
-  1: { sessions: [cs('Maths', 'Ch 1: Sets', 'Session 1 of 2'), cs('Physics', 'Ch 1: Units and Measurements', 'Session 1 of 2'), cs('Chemistry', 'Ch 1: Some Basic Concepts of Chemistry', 'Session 1 of 3'), cs('Biology', 'Ch 1: The Living World', 'Session 1 of 2')] },
-  2: { sessions: [cs('Maths', 'Ch 1: Sets', 'Session 2 of 2'), cs('Physics', 'Ch 1: Units and Measurements', 'Session 2 of 2'), cs('Chemistry', 'Ch 1: Some Basic Concepts of Chemistry', 'Session 2 of 3'), cs('Biology', 'Ch 1: The Living World', 'Session 2 of 2')] },
-  3: { sessions: [cs('Maths', 'Ch 2: Relations and Functions', 'Session 1 of 3'), cs('Physics', 'Ch 2: Motion in a Straight Line', 'Session 1 of 3'), cs('Biology', 'Ch 2: Biological Classification', 'Session 1 of 2'), cs('Biology', 'Ch 2: Biological Classification', 'Session 2 of 2')] },
-  4: { sessions: [cs('Maths', 'Ch 2: Relations and Functions', 'Session 2 of 3'), cs('Physics', 'Ch 2: Motion in a Straight Line', 'Session 2 of 3'), cs('Chemistry', 'Ch 1: Some Basic Concepts of Chemistry', 'Session 3 of 3'), cs('Biology', 'Ch 3: Plant Kingdom', 'Session 1 of 2')] },
-  5: { sessions: [cs('Maths', 'Ch 2: Relations and Functions', 'Session 3 of 3'), cs('Physics', 'Ch 2: Motion in a Straight Line', 'Session 3 of 3'), cs('Chemistry', 'Ch 2: Structure of Atom', 'Session 1 of 3'), cs('Biology', 'Ch 3: Plant Kingdom', 'Session 2 of 2')] },
-  6: { mock: 'Maths 1, 2 | Physics 1, 2 | Chemistry 1, 2 | Biology 1, 2, 3' },
-  7: { sessions: [cs('Maths', 'Ch 3: Trigonometric Functions', 'Session 1 of 3'), cs('Physics', 'Ch 3: Motion in a Plane', 'Session 1 of 3'), cs('Chemistry', 'Ch 2: Structure of Atom', 'Session 2 of 3'), cs('Biology', 'Ch 4: Animal Kingdom', 'Session 1 of 2')] },
-  8: { sessions: [cs('Maths', 'Ch 3: Trigonometric Functions', 'Session 2 of 3'), cs('Physics', 'Ch 3: Motion in a Plane', 'Session 2 of 3'), cs('Chemistry', 'Ch 2: Structure of Atom', 'Session 3 of 3'), cs('Biology', 'Ch 4: Animal Kingdom', 'Session 2 of 2')] },
-  9: { sessions: [cs('Maths', 'Ch 3: Trigonometric Functions', 'Session 3 of 3'), cs('Maths', 'Ch 4: Complex Numbers and Quadratic Equations', 'Session 1 of 3'), cs('Physics', 'Ch 3: Motion in a Plane', 'Session 3 of 3'), cs('Biology', 'Ch 5: Morphology of Flowering Plants', 'Session 1 of 2')] },
-  10: { sessions: [cs('Maths', 'Ch 4: Complex Numbers and Quadratic Equations', 'Session 2 of 3'), cs('Physics', 'Ch 4: Laws of Motion', 'Session 1 of 3'), cs('Chemistry', 'Ch 3: Classification of Elements and Periodicity in Properties', 'Session 1 of 3'), cs('Biology', 'Ch 5: Morphology of Flowering Plants', 'Session 2 of 2')] },
-  12: { sessions: [cs('Maths', 'Ch 4: Complex Numbers and Quadratic Equations', 'Session 3 of 3'), cs('Physics', 'Ch 4: Laws of Motion', 'Session 2 of 3'), cs('Chemistry', 'Ch 3: Classification of Elements and Periodicity in Properties', 'Session 2 of 3'), cs('Biology', 'Ch 6: Anatomy of Flowering Plants', 'Session 1 of 2')] },
-  13: { mock: 'Maths 3, 4 | Physics 3, 4 | Chemistry 2, 3 | Biology 4, 5, 6' },
-  14: { sessions: [cs('Maths', 'Ch 5: Linear Inequalities', 'Session 1 of 2'), cs('Physics', 'Ch 4: Laws of Motion', 'Session 3 of 3'), cs('Physics', 'Ch 5: Work, Energy and Power', 'Session 1 of 3'), cs('Biology', 'Ch 6: Anatomy of Flowering Plants', 'Session 2 of 2')] },
-  15: { sessions: [cs('Maths', 'Ch 5: Linear Inequalities', 'Session 2 of 2'), cs('Physics', 'Ch 5: Work, Energy and Power', 'Session 2 of 3'), cs('Chemistry', 'Ch 3: Classification of Elements and Periodicity in Properties', 'Session 3 of 3'), cs('Biology', 'Ch 7: Structural Organisation in Animals', 'Session 1 of 2')] },
-  16: { sessions: [cs('Maths', 'Ch 6: Permutations and Combinations', 'Session 1 of 3'), cs('Physics', 'Ch 5: Work, Energy and Power', 'Session 3 of 3'), cs('Chemistry', 'Ch 4: Chemical Bonding and Molecular Structure', 'Session 1 of 4'), cs('Biology', 'Ch 7: Structural Organisation in Animals', 'Session 2 of 2')] },
-  17: { sessions: [cs('Maths', 'Ch 6: Permutations and Combinations', 'Session 2 of 3'), cs('Physics', 'Ch 6: System of Particles and Rotational Motion', 'Session 1 of 4'), cs('Chemistry', 'Ch 4: Chemical Bonding and Molecular Structure', 'Session 2 of 4'), cs('Biology', 'Ch 8: Cell: The Unit of Life', 'Session 1 of 3')] },
-  18: { sessions: [cs('Maths', 'Ch 6: Permutations and Combinations', 'Session 3 of 3'), cs('Physics', 'Ch 6: System of Particles and Rotational Motion', 'Session 2 of 4'), cs('Chemistry', 'Ch 4: Chemical Bonding and Molecular Structure', 'Session 3 of 4'), cs('Biology', 'Ch 8: Cell: The Unit of Life', 'Session 2 of 3')] },
-  19: { sessions: [cs('Maths', 'Ch 7: Binomial Theorem', 'Session 1 of 2'), cs('Physics', 'Ch 6: System of Particles and Rotational Motion', 'Session 3 of 4'), cs('Biology', 'Ch 8: Cell: The Unit of Life', 'Session 3 of 3'), cs('Biology', 'Ch 9: Biomolecules', 'Session 1 of 3')] },
-  20: { mock: 'Maths 5, 6, 7 | Physics 4, 5, 6 | Chemistry 3, 4 | Biology 6, 7, 8, 9' },
-  21: { sessions: [cs('Maths', 'Ch 7: Binomial Theorem', 'Session 2 of 2'), cs('Physics', 'Ch 6: System of Particles and Rotational Motion', 'Session 4 of 4'), cs('Chemistry', 'Ch 4: Chemical Bonding and Molecular Structure', 'Session 4 of 4'), cs('Biology', 'Ch 9: Biomolecules', 'Session 2 of 3')] },
-  22: { sessions: [cs('Maths', 'Ch 8: Sequences and Series', 'Session 1 of 3'), cs('Physics', 'Ch 7: Gravitation', 'Session 1 of 3'), cs('Chemistry', 'Ch 5: Chemical Thermodynamics', 'Session 1 of 3'), cs('Biology', 'Ch 9: Biomolecules', 'Session 3 of 3')] },
-  23: { sessions: [cs('Maths', 'Ch 8: Sequences and Series', 'Session 2 of 3'), cs('Physics', 'Ch 7: Gravitation', 'Session 2 of 3'), cs('Chemistry', 'Ch 5: Chemical Thermodynamics', 'Session 2 of 3'), cs('Biology', 'Ch 10: Cell Cycle and Cell Division', 'Session 1 of 2')] },
-  24: { sessions: [cs('Maths', 'Ch 8: Sequences and Series', 'Session 3 of 3'), cs('Physics', 'Ch 7: Gravitation', 'Session 3 of 3'), cs('Chemistry', 'Ch 5: Chemical Thermodynamics', 'Session 3 of 3'), cs('Biology', 'Ch 10: Cell Cycle and Cell Division', 'Session 2 of 2')] },
-  25: { sessions: [cs('Maths', 'Ch 9: Straight Lines', 'Session 1 of 3'), cs('Physics', 'Ch 8: Mechanical Properties of Solids', 'Session 1 of 2'), cs('Biology', 'Ch 11: Photosynthesis in Higher Plants', 'Session 1 of 2'), cs('Biology', 'Ch 11: Photosynthesis in Higher Plants', 'Session 2 of 2')] },
-  26: { sessions: [cs('Maths', 'Ch 9: Straight Lines', 'Session 2 of 3'), cs('Physics', 'Ch 8: Mechanical Properties of Solids', 'Session 2 of 2'), cs('Chemistry', 'Ch 6: Equilibrium', 'Session 1 of 4'), cs('Biology', 'Ch 12: Respiration in Plants', 'Session 1 of 2')] },
-  27: { mock: 'Maths 7, 8, 9 | Physics 6, 7, 8 | Chemistry 4, 5, 6 | Biology 9, 10, 11, 12' },
-  28: { sessions: [cs('Maths', 'Ch 9: Straight Lines', 'Session 3 of 3'), cs('Physics', 'Ch 9: Mechanical Properties of Fluids', 'Session 1 of 3'), cs('Chemistry', 'Ch 6: Equilibrium', 'Session 2 of 4'), cs('Biology', 'Ch 12: Respiration in Plants', 'Session 2 of 2')] },
-  29: { sessions: [cs('Maths', 'Ch 10: Conic Sections', 'Session 1 of 3'), cs('Physics', 'Ch 9: Mechanical Properties of Fluids', 'Session 2 of 3'), cs('Chemistry', 'Ch 6: Equilibrium', 'Session 3 of 4'), cs('Biology', 'Ch 13: Plant Growth and Development', 'Session 1 of 2')] },
-  30: { sessions: [cs('Maths', 'Ch 10: Conic Sections', 'Session 2 of 3'), cs('Physics', 'Ch 9: Mechanical Properties of Fluids', 'Session 3 of 3'), cs('Chemistry', 'Ch 6: Equilibrium', 'Session 4 of 4'), cs('Biology', 'Ch 13: Plant Growth and Development', 'Session 2 of 2')] },
-  32: { sessions: [cs('Maths', 'Ch 10: Conic Sections', 'Session 3 of 3'), cs('Maths', 'Ch 11: Introduction to Three Dimensional Geometry', 'Session 1 of 2'), cs('Physics', 'Ch 10: Thermal Properties of Matter', 'Session 1 of 2'), cs('Biology', 'Ch 14: Breathing and Exchange of Gases', 'Session 1 of 2')] },
-  33: { sessions: [cs('Maths', 'Ch 11: Introduction to Three Dimensional Geometry', 'Session 2 of 2'), cs('Physics', 'Ch 10: Thermal Properties of Matter', 'Session 2 of 2'), cs('Chemistry', 'Ch 7: Redox Reactions', 'Session 1 of 2'), cs('Biology', 'Ch 14: Breathing and Exchange of Gases', 'Session 2 of 2')] },
-  34: { mock: 'Maths 9, 10, 11 | Physics 9, 10 | Chemistry 6, 7 | Biology 12, 13, 14' },
-  35: { sessions: [cs('Maths', 'Ch 12: Limits and Derivatives', 'Session 1 of 4'), cs('Physics', 'Ch 11: Thermodynamics', 'Session 1 of 3'), cs('Chemistry', 'Ch 7: Redox Reactions', 'Session 2 of 2'), cs('Biology', 'Ch 15: Body Fluids and Circulation', 'Session 1 of 2')] },
-  36: { sessions: [cs('Maths', 'Ch 12: Limits and Derivatives', 'Session 2 of 4'), cs('Physics', 'Ch 11: Thermodynamics', 'Session 2 of 3'), cs('Physics', 'Ch 11: Thermodynamics', 'Session 3 of 3'), cs('Biology', 'Ch 15: Body Fluids and Circulation', 'Session 2 of 2')] },
-  37: { sessions: [cs('Maths', 'Ch 12: Limits and Derivatives', 'Session 3 of 4'), cs('Physics', 'Ch 12: Kinetic Theory', 'Session 1 of 2'), cs('Chemistry', 'Ch 8: Organic Chemistry: Some Basic Principles and Techniques', 'Session 1 of 3'), cs('Biology', 'Ch 16: Excretory Products and their Elimination', 'Session 1 of 2')] },
-  38: { sessions: [cs('Maths', 'Ch 12: Limits and Derivatives', 'Session 4 of 4'), cs('Physics', 'Ch 12: Kinetic Theory', 'Session 2 of 2'), cs('Chemistry', 'Ch 8: Organic Chemistry: Some Basic Principles and Techniques', 'Session 2 of 3'), cs('Biology', 'Ch 16: Excretory Products and their Elimination', 'Session 2 of 2')] },
-  39: { sessions: [cs('Maths', 'Ch 13: Statistics', 'Session 1 of 2'), cs('Physics', 'Ch 13: Oscillations', 'Session 1 of 3'), cs('Chemistry', 'Ch 8: Organic Chemistry: Some Basic Principles and Techniques', 'Session 3 of 3'), cs('Biology', 'Ch 17: Locomotion and Movement', 'Session 1 of 2')] },
-  40: { sessions: [cs('Maths', 'Ch 13: Statistics', 'Session 2 of 2'), cs('Physics', 'Ch 13: Oscillations', 'Session 2 of 3'), cs('Chemistry', 'Ch 9: Hydrocarbons', 'Session 1 of 3'), cs('Biology', 'Ch 17: Locomotion and Movement', 'Session 2 of 2')] },
-  41: { mock: 'Maths 12, 13 | Physics 11, 12, 13 | Chemistry 7, 8, 9 | Biology 15, 16, 17' },
-  42: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 1 of 3'), cs('Physics', 'Ch 13: Oscillations', 'Session 3 of 3'), cs('Biology', 'Ch 18: Neural Control and Coordination', 'Session 1 of 2'), cs('Biology', 'Ch 18: Neural Control and Coordination', 'Session 2 of 2')] },
-  44: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 2 of 3'), cs('Physics', 'Ch 14: Waves', 'Session 1 of 2'), cs('Chemistry', 'Ch 9: Hydrocarbons', 'Session 2 of 3'), cs('Biology', 'Ch 19: Chemical Coordination and Integration', 'Session 1 of 2')] },
-  45: { sessions: [cs('Maths', 'Ch 14: Probability', 'Session 3 of 3'), cs('Physics', 'Ch 14: Waves', 'Session 2 of 2'), cs('Chemistry', 'Ch 9: Hydrocarbons', 'Session 3 of 3'), cs('Biology', 'Ch 19: Chemical Coordination and Integration', 'Session 2 of 2')] },
-}
-
-/**
- * Class 12 45-Day Crash Course Schedule (from CBSE_Class_12_Crash_Course_Schedule.pdf)
- */
-const CLASS_12_DAILY_MAP: Record<number, { mock?: string; sessions?: CrashCourseSessionSpec[] }> = {
-  1: { sessions: [cs('Maths', 'Ch 1: Relations and Functions', 'Session 1 of 3'), cs('Physics', 'Ch 1: Electric Charges and Fields', 'Session 1 of 4'), cs('Chemistry', 'Ch 1: Solutions', 'Session 1 of 3'), cs('Biology', 'Ch 1: Sexual Reproduction in Flowering Plants', 'Session 1 of 2')] },
-  2: { sessions: [cs('Maths', 'Ch 1: Relations and Functions', 'Session 2 of 3'), cs('Physics', 'Ch 1: Electric Charges and Fields', 'Session 2 of 4'), cs('Chemistry', 'Ch 1: Solutions', 'Session 2 of 3'), cs('Biology', 'Ch 1: Sexual Reproduction in Flowering Plants', 'Session 2 of 2')] },
-  3: { sessions: [cs('Maths', 'Ch 1: Relations and Functions', 'Session 3 of 3'), cs('Maths', 'Ch 2: Inverse Trigonometric Functions', 'Session 1 of 3'), cs('Physics', 'Ch 1: Electric Charges and Fields', 'Session 3 of 4'), cs('Physics', 'Ch 1: Electric Charges and Fields', 'Session 4 of 4')] },
-  4: { sessions: [cs('Maths', 'Ch 2: Inverse Trigonometric Functions', 'Session 2 of 3'), cs('Physics', 'Ch 2: Electrostatic Potential and Capacitance', 'Session 1 of 4'), cs('Chemistry', 'Ch 1: Solutions', 'Session 3 of 3'), cs('Biology', 'Ch 2: Human Reproduction', 'Session 1 of 2')] },
-  5: { sessions: [cs('Maths', 'Ch 2: Inverse Trigonometric Functions', 'Session 3 of 3'), cs('Physics', 'Ch 2: Electrostatic Potential and Capacitance', 'Session 2 of 4'), cs('Chemistry', 'Ch 2: Electrochemistry', 'Session 1 of 3'), cs('Biology', 'Ch 2: Human Reproduction', 'Session 2 of 2')] },
-  6: { mock: 'Maths 1, 2 | Physics 1, 2 | Chemistry 1, 2 | Biology 1, 2' },
-  7: { sessions: [cs('Maths', 'Ch 3: Matrices', 'Session 1 of 3'), cs('Physics', 'Ch 2: Electrostatic Potential and Capacitance', 'Session 3 of 4'), cs('Chemistry', 'Ch 2: Electrochemistry', 'Session 2 of 3'), cs('Biology', 'Ch 3: Reproductive Health', 'Session 1 of 2')] },
-  8: { sessions: [cs('Maths', 'Ch 3: Matrices', 'Session 2 of 3'), cs('Physics', 'Ch 2: Electrostatic Potential and Capacitance', 'Session 4 of 4'), cs('Physics', 'Ch 3: Current Electricity', 'Session 1 of 4'), cs('Chemistry', 'Ch 2: Electrochemistry', 'Session 3 of 3')] },
-  9: { sessions: [cs('Maths', 'Ch 3: Matrices', 'Session 3 of 3'), cs('Physics', 'Ch 3: Current Electricity', 'Session 2 of 4'), cs('Chemistry', 'Ch 3: Chemical Kinetics', 'Session 1 of 3'), cs('Biology', 'Ch 3: Reproductive Health', 'Session 2 of 2')] },
-  10: { sessions: [cs('Maths', 'Ch 4: Determinants', 'Session 1 of 3'), cs('Maths', 'Ch 4: Determinants', 'Session 2 of 3'), cs('Physics', 'Ch 3: Current Electricity', 'Session 3 of 4'), cs('Biology', 'Ch 4: Principles of Inheritance and Variation', 'Session 1 of 3')] },
-  12: { sessions: [cs('Maths', 'Ch 4: Determinants', 'Session 3 of 3'), cs('Physics', 'Ch 3: Current Electricity', 'Session 4 of 4'), cs('Chemistry', 'Ch 3: Chemical Kinetics', 'Session 2 of 3'), cs('Biology', 'Ch 4: Principles of Inheritance and Variation', 'Session 2 of 3')] },
-  13: { mock: 'Maths 3, 4 | Physics 2, 3 | Chemistry 2, 3 | Biology 3, 4' },
-  14: { sessions: [cs('Maths', 'Ch 5: Continuity and Differentiability', 'Session 1 of 4'), cs('Physics', 'Ch 4: Moving Charges and Magnetism', 'Session 1 of 4'), cs('Chemistry', 'Ch 3: Chemical Kinetics', 'Session 3 of 3'), cs('Biology', 'Ch 4: Principles of Inheritance and Variation', 'Session 3 of 3')] },
-  15: { sessions: [cs('Maths', 'Ch 5: Continuity and Differentiability', 'Session 2 of 4'), cs('Physics', 'Ch 4: Moving Charges and Magnetism', 'Session 2 of 4'), cs('Physics', 'Ch 4: Moving Charges and Magnetism', 'Session 3 of 4'), cs('Chemistry', 'Ch 4: The d- and f-Block Elements', 'Session 1 of 3')] },
-  16: { sessions: [cs('Maths', 'Ch 5: Continuity and Differentiability', 'Session 3 of 4'), cs('Physics', 'Ch 4: Moving Charges and Magnetism', 'Session 4 of 4'), cs('Chemistry', 'Ch 4: The d- and f-Block Elements', 'Session 2 of 3'), cs('Biology', 'Ch 5: Molecular Basis of Inheritance', 'Session 1 of 3')] },
-  17: { sessions: [cs('Maths', 'Ch 5: Continuity and Differentiability', 'Session 4 of 4'), cs('Physics', 'Ch 5: Magnetism and Matter', 'Session 1 of 2'), cs('Chemistry', 'Ch 4: The d- and f-Block Elements', 'Session 3 of 3'), cs('Biology', 'Ch 5: Molecular Basis of Inheritance', 'Session 2 of 3')] },
-  18: { sessions: [cs('Maths', 'Ch 6: Applications of Derivatives', 'Session 1 of 4'), cs('Maths', 'Ch 6: Applications of Derivatives', 'Session 2 of 4'), cs('Physics', 'Ch 5: Magnetism and Matter', 'Session 2 of 2'), cs('Biology', 'Ch 5: Molecular Basis of Inheritance', 'Session 3 of 3')] },
-  19: { sessions: [cs('Maths', 'Ch 6: Applications of Derivatives', 'Session 3 of 4'), cs('Physics', 'Ch 6: Electromagnetic Induction', 'Session 1 of 3'), cs('Physics', 'Ch 6: Electromagnetic Induction', 'Session 2 of 3'), cs('Chemistry', 'Ch 5: Coordination Compounds', 'Session 1 of 3')] },
-  20: { mock: 'Maths 5, 6 | Physics 4, 5, 6 | Chemistry 3, 4, 5 | Biology 4, 5' },
-  21: { sessions: [cs('Maths', 'Ch 6: Applications of Derivatives', 'Session 4 of 4'), cs('Physics', 'Ch 6: Electromagnetic Induction', 'Session 3 of 3'), cs('Chemistry', 'Ch 5: Coordination Compounds', 'Session 2 of 3'), cs('Biology', 'Ch 6: Evolution', 'Session 1 of 2')] },
-  22: { sessions: [cs('Maths', 'Ch 7: Integrals', 'Session 1 of 4'), cs('Physics', 'Ch 7: Alternating Current', 'Session 1 of 3'), cs('Chemistry', 'Ch 5: Coordination Compounds', 'Session 3 of 3'), cs('Biology', 'Ch 6: Evolution', 'Session 2 of 2')] },
-  23: { sessions: [cs('Maths', 'Ch 7: Integrals', 'Session 2 of 4'), cs('Physics', 'Ch 7: Alternating Current', 'Session 2 of 3'), cs('Chemistry', 'Ch 6: Haloalkanes and Haloarenes', 'Session 1 of 3'), cs('Biology', 'Ch 7: Human Health and Disease', 'Session 1 of 2')] },
-  24: { sessions: [cs('Maths', 'Ch 7: Integrals', 'Session 3 of 4'), cs('Physics', 'Ch 7: Alternating Current', 'Session 3 of 3'), cs('Chemistry', 'Ch 6: Haloalkanes and Haloarenes', 'Session 2 of 3'), cs('Biology', 'Ch 7: Human Health and Disease', 'Session 2 of 2')] },
-  25: { sessions: [cs('Maths', 'Ch 7: Integrals', 'Session 4 of 4'), cs('Maths', 'Ch 8: Applications of Integrals', 'Session 1 of 3'), cs('Physics', 'Ch 8: Electromagnetic Waves', 'Session 1 of 2'), cs('Physics', 'Ch 8: Electromagnetic Waves', 'Session 2 of 2')] },
-  26: { sessions: [cs('Maths', 'Ch 8: Applications of Integrals', 'Session 2 of 3'), cs('Physics', 'Ch 9: Ray Optics and Optical Instruments', 'Session 1 of 4'), cs('Chemistry', 'Ch 6: Haloalkanes and Haloarenes', 'Session 3 of 3'), cs('Biology', 'Ch 8: Microbes in Human Welfare', 'Session 1 of 2')] },
-  27: { mock: 'Maths 6, 7, 8 | Physics 6, 7, 8, 9 | Chemistry 5, 6 | Biology 6, 7, 8' },
-  28: { sessions: [cs('Maths', 'Ch 8: Applications of Integrals', 'Session 3 of 3'), cs('Physics', 'Ch 9: Ray Optics and Optical Instruments', 'Session 2 of 4'), cs('Chemistry', 'Ch 7: Alcohols, Phenols and Ethers', 'Session 1 of 3'), cs('Biology', 'Ch 8: Microbes in Human Welfare', 'Session 2 of 2')] },
-  29: { sessions: [cs('Maths', 'Ch 9: Differential Equations', 'Session 1 of 3'), cs('Physics', 'Ch 9: Ray Optics and Optical Instruments', 'Session 3 of 4'), cs('Chemistry', 'Ch 7: Alcohols, Phenols and Ethers', 'Session 2 of 3'), cs('Biology', 'Ch 9: Biotechnology: Principles and Processes', 'Session 1 of 2')] },
-  30: { sessions: [cs('Maths', 'Ch 9: Differential Equations', 'Session 2 of 3'), cs('Physics', 'Ch 9: Ray Optics and Optical Instruments', 'Session 4 of 4'), cs('Physics', 'Ch 10: Wave Optics', 'Session 1 of 3'), cs('Chemistry', 'Ch 7: Alcohols, Phenols and Ethers', 'Session 3 of 3')] },
-  32: { sessions: [cs('Maths', 'Ch 9: Differential Equations', 'Session 3 of 3'), cs('Physics', 'Ch 10: Wave Optics', 'Session 2 of 3'), cs('Chemistry', 'Ch 8: Aldehydes, Ketones and Carboxylic Acids', 'Session 1 of 3'), cs('Biology', 'Ch 9: Biotechnology: Principles and Processes', 'Session 2 of 2')] },
-  33: { sessions: [cs('Maths', 'Ch 10: Vector Algebra', 'Session 1 of 3'), cs('Maths', 'Ch 10: Vector Algebra', 'Session 2 of 3'), cs('Physics', 'Ch 10: Wave Optics', 'Session 3 of 3'), cs('Biology', 'Ch 10: Biotechnology and its Applications', 'Session 1 of 2')] },
-  34: { mock: 'Maths 8, 9, 10 | Physics 9, 10 | Chemistry 7, 8 | Biology 8, 9, 10' },
-  35: { sessions: [cs('Maths', 'Ch 10: Vector Algebra', 'Session 3 of 3'), cs('Physics', 'Ch 11: Dual Nature of Radiation and Matter', 'Session 1 of 3'), cs('Chemistry', 'Ch 8: Aldehydes, Ketones and Carboxylic Acids', 'Session 2 of 3'), cs('Biology', 'Ch 10: Biotechnology and its Applications', 'Session 2 of 2')] },
-  36: { sessions: [cs('Maths', 'Ch 11: Three Dimensional Geometry', 'Session 1 of 3'), cs('Physics', 'Ch 11: Dual Nature of Radiation and Matter', 'Session 2 of 3'), cs('Chemistry', 'Ch 8: Aldehydes, Ketones and Carboxylic Acids', 'Session 3 of 3'), cs('Biology', 'Ch 11: Organisms and Populations', 'Session 1 of 2')] },
-  37: { sessions: [cs('Maths', 'Ch 11: Three Dimensional Geometry', 'Session 2 of 3'), cs('Physics', 'Ch 11: Dual Nature of Radiation and Matter', 'Session 3 of 3'), cs('Physics', 'Ch 12: Atoms', 'Session 1 of 2'), cs('Chemistry', 'Ch 9: Amines', 'Session 1 of 3')] },
-  38: { sessions: [cs('Maths', 'Ch 11: Three Dimensional Geometry', 'Session 3 of 3'), cs('Physics', 'Ch 12: Atoms', 'Session 2 of 2'), cs('Chemistry', 'Ch 9: Amines', 'Session 2 of 3'), cs('Biology', 'Ch 11: Organisms and Populations', 'Session 2 of 2')] },
-  39: { sessions: [cs('Maths', 'Ch 12: Linear Programming', 'Session 1 of 3'), cs('Physics', 'Ch 13: Nuclei', 'Session 1 of 3'), cs('Chemistry', 'Ch 9: Amines', 'Session 3 of 3'), cs('Biology', 'Ch 12: Ecosystem', 'Session 1 of 2')] },
-  40: { sessions: [cs('Maths', 'Ch 12: Linear Programming', 'Session 2 of 3'), cs('Maths', 'Ch 12: Linear Programming', 'Session 3 of 3'), cs('Physics', 'Ch 13: Nuclei', 'Session 2 of 3'), cs('Biology', 'Ch 12: Ecosystem', 'Session 2 of 2')] },
-  41: { mock: 'Maths 10, 11, 12 | Physics 11, 12, 13 | Chemistry 8, 9 | Biology 10, 11, 12' },
-  42: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 1 of 3'), cs('Physics', 'Ch 13: Nuclei', 'Session 3 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 1 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 1 of 3')] },
-  44: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 2 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 2 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 2 of 3'), cs('Biology', 'Ch 13: Biodiversity and Conservation', 'Session 1 of 2')] },
-  45: { sessions: [cs('Maths', 'Ch 13: Probability', 'Session 3 of 3'), cs('Physics', 'Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 'Session 3 of 3'), cs('Chemistry', 'Ch 10: Biomolecules', 'Session 3 of 3'), cs('Biology', 'Ch 13: Biodiversity and Conservation', 'Session 2 of 2')] },
-}
-
-export const CLASS_11_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_11_DAILY_MAP)
-export const CLASS_12_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = applyDailyMap(CLASS_12_DAILY_MAP)
-
-const COMMERCE_11_TRACKS: Array<{ subject: string; chapters: string[] }> = [
-  {
-    subject: 'Accountancy',
-    chapters: [
-      'Ch 1: Introduction to Accounting',
-      'Ch 2: Theory Base of Accounting',
-      'Ch 3: Recording of Transactions - I',
-      'Ch 4: Recording of Transactions - II',
-      'Ch 5: Bank Reconciliation Statement',
-      'Ch 6: Trial Balance and Rectification of Errors',
-      'Ch 7: Depreciation, Provisions and Reserves',
-      'Ch 8: Financial Statements - I',
-      'Ch 9: Financial Statements - II',
-    ],
-  },
-  {
-    subject: 'Business Studies',
-    chapters: [
-      'Ch 1: Business, Trade and Commerce',
-      'Ch 2: Forms of Business Organisation',
-      'Ch 3: Private, Public and Global Enterprises',
-      'Ch 4: Business Services',
-      'Ch 5: Emerging Modes of Business',
-      'Ch 6: Social Responsibilities of Business and Business Ethics',
-      'Ch 7: Formation of a Company',
-      'Ch 8: Sources of Business Finance',
-      'Ch 9: MSME and Business Entrepreneurship',
-      'Ch 10: Internal Trade',
-      'Ch 11: International Business',
-    ],
-  },
-  {
-    subject: 'Economics',
-    chapters: [
-      'Ch 1: Introduction',
-      'Ch 2: Collection of Data',
-      'Ch 3: Organisation of Data',
-      'Ch 4: Presentation of Data',
-      'Ch 5: Measures of Central Tendency',
-      'Ch 6: Correlation',
-      'Ch 7: Index Numbers',
-      'Ch 8: Use of Statistical Tools',
-      'Ch 9: Introduction to Microeconomics',
-      'Ch 10: Theory of Consumer Behaviour',
-      'Ch 11: Production and Costs',
-      'Ch 12: Theory of the Firm under Perfect Competition',
-      'Ch 13: Market Equilibrium',
-    ],
-  },
-]
-
-const COMMERCE_12_TRACKS: Array<{ subject: string; chapters: string[] }> = [
-  {
-    subject: 'Accountancy',
-    chapters: [
-      'Ch 1: Accounting for Partnership: Basic Concepts',
-      'Ch 2: Reconstitution of a Partnership Firm – Admission of a Partner',
-      'Ch 3: Reconstitution of a Partnership Firm – Retirement/Death of a Partner',
-      'Ch 4: Dissolution of Partnership Firm',
-      'Ch 5: Accounting for Share Capital',
-      'Ch 6: Issue and Redemption of Debentures',
-      'Ch 7: Financial Statements of a Company',
-      'Ch 8: Analysis of Financial Statements',
-      'Ch 9: Accounting Ratios',
-      'Ch 10: Cash Flow Statement',
-    ],
-  },
-  {
-    subject: 'Business Studies',
-    chapters: [
-      'Ch 1: Nature and Significance of Management',
-      'Ch 2: Principles of Management',
-      'Ch 3: Business Environment',
-      'Ch 4: Planning',
-      'Ch 5: Organising',
-      'Ch 6: Staffing',
-      'Ch 7: Directing',
-      'Ch 8: Controlling',
-      'Ch 9: Financial Management',
-      'Ch 10: Marketing',
-      'Ch 11: Consumer Protection',
-    ],
-  },
-  {
-    subject: 'Economics',
-    chapters: [
-      'Ch 1: Introduction to Macroeconomics',
-      'Ch 2: National Income Accounting',
-      'Ch 3: Money and Banking',
-      'Ch 4: Determination of Income and Employment',
-      'Ch 5: Government Budget and the Economy',
-      'Ch 6: Open Economy Macroeconomics',
-      'Ch 7: Indian Economy on the Eve of Independence',
-      'Ch 8: Indian Economy 1950–1990',
-      'Ch 9: Economic Reforms Since 1991',
-      'Ch 10: Human Capital Formation in India',
-      'Ch 11: Rural Development',
-      'Ch 12: Employment: Growth, Informalisation and Other Issues',
-      'Ch 13: Environment and Sustainable Development',
-      'Ch 14: Comparative Development Experiences of India and Its Neighbours',
-    ],
-  },
-]
-
-function buildCommerceCrashDays(isClass12: boolean, includeMaths: boolean): CrashCourseDaySpec[] {
-  const baseDays = isClass12 ? CLASS_12_CRASH_COURSE_DAYS : CLASS_11_CRASH_COURSE_DAYS
-  const tracks = isClass12 ? COMMERCE_12_TRACKS : COMMERCE_11_TRACKS
-  const teachingDayIndices = baseDays
-    .map((d, i) => (d.type === 'class' ? i : -1))
-    .filter((i) => i >= 0)
-
-  const sessionsByDay = new Map<number, CrashCourseSessionSpec[]>()
-  for (const idx of teachingDayIndices) sessionsByDay.set(idx, [])
-
-  // Expand each track sequentially across available teaching days (2 sessions per chapter)
   for (const track of tracks) {
-    const slotsNeeded = track.chapters.length * 2
-    const stride = teachingDayIndices.length / slotsNeeded
-    track.chapters.forEach((chapter, cIdx) => {
-      for (let part = 1; part <= 2; part++) {
-        const slot = Math.min(teachingDayIndices.length - 1, Math.floor((cIdx * 2 + (part - 1)) * stride))
-        const dayIdx = teachingDayIndices[slot]
-        sessionsByDay.get(dayIdx)?.push(cs(track.subject, chapter, `Session ${part} of 2`))
+    const flat: CrashCourseSessionSpec[] = []
+    for (const item of track.chapters) {
+      const count = Math.max(1, item.sessions)
+      for (let part = 1; part <= count; part++) {
+        flat.push(cs(track.subject, item.label, `Session ${part} of ${count}`))
       }
+    }
+    const total = flat.length
+    flat.forEach((sess, i) => {
+      const slot = Math.min(
+        teachingDayIndices.length - 1,
+        Math.floor((i * teachingDayIndices.length) / Math.max(1, total))
+      )
+      sessionsByDayIdx.get(teachingDayIndices[slot])?.push(sess)
     })
   }
 
-  let weekNum = 0
-  return baseDays.map((base, idx) => {
+  let prevTestIdx = -1
+  return CLASS_9_CRASH_COURSE_DAYS.map((base, idx) => {
     if (base.type === 'holiday') return base
     if (base.type === 'mock' || base.type === 'sunday_practice') {
-      weekNum += 1
-      const subjectList = isClass12
-        ? includeMaths
-          ? ['Accountancy', 'Business Studies', 'Economics', 'Maths']
-          : ['Accountancy', 'Business Studies', 'Economics']
-        : includeMaths
-          ? ['Accountancy', 'Business Studies', 'Economics', 'Maths']
-          : ['Accountancy', 'Business Studies', 'Economics']
+      const slice = CLASS_9_CRASH_COURSE_DAYS.slice(prevTestIdx + 1, idx).map((d, rel) => ({
+        ...d,
+        sessions: sessionsByDayIdx.get(prevTestIdx + 1 + rel) || [],
+      }))
+      const scope = buildWeekMockScope(slice)
+      prevTestIdx = idx
       return {
         ...base,
-        mockScope: `${subjectList.join(' | ')} (Week ${weekNum})`,
+        mockScope: scope || base.mockScope,
+        sessions: [],
       }
     }
-    const commerceSessions = sessionsByDay.get(idx) || []
-    const mathSessions = includeMaths
-      ? base.sessions.filter((s) => doesSubjectMatchStream(s.subject, 'pcm', isClass12 ? 'Class 12' : 'Class 11') && s.subject.toLowerCase().includes('math'))
-      : []
-    const combined = [...commerceSessions, ...mathSessions]
     return {
       ...base,
-      sessions: combined.length > 0 ? combined : base.sessions,
+      sessions: sessionsByDayIdx.get(idx) || [],
     }
   })
 }
+
+const CLASS_10_TRACKS: SubjectTrackSpec[] = [
+  {
+    subject: 'Maths',
+    chapters: [
+      ch('Ch 1: Real Numbers', 2),
+      ch('Ch 2: Polynomials', 2),
+      ch('Ch 3: Pair of Linear Equations in Two Variables', 3),
+      ch('Ch 4: Quadratic Equations', 3),
+      ch('Ch 5: Arithmetic Progressions', 3),
+      ch('Ch 6: Triangles', 3),
+      ch('Ch 7: Coordinate Geometry', 2),
+      ch('Ch 8: Introduction to Trigonometry', 3),
+      ch('Ch 9: Some Applications of Trigonometry', 2),
+      ch('Ch 10: Circles', 2),
+      ch('Ch 11: Areas Related to Circles', 2),
+      ch('Ch 12: Surface Areas and Volumes', 2),
+      ch('Ch 13: Statistics', 3),
+      ch('Ch 14: Probability', 2),
+    ],
+  },
+  {
+    subject: 'Science',
+    chapters: [
+      ch('Ch 1: Chemical Reactions and Equations', 2),
+      ch('Ch 2: Acids, Bases and Salts', 3),
+      ch('Ch 3: Metals and Non-metals', 3),
+      ch('Ch 4: Carbon and its Compounds', 3),
+      ch('Ch 5: Life Processes', 3),
+      ch('Ch 6: Control and Coordination', 2),
+      ch('Ch 7: How do Organisms Reproduce?', 3),
+      ch('Ch 8: Heredity', 2),
+      ch('Ch 9: Light - Reflection and Refraction', 3),
+      ch('Ch 10: The Human Eye and the Colourful World', 2),
+      ch('Ch 11: Electricity', 3),
+      ch('Ch 12: Magnetic Effects of Electric Current', 2),
+      ch('Ch 13: Our Environment', 2),
+    ],
+  },
+]
+
+const CLASS_11_SCIENCE_TRACKS: SubjectTrackSpec[] = [
+  {
+    subject: 'Maths',
+    chapters: [
+      ch('Ch 1: Sets', 2),
+      ch('Ch 2: Relations and Functions', 3),
+      ch('Ch 3: Trigonometric Functions', 4),
+      ch('Ch 4: Complex Numbers and Quadratic Equations', 2),
+      ch('Ch 5: Linear Inequalities', 2),
+      ch('Ch 6: Permutations and Combinations', 3),
+      ch('Ch 7: Binomial Theorem', 2),
+      ch('Ch 8: Sequences and Series', 3),
+      ch('Ch 9: Straight Lines', 3),
+      ch('Ch 10: Conic Sections', 4),
+      ch('Ch 11: Introduction to Three Dimensional Geometry', 2),
+      ch('Ch 12: Limits and Derivatives', 4),
+      ch('Ch 13: Statistics', 3),
+      ch('Ch 14: Probability', 2),
+    ],
+  },
+  {
+    subject: 'Physics',
+    chapters: [
+      ch('Ch 1: Units and Measurement', 2),
+      ch('Ch 2: Motion in a Straight Line', 3),
+      ch('Ch 3: Motion in a Plane', 3),
+      ch('Ch 4: Laws of Motion', 3),
+      ch('Ch 5: Work, Energy and Power', 3),
+      ch('Ch 6: Systems of Particles and Rotational Motion', 4),
+      ch('Ch 7: Gravitation', 3),
+      ch('Ch 8: Mechanical Properties of Solids', 2),
+      ch('Ch 9: Mechanical Properties of Fluids', 4),
+      ch('Ch 10: Thermal Properties of Matter', 3),
+      ch('Ch 11: Thermodynamics', 3),
+      ch('Ch 12: Kinetic Theory', 2),
+      ch('Ch 13: Oscillations', 2),
+      ch('Ch 14: Waves', 3),
+    ],
+  },
+  {
+    subject: 'Chemistry',
+    chapters: [
+      ch('Ch 1: Some Basic Concepts of Chemistry', 3),
+      ch('Ch 2: Structure of Atom', 4),
+      ch('Ch 3: Classification of Elements and Periodicity in Properties', 3),
+      ch('Ch 4: Chemical Bonding and Molecular Structure', 3),
+      ch('Ch 5: Thermodynamics', 4),
+      ch('Ch 6: Equilibrium', 4),
+      ch('Ch 7: Redox Reactions', 2),
+      ch('Ch 8: Organic Chemistry – Some Basic Principles and Techniques', 4),
+      ch('Ch 9: Hydrocarbons', 4),
+    ],
+  },
+  {
+    subject: 'Biology',
+    chapters: [
+      ch('Ch 1: The Living World', 2),
+      ch('Ch 2: Biological Classification', 3),
+      ch('Ch 3: Plant Kingdom', 3),
+      ch('Ch 4: Animal Kingdom', 4),
+      ch('Ch 5: Morphology of Flowering Plants', 3),
+      ch('Ch 6: Anatomy of Flowering Plants', 2),
+      ch('Ch 7: Structural Organisation in Animals', 2),
+      ch('Ch 8: Cell: The Unit of Life', 3),
+      ch('Ch 9: Biomolecules', 3),
+      ch('Ch 10: Cell Cycle and Cell Division', 3),
+      ch('Ch 11: Photosynthesis in Higher Plants', 3),
+      ch('Ch 12: Respiration in Plants', 3),
+      ch('Ch 13: Plant Growth and Development', 3),
+      ch('Ch 14: Breathing and Exchange of Gases', 3),
+      ch('Ch 15: Body Fluids and Circulation', 3),
+      ch('Ch 16: Excretory Products and their Elimination', 3),
+      ch('Ch 17: Locomotion and Movement', 2),
+      ch('Ch 18: Neural Control and Coordination', 2),
+      ch('Ch 19: Chemical Coordination and Integration', 2),
+    ],
+  },
+]
+
+const CLASS_12_SCIENCE_TRACKS: SubjectTrackSpec[] = [
+  {
+    subject: 'Maths',
+    chapters: [
+      ch('Ch 1: Relations and Functions', 3),
+      ch('Ch 2: Inverse Trigonometric Functions', 2),
+      ch('Ch 3: Matrices', 3),
+      ch('Ch 4: Determinants', 3),
+      ch('Ch 5: Continuity and Differentiability', 4),
+      ch('Ch 6: Application of Derivatives', 4),
+      ch('Ch 7: Integrals', 4),
+      ch('Ch 8: Application of Integrals', 2),
+      ch('Ch 9: Differential Equations', 3),
+      ch('Ch 10: Vector Algebra', 3),
+      ch('Ch 11: Three Dimensional Geometry', 2),
+      ch('Ch 12: Linear Programming', 2),
+      ch('Ch 13: Probability', 3),
+    ],
+  },
+  {
+    subject: 'Physics',
+    chapters: [
+      ch('Ch 1: Electric Charges and Fields', 3),
+      ch('Ch 2: Electrostatic Potential and Capacitance', 3),
+      ch('Ch 3: Current Electricity', 3),
+      ch('Ch 4: Moving Charges and Magnetism', 3),
+      ch('Ch 5: Magnetism and Matter', 2),
+      ch('Ch 6: Electromagnetic Induction', 2),
+      ch('Ch 7: Alternating Current', 3),
+      ch('Ch 8: Electromagnetic Waves', 2),
+      ch('Ch 9: Ray Optics and Optical Instruments', 4),
+      ch('Ch 10: Wave Optics', 3),
+      ch('Ch 11: Dual Nature of Radiation and Matter', 2),
+      ch('Ch 12: Atoms', 2),
+      ch('Ch 13: Nuclei', 2),
+      ch('Ch 14: Semiconductor Electronics: Materials, Devices and Simple Circuits', 3),
+    ],
+  },
+  {
+    subject: 'Chemistry',
+    chapters: [
+      ch('Ch 1: Solutions', 4),
+      ch('Ch 2: Electrochemistry', 4),
+      ch('Ch 3: Chemical Kinetics', 3),
+      ch('Ch 4: The d- and f-Block Elements', 3),
+      ch('Ch 5: Coordination Compounds', 3),
+      ch('Ch 6: Haloalkanes and Haloarenes', 3),
+      ch('Ch 7: Alcohols, Phenols and Ethers', 3),
+      ch('Ch 8: Aldehydes, Ketones and Carboxylic Acids', 4),
+      ch('Ch 9: Amines', 3),
+      ch('Ch 10: Biomolecules', 3),
+    ],
+  },
+  {
+    subject: 'Biology',
+    chapters: [
+      ch('Ch 1: Sexual Reproduction in Flowering Plants', 4),
+      ch('Ch 2: Human Reproduction', 3),
+      ch('Ch 3: Reproductive Health', 2),
+      ch('Ch 4: Principles of Inheritance and Variation', 4),
+      ch('Ch 5: Molecular Basis of Inheritance', 4),
+      ch('Ch 6: Evolution', 3),
+      ch('Ch 7: Human Health and Disease', 4),
+      ch('Ch 8: Microbes in Human Welfare', 3),
+      ch('Ch 9: Biotechnology : Principles and Processes', 3),
+      ch('Ch 10: Biotechnology and Its Applications', 3),
+      ch('Ch 11: Organisms and Populations', 3),
+      ch('Ch 12: Ecosystem', 3),
+      ch('Ch 13: Biodiversity and Conservation', 2),
+    ],
+  },
+]
+
+const COMMERCE_11_TRACKS: SubjectTrackSpec[] = [
+  {
+    subject: 'Accountancy',
+    chapters: [
+      ch('Ch 1: Introduction to Accounting', 2),
+      ch('Ch 2: Theory Base of Accounting', 3),
+      ch('Ch 3: Recording of Transactions - I', 4),
+      ch('Ch 4: Recording of Transactions - II', 4),
+      ch('Ch 5: Bank Reconciliation Statement', 2),
+      ch('Ch 6: Trial Balance and Rectification of Errors', 3),
+      ch('Ch 7: Depreciation, Provisions and Reserves', 4),
+      ch('Ch 8: Financial Statements - I', 3),
+      ch('Ch 9: Financial Statements - II', 4),
+    ],
+  },
+  {
+    subject: 'Business Studies',
+    chapters: [
+      ch('Ch 1: Business, Trade and Commerce', 3),
+      ch('Ch 2: Forms of Business Organisation', 4),
+      ch('Ch 3: Private, Public and Global Enterprises', 3),
+      ch('Ch 4: Business Services', 4),
+      ch('Ch 5: Emerging Modes of Business', 2),
+      ch('Ch 6: Social Responsibilities of Business and Business Ethics', 2),
+      ch('Ch 7: Formation of a Company', 2),
+      ch('Ch 8: Sources of Business Finance', 3),
+      ch('Ch 9: MSME and Business Entrepreneurship', 2),
+      ch('Ch 10: Internal Trade', 3),
+      ch('Ch 11: International Business', 4),
+    ],
+  },
+  {
+    subject: 'Economics',
+    chapters: [
+      ch('Ch 1: Introduction', 2),
+      ch('Ch 2: Collection of Data', 3),
+      ch('Ch 3: Organisation of Data', 3),
+      ch('Ch 4: Presentation of Data', 3),
+      ch('Ch 5: Measures of Central Tendency', 4),
+      ch('Ch 6: Correlation', 3),
+      ch('Ch 7: Index Numbers', 3),
+      ch('Ch 8: Use of Statistical Tools', 2),
+      ch('Ch 9: Introduction to Microeconomics', 2),
+      ch('Ch 10: Theory of Consumer Behaviour', 4),
+      ch('Ch 11: Production and Costs', 4),
+      ch('Ch 12: The Theory of the Firm under Perfect Competition', 4),
+      ch('Ch 13: Market Equilibrium', 3),
+    ],
+  },
+]
+
+const COMMERCE_12_TRACKS: SubjectTrackSpec[] = [
+  {
+    subject: 'Accountancy',
+    chapters: [
+      ch('Ch 1: Accounting for Partnership: Basic Concepts', 4),
+      ch('Ch 2: Reconstitution of a Partnership Firm – Admission of a Partner', 4),
+      ch('Ch 3: Reconstitution of a Partnership Firm – Retirement/Death of a Partner', 4),
+      ch('Ch 4: Dissolution of Partnership Firm', 3),
+      ch('Ch 5: Accounting for Share Capital', 4),
+      ch('Ch 6: Issue and Redemption of Debentures', 4),
+      ch('Ch 7: Financial Statements of a Company', 3),
+      ch('Ch 8: Analysis of Financial Statements', 3),
+      ch('Ch 9: Accounting Ratios', 4),
+      ch('Ch 10: Cash Flow Statement', 4),
+    ],
+  },
+  {
+    subject: 'Business Studies',
+    chapters: [
+      ch('Ch 1: Nature and Significance of Management', 3),
+      ch('Ch 2: Principles of Management', 4),
+      ch('Ch 3: Business Environment', 2),
+      ch('Ch 4: Planning', 2),
+      ch('Ch 5: Organising', 3),
+      ch('Ch 6: Staffing', 3),
+      ch('Ch 7: Directing', 4),
+      ch('Ch 8: Controlling', 2),
+      ch('Ch 9: Financial Management', 3),
+      ch('Ch 10: Marketing', 4),
+      ch('Ch 11: Consumer Protection', 2),
+    ],
+  },
+  {
+    subject: 'Economics',
+    chapters: [
+      ch('Ch 1: Introduction to Macroeconomics', 2),
+      ch('Ch 2: National Income Accounting', 4),
+      ch('Ch 3: Money and Banking', 3),
+      ch('Ch 4: Determination of Income and Employment', 4),
+      ch('Ch 5: Government Budget and the Economy', 3),
+      ch('Ch 6: Open Economy Macroeconomics', 3),
+      ch('Ch 7: Indian Economy on the Eve of Independence', 3),
+      ch('Ch 8: Indian Economy 1950–1990', 3),
+      ch('Ch 9: Liberalisation, Privatisation and Globalisation: An Appraisal', 4),
+      ch('Ch 10: Human Capital Formation in India', 3),
+      ch('Ch 11: Rural Development', 3),
+      ch('Ch 12: Employment: Growth, Informalisation and Other Issues', 3),
+      ch('Ch 13: Environment and Sustainable Development', 3),
+      ch('Ch 14: Comparative Development Experiences of India and Its Neighbours', 4),
+    ],
+  },
+]
+
+export const CLASS_10_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks(CLASS_10_TRACKS)
+export const CLASS_11_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks(CLASS_11_SCIENCE_TRACKS)
+export const CLASS_12_CRASH_COURSE_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks(CLASS_12_SCIENCE_TRACKS)
+const CLASS_11_COMMERCE_MATHS_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks([
+  ...COMMERCE_11_TRACKS,
+  CLASS_11_SCIENCE_TRACKS[0],
+])
+const CLASS_11_COMMERCE_NO_MATHS_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks(COMMERCE_11_TRACKS)
+const CLASS_12_COMMERCE_MATHS_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks([
+  ...COMMERCE_12_TRACKS,
+  CLASS_12_SCIENCE_TRACKS[0],
+])
+const CLASS_12_COMMERCE_NO_MATHS_DAYS: CrashCourseDaySpec[] = buildScheduleDaysFromTracks(COMMERCE_12_TRACKS)
 
 function filterScienceDaysByStream(
   days: CrashCourseDaySpec[],
   streamId: string,
   classLevel?: string | null
 ): CrashCourseDaySpec[] {
-  return days.map((day) => {
+  let prevTestIdx = -1
+  const filteredSessions = days.map((day) =>
+    day.type === 'class' ? day.sessions.filter((s) => doesSubjectMatchStream(s.subject, streamId, classLevel)) : []
+  )
+  return days.map((day, idx) => {
     if (day.type === 'holiday') return day
     if (day.type === 'mock' || day.type === 'sunday_practice') {
-      if (!day.mockScope) return day
-      const keptParts = day.mockScope
-        .split('|')
-        .map((p) => p.trim())
-        .filter((part) => {
-          const subjectWord = part.split(/\s+/)[0]
-          return doesSubjectMatchStream(subjectWord, streamId, classLevel)
-        })
+      const slice = days.slice(prevTestIdx + 1, idx).map((d, rel) => ({
+        ...d,
+        sessions: filteredSessions[prevTestIdx + 1 + rel] || [],
+      }))
+      const scope = buildWeekMockScope(slice)
+      prevTestIdx = idx
       return {
         ...day,
-        mockScope: keptParts.length > 0 ? keptParts.join(' | ') : day.mockScope,
+        mockScope: scope || day.mockScope,
+        sessions: [],
       }
     }
-    const filtered = day.sessions.filter((s) => doesSubjectMatchStream(s.subject, streamId, classLevel))
+    const sessions = filteredSessions[idx]
     return {
       ...day,
-      sessions: filtered.length > 0 ? filtered : day.sessions,
+      sessions: sessions.length > 0 ? sessions : day.sessions,
     }
   })
 }
@@ -828,8 +911,8 @@ export function getCrashCourseDays(classLevel?: string | null, stream?: string |
   if (!streamId) return baseDays
 
   const isClass12 = norm.includes('12')
-  if (streamId === 'commerce_maths') return buildCommerceCrashDays(isClass12, true)
-  if (streamId === 'commerce_no_maths') return buildCommerceCrashDays(isClass12, false)
+  if (streamId === 'commerce_maths') return isClass12 ? CLASS_12_COMMERCE_MATHS_DAYS : CLASS_11_COMMERCE_MATHS_DAYS
+  if (streamId === 'commerce_no_maths') return isClass12 ? CLASS_12_COMMERCE_NO_MATHS_DAYS : CLASS_11_COMMERCE_NO_MATHS_DAYS
   return filterScienceDaysByStream(baseDays, streamId, classLevel)
 }
 
@@ -854,32 +937,42 @@ export function matchModuleForCrashSession(
   candidates: ModuleCandidate[]
 ): string | null {
   if (!candidates.length) return null
-  const subjLower = spec.subject.toLowerCase()
+  const specSubjKey = canonicalScheduleSubject(spec.subject)
   const specWords = normalizeWords(spec.chapterLabel)
-  const chNumMatch = spec.chapterLabel.match(/ch\s*(\d+)/i)
+  const chNumMatch = spec.chapterLabel.match(/ch\.?\s*(\d+)/i)
   const chNum = chNumMatch ? Number(chNumMatch[1]) : null
 
   const sessionIdxMatch = spec.sessionLabel?.match(/session\s*(\d+)/i)
   const sessionIdx = sessionIdxMatch ? Number(sessionIdxMatch[1]) : 1
 
   const subjectFiltered = candidates.filter((c) => {
-    const s = `${c.subject || ''} ${c.title || ''}`.toLowerCase()
-    if (subjLower === 'maths') return s.includes('math') || s.includes('ganit')
-    if (subjLower === 'science') return s.includes('scien') || s.includes('phys') || s.includes('chem') || s.includes('bio')
-    if (subjLower === 'physics') return s.includes('phys') || s.includes('scien')
-    if (subjLower === 'chemistry') return s.includes('chem') || s.includes('scien')
-    if (subjLower === 'biology') return s.includes('bio') || s.includes('scien')
-    return s.includes(subjLower)
+    // Strictly inspect explicit category or subject prefix before chapter title so topics like
+    // Chemistry "Biomolecules" never cross-match Biology.
+    const rawSubj = c.category
+      ? c.category
+      : String(c.subject || '').replace(/\bch(?:apter)?\.?\s*\d+[\s\S]*$/i, '').trim()
+    const candKey = canonicalScheduleSubject(rawSubj)
+    if (candKey && specSubjKey) {
+      return candKey === specSubjKey
+    }
+    const s = `${rawSubj} ${c.subject || ''}`.toLowerCase()
+    if (specSubjKey === 'mathematics') return /\bmath|ganit/.test(s)
+    if (specSubjKey === 'science') return /\bscien/.test(s)
+    if (specSubjKey === 'physics') return /\bphys/.test(s)
+    if (specSubjKey === 'chemistry') return /\bchem/.test(s)
+    if (specSubjKey === 'biology') return /\bbio/.test(s)
+    return s.includes(specSubjKey)
   })
 
-  const pool = subjectFiltered.length > 0 ? subjectFiltered : candidates
+  if (subjectFiltered.length === 0) return null
+  const pool = subjectFiltered
 
-  // Score candidates by token overlap + chapter number match
+  // Score candidates by exact chapter number + title token overlap
   let bestScore = -1
   let matchingGroup: ModuleCandidate[] = []
 
   for (const cand of pool) {
-    const chapterHay = `${cand.chapterTitle || ''} ${cand.subject || ''}`.trim().toLowerCase()
+    const chapterHay = `${cand.chapterTitle || ''} ${cand.category || cand.subject || ''}`.trim().toLowerCase()
     const fullHay = `${chapterHay} ${cand.title || ''}`.toLowerCase()
     const hay = chapterHay || fullHay
     let score = 0
@@ -887,7 +980,7 @@ export function matchModuleForCrashSession(
       if (hay.includes(w)) score += 3
     }
     if (chNum !== null && new RegExp(`\\b(ch|chapter)\\s*0?${chNum}\\b`, 'i').test(hay)) {
-      score += 5
+      score += 10
     }
     if (score > bestScore) {
       bestScore = score

@@ -12,9 +12,8 @@
       "ncert_pdf_filename": "keph206.pdf",
       "crash_course_meta": {
         "scheduled_dates": [
-          "2026-11-24",
-          "2026-11-26",
-          "2026-12-01"
+          "2027-01-23",
+          "2027-01-25"
         ],
         "board_weightage_marks": 5,
         "high_yield_tags": [
@@ -63,7 +62,7 @@
       "modules": [
         {
           "order_index": 1,
-          "session_label": "Session 1 of 3",
+          "session_label": "Session 1 of 2",
           "title": "13.1–13.5 Periodic Motion, SHM, Reference Circle & Kinematics of SHM",
           "description": "Distinguishes general periodic motion from simple harmonic motion and maps SHM parameters (A, ω, φ). Connects SHM to the diameter projection of uniform circular motion and derives v(t) and a(t) phase relationships.",
           "estimated_minutes": 45,
@@ -219,11 +218,12 @@
             "everyday_hook": "Think of a ceiling fan rotating continuously—that is periodic motion, but it never swings back and forth like a playground swing. A playground swing executing Simple Harmonic Motion is like a pendulum ticking steadily back and forth past the middle point.",
             "simple_rule_of_thumb": "All SHM is periodic, but not all periodic motion is SHM.",
             "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
-          }
+          },
+          "scheduled_date": "2027-01-23"
         },
         {
           "order_index": 2,
-          "session_label": "Session 2 of 3",
+          "session_label": "Session 2 of 2",
           "title": "13.6–13.8 Force Law, Energy in SHM & The Simple Pendulum",
           "description": "Connects the linear restoring force law F = −kx to angular frequency ω = √(k ÷ m) and period T = 2π √(m ÷ k), including series/parallel spring combinations. Analyzes K, U, and total energy E = ½kA² in SHM and derives the simple pendulum period T = 2π √(L ÷ g).",
           "estimated_minutes": 45,
@@ -412,7 +412,8 @@
             "everyday_hook": "When you pull a rubber band and let it snap back, the pull gets stronger the more you stretch it. That pull obeying Hooke's Law is the exact engine driving all spring oscillations.",
             "simple_rule_of_thumb": "Total energy in SHM remains constant, constantly trading hats between kinetic and potential energy.",
             "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
-          }
+          },
+          "scheduled_date": "2027-01-25"
         }
       ]
     }

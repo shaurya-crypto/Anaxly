@@ -7,6 +7,7 @@ import {
 import { getCrashCourseDays } from '@/lib/schedule/crashCourseSchedule'
 import { InMemoryTTLStore } from '@/lib/cache/dataCache'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 
 export const dynamic = 'force-dynamic'
 
@@ -202,7 +203,10 @@ export async function GET(req: Request) {
     const dayRaw = url.searchParams.get('day')
     const dayNum = dayRaw ? Number(dayRaw) : null
 
-    const days = getCrashCourseDays(classLevel, userProf?.stream || null)
+    const effectiveStream =
+      userProf?.stream ||
+      (isSeniorSecondaryClass(classLevel) ? inferStreamFromSubjects(userProf?.strong_subjects) : null)
+    const days = getCrashCourseDays(classLevel, effectiveStream)
     const daySpec =
       (dayNum && Number.isFinite(dayNum) ? days.find((d) => d.dayNumber === dayNum) : null) || null
 

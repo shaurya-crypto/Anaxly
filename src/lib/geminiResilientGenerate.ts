@@ -71,10 +71,12 @@ export async function resilientGenerateContent(
         const modelConfig: any = { ...baseConfig }
 
         // Gemini 3.x models support thinkingConfig.
-        // Maintain high thinking budget (default 2048) for scholastic depth unless caller configured otherwise.
+        // Maintain high thinking budget (default 2048) only when maxOutputTokens has plenty of headroom,
+        // so compact JSON callers never lose output tokens or timeout to thinking overhead.
         if (model.startsWith('gemini-3')) {
           if (!modelConfig.thinkingConfig) {
-            modelConfig.thinkingConfig = { thinkingBudget: 2048 }
+            const maxOut = Number(modelConfig.maxOutputTokens ?? 65536)
+            modelConfig.thinkingConfig = { thinkingBudget: maxOut >= 2048 ? 2048 : 0 }
           }
         } else {
           // Gemini 2.x models or non-thinking endpoints do not accept thinkingConfig; delete to prevent API errors

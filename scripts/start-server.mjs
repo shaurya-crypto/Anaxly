@@ -8,9 +8,9 @@ const standaloneDir = path.join(root, '.next', 'standalone')
 const standaloneServer = path.join(standaloneDir, 'server.js')
 
 function ensureCopied(src, dest) {
-  if (!fs.existsSync(src) || fs.existsSync(dest)) return
+  if (!fs.existsSync(src)) return
   fs.mkdirSync(path.dirname(dest), { recursive: true })
-  fs.cpSync(src, dest, { recursive: true, force: false })
+  fs.cpSync(src, dest, { recursive: true, force: true })
 }
 
 if (fs.existsSync(standaloneServer)) {

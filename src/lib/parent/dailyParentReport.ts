@@ -96,7 +96,8 @@ export async function buildAndSendDailyParentReport(params: {
     await evaluateMissedScheduledSessionsForDate(
       params.userId,
       profile.class_level || 'Class 9',
-      istDate
+      istDate,
+      profile.stream || null
     ).catch(() => {})
     await evaluateAbandonedAttempts(params.userId).catch(() => {})
   }
