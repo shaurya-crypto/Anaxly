@@ -1,0 +1,624 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Final-Term",
+      "chapter_number": 7,
+      "chapter_title": "Index Numbers",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest107.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-22",
+          "2027-01-23",
+          "2027-01-24"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Simple Aggregative Price Index",
+          "Laspeyres & Paasche Weighted Indices",
+          "Weighted Average of Price Relatives (CPI)",
+          "CPI, WPI, IIP, and Sensex",
+          "Inflation Rate & Real Wage Calculation",
+          "Issues in Constructing Index Numbers"
+        ],
+        "summary_60s": [
+          "An Index Number measures relative percentage changes in a group of related variables over time with respect to a Base Period set equal to 100.",
+          "Simple Aggregative Price Index: P₀₁ = (ΣP₁ ÷ ΣP₀) × 100 (unweighted; distorted by units of measurement).",
+          "Weighted Aggregative Indices: Laspeyres (base quantities q₀) P₀₁ = (ΣP₁q₀ ÷ ΣP₀q₀) × 100; Paasche (current quantities q₁) P₀₁ = (ΣP₁q₁ ÷ ΣP₀q₁) × 100.",
+          "Weighted Average of Price Relatives (CPI): P₀₁ = ΣWR ÷ ΣW, where R = (P₁ ÷ P₀) × 100 and W = percentage expenditure weight.",
+          "Major Indian Indices: CPI (retail cost-of-living index; Food has highest weight 45.86%; RBI’s headline inflation gauge), WPI (wholesale goods only, excludes services), IIP (Mining, Manufacturing, Electricity), and Sensex (30 BSE blue-chip stocks).",
+          "Inflation Rate = [(Xₜ − Xₜ₋₁) ÷ Xₜ₋₁] × 100; Purchasing Power of ₹1 = 100 ÷ CPI; Real Wage = (Money Wage ÷ CPI) × 100."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If the base-year salary is ₹4,000 per annum and current CPI is 400, what current salary is needed to maintain the same standard of living?",
+            "answer": "₹16,000 per annum (₹4,000 × 400 ÷ 100). If currently earning ₹6,000, a raise of ₹10,000 is needed.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Required salary = ₹16,000",
+              "0.5m Raise = ₹10,000"
+            ]
+          },
+          {
+            "question": "Which item group has the highest weight in India’s Consumer Price Index?",
+            "answer": "Food (Food and Beverages carries 45.86% weight in All-India Combined CPI).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Food / Food and Beverages"
+            ]
+          },
+          {
+            "question": "A consumer price index measures changes in: (i) retail prices (ii) wholesale prices (iii) producers’ prices.",
+            "answer": "(i) retail prices.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m option (i) retail prices"
+            ]
+          },
+          {
+            "question": "What does an index number value of 250 indicate relative to the base period?",
+            "answer": "It indicates that the current period magnitude is 2.5 times that of the base period (a net increase of 150%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 2.5 times base period",
+              "0.5m 150% increase"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Index Numbers))\n    Introduction\n      Base Period 100\n      Consumer Barometer\n    Aggregative Methods\n      Simple Aggregative\n      Laspeyres Base Weights\n      Paasche Current Weights\n    Averaging Relatives\n      Simple Average\n      Weighted Average CPI\n    Key Economic Indices\n      CPI Cost of Living\n      WPI Wholesale Prices\n      IIP Industrial Output\n      Sensex Stock Market\n    Construction Issues\n      Base Year Selection\n      Basket Representation\n    Uses & Policy\n      Inflation & Deflation\n      Real Wage Adjustment"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "1. Introduction, 2. What is an Index Number & 3. Construction (Aggregative & Relatives)",
+          "description": "Index numbers summarise diverse price or quantity changes across multiple goods into one percentage figure relative to base period 100. Weighted indices overcome unit-bias by weighting commodities according to their base or current quantities or expenditure shares.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Base Period (= 100) and Current Period",
+            "Simple Aggregative Price Index & Its Limitations",
+            "Laspeyres (q₀) vs Paasche (q₁) Price Indices",
+            "Simple & Weighted Average of Price Relatives"
+          ],
+          "subtopics": [
+            "What is an Index Number?",
+            "The Aggregative Method",
+            "Method of Averaging Relatives"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Index Number",
+              "definition": "A statistical device for measuring relative changes in the magnitude of a group of related variables over time or space, with the base period set at 100.",
+              "si_units": "Index points (Base = 100)"
+            },
+            {
+              "concept": "Laspeyres vs Paasche Price Index",
+              "definition": "Laspeyres uses base-period quantities (q₀) as weights: (ΣP₁q₀ ÷ ΣP₀q₀) × 100; Paasche uses current-period quantities (q₁) as weights: (ΣP₁q₁ ÷ ΣP₀q₁) × 100.",
+              "si_units": "Index points (Base = 100)"
+            }
+          ],
+          "common_misconceptions": [
+            "Reading an index of 138.5 as a ‘138.5% price rise’—the rise above base 100 is (138.5 − 100) = 38.5%.",
+            "Confusing Laspeyres (q₀) with Paasche (q₁)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 1 & Example 2",
+              "problem": "For Commodities A, B, C, D with Base Prices P₀ = [2, 5, 4, 2], Base Quantities q₀ = [10, 12, 20, 15], Current Prices P₁ = [4, 6, 5, 3], Current Quantities q₁ = [5, 10, 15, 10], calculate (a) Simple Aggregative Price Index, (b) Laspeyres Price Index, and (c) Paasche Price Index.",
+              "given": "P₀ = [2, 5, 4, 2]; P₁ = [4, 6, 5, 3]; q₀ = [10, 12, 20, 15]; q₁ = [5, 10, 15, 10].",
+              "formula": "(a) (ΣP₁ ÷ ΣP₀) × 100; (b) (ΣP₁q₀ ÷ ΣP₀q₀) × 100; (c) (ΣP₁q₁ ÷ ΣP₀q₁) × 100",
+              "substitution": "ΣP₀ = 13, ΣP₁ = 18; ΣP₁q₀ = 40 + 72 + 100 + 45 = 257, ΣP₀q₀ = 20 + 60 + 80 + 30 = 190; ΣP₁q₁ = 20 + 60 + 75 + 30 = 185, ΣP₀q₁ = 10 + 50 + 60 + 20 = 140.",
+              "calculation": "(a) Simple = (18 ÷ 13) × 100 = 138.46 ≈ 138.5 (38.5% rise). (b) Laspeyres = (257 ÷ 190) × 100 = 135.26 ≈ 135.3 (35.3% rise). (c) Paasche = (185 ÷ 140) × 100 = 132.14 ≈ 132.1 (32.1% rise).",
+              "finalAnswer": "Simple = 138.5; Laspeyres = 135.3; Paasche = 132.1",
+              "unit": "Index points (Base = 100)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 7.2 showing P₀, q₀, P₁, q₁ and weighted products P₀q₀, P₁q₀, P₀q₁, P₁q₁."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 5,
+              "exact_heading": "Example 3 (Simple & Weighted Average of Price Relatives)",
+              "problem": "For Commodities A, B, C, D with P₀ = [2, 5, 4, 2], P₁ = [4, 6, 5, 3], and percentage Weights W = [40, 30, 20, 10], calculate (a) Simple Average of Price Relatives and (b) Weighted Index of Price Relatives.",
+              "given": "n = 4; Price relatives R = (P₁ ÷ P₀) × 100 = [200, 120, 125, 150]; W = [40, 30, 20, 10]; ΣW = 100.",
+              "formula": "(a) P₀₁ = (1 ÷ n) × ΣR; (b) P₀₁ = ΣWR ÷ ΣW",
+              "substitution": "(a) (1 ÷ 4) × (200 + 120 + 125 + 150). (b) [(40 × 200) + (30 × 120) + (20 × 125) + (10 × 150)] ÷ 100.",
+              "calculation": "(a) 595 ÷ 4 = 148.75 ≈ 149 (49% rise). (b) (8000 + 3600 + 2500 + 1500) ÷ 100 = 15,600 ÷ 100 = 156 (56% rise due to high 40% weight on item A whose price doubled).",
+              "finalAnswer": "(a) Unweighted Price Relatives Index = 149; (b) Weighted Price Relatives Index = 156.",
+              "unit": "Index points (Base = 100)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 7.3 with columns Commodity, Weight W, P₀, P₁, Price Relative R, and WR summing to 15,600."
+              }
+            }
+          ],
+          "concept_questions": [
+            "State two reasons why the Simple Aggregative Price Index is of limited practical use.",
+            "Why is base-period expenditure weighting preferred over current-period weighting in practice?",
+            "What is the difference between a Price Index and a Quantity Index?",
+            "Explain what Laspeyre’s index of 135.3 means in terms of base-year expenditure of ₹100."
+          ],
+          "success_criteria": "Student computes Simple Aggregative, Laspeyres, Paasche, and Price Relative indices with accurate percentage interpretations.",
+          "easy_intuition": {
+            "everyday_hook": "Just like your mother checks if the monthly kitchen grocery bill has gone up compared to last year by tracking atta, dal, and oil prices together, economists use Index Numbers as a single economic thermometer for the whole nation. If the index reads 120, it tells you prices are on average 20% higher than the base year!",
+            "simple_rule_of_thumb": "Base period price is always set to 100, and everything else is measured as a percentage relative to it.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Base Period (= 100) and Current Period",
+              "diagram_title": "Base vs Current Period Index Baseline",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter_and_line",
+              "what_to_make": "A mathematical line plot comparing the base year index value fixed at 100 with rising current period index values over subsequent years.",
+              "what_to_explain": "Notice how the base year horizontal line stays locked firmly at 100 while the current period curve climbs upward showing inflation. Can you guess why we always lock the denominator at 100 for the base year...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Comparing your height today against your height on your 10th birthday which is treated as your permanent base 100.",
+              "interactive_math_formula": "100 + 5*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  80,
+                  140
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      5,
+                      100
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "base period index numbers graph",
+              "search_video_query": "introduction to index numbers base year"
+            },
+            {
+              "concept_title": "Simple Aggregative Price Index & Its Limitations",
+              "diagram_title": "Simple Aggregative Price Index Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Sum of Current Prices ΣP₁\"] -->|Divided By| B[\"Sum of Base Prices ΣP₀\"]\n  B -->|Multiplied By 100| C[\"Simple Aggregative Index P₀₁\"]\n  C -.-> D[\"Limitation: Heavily biased by high unit items like gold vs salt\"]",
+              "what_to_explain": "We sum up all item prices today and divide by their sum in the base year, multiplying by 100. Why does a high-priced commodity like luxury cars completely distort this simple sum compared to a packet of salt...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Adding up the price of a Mercedes and a packet of milk to calculate your daily grocery inflation.",
+              "search_image_query": "simple aggregative price index formula",
+              "search_video_query": "limitations of simple aggregative index number"
+            },
+            {
+              "concept_title": "Laspeyres (q₀) vs Paasche (q₁) Price Indices",
+              "diagram_title": "Laspeyres versus Paasche Weighting Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "A structured table comparing Laspeyres and Paasche index formulas, weight types used, upward bias tendencies, and data requirements.",
+              "what_to_explain": "We contrast Laspeyres using fixed base quantities versus Paasche using current running quantities. Which index tends to overstate inflation because consumers switch away from expensive goods...?",
+              "timing_and_cue": "Step 3 (Comparison): Display side-by-side after formula derivation",
+              "easy_analogy": "Using your last year's shopping cart list versus your exact trolley loaded up at the supermarket checkout counter today.",
+              "search_image_query": "laspeyres and paasche index difference table",
+              "search_video_query": "laspeyres vs paasche index numbers economics"
+            },
+            {
+              "concept_title": "Simple & Weighted Average of Price Relatives",
+              "diagram_title": "Price Relatives Calculation Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Compute Price Relative R = (P₁ / P₀) × 100\" as R1\n  state \"Assign Expenditure Weight W\" as R2\n  state \"Calculate Sum of WR / Sum of W\" as R3\n  [*] --> R1\n  R1 --> R2\n  R2 --> R3\n  R3 --> [*]",
+              "what_to_explain": "We first find individual price relatives for every item and then weight them by their budget importance share. How does converting every price change into a percentage relative solve the unit-bias problem of aggregative indices...?",
+              "timing_and_cue": "Step 2 (Mechanism): Walk through sequence during calculation",
+              "easy_analogy": "Calculating your percentage marks in each subject before giving more weightage to math than drawing.",
+              "search_image_query": "weighted average of price relatives formula",
+              "search_video_query": "price relatives index number calculation"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "4. Some Important Index Numbers (CPI, WPI, IIP, HDI, Sensex)",
+          "description": "Different economic sectors require tailored index numbers: CPI tracks retail cost of living for specific consumer groups, WPI tracks bulk wholesale goods prices, IIP tracks physical industrial production, and Sensex tracks 30 leading stocks on the Bombay Stock Exchange.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Consumer Price Index (CPI / Cost of Living Index) & Weighted Relatives",
+            "Wholesale Price Index (WPI: Primary, Fuel & Power, Manufactured Products)",
+            "Index of Industrial Production (IIP: Mining, Manufacturing, Electricity & 8 Core Industries)",
+            "Sensex (BSE 30-Stock Benchmark, Base 1978–79)"
+          ],
+          "subtopics": [
+            "Consumer Price Index (CPI)",
+            "Wholesale Price Index (WPI)",
+            "Index of Industrial Production (IIP)",
+            "Sensex and Human Development Index"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Consumer Price Index (CPI)",
+              "definition": "Also called the Cost of Living Index, it measures the average change in retail prices paid by a specific class of consumers for a fixed basket of goods and services.",
+              "si_units": "Index points (Base = 100)"
+            },
+            {
+              "concept": "Index of Industrial Production (IIP)",
+              "definition": "A weighted quantity index measuring changes in physical output volume across Mining (14.4%), Manufacturing (77.6%), and Electricity (8.0%).",
+              "si_units": "Index points (Base = 100)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking WPI covers services—WPI includes physical goods only, whereas CPI includes services like rent, education, and medical care.",
+            "Assuming a single CPI applies equally to rural labourers and urban executives."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 7 Q.14 & Q.18",
+              "problem": "Q.14: Compute the weighted cost of living index for 2005 (base 1980) given Weights W = [75, 10, 5, 6, 4], P₁₉₈₀ = [100, 20, 15, 30, 35], P₂₀₀₅ = [200, 25, 20, 40, 65]. Q.18: CPI for June 2005 was 125; Food index was 120 and other items 135. Find the percentage weight given to food.",
+              "given": "Q.14: ΣW = 100; Price relatives R = (P₂₀₀₅ ÷ P₁₉₈₀) × 100. Q.18: CPI = 125, R_food = 120, R_other = 135, let W_food = w and W_other = 100 − w.",
+              "formula": "CPI = ΣWR ÷ ΣW",
+              "substitution": "Q.14: R = [200, 125, 133.33, 133.33, 185.71]; WR = [15000, 1250, 666.67, 800, 742.86]. Q.18: 125 = [120w + 135(100 − w)] ÷ 100.",
+              "calculation": "Q.14: ΣWR = 18,459.53 → CPI = 18,459.53 ÷ 100 = 184.60 (cost of living rose 84.60%). Q.18: 12500 = 120w + 13500 − 135w → 15w = 1000 → w = 66.67%.",
+              "finalAnswer": "Q.14: Cost of Living Index = 184.60; Q.18: Food weight = 66.67%.",
+              "unit": "Index points / %",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "CPI calculation table with columns Item, W, P₀, P₁, R, WR summing to 18,459.53."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 7 Q.19 & Q.22",
+              "problem": "Q.19: Middle-class family budget weights: Food 35%, Fuel 10%, Clothing 20%, Rent 15%, Misc. 20%; Prices in 1995 = [1400, 200, 500, 200, 250] and in 2004 = [1500, 250, 750, 300, 400]. Find Cost of Living Index for 2004. Q.22: Compute weighted average GST rate for family expenses: 0% slab = ₹2,000, 5% slab = ₹200, 12% slab = ₹100, 18% slab = ₹200, 28% slab = ₹1,000.",
+              "given": "Q.19: W = [35, 10, 20, 15, 20], ΣW = 100. Q.22: Total expenditure Σw = ₹3,500.",
+              "formula": "Q.19: CPI = ΣWR ÷ ΣW; Q.22: Weighted Average GST = Σwx ÷ Σw",
+              "substitution": "Q.19: R = [107.14, 125.00, 150.00, 150.00, 160.00]; WR = [3750, 1250, 3000, 2250, 3200]. Q.22: wx = (2000 × 0) + (200 × 5) + (100 × 12) + (200 × 18) + (1000 × 28).",
+              "calculation": "Q.19: ΣWR = 3750 + 1250 + 3000 + 2250 + 3200 = 13,450 → CPI = 13,450 ÷ 100 = 134.50 (cost of living rose 34.5%). Q.22: Σwx = 0 + 1000 + 1200 + 3600 + 28000 = 33,800 → Mean GST = 33,800 ÷ 3,500 = 9.66%.",
+              "finalAnswer": "Q.19: Cost of Living Index = 134.50; Q.22: Average GST rate = 9.66%.",
+              "unit": "Index points / %",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two weighted average computation tables for Exercise Q.19 (CPI = 134.50) and Q.22 (Mean GST = 9.66%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Compare CPI and WPI on three key parameters (stage of pricing, inclusion of services, consumer reference group).",
+            "Name the Eight Core Industries in IIP and state their combined weight (40.27%).",
+            "Why can’t the CPI for urban non-manual employees represent the cost of living of the President of India?",
+            "What does a rising Sensex signal about investor expectations?",
+            "In Exercise 7 Q.15 (IIP 1996–97: 130.8 vs 2003–04: 189.0), which industrial sector grew fastest?"
+          ],
+          "success_criteria": "Student computes CPI via weighted price relatives and contrasts CPI, WPI, IIP, and Sensex.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a cricket team tracks the Run Rate differently in Powerplay overs versus Death overs, the Indian economy uses specialized scoreboards: the Consumer Price Index (CPI) for aam aadmi household shopping, and the Wholesale Price Index (WPI) for big factory bulk deals!",
+            "simple_rule_of_thumb": "CPI tracks what families buy at retail shops; WPI tracks what factories buy in wholesale mandis.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Consumer Price Index (CPI / Cost of Living Index) & Weighted Relatives",
+              "diagram_title": "Consumer Price Index Sector Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title CPI Basket Weights\n  \"Food and Beverages\" : 46\n  \"Housing\" : 10\n  \"Fuel and Light\" : 7\n  \"Clothing and Footwear\" : 6\n  \"Miscellaneous\" : 31",
+              "what_to_explain": "Look at how food and beverages dominate the Indian CPI basket with nearly half the total weight. Can you see why a spike in vegetable prices hits the middle-class family cost of living index harder than a hike in luxury goods...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display pie chart before discussing retail inflation",
+              "easy_analogy": "Your monthly pocket money allocation split between canteen snacks, notebooks, travel, and savings.",
+              "search_image_query": "consumer price index cpi basket weights india",
+              "search_video_query": "consumer price index cpi calculation economics class 11"
+            },
+            {
+              "concept_title": "Wholesale Price Index (WPI: Primary, Fuel & Power, Manufactured Products)",
+              "diagram_title": "WPI Three Major Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((WPI India))\n    Primary Articles\n      Food Articles\n      Non-Food Articles\n      Minerals\n    Fuel and Power\n      Coal\n      Petrol\n      Diesel\n    Manufactured Products\n      Textiles\n      Metals\n      Chemicals",
+              "what_to_explain": "WPI is categorized into three major pillars representing bulk business transactions across Indian mandis and factories. Why does WPI exclude service sector transactions like IT or banking unlike CPI...?",
+              "timing_and_cue": "Step 2 (Classification): Expand mindmap branches during discussion",
+              "easy_analogy": "Azadpur wholesale mandi supplying truckloads of tomatoes to local neighborhood sabziwalas.",
+              "search_image_query": "wholesale price index wpi components india",
+              "search_video_query": "difference between cpi and wpi economics"
+            },
+            {
+              "concept_title": "Index of Industrial Production (IIP: Mining, Manufacturing, Electricity & 8 Core Industries)",
+              "diagram_title": "IIP Core Industrial Sectors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"IIP Index\"] --> B[\"Mining\"]\n  A --> C[\"Manufacturing\"]\n  A --> D[\"Electricity\"]\n  C --> E[\"8 Core Industries e.g. Steel, Coal, Cement\"]",
+              "what_to_explain": "IIP measures physical volume growth of factory and industrial output across key sectors. How does IIP serve as a reliable barometer of overall economic manufacturing health before official GDP quarterly numbers arrive...?",
+              "timing_and_cue": "Step 2 (Mechanism): Walk through flowchart blocks",
+              "easy_analogy": "Checking how many steel plates and cement bags your local factory produced this month compared to last year.",
+              "search_image_query": "index of industrial production iip india",
+              "search_video_query": "index of industrial production iip explained"
+            },
+            {
+              "concept_title": "Sensex (BSE 30-Stock Benchmark, Base 1978–79)",
+              "diagram_title": "Sensex 30 Stock Market Pulse",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter_and_line",
+              "what_to_make": "A mathematical time-series plot showing Sensex points growth from its base year 1978-79 baseline up to modern multi-thousand index levels.",
+              "what_to_explain": "This trendline captures the aggregate stock price movement of 30 financially robust companies listed on the Bombay Stock Exchange. Why is Sensex considered a sensitive market barometer of investor confidence and corporate earnings...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show stock market growth curve",
+              "easy_analogy": "Tracking the overall performance score of the top 11 batsmen in Indian cricket rather than just focusing on one player.",
+              "interactive_math_formula": "100 * Math.pow(1.15, x)",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  80,
+                  250
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      5,
+                      201
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "bse sensex graph historical base year",
+              "search_video_query": "what is sensex and how is it calculated"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "5. Issues in Construction & 6. Uses of Index Numbers in Economics",
+          "description": "Constructing reliable index numbers requires defining the purpose, picking a representative basket, choosing a normal base year not too far in the past, and selecting the right formula. Economists use indices to measure inflation, calculate real wages, and deflate nominal aggregates.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Desirable Properties of a Base Year (Normal, Recent, Periodically Updated)",
+            "Five Key Issues in Index Construction",
+            "Inflation Rate Formula & Purchasing Power of Money",
+            "Real Wage & Dearness Allowance Adjustment"
+          ],
+          "subtopics": [
+            "Issues in the Construction of an Index Number",
+            "Index Number in Economics (Inflation, Purchasing Power, Real Wage)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Real Wage & Purchasing Power of Money",
+              "definition": "Purchasing Power of Money = 100 ÷ Cost of Living Index; Real Wage = (Money Wage ÷ Cost of Living Index) × 100.",
+              "si_units": "₹ (constant base-year purchasing power)"
+            }
+          ],
+          "common_misconceptions": [
+            "Choosing a war, drought, or pandemic year as the base period—the base year must be economically normal.",
+            "Comparing two index series with different base years directly without rebasing (Exercise 7 Q.21)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Section 6 Worked Example (Purchasing Power & Real Wage)",
+              "problem": "If CPI (1982 = 100) is 526 in January 2005 and a worker earns ₹10,000 per month, find (a) purchasing power of ₹1 relative to 1982, (b) his real wage, and (c) the salary needed to maintain a 1982 salary of ₹3,000.",
+              "given": "Base CPI (1982) = 100; Current CPI (Jan 2005) = 526; Current Money Wage = ₹10,000; Base Wage = ₹3,000.",
+              "formula": "(a) Purchasing Power = 100 ÷ CPI; (b) Real Wage = (Money Wage ÷ CPI) × 100; (c) Required Wage = Base Wage × (CPI ÷ 100)",
+              "substitution": "(a) 100 ÷ 526; (b) (10,000 ÷ 526) × 100; (c) 3,000 × (526 ÷ 100).",
+              "calculation": "(a) ₹100 ÷ 526 = ₹0.19 (19 paise of 1982). (b) ₹10,000 × (100 ÷ 526) = ₹1,901.14 ≈ ₹1,901. (c) ₹3,000 × 5.26 = ₹15,780.",
+              "finalAnswer": "(a) ₹0.19 (19 paise); (b) Real Wage = ₹1,901; (c) Required Salary = ₹15,780.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart linking CPI = 526 to Purchasing Power (₹0.19), Real Wage (₹1,901), and Inflation-Adjusted Salary (₹15,780)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 7 Q.17 & Q.21",
+              "problem": "Q.17: If the salary of a person in the base year is ₹4,000 per annum and current year salary is ₹6,000, by how much should his salary be raised to maintain the same standard of living if CPI is 400? Q.21: Given CPI-IW (1982 = 100), CPI-AL (1986–87 = 100), and WPI (1993–94 = 100) from 1995–96 to 2003–04, comment on their trends and comparability.",
+              "given": "Q.17: Base salary = ₹4,000, Current salary = ₹6,000, Base CPI = 100, Current CPI = 400. Q.21: Three indices with different base years and baskets.",
+              "formula": "Required Current Salary = Base Salary × (Current CPI ÷ Base CPI); Salary Raise = Required Salary − Actual Current Salary",
+              "substitution": "Q.17: Required Salary = 4,000 × (400 ÷ 100).",
+              "calculation": "Q.17: Required Salary = 4,000 × 4 = ₹16,000 per annum. Since current salary is ₹6,000, required raise = 16,000 − 6,000 = ₹10,000 per annum. Q.21: (i) All three indices show a continuous upward inflationary trend from 1995–96 to 2003–04; (ii) They are NOT directly comparable because they have different base years (1982, 1986–87, 1993–94) and cover different commodity baskets.",
+              "finalAnswer": "Q.17: Raise required = ₹10,000 per annum (to reach ₹16,000); Q.21: All rise steadily, but are not directly comparable due to differing base periods and baskets.",
+              "unit": "₹ per annum",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table showing Base Salary (₹4,000), Actual Salary (₹6,000), CPI-Adjusted Salary (₹16,000), and Shortfall (₹10,000)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why must the base year of CPI and WPI be revised periodically?",
+            "How is the weekly inflation rate calculated from WPI values Xₜ and Xₜ₋₁?",
+            "In Exercise 7 Q.21, why are CPI-IW (base 1982), CPI-AL (base 1986–87), and WPI (base 1993–94) not directly comparable?",
+            "State four policy uses of index numbers in economics.",
+            "What happens to the purchasing power of money during rapid inflation?"
+          ],
+          "success_criteria": "Student calculates real wages, purchasing power, and inflation rates, and explains base-year selection criteria.",
+          "easy_intuition": {
+            "everyday_hook": "Just like checking if your pocket money raise actually lets you buy more samosas after accounting for shop price hikes, economists use deflating and purchasing power formulas to find your true real standard of living!",
+            "simple_rule_of_thumb": "Real Value equals Nominal Value divided by the Price Index multiplied by 100.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Desirable Properties of a Base Year (Normal, Recent, Periodically Updated)",
+              "diagram_title": "Ideal Base Year Selection Criteria",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Base Year Qualities))\n    Normal Year\n      No Wars\n      No Famines\n      No Pandemics\n    Recent Past\n      Reflects Modern Taste\n      Current Technology\n    Periodic Revision\n      Updated Basket\n      Accurate Weights",
+              "what_to_explain": "A proper base year must be free from abnormal economic shocks like droughts or sudden wars and should not be too ancient. What happens to index accuracy if we keep using a base year from 50 years ago when smartphones didn't even exist...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Mindmap review of base year criteria",
+              "easy_analogy": "Choosing a normal school academic year without lockdowns or illnesses as your baseline for scoring marks.",
+              "search_image_query": "characteristics of a good base year index number",
+              "search_video_query": "issues in construction of index numbers"
+            },
+            {
+              "concept_title": "Five Key Issues in Index Construction",
+              "diagram_title": "Five Practical Index Construction Hurdles",
+              "preferred_tool": "draw_table",
+              "diagram_type": "matrix_table",
+              "what_to_make": "A table outlining the five major construction hurdles: Purpose definition, Item selection, Base period choice, Formula selection, and Source of data collection with practical examples.",
+              "what_to_explain": "We examine the practical hurdles statisticians face when designing reliable economic indices. Which of these five challenges do you think causes the maximum statistical error in developing economies...?",
+              "timing_and_cue": "Step 2 (Mechanism): Step through table rows systematically",
+              "easy_analogy": "Deciding the guest list, menu items, venue, and budget before planning a wedding reception.",
+              "search_image_query": "problems in construction of index numbers economics",
+              "search_video_query": "main problems in constructing index numbers"
+            },
+            {
+              "concept_title": "Inflation Rate Formula & Purchasing Power of Money",
+              "diagram_title": "Purchasing Power Inverse Relationship",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve_plot",
+              "what_to_make": "A mathematical downward sloping curve plotting Purchasing Power (100 / Price Index) against rising Price Index values.",
+              "what_to_explain": "Notice how purchasing power drops sharply in a convex curve as the price index climbs higher during inflation. If the price index doubles to 200, what happens immediately to the purchasing power of your Rupee note...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Graph curve highlighting inverse relationship",
+              "easy_analogy": "As the price of petrol goes up, the exact same 100 rupee note gets you fewer and fewer liters of fuel.",
+              "interactive_math_formula": "100 / (1 + 0.2*x)",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  120
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      100
+                    ],
+                    "to": [
+                      5,
+                      50
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "purchasing power of money and price index graph",
+              "search_video_query": "inflation rate and purchasing power formula economics"
+            },
+            {
+              "concept_title": "Real Wage & Dearness Allowance Adjustment",
+              "diagram_title": "Nominal versus Real Wage Adjustment Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nominal Wage Received\"] -->|Divided By Price Index P₀₁| B[\"Multiplied By 100\"]\n  B --> C[\"Real Wage Purchasing Power\"]\n  C -.-> D[\"Used to calculate Dearness Allowance DA compensation\"]",
+              "what_to_explain": "We deflate the money wage using the price index to uncover whether workers can actually buy more goods than before. Why do government employees receive Dearness Allowance (DA) linked directly to CPI inflation updates...?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude with real wage adjustment calculation",
+              "easy_analogy": "Getting a salary hike from Rs 10,000 to Rs 15,000, but realizing shop prices doubled so you can actually buy less!",
+              "search_image_query": "real wage formula deflating nominal wage index number",
+              "search_video_query": "deflating nominal wages using index numbers"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

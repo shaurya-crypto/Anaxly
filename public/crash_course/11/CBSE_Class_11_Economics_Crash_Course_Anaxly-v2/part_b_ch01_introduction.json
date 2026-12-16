@@ -1,0 +1,487 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Introductory Microeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Introduction",
+      "session_count": 2,
+      "ncert_pdf_filename": "leec201.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-27",
+          "2027-01-28"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Central Problems of an Economy",
+          "Production Possibility Frontier (PPF)",
+          "Opportunity Cost & Marginal Opportunity Cost",
+          "Centrally Planned vs Market vs Mixed Economy",
+          "Positive vs Normative Economics",
+          "Microeconomics vs Macroeconomics"
+        ],
+        "summary_60s": [
+          "Scarcity of resources relative to unlimited human wants creates three central economic problems: What to produce (and in what quantities), How to produce (labour- vs capital-intensive technique), and For whom to produce (distribution of income and output).",
+          "Production Possibility Frontier (PPF) shows all maximum combinations of two goods an economy can produce with given resources and technology when fully and efficiently employed.",
+          "Points ON the PPF indicate full and efficient resource utilisation; points STRICTLY BELOW the PPF indicate underemployment or inefficient/wasteful resource use; points ABOVE the PPF are unattainable.",
+          "Opportunity Cost is the value of the next-best alternative forgone when making a choice (also called economic cost).",
+          "Positive economics studies ‘what is / how economic mechanisms function’ (fact-based, testable), whereas Normative economics evaluates ‘what ought to be / whether outcomes are desirable’ (value judgments).",
+          "Microeconomics studies individual decision-making units (consumers, firms, single commodity markets), whereas Macroeconomics studies economy-wide aggregates (national income, total employment, general price level)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What does a point lying strictly inside (below) the Production Possibility Frontier represent?",
+            "answer": "It represents a combination produced when all or some resources of the economy are either underemployed or utilised in an inefficient/wasteful manner.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m underemployment of resources",
+              "0.5m inefficient/wasteful utilisation"
+            ]
+          },
+          {
+            "question": "Classify as Positive or Normative statement: ‘India should raise minimum wages to reduce income inequality.’",
+            "answer": "Normative economic statement, because it expresses a value judgment about what ought to be done rather than testing an objective fact.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Normative statement",
+              "0.5m value judgment / ‘ought to be’"
+            ]
+          },
+          {
+            "question": "What is the ‘Invisible Hand’ or coordinating mechanism in a market economy?",
+            "answer": "The price mechanism (mutually agreed market prices), which transmits signals of scarcity and demand between buyers and sellers.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m price signals / price mechanism"
+            ]
+          },
+          {
+            "question": "Identify whether studying ‘Aggregate price level and inflation in India’ belongs to Microeconomics or Macroeconomics.",
+            "answer": "Macroeconomics, because it analyses an economy-wide aggregate measure rather than an individual commodity market.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Macroeconomics",
+              "0.5m economy-wide aggregate"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Class 11 Economics -  Introduction))\n    -  - icon(fa fa-university)\n    Introduction to Economics\n      -  - icon(fa fa-book)\n      Module 1 - Central Problems & PPF\n        -  - icon(fa fa-chart-line)\n        Scarcity & 3 Central Problems\n        PPF & Opportunity Cost\n      Module 2 - Economic Organisation & Analysis\n        -  - icon(fa fa-sitemap)\n        Economic Systems (Planned, Market, Mixed)\n        Positive vs Normative Economics\n        Micro vs Macroeconomics"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1.1 A Simple Economy & 1.2 Central Problems of an Economy (PPF & Opportunity Cost)",
+          "description": "Every economy must allocate scarce resources among competing uses and distribute output among its members. The Production Possibility Frontier visually captures scarcity, full employment, inefficiency, and opportunity cost.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Scarcity and the Three Central Problems (What, How, For Whom)",
+            "Production Possibility Set vs Production Possibility Frontier (PPF)",
+            "Points On, Below, and Above the PPF",
+            "Opportunity Cost (Economic Cost) & Concave PPF Shape"
+          ],
+          "subtopics": [
+            "1.1 A Simple Economy",
+            "1.2 Central Problems of an Economy",
+            "Production Possibility Frontier",
+            "Opportunity Cost"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Production Possibility Frontier (PPF)",
+              "definition": "The curve showing all combinations of two goods that an economy can produce when its given stock of resources and technological knowledge are fully and efficiently utilised.",
+              "si_units": "Physical units of output"
+            },
+            {
+              "concept": "Opportunity Cost",
+              "definition": "The cost of having a little more of one good in terms of the amount of the other good that has to be forgone (the gain forgone from the next-best alternative).",
+              "si_units": "Units of forgone good or ₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking points inside the PPF are impossible—they ARE attainable, but reflect unemployment or inefficient resource use.",
+            "Defining opportunity cost as the sum of ALL alternatives forgone rather than ONLY the next-best alternative forgone."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 1 (Table 1.1: Corn and Cotton PPF)",
+              "problem": "Consider an economy producing Corn and Cotton with full resource utilisation: Possibility A (0 Corn, 10 Cotton), B (1 Corn, 9 Cotton), C (2 Corn, 7 Cotton), D (3 Corn, 4 Cotton), E (4 Corn, 0 Cotton). Compute the opportunity cost of each additional unit of Corn and explain the shape of the PPF.",
+              "given": "Combinations: A(0, 10), B(1, 9), C(2, 7), D(3, 4), E(4, 0).",
+              "formula": "Marginal Opportunity Cost (MOC) of Corn = ΔCotton Sacrificed ÷ ΔCorn Gained",
+              "substitution": "A → B: (10 − 9) ÷ (1 − 0); B → C: (9 − 7) ÷ (2 − 1); C → D: (7 − 4) ÷ (3 − 2); D → E: (4 − 0) ÷ (4 − 3).",
+              "calculation": "A → B: 1 unit of cotton; B → C: 2 units of cotton; C → D: 3 units of cotton; D → E: 4 units of cotton. Because Marginal Opportunity Cost rises (1, 2, 3, 4), the PPF is downward-sloping and concave to the origin.",
+              "finalAnswer": "Opportunity costs of 1st, 2nd, 3rd, and 4th units of Corn are 1, 2, 3, and 4 units of Cotton respectively; PPF is concave to the origin.",
+              "unit": "units of cotton per unit of corn",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    5
+                  ],
+                  "range": [
+                    0,
+                    11
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 10,
+                      "label": "(0, 10)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 9,
+                      "label": "(1, 9)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 7,
+                      "label": "(2, 7)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 4,
+                      "label": "(3, 4)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 0,
+                      "label": "(4, 0)"
+                    }
+                  ],
+                  "segments": [
+                    [
+                      [
+                        0,
+                        10
+                      ],
+                      [
+                        1,
+                        9
+                      ]
+                    ],
+                    [
+                      [
+                        1,
+                        9
+                      ],
+                      [
+                        2,
+                        7
+                      ]
+                    ],
+                    [
+                      [
+                        2,
+                        7
+                      ],
+                      [
+                        3,
+                        4
+                      ]
+                    ],
+                    [
+                      [
+                        3,
+                        4
+                      ],
+                      [
+                        4,
+                        0
+                      ]
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Concave PPF curve through A(0,10), B(1,9), C(2,7), D(3,4), E(4,0) with Corn on X-axis and Cotton on Y-axis."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Exercise 1 Q.1, Q.2 & Q.3",
+              "problem": "Q.1: Discuss the central problems of an economy. Q.2: What do you mean by the production possibilities of an economy? Q.3: What is a production possibility frontier?",
+              "given": "Scarce resources with competing uses and fixed technological knowledge.",
+              "formula": "Central Problems = Resource Allocation (What + How) + Output Distribution (For Whom)",
+              "substitution": "(1) What is produced and in what quantities (food vs clothing, consumption vs investment goods); (2) How are these goods produced (labour-intensive vs machine-intensive technique); (3) For whom are these goods produced (equitable distribution vs purchasing power).",
+              "calculation": "Production possibilities (production possibility set) = collection of ALL combinations of goods producible from given resources and technology (both on and inside the frontier); PPF = boundary curve showing MAXIMUM combinations when resources are fully and efficiently utilised.",
+              "finalAnswer": "Three central problems are What, How, and For Whom to produce; Production possibility set includes all attainable combinations, while PPF represents maximum full-employment combinations.",
+              "unit": "Conceptual synthesis",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "PPF diagram labelling Point ON curve (Efficient/Full Employment), Point INSIDE curve (Underemployment/Inefficiency), and Point OUTSIDE curve (Unattainable)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does a rightward shift of the PPF occur (e.g., skill training or technological breakthrough)?",
+            "What happens to the PPF during massive unemployment (e.g., a recession) without destruction of capital?",
+            "Why is the PPF downward sloping from left to right?",
+            "Distinguish between ‘How to produce’ and ‘For whom to produce’ with concrete examples.",
+            "Distinguish between Production Possibility Set and Production Possibility Frontier."
+          ],
+          "success_criteria": "Student explains the three central problems, plots a PPF, and computes opportunity cost accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your pocket money for the month! You have limited funds (scarcity) but endless desires for snacks, games, and movie tickets (unlimited wants). You must decide what to buy, how much to buy, and who gets what if you share. This is the core of economics!",
+            "simple_rule_of_thumb": "Resources are scarce, wants are unlimited; economics is about making choices.",
+            "board_flow": "Step 1 Visual (PPF Curve) -> Step 2 Core Rule (Scarcity & Choice) -> Step 3 Example Check (Opportunity Cost of choosing one good over another)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Scarcity and the Three Central Problems (What, How, For Whom)",
+              "diagram_title": "The Three Fundamental Economic Problems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Limited Resources\"] --> B{\"Unlimited Wants\"}\n    B --> C(\"Scarcity\")\n    C --> D(\"Central Economic Problems\")\n    D --> E(\"What to Produce?\")\n    D --> F(\"How to Produce?\")\n    D --> G(\"For Whom to Produce?\")",
+              "what_to_explain": "See how limited resources force us to confront unlimited wants, leading to scarcity? This scarcity then creates the three big questions: What goods and services should we make? How should we make them? And who gets to consume them?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start to introduce the core economic challenge.",
+              "easy_analogy": "Like deciding which vegetables to buy at the mandi with a fixed budget – you can't buy everything!"
+            },
+            {
+              "concept_title": "Production Possibility Set vs Production Possibility Frontier (PPF)",
+              "diagram_title": "Production Possibility Frontier (PPF)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "PPF Curve",
+              "what_to_make": "A graph showing the PPF curve. Label axes 'Wheat' and 'Cloth'. Draw a concave curve. Mark points A (below PPF), B (on PPF), C (above PPF).",
+              "what_to_explain": "This curve shows the maximum combinations of two goods, like wheat and cloth, an economy can produce. Points on the curve mean full resource use; below means inefficiency; above is impossible!",
+              "timing_and_cue": "Step 1 (Visual Hook): Render the curve first to visualize production choices.",
+              "easy_analogy": "Think of a tailor who can make either shirts or trousers with limited cloth. The PPF shows all possible combinations they can stitch.",
+              "interactive_math_formula": "y = sqrt(100 - x^2)",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "Math.sqrt(100 - x*x)",
+                    "color": "blue",
+                    "label": "PPF"
+                  }
+                ],
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "points": [
+                  {
+                    "x": 5,
+                    "y": 86.6,
+                    "label": "B (On PPF)"
+                  },
+                  {
+                    "x": 2,
+                    "y": 50,
+                    "label": "A (Below PPF)"
+                  },
+                  {
+                    "x": 11,
+                    "y": 10,
+                    "label": "C (Above PPF)"
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Points On, Below, and Above the PPF",
+              "diagram_title": "Interpreting Points on the PPF",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "A clear, labeled diagram of a concave PPF curve. Axes are 'Good X' and 'Good Y'. Point P is on the curve, point Q is below, and point R is above. Use distinct colors for each point and arrows indicating resource allocation.",
+              "what_to_explain": "Point P on the curve shows efficient use of all resources. Point Q below it means resources are idle or wasted. Point R above is simply unattainable with current resources and technology!",
+              "timing_and_cue": "Step 1 (Visual Hook): Highlight points P, Q, R after drawing the PPF to explain its meaning.",
+              "easy_analogy": "Imagine a student's study time. On the PPF is studying efficiently for both exams; below is wasting time; above is trying to study more than 24 hours!"
+            },
+            {
+              "concept_title": "Opportunity Cost (Economic Cost) & Concave PPF Shape",
+              "diagram_title": "Opportunity Cost and PPF Concavity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Opportunity Cost Visualization",
+              "what_to_make": "A concave PPF curve with points A, B, C. Show the trade-off: moving from A to B means giving up Y units of Good Y to gain X units of Good X.",
+              "what_to_explain": "Opportunity cost is what you give up to get something else. Notice how the curve is concave? It means as you produce more of one good, you have to give up increasingly larger amounts of the other!",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal the trade-off visually as the concept is explained.",
+              "easy_analogy": "The cost of eating that extra gulab jamun is the delicious samosa you *didn't* eat!",
+              "interactive_math_formula": "OC = ΔY / ΔX",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "Math.sqrt(100 - x*x)",
+                    "color": "red",
+                    "label": "PPF"
+                  }
+                ],
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      95.9
+                    ],
+                    "to": [
+                      4,
+                      91.7
+                    ],
+                    "label": "OC = 2.1 units of Y per unit of X"
+                  },
+                  {
+                    "from": [
+                      6,
+                      80
+                    ],
+                    "to": [
+                      8,
+                      60
+                    ],
+                    "label": "OC = 10 units of Y per unit of X"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "1.3 Organisation of Economic Activities, 1.4 Positive vs Normative & 1.5 Micro vs Macro",
+          "description": "Economies solve central problems through government planning (Centrally Planned Economy), free price signals (Market Economy), or a blend of both (Mixed Economy). Economists further separate objective positive analysis from value-based normative analysis, and individual-level microeconomics from economy-wide macroeconomics.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Centrally Planned Economy vs Market Economy (Price Signals) vs Mixed Economy",
+            "Positive Economic Analysis vs Normative Economic Analysis",
+            "Microeconomics vs Macroeconomics"
+          ],
+          "subtopics": [
+            "1.3.1 The Centrally Planned Economy",
+            "1.3.2 The Market Economy",
+            "1.4 Positive and Normative Economics",
+            "1.5 Microeconomics and Macroeconomics"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Market Economy vs Centrally Planned Economy",
+              "definition": "In a market economy, all economic activities are organised through free interaction of buyers and sellers coordinated by price signals; in a centrally planned economy, the government/central authority plans all major production, exchange, and distribution decisions.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Positive vs Normative Economics",
+              "definition": "Positive economics analyses how different economic mechanisms function in reality (‘what is’), whereas normative economics evaluates whether those mechanisms and outcomes are desirable (‘what ought to be’).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating ‘market’ in economics with a physical bazaar—in economics, a market is any institutional arrangement (physical, phone, or internet) enabling free exchange.",
+            "Thinking study of aggregate inflation belongs to Microeconomics—aggregate price level is a core Macroeconomic topic."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Exercise 1 Q.5, Q.6, Q.7 & Q.8",
+              "problem": "Distinguish between (a) Centrally Planned Economy and Market Economy (Q.5), (b) Positive Economic Analysis and Normative Economic Analysis (Q.6 & Q.7), and (c) Microeconomics and Macroeconomics (Q.8).",
+              "given": "NCERT Sections 1.3, 1.4, and 1.5 comparative frameworks.",
+              "formula": "Comparative Classification across Coordinating Mechanism, Analytical Nature, and Scope",
+              "substitution": "(a) Decision-maker: Central Authority vs Private Individuals; Coordinator: Central Plan vs Price Mechanism; Motive: Social Welfare vs Self-Interest/Profit. (b) Positive: ‘How a mechanism works’ (descriptive/verifiable) vs Normative: ‘Whether outcomes are desirable’ (prescriptive/value-based). (c) Unit: Individual Consumer/Firm vs Whole Economy; Focus: Individual Price & Output vs Aggregate Output, Employment & General Price Level.",
+              "calculation": "Structure clear side-by-side contrasts on 3 distinct bases for full board marks.",
+              "finalAnswer": "Centrally planned economies rely on government directives, while market economies rely on price signals; Positive analysis studies facts whereas Normative evaluates desirability; Microeconomics studies individual markets whereas Macroeconomics studies economy-wide aggregates.",
+              "unit": "Conceptual comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three 3-column comparison tables: (1) Centrally Planned vs Market Economy; (2) Positive vs Normative; (3) Microeconomics vs Macroeconomics."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How do rising prices act as a signal to producers in a market economy?",
+            "Why are almost all modern real-world economies classified as mixed economies?",
+            "Classify into Micro or Macro: (i) price of wheat, (ii) India’s GDP growth rate, (iii) consumer’s demand for mangoes, (iv) national unemployment rate.",
+            "Why does NCERT note that positive and normative issues are closely intertwined?"
+          ],
+          "success_criteria": "Student contrasts economic systems, positive vs normative statements, and micro vs macroeconomics.",
+          "easy_intuition": {
+            "everyday_hook": "Think about how your family decides whether to buy groceries from the local shop (market) or rely on government rations (planned). Economics helps us understand these different systems and how we analyze them – like a detective looking at facts (positive) versus giving advice (normative).",
+            "simple_rule_of_thumb": "Economies organize production and distribution differently; analysis can be factual or value-based, and focus on individuals or the whole nation.",
+            "board_flow": "Step 1 Visual (Table: Planned vs Market vs Mixed) -> Step 2 Core Rule (Analysis Types: Positive/Normative, Micro/Macro) -> Step 3 Example Check (Is 'unemployment is bad' positive or normative?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Centrally Planned Economy vs Market Economy (Price Signals) vs Mixed Economy",
+              "diagram_title": "Types of Economic Systems",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Feature | Centrally Planned Economy | Market Economy | Mixed Economy |\n|---|---|---|---|\n| Decision Making | Government/Central Authority | Individuals & Firms (Price Signals) | Both Government & Market |\n| Resource Ownership | State-owned | Private Ownership | Both Private & State |\n| Key Mechanism | Directives & Quotas | Supply & Demand (Price) | Mix of Directives & Price Signals |\n| Example | Former Soviet Union | USA (largely) | India, UK",
+              "what_to_explain": "Here's how economies differ: In a planned economy, the government decides everything. In a market economy, prices guide decisions. India uses a mixed system, blending both!",
+              "timing_and_cue": "Step 1 (Visual Hook): Present this table upfront to categorize economic systems.",
+              "easy_analogy": "Like choosing between a fixed school timetable (planned), asking friends for movie suggestions (market), or a mix of both for your weekend plans."
+            },
+            {
+              "concept_title": "Positive Economic Analysis vs Normative Economic Analysis",
+              "diagram_title": "Positive vs Normative Economics",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Feature | Positive Economics | Normative Economics |\n|---|---|---|\n| Focus | What *is* or *will be* | What *ought to be* |\n| Basis | Facts, Data, Evidence | Values, Opinions, Judgements |\n| Verifiability | Can be tested/verified | Cannot be tested/verified |\n| Example Statement | 'Inflation rose by 2% last year.' | 'The government *should* control inflation.'",
+              "what_to_explain": "Positive economics describes reality based on facts – like reporting the weather. Normative economics involves value judgments and opinions – like saying it *should* rain today!",
+              "timing_and_cue": "Step 2 (Core Rule): Introduce this distinction after discussing economic systems.",
+              "easy_analogy": "Positive: 'My train is late.' Normative: 'The railway *should* run trains on time!'"
+            },
+            {
+              "concept_title": "Microeconomics vs Macroeconomics",
+              "diagram_title": "Microeconomics vs Macroeconomics",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Feature | Microeconomics | Macroeconomics |\n|---|---|---|\n| Focus | Individual units (households, firms, industries) | Economy as a whole (aggregate) |\n| Key Questions | Consumer behavior, firm output, market prices | National income, unemployment, inflation, economic growth |\n| Example | How does a price change affect a single consumer? | How does a change in interest rates affect the whole economy? |\n| Analogy | Studying a single tree | Studying the entire forest",
+              "what_to_explain": "Microeconomics looks at the small picture – individual choices and markets. Macroeconomics zooms out to see the big picture – the entire economy's performance!",
+              "timing_and_cue": "Step 3 (Example Check): Use this table to clarify the scope of the subject.",
+              "easy_analogy": "Micro is like looking at individual students in a classroom; Macro is like looking at the entire school's performance."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

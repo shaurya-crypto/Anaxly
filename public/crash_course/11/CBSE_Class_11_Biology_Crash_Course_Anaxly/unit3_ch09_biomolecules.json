@@ -1,0 +1,577 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 9,
+      "chapter_title": "Biomolecules",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo109.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-26",
+          "2027-01-27",
+          "2027-01-28"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Acid-Soluble Pool vs Acid-Insoluble Biomacromolecules",
+          "Amino Acids (Zwitterion), Lipids & Primary/Secondary Metabolites",
+          "Proteins (Primary, Secondary, Tertiary & Quaternary Structure)",
+          "Polysaccharides (Starch, Glycogen, Cellulose, Inulin, Chitin) & Nucleic Acids",
+          "Enzymes: Activation Energy, Action Cycle, Factors, 6 Classes & Co-Factors"
+        ],
+        "summary_60s": [
+          "Grinding living tissue in trichloroacetic acid (Cl₃CCOOH) separates the acid-soluble filtrate (micromolecules: 18–800 Da) from the acid-insoluble retentate (biomacromolecules > 10,000 Da: proteins, polysaccharides, nucleic acids, PLUS membrane lipids whose vesicles stay in the insoluble fraction despite MW < 800 Da).",
+          "Primary metabolites (amino acids, sugars, fatty acids, nitrogenous bases) have identifiable physiological roles; Secondary metabolites (alkaloids, flavonoids, rubber, essential oils, antibiotics, pigments) serve ecological/human uses.",
+          "Proteins are heteropolymers of 20 amino acids; Collagen is the most abundant protein in the animal world and RuBisCO is the most abundant protein in the whole biosphere. Protein structure levels: Primary (linear sequence; N-terminal left, C-terminal right), Secondary (α-helix, β-pleated sheet), Tertiary (3D hollow woollen-ball fold essential for enzyme activity), Quaternary (multiple subunits, e.g., adult human haemoglobin: 2α + 2β).",
+          "Polysaccharides: Starch (helical secondary structure traps I₂ giving blue colour), Cellulose (unbranched β-glucose polymer, no helices, does not hold I₂), Glycogen (animal branched reserve, right end reducing, left end non-reducing), Inulin (polymer of fructose), Chitin (exoskeleton of arthropods).",
+          "Nucleic acids (DNA & RNA) are polymers of nucleotides (nitrogenous base + pentose sugar + phosphate). Ribozymes are catalytic RNAs.",
+          "Enzymes lower activation energy without altering ΔG; follow E + S ⇌ ES → EP → E + P; affected by temperature, pH, substrate concentration (V_max and K_m), and competitive inhibitors (e.g., malonate inhibiting succinate dehydrogenase). Six enzyme classes (EC): Oxidoreductases, Transferases, Hydrolases, Lyases, Isomerases, Ligases. Co-factors: Prosthetic groups (tightly bound organic, e.g., haem in peroxidase/catalase), Co-enzymes (transient organic vitamins, e.g., NAD, NADP), and Metal ions (e.g., Zn²⁺ for carboxypeptidase)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the most abundant protein in (i) the animal world and (ii) the whole of the biosphere.",
+            "answer": "(i) Collagen (animal world); (ii) Ribulose bisphosphate Carboxylase-Oxygenase / RuBisCO (whole biosphere).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Collagen",
+              "0.5m RuBisCO"
+            ]
+          },
+          {
+            "question": "Why are Lipids found in the acid-insoluble fraction even though their molecular weights do not exceed 800 Da?",
+            "answer": "Because lipids are arranged into cell membranes and other membrane structures which, upon grinding, break into water-insoluble vesicles that remain in the acid-insoluble macromolecular fraction.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m water-insoluble membrane vesicles",
+              "0.5m MW < 800 Da noted"
+            ]
+          },
+          {
+            "question": "Why does Starch give a blue colour with Iodine (I₂) whereas Cellulose does not?",
+            "answer": "Starch forms helical secondary structures capable of holding I₂ molecules inside the helices, whereas cellulose does not contain complex helices and therefore cannot trap I₂.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m starch has helical secondary structure",
+              "0.5m cellulose lacks complex helices"
+            ]
+          },
+          {
+            "question": "Give an example of competitive enzyme inhibition mentioned in NCERT.",
+            "answer": "Inhibition of succinic dehydrogenase by malonate, which closely resembles the substrate succinate in structure.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m malonate inhibiting succinic dehydrogenase",
+              "0.5m structural resemblance to succinate"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Biomolecules\n    2.1 Chemical Analysis & Metabolites\n      2.1.1 Acid-Soluble vs Acid-Insoluble Pools\n      2.1.2 Primary vs Secondary Metabolites\n      2.1.3 Amino Acids & Zwitterions\n      2.1.4 Lipids & Triglycerides\n    2.2 Biomacromolecules\n      2.2.1 Proteins (Structure & Function)\n      2.2.2 Polysaccharides (Storage & Structural)\n      2.2.3 Nucleic Acids (DNA & RNA)\n    2.3 Enzymes\n      2.3.1 Catalysis & Activation Energy\n      2.3.2 Enzyme Action Cycle\n      2.3.3 Factors Affecting Activity\n      2.3.4 Enzyme Classes & Co-factors"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "9.1 Chemical Analysis, 9.2 Primary & Secondary Metabolites & 9.3 Biomacromolecules",
+          "description": "Chemical analysis of living tissue using trichloroacetic acid separates small cytosolic micromolecules from large acid-insoluble biomacromolecules. Understanding amino acid zwitterions, glycerol-fatty acid lipids, and primary versus secondary metabolites builds the molecular foundation of cell biology.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Acid-Soluble Pool (18–800 Da) vs Acid-Insoluble Pool (> 10,000 Da) & Ash Analysis",
+            "Amino Acids (Alanine, Glycine, Serine) & Zwitterionic Form",
+            "Lipids (Fatty Acids: Palmitic 16C, Arachidonic 20C; Triglycerides; Lecithin Phospholipid)",
+            "Primary vs Secondary Metabolites (Table 9.3)"
+          ],
+          "subtopics": [
+            "9.1 How to Analyse Chemical Composition?",
+            "9.2 Primary and Secondary Metabolites",
+            "9.3 Biomacromolecules"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Biomacromolecules",
+              "definition": "Organic compounds found in the acid-insoluble fraction with molecular weights generally in the range of ten thousand daltons and above (proteins, nucleic acids, polysaccharides), along with membrane lipids.",
+              "si_units": "Daltons (Da)"
+            },
+            {
+              "concept": "Zwitterion",
+              "definition": "The dipolar ionic form of an amino acid carrying both a positively charged −NH₃⁺ group and a negatively charged −COO⁻ group at a specific pH.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Calling lipids true macromolecules—lipids have molecular weights under 800 Da and are NOT strictly polymers, yet appear in the acid-insoluble fraction due to insoluble membrane vesicles.",
+            "Confusing a nucleoside (nitrogenous base + sugar, e.g., adenosine) with a nucleotide (nitrogenous base + sugar + phosphate, e.g., adenylic acid)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 9 Q.1, Q.5 & Q.7",
+              "problem": "Q.1: What are macromolecules? Give examples. Q.5: Explain the composition of a triglyceride. Q.7: Describe the structure of the amino acid alanine.",
+              "given": "NCERT Sections 9.1 and 9.3 (Table 9.4 average cell composition).",
+              "formula": "Triglyceride = 1 Glycerol (Trihydroxypropane) + 3 Fatty Acids (Esterified)",
+              "substitution": "Q.5: Glycerol is trihydroxypropane (CH₂OH–CHOH–CH₂OH); when three fatty acid molecules (R–COOH) esterify with its three −OH groups, a triglyceride is formed (classified as fats if higher melting point, oils if lower melting point like gingelly oil). Q.7: Alanine has central α-carbon bonded to −H, −NH₂, −COOH, and R-group = −CH₃ (methyl).",
+              "calculation": "Verify Table 9.4 composition of cells: Water 70–90%, Proteins 10–15%, Nucleic acids 5–7%, Carbohydrates 3%, Lipids 2%, Ions 1%.",
+              "finalAnswer": "Macromolecules (>10,000 Da) are proteins, polysaccharides, and nucleic acids; triglyceride = glycerol + 3 fatty acids; alanine has R = −CH₃.",
+              "unit": "Molecular composition",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 9.3 (Secondary Metabolites categories & examples) and Table 9.4 (% Average Composition of Cells)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How is the inorganic elemental composition (sodium, potassium, calcium, magnesium) of living tissue determined via ‘ash’ analysis?",
+            "Name the R-groups of Glycine, Alanine, and Serine.",
+            "Give two examples each of alkaloids, terpenoids, toxins, and polymeric substances from Table 9.3.",
+            "Name the phospholipid present in cell membranes (Lecithin)."
+          ],
+          "success_criteria": "Student distinguishes acid-soluble vs insoluble pools, explains triglyceride and amino acid structures, and classifies metabolites.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine you're making a special 'biryani' for a science fair. First, you separate all the small spices and liquids (like water, salt, turmeric) into one bowl – this is your acid-soluble pool. Then, you're left with the larger ingredients like rice, chicken, and vegetables in another bowl – the acid-insoluble pool. Similarly, living cells can be 'ground up' and separated into these two pools to study their tiny building blocks and big structures.",
+            "simple_rule_of_thumb": "Grind cells, filter with acid: small stuff in the filtrate, big stuff left behind.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Acid-Soluble Pool (18–800 Da) vs Acid-Insoluble Pool (> 10,000 Da) & Ash Analysis",
+              "diagram_title": "Cellular Components: Acid-Soluble vs. Acid-Insoluble",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph LR\n    A[\"Living Tissue\"] --> B(\"Grind with TCA\")\n    B --> C{\"Filter\"}\n    C --> D[\"Acid-Soluble Pool (Cytosol)\"]\n    D --> E(\"Micromolecules: Amino Acids, Sugars, Lipids, Nucleotides\")\n    C --> F[\"Acid-Insoluble Retentate (Cellular Debris)\"]\n    F --> G(\"Biomacromolecules: Proteins, Polysaccharides, Nucleic Acids\")\n    F --> H(\"Lipid Vesicles\")\n    G --> I(\"Ash Analysis: Inorganic ions\")",
+              "what_to_explain": "Watch as we grind the tissue and filter it: the small molecules like amino acids and sugars go into the 'acid-soluble' filtrate, while the large polymers like proteins and polysaccharides remain in the 'acid-insoluble' residue. What does this separation tell us about the size of biomolecules?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like separating fine spices (soluble) from whole grains and pulses (insoluble) in your kitchen pantry."
+            },
+            {
+              "concept_title": "Amino Acids (Alanine, Glycine, Serine) & Zwitterionic Form",
+              "diagram_title": "Amino Acid Structure and Zwitterion",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Amino Acid Zwitterion",
+              "what_to_make": "Render an SVG of an amino acid molecule, specifically Alanine. Show the central alpha-carbon bonded to a carboxyl group (-COOH), an amino group (-NH2), a hydrogen atom (-H), and a methyl group (-CH3). Illustrate the zwitterionic form where the carboxyl group has lost a proton (COO⁻) and the amino group has gained a proton (NH₃⁺), showing the molecule as electrically neutral overall but with charged ends. Use clear labels for each group and the alpha-carbon.",
+              "what_to_explain": "Observe the central alpha-carbon and its attachments. Notice how the amino group becomes positively charged (NH₃⁺) and the carboxyl group becomes negatively charged (COO⁻) at neutral pH, forming a zwitterion. Why is this 'dual-charged' state important for amino acids?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a two-sided coin, with one side positive and the other negative, but the coin itself is balanced."
+            },
+            {
+              "concept_title": "Lipids (Fatty Acids: Palmitic 16C, Arachidonic 20C; Triglycerides; Lecithin Phospholipid)",
+              "diagram_title": "Lipid Structures: Fatty Acid, Triglyceride, Phospholipid",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "Molecular Structures",
+              "what_to_make": "Draw a saturated fatty acid (Palmitic acid, 16C) with a long hydrocarbon chain and a carboxyl group. Then, draw a triglyceride formed by glycerol esterified with three fatty acids. Finally, draw a phospholipid (Lecithin) showing glycerol, two fatty acids, and a phosphate group attached to choline.",
+              "what_to_explain": "See how fatty acids have a long hydrocarbon tail and a head group. A triglyceride is formed when three fatty acids join glycerol, and a phospholipid has a fatty acid tail and a special phosphate head. What makes phospholipids crucial for cell membranes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Fatty acids are like long strings; triglycerides are three strings tied to a central knot (glycerol); phospholipids are two strings and a special 'head' attached to the knot."
+            },
+            {
+              "concept_title": "Primary vs Secondary Metabolites (Table 9.3)",
+              "diagram_title": "Metabolite Classification: Primary vs. Secondary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Primary Metabolites | Secondary Metabolites\n---|---\nAmino Acids | Alkaloids (e.g., Morphine)\nSugars | Flavonoids (e.g., Anthocyanins)\nFatty Acids | Rubber\nNitrogenous Bases | Essential Oils\nNucleotides | Antibiotics",
+              "what_to_explain": "Look at this table comparing primary and secondary metabolites. Primary ones are directly involved in growth and reproduction, like sugars and amino acids, while secondary ones have other roles, like defense or attracting pollinators. Can you name one primary metabolite and one secondary metabolite from the table?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Primary metabolites are like the main ingredients for cooking (flour, dal), while secondary metabolites are like the spices and garnishes that add flavour or colour."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "9.4 Proteins, 9.5 Polysaccharides, 9.6 Nucleic Acids & 9.7 Structure of Proteins",
+          "description": "Biomacromolecules are polymers assembled from specific monomeric building blocks: amino acids form multi-level folded proteins, monosaccharides form storage and structural polysaccharides, and nucleotides form hereditary DNA and RNA.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Proteins as Heteropolymers & Functional Roles (Table 9.5: Collagen, Trypsin, Insulin, Antibody, Receptor, GLUT-4)",
+            "Four Levels of Protein Structure (Primary, Secondary, Tertiary, Quaternary)",
+            "Homopolysaccharides & Heteropolysaccharides (Starch, Cellulose, Glycogen, Inulin, Chitin)",
+            "Nucleic Acids (DNA vs RNA Bases and Sugars)"
+          ],
+          "subtopics": [
+            "9.4 Proteins & 9.7 Structure of Proteins",
+            "9.5 Polysaccharides",
+            "9.6 Nucleic Acids"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Tertiary Structure of Protein",
+              "definition": "The three-dimensional folding of a long polypeptide chain upon itself like a hollow woollen ball, stabilised by hydrogen and disulphide bonds, which is absolutely necessary for many biological activities of proteins.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Calling proteins homopolymers—proteins are strictly HETEROPOLYMERS composed of 20 different types of amino acid monomers.",
+            "Confusing left vs right ends of a glycogen polysaccharide chain—the RIGHT end is the reducing end and the LEFT end is the non-reducing end."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 9 Q.2, Q.4 & Q.8",
+              "problem": "Q.2: What is meant by tertiary structure of proteins? Q.4: List proteins and their functions from NCERT Table 9.5. Q.8: What are gums made of, and is Fevicol different?",
+              "given": "NCERT Sections 9.4, 9.5, and 9.7.",
+              "formula": "Protein Hierarchy: Primary (Sequence) → Secondary (α-Helix/β-Sheet) → Tertiary (3D Functional Fold) → Quaternary (Multi-Subunit Assembly)",
+              "substitution": "Table 9.5: Collagen (intercellular ground substance), Trypsin (enzyme), Insulin (hormone), Antibody (fights infectious agents), Receptor (sensory reception—smell, taste, hormone), GLUT-4 (enables glucose transport into cells). Q.8: Plant gums are natural heteropolysaccharides (polymers of sugars), whereas Fevicol is a synthetic polyvinyl resin adhesive.",
+              "calculation": "Highlight adult human haemoglobin quaternary structure: 4 subunits (2 identical α-type + 2 identical β-type chains).",
+              "finalAnswer": "Tertiary structure is the 3D hollow-ball fold required for biological activity; gums are natural polysaccharides whereas Fevicol is a synthetic polymer.",
+              "unit": "Biomolecular structure",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 9.5 (Six Proteins & Their Functions) alongside 4-level Protein Structure progression diagram."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which end of a polypeptide chain carries the N-terminal amino acid and which carries the C-terminal amino acid?",
+            "Name the four nitrogenous bases found in DNA versus RNA.",
+            "What is the monomer of Inulin?",
+            "Why is GLUT-4 vital for cellular glucose uptake?"
+          ],
+          "success_criteria": "Student describes all four levels of protein structure and contrasts major polysaccharides and nucleic acids.",
+          "easy_intuition": {
+            "everyday_hook": "Think of building with LEGOs! Proteins are like complex LEGO models built from many different small LEGO bricks (amino acids). Polysaccharides are like long chains made of repeating identical LEGO bricks (sugars), used for storage or structure. Nucleic acids are like instruction manuals (DNA/RNA) made of special coded LEGO bricks (nucleotides).",
+            "simple_rule_of_thumb": "Monomers build polymers: amino acids → proteins, sugars → polysaccharides, nucleotides → nucleic acids.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Proteins as Heteropolymers & Functional Roles (Table 9.5: Collagen, Trypsin, Insulin, Antibody, Receptor, GLUT-4)",
+              "diagram_title": "Protein Diversity: Structure and Function",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  2 Proteins\n    2.1 Heteropolymers\n      2.1.1 Amino Acid Sequence\n    2.2 Functional Roles\n      2.2.1 Structural (Collagen)\n      2.2.2 Enzymes (Trypsin)\n      2.2.3 Hormones (Insulin)\n      2.2.4 Antibodies (Immunity)\n      2.2.5 Receptors (Signaling)\n      2.2.6 Transporters (GLUT-4)",
+              "what_to_explain": "This mindmap shows proteins are built from different amino acids, making them 'heteropolymers'. They have diverse jobs, from providing structure like collagen to acting as enzymes like trypsin or signals like insulin. What is the primary role of antibodies?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Proteins are like different types of tools in a toolbox – each has a specific job, from a hammer (structure) to a screwdriver (enzyme)."
+            },
+            {
+              "concept_title": "Four Levels of Protein Structure (Primary, Secondary, Tertiary, Quaternary)",
+              "diagram_title": "Hierarchical Protein Folding",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Protein Structure Levels",
+              "what_to_make": "Render an SVG illustrating the four levels of protein structure. Show a linear chain of amino acids for primary structure. Depict alpha-helices and beta-pleated sheets for secondary structure. Illustrate a complex 3D fold (like a crumpled ball) for tertiary structure. Finally, show multiple folded polypeptide chains interacting for quaternary structure (e.g., two alpha and two beta subunits). Use distinct colors for each level and clear labels.",
+              "what_to_explain": "Follow the folding process: the linear sequence is primary, the local coils and sheets are secondary, the overall 3D shape is tertiary, and multiple chains together form quaternary structure. Why is the tertiary structure essential for a protein's function, especially enzymes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like folding a piece of paper: first a line (primary), then a fold (secondary), then a complex origami shape (tertiary), and maybe joining two origami shapes (quaternary)."
+            },
+            {
+              "concept_title": "Homopolysaccharides & Heteropolysaccharides (Starch, Cellulose, Glycogen, Inulin, Chitin)",
+              "diagram_title": "Polysaccharide Diversity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Polysaccharide | Monomer | Type | Function\n---|---|---|---\nStarch | Glucose | Homopolysaccharide | Energy Storage (Plants)\nCellulose | Glucose | Homopolysaccharide | Structural (Plants)\nGlycogen | Glucose | Homopolysaccharide | Energy Storage (Animals)\nInulin | Fructose | Homopolysaccharide | Energy Storage (Plants)\nChitin | N-acetylglucosamine | Homopolysaccharide | Structural (Fungi, Arthropods)",
+              "what_to_explain": "This table shows different polysaccharides, all made of sugar monomers. Homopolysaccharides like starch and cellulose use only one type of sugar, differing in how they're linked, which affects their function. What's the key difference in function between starch and cellulose?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like different types of ropes: some are for tying things up (storage), others are for building structures (structural)."
+            },
+            {
+              "concept_title": "Nucleic Acids (DNA vs RNA Bases and Sugars)",
+              "diagram_title": "DNA vs. RNA: Key Differences",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Feature | DNA | RNA\n---|---|---\nSugar | Deoxyribose | Ribose\nBases | Adenine, Guanine, Cytosine, Thymine (A, G, C, T) | Adenine, Guanine, Cytosine, Uracil (A, G, C, U)\nStructure | Double Helix | Single Strand (usually)\nLocation | Nucleus (primarily) | Nucleus & Cytoplasm",
+              "what_to_explain": "Compare DNA and RNA here. Notice the sugar difference (deoxyribose vs. ribose) and the base difference (Thymine vs. Uracil). This leads to DNA's double helix structure and RNA's typical single strand. What is the main function of DNA?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "DNA is like the master blueprint in the architect's office, while RNA is like a photocopy sent to the construction site."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "9.8 Enzymes (Catalysis, Mechanism, Factors, 6 Classes & Co-Factors)",
+          "description": "Enzymes are biological catalysts (mostly tertiary proteins, plus catalytic RNA ribozymes) that accelerate cellular reactions millions of times by lowering activation energy. Enzyme activity responds to temperature, pH, substrate concentration, inhibitors, and non-protein co-factors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Lowering Activation Energy & Transition State (Fig. 9.6)",
+            "Four-Step Catalytic Cycle of Enzyme Action (E + S ⇌ ES → EP → E + P)",
+            "Factors Affecting Activity: Temperature, pH, Substrate Concentration (K_m & V_max) & Competitive Inhibition",
+            "Six Enzyme Classes (EC) & Three Types of Co-Factors (Prosthetic Groups, Co-Enzymes, Metal Ions)"
+          ],
+          "subtopics": [
+            "9.8.1 Chemical Reactions & 9.8.2 How do Enzymes bring about High Rates?",
+            "9.8.3 Nature of Enzyme Action",
+            "9.8.4 Factors Affecting Enzyme Activity",
+            "9.8.5 Classification and Nomenclature of Enzymes & 9.8.6 Co-factors"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Michaelis Constant (K_m)",
+              "definition": "The substrate concentration at which an enzyme-catalysed reaction attains half of its maximum velocity (V_max ÷ 2).",
+              "si_units": "mol L⁻¹ (molar concentration)"
+            },
+            {
+              "concept": "Apoenzyme vs Holoenzyme",
+              "definition": "Apoenzyme is the inactive protein portion of a conjugated enzyme; binding of the non-protein co-factor forms the catalytically active holoenzyme.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking low temperature destroys enzymes permanently—low temperature preserves the enzyme in a temporarily INACTIVE state, whereas high temperature (> 40°C in non-thermophiles) permanently DENATURES tertiary protein structure!",
+            "Confusing prosthetic groups (tightly bound organic co-factors, e.g., haem) with co-enzymes (transiently associating organic co-factors containing vitamins, e.g., NAD, NADP)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 9 Q.11 (Properties, Kinetics & Co-factors of Enzymes)",
+              "problem": "Describe the important properties of enzymes, including how carbonic anhydrase accelerates CO₂ hydration, how substrate concentration affects reaction velocity, and the three classes of co-factors.",
+              "given": "NCERT Section 9.8 (pp. 10–14): Uncatalysed CO₂ + H₂O → H₂CO₃ produces ~200 molecules/hour; with Carbonic Anhydrase, ~6,00,000 molecules/second (10 million times faster).",
+              "formula": "E + S ⇌ ES → EP → E + P; K_m = [S] at which V = V_max ÷ 2",
+              "substitution": "Temperature & pH produce bell-shaped activity curves peaking at optimum T and optimum pH. Increasing [S] raises velocity V hyperbolically until all enzyme active sites saturate at V_max. Competitive inhibitor (malonate) binds active site and raises apparent K_m.",
+              "calculation": "Six EC classes: (1) Oxidoreductases/dehydrogenases, (2) Transferases, (3) Hydrolases, (4) Lyases (non-hydrolytic group removal leaving double bonds), (5) Isomerases, (6) Ligases (C–O, C–S, C–N, P–O bond joining). Three co-factors: Prosthetic groups (haem in peroxidase/catalase), Co-enzymes (NAD, NADP with niacin), Metal ions (Zn²⁺ in carboxypeptidase).",
+              "finalAnswer": "Enzymes lower activation energy, saturate at V_max, exhibit bell-shaped T/pH optima, span 6 EC classes, and require prosthetic groups, co-enzymes, or metal ions when conjugated.",
+              "unit": "Biochemical kinetics",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 9.6 Activation Energy profile (uncatalysed vs catalysed) and Fig. 9.7 three kinetic graphs (pH, Temperature, and [S] vs Velocity V showing V_max and K_m)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Does an enzyme alter the net free energy difference (ΔG) between substrate and product?",
+            "Why does reaction velocity plateau at V_max even when excess substrate is added?",
+            "Distinguish between Hydrolases and Lyases.",
+            "What happens to catalytic activity when the co-factor is removed from a holoenzyme?"
+          ],
+          "success_criteria": "Student explains enzyme catalysis, activation energy, K_m/V_max kinetics, competitive inhibition, 6 EC classes, and co-factors.",
+          "easy_intuition": {
+            "everyday_hook": "Think about how a pressure cooker speeds up cooking by trapping heat and pressure. Enzymes are like the 'magic ingredient' in our cells that dramatically speeds up chemical reactions, making life possible. They lower the 'energy hurdle' needed for a reaction to happen, just like a ramp makes it easier to push a heavy cart.",
+            "simple_rule_of_thumb": "Enzymes are biological catalysts that lower activation energy to speed up reactions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Lowering Activation Energy & Transition State (Fig. 9.6)",
+              "diagram_title": "Enzyme Action: Lowering Activation Energy",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Activation Energy Profile",
+              "what_to_make": "plot_mathematical_graph",
+              "what_to_explain": "Observe this graph showing reaction energy versus progress. The peak represents the activation energy. See how the enzyme (red line) creates an alternative pathway with a much lower activation energy, making the reaction faster. What does this lower energy barrier mean for the reaction rate?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a tunnel through a mountain (enzyme pathway) instead of climbing over the peak (uncatalyzed pathway).",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "2",
+                    "label": "Uncatalyzed Reaction"
+                  },
+                  {
+                    "expr": "0.5*x + 1",
+                    "label": "Enzyme-Catalyzed Reaction"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "Reactants",
+                    "x": 0,
+                    "y": 1
+                  },
+                  {
+                    "label": "Transition State (Uncatalyzed)",
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "label": "Transition State (Catalyzed)",
+                    "x": 1,
+                    "y": 1.5
+                  },
+                  {
+                    "label": "Products",
+                    "x": 2,
+                    "y": 1
+                  }
+                ],
+                "range": [
+                  0,
+                  4
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "label": "",
+                    "to": [
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "label": "",
+                    "to": [
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "label": "",
+                    "to": [
+                      1,
+                      1.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      1.5
+                    ],
+                    "label": "",
+                    "to": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four-Step Catalytic Cycle of Enzyme Action (E + S ⇌ ES → EP → E + P)",
+              "diagram_title": "Enzyme Catalytic Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    participant Enzyme\n    participant Substrate\n    participant ES Complex\n    participant EP Complex\n    Enzyme->>Substrate: Bind\n    Substrate->>Enzyme: Forms ES Complex\n    ES Complex->>EP Complex: Catalysis & Product Formation\n    EP Complex->>Enzyme: Releases Products\n    Enzyme-->>Substrate: Ready for next cycle",
+              "what_to_explain": "Watch this cycle: the enzyme first binds the substrate (S) to form an ES complex, then it converts S to product (P) forming an EP complex, and finally releases P, becoming free again. What is the state of the enzyme after releasing the product?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a tailor (enzyme) taking a piece of cloth (substrate), stitching it into a shirt (product), and then giving the shirt back, ready for the next piece of cloth."
+            },
+            {
+              "concept_title": "Factors Affecting Activity: Temperature, pH, Substrate Concentration (K_m & V_max) & Competitive Inhibition",
+              "diagram_title": "Enzyme Activity Modifiers",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Activity vs. Factor Graphs",
+              "what_to_make": "plot_mathematical_graph",
+              "what_to_explain": "These graphs show how temperature, pH, and substrate concentration affect enzyme speed. Notice the optimal temperature and pH for maximum activity, and how activity increases with substrate concentration until Vmax is reached. What happens to enzyme activity at very high temperatures?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like finding the perfect temperature for making tea – too cold and it's weak, too hot and it burns; too much sugar and it's too sweet.",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "2*x*Math.exp(-x/2)",
+                    "label": "Activity vs. Temperature"
+                  },
+                  {
+                    "expr": "10*x / (x*x + 1)",
+                    "label": "Activity vs. pH"
+                  },
+                  {
+                    "expr": "10*x / (x + 2)",
+                    "label": "Activity vs. Substrate Conc. (Km=2)"
+                  }
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "",
+                    "to": [
+                      4,
+                      3.63
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "",
+                    "to": [
+                      5,
+                      0.96
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "",
+                    "to": [
+                      5,
+                      9.09
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Six Enzyme Classes (EC) & Three Types of Co-Factors (Prosthetic Groups, Co-Enzymes, Metal Ions)",
+              "diagram_title": "Enzyme Classification and Co-factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  2 Enzymes\n    2.1 Six Classes\n      2.1.1 Oxidoreductases\n      2.1.2 Transferases\n      2.1.3 Hydrolases\n      2.1.4 Lyases\n      2.1.5 Isomerases\n      2.1.6 Ligases\n    2.2 Co-factors\n      2.2.1 Prosthetic Groups (e.g., Heme)\n      2.2.2 Co-enzymes (e.g., NAD⁺)\n      2.2.3 Metal Ions (e.g., Mg²⁺)",
+              "what_to_explain": "This mindmap outlines the six major enzyme classes based on the reactions they catalyze and the essential co-factors that help them function, like heme or NAD⁺. What is the primary role of co-enzymes in enzyme activity?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Enzyme classes are like different departments in a factory (production, transport, repair), and co-factors are like special tools or assistants needed by those departments."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Collection of Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Primary vs Secondary Data",
+          "Questionnaire Design & Pilot Survey",
+          "Personal, Mailing & Telephone Surveys",
+          "Census vs Sample Survey",
+          "Sampling vs Non-Sampling Errors",
+          "Census of India & NSSO"
+        ],
+        "summary_60s": [
+          "Primary data are collected first-hand by the investigator for a specific enquiry; secondary data are pre-collected and processed by another agency (published or unpublished).",
+          "Good questionnaire rules: brief, simple, general-to-specific sequence, single unit specified, no double negatives or leading questions, and pre-tested via a Pilot Survey.",
+          "Modes of data collection: Personal Interviews (highest response, costly), Mailing Questionnaires (reaches remote literate respondents cheaply, low response), and Telephone Interviews (fast, cheap, limited to phone owners).",
+          "Census enumerates every population unit; Sample Survey studies a representative subset via Random Sampling (lottery method or random number tables) or Non-Random Sampling.",
+          "Sampling Error = |Population Parameter − Sample Estimate| (decreases as sample size grows); Non-Sampling Errors (data acquisition, non-response, sampling bias) are MORE serious because larger samples do not eliminate them.",
+          "Key Indian secondary data agencies: Census of India (every 10 years for demographic statistics) and NSSO (socio-economic sample surveys published in Sarvekshana)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Which error is more serious: Sampling error or Non-sampling error? Why?",
+            "answer": "Non-sampling error is more serious because it cannot be minimised merely by increasing sample size and can occur even in a complete census.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Non-sampling error",
+              "0.5m cannot be reduced by larger sample size"
+            ]
+          },
+          {
+            "question": "Identify the defect in the survey question: ‘Wouldn’t you be opposed to an increase in the price of petrol?’",
+            "answer": "It is a leading and double-negative question that biases respondents toward agreeing.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m leading / double-negative question",
+              "0.5m creates response bias"
+            ]
+          },
+          {
+            "question": "State True or False: ‘Non-sampling errors can be minimised by taking large samples.’",
+            "answer": "False. Taking a larger sample reduces sampling error, NOT non-sampling error.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m False",
+              "0.5m larger samples only reduce sampling error"
+            ]
+          },
+          {
+            "question": "Name the quarterly journal in which the National Sample Survey (NSS) publishes its survey findings.",
+            "answer": "Sarvekshana.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Sarvekshana"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Collection of Data))\n    Sources\n      Primary Data\n      Secondary Data\n    Collection Methods\n      Questionnaire\n      Pilot Survey\n      Modes (Personal, Mail, Phone)\n    Enumeration Strategy\n      Census Method\n      Sample Survey\n    Sampling Techniques\n      Random Sampling\n      Non-Random Sampling\n    Errors and Agencies\n      Sampling Errors\n      Non-Sampling Errors\n      Census of India & NSSO"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "1. Introduction, 2. Sources of Data & 3. How Do We Collect Data?",
+          "description": "Investigators choose between original primary data and existing secondary data based on budget, time, and objective. Primary surveys require carefully worded, pilot-tested questionnaires administered via personal, mailing, or telephone modes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Primary Data vs Secondary Data",
+            "Qualities of a Good Questionnaire & Closed vs Open-Ended Questions",
+            "Pilot Survey (Pre-Testing)",
+            "Personal, Mailing, and Telephone Surveys Compared"
+          ],
+          "subtopics": [
+            "What are the Sources of Data?",
+            "Preparation of Instrument",
+            "Mode of Data Collection",
+            "Pilot Survey"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Primary Data vs Secondary Data",
+              "definition": "Primary data are collected first-hand by conducting an original enquiry; secondary data have already been collected, scrutinised, and tabulated by another agency.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pilot Survey",
+              "definition": "A preliminary try-out of the questionnaire on a small group of respondents before the main survey to test question clarity, enumerator performance, cost, and time.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming mailed questionnaires suit illiterate populations—personal interviews are essential when respondents cannot read or write.",
+            "Thinking data are permanently ‘primary’ or ‘secondary’—the exact same dataset is primary to the original collecting agency and secondary to all subsequent users."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.4",
+              "problem": "Identify the flaws in these survey questions: (i) How far do you live from the closest market? (ii) If plastic bags are only 5 per cent of our garbage, should it be banned? (iii) Wouldn’t you be opposed to increase in price of petrol? (iv) Do you agree with the use of chemical fertilisers? (v) Do you use fertilisers in your fields? (vi) What is the yield per hectare in your field?",
+              "given": "Six flawed questionnaire items from NCERT Exercise 2.",
+              "formula": "Questionnaire Rules: Clear Unit + Neutral Wording + No Double Negatives + General-to-Specific Order",
+              "substitution": "(i) Unit missing (km vs minutes). (ii) Leading preamble biasing toward ‘No’. (iii) Double negative (‘Wouldn’t you be opposed’). (iv)–(vi) Wrong order and missing crop/unit specification.",
+              "calculation": "Step 1: Rewrite (i) as ‘How many kilometres away is the nearest market?’. Step 2: Rewrite (ii) neutrally as ‘Should plastic bags be banned? Yes/No’. Step 3: Rewrite (iii) as ‘Do you support an increase in petrol prices? Yes/No’. Step 4: Reorder (v) → (iv) → (vi) specifying crop and ‘in kg per hectare’.",
+              "finalAnswer": "All six violate unit clarity, neutrality, or logical sequence and must be rephrased as above.",
+              "unit": "Conceptual audit",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Personal, Mailed, and Telephonic Interviews across Cost, Response Rate, Literacy Requirement, and Bias."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 2 Q.1 & Q.5",
+              "problem": "Q.1: Frame four mutually exclusive multiple-choice options for monthly family income. Q.5: Design a brief structured questionnaire to research the popularity of Vegetable Atta Noodles among school children.",
+              "given": "NCERT closed-ended MCQ design guidelines (exhaustive, mutually exclusive intervals + ‘Any other’ option).",
+              "formula": "Structured Questionnaire = Respondent Profile + Consumption Frequency + Brand/Taste Preference + Price/Media Influence",
+              "substitution": "Q.1 Monthly Income options: (i) Less than ₹15,000, (ii) ₹15,000–₹30,000, (iii) ₹30,001–₹50,000, (iv) More than ₹50,000. Q.5: 6 short two-way and MCQ items covering age, noodle consumption frequency, awareness of Vegetable Atta Noodles, taste rating, pack size, and purchase driver.",
+              "calculation": "Verify that income brackets have zero overlap and cover all possible incomes; verify Q.5 questions move from general eating habits to specific product feedback without leading phrasing.",
+              "finalAnswer": "Mutually exclusive income brackets and a 6-question neutral structured questionnaire ready for pilot testing.",
+              "unit": "Questionnaire instrument",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Draft Questionnaire → Pilot Survey (Pre-test) → Revise Ambiguities → Final Field Survey."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is a covering letter necessary in a mailed questionnaire?",
+            "Compare two merits and two demerits of personal interviews versus telephone interviews.",
+            "Distinguish between two-way questions, multiple-choice questions, and open-ended questions.",
+            "Why should a questionnaire include an ‘Any other (please specify)’ option?",
+            "Give one situation where a telephone interview is better than a face-to-face personal interview."
+          ],
+          "success_criteria": "Student evaluates questionnaire items for bias/ambiguity and selects the optimal survey mode for any target group.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running your own kirana shop and deciding whether to personally count every single grain of rice in a sack (primary data) or just trust the wholesaler's printed weight label on the bag (secondary data). Choosing the right source saves you both time and money before you start pricing your stock.",
+            "simple_rule_of_thumb": "Primary is fresh-cooked home food for your exact taste; Secondary is pre-packaged restaurant delivery ready to heat and eat.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Primary Data vs Secondary Data",
+              "diagram_title": "Comparison of Data Sources",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Feature, Primary Data, Secondary Data. Row 1: Source of Origin, Collected first-hand by investigator, Collected earlier by someone else. Row 2: Cost and Time, Expensive and time-consuming, Economical and quick. Row 3: Suitability, Highly specific to the study, Requires careful scrutiny for reuse.",
+              "what_to_explain": "Notice how primary data gives you custom first-hand insights at a higher cost, while secondary data is ready-made but might need adjustment. Which source would you pick if you had a very tight two-day deadline...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish foundational data origins.",
+              "easy_analogy": "Asking your classmates directly about their favorite sport vs reading the school sports magazine published last year."
+            },
+            {
+              "concept_title": "Qualities of a Good Questionnaire & Closed vs Open-Ended Questions",
+              "diagram_title": "Questionnaire Design Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Good Questionnaire))\n    Clarity\n      Simple Language\n      No Double Negatives\n    Structure\n      General to Specific\n      Logical Sequence\n    Question Types\n      Closed-Ended (MCQs)\n      Open-Ended (Narrative)",
+              "what_to_explain": "Observe how a good questionnaire moves smoothly from broad general questions down to specific ones while avoiding confusing double negatives. Why do you think closed-ended multiple-choice questions are much easier for respondents to answer quickly...?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal while discussing survey instrument design.",
+              "easy_analogy": "Designing a movie feedback form where rating stars (closed) are much faster to fill than writing an essay (open)."
+            },
+            {
+              "concept_title": "Pilot Survey (Pre-Testing)",
+              "diagram_title": "Pilot Survey Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> DraftQuestionnaire\n  DraftQuestionnaire --> PilotSurvey: Test on Small Sample\n  PilotSurvey --> EvaluateFlaws: Check Ambiguity & Timing\n  EvaluateFlaws --> FinalizeSurvey: Refine Questions\n  FinalizeSurvey --> [*]",
+              "what_to_explain": "Look at how the pilot survey acts as a crucial dry run before launching the main survey across the country. Can you guess what disaster might strike if we skipped testing our questions on a small pilot group first...?",
+              "timing_and_cue": "Step 3 (Example Check): Present before moving into actual data collection modes.",
+              "easy_analogy": "Running a dress rehearsal of a school play before opening night to catch missing props and forgotten lines."
+            },
+            {
+              "concept_title": "Personal, Mailing, and Telephone Surveys Compared",
+              "diagram_title": "Modes of Data Collection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Mode, Response Rate, Cost, Reach. Row 1: Personal Interview, Highest response rate, Most expensive, Localized / Regional. Row 2: Mailing Questionnaire, Low response rate, Cheapest per unit, Nationwide / Remote literate. Row 3: Telephone Interview, Moderate response rate, Inexpensive, Limited to phone owners.",
+              "what_to_explain": "Notice the classic trade-off here: personal interviews give amazing responses but burn a hole in your pocket, whereas mailed questionnaires reach everyone cheaply but get ignored. Which mode would you choose if your target audience lives across remote mountain villages...?",
+              "timing_and_cue": "Step 3 (Example Check): Use as a summary matrix for data collection choices.",
+              "easy_analogy": "Deciding whether to visit every friend's house in person, mail them a letter, or just call them on WhatsApp."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "4. Census and Sample Surveys",
+          "description": "A Census enumerates every unit of the universe, whereas a Sample Survey examines a smaller representative subset to save time, cost, and effort. Random sampling uses lottery slips or random number tables so every population unit has an equal chance of selection.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Population (Universe) vs Representative Sample",
+            "Census Method vs Sample Survey Method",
+            "Random Sampling (Lottery Method & Random Number Tables)",
+            "Non-Random Sampling (Judgment, Convenience, Quota)"
+          ],
+          "subtopics": [
+            "Census or Complete Enumeration",
+            "Population and Sample",
+            "Random Sampling",
+            "Non-Random Sampling"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Census (Complete Enumeration)",
+              "definition": "A survey that covers every single element or unit belonging to the population under study.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Random Sampling",
+              "definition": "A sampling technique in which every individual unit in the population (sampling frame) has an equal and independent chance of being selected.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming Census always yields more accurate results than Sample Surveys; NCERT explains that smaller samples allow better-trained enumerators, closer supervision, and are essential when testing destroys items (e.g., blood tests or light bulbs).",
+            "Confusing random sampling with haphazard picking—random sampling requires identical folded slips or a random number table."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.6 & Q.10",
+              "problem": "Q.6: In a village of 200 farms, a study was conducted to find the cropping pattern. Out of the 50 farms surveyed, 50% grew only wheat. What is the population and the sample size? Q.10: Suppose there are 10 students in your class. You want to select three out of them. How many samples are possible?",
+              "given": "Q.6: Total farms = 200; Surveyed farms = 50. Q.10: N = 10 students; n = 3 students.",
+              "formula": "Number of distinct samples without replacement = N! ÷ [n! × (N − n)!]",
+              "substitution": "Q.6: Population = all 200 farms in the village; Sample size = 50 farms (25 wheat-only farms in sample). Q.10: ¹⁰C₃ = (10 × 9 × 8) ÷ (3 × 2 × 1).",
+              "calculation": "Numerator = 10 × 9 × 8 = 720; Denominator = 3 × 2 × 1 = 6; Number of possible samples = 720 ÷ 6 = 120.",
+              "finalAnswer": "Q.6: Population = 200 farms, Sample size = 50 farms. Q.10: 120 possible samples.",
+              "unit": "farms / samples",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram: Population (N = 200 farms) → Random Selection → Sample (n = 50 farms, 50% = 25 wheat-only)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.11, Q.12 & Q.13",
+              "problem": "Explain how to select 3 students out of 10 using (a) the lottery method, (b) when the lottery method fails to be random, and (c) Appendix B’s two-digit Random Number Table.",
+              "given": "Population N = 10 students (numbered 01 to 10, or 0 to 9); Sample size n = 3.",
+              "formula": "Equal Probability Selection: P(each student) = 1 ÷ 10",
+              "substitution": "(a) Write all 10 names on 10 identical slips of paper (same size, colour, shape), fold identically, mix thoroughly in a bowl, and draw 3 slips blindfolded. (b) Fails if slips differ in size/texture or are poorly shuffled. (c) Assign 01–10 (or 0–9), pick any random starting row/column in Appendix B, read numbers in range, skip repeats, and take first 3 unique numbers.",
+              "calculation": "Using Appendix B Row 1 (03, 47, 43, 73, 86, 36, 96, 47, 36, 61, 46, 98, 63, 71, 62, 33, 26, 16, 80, 45, 60, 11, 14, 10...): valid numbers in 01–10 are 03 and 10, followed by 07 in Row 2 → selected students: Roll Nos. 03, 10, and 07.",
+              "finalAnswer": "Identical slips or systematic reading of Appendix B random number tables guarantees an unbiased random sample of 3 students.",
+              "unit": "Random sample",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Random Sampling (Lottery, Random Number Table) vs Non-Random Sampling (Judgment, Convenience, Quota)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "When does the lottery method fail to produce a true random sample?",
+            "Describe step-by-step how to draw 3 students out of 10 using Appendix B’s Random Number Table.",
+            "Why are exit polls sometimes inaccurate despite using random sampling?",
+            "Give two reasons why sample surveys are preferred over complete enumeration in economics.",
+            "Why is a sample survey mandatory when testing the lifespan of electric bulbs or blood sugar levels?"
+          ],
+          "success_criteria": "Student distinguishes Census from Sample surveys and executes lottery and random-number selection procedures.",
+          "easy_intuition": {
+            "everyday_hook": "Think of testing the saltiness of a giant 50-kg boiling pot of wedding biryani. You do not eat the entire pot (census); instead, you thoroughly mix it, take one careful spoonful (sample), and accurately judge the salt for the whole gathering.",
+            "simple_rule_of_thumb": "Census checks every single grain; Sample checks a smart slice that speaks for the whole loaf.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Population (Universe) vs Representative Sample",
+              "diagram_title": "Universe and Sample Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Study Target))\n    Population Universe\n      Total Aggregate Units\n      Complete Enumeration\n    Representative Sample\n      Subset Selected\n      Unbiased Reflection",
+              "what_to_explain": "Observe how the entire population universe encompasses every single member, while our sample is just a smaller mirror reflecting its traits. Why must our sample be truly representative rather than handpicked from our closest friends...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at the opening of the sampling discussion.",
+              "easy_analogy": "Counting all students in an entire school vs surveying just five class monitors from each grade."
+            },
+            {
+              "concept_title": "Census Method vs Sample Survey Method",
+              "diagram_title": "Census vs Sample Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Parameter, Census Method, Sample Survey Method. Row 1: Coverage, 100% of population units, Fraction of population units. Row 2: Accuracy, Extremely high reliability, High if sample is unbiased. Row 3: Resource Usage, Huge time and money required, Fast and economical.",
+              "what_to_explain": "Look at how census gives complete data accuracy at massive financial cost, while sampling trades absolute coverage for speed and efficiency. When would a census be absolutely mandatory regardless of cost...?",
+              "timing_and_cue": "Step 2 (Core Rule): Present when contrasting total enumeration against sampling.",
+              "easy_analogy": "Doing a total stock audit of every item in a hypermarket vs checking a random box of chocolates from the shipment."
+            },
+            {
+              "concept_title": "Random Sampling (Lottery Method & Random Number Tables)",
+              "diagram_title": "Random Sampling Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ListPopulation\n  ListPopulation --> AssignNumbers: Equal Chance Rule\n  AssignNumbers --> DrawLotteryOrTable: Use Random Digits\n  DrawLotteryOrTable --> FinalSample: Unbiased Selection\n  FinalSample --> [*]",
+              "what_to_explain": "Notice how random sampling ensures every single unit in the population gets an equal mathematical chance of being picked. How does drawing chits from a well-shuffled box eliminate human bias in selecting survey candidates...?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal step-by-step during random selection explanation.",
+              "easy_analogy": "Drawing names out of a lucky draw box at a temple festival."
+            },
+            {
+              "concept_title": "Non-Random Sampling (Judgment, Convenience, Quota)",
+              "diagram_title": "Non-Random Sampling Types",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Non-Random Sampling))\n    Judgment\n      Investigator Discretion\n    Convenience\n      Easily Accessible Units\n    Quota\n      Fixed Proportional Subgroups",
+              "what_to_explain": "See how non-random sampling relies on human judgment or ease of access rather than strict probability laws. What is the major risk of letting an investigator pick interviewees purely based on convenience...?",
+              "timing_and_cue": "Step 3 (Example Check): Contrast with random sampling methods.",
+              "easy_analogy": "Interviewing only the students sitting in the front row because you are too lazy to walk to the back."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "5. Sampling & Non-Sampling Errors and 6. Census of India & NSSO",
+          "description": "Every empirical study faces sampling errors from observing a subset and far more dangerous non-sampling errors from human or design mistakes. At the national level, the Census of India and NSSO supply authoritative secondary data for planning and research.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sampling Error = |Population Parameter − Sample Estimate|",
+            "Non-Sampling Errors: Sampling Bias, Non-Response, Data Acquisition Errors",
+            "Census of India (Decennial Demographic Record since 1881)",
+            "National Sample Survey (NSS / NSSO) & Quarterly Journal Sarvekshana"
+          ],
+          "subtopics": [
+            "Sampling Errors",
+            "Non-Sampling Errors",
+            "Census of India and NSSO"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Sampling Error",
+              "definition": "The numerical difference between the sample estimate and the corresponding true population parameter.",
+              "si_units": "Same unit as variable"
+            },
+            {
+              "concept": "Non-Sampling Error",
+              "definition": "Errors arising from sampling bias, non-response, or mistakes in data acquisition/recording that occur in both census and sample surveys.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a Census is 100% error-free—a Census has zero sampling error, but still suffers from non-sampling errors.",
+            "Confusing the decennial Census of India (demographics) with NSSO (periodic socio-economic sample surveys on consumption, employment, morbidity, and PDS)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Section 5 Worked Example (Manipur Farmers’ Income)",
+              "problem": "Consider incomes of 5 farmers of Manipur: ₹500, ₹550, ₹600, ₹650, ₹700. A sample of two farmers gives ₹500 and ₹600. Calculate the true population average, sample average, and sampling error.",
+              "given": "Population values = {500, 550, 600, 650, 700} (N = 5); Sample values = {500, 600} (n = 2).",
+              "formula": "Sampling Error = |Population Mean − Sample Mean|",
+              "substitution": "Population Mean = (500 + 550 + 600 + 650 + 700) ÷ 5; Sample Mean = (500 + 600) ÷ 2.",
+              "calculation": "Population Mean = 3000 ÷ 5 = ₹600. Sample Mean = 1100 ÷ 2 = ₹550. Sampling Error = |600 − 550| = ₹50.",
+              "finalAnswer": "Population Mean = ₹600, Sample Mean = ₹550, Sampling Error = ₹50.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table contrasting Sampling Error vs Non-Sampling Error across Cause, Presence in Census, and Effect of Increasing Sample Size."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.9 & Section 6 Institutional Comparison",
+              "problem": "Q.9: Which of the following errors is more serious and why: (a) Sampling error (b) Non-Sampling error? Also compare the statistical mandate of Census of India and NSSO.",
+              "given": "NCERT Sections 5 and 6.",
+              "formula": "Total Survey Error = Sampling Error + Non-Sampling Error",
+              "substitution": "Non-sampling errors include: (1) Sampling bias (excluding part of target population), (2) Non-response errors (refusal or non-contact), and (3) Data acquisition errors (recording 13 instead of 31, faulty measuring tape).",
+              "calculation": "Step 1: Sampling error shrinks as sample size n approaches N (and is 0 in a Census). Step 2: Non-sampling errors persist even in a 100% Census and worsen if large surveys are poorly supervised. Step 3: Contrast Census of India (10-year demographic enumeration by RGI) vs NSSO (continuous socio-economic sample survey rounds published in Sarvekshana).",
+              "finalAnswer": "Non-sampling error is more serious because increasing sample size cannot eliminate it; Census of India tracks decennial demographics while NSSO conducts periodic socio-economic sample surveys.",
+              "unit": "Conceptual comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2-column institutional comparison table: Census of India vs NSSO (Frequency, Coverage, Key Indicators, Publication)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Give an example of a data acquisition error (transposition mistake) during survey recording.",
+            "How can sampling error be reduced?",
+            "Name the quarterly journal published by the National Sample Survey (NSS).",
+            "List four demographic indicators collected by the Census of India.",
+            "What were the themes of the NSS 60th round (2004) and 68th round (2011–12) surveys?"
+          ],
+          "success_criteria": "Student computes sampling error, explains non-sampling error categories, and distinguishes Census of India from NSSO.",
+          "easy_intuition": {
+            "everyday_hook": "Even when you weigh vegetables carefully on a kitchen scale, you might have a slight calibration error (sampling error), or you might simply misread the needle because you are in a rush (non-sampling error—which is much more dangerous!).",
+            "simple_rule_of_thumb": "Sampling error shrinks with a bigger sample; non-sampling error grows if humans get careless.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Sampling Error = |Population Parameter − Sample Estimate|",
+              "diagram_title": "Sampling Error Mathematical Model",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Graph showing sampling error decreasing as sample size increases.",
+              "what_to_explain": "Look at this mathematical curve showing how sampling error drops sharply as our sample size grows closer to the population size. Why can sampling error never truly reach zero unless we do a full census...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render before discussing error calculations.",
+              "easy_analogy": "Measuring average height of your cricket team using only three players vs eleven players.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      9,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Non-Sampling Errors: Sampling Bias, Non-Response, Data Acquisition Errors",
+              "diagram_title": "Types of Non-Sampling Errors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Non-Sampling Errors))\n    Sampling Bias\n      Improper Frame\n    Non-Response\n      Unreachable Subjects\n    Data Acquisition\n      Recording or Calculation Mistakes\n    Non-Reporting\n      Concealment of Facts",
+              "what_to_explain": "Observe how non-sampling errors sneak in due to human mistakes, faulty questions, or respondent dishonesty regardless of sample size. Can a massive census suffer from non-sampling errors just as much as a sample survey...?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal alongside human error discussion.",
+              "easy_analogy": "Typing a wrong roll number into your report card spreadsheet and getting an incorrect total score."
+            },
+            {
+              "concept_title": "Census of India (Decennial Demographic Record since 1881)",
+              "diagram_title": "Census of India Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Census of India Evolution\n  1881 : First Complete Decennial Census\n  1951 : First Census in Independent India\n  2011 : 15th National Census\n  Future : Digital Census Integration",
+              "what_to_explain": "Trace this timeline showing how the Census of India has provided vital decennial demographic records since 1881 without interruption. Why is this 10-year official head count critical for government policy making and budget allocations...?",
+              "timing_and_cue": "Step 3 (Example Check): Display when introducing national statistical bodies.",
+              "easy_analogy": "Maintaining an unbroken family photo album every ten years to track how children grow into adults."
+            },
+            {
+              "concept_title": "National Sample Survey (NSS / NSSO) & Quarterly Journal Sarvekshana",
+              "diagram_title": "NSSO Structure and Outputs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((NSSO Operations))\n    Mandate\n      Socio-Economic Data Collection\n    Rounds\n      Multi-Subject Periodic Surveys\n    Publication\n      Sarvekshana Quarterly Journal\n    Policy Utility\n      Poverty and Employment Estimates",
+              "what_to_explain": "Look at how the National Sample Survey Office conducts continuous rounds of socio-economic data collection and publishes findings in Sarvekshana. How do NSSO findings help economists evaluate unemployment rates across rural and urban India...?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude the chapter with secondary national agencies.",
+              "easy_analogy": "A government health check-up clinic that tests different parts of the nation's economic body every few months."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

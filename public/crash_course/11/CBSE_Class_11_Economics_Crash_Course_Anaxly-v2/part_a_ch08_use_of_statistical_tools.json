@@ -1,0 +1,417 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Final-Term",
+      "chapter_number": 8,
+      "chapter_title": "Use of Statistical Tools",
+      "session_count": 2,
+      "ncert_pdf_filename": "kest108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-25",
+          "2027-01-26"
+        ],
+        "board_weightage_marks": 2,
+        "high_yield_tags": [
+          "Steps in Designing a Statistical Project",
+          "Choice of Target Group & Questionnaire",
+          "Primary vs Secondary Data in Projects",
+          "Applying Mean, Diagrams & Correlation",
+          "Project Report Conclusion & Bibliography"
+        ],
+        "summary_60s": [
+          "Statistical tools studied across Chapters 2–7 come together in real-world economic project work (carrying 20 marks in CBSE Class 11 evaluation).",
+          "Seven sequential steps of a statistical project: (1) Identifying problem/area of study, (2) Choice of target group, (3) Collection of data, (4) Organisation & presentation, (5) Analysis & interpretation, (6) Conclusion & policy suggestions, (7) Bibliography.",
+          "Target group definition determines questionnaire design and sampling frame (e.g., all households for toothpaste vs middle/high-income households for cars).",
+          "Data analysis combines tabular summaries, bar/pie diagrams, histograms, and measures of central tendency (Mean) to extract actionable insights.",
+          "Every project report concludes with evidence-backed findings, future prospects, and a complete bibliography citing secondary sources."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Arrange the first four steps of making a statistical project in exact sequential order.",
+            "answer": "1. Identifying a problem or area of study → 2. Choice of target group → 3. Collection of data → 4. Organisation and presentation of data.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact 4-step sequence"
+            ]
+          },
+          {
+            "question": "Why is identifying the target group critical before drafting a project questionnaire?",
+            "answer": "It defines the population/sampling frame and ensures questions, language, and income/product options match the relevant respondents.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m defines population",
+              "0.5m tailors questionnaire relevance"
+            ]
+          },
+          {
+            "question": "What is the purpose of the ‘Bibliography’ section at the end of a statistical project report?",
+            "answer": "To list full citation details of all secondary sources (newspapers, magazines, journals, government reports) used in preparing the project.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m lists all secondary sources consulted"
+            ]
+          },
+          {
+            "question": "In the NCERT Toothpaste Sample Project (100 households), what was the mean monthly household expenditure on toothpaste?",
+            "answer": "₹104 per month.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m ₹104 per month"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root Statistical Project Workflow\n    Phase 1 Planning\n      Identifying Problem\n      Target Group Selection\n    Phase 2 Data Operations\n      Primary Data Collection\n      Secondary Desk Research\n    Phase 3 Data Processing\n      Tabular Organisation\n      Visual Diagrams\n    Phase 4 Synthesis\n      Statistical Analysis\n      Policy Recommendations\n      Bibliography Verification"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1. Introduction & Steps Towards Making a Statistical Project",
+          "description": "Developing an economic project applies statistical tools to real-life consumer, producer, or civic problems. Following a structured seven-step workflow ensures objective data collection, visual clarity, and valid conclusions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Step 1: Identifying Problem & Step 2: Choice of Target Group",
+            "Step 3: Primary vs Secondary Data Collection",
+            "Step 4: Organisation & Presentation (Tables, Bar, Pie, Histogram)",
+            "Steps 5–7: Analysis, Conclusion, and Bibliography"
+          ],
+          "subtopics": [
+            "Identifying a problem or an area of study",
+            "Choice of Target Group",
+            "Collection, Organisation and Presentation of Data",
+            "Analysis, Interpretation, Conclusion and Bibliography"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Target Group",
+              "definition": "The specific population segment on whom the statistical enquiry focuses, determining the sampling frame and questionnaire design.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Bibliography",
+              "definition": "The concluding section of a project report listing full details of all secondary sources (books, newspapers, journals, government reports) consulted.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Collecting data before clearly defining the objective and target group.",
+            "Omitting citations/bibliography when incorporating secondary data from newspapers or government reports."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 7,
+              "exact_heading": "Section 3 Sample Project (Toothpaste Market Survey — Mean Expenditure)",
+              "problem": "In the NCERT Sample Project on 100 households for launching a new toothpaste brand, monthly expenditure on toothpaste (₹) is distributed as: 0–40 (5), 40–80 (20), 80–120 (40), 120–160 (30), 160–200 (5). Compute the mean monthly household expenditure on toothpaste using Step-Deviation (A = 100, c = 40).",
+              "given": "Classes 0–40 to 160–200 (c = 40); f = [5, 20, 40, 30, 5]; Σf = 100; mid-points m = [20, 60, 100, 140, 180].",
+              "formula": "x̄ = A + (Σfd' ÷ Σf) × c, where d' = (m − A) ÷ c",
+              "substitution": "d' = [−2, −1, 0, 1, 2]; fd' = [(5 × −2), (20 × −1), (40 × 0), (30 × 1), (5 × 2)] = [−10, −20, 0, 30, 10].",
+              "calculation": "Σfd' = −10 − 20 + 0 + 30 + 10 = +10. x̄ = 100 + (10 ÷ 100) × 40 = 100 + 4 = ₹104 per month.",
+              "finalAnswer": "₹104 per household per month",
+              "unit": "₹ per month",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "5-row frequency table showing Expenditure Class, Midpoint, Frequency (Σf = 100), d', and fd' (Σfd' = +10)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "When is secondary data preferred over primary data in a student project?",
+            "Why must a postal questionnaire always include a covering letter?",
+            "In the NCERT toothpaste project, which diagram was used for Occupational Status (Pie) vs Media Influence (Bar), and why?",
+            "What key elements should appear in the Concluding Note of a project report?",
+            "How does target group selection differ between a study on bathing soap and a study on luxury cars?"
+          ],
+          "success_criteria": "Student designs a complete 7-step statistical project workflow and analyses survey tables using Mean and diagrams.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a local kirana store owner wanting to know why customers prefer herbal toothpaste over regular fluoride paste. Instead of guessing, he conducts a short survey of 50 neighborhood families to make data-backed stocking decisions.",
+            "simple_rule_of_thumb": "A statistical project turns raw everyday observations into smart economic decisions through a structured seven-step investigation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Step 1: Identifying Problem & Step 2: Choice of Target Group",
+              "diagram_title": "Problem Definition & Target Group Framing Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Define Economic Problem\"] --> B[\"Specify Target Population\"]\n    B --> C[\"All Households: Universal Consumer Goods\"]\n    B --> D[\"Middle-Income Group: Durable Luxury Goods\"]",
+              "what_to_explain": "Notice how defining the economic issue directly dictates which households belong to your target universe. If we survey high-income groups for budget tea brands, how will that skew our conclusions?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of module to establish how project boundaries are drawn.",
+              "easy_analogy": "Like setting the boundary lines on a cricket pitch before the match begins; it determines who is playing and what counts as valid data.",
+              "mermaid_kind": "flowchart",
+              "search_image_query": "target group selection statistics project diagram",
+              "search_video_query": "how to identify problem and target group for economics project"
+            },
+            {
+              "concept_title": "Step 3: Primary vs Secondary Data Collection",
+              "diagram_title": "Primary vs Secondary Data Source Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | Primary Data Survey | Secondary Data Source |\n| --- | --- | --- |\n| Data Source | Direct field survey using questionnaires | RBI bulletins, Census, NSSO reports |\n| Cost & Time | Higher time and monetary budget required | Quick, low-cost desk research |\n| Specificity | Tailored specifically to project topic | Broad macro-level reporting |\n| Potential Bias | Enumerator and non-response bias | Pre-collected sample reporting bias |",
+              "what_to_explain": "Compare the hands-on fieldwork of primary surveys against the quick reference of secondary government publications. When investigating neighborhood toothpaste choices, why is a primary field survey better than a national census report?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when explaining data gathering strategies for CBSE projects.",
+              "easy_analogy": "Primary data is like cooking a meal from scratch, while secondary data is like ordering ready-made food from a restaurant menu.",
+              "search_image_query": "primary vs secondary data collection economics table",
+              "search_video_query": "primary vs secondary data collection methods CBSE class 11"
+            },
+            {
+              "concept_title": "Step 4: Organisation & Presentation (Tables, Bar, Pie, Histogram)",
+              "diagram_title": "Brand Share Distribution Bar Chart",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Visual bar chart showing market share response counts across 4 distinct toothpaste brands.",
+              "what_to_explain": "Look at how the height of each bar immediately reveals which brand dominates neighborhood market share. What happens to visual clarity if we present this raw list of 100 household answers without grouping them into a bar chart?",
+              "timing_and_cue": "Step 2 (Data Visualisation): Plot directly after primary survey data collection explanation.",
+              "easy_analogy": "Sorting loose coins into neat stacks by denomination so you can count your pocket money in five seconds.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      40
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      25
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      20
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      15
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "bar chart representation statistical tools economics",
+              "search_video_query": "data presentation tables bar pie histogram class 11 statistics"
+            },
+            {
+              "concept_title": "Steps 5–7: Analysis, Conclusion, and Bibliography",
+              "diagram_title": "Project Finalisation Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Project Synthesis Timeline\n    Step 5 Analysis : Calculate Mean Median Percentages\n    Step 6 Conclusion : Formulate Actionable Business Policy\n    Step 7 Bibliography : Cite Census Reports and Survey Sources",
+              "what_to_explain": "Follow the sequence from calculating descriptive statistics to suggesting business strategy and citing authentic references. If your bibliography lacks source citations, why would an evaluator question your conclusions?",
+              "timing_and_cue": "Step 3 (Synthesis): Present at the end of Module 1 to wrap up the project lifecycle.",
+              "easy_analogy": "Like a detective assembling evidence into a final court case summary with full credit given to eyewitness accounts.",
+              "mermaid_kind": "timeline",
+              "search_image_query": "statistical project conclusion and bibliography flow",
+              "search_video_query": "steps of analysis conclusion bibliography economics project"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "2. Suggested List of Projects & 3. Sample Project Questionnaire & Report",
+          "description": "Examining NCERT’s toothpaste entrepreneurship project illustrates how demographic, income, brand-preference, and media-influence questions translate raw household responses into business strategy. Students apply the same blueprint to CBSE Class 11 Economics project topics.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Designing Structured Project Questionnaires (Demographics + Topic Items)",
+            "Combining Bar Diagrams, Histograms, and Pie Charts in a Report",
+            "Synthesising Observations into Actionable Recommendations",
+            "CBSE Class 11 Project Viva & Checklist Alignment"
+          ],
+          "subtopics": [
+            "Suggested List of Projects",
+            "Sample Project Questionnaire",
+            "Data Analysis, Interpretation and Concluding Note"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Project Report",
+              "definition": "A structured written presentation of a statistical enquiry containing the objective, methodology, questionnaire, organised tables/diagrams, statistical analysis, conclusions, and bibliography.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Including 30–40 unnecessary questions in a student questionnaire instead of focusing on 10–15 targeted items.",
+            "Presenting raw tables without writing clear interpretive observations beneath each diagram."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Section 3 Sample Project (Monthly Family Income Mean)",
+              "problem": "Using the NCERT Sample Project family income table: 0–10,000 (20), 10,000–20,000 (40), 20,000–30,000 (30), 30,000–40,000 (10), compute the mean monthly family income using Step-Deviation (A = 20,000, c = 5,000).",
+              "given": "Mid-points m = [5000, 15000, 25000, 35000]; f = [20, 40, 30, 10]; Σf = 100; A = 20000; c = 5000.",
+              "formula": "x̄ = A + (Σfd' ÷ Σf) × c, where d' = (m − A) ÷ c",
+              "substitution": "d' = [−3, −1, +1, +3]; fd' = [(20 × −3), (40 × −1), (30 × 1), (10 × 3)] = [−60, −40, 30, 30].",
+              "calculation": "Σfd' = −60 − 40 + 30 + 30 = −40. x̄ = 20,000 + (−40 ÷ 100) × 5,000 = 20,000 − 2,000 = ₹18,000.",
+              "finalAnswer": "₹18,000 per month",
+              "unit": "₹ per month",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-row income table showing Midpoint, Frequency (100), d', and fd' (Σfd' = −40)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Section 3 Sample Project (Occupational Status Pie Diagram & Concluding Strategy)",
+              "problem": "In the Sample Project on 100 households, Major Occupational Status is: Service (30), Professional (5), Manufacturer (10), Trader (40), Any other (15). Compute central angles for Fig. 8.4 Pie Diagram and summarise the strategic conclusion for entrepreneur X.",
+              "given": "Frequencies = [30, 5, 10, 40, 15], Total = 100 households.",
+              "formula": "Central Angle = (Percentage Share ÷ 100) × 360° = Percentage × 3.6°",
+              "substitution": "Service = 30 × 3.6°; Professional = 5 × 3.6°; Manufacturer = 10 × 3.6°; Trader = 40 × 3.6°; Any other = 15 × 3.6°.",
+              "calculation": "Service = 108°, Professional = 18°, Manufacturer = 36°, Trader = 144°, Any other = 54°. Sum = 108° + 18° + 36° + 144° + 54° = 360°. Strategic insight: 70% of respondents are Traders or Service-class urban households aged 25–50 spending ~₹104/month, preferring gel/antiseptic toothpastes with standardised markings, influenced primarily by TV (47%) and newspapers (30%).",
+              "finalAnswer": "Pie angles: Trader 144°, Service 108°, Any other 54°, Manufacturer 36°, Professional 18°; Launch a gel/antiseptic toothpaste with standardised quality certification promoted via TV and newspapers.",
+              "unit": "degrees (°)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 8.4 Pie Diagram showing Trader (40%, 144°), Service (30%, 108°), Any other (15%, 54°), Manufacturer (10%, 36°), and Professional (5%, 18°)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Draft five structured questions for a project on ‘Overcharging above MRP by local traders’ (Suggested Project #5).",
+            "Why did NCERT ask both ‘Which brand do you use?’ and ‘Are you satisfied with this toothpaste?’ in the sample questionnaire?",
+            "How does television vs newspaper media influence guide advertising budget allocation in the sample report?",
+            "What are the four marking components of the CBSE Class 11 Economics Project (20 marks)?"
+          ],
+          "success_criteria": "Student drafts a focused project questionnaire, analyses tabular/diagrammatic outputs, and writes a crisp concluding report.",
+          "easy_intuition": {
+            "everyday_hook": "When setting up a new tea stall near a metro station, asking commuters about their preferred price, tea flavors, and transit timing ensures your menu hits the bullseye. A structured questionnaire turns informal chatter into a top-grade CBSE project report.",
+            "simple_rule_of_thumb": "Good questionnaires combine clean demographic data with targeted preference questions to yield clear economic insights.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Designing Structured Project Questionnaires (Demographics + Topic Items)",
+              "diagram_title": "Questionnaire Design Blueprint",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Questionnaire Blueprint\"] --> B[\"Section A: Demographics\"]\n    A --> C[\"Section B: Consumer Preferences\"]\n    A --> D[\"Section C: Price Sensitivity\"]\n    B --> B1[\"Age Income Family Size\"]\n    C --> C1[\"Brand Choice Purchase Frequency\"]\n    D --> D1[\"Max Price Willingness Switch Factors\"]",
+              "what_to_explain": "Observe how the questionnaire moves smoothly from basic background details to specific spending behavior and price limits. Why should personal income questions be placed after simple preference questions instead of right at the beginning?",
+              "timing_and_cue": "Step 1 (Blueprint Hook): Render when introducing sample survey creation.",
+              "easy_analogy": "Like a doctor asking basic health history first before diving into specific symptoms during a checkup.",
+              "mermaid_kind": "flowchart",
+              "search_image_query": "structured questionnaire design economics project",
+              "search_video_query": "how to design a questionnaire for economics project class 11"
+            },
+            {
+              "concept_title": "Combining Bar Diagrams, Histograms, and Pie Charts in a Report",
+              "diagram_title": "Market Preference Share Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Household Toothpaste Brand Choice Share\n    \"Herbal Brands\" : 45\n    \"Fluoride Gel\" : 25\n    \"Neem Traditional\" : 20\n    \"Other Brands\" : 10",
+              "what_to_explain": "Notice how the pie slices highlight proportions of total consumer market share at a single glance. Which segment dominates consumer preference, and what percentage of total households does it represent?",
+              "timing_and_cue": "Step 2 (Visual Analysis): Display while discussing visual reporting techniques.",
+              "easy_analogy": "Dividing an oversized pizza among friends based on how much each person contributed to the bill.",
+              "mermaid_kind": "pie",
+              "search_image_query": "pie chart market share representation project report",
+              "search_video_query": "combining bar and pie charts in economics project report"
+            },
+            {
+              "concept_title": "Synthesising Observations into Actionable Recommendations",
+              "diagram_title": "Product Positioning Strategy Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n    title Product Strategy Matrix\n    x-axis Low Price Sensitivity --> High Price Sensitivity\n    y-axis Low Brand Loyalty --> High Brand Loyalty\n    quadrant-1 Premium Niche Strategy\n    quadrant-2 Value Addition Focus\n    quadrant-3 Promotional Discounts\n    quadrant-4 Mass Market Budget",
+              "what_to_explain": "Examine how survey findings on brand loyalty and price sensitivity map directly onto four strategic business decisions. If consumers display high price sensitivity but low brand loyalty, which strategy quadrant should a new entrepreneur choose?",
+              "timing_and_cue": "Step 2 (Strategy Bridge): Reveal when teaching how data transforms into policy suggestions.",
+              "easy_analogy": "Using a GPS map to select the fastest driving route based on current traffic density and distance.",
+              "mermaid_kind": "quadrantChart",
+              "search_image_query": "quadrant chart business strategy data synthesis",
+              "search_video_query": "synthesising survey observations into economic recommendations"
+            },
+            {
+              "concept_title": "CBSE Class 11 Project Viva & Checklist Alignment",
+              "diagram_title": "CBSE 20-Mark Evaluation Marking Scheme",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Assessment Parameter | Marks Allocated | Key Evaluation Focus |\n| --- | --- | --- |\n| Relevance & Objective | 3 Marks | Clear problem definition & appropriate target group |\n| Data Collection & Tools | 6 Marks | Sampling, tables, bar/pie diagrams, mean calculation |\n| Analysis & Interpretation | 5 Marks | Logical recommendations derived directly from graphs |\n| Viva Voce & Presentation | 6 Marks | Conceptual clarity, methodology defense, bibliography |",
+              "what_to_explain": "Review the mark distribution table for your CBSE 20-mark practical project evaluation. Why is being able to defend your statistical calculations during Viva Voce just as crucial as presenting neat graphs?",
+              "timing_and_cue": "Step 3 (Exam Readiness): Present at the end of the chapter to prepare students for external viva evaluation.",
+              "easy_analogy": "Like a driving test where having a clean car gets you ready, but driving smoothly in front of the examiner earns your license.",
+              "search_image_query": "CBSE class 11 economics project viva rubric table",
+              "search_video_query": "CBSE class 11 economics project viva questions and marking scheme"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

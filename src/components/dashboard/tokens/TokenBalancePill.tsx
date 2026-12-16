@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 
 interface TokenBalancePillProps {
   userId: string
@@ -28,16 +29,25 @@ export function TokenBalancePill({
 
   useEffect(() => {
     let active = true
+    const applyWallet = (json: any) => {
+      if (!active || !json?.ok) return
+      if (typeof json.balance === 'number') {
+        setBalance(json.balance)
+      }
+    }
 
-    fetch('/api/tokens/wallet')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (!active || !json?.ok) return
-        if (typeof json.balance === 'number') {
-          setBalance(json.balance)
-        }
-      })
-      .catch(() => {})
+    const cached = peekClientCache<any>(`wallet:${userId}`)
+    if (cached) applyWallet(cached)
+
+    void fetchClientCached<any>({
+      key: `wallet:${userId}`,
+      url: '/api/tokens/wallet',
+      ttlMs: 45_000,
+      validate: (j) => Boolean(j?.ok),
+      onFresh: applyWallet,
+    }).then((json) => {
+      if (json) applyWallet(json)
+    })
 
     const handleSync = (evt: Event) => {
       const custom = evt as CustomEvent<{ balance?: number }>

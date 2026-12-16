@@ -18,6 +18,7 @@ import { LineField } from './LineField'
 import { LandingNav } from './LandingNav'
 import { LandingFooter } from './LandingFooter'
 import { AuthCtaPair, WidePrimaryAuthCta } from './AuthActionButtons'
+import { cdnAssetUrl } from '@/lib/cdnUrl'
 import { BlurFade, BorderBeam, GradientText, Marquee, NumberTicker, StaggerText, TiltCard } from './Magic'
 
 const HEADLINES = [
@@ -158,7 +159,7 @@ export function WaitlistLandingPage() {
     }
 
     if (!el.getAttribute('src')) {
-      el.src = '/demo.mp4'
+      el.src = cdnAssetUrl('/demo.mp4')
       el.load()
     }
 
@@ -305,8 +306,8 @@ export function WaitlistLandingPage() {
           <div className="wl-video-frame">
             <video
               ref={video}
-              src="/demo.mp4"
-              poster="/demo-poster.jpg"
+              src={cdnAssetUrl('/demo.mp4')}
+              poster={cdnAssetUrl('/demo-poster.jpg')}
               muted={videoMuted}
               onPlaying={() => setVideoStarted(true)}
               loop

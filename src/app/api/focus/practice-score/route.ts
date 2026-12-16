@@ -4,6 +4,7 @@ import { createAdminClient } from '@/utils/supabase/admin'
 import { notifyParentOfScore } from '@/lib/parent/parentNotifications'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { invalidateUserToolArtifactsCache } from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,6 +57,7 @@ export async function POST(req: NextRequest) {
     idempotencyKey: `quick_cards:${user.id}:${cardId}:${istDate}`,
     istDate,
   })
+  invalidateUserToolArtifactsCache(user.id)
 
   // Notify parent if immediate/low-score alerts apply
   try {

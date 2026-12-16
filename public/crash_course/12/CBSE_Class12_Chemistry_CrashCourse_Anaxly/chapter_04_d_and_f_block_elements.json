@@ -79,7 +79,8 @@
               "0.5m Noble gas [Xe] 4f⁰ stability"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((d and f Block Elements))\n    d Block Transition Elements\n      Electronic Configuration\n        Cr 3d⁵ 4s¹\n        Cu 3d¹⁰ 4s¹\n      Physical Properties\n        High Enthalpy of Atomisation\n        Variable Oxidation States\n      Magnetic and Colour\n        Spin-only Formula μ = √(n(n + 2))\n        d-d Transitions\n    Important Compounds\n      Potassium Dichromate K₂Cr₂O₇\n        Chromite Ore Preparation\n        pH Dependent Equilibrium\n      Potassium Permanganate KMnO₄\n        Pyrolusite Ore Synthesis\n        Acidic and Alkaline Redox Reactions\n    f Block Inner Transition Elements\n      Lanthanoids 4f Series\n        Lanthanoid Contraction\n        Zr-Hf Twin Radii\n        Mischmetall Alloy\n      Actinoids 5f Series\n        Wide Oxidation States\n        Comparison with Lanthanoids"
       },
       "modules": [
         {
@@ -219,7 +220,126 @@
             "Predict which of the following ions are coloured in aqueous solution: Ti³⁺, V³⁺, Cu⁺, Sc³⁺, Mn²⁺, Fe³⁺, Co²⁺.",
             "Why do transition metals form numerous complex compounds and act as effective catalysts?"
           ],
-          "success_criteria": "Student predicts electronic configurations, magnetic moments, colours, and redox trends across the 3d series with NCERT-exact explanations."
+          "success_criteria": "Student predicts electronic configurations, magnetic moments, colours, and redox trends across the 3d series with NCERT-exact explanations.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a multi-compartment tiffin box where the outer lid (4s) opens easily, but the inner compartments (3d) hold extra rotis that can be shared one by one as hunger increases. Transition metals work the same way—their outer 4s electrons leave first, while inner 3d electrons join in progressively to show multiple oxidation states and rich colors!",
+            "simple_rule_of_thumb": "Unpaired 3d electrons act as metallic glue and color engines; no unpaired electrons means weak bonding and colorless ions.",
+            "board_flow": "Step 1 Visual -> Plot Enthalpy of Atomisation vs Atomic Number showing peak at Cr and drop at Zn. Step 2 Core Rule -> Write 3d electron filling, loss order (4s before 3d), and μ = √(n(n + 2)) BM formula. Step 3 Example Check -> Compare Sc³⁺ (colorless, d⁰) vs Fe³⁺ (yellow/brown, d⁵) magnetic moments."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "3d electronic configurations including Cr ([Ar] 3d⁵ 4s¹) and Cu ([Ar] 3d¹⁰ 4s¹); ns electrons lost first on ionisation",
+              "diagram_title": "3d Series Electronic Configuration & Ionisation Order Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Element | Z | Ground State Configuration | M²⁺ Configuration | Lost First Electron Orbit |\n| :--- | :--- | :--- | :--- | :--- |\n| Sc | 21 | [Ar] 3d¹ 4s² | [Ar] 3d¹ | 4s² electrons |\n| Cr | 24 | [Ar] 3d⁵ 4s¹ (half-filled extra stability) | [Ar] 3d⁴ | 4s¹ then 3d¹ |\n| Fe | 26 | [Ar] 3d⁶ 4s² | [Ar] 3d⁶ | 4s² electrons |\n| Cu | 29 | [Ar] 3d¹⁰ 4s¹ (fully filled extra stability) | [Ar] 3d⁹ | 4s¹ then 3d¹ |\n| Zn | 30 | [Ar] 3d¹⁰ 4s² | [Ar] 3d¹⁰ | 4s² electrons |",
+              "what_to_explain": "Notice how Chromium and Copper shift one 4s electron into the 3d subshell to achieve symmetric half-filled 3d⁵ and fully-filled 3d¹⁰ configurations. When these metals ionise, the 4s electrons are always stripped away first because they extend further from the nucleus. Which subshell loses electrons first when Fe forms Fe²⁺?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table at start of lecture before delving into physical properties.",
+              "easy_analogy": "The 4s electrons are like front-row auto-rickshaw passengers who get off first before the inner 3d passengers move."
+            },
+            {
+              "concept_title": "Trends in atomic radii, Δ_a H° (max at Cr/V, min at Zn), and irregular IE₁/IE₂/IE₃ trends",
+              "diagram_title": "Enthalpy of Atomisation Trend Across 3d Series",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "A mathematical graph showing Enthalpy of Atomisation (Δ_a H°) in kJ/mol plotted against Atomic Number from Sc (21) to Zn (30), demonstrating a central peak near Cr/V and a sharp drop at Zn.",
+              "what_to_explain": "The curve rises to a peak at Chromium due to maximum unpaired 3d electrons forming strong interatomic metallic bonds. It plunges down to Zinc because 3d¹⁰ has zero unpaired electrons for metallic bonding. Why does Zinc have the lowest melting point and atomisation enthalpy in the 3d series?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot this curve when explaining metallic bond strength and physical hardness.",
+              "easy_analogy": "Unpaired electrons are like velcro hooks; more hooks mean stronger binding energy between metal atoms.",
+              "mafs_graph_config": {
+                "domain": [
+                  20,
+                  31
+                ],
+                "range": [
+                  100,
+                  550
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      21,
+                      326
+                    ],
+                    "to": [
+                      23,
+                      473
+                    ]
+                  },
+                  {
+                    "from": [
+                      23,
+                      473
+                    ],
+                    "to": [
+                      24,
+                      468
+                    ]
+                  },
+                  {
+                    "from": [
+                      24,
+                      468
+                    ],
+                    "to": [
+                      25,
+                      281
+                    ]
+                  },
+                  {
+                    "from": [
+                      25,
+                      281
+                    ],
+                    "to": [
+                      26,
+                      416
+                    ]
+                  },
+                  {
+                    "from": [
+                      26,
+                      416
+                    ],
+                    "to": [
+                      30,
+                      126
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Variable oxidation states (Sc +3 to Mn +7), E°(M²⁺/M) anomalies (Mn, Ni, Zn, Cu), and E°(M³⁺/M²⁺) (Cr²⁺ reducing vs Mn³⁺ oxidising)",
+              "diagram_title": "Oxidation States Spectrum & Redox Potentials Summary",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Element | Common Oxidation States | Max State | E°(M²⁺/M) Anomaly Cause | E°(M³⁺/M²⁺) Redox Character |\n| :--- | :--- | :--- | :--- | :--- |\n| Sc | +3 | +3 | Sc³⁺ achieves noble gas [Ar] | N/A (Sc²⁺ unstable) |\n| Cr | +2, +3, +6 | +6 | Standard negative E° | Cr²⁺ is Reducing (d⁴ → d³ t₂g³ stability) |\n| Mn | +2, +3, +4, +6, +7 | +7 | Stable 3d⁵ makes Mn²⁺ easy to form | Mn³⁺ is Oxidising (d⁴ → d⁵ half-filled) |\n| Cu | +1, +2 | +2 | Positive E° (+0.34V) due to high Δ_a H° + Δ_i H | Cu⁺ disproportionates in aqueous solution |\n| Zn | +2 | +2 | Stable 3d¹⁰ configuration | N/A (Zn³⁺ impossible) |",
+              "what_to_explain": "Manganese exhibits the widest range of oxidation states up to +7 because both 4s and all five 3d electrons participate. Notice how Cr²⁺ acts as a reducing agent to attain the stable half-filled t₂g³ configuration, whereas Mn³⁺ acts as an oxidising agent to reach stable d⁵. Why is the E° value for Cu²⁺/Cu uniquely positive among 3d metals?",
+              "timing_and_cue": "Step 2 (Core Rule): Display table when discussing variable valency and electrode potential trends.",
+              "easy_analogy": "Variable oxidation states are like a pay-as-you-go mobile recharge where you can use 1 to 7 data units based on energy supplied."
+            },
+            {
+              "concept_title": "Magnetic moment μ = √(n(n + 2)) BM, coloured ions (d–d transitions), and complex formation",
+              "diagram_title": "d-Orbital Splitting and d-d Transition Mechanism",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_graphics",
+              "what_to_make": "A clear schematic diagram showing degenerate 3d orbitals splitting into t₂g (lower 3 orbitals, teal) and e_g (upper 2 orbitals, coral) levels in an octahedral crystal field. Show a yellow incoming light photon arrow promoting a single electron from t₂g to e_g, with a green outgoing transmitted light arrow. Include the spin-only formula callout box: μ = sqrt(n(n+2)) BM.",
+              "what_to_explain": "When ligands approach a transition metal ion, the degenerate 3d subshell splits into two energy levels. White light shines on the ion, an electron absorbs specific wavelengths to jump from t₂g to e_g, and the complementary color passes through to our eyes. Why are Sc³⁺ (d⁰) and Zn²⁺ (d¹⁰) compounds completely colorless?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show diagram before deriving the magnetic moment values.",
+              "easy_analogy": "d-d transition is like jumping between two steps on a staircase by absorbing a specific colored laser light."
+            },
+            {
+              "concept_title": "Catalytic activity (variable oxidation states + surface area), interstitial compounds (TiC, Mn₄N, Fe₃H), and alloys",
+              "diagram_title": "Transition Metal Special Features Taxonomy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Special Features of d-Block))\n    Catalytic Activity\n      Variable Oxidation States\n        Provides alternative low energy reaction pathway\n      Surface Area Adsorption\n        Increases reactant concentration on metal surface\n    Interstitial Compounds\n      Small atoms H C N trapped in lattice voids\n      High melting point and extreme hardness\n      Retain metallic conductivity but chemically inert\n    Alloy Formation\n      Similar atomic radii within 15 percent rule\n      Forms homogeneous solid solutions like Brass and Bronze",
+              "what_to_explain": "Transition elements excel as catalysts because they readily switch oxidation states and provide active surface sites for reactants. Small non-metal atoms like Carbon or Nitrogen fit into lattice gaps to create ultra-hard interstitial compounds like TiC. What property of transition metals allows them to form smooth solid solution alloys like brass?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize practical applications using this mindmap at the module end.",
+              "easy_analogy": "Interstitial compounds are like filling marble gaps with sand, making the overall structure much denser and harder."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -321,7 +441,64 @@
             "Why is HCl not used to acidify KMnO₄ solution in volumetric titrations?",
             "Write the balanced ionic equation for the reaction of KMnO₄ with I⁻ in neutral/faintly alkaline medium."
           ],
-          "success_criteria": "Student writes all 3 preparation steps of K₂Cr₂O₇, 2 steps of KMnO₄, and balances every NCERT acidic and alkaline ionic redox equation accurately."
+          "success_criteria": "Student writes all 3 preparation steps of K₂Cr₂O₇, 2 steps of KMnO₄, and balances every NCERT acidic and alkaline ionic redox equation accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Think of Potassium Dichromate like a litmus strip that changes identity with pH: drop it in basic soap water and it turns bright yellow (chromate), squeeze lemon juice on it and it flips back to vivid orange (dichromate)! Meanwhile, Potassium Permanganate is the ultimate oxidation superhero in your lab, changing from deep purple to clear colorless water while wiping out impurities.",
+            "simple_rule_of_thumb": "Yellow chromate (CrO₄²⁻) and orange dichromate (Cr₂O₇²⁻) interconvert with pH changes without altering Chromium's +6 oxidation state.",
+            "board_flow": "Step 1 Visual -> Draw 3-step synthesis flowchart for K₂Cr₂O₇ and KMnO₄ side-by-side. Step 2 Core Rule -> Show pH equilibrium CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O and structural bond angles. Step 3 Example Check -> Balance net ionic redox equations for acidic Cr₂O₇²⁻ and KMnO₄."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "K₂Cr₂O₇ preparation from chromite ore (FeCr₂O₄) in 3 steps: Na₂CrO₄ (yellow) → Na₂Cr₂O₇ (orange) → K₂Cr₂O₇ (less soluble)",
+              "diagram_title": "Potassium Dichromate Industrial Synthesis Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Chromite Ore FeCr2O4\"] -->|Roast with Na2CO3 + O2| B[\"Sodium Chromate Na2CrO4 Yellow\"]\n    B -->|Acidify with H2SO4| C[\"Sodium Dichromate Na2Cr2O7 Orange\"]\n    C -->|React with KCl| D[\"Potassium Dichromate K2Cr2O7 Orange Crystals\"]\n    D -->|Crystallisation| E[\"Less Soluble Orange Prisms\"]",
+              "what_to_explain": "We start by roasting dark chromite ore with sodium carbonate to yield yellow sodium chromate solution. Acidifying it shifts yellow chromate into orange sodium dichromate, which is then treated with KCl to precipitate less soluble K₂Cr₂O₇. Why do we prefer KCl over NaCl in the final crystallization step?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display flowchart at the start of potassium dichromate preparation topic.",
+              "easy_analogy": "It is like extracting sugar from sugarcane juice step-by-step until pure crystals precipitate out."
+            },
+            {
+              "concept_title": "Chromate (tetrahedral CrO₄²⁻) ↔ Dichromate (two corner-sharing tetrahedra Cr₂O₇²⁻, Cr–O–Cr = 126°) pH equilibrium",
+              "diagram_title": "Chromate and Dichromate Structures & pH Equilibrium",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "shape_diagram",
+              "what_to_make": "A dual structural diagram showing: 1. Chromate anion (CrO₄²⁻) as a tetrahedral geometry with yellow highlighting and four equal Cr-O bond lengths. 2. Dichromate anion (Cr₂O₇²⁻) as two corner-sharing tetrahedra connected via a central oxygen bridge with Cr-O-Cr angle of 126°, highlighted in orange. A reversible equilibrium arrow links them with labels '+H⁺ (Acidic)' pointing right and '+OH⁻ (Basic)' pointing left.",
+              "what_to_explain": "Chromate is a single tetrahedron, whereas dichromate consists of two tetrahedra sharing one oxygen corner with a 126° bond angle. Adding acid shifts yellow chromate to orange dichromate, while adding alkali restores yellow chromate. Does the oxidation state of Chromium change during this pH interconversion?",
+              "timing_and_cue": "Step 2 (Mechanism): Draw structures on board while explaining pH dependency.",
+              "easy_analogy": "Like two single pyramids joining tops when acid is added to form a twin bridged tower."
+            },
+            {
+              "concept_title": "Acidified Cr₂O₇²⁻ (6e⁻ oxidiser) reactions with I⁻, H₂S, Sn²⁺, and Fe²⁺",
+              "diagram_title": "Acidified Dichromate Redox Transformations Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Reactant | Substrate Half-Reaction | Dichromate Half-Reaction | Net Product | Colour Change |\n| :--- | :--- | :--- | :--- | :--- |\n| Iodide (I⁻) | 2I⁻ → I₂ + 2e⁻ | Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O | Iodine (I₂) | Orange to Green + Brown I₂ |\n| Ferrous (Fe²⁺) | Fe²⁺ → Fe³⁺ + e⁻ | Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O | Ferric (Fe³⁺) | Orange to Green |\n| Stannous (Sn²⁺) | Sn²⁺ → Sn⁴⁺ + 2e⁻ | Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O | Stannic (Sn⁴⁺) | Orange to Green |\n| Hydrogen Sulfide (H₂S) | H₂S → S + 2H⁺ + 2e⁻ | Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O | Sulfur precipitate (S) | Orange to Green + Turbid Yellow |",
+              "what_to_explain": "Acidified dichromate acts as a powerful 6-electron oxidising agent, converting itself into green Cr³⁺ ions while oxidising substrates like Fe²⁺ to Fe³⁺ and I⁻ to I₂. Every reaction turns the solution from orange to green due to Cr³⁺ formation. How many moles of Fe²⁺ are oxidised by one mole of Cr₂O₇²⁻?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to teach numerical stoichiometry for redox titrations.",
+              "easy_analogy": "Dichromate acts like an electron sponge absorbing exactly 6 electrons to turn green."
+            },
+            {
+              "concept_title": "KMnO₄ preparation from pyrolusite (MnO₂): alkaline oxidative fusion → K₂MnO₄ (dark green) → electrolytic/acid disproportionation → KMnO₄ (dark purple)",
+              "diagram_title": "Potassium Permanganate Preparation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Pyrolusite_MnO2\n    Pyrolusite_MnO2 --> PotassiumManganate_K2MnO4: Fuse with KOH + O2 / KNO3 (Dark Green)\n    PotassiumManganate_K2MnO4 --> PotassiumPermanganate_KMnO4: Electrolytic oxidation OR Acidic Disproportionation\n    PotassiumPermanganate_KMnO4 --> [*]: Dark Purple Crystals",
+              "what_to_explain": "Pyrolusite ore (MnO₂) is fused with caustic potash and an oxidiser like KNO₃ to form dark green manganate (MnO₄²⁻). Subsequent electrolytic oxidation or acid disproportionation converts green manganate into deep purple permanganate (MnO₄⁻). What is the oxidation state of Manganese in green manganate versus purple permanganate?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present state diagram before writing complete balanced chemical equations.",
+              "easy_analogy": "A two-stage ladder jump where Mn goes from black (+4) to green (+6) and finally to purple (+7)."
+            },
+            {
+              "concept_title": "Oxidising reactions of KMnO₄ in acidic medium (Fe²⁺, C₂O₄²⁻, I⁻, NO₂⁻, SO₃²⁻, H₂S) and neutral/faintly alkaline medium (I⁻ → IO₃⁻, S₂O₃²⁻ → SO₄²⁻, Mn²⁺ → MnO₂)",
+              "diagram_title": "KMnO₄ Redox Medium Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Reaction Medium | Mn Reduction Product | e⁻ Transferred per Mn | Key Substrate Conversions | Visual Indicator |\n| :--- | :--- | :--- | :--- | :--- |\n| Acidic (H⁺) | Mn²⁺ (Colorless/Faint Pink) | 5e⁻ | Fe²⁺→Fe³⁺, C₂O₄²⁻→CO₂, I⁻→I₂, H₂S→S | Self-indicator (Purple to Colorless) |\n| Neutral / Faintly Alkaline | MnO₂ (Dark Brown Solid) | 3e⁻ | I⁻ → IO₃⁻ (Iodate), S₂O₃²⁻ → SO₄²⁻ | Purple to Brown Precipitate |\n| Strongly Alkaline | MnO₄²⁻ (Green Manganate) | 1e⁻ | Rapid single-electron oxidation | Purple to Dark Green |",
+              "what_to_explain": "In acidic medium, permanganate accepts 5 electrons to form colorless Mn²⁺, making KMnO₄ a perfect self-indicator in titrations. In neutral or faintly alkaline conditions, it accepts 3 electrons to form brown MnO₂ precipitate, oxidising iodide all the way to iodate (IO₃⁻). What product forms when thiosulfate reacts with KMnO₄ in neutral medium?",
+              "timing_and_cue": "Step 3 (Example Check): Compare acidic vs neutral reactions right before lab titration problems.",
+              "easy_analogy": "Acidic medium brings out the maximum power (5e⁻ gain) of KMnO₄, while alkaline medium gives a partial 3e⁻ gain."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -423,7 +600,116 @@
             "Why do actinoids exhibit a greater range of oxidation states than lanthanoids?",
             "What is Mischmetall and mention one of its practical uses?"
           ],
-          "success_criteria": "Student explains lanthanoid contraction and its 3 board-exam consequences, justifies Eu²⁺/Ce⁴⁺ stability, and contrasts actinoids with lanthanoids."
+          "success_criteria": "Student explains lanthanoid contraction and its 3 board-exam consequences, justifies Eu²⁺/Ce⁴⁺ stability, and contrasts actinoids with lanthanoids.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine line of 14 students trying to hold an umbrella together; as you move down the line, each person holds it slightly tighter, squeezing the overall group space smaller. That is Lanthanoid Contraction! The poor shielding of inner 4f electrons causes the outer shell to shrink steadily from Lanthanum to Lutetium, making Zr and Hf behave like chemical twin brothers.",
+            "simple_rule_of_thumb": "Poor 4f shielding steadily contracts ionic radii across 4f metals, making 4d and 5d series elements almost identical in size.",
+            "board_flow": "Step 1 Visual -> Plot 4f M³⁺ ionic radius vs atomic number curve. Step 2 Core Rule -> Explain 4f shielding efficiency order (s > p > d > f) leading to atomic contraction. Step 3 Example Check -> Compare Lanthanoids vs Actinoids in a crisp distinction table."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Lanthanoids (4f series, Ce 58 to Lu 71): common +3 state; Eu²⁺ (4f⁷) and Yb²⁺ (4f¹⁴) reducing; Ce⁴⁺ (4f⁰) and Tb⁴⁺ (4f⁷) oxidising",
+              "diagram_title": "Lanthanoid Oxidation States & Stability Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Lanthanoid Oxidation States))\n    Predominant State\n      Plus 3 Oxidation State\n        Most stable in aqueous and solid states\n    Exceptional Plus 2 State\n      Europium Eu²⁺ 4f⁷ half filled\n        Acts as strong Reducing Agent\n      Ytterbium Yb²⁺ 4f¹⁴ fully filled\n        Acts as Reducing Agent\n    Exceptional Plus 4 State\n      Cerium Ce⁴⁺ 4f⁰ noble gas config\n        Acts as strong Oxidising Agent\n      Terbium Tb⁴⁺ 4f⁷ half filled\n        Acts as Oxidising Agent",
+              "what_to_explain": "While +3 is the dominant oxidation state for all lanthanoids, extra stability of empty (4f⁰), half-filled (4f⁷), and fully-filled (4f¹⁴) subshells drives exceptions. Ce⁴⁺ is a powerful oxidising agent because it readily drops to stable Ce³⁺. Why does Eu²⁺ act as a good reducing agent?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce oxidation states overview before discussing lanthanoid contraction.",
+              "easy_analogy": " Ions strive for 4f⁰, 4f⁷, or 4f¹⁴ like passengers striving for empty, half, or full auto seats."
+            },
+            {
+              "concept_title": "Lanthanoid contraction: steady decrease in atomic/ionic radii from La³⁺ to Lu³⁺ due to poor shielding by 4f electrons",
+              "diagram_title": "Ionic Radii Decrease across Lanthanoid Series",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "A mathematical graph showing M³⁺ Ionic Radius in picometers (pm) versus Atomic Number from La (57) to Lu (71), demonstrating a continuous smooth downward curve from 106 pm down to 86 pm.",
+              "what_to_explain": "As nuclear charge increases by 1 unit at each step, the newly added 4f electron shields outer electrons very poorly due to its diffused shape. Consequently, the effective nuclear charge increases and pulls the valence shell inward, steadily shrinking M³⁺ radii. What causes the shielding effect of 4f electrons to be so remarkably weak?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot curve to visually emphasize steady decrease in ionic radii.",
+              "easy_analogy": "4f electrons act like torn curtains; they let nuclear attraction pull outer shells tighter and tighter.",
+              "mafs_graph_config": {
+                "domain": [
+                  56,
+                  72
+                ],
+                "range": [
+                  80,
+                  110
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      57,
+                      106
+                    ],
+                    "to": [
+                      58,
+                      103
+                    ]
+                  },
+                  {
+                    "from": [
+                      58,
+                      103
+                    ],
+                    "to": [
+                      63,
+                      95
+                    ]
+                  },
+                  {
+                    "from": [
+                      63,
+                      95
+                    ],
+                    "to": [
+                      68,
+                      91
+                    ]
+                  },
+                  {
+                    "from": [
+                      68,
+                      91
+                    ],
+                    "to": [
+                      71,
+                      86
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Consequences of lanthanoid contraction: almost identical 4d/5d radii (Zr 160 pm ≈ Hf 159 pm), difficult separation, decreasing basicity La(OH)₃ > Lu(OH)₃",
+              "diagram_title": "Consequences of Lanthanoid Contraction Summary Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Consequence | Atomic Pair / Species | Value / Trend | Practical Result |\n| :--- | :--- | :--- | :--- |\n| Twin Radii in 4d & 5d | Zr (4d) vs Hf (5d) | Zr = 160 pm, Hf = 159 pm | Nearly identical chemical properties; occur together in nature |\n| Twin Radii in 4d & 5d | Nb (4d) vs Ta (5d) | Nb = 146 pm, Ta = 146 pm | Extremely difficult chemical separation |\n| Basicity of Hydroxides | La(OH)₃ to Lu(OH)₃ | Decreases from La(OH)₃ to Lu(OH)₃ | La(OH)₃ is most basic, Lu(OH)₃ is least basic |\n| Covalent Character | M-O Bond in Hydroxides | Increases as ionic radius decreases | Smaller ionic size increases polarization (Fajans' Rule) |",
+              "what_to_explain": "Because of lanthanoid contraction, 5d elements do not expand as expected compared to 4d elements; Zirconium (160 pm) and Hafnium (159 pm) are identical in size. Also, as cation size decreases from La³⁺ to Lu³⁺, covalent character of M-OH bond increases, making Lu(OH)₃ the least basic. Why is separating Zr from Hf extremely challenging in industry?",
+              "timing_and_cue": "Step 2 (Core Rule): Present table immediately after deriving lanthanoid contraction mechanism.",
+              "easy_analogy": "Zr and Hf are like identical twins wearing the exact same shoe size, making them almost indistinguishable."
+            },
+            {
+              "concept_title": "Mischmetall alloy (~95% lanthanoid metal, ~5% Fe, traces of S, C, Ca, Al) used in Mg-based bullets and lighter flints",
+              "diagram_title": "Mischmetall Alloy Composition Pie Chart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Mischmetall Composition\n    \"Lanthanoid Metals (Ce, La, Nd)\" : 95\n    \"Iron (Fe)\" : 5",
+              "what_to_explain": "Mischmetall consists of about 95% lanthanoid metals (primarily Cerium and Lanthanum) and 5% Iron, with trace elements. Magnesium mixed with Mischmetall produces pyrophoric alloys used to manufacture lighter flints and bullet jackets. Which specific lanthanoid metal is the major component of Mischmetall?",
+              "timing_and_cue": "Step 3 (Example Check): Show pie chart during discussion of f-block industrial applications.",
+              "easy_analogy": "Mischmetall is like a high-strength metal smoothie dominated by lanthanoid fruits with a splash of iron."
+            },
+            {
+              "concept_title": "Actinoids (5f series, Th 90 to Lr 103): radioactive, greater actinoid contraction, wider oxidation states (+3 to +7) due to small energy gap between 5f, 6d, and 7s",
+              "diagram_title": "Comprehensive Lanthanoids vs Actinoids Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Property | Lanthanoids (4f Series) | Actinoids (5f Series) |\n| :--- | :--- | :--- |\n| Electron Filling | 4f subshell | 5f subshell |\n| Energy Gap (f, d, s) | Large gap between 4f, 5d, 6s | Very small gap between 5f, 6d, 7s |\n| Oxidation States | Predominantly +3 (few +2, +4) | Wider range: +3, +4, +5, +6, +7 (e.g. U, Np, Pu) |\n| Shielding & Contraction | Poor 4f shielding (smaller contraction) | Worse 5f shielding (greater actinoid contraction) |\n| Radioactivity | Non-radioactive (except Promethium) | All elements are radioactive |\n| Basic Character | Hydroxides less basic | Hydroxides more basic due to larger early radii |",
+              "what_to_explain": "Actinoids exhibit much broader oxidation states up to +7 because the energy levels of 5f, 6d, and 7s are extremely close, allowing all of them to participate. Furthermore, 5f shielding is even poorer than 4f shielding, causing stronger overall contraction across the series. Why are actinoid complexes chemically more complicated than lanthanoid complexes?",
+              "timing_and_cue": "Step 3 (Example Check): Use comparison table as final synthesis visual for the chapter.",
+              "easy_analogy": "Actinoids are like multi-gear bicycles where 5f, 6d, and 7s gears shift effortlessly due to minimal spacing."
+            }
+          ]
         }
       ]
     }

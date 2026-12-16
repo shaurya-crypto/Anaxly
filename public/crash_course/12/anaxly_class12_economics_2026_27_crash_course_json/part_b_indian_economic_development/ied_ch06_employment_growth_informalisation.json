@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 6,
+      "chapter_number": 12,
       "chapter_title": "Employment: Growth, Informalisation and Other Issues",
       "session_count": 3,
       "ncert_pdf_filename": "keec106.pdf",
@@ -69,7 +69,8 @@
               "0.5m no contribution to GNP"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Employment Growth & Informalisation))\n    Workers and WPR\n      Economic Activity\n      Worker Definition\n      Worker Population Ratio\n    Employment Status and Sectors\n      Self Employed\n      Regular Salaried\n      Casual Wage Labourers\n      Primary Secondary Tertiary\n    Jobless Growth and Informalisation\n      GDP vs Employment Gap\n      Formal vs Informal Sectors\n      Ahmedabad Textile Case\n    Unemployment and Government Policy\n      Open Disguised Seasonal\n      Direct vs Indirect Schemes\n      MGNREGA 2005"
       },
       "modules": [
         {
@@ -181,7 +182,106 @@
             "Using Table 6.2 (2023–24), contrast the primary-sector concentration of female workers (64.4%) vs male workers (36.3%).",
             "Why do economists argue that unpaid domestic and farm work performed by women leads to underestimation of India's female workforce?"
           ],
-          "success_criteria": "Student calculates WPR and workforce counts accurately, classifies edge-case workers cleanly, and interprets Tables 6.1 and 6.2."
+          "success_criteria": "Student calculates WPR and workforce counts accurately, classifies edge-case workers cleanly, and interprets Tables 6.1 and 6.2.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a bustling kirana shop in your neighborhood where the father runs the counter, the mother manages stock, and the children help after school without taking a salary. Even though only the father receives money from customers, all of them are considered workers contributing to the family income.",
+            "simple_rule_of_thumb": "Anyone who contributes to the Gross National Product, paid or unpaid, is a worker.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Economic Activity, Worker Definition & Unpaid Family Helpers",
+              "diagram_title": "Who is a Worker in India?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Worker Definition))\n    Paid Employees\n      Factory Workers\n      Corporate Staff\n    Self-Employed\n      Kirana Owners\n      Artisans\n    Unpaid Helpers\n      Family Farm Hands\n      Home Tailoring Helpers",
+              "what_to_explain": "Notice how unpaid family helpers on family farms and shops are grouped right alongside regular salaried corporate staff because both contribute to national income. Can you see why a homemaker cooking solely for her own family is excluded from this definition...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to redefine standard notions of employment.",
+              "easy_analogy": "Like a local cricket team where even the 12th man carrying water bags is part of the squad working towards a win."
+            },
+            {
+              "concept_title": "Worker-Population Ratio (WPR) Formula & Rural/Urban/Gender Gaps (Table 6.1)",
+              "diagram_title": "Worker-Population Ratio Analysis",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Bar graph comparing WPR across categories",
+              "what_to_explain": "Observe how the rural WPR of 45.6 percent sits higher than the urban WPR of 38.9 percent, driven heavily by agricultural subsistence farming. Why do you think rural women show higher participation rates than urban women...?",
+              "timing_and_cue": "Step 2 (Data Breakdown): Reveal while analyzing Table 6.1 statistics.",
+              "easy_analogy": "Like checking batting strike rates across different pitch conditions in test cricket versus T20 matches.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  70
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      45.6
+                    ],
+                    "to": [
+                      1,
+                      45.6
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      38.9
+                    ],
+                    "to": [
+                      2,
+                      38.9
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      56.4
+                    ],
+                    "to": [
+                      3,
+                      56.4
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      30.7
+                    ],
+                    "to": [
+                      4,
+                      30.7
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Three Status Categories: Self-Employed, Regular Salaried, Casual Wage Labourers",
+              "diagram_title": "Distribution of Employment Status",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Employment Status Share 2023-24\n  \"Self-Employed\" : 58.4\n  \"Regular Salaried\" : 21.7\n  \"Casual Wage Labourers\" : 19.9",
+              "what_to_explain": "Look at how the self-employed category dominates at over 58 percent, acting as the backbone of Indian livelihoods. Why do you suppose regular salaried jobs are so scarce in rural regions compared to urban centers...?",
+              "timing_and_cue": "Step 3 (Status Analysis): Present when discussing Table 6.3 breakdown.",
+              "easy_analogy": "Like a highway transport system where most people drive their own auto-rickshaws, while fewer work for a organized bus fleet."
+            },
+            {
+              "concept_title": "Eight Industrial Divisions Grouped into Primary, Secondary & Service Sectors (Table 6.2)",
+              "diagram_title": "Sectoral Shift of Workforce",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Sector | 1972-73 Share | 2023-24 Share | Trend Direction\nPrimary (Agriculture) | 74.3% | 46.1% | Sharp Decline\nSecondary (Manufacturing) | 10.9% | 24.1% | Steady Rise\nServices (Tertiary) | 14.8% | 29.8% | Doubled Share",
+              "what_to_explain": "Trace how agriculture's share dropped from nearly three-quarters to under half, while services and secondary sectors absorbed the surplus. Can you explain why the primary sector still employs the largest share despite lower output contribution...?",
+              "timing_and_cue": "Step 4 (Structural Transformation): Display during industrial sector discussion.",
+              "easy_analogy": "Like students slowly moving out of traditional family farming trades into software and engineering careers over generations."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -248,22 +348,26 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      30
-                    ],
-                    [
-                      1.5,
-                      443
-                    ],
-                    [
-                      3,
-                      59
-                    ],
-                    [
-                      3.5,
-                      476
-                    ]
+                    {
+                      "x": 1,
+                      "y": 30,
+                      "label": "(1, 30)"
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 443,
+                      "label": "(1.5, 443)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 59,
+                      "label": "(3, 59)"
+                    },
+                    {
+                      "x": 3.5,
+                      "y": 476,
+                      "label": "(3.5, 476)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -300,7 +404,96 @@
             "How did ILO efforts influence Indian policy toward informal-sector enterprises and workers?",
             "During which two intervals in Chart 6.3 (1951–2023) did India's employment growth exceed 2%?"
           ],
-          "success_criteria": "Student differentiates casualisation and informalisation precisely, applies the 10-hired-worker rule to any workplace, and cites Chart 6.4 and Table 6.3 trends."
+          "success_criteria": "Student differentiates casualisation and informalisation precisely, applies the 10-hired-worker rule to any workplace, and cites Chart 6.4 and Table 6.3 trends.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a high-speed bullet train engine that accelerates rapidly while pulling passenger bogies that barely move forward, leaving most people stranded on the platform.",
+            "simple_rule_of_thumb": "Jobless growth means GDP is sprinting, but employment is crawling behind at under 2 percent.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Jobless Growth Trend (Chart 6.3: 1951–2023)",
+              "diagram_title": "GDP Growth vs Employment Growth",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Line graph showing diverging GDP and employment curves",
+              "what_to_explain": "Notice the massive widening gap between the steep upward GDP curve and the flat employment curve near the bottom. What economic phenomenon does this dangerous divergence represent...?",
+              "timing_and_cue": "Step 1 (Macro Trend): Highlight at the opening of the jobless growth discussion.",
+              "easy_analogy": "Like a company making record profits using automated robots while firing half its human staff.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      10,
+                      9
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1.5
+                    ],
+                    "to": [
+                      10,
+                      2.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Sectoral & Status Shifts (Table 6.3: 1972–73 to 2023–24)",
+              "diagram_title": "Long Term Workforce Migration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Evolution of Indian Workforce\n  1972-73 : Primary 74.3 percent : High agrarian dependence\n  1990-91 : Reforms begin : Slow secondary rise\n  2023-24 : Primary 46.1 percent : Balanced service growth",
+              "what_to_explain": "Follow the timeline milestones from 1972 to recent years showing the gradual migration away from farms. Why did the shift towards secondary and tertiary sectors happen at such a sluggish pace...?",
+              "timing_and_cue": "Step 2 (Milestones): Reveal chronologically during structural analysis.",
+              "easy_analogy": "Like water slowly seeping through dry soil from a pond into deeper irrigation channels."
+            },
+            {
+              "concept_title": "Casualisation of Workforce",
+              "diagram_title": "The Casualisation Trap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> RegularJob\n  RegularJob --> Displacement : Mechanisation\n  Displacement --> CasualLabour : Daily Wage Search\n  CasualLabour --> Vulnerability : No Job Security\n  Vulnerability --> [*]",
+              "what_to_explain": "Trace the state machine from regular employment down to vulnerable casual daily-wage labour due to modern machinery. How does casualisation leave workers entirely unprotected during medical emergencies...?",
+              "timing_and_cue": "Step 3 (Vulnerability Cycle): Show during casualisation breakdown.",
+              "easy_analogy": "Like living on daily lottery tickets instead of having a fixed monthly salary account."
+            },
+            {
+              "concept_title": "Formal (Organised) vs Informal (Unorganised) Sector (10-Hired-Worker Rule)",
+              "diagram_title": "Formal vs Informal Sector Split",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formal Sector | Informal Sector\nWorker Threshold | 10 or more hired workers | Less than 10 workers\nJob Security | High with legal safeguards | None or minimal\nSocial Security | PF, gratuity, pensions | Absent\nUnionisation | Allowed and active | Difficult or none",
+              "what_to_explain": "Compare the strict 10-worker threshold and rich social benefits of the formal sector against the vast unprotected informal ocean. Why do 89 percent of Indian workers remain trapped in the informal sector despite government protection laws...?",
+              "timing_and_cue": "Step 4 (Sectoral Comparison): Display during institutional analysis.",
+              "easy_analogy": "Like comparing a government bank employee with a roadside pushcart vendor."
+            },
+            {
+              "concept_title": "Ahmedabad Textile Mill Case (Box 6.2) & ILO Modernisation Push",
+              "diagram_title": "Ahmedabad Mill Closure Shock",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Mills as Textile Mills\n  participant Workers as Mill Workers\n  participant Informal as Informal Sector\n  Mills->>Workers: Mass Closures & Layoffs\n  Workers->>Informal: Forced Migration to Street Vending\n  Informal-->>ILO: Push for Modernisation & Social Security",
+              "what_to_explain": "Observe the sequence where textile mill closures threw thousands into street vending and informal odd jobs. What lessons did the Ahmedabad textile crisis offer regarding industrial restructuring and worker retraining...?",
+              "timing_and_cue": "Step 5 (Case Study): Present when analyzing Box 6.2.",
+              "easy_analogy": "Like a massive factory fire forcing skilled artisans to start selling tea on street corners overnight."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -380,7 +573,64 @@
             "Why do rural workers migrate temporarily to cities and return to villages at the onset of the monsoon?",
             "Besides wage income, what rural community assets do government employment generation programmes create?"
           ],
-          "success_criteria": "Student distinguishes open, disguised, and seasonal unemployment accurately, applies the 1-hour threshold, and explains MGNREGA plus direct/indirect public job creation."
+          "success_criteria": "Student distinguishes open, disguised, and seasonal unemployment accurately, applies the 1-hour threshold, and explains MGNREGA plus direct/indirect public job creation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a college graduate sitting at home scrolling through job portals for hours, ready to work, but finding no openings matching his degree.",
+            "simple_rule_of_thumb": "Unemployment means being able and willing to work at prevailing wages but finding zero job vacancies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "NSO & Economists' Definitions of Unemployment + 3 Data Sources",
+              "diagram_title": "Unemployment Measurement Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Unemployment Data))\n    Definitions\n      NSO Criterion\n      Economist 1-Hour Rule\n    Data Sources\n      Census of India\n      NSO Periodic Labour Force Reports\n      DGET Employment Exchanges",
+              "what_to_explain": "Examine the three pillars of official data collection used by economists to track joblessness across India. Why might employment exchange registration figures fail to capture true rural joblessness...?",
+              "timing_and_cue": "Step 1 (Framework): Reveal when introducing data collection agencies.",
+              "easy_analogy": "Like census officers taking a headcount of eligible voters across every household in the country."
+            },
+            {
+              "concept_title": "Open Unemployment vs Disguised Unemployment vs Seasonal Unemployment",
+              "diagram_title": "The Three Faces of Unemployment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Unemployment Types Matrix\n  x-axis Visible -> Hidden\n  y-axis Year-Round -> Seasonal\n  quadrant-1 Disguised Unemployment\n  quadrant-2 Seasonal Unemployment\n  quadrant-3 Open Unemployment\n  quadrant-4 Structural Unemployment\n  Open (Urban Youth): [0.2, 0.8]\n  Disguised (Farm Hands): [0.8, 0.2]\n  Seasonal (Agri Labour): [0.5, 0.9]",
+              "what_to_explain": "Analyze how disguised unemployment hides right in plain sight on family farms where extra hands add zero extra output. Can you distinguish why open unemployment hits educated urban youth while disguised unemployment plagues rural farmers...?",
+              "timing_and_cue": "Step 2 (Classification): Present during types of unemployment discussion.",
+              "easy_analogy": "Like ten people trying to steer a single bicycle where only one person is actually pedalling.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "concept_title": "Direct vs Indirect Government Employment Generation",
+              "diagram_title": "Public Sector Job Creation Channels",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Channel Type | Mechanism | Examples\nDirect Generation | Government hiring staff in public enterprises | Railways, Government schools, PSU factories\nIndirect Generation | Government spending boosting private demand | Infrastructure projects buying steel and cement",
+              "what_to_explain": "Compare how direct government hiring in railways creates immediate jobs versus indirect highway construction stimulating private sector hiring. How does government capital expenditure act as a multiplier for private employment...?",
+              "timing_and_cue": "Step 3 (Policy Channels): Show during government intervention segment.",
+              "easy_analogy": "Like a government directly employing cooks in public canteens versus buying raw vegetables from local farmers."
+            },
+            {
+              "concept_title": "MGNREGA 2005 (100 Days Guaranteed Wage Work) & Asset-Building Programmes",
+              "diagram_title": "MGNREGA Scheme Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> RuralDemand\n  RuralDemand --> Registration : 100 Days Guarantee\n  Registration --> AssetCreation : Ponds and Roads\n  AssetCreation --> IncomeSecurity : Guaranteed Wages\n  IncomeSecurity --> [*]",
+              "what_to_explain": "Trace how rural households demand guaranteed wage work, leading to community pond digging and durable asset creation. How does MGNREGA simultaneously tackle rural poverty and build local village infrastructure...?",
+              "timing_and_cue": "Step 4 (Scheme Workflow): Display during flagship employment program review.",
+              "easy_analogy": "Like a national insurance policy guaranteeing every rural worker a hundred days of paid community service."
+            }
+          ]
         }
       ]
     }

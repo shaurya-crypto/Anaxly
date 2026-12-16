@@ -1,0 +1,469 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 14,
+      "chapter_title": "Breathing and Exchange of Gases",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo114.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-10",
+          "2027-02-11",
+          "2027-02-12"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Respiratory Organs & Human Conducting vs Exchange Zones",
+          "Mechanism of Breathing (Inspiration vs Expiration)",
+          "Respiratory Volumes & Capacities (TV, IRV, ERV, RV, IC, EC, FRC, VC, TLC)",
+          "Partial Pressures (Table 14.1) & Alveolar Diffusion Membrane",
+          "Transport of O₂ (Oxyhaemoglobin Curve) & CO₂ (70% Bicarbonate, 20–25% Carbamino, 7% Plasma)",
+          "Neural Regulation & Respiratory Disorders"
+        ],
+        "summary_60s": [
+          "Human respiratory tract: external nostrils → nasal chamber → pharynx → larynx → trachea (divides at 5th thoracic vertebra into right/left primary bronchi, supported by incomplete cartilaginous rings down to initial bronchioles) → terminal bronchioles (conducting part) → alveoli (exchange part).",
+          "Breathing mechanism: Inspiration is active (diaphragm contracts/flattens + external intercostals lift ribs/sternum → thoracic/pulmonary volume increases → intra-pulmonary pressure drops below atmospheric pressure); Expiration is passive relaxation (normal rate: 12–16 breaths/min).",
+          "Respiratory Volumes: TV = 500 mL (6,000–8,000 mL/min), IRV = 2,500–3,000 mL, ERV = 1,000–1,100 mL, RV = 1,100–1,200 mL. Capacities: IC = TV + IRV; EC = TV + ERV; FRC = ERV + RV; VC = ERV + TV + IRV; TLC = VC + RV.",
+          "Partial Pressures (mm Hg, Table 14.1): pO₂ = 159 (atm) → 104 (alveoli) → 40 (deoxygenated blood) → 95 (oxygenated blood) → 40 (tissues); pCO₂ = 0.3 (atm) → 40 (alveoli) → 45 (deoxygenated blood) → 40 (oxygenated blood) → 45 (tissues). Diffusion membrane (< 1 mm thick) has 3 layers: alveolar squamous epithelium, capillary endothelium, and fused basement substance.",
+          "Gas Transport: O₂ transported 97% as oxyhaemoglobin (each Hb binds max 4 O₂; sigmoid dissociation curve; every 100 mL oxygenated blood delivers ~5 mL O₂ to tissues under normal conditions; high pO₂, low pCO₂, low H⁺, low temp favour HbO₂ formation in alveoli) and 3% dissolved in plasma. CO₂ transported 70% as bicarbonate (HCO₃⁻ via carbonic anhydrase), 20–25% as carbamino-haemoglobin, and 7% dissolved in plasma (every 100 mL deoxygenated blood delivers ~4 mL CO₂ to alveoli).",
+          "Regulation & Disorders: Medullary respiratory rhythm centre + Pontine pneumotaxic centre (moderates rhythm) + aortic arch/carotid artery chemoreceptors (sensitive to CO₂ and H⁺, NOT O₂). Disorders: Asthma (wheezing from bronchi/bronchioles inflammation), Emphysema (alveolar wall damage reducing respiratory surface, mainly from cigarette smoking), Occupational Respiratory Disorders (fibrosis from stone/grinding dust)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Calculate the approximate Tidal Volume inspired or expired by a healthy human in one hour.",
+            "answer": "3,60,000 mL to 4,80,000 mL (360 L to 480 L), calculated as 6,000–8,000 mL/min × 60 minutes.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 6,000–8,000 mL/min",
+              "0.5m × 60 min = 360–480 litres/hour"
+            ]
+          },
+          {
+            "question": "State the volume of air remaining in the lungs after a normal expiration and write its formula.",
+            "answer": "Functional Residual Capacity (FRC) = ERV + RV = (1,000 to 1,100 mL) + (1,100 to 1,200 mL) = 2,100 to 2,300 mL.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m FRC = ERV + RV",
+              "0.5m 2,100–2,300 mL"
+            ]
+          },
+          {
+            "question": "Compare atmospheric pO₂ and pCO₂ with alveolar air pO₂ and pCO₂.",
+            "answer": "Atmospheric air has higher pO₂ (159 vs 104 mm Hg) and lower pCO₂ (0.3 vs 40 mm Hg) compared to alveolar air.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m pO₂ higher (159 vs 104 mm Hg)",
+              "0.5m pCO₂ lesser (0.3 vs 40 mm Hg)"
+            ]
+          },
+          {
+            "question": "In what three forms is Carbon Dioxide transported in human blood, and with what percentages?",
+            "answer": "70% as bicarbonate ions (HCO₃⁻), 20–25% as carbamino-haemoglobin, and 7% in dissolved state through plasma.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m all three forms with 70%, 20–25%, and 7%"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Breathing and Exchange of Gases))\n    Respiratory System\n      Conducting Zone\n        Nostrils to Terminal Bronchioles\n      Exchange Zone\n        Alveoli and Capillaries\n    Mechanism and Volumes\n      Boyle Law\n        Inspiration and Expiration\n      Pulmonary Volumes\n        TV, IRV, ERV, RV\n      Capacities\n        IC, EC, FRC, VC, TLC\n    Gas Exchange and Transport\n      Partial Pressures\n        pO₂ and pCO₂ Gradients\n      Oxygen Transport\n        Sigmoidal Haemoglobin Curve\n      Carbon Dioxide Transport\n        Bicarbonate and Carbamino-Hb\n    Regulation and Disorders\n      Neural Control\n        Medulla and Pons\n      Respiratory Disorders\n        Asthma and Emphysema"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "14.1 Respiratory Organs & 14.2 Mechanism of Breathing (Volumes & Capacities)",
+          "description": "Respiratory structures progress from moist skin and tracheal tubes in invertebrates to vascularised lungs in terrestrial vertebrates. Human breathing relies on pressure gradients created by the diaphragm and intercostal muscles, quantified clinically via spirometry volumes and capacities.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Animal Respiratory Organs & Human Conducting vs Exchange Zones",
+            "Boyle’s Pressure-Volume Mechanism of Inspiration and Expiration",
+            "Four Standard Respiratory Volumes (TV, IRV, ERV, RV)",
+            "Five Derived Pulmonary Capacities (IC, EC, FRC, VC, TLC)"
+          ],
+          "subtopics": [
+            "14.1 Respiratory Organs & 14.1.1 Human Respiratory System",
+            "14.2 Mechanism of Breathing & 14.2.1 Respiratory Volumes and Capacities"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Vital Capacity (VC)",
+              "definition": "The maximum volume of air a person can breathe in after a forced expiration (or breathe out after a forced inspiration): VC = ERV + TV + IRV.",
+              "si_units": "mL or Litres"
+            },
+            {
+              "concept": "Residual Volume (RV)",
+              "definition": "The volume of air remaining in the lungs even after a forcible expiration, averaging 1,100 mL to 1,200 mL.",
+              "si_units": "mL"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Functional Residual Capacity (FRC = ERV + RV, air left after NORMAL expiration) with Residual Volume (RV, air left after FORCED expiration) (Exercise 14 Q.2).",
+            "Thinking air enters the lungs because we suck it in directly—contraction of inspiratory muscles increases thoracic volume first, which lowers intra-pulmonary pressure below atmospheric pressure so air flows in down a pressure gradient."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 14 Q.1, Q.2, Q.13 & Q.14 (Pulmonary Volumes & Capacities Calculations)",
+              "problem": "Given TV = 500 mL, IRV = 2,500–3,000 mL, ERV = 1,000–1,100 mL, RV = 1,100–1,200 mL, and breathing rate = 12–16 breaths/min, calculate IC, EC, FRC, VC, TLC, and hourly tidal ventilation.",
+              "given": "TV = 500 mL; IRV = 2,500–3,000 mL; ERV = 1,000–1,100 mL; RV = 1,100–1,200 mL.",
+              "formula": "IC = TV + IRV; EC = TV + ERV; FRC = ERV + RV; VC = ERV + TV + IRV; TLC = VC + RV",
+              "substitution": "IC = 500 + (2500..3000); EC = 500 + (1000..1100); FRC = (1000..1100) + (1100..1200); VC = (1000..1100) + 500 + (2500..3000); TLC = VC + (1100..1200).",
+              "calculation": "IC = 3,000–3,500 mL; EC = 1,500–1,600 mL; FRC = 2,100–2,300 mL; VC = 4,000–4,600 mL; TLC = 5,100–5,800 mL. Hourly TV = (500 mL × 12..16) × 60 = 3,60,000–4,80,000 mL (360–480 L).",
+              "finalAnswer": "IC = 3,000–3,500 mL, EC = 1,500–1,600 mL, FRC = 2,100–2,300 mL, VC = 4,000–4,600 mL, TLC = 5,100–5,800 mL; Hourly TV = 360–480 L.",
+              "unit": "mL / Litres",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master table of all 4 Respiratory Volumes and 5 Pulmonary Capacities with formulas and exact mL ranges."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List the four steps of respiration outlined at the start of Chapter 14.",
+            "What are the functions of the conducting part of the human respiratory system?",
+            "Name the double-layered membrane enclosing the lungs and the fluid between its layers.",
+            "What is the site of gaseous exchange in insects (tracheal tubes)?"
+          ],
+          "success_criteria": "Student traces the respiratory tract, explains pressure-driven breathing, and computes all volumes and capacities.",
+          "easy_intuition": {
+            "everyday_hook": "Just like blowing air into a balloon stretches it and reduces inside pressure to suck air in, your diaphragm flattens to expand your chest cavity so fresh air rushes into your lungs. Think of your chest cavity like a pichkari syringe where pulling the piston back decreases pressure and draws water inside.",
+            "simple_rule_of_thumb": "Volume goes UP, pressure goes DOWN, and air rushes IN!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Animal Respiratory Organs & Human Conducting vs Exchange Zones",
+              "diagram_title": "Human Respiratory Tract Architecture",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector_brief",
+              "what_to_make": "A clean anatomical vector diagram of the human respiratory tract from nasal chamber down to alveoli. Use soft blue for conducting tubes and warm pink for alveolar clusters. Include clear callout leader lines pointing to larynx, trachea with incomplete C-shaped rings, 5th thoracic vertebra bifurcation into primary bronchi, and terminal bronchioles ending in grapelike alveolar sacs wrapped in dense capillary networks.",
+              "what_to_explain": "Notice how the thick cartilaginous tubes act as safe highways for airflow without collapsing, while the delicate grape-like alveoli at the very end maximize surface area for gas exchange. Can you guess why cartilage rings are incomplete at the back where the trachea touches the food pipe?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to anchor anatomical hierarchy.",
+              "easy_analogy": "Like a large municipal water supply pipeline (conducting zone) branching into tiny household taps (exchange alveoli)."
+            },
+            {
+              "concept_title": "Boyle’s Pressure-Volume Mechanism of Inspiration and Expiration",
+              "diagram_title": "Inspiration vs Expiration Pressure Changes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Inspiration (Active)\" as Insp {\n    Diaphragm_Flattens --> Ribs_Lifted\n    Ribs_Lifted --> Thoracic_Volume_Increases\n    Thoracic_Volume_Increases --> Pressure_Drops_Below_Atm\n    Pressure_Drops_Below_Atm --> Air_Rushes_In\n  }\n  state \"Expiration (Passive)\" as Exp {\n    Muscles_Relax --> Thoracic_Volume_Decreases\n    Thoracic_Volume_Decreases --> Pressure_Rises_Above_Atm\n    Pressure_Rises_Above_Atm --> Air_Expelled\n  }",
+              "what_to_explain": "We trace how muscular contraction pulls the chest open to drop internal pressure below atmospheric pressure during inhalation. Why does normal exhalation require zero muscular effort in a resting state?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining pressure gradients.",
+              "easy_analogy": "Like pulling the plunger of a bicycle pump outward to suck in air before pushing it back down."
+            },
+            {
+              "concept_title": "Four Standard Respiratory Volumes (TV, IRV, ERV, RV)",
+              "diagram_title": "Spirometry Volume Breakdown",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "A bar chart comparing standard respiratory volumes in milliliters using distinct bar heights.",
+              "what_to_explain": "We compare the resting Tidal Volume against the massive reserves you can breathe in or out during heavy exercise. Which volume can never be measured directly using a standard spirometer?",
+              "timing_and_cue": "Step 3 (Quantitative Check): Display right after discussing clinical lung function tests.",
+              "easy_analogy": "Like your bank account balance: Tidal Volume is your daily grocery expense, while Reserve Volume is your fixed deposit savings you touch only during emergencies.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "TV (500mL)",
+                    "value": 500
+                  },
+                  {
+                    "label": "IRV (3000mL)",
+                    "value": 3000
+                  },
+                  {
+                    "label": "ERV (1100mL)",
+                    "value": 1100
+                  },
+                  {
+                    "label": "RV (1200mL)",
+                    "value": 1200
+                  }
+                ],
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  3500
+                ]
+              }
+            },
+            {
+              "concept_title": "Five Derived Pulmonary Capacities (IC, EC, FRC, VC, TLC)",
+              "diagram_title": "Pulmonary Capacity Building Blocks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Pulmonary Capacities))\n    IC\n      Tidal Volume\n      IRV\n    EC\n      Tidal Volume\n      ERV\n    FRC\n      ERV\n      Residual Volume\n    VC\n      ERV\n      Tidal Volume\n      IRV\n    TLC\n      Vital Capacity\n      Residual Volume",
+              "what_to_explain": "Capacities are simply combinations of two or more fundamental lung volumes added together to describe overall lung headroom. Can you calculate Vital Capacity if your TV is 500, IRV is 2500, and ERV is 1000?",
+              "timing_and_cue": "Step 3 (Synthesis): Use mindmap to connect individual volumes into composite capacities.",
+              "easy_analogy": "Like building a custom meal thali by combining individual katoris of rice, dal, and sabzi."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "14.3 Exchange of Gases & 14.4 Transport of Gases (O₂ and CO₂)",
+          "description": "Gases diffuse across the ultra-thin alveolar-capillary membrane strictly down partial pressure gradients. Blood then transports O₂ bound reversibly to haemoglobin along a sigmoidal dissociation curve and carries CO₂ predominantly as bicarbonate ions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Partial Pressures of O₂ and CO₂ (Table 14.1) & Three-Layered Diffusion Membrane (< 1 mm)",
+            "Oxyhaemoglobin Dissociation Curve (Sigmoid Shape) & Bohr Shift Factors",
+            "Transport of CO₂ (70% Bicarbonate via Carbonic Anhydrase, 20–25% Carbamino-Hb, 7% Dissolved)",
+            "Quantitative Delivery per 100 mL Blood (~5 mL O₂ to Tissues; ~4 mL CO₂ to Alveoli)"
+          ],
+          "subtopics": [
+            "14.3 Exchange of Gases",
+            "14.4.1 Transport of Oxygen & 14.4.2 Transport of Carbon dioxide"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Oxygen Dissociation Curve",
+              "definition": "A sigmoid curve obtained when percentage saturation of haemoglobin with O₂ is plotted against partial pressure of oxygen (pO₂), useful in studying the effect of factors like pCO₂ and H⁺ concentration on O₂ binding.",
+              "si_units": "% saturation vs mm Hg"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking CO₂ has lower solubility than O₂—CO₂ solubility is 20–25 times HIGHER than O₂ solubility, so far more CO₂ diffuses per unit partial pressure difference!",
+            "Thinking carbonic anhydrase is absent in plasma—RBCs contain a very high concentration of carbonic anhydrase, and minute quantities are also present in plasma."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 14 Q.3, Q.4, Q.8 & Q.11 (Diffusion Membrane & Gas Transport)",
+              "problem": "Q.3: Why does gas exchange occur only in the alveolar region? Q.4: Explain the three transport mechanisms for CO₂ with reversible carbonic anhydrase equation. Q.8: What is the effect of pCO₂ on oxygen transport?",
+              "given": "NCERT Table 14.1 and Section 14.4.",
+              "formula": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Carbonic Anhydrase)",
+              "substitution": "In tissues: high pCO₂ (45 mm Hg) and high H⁺ shift the oxygen dissociation curve to the right, promoting dissociation of O₂ from oxyhaemoglobin (~5 mL O₂ released per 100 mL blood) and driving CO₂ into RBCs to form HCO₃⁻. In alveoli: low pCO₂ (40 mm Hg) and high pO₂ (104 mm Hg) reverse the reaction, releasing CO₂ (~4 mL per 100 mL blood) and loading O₂.",
+              "calculation": "Verify diffusion membrane thickness < 1 mm (three layers: thin squamous epithelium of alveoli, endothelium of alveolar capillaries, and fused basement substance).",
+              "finalAnswer": "Alveoli provide vast vascularised surface area and < 1 mm diffusion barrier; CO₂ is carried 70% as HCO₃⁻, 20–25% as carbamino-Hb, and 7% in plasma; high tissue pCO₂ promotes O₂ unloading.",
+              "unit": "Physiological gas transport",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 14.4 Three-layered Alveolar Diffusion Membrane and Fig. 14.5 Sigmoid Oxygen Dissociation Curve."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the three layers making up the diffusion membrane in alveoli.",
+            "How many O₂ molecules can a single haemoglobin molecule carry at full saturation (4 molecules)?",
+            "List the four conditions in tissues that favour dissociation of oxygen from oxyhaemoglobin.",
+            "How much O₂ is delivered to tissues by 100 mL of oxygenated blood under normal physiological conditions vs strenuous exercise (~5 mL vs ~15 mL)?"
+          ],
+          "success_criteria": "Student recites Table 14.1 partial pressures, explains the sigmoid O₂ curve, and writes the reversible CO₂ bicarbonate equations.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine parcel delivery across a crowded railway platform where heavy luggage naturally slides from a crowded bogie to an empty platform purely down the crowd gradient. Similarly, oxygen molecules push themselves from high pressure in the lungs directly into low-pressure blood capillaries without needing any ticket collector or energy expense.",
+            "simple_rule_of_thumb": "Gases always flow downhill from high partial pressure to low partial pressure.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Partial Pressures of O₂ and CO₂ (Table 14.1) & Three-Layered Diffusion Membrane (< 1 mm)",
+              "diagram_title": "Alveolar Gas Diffusion Cascade",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector_brief",
+              "what_to_make": "A detailed 3-layered cross-section diagram showing the alveolar air space, the ultra-thin (< 1 mm) diffusion membrane, and a red blood cell in the pulmonary capillary. Highlight the three layers in distinct soft pastel shades: Alveolar squamous epithelium, capillary endothelium, and the fused basement membrane in between. Draw clear arrows showing pO₂ moving from 104 mm Hg in alveoli to 40 mm Hg in blood, and pCO₂ moving from 45 mm Hg in blood to 40 mm Hg in alveoli.",
+              "what_to_explain": "Observe how impossibly thin this three-layered diffusion barrier is, allowing gases to zip across instantaneously. Why would fluid accumulation in pneumonia drastically slow down this gas transfer?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present right at the start of gas exchange discussion.",
+              "easy_analogy": "Like passing exam papers across a very thin classroom partition wall between adjacent desks."
+            },
+            {
+              "concept_title": "Oxyhaemoglobin Dissociation Curve (Sigmoid Shape) & Bohr Shift Factors",
+              "diagram_title": "Sigmoidal Oxygen Dissociation Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "A mathematical graph plotting oxygen partial pressure on the x-axis against percentage saturation of haemoglobin on the y-axis, showing the characteristic S-shaped sigmoidal curve.",
+              "what_to_explain": "We trace the sigmoidal curve and see how high oxygen pressure in lungs gives near-total saturation while exercising tissues prompt a rightward Bohr shift. What physiological conditions in active muscles trigger this rightward shift?",
+              "timing_and_cue": "Step 2 (Analysis): Reveal curve to explain cooperative binding of oxygen.",
+              "easy_analogy": "Like buying discounted items in bulk where the first few items are hard to negotiate, but middle items sell fast until bulk saturation is reached.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "Sigmoid Curve",
+                    "to": [
+                      100,
+                      100
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Transport of CO₂ (70% Bicarbonate via Carbonic Anhydrase, 20–25% Carbamino-Hb, 7% Dissolved)",
+              "diagram_title": "Carbon Dioxide Transport Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"CO₂ Produced in Tissues\"] --> B[\"70% as Bicarbonate HCO₃⁻ via RBC Carbonic Anhydrase\"]\n  A --> C[\"20-25% bound as Carbamino-Haemoglobin\"]\n  A --> D[\"7% dissolved in plasma\"]",
+              "what_to_explain": "We see that carbon dioxide travels mostly disguised as water-soluble bicarbonate ions rather than free gas bubbles. Why is carbonic anhydrase enzyme concentration inside RBCs so critically important for this process?",
+              "timing_and_cue": "Step 2 (Pathway): Walk through the three transport routes sequentially.",
+              "easy_analogy": "Like transporting money where 70% goes safely through bank wire transfers, 25% through signed cheques, and 5% as loose pocket change."
+            },
+            {
+              "concept_title": "Quantitative Delivery per 100 mL Blood (~5 mL O₂ to Tissues; ~4 mL CO₂ to Alveoli)",
+              "diagram_title": "Gas Delivery Ledger per 100 mL Blood",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column headers: Parameter | At Rest Delivery | During Heavy Exercise\nRow 1: O₂ Delivered to Tissues | ~5 mL per 100 mL blood | ~15 mL per 100 mL blood\nRow 2: CO₂ Given to Alveoli | ~4 mL per 100 mL blood | ~12 mL per 100 mL blood\nRow 3: Venous Reserve pO₂ | 40 mm Hg | 20 mm Hg",
+              "what_to_explain": "This ledger tracks how much working capital of oxygen is actually delivered to starving tissues during normal rest versus heavy sprinting. Can you spot how much reserve oxygen remains in venous blood during resting state?",
+              "timing_and_cue": "Step 3 (Data Check): Summarize quantitative exchange numbers in a table.",
+              "easy_analogy": "Like a kirana shop ledger tracking daily stock distribution to regular households versus bulk caterers."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "14.5 Regulation of Respiration & 14.6 Disorders of Respiratory System",
+          "description": "The brain’s medulla and pons adjust breathing rhythm primarily in response to blood CO₂ and H⁺ levels detected by central and peripheral chemoreceptors. Chronic airway inflammation, alveolar wall destruction, and industrial dust exposure cause major respiratory disorders.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Respiratory Rhythm Centre (Medulla) & Pneumotaxic Centre (Pons)",
+            "Chemosensitive Area & Aortic/Carotid Chemoreceptors (CO₂ & H⁺ vs Insignificant Role of O₂)",
+            "Asthma, Emphysema, and Occupational Respiratory Disorders"
+          ],
+          "subtopics": [
+            "14.5 Regulation of Respiration",
+            "14.6 Disorders of Respiratory System"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Emphysema",
+              "definition": "A chronic respiratory disorder in which alveolar walls are damaged due to which respiratory surface is decreased, with cigarette smoking being one of the major causes.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying oxygen concentration is the primary chemical trigger for breathing regulation—NCERT explicitly states that the role of oxygen in the regulation of respiratory rhythm is quite INSIGNIFICANT compared to CO₂ and H⁺!",
+            "Confusing asthma (bronchi/bronchioles spasm & inflammation) with emphysema (permanent alveolar wall breakdown)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Sections 14.5 & 14.6 (Neural Control & Clinical Disorders)",
+              "problem": "Explain how the pneumotaxic centre and chemoreceptors regulate breathing, and distinguish Asthma, Emphysema, and Occupational Respiratory Disorders.",
+              "given": "NCERT Sections 14.5 and 14.6.",
+              "formula": "High CO₂ / H⁺ → Chemoreceptors → Medullary Rhythm Centre → Increased Breathing Rate & Depth",
+              "substitution": "Pneumotaxic centre in pons moderates respiratory rhythm by reducing duration of inspiration and thereby altering respiratory rate. Chemosensitive area adjacent to rhythm centre + receptors in aortic arch & carotid artery detect elevated CO₂ and H⁺ and signal medulla to eliminate excess CO₂.",
+              "calculation": "Compare three disorders: Asthma (difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles), Emphysema (damaged alveolar walls reducing surface area, linked to smoking), Occupational Respiratory Disorders (long exposure to dust in grinding/stone-breaking industries causes inflammation leading to fibrosis/proliferation of fibrous tissues).",
+              "finalAnswer": "Medulla and pons regulate breathing via CO₂/H⁺-sensitive chemoreceptors; Asthma affects bronchi/bronchioles, Emphysema destroys alveolar walls, and Occupational disorders cause pulmonary fibrosis.",
+              "unit": "Clinical physiology",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Neural control loop: Elevated Blood CO₂ & H⁺ → Central + Aortic/Carotid Chemoreceptors → Medulla Rhythm Centre (+ Pons Pneumotaxic Centre) → Diaphragm & Intercostals."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does a signal from the pneumotaxic centre in the pons alter inspiration duration?",
+            "Where are peripheral chemoreceptors located in the human circulatory system?",
+            "Why is wearing protective masks mandatory for workers in stone-grinding industries?",
+            "What happens to breathing rate when a person ascends a high hill (Exercise 14 Q.9 — lower atmospheric pO₂ triggers hypoxia-driven hyperventilation and increased RBC production)?"
+          ],
+          "success_criteria": "Student explains neural/chemical regulation of respiration and contrasts asthma, emphysema, and occupational fibrosis.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your brain's respiratory rhythm center like the automatic thermostat in an AC unit that constantly sniffs room temperature and tweaks cooling speed. If carbon dioxide smoke fills the room, the medulla acts like an emergency fire alarm forcing you to breathe faster to clear the air.",
+            "simple_rule_of_thumb": "CO₂ is the primary boss of breathing rate, while O₂ plays a quiet backseat role!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Respiratory Rhythm Centre (Medulla) & Pneumotaxic Centre (Pons)",
+              "diagram_title": "Neural Control Centers of Respiration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Pons Pneumotaxic Centre\"] -->|Moderates Signal| B[\"Medulla Respiratory Rhythm Centre\"]\n  B -->|Neural Impulse| C[\"Diaphragm and Intercostal Muscles\"]\n  C -->|Adjusts Speed| D[\"Normal Breathing Rate 12-16 breaths/min\"]",
+              "what_to_explain": "We examine how the medulla dictates baseline breathing rhythm while the pons acts like a fine-tuning throttle switch. What happens to your breathing pattern if the pneumotaxic center is prematurely signaled to switch off inspiration?",
+              "timing_and_cue": "Step 1 (Neural Hook): Display control center flowchart to map nerve pathways.",
+              "easy_analogy": "Like an automated traffic signal controller adjusting green light durations based on vehicle congestion."
+            },
+            {
+              "concept_title": "Chemosensitive Area & Aortic/Carotid Chemoreceptors (CO₂ & H⁺ vs Insignificant Role of O₂)",
+              "diagram_title": "Chemoreceptor Feedback Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Blood Chemical Shift\" as Shift {\n    High_CO2_Or_H_Plus --> Central_Chemosensitive_Medulla\n    High_CO2_Or_H_Plus --> Aortic_Carotid_Receptors\n  }\n  state \"Corrective Action\" as Action {\n    Central_Chemosensitive_Medulla --> Signal_Medullary_Center\n    Aortic_Carotid_Receptors --> Signal_Medullary_Center\n    Signal_Medullary_Center --> Hyperventilation_To_Expel_CO2\n  }",
+              "what_to_explain": "We trace how specialized sensors in your neck arteries and brainstem constantly monitor acid and carbon dioxide levels in the bloodstream. Why does low blood oxygen fail to stimulate these primary chemoreceptors effectively?",
+              "timing_and_cue": "Step 2 (Feedback Mechanism): Walk through chemical sensor activation steps.",
+              "easy_analogy": "Like an exhaust fan sensor that automatically turns on high speed whenever smoke density crosses safety limits."
+            },
+            {
+              "concept_title": "Asthma, Emphysema, and Occupational Respiratory Disorders",
+              "diagram_title": "Major Respiratory Disorders Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column headers: Disorder Name | Primary Cause / Trigger | Pathological Effect on Lungs\nRow 1: Asthma | Allergy to pollen/dust/smoke | Spasm of bronchial muscles causing wheezing\nRow 2: Emphysema | Cigarette smoking / Chronic pollution | Destruction of alveolar walls, reducing gas exchange area\nRow 3: Occupational Lung Disease | Silica / Asbestos dust in stone quarries | Fibrosis (proliferation of fibrous connective tissue)",
+              "what_to_explain": "This comparison table highlights how lifestyle choices and workplace hazards permanently damage delicate lung architecture. Can you explain why emphysema patients find exhalation extremely difficult and exhausting?",
+              "timing_and_cue": "Step 3 (Clinical Wrap-up): Present disorder distinctions in tabular format.",
+              "easy_analogy": "Like comparing engine trouble caused by clogged spark plugs (asthma), worn-out piston walls (emphysema), and abrasive sand in gearbox oil (silicosis)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

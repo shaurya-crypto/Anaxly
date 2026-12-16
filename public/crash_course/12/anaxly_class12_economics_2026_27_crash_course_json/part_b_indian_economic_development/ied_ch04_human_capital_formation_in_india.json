@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 4,
+      "chapter_number": 10,
       "chapter_title": "Human Capital Formation in India",
       "session_count": 3,
       "ncert_pdf_filename": "keec104.pdf",
@@ -69,7 +69,8 @@
               "0.5m health bodies"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Human Capital Formation))\n    Sources\n      Education\n      Health\n      OnJob Training\n      Migration\n      Information\n    Physical vs Human\n      Tangible vs Intangible\n      Separable vs Inseparable\n      Mobile vs Less Mobile\n    Growth & Development\n      TwoWay Causality\n      Means vs Ends\n      NEP 2020 Vision\n    Education Sector\n      Spending Shares\n      RTE Act 2009\n      Challenges & Disparities"
       },
       "modules": [
         {
@@ -146,7 +147,86 @@
             "Why can physical capital be imported easily while human capital must largely be built domestically through conscious policy?",
             "Distinguish between preventive medicine, curative medicine, and social medicine."
           ],
-          "success_criteria": "Student explains all five sources of human capital formation and compares physical vs human capital across all five NCERT criteria."
+          "success_criteria": "Student explains all five sources of human capital formation and compares physical vs human capital across all five NCERT criteria.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a raw smartphone fresh from the factory with zero apps; it is just a piece of glass and silicon. Installing specialized software transforms it into a powerhouse device, exactly how education and healthcare upgrade a raw human being into skilled human capital.",
+            "simple_rule_of_thumb": "Investment in human capacity yields lifetime productivity dividends.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Human Resource vs Human Capital Formation",
+              "diagram_title": "Human Resource to Human Capital Conversion Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  HR[\"Raw Human Population\"] --> INV[\"Deliberate Investments: Education & Health\"]\n  INV --> HC[\"Productive Human Capital\"]\n  HC --> PROD[\"Higher Labour Productivity & GDP Growth\"]",
+              "what_to_explain": "We trace how raw population turns into productive capital through deliberate health and education investments. Notice how productivity acts as the bridge here. Can you identify which investment directly boosts worker stamina?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish foundational terminology.",
+              "easy_analogy": "Like converting a raw untrained cricket player into a match-winning professional via coaching."
+            },
+            {
+              "concept_title": "Five Sources: Education, Health, On-the-Job Training, Migration, Information",
+              "diagram_title": "The Five Pillars of Human Capital Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Five Sources))\n    Education\n      Schools\n      Skills\n    Health\n      Preventive\n      Curative\n    Training\n      In-house\n      Off-campus\n    Migration\n      Rural to Urban\n      International\n    Information\n      Job Markets\n      Educational Costs",
+              "what_to_explain": "We map out the five distinct channels through which families and nations pour resources to build human capital. Look at migration and information as catalysts for optimal job matching. Which of these five sources do you think requires the highest upfront financial sacrifice?",
+              "timing_and_cue": "Step 2 (Core Pillars): Reveal progressively while discussing worker productivity drivers.",
+              "easy_analogy": "Like upgrading a kirana shop with digital UPI, modern stock management, and staff training."
+            },
+            {
+              "concept_title": "Box 4.1 Comparison: Physical Capital vs Human Capital (5 Criteria)",
+              "diagram_title": "Physical vs Human Capital Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Comparison Matrix|Physical Capital|Human Capital\nTangibility|Tangible & can be sold in market|Intangible & embodied in owner\nSeparability|Separable from owner|Inseparable from owner\nMobility|Perfect international mobility|Restricted by visa & culture\nDepreciation|Depreciates through wear/tear|Depreciates through aging & skill obsolescence\nBenefits|Generates primarily private benefits|Generates private & external social benefits",
+              "what_to_explain": "We contrast physical machinery with human skills across five essential economic criteria. Pay close attention to why human capital cannot be separated from its owner unlike a factory machine. Why is international mobility harder for human capital than for financial capital?",
+              "timing_and_cue": "Step 3 (Comparison Check): Present after introducing capital types to solidify distinctions.",
+              "easy_analogy": "Comparing a delivery truck (physical) with the skilled driver's route-planning expertise (human)."
+            },
+            {
+              "concept_title": "Economic Returns Outweighing Training & Migration Costs",
+              "diagram_title": "Cost-Benefit Analysis of Human Capital Investment",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Cost-benefit curves showing initial monetary outlay crossing future lifetime earning streams.",
+              "what_to_explain": "Notice how the initial investment dip in savings eventually crosses the lifetime earnings line as productivity compounds over time. Can you see where the payback period begins on this chart?",
+              "timing_and_cue": "Step 2 (Analysis): Explain cost curves during mid-session",
+              "easy_analogy": "Paying engineering coaching fees today to earn a high-tech salary tomorrow.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      8
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -202,26 +282,31 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      16.67
-                    ],
-                    [
-                      2,
-                      43.57
-                    ],
-                    [
-                      3,
-                      52.21
-                    ],
-                    [
-                      4,
-                      65.2
-                    ],
-                    [
-                      5,
-                      78.0
-                    ]
+                    {
+                      "x": 1,
+                      "y": 16.67,
+                      "label": "(1, 16.67)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 43.57,
+                      "label": "(2, 43.57)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 52.21,
+                      "label": "(3, 52.21)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 65.2,
+                      "label": "(4, 65.2)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 78,
+                      "label": "(5, 78)"
+                    }
                   ],
                   "segments": [
                     [
@@ -246,7 +331,7 @@
                       4,
                       65.2,
                       5,
-                      78.0
+                      78
                     ]
                   ],
                   "vectors": [],
@@ -273,7 +358,7 @@
                     },
                     {
                       "x": 5,
-                      "height": 78.0,
+                      "height": 78,
                       "label": "2018–22 (78%)"
                     }
                   ]
@@ -288,7 +373,54 @@
             "Why is it risky to leave education and health fees completely unregulated by the government?",
             "Give an example of health spending that raises Human Development even if it does not directly boost GDP."
           ],
-          "success_criteria": "Student contrasts Human Capital vs Human Development cleanly, explains bidirectional growth links, and justifies state regulation in education/health."
+          "success_criteria": "Student contrasts Human Capital vs Human Development cleanly, explains bidirectional growth links, and justifies state regulation in education/health.",
+          "easy_intuition": {
+            "everyday_hook": "When a metro city builds better hospitals and technical institutes, citizens live longer and earn higher incomes, which in turn lets the city government collect more taxes to build even better infrastructure. That is the engine of two-way causality.",
+            "simple_rule_of_thumb": "Health and education are both the seeds and the harvest of economic progress.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Way Causality Between Human Capital and Economic Growth",
+              "diagram_title": "Circular Flow of Human Capital and Income",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "A vibrant circular vector diagram showing Human Capital leading to Higher Productivity and GDP Growth, which feeds back into Higher Government and Household Spending on Education and Health, complete with double-sided green feedback arrows and clear callout labels.",
+              "what_to_explain": "We illustrate the continuous feedback loop connecting skilled workers to national income and back to social investments. Notice how growth funds better schools which in turn accelerate growth. Can this virtuous cycle turn into a vicious trap if initial health spending fails?",
+              "timing_and_cue": "Step 1 (Causality Loop): Highlight at the beginning of the growth discussion.",
+              "easy_analogy": "Like studying hard to get a high salary, which funds advanced certifications for an even higher promotion."
+            },
+            {
+              "concept_title": "NEP 2020 Vision & India as a Knowledge Economy (Box 4.2)",
+              "diagram_title": "NEP 2020 Knowledge Economy Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((NEP 2020 Vision))\n    Universal Access\n      Early Childhood Care\n      Foundational Literacy\n    Equity & Inclusion\n      Gender Inclusion Fund\n      SocioDisadvantaged Groups\n    Quality & Rigor\n      Critical Thinking\n      Multidisciplinary Education\n    Research & Innovation\n      National Research Foundation\n      Global Standards",
+              "what_to_explain": "We outline the core structural pillars of the National Education Policy 2020 for transforming India. Observe the emphasis on multidisciplinary learning over rote memorization. How does foundational literacy in early grades anchor future higher education?",
+              "timing_and_cue": "Step 2 (Policy Framework): Reveal when discussing structural reforms in education.",
+              "easy_analogy": "Upgrading a basic primary school curriculum into a futuristic STEM and vocational training hub."
+            },
+            {
+              "concept_title": "Human Capital (Means) vs Human Development (Ends in Themselves)",
+              "diagram_title": "Human Capital vs Human Development Paradigm",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Paradigm Comparison|Human Capital Perspective|Human Development Perspective\nCore Premise|Education/health are means to increase productivity|Education/health are valuable ends in themselves\nView of Human Being|Human is a means for higher production|Human is the ultimate focus and beneficiary\nScope|Narrower focus on economic output|Broader focus on well-being, freedom, and choices",
+              "what_to_explain": "We contrast the economic efficiency lens of human capital with the human-centric wellbeing lens of development. Notice how human development treats a healthy life as valuable in its own right, not just for GDP. Why is treating education purely as an economic tool considered incomplete?",
+              "timing_and_cue": "Step 3 (Conceptual Distinction): Present when comparing development philosophies.",
+              "easy_analogy": "Viewing physical stamina as fuel for winning a race versus valuing fitness simply for joyful living."
+            },
+            {
+              "concept_title": "Rationale for Government Intervention & Regulatory Bodies (NCERT, UGC, AICTE, NMC, ICMR)",
+              "diagram_title": "Regulatory Architecture of Indian Education & Health",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n  GOV[\"Government Intervention Rationale\"] --> NCERT[\"NCERT: School Curriculum\"]\n  GOV --> UGC[\"UGC: Higher Education Standards\"]\n  GOV --> AICTE[\"AICTE: Technical & Engineering\"]\n  GOV --> NMC[\"NMC: Medical Education\"]\n  GOV --> ICMR[\"ICMR: Medical Research\"]",
+              "what_to_explain": "We map out the major regulatory watchdogs ensuring quality and preventing educational fraud in India. Observe how specialized bodies oversee medicine, engineering, and schooling independently. What happens if private colleges operate without UGC or AICTE oversight?",
+              "timing_and_cue": "Step 4 (State Role): Display while explaining market failures and regulatory bodies.",
+              "easy_analogy": "Like an RBI regulating commercial banks to protect public deposits from fraudulent schemes."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -344,30 +476,36 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      82
-                    ],
-                    [
-                      1.4,
-                      66
-                    ],
-                    [
-                      2,
-                      93
-                    ],
-                    [
-                      2.4,
-                      96
-                    ],
-                    [
-                      3,
-                      93
-                    ],
-                    [
-                      3.4,
-                      90
-                    ]
+                    {
+                      "x": 1,
+                      "y": 82,
+                      "label": "(1, 82)"
+                    },
+                    {
+                      "x": 1.4,
+                      "y": 66,
+                      "label": "(1.4, 66)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 93,
+                      "label": "(2, 93)"
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 96,
+                      "label": "(2.4, 96)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 93,
+                      "label": "(3, 93)"
+                    },
+                    {
+                      "x": 3.4,
+                      "y": 90,
+                      "label": "(3.4, 90)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -414,7 +552,118 @@
             "What causes wide regional differences in educational attainment across Indian states?",
             "Why is unemployment higher among college graduates than among primary-educated youth in India?"
           ],
-          "success_criteria": "Student quotes exact public education spending benchmarks (1952–2020, 6% target, RTE 2009), interprets Table 4.2 accurately, and explains women's education and educated unemployment."
+          "success_criteria": "Student quotes exact public education spending benchmarks (1952–2020, 6% target, RTE 2009), interprets Table 4.2 accurately, and explains women's education and educated unemployment.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a household budget where school fees get squeezed every time grocery prices rise, leaving children with bare-minimum notebooks. That mirrors how public education spending often lags behind the targeted 6% of GDP in developing nations.",
+            "simple_rule_of_thumb": "Adequate public funding in schools is the ultimate insurance policy for a nation's future.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two Measures of Public Education Spending (% of Govt Exp vs % of GDP)",
+              "diagram_title": "Public Education Expenditure Metrics",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Bar chart comparing education spending as percentage of total government expenditure versus percentage of total GDP.",
+              "what_to_explain": "Examine the gap between total government expenditure percentage and the long-standing 6 percent GDP target recommendation. Can you spot how far actual GDP spending is from the Kothari Commission goal?",
+              "timing_and_cue": "Step 1 (Data Insight): Display graph when discussing budget shares",
+              "easy_analogy": "Comparing monthly pocket money spent on books versus total family income.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      16.54
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4.47
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Elementary vs Tertiary Spending Share & Per-Student Outlay",
+              "diagram_title": "Educational Spending Hierarchy by Level",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Education Spending))\n    Elementary Education\n      Highest Enrolment\n      Bulk of Public Subsidies\n    Secondary Education\n      Middle Tier\n      Vocational Bridge\n    Tertiary Higher Education\n      Highest Per-Student Cost\n      Subsidized Universities",
+              "what_to_explain": "We break down how public funds are distributed across elementary, secondary, and higher education tiers. Notice how per-student expenditure is significantly higher at university levels than in primary schools. Is it fair to spend more per student on higher education than on elementary schooling?",
+              "timing_and_cue": "Step 2 (Resource Allocation): Reveal during analysis of sectoral spending skew.",
+              "easy_analogy": "Subsidizing specialized postgraduate coaching while basic primary school supplies remain self-funded."
+            },
+            {
+              "concept_title": "6% GDP Target (1964–66), Tapas Majumdar Committee (1999), RTE Act (2009) & 2% Cess",
+              "diagram_title": "Timeline of Major Indian Educational Policy Milestones",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Educational Policy Milestones\n  1964-66 : Kothari Commission recommends 6 percent GDP target\n  1999 : Tapas Majumdar Committee estimates elementary schooling costs\n  2009 : Right to Education RTE Act makes schooling a fundamental right\n  2004-onwards : Education Cess levied on union taxes for funding schools",
+              "what_to_explain": "We trace the chronological milestones of Indian education policy from the Kothari Commission to the RTE Act. Observe how the 6% GDP target has remained a persistent national benchmark across decades. Which landmark transformed schooling from a policy goal into a justiciable legal right?",
+              "timing_and_cue": "Step 3 (Policy Timeline): Display when reviewing historical educational commitments.",
+              "easy_analogy": "Like milestone targets set by a family to build a permanent brick house over successive years."
+            },
+            {
+              "concept_title": "Table 4.2 Educational Attainment & Future Challenges (Women's Education & Graduate Unemployment)",
+              "diagram_title": "Educational Attainment and Unemployment Imbalance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Bar graph showing rising literacy rates alongside alarming peaks in educated rural female graduate unemployment.",
+              "what_to_explain": "Notice the paradox of rising literacy rates accompanied by high unemployment rates among female graduates. Why are rural female graduates facing higher unemployment percentages compared to others?",
+              "timing_and_cue": "Step 3 (Challenge Analysis): Conclude with modern crisis check",
+              "easy_analogy": "Many students scoring high degrees but finding very few job interview chairs available.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      78
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      30
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     }

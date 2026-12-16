@@ -13,6 +13,11 @@ import {
   listPersistedToolArtifacts,
 } from '@/lib/tools/toolsCatalog'
 import type { ProgramEntitlementSummary } from '@/lib/programAccess'
+import {
+  fetchClientCached,
+  invalidateClientCache,
+  peekClientCache,
+} from '@/lib/cache/clientApiCache'
 
 interface CurriculumLite {
   id: string
@@ -147,25 +152,64 @@ export function CrashCoursePracticeView({
 
   useEffect(() => {
     let cancelled = false
-    const loadAll = (ensureKey?: string) => {
-      if (!ensureKey) {
+    const weeklyCacheKey = `practice:weekly:${userId}`
+    const artifactsCacheKey = `practice:artifacts:${userId}`
+
+    const mergeArtifacts = (
+      remote: PersistedToolArtifact[],
+      localItems: PersistedToolArtifact[]
+    ) => {
+      const byId = new Map<string, PersistedToolArtifact>()
+      for (const item of remote) {
+        if (item?.id) byId.set(item.id, item)
+      }
+      for (const item of localItems) {
+        if (item?.id && !byId.has(item.id)) byId.set(item.id, item)
+      }
+      return Array.from(byId.values()).sort((a, b) =>
+        String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+      )
+    }
+
+    const loadAll = (force = false) => {
+      const cachedWeekly = !force ? peekClientCache<any>(weeklyCacheKey) : null
+      if (cachedWeekly) {
+        setWeeklyTests(Array.isArray(cachedWeekly.tests) ? cachedWeekly.tests : [])
+        setUpcomingWeekly(cachedWeekly.upcomingTest || null)
+        setLoadingWeekly(false)
+      } else if (!force) {
         setLoadingWeekly(true)
+      }
+
+      const localItems = TOOL_PRACTICE_SLUGS.flatMap((slug) =>
+        listPersistedToolArtifacts(userId, slug)
+      )
+      const cachedArts = !force ? peekClientCache<any>(artifactsCacheKey) : null
+      if (cachedArts && Array.isArray(cachedArts.artifacts)) {
+        setGeneratedArtifacts(mergeArtifacts(cachedArts.artifacts, localItems))
+        setLoadingGenerated(false)
+      } else if (!force) {
         setLoadingGenerated(true)
       }
 
-      const weeklyUrl = ensureKey
-        ? `/api/practice/weekly-tests?ensureKey=${encodeURIComponent(ensureKey)}`
-        : '/api/practice/weekly-tests'
-
-      fetch(weeklyUrl, { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((json) => {
+      void fetchClientCached<any>({
+        key: weeklyCacheKey,
+        url: '/api/practice/weekly-tests',
+        ttlMs: 60_000,
+        force,
+        validate: (j) => Boolean(j && Array.isArray(j.tests)),
+        onFresh: (json) => {
           if (cancelled) return
           setWeeklyTests(Array.isArray(json?.tests) ? json.tests : [])
           setUpcomingWeekly(json?.upcomingTest || null)
-        })
-        .catch(() => {
-          if (!cancelled) {
+        },
+      })
+        .then((json) => {
+          if (cancelled) return
+          if (json) {
+            setWeeklyTests(Array.isArray(json.tests) ? json.tests : [])
+            setUpcomingWeekly(json.upcomingTest || null)
+          } else if (!cachedWeekly) {
             setWeeklyTests([])
           }
         })
@@ -176,49 +220,33 @@ export function CrashCoursePracticeView({
           }
         })
 
-      if (!ensureKey) {
-        const localItems = TOOL_PRACTICE_SLUGS.flatMap((slug) =>
-          listPersistedToolArtifacts(userId, slug)
-        )
-        fetch(
-          `/api/tools/artifacts?toolSlugs=${encodeURIComponent(TOOL_PRACTICE_SLUGS.join(','))}&includeSolved=1&limit=60`,
-          { cache: 'no-store' }
-        )
-          .then((r) => (r.ok ? r.json() : Promise.reject()))
-          .then((json) => {
-            if (cancelled) return
-            const remote: PersistedToolArtifact[] = Array.isArray(json?.artifacts)
-              ? json.artifacts
-              : []
-            const byId = new Map<string, PersistedToolArtifact>()
-            for (const item of remote) {
-              if (item?.id) byId.set(item.id, item)
-            }
-            for (const item of localItems) {
-              if (item?.id && !byId.has(item.id)) byId.set(item.id, item)
-            }
-            const merged = Array.from(byId.values()).sort((a, b) =>
-              String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
-            )
-            setGeneratedArtifacts(merged)
-          })
-          .catch(() => {
-            if (!cancelled) {
-              setGeneratedArtifacts(
-                localItems.sort((a, b) =>
-                  String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
-                )
-              )
-            }
-          })
-          .finally(() => {
-            if (!cancelled) setLoadingGenerated(false)
-          })
-      }
+      void fetchClientCached<any>({
+        key: artifactsCacheKey,
+        url: `/api/tools/artifacts?toolSlugs=${encodeURIComponent(TOOL_PRACTICE_SLUGS.join(','))}&includeSolved=1&limit=60`,
+        ttlMs: 60_000,
+        force,
+        validate: (j) => Boolean(j && Array.isArray(j.artifacts)),
+        onFresh: (json) => {
+          if (!cancelled && Array.isArray(json?.artifacts)) {
+            setGeneratedArtifacts(mergeArtifacts(json.artifacts, localItems))
+          }
+        },
+      })
+        .then((json) => {
+          if (cancelled) return
+          if (json && Array.isArray(json.artifacts)) {
+            setGeneratedArtifacts(mergeArtifacts(json.artifacts, localItems))
+          } else if (!cachedArts) {
+            setGeneratedArtifacts(mergeArtifacts([], localItems))
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingGenerated(false)
+        })
     }
 
-    loadAll()
-    const onRefresh = () => loadAll()
+    loadAll(false)
+    const onRefresh = () => loadAll(true)
     window.addEventListener('anaxly:page-refresh', onRefresh)
     return () => {
       cancelled = true
@@ -228,15 +256,18 @@ export function CrashCoursePracticeView({
 
   const handlePrepareWeeklyTest = async (examKey: string) => {
     setEnsuringKey(examKey)
+    invalidateClientCache(`practice:weekly:${userId}`)
     try {
-      const res = await fetch(
-        `/api/practice/weekly-tests?ensureKey=${encodeURIComponent(examKey)}`,
-        { cache: 'no-store' }
-      )
-      if (res.ok) {
-        const json = await res.json()
-        setWeeklyTests(Array.isArray(json?.tests) ? json.tests : [])
-        setUpcomingWeekly(json?.upcomingTest || null)
+      const json = await fetchClientCached<any>({
+        key: `practice:weekly:${userId}`,
+        url: `/api/practice/weekly-tests?ensureKey=${encodeURIComponent(examKey)}`,
+        ttlMs: 60_000,
+        force: true,
+        validate: (j) => Boolean(j && Array.isArray(j.tests)),
+      })
+      if (json) {
+        setWeeklyTests(Array.isArray(json.tests) ? json.tests : [])
+        setUpcomingWeekly(json.upcomingTest || null)
       }
     } finally {
       setEnsuringKey(null)

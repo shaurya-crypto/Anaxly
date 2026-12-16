@@ -1,0 +1,977 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Presentation of Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-12",
+          "2027-01-13",
+          "2027-01-14"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Textual vs Tabular Presentation",
+          "Eight Parts of a Statistical Table",
+          "Bar Diagrams & Pie Diagrams (360°)",
+          "Histogram & Unequal Width Frequency Density",
+          "Frequency Polygon & Ogives (Graphical Median)",
+          "Arithmetic Line Graph (Time Series)"
+        ],
+        "summary_60s": [
+          "Data can be presented textually (small datasets), tabularly (rows and columns for voluminous data), or diagrammatically (rapid visual insight).",
+          "Eight parts of a good table: Table Number, Title, Captions (column headings), Stubs (row headings), Body, Unit of Measurement, Source Note, and Footnote.",
+          "Geometric diagrams: Bar Diagrams (1-dimensional: Simple, Multiple, Component bars with equal widths and uniform gaps) and Pie Diagrams (Sector angle = Percentage Share × 3.6°).",
+          "Frequency diagrams: Histogram (2-dimensional adjacent rectangles with NO gaps; locates Mode graphically), Frequency Polygon (joins mid-points), and Ogive (cumulative curve; intersection of less-than & more-than ogives locates Median graphically).",
+          "For unequal class intervals in a Histogram, rectangle height = Frequency Density = Class Frequency ÷ Class Width (or Adjusted Frequency = [f ÷ width] × min width).",
+          "Arithmetic Line Graph (Time Series Graph) plots time on X-axis and variable values on Y-axis to study long-term trend, cyclicity, and seasonality."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the graphical tool used to locate (i) Mode and (ii) Median of a frequency distribution.",
+            "answer": "(i) Histogram locates Mode; (ii) Intersection of Less-than and More-than Ogives locates Median.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Histogram for Mode",
+              "0.5m Ogives for Median"
+            ]
+          },
+          {
+            "question": "State True or False: ‘Width of rectangles in a histogram should essentially be equal.’",
+            "answer": "False. Rectangles can have unequal widths matching unequal class intervals, provided heights are adjusted via frequency density so area remains proportional to frequency.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m False",
+              "0.5m frequency density / unequal intervals explanation"
+            ]
+          },
+          {
+            "question": "Bar diagram is a: (i) one-dimensional diagram (ii) two-dimensional diagram (iii) diagram with no dimension (iv) none of the above.",
+            "answer": "(i) one-dimensional diagram.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m option (i) one-dimensional diagram"
+            ]
+          },
+          {
+            "question": "What are ‘Stubs’ and ‘Captions’ in a statistical table?",
+            "answer": "Stubs are the row headings on the left side of a table, while Captions are the column headings at the top of each column.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Stubs = row headings",
+              "0.5m Captions = column headings"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root Presentation of Data\n    Textual and Tabular\n      Textual Presentation\n      Classification Types\n      Eight Essential Parts\n      Prose to Table Conversion\n    Geometric Diagrams\n      Bar Diagrams\n      Pie Diagrams\n      Construction Rules\n      Diagram Selection\n    Frequency Diagrams\n      Histogram\n      Frequency Polygon\n      Ogives and Median\n      Arithmetic Line Graph"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "1. Introduction, 2. Textual Presentation, 3. Tabular Presentation & 4. Parts of a Table",
+          "description": "Textual presentation weaves figures into prose for small datasets, whereas tabulation arranges large datasets into rows and columns for analytical comparison. Every board-worthy table must include eight standard structural parts.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Textual Presentation & Drawbacks",
+            "Qualitative, Quantitative, Temporal, and Spatial Tabulation",
+            "Eight Parts of a Table (Stubs vs Captions)",
+            "Converting Prose Reports into Statistical Tables"
+          ],
+          "subtopics": [
+            "Textual Presentation of Data",
+            "Tabular Presentation of Data",
+            "Tabulation of Data and Parts of a Table"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Stubs and Captions",
+              "definition": "Stubs are the row headings in the extreme-left column of a table; Captions are the column headings at the top of each column.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Reversing Stubs (rows) and Captions (columns).",
+            "Omitting the Unit of Measurement, Source, or Footnote in exam table construction."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 4 Q.14",
+              "problem": "ISMA reported: Sugar production during first fortnight of Dec 2001 was 3,87,000 tonnes vs 3,78,000 tonnes in Dec 2000. Off-take in Dec 2001 was 2,83,000 tonnes internal and 41,000 tonnes exports vs 1,54,000 tonnes internal and nil exports in Dec 2000. Tabulate the data and identify the best diagram.",
+              "given": "Dec 2000: Prod = 3,78,000 t; Internal = 1,54,000 t; Exports = 0. Dec 2001: Prod = 3,87,000 t; Internal = 2,83,000 t; Exports = 41,000 t.",
+              "formula": "Total Off-take = Internal Consumption + Exports; Unsold Stock = Production − Total Off-take",
+              "substitution": "Dec 2000: Off-take = 1,54,000 + 0; Stock = 3,78,000 − 1,54,000. Dec 2001: Off-take = 2,83,000 + 41,000; Stock = 3,87,000 − 3,24,000.",
+              "calculation": "Dec 2000: Off-take = 1,54,000 t, Stock = 2,24,000 t. Dec 2001: Off-take = 3,24,000 t, Stock = 63,000 t.",
+              "finalAnswer": "Complete 8-part table with Unit (tonnes) and Source (ISMA). Best diagram: Multiple Bar Diagram or Component Bar Diagram to compare production and off-take components across both years.",
+              "unit": "tonnes",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "8-part statistical table comparing Dec 2000 and Dec 2001 sugar production, internal off-take, exports, and balance stock."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Table 4.2 & Table 4.5 (Missing Figures & 8-Part Census Tabulation)",
+              "problem": "In Table 4.2 (Distribution of 542 respondents by age: 20–30: 3, 30–40: 61, 40–50: 132, 50–60: 153, 60–70: ?, 70–80: 51, 80–90: 2), find the missing respondent count and percentage for age 60–70, and list all 8 parts demonstrated in Table 4.5.",
+              "given": "Total respondents N = 542; Known counts = [3, 61, 132, 153, 51, 2].",
+              "formula": "Missing Frequency = N − Σ(Known Frequencies); Percentage = (Frequency ÷ N) × 100",
+              "substitution": "Known sum = 3 + 61 + 132 + 153 + 51 + 2 = 402; Missing count = 542 − 402.",
+              "calculation": "Missing respondents (60–70) = 140; Percentage = (140 ÷ 542) × 100 = 25.83%. Verify total % = 0.55 + 11.25 + 24.35 + 28.24 + 25.83 + 9.41 + 0.37 = 100.00%.",
+              "finalAnswer": "Missing respondents in 60–70 = 140 (25.83%); 8 parts of Table 4.5: Table Number, Title, Unit (Crore), Captions, Stubs, Body, Source Note, and Footnote.",
+              "unit": "respondents / %",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Completed Table 4.2 showing 60–70 age group = 140 respondents (25.83%) and total = 542 (100.00%)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is textual presentation unsuitable for comparing 20 states across 5 indicators?",
+            "Distinguish between a Source Note and a Footnote in a table.",
+            "Give one example each of temporal and spatial tabulation.",
+            "What is a 3 × 3 table and how many data cells does it contain?",
+            "How does Table 4.5 improve comprehension compared to Case 2’s textual paragraph?"
+          ],
+          "success_criteria": "Student builds complete 8-part statistical tables from raw text reports.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine reading a 10-page newspaper paragraph just to find out how many runs Virat Kohli scored in each over. If the same data is put into a neat cricket scorecard table, you instantly spot his highest scoring overs!",
+            "simple_rule_of_thumb": "Use text for brief commentary, tables for detailed analytical comparison, and clear captions-stubs for instant readability.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Textual Presentation & Drawbacks",
+              "diagram_title": "Textual Presentation Limitations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Raw Paragraph Data\"] --> B{\"Reader Analysis\"}\n    B --> C[\"Dense and Monotonous\"]\n    B --> D[\"Difficult Direct Comparison\"]\n    B --> E[\"Repetitive Numerical Text\"]",
+              "what_to_explain": "Notice how reading dense paragraph text makes it tedious to extract numbers quickly compared to structured formats. Why does a descriptive news paragraph make comparing two states' literacy rates so time-consuming?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to highlight the inefficiency of plain narrative text.",
+              "easy_analogy": "Reading a grocery bill as a continuous paragraph instead of an itemized list.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Qualitative, Quantitative, Temporal, and Spatial Tabulation",
+              "diagram_title": "Four Bases of Data Tabulation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Classification Basis | Category Attribute | Focus of Analysis | Real-World CBSE Example\nQualitative | Gender / Literacy | Non-numerical quality | Male vs Female literacy levels\nQuantitative | Income / Height | Numerical measurement | Income brackets (₹10,000-₹20,000)\nTemporal | Years / Months | Time series progression | India GDP growth rates from 2015 to 2024\nSpatial | States / Countries | Geographical location | Wheat production in Punjab vs Haryana",
+              "what_to_explain": "We classify table rows and columns based on attributes, quantities, time periods, or geography to expose hidden patterns. If we record monthly rainfall in Mumbai over ten consecutive years, which classification basis are we using?",
+              "timing_and_cue": "Step 2 (Core Rule): Display when introducing the four statistical classification dimensions.",
+              "easy_analogy": "Sorting clothes by color (qualitative), size (quantitative), age (temporal), or brand store location (spatial)."
+            },
+            {
+              "concept_title": "Eight Parts of a Table (Stubs vs Captions)",
+              "diagram_title": "Standard Structural Architecture of a Table",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Detailed blueprint of an official statistical table displaying 8 labeled components: 1. Table Number (top left), 2. Title (top center), 3. Headnote/Unit of Measurement (top right), 4. Captions (column headers highlighted in blue), 5. Stubs (row headers highlighted in green), 6. Main Body (data grid cells), 7. Footnote (bottom left), and 8. Source Note (bottom right).",
+              "what_to_explain": "Look at how captions define vertical columns while stubs define horizontal rows, forming a precise cell grid. Can you explain why specifying the unit of measurement in the headnote saves space across all table cells?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present as the definitive reference visual before students construct sample tables.",
+              "easy_analogy": "A train timetable grid where destinations are column captions and train numbers are row stubs."
+            },
+            {
+              "concept_title": "Converting Prose Reports into Statistical Tables",
+              "diagram_title": "Step-by-step Prose to Table Transformation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> ExtractVariables\n    ExtractVariables --> IdentifyStubsAndCaptions\n    IdentifyStubsAndCaptions --> FillCellData\n    FillCellData --> AddSourceAndFootnote\n    AddSourceAndFootnote --> [*]",
+              "what_to_explain": "This workflow guides you through isolating variables from unstructured text and organizing them into rows and columns. What is the first key step you must perform on raw text before drawing table borders?",
+              "timing_and_cue": "Step 3 (Example Check): Walk through live during a solved numeric transformation exercise.",
+              "easy_analogy": "Extracting key details from a handwritten doctor's prescription into a digital health summary table."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5. Diagrammatic Presentation: Geometric Diagrams (Bar & Pie Diagrams)",
+          "description": "Bar diagrams compare discrete categories or time values using equal-width rectangular bars separated by uniform gaps. Pie diagrams divide a 360° circle into proportional sectors to show percentage shares of a whole.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "One-Dimensional Bar Diagrams (Simple, Multiple, Component)",
+            "Rules for Drawing Bar Diagrams (Zero Baseline, Equal Width, Gaps)",
+            "Pie Diagram Angle Conversion (Percentage × 3.6°)",
+            "Selecting the Right Diagram for Given Economic Data"
+          ],
+          "subtopics": [
+            "Simple Bar Diagram",
+            "Multiple Bar Diagram",
+            "Component Bar Diagram",
+            "Pie Diagram"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bar Diagram",
+              "definition": "A one-dimensional geometric diagram of equidistant, equal-width rectangular bars whose heights are proportional to the values represented.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Pie Diagram",
+              "definition": "A circular component diagram divided into sectors whose central angles equal (Component Value ÷ Total Value) × 360°.",
+              "si_units": "Degrees (°)"
+            }
+          ],
+          "common_misconceptions": [
+            "Calling a bar diagram two-dimensional—only bar height matters, so bar diagrams are strictly one-dimensional.",
+            "Drawing pie charts from raw numbers without first converting them into percentages or fractions of 360°."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 10,
+              "exact_heading": "Table 4.8 (Pie Diagram Angular Components)",
+              "problem": "Calculate central angles for a Pie Diagram showing working status shares: Marginal Workers = 9.9%, Main Workers = 29.8%, Non-Workers = 60.3%.",
+              "given": "Shares = 9.9%, 29.8%, 60.3%; Sum = 100.0%.",
+              "formula": "Central Angle = (Percentage Share ÷ 100) × 360° = Percentage Share × 3.6°",
+              "substitution": "Marginal = 9.9 × 3.6°; Main = 29.8 × 3.6°; Non-Workers = 60.3 × 3.6°.",
+              "calculation": "Marginal = 35.64° ≈ 36°; Main = 107.28° ≈ 107°; Non-Workers = 217.08° ≈ 217°. Sum = 36° + 107° + 217° = 360°.",
+              "finalAnswer": "36°, 107°, and 217° (Total = 360°).",
+              "unit": "degrees (°)",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Pie chart showing Marginal Workers (36°), Main Workers (107°), and Non-Workers (217°) summing to 360°."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 4 Q.11",
+              "problem": "What kind of diagrams are more effective in representing the following? (i) Monthly rainfall in a year (ii) Composition of the population of Delhi by religion (iii) Components of cost in a factory.",
+              "given": "Three distinct statistical datasets from Exercise 4 Q.11.",
+              "formula": "Diagram Selection Rule: Time/Category Comparison → Bar Diagram; Part-to-Whole Shares → Pie or Component Bar Diagram",
+              "substitution": "(i) 12 discrete monthly magnitudes → Simple Bar Diagram; (ii) Percentage breakdown of a single total population → Pie Diagram (or Component Bar Diagram); (iii) Sub-divisions of total factory cost → Pie Diagram or Component Bar Diagram.",
+              "calculation": "Match each variable structure (12 independent bars vs percentage composition of 100%) to the clearest geometric diagram.",
+              "finalAnswer": "(i) Simple Bar Diagram; (ii) Pie Diagram; (iii) Pie Diagram or Component Bar Diagram.",
+              "unit": "Diagram classification",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "3-row selection table matching Dataset Type to Best Geometric Diagram and Justification."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which diagram best shows: (i) monthly rainfall, (ii) religious composition of Delhi, (iii) components of factory cost?",
+            "Does the radius of a pie chart affect the total quantity represented?",
+            "Why must bars in a bar diagram always start from zero on the Y-axis?",
+            "When is a component bar diagram preferred over a multiple bar diagram?",
+            "In Table 4.7 (Enrolment: Boys 91.5% enrolled / 8.5% out-of-school; Girls 58.6% / 41.4%), how tall is each bar in a percentage component bar diagram?"
+          ],
+          "success_criteria": "Student calculates exact 360° pie angles and selects the appropriate bar or pie diagram.",
+          "easy_intuition": {
+            "everyday_hook": "When you look at your smartphone battery bar or a IPL run-rate bar chart, your brain instantly grasps relative amounts without reading numbers. Geometric diagrams turn raw totals into visual bar heights and circular slice angles!",
+            "simple_rule_of_thumb": "Bar diagrams compare discrete totals using heights; pie diagrams show percentage shares using 360-degree sector angles.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "One-Dimensional Bar Diagrams (Simple, Multiple, Component)",
+              "diagram_title": "Taxonomy of One-Dimensional Bar Diagrams",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Bar Diagrams\n    Simple Bar Diagram\n      Single Variable\n      Yearly Wheat Output\n    Multiple Bar Diagram\n      Two or More Variables\n      Imports versus Exports\n    Component Bar Diagram\n      Subdivided Totals\n      Cost Breakdown Parts",
+              "what_to_explain": "Simple bars present single variables, multiple bars place related variables side-by-side, and component bars stack parts inside a total bar. If you want to show both a company's total expenditure and its split into salaries and raw materials, which bar diagram should you choose?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the beginning of Module 2 to categorize bar chart types.",
+              "easy_analogy": "A single pillar showing your total marks vs adjacent pillars comparing your marks with a friend's vs a stacked pillar showing subject marks inside your total."
+            },
+            {
+              "concept_title": "Rules for Drawing Bar Diagrams (Zero Baseline, Equal Width, Gaps)",
+              "diagram_title": "Standard Construction Rules for Bar Diagrams",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Vector diagram illustrating essential bar chart rules: vertical Y-axis starting strictly at 0 baseline, three rectangular bars of identical width (2cm), uniform gaps (1cm) between bars, clear axis arrows, and callouts pointing to Equal Width, Uniform Gap, and Zero Baseline.",
+              "what_to_explain": "Notice how uniform bar widths and equal spacing ensure visual comparisons depend strictly on bar height, not thickness. Why would starting the vertical scale at 50 instead of zero create a misleading impression of differences?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while detailing standard CBSE rules for graphic presentation.",
+              "easy_analogy": "Building blocks of equal thickness placed on a flat tabletop baseline."
+            },
+            {
+              "concept_title": "Pie Diagram Angle Conversion (Percentage × 3.6°)",
+              "diagram_title": "Converting Percentage Share to Central Angle",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar graph plotting sector central angles for budget allocation components.",
+              "what_to_explain": "Because a complete circle measures 360 degrees, every 1 percent share equals 3.6 degrees of central angle. If a household spends 30 percent of its income on groceries, how many degrees will its pie sector measure?",
+              "timing_and_cue": "Step 2 (Core Rule): Plot during angle calculation practice problems.",
+              "easy_analogy": "Slicing a circular pizza where 100% of the pizza equals 360 degrees of crust curve.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  180
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "Baseline",
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Selecting the Right Diagram for Given Economic Data",
+              "diagram_title": "Diagram Selection Matrix for Economic Data",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Data Characteristics | Ideal Diagram Choice | Primary Visual Attribute | Common CBSE Student Error\nSingle variable over time | Simple Bar Diagram | Equal-width vertical heights | Baseline not starting at zero\nTwo related comparative series | Multiple Bar Diagram | Adjacent paired bars | Omitting legend key\nSubdivided components of a total | Subdivided / Component Bar | Stacked bar segments | Varying bar widths\nProportional parts of 100% whole | Pie Diagram | Sector angles (Degree shares) | Sector angles not adding to 360°",
+              "what_to_explain": "Selecting the appropriate diagram depends on whether you compare absolute totals, grouped series, stacked parts, or percentage proportions. Which diagram type best displays India's sector-wise contribution to GDP adding up to 100 percent?",
+              "timing_and_cue": "Step 3 (Example Check): Use at the conclusion of Module 2 to test diagram selection reasoning.",
+              "easy_analogy": "Choosing between a photo, a split view, or a pie chart to explain your daily phone screen time distribution."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Frequency Diagrams (Histogram, Polygon, Ogive) & Arithmetic Line Graph",
+          "description": "Continuous grouped distributions are visualised using Histograms, Frequency Polygons, Frequency Curves, and Ogives. Time-series data are plotted on Arithmetic Line Graphs to reveal long-term trends and cyclical or seasonal patterns.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Histogram (2D Adjacent Rectangles, Equal vs Unequal Class Widths)",
+            "Frequency Polygon & Closing Ends at Zero-Frequency Mid-Points",
+            "Less-Than Ogive (Upper Limits) vs More-Than Ogive (Lower Limits)",
+            "Arithmetic Line Graph (Time Series)"
+          ],
+          "subtopics": [
+            "Histogram",
+            "Frequency Polygon and Frequency Curve",
+            "Ogive",
+            "Arithmetic Line Graph"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Histogram",
+              "definition": "A two-dimensional frequency diagram of adjacent rectangles erected on continuous class boundaries such that the area of each rectangle is proportional to class frequency.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Ogive",
+              "definition": "A cumulative frequency curve plotted against upper class limits (‘less than’ ogive) or lower class limits (‘more than’ ogive); their intersection yields the Median.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Plotting ‘less than’ ogives against class mid-points instead of upper class limits.",
+            "Leaving gaps between rectangles in a Histogram or forgetting to convert inclusive intervals to continuous boundaries first."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 4 Q.15",
+              "problem": "Represent sectoral real GDP growth rates (%) from 1994–95 to 1999–2000 as multiple time series graphs: Agriculture [5.0, −0.9, 9.6, −1.9, 7.2, 0.8]; Industry [9.2, 11.8, 6.0, 5.9, 4.0, 6.9]; Services [7.0, 10.3, 7.1, 9.0, 8.3, 8.2].",
+              "given": "6 fiscal years on X-axis; 3 growth rate series on Y-axis (min −1.9%, max +11.8%).",
+              "formula": "Plot (Year, Growth %) points for each sector and join consecutive years with distinct line styles",
+              "substitution": "Draw horizontal baseline Y = 0 so negative agriculture growth (−0.9%, −1.9%) plots below the X-axis.",
+              "calculation": "Plot 6 points per sector; label legend clearly. Services stays consistently high (7.0%–10.3%), Industry moderates from 11.8% to 6.9%, and Agriculture fluctuates sharply between −1.9% and +9.6%.",
+              "finalAnswer": "Multiple arithmetic line graph showing three sectoral trajectories with negative-Y axis extension for Agriculture.",
+              "unit": "% per annum",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    -3,
+                    13
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": 1,
+                      "y": 5,
+                      "label": "(1, 5)"
+                    },
+                    {
+                      "x": 2,
+                      "y": -0.9,
+                      "label": "(2, -0.9)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 9.6,
+                      "label": "(3, 9.6)"
+                    },
+                    {
+                      "x": 4,
+                      "y": -1.9,
+                      "label": "(4, -1.9)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 7.2,
+                      "label": "(5, 7.2)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 0.8,
+                      "label": "(6, 0.8)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 9.2,
+                      "label": "(1, 9.2)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 11.8,
+                      "label": "(2, 11.8)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 6,
+                      "label": "(3, 6)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 5.9,
+                      "label": "(4, 5.9)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 4,
+                      "label": "(5, 4)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 6.9,
+                      "label": "(6, 6.9)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 7,
+                      "label": "(1, 7)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 10.3,
+                      "label": "(2, 10.3)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 7.1,
+                      "label": "(3, 7.1)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 9,
+                      "label": "(4, 9)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 8.3,
+                      "label": "(5, 8.3)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 8.2,
+                      "label": "(6, 8.2)"
+                    }
+                  ],
+                  "segments": [
+                    [
+                      [
+                        1,
+                        5
+                      ],
+                      [
+                        2,
+                        -0.9
+                      ]
+                    ],
+                    [
+                      [
+                        2,
+                        -0.9
+                      ],
+                      [
+                        3,
+                        9.6
+                      ]
+                    ],
+                    [
+                      [
+                        3,
+                        9.6
+                      ],
+                      [
+                        4,
+                        -1.9
+                      ]
+                    ],
+                    [
+                      [
+                        4,
+                        -1.9
+                      ],
+                      [
+                        5,
+                        7.2
+                      ]
+                    ],
+                    [
+                      [
+                        5,
+                        7.2
+                      ],
+                      [
+                        6,
+                        0.8
+                      ]
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Multiple time series line graph (1994–95 to 1999–2000) with zero axis and 3 distinct sector lines."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 4 Q.13 & Table 4.10 (Unequal Histogram & Ogives)",
+              "problem": "Q.13: How does the procedure of drawing a histogram differ when class intervals are unequal in comparison to equal class intervals? Also show the Less-than and More-than Ogive plotting coordinates for Table 4.10 (0–20: 6, 20–40: 5, 40–60: 33, 60–80: 14, 80–100: 6; N = 64).",
+              "given": "Table 4.10 class frequencies [6, 5, 33, 14, 6], Total N = 64.",
+              "formula": "Frequency Density = Class Frequency ÷ Class Width; Less-than CF plotted vs Upper Limits; More-than CF plotted vs Lower Limits",
+              "substitution": "Less-than points: (20, 6), (40, 11), (60, 44), (80, 58), (100, 64). More-than points: (0, 64), (20, 58), (40, 53), (60, 20), (80, 6).",
+              "calculation": "For unequal intervals, rectangle height equals Frequency Density (or Adjusted Frequency = [f ÷ class width] × minimum class width) so rectangle area remains proportional to frequency. In Table 4.10, the two ogives intersect at N ÷ 2 = 32 on the Y-axis, giving graphical Median ≈ 52.7 marks.",
+              "finalAnswer": "Unequal intervals require plotting Frequency Density on Y-axis instead of raw frequency; Table 4.10 ogives intersect at cumulative frequency 32 yielding Median ≈ 52.7 marks.",
+              "unit": "marks / frequency",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    105
+                  ],
+                  "range": [
+                    0,
+                    70
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "(0, 0)"
+                    },
+                    {
+                      "x": 20,
+                      "y": 6,
+                      "label": "(20, 6)"
+                    },
+                    {
+                      "x": 40,
+                      "y": 11,
+                      "label": "(40, 11)"
+                    },
+                    {
+                      "x": 60,
+                      "y": 44,
+                      "label": "(60, 44)"
+                    },
+                    {
+                      "x": 80,
+                      "y": 58,
+                      "label": "(80, 58)"
+                    },
+                    {
+                      "x": 100,
+                      "y": 64,
+                      "label": "(100, 64)"
+                    },
+                    {
+                      "x": 0,
+                      "y": 64,
+                      "label": "(0, 64)"
+                    },
+                    {
+                      "x": 20,
+                      "y": 58,
+                      "label": "(20, 58)"
+                    },
+                    {
+                      "x": 40,
+                      "y": 53,
+                      "label": "(40, 53)"
+                    },
+                    {
+                      "x": 60,
+                      "y": 20,
+                      "label": "(60, 20)"
+                    },
+                    {
+                      "x": 80,
+                      "y": 6,
+                      "label": "(80, 6)"
+                    },
+                    {
+                      "x": 100,
+                      "y": 0,
+                      "label": "(100, 0)"
+                    }
+                  ],
+                  "segments": [
+                    [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        20,
+                        6
+                      ]
+                    ],
+                    [
+                      [
+                        20,
+                        6
+                      ],
+                      [
+                        40,
+                        11
+                      ]
+                    ],
+                    [
+                      [
+                        40,
+                        11
+                      ],
+                      [
+                        60,
+                        44
+                      ]
+                    ],
+                    [
+                      [
+                        60,
+                        44
+                      ],
+                      [
+                        80,
+                        58
+                      ]
+                    ],
+                    [
+                      [
+                        80,
+                        58
+                      ],
+                      [
+                        100,
+                        64
+                      ]
+                    ],
+                    [
+                      [
+                        0,
+                        64
+                      ],
+                      [
+                        20,
+                        58
+                      ]
+                    ],
+                    [
+                      [
+                        20,
+                        58
+                      ],
+                      [
+                        40,
+                        53
+                      ]
+                    ],
+                    [
+                      [
+                        40,
+                        53
+                      ],
+                      [
+                        60,
+                        20
+                      ]
+                    ],
+                    [
+                      [
+                        60,
+                        20
+                      ],
+                      [
+                        80,
+                        6
+                      ]
+                    ],
+                    [
+                      [
+                        80,
+                        6
+                      ],
+                      [
+                        100,
+                        0
+                      ]
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Crossing Less-than and More-than Ogives (Fig. 4.8b) intersecting at Y = 32, X = Median ≈ 52.7."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List three differences between a Bar Diagram and a Histogram.",
+            "How do you adjust rectangle heights in a histogram when class widths are unequal?",
+            "Why is a ‘less than’ ogive always rising while a ‘more than’ ogive is always falling?",
+            "How do you close the two ends of a Frequency Polygon so its area equals that of the Histogram?",
+            "Explain how Mode is located graphically inside the modal rectangle of a Histogram (Fig. 4.5)."
+          ],
+          "success_criteria": "Student draws histograms (equal and unequal widths), ogives, and multiple time-series graphs.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a packed metro train coach: a histogram shows how many commuters fit into each age group by pressing rectangular blocks right against each other without gaps. An ogive curve then tells you how many total commuters fall below or above any specific age limit!",
+            "simple_rule_of_thumb": "Histograms locate the Mode graphically, while the intersection of Less-Than and More-Than Ogives locates the Median.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Histogram (2D Adjacent Rectangles, Equal vs Unequal Class Widths)",
+              "diagram_title": "Histogram Structure for Continuous Distributions",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "histogram_plot",
+              "what_to_make": "Histogram graph showing adjacent rectangles with continuous class intervals.",
+              "what_to_explain": "In a histogram, rectangles are adjacent because continuous class boundaries leave no gaps between intervals. How does a histogram differ visually from a standard simple bar diagram?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of Module 3 to highlight continuous data representation.",
+              "easy_analogy": "Adjacent terrace houses built wall-to-wall without gaps between properties.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  50
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "label": "X Axis Baseline",
+                    "to": [
+                      50,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Frequency Polygon & Closing Ends at Zero-Frequency Mid-Points",
+              "diagram_title": "Frequency Polygon Construction and Baseline Anchoring",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Frequency polygon curve connecting class midpoints and anchoring to zero at both ends.",
+              "what_to_explain": "The polygon connects class midpoints and anchors to zero frequency on the horizontal axis at the midpoints of non-existent end classes. Why must we extend the line to zero frequency on both sides to close the polygon?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot right after histogram to illustrate polygon construction over class midpoints.",
+              "easy_analogy": "Pinning a string across the peaks of a mountain range and pegging both ends flat to the ground.",
+              "mafs_graph_config": {
+                "domain": [
+                  -10,
+                  60
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -5,
+                      0
+                    ],
+                    "label": "Base Anchor Left",
+                    "to": [
+                      5,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      45,
+                      4
+                    ],
+                    "label": "Base Anchor Right",
+                    "to": [
+                      55,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Less-Than Ogive (Upper Limits) vs More-Than Ogive (Lower Limits)",
+              "diagram_title": "Intersecting Ogives and Graphical Median Determination",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "ogive_curves",
+              "what_to_make": "Dual ogive plot showing Less-Than curve rising and More-Than curve falling to intersect at Median.",
+              "what_to_explain": "The rising green curve plots cumulative frequency against upper class limits, while the falling red curve plots against lower class limits. What statistical value is determined by the X-axis projection where these two curves cross?",
+              "timing_and_cue": "Step 2 (Core Rule): Display when demonstrating how to find Median graphically without calculations.",
+              "easy_analogy": "An escalator going up meeting an escalator coming down at exact mid-height.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  50
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      25,
+                      0
+                    ],
+                    "label": "Median Value on X-axis",
+                    "to": [
+                      25,
+                      24.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      24.5
+                    ],
+                    "label": "N/2 Position on Y-axis",
+                    "to": [
+                      25,
+                      24.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Arithmetic Line Graph (Time Series)",
+              "diagram_title": "Time-Series Arithmetic Line Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "time_series_line",
+              "what_to_make": "Arithmetic line graph showing annual economic growth trajectory over consecutive years.",
+              "what_to_explain": "Arithmetic line graphs plot time on the horizontal axis and variable values on the vertical axis to show long-term growth and fluctuations. How does an arithmetic line graph help economists identify economic expansion or slowdown phases?",
+              "timing_and_cue": "Step 3 (Example Check): Show at end of module during time-series analysis discussion.",
+              "easy_analogy": "A patient's pulse monitor tracing heart rate fluctuations over time.",
+              "mafs_graph_config": {
+                "domain": [
+                  2018,
+                  2024
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2018,
+                      0
+                    ],
+                    "label": "Time Horizon Baseline",
+                    "to": [
+                      2024,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

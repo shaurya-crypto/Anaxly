@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useId, useState } from 'react'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 
 type Mode = 'weekly' | 'all'
 
@@ -47,18 +48,43 @@ export function LeaderboardView() {
 
   useEffect(() => {
     let cancelled = false
-    const loadLeaderboard = () => {
+    const key = `leaderboard:${mode}`
+    const cached = peekClientCache<Payload>(key)
+    if (cached) {
+      setData(cached)
       setError(false)
-      fetch(`/api/focus/leaderboard?mode=${mode}`, { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((j) => !cancelled && setData(j))
-        .catch(() => !cancelled && setError(true))
     }
-    loadLeaderboard()
-    window.addEventListener('anaxly:page-refresh', loadLeaderboard)
+
+    const loadLeaderboard = (force = false) => {
+      setError(false)
+      void fetchClientCached<Payload>({
+        key,
+        url: `/api/focus/leaderboard?mode=${mode}`,
+        ttlMs: 45_000,
+        force,
+        validate: (j) => Boolean(j?.ok && j?.me),
+        onFresh: (j) => {
+          if (!cancelled) {
+            setData(j)
+            setError(false)
+          }
+        },
+      }).then((j) => {
+        if (cancelled) return
+        if (j) {
+          setData(j)
+          setError(false)
+        } else if (!cached) {
+          setError(true)
+        }
+      })
+    }
+    loadLeaderboard(false)
+    const onRefresh = () => loadLeaderboard(true)
+    window.addEventListener('anaxly:page-refresh', onRefresh)
     return () => {
       cancelled = true
-      window.removeEventListener('anaxly:page-refresh', loadLeaderboard)
+      window.removeEventListener('anaxly:page-refresh', onRefresh)
     }
   }, [mode])
 

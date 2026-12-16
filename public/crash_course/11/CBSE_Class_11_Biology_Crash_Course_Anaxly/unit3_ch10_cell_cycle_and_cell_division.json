@@ -1,0 +1,508 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 10,
+      "chapter_title": "Cell Cycle and Cell Division",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo110.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-29",
+          "2027-01-30",
+          "2027-01-31"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Interphase (G₁, S, G₂) & Quiescent Stage (G₀)",
+          "Mitosis (Prophase, Metaphase, Anaphase, Telophase & Cytokinesis)",
+          "Significance of Mitosis (Equational Division)",
+          "Five Substages of Prophase I (Leptotene to Diakinesis)",
+          "Meiosis I vs Meiosis II & Significance of Meiosis"
+        ],
+        "summary_60s": [
+          "Cell cycle consists of Interphase (> 95% duration: G₁ metabolic growth, S DNA replication where DNA doubles 2C → 4C while chromosome number stays 2n, G₂ protein synthesis) and M Phase (karyokinesis + cytokinesis); non-dividing cells exit G₁ into quiescent G₀ phase.",
+          "Mitosis (Equational Division, 2n → 2n): Prophase (chromatin condenses, nuclear envelope & nucleolus disappear), Metaphase (chromosomes align at metaphase plate via kinetochores), Anaphase (centromeres split, sister chromatids move to opposite poles), Telophase (nuclear envelope reforms around chromosome clusters).",
+          "Cytokinesis: furrow formation in animal cells vs centrifugal cell-plate (middle lamella) formation in plant cells; syncytium forms if karyokinesis is not followed by cytokinesis (e.g., liquid endosperm in coconut).",
+          "Prophase I of Meiosis I has 5 substages: Leptotene (chromosomes visible), Zygotene (synapsis of homologous chromosomes via synaptonemal complex → bivalent/tetrad), Pachytene (crossing over between non-sister chromatids catalysed by recombinase), Diplotene (dissolution of synaptonemal complex + X-shaped chiasmata), Diakinesis (terminalisation of chiasmata + spindle assembly).",
+          "Anaphase I separates HOMOLOGOUS CHROMOSOMES (reducing chromosome number 2n → n while centromeres do NOT split), whereas Anaphase II splits centromeres and separates sister chromatids.",
+          "Significance of Meiosis: conserves specific chromosome number across generations in sexually reproducing organisms and generates genetic variability via crossing over."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If a diploid parent cell has 2n = 16 chromosomes and 2C DNA content in G₁, what will be its chromosome number and DNA content after S phase?",
+            "answer": "16 chromosomes (2n) and 4C DNA content (DNA replicates, so each chromosome now has two sister chromatids, keeping chromosome count unchanged).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 16 chromosomes (2n)",
+              "0.5m 4C DNA content"
+            ]
+          },
+          {
+            "question": "Name the substage of Prophase I in which (i) synapsis occurs, (ii) crossing over occurs, and (iii) X-shaped chiasmata become visible.",
+            "answer": "(i) Zygotene, (ii) Pachytene, (iii) Diplotene.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Zygotene, Pachytene, Diplotene in exact order"
+            ]
+          },
+          {
+            "question": "How does cytokinesis in plant cells differ from that in animal cells?",
+            "answer": "Animal cells divide by centripetal plasma-membrane furrow formation, whereas walled plant cells divide centrifugally by forming a cell plate (precursor of middle lamella) from the centre outward.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m animal = furrow",
+              "0.5m plant = centrifugal cell plate"
+            ]
+          },
+          {
+            "question": "What is the quiescent stage (G₀) of the cell cycle?",
+            "answer": "An inactive stage entered by cells exiting G₁ (such as heart cells) where cells remain metabolically active but no longer proliferate unless called upon to do so.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m exit from G₁ / non-dividing",
+              "0.5m metabolically active"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Cell Cycle & Division))\n    Interphase (G1, S, G2, G0)\n      G1 (Growth)\n      S (DNA Replication)\n      G2 (Protein Synthesis)\n      G0 (Quiescence)\n    M Phase (Mitosis & Cytokinesis)\n      Mitosis\n        Prophase\n        Metaphase\n        Anaphase\n        Telophase\n      Cytokinesis\n        Animal Cells (Furrow)\n        Plant Cells (Cell Plate)\n    Significance of Mitosis\n      Growth\n      Repair\n      Continuity\n  Meiosis\n    Meiosis I\n      Prophase I\n        Leptotene\n        Zygotene (Synapsis, Synaptonemal Complex)\n        Pachytene (Crossing Over, Chiasmata)\n        Diplotene (Chiasmata Visible)\n        Diakinesis (Terminalisation)\n      Metaphase I (Homologues Align)\n      Anaphase I (Homologues Separate)\n      Telophase I\n    Meiosis II\n      Prophase II\n      Metaphase II\n      Anaphase II (Sister Chromatids Separate)\n      Telophase II\n    Significance of Meiosis\n      Reductional Division\n      Genetic Variation\n      Species Constancy\n  Mitosis vs Meiosis Comparison"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "10.1 Cell Cycle (Interphase G₁, S, G₂, G₀) & 10.2 M Phase (Mitosis & 10.3 Significance)",
+          "description": "Cells prepare for division during Interphase by growing and duplicating their DNA in S phase before partitioning chromosomes equally in Mitosis. Tracking chromosome count (n) and DNA amount (C) across each phase prevents classic exam errors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Duration of Cell Cycle (Human Cell ~24 hr, Yeast ~90 min) & Interphase (> 95%)",
+            "G₁, S, G₂, and Quiescent G₀ Phases + Tracking N and C",
+            "Four Stages of Mitosis (Prophase, Metaphase, Anaphase, Telophase) & Cytokinesis",
+            "Significance of Mitosis (Growth, Cell Repair, Meristematic Continuity)"
+          ],
+          "subtopics": [
+            "10.1.1 Phases of Cell Cycle",
+            "10.2.1 Prophase, 10.2.2 Metaphase, 10.2.3 Anaphase, 10.2.4 Telophase, 10.2.5 Cytokinesis",
+            "10.3 Significance of Mitosis"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "S Phase (Synthesis Phase)",
+              "definition": "The interphase period during which DNA synthesis or replication takes place, doubling the amount of DNA per cell from 2C to 4C without increasing the chromosome number (2n).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Kinetochore",
+              "definition": "Small disc-shaped protein structures at the surface of centromeres that serve as sites of attachment of spindle fibres to chromosomes during metaphase.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying chromosome number doubles during S phase—DNA content doubles (2C → 4C), while chromosome number stays 2n until centromeres split in Anaphase!",
+            "Calling Interphase a ‘resting phase’—it is a period of intense metabolic growth and DNA replication."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 10 Q.6, Q.8, Q.14 & Q.16 (Tracking N and C Across Cell Cycle)",
+              "problem": "Q.16: Analyse how (i) number of chromosomes (N) per cell and (ii) amount of DNA content (C) per cell change across G₁, S, G₂, Mitotic Anaphase, and Post-Mitosis daughter cells for a diploid cell with 2n = 14 chromosomes and 2C DNA in G₁.",
+              "given": "Initial G₁ state: Chromosomes = 2n = 14; DNA content = 2C.",
+              "formula": "S Phase: (2n, 2C) → (2n, 4C); Mitotic Anaphase: (4n chromatids, 4C); Post-Cytokinesis Daughter Cell: (2n, 2C)",
+              "substitution": "G₁: 14 chromosomes, 2C DNA. S: 14 chromosomes (each with 2 sister chromatids), 4C DNA. G₂: 14 chromosomes, 4C DNA. Metaphase: 14 chromosomes at equator, 4C DNA. Anaphase: centromeres split → 28 independent chromosomes moving to poles (14 to each pole), total cell DNA = 4C. After Cytokinesis: each daughter cell has 14 chromosomes (2n) and 2C DNA.",
+              "calculation": "Verify equational conservation: Parent G₁ (14, 2C) = Daughter G₁ (14, 2C).",
+              "finalAnswer": "G₁: (14, 2C) → S: (14, 4C) → G₂: (14, 4C) → Anaphase: (28 moving, 4C) → Daughter cell: (14, 2C).",
+              "unit": "Chromosomes (N) & DNA (C)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Phase-by-phase table tracking Chromosome Count (N) and DNA Content (C) across Mitosis and Meiosis."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which stage of mitosis is best for studying the morphology of chromosomes, and why?",
+            "What is a syncytium? Give NCERT’s botanical example.",
+            "Can there be DNA replication without cell division (Exercise 10 Q.15 — polyploidy)?",
+            "Name two tissues in the human body where cells are constantly replaced by mitosis (upper layer of epidermis, lining of gut, blood cells)."
+          ],
+          "success_criteria": "Student describes every stage of the cell cycle and tracks chromosome count and DNA content without error.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your phone's battery charging: first, it charges a bit (G₁), then it downloads a big update (S phase, like DNA replication), then it prepares for the update to install (G₂), and finally, the update installs (M phase). Some apps might go into a low-power mode (G₀) if not used.",
+            "simple_rule_of_thumb": "Before a cell divides, it must grow, copy its DNA, and prepare, all taking much longer than the actual division.",
+            "board_flow": "Step 1 Visual (Timeline) -> Step 2 Core Rule (Interphase is preparation, M phase is division) -> Step 3 Example Check (Why is S phase crucial for accurate division?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Duration of Cell Cycle (Human Cell ~24 hr, Yeast ~90 min) & Interphase (> 95%)",
+              "diagram_title": "Cell Cycle Duration Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Organism | Cell Cycle Duration | Interphase Duration | M Phase Duration\nHuman Cell | ~24 hours | > 23 hours | < 1 hour\nYeast | ~90 minutes | ~80 minutes | ~10 minutes",
+              "what_to_explain": "See how Interphase takes up almost the entire cell cycle, especially in humans? This long preparation is vital for accurate division. What does this tell us about the cell's priorities before dividing?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to show the vast time spent in Interphase.",
+              "easy_analogy": "Like a student spending most of their study time preparing notes and revising (Interphase) before a quick exam (M Phase)."
+            },
+            {
+              "concept_title": "G₁, S, G₂, and Quiescent G₀ Phases + Tracking N and C",
+              "diagram_title": "Cell Cycle Phases and DNA/Chromosome Count",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Graph",
+              "what_to_make": "A graph showing the amount of DNA (C) and Chromosome Number (N) across G₁, S, G₂, M, and G₀ phases. G1: N=2n, C=2C. S: N=2n, C increases from 2C to 4C. G2: N=2n, C=4C. M: N splits to 2n -> 2n (in mitosis), C splits from 4C -> 2C per daughter cell. G0: N=2n, C=2C (resting).",
+              "what_to_explain": "Observe how DNA content (C) doubles during S phase, while chromosome number (N) remains constant in mitosis until Anaphase. G₀ is a resting state outside the cycle. If a cell enters G₀, what must happen before it can re-enter the cycle?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render as the core explanation of Interphase and M phase.",
+              "easy_analogy": "Imagine a recipe book (cell). G₁ is reading the recipe. S phase is photocopying the recipe twice. G₂ is gathering ingredients. M phase is cooking and serving two identical dishes. G₀ is putting the book back on the shelf.",
+              "interactive_math_formula": "N: 2n -> 2n (Mitosis), C: 2C -> 4C -> 2C",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "if(x < 1, 2, if(x < 2, 2 + 2*(x-1), if(x < 3, 4, if(x < 4, 4 - 2*(x-3), 2))))",
+                    "label": "DNA Content (C)"
+                  },
+                  {
+                    "expr": "if(x < 3, 2, 2)",
+                    "label": "Chromosome Number (N)"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "G1 Start",
+                    "x": 0.5,
+                    "y": 2
+                  },
+                  {
+                    "label": "S Phase",
+                    "x": 1.5,
+                    "y": 2
+                  },
+                  {
+                    "label": "S Phase End",
+                    "x": 2,
+                    "y": 4
+                  },
+                  {
+                    "label": "G2 Start",
+                    "x": 2,
+                    "y": 4
+                  },
+                  {
+                    "label": "M Phase Start",
+                    "x": 3,
+                    "y": 4
+                  },
+                  {
+                    "label": "M Phase End",
+                    "x": 4,
+                    "y": 2
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.5,
+                      2
+                    ],
+                    "to": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      2,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      4
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      4
+                    ],
+                    "to": [
+                      4,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four Stages of Mitosis (Prophase, Metaphase, Anaphase, Telophase) & Cytokinesis",
+              "diagram_title": "Mitosis Stages Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Start: 2n cell, 2C DNA\"] --> B(\"Prophase: Chromatin condenses, Nuclear envelope breaks down\")\nB --> C(\"Metaphase: Chromosomes align at Metaphase Plate\")\nC --> D(\"Anaphase: Sister chromatids separate, move to poles\")\nD --> E(\"Telophase: Chromosomes decondense, Nuclear envelopes reform\")\nE --> F{\"Cytokinesis?\"}\nF -- Yes --> G[\"Two 2n cells, 2C DNA each\"]\nF -- No --> H[\"Syncytium\"]",
+              "what_to_explain": "Follow the chromosomes: they condense, line up, get pulled apart, and then new nuclei form. Cytokinesis then divides the cytoplasm. What critical event happens in Anaphase that ensures each new cell gets a full set of chromosomes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render the full flowchart, then animate each stage.",
+              "easy_analogy": "Like a company reorganizing: Prophase is clearing desks, Metaphase is lining up employees, Anaphase is splitting teams to different floors, Telophase is setting up new offices, and Cytokinesis is dividing the company into two separate branches."
+            },
+            {
+              "concept_title": "Significance of Mitosis (Growth, Cell Repair, Meristematic Continuity)",
+              "diagram_title": "Mitosis Significance Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Significance of Mitosis))\n    Growth (Multicellularity)\n    Cell Repair (Wound Healing)\n    Meristematic Continuity (Plant Growth)\n    Asexual Reproduction (Some Organisms)",
+              "what_to_explain": "Mitosis is essential for increasing body size, replacing damaged cells, and enabling continuous growth in plants. If a cut heals, what process is primarily responsible for generating the new skin cells?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after explaining Mitosis stages.",
+              "easy_analogy": "Like a builder using identical bricks (mitotic cells) to construct a larger building (growth), repair cracks (cell repair), or add new floors (meristematic growth)."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "10.4 Meiosis I (Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis, Metaphase I, Anaphase I, Telophase I)",
+          "description": "Meiosis I is the true reductional division that pairs homologous chromosomes, exchanges genetic segments via crossing over, and segregates homologous partners to halve chromosome number from 2n to n.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Five Substages of Prophase I (Leptotene → Zygotene → Pachytene → Diplotene → Diakinesis)",
+            "Synaptonemal Complex, Bivalent/Tetrad, Recombination Nodules & Recombinase",
+            "Chiasmata & Prolonged Diplotene in Oocytes of Some Vertebrates",
+            "Metaphase I, Anaphase I (Homologues Separate, Centromeres Intact) & Interkinesis"
+          ],
+          "subtopics": [
+            "10.4.1 Meiosis I (Prophase I Substages, Metaphase I, Anaphase I, Telophase I)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Synapsis and Bivalent",
+              "definition": "Synapsis is the pairing of homologous chromosomes during zygotene accompanied by formation of the synaptonemal complex; the complex formed by a pair of synapsed homologous chromosomes is called a bivalent or tetrad.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Crossing Over",
+              "definition": "The enzyme-mediated (recombinase) exchange of genetic material between non-sister chromatids of two homologous chromosomes occurring during pachytene.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying centromeres split during Anaphase I—centromeres do NOT split in Anaphase I; whole homologous chromosomes (each still carrying two sister chromatids) move to opposite poles!",
+            "Thinking DNA replicates during Interkinesis between Meiosis I and Meiosis II—there is NO DNA replication during interkinesis."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 10 Q.7 & Q.10 (Prophase I Structures & Anaphase Mitosis vs Anaphase I)",
+              "problem": "Q.7: Describe (a) synapsis, (b) bivalent, and (c) chiasmata. Q.10: Distinguish Anaphase of Mitosis from Anaphase I of Meiosis.",
+              "given": "NCERT Section 10.4.1.",
+              "formula": "Anaphase I Reduction: 2n (4C) → Two Poles each receiving n (2C)",
+              "substitution": "Q.7: (a) Synapsis = pairing of homologous chromosomes in zygotene; (b) Bivalent = paired homologous chromosomes (4 chromatids = tetrad); (c) Chiasmata = X-shaped structures formed at crossover sites when synaptonemal complex dissolves in diplotene. Q.10: Mitotic Anaphase splits centromeres and separates sister chromatids (preserving 2n at each pole); Meiotic Anaphase I keeps centromeres intact and separates homologous chromosomes (halving chromosome number 2n → n at each pole).",
+              "calculation": "Verify chromosomal behaviour in Fig. 10.3.",
+              "finalAnswer": "Synapsis, bivalent, and chiasmata defined; Mitotic Anaphase separates sister chromatids via centromere division, whereas Anaphase I separates homologous chromosomes without centromere splitting.",
+              "unit": "Cytogenetic comparison",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram comparing Mitotic Anaphase (centromere splitting, sister chromatids separating) vs Meiotic Anaphase I (intact centromeres, homologous chromosomes separating)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the enzyme that mediates crossing over during pachytene.",
+            "In oocytes of some vertebrates, which substage of Prophase I can last for months or years?",
+            "What marks the transition to Diakinesis?",
+            "Why is Interkinesis generally short-lived?"
+          ],
+          "success_criteria": "Student sequences all five Prophase I substages and contrasts Anaphase I with Mitotic Anaphase.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine shuffling a deck of cards and then dealing two hands where each card from the original deck is now in only one hand. Meiosis I is like dealing those two hands, ensuring each hand has half the original cards but unique combinations.",
+            "simple_rule_of_thumb": "Meiosis I reduces chromosome number by separating homologous pairs, creating genetic diversity through crossing over.",
+            "board_flow": "Step 1 Visual (Diagram of Homologous Pair Separation) -> Step 2 Core Rule (Homologous chromosomes separate, N halves) -> Step 3 Example Check (What happens to the centromeres in Anaphase I?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Five Substages of Prophase I (Leptotene → Zygotene → Pachytene → Diplotene → Diakinesis)",
+              "diagram_title": "Prophase I Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Leptotene : Chromosomes become visible\n    Leptotene --> Zygotene : Synapsis begins (Homologous pairs form)\n    Zygotene --> Pachytene : Synaptonemal complex forms, Crossing Over occurs\n    Pachytene --> Diplotene : Synaptonemal complex dissolves, Chiasmata visible\n    Diplotene --> Diakinesis : Chiasmata terminalize, Spindle forms\n    Diakinesis --> [*] : Ready for Metaphase I",
+              "what_to_explain": "Watch how chromosomes condense, pair up, exchange segments, and then prepare for separation. Notice the formation and dissolution of the synaptonemal complex and the appearance of chiasmata. What is the key event happening during Pachytene that shuffles genetic information?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render as a dynamic animation of the substages.",
+              "easy_analogy": "Like a dance: Leptotene is dancers appearing, Zygotene is partners holding hands, Pachytene is partners exchanging scarves (crossing over), Diplotene is partners still holding hands but showing the exchanged scarves, and Diakinesis is partners getting ready to move."
+            },
+            {
+              "concept_title": "Synaptonemal Complex, Bivalent/Tetrad, Recombination Nodules & Recombinase",
+              "diagram_title": "Synaptonemal Complex and Crossing Over",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "A detailed 3D illustration showing two homologous chromosomes synapsed. Highlight the synaptonemal complex as a protein ladder structure holding them together. Show non-sister chromatids within a bivalent (tetrad) with a clear 'X' shape indicating a chiasma formed by crossing over. Label 'Homologous Chromosomes', 'Sister Chromatids', 'Non-Sister Chromatids', 'Synaptonemal Complex', and 'Chiasma'. Use distinct colors for each homologous chromosome and its chromatids.",
+              "what_to_explain": "This complex structure, the synaptonemal complex, precisely aligns homologous chromosomes, allowing for the critical exchange of genetic material at the chiasmata. What enzyme is responsible for catalyzing this exchange, ensuring genetic diversity?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render during Pachytene explanation.",
+              "easy_analogy": "Imagine two zippers (homologous chromosomes) being perfectly aligned and zipped together (synaptonemal complex) so that teeth can swap places (crossing over)."
+            },
+            {
+              "concept_title": "Chiasmata & Prolonged Diplotene in Oocytes of Some Vertebrates",
+              "diagram_title": "Chiasmata Visualization",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "Shape",
+              "what_to_make": "A clear diagram showing two pairs of sister chromatids forming a bivalent. Illustrate the chiasma as an 'X' shaped connection point between non-sister chromatids. Add a small inset box explaining that in some oocytes, Diplotene can last for years, with chiasmata remaining visible.",
+              "what_to_explain": "The chiasma is the physical manifestation of crossing over, holding homologous chromosomes together until Anaphase I. Why is it important that chiasmata persist until Anaphase I?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render during Diplotene explanation.",
+              "easy_analogy": "Like tying a knot between two ropes that have been partially braided together, ensuring they stay connected until you need to pull them apart."
+            },
+            {
+              "concept_title": "Metaphase I, Anaphase I (Homologues Separate, Centromeres Intact) & Interkinesis",
+              "diagram_title": "Meiosis I Separation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Bivalents aligned at Metaphase Plate\"] --> B(\"Metaphase I\")\nB --> C{\"Homologous pairs separate\"}\nC --> D(\"Anaphase I: Chromosomes move to opposite poles, Centromeres intact\")\nD --> E(\"Telophase I: Two haploid cells formed, each with duplicated chromosomes\")\nE --> F(\"Interkinesis: Brief rest, NO DNA replication\")",
+              "what_to_explain": "Notice how entire homologous chromosomes move to opposite poles in Anaphase I, not sister chromatids. The centromeres remain intact. What is the key difference in chromosome movement between Anaphase I and Mitotic Anaphase?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after Prophase I, highlighting the alignment and separation.",
+              "easy_analogy": "Imagine two couples (homologous pairs) deciding to split into two smaller groups. In Metaphase I, they stand side-by-side. In Anaphase I, one person from each couple moves to opposite sides of the room, but they stay paired up (sister chromatids still together)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "10.4.2 Meiosis II & 10.5 Significance of Meiosis (Mitosis vs Meiosis Comparison)",
+          "description": "Meiosis II resembles a normal mitosis, splitting centromeres of the two haploid cells from Meiosis I to produce four genetically distinct haploid daughter cells. Meiosis maintains species chromosome constancy and fuels evolutionary variation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Meiosis II (Prophase II, Metaphase II, Anaphase II, Telophase II → Tetrad of Haploid Cells)",
+            "Complete Comparison: Mitosis vs Meiosis (6 Board Criteria)",
+            "Dual Evolutionary & Genetic Significance of Meiosis"
+          ],
+          "subtopics": [
+            "10.4.2 Meiosis II",
+            "10.5 Significance of Meiosis"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Meiosis",
+              "definition": "A specialised two-division cell division process (Meiosis I and II) occurring in diploid cells destined to form gametes that reduces chromosome number by half (2n → n) and produces four haploid daughter cells.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Meiosis II is also reductional—Meiosis II is equational (n → n, reducing DNA 2C → 1C per cell by splitting centromeres in Anaphase II)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 10 Q.9, Q.11 & Q.12",
+              "problem": "Q.9: Give examples where the four daughter cells from meiosis are equal in size vs unequal in size. Q.11: List the main differences between Mitosis and Meiosis. Q.12: What is the significance of meiosis?",
+              "given": "NCERT Sections 10.4.2 and 10.5.",
+              "formula": "Meiosis Output = 4 Genetically Distinct Haploid (n, 1C) Cells",
+              "substitution": "Q.9: Equal-sized daughter cells = spermatogenesis in males (4 equal spermatids); Unequal-sized daughter cells = oogenesis in females (1 large ovum + tiny polar bodies). Q.11: Mitosis (1 division, somatic cells, no synapsis/crossing over, 2 genetically identical diploid daughters) vs Meiosis (2 divisions, meiocytes, synapsis & crossing over in Prophase I, 4 genetically varied haploid daughters).",
+              "calculation": "Verify two core significances: (1) Conservation of specific chromosome number across generations in sexually reproducing species; (2) Generation of genetic variations passed to offspring, providing raw material for evolution.",
+              "finalAnswer": "Spermatogenesis yields 4 equal cells while oogenesis yields unequal cells; Meiosis halves chromosome count and creates genetic variation.",
+              "unit": "Cytogenetic synthesis",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "6-point comparison table of Mitosis vs Meiosis across Site, Divisions, Synapsis/Crossing Over, Centromere Division, Daughter Cell Ploidy, and Genetic Identity."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name one group of organisms where mitosis occurs in haploid cells (male honey bees / haploid insects and lower plants).",
+            "How many meiotic divisions are required to produce 100 pollen grains in an angiosperm (25 meiotic divisions)?",
+            "Distinguish between Anaphase I and Anaphase II of Meiosis.",
+            "Why is genetic variation generated by meiosis important for evolution?"
+          ],
+          "success_criteria": "Student contrasts Mitosis and Meiosis completely and explains the biological significance of Meiosis.",
+          "easy_intuition": {
+            "everyday_hook": "Think of Meiosis II as a second round of dealing cards from the two hands created in Meiosis I. Each of these hands is split again, creating four smaller, unique hands from the original deck.",
+            "simple_rule_of_thumb": "Meiosis II separates sister chromatids, producing four genetically unique haploid cells, essential for sexual reproduction and variation.",
+            "board_flow": "Step 1 Visual (Diagram of Meiosis II) -> Step 2 Core Rule (Sister chromatids separate, 4 haploid cells result) -> Step 3 Example Check (How does Meiosis II ensure genetic diversity?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Meiosis II (Prophase II, Metaphase II, Anaphase II, Telophase II → Tetrad of Haploid Cells)",
+              "diagram_title": "Meiosis II Stages",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Start: Two haploid cells from Meiosis I (n chromosomes, 2C DNA)\"] --> B(\"Prophase II: Spindle forms\")\nB --> C(\"Metaphase II: Chromosomes align at Metaphase Plate\")\nC --> D(\"Anaphase II: Centromeres split, Sister Chromatids separate and move to poles\")\nD --> E(\"Telophase II: Nuclear envelopes reform, Chromosomes decondense\")\nE --> F[\"Four haploid cells (n chromosomes, 1C DNA each)\"]",
+              "what_to_explain": "Meiosis II is very similar to mitosis. Observe how the centromeres split in Anaphase II, allowing sister chromatids to finally separate. What is the final outcome in terms of chromosome number and genetic identity compared to the starting cell of Meiosis I?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after Meiosis I, showing the progression.",
+              "easy_analogy": "Like a photocopy machine making copies of copies: Meiosis I splits the original document into two halves, and Meiosis II makes copies of each half, resulting in four distinct, smaller documents."
+            },
+            {
+              "concept_title": "Complete Comparison: Mitosis vs Meiosis (6 Board Criteria)",
+              "diagram_title": "Mitosis vs Meiosis Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Feature | Mitosis | Meiosis\n---|---|---\nCell Type | Somatic | Germline\nNumber of Divisions | One | Two\nSynapsis | Absent | Present (Prophase I)\nCrossing Over | Absent | Present (Pachytene)\nAnaphase Separation | Sister Chromatids | Anaphase I: Homologues, Anaphase II: Sister Chromatids\nNumber of Daughter Cells | Two | Four\nChromosome Number | Diploid (2n) → Diploid (2n) | Diploid (2n) → Haploid (n)\nGenetic Identity | Identical to Parent | Genetically Different",
+              "what_to_explain": "This table highlights the fundamental differences: Mitosis for growth and repair, Meiosis for sexual reproduction. Notice the key events like synapsis and crossing over in Meiosis I. Why is genetic variation crucial for a species' survival?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render as a summary after both processes are explained.",
+              "easy_analogy": "Mitosis is like a Xerox machine making identical copies of a document. Meiosis is like a creative workshop where original ideas are mixed and matched to produce unique variations."
+            },
+            {
+              "concept_title": "Dual Evolutionary & Genetic Significance of Meiosis",
+              "diagram_title": "Meiosis Significance Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Significance of Meiosis))\n    Genetic Variation\n      Crossing Over (Recombination)\n      Independent Assortment (Homologue Separation)\n    Species Constancy (Halving Chromosome Number)\n    Sexual Reproduction",
+              "what_to_explain": "Meiosis is the engine of evolution, creating new genetic combinations through crossing over and independent assortment, while ensuring the correct chromosome number is maintained across generations. How does independent assortment contribute to the vast number of possible gametes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render as the concluding concept for Meiosis.",
+              "easy_analogy": "Meiosis is like shuffling a deck of cards (genetic material) and dealing unique hands (gametes) that allow for new combinations in the next game (offspring), ensuring the game (species) can adapt and survive."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

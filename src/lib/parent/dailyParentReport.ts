@@ -27,7 +27,10 @@ function siteUrl(): string {
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
     (process.env.NODE_ENV === 'production' ? 'https://anaxly.in' : 'http://localhost:3000')
-  ).replace(/\/$/, '')
+  )
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/^(https?:\/\/)www\./i, '$1')
 }
 
 function shiftISTDate(istDate: string, deltaDays: number): string {

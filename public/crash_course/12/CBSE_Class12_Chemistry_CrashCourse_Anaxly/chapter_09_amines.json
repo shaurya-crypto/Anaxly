@@ -79,7 +79,8 @@
               "0.5m +I effect in methylamine increases basicity"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Amines Chapter 9))\n    Structure and Properties\n      Pyramidal sp³ Nitrogen\n      Isomeric Boiling Points 1° > 2° > 3°\n      Solubility and H-Bonding\n    Preparation Methods\n      Nitro Reduction Fe+HCl\n      Gabriel Phthalimide 1° Aliphatic\n      Hoffmann Bromamide -1 C\n      Nitrile and Amide Reduction\n    Chemical Reactions\n      Basicity Gas vs Aqueous\n      Hinsberg Test 1°, 2°, 3° Separation\n      Carbylamine Test 1° Amine ID\n      Aniline Ring Substitution\n    Diazonium Salts\n      Preparation at 273-278 K\n      Sandmeyer and Gattermann\n      Azo Dye Coupling Reactions\n      Synthetic Conversions"
       },
       "modules": [
         {
@@ -186,7 +187,69 @@
             "Out of butan-1-ol and butan-1-amine, which is more soluble in water and has a higher boiling point?",
             "Write the conversion of Cl–(CH₂)₄–Cl into hexane-1,6-diamine."
           ],
-          "success_criteria": "Student executes Gabriel phthalimide, Hoffmann bromamide, and nitrile-reduction conversions and explains amine boiling-point/solubility trends."
+          "success_criteria": "Student executes Gabriel phthalimide, Hoffmann bromamide, and nitrile-reduction conversions and explains amine boiling-point/solubility trends.",
+          "easy_intuition": {
+            "everyday_hook": "Just like sorting parcels at the post office where primary parcels go straight through, secondary packages take two steps, and bulky tertiary packages get stuck at the counter, isomeric amines have boiling points ordered as 1° > 2° > 3° due to available N-H bonds forming intermolecular networks.",
+            "simple_rule_of_thumb": "More N-H hydrogens mean stronger hydrogen bonding and higher boiling points.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Pyramidal sp³ nitrogen with one lone pair; 1° (RNH₂), 2° (R₂NH), 3° (R₃N) classification",
+              "diagram_title": "Amine Hybridisation and Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Amines))\n    Primary RNH₂\n      One Alkyl Group\n      Two N-H Bonds\n    Secondary R₂NH\n      Two Alkyl Groups\n      One N-H Bond\n    Tertiary R₃N\n      Three Alkyl Groups\n      Zero N-H Bonds",
+              "what_to_explain": "Notice how the nitrogen atom changes its substitution count from one to three alkyl groups as we move from primary to tertiary amines. Can you guess why tertiary amines cannot form intermolecular hydrogen bonds with each other...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish structural classes.",
+              "easy_analogy": "Classifying people based on how many handshake connections they have open.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Reduction of nitro compounds (H₂/Pd, Sn/HCl, Fe/HCl — Fe/HCl preferred industrially) and ammonolysis of RX (gives mixture; excess NH₃ gives 1°)",
+              "diagram_title": "Industrial Nitro Reduction Pathway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Nitrobenzene: C₆H₅NO₂\n  Nitrobenzene --> FeHCl: Fe + HCl preferred\n  FeHCl --> AnilineIntermediate: C₆H₅NH₂ + FeCl₂\n  FeCl2 --> Regeneration: FeCl₂ hydrolyses to HCl\n  Regeneration --> [*]",
+              "what_to_explain": "Observe how iron and hydrochloric acid reduce nitrobenzene while catalytically regenerating acid through hydrolysis. Why is iron preferred over tin for industrial scale preparation...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during preparation discussion.",
+              "easy_analogy": "Using a reusable catalyst key that keeps unlocking reactions without getting consumed.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Reduction of nitriles (ascent of series by +1 C) and amides (LiAlH₄)",
+              "diagram_title": "Nitrile and Amide Reduction Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Substrate as R-CN or R-CONH₂\n  participant Reagent as LiAlH₄ or H₂/Ni\n  participant Product as R-CH₂-NH₂\n  Substrate->>Reagent: Add reducing agent\n  Reagent->>Product: Cleave multiple bonds and add H\n  Note over Substrate,Product: Carbon chain length increases by one in nitrile reduction",
+              "what_to_explain": "Trace how the nitrile carbon atom is retained in the final primary amine chain, increasing total carbon count. What happens to the carbon chain length if we reduce an amide instead...?",
+              "timing_and_cue": "Step 2: Display during carbon-chain modification discussions.",
+              "easy_analogy": "Adding an extra bogie to a moving train to lengthen its route.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Gabriel phthalimide synthesis (pure 1° aliphatic amines only; fails for ArNH₂) and Hoffmann bromamide degradation (descent of series by −1 C)",
+              "diagram_title": "Gabriel Phthalimide and Hoffmann Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Phthalimide\"] -->|KOH + RX| B[\"N-Alkylphthalimide\"]\n  B -->|NaOH Hydrolysis| C[\"Pure 1° Aliphatic Amine + Phthalamic Acid\"]\n  D[\"Amide R-CONH₂\"] -->|Br₂ + 4NaOH| E[\"Primary Amine R-NH₂ + Na₂CO₃ + 2NaBr + 2H₂O\"]\n  style C fill:#d4edda,stroke:#28a745\n  style E fill:#d1ecf1,stroke:#17a2b8",
+              "what_to_explain": "Look at the green box yielding pure primary aliphatic amines without secondary or tertiary contamination. Why does this method fail completely when attempting to prepare aniline...?",
+              "timing_and_cue": "Step 3 (Example Check): Highlight before solving name reaction conversions.",
+              "easy_analogy": "A custom tailor-made uniform machine that only cuts straight-cut shirts and rejects oversized jackets.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Physical properties: 1° > 2° > 3° boiling points (isomeric amines); alcohols > amines (O–H···O stronger than N–H···N)",
+              "diagram_title": "Boiling Point Comparison Vector Illustration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A clear textbook vector graphic comparing three isomeric amine molecules (1°, 2°, 3°) and an alcohol. Show dotted hydrogen bonds between molecules using red and blue dashes. Label polarity dipoles on N-H and O-H bonds, highlighting oxygen's higher electronegativity with a bold minus charge and larger dipole arrow.",
+              "what_to_explain": "Examine the dashed hydrogen bonds connecting the alcohol molecules compared to the weaker nitrogen bonds. Why does the alcohol exhibit a significantly higher boiling point than its corresponding amine isomer...?",
+              "timing_and_cue": "Step 1: Use during physical property trend analysis.",
+              "easy_analogy": "Velcro strips holding alcohol molecules together much tighter than cotton string holding amines.",
+              "mermaid_kind": "svg_diagram"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -294,7 +357,101 @@
             "Why is p-toluidine a stronger base than aniline, while p-nitroaniline is weaker?",
             "Write the zwitterionic structure of sulphanilic acid formed on heating aniline with conc. H₂SO₄ at 453–473 K."
           ],
-          "success_criteria": "Student predicts aqueous vs gas-phase basicity accurately, applies Hinsberg/carbylamine tests, and protects −NH₂ via acylation for monosubstitution."
+          "success_criteria": "Student predicts aqueous vs gas-phase basicity accurately, applies Hinsberg/carbylamine tests, and protects −NH₂ via acylation for monosubstitution.",
+          "easy_intuition": {
+            "everyday_hook": "Testing different UPI payment apps for security is like using Hinsberg's reagent where primary, secondary, and tertiary amines react differently with benzenesulphonyl chloride to form soluble salts, precipitates, or no reaction at all.",
+            "simple_rule_of_thumb": "Hinsberg test separates amine classes: 1° dissolves in alkali, 2° stays insoluble, 3° does not react.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Basicity in gas phase (3° > 2° > 1° > NH₃) vs aqueous phase: ethyl series 2° > 3° > 1° > NH₃; methyl series 2° > 1° > 3° > NH₃; arylamines < NH₃ (resonance)",
+              "diagram_title": "Aqueous Basicity Trends Graphical Representation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Mathematical plot comparing pKb trends across alkyl substitution for ethyl and methyl series.",
+              "what_to_explain": "Observe the peak at secondary substitution balancing inductive push and water solvation stability. Why does trimethylamine drop below primary in the aqueous methyl series despite having three alkyl groups...?",
+              "timing_and_cue": "Step 2: Present during basicity comparison derivations.",
+              "easy_analogy": "Balancing crowd comfort in a bus where two friends fit perfectly, but three cause crowding.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "to": [
+                      2,
+                      1.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      1.5
+                    ],
+                    "to": [
+                      3,
+                      2.5
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "line_plot"
+            },
+            {
+              "concept_title": "Acylation/benzoylation (in pyridine), Carbylamine reaction (CHCl₃ + 3KOH → R–NC foul smell, 1° amines only), and reaction with HNO₂ (aliphatic → ROH + N₂; aromatic at 273–278 K → ArN₂⁺Cl⁻)",
+              "diagram_title": "Carbylamine and Nitrous Acid Test Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Amine Differentiation via Reagents\n  x-axis Aliphatic --> Aromatic\n  y-axis Primary --> Secondary\n  quadrant-1 Carbylamine Positive 1°\n  quadrant-2 Hinsberg Soluble 1°\n  quadrant-3 Hinsberg Insoluble 2°\n  quadrant-4 HNO₂ Stable Diazonium 273 K",
+              "what_to_explain": "Look at the top-left quadrant where primary amines give an unmistakable foul smell of isocyanide. Can tertiary amines ever give a positive carbylamine test...?",
+              "timing_and_cue": "Step 3: Review during qualitative analysis lab experiments.",
+              "easy_analogy": "A distinct chemical alarm bell that rings only when a primary amine fingerprint is present.",
+              "mermaid_kind": "quadrantChart"
+            },
+            {
+              "concept_title": "Hinsberg's test (benzenesulphonyl chloride, C₆H₅SO₂Cl): 1° → alkali-soluble; 2° → alkali-insoluble; 3° → no reaction",
+              "diagram_title": "Hinsberg Reagent Separation Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Amine Sample + PhSO₂Cl\"] --> B{\"Reaction Outcome\"}\n  B -->|1° Amine| C[\"N-Alkylsulphonamide: Has acidic H, dissolves in KOH\"]\n  B -->|2° Amine| D[\"N,N-Dialkylsulphonamide: No acidic H, insoluble in KOH\"]\n  B -->|3° Amine| E[\"No Reaction: Unchanged tertiary amine layer\"]",
+              "what_to_explain": "Trace how the presence of acidic hydrogen on the sulfonamide nitrogen dictates alkali solubility. Why does a secondary amine derivative fail to dissolve in aqueous potassium hydroxide...?",
+              "timing_and_cue": "Step 1: Project before demonstrating mixture separation in lab.",
+              "easy_analogy": "Testing fabric solubility in washing powder where only specific threads dissolve away.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Aniline bromination: Br₂/H₂O → 2,4,6-tribromoaniline; protect with Ac₂O/pyridine → Br₂/CH₃COOH → H⁺/OH⁻ → p-bromoaniline",
+              "diagram_title": "Aniline Protection and Bromination Pathway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Aniline: Highly activating -NH₂\n  Aniline --> Tribromoaniline: Direct Br₂/H₂O gives 2,4,6-tribromoaniline\n  Aniline --> ProtectedAcetanilide: Treat with Ac₂O/Pyridine\n  ProtectedAcetanilide --> ParaBromo: Add Br₂/CH₃COOH\n  ParaBromo --> PhenylamineProduct: Hydrolysis yields p-bromoaniline\n  PhenylamineProduct --> [*]",
+              "what_to_explain": "Observe how temporarily putting an acetyl shield on the amino group prevents over-bromination. What electronic effect of the acetamide group slows down ring activation just enough...?",
+              "timing_and_cue": "Step 2: Walk through synthetic protection steps sequentially.",
+              "easy_analogy": "Putting a temporary tape on a water tap to reduce a heavy gush into a controlled single stream.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Aniline nitration (51% para, 47% meta via anilinium ion, 2% ortho); protect as acetanilide for pure p-nitroaniline; sulphonation gives sulphanilic acid (zwitterion)",
+              "diagram_title": "Aniline Nitration Distribution and Zwitterion Vector",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A detailed chemical vector illustration showing the benzene ring of aniline under acidic nitration conditions. Draw the protonated anilinium ion with a positive charge on nitrogen pointing an electron-withdrawing pull. Use curly arrows to show meta-attack dominance, and display the zwitterionic structure of sulphanilic acid with internal proton transfer between -NH₃⁺ and -SO₃⁻.",
+              "what_to_explain": "Examine the unexpected high yield of meta-nitroaniline caused by protonation in strong acid media. Why does sulphanilic acid exist internally as a dipolar zwitterion rather than a neutral molecule...?",
+              "timing_and_cue": "Step 2: Highlight resonance structures during electrophilic substitution.",
+              "easy_analogy": "An internal magnet pulling opposite charges together inside the same molecule.",
+              "mermaid_kind": "svg_diagram"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -397,7 +554,69 @@
             "Write the balanced coupling reaction of benzenediazonium chloride with phenol and state the colour of the dye formed.",
             "How will you convert benzene into m-bromophenol?"
           ],
-          "success_criteria": "Student navigates every diazonium transformation (Sandmeyer, HBF₄, KI, H₃PO₂, coupling) and solves multi-step aromatic board conversions."
+          "success_criteria": "Student navigates every diazonium transformation (Sandmeyer, HBF₄, KI, H₃PO₂, coupling) and solves multi-step aromatic board conversions.",
+          "easy_intuition": {
+            "everyday_hook": "Using a temporary traffic diversion cone during road repairs is just like converting an amino group into a diazonium salt to direct reactions precisely before removing it entirely with hypophosphorous acid.",
+            "simple_rule_of_thumb": "Diazonium salts are master multi-tool intermediates for introducing halogen, cyanide, or hydroxyl groups onto benzene rings.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Diazotisation: C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O; resonance stabilises aryl (but not alkyl) diazonium ions",
+              "diagram_title": "Arenediazonium Resonance Stabilization",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ColdConditions: Maintain 273-278 K\n  ColdConditions --> DiazoniumIon: C₆H₅N₂⁺Cl⁻ formed\n  DiazoniumIon --> Resonance1: Positive charge delocalised into benzene ring\n  Resonance1 --> Resonance2: Double bond shifts to ortho/para carbons\n  Resonance2 --> [*]",
+              "what_to_explain": "Notice how the positive charge is safely shared across the entire aromatic ring through resonance structures. Why would alkyl diazonium ions decompose instantly at these temperatures...?",
+              "timing_and_cue": "Step 1: Display at the start of diazonium chemistry discussions.",
+              "easy_analogy": "Sharing a heavy backpack among five hikers so no single person collapses.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Replacement of N₂: Sandmeyer (Cu₂Cl₂/HCl, Cu₂Br₂/HBr, CuCN/KCN), Gattermann (Cu powder/HX), KI (ArI), HBF₄/Δ (ArF), HBF₄ then NaNO₂/Cu/Δ (ArNO₂)",
+              "diagram_title": "Sandmeyer and Replacement Reactions Hub",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Benzenediazonium Chloride\"] -->|Cu₂Cl₂ + HCl| B[\"Chlorobenzene (Sandmeyer)\"]\n  A -->|Cu₂Br₂ + HBr| C[\"Bromobenzene (Sandmeyer)\"]\n  A -->|CuCN + KCN| D[\"Cyanobenzene (Sandmeyer)\"]\n  A -->|KI Solution| E[\"Iodobenzene\"]\n  A -->|HBF₄ then Heat| F[\"Fluorobenzene (Balz-Schiemann)\"]\n  A -->|H₃PO₂ + H₂O| G[\"Benzene (Deamination)\"]",
+              "what_to_explain": "Trace how a single diazonium intermediate branches out into six different halogenated or substituted aromatic products. Which catalyst distinction separates the Sandmeyer reaction from the Gattermann reaction...?",
+              "timing_and_cue": "Step 2: Reveal conversion pathways during synthetic problem-solving.",
+              "easy_analogy": "A central railway junction where one train engine connects to six different destination tracks.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Deamination (removal of −NH₂): H₃PO₂ + H₂O or CH₃CH₂OH reduces ArN₂⁺Cl⁻ → ArH; warm H₂O (283 K) → ArOH",
+              "diagram_title": "Deamination and Hydrolysis Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Diazonium as ArN₂⁺Cl⁻\n  participant Reductant as H₃PO₂ or Ethanol\n  participant Product as ArH + N₂ + H₃PO₃ + HCl\n  Diazonium->>Reductant: Hydrogen donor interaction\n  Reductant->>Product: Nitrogen gas escapes and -H replaces diazo group\n  Note over Diazonium,Product: Used for directing groups temporarily then removing them",
+              "what_to_explain": "Observe the clean departure of nitrogen gas leaving behind a simple hydrogen atom on the ring. What is the strategic purpose of temporarily installing an amino group only to remove it later via deamination...?",
+              "timing_and_cue": "Step 3: Use when explaining complex multi-step synthetic routes.",
+              "easy_analogy": "Using scaffolding to build an arch and dismantling it once the structure locks in place.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Azo coupling (retention of N₂): ArN₂⁺Cl⁻ + phenol (pH 9–10) → p-hydroxyazobenzene (orange dye); + aniline (pH 4–5) → p-aminoazobenzene (yellow dye)",
+              "diagram_title": "Azo Dye Coupling Reaction Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Azo Coupling Conditions and Dyes\n  x-axis Phenol Substrate --> Aniline Substrate\n  y-axis Alkaline pH 9-10 --> Weakly Acidic pH 4-5\n  quadrant-1 p-Aminoazobenzene Yellow Dye\n  quadrant-2 Direct Electrophilic Substitution\n  quadrant-3 Retention of Diazo Nitrogen Bridge\n  quadrant-4 p-Hydroxyazobenzene Orange Dye",
+              "what_to_explain": "Look at how coupling diazonium salts with activated rings creates brilliant orange and yellow azo dyes. Why must the phenol coupling be carried out in a mildly alkaline medium...?",
+              "timing_and_cue": "Step 2: Project during color chemistry and dye formation lessons.",
+              "easy_analogy": "Mixing two transparent liquid dyes in a test tube to instantly strike a vibrant colored pigment.",
+              "mermaid_kind": "quadrantChart"
+            },
+            {
+              "concept_title": "Synthetic strategy: using −NH₂ as a temporary o/p-director then removing it via diazotisation + H₃PO₂ (e.g., aniline → 1,3,5-tribromobenzene)",
+              "diagram_title": "Synthetic Strategy Vector Illustration for 1,3,5-Tribromobenzene",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A comprehensive textbook chemical vector diagram showing the three-step synthesis of 1,3,5-tribromobenzene from nitrobenzene. Show step 1 reduction to aniline, step 2 exhaustive bromination to 2,4,6-tribromoaniline, and step 3 diazotisation followed by H₃PO₂ reduction. Use bold green arrows and clear structural formulas with callout call-bubbles.",
+              "what_to_explain": "Examine how the amino group orchestrates three bromine atoms into exact symmetry before bowing out of the molecule. Why is direct bromination of benzene incapable of yielding 1,3,5-tribromobenzene directly...?",
+              "timing_and_cue": "Step 3: Master synthesis conclusion before board exam practice questions.",
+              "easy_analogy": "A master choreographer positioning dancers in precise spots on stage before stepping out of the spotlight.",
+              "mermaid_kind": "svg_diagram"
+            }
+          ]
         }
       ]
     }

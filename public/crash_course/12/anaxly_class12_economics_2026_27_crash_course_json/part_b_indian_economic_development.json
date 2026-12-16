@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Mid-Term",
-      "chapter_number": 1,
+      "chapter_number": 7,
       "chapter_title": "Indian Economy on the Eve of Independence",
       "session_count": 3,
       "ncert_pdf_filename": "keec101.pdf",
@@ -69,7 +69,8 @@
               "0.5m Drain of Wealth"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Chapter 7 Indian Economy Eve of Independence))\n    Colonial Stagnation\n      Low Growth Rates\n        Output under 2 percent\n        Per capita 0.5 percent\n      Estimators\n        VKRV Rao\n        Dadabhai Naoroji\n    Agricultural Sector\n      Zamindari System\n        Revenue settlements\n        Absentee landlords\n      Stagnation Factors\n        Zero irrigation\n        Forced commercialisation\n    Industrial Sector\n      De-industrialisation\n        Raw material supplier\n        Captive British market\n      Lopsided Growth\n        Cotton and Jute\n        No capital goods\n    Foreign Trade\n      Suez Canal 1869\n      Export Surplus\n        Drain of Wealth\n    Demography & Infrastructure\n      Demographic Profile\n        1921 Year of Great Divide\n        Low life expectancy\n      Infrastructure\n        Railways 1850\n        Commercial motive"
       },
       "modules": [
         {
@@ -145,7 +146,55 @@
             "Why did commercialisation of agriculture fail to relieve Indian peasants' poverty?",
             "What were India's annual aggregate real output growth and per capita output growth rates during 1900–1947?"
           ],
-          "success_criteria": "Student names all five colonial income estimators and explains four distinct causes of colonial agricultural stagnation."
+          "success_criteria": "Student names all five colonial income estimators and explains four distinct causes of colonial agricultural stagnation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your family running a flourishing sweet shop famous across your entire city, until a local strongman forces you to sell all your pure milk at dirt-cheap prices to his brother's distant factory. That is exactly how the British transformed India's self-sufficient artisanal economy into a starved supplier of raw materials.",
+            "simple_rule_of_thumb": "Colonial policy drained India's rural wealth while keeping agricultural growth near absolute zero.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Pre-British Manufacturing Reputation (Daccai Muslin)",
+              "diagram_title": "Global Trade Reputation of Indian Handicrafts",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Indian Handicrafts))\n    Daccai Muslin\n      Fine quality\n      Royal patronage\n    Global Markets\n      European demand\n      Middle East export\n    Artisanal Pride\n      Master weavers\n      Unique skill sets",
+              "what_to_explain": "Notice how master craftsmen in Bengal produced world-renowned textiles prized by global elites before foreign rule intervened. Can you name one major reason why this fine handicraft trade collapsed so rapidly...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before discussion to highlight historical prosperity",
+              "easy_analogy": "Like a local handloom weaver losing all local customers overnight because cheap factory shirts flooded every street corner."
+            },
+            {
+              "concept_title": "Colonial National Income Estimators (Naoroji, Digby, Shirras, V.K.R.V. Rao, R.C. Desai)",
+              "diagram_title": "Pioneers of Indian National Income Estimation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Estimator, Era / Year, Key Contribution; Row 1: Dadabhai Naoroji | Late 19th Century | First scientific attempt to estimate per capita income; Row 2: William Digby | 1899 | Highlighted worsening poverty and lagging output; Row 3: V.K.R.V. Rao | 1931-1932 | Most significant rigorous scientific estimates; Row 4: R.C. Desai | Post-WWII | Detailed consumer expenditure study",
+              "what_to_explain": "Observe how these scholars struggled against scarce official data to prove that India's economy was stagnating. Which of these estimates is widely considered the most reliable during the British era...?",
+              "timing_and_cue": "Step 2 (Analysis): Reveal while discussing quantitative proof of poverty",
+              "easy_analogy": "Like multiple independent auditors checking a broken family ledger to prove why the household savings kept shrinking."
+            },
+            {
+              "concept_title": "Zamindari Revenue Settlement & Absence of Investment Incentives",
+              "diagram_title": "Impact of Zamindari System on Farm Investment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ZamindariSystem\n  ZamindariSystem --> RevenueFixed: British demand high tax\n  RevenueFixed --> ZamindarsExploit: Extract maximum rent from peasants\n  ZamindarsExploit --> NoInvestment: Zero funds for farm technology\n  NoInvestment --> AgriculturalStagnation: Perpetual rural poverty\n  AgriculturalStagnation --> [*]",
+              "what_to_explain": "Trace how the fixed revenue demand forced zamindars to squeeze hapless farmers without spending a single rupee on soil improvement. Why did neither the colonial government nor the landlords bother upgrading irrigation...?",
+              "timing_and_cue": "Step 3 (Mechanism): Step through the chain reaction from tax collection to rural ruin",
+              "easy_analogy": "Like a landlord demanding high rent every month but refusing to fix the leaking roof or buy seeds."
+            },
+            {
+              "concept_title": "Commercialisation of Agriculture & Input Deficits",
+              "diagram_title": "Shift from Food Crops to Cash Crops",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Shift from Food Crops to Cash Crops))\n    Look at the intersection where cash crops for British factories o\n    Like a farmer forced to grow coffee beans for export while his ow",
+              "what_to_explain": "Look at the intersection where cash crops for British factories overtook food grain production for local survival. How did forcing farmers to grow indigo instead of rice endanger rural food security?",
+              "timing_and_cue": "Step 3 (Example Check): Display when contrasting food crops versus cash crops.",
+              "easy_analogy": "Like a farmer forced to grow coffee beans for export while his own family starves for wheat.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -222,7 +271,64 @@
             "Which four areas alone comprised the colonial public sector?",
             "Why was the absence of a capital goods industry a critical bottleneck for post-1947 industrialisation?"
           ],
-          "success_criteria": "Student explains the two-fold de-industrialisation motive, four industrial shortfalls, and the exact mechanics of the Drain of Wealth."
+          "success_criteria": "Student explains the two-fold de-industrialisation motive, four industrial shortfalls, and the exact mechanics of the Drain of Wealth.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a local dairy farmer who is banned from selling bottled milk and forced to hand over raw milk for pennies to a foreign cheese factory, which then sells back overpriced cheese to his village. That was Britain's master plan of de-industrialisation.",
+            "simple_rule_of_thumb": "Systematic de-industrialisation turned India into a raw-material exporter and a captive market for British goods.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Fold Motive of Systematic De-industrialisation",
+              "diagram_title": "Britain's Two-Fold De-industrialisation Strategy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((De-industrialisation))\n    Motive One\n      Raw material supplier\n      Cheap inputs for UK mills\n    Motive Two\n      Captive British market\n      Dump finished machine goods\n    Result\n      Ruin of Indian handicrafts\n      Massive rural unemployment",
+              "what_to_explain": "Examine the two-pronged trap set by British industrialists to kill native competition. What happened to millions of skilled artisans when their local workshops shut down...?",
+              "timing_and_cue": "Step 1 (Core Concept): Present at the start of industrial discussion",
+              "easy_analogy": "Like a bully who smashes your bicycle so you are forced to rent his broken scooter every single day."
+            },
+            {
+              "concept_title": "Slow Modern Industry (Cotton, Jute, TISCO 1907) & Lack of Capital Goods Industry",
+              "diagram_title": "Lopsided Industrial Growth & Missing Capital Goods",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Industry / Sector, Primary Region, Colonial Limitation; Row 1: Cotton Textiles | Maharashtra and Gujarat | Dominated by Indian entrepreneurs; Row 2: Jute Mills | Bengal | Dominated by foreign British capital; Row 3: TISCO | Jamshedpur (1907) | Rare heavy steel investment; Row 4: Capital Goods | Absent across India | No factories to build machines",
+              "what_to_explain": "Notice how modern factories sprouted in very few pockets while basic machine-building plants were entirely missing. Why was the absence of a capital goods industry such a heavy blow to self-reliance...?",
+              "timing_and_cue": "Step 2 (Comparison): Display table to contrast consumer and capital goods",
+              "easy_analogy": "Like having plenty of bakeries to bake cakes, but zero factories allowed to manufacture kitchen ovens."
+            },
+            {
+              "concept_title": "Narrow Public-Sector Industrial Scope",
+              "diagram_title": "Limited Role of Government in Industrialisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ColonialState\n  ColonialState --> RestrictedAction: Laissez-faire policy\n  RestrictedAction --> LimitedRailways: Only for troop movement & trade\n  RestrictedAction --> NoPowerGeneration: Negligible electricity expansion\n  NoPowerGeneration --> IndustrialLag: Private sector left stranded\n  IndustrialLag --> [*]",
+              "what_to_explain": "Trace how the colonial state kept its hands tied regarding factory promotion, limiting itself to basic infrastructure. How did this reluctant public sector stunt long-term economic takeoff...?",
+              "timing_and_cue": "Step 3 (Policy Check): Use state diagram to show government inertia",
+              "easy_analogy": "Like a government building highways only to export timber while local towns remain entirely dark without electricity."
+            },
+            {
+              "concept_title": "Direction, Composition & Suez Canal (1869) Impact on Foreign Trade",
+              "diagram_title": "Transformation of Foreign Trade via Suez Canal",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant India as Raw Exporter\n  participant Suez_Canal as Suez Canal (1869)\n  participant Britain as British Monopolist\n  India->>Suez_Canal: Raw silk, cotton, jute, indigo shipped\n  Suez_Canal->>Britain: Direct fast maritime passage\n  Britain->>India: Dumped cheap manufactured goods (> 50 percent share)",
+              "what_to_explain": "Observe how the opening of the Suez Canal in 1869 acted as a direct pipeline funneling Indian raw materials straight to Britain. Which country controlled more than half of India's import and export trade during this period...?",
+              "timing_and_cue": "Step 4 (Global Trade): Animate sequence to explain maritime trade dominance",
+              "easy_analogy": "Like installing a high-speed conveyor belt connecting your living room directly to a neighbour's warehouse."
+            },
+            {
+              "concept_title": "Export Surplus and Drain of Indian Wealth",
+              "diagram_title": "Threefold Drain of Indian Export Surplus",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Export Surplus Drain))\n    Export Earnings\n      Exceeded imports significantly\n    Where Wealth Went\n      Colonial administrative expenses in UK\n      War expenses incurred by British crown\n      Import of British invisible services",
+              "what_to_explain": "See how India maintained an export surplus, but not a single penny of that wealth benefited domestic development. What were the administrative and military purposes that swallowed up this surplus...?",
+              "timing_and_cue": "Step 5 (Economic Drain): Conclude module with mindmap on export wealth drain",
+              "easy_analogy": "Like working overtime to earn a huge salary bonus, only for your landlord to confiscate every note to pay for his own vacations."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -283,18 +389,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      72.5
-                    ],
-                    [
-                      2,
-                      10
-                    ],
-                    [
-                      3,
-                      17.5
-                    ]
+                    {
+                      "x": 1,
+                      "y": 72.5,
+                      "label": "(1, 72.5)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 10,
+                      "label": "(2, 10)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 17.5,
+                      "label": "(3, 17.5)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -326,7 +435,55 @@
             "Compare India's colonial Infant Mortality Rate and Life Expectancy with current NCERT benchmark figures.",
             "Were there any unintended positive legacies of British administration (e.g., unified administration, monetary exchange, railway base)?"
           ],
-          "success_criteria": "Student recalls exact demographic indicators, occupational percentages with regional variations, and colonial infrastructure motives."
+          "success_criteria": "Student recalls exact demographic indicators, occupational percentages with regional variations, and colonial infrastructure motives.",
+          "easy_intuition": {
+            "everyday_hook": "Picture an overcrowded train where 85 percent of the passengers are crammed into leaky general compartments with no medical aid, while a tiny elite sits comfortably in air-conditioned coaches enjoying imported tea. That was colonial India's demographic and social reality.",
+            "simple_rule_of_thumb": "Colonial demography featured high mortality, rampant illiteracy, stagnant occupational structures, and lopsided infrastructure.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Census 1881, 1921 Year of Great Divide & Quantitative Demographic Profile",
+              "diagram_title": "Social Indicators of Colonial Demographic Distress",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Social Indicators of Colonial Demographic Distress))\n    Examine the stark demographic metrics from the census data, highl\n    Like a report card showing failing grades across every single sub",
+              "what_to_explain": "Examine the stark demographic metrics from the census data, highlighting the 1921 Year of the Great Divide. Why was a life expectancy of just 32 years indicative of deep public health failure?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present during the demographic overview.",
+              "easy_analogy": "Like a report card showing failing grades across every single subject from health to education.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Occupational Structure (70–75% Agriculture, 10% Industry, 15–20% Services)",
+              "diagram_title": "Sectoral Distribution of Workforce",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Occupational Structure\n  \"Agriculture\" : 72\n  \"Services\" : 18\n  \"Industry\" : 10",
+              "what_to_explain": "Look at the overwhelming concentration of the workforce trapped in agriculture with minimal movement to industry or services. Which states experienced the greatest shift away from agriculture towards manufacturing...?",
+              "timing_and_cue": "Step 2 (Workforce Share): Render pie chart to show agrarian dominance",
+              "easy_analogy": "Like a giant company where 72 out of 100 employees work in the same muddy farm field while only 10 work in workshops."
+            },
+            {
+              "concept_title": "Regional Variation (Madras, Bombay, Bengal vs Orissa, Rajasthan, Punjab)",
+              "diagram_title": "Regional Divergence in Economic Growth",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Region / Presidency, Economic Tendency, Key Feature; Row 1: Madras, Bombay, Bengal | Partial integration | Growth in commercial hubs and plantation zones; Row 2: Orissa, Rajasthan, Punjab | Stagnant backwardness | Dependent entirely on vulnerable subsistence farming; Row 3: Agricultural Productivity | Highly uneven | Widespread regional disparity across provinces",
+              "what_to_explain": "Examine how certain coastal presidencies grew slightly while central and eastern provinces plunged deeper into backwardness. What caused this sharp regional inequality under British rule...?",
+              "timing_and_cue": "Step 3 (Regional Spread): Use comparison table to highlight geographical disparities",
+              "easy_analogy": "Like a large estate where only the manager's lawn gets watered while the backyard gardens dry up and turn to dust."
+            },
+            {
+              "concept_title": "Colonial Infrastructure Motive & Railways (1850) Dual Impact",
+              "diagram_title": "Dual Impact of Colonial Infrastructure Development",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Colonial Infrastructure))\n    Primary Motives\n      Safeguard British military control\n      Expand lucrative export markets\n    Positive Impact\n      Facilitated internal trade\n      Curbed famine starvation deaths\n    Negative Impact\n      Immeasurable drain on public exchequer\n      Undermined local self-sufficiency",
+              "what_to_explain": "Analyze how railways were built primarily to serve British strategic and commercial interests rather than domestic convenience. Can you name the dual economic effect that the introduction of railways had on India...?",
+              "timing_and_cue": "Step 4 (Infrastructure): Conclude with mindmap summarizing railway pros and cons",
+              "easy_analogy": "Like a highway built by a mining company strictly to haul gold out of your backyard faster."
+            }
+          ]
         }
       ]
     },
@@ -336,7 +493,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Mid-Term",
-      "chapter_number": 2,
+      "chapter_number": 8,
       "chapter_title": "Indian Economy 1950–1990",
       "session_count": 3,
       "ncert_pdf_filename": "keec102.pdf",
@@ -398,7 +555,8 @@
               "0.5m quotas (quantity limit)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Indian Economy 1950-1990))\n    Economic Systems & Planning\n      Capitalist Socialist Mixed\n      Planning Commission & Mahalanobis\n      Four Goals\n        Growth\n        Modernisation\n        Self-Reliance\n        Equity\n    Agriculture & Reforms\n      Land Reforms\n      Green Revolution\n      Subsidy Debate\n    Industry & Trade\n      IPR 1956\n      Small Scale Industries\n      Import Substitution"
       },
       "modules": [
         {
@@ -480,7 +638,55 @@
             "Explain with an example how two goals of a Five Year Plan can conflict.",
             "Match correctly (Exercise Q.19): Prime Minister, GDP, Quota, Land Reforms, HYV Seeds, Subsidy."
           ],
-          "success_criteria": "Student contrasts all three economic systems and explains all four Five Year Plan goals with concrete NCERT illustrations."
+          "success_criteria": "Student contrasts all three economic systems and explains all four Five Year Plan goals with concrete NCERT illustrations.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a family budget decides whether to spend money on immediate groceries or long-term school fees, independent India had to choose between letting the free market run wild or having the government steer the ship. By adopting a mixed economy, India decided the government would build massive public factories while letting local kirana stores operate freely.",
+            "simple_rule_of_thumb": "Mixed economy means the state steers the heavy industries while the private sector pedals the retail wheels.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Capitalist vs Socialist vs Mixed Economy (3 Central Problems)",
+              "diagram_title": "Economic Systems and the Three Central Problems",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: System, Allocation Mechanism, Ownership of Resources, Key Problem Addressed. Row 1: Capitalist, Price Mechanism (Market Forces), Private Individuals, Consumer Sovereignty vs Inequality. Row 2: Socialist, Central Planning Authority, Government (State), Shortages vs Lack of Freedom. Row 3: Mixed Economy, Both Market and State, Coexistence of Public and Private, Balancing Profit Motive with Social Welfare.",
+              "what_to_explain": "Notice how the capitalist system relies purely on prices, whereas our mixed economy blends private initiative with public guidance to prevent extreme inequality. Can you see which system leaves resource allocation entirely to market forces?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a football match where the referee (State) sets strict rules but lets the players (Private sector) decide how to score."
+            },
+            {
+              "concept_title": "Planning Commission (1950), Perspective Plan (20 Years) & P.C. Mahalanobis",
+              "diagram_title": "Evolution of Indian Planning and Perspective Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Evolution of Indian Planning\n    1950 : Planning Commission Established : PM as Chairperson\n    1951-1956 : First Five Year Plan : Focus on Agriculture\n    1956-1961 : Second Five Year Plan : Mahalanobis Heavy Industry Strategy\n    20 Years : Perspective Plan Vision : Long-term Goals Alignment",
+              "what_to_explain": "We trace how Professor Mahalanobis shifted our focus from short-term fixes to heavy machinery and long-term 20-year perspective goals. Which famous statistician architected our Second Five Year Plan...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like planning the construction of an entire housing colony before laying the bricks for the first individual house."
+            },
+            {
+              "concept_title": "Four Goals: Growth, Modernisation, Self-Reliance, Equity",
+              "diagram_title": "The Four Pillars of Five Year Plans",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Four Planning Goals))\n    Growth\n      Increase GDP\n      More Goods & Services\n    Modernisation\n      New Technology\n      Social Outlook Equality\n    Self-Reliance\n      Domestic Production\n      Avoid Foreign Control\n    Equity\n      Reduce Wealth Gap\n      Basic Needs for All",
+              "what_to_explain": "Look at how modernisation means adopting new machinery while simultaneously ensuring women enjoy equal rights in society. Which of these four goals deals directly with reducing the gap between the rich and the poor...?",
+              "timing_and_cue": "Step 3 (Example Check): Display during review of planning objectives",
+              "easy_analogy": "Like preparing for a marathon by building speed (growth), upgrading shoes (modernisation), cooking your own protein (self-reliance), and sharing water equally with teammates (equity)."
+            },
+            {
+              "concept_title": "Structural Composition & Service Sector Share (40.59% by 1990)",
+              "diagram_title": "Sectoral Shift in GDP Composition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Sectoral Shift in GDP Composition))\n    Notice how the service sector bar shoots upward to over 40 percen\n    Shifting family income from farming paddy fields to opening a loc",
+              "what_to_explain": "Notice how the service sector bar shoots upward to over 40 percent by 1990 while agriculture's share shrinks. Why did India leapfrog straight into services instead of building giant factories like Europe...?",
+              "timing_and_cue": "Step 3 (Example Check): Display after discussing GDP shifts",
+              "easy_analogy": "Shifting family income from farming paddy fields to opening a local grocery store and IT repair shop.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -561,7 +767,65 @@
             "How do free electricity and free water distort 'prices as signals' (Box 2.6)?",
             "Why was marketed surplus more transformative for the national economy than higher farm output consumed on-farm?"
           ],
-          "success_criteria": "Student evaluates land reforms, traces both phases of the Green Revolution, balances the subsidy debate, and explains persistent agrarian employment."
+          "success_criteria": "Student evaluates land reforms, traces both phases of the Green Revolution, balances the subsidy debate, and explains persistent agrarian employment.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine renting a tiny patch of land where the landlord takes 90% of your wheat without ever lifting a shovel. Land reforms were designed to say 'land to the tiller' so the actual farmer finally kept the fruits of their sweat.",
+            "simple_rule_of_thumb": "Abolish middlemen and use HYV seeds so the soil feeds the entire nation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Institutional Reforms: Abolition of Intermediaries & Land Ceiling",
+              "diagram_title": "Flow of Institutional Land Reforms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> FeudalIntermediaries\n    FeudalIntermediaries --> AbolitionOfIntermediaries : 200 Lakh Tenants Freed\n    AbolitionOfIntermediaries --> LandCeilingFixing : Limit Maximum Land Holding\n    LandCeilingFixing --> StateSurplusDistribution : Redistribution to Landless\n    StateSurplusDistribution --> SuccessfulStates : Kerala and West Bengal\n    StateSurplusDistribution --> LegalLoopholes : Court Litigation in Other States",
+              "what_to_explain": "We highlight how freeing 200 lakh tenants broke feudal chains, though legal loopholes slowed progress in many states. Why did Kerala and West Bengal succeed dramatically while others faltered...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of agriculture module",
+              "easy_analogy": "Like cutting off corrupt brokers in a stock market so the actual investor keeps their dividend."
+            },
+            {
+              "concept_title": "Green Revolution (Phase 1 & Phase 2): HYV Seeds, Irrigation, Fertilisers",
+              "diagram_title": "Two Phases of the Green Revolution",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A detailed textbook vector diagram showing two farm test tubes and crop fields. Left panel: Phase 1 (Mid-1960s to Mid-1970s) showing wheat crops in Punjab, Andhra Pradesh, and Tamil Nadu using bright green HYV seed packets, blue irrigation water droplets, and orange fertiliser bags. Right panel: Phase 2 (Mid-1970s to Mid-1980s) spreading across a wider variety of crops and states. Bold arrows link inputs to a central golden wheat sheaf labeled Marketed Surplus. Bright callout boxes point to tube-wells and chemical containers.",
+              "what_to_explain": "Observe how Phase 1 targeted specific wheat-growing regions like Punjab before Phase 2 expanded seeds to a wider variety of crops across India. Which state was the pioneer beneficiary of Phase 1...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like upgrading from a hand-pushed lawnmower to a turbocharged tractor with automated sprinklers."
+            },
+            {
+              "concept_title": "Marketed Surplus, Relative Food-Price Drop & Buffer Stocks",
+              "diagram_title": "From Farm Production to Buffer Stock",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Total Farm Production\"] --> B[\"Subsistence Consumption\"]\n    A --> C[\"Marketed Surplus Sold in Market\"]\n    C --> D[\"Relative Food Price Drop\"]\n    C --> E[\"FCI Procures Buffer Stocks\"]\n    E --> F[\"Food Security for Droughts\"]",
+              "what_to_explain": "Notice how the surplus portion sold to urban markets drove down food prices for non-farmers and built national food security stocks. What do we call that portion of agricultural produce sold in the market by farmers...?",
+              "timing_and_cue": "Step 3 (Example Check): Display during market surplus discussion",
+              "easy_analogy": "Like baking extra rotis at home so you have emergency meals stored in the fridge for unexpected guests."
+            },
+            {
+              "concept_title": "Subsidy Debate (Equity & Risk vs Fiscal Burden & Price-Signal Distortion)",
+              "diagram_title": "The Agricultural Input Subsidy Debate",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Argument Dimension, Pro-Subsidy View (Support), Anti-Subsidy View (Critique). Row 1: Risk & Equity, Protects poor small farmers from high HYV input costs, Benefits rich commercial farmers and fertilizer lobbyists. Row 2: Financial Health, Ensures food self-sufficiency during droughts, Imposes massive fiscal deficit burden on government budget. Row 3: Resource Efficiency, Encourages adoption of modern tech, Distorts price signals leading to overuse of water and chemical fertilizers.",
+              "what_to_explain": "We compare how subsidies protect struggling small farmers from risk while simultaneously straining government finances and wasting water. Does the subsidy benefit small farmers more or fertilizer companies...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during subsidy debate",
+              "easy_analogy": "Like subsidized electricity in a hostel that helps poor students study late, but leads everyone to leave ACs running all day."
+            },
+            {
+              "concept_title": "Failure of Non-Farm Sectors to Absorb Surplus Farm Labour (67.5% → 64.9%)",
+              "diagram_title": "Stagnant Occupational Structure in Agriculture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Stagnant Occupational Structure in Agriculture))\n    Notice how the agricultural workforce bar barely moves over forty\n    Ten people working on a small family grocery counter where only t",
+              "what_to_explain": "Notice how the agricultural workforce bar barely moves over forty years despite massive industrial growth. Why couldn't factories absorb workers leaving Indian farms...?",
+              "timing_and_cue": "Step 3 (Example Check): Display when discussing employment census data",
+              "easy_analogy": "Ten people working on a small family grocery counter where only two are actually needed.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -622,37 +886,43 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      59.0
-                    ],
-                    [
-                      1.4,
-                      34.9
-                    ],
-                    [
-                      2,
-                      13.0
-                    ],
-                    [
-                      2.4,
-                      24.6
-                    ],
-                    [
-                      3,
-                      28.0
-                    ],
-                    [
-                      3.4,
-                      40.5
-                    ]
+                    {
+                      "x": 1,
+                      "y": 59,
+                      "label": "(1, 59)"
+                    },
+                    {
+                      "x": 1.4,
+                      "y": 34.9,
+                      "label": "(1.4, 34.9)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 13,
+                      "label": "(2, 13)"
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 24.6,
+                      "label": "(2.4, 24.6)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 28,
+                      "label": "(3, 28)"
+                    },
+                    {
+                      "x": 3.4,
+                      "y": 40.5,
+                      "label": "(3.4, 40.5)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
                   "bars": [
                     {
                       "x": 1,
-                      "height": 59.0,
+                      "height": 59,
                       "label": "Agri 1950–51"
                     },
                     {
@@ -662,7 +932,7 @@
                     },
                     {
                       "x": 2,
-                      "height": 13.0,
+                      "height": 13,
                       "label": "Ind 1950–51"
                     },
                     {
@@ -672,7 +942,7 @@
                     },
                     {
                       "x": 3,
-                      "height": 28.0,
+                      "height": 28,
                       "label": "Serv 1950–51"
                     },
                     {
@@ -692,7 +962,54 @@
             "Why is Modern Bread or state-run hotels cited as an example of public-sector overreach?",
             "Should public sector undertakings be judged purely by financial profit or by social welfare contribution?"
           ],
-          "success_criteria": "Student outlines IPR 1956's three categories, explains Karve Committee SSI rationale, and critically appraises import substitution."
+          "success_criteria": "Student outlines IPR 1956's three categories, explains Karve Committee SSI rationale, and critically appraises import substitution.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a country setting up a protective glass dome over its toy makers so foreign robot toys can't enter. That is exactly how import substitution and the permit-license raj tried to nurture homegrown industries.",
+            "simple_rule_of_thumb": "Protect domestic industries with tariffs and quotas until they learn to walk on their own.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Public Sector Leading Role (Capital Shortage, Small Market, Socialist Pattern)",
+              "diagram_title": "Why Public Sector Led Industrialisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Public Sector Leadership))\n    Capital Scarcity\n      Private industrialists lacked huge funds\n    Market Size Limit\n      Low consumer purchasing power\n    Socialist Objective\n      Prevent wealth concentration\n      Equitable regional development",
+              "what_to_explain": "Observe how lack of private capital and tiny market size forced the government to take the commanding heights. Why couldn't private industrialists build steel plants in 1950...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of industry module",
+              "easy_analogy": "Like a cricket captain having to bat themselves because all junior players are too inexperienced to face fast bowling."
+            },
+            {
+              "concept_title": "Industrial Policy Resolution 1956 (3 Categories & Licensing for Regional Equality)",
+              "diagram_title": "IPR 1956 Threefold Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> IPR1956\n    IPR1956 --> ScheduleA : Exclusive State Ownership (17 Industries)\n    IPR1956 --> ScheduleB : State-Led with Private Supplement (12 Industries)\n    IPR1956 --> ScheduleC : Remaining Private Sector (Licensed)",
+              "what_to_explain": "We categorize Indian industries into Schedule A state monopolies, Schedule B joint ventures, and Schedule C licensed private units. Which schedule gave exclusive ownership rights entirely to the state...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a restaurant kitchen where the head chef handles the main stove, assistants handle salads, and guests only bake cookies under supervision."
+            },
+            {
+              "concept_title": "Small-Scale Industries (Karve Committee 1955: Employment & Protection)",
+              "diagram_title": "Karve Committee SSI Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Karve Committee 1955))\n    Employment Focus\n      Labour intensive production\n      Absorb surplus village labour\n    State Protection\n      Investment limit raised to 1 crore\n      Reserved product list\n      Tax concessions and cheap credit",
+              "what_to_explain": "Look at how Small-Scale Industries were protected through reserved product lists and investment limits to generate massive employment. Who chaired the committee that promoted village and small-scale industries in 1955...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during SSI discussion",
+              "easy_analogy": "Like a handicraft weaver making handmade sarees protected against massive automated textile mills."
+            },
+            {
+              "concept_title": "Import Substitution (Tariffs & Quotas) — Achievements vs Criticisms",
+              "diagram_title": "Import Substitution Policy Balance Sheet",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Evaluation Category, Achievements, Criticisms / Failures. Row 1: Industrial Diversification, Growth of electronics, autos, and capital goods, Emergence of uncompetitive domestic monopolies. Row 2: Foreign Exchange, Protection from foreign competition saving forex, Failure to generate competitive export surplus. Row 3: Efficiency & Quality, Establishment of indigenous industrial base, Creation of permit-license raj and PSU inefficiencies.",
+              "what_to_explain": "We weigh how import substitution successfully diversified our industries into electronics and autos, while breeding uncompetitive monopolies behind high tariff walls. Did import substitution encourage global quality standards or inward-looking complacency...?",
+              "timing_and_cue": "Step 3 (Example Check): Review during trade policy summary",
+              "easy_analogy": "Like wearing local handmade shoes that protect your feet from thorns, but never letting you run in international marathons."
+            }
+          ]
         }
       ]
     },
@@ -702,7 +1019,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Mid-Term",
-      "chapter_number": 3,
+      "chapter_number": 9,
       "chapter_title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
       "session_count": 4,
       "ncert_pdf_filename": "keec103.pdf",
@@ -766,7 +1083,8 @@
               "1m operational autonomy logic"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((1991 NEP Appraisal))\n    Crisis And Reform\n      1991 BoP Crisis\n      Stabilisation vs Structural\n    Five Pillars\n      Industrial Deregulation\n      Financial Reforms\n      Tax and Forex\n      Trade and Investment\n    Privatisation Globalisation\n      Disinvestment\n      Navratnas and Maharatnas\n      Outsourcing and WTO\n    Appraisal and Policy\n      GDP Growth and Services\n      Agricultural Neglect\n      Demonetisation and GST"
       },
       "modules": [
         {
@@ -842,7 +1160,54 @@
             "Distinguish between Strategic Sale and Minority Sale in privatisation.",
             "Why were export duties removed under trade liberalisation?"
           ],
-          "success_criteria": "Student explains the 1991 BoP crisis triggers and details concrete measures across all five liberalisation pillars."
+          "success_criteria": "Student explains the 1991 BoP crisis triggers and details concrete measures across all five liberalisation pillars.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your family having only ₹500 left in your UPI wallet while the monthly electricity bill is due tomorrow, forcing you to borrow from your uncle under strict repayment terms. That exact emergency forced India to rush to the World Bank in 1991 with our gold pledged abroad!",
+            "simple_rule_of_thumb": "When your wallet is empty and debts pile up, you must take emergency loans first (Stabilisation) and then fix your budget permanently (Structural Reforms).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1991 BoP Crisis Causes (< 2 Weeks Forex, Fiscal Deficit, Inflation)",
+              "diagram_title": "1991 Balance of Payments Collapse",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Rising Fiscal Deficits\"] --> B[\"Double Digit Inflation\"]\n  B --> C[\"Import Surges Exceeding Exports\"]\n  C --> D[\"Forex Reserves Drop Below Two Weeks\"]\n  D --> E[\"World Bank and IMF Emergency Loan of USD 7 Billion\"]\n  E --> F[\"New Economic Policy 1991 Launched\"]",
+              "what_to_explain": "Notice how deficits cascaded into an empty foreign exchange vault, forcing harsh international loan conditions. Can you name the two global lenders who bailed us out...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of lecture before discussing macro figures to build emotional context.",
+              "easy_analogy": "Running a household on credit cards until the bank blocks your card."
+            },
+            {
+              "concept_title": "Stabilisation (Short-Term) vs Structural Reforms (Long-Term)",
+              "diagram_title": "Stabilisation vs Structural Reform Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Stabilisation Measures | Structural Reforms\nObjective | Correct BoP & Control Inflation | Improve Efficiency & Global Competitiveness\nTime Horizon | Short-term | Long-term\nKey Instruments | Devaluing Rupee, Tightening Money Supply | Industrial Deregulation, Trade Liberalisation, Privatisation\nAnalogy | First-aid medicine for fever | Permanent daily gym membership for health",
+              "what_to_explain": "Observe how short-term measures stop immediate bleeding while long-term reforms build economic muscle. Which type of reform tackles deep industrial inefficiencies...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during policy classification discussion.",
+              "easy_analogy": "Applying a bandage versus undergoing surgery."
+            },
+            {
+              "concept_title": "Industrial Deregulation & Financial Sector Reforms (RBI Facilitator)",
+              "diagram_title": "Evolution of RBI Role and Industrial Policy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> LicenseRaj\n  state LicenseRaj {\n    State1 : Strict Licensing\n    State2 : Public Sector Monopoly\n  }\n  LicenseRaj --> Post1991 : Abolition of Licensing\n  state Post1991 {\n    Reform1 : Only 6 Core Industries Retained\n    Reform2 : RBI Shifted from Regulator to Facilitator\n    Reform3 : Private and Foreign Banks Entry Allowed\n  }\n  Post1991 --> [*]",
+              "what_to_explain": "Notice the transition from tight government permission slips to market-driven freedom with RBI acting as a guide. What was the core shift in RBI's role...?",
+              "timing_and_cue": "Step 3 (Example Check): Use when transitioning from manufacturing to banking reforms.",
+              "easy_analogy": "Moving from a strict school principal checking uniforms to a friendly mentor guiding a sports team."
+            },
+            {
+              "concept_title": "Tax Reforms, 1991 Rupee Devaluation & Trade/Investment Liberalisation",
+              "diagram_title": "Trade and Tax Liberalisation Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Liberalisation Pillars))\n    Tax Reforms\n      Lower Direct Taxes\n      Simplified Compliance\n    Rupee Devaluation\n      Make Exports Cheaper\n      Market Determined Rate\n    Trade Policy\n      Removal of Quantitative Restrictions\n      Tariff Reduction\n      Export Duty Abolition",
+              "what_to_explain": "See how lowering taxes and removing import quotas opened India's windows to global trade winds. Why did devaluing the rupee help exports...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Display before summarizing trade impacts.",
+              "easy_analogy": "Lowering toll taxes on highways to speed up cargo trucks."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -922,7 +1287,54 @@
             "Cite two Indian companies from Box 3.2 that built a global footprint after liberalisation.",
             "Why did Critics object when disinvestment proceeds (e.g., ₹3,040 cr in 1991–92; ₹46,000 cr in 2022–23) were used to bridge budget shortfalls instead of modernising PSEs?"
           ],
-          "success_criteria": "Student differentiates privatisation modes, explains PSE autonomy tiers, evaluates outsourcing, and critiques WTO symmetrically."
+          "success_criteria": "Student differentiates privatisation modes, explains PSE autonomy tiers, evaluates outsourcing, and critiques WTO symmetrically.",
+          "easy_intuition": {
+            "everyday_hook": "When a local tea stall is losing money, handing it over to an efficient private manager turns losses into profits within months because efficiency replaces red tape.",
+            "simple_rule_of_thumb": "Privatisation brings market discipline, while globalisation connects local shops to international digital marketplaces.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Privatisation Modes & Disinvestment Objectives",
+              "diagram_title": "Privatisation Pathways Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"State Ownership\"] --> B[\"Outright Sale of PSU\"]\n  A --> C[\"Withdrawal of State Management\"]\n  A --> D[\"Disinvestment\"]\n  D --> E[\"Minority Stake Sale < 50pct\"]\n  D --> F[\"Majority Stake Transfer\"]",
+              "what_to_explain": "Trace how the government steps back either by selling partial equity or full ownership. What is selling a minority equity stake called...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at the start of the privatisation topic.",
+              "easy_analogy": "Selling shares of your family bakery to an external investor to bring in professional baking expertise."
+            },
+            {
+              "concept_title": "Maharatna, Navratna & Miniratna Autonomy (Box 3.1)",
+              "diagram_title": "Public Sector Enterprise Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((PSE Autonomy))\n    Maharatnas\n      IOCL and NTPC\n      Highest Financial Powers\n    Navratnas\n      HAL and MTNL\n      Operational Freedom\n    Miniratnas\n      BSNL and AAI\n      Profit Making Units",
+              "what_to_explain": "Notice how top-performing public enterprises were granted financial independence to compete globally. Which category holds the highest financial autonomy...?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight during the discussion on PSE reforms.",
+              "easy_analogy": "Promoting a diligent branch manager to regional director with cheque-signing authority."
+            },
+            {
+              "concept_title": "Globalisation & India as a Global Outsourcing Destination",
+              "diagram_title": "Globalisation and Outsourcing Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant US as US Firm\n  participant IN as Indian BPO/IT Hub\n  participant CU as Global Consumer\n  US->>IN: Outsource Back-Office & IT Tasks\n  IN->>IN: Process Using Skilled English-Speaking Workforce\n  IN->>CU: Deliver Software and Support Services\n  CU-->>US: Lower Cost & High Efficiency Achieved",
+              "what_to_explain": "Observe the seamless transmission of service tasks across continents via high-speed fibre optic networks. Why is India a preferred outsourcing destination...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when discussing BPOs and IT exports.",
+              "easy_analogy": "Hiring a specialized remote accountant in another city because their fees are lower and work is faster."
+            },
+            {
+              "concept_title": "World Trade Organisation (WTO 1995) — Role & Developing-Country Debates",
+              "diagram_title": "WTO Multilateral Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title WTO Rules and Developing Nation Impacts\n  x-axis Developed Nations --> Developing Nations\n  y-axis Unequal Power --> Fair Multilateral Rules\n  quadrant-1 Fair Tariff Reductions\n  quadrant-2 Agricultural Subsidy Disputes\n  quadrant-3 Non-Tariff Barriers\n  quadrant-4 Intellectual Property Rights",
+              "what_to_explain": "See how global trade rules established in 1995 created both market access and intense subsidy debates. What was WTO's predecessor organisation called...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Display before international trade summary.",
+              "easy_analogy": "Playing a cricket match under neutral international umpires with contested rule interpretations."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -978,30 +1390,36 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      5.6
-                    ],
-                    [
-                      2,
-                      6.4
-                    ],
-                    [
-                      3,
-                      7.8
-                    ],
-                    [
-                      4,
-                      8.2
-                    ],
-                    [
-                      5,
-                      5.6
-                    ],
-                    [
-                      6,
-                      9.4
-                    ]
+                    {
+                      "x": 1,
+                      "y": 5.6,
+                      "label": "(1, 5.6)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 6.4,
+                      "label": "(2, 6.4)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 7.8,
+                      "label": "(3, 7.8)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 8.2,
+                      "label": "(4, 8.2)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 5.6,
+                      "label": "(5, 5.6)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 9.4,
+                      "label": "(6, 9.4)"
+                    }
                   ],
                   "segments": [
                     [
@@ -1079,7 +1497,76 @@
             "What caused the Siricilla powerloom weavers' crisis in Box 3.3?",
             "Which five export categories demonstrated India's post-1991 international competitiveness?"
           ],
-          "success_criteria": "Student supports reform appraisal with exact Table 3.1, forex, and FDI figures while articulating agricultural, industrial, and equity critiques."
+          "success_criteria": "Student supports reform appraisal with exact Table 3.1, forex, and FDI figures while articulating agricultural, industrial, and equity critiques.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a car speeding smoothly on a new highway while the tyres on the back are flat; that is India post-1991 where IT and services boomed, but agriculture suffered flat growth.",
+            "simple_rule_of_thumb": "While overall GDP soared and foreign reserves ballooned, agricultural neglect and jobless growth left millions behind.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Positive Outcomes: GDP Growth (5.6% → 9.4%), Services Boom, Forex ($6B → $646B), FDI/FII ($100M → $23B)",
+              "diagram_title": "Post-1991 Economic Indicators Surge",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Economic indicators growth trajectory",
+              "what_to_explain": "Notice the sharp upward trajectory of foreign exchange reserves and GDP growth rates following reforms. What drove this massive service sector boom...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the beginning of the economic appraisal.",
+              "easy_analogy": "A runner breaking personal speed records after switching to professional coaching.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Agricultural Neglect (Falling Public Investment, Fertiliser Subsidy Cuts, Cash-Crop Shift)",
+              "diagram_title": "Agricultural Sector Decline Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Public Investment Drop in Irrigation and Infrastructure\"] --> B[\"Fertiliser Subsidy Cuts Raise Input Costs\"]\n  B --> C[\"Shift to Export-Oriented Cash Crops\"]\n  C --> D[\"Food Grain Security Vulnerability & Agrarian Distress\"]",
+              "what_to_explain": "Trace how reduced public investment and subsidy cuts squeezed small farmers into cash crop risks. Why did farmers shift towards cash crops...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when discussing sectoral imbalances.",
+              "easy_analogy": "Starving a plant of water and fertilizer while expecting it to yield sweet fruits."
+            },
+            {
+              "concept_title": "Industrial Slowdown (Cheaper Imports, Poor Infrastructure, Developed-World Non-Tariff Barriers)",
+              "diagram_title": "Causes of Industrial Slowdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Industrial Slowdown))\n    Cheap Imports\n      Global Competition\n    Infrastructure Bottlenecks\n      Power Outages\n      Poor Roads\n    Non-Tariff Barriers\n      Strict Sanitary Rules in Developed Nations\n    Domestic Demand Constraints\n      Agricultural Income Stagnation",
+              "what_to_explain": "Observe how cheap foreign goods and domestic power cuts choked local manufacturing plants. What are trade barriers other than taxes called...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present during industrial critique.",
+              "easy_analogy": "A local handicraft weaver competing against cheap machine-made factory imports."
+            },
+            {
+              "concept_title": "Fiscal Squeeze, Disinvestment Critique & Inequality (Siricilla Tragedy, Box 3.3)",
+              "diagram_title": "Social Sector Impacts of Fiscal Squeeze",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Reform Area | Expected Benefit | Actual Social Impact\nTax Cuts | Boost Tax Compliance | Revenue Fall Leading to Social Sector Squeeze\nDisinvestment | Efficiency & Market Valuation | Distress Sale of Profitable PSUs below Market Value\nGlobalisation | Export Competitiveness | Closure of Powerloom Units (Siricilla Tragedy) due to Cheap Imports",
+              "what_to_explain": "Notice how tax revenue cuts and asset sales disproportionately impacted vulnerable workers. What tragedy highlighted powerloom worker distress...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Conclude the appraisal with social equity lens.",
+              "easy_analogy": "Cutting hospital maintenance budgets to build a luxury corporate highway."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -1154,7 +1641,54 @@
             "Why did banks gain greater lending capacity at potentially lower interest rates following demonetisation?",
             "Name four Central taxes and four State taxes subsumed under GST."
           ],
-          "success_criteria": "Student explains GST's constitutional basis, ITC anti-cascading logic, exclusions, and balanced short- vs long-run impacts of Demonetisation."
+          "success_criteria": "Student explains GST's constitutional basis, ITC anti-cascading logic, exclusions, and balanced short- vs long-run impacts of Demonetisation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine replacing 29 different state toll gates with one single FASTag pass on your national highway journey; that is exactly how GST replaced a maze of confusing indirect taxes.",
+            "simple_rule_of_thumb": "Demonetisation cleaned up cash channels and pushed digital payments, while GST united India into one single tax market.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Demonetisation (Nov 2016): Objectives, Mechanics & Short-Run vs Long-Run Effects",
+              "diagram_title": "Demonetisation Mechanism and Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nov 2016 Withdrawal of 500 and 1000 Banknotes\"] --> B[\"Short Run Cash Shortage & Informal Sector Strain\"]\n  A --> C[\"Long Run Formalisation & Tax Compliance Boost\"]\n  A --> D[\"Digital Transactions Surge UPI Expansion\"]",
+              "what_to_explain": "Trace how the sudden withdrawal of high-value currency notes triggered short-term cash crunches but long-term digital growth. What percentage of currency was withdrawn...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the start of contemporary policy reforms.",
+              "easy_analogy": "Clearing out a cluttered storeroom, causing temporary dust and chaos before finding total order."
+            },
+            {
+              "concept_title": "GST (101st Constitutional Amendment, Article 246A, Rolled Out 1 July 2017)",
+              "diagram_title": "GST Constitutional Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((GST Framework))\n    Constitutional Basis\n      101st Amendment Act 2016\n      Article 246A\n    Core Principle\n      One Nation One Tax One Market\n    Taxes Levied\n      CGST Central\n      SGST State\n      IGST Integrated",
+              "what_to_explain": "Notice how the 101st Amendment knitted states and center under Article 246A for a unified tax structure. Which amendment introduced GST...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present during GST architecture lecture.",
+              "easy_analogy": "Merging multiple utility bills into a single consolidated monthly bill."
+            },
+            {
+              "concept_title": "Destination-Based Consumption Tax & Input Tax Credit (Eliminating Cascading)",
+              "diagram_title": "Input Tax Credit Elimination of Cascading Tax",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant M as Manufacturer\n  participant W as Wholesaler\n  participant C as Consumer\n  M->>W: Sells Goods & Pays Tax\n  W->>W: Claims Input Tax Credit on Prior Tax Paid\n  W->>C: Sells Final Good without Tax on Tax (No Cascading)",
+              "what_to_explain": "Observe how Input Tax Credit prevents tax being charged on tax at every stage of production. Why is GST called a destination-based tax...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during tax calculation breakdown.",
+              "easy_analogy": "Getting a discount coupon at checkout for taxes you already paid at the wholesale market."
+            },
+            {
+              "concept_title": "Subsumed Taxes, Excluded Items (5 Petroleum Products, Alcohol) & Standard Slabs",
+              "diagram_title": "GST Structure and Exemptions Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Details / Items\nSubsumed Indirect Taxes | Excise Duty, VAT, Service Tax, Luxury Tax\nExcluded Items (Outside GST) | 5 Petroleum Products (Petrol, Diesel, Crude, ATF, Natural Gas) & Alcohol\nStandard GST Slabs | 0%, 5%, 12%, 18%, 28%",
+              "what_to_explain": "Examine the list of subsumed taxes and items kept outside GST purview. Which petroleum products are excluded from GST...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Use as a summary slide before chapter revision.",
+              "easy_analogy": "A departmental store bill where groceries, electronics, and exempted items are billed separately."
+            }
+          ]
         }
       ]
     },
@@ -1164,7 +1698,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 4,
+      "chapter_number": 10,
       "chapter_title": "Human Capital Formation in India",
       "session_count": 3,
       "ncert_pdf_filename": "keec104.pdf",
@@ -1227,7 +1761,8 @@
               "0.5m health bodies"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Human Capital Formation))\n    Sources\n      Education\n      Health\n      OnJob Training\n      Migration\n      Information\n    Physical vs Human\n      Tangible vs Intangible\n      Separable vs Inseparable\n      Mobile vs Less Mobile\n    Growth & Development\n      TwoWay Causality\n      Means vs Ends\n      NEP 2020 Vision\n    Education Sector\n      Spending Shares\n      RTE Act 2009\n      Challenges & Disparities"
       },
       "modules": [
         {
@@ -1304,7 +1839,86 @@
             "Why can physical capital be imported easily while human capital must largely be built domestically through conscious policy?",
             "Distinguish between preventive medicine, curative medicine, and social medicine."
           ],
-          "success_criteria": "Student explains all five sources of human capital formation and compares physical vs human capital across all five NCERT criteria."
+          "success_criteria": "Student explains all five sources of human capital formation and compares physical vs human capital across all five NCERT criteria.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a raw smartphone fresh from the factory with zero apps; it is just a piece of glass and silicon. Installing specialized software transforms it into a powerhouse device, exactly how education and healthcare upgrade a raw human being into skilled human capital.",
+            "simple_rule_of_thumb": "Investment in human capacity yields lifetime productivity dividends.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Human Resource vs Human Capital Formation",
+              "diagram_title": "Human Resource to Human Capital Conversion Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart TD\n  HR[\"Raw Human Population\"] --> INV[\"Deliberate Investments: Education & Health\"]\n  INV --> HC[\"Productive Human Capital\"]\n  HC --> PROD[\"Higher Labour Productivity & GDP Growth\"]",
+              "what_to_explain": "We trace how raw population turns into productive capital through deliberate health and education investments. Notice how productivity acts as the bridge here. Can you identify which investment directly boosts worker stamina?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish foundational terminology.",
+              "easy_analogy": "Like converting a raw untrained cricket player into a match-winning professional via coaching."
+            },
+            {
+              "concept_title": "Five Sources: Education, Health, On-the-Job Training, Migration, Information",
+              "diagram_title": "The Five Pillars of Human Capital Formation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Five Sources))\n    Education\n      Schools\n      Skills\n    Health\n      Preventive\n      Curative\n    Training\n      In-house\n      Off-campus\n    Migration\n      Rural to Urban\n      International\n    Information\n      Job Markets\n      Educational Costs",
+              "what_to_explain": "We map out the five distinct channels through which families and nations pour resources to build human capital. Look at migration and information as catalysts for optimal job matching. Which of these five sources do you think requires the highest upfront financial sacrifice?",
+              "timing_and_cue": "Step 2 (Core Pillars): Reveal progressively while discussing worker productivity drivers.",
+              "easy_analogy": "Like upgrading a kirana shop with digital UPI, modern stock management, and staff training."
+            },
+            {
+              "concept_title": "Box 4.1 Comparison: Physical Capital vs Human Capital (5 Criteria)",
+              "diagram_title": "Physical vs Human Capital Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Comparison Matrix|Physical Capital|Human Capital\nTangibility|Tangible & can be sold in market|Intangible & embodied in owner\nSeparability|Separable from owner|Inseparable from owner\nMobility|Perfect international mobility|Restricted by visa & culture\nDepreciation|Depreciates through wear/tear|Depreciates through aging & skill obsolescence\nBenefits|Generates primarily private benefits|Generates private & external social benefits",
+              "what_to_explain": "We contrast physical machinery with human skills across five essential economic criteria. Pay close attention to why human capital cannot be separated from its owner unlike a factory machine. Why is international mobility harder for human capital than for financial capital?",
+              "timing_and_cue": "Step 3 (Comparison Check): Present after introducing capital types to solidify distinctions.",
+              "easy_analogy": "Comparing a delivery truck (physical) with the skilled driver's route-planning expertise (human)."
+            },
+            {
+              "concept_title": "Economic Returns Outweighing Training & Migration Costs",
+              "diagram_title": "Cost-Benefit Analysis of Human Capital Investment",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Cost-benefit curves showing initial monetary outlay crossing future lifetime earning streams.",
+              "what_to_explain": "Notice how the initial investment dip in savings eventually crosses the lifetime earnings line as productivity compounds over time. Can you see where the payback period begins on this chart?",
+              "timing_and_cue": "Step 2 (Analysis): Explain cost curves during mid-session",
+              "easy_analogy": "Paying engineering coaching fees today to earn a high-tech salary tomorrow.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      8
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -1360,26 +1974,31 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      16.67
-                    ],
-                    [
-                      2,
-                      43.57
-                    ],
-                    [
-                      3,
-                      52.21
-                    ],
-                    [
-                      4,
-                      65.2
-                    ],
-                    [
-                      5,
-                      78.0
-                    ]
+                    {
+                      "x": 1,
+                      "y": 16.67,
+                      "label": "(1, 16.67)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 43.57,
+                      "label": "(2, 43.57)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 52.21,
+                      "label": "(3, 52.21)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 65.2,
+                      "label": "(4, 65.2)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 78,
+                      "label": "(5, 78)"
+                    }
                   ],
                   "segments": [
                     [
@@ -1404,7 +2023,7 @@
                       4,
                       65.2,
                       5,
-                      78.0
+                      78
                     ]
                   ],
                   "vectors": [],
@@ -1431,7 +2050,7 @@
                     },
                     {
                       "x": 5,
-                      "height": 78.0,
+                      "height": 78,
                       "label": "2018–22 (78%)"
                     }
                   ]
@@ -1446,7 +2065,54 @@
             "Why is it risky to leave education and health fees completely unregulated by the government?",
             "Give an example of health spending that raises Human Development even if it does not directly boost GDP."
           ],
-          "success_criteria": "Student contrasts Human Capital vs Human Development cleanly, explains bidirectional growth links, and justifies state regulation in education/health."
+          "success_criteria": "Student contrasts Human Capital vs Human Development cleanly, explains bidirectional growth links, and justifies state regulation in education/health.",
+          "easy_intuition": {
+            "everyday_hook": "When a metro city builds better hospitals and technical institutes, citizens live longer and earn higher incomes, which in turn lets the city government collect more taxes to build even better infrastructure. That is the engine of two-way causality.",
+            "simple_rule_of_thumb": "Health and education are both the seeds and the harvest of economic progress.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Way Causality Between Human Capital and Economic Growth",
+              "diagram_title": "Circular Flow of Human Capital and Income",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "A vibrant circular vector diagram showing Human Capital leading to Higher Productivity and GDP Growth, which feeds back into Higher Government and Household Spending on Education and Health, complete with double-sided green feedback arrows and clear callout labels.",
+              "what_to_explain": "We illustrate the continuous feedback loop connecting skilled workers to national income and back to social investments. Notice how growth funds better schools which in turn accelerate growth. Can this virtuous cycle turn into a vicious trap if initial health spending fails?",
+              "timing_and_cue": "Step 1 (Causality Loop): Highlight at the beginning of the growth discussion.",
+              "easy_analogy": "Like studying hard to get a high salary, which funds advanced certifications for an even higher promotion."
+            },
+            {
+              "concept_title": "NEP 2020 Vision & India as a Knowledge Economy (Box 4.2)",
+              "diagram_title": "NEP 2020 Knowledge Economy Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((NEP 2020 Vision))\n    Universal Access\n      Early Childhood Care\n      Foundational Literacy\n    Equity & Inclusion\n      Gender Inclusion Fund\n      SocioDisadvantaged Groups\n    Quality & Rigor\n      Critical Thinking\n      Multidisciplinary Education\n    Research & Innovation\n      National Research Foundation\n      Global Standards",
+              "what_to_explain": "We outline the core structural pillars of the National Education Policy 2020 for transforming India. Observe the emphasis on multidisciplinary learning over rote memorization. How does foundational literacy in early grades anchor future higher education?",
+              "timing_and_cue": "Step 2 (Policy Framework): Reveal when discussing structural reforms in education.",
+              "easy_analogy": "Upgrading a basic primary school curriculum into a futuristic STEM and vocational training hub."
+            },
+            {
+              "concept_title": "Human Capital (Means) vs Human Development (Ends in Themselves)",
+              "diagram_title": "Human Capital vs Human Development Paradigm",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Paradigm Comparison|Human Capital Perspective|Human Development Perspective\nCore Premise|Education/health are means to increase productivity|Education/health are valuable ends in themselves\nView of Human Being|Human is a means for higher production|Human is the ultimate focus and beneficiary\nScope|Narrower focus on economic output|Broader focus on well-being, freedom, and choices",
+              "what_to_explain": "We contrast the economic efficiency lens of human capital with the human-centric wellbeing lens of development. Notice how human development treats a healthy life as valuable in its own right, not just for GDP. Why is treating education purely as an economic tool considered incomplete?",
+              "timing_and_cue": "Step 3 (Conceptual Distinction): Present when comparing development philosophies.",
+              "easy_analogy": "Viewing physical stamina as fuel for winning a race versus valuing fitness simply for joyful living."
+            },
+            {
+              "concept_title": "Rationale for Government Intervention & Regulatory Bodies (NCERT, UGC, AICTE, NMC, ICMR)",
+              "diagram_title": "Regulatory Architecture of Indian Education & Health",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n  GOV[\"Government Intervention Rationale\"] --> NCERT[\"NCERT: School Curriculum\"]\n  GOV --> UGC[\"UGC: Higher Education Standards\"]\n  GOV --> AICTE[\"AICTE: Technical & Engineering\"]\n  GOV --> NMC[\"NMC: Medical Education\"]\n  GOV --> ICMR[\"ICMR: Medical Research\"]",
+              "what_to_explain": "We map out the major regulatory watchdogs ensuring quality and preventing educational fraud in India. Observe how specialized bodies oversee medicine, engineering, and schooling independently. What happens if private colleges operate without UGC or AICTE oversight?",
+              "timing_and_cue": "Step 4 (State Role): Display while explaining market failures and regulatory bodies.",
+              "easy_analogy": "Like an RBI regulating commercial banks to protect public deposits from fraudulent schemes."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -1502,30 +2168,36 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      82
-                    ],
-                    [
-                      1.4,
-                      66
-                    ],
-                    [
-                      2,
-                      93
-                    ],
-                    [
-                      2.4,
-                      96
-                    ],
-                    [
-                      3,
-                      93
-                    ],
-                    [
-                      3.4,
-                      90
-                    ]
+                    {
+                      "x": 1,
+                      "y": 82,
+                      "label": "(1, 82)"
+                    },
+                    {
+                      "x": 1.4,
+                      "y": 66,
+                      "label": "(1.4, 66)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 93,
+                      "label": "(2, 93)"
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 96,
+                      "label": "(2.4, 96)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 93,
+                      "label": "(3, 93)"
+                    },
+                    {
+                      "x": 3.4,
+                      "y": 90,
+                      "label": "(3.4, 90)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -1572,7 +2244,118 @@
             "What causes wide regional differences in educational attainment across Indian states?",
             "Why is unemployment higher among college graduates than among primary-educated youth in India?"
           ],
-          "success_criteria": "Student quotes exact public education spending benchmarks (1952–2020, 6% target, RTE 2009), interprets Table 4.2 accurately, and explains women's education and educated unemployment."
+          "success_criteria": "Student quotes exact public education spending benchmarks (1952–2020, 6% target, RTE 2009), interprets Table 4.2 accurately, and explains women's education and educated unemployment.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a household budget where school fees get squeezed every time grocery prices rise, leaving children with bare-minimum notebooks. That mirrors how public education spending often lags behind the targeted 6% of GDP in developing nations.",
+            "simple_rule_of_thumb": "Adequate public funding in schools is the ultimate insurance policy for a nation's future.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two Measures of Public Education Spending (% of Govt Exp vs % of GDP)",
+              "diagram_title": "Public Education Expenditure Metrics",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Bar chart comparing education spending as percentage of total government expenditure versus percentage of total GDP.",
+              "what_to_explain": "Examine the gap between total government expenditure percentage and the long-standing 6 percent GDP target recommendation. Can you spot how far actual GDP spending is from the Kothari Commission goal?",
+              "timing_and_cue": "Step 1 (Data Insight): Display graph when discussing budget shares",
+              "easy_analogy": "Comparing monthly pocket money spent on books versus total family income.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      16.54
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4.47
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Elementary vs Tertiary Spending Share & Per-Student Outlay",
+              "diagram_title": "Educational Spending Hierarchy by Level",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Education Spending))\n    Elementary Education\n      Highest Enrolment\n      Bulk of Public Subsidies\n    Secondary Education\n      Middle Tier\n      Vocational Bridge\n    Tertiary Higher Education\n      Highest Per-Student Cost\n      Subsidized Universities",
+              "what_to_explain": "We break down how public funds are distributed across elementary, secondary, and higher education tiers. Notice how per-student expenditure is significantly higher at university levels than in primary schools. Is it fair to spend more per student on higher education than on elementary schooling?",
+              "timing_and_cue": "Step 2 (Resource Allocation): Reveal during analysis of sectoral spending skew.",
+              "easy_analogy": "Subsidizing specialized postgraduate coaching while basic primary school supplies remain self-funded."
+            },
+            {
+              "concept_title": "6% GDP Target (1964–66), Tapas Majumdar Committee (1999), RTE Act (2009) & 2% Cess",
+              "diagram_title": "Timeline of Major Indian Educational Policy Milestones",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Educational Policy Milestones\n  1964-66 : Kothari Commission recommends 6 percent GDP target\n  1999 : Tapas Majumdar Committee estimates elementary schooling costs\n  2009 : Right to Education RTE Act makes schooling a fundamental right\n  2004-onwards : Education Cess levied on union taxes for funding schools",
+              "what_to_explain": "We trace the chronological milestones of Indian education policy from the Kothari Commission to the RTE Act. Observe how the 6% GDP target has remained a persistent national benchmark across decades. Which landmark transformed schooling from a policy goal into a justiciable legal right?",
+              "timing_and_cue": "Step 3 (Policy Timeline): Display when reviewing historical educational commitments.",
+              "easy_analogy": "Like milestone targets set by a family to build a permanent brick house over successive years."
+            },
+            {
+              "concept_title": "Table 4.2 Educational Attainment & Future Challenges (Women's Education & Graduate Unemployment)",
+              "diagram_title": "Educational Attainment and Unemployment Imbalance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs",
+              "what_to_make": "Bar graph showing rising literacy rates alongside alarming peaks in educated rural female graduate unemployment.",
+              "what_to_explain": "Notice the paradox of rising literacy rates accompanied by high unemployment rates among female graduates. Why are rural female graduates facing higher unemployment percentages compared to others?",
+              "timing_and_cue": "Step 3 (Challenge Analysis): Conclude with modern crisis check",
+              "easy_analogy": "Many students scoring high degrees but finding very few job interview chairs available.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      78
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      30
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1582,7 +2365,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 5,
+      "chapter_number": 11,
       "chapter_title": "Rural Development",
       "session_count": 3,
       "ncert_pdf_filename": "keec105.pdf",
@@ -1646,7 +2429,8 @@
               "0.5m shelf-life/marketing hurdle"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Rural Development))\n    Pillars\n      Human Resources\n      Land Reforms\n      Local Resources\n      Infrastructure\n      Poverty Alleviation\n    Credit Systems\n      Commercial Banks\n      RRBs and Cooperatives\n      NABARD 1982\n      SHGs and Kudumbashree\n      Jan-Dhan Yojana\n    Agricultural Marketing\n      Defects and Storage Loss\n      Regulated Markets and e-NAM\n      Cooperative Marketing\n      MSP Buffer Stocks and PDS\n      Alternate Channels\n    Diversification\n      Cropping Patterns\n      Livestock and Operation Flood\n      Fisheries and Horticulture\n      Information Technology\n    Organic Farming\n      Ecological Harm Prevention\n      Five Core Benefits\n      Initial Yield Hurdles\n      Export Potential"
       },
       "modules": [
         {
@@ -1723,7 +2507,69 @@
             "Why did agricultural growth decelerate after 1991 according to NCERT?",
             "What are the merits and risks of blanket farm loan waivers when crop failures occur?"
           ],
-          "success_criteria": "Student enumerates all 5 rural development pillars, explains NABARD/SHGs/Jan-Dhan with NCERT metrics, and critically evaluates rural banking."
+          "success_criteria": "Student enumerates all 5 rural development pillars, explains NABARD/SHGs/Jan-Dhan with NCERT metrics, and critically evaluates rural banking.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a local kirana store owner needs an advance loan from a wholesale distributor to stock up items before festival season, farmers face a long gap between sowing seeds and final harvest. Institutional credit acts like an emergency UPI lifeline when crops take months to mature.",
+            "simple_rule_of_thumb": "Farmers cannot wait for harvest revenue to buy seeds, so institutional credit bridges the gestational gap.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Five Action Pillars of Rural Development",
+              "diagram_title": "Pillars of Rural Development Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Rural Development))\n    HR\n      Literacy\n      Public Health\n    Land\n      Tenancy Reforms\n      Ceiling Limits\n    Resources\n      Local Irrigation\n      Power\n    Infrastructure\n      Roads\n      Credit\n      Marketing\n    Poverty\n      Employment Schemes",
+              "what_to_explain": "Notice how human resources, land reforms, and credit infrastructure form interconnected pillars rather than isolated steps. Can you see why skipping rural health would stall agricultural productivity?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like building a five-storey apartment where every floor depends on a solid foundation.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Long Crop Gestation Period & Need for Rural Credit",
+              "diagram_title": "Crop Gestation & Credit Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Sowing Seeds & Fertilizer Purchase\"] -->|Gestation Period 4-6 Months| B[\"Harvesting Crops\"]\n    B --> C[\"Market Sale\"]\n    D[\"Institutional Credit / NABARD\"] -.->|Bridges Financial Gap| A",
+              "what_to_explain": "Observe how the dotted arrow from institutional credit directly supports the initial sowing phase during the multi-month waiting period. Why do private moneylenders exploit this exact gap?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like paying restaurant staff wages weeks before customers actually pay their dining bills.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Multi-Agency Institutional Credit (Commercial Banks, RRBs, Cooperatives, NABARD 1982)",
+              "diagram_title": "Multi-Agency Rural Credit Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Apex NABARD 1982))\n    Commercial Banks\n      Direct Farmer Loans\n    Regional Rural Banks\n      District Level Access\n    Cooperative Societies\n      Village Level Credit",
+              "what_to_explain": "Trace how NABARD sits at the apex, channeling funds down to regional rural banks and village cooperatives. How does this multi-tiered network prevent local moneylender exploitation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like RBI acting as the central coach managing state-level team captains in a national cricket tournament.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Self-Help Groups (Micro-Credit, Kudumbashree) & Jan-Dhan Yojana",
+              "diagram_title": "SHG & Jan-Dhan Financial Inclusion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    participant Women as SHG Members\n    participant Group Pool\n    participant Commercial Bank\n    Women as SHG Members->>Group Pool: Small Monthly Savings\n    Group Pool->>Commercial Bank: Bulk Loan Request\n    Commercial Bank->>Group Pool: Micro-Credit Disbursal\n    Group Pool->>Women as SHG Members: Income Generating Activity Loan",
+              "what_to_explain": "Watch how small individual savings pool together to unlock large bank loans without collateral. Why are women-led SHGs like Kerala's Kudumbashree so successful at repayment?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a kitty party where members take turns using the pooled savings fund for household emergencies.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Critical Appraisal of Rural Banking (Food Security vs High Loan Defaults)",
+              "diagram_title": "Critical Appraisal Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Positive Impact | Major Challenge\nSocial Banking 1969 | Expanded reach to remote villages | Low deposit mobilization\nGreen Revolution Support | Boosted fertilizer & tractor adoption | Regional inequality\nLoan Recovery | Enabled capital formation | High default rates and waivers\nPriority Sector Lending | Forced credit to agriculture | Non-performing assets (NPAs)",
+              "what_to_explain": "Examine the contrast between achieving food security through credit and suffering from chronic loan defaults. What happens to future bank lending when previous loans are routinely written off?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like giving an umbrella to someone in a storm, but they forget to return it for the next person.",
+              "mermaid_kind": "table"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -1785,22 +2631,26 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      61
-                    ],
-                    [
-                      2,
-                      22
-                    ],
-                    [
-                      3,
-                      16
-                    ],
-                    [
-                      4,
-                      1
-                    ]
+                    {
+                      "x": 1,
+                      "y": 61,
+                      "label": "(1, 61)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 22,
+                      "label": "(2, 22)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 16,
+                      "label": "(3, 16)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 1,
+                      "label": "(4, 1)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -1837,7 +2687,58 @@
             "How can Information Technology (IT) strengthen food security and rural employment?",
             "What bottlenecks still hold back livestock productivity, fisheries, and horticulture in India?"
           ],
-          "success_criteria": "Student explains all four marketing reforms, names alternate channels, and evaluates livestock, fisheries, horticulture, and IT with exact NCERT statistics."
+          "success_criteria": "Student explains all four marketing reforms, names alternate channels, and evaluates livestock, fisheries, horticulture, and IT with exact NCERT statistics.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine bringing fresh tomatoes from your village farm straight to city apartments using a direct delivery app, bypassing five greedy middlemen who take a heavy cut. That is what agricultural diversification and modern alternate marketing channels achieve!",
+            "simple_rule_of_thumb": "Eliminate middlemen and diversify into livestock or horticulture to multiply farmer incomes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Agricultural Marketing Process & 4 Government Measures (Regulated Markets, Infra, Cooperatives, MSP/Buffer/PDS)",
+              "diagram_title": "Agricultural Marketing Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Farm Harvest\"] --> B[\"Assembling & Grading\"]\n    B --> C{\"Marketing Channel\"}\n    C -->|Traditional| D[\"Moneylender & Distress Sale\"]\n    C -->|Government Intervention| E[\"Regulated Markets & e-NAM\"]\n    C -->|Cooperative| F[\"Dairy Cooperatives / Gujarat Model\"]\n    E --> G[\"MSP & FCI Buffer Stocks\"]\n    F --> G",
+              "what_to_explain": "Observe how regulated markets and e-NAM protect farmers from distress sales right after harvest. Can you see how MSP acts as a safety net against market price crashes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a fixed minimum price guarantee for exam answer sheets so evaluators cannot underpay hardworking students.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Emerging Alternate Marketing Channels & Contract Farming",
+              "diagram_title": "Alternate Marketing Channels",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Alternate Channels))\n    Direct to Consumer\n      Apni Mandi Punjab\n      Rythu Bazars AP\n      Uzhavar Sandies TN\n    Contract Farming\n      Corporate Tie-ups\n      Guaranteed Buyout\n      Input Supply Support",
+              "what_to_explain": "Notice how Apni Mandi and Rythu Bazars allow direct farmer-to-consumer sales without middlemen. Why does contract farming reduce market price uncertainty for potato or tomato growers?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like ordering food directly from a cloud kitchen app rather than going through a banquet broker.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Two Aspects of Diversification (Cropping Pattern & Allied/Non-Farm Shift)",
+              "diagram_title": "Diversification Dimensions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Agricultural Diversification\"] --> B[\"Shift 1: Cropping Pattern\"]\n    A --> C[\"Shift 2: Workforce to Non-Farm Sectors\"]\n    B --> D[\"Single Food Grain to Cash Crops & Horticulture\"]\n    C --> E[\"Livestock Fisheries Handicrafts IT\"]",
+              "what_to_explain": "Trace the two branches: changing what crops are grown and shifting surplus labor to non-farm jobs. Why is relying only on monsoon-fed cereal crops a risky gamble for a farmer?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like diversifying a stock portfolio from just one tech company into banking, gold, and pharma.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Animal Husbandry (Operation Flood), Fisheries, Horticulture & Information Technology",
+              "diagram_title": "Allied Activities Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Livestock Output Share\n    \"Poultry\" : 61\n    \"Cattle and Buffaloes\" : 22\n    \"Sheep and Goats\" : 16\n    \"Pigs\" : 1",
+              "what_to_explain": "Check the pie chart showing poultry dominating livestock output share while cattle follow closely. How did Operation Flood transform milk production through cooperative grids?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like having a backyard poultry farm and fish pond to ensure daily income even when wheat crops fail.",
+              "mermaid_kind": "pie"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -1907,7 +2808,58 @@
             "Will organically grown food necessarily be cheaper for urban consumers than chemically grown food? Explain why or why not.",
             "What three government interventions are needed to popularise organic farming among marginal farmers?"
           ],
-          "success_criteria": "Student defines organic farming accurately and presents five distinct benefits and five distinct limitations supported by NCERT case boxes."
+          "success_criteria": "Student defines organic farming accurately and presents five distinct benefits and five distinct limitations supported by NCERT case boxes.",
+          "easy_intuition": {
+            "everyday_hook": "Switching from chemical-laden packaged snacks to organic farm-fresh salads is like moving from artificial energy drinks to pure coconut water—it takes time to adjust, but your body and soil stay healthy for decades!",
+            "simple_rule_of_thumb": "Organic farming heals the soil and commands export premiums, despite lower yields in the first year.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ecological Harm of Chemical Fertilisers & Toxic Pesticides",
+              "diagram_title": "Chemical Farming Feedback Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Excess Chemical Fertilisers & Pesticides\"] --> B[\"Soil Microorganism Death & Water Table Contamination\"]\n    B --> C[\"Resistant Pests & Declining Soil Fertility\"]\n    C --> D[\"Higher Chemical Input Costs & Falling Net Farmer Income\"]",
+              "what_to_explain": "Observe the vicious downward spiral where chemical overuse kills beneficial soil bacteria and forces higher spending. Can you see how groundwater contamination threatens entire rural drinking supplies?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like taking heavy painkillers daily for a headache—it works briefly, but destroys your stomach lining over time.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Organic Farming Definition & Ecological Balance",
+              "diagram_title": "Organic Farming Ecosystem",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "A vibrant 50-word textbook vector illustration showing a closed-loop organic farm. At the center is lush green soil with earthworms and compost pits. Arrows point upward to healthy leafy crops and fruit trees, then circularly back through livestock manure and neem-based pest repellents, labeled with bright green callout tags.",
+              "what_to_explain": "Notice how organic farming creates a closed-loop nutrient cycle using compost and natural pest deterrents instead of factory chemicals. What role do earthworms play in keeping this underground factory running?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like recycling kitchen vegetable peels into garden fertilizer instead of throwing plastic trash into nature.",
+              "mermaid_kind": "svg"
+            },
+            {
+              "concept_title": "Five Benefits of Organic Farming (Cost, Exports, Nutrition, Labour-Intensive, Eco-Safe)",
+              "diagram_title": "Five Benefits of Organic Farming Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Organic Benefits))\n    Cheaper Inputs\n      No Expensive Urea\n    Export Demand\n      10-100 Percent Premium\n    Healthier Food\n      Chemical-Free Nutrition\n    Employment\n      High Labor Requirement\n    Eco-Safe\n      Preserves Groundwater",
+              "what_to_explain": "Examine how eliminating chemical fertilizer bills saves money while international export markets pay massive price premiums. Why does organic farming create more rural jobs than mechanized tractor farming?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like cooking fresh homemade organic meals instead of buying expensive, preservative-laden processed fast food.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Five Limitations & Initial-Year Farmer Hurdles",
+              "diagram_title": "Organic Farming Limitations Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Hurdle Category | Description | Farmer Impact\nInitial Yield Drop | Soil takes 2-3 years to recover | Financial stress in year one\nShort Shelf Life | Chemical-free produce spoils faster | Transport and export challenges\nInfrastructure Deficit | Lack of separate organic grading & marketing | Mixed pricing in mandis\nAwareness Gap | Limited technical guidance for compost making | Reluctance to switch from urea",
+              "what_to_explain": "Review why small farmers hesitate when organic crops yield less during the transition period. How can government subsidies help tide farmers over these difficult initial years?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like switching from an automatic car to a manual gear shift—it feels difficult and slow during the first week.",
+              "mermaid_kind": "table"
+            }
+          ]
         }
       ]
     },
@@ -1917,7 +2869,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 6,
+      "chapter_number": 12,
       "chapter_title": "Employment: Growth, Informalisation and Other Issues",
       "session_count": 3,
       "ncert_pdf_filename": "keec106.pdf",
@@ -1980,7 +2932,8 @@
               "0.5m no contribution to GNP"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Employment Growth & Informalisation))\n    Workers and WPR\n      Economic Activity\n      Worker Definition\n      Worker Population Ratio\n    Employment Status and Sectors\n      Self Employed\n      Regular Salaried\n      Casual Wage Labourers\n      Primary Secondary Tertiary\n    Jobless Growth and Informalisation\n      GDP vs Employment Gap\n      Formal vs Informal Sectors\n      Ahmedabad Textile Case\n    Unemployment and Government Policy\n      Open Disguised Seasonal\n      Direct vs Indirect Schemes\n      MGNREGA 2005"
       },
       "modules": [
         {
@@ -2092,7 +3045,106 @@
             "Using Table 6.2 (2023–24), contrast the primary-sector concentration of female workers (64.4%) vs male workers (36.3%).",
             "Why do economists argue that unpaid domestic and farm work performed by women leads to underestimation of India's female workforce?"
           ],
-          "success_criteria": "Student calculates WPR and workforce counts accurately, classifies edge-case workers cleanly, and interprets Tables 6.1 and 6.2."
+          "success_criteria": "Student calculates WPR and workforce counts accurately, classifies edge-case workers cleanly, and interprets Tables 6.1 and 6.2.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a bustling kirana shop in your neighborhood where the father runs the counter, the mother manages stock, and the children help after school without taking a salary. Even though only the father receives money from customers, all of them are considered workers contributing to the family income.",
+            "simple_rule_of_thumb": "Anyone who contributes to the Gross National Product, paid or unpaid, is a worker.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Economic Activity, Worker Definition & Unpaid Family Helpers",
+              "diagram_title": "Who is a Worker in India?",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Worker Definition))\n    Paid Employees\n      Factory Workers\n      Corporate Staff\n    Self-Employed\n      Kirana Owners\n      Artisans\n    Unpaid Helpers\n      Family Farm Hands\n      Home Tailoring Helpers",
+              "what_to_explain": "Notice how unpaid family helpers on family farms and shops are grouped right alongside regular salaried corporate staff because both contribute to national income. Can you see why a homemaker cooking solely for her own family is excluded from this definition...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to redefine standard notions of employment.",
+              "easy_analogy": "Like a local cricket team where even the 12th man carrying water bags is part of the squad working towards a win."
+            },
+            {
+              "concept_title": "Worker-Population Ratio (WPR) Formula & Rural/Urban/Gender Gaps (Table 6.1)",
+              "diagram_title": "Worker-Population Ratio Analysis",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Bar graph comparing WPR across categories",
+              "what_to_explain": "Observe how the rural WPR of 45.6 percent sits higher than the urban WPR of 38.9 percent, driven heavily by agricultural subsistence farming. Why do you think rural women show higher participation rates than urban women...?",
+              "timing_and_cue": "Step 2 (Data Breakdown): Reveal while analyzing Table 6.1 statistics.",
+              "easy_analogy": "Like checking batting strike rates across different pitch conditions in test cricket versus T20 matches.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  70
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      45.6
+                    ],
+                    "to": [
+                      1,
+                      45.6
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      38.9
+                    ],
+                    "to": [
+                      2,
+                      38.9
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      56.4
+                    ],
+                    "to": [
+                      3,
+                      56.4
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      30.7
+                    ],
+                    "to": [
+                      4,
+                      30.7
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Three Status Categories: Self-Employed, Regular Salaried, Casual Wage Labourers",
+              "diagram_title": "Distribution of Employment Status",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Employment Status Share 2023-24\n  \"Self-Employed\" : 58.4\n  \"Regular Salaried\" : 21.7\n  \"Casual Wage Labourers\" : 19.9",
+              "what_to_explain": "Look at how the self-employed category dominates at over 58 percent, acting as the backbone of Indian livelihoods. Why do you suppose regular salaried jobs are so scarce in rural regions compared to urban centers...?",
+              "timing_and_cue": "Step 3 (Status Analysis): Present when discussing Table 6.3 breakdown.",
+              "easy_analogy": "Like a highway transport system where most people drive their own auto-rickshaws, while fewer work for a organized bus fleet."
+            },
+            {
+              "concept_title": "Eight Industrial Divisions Grouped into Primary, Secondary & Service Sectors (Table 6.2)",
+              "diagram_title": "Sectoral Shift of Workforce",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Sector | 1972-73 Share | 2023-24 Share | Trend Direction\nPrimary (Agriculture) | 74.3% | 46.1% | Sharp Decline\nSecondary (Manufacturing) | 10.9% | 24.1% | Steady Rise\nServices (Tertiary) | 14.8% | 29.8% | Doubled Share",
+              "what_to_explain": "Trace how agriculture's share dropped from nearly three-quarters to under half, while services and secondary sectors absorbed the surplus. Can you explain why the primary sector still employs the largest share despite lower output contribution...?",
+              "timing_and_cue": "Step 4 (Structural Transformation): Display during industrial sector discussion.",
+              "easy_analogy": "Like students slowly moving out of traditional family farming trades into software and engineering careers over generations."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -2159,22 +3211,26 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      30
-                    ],
-                    [
-                      1.5,
-                      443
-                    ],
-                    [
-                      3,
-                      59
-                    ],
-                    [
-                      3.5,
-                      476
-                    ]
+                    {
+                      "x": 1,
+                      "y": 30,
+                      "label": "(1, 30)"
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 443,
+                      "label": "(1.5, 443)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 59,
+                      "label": "(3, 59)"
+                    },
+                    {
+                      "x": 3.5,
+                      "y": 476,
+                      "label": "(3.5, 476)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2211,7 +3267,96 @@
             "How did ILO efforts influence Indian policy toward informal-sector enterprises and workers?",
             "During which two intervals in Chart 6.3 (1951–2023) did India's employment growth exceed 2%?"
           ],
-          "success_criteria": "Student differentiates casualisation and informalisation precisely, applies the 10-hired-worker rule to any workplace, and cites Chart 6.4 and Table 6.3 trends."
+          "success_criteria": "Student differentiates casualisation and informalisation precisely, applies the 10-hired-worker rule to any workplace, and cites Chart 6.4 and Table 6.3 trends.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a high-speed bullet train engine that accelerates rapidly while pulling passenger bogies that barely move forward, leaving most people stranded on the platform.",
+            "simple_rule_of_thumb": "Jobless growth means GDP is sprinting, but employment is crawling behind at under 2 percent.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Jobless Growth Trend (Chart 6.3: 1951–2023)",
+              "diagram_title": "GDP Growth vs Employment Growth",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Line graph showing diverging GDP and employment curves",
+              "what_to_explain": "Notice the massive widening gap between the steep upward GDP curve and the flat employment curve near the bottom. What economic phenomenon does this dangerous divergence represent...?",
+              "timing_and_cue": "Step 1 (Macro Trend): Highlight at the opening of the jobless growth discussion.",
+              "easy_analogy": "Like a company making record profits using automated robots while firing half its human staff.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      10,
+                      9
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1.5
+                    ],
+                    "to": [
+                      10,
+                      2.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Sectoral & Status Shifts (Table 6.3: 1972–73 to 2023–24)",
+              "diagram_title": "Long Term Workforce Migration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Evolution of Indian Workforce\n  1972-73 : Primary 74.3 percent : High agrarian dependence\n  1990-91 : Reforms begin : Slow secondary rise\n  2023-24 : Primary 46.1 percent : Balanced service growth",
+              "what_to_explain": "Follow the timeline milestones from 1972 to recent years showing the gradual migration away from farms. Why did the shift towards secondary and tertiary sectors happen at such a sluggish pace...?",
+              "timing_and_cue": "Step 2 (Milestones): Reveal chronologically during structural analysis.",
+              "easy_analogy": "Like water slowly seeping through dry soil from a pond into deeper irrigation channels."
+            },
+            {
+              "concept_title": "Casualisation of Workforce",
+              "diagram_title": "The Casualisation Trap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> RegularJob\n  RegularJob --> Displacement : Mechanisation\n  Displacement --> CasualLabour : Daily Wage Search\n  CasualLabour --> Vulnerability : No Job Security\n  Vulnerability --> [*]",
+              "what_to_explain": "Trace the state machine from regular employment down to vulnerable casual daily-wage labour due to modern machinery. How does casualisation leave workers entirely unprotected during medical emergencies...?",
+              "timing_and_cue": "Step 3 (Vulnerability Cycle): Show during casualisation breakdown.",
+              "easy_analogy": "Like living on daily lottery tickets instead of having a fixed monthly salary account."
+            },
+            {
+              "concept_title": "Formal (Organised) vs Informal (Unorganised) Sector (10-Hired-Worker Rule)",
+              "diagram_title": "Formal vs Informal Sector Split",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formal Sector | Informal Sector\nWorker Threshold | 10 or more hired workers | Less than 10 workers\nJob Security | High with legal safeguards | None or minimal\nSocial Security | PF, gratuity, pensions | Absent\nUnionisation | Allowed and active | Difficult or none",
+              "what_to_explain": "Compare the strict 10-worker threshold and rich social benefits of the formal sector against the vast unprotected informal ocean. Why do 89 percent of Indian workers remain trapped in the informal sector despite government protection laws...?",
+              "timing_and_cue": "Step 4 (Sectoral Comparison): Display during institutional analysis.",
+              "easy_analogy": "Like comparing a government bank employee with a roadside pushcart vendor."
+            },
+            {
+              "concept_title": "Ahmedabad Textile Mill Case (Box 6.2) & ILO Modernisation Push",
+              "diagram_title": "Ahmedabad Mill Closure Shock",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Mills as Textile Mills\n  participant Workers as Mill Workers\n  participant Informal as Informal Sector\n  Mills->>Workers: Mass Closures & Layoffs\n  Workers->>Informal: Forced Migration to Street Vending\n  Informal-->>ILO: Push for Modernisation & Social Security",
+              "what_to_explain": "Observe the sequence where textile mill closures threw thousands into street vending and informal odd jobs. What lessons did the Ahmedabad textile crisis offer regarding industrial restructuring and worker retraining...?",
+              "timing_and_cue": "Step 5 (Case Study): Present when analyzing Box 6.2.",
+              "easy_analogy": "Like a massive factory fire forcing skilled artisans to start selling tea on street corners overnight."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -2291,7 +3436,64 @@
             "Why do rural workers migrate temporarily to cities and return to villages at the onset of the monsoon?",
             "Besides wage income, what rural community assets do government employment generation programmes create?"
           ],
-          "success_criteria": "Student distinguishes open, disguised, and seasonal unemployment accurately, applies the 1-hour threshold, and explains MGNREGA plus direct/indirect public job creation."
+          "success_criteria": "Student distinguishes open, disguised, and seasonal unemployment accurately, applies the 1-hour threshold, and explains MGNREGA plus direct/indirect public job creation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a college graduate sitting at home scrolling through job portals for hours, ready to work, but finding no openings matching his degree.",
+            "simple_rule_of_thumb": "Unemployment means being able and willing to work at prevailing wages but finding zero job vacancies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "NSO & Economists' Definitions of Unemployment + 3 Data Sources",
+              "diagram_title": "Unemployment Measurement Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Unemployment Data))\n    Definitions\n      NSO Criterion\n      Economist 1-Hour Rule\n    Data Sources\n      Census of India\n      NSO Periodic Labour Force Reports\n      DGET Employment Exchanges",
+              "what_to_explain": "Examine the three pillars of official data collection used by economists to track joblessness across India. Why might employment exchange registration figures fail to capture true rural joblessness...?",
+              "timing_and_cue": "Step 1 (Framework): Reveal when introducing data collection agencies.",
+              "easy_analogy": "Like census officers taking a headcount of eligible voters across every household in the country."
+            },
+            {
+              "concept_title": "Open Unemployment vs Disguised Unemployment vs Seasonal Unemployment",
+              "diagram_title": "The Three Faces of Unemployment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Unemployment Types Matrix\n  x-axis Visible -> Hidden\n  y-axis Year-Round -> Seasonal\n  quadrant-1 Disguised Unemployment\n  quadrant-2 Seasonal Unemployment\n  quadrant-3 Open Unemployment\n  quadrant-4 Structural Unemployment\n  Open (Urban Youth): [0.2, 0.8]\n  Disguised (Farm Hands): [0.8, 0.2]\n  Seasonal (Agri Labour): [0.5, 0.9]",
+              "what_to_explain": "Analyze how disguised unemployment hides right in plain sight on family farms where extra hands add zero extra output. Can you distinguish why open unemployment hits educated urban youth while disguised unemployment plagues rural farmers...?",
+              "timing_and_cue": "Step 2 (Classification): Present during types of unemployment discussion.",
+              "easy_analogy": "Like ten people trying to steer a single bicycle where only one person is actually pedalling.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "concept_title": "Direct vs Indirect Government Employment Generation",
+              "diagram_title": "Public Sector Job Creation Channels",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Channel Type | Mechanism | Examples\nDirect Generation | Government hiring staff in public enterprises | Railways, Government schools, PSU factories\nIndirect Generation | Government spending boosting private demand | Infrastructure projects buying steel and cement",
+              "what_to_explain": "Compare how direct government hiring in railways creates immediate jobs versus indirect highway construction stimulating private sector hiring. How does government capital expenditure act as a multiplier for private employment...?",
+              "timing_and_cue": "Step 3 (Policy Channels): Show during government intervention segment.",
+              "easy_analogy": "Like a government directly employing cooks in public canteens versus buying raw vegetables from local farmers."
+            },
+            {
+              "concept_title": "MGNREGA 2005 (100 Days Guaranteed Wage Work) & Asset-Building Programmes",
+              "diagram_title": "MGNREGA Scheme Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> RuralDemand\n  RuralDemand --> Registration : 100 Days Guarantee\n  Registration --> AssetCreation : Ponds and Roads\n  AssetCreation --> IncomeSecurity : Guaranteed Wages\n  IncomeSecurity --> [*]",
+              "what_to_explain": "Trace how rural households demand guaranteed wage work, leading to community pond digging and durable asset creation. How does MGNREGA simultaneously tackle rural poverty and build local village infrastructure...?",
+              "timing_and_cue": "Step 4 (Scheme Workflow): Display during flagship employment program review.",
+              "easy_analogy": "Like a national insurance policy guaranteeing every rural worker a hundred days of paid community service."
+            }
+          ]
         }
       ]
     },
@@ -2301,7 +3503,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 7,
+      "chapter_number": 13,
       "chapter_title": "Environment and Sustainable Development",
       "session_count": 3,
       "ncert_pdf_filename": "keec107.pdf",
@@ -2365,7 +3567,8 @@
               "0.5m affluence/industrial threat"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Environment and Sustainable Development))\n    Environment Functions\n      Renewable Resources\n      NonRenewable Resources\n      Waste Assimilation\n      Life Support & Aesthetics\n    Carrying Capacity\n      Absorptive Capacity\n      Supply Demand Reversal\n      Opportunity Costs\n    Global Crises\n      Global Warming\n        Kyoto Protocol 1997\n      Ozone Depletion\n        Montreal Protocol\n    Indias Environment\n      Natural Endowment\n      Poverty vs Affluence\n      Five Priority Crises\n      CPCB and Regulations\n      Chipko & Appiko Movements\n    Sustainable Development\n      Brundtland Definition\n      UN SDGs 2030\n      Strategies\n        Clean Energy\n        Traditional Knowledge\n        Biocomposting"
       },
       "modules": [
         {
@@ -2447,7 +3650,76 @@
             "How does stratospheric ozone depletion harm both human health and marine food chains?",
             "Give two examples each of overuse and misuse of environmental resources (Exercise Q.12)."
           ],
-          "success_criteria": "Student states all four environmental functions, explains supply–demand reversal and opportunity costs, and distinguishes Global Warming from Ozone Depletion accurately."
+          "success_criteria": "Student states all four environmental functions, explains supply–demand reversal and opportunity costs, and distinguishes Global Warming from Ozone Depletion accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the earth as a massive family kitchen pantry that refills its dal and rice jars every night while you sleep. But when guests multiply and keep hoarding snacks without letting the jars refill, the kitchen goes dry.",
+            "simple_rule_of_thumb": "Extract slower than nature regenerates, and dump waste slower than nature digests.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four Functions of Environment & Renewable vs Non-Renewable Resources",
+              "diagram_title": "Four Ecological Pillars of Planet Earth",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Environment))\n    Supplies Resources\n      Renewable Trees Fish\n      NonRenewable Coal Oil\n    Assimilates Waste\n      Carbon Dioxide\n      Sewage & Garbage\n    Sustains Life\n      Biodiversity\n      Ozone Shield\n    Aesthetic Services\n      Scenic Beauty\n      Recreation",
+              "what_to_explain": "Notice how the environment acts as both our storehouse for raw materials and our ultimate garbage disposal system. Can you name which of these four functions fails first when a river turns into an open drain...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a kirana shop owner who both buys fresh stock from the mandi and sweeps out rotten vegetables every evening."
+            },
+            {
+              "concept_title": "Carrying Capacity, Absorptive Capacity & Supply–Demand Reversal",
+              "diagram_title": "Carrying Capacity and Assimilation Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    state \"Normal Safe Balance\" as Normal\n    state \"Extraction > Regeneration\" as Crisis\n    state \"Waste > Absorptive Capacity\" as Overflow\n    state \"Environmental Crisis & Supply-Demand Reversal\" as Collapse\n    \n    [*] --> Normal\n    Normal --> Crisis : Rapid Industrialization\n    Normal --> Overflow : Population Explosion\n    Crisis --> Collapse\n    Overflow --> Collapse",
+              "what_to_explain": "Observe the tipping point where resource extraction exceeds nature's speed limit, triggering a total supply-demand reversal. What happens to the cost of clean drinking water when we cross this red line...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a highway bridge built for 100 cars that suddenly has 1000 trucks jammed on it, leading to structural collapse."
+            },
+            {
+              "concept_title": "High Opportunity Costs of Environmental Degradation",
+              "diagram_title": "Opportunity Cost Spike in Healthcare & R&D",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Mathematical graph showing rising opportunity cost curve against degradation level",
+              "what_to_explain": "Look at how steeply the health expenditure and water treatment costs shoot up as environmental pollution increases. Why is ignoring pollution today actually more expensive than investing in green filters right now...?",
+              "timing_and_cue": "Step 3 (Example Check): Use after defining opportunity costs",
+              "easy_analogy": "Like ignoring a minor tooth cavity until you need a root canal surgery costing ten times more.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      8,
+                      90
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Global Warming (CO₂, CH₄, Kyoto 1997) & Ozone Depletion (CFCs, Montreal Protocol)",
+              "diagram_title": "Global Environmental Treaties and Greenhouse Gas Drivers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Global Climate Agreements\n    1750 : Industrial Baseline : CO₂ and CH₄ rise\n    1987 : Montreal Protocol : Phase out CFCs\n    1997 : Kyoto Protocol : Binding GHG reduction",
+              "what_to_explain": "Trace the timeline from industrial greenhouse gas spikes to the historic Montreal and Kyoto diplomatic interventions. Why did developed nations face stricter emission cuts under the Kyoto protocol...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of global issues discussion",
+              "easy_analogy": "Like installing window AC units with safe eco-friendly coolants after realizing the old ones were leaking gas into the bedroom."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -2504,18 +3776,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      2.5
-                    ],
-                    [
-                      2,
-                      17
-                    ],
-                    [
-                      3,
-                      20
-                    ]
+                    {
+                      "x": 1,
+                      "y": 2.5,
+                      "label": "(1, 2.5)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 17,
+                      "label": "(2, 17)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 20,
+                      "label": "(3, 20)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2547,7 +3822,86 @@
             "List four regulatory and awareness functions performed by India's Pollution Control Boards (Box 7.4).",
             "Why are ground-level vehicular emissions especially hazardous in metropolitan cities?"
           ],
-          "success_criteria": "Student backs India's environmental profile with exact NCERT data, names six land-degradation causes, and explains CPCB and the poverty–affluence dichotomy."
+          "success_criteria": "Student backs India's environmental profile with exact NCERT data, names six land-degradation causes, and explains CPCB and the poverty–affluence dichotomy.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine an overcrowded local train where 10 people are crammed into a compartment meant for 4 passengers. Everyone is stepping on each other's toes, making the air stuffy and unbearable.",
+            "simple_rule_of_thumb": "Poverty forces people to exploit forests for daily firewood, while affluence pollutes with factories and cars.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "India's Abundant Natural Endowments (Soils, Rivers, Forests, 8% World Iron Ore)",
+              "diagram_title": "India's Mineral and Agricultural Wealth",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Resource Category | Regional Distribution | Economic Significance\nBlack Cotton Soil | Deccan Plateau | Perfect for cotton and agriculture\nIron Ore Reserves | Jharkhand & Odisha | 8 percent of global mineral wealth\nPerennial Rivers | Indo-Gangetic Plains | Water supply and hydroelectric power\nForest Cover | Himalayan & Western Ghats | Biodiversity and timber reserves",
+              "what_to_explain": "Review our immense geological endowments ranging from Deccan black soils to rich iron ore deposits. Why has possessing 8 percent of world iron ore not automatically made every citizen prosperous...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display before discussing resource degradation",
+              "easy_analogy": "Like inheriting a massive ancestral haveli filled with gold jewelry, but having leaky roofs and broken doors."
+            },
+            {
+              "concept_title": "Dichotomy of Threats (Poverty-Induced vs Affluence/Industrial Pollution)",
+              "diagram_title": "Twin Pressures on Indian Ecosystems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n    title Twin Ecological Pressures in India\n    x-axis Low Affluence --> High Affluence\n    y-axis Low Poverty --> High Poverty\n    quadrant-1 Industrial Smog & Vehicles\n    quadrant-2 Urban Affluent Waste\n    quadrant-3 Pristine Tribal Reserves\n    quadrant-4 Fuelwood & Soil Erosion\n    Poverty Degradation: [0.25, 0.75]\n    Affluence Pollution: [0.75, 0.25]",
+              "what_to_explain": "Notice how India faces a double whammy: rural poverty driving deforestation versus urban affluence choking cities with vehicular smog. Which of these two pressures do you think causes more immediate respiratory distress in Delhi...?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal during poverty versus affluence discussion",
+              "easy_analogy": "Like a household where elders cut indoor furniture for cooking fire while teenagers burn extra electricity with ACs."
+            },
+            {
+              "concept_title": "Five Priority Issues & Twelve Causes of Land Degradation",
+              "diagram_title": "Five Priority Environmental Challenges in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n    root((Five Priority Issues))\n      Land Degradation\n        Soil Erosion\n        Salinity\n      Air Pollution\n        Vehicular Exhaust\n        Industrial Smog\n      Water Pollution\n        Untreated Sewage\n        Industrial Effluents\n      Solid Waste Management\n        Electronic Waste\n        Plastic Accumulation\n      Loss of Biodiversity\n        Habitat Destruction\n        Poaching",
+              "what_to_explain": "Examine the five major ecological emergencies threatening our subcontinent today. Can you identify which one of these five directly ruins our food grain production capacity...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the start of India's environmental state lecture",
+              "easy_analogy": "Like a checklist of five major illnesses in a patient requiring simultaneous treatment."
+            },
+            {
+              "concept_title": "Vehicular Air Pollution (3 Lakh in 1951 → 35 Crore in 2022) & CPCB (1974)",
+              "diagram_title": "Explosion of Vehicles and CPCB Regulation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "exponential",
+              "what_to_make": "Mathematical graph showing exponential growth of vehicles from 1951 to 2022",
+              "what_to_explain": "Look at the staggering jump from 3 lakh vehicles in 1951 to 35 crore in 2022. Why did setting up the Central Pollution Control Board in 1974 become mandatory as this curve went vertical...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when discussing CPCB and urban air quality",
+              "easy_analogy": "Like trading a quiet bicycle lane for an 8-lane expressway packed with roaring diesel trucks.",
+              "mafs_graph_config": {
+                "domain": [
+                  1950,
+                  2030
+                ],
+                "range": [
+                  0,
+                  40
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1951,
+                      0.3
+                    ],
+                    "to": [
+                      2022,
+                      35
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "People's Movements: Chipko (Himalayas) & Appiko (Karnataka, 1983)",
+              "diagram_title": "Grassroots Environmental Resistance in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title People Forest Movements\n    1973 : Chipko Movement : Uttarakhand Himalayan tree hugging\n    1983 : Appiko Movement : Karnataka Western Ghats conservation\n    1980s : Joint Forest Management : Community partnership",
+              "what_to_explain": "Trace how ordinary villagers hugged trees in Chipko and Appiko to stop commercial loggers. Why were local rural communities more protective of forests than distant commercial contractors...?",
+              "timing_and_cue": "Step 3 (Example Check): Highlight during grassroots conservation lecture",
+              "easy_analogy": "Like kids forming a human chain around their favorite neighborhood banyan tree to stop road widening."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -2621,7 +3975,54 @@
             "How do snakes, owls, peacocks, and lizards function as natural biopest controllers?",
             "How does Edward Barbier's definition connect sustainable development directly to poverty reduction?"
           ],
-          "success_criteria": "Student recites UNCED/Brundtland and Daly's 5 rules accurately and explains all nine NCERT sustainable development strategies with Indian examples."
+          "success_criteria": "Student recites UNCED/Brundtland and Daly's 5 rules accurately and explains all nine NCERT sustainable development strategies with Indian examples.",
+          "easy_intuition": {
+            "everyday_hook": "Think of driving a family car on a long road trip: you don't press the accelerator so hard that you burn out the engine in the first 50 kilometers. You pace your fuel so you reach your destination safely.",
+            "simple_rule_of_thumb": "Meet present needs without stealing resources from your grandchildren.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "UNCED / Brundtland Definition & Intergenerational Equity",
+              "diagram_title": "Brundtland Commission Intergenerational Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    state \"Present Generation Needs\" as Present\n    state \"Future Generation Needs\" as Future\n    state \"Brundtland Sustainable Equilibrium\" as Balance\n    \n    Present --> Balance : Resource Conservation\n    Future --> Balance : Ecological Restraint\n    Balance --> [*]",
+              "what_to_explain": "Observe how sustainable development acts as a bridge ensuring neither present consumption nor future survival is compromised. What does intergenerational equity mean for our use of groundwater today...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce at start of sustainable development topic",
+              "easy_analogy": "Like sharing a single jar of pickles between parents and visiting grandchildren so nobody finishes it all."
+            },
+            {
+              "concept_title": "Edward Barbier's Grassroots Definition & UN 17 SDGs (2030)",
+              "diagram_title": "UN Sustainable Development Goals Framework",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector illustration of a circular 17-part UN SDG wheel with glowing icons for zero hunger, clean water, climate action, and life on land, connected by arrows pointing to a central green planet earth symbol.",
+              "what_to_explain": "Notice how Edward Barbier's grassroots lens links poverty eradication directly with the 17 UN Sustainable Development Goals. Can you spot which goal targets clean energy transition for rural households...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while discussing 2030 global targets",
+              "easy_analogy": "Like a school report card with 17 subjects where a student must pass every single one to graduate."
+            },
+            {
+              "concept_title": "Herman Daly's Five Rules (Plimsoll-Line Carrying Capacity)",
+              "diagram_title": "Herman Daly Plimsoll Line Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Ecological Rule | Description | Action Standard\nRenewable Harvesting | Rate must not exceed regeneration | Sustainable yield limits\nNon-renewable Depletion | Depletion rate <= creation of renewables | Substitute research\nWaste Assimilation | Waste emission <= absorptive capacity | Zero toxic overflow\nPopulation Scale | Keep human scale within carrying capacity | Stable demographic targets\nTechnological Efficiency | Increase efficiency rather than sheer throughput | Green technology upgrades",
+              "what_to_explain": "Examine Herman Daly's five strict ecological rules for economic survival. What happens to a ship if cargo crosses the Plimsoll line marked on its hull...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present after Brundtland definition",
+              "easy_analogy": "Like a cargo ship loading containers up to the red waterline mark to avoid sinking in rough seas."
+            },
+            {
+              "concept_title": "Nine Strategies for Sustainable Development in India",
+              "diagram_title": "Nine Pillar Strategies for Green Economy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n    root((9 Sustainable Strategies))\n      Clean Energy\n        Solar PV & Wind\n        LPG & Gobar Gas\n        Mini-Hydel Plants\n      Traditional Knowledge\n        15000 Medicinal Plants\n        Ayurveda practices\n      Organic Farming\n        Biocomposting worms\n        Neem pest control\n      Public Transport\n        CNG Buses & Metro\n      Recycling\n        Waste segregation",
+              "what_to_explain": "Check out these nine practical pathways for achieving sustainable growth across rural and urban India. Why is switching to solar energy and gobar gas a game-changer for village women...?",
+              "timing_and_cue": "Step 3 (Example Check): Use during final strategy review",
+              "easy_analogy": "Like upgrading an old petrol scooter to an electric vehicle with rooftop solar charging at home."
+            }
+          ]
         }
       ]
     },
@@ -2631,7 +4032,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 8,
+      "chapter_number": 14,
       "chapter_title": "Comparative Development Experiences of India and Its Neighbours",
       "session_count": 4,
       "ncert_pdf_filename": "keec108.pdf",
@@ -2696,7 +4097,8 @@
               "0.5m sex-ratio imbalance"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Comparative Development Experiences))\n    Developmental Paths\n      Regional Groupings\n      Early Planning\n      China Pre-1978\n      China 1978 Reforms\n      Pakistan Policy Arc\n    Demographic Indicators\n      Population Size and Growth\n      Population Density\n      Sex Ratio and Son Preference\n      Fertility and Urbanisation\n    GDP and Sectoral Development\n      PPP GDP Size\n      Cultivable Land Constraint\n      Sectoral GVA and Workforce\n      Structural Transformation\n    Human and Liberty Development\n      HDI and 11 Social Indicators\n      Liberty Indicators\n      Roots of China Lead\n      Causes of Pakistan Slowdown"
       },
       "modules": [
         {
@@ -2777,7 +4179,54 @@
             "Outline the major phases of Pakistan's economic policy from the late 1950s through 1988.",
             "What was the Great Proletarian Cultural Revolution (1966–76)?"
           ],
-          "success_criteria": "Student contrasts the exact planning and reform timelines of India, China, and Pakistan and explains GLF, communes, TVEs, dual pricing, and SEZs."
+          "success_criteria": "Student contrasts the exact planning and reform timelines of India, China, and Pakistan and explains GLF, communes, TVEs, dual pricing, and SEZs.",
+          "easy_intuition": {
+            "everyday_hook": "Think of three kirana shop owners in the same neighborhood starting their businesses at the same time: one strictly follows a family dictatorial rule (China), one relies heavily on government rationing and occasional borrowed capital (Pakistan), and one builds a chaotic democratic partnership (India). Over decades, their financial health diverges dramatically based on how quickly they opened up to foreign suppliers and foreign investment.",
+            "simple_rule_of_thumb": "Different governance models and reform timelines dictate whether economic growth becomes self-sustained or relies on external crutches.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Regional Groupings & Similarities in Early Five Year Planning (1951, 1953, 1956)",
+              "diagram_title": "Post-Independence Planning Timelines",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Early Five-Year Planning Milestones\n  1947 : India and Pakistan Independence\n  1949 : People's Republic of China Founded\n  1951 : India First FYP\n  1953 : China First FYP\n  1956 : Pakistan First FYP",
+              "what_to_explain": "Notice how all three nations launched planned development nearly simultaneously within a single decade despite different political systems. Can you spot which country initiated its first five-year plan first...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like three athletes starting a marathon within seconds of each other, but taking completely different training routes."
+            },
+            {
+              "concept_title": "China Pre-1978: One-Party State, GLF (1958, 26,000 Communes), Cultural Revolution (1966–76)",
+              "diagram_title": "China Command Economy Phases",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> OnePartyState\n  OnePartyState --> GreatLeapForward : 1958 Backyard Furnaces and 26000 Communes\n  GreatLeapForward --> EconomicSetback : Drought and ~30M Deaths\n  EconomicSetback --> CulturalRevolution : 1966-1976 Ideological Purges\n  CulturalRevolution --> PhasedReforms1978 : Need for Pragmatic Pivot\n  PhasedReforms1978 --> [*]",
+              "what_to_explain": "Observe the heavy state control and radical experiments like the Great Leap Forward that led to massive setbacks before reaching the 1978 reform crossroads. Why did the command structure ultimately fail to sustain basic human needs during this era...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a rigid school principal forcing all students to build bicycles in the chemistry lab instead of studying textbooks."
+            },
+            {
+              "concept_title": "China 1978 Phased Reforms: Household Plots, TVEs, SOE Competition, Dual Pricing, SEZs",
+              "diagram_title": "China 1978 Open Door Policy Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((China 1978 Reforms))\n    Agriculture\n      Household Land Plots\n    Rural Enterprises\n      Township and Village Enterprises (TVEs)\n    Industry\n      SOE Competition\n      Dual Pricing System\n    Global Integration\n      Special Economic Zones (SEZs)",
+              "what_to_explain": "Look at how China decentralized control by splitting land into household plots and setting up Special Economic Zones to attract global trade. How did allowing township and village enterprises boost rural incomes so rapidly...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a strict household finally letting older kids earn pocket money by setting up small stalls outside the main gate."
+            },
+            {
+              "concept_title": "Pakistan's Policy Arc: Import Substitution, Green Revolution, 1970s Nationalisation, 1980s Denationalisation & 1988 Reforms",
+              "diagram_title": "Pakistan Economic Policy Evolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Pakistan Policy Evolution\n  1950s-60s : Import Substitution and Green Revolution\n  1970s : Capital Goods Nationalisation\n  1980s : Denationalisation and Western Aid\n  1988 : IMF-supported Structural Reforms",
+              "what_to_explain": "Trace Pakistan's pendulum swings between state nationalization in the 1970s and market denationalization aided by remittances in the 1980s. What external shock forced Pakistan to seek IMF structural reforms in 1988...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a driver constantly switching between accelerator and brake on a hilly road, depending on whether friends are pushing the car."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -2838,18 +4287,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      36
-                    ],
-                    [
-                      2,
-                      65
-                    ],
-                    [
-                      3,
-                      38
-                    ]
+                    {
+                      "x": 1,
+                      "y": 36,
+                      "label": "(1, 36)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 65,
+                      "label": "(2, 65)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 38,
+                      "label": "(3, 38)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2881,7 +4333,102 @@
             "Why do all three countries exhibit sex ratios well below 1,000 females per 1,000 males?",
             "How does Pakistan's urbanisation (38%) compare with India's (36%) and China's (65%)?"
           ],
-          "success_criteria": "Student cites updated 2021–23 Table 8.1 benchmarks accurately and evaluates the multi-decade consequences of China's one-child norm."
+          "success_criteria": "Student cites updated 2021–23 Table 8.1 benchmarks accurately and evaluates the multi-decade consequences of China's one-child norm.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine comparing three housing societies in Mumbai: one sprawling complex with rapid new family additions (Pakistan), one massive complex with strict single-child rules leading to greying senior citizens (China), and one steady middle-ground society (India). Population growth rates dictate whether a nation has an energetic workforce or a burden of dependents.",
+            "simple_rule_of_thumb": "Population size alone does not matter; demographic velocity, density, and age composition determine economic pressure.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Population Size & Growth: India (1,428M, 0.81%), China (1,411M, −0.10%), Pakistan (240M, 1.96%)",
+              "diagram_title": "Demographic Growth Comparison",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing population growth rates",
+              "what_to_explain": "Observe how Pakistan holds the highest population growth rate of 1.96% while China's growth has turned slightly negative. Can you see why Pakistan's smaller total population still expands at more than double India's pace...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like three families adding members at vastly different speeds around the dining table.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Pakistan",
+                    "value": 1.96
+                  },
+                  {
+                    "label": "India",
+                    "value": 0.81
+                  },
+                  {
+                    "label": "China",
+                    "value": -0.1
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  -1,
+                  3
+                ]
+              }
+            },
+            {
+              "concept_title": "Population Density (India 473 highest vs China 150 lowest)",
+              "diagram_title": "Population Density Across Nations",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing population density per square kilometer",
+              "what_to_explain": "Look at India's staggering density of 473 people per square kilometer compared to China's 150. Why does China have a much lower density despite having a comparable total population size...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like comparing how crowded a local Mumbai local train compartment is versus a spacious suburban bus.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "India",
+                    "value": 473
+                  },
+                  {
+                    "label": "Pakistan",
+                    "value": 300
+                  },
+                  {
+                    "label": "China",
+                    "value": 150
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  500
+                ]
+              }
+            },
+            {
+              "concept_title": "Sex Ratio & Son Preference Across All Three Nations",
+              "diagram_title": "Sex Ratio Imbalances",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Sex Ratio Imbalance))\n    Cultural Factors\n      Deep Rooted Son Preference\n      Patriarchal Norms\n    Technological Factors\n      Misuse of Prenatal Diagnostic Tests\n    Consequences\n      Skewed Child Sex Ratio\n      Long-term Societal Challenges",
+              "what_to_explain": "Notice how patriarchal norms and son preference create skewed sex ratios across all three South and East Asian nations. What social repercussions emerge when the number of young males significantly exceeds females...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like an unbalanced cricket team selection where certain crucial positions are consistently overlooked."
+            },
+            {
+              "concept_title": "Fertility Rate, Urbanisation (China 65% vs India 36%) & One-Child Norm Implications",
+              "diagram_title": "Urbanisation and Fertility Dynamics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Urbanisation vs Fertility Rate\n  x-axis Low Urbanisation --> High Urbanisation\n  y-axis Low Fertility --> High Fertility\n  quadrant-1 High Urban / High Fertility\n  quadrant-2 Low Urban / High Fertility\n  quadrant-3 Low Urban / Low Fertility\n  quadrant-4 High Urban / Low Fertility\n  Pakistan: [0.3, 0.8]\n  India: [0.36, 0.5]\n  China: [0.65, 0.2]",
+              "what_to_explain": "Examine how China's high urbanisation rate of 65% pairs with extremely low fertility due to past one-child policies, creating an aging workforce. How does Pakistan's lower urbanisation rate correlate with its higher fertility rate...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like people living in multi-storey city apartments having fewer children than those in large joint family farmhouses."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -2937,42 +4484,51 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      5.7
-                    ],
-                    [
-                      2,
-                      7.3
-                    ],
-                    [
-                      3,
-                      6.5
-                    ],
-                    [
-                      1,
-                      10.3
-                    ],
-                    [
-                      2,
-                      6.8
-                    ],
-                    [
-                      3,
-                      5.0
-                    ],
-                    [
-                      1,
-                      6.3
-                    ],
-                    [
-                      2,
-                      5.3
-                    ],
-                    [
-                      3,
-                      3.1
-                    ]
+                    {
+                      "x": 1,
+                      "y": 5.7,
+                      "label": "(1, 5.7)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 7.3,
+                      "label": "(2, 7.3)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 6.5,
+                      "label": "(3, 6.5)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 10.3,
+                      "label": "(1, 10.3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 6.8,
+                      "label": "(2, 6.8)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 5,
+                      "label": "(3, 5)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 6.3,
+                      "label": "(1, 6.3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 5.3,
+                      "label": "(2, 5.3)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 3.1,
+                      "label": "(3, 3.1)"
+                    }
                   ],
                   "segments": [
                     [
@@ -2997,7 +4553,7 @@
                       2,
                       6.8,
                       3,
-                      5.0
+                      5
                     ],
                     [
                       1,
@@ -3025,7 +4581,119 @@
             "Using Table 8.4, which sector drove India's output growth during 2014–18 vs Pakistan's deceleration across all three sectors?",
             "How did India's bilateral trade with China (2024–25: exports ₹1,20,617 cr vs imports ₹9,59,666 cr) evolve in the textbook activity table?"
           ],
-          "success_criteria": "Student compares PPP GDP, growth trends (Table 8.2), and sectoral GVA/workforce patterns (Table 8.3) accurately across all three neighbours."
+          "success_criteria": "Student compares PPP GDP, growth trends (Table 8.2), and sectoral GVA/workforce patterns (Table 8.3) accurately across all three neighbours.",
+          "easy_intuition": {
+            "everyday_hook": "Think of three manufacturing and service hubs: China is a massive factory churning out goods for the entire global market, while India and Pakistan skipped straight from farming wheat in fields to running IT help desks and call centers without building heavy industrial workshops first.",
+            "simple_rule_of_thumb": "Classical structural transformation moves labor from agriculture to industry then services; bypassing industry creates employment bottlenecks.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "PPP GDP Size & Annual Growth Trajectory (Table 8.2: 1980–90, 2015–17, 2024)",
+              "diagram_title": "GDP Size and Growth Trajectory",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Line graph showing comparative GDP size and growth velocity across decades",
+              "what_to_explain": "Analyze the upward trajectory of China's GDP dwarfing India and Pakistan over the decades through sustained double-digit historical growth. Why did China's growth rate moderate in recent years compared to its explosive 1980s pace...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like comparing the sales turnover of a mega supermarket chain with local corner stationery shops.",
+              "mafs_graph_config": {
+                "domain": [
+                  1980,
+                  2025
+                ],
+                "range": [
+                  0,
+                  35
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1980,
+                      1
+                    ],
+                    "label": "Pakistan",
+                    "to": [
+                      2024,
+                      1.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      1980,
+                      2
+                    ],
+                    "label": "India",
+                    "to": [
+                      2024,
+                      15
+                    ]
+                  },
+                  {
+                    "from": [
+                      1980,
+                      3
+                    ],
+                    "label": "China",
+                    "to": [
+                      2024,
+                      35
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Cultivable Land Constraint in China (10% of Land; 40% of India's Cultivable Area)",
+              "diagram_title": "Cultivable Land Availability",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing total cultivable land share",
+              "what_to_explain": "Observe how China feeds its massive population with only 10% of its total land area, which is roughly 40% of India's cultivable land. How did China overcome severe geographical land constraints to ensure food security...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like two families trying to grow vegetables, but one has only a tiny balcony garden while the other has a large backyard.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "India Cultivable Share",
+                    "value": 100
+                  },
+                  {
+                    "label": "China Cultivable Share",
+                    "value": 40
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  120
+                ]
+              }
+            },
+            {
+              "concept_title": "Sectoral GVA vs Workforce Shares (Table 8.3, 2022)",
+              "diagram_title": "Sectoral GVA and Workforce Mismatch",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Sector, India Workforce %, India GVA %, China Workforce %, China GVA %\nAgriculture | 43% | 18% | 23% | 8%\nIndustry | 25% | 30% | 28% | 40%\nServices | 32% | 52% | 49% | 52%",
+              "what_to_explain": "Examine the mismatch where 43% of India's workforce produces only 18% of GVA in agriculture, whereas China's agricultural workforce is much leaner at 23%. What does this structural disparity tell us about productivity differences in farming...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like having too many cooks crowded around a single small stove in a restaurant kitchen."
+            },
+            {
+              "concept_title": "Classical Agri → Industry → Services Path (China) vs Direct Agri → Services Leap (India & Pakistan)",
+              "diagram_title": "Structural Transformation Pathways",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_illustration",
+              "what_to_make": "Rich vector illustration showing two distinct economic pathways. Top path (China): Agriculture icon connected via solid blue arrow to a heavy Factory/Industry icon, connected to a Service icon. Bottom path (India & Pakistan): Agriculture icon connected via dashed orange arrow directly leaping over Industry to a Service laptop icon. Callout labels highlight 'Classical Manufacturing Foundation' versus 'Direct Services Leap', with colored arrows and percentage badges.",
+              "what_to_explain": "Notice how China followed the textbook path through heavy manufacturing before services, while India jumped straight from farms to IT services. Why is a strong industrial base considered safer for absorbing surplus low-skilled labor than services...?",
+              "timing_and_cue": "Step 3 (Example Check): Review pathway differences before concluding",
+              "easy_analogy": "Like building a strong multi-story building foundation (industry) versus trying to build upper floors on stilts."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -3081,18 +4749,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      0.685
-                    ],
-                    [
-                      2,
-                      0.797
-                    ],
-                    [
-                      3,
-                      0.544
-                    ]
+                    {
+                      "x": 1,
+                      "y": 0.685,
+                      "label": "(1, 0.685)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 0.797,
+                      "label": "(2, 0.797)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 0.544,
+                      "label": "(3, 0.544)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -3124,7 +4795,78 @@
             "How does China's retention of collective land ownership support rural social security compared to privatisation in India and Pakistan?",
             "Group the nine Exercise Q.13 features cleanly under India, China, and Pakistan."
           ],
-          "success_criteria": "Student compares India, China, and Pakistan using updated Table 8.5 data, defines Liberty Indicators, and explains the root causes behind China's surge and Pakistan's slowdown."
+          "success_criteria": "Student compares India, China, and Pakistan using updated Table 8.5 data, defines Liberty Indicators, and explains the root causes behind China's surge and Pakistan's slowdown.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking three report cards: one student scores top marks in health, nutrition, and academics (China), one scores moderately well but struggles with attendance (India), and one repeatedly fails health and sanitation tests despite borrowing notes (Pakistan). Human development is the true ultimate test of an economy.",
+            "simple_rule_of_thumb": "High income without social human development creates fragile and unequal societies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "HDI & 11 Social/Income Indicators (Table 8.5: China 0.797 > India 0.685 > Pakistan 0.544)",
+              "diagram_title": "Human Development Index Ranking",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing HDI scores across China, India, and Pakistan",
+              "what_to_explain": "Observe how China leads comfortably with an HDI score of 0.797, followed by India at 0.685 and Pakistan at 0.544. Which specific health and education indicators pull Pakistan behind in this composite ranking...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like an overall school grade card combining sports, academics, art, and discipline.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "China",
+                    "value": 0.797
+                  },
+                  {
+                    "label": "India",
+                    "value": 0.685
+                  },
+                  {
+                    "label": "Pakistan",
+                    "value": 0.544
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "concept_title": "Liberty Indicators & Incompleteness of HDI Alone",
+              "diagram_title": "Liberty and Human Development",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Development Scope))\n    Standard HDI\n      Life Expectancy\n      Education Access\n      Per Capita Income\n    Liberty Indicators\n      Political Freedom\n      Constitutional Rights\n      Voice and Accountability\n    Comprehensive Appraisal\n      Material Well-being + Human Freedom",
+              "what_to_explain": "Look at how standard HDI measures material progress but misses political freedoms and civil liberties. Why are liberty indicators essential to evaluate a citizen's true quality of life alongside economic metrics...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like having a luxurious house with all amenities but being locked inside without permission to step out."
+            },
+            {
+              "concept_title": "Roots of China's HDI Lead (Pre-1978 Rural Health, Education, Land Reforms & Communes)",
+              "diagram_title": "Roots of China Social Foundation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Pre1978Communes\n  Pre1978Communes --> BasicHealthSetup : Barefoot Doctors and Primary Clinics\n  BasicHealthSetup --> MassEducation : Universal Literacy Initiatives\n  MassEducation --> StrongSocialFoundation : High HDI Baseline Before Economic Reforms\n  StrongSocialFoundation --> [*]",
+              "what_to_explain": "Trace how China built a robust social health and education foundation through rural communes and barefoot doctors long before launching market reforms in 1978. How did this pre-existing social capital help China absorb economic reforms faster...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like preparing the soil with rich manure and water before planting expensive crop seeds."
+            },
+            {
+              "concept_title": "Causes of Pakistan's Slow Growth & Re-emergence of Poverty",
+              "diagram_title": "Causes of Pakistan Economic Slowdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Pakistan Slowdown))\n    Political Instability\n      Frequent Regime Changes\n      Governance Deficits\n    Macroeconomic Imbalances\n      Fiscal and Current Account Deficits\n      Dependence on Foreign Debt\n    External Shocks\n      Agricultural Volatility\n      Geopolitical Conflicts\n    Social Impact\n      Re-emergence of Poverty",
+              "what_to_explain": "Examine how political instability, heavy reliance on foreign loans, and agricultural volatility triggered the re-emergence of poverty in Pakistan. What lessons does Pakistan's economic trajectory offer regarding sustainable fiscal management...?",
+              "timing_and_cue": "Step 3 (Example Check): Review key takeaways before chapter conclusion",
+              "easy_analogy": "Like running a household on borrowed credit cards without a stable monthly salary."
+            }
+          ]
         }
       ]
     }

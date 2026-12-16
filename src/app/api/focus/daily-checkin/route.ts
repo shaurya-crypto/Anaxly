@@ -3,7 +3,13 @@ import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { grantDailyStreakTokens } from '@/lib/tokens/serverTokenWallet'
-import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
+import {
+  dailyCheckinCacheStore,
+  invalidateFocusCaches,
+  invalidateUserCheckinCache,
+  invalidateUserProfileCache,
+  invalidateUserWalletCache,
+} from '@/lib/cache/dataCache'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
@@ -148,7 +154,11 @@ export async function GET() {
   } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const state = await buildCheckinState(user.id)
+  const todayIst = toISTDateString()
+  const state = await dailyCheckinCacheStore.getOrSet(
+    `checkin_${user.id}_${todayIst}`,
+    () => buildCheckinState(user.id)
+  )
   return NextResponse.json({ ok: true, ...state }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
@@ -233,7 +243,12 @@ export async function POST(req: Request) {
     tokenGranted = tokenRes.granted
   }
 
+  invalidateUserCheckinCache(user.id)
+  invalidateFocusCaches(user.id)
+  invalidateUserWalletCache(user.id, user.email)
+
   const state = await buildCheckinState(user.id)
+  dailyCheckinCacheStore.set(`checkin_${user.id}_${todayIst}`, state)
   return NextResponse.json({
     ok: true,
     newlyClaimed: fpRes.applied || tokenGranted,

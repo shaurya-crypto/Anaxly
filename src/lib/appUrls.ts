@@ -1,5 +1,11 @@
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '')
-const marketingUrl = (process.env.NEXT_PUBLIC_MARKETING_URL || '').trim().replace(/\/+$/, '')
+export const CANONICAL_MARKETING_ORIGIN = 'https://anaxly.in'
+
+export function stripWwwOrigin(raw: string): string {
+  return raw.trim().replace(/\/+$/, '').replace(/^(https?:\/\/)www\./i, '$1')
+}
+
+const siteUrl = stripWwwOrigin(process.env.NEXT_PUBLIC_SITE_URL || '')
+const marketingUrl = stripWwwOrigin(process.env.NEXT_PUBLIC_MARKETING_URL || '')
 
 /**
  * Resolves app URLs (/login, /onboarding, /dashboard/...) cleanly across local dev

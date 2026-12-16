@@ -1,0 +1,780 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Introductory Microeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Production and Costs",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec203.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-02",
+          "2027-02-03",
+          "2027-02-04",
+          "2027-02-05"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Production Function, Short Run vs Long Run",
+          "TP, AP & MP Relationships & Law of Variable Proportions",
+          "Returns to Scale (IRS, CRS, DRS)",
+          "Short-Run Costs (TFC, TVC, TC, AFC, AVC, SAC, SMC)",
+          "Why SMC Cuts AVC and SAC at Their Minimums",
+          "Long-Run Costs (LRAC & LRMC)"
+        ],
+        "summary_60s": [
+          "Production function q = f(L, K) states the maximum efficient output producible from given inputs. Short run has at least one fixed factor; Long run allows ALL factors to vary (no fixed costs).",
+          "TP = ΣMP; AP_L = TP_L ÷ L; MP_L = ΔTP_L ÷ ΔL. Law of Variable Proportions: as variable input increases with fixed capital, MP first rises then falls; inverse U-shaped MP cuts inverse U-shaped AP from above at AP’s maximum.",
+          "Returns to Scale (long run, scaling all inputs by t > 1): IRS if f(tL, tK) > t·f(L, K); CRS if f(tL, tK) = t·f(L, K); DRS if f(tL, tK) < t·f(L, K).",
+          "Short-Run Totals: TC = TFC + TVC (at q = 0, TVC = 0 and TC = TFC). Short-Run Averages: SAC = AFC + AVC, where AFC = TFC ÷ q (rectangular hyperbola), AVC = TVC ÷ q, SAC = TC ÷ q.",
+          "Short-Run Marginal Cost: SMC = ΔTC ÷ Δq = ΔTVC ÷ Δq; TVC = ΣSMC. U-shaped SMC cuts both U-shaped AVC and U-shaped SAC from below at their respective minimum points.",
+          "Long-Run Costs: U-shaped LRAC falls under IRS, reaches minimum under CRS, and rises under DRS; U-shaped LRMC cuts LRAC from below at minimum LRAC."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the shape of the Average Fixed Cost (AFC) curve, and what does the area of any rectangle under it represent?",
+            "answer": "AFC is a rectangular hyperbola sloping downward from left to right (never touching either axis); the area AFC × q always equals constant Total Fixed Cost (TFC).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m rectangular hyperbola",
+              "0.5m area equals constant TFC"
+            ]
+          },
+          {
+            "question": "At which point does the Short-Run Marginal Cost (SMC) curve intersect the SAC curve, and why?",
+            "answer": "SMC cuts SAC from below at the minimum point of SAC, because when SMC < SAC, SAC falls; when SMC > SAC, SAC rises; therefore SMC = SAC at minimum SAC.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m minimum point of SAC from below",
+              "0.5m reasoning comparing SMC with SAC"
+            ]
+          },
+          {
+            "question": "Can there be any fixed cost in the long run? Give reason.",
+            "answer": "No. In the long run all factors of production are variable (there is no fixed factor), so Total Fixed Cost is zero and TC = TVC.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m No",
+              "0.5m all inputs are variable in long run"
+            ]
+          },
+          {
+            "question": "What is the relationship between Marginal Product (MP) and Average Product (AP) when AP is rising?",
+            "answer": "MP is greater than AP (MP > AP) whenever AP is rising, and MP intersects AP from above at AP’s maximum point.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m MP > AP while AP rises",
+              "0.5m MP cuts AP at maximum"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root Production and Costs\n    Production Function\n      Short Run vs Long Run\n      Isoquant Curves\n      TP AP MP Measures\n    Law of Variable Proportions\n      Stage 1 Increasing MP\n      Stage 2 Diminishing MP\n      Stage 3 Negative MP\n      Returns to Scale IRS CRS DRS\n    Short Run Costs\n      Total Costs TFC TVC TC\n      Unit Costs AFC AVC SAC\n      Marginal Cost SMC\n    Long Run Costs\n      Envelope Curve LRAC\n      Long Run Marginal Cost LRMC"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "3.1 Production Function, 3.2 Short vs Long Run & 3.3 TP, AP, MP",
+          "description": "A production function links input combinations of labour and capital to maximum technologically feasible output. In the short run, holding capital fixed lets us measure Total Product, Average Product, and Marginal Product of variable labour.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Production Function q = f(L, K) & Isoquant Concept",
+            "Short Run (Fixed + Variable Factors) vs Long Run (All Variable)",
+            "Formulas & Relations: TP = ΣMP, AP = TP ÷ L, MP = ΔTP ÷ ΔL",
+            "Computing TP, AP, and MP Schedules from Any Given Column"
+          ],
+          "subtopics": [
+            "3.1 Production Function & Isoquant",
+            "3.2 The Short Run and the Long Run",
+            "3.3 Total Product, Average Product and Marginal Product"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Production Function",
+              "definition": "The technological relationship between physical inputs used and the maximum quantity of output that can be produced by a firm: q = f(L, K).",
+              "si_units": "Physical units"
+            },
+            {
+              "concept": "Short Run vs Long Run",
+              "definition": "Short run is a period in which at least one factor of production remains fixed; long run is a period in which all factors of production can be varied simultaneously.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Defining short run and long run by fixed calendar months/years—NCERT stresses they are defined strictly by whether all inputs can be varied.",
+            "Assigning a numerical value to MP at L = 0—MP is undefined at zero input employment."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 3 Q.22, Q.23 & Q.24",
+              "problem": "Q.22: Given TPL for L = [0, 1, 2, 3, 4, 5] as [0, 15, 35, 50, 40, 48], find APL and MPL. Q.23: Given APL for L = [1, 2, 3, 4, 5, 6] as [2, 3, 4, 4.25, 4, 3.5] with TP₀ = 0, find TPL and MPL. Q.24: Given MPL for L = [1, 2, 3, 4, 5, 6] as [3, 5, 7, 5, 3, 1] with TP₀ = 0, find TPL and APL.",
+              "given": "Three product schedules from Exercise 3.",
+              "formula": "TP_L = L × AP_L = ΣMP_L; AP_L = TP_L ÷ L; MP_L = TP_L − TP_{L−1}",
+              "substitution": "Q.22: AP = TP ÷ L; MP = ΔTP. Q.23: TP = [2, 6, 12, 17, 20, 21]; MP = ΔTP. Q.24: TP = cumulative sum of MP = [3, 8, 15, 20, 23, 24]; AP = TP ÷ L.",
+              "calculation": "Q.22: AP = [−, 15, 17.5, 16.67, 10, 9.6]; MP = [−, 15, 20, 15, −10, 8]. Q.23: TP = [2, 6, 12, 17, 20, 21]; MP = [2, 4, 6, 5, 3, 1]. Q.24: TP = [3, 8, 15, 20, 23, 24]; AP = [3, 4, 5, 5, 4.6, 4].",
+              "finalAnswer": "Q.22: MP = [−, 15, 20, 15, −10, 8]; Q.23: TP = [2, 6, 12, 17, 20, 21], MP = [2, 4, 6, 5, 3, 1]; Q.24: TP = [3, 8, 15, 20, 23, 24], AP = [3, 4, 5, 5, 4.6, 4].",
+              "unit": "units of output",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Completed L, TP, AP, MP schedules for Exercises 22, 23, and 24."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Table 3.1 & Table 3.2 (Production Function & Isoquant q = 50)",
+              "problem": "From Table 3.1, identify all input combinations (L, K) lying on the isoquant q = 50, and verify Table 3.2’s TP, MP, and AP values when Capital is fixed at K = 4 for L = 0 to 6.",
+              "given": "Table 3.1 production matrix; K fixed at 4 units gives TP = [0, 10, 24, 40, 50, 56, 57].",
+              "formula": "Isoquant q = 50: {(L, K) | f(L, K) = 50}; MP_L = TP_L − TP_{L−1}; AP_L = TP_L ÷ L",
+              "substitution": "In Table 3.1, q = 50 occurs at (L = 3, K = 6), (L = 4, K = 4), and (L = 6, K = 3).",
+              "calculation": "For K = 4: MP_L = [−, 10, 14, 16, 10, 6, 1] (rises up to L = 3, then diminishes); AP_L = [−, 10, 12, 13.33, 12.5, 11.2, 9.5] (peaks at L = 3).",
+              "finalAnswer": "Isoquant q = 50 contains (3L, 6K), (4L, 4K), and (6L, 3K); for K = 4, MP peaks at 16 (L = 3) and diminishes thereafter.",
+              "unit": "units of output",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 3.2 showing Labour (0–6), TP, MP_L, and AP_L with K fixed at 4."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How is Total Product obtained from a Marginal Product schedule?",
+            "Why is an isoquant downward-sloping from left to right?",
+            "At L = 1, how do TP₁, AP₁, and MP₁ compare?",
+            "Why does a production function deal only with technologically efficient input combinations?"
+          ],
+          "success_criteria": "Student derives any missing product schedule (TP, AP, MP) and evaluates algebraic production functions.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a roadside chai stall with 1 stove (fixed capital). Adding a second worker lets you brew faster, but crowding 10 workers around 1 stove leads to chaotic spills rather than more tea!",
+            "simple_rule_of_thumb": "In the short run at least one factor is locked; output depends on balancing variable workers with fixed assets.",
+            "board_flow": "Step 1 Visual -> Plot Isoquant & Short-Run Input Split -> Step 2 Core Rule -> Write q = f(L, K) with K bar -> Step 3 Example Check -> Derive MP and AP from a 5-worker chai stall schedule."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Production Function q = f(L, K) & Isoquant Concept",
+              "diagram_title": "Isoquant Curve showing Capital-Labour Combinations",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Isoquant curve graph plotting Labour (L) on x-axis against Capital (K) on y-axis for output level q = 100 units.",
+              "what_to_explain": "Notice how the convex curve shows different combinations of chai machines and workers producing the exact same 100 cups of tea. As you add more workers, you need fewer machines to maintain the same total production. If capital is fixed at K = 4, where does the short-run line intersect this isoquant?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor physical factor combinations.",
+              "easy_analogy": "Using either 1 big automatic tea machine with 2 workers OR 4 manual stoves with 8 workers to make 100 cups.",
+              "interactive_math_formula": "q = f(L, K) = L^{0.5} \\cdot K^{0.5}",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      4
+                    ],
+                    "to": [
+                      10,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "Isoquant curve economic diagram capital labor substitution",
+              "search_video_query": "Isoquant curve production function microeconomics explanation"
+            },
+            {
+              "concept_title": "Short Run (Fixed + Variable Factors) vs Long Run (All Variable)",
+              "diagram_title": "Short Run vs Long Run Distinction Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Feature | Short Run | Long Run |\n|---|---|---|\n| Fixed Factors | At least one input (e.g., Land/Building) is constant | No fixed inputs; all factors are variable |\n| Output Expansion | Extended by adding variable inputs only (e.g., Labour) | Extended by scaling all inputs proportionately |\n| Cost Division | Split into Fixed Costs (TFC) and Variable Costs (TVC) | All costs are Variable Costs (TC = TVC) |\n| Law Applicable | Law of Variable Proportions | Law of Returns to Scale |",
+              "what_to_explain": "This table contrasts the constraints of operating today versus planning expansion over years. In the short run, your shop size is fixed so you only hire extra staff, whereas in the long run you can buy the adjacent building too. Can a firm change its building size in the short run?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal after defining production function inputs.",
+              "easy_analogy": "Short run is adding extra cooks in a rented kitchen; long run is building a brand new multi-story restaurant.",
+              "mermaid_kind": "none",
+              "search_image_query": "short run vs long run microeconomics comparison table",
+              "search_video_query": "short run and long run production economics simple"
+            },
+            {
+              "concept_title": "Formulas & Relations: TP = ΣMP, AP = TP ÷ L, MP = ΔTP ÷ ΔL",
+              "diagram_title": "Interrelations Among Production Aggregates",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  MP[\"Marginal Product (MP = ΔTP / ΔL)\"] -->|\"Summation (ΣMP)\"| TP[\"Total Product (TP)\"]\n  TP -->|\"Divided by L (TP / L)\"| AP[\"Average Product (AP)\"]\n  AP -->|\"When MP > AP\"| APRise[\"AP Rises\"]\n  AP -->|\"When MP = AP\"| APMax[\"AP Maximum\"]\n  AP -->|\"When MP < AP\"| APFall[\"AP Falls\"]",
+              "what_to_explain": "Look at how Marginal Product drives both Total Product through accumulation and Average Product through direction. When the extra worker brews more than the average, the overall average goes up! What happens to Average Product when Marginal Product equals Average Product?",
+              "timing_and_cue": "Step 2 (Core Rule): Display while writing mathematical derivations on the board.",
+              "easy_analogy": "If your latest cricket innings score (MP) is higher than your batting average (AP), your batting average increases.",
+              "mermaid_kind": "flowchart LR",
+              "search_image_query": "TP AP MP relationship flowchart economics",
+              "search_video_query": "TP AP MP mathematical relation microeconomics"
+            },
+            {
+              "concept_title": "Computing TP, AP, and MP Schedules from Any Given Column",
+              "diagram_title": "Production Schedule Calculation Worksheet",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Labour (L) | Total Product (TP) | Average Product (AP = TP/L) | Marginal Product (MP = ΔTP/ΔL) |\n|---|---|---|---|\n| 0 | 0 | - | - |\n| 1 | 10 | 10.0 | 10 |\n| 2 | 24 | 12.0 | 14 |\n| 3 | 36 | 12.0 | 12 |\n| 4 | 40 | 10.0 | 4 |\n| 5 | 40 | 8.0 | 0 |\n| 6 | 36 | 6.0 | -4 |",
+              "what_to_explain": "Observe how MP reaches its peak at worker 2 (14), AP reaches its peak at workers 2 and 3 (12), and TP reaches its peak at worker 5 (40). Notice that when MP is negative at worker 6, TP begins to decline. What is the value of MP when TP is at its absolute maximum?",
+              "timing_and_cue": "Step 3 (Example Check): Practice numerical computation live with students.",
+              "easy_analogy": "Tracking marks scored per extra study hour on a test revision schedule.",
+              "mermaid_kind": "none",
+              "search_image_query": "TP AP MP numerical schedule table economics",
+              "search_video_query": "how to compute TP AP MP schedule microeconomics"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "3.4 Law of Variable Proportions, 3.5 Shapes of TP, AP, MP & 3.6 Returns to Scale",
+          "description": "In the short run, adding variable labour to fixed land initially improves factor proportions so MP rises, but eventually crowds the fixed factor so MP falls (Law of Variable Proportions). In the long run, scaling all inputs together yields Increasing, Constant, or Decreasing Returns to Scale.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Law of Diminishing Marginal Product / Law of Variable Proportions",
+            "Geometric Shapes of TP, AP, and MP (MP Cuts AP at Max AP)",
+            "Returns to Scale: IRS, CRS, and DRS",
+            "Cobb-Douglas Production Function Exponent Rule (α + β)"
+          ],
+          "subtopics": [
+            "3.4 The Law of Diminishing Marginal Product and the Law of Variable Proportions",
+            "3.5 Shapes of Total Product, Marginal Product and Average Product Curves",
+            "3.6 Returns to Scale & Cobb-Douglas Production Function"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Law of Variable Proportions",
+              "definition": "The marginal product of a variable factor input initially rises with its employment level as factor proportions improve, and after reaching a certain level of employment, starts falling as the fixed factor becomes overcrowded.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Returns to Scale (IRS, CRS, DRS)",
+              "definition": "When all inputs are scaled by t > 1 in the long run: CRS holds if output rises by t times; IRS holds if output rises by more than t times; DRS holds if output rises by less than t times.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Returns to a Factor (short run, only one input varies) with Returns to Scale (long run, all inputs vary in the same proportion).",
+            "Thinking AP starts falling at the exact moment MP starts falling—AP keeps rising as long as MP > AP, and falls only after MP drops below AP."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.28, Q.29 & Q.30 (Production Functions & Returns to Scale)",
+              "problem": "Q.28: Let Q = 5√L × √K (i.e., Q = 5 L⁰·⁵ K⁰·⁵). Find max output with L = 100, K = 100, and identify its returns to scale. Q.29: Let Q = 2L²K². Find max output with (a) L = 5, K = 2 and (b) L = 0, K = 10. Q.30: Find max output for L = 0, K = 10 when Q = 5L + 2K.",
+              "given": "Q.28: L = 100, K = 100, α = 0.5, β = 0.5. Q.29: Q = 2L²K². Q.30: Q = 5L + 2K, L = 0, K = 10.",
+              "formula": "Cobb-Douglas Returns to Scale: check α + β vs 1; Linear additive production function Q = aL + bK",
+              "substitution": "Q.28: Q = 5 × √100 × √100; α + β = 0.5 + 0.5 = 1. Q.29: (a) Q = 2 × (5)² × (2)²; (b) Q = 2 × (0)² × (10)². Q.30: Q = 5(0) + 2(10).",
+              "calculation": "Q.28: Q = 5 × 10 × 10 = 500 units; since α + β = 1, it satisfies Constant Returns to Scale (CRS). Q.29: (a) Q = 2 × 25 × 4 = 200 units; (b) Q = 2 × 0 × 100 = 0 units. Q.30: Q = 0 + 20 = 20 units.",
+              "finalAnswer": "Q.28: 500 units (Constant Returns to Scale); Q.29: (a) 200 units, (b) 0 units; Q.30: 20 units.",
+              "unit": "units of output",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Inverse U-shaped MP and AP curves (Fig. 3.2) showing MP cutting AP from above at maximum point P."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does MP initially rise and later fall when extra workers are hired on a fixed 4-hectare farm?",
+            "Prove why the MP curve must cut the AP curve from above at the maximum point of AP.",
+            "If α + β = 1.3 in a Cobb-Douglas production function, which returns to scale hold?",
+            "What happens to TP when MP = 0, and when MP becomes negative?"
+          ],
+          "success_criteria": "Student explains the Law of Variable Proportions, sketches TP/AP/MP curves, and identifies IRS, CRS, and DRS.",
+          "easy_intuition": {
+            "everyday_hook": "Adding 1 chef to a small pizza oven speeds up baking, but adding 10 chefs causes them to bump elbows and burn pizzas. The initial boost turns into overcrowding because the oven size didn't change!",
+            "simple_rule_of_thumb": "As variable input grows against a fixed input, MP first rises, then falls, and eventually turns negative.",
+            "board_flow": "Step 1 Visual -> Sketch inverse U-shaped MP and AP curves cutting at max AP -> Step 2 Core Rule -> State the 3 stages of Law of Variable Proportions -> Step 3 Example Check -> Identify rational stage of production."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Law of Diminishing Marginal Product / Law of Variable Proportions",
+              "diagram_title": "Three Stages of Law of Variable Proportions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Stage1\n  Stage1: Stage I - Increasing Returns\n  Stage1: MP rises and reaches max; TP increases at increasing rate\n  Stage1 --> Stage2\n  Stage2: Stage II - Diminishing Returns\n  Stage2: MP falls but positive; TP increases at decreasing rate to max\n  Stage2 --> Stage3\n  Stage3: Stage III - Negative Returns\n  Stage3: MP turns negative; TP starts falling\n  Stage2 --> RationalZone: Producer operates here!",
+              "what_to_explain": "This state diagram maps the three distinct operational phases of a firm with fixed land or equipment. Stage I is underutilization, Stage II is optimal rational production, and Stage III is severe overcrowding. In which stage should a rational Indian manufacturer operate?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present state transitions before plotting detailed curves.",
+              "easy_analogy": "1 person farming a hectare is lonely, 4 is efficient teamwork, 20 is trampling the crops.",
+              "mermaid_kind": "stateDiagram-v2",
+              "search_image_query": "law of variable proportions 3 stages diagram",
+              "search_video_query": "law of variable proportions three stages microeconomics"
+            },
+            {
+              "concept_title": "Geometric Shapes of TP, AP, and MP (MP Cuts AP at Max AP)",
+              "diagram_title": "Curves of Total, Average, and Marginal Product",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plotting Average Product AP and Marginal Product MP against Labour input L.",
+              "what_to_explain": "Notice how the green MP curve rises faster, reaches its peak earlier, and then cuts the blue AP curve precisely at its peak point (x = 3, y = 12). When MP is above AP, AP is pulled upward; when MP falls below AP, AP goes downward. Where does the MP curve intersect the horizontal axis?",
+              "timing_and_cue": "Step 2 (Mechanism): Draw live on board during curve relationship demonstration.",
+              "easy_analogy": "A star bowler's match performance pulling their career bowling average up or down.",
+              "interactive_math_formula": "AP = -x^2 + 6x, \\quad MP = -3x^2 + 12x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  -5,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      12
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "TP AP MP curves geometry graph microeconomics",
+              "search_video_query": "shapes of TP AP MP curves law of variable proportions"
+            },
+            {
+              "concept_title": "Returns to Scale: IRS, CRS, and DRS",
+              "diagram_title": "Long-Run Scale Expansion Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Returns to Scale\n    Increasing Returns IRS\n      Inputs doubled x2\n      Output more than doubled x2 point 5\n      Economies of Scale\n    Constant Returns CRS\n      Inputs doubled x2\n      Output exactly doubled x2\n      Linear Homogeneous\n    Decreasing Returns DRS\n      Inputs doubled x2\n      Output less than doubled x1 point 5\n      Diseconomies of Scale",
+              "what_to_explain": "In the long run, scaling up all factors simultaneously yields three potential responses. Doubling both factory size and workforce can result in more than double output due to specialization benefits. What happens to output under Constant Returns to Scale when inputs are tripled?",
+              "timing_and_cue": "Step 2 (Mechanism): Introduce when moving from short-run variable inputs to long-run full scale.",
+              "easy_analogy": "Doubling all ingredients and ovens in a bakery yields 2.5x cakes (IRS), 2x cakes (CRS), or 1.5x burnt cakes (DRS).",
+              "mermaid_kind": "mindmap",
+              "search_image_query": "Returns to scale IRS CRS DRS mindmap diagram",
+              "search_video_query": "returns to scale long run economics explained"
+            },
+            {
+              "concept_title": "Cobb-Douglas Production Function Exponent Rule (α + β)",
+              "diagram_title": "Cobb-Douglas Degree of Homogeneity Rule Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Exponent Sum (α + β) | Type of Returns to Scale | Mathematical Condition | Real-World Example |\n|---|---|---|---|\n| α + β > 1 | Increasing Returns to Scale (IRS) | f(tL, tK) > t · f(L, K) | Automated car assembly factory |\n| α + β = 1 | Constant Returns to Scale (CRS) | f(tL, tK) = t · f(L, K) | Standardized handloom weaving unit |\n| α + β < 1 | Decreasing Returns to Scale (DRS) | f(tL, tK) < t · f(L, K) | Over-expanded bureaucracy management |",
+              "what_to_explain": "In the Cobb-Douglas equation q = A · L^α · K^β, simply add the powers α and β to identify long-run returns. If α = 0.6 and β = 0.5, their sum is 1.1, which indicates Increasing Returns to Scale. What type of returns to scale do we get if α = 0.4 and β = 0.5?",
+              "timing_and_cue": "Step 3 (Example Check): Highlight for quick competitive examination numeric checks.",
+              "easy_analogy": "Adding the percentage contributions of two business partners to check if synergy exceeds 100%.",
+              "mermaid_kind": "none",
+              "search_image_query": "cobb douglas production function returns to scale table",
+              "search_video_query": "cobb douglas exponents alpha beta returns to scale"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "3.7.1 Short-Run Costs (TFC, TVC, TC, AFC, AVC, SAC, SMC)",
+          "description": "Short-run costs split into output-invariant Total Fixed Cost and output-dependent Total Variable Cost. Unit cost curves (AVC, SAC, SMC) are U-shaped because of the Law of Variable Proportions, with SMC intersecting both AVC and SAC at their minimum points.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "TC = TFC + TVC & SAC = AFC + AVC",
+            "AFC as a Rectangular Hyperbola (AFC × q = TFC)",
+            "SMC = ΔTC ÷ Δq = ΔTVC ÷ Δq & TVC = ΣSMC",
+            "Why SMC Cuts AVC and SAC From Below at Their Minimums"
+          ],
+          "subtopics": [
+            "3.7 Costs & Cost Function",
+            "3.7.1 Short Run Costs",
+            "Shapes of the Short Run Cost Curves"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "TFC, TVC, and TC",
+              "definition": "Total Fixed Cost (TFC) is cost incurred on fixed inputs independent of output; Total Variable Cost (TVC) is cost incurred on variable inputs varying with output; Total Cost TC = TFC + TVC.",
+              "si_units": "₹"
+            },
+            {
+              "concept": "Short-Run Marginal Cost (SMC)",
+              "definition": "The change in total cost (or total variable cost) per unit of change in output: SMC = ΔTC ÷ Δq = ΔTVC ÷ Δq.",
+              "si_units": "₹ per unit"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking SAC and AVC reach their minimum at the same output level—minimum SAC lies to the RIGHT of minimum AVC because AFC continues falling even after AVC starts rising!",
+            "Thinking TC = 0 when output q = 0 in the short run—at q = 0, TVC = 0, so TC = TFC > 0."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 3 Q.25 & Q.26",
+              "problem": "Q.25: Given TC for q = [0, 1, 2, 3, 4, 5, 6] as [10, 30, 45, 55, 70, 90, 120], find TFC, TVC, AFC, AVC, SAC, and SMC. Q.26: Given TC for q = [1, 2, 3, 4, 5, 6] as [50, 65, 75, 95, 130, 185] and AFC at q = 4 is ₹5, find TFC, TVC, AFC, AVC, SAC, and SMC.",
+              "given": "Q.25: At q = 0, TC = 10 → TFC = 10. Q.26: At q = 4, AFC = 5 → TFC = 4 × 5 = 20.",
+              "formula": "TVC = TC − TFC; AFC = TFC ÷ q; AVC = TVC ÷ q; SAC = TC ÷ q; SMC = TC_q − TC_{q−1}",
+              "substitution": "Q.25: TFC = 10 for all q; TVC = [0, 20, 35, 45, 60, 80, 110]. Q.26: TFC = 20 for all q; TVC = [30, 45, 55, 75, 110, 165].",
+              "calculation": "Q.25: AFC = [−, 10, 5, 3.33, 2.5, 2, 1.67]; AVC = [−, 20, 17.5, 15, 15, 16, 18.33]; SAC = [−, 30, 22.5, 18.33, 17.5, 18, 20]; SMC = [−, 20, 15, 10, 15, 20, 30]. Q.26: AFC = [20, 10, 6.67, 5, 4, 3.33]; AVC = [30, 22.5, 18.33, 18.75, 22, 27.5]; SAC = [50, 32.5, 25, 23.75, 26, 30.83]; SMC = [30, 15, 10, 20, 35, 55].",
+              "finalAnswer": "Q.25: TFC = ₹10, SMC = [−, 20, 15, 10, 15, 20, 30]; Q.26: TFC = ₹20, SMC = [30, 15, 10, 20, 35, 55].",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Complete 7-column short-run cost schedule (q, TFC, TVC, TC, AFC, AVC, SAC, SMC) for Exercises 25 and 26."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.27 (Deriving Cost Schedules from SMC and TFC)",
+              "problem": "A firm’s SMC schedule for q = [1, 2, 3, 4, 5, 6] is [500, 300, 200, 300, 500, 800] and Total Fixed Cost is ₹100. Find the TVC, TC, AVC, and SAC schedules of the firm.",
+              "given": "TFC = ₹100; SMC = [500, 300, 200, 300, 500, 800] for q = 1 to 6.",
+              "formula": "TVC(q) = ΣSMC up to q; TC(q) = TFC + TVC(q); AVC(q) = TVC(q) ÷ q; SAC(q) = TC(q) ÷ q",
+              "substitution": "TVC = [500, 500 + 300, 800 + 200, 1000 + 300, 1300 + 500, 1800 + 800].",
+              "calculation": "TVC = [500, 800, 1000, 1300, 1800, 2600]; TC = [600, 900, 1100, 1400, 1900, 2700]; AVC = [500, 400, 333.33, 325, 360, 433.33]; SAC = [600, 450, 366.67, 350, 380, 450].",
+              "finalAnswer": "TVC = [500, 800, 1000, 1300, 1800, 2600]; TC = [600, 900, 1100, 1400, 1900, 2700]; AVC = [500, 400, 333.33, 325, 360, 433.33]; SAC = [600, 450, 366.67, 350, 380, 450].",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table showing q (1–6), SMC, TVC, TFC, TC, AVC, and SAC with minimum AVC at q = 4 and minimum SAC at q = 4."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is the vertical distance between the TC and TVC curves constant at every output level?",
+            "Why is the SMC curve U-shaped in the short run?",
+            "Why can SAC and AVC curves never touch each other?",
+            "Explain geometrically how AFC at q₀ is measured as tan θ from the TFC curve (Fig. 3.5)."
+          ],
+          "success_criteria": "Student computes all seven short-run cost schedules and explains the geometric relationships among AFC, AVC, SAC, and SMC.",
+          "easy_intuition": {
+            "everyday_hook": "Whether a kirana shop sells 0 items or 500 items in a day, the shop rent remains fixed at ₹10,000. But the cost of paper bags and electricity rises directly with every sale!",
+            "simple_rule_of_thumb": "TC = TFC + TVC; unit cost curves (SAC, AVC, SMC) are U-shaped due to the Law of Variable Proportions.",
+            "board_flow": "Step 1 Visual -> Render TFC, TVC, TC curves -> Step 2 Core Rule -> Write unit cost formulas SAC = AFC + AVC -> Step 3 Example Check -> Verify SMC cuts AVC and SAC at their lowest points."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "TC = TFC + TVC & SAC = AFC + AVC",
+              "diagram_title": "Short-Run Total Cost Curves",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Graph showing horizontal TFC line, upward sloping TVC curve starting at origin, and parallel TC curve shifted up by TFC.",
+              "what_to_explain": "Notice how the green TFC line stays horizontal at ₹12 regardless of output level. The red TVC curve starts at origin 0 and curves upward, while the blue TC curve maintains an exact vertical distance of TFC above TVC. What is the value of Total Variable Cost when output q = 0?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display initial short-run total cost curves.",
+              "easy_analogy": "Monthly mobile bill: Fixed rent plan (TFC) plus extra data usage add-ons (TVC).",
+              "interactive_math_formula": "TFC = 12, \\quad TVC = x^2, \\quad TC = 12 + x^2",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  35
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      12
+                    ],
+                    "to": [
+                      5,
+                      12
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "TC TFC TVC curves short run economics graph",
+              "search_video_query": "total fixed cost total variable cost total cost graph microeconomics"
+            },
+            {
+              "concept_title": "AFC as a Rectangular Hyperbola (AFC × q = TFC)",
+              "diagram_title": "Average Fixed Cost Curve Geometry",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Graph plotting AFC = 20/x as a downward sloping rectangular hyperbola.",
+              "what_to_explain": "As output q expands, the fixed cost of ₹20 gets spread over more units, causing AFC to drop continuously toward the axis without touching it. The area of any rectangle formed under this curve (AFC × q) always equals Total Fixed Cost TFC (20). Can the AFC curve ever touch the horizontal axis?",
+              "timing_and_cue": "Step 2 (Mechanism): Illustrate during average cost derivations.",
+              "easy_analogy": "Splitting a fixed ₹1,000 auto-rickshaw fare among more friends lowers cost per person.",
+              "interactive_math_formula": "AFC = \\frac{TFC}{q} = \\frac{20}{x}",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  20
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "AFC rectangular hyperbola microeconomics cost curve",
+              "search_video_query": "why AFC is rectangular hyperbola microeconomics"
+            },
+            {
+              "concept_title": "SMC = ΔTC ÷ Δq = ΔTVC ÷ Δq & TVC = ΣSMC",
+              "diagram_title": "Marginal Cost vs Total Variable Cost Derivation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Output (q) | TFC (₹) | TVC (₹) | TC (₹) | SMC (ΔTC/Δq) | Area under SMC (ΣSMC) |\n|---|---|---|---|---|---|\n| 0 | 50 | 0 | 50 | - | 0 |\n| 1 | 50 | 30 | 80 | 30 | 30 |\n| 2 | 50 | 50 | 100 | 20 | 50 |\n| 3 | 50 | 75 | 125 | 25 | 75 |\n| 4 | 50 | 110 | 160 | 35 | 110 |",
+              "what_to_explain": "Notice that Marginal Cost (SMC) depends purely on changes in Total Variable Cost, because TFC does not change with output. Summing SMC from unit 1 to 4 gives 30 + 20 + 25 + 35 = 110, which matches TVC at unit 4. Why does fixed cost drop out when calculating Marginal Cost?",
+              "timing_and_cue": "Step 2 (Mechanism): Derive tabular relation between marginal and variable costs.",
+              "easy_analogy": "The cost of fuel for one extra kilometer driven on a delivery route.",
+              "mermaid_kind": "none",
+              "search_image_query": "SMC TVC mathematical table economics",
+              "search_video_query": "marginal cost calculation from total variable cost"
+            },
+            {
+              "concept_title": "Why SMC Cuts AVC and SAC From Below at Their Minimums",
+              "diagram_title": "Short-Run Unit Cost Curves (SMC, AVC, SAC)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot showing U-shaped AVC and SAC curves intersected from below at their minimum points by the steep U-shaped SMC curve.",
+              "what_to_explain": "Observe how the red SMC curve lies below AVC and SAC while they are falling, pulls them upward once it rises above them, and cuts AVC at x = 3 and SAC at x = 4 at their lowest points. What happens to SAC when SMC is equal to SAC?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude short-run cost module with this summary diagram.",
+              "easy_analogy": "If your score in today's exam (SMC) is lower than your term average (SAC), your average falls; if higher, your average rises.",
+              "interactive_math_formula": "AVC = x^2 - 6x + 15, \\quad SMC = 3x^2 - 12x + 15",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  20
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      6
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "SMC cuts AVC SAC at minimum point graph economics",
+              "search_video_query": "why SMC cuts SAC and AVC at minimum points"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "3.7.2 Long-Run Costs (LRAC and LRMC)",
+          "description": "In the long run, every factor of production is variable so there are no fixed costs and total cost coincides with total variable cost. Returns to scale govern the U-shape of LRAC, while LRMC cuts LRAC from below at its minimum point.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Absence of Fixed Costs in the Long Run (TC = TVC)",
+            "How IRS, CRS, and DRS Shape the U-Shaped LRAC Curve",
+            "Relationship Between LRMC and LRAC (LRMC Cuts LRAC at Minimum)"
+          ],
+          "subtopics": [
+            "3.7.2 Long Run Costs",
+            "Shapes of the Long Run Cost Curves"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Long-Run Average Cost (LRAC) & Long-Run Marginal Cost (LRMC)",
+              "definition": "LRAC = TC ÷ q (with all inputs variable); LRMC = TC_q − TC_{q−1}. Both curves are U-shaped, with LRMC intersecting LRAC from below at minimum LRAC.",
+              "si_units": "₹ per unit"
+            }
+          ],
+          "common_misconceptions": [
+            "Explaining the U-shape of LRAC via the Law of Variable Proportions—LRAC’s U-shape is driven by Returns to Scale (IRS initially, CRS at minimum, DRS later), NOT fixed-factor crowding!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 3 Q.15 & Q.21",
+              "problem": "Q.15: Can there be some fixed cost in the long run? If not, why? Q.21: What do the long run marginal cost and average cost curves look like, and why?",
+              "given": "NCERT Section 3.7.2 long-run cost theory.",
+              "formula": "LRAC = TC ÷ q; LRMC = ΔTC ÷ Δq",
+              "substitution": "In the long run, all factors of production are variable; there is no fixed factor, hence TFC = 0.",
+              "calculation": "Step 1: Under IRS, doubling output requires less than double inputs → LRAC falls. Step 2: Under CRS, output and cost rise in equal proportion → LRAC reaches minimum. Step 3: Under DRS, doubling output requires more than double inputs → LRAC rises. Step 4: LRMC < LRAC when LRAC falls and LRMC > LRAC when LRAC rises, cutting LRAC at its minimum.",
+              "finalAnswer": "No fixed cost exists in the long run because all inputs are variable; both LRAC and LRMC are U-shaped due to IRS, CRS, and DRS, with LRMC cutting LRAC from below at minimum LRAC.",
+              "unit": "Conceptual explanation",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "U-shaped LRAC and LRMC curves intersecting at minimum point M(q₁) with IRS on left and DRS on right."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Contrast the cause of the U-shape of SAC with the cause of the U-shape of LRAC.",
+            "What does the sum of LRMC up to output q₁ equal?",
+            "Which returns to scale operate at the exact minimum point of the LRAC curve?",
+            "Why do LRMC and LRAC start at the same value for the first unit of discrete output?"
+          ],
+          "success_criteria": "Student explains why fixed costs vanish in the long run and links IRS/CRS/DRS to LRAC and LRMC.",
+          "easy_intuition": {
+            "everyday_hook": "When planning a new factory 5 years in advance, you aren't stuck with any fixed land or equipment contract. You can select the optimal scale for your planned production target!",
+            "simple_rule_of_thumb": "In the long run all costs are variable; the LRAC curve envelopes multiple short-run SAC curves.",
+            "board_flow": "Step 1 Visual -> Sketch Envelope LRAC curve wrapping short-run SAC curves -> Step 2 Core Rule -> Define LRMC intersecting LRAC at min point -> Step 3 Example Check -> Explain economies vs diseconomies of scale."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Absence of Fixed Costs in the Long Run (TC = TVC)",
+              "diagram_title": "Short-Run vs Long-Run Cost Structure Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | Short-Run Cost Structure | Long-Run Cost Structure |\n|---|---|---|\n| Fixed Costs (TFC) | Positive constant (TFC > 0) | Zero (TFC = 0) |\n| Total Cost Formula | TC = TFC + TVC | LTC = LVC |\n| Average Cost Components | SAC = AFC + AVC | LRAC = LTC / q |\n| Choice Flexibility | Plant capacity is fixed | Entrepreneur selects optimal SAC plant size |",
+              "what_to_explain": "In the long run, commitments like factory leases or machinery loans expire, converting fixed expenses into adaptable choices. Because there are no fixed overheads, Total Long-Run Cost LTC is equal to Long-Run Variable Cost LVC. What is the value of Average Fixed Cost in the long run?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table before demonstrating envelope curves.",
+              "easy_analogy": "Daily car rental with fixed base fare vs renting an entire flexible fleet for a long-term contract.",
+              "mermaid_kind": "none",
+              "search_image_query": "long run total cost no fixed cost table microeconomics",
+              "search_video_query": "why no fixed costs in long run economics"
+            },
+            {
+              "concept_title": "How IRS, CRS, and DRS Shape the U-Shaped LRAC Curve",
+              "diagram_title": "LRAC Envelope Curve built from multiple SAC curves",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_svg",
+              "what_to_make": "Detailed microeconomics textbook vector illustration showing a smooth U-shaped Long Run Average Cost (LRAC) envelope curve tangent to three distinct short-run SAC curves (SAC1, SAC2, SAC3). Label the falling segment 'Increasing Returns to Scale (IRS)', the flat minimum point 'Constant Returns to Scale (CRS)', and the rising segment 'Decreasing Returns to Scale (DRS)' with clean arrows and color-coded curves.",
+              "what_to_explain": "Notice how the smooth outer envelope curve tangent to SAC1, SAC2, and SAC3 forms the LRAC. The downward slope reflects IRS economies of scale, the bottom point reflects CRS, and the upward slope shows DRS. At what point does LRAC touch SAC2?",
+              "timing_and_cue": "Step 2 (Mechanism): Render when explaining plant size choices over long horizons.",
+              "easy_analogy": "A customized tailored suit crafted by combining individual fabric patches for every size.",
+              "mermaid_kind": "none",
+              "search_image_query": "LRAC envelope curve SAC curves returns to scale diagram",
+              "search_video_query": "LRAC envelope curve derivation economies of scale"
+            },
+            {
+              "concept_title": "Relationship Between LRMC and LRAC (LRMC Cuts LRAC at Minimum)",
+              "diagram_title": "Long-Run Marginal and Average Cost Equilibrium",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Graph plotting U-shaped LRAC curve and LRMC curve cutting LRAC at its absolute minimum point.",
+              "what_to_explain": "Just like in the short run, the long-run marginal cost curve LRMC stays below LRAC while LRAC is falling, and cuts LRAC precisely at its minimum point (x = 3, y = 4). To the right of this minimum, LRMC rises above LRAC, driving average costs up. What scale condition occurs where LRMC equals LRAC?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude the long-run cost module with this graph.",
+              "easy_analogy": "Adding a new branch store whose marginal operating cost pulls down or pushes up the company-wide average cost.",
+              "interactive_math_formula": "LRAC = 0.5x^2 - 3x + 8.5, \\quad LRMC = 1.5x^2 - 6x + 8.5",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  6
+                ],
+                "range": [
+                  0,
+                  12
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "none",
+              "search_image_query": "LRMC cuts LRAC at minimum point graph microeconomics",
+              "search_video_query": "relationship between LRMC and LRAC microeconomics"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

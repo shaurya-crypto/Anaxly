@@ -211,17 +211,21 @@ function collectAssetItems() {
     walk(path.join(publicDir, folder))
   }
 
-  // Also include onboarding audio WAVs in public root
+  // Also include onboarding audio WAVs and root landing/brand media in public/
+  const rootFiles = ['demo.mp4', 'demo-poster.jpg', 'anaxly-logo.png', 'intro-480.mp4', 'intro-720.mp4']
   if (fs.existsSync(publicDir)) {
     for (const entry of fs.readdirSync(publicDir, { withFileTypes: true })) {
-      if (entry.isFile() && entry.name.toLowerCase().endsWith('.wav')) {
+      if (
+        entry.isFile() &&
+        (entry.name.toLowerCase().endsWith('.wav') || rootFiles.includes(entry.name))
+      ) {
         const full = path.join(publicDir, entry.name)
         items.push({
           objectKey: entry.name,
           fullPath: full,
           filename: entry.name,
           size: fs.statSync(full).size,
-          contentType: 'audio/wav',
+          contentType: getMimeType(full),
           disposition: null,
         })
       }

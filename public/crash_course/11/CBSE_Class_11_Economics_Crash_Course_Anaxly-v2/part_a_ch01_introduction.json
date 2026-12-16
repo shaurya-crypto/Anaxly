@@ -1,0 +1,463 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "Introduction",
+      "session_count": 2,
+      "ncert_pdf_filename": "kest101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Scarcity and Choice",
+          "Consumption, Production and Distribution",
+          "Quantitative vs Qualitative Data",
+          "Functions of Statistics in Economics",
+          "Limitations of Statistics"
+        ],
+        "summary_60s": [
+          "Economics is ‘the study of man in the ordinary business of life’ (Alfred Marshall), arising because human wants are unlimited while resources are scarce with alternative uses.",
+          "Three core economic activities: Consumption (buying goods to satisfy wants), Production (manufacturing goods or rendering services for income), and Distribution (dividing national income into wages, rent, interest, and profit).",
+          "Statistics deals primarily with quantitative numerical data and also analyses qualitative attributes (gender, literacy, skill) once classified or ranked.",
+          "Statistics condenses mass data into summary measures, finds and verifies economic relationships, predicts future trends, and supports policy formulation.",
+          "Statistical methods are no substitute for common sense; averages can mislead without context (e.g., crossing a river of average depth 4 feet when the centre is 8 feet deep)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Mark True or False with reason: ‘Statistics can only deal with quantitative data.’",
+            "answer": "False. Statistics primarily analyses quantitative data, but qualitative attributes (such as literacy, gender, or skill level) can also be studied statistically after classification or ranking.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m False",
+              "0.5m explanation of qualitative classification or ranking"
+            ]
+          },
+          {
+            "question": "Mark True or False with reason: ‘Statistics solves economic problems.’",
+            "answer": "False. Statistics does not directly solve economic problems; it helps economists analyse their causes and formulate appropriate policies to solve them.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m False",
+              "0.5m clarifies role in analysis and policy formulation"
+            ]
+          },
+          {
+            "question": "Assertion (A): Scarcity is the root of all economic problems. Reason (R): Resources are unlimited relative to human wants.",
+            "answer": "Assertion (A) is True, and Reason (R) is False because resources are scarce (limited) relative to unlimited wants.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m A True, R False",
+              "0.5m stating resources are scarce"
+            ]
+          },
+          {
+            "question": "Define ‘Distribution’ as one of the three conventional divisions of Economics.",
+            "answer": "Distribution is the division of national income (or GDP) among the factors of production in the form of wages (and salaries), rent, interest, and profit.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m division of national income",
+              "0.5m naming wages, rent, interest, and profit"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Economics Intro))\n    Why Economics\n      Alfred Marshall\n      Scarcity\n      Core Activities\n    Statistics in Economics\n      Plural Sense\n      Singular Sense\n      Functions\n      Limitations"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1. Why Economics?",
+          "description": "Every individual participates in the ordinary business of life as a consumer, producer, seller, employee, or employer. Because wants are unlimited while resources are scarce with alternative uses, individuals and societies must make rational choices.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Alfred Marshall’s Definition of Economics",
+            "Scarcity and Alternative Uses of Resources",
+            "Economic vs Non-Economic Activities",
+            "Consumption, Production, and Distribution"
+          ],
+          "subtopics": [
+            "Why Economics?",
+            "We cannot get something for nothing",
+            "Consumption, Production and Distribution"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Economics",
+              "definition": "The study of how people and society choose to employ scarce resources that could have alternative uses in order to produce various commodities that satisfy their wants and to distribute them for consumption among various persons and groups in society.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Scarcity",
+              "definition": "The fundamental condition where resources available to satisfy human wants are limited in supply relative to unlimited wants and possess alternative uses.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Consumption, Production & Distribution",
+              "definition": "Consumption is the purchase of goods by consumers to satisfy wants; Production is the manufacture of goods or provision of services for the market; Distribution is the division of national income into wages, rent, interest, and profit.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing unpaid domestic work (non-economic activity) with paid market services (economic activity undertaken for monetary gain).",
+            "Defining Economics merely as earning money rather than allocating scarce resources among competing uses."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.4",
+              "problem": "‘You have unlimited wants and limited resources to satisfy them.’ Explain this statement by giving two examples.",
+              "given": "Concept of unlimited human wants versus scarce resources having alternative uses.",
+              "formula": "Economic Problem of Choice = Unlimited Wants + Limited Resources + Alternative Uses",
+              "substitution": "Example 1: A student has ₹500 pocket money and wants textbooks, sports shoes, and movie tickets. Example 2: A farmer has 2 hectares of agricultural land that can grow either wheat (food crop) or cotton (cash crop).",
+              "calculation": "Step 1: Identify the limited resource (₹500; 2 hectares). Step 2: List competing wants or alternative uses. Step 3: Show that fulfilling one want requires sacrificing another, creating the problem of choice.",
+              "finalAnswer": "Limited money or land cannot satisfy all competing wants simultaneously, forcing rational prioritisation and choice.",
+              "unit": "Conceptual illustration",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Unlimited Wants + Scarce Resources (Alternative Uses) → Problem of Choice → Three Pillars (Consumption, Production, Distribution)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.2 & Q.5",
+              "problem": "Q.2: Make a list of activities in a bus stand or a market place. How many of them are economic activities? Q.5: How will you choose the wants to be satisfied?",
+              "given": "Criterion for economic activity: undertaken for monetary gain; Criterion for want selection: urgency/intensity of want and available budget.",
+              "formula": "Rational Choice Rule: Rank wants by priority and allocate scarce income to maximise satisfaction",
+              "substitution": "Bus stand/market activities: (1) Ticket seller selling bus tickets (Economic), (2) Shopkeeper selling snacks (Economic), (3) Coolie carrying luggage for wages (Economic), (4) Passenger waiting for a friend or helping an elderly person free of charge (Non-economic).",
+              "calculation": "Step 1: Separate paid market transactions (consumption, production, service provision) from unpaid social/personal acts. Step 2: To choose wants, list competing wants in descending order of urgency/utility and satisfy the most essential ones within the budget constraint.",
+              "finalAnswer": "Q.2: Paid selling, transport, and porter services are economic activities while unpaid personal/charitable acts are non-economic; Q.5: Wants are chosen by ranking their urgency and matching them against limited resources.",
+              "unit": "Conceptual classification",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "2-column classification table separating Economic Activities (Monetary Gain) vs Non-Economic Activities at a market/bus stand."
+              }
+            }
+          ],
+          "concept_questions": [
+            "If resources were unlimited like air, would Economics exist as a subject?",
+            "Distinguish between an employee (service holder) and a service provider with one example each.",
+            "Why do alternative uses of agricultural land create a problem of choice for farmers?",
+            "What are the modern special studies added to Economics beyond consumption, production, and distribution?",
+            "Explain Aladdin’s Magic Lamp analogy from Chapter 1 in two sentences."
+          ],
+          "success_criteria": "Student explains scarcity and alternative uses and classifies real-world activities into consumption, production, and distribution.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a local kirana shop where you have limited shelf space and cash, but customer demands for different items are endless. You must smartly choose which stock to buy first to maximize profit.",
+            "simple_rule_of_thumb": "Unlimited wants meet scarce resources, forcing rational choices.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Alfred Marshall’s Definition of Economics",
+              "diagram_title": "Alfred Marshall Economic Definition Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Economics))\n    Ordinary Business\n      Daily Human Life\n    Material Welfare\n      Material Well-being\n    Study of Man\n      Consumer and Producer",
+              "what_to_explain": "Notice how Marshall focuses heavily on material welfare and everyday human life in our local markets. Can you tell why this definition goes beyond mere money-making...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before definitions to anchor intuition",
+              "easy_analogy": "Like a neighborhood family budget planner balancing daily groceries and school fees."
+            },
+            {
+              "concept_title": "Scarcity and Alternative Uses of Resources",
+              "diagram_title": "Resource Scarcity Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Resource Scarcity Curve",
+              "what_to_explain": "Observe how choosing more of one good forces us to give up the other due to scarce resources. What happens to this curve if technology improves...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Using a single cylinder of LPG for cooking either rice or dal when gas is running low.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Economic vs Non-Economic Activities",
+              "diagram_title": "Activity Classification Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n    title Economic vs Non-Economic Activities\n    x-axis Low Monetary Return --> High Monetary Return\n    y-axis Altruistic Intent --> Commercial Intent\n    quadrant-1 Professional Practice\n    quadrant-2 Commercial Business\n    quadrant-3 Household Chores\n    quadrant-4 Charity Work",
+              "what_to_explain": "Look at the quadrant split between earning money in the market and doing unpaid domestic work at home. Why are household chores excluded from national income accounting...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A chef cooking at a 5-star hotel for a salary versus cooking dinner for family at home."
+            },
+            {
+              "concept_title": "Consumption, Production, and Distribution",
+              "diagram_title": "Circular Flow of Economic Activities",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Vector illustration showing three interconnected nodes: Consumption (buyer with shopping basket), Production (factory with gear icon), and Distribution (bank distributing wages, rent, and profit). Thick directional arrows loop between them in a clockwise orange and blue color scheme with crisp callout labels.",
+              "what_to_explain": "Trace the arrows from production factories to household consumption and back through factor income distribution. How does money flow in this endless loop...?",
+              "timing_and_cue": "Step 3 (Example Check): Review after introducing activities",
+              "easy_analogy": "A local restaurant buying raw vegetables, cooking dishes, and paying staff from customer bills."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "2. Statistics in Economics, 3. What is Statistics & 4. What Statistics Does",
+          "description": "Statistics provides systematic numerical facts and analytical tools to understand economic problems, verify relationships, predict future trends, and design policies. However, statistical results must always be interpreted with domain knowledge and common sense.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Statistics in Plural Sense (Data) vs Singular Sense (Methods)",
+            "Quantitative vs Qualitative Data",
+            "Four Core Functions of Statistics in Economics",
+            "Limitations & Role of Common Sense"
+          ],
+          "subtopics": [
+            "Statistics in Economics",
+            "What is Statistics?",
+            "What Statistics Does?",
+            "Statistical methods are no substitute for common sense"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Statistics (Singular Sense)",
+              "definition": "The science dealing with the collection, organisation, presentation, analysis, and interpretation of numerical data to draw meaningful conclusions.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Qualitative vs Quantitative Data",
+              "definition": "Quantitative data are numerically measurable facts (e.g., rice production in million tonnes), whereas qualitative data describe non-numerical attributes (e.g., gender, literacy, health status).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating a single isolated number (e.g., ‘Mohan is 170 cm tall’) as statistics; statistics requires aggregates of facts suitable for comparison.",
+            "Believing statistics mechanically solves economic problems; it only diagnoses causes and helps formulate policies."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.7",
+              "problem": "Statistical methods are no substitute for common sense. Comment with examples from your daily life.",
+              "given": "NCERT river-crossing story: family of four (husband, wife, two children) with average height 5 feet; river average depth 4 feet.",
+              "formula": "Average = Sum of observations ÷ Number of observations",
+              "substitution": "Compare average family height (5 ft) with average river depth (4 ft), while true river depth ranges from 1 ft at banks to 8 ft in the middle.",
+              "calculation": "Step 1: Average height (5 ft) > Average depth (4 ft) superficially suggests safe crossing. Step 2: Children (height ~3.5 ft) and adults face 8 ft depth at the centre and drown. Step 3: The fault lies in misusing an average without checking extreme values and applying common sense.",
+              "finalAnswer": "Statistical methods are tools, not substitutes for common sense; blind reliance on averages without context leads to flawed decisions.",
+              "unit": "Conceptual illustration",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Cross-section of river channel showing 1 ft depth at sides, 8 ft depth in middle, dashed line at Mean Depth = 4 ft, and 5 ft person standing beside it."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 1 Q.1 & Q.3",
+              "problem": "Q.1: Mark True or False: (i) Statistics can only deal with quantitative data. (ii) Statistics solves economic problems. (iii) Statistics is of no use to Economics without data. Q.3: Illustrate with two examples how government uses statistical data to formulate development policies.",
+              "given": "NCERT Sections 2, 3, and 4 on economic data and policy formulation.",
+              "formula": "Economic Data → Statistical Analysis of Causes → Economic Policy Formulation",
+              "substitution": "Q.1: (i) False, (ii) False, (iii) True. Q.3 Examples: (1) Poverty alleviation policies using NSSO data on unemployment, literacy, and household expenditure; (2) Crude oil import planning using domestic oil production and projected consumption statistics.",
+              "calculation": "Step 1: Verify (i) qualitative attributes can be ranked/classified; (ii) statistics aids policy design rather than solving problems by itself; (iii) statistical tools require empirical data as input. Step 2: Connect data collection directly to targeted government policy decisions.",
+              "finalAnswer": "Q.1: (i) False, (ii) False, (iii) True; Q.3: Poverty eradication programmes and annual crude oil import planning rely directly on statistical data.",
+              "unit": "Conceptual verification",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-step policy cycle: Economic Problem → Data Collection → Statistical Analysis → Policy Formulation & Evaluation."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how statistics helps condense mass data into meaningful summary measures.",
+            "Why is saying ‘310 people died in the earthquake’ statistical data whereas ‘hundreds died’ is not?",
+            "How can qualitative attributes like intelligence or skill be analysed statistically?",
+            "Give two examples of economic relationships verified using statistical data.",
+            "Why is statistics of no use to Economics without reliable data?"
+          ],
+          "success_criteria": "Student explains the scope, functions, and limitations of statistics in economics with concrete examples.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a cricket captain checking player batting averages and pitch reports before picking the final playing eleven instead of just guessing.",
+            "simple_rule_of_thumb": "Statistics turns confusing data into clear decisions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Statistics in Plural Sense (Data) vs Singular Sense (Methods)",
+              "diagram_title": "Plural vs Singular Statistics Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Feature | Plural Sense (Data) | Singular Sense (Methods)\nRow 1: Meaning | Aggregate of numerical facts | Statistical methods and tools\nRow 2: Form | Always numbers | Collection, analysis, interpretation\nRow 3: Example | India's population census figures | Calculating mean or standard deviation",
+              "what_to_explain": "Compare raw numerical figures in the plural column against active analytical methods in the singular column. Can statistical tools exist without underlying data...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before deep dive",
+              "easy_analogy": "Plural is the basket of raw mangoes, while singular is the recipe used to make mango pickle."
+            },
+            {
+              "concept_title": "Quantitative vs Qualitative Data",
+              "diagram_title": "Data Types Frequency Distribution",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_graph",
+              "what_to_make": "Data Types Frequency Distribution",
+              "what_to_explain": "Examine how measurable numbers are plotted on axes while qualitative traits are converted into ranked categories. Why must we sometimes quantify qualitative attributes like beauty or intelligence...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Recording exact student heights (quantitative) versus grading student confidence as high or low (qualitative).",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      9
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four Core Functions of Statistics in Economics",
+              "diagram_title": "Core Functions of Statistics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Statistics Functions))\n    Condensation\n      Simplifying mass data\n    Comparison\n      Evaluating trends\n    Forecasting\n      Predicting future\n    Policy Making\n      Designing schemes",
+              "what_to_explain": "Follow the branches from raw data condensation up to government policy formulation. Which function helps the RBI predict next year's inflation rate...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A weather app condensing wind speed and humidity data to forecast tomorrow's rain."
+            },
+            {
+              "concept_title": "Limitations & Role of Common Sense",
+              "diagram_title": "Limitations and Common Sense Warning Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> RawData\n    RawData --> StatisticalAnalysis : Apply Formulas\n    StatisticalAnalysis --> MathematicalResult : Output Numbers\n    state MathematicalResult {\n        -[*] --> CheckContext\n        CheckContext --> ApplyCommonSense : Avoid Absurd Conclusions\n    }\n    ApplyCommonSense --> ValidEconomicPolicy : Final Decision",
+              "what_to_explain": "See how raw numbers must pass through the filter of common sense before becoming valid policy. Why can blind reliance on formulas lead to disastrous economic errors...?",
+              "timing_and_cue": "Step 3 (Example Check): Review after covering limitations",
+              "easy_analogy": "A GPS showing a shortcut through a narrow staircase because it only reads map coordinates."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

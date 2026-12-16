@@ -1,0 +1,496 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Plant Growth and Development",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo113.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-07",
+          "2027-02-08",
+          "2027-02-09"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Open Indeterminate Growth, Phases & Growth Curves (Arithmetic vs Geometric)",
+          "Absolute vs Relative Growth Rates",
+          "Differentiation, Dedifferentiation, Redifferentiation & Plasticity",
+          "Five Plant Growth Regulators (Auxins, Gibberellins, Cytokinins, Ethylene, ABA)"
+        ],
+        "summary_60s": [
+          "Plant growth is indeterminate (open) because apical and lateral meristems retain self-perpetuating capacity throughout life; measured via fresh/dry weight, length, area, volume, or cell number (e.g., 1 maize root apical cell produces > 17,500 new cells/hour; watermelon cell expands up to 3,50,000 times).",
+          "Three phases of growth: Meristematic (dense protoplasm, thin cellulosic walls, abundant plasmodesmata), Elongation (increased vacuolation, cell enlargement, new wall deposition), and Maturation (maximal wall thickening and protoplasmic modification).",
+          "Growth Rates: Arithmetic growth Lₜ = L₀ + rt (linear plot, e.g., root elongation) vs Geometric growth W₁ = W₀eʳᵗ (sigmoid S-curve with lag, log/exponential, and stationary phases; r = relative growth rate / efficiency index).",
+          "Differentiation (cells mature for specific functions, e.g., tracheary elements lose protoplasm & develop lignocellulosic walls) → Dedifferentiation (living differentiated parenchyma regains division capacity, e.g., interfascicular cambium & cork cambium) → Redifferentiation (cambial derivatives mature into secondary xylem/phloem/cork). Plasticity = heterophylly in cotton, coriander, larkspur (developmental) and buttercup (environmental).",
+          "Plant Growth Promoters: Auxins (IAA, IBA, NAA, 2,4-D: apical dominance, rooting in stem cuttings, parthenocarpy in tomatoes, dicot weedicide, xylem differentiation), Gibberellins (GA₃: bolting in rosette plants, internode elongation in sugarcane, malting in brewing, delays senescence), Cytokinins (kinetin, zeatin: cell division, overcomes apical dominance, Richmond–Lang delay of leaf senescence, chloroplast production).",
+          "Growth Inhibitors / Dual PGRs: Ethylene (gaseous; fruit ripening, horizontal growth/swelling of seedlings, apical hook, breaks seed/bud dormancy, root/root-hair growth, flowering in pineapple/mango; ethephon) and Abscisic Acid / ABA (stress hormone; closes stomata, inhibits seed germination, induces seed dormancy, antagonises GAs)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Which Plant Growth Regulator (PGR) would you apply to: (i) induce rooting in a stem cutting, (ii) bolt a rosette plant like cabbage, and (iii) quickly ripen fruits?",
+            "answer": "(i) Auxin (e.g., IBA / NAA), (ii) Gibberellin (GA₃), (iii) Ethylene (ethephon).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Auxin, Gibberellin, Ethylene in exact order"
+            ]
+          },
+          {
+            "question": "Why is Abscisic Acid (ABA) called the ‘stress hormone’?",
+            "answer": "Because ABA stimulates closure of stomata in the epidermis and increases the tolerance of plants to various kinds of environmental stresses such as drought.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m stomatal closure",
+              "0.5m increases tolerance to stresses"
+            ]
+          },
+          {
+            "question": "Give two examples of tissues formed by ‘dedifferentiation’ in dicotyledonous plants.",
+            "answer": "Interfascicular cambium and cork cambium (phellogen), both formed from fully differentiated parenchyma cells.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m interfascicular cambium",
+              "0.5m cork cambium"
+            ]
+          },
+          {
+            "question": "In Fig. 13.7, Leaf A (initial area 5 cm², final 10 cm²) and Leaf B (initial area 50 cm², final 55 cm²) both gain 5 cm². Compare their Absolute and Relative Growth Rates.",
+            "answer": "Both have the same Absolute Growth Rate (5 cm²), but Leaf A has a much higher Relative Growth Rate (5 ÷ 5 = 100%) than Leaf B (5 ÷ 50 = 10%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m equal absolute growth = 5 cm²",
+              "0.5m relative growth: Leaf A 100% vs Leaf B 10%"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((root((Plant Growth & Development)) -- 13.1 Growth))\n    13.1 Growth -- Indeterminate Growth & Measurement\n    13.1 Growth -- Three Phases of Growth\n    13.1 Growth -- Arithmetic vs Geometric Growth\n    13.1 Growth -- Absolute vs Relative Growth Rates\n  root -- 13.2 Differentiation, Dedifferentiation, Redifferentiation & 13.3 Development\n    13.2-13.3 -- Differentiation\n    13.2-13.3 -- Dedifferentiation\n    13.2-13.3 -- Redifferentiation\n    13.2-13.3 -- Development Sequence\n    13.2-13.3 -- Plasticity (Heterophylly)\n  root -- 13.4 Plant Growth Regulators\n    13.4 -- Discovery Milestones\n    13.4 -- Auxins\n    13.4 -- Gibberellins\n    13.4 -- Cytokinins\n    13.4 -- Ethylene\n    13.4 -- Abscisic Acid (ABA)"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "13.1 Growth (Phases, Arithmetic vs Geometric Growth, Absolute & Relative Growth Rates)",
+          "description": "Plant growth is irreversible permanent increase in size driven by indeterminate meristems through meristematic, elongation, and maturation phases. Mathematical growth models contrast linear arithmetic elongation against exponential sigmoid curves.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Indeterminate Open Growth & Diverse Measurement Parameters",
+            "Three Phases of Growth (Meristematic, Elongation, Maturation)",
+            "Arithmetic Growth (Lₜ = L₀ + rt) vs Geometric Growth (Sigmoid Curve)",
+            "Absolute Growth Rate (AGR) vs Relative Growth Rate (RGR)"
+          ],
+          "subtopics": [
+            "13.1.1 Plant Growth Generally is Indeterminate & 13.1.2 Growth is Measurable",
+            "13.1.3 Phases of Growth",
+            "13.1.4 Growth Rates & 13.1.5 Conditions for Growth"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Arithmetic vs Geometric Growth",
+              "definition": "In arithmetic growth, only one daughter cell continues dividing after mitosis while the other differentiates (Lₜ = L₀ + rt); in geometric growth, both progeny cells retain mitotic division capacity, producing an exponential phase followed by a stationary phase (sigmoid S-curve).",
+              "si_units": "Length in mm/cm; Weight in g/mg"
+            },
+            {
+              "concept": "Relative Growth Rate (RGR)",
+              "definition": "The growth of a given system per unit time expressed on a common basis, i.e., per unit initial parameter: RGR = (Absolute Growth ÷ Initial Size) × 100.",
+              "si_units": "% or unit⁻¹ time⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming any single parameter (like length alone) measures growth across all plant organs—pollen tube growth is measured in length, dorsiventral leaf in surface area, and watermelon cells in volume/size.",
+            "Confusing Absolute Growth Rate (total gain per unit time) with Relative Growth Rate (gain relative to initial size)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 13 Q.2 & Q.3 (Fig. 13.7 Quantitative Growth Comparison)",
+              "problem": "Using NCERT Fig. 13.7, Leaf A expands from 5 cm² to 10 cm² and Leaf B expands from 50 cm² to 55 cm² over the same unit time. Compute Absolute Growth Rate (AGR) and Relative Growth Rate (RGR) for both leaves, and contrast Arithmetic vs Geometric growth.",
+              "given": "Leaf A: Initial = 5 cm², Final = 10 cm². Leaf B: Initial = 50 cm², Final = 55 cm².",
+              "formula": "AGR = Final Size − Initial Size; RGR = (AGR ÷ Initial Size) × 100",
+              "substitution": "Leaf A: AGR = 10 − 5; RGR = (5 ÷ 5) × 100. Leaf B: AGR = 55 − 50; RGR = (5 ÷ 50) × 100.",
+              "calculation": "Leaf A: AGR = 5 cm², RGR = 100%. Leaf B: AGR = 5 cm², RGR = 10%. Thus, while both leaves show identical absolute expansion (5 cm²), Leaf A exhibits 10× higher relative growth efficiency.",
+              "finalAnswer": "Both AGR = 5 cm²; RGR of Leaf A = 100% vs Leaf B = 10%.",
+              "unit": "cm² / %",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 13.5 Linear Arithmetic curve, Fig. 13.6 Sigmoid S-curve (Lag, Log, Stationary), and Fig. 13.7 Leaf A vs Leaf B area comparison."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how embryo development in plants combines both geometric and arithmetic phases (Fig. 13.4c).",
+            "List the essential environmental conditions required for plant growth (water, oxygen, nutrients, temperature, light, gravity).",
+            "Why does a sigmoid curve plateau into a stationary phase in natural habitats?",
+            "How are the three zones of growth mapped on a root tip using parallel ink lines?"
+          ],
+          "success_criteria": "Student distinguishes arithmetic and geometric growth and computes absolute and relative growth rates.",
+          "easy_intuition": {
+            "everyday_hook": "Think about how a small roti dough expands on the tawa, first slowly then faster, and finally stops. Plant growth is similar, starting slow, speeding up, and then leveling off, but unlike the roti, plants can keep growing in certain parts indefinitely!",
+            "simple_rule_of_thumb": "Plant growth is a continuous process that can be measured and modeled mathematically, showing distinct phases and rates.",
+            "board_flow": "Step 1 Visual: Draw a sigmoid (S-shaped) curve. -> Step 2 Core Rule: Explain that growth often follows a pattern: slow start (lag), rapid increase (exponential), then leveling off (stationary). -> Step 3 Example Check: Ask students if they can think of other things that grow in an S-curve, like a sapling becoming a tree."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Indeterminate Open Growth & Diverse Measurement Parameters",
+              "diagram_title": "Measuring Plant Growth",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph LR\n    A[\"Plant Growth\"] --> B(\"Indeterminate: Continues throughout life\")\n    A --> C(\"Measurable Parameters\")\n    C --> C1(\"Fresh/Dry Weight\")\n    C --> C2(\"Length/Area/Volume\")\n    C --> C3(\"Cell Number\")",
+              "what_to_explain": "See how plant growth, unlike our height after a certain age, can continue indefinitely? We measure this ongoing growth using simple metrics like weight, size, or even just counting cells.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start to show growth is continuous and measurable.",
+              "easy_analogy": "Like a kirana shop owner whose business can grow year after year, a plant's growth potential is 'open-ended'."
+            },
+            {
+              "concept_title": "Three Phases of Growth (Meristematic, Elongation, Maturation)",
+              "diagram_title": "Phases of Plant Cell Growth",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    direction LR\n    Meristematic --> Elongation : Cell Division\n    Elongation --> Maturation : Cell Enlargement & Specialization\n    Meristematic: High metabolic activity, dense cytoplasm, thin walls\n    Elongation: Vacuolation, expansion, new wall deposition\n    Maturation: Maximal wall thickening, protoplasmic modification, specialized function",
+              "what_to_explain": "Observe the journey of a plant cell: first, it actively divides (Meristematic), then it expands significantly (Elongation), and finally, it matures into a specialized cell (Maturation).",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this state transition as the cell progresses.",
+              "easy_analogy": "Think of a student's academic life: 1. School (Meristematic - learning & growing), 2. College (Elongation - expanding knowledge & size), 3. Career (Maturation - specialized role)."
+            },
+            {
+              "concept_title": "Arithmetic Growth (Lₜ = L₀ + rt) vs Geometric Growth (Sigmoid Curve)",
+              "diagram_title": "Arithmetic vs. Geometric Growth Curves",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Arithmetic vs. Geometric Growth",
+              "what_to_make": "This graph shows two distinct growth patterns: a straight line for arithmetic growth (constant increase) and an S-shaped curve for geometric growth (lag, exponential, stationary phases).",
+              "what_to_explain": "Here, the straight line shows growth adding a fixed amount each time, like adding ₹10 daily. The S-curve shows growth that multiplies, starting slow but then exploding, like compound interest!",
+              "timing_and_cue": "Step 1 (Visual Hook): Render the plot to contrast the two mathematical models.",
+              "easy_analogy": "Arithmetic growth is like adding one chapati per person each meal, while geometric growth is like doubling the chapatis each meal!",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "10 + 2*x",
+                    "label": "Arithmetic (Lₜ = L₀ + rt)"
+                  },
+                  {
+                    "expr": "10 * Math.exp(0.2*x) / (1 + Math.exp(0.2*x)/100)",
+                    "label": "Geometric (Sigmoid)"
+                  }
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      10.21
+                    ]
+                  },
+                  {
+                    "from": [
+                      10,
+                      10.21
+                    ],
+                    "to": [
+                      20,
+                      14.8
+                    ]
+                  },
+                  {
+                    "from": [
+                      20,
+                      14.8
+                    ],
+                    "to": [
+                      30,
+                      33.1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Absolute Growth Rate (AGR) vs Relative Growth Rate (RGR)",
+              "diagram_title": "AGR vs RGR Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Feature | Absolute Growth Rate (AGR) | Relative Growth Rate (RGR)\n---|---|---\nDefinition | Increase in size per unit time | Increase in size per unit time per unit initial size\nUnits | e.g., cm/hr, g/day | e.g., % per day, (cm/hr)/cm\nFocus | Total growth | Efficiency of growth\nExample | A plant grows 5 cm in a week. | A small plant grows 5% in a week, while a large plant grows 2% in a week.",
+              "what_to_explain": "AGR tells us the total growth, like how many centimeters a plant grew. RGR tells us how *efficiently* it grew compared to its starting size, like a percentage increase.",
+              "timing_and_cue": "Step 1 (Visual Hook): Present this table to clearly distinguish the two rate concepts.",
+              "easy_analogy": "AGR is like the total money earned, RGR is like the percentage return on your investment."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "13.2 Differentiation, Dedifferentiation, Redifferentiation & 13.3 Development (Plasticity)",
+          "description": "Cells derived from apical and lateral meristems mature into specialised tissues through differentiation, and living differentiated cells can reversibly regain division capacity through dedifferentiation and redifferentiation. Plants also display developmental and environmental plasticity such as heterophylly.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Differentiation (e.g., Tracheary Element Loss of Protoplasm & Lignocellulosic Walls)",
+            "Dedifferentiation (Interfascicular Cambium & Cork Cambium Formation)",
+            "Redifferentiation (Secondary Xylem, Secondary Phloem, Cork & Secondary Cortex)",
+            "Development Sequence (Fig. 13.8) & Plasticity (Heterophylly in Cotton, Coriander, Larkspur vs Buttercup)"
+          ],
+          "subtopics": [
+            "13.2 Differentiation, Dedifferentiation and Redifferentiation",
+            "13.3 Development & Plasticity"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Differentiation, Dedifferentiation & Redifferentiation",
+              "definition": "Differentiation is the maturation of meristematic cells into specialised structures/functions; Dedifferentiation is the regaining of division capacity by living differentiated cells; Redifferentiation is the maturation of dedifferentiated cambial derivatives into permanent secondary tissues.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Plasticity",
+              "definition": "The ability of plants to follow different pathways in response to environment or phases of life to form different kinds of structures (e.g., heterophylly in cotton, coriander, larkspur, and buttercup).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing developmental heterophylly (juvenile vs adult leaves in cotton, coriander, larkspur) with environmental heterophylly (air vs water habitat leaves in buttercup).",
+            "Saying differentiation in plants is closed—NCERT notes differentiation in plants is OPEN because cells arising from the same meristem can have different structures at maturity depending on location."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 13 Q.1 & Q.6 (Developmental Sequence & Open Differentiation)",
+              "problem": "Q.1: Define differentiation, dedifferentiation, redifferentiation, and development. Q.6: Comment on ‘Both growth and differentiation in higher plants are open.’",
+              "given": "NCERT Sections 13.2 and 13.3 (Fig. 13.8).",
+              "formula": "Development = Growth + Differentiation (Controlled by Intrinsic + Extrinsic Factors)",
+              "substitution": "Sequence in a plant cell (Fig. 13.8): Meristematic cell → Plasmatic growth → Expansion (elongation) → Differentiation → Maturation → Mature cell → Senescence → Death.",
+              "calculation": "Explain why differentiation is open: cells positioned away from root apical meristems differentiate as root-cap cells, while those pushed to the periphery mature as epidermis.",
+              "finalAnswer": "Development encompasses all changes from seed germination to senescence; both growth and differentiation are open due to continuous meristem activity and position-dependent cell fate.",
+              "unit": "Developmental sequence",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 13.8 Sequence of developmental processes in a plant cell from Meristematic Cell to Senescence and Death."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What structural changes occur when a cell differentiates into a tracheary element?",
+            "Distinguish between heterophylly in larkspur and heterophylly in buttercup.",
+            "Name the intracellular and intercellular intrinsic factors regulating plant development.",
+            "Why is plant tissue culture callus formation an example of dedifferentiation?"
+          ],
+          "success_criteria": "Student defines differentiation, dedifferentiation, redifferentiation, and plasticity with exact NCERT examples.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a plain brick wall being transformed into a beautiful mosaic with intricate patterns. Similarly, simple plant cells change and specialize, and sometimes can even revert to a simpler state to form new structures!",
+            "simple_rule_of_thumb": "Cells mature into specialized types, can regain youthfulness to divide again, and then mature anew, showing flexibility in development.",
+            "board_flow": "Step 1 Visual: Draw a simple cell differentiating into a specialized cell (e.g., root hair). -> Step 2 Core Rule: Explain differentiation (specialization), dedifferentiation (regaining division), and redifferentiation (maturing again). -> Step 3 Example Check: Ask if they remember the cambium cells from earlier chapters."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Differentiation (e.g., Tracheary Element Loss of Protoplasm & Lignocellulosic Walls)",
+              "diagram_title": "Cell Differentiation: Tracheary Element Formation",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Biological Cell Specialization",
+              "what_to_make": "Illustrate a plant cell undergoing differentiation into a tracheary element. Start with a living parenchyma cell (cytoplasm, nucleus visible). Show arrows indicating loss of protoplasm (nucleus, cytoplasm disappearing) and deposition of thick, lignocellulosic secondary walls with pits. Label 'Parenchyma Cell', 'Loss of Protoplasm', 'Secondary Wall Deposition', 'Mature Tracheary Element (Dead)'. Use a light blue for the cell wall and brown for lignin.",
+              "what_to_explain": "Watch this cell transform! It loses its internal machinery (protoplasm) and builds strong, thick walls, becoming a specialized water-conducting tube. This is differentiation.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this transformation to show a cell becoming specialized.",
+              "easy_analogy": "Like a student graduating and taking up a specific job role, the cell takes on a specialized function."
+            },
+            {
+              "concept_title": "Dedifferentiation (Interfascicular Cambium & Cork Cambium Formation)",
+              "diagram_title": "Dedifferentiation: Regaining Cell Division",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Meristematic Activity Restoration",
+              "what_to_make": "flowchart TD\n    A[\"Differentiated Parenchyma Cell\"] --> B{\"Regains ability to divide\"}\n    B --> C[\"Dedifferentiated Cell (Meristematic state)\"]\n    C --> D[\"Forms Interfascicular Cambium or Cork Cambium\"]",
+              "what_to_explain": "See how a mature cell can 'forget' its specialization and start dividing again? This is dedifferentiation, like a retired worker coming back to train new recruits.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this flowchart to illustrate the reversal of specialization.",
+              "easy_analogy": "It's like a retired chef deciding to open a cooking school and teach again."
+            },
+            {
+              "concept_title": "Redifferentiation (Secondary Xylem, Secondary Phloem, Cork & Secondary Cortex)",
+              "diagram_title": "Redifferentiation: Forming New Tissues",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Tissue Formation Sequence",
+              "what_to_make": "flowchart TD\n    A[\"Dedifferentiated Cambium Cell\"] --> B(\"Divides to form new cells\")\n    B --> C[\"Secondary Xylem (Wood)\"]\n    B --> D[\"Secondary Phloem (Inner Bark)\"]\n    B --> E[\"Cork Cambium Derivatives -> Cork (Outer Bark)\"]\n    B --> F[\"Secondary Cortex\"]",
+              "what_to_explain": "After dedifferentiation, these newly dividing cells mature *again*, but into different, specific tissues like wood (secondary xylem) or bark (secondary phloem, cork). This is redifferentiation.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this sequence to illustrate the formation of secondary tissues.",
+              "easy_analogy": "After the retired chef starts teaching (dedifferentiation), they train students who then become specialized chefs themselves (redifferentiation)."
+            },
+            {
+              "concept_title": "Development Sequence (Fig. 13.8) & Plasticity (Heterophylly in Cotton, Coriander, Larkspur vs Buttercup)",
+              "diagram_title": "Plant Development Pathway",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Developmental Pathway Diagram",
+              "what_to_make": "Create a simplified flowchart-like SVG showing the progression from zygote to mature plant. Start with 'Zygote'. Branch to 'Embryo Development' (showing globular, heart, torpedo, cotyledon stages briefly). From embryo, show 'Seed Germination' leading to 'Seedling'. Show seedling developing 'Root Apical Meristem' and 'Shoot Apical Meristem'. Indicate these meristems lead to primary growth (length). Then, show 'Vascular Cambium' and 'Cork Cambium' formation leading to secondary growth (width). Use arrows and simple labels. Highlight the cyclical nature where mature tissues can dedifferentiate and redifferentiate.",
+              "what_to_explain": "This diagram traces the entire life journey from a single cell (zygote) to a complex plant, showing how growth, differentiation, and development are interconnected stages.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this comprehensive pathway to provide a holistic view of development.",
+              "easy_analogy": "It's like a construction project: from the blueprint (zygote) to foundation (seedling), then building floors (primary growth), and finally adding extensions (secondary growth)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "13.4 Plant Growth Regulators (Discovery & Physiological Effects of All 5 PGRs)",
+          "description": "Five chemical groups of plant growth regulators—auxins, gibberellins, cytokinins, ethylene, and abscisic acid—coordinate growth, dormancy, flowering, ripening, and stress responses through synergistic and antagonistic interactions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Discovery Milestones (Darwin & Darwin, F.W. Went, E. Kurosawa, Skoog & Miller, Cousins)",
+            "Auxins (Apical Dominance, Rooting, Parthenocarpy, 2,4-D Weedicide) & Gibberellins (Bolting, Sugarcane Yield, Malting)",
+            "Cytokinins (Overcoming Apical Dominance, Nutrient Mobilisation & Delaying Senescence)",
+            "Ethylene (Triple Response, Fruit Ripening, Ethephon) & Abscisic Acid (Stress Hormone, Seed Dormancy)"
+          ],
+          "subtopics": [
+            "13.4.1 Characteristics & 13.4.2 Discovery of Plant Growth Regulators",
+            "13.4.3 Physiological Effects: Auxins, Gibberellins, Cytokinins, Ethylene, Abscisic Acid"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Apical Dominance",
+              "definition": "The phenomenon in higher plants where the growing apical bud inhibits the growth of lateral (axillary) buds, mediated by auxins and counteracted by decapitation or cytokinins.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Bolting",
+              "definition": "Internode elongation just prior to flowering in plants with rosette habit (such as beet and cabbages), promoted by gibberellins.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying 2,4-D kills monocot grasses—2,4-D selectively kills broad-leaved DICOT weeds and does NOT affect mature monocotyledonous plants (used to prepare weed-free lawns)!",
+            "Confusing gibberellins and abscisic acid on seed germination—Gibberellins BREAK seed dormancy and promote germination, whereas ABA INDUCES seed dormancy and inhibits germination (antagonistic pair)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 13 Q.4, Q.8 & Q.10 (PGR Applications & Experimental Predictions)",
+              "problem": "Q.8: Name the PGR used to: (a) induce rooting in a twig, (b) quickly ripen a fruit, (c) delay leaf senescence, (d) induce growth in axillary buds, (e) ‘bolt’ a rosette plant, (f) induce immediate stomatal closure. Q.10: Predict outcomes when: (a) GA₃ is applied to rice seedlings, (b) dividing cells stop differentiating, (c) a rotten fruit is mixed with unripe fruits, (d) cytokinin is omitted from tissue culture medium.",
+              "given": "NCERT Section 13.4.3 physiological effects of all 5 PGRs.",
+              "formula": "PGR Action = Specific Hormone + Target Tissue Response",
+              "substitution": "Q.8: (a) Auxin (IBA/NAA), (b) Ethylene (ethephon), (c) Cytokinin, (d) Cytokinin, (e) Gibberellin (GA₃), (f) Abscisic acid (ABA). Q.10: (a) Internodes elongate excessively (‘bakanae’ foolish seedling symptom); (b) Unorganised undifferentiated mass of cells (callus) forms without organs; (c) Rotten fruit releases ethylene gas, accelerating respiratory climacteric and ripening of unripe fruits; (d) Callus fails to undergo shoot differentiation/cell division.",
+              "calculation": "Verify all 6 horticultural uses and all 4 experimental predictions.",
+              "finalAnswer": "Q.8: (a) Auxin, (b) Ethylene, (c) Cytokinin, (d) Cytokinin, (e) Gibberellin, (f) ABA; Q.10 predictions verified.",
+              "unit": "Physiological effects",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master 5-PGR table (Chemical Nature, Discoverer, Natural/Synthetic Examples, Key Physiological Roles, Agricultural Uses)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Match each PGR to its chemical precursor/derivative: Indole compounds (Auxin), Terpenes (Gibberellins), Adenine derivatives (Cytokinins), Carotenoid derivatives (ABA), Gaseous hydrocarbon (Ethylene).",
+            "Why is decapitation of shoot tips widely practiced in tea plantations and hedge-making?",
+            "How does spraying juvenile conifers with GAs hasten maturity?",
+            "State two agricultural uses of Ethephon."
+          ],
+          "success_criteria": "Student matches all five PGRs to their chemical nature, discovery, and agricultural/horticultural applications.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your body needs different hormones to grow, sleep, and react to danger. Plants also use chemical messengers like tiny couriers (auxins, gibberellins, etc.) to control everything from sprouting to ripening fruits.",
+            "simple_rule_of_thumb": "Five key plant growth regulators (PGRs) act as chemical signals to manage all aspects of plant life, often working together or against each other.",
+            "board_flow": "Step 1 Visual: Draw 5 distinct icons representing the 5 PGRs. -> Step 2 Core Rule: Briefly list each PGR and its main function (e.g., Auxin - growth, ABA - stress). -> Step 3 Example Check: Ask which PGR might help ripen mangoes faster."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Discovery Milestones (Darwin & Darwin, F.W. Went, E. Kurosawa, Skoog & Miller, Cousins)",
+              "diagram_title": "PGR Discovery Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Key Discoveries in Plant Growth Regulators\n    2015-01-01 : Darwin & Darwin : Coleoptile bending experiments\n    2015-06-01 : F.W. Went : Isolation of Auxin\n    2016-01-01 : E. Kurosawa : Discovery of Gibberellins (Foolish Seedling)\n    2017-01-01 : Skoog & Miller : Discovery of Cytokinins\n    2018-01-01 : Cousins : Discovery of Ethylene",
+              "what_to_explain": "Let's trace the history! Scientists like Darwin, Went, and Kurosawa, through careful experiments, discovered these crucial plant hormones step-by-step.",
+              "timing_and_cue": "Step 1 (Visual Hook): Display this timeline to contextualize the discovery of PGRs.",
+              "easy_analogy": "It's like the history of discovering different types of medicines – each discovery built upon previous knowledge."
+            },
+            {
+              "concept_title": "Auxins (Apical Dominance, Rooting, Parthenocarpy, 2,4-D Weedicide) & Gibberellins (Bolting, Sugarcane Yield, Malting)",
+              "diagram_title": "Functions of Auxins",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Biological Process Illustration",
+              "what_to_make": "Illustrate a plant stem with a prominent apical bud and suppressed lateral buds. Show auxin produced in the apical bud flowing downwards, inhibiting lateral bud growth (use red downward arrows labeled 'Auxin', with 'X' marks on lateral buds). Add a separate small diagram showing auxin promoting root formation from a cutting (use green upward arrows on the cutting base). Include a small graphic of a fruit developing without pollination (parthenocarpy) and a separate image of weeds being targeted by 2,4-D.",
+              "what_to_explain": "See how the top bud (apical) dominates, preventing side branches from growing? That's auxin's work! Auxins also help cuttings grow roots and can even make fruits without seeds.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this to show the diverse roles of auxins.",
+              "easy_analogy": "Auxin is like the 'boss' hormone, telling the main stem to grow tall and keeping the side workers (lateral buds) in check."
+            },
+            {
+              "concept_title": "Cytokinins (Overcoming Apical Dominance, Nutrient Mobilisation & Delaying Senescence)",
+              "diagram_title": "Functions of Cytokinins",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Biological Process Illustration",
+              "what_to_make": "Illustrate a plant stem where the apical bud is removed or its dominance is overcome. Show lateral buds developing vigorously (contrasting with the auxin diagram). Depict nutrients (represented by small dots/arrows) being mobilized towards the leaves/buds. Show a leaf remaining green longer compared to a control leaf that yellows (senescence).",
+              "what_to_explain": "Cytokinins are the 'team players'! They help break apical dominance, move nutrients where needed, and keep plant parts, like leaves, fresh and green for longer.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this to demonstrate cytokinin's roles.",
+              "easy_analogy": "Cytokinins are like the 'nurturing' hormones, promoting side growth and keeping things fresh."
+            },
+            {
+              "concept_title": "Ethylene (Triple Response, Fruit Ripening, Ethephon) & Abscisic Acid (Stress Hormone, Seed Dormancy)",
+              "diagram_title": "Functions of Ethylene",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Biological Process Illustration",
+              "what_to_make": "Illustrate the 'triple response' in a seedling: shortened, thickened stem and horizontal root growth. Show fruits (e.g., banana or tomato) rapidly changing color and softening, indicating ripening. Include a graphic of spraying ethephon on crops.",
+              "what_to_explain": "Ethylene is the 'ripening' hormone! It causes the characteristic 'triple response' in seedlings and dramatically speeds up fruit ripening. Farmers use ethephon to achieve this.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show these effects to highlight ethylene's impact.",
+              "easy_analogy": "Ethylene is like the 'get ripe quick!' signal for fruits."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

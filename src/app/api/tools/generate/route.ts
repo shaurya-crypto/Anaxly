@@ -13,6 +13,7 @@ import { chargeUserTokens, ensureAndGetUserWallet } from '@/lib/tokens/serverTok
 import { createToolArtifactId, resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { runChapterPracticePaperPipeline } from '@/lib/tools/chapterPaperPipeline'
 import { checkAndRecordTokenWaste } from '@/lib/focus/focusPointsEngine'
+import { invalidateUserToolArtifactsCache } from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -852,6 +853,7 @@ export async function POST(req: Request) {
           },
           { onConflict: 'id' }
         )
+        invalidateUserToolArtifactsCache(user.id)
       } catch (dbErr) {
         console.warn('[Tools API] Failed to persist artifact in user_tool_artifacts:', dbErr)
       }

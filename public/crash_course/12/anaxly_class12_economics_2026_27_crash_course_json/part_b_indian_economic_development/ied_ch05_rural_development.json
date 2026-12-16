@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 5,
+      "chapter_number": 11,
       "chapter_title": "Rural Development",
       "session_count": 3,
       "ncert_pdf_filename": "keec105.pdf",
@@ -70,7 +70,8 @@
               "0.5m shelf-life/marketing hurdle"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Rural Development))\n    Pillars\n      Human Resources\n      Land Reforms\n      Local Resources\n      Infrastructure\n      Poverty Alleviation\n    Credit Systems\n      Commercial Banks\n      RRBs and Cooperatives\n      NABARD 1982\n      SHGs and Kudumbashree\n      Jan-Dhan Yojana\n    Agricultural Marketing\n      Defects and Storage Loss\n      Regulated Markets and e-NAM\n      Cooperative Marketing\n      MSP Buffer Stocks and PDS\n      Alternate Channels\n    Diversification\n      Cropping Patterns\n      Livestock and Operation Flood\n      Fisheries and Horticulture\n      Information Technology\n    Organic Farming\n      Ecological Harm Prevention\n      Five Core Benefits\n      Initial Yield Hurdles\n      Export Potential"
       },
       "modules": [
         {
@@ -147,7 +148,69 @@
             "Why did agricultural growth decelerate after 1991 according to NCERT?",
             "What are the merits and risks of blanket farm loan waivers when crop failures occur?"
           ],
-          "success_criteria": "Student enumerates all 5 rural development pillars, explains NABARD/SHGs/Jan-Dhan with NCERT metrics, and critically evaluates rural banking."
+          "success_criteria": "Student enumerates all 5 rural development pillars, explains NABARD/SHGs/Jan-Dhan with NCERT metrics, and critically evaluates rural banking.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a local kirana store owner needs an advance loan from a wholesale distributor to stock up items before festival season, farmers face a long gap between sowing seeds and final harvest. Institutional credit acts like an emergency UPI lifeline when crops take months to mature.",
+            "simple_rule_of_thumb": "Farmers cannot wait for harvest revenue to buy seeds, so institutional credit bridges the gestational gap.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Five Action Pillars of Rural Development",
+              "diagram_title": "Pillars of Rural Development Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Rural Development))\n    HR\n      Literacy\n      Public Health\n    Land\n      Tenancy Reforms\n      Ceiling Limits\n    Resources\n      Local Irrigation\n      Power\n    Infrastructure\n      Roads\n      Credit\n      Marketing\n    Poverty\n      Employment Schemes",
+              "what_to_explain": "Notice how human resources, land reforms, and credit infrastructure form interconnected pillars rather than isolated steps. Can you see why skipping rural health would stall agricultural productivity?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like building a five-storey apartment where every floor depends on a solid foundation.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Long Crop Gestation Period & Need for Rural Credit",
+              "diagram_title": "Crop Gestation & Credit Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Sowing Seeds & Fertilizer Purchase\"] -->|Gestation Period 4-6 Months| B[\"Harvesting Crops\"]\n    B --> C[\"Market Sale\"]\n    D[\"Institutional Credit / NABARD\"] -.->|Bridges Financial Gap| A",
+              "what_to_explain": "Observe how the dotted arrow from institutional credit directly supports the initial sowing phase during the multi-month waiting period. Why do private moneylenders exploit this exact gap?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like paying restaurant staff wages weeks before customers actually pay their dining bills.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Multi-Agency Institutional Credit (Commercial Banks, RRBs, Cooperatives, NABARD 1982)",
+              "diagram_title": "Multi-Agency Rural Credit Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Apex NABARD 1982))\n    Commercial Banks\n      Direct Farmer Loans\n    Regional Rural Banks\n      District Level Access\n    Cooperative Societies\n      Village Level Credit",
+              "what_to_explain": "Trace how NABARD sits at the apex, channeling funds down to regional rural banks and village cooperatives. How does this multi-tiered network prevent local moneylender exploitation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like RBI acting as the central coach managing state-level team captains in a national cricket tournament.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Self-Help Groups (Micro-Credit, Kudumbashree) & Jan-Dhan Yojana",
+              "diagram_title": "SHG & Jan-Dhan Financial Inclusion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    participant Women as SHG Members\n    participant Group Pool\n    participant Commercial Bank\n    Women as SHG Members->>Group Pool: Small Monthly Savings\n    Group Pool->>Commercial Bank: Bulk Loan Request\n    Commercial Bank->>Group Pool: Micro-Credit Disbursal\n    Group Pool->>Women as SHG Members: Income Generating Activity Loan",
+              "what_to_explain": "Watch how small individual savings pool together to unlock large bank loans without collateral. Why are women-led SHGs like Kerala's Kudumbashree so successful at repayment?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a kitty party where members take turns using the pooled savings fund for household emergencies.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Critical Appraisal of Rural Banking (Food Security vs High Loan Defaults)",
+              "diagram_title": "Critical Appraisal Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Positive Impact | Major Challenge\nSocial Banking 1969 | Expanded reach to remote villages | Low deposit mobilization\nGreen Revolution Support | Boosted fertilizer & tractor adoption | Regional inequality\nLoan Recovery | Enabled capital formation | High default rates and waivers\nPriority Sector Lending | Forced credit to agriculture | Non-performing assets (NPAs)",
+              "what_to_explain": "Examine the contrast between achieving food security through credit and suffering from chronic loan defaults. What happens to future bank lending when previous loans are routinely written off?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like giving an umbrella to someone in a storm, but they forget to return it for the next person.",
+              "mermaid_kind": "table"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -209,22 +272,26 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      61
-                    ],
-                    [
-                      2,
-                      22
-                    ],
-                    [
-                      3,
-                      16
-                    ],
-                    [
-                      4,
-                      1
-                    ]
+                    {
+                      "x": 1,
+                      "y": 61,
+                      "label": "(1, 61)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 22,
+                      "label": "(2, 22)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 16,
+                      "label": "(3, 16)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 1,
+                      "label": "(4, 1)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -261,7 +328,58 @@
             "How can Information Technology (IT) strengthen food security and rural employment?",
             "What bottlenecks still hold back livestock productivity, fisheries, and horticulture in India?"
           ],
-          "success_criteria": "Student explains all four marketing reforms, names alternate channels, and evaluates livestock, fisheries, horticulture, and IT with exact NCERT statistics."
+          "success_criteria": "Student explains all four marketing reforms, names alternate channels, and evaluates livestock, fisheries, horticulture, and IT with exact NCERT statistics.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine bringing fresh tomatoes from your village farm straight to city apartments using a direct delivery app, bypassing five greedy middlemen who take a heavy cut. That is what agricultural diversification and modern alternate marketing channels achieve!",
+            "simple_rule_of_thumb": "Eliminate middlemen and diversify into livestock or horticulture to multiply farmer incomes.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Agricultural Marketing Process & 4 Government Measures (Regulated Markets, Infra, Cooperatives, MSP/Buffer/PDS)",
+              "diagram_title": "Agricultural Marketing Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Farm Harvest\"] --> B[\"Assembling & Grading\"]\n    B --> C{\"Marketing Channel\"}\n    C -->|Traditional| D[\"Moneylender & Distress Sale\"]\n    C -->|Government Intervention| E[\"Regulated Markets & e-NAM\"]\n    C -->|Cooperative| F[\"Dairy Cooperatives / Gujarat Model\"]\n    E --> G[\"MSP & FCI Buffer Stocks\"]\n    F --> G",
+              "what_to_explain": "Observe how regulated markets and e-NAM protect farmers from distress sales right after harvest. Can you see how MSP acts as a safety net against market price crashes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a fixed minimum price guarantee for exam answer sheets so evaluators cannot underpay hardworking students.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Emerging Alternate Marketing Channels & Contract Farming",
+              "diagram_title": "Alternate Marketing Channels",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Alternate Channels))\n    Direct to Consumer\n      Apni Mandi Punjab\n      Rythu Bazars AP\n      Uzhavar Sandies TN\n    Contract Farming\n      Corporate Tie-ups\n      Guaranteed Buyout\n      Input Supply Support",
+              "what_to_explain": "Notice how Apni Mandi and Rythu Bazars allow direct farmer-to-consumer sales without middlemen. Why does contract farming reduce market price uncertainty for potato or tomato growers?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like ordering food directly from a cloud kitchen app rather than going through a banquet broker.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Two Aspects of Diversification (Cropping Pattern & Allied/Non-Farm Shift)",
+              "diagram_title": "Diversification Dimensions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Agricultural Diversification\"] --> B[\"Shift 1: Cropping Pattern\"]\n    A --> C[\"Shift 2: Workforce to Non-Farm Sectors\"]\n    B --> D[\"Single Food Grain to Cash Crops & Horticulture\"]\n    C --> E[\"Livestock Fisheries Handicrafts IT\"]",
+              "what_to_explain": "Trace the two branches: changing what crops are grown and shifting surplus labor to non-farm jobs. Why is relying only on monsoon-fed cereal crops a risky gamble for a farmer?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like diversifying a stock portfolio from just one tech company into banking, gold, and pharma.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Animal Husbandry (Operation Flood), Fisheries, Horticulture & Information Technology",
+              "diagram_title": "Allied Activities Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Livestock Output Share\n    \"Poultry\" : 61\n    \"Cattle and Buffaloes\" : 22\n    \"Sheep and Goats\" : 16\n    \"Pigs\" : 1",
+              "what_to_explain": "Check the pie chart showing poultry dominating livestock output share while cattle follow closely. How did Operation Flood transform milk production through cooperative grids?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like having a backyard poultry farm and fish pond to ensure daily income even when wheat crops fail.",
+              "mermaid_kind": "pie"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -331,7 +449,58 @@
             "Will organically grown food necessarily be cheaper for urban consumers than chemically grown food? Explain why or why not.",
             "What three government interventions are needed to popularise organic farming among marginal farmers?"
           ],
-          "success_criteria": "Student defines organic farming accurately and presents five distinct benefits and five distinct limitations supported by NCERT case boxes."
+          "success_criteria": "Student defines organic farming accurately and presents five distinct benefits and five distinct limitations supported by NCERT case boxes.",
+          "easy_intuition": {
+            "everyday_hook": "Switching from chemical-laden packaged snacks to organic farm-fresh salads is like moving from artificial energy drinks to pure coconut water—it takes time to adjust, but your body and soil stay healthy for decades!",
+            "simple_rule_of_thumb": "Organic farming heals the soil and commands export premiums, despite lower yields in the first year.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ecological Harm of Chemical Fertilisers & Toxic Pesticides",
+              "diagram_title": "Chemical Farming Feedback Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Excess Chemical Fertilisers & Pesticides\"] --> B[\"Soil Microorganism Death & Water Table Contamination\"]\n    B --> C[\"Resistant Pests & Declining Soil Fertility\"]\n    C --> D[\"Higher Chemical Input Costs & Falling Net Farmer Income\"]",
+              "what_to_explain": "Observe the vicious downward spiral where chemical overuse kills beneficial soil bacteria and forces higher spending. Can you see how groundwater contamination threatens entire rural drinking supplies?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like taking heavy painkillers daily for a headache—it works briefly, but destroys your stomach lining over time.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Organic Farming Definition & Ecological Balance",
+              "diagram_title": "Organic Farming Ecosystem",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "A vibrant 50-word textbook vector illustration showing a closed-loop organic farm. At the center is lush green soil with earthworms and compost pits. Arrows point upward to healthy leafy crops and fruit trees, then circularly back through livestock manure and neem-based pest repellents, labeled with bright green callout tags.",
+              "what_to_explain": "Notice how organic farming creates a closed-loop nutrient cycle using compost and natural pest deterrents instead of factory chemicals. What role do earthworms play in keeping this underground factory running?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like recycling kitchen vegetable peels into garden fertilizer instead of throwing plastic trash into nature.",
+              "mermaid_kind": "svg"
+            },
+            {
+              "concept_title": "Five Benefits of Organic Farming (Cost, Exports, Nutrition, Labour-Intensive, Eco-Safe)",
+              "diagram_title": "Five Benefits of Organic Farming Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Organic Benefits))\n    Cheaper Inputs\n      No Expensive Urea\n    Export Demand\n      10-100 Percent Premium\n    Healthier Food\n      Chemical-Free Nutrition\n    Employment\n      High Labor Requirement\n    Eco-Safe\n      Preserves Groundwater",
+              "what_to_explain": "Examine how eliminating chemical fertilizer bills saves money while international export markets pay massive price premiums. Why does organic farming create more rural jobs than mechanized tractor farming?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like cooking fresh homemade organic meals instead of buying expensive, preservative-laden processed fast food.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Five Limitations & Initial-Year Farmer Hurdles",
+              "diagram_title": "Organic Farming Limitations Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Hurdle Category | Description | Farmer Impact\nInitial Yield Drop | Soil takes 2-3 years to recover | Financial stress in year one\nShort Shelf Life | Chemical-free produce spoils faster | Transport and export challenges\nInfrastructure Deficit | Lack of separate organic grading & marketing | Mixed pricing in mandis\nAwareness Gap | Limited technical guidance for compost making | Reluctance to switch from urea",
+              "what_to_explain": "Review why small farmers hesitate when organic crops yield less during the transition period. How can government subsidies help tide farmers over these difficult initial years?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize after theory",
+              "easy_analogy": "Like switching from an automatic car to a manual gear shift—it feels difficult and slow during the first week.",
+              "mermaid_kind": "table"
+            }
+          ]
         }
       ]
     }

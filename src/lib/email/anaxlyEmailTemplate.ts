@@ -181,7 +181,7 @@ export function renderAnaxlyEmailShell(opts: {
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
                 <tr>
                   <td align="left" style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#1F3852;letter-spacing:-0.01em;">
-                    <img src="https://app.anaxly.in/anaxly-logo.png" width="26" height="26" alt="Anaxly" style="display:inline-block;vertical-align:middle;border-radius:7px;margin-right:8px;" />
+                    <img src="https://cdn.anaxly.in/anaxly-logo.png" width="26" height="26" alt="Anaxly" style="display:inline-block;vertical-align:middle;border-radius:7px;margin-right:8px;" />
                     <span style="vertical-align:middle;">Anaxly</span>
                   </td>
                   <td align="right" style="font-size:12px;font-weight:500;color:#64748B;">

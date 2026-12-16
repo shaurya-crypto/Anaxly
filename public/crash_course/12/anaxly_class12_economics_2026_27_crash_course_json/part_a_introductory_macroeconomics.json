@@ -67,7 +67,8 @@
               "1m exact economic term"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Macroeconomics Intro))\n    Emergence\n      Micro vs Macro\n      Classical vs Keynesian\n      Great Depression 1929\n    Capitalist Economy\n      Private Ownership\n      Wage Labour\n      Profit Motive\n    Four Sectors\n      Households\n      Firms\n      Government\n      External Sector"
       },
       "modules": [
         {
@@ -166,18 +167,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      3
-                    ],
-                    [
-                      2,
-                      25
-                    ],
-                    [
-                      3,
-                      33
-                    ]
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "(1, 3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 25,
+                      "label": "(2, 25)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 33,
+                      "label": "(3, 33)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -209,7 +213,81 @@
             "Why did the Great Depression refute the classical claim that factories automatically run at full capacity?",
             "If 80 million people are employed and 20 million are jobless while actively seeking work, compute the unemployment rate."
           ],
-          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone."
+          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine zooming out from tracking a single kirana store's daily milk sales to looking at the total milk consumption of the entire Delhi NCR region. Microeconomics looks at that one neighbourhood shop, while macroeconomics studies the whole country's inflation and GDP grocery cart.",
+            "simple_rule_of_thumb": "Micro studies the trees; Macro studies the entire forest.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Microeconomics vs Macroeconomics Scope and Agents",
+              "diagram_title": "Scope Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Feature, Microeconomics, Macroeconomics. Row 1: Focus, Individual consumer/firm, Economy-wide aggregates. Row 2: Central Variable, Price of a commodity, General price level and national income. Row 3: Decision Makers, Households and private firms, State and Central Bank (RBI).",
+              "what_to_explain": "Notice how micro looks at individual prices while macro tracks overall inflation indices across all markets. Can you tell me which category RBI repo rate decisions fall under?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to establish the dual framework before diving into theory.",
+              "easy_analogy": "Comparing a single cricket player's batting average (Micro) to the Indian cricket team's net run-rate in a World Cup (Macro)."
+            },
+            {
+              "concept_title": "Co-movement of Output, Prices, and Employment",
+              "diagram_title": "Economic Aggregates Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Aggregate Demand\"] -->|Sparks| B[\"Total Output\"]\n  B -->|Creates| C[\"Employment Opportunities\"]\n  C -->|Generates| D[\"National Income & General Prices\"]\n  D -->|Feeds Back To| A",
+              "what_to_explain": "We trace how rising demand pushes output up, hiring more workers in factories across India. How does a sudden drop in aggregate demand impact daily factory wage employment?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining circular output loops.",
+              "easy_analogy": "A bustling Diwali festival market where higher buyer demand forces local artisans to hire extra help and produce more diyas.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Classical Tradition of Full Capacity and Employment",
+              "diagram_title": "Classical Full Employment Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Mathematical graph showing vertical Aggregate Supply at full employment capacity.",
+              "what_to_explain": "This vertical red line shows the classical belief that markets automatically correct to full employment without government help. Why did this assumption fail during major economic slumps?",
+              "timing_and_cue": "Step 2 (Theory): Show before discussing Keynesian revolution.",
+              "easy_analogy": "An automatic railway ticket vending machine that classical economists assumed never broke down or suffered queues.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      5,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      null,
+                      -10
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "classical economics full employment graph",
+              "search_video_query": "great depression keynesian economics class 12 macroeconomics"
+            },
+            {
+              "concept_title": "Great Depression (1929–1933) and Keynes (1936)",
+              "diagram_title": "Great Depression Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Great Depression & Keynesian Revolution\n  1929 : Wall Street Crash : Output plummets\n  1931 : US Unemployment hits 25 percent : Classical models fail\n  1936 : Keynes publishes General Theory : Birth of Modern Macroeconomics",
+              "what_to_explain": "We see the devastating 1929 crash that forced John Maynard Keynes to write his 1936 masterpiece. What role did government intervention play after this realization?",
+              "timing_and_cue": "Step 3 (Historical Context): Review at conclusion of historical overview.",
+              "easy_analogy": "Like a massive nationwide power grid blackout that proved manual emergency generators are mandatory when automated systems fail.",
+              "mermaid_kind": "timeline"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -321,7 +399,56 @@
             "Besides merchandise trade, what third linkage connects the domestic economy to the external sector?",
             "What economic functions does the State perform beyond maintaining law and order?"
           ],
-          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors."
+          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors.",
+          "easy_intuition": {
+            "everyday_hook": "Think of running a private Reliance Jio or Tata retail store where you buy inputs, hire workers for daily wages, and sell items for profit, contrasted with an ancestral family farm where everyone eats what they grow together.",
+            "simple_rule_of_thumb": "Capitalism runs on private property, market sale, and wage labour.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three Defining Features of a Capitalist Economy",
+              "diagram_title": "Capitalist Pillars Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Capitalism))\n    Private Ownership\n      Factories\n      Land\n      Machinery\n    Market Sale\n      Profit Motive\n      Price Mechanism\n    Wage Labour\n      Sale of Services\n      Employment Contracts",
+              "what_to_explain": "This mindmap highlights private ownership and wage labour as core pillars of a capitalist system. Can you name one major sector in India that operates strictly under private capitalist ownership?",
+              "timing_and_cue": "Step 1 (Core Concept): Render at start of module two.",
+              "easy_analogy": "Operating a private franchise restaurant where you own the equipment, hire chefs on salary, and sell burgers for profit.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Factors of Production, Revenue, Profit & Investment Expenditure",
+              "diagram_title": "Circular Flow of Capital",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "A crisp vector diagram with four distinct coloured nodes: Land (Green), Labour (Blue), Capital (Orange), and Entrepreneurship (Purple). Arrows loop from households providing factors to firms paying rent, wages, interest, and profits, culminating in net investment expenditure.",
+              "what_to_explain": "Here we trace how factor payments from firms turn into household incomes and subsequent investments. How does profit incentive drive new capital formation in factories?",
+              "timing_and_cue": "Step 2 (Process): Explain while detailing firm expenditure loops.",
+              "easy_analogy": "A bustling local bakery owner paying rent to the landlord, wages to the baker, and investing remaining cash in a new oven."
+            },
+            {
+              "concept_title": "Capitalist Firms vs Peasant and Tribal Societies",
+              "diagram_title": "Firm vs Peasant Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Economy Type, Production Purpose, Labour Organization, Market Dependence. Row 1: Capitalist Firm, Profit maximization, Contractual wage labour, Complete dependence on markets. Row 2: Peasant Farm, Subsistence and family consumption, Family members, Minimal market exchange. Row 3: Tribal Community, Communal sharing, Community cooperation, Self-contained barter/foraging.",
+              "what_to_explain": "This table contrasts profit-driven capitalist firms with self-sustained tribal and peasant setups. Why do tribal societies rely less on market wage labour?",
+              "timing_and_cue": "Step 2 (Comparison): Display during sociological contrast discussion.",
+              "easy_analogy": "A corporate IT office in Bengaluru versus a self-sufficient farming household in rural Jharkhand."
+            },
+            {
+              "concept_title": "Four Macroeconomic Sectors (Households, Firms, Government, External)",
+              "diagram_title": "Four Sector Economy Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  H[\"Households\"] <-->|Consumption & Factor Services| F[\"Firms\"]\n  H & F <-->|Taxes & Subsidies| G[\"Government\"]\n  H & F <-->|Exports & Imports| E[\"External Sector\"]",
+              "what_to_explain": "This flowchart maps the four pillars of macroeconomics interacting through trade, taxes, and expenditures. How does the external sector through imports affect our domestic firms?",
+              "timing_and_cue": "Step 3 (Synthesis): Use as final overarching structural review.",
+              "easy_analogy": "A game of cricket where players (households), team owners (firms), referees (government), and overseas guest players (external sector) all make the tournament run.",
+              "mermaid_kind": "flowchart LR"
+            }
+          ]
         }
       ]
     },
@@ -403,7 +530,8 @@
               "1m exact conversion"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((National Income Accounting))\n    Basic Concepts\n      End-Use Criterion\n      Final vs Intermediate\n      Stock vs Flow\n      Depreciation\n    Circular Flow and Methods\n      Two-Sector Flow\n      Value Added Method\n      Expenditure Method\n      Income Method\n      Pricing Framework\n    Macro Aggregates\n      Gross vs Net\n      Domestic vs National\n      Market Price vs Factor Cost\n      PI and PDI\n    GDP and Welfare\n      Nominal vs Real GDP\n      GDP Deflator\n      Welfare Limitations"
       },
       "modules": [
         {
@@ -490,7 +618,96 @@
             "If a factory installs a machine worth ₹10 lakh with a 20-year useful life, what is its annual straight-line depreciation?",
             "Why are household cars classified as consumer durables rather than capital goods?"
           ],
-          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation."
+          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a bustling kirana store where you buy wheat flour to bake and sell samosas to customers. The flour you consume inside the kitchen is just an input cost, but the final samosa sold across the counter is what adds actual value to your daily earnings!",
+            "simple_rule_of_thumb": "End-use decides everything: inputs vanish in production, final goods stand alone.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "End-Use Criterion: Final vs Intermediate Goods",
+              "diagram_title": "End-Use Decision Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Production Stage))\n    Input Goods\n      Intermediate Goods\n        Used up within year\n        No double counting in GDP\n    Output Goods\n      Final Goods\n        Consumption Goods\n        Capital Goods\n        Included in GDP",
+              "what_to_explain": "Notice how intermediate goods branch off before reaching the final consumer, preventing any double-counting errors in our national ledger. Can you see why raw cotton bought by a spinning mill is not a final good?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Milk bought by a household is final, but milk bought by a sweet shop to make paneer is intermediate."
+            },
+            {
+              "concept_title": "Consumption Goods (Durables & Non-Durables) vs Capital Goods",
+              "diagram_title": "Consumer vs Capital Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Definition | Lifespan | Example\nNon-Durables | Single-use items | Immediate consumption | Milk and bread\nDurables | Multi-use household items | Several years | Television and refrigerator\nCapital Goods | Fixed assets for production | Long term (Years) | Factory machinery and trucks",
+              "what_to_explain": "Examine how capital goods stay in the production cycle for years generating more output, unlike non-durables that perish instantly. Would a personal laptop bought by a student be classified as a capital good or a consumption durable?",
+              "timing_and_cue": "Step 2 (Classification): Reveal table rows sequentially during explanation",
+              "easy_analogy": "A home kitchen mixer is a durable consumption good, while a commercial mixer in a bakery is a capital good."
+            },
+            {
+              "concept_title": "Stock vs Flow Variables",
+              "diagram_title": "Stock vs Flow Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Water Tank (Stock At Point in Time)\" as Tank\n  state \"Tap Inflow (Flow Over Period)\" as Inflow\n  state \"Tap Outflow (Flow Over Period)\" as Outflow\n  Inflow --> Tank\n  Tank --> Outflow\n  note right of Tank\n    Capital, Wealth, Inventory\n  end note\n  note right of Inflow\n    GDP, Investment, Depreciation\n  end note",
+              "what_to_explain": "Observe how the water level inside the tank represents a stock measured at midnight, while the running tap is a flow measured over an hour. If national wealth is a stock, what kind of variable is your monthly salary?",
+              "timing_and_cue": "Step 1 (Visual Hook): Use water tank metaphor before writing definitions",
+              "easy_analogy": "The water stored in your overhead tank is a stock, while the water flowing from the tap daily is a flow."
+            },
+            {
+              "concept_title": "Gross Investment, Depreciation & Net Investment",
+              "diagram_title": "Investment and Capital Consumption",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing Gross Investment minus Depreciation equals Net Investment over time periods.",
+              "what_to_explain": "Notice how Net Investment is simply Gross Investment stripped of normal wear and tear depreciation charges. Can net investment ever become negative during a severe economic depression?",
+              "timing_and_cue": "Step 2 (Formula Breakdown): Display formula graph alongside numerical calculations",
+              "easy_analogy": "Buying a new delivery scooter is gross investment, but losing value due to scratches and old age is depreciation.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      80
+                    ],
+                    "to": [
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      30
+                    ],
+                    "to": [
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      50
+                    ],
+                    "to": [
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -603,7 +820,64 @@
             "Why are imports (M) subtracted in the Expenditure identity GDP ≡ C + I + G + X − M?",
             "How do Net Production Taxes differ from Net Product Taxes?"
           ],
-          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices."
+          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a UPI digital wallet chain where money spent by households on a meal directly becomes income for the restaurant owner, delivery agent, and vegetable farmer, proving that expenditure, output, and income are just three sides of the exact same coin.",
+            "simple_rule_of_thumb": "Product equals Income equals Expenditure in every closed loop.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Sector Circular Flow (Real Flows vs Money Flows)",
+              "diagram_title": "Circular Flow Architecture",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Rich textbook vector illustration showing two major sectors: Households and Firms. Outer loop displays money flows (Factor Payments in green, Consumption Expenditure in blue) moving clockwise. Inner loop displays real flows (Factor Services and Goods & Services) moving counter-clockwise. Clear central arrows, distinct sector boxes, and clean callout labels.",
+              "what_to_explain": "Observe the outer money loop balancing the inner physical resource loop between households and firms. Why must total leakages equal total injections in a stable two-sector model?",
+              "timing_and_cue": "Step 1 (Visual Hook): Draw the circular flow loop before deriving any formulas",
+              "easy_analogy": "Households supply labor to the factory and receive wages, which they immediately spend back at the factory shop."
+            },
+            {
+              "concept_title": "Product / Value Added Method (GVAᵢ = Sales + ΔInventory − Intermediate Goods)",
+              "diagram_title": "Value Addition Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Farmer Wheat Output\"] -->|Sales + Change in Inventory| B[\"Flour Mill GVA\"]\n  B -->|Intermediate Subtraction| C[\"Bakery Bread GVA\"]\n  C --> D[\"Total GDP sum GVA\"]",
+              "what_to_explain": "Notice how value is added incrementally at each stage of production without counting intermediate inputs twice. If a farmer sells wheat worth 500 to a mill that produces flour worth 800, what is the value added by the mill?",
+              "timing_and_cue": "Step 2 (Step-by-Step Calculation): Walk through each tier of the value chain",
+              "easy_analogy": "Turning raw sugarcane into packaged sugar cubes at a mill, adding value at each processing station."
+            },
+            {
+              "concept_title": "Planned vs Unplanned Inventory Changes",
+              "diagram_title": "Inventory Dynamics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Expected Sales\" as ES\n  state \"Unplanned Inventory Accumulation\" as UIA\n  state \"Unplanned Inventory Decumulation\" as UID\n  ES --> UIA: Actual Sales < Planned Sales\n  ES --> UID: Actual Sales > Planned Sales",
+              "what_to_explain": "Examine how unsold stock piles up as unplanned inventory when consumer demand suddenly drops unexpectedly. What happens to planned production levels next quarter when unplanned inventory accumulation occurs?",
+              "timing_and_cue": "Step 2 (Equilibrium Shifts): Present during recession vs boom discussions",
+              "easy_analogy": "Holding extra winter sweaters in stock because festival sales were lower than expected."
+            },
+            {
+              "concept_title": "Expenditure Method (C + I + G + X − M) & Income Method (W + P + In + R)",
+              "diagram_title": "Three Methods Identity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Core Components | Focus Area | Aggregation Rule\nProduct Method | Gross Value Added across sectors (GVAᵢ) | Production origin | Sum of all gross value added\nExpenditure Method | C + I + G + (X - M) | Final demand side | Sum of all final expenditures\nIncome Method | W + Rent + Interest + Profit (Operating Surplus) | Factor distribution | Sum of factor incomes earned",
+              "what_to_explain": "Review how all three approaches arrive at the exact same macroeconomic aggregate total. Why must net exports (X - M) be explicitly added to domestic expenditure?",
+              "timing_and_cue": "Step 3 (Method Comparison): Use table to verify identity equivalence",
+              "easy_analogy": "Calculating restaurant earnings by checking total customer bills, total staff salaries plus owner profits, or total ingredients purchased."
+            },
+            {
+              "concept_title": "Factor Cost, Basic Prices & Market Prices (Net Production vs Product Taxes)",
+              "diagram_title": "CSO Pricing Bridge",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Valuation Bridge))\n    Factor Cost (FC)\n      Plus Net Production Taxes\n      Basic Prices\n        Plus Net Product Taxes / GST\n        Market Prices (MP)",
+              "what_to_explain": "Follow the CSO pricing bridge as we step from pure factor payments up to final market prices including indirect taxes. If GST on a commodity is 18 rupees and government subsidy is 5 rupees, what is the net product tax?",
+              "timing_and_cue": "Step 2 (Conversion Rule): Reveal step-by-step when solving numerical problems",
+              "easy_analogy": "Adding excise duty and GST to the factory gate price of a motorcycle to find its final showroom tag price."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -814,7 +1088,96 @@
             "Why are scholarships and pensions excluded from National Income yet added to Personal Income?",
             "How does National Disposable Income differ from Personal Disposable Income?"
           ],
-          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors."
+          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors.",
+          "easy_intuition": {
+            "everyday_hook": "Think of converting gross salary into take-home personal disposable income by deducting provident fund tax and adding festive government bonuses, just like bridging domestic product to national disposable income.",
+            "simple_rule_of_thumb": "Gross to Net remove depreciation; Domestic to National add NFIA.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gross ↔ Net via Depreciation",
+              "diagram_title": "Gross to Net Conversion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Gross Aggregate\"] -->|Subtract Depreciation| B[\"Net Aggregate\"]\n  B -->|Add Depreciation| A",
+              "what_to_explain": "Observe how subtracting consumption of fixed capital transitions any gross aggregate into its net equivalent. If Gross Domestic Product is 1000 and depreciation is 150, what is Net Domestic Product?",
+              "timing_and_cue": "Step 2 (Formula Application): Use before solving aggregate conversion problems",
+              "easy_analogy": "Deducting machinery wear-and-tear repair costs from total factory earnings to find net profit."
+            },
+            {
+              "concept_title": "Domestic ↔ National via NFIA",
+              "diagram_title": "Domestic to National Bridge",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Domestic Aggregate\"] -->|Add Net Factor Income from Abroad NFIA| B[\"National Aggregate\"]\n  B -->|Subtract NFIA| A",
+              "what_to_explain": "Notice how including earnings made by residents abroad while subtracting foreigner earnings inside India bridges domestic to national income. Can Net Factor Income from Abroad ever be negative for an emerging economy?",
+              "timing_and_cue": "Step 2 (Core Rule): Highlight NFIA sign conventions during conversion drills",
+              "easy_analogy": "Adding money remitted home by your uncle working in Dubai to total income earned inside your domestic household."
+            },
+            {
+              "concept_title": "Market Price ↔ Factor Cost via Net Indirect Taxes",
+              "diagram_title": "Market Price vs Factor Cost",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Factor Cost FC\"] -->|Add Net Indirect Taxes NIT| B[\"Market Price MP\"]\n  B -->|Subtract NIT| A",
+              "what_to_explain": "See how adding net indirect taxes bridges payments received by factors of production to final market retail prices. If Market Price is 500 and Net Indirect Taxes equal 60, what is the Factor Cost?",
+              "timing_and_cue": "Step 2 (Formula Check): Display during tax and subsidy adjustments",
+              "easy_analogy": "Adding sales tax to the wholesale cost of clothes to get the retail price tag."
+            },
+            {
+              "concept_title": "National Income → Personal Income → Personal Disposable Income",
+              "diagram_title": "Income Distribution Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((National Income NNP at FC))\n    Minus Corporate Tax and Undistributed Profits\n    Plus Government and Net Transfers\n    Personal Income (PI)\n      Minus Personal Tax and Fines\n      Personal Disposable Income (PDI)",
+              "what_to_explain": "Follow the hierarchical deductions from national income down to what households can actually spend at the store. Why must corporate profits retained by companies be subtracted to find Personal Income?",
+              "timing_and_cue": "Step 2 (Advanced Aggregates): Walk through each deduction tier carefully",
+              "easy_analogy": "Deducting company provident fund and income tax from gross salary to get net in-hand salary."
+            },
+            {
+              "concept_title": "Macroeconomic Deficit Identity: (I − S) + (G − T) ≡ M − X",
+              "diagram_title": "Triple Sector Deficit Balance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing savings-investment gap plus government fiscal deficit balancing external net exports.",
+              "what_to_explain": "Observe how domestic savings-investment imbalances and government deficits must be financed through international trade deficits. If investment exceeds savings and government runs a fiscal deficit, what must happen to the trade balance?",
+              "timing_and_cue": "Step 3 (Example Check): Apply during macroeconomic identity problem solving",
+              "easy_analogy": "Balancing household borrowing against your credit card bill and foreign currency debt.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -880,14 +1243,16 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      100
-                    ],
-                    [
-                      2,
-                      83.33
-                    ]
+                    {
+                      "x": 1,
+                      "y": 100,
+                      "label": "(1, 100)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 83.33,
+                      "label": "(2, 83.33)"
+                    }
                   ],
                   "segments": [
                     [
@@ -952,7 +1317,86 @@
             "How does an industrial plant polluting a river cause GDP to overestimate true social welfare?",
             "Give an example of rising GDP accompanied by declining welfare for 90% of the population."
           ],
-          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure."
+          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying ten samosas for 100 rupees last year, but buying only eight samosas for 100 rupees this year due to inflation. Nominal spending looks identical, but your real purchasing power has dropped significantly!",
+            "simple_rule_of_thumb": "Real GDP tracks physical output growth; Nominal GDP masks price inflation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Nominal GDP (Current Prices) vs Real GDP (Base-Year Constant Prices)",
+              "diagram_title": "Nominal vs Real GDP Output",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph comparing divergent paths of Nominal GDP and Real GDP over time with inflation divergence.",
+              "what_to_explain": "Notice how Nominal GDP shoots upward due to pure price inflation while Real GDP isolates true physical output changes. If nominal GDP doubles while prices triple, what happened to real GDP?",
+              "timing_and_cue": "Step 1 (Visual Hook): Plot curves to contrast price inflation vs real output",
+              "easy_analogy": "Counting total pocket money spent on movie tickets across years versus counting actual movie tickets watched.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      90
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      50
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100",
+              "diagram_title": "GDP Deflator Ratio",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nominal GDP Current Prices\"] --> B{\"GDP Deflator Formula\"}\n  C[\"Real GDP Base Prices\"] --> B\n  B --> D[\"Price Level Index * 100\"]",
+              "what_to_explain": "Examine how the GDP deflator acts as a comprehensive macroeconomic price index dividing current output values by base values. If Nominal GDP is 1200 and Real GDP is 1000, what is the GDP deflator?",
+              "timing_and_cue": "Step 2 (Formula Derivation): Show ratio computation during numerical drills",
+              "easy_analogy": "Comparing bill totals for identical grocery carts across two different years to measure overall inflation."
+            },
+            {
+              "concept_title": "Consumer Price Index (CPI) vs Wholesale Price Index (WPI) vs GDP Deflator",
+              "diagram_title": "Price Indices Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Index Name | Basket Composition | Target Consumer | Coverage Scope\nConsumer Price Index CPI | Fixed retail consumer basket | Households / Public | Retail goods and consumer services\nWholesale Price Index WPI | Commodities at wholesale level | Businesses / Traders | Raw materials and manufactured goods at factory gate\nGDP Deflator | All domestically produced goods and services | Economy-wide | Comprehensive domestic production",
+              "what_to_explain": "Review how CPI tracks household retail baskets while the GDP deflator covers all newly produced domestic goods and services. Why does CPI include imported consumer goods while the GDP deflator excludes them?",
+              "timing_and_cue": "Step 2 (Comparison): Contrast retail indices with economy-wide deflator",
+              "easy_analogy": "Comparing street vendor retail prices (CPI) with large mandi wholesale commodity prices (WPI)."
+            },
+            {
+              "concept_title": "Three Limitations of GDP as a Welfare Index (Distribution, Non-Monetary Exchanges, Externalities)",
+              "diagram_title": "GDP Welfare Limitations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((GDP Welfare Limits))\n    Income Distribution\n      High GDP with extreme inequality\n    Non-Monetary Exchanges\n      Barter and homemaker services omitted\n    Externalities\n      Pollution and environmental degradation not discounted",
+              "what_to_explain": "Observe how high GDP numbers can mask severe income inequality, unrecorded household work, and toxic industrial pollution. Why does a chemical factory raising output while polluting a river increase GDP but reduce overall human welfare?",
+              "timing_and_cue": "Step 3 (Critical Evaluation): Discuss welfare limits at chapter conclusion",
+              "easy_analogy": "A country earning high industrial revenue while its citizens breathe smoggy air and drink polluted water."
+            }
+          ]
         }
       ]
     },
@@ -1023,7 +1467,8 @@
               "1m M₃"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Money & Banking))\n    Functions of Money\n      Barter Drawbacks\n      Primary Functions\n      Secondary Functions\n      Store of Value\n    Supply of Money\n      Fiat Money\n      Legal Tender\n      M₁ to M₄ Aggregates\n      High Powered Money\n    Commercial Banking\n      Balance Sheet\n      Fractional Reserves\n      CRR and SLR\n      Money Multiplier\n    Central Bank RBI\n      Core Functions\n      Quantitative Tools\n      Qualitative Tools\n      Credit Control"
       },
       "modules": [
         {
@@ -1105,7 +1550,86 @@
             "Why is M₃ larger than M₁ in RBI's monetary statistics?",
             "How do Jan Dhan accounts and electronic wallets support a less-cash economy?"
           ],
-          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄."
+          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine trying to buy a samosa at your local college canteen by offering your old chemistry textbook because the vendor doesn't want books, he wants wheat! That exhausting mismatch is why the barter system collapsed and we invented money.",
+            "simple_rule_of_thumb": "Money is what money does: it buys, it measures, and it saves.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Barter Drawbacks & Double Coincidence of Wants",
+              "diagram_title": "Barter Frictions vs Money Solution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Barter Exchange))\n    Problems\n      Double Coincidence of Wants\n      Lack of Common Measure\n      Difficulty of Future Payments\n      Lack of Store of Value\n    Solution\n      Money as Medium\n      Standard Unit\n      Deferred Payment\n      Store of Value",
+              "what_to_explain": "Notice how the left side shows the endless maze of finding someone who wants exactly what you have. Can you see how money acts as the bridge on the right side to bypass this entire maze?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Swapping physics notes for notes from a friend instead of using cash.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Primary & Secondary Functions of Money",
+              "diagram_title": "Functions of Money Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Money\"] --> B[\"Primary Functions\"]\n  A --> C[\"Secondary Functions\"]\n  B --> B1[\"Medium of Exchange\"]\n  B --> B2[\"Unit of Account\"]\n  C --> C1[\"Store of Value\"]\n  C --> C2[\"Standard of Deferred Payments\"]\n  C --> C3[\"Transfer of Value\"]",
+              "what_to_explain": "We trace the two main branches dividing money's role into daily transactions and long-term economic planning. Which branch does paying your monthly rent fall under?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A Swiss Army knife where one blade is buying groceries and another is saving for college fees.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Fiat Money vs Legal Tender",
+              "diagram_title": "Legal Tender vs Non-Legal Tender Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Fiat Money | Bank Deposits (Cheques)\n-- | -- | --\nDefinition | Issued by order of government | Created by commercial banks\nLegal Status | Legal tender (cannot be refused) | Optional tender (can be refused)\nLiquidity | High physical currency | High electronic transfer",
+              "what_to_explain": "Observe how government backing separates physical currency notes from private bank cheques. If a shopkeeper refuses a ₹500 note, can they be legally prosecuted?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to summarize distinctions",
+              "easy_analogy": "Your school ID card vs a movie ticket stub—only one has official institutional backing.",
+              "mermaid_kind": "table"
+            },
+            {
+              "concept_title": "Money Supply Measures (M₁, M₂, M₃, M₄) & High Powered Money",
+              "diagram_title": "Liquidity Hierarchy of Money Aggregates",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing liquidity from M1 to M4",
+              "what_to_explain": "We look at how liquidity drops as we move from narrow cash to broad time deposits. Which monetary measure is considered the most liquid narrow money?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render before discussing statistical aggregates",
+              "easy_analogy": "Cash in your pocket is like ice cream melting fast, while fixed deposits are like ice cream safely stored in a deep freezer.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "M1",
+                    "value": 90
+                  },
+                  {
+                    "label": "M2",
+                    "value": 70
+                  },
+                  {
+                    "label": "M3",
+                    "value": 40
+                  },
+                  {
+                    "label": "M4",
+                    "value": 20
+                  }
+                ],
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -1202,14 +1726,16 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      500
-                    ],
-                    [
-                      2,
-                      400
-                    ]
+                    {
+                      "x": 1,
+                      "y": 500,
+                      "label": "(1, 500)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 400,
+                      "label": "(2, 400)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -1236,7 +1762,81 @@
             "If initial deposits are ₹1,000 crore and CRR is 10%, how much total credit (loans) can the banking system create?",
             "What happens to credit creation if households hold cash at home rather than redepositing loan proceeds in banks?"
           ],
-          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR."
+          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a commercial bank like a massive UPI wallet where if 100 people put ₹100 each, the bank doesn't keep all ₹10,000 in the vault; it lends out ₹8,000 assuming everyone won't withdraw at the exact same second.",
+            "simple_rule_of_thumb": "Banks create money out of thin air through loans, bounded strictly by reserve requirements.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bank Spread & Balance Sheet Accounting (Net Worth = Assets − Liabilities)",
+              "diagram_title": "Commercial Bank Balance Sheet Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Liabilities (Sources) | Amount (₹) | Assets (Uses) | Amount (₹)\n-- | -- | -- | --\nDemand Deposits | 1000 | Reserves with RBI | 100\nTime Deposits | 2000 | Loans & Advances | 2500\nCapital/Net Worth | 500 | Investments | 400\nTotal Liabilities | 3500 | Total Assets | 3500",
+              "what_to_explain": "Notice how assets must always balance liabilities on a bank's ledger sheet. Can you spot where customer loans sit on this balance sheet?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present ledger structure before calculation",
+              "easy_analogy": "A kirana store owner's ledger balancing what customers owe him versus what he owes the wholesale distributor.",
+              "mermaid_kind": "table"
+            },
+            {
+              "concept_title": "Fractional Reserve Lending Process",
+              "diagram_title": "Multi-Round Deposit Expansion Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> InitialDeposit\n  InitialDeposit --> KeepReserve: CRR cut\n  KeepReserve --> GrantLoan: Remaining lent out\n  GrantLoan --> Redeposit: Spent and re-enters banking system\n  Redeposit --> InitialDeposit: Next round begins",
+              "what_to_explain": "Follow the loop as a single loan becomes someone else's deposit in the next bank branch. What happens to total money supply after five rounds of this loop?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace cycles across multiple bank accounts",
+              "easy_analogy": "Passing a water bucket down a fire brigade human chain where every person keeps a few drops but passes the bulk forward.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Cash Reserve Ratio (CRR) & Statutory Liquidity Ratio (SLR)",
+              "diagram_title": "Reserve Requirement Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie\n  \"CRR with RBI\" : 5\n  \"SLR Liquid Assets\" : 18\n  \"Lendable Funds\" : 77",
+              "what_to_explain": "See how a slice of total deposits is locked away securely with the central bank and government bonds. Why does the RBI force banks to keep these mandatory reserves?",
+              "timing_and_cue": "Step 1 (Visual Hook): Highlight mandatory statutory safety cuts",
+              "easy_analogy": "A cautious traveler locking away emergency cash in a money belt before stepping out into the city market.",
+              "mermaid_kind": "pie"
+            },
+            {
+              "concept_title": "Money Multiplier (1 ÷ CRR) & Infinite Geometric Series Sum",
+              "diagram_title": "Money Multiplier Curve against CRR",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plotting multiplier values against changing CRR percentages",
+              "what_to_explain": "Observe the steep downward curve of the multiplier as the CRR percentage increases. If CRR is 10 percent, what is the exact value of the money multiplier?",
+              "timing_and_cue": "Step 3 (Example Check): Plot graph to verify mathematical relationship",
+              "easy_analogy": "A magnifying glass where changing the lens curvature scales up the image size exponentially.",
+              "mafs_graph_config": {
+                "domain": [
+                  0.05,
+                  0.5
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.05,
+                      20
+                    ],
+                    "label": "Multiplier Curve",
+                    "to": [
+                      0.5,
+                      2
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -1321,7 +1921,58 @@
             "If a bank's Margin Requirement is raised from 20% to 30%, how much loan can a borrower obtain against ₹10 lakh collateral?",
             "Why does a single Central Bank hold the monopoly right of note issue?"
           ],
-          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation."
+          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the Reserve Bank of India as the strict RBI cricket umpire who flashes yellow and red cards—raising repo rates or CRR—whenever the commercial bank players start overheating the economy with reckless lending.",
+            "simple_rule_of_thumb": "Tight monetary policy cools inflation by making borrowing expensive; loose policy revives growth.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Core Functions of the Central Bank (RBI)",
+              "diagram_title": "RBI Apex Authority Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((RBI Functions))\n    Currency\n      Sole Authority of Issue\n    Government Bank\n      Manages Accounts\n      Advises on Policy\n    Bankers Bank\n      Supervises Commercial Banks\n      Holds Reserves\n    Lender of Last Resort\n      Emergency Bailout\n    Control of Money Supply\n      Quantitative Tools\n      Qualitative Tools",
+              "what_to_explain": "We map out the five foundational pillars of the central bank governing India's financial system. Which function deals directly with bailing out a failing scheduled bank?",
+              "timing_and_cue": "Step 1 (Visual Hook): Establish apex regulatory structure",
+              "easy_analogy": "The head coach and referee panel controlling all franchise teams in an IPL tournament.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Quantitative Instruments: CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, OMO",
+              "diagram_title": "Quantitative Policy Transmission Transmission Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  actor RBI\n  participant CB as Commercial Banks\n  participant P as Public Borrowers\n  RBI->>CB: Raise Repo Rate\n  CB->>CB: Cost of borrowing increases\n  CB->>P: Increase lending interest rates\n  P->>CB: Reduce loan demand and aggregate spending",
+              "what_to_explain": "Follow the chain reaction as a repo rate hike by the RBI trickles down to higher EMI payments for home buyers. Can you trace how this cools down booming inflation?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace step-by-step monetary policy transmission",
+              "easy_analogy": "A car driver pressing the brake pedal to slow down speed on a highway.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Qualitative Instruments: Margin Requirements & Moral Suasion",
+              "diagram_title": "Selective Credit Control Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Qualitative Credit Controls\n  x-axis Low Regulation --> High Regulation\n  y-axis General Sector --> Priority Sector\n  quadrant-1 Agricultural Credit Boost\n  quadrant-2 Moral Suasion Direct Advice\n  quadrant-3 Margin Requirement Tightening\n  quadrant-4 Rationing of Credit Quotas",
+              "what_to_explain": "Observe how qualitative tools target specific sectors rather than applying blanket rate hikes across the board. When would the RBI raise margin requirements on real estate loans?",
+              "timing_and_cue": "Step 3 (Example Check): Compare broad vs selective instruments",
+              "easy_analogy": "A doctor prescribing targeted cough syrup rather than a general body injection.",
+              "mermaid_kind": "quadrantChart"
+            },
+            {
+              "concept_title": "High Powered Money (Monetary Base)",
+              "diagram_title": "High Powered Money Components",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "Vector illustration showing a central vault labeled 'RBI' emitting currency notes to public hands and vault reserves to commercial banks, with clear callout boxes and gold-green color coding.",
+              "what_to_explain": "Look at the central core where currency in circulation and commercial bank reserves originate directly from the RBI. How does high powered money differ from regular broad money aggregates?",
+              "timing_and_cue": "Step 1 (Visual Hook): Anchor the base money concept visually before equations",
+              "easy_analogy": "The foundational water reservoir in a city from which all individual household taps receive supply.",
+              "mermaid_kind": "render_svg_diagram"
+            }
+          ]
         }
       ]
     },
@@ -1395,7 +2046,8 @@
               "1m exact definition"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root Determination of Income and Employment\n    Aggregate Demand Components\n      Ex-Ante vs Ex-Post Variables\n      Consumption Function C = C̄ + cY\n      Saving Function S = -C̄ + sY\n      Propensity Identities APC + APS = 1\n    Short-Run Equilibrium\n      45 Degree Aggregate Supply Line\n      AD Line Vertical Addition\n      Algebraic Equilibrium Ye = Ā ÷ 1-c\n      Unplanned Inventory Adjustment\n    Multiplier and Paradox of Thrift\n      Investment Multiplier k = ΔY ÷ ΔI\n      Round-by-Round Multiplier Process\n      Paradox of Thrift Mechanism\n    AD Gaps and Policy Remedies\n      Involuntary Unemployment\n      Deficient Demand Deflationary Gap\n      Excess Demand Inflationary Gap\n      Fiscal and Monetary Policy Tools"
       },
       "modules": [
         {
@@ -1461,27 +2113,43 @@
                     700
                   ],
                   "formulas": [
-                    "100 + 0.8x",
-                    "-100 + 0.2x",
-                    "x"
+                    {
+                      "expr": "100 + 0.8x",
+                      "label": "100 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "-100 + 0.2x",
+                      "label": "-100 + 0.2x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0,
-                      100
-                    ],
-                    [
-                      500,
-                      500
-                    ],
-                    [
-                      0,
-                      -100
-                    ],
-                    [
-                      500,
-                      0
-                    ]
+                    {
+                      "x": 0,
+                      "y": 100,
+                      "label": "(0, 100)"
+                    },
+                    {
+                      "x": 500,
+                      "y": 500,
+                      "label": "(500, 500)"
+                    },
+                    {
+                      "x": 0,
+                      "y": -100,
+                      "label": "(0, -100)"
+                    },
+                    {
+                      "x": 500,
+                      "y": 0,
+                      "label": "(500, 0)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -1497,7 +2165,78 @@
             "If a producer plans ₹100 of inventory addition but unexpected extra sales drain ₹30 from stock, compare ex-ante vs ex-post investment.",
             "Why is autonomous investment drawn as a horizontal straight line against income?"
           ],
-          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically."
+          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically.",
+          "easy_intuition": {
+            "everyday_hook": "Think of ex-ante as your monthly household budget planned on paper at the start of the month, while ex-post is your actual UPI bank statement at the end of the month. Even if income drops to zero, minimum expenditure on basic food and chai still happens from past savings, establishing autonomous consumption.",
+            "simple_rule_of_thumb": "Planned spending drives income creation, but autonomous consumption persists even when income hits zero.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ex-Ante vs Ex-Post Consumption and Investment",
+              "diagram_title": "Comparison of Ex-Ante (Planned) vs Ex-Post (Actual) Variables",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dimension | Ex-Ante Variables | Ex-Post Variables\nDefinition | Planned or intended economic values at start of period | Realised or actual accounting outcomes at end of period\nKey Function | Determines national equilibrium income (Ex-ante AD = Ex-ante AS) | Used in national income accounting balance sheets (Ex-post I = Ex-post S)\nExample | Planned buying of ₹5000 groceries | Actual ₹4800 spent after discount\nDiscrepancy | Differs due to unexpected price changes or supply shortages | Always balances by definition in accounting",
+              "what_to_explain": "Notice how ex-ante represents forward-looking intentions while ex-post records historical realizations. When planned spending exceeds actual production, unplanned inventory depletion bridges the gap. Can you explain why equilibrium condition relies strictly on ex-ante figures instead of ex-post accounting?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table at start to eliminate confusion between accounting identities and equilibrium conditions.",
+              "easy_analogy": "Ex-ante is your target study schedule for 6 hours; ex-post is the actual 4.5 hours you logged on your timer."
+            },
+            {
+              "concept_title": "Consumption Function (C = C̄ + cY) & Saving Function (S = −C̄ + sY)",
+              "diagram_title": "Linear Consumption and Saving Schedules with Break-Even Point",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Plot linear consumption C = 20 + 0.6Y and saving S = -20 + 0.4Y showing the y-intercept at autonomous consumption and the break-even intersection where C = Y and S = 0.",
+              "what_to_explain": "Look at the blue consumption line starting at positive 20 on the vertical axis while the green saving line starts at negative 20. At income level 50, consumption exactly equals income so saving crosses zero at the break-even point. What happens to savings when income rises beyond 50?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot lines while defining autonomous consumption C̄ and marginal propensity to consume c.",
+              "easy_analogy": "Autonomous consumption is minimum daily grocery spending financed by past savings when out of a job.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  -30,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      50,
+                      0
+                    ],
+                    "to": [
+                      50,
+                      50
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "linear consumption and saving function graph economics",
+              "search_video_query": "derivation of consumption and saving function class 12 economics"
+            },
+            {
+              "concept_title": "APC, APS, MPC, MPS Identities and Value Ranges",
+              "diagram_title": "Propensity to Consume and Save Mathematical Identities",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Ratio | Formula | Range | Core Mathematical Property\nAverage Propensity to Consume (APC) | C ÷ Y | APC > 0 (Can be > 1 when C > Y) | APC + APS = 1\nAverage Propensity to Save (APS) | S ÷ Y | APS < 1 (Can be < 0 when C > Y) | APS = 1 - APC\nMarginal Propensity to Consume (MPC) | ΔC ÷ ΔY | 0 ≤ MPC ≤ 1 | MPC + MPS = 1\nMarginal Propensity to Save (MPS) | ΔS ÷ ΔY | 0 ≤ MPS ≤ 1 | MPS = 1 - MPC",
+              "what_to_explain": "Every additional rupee of income must be split between spending and saving, making MPC plus MPS equal exactly 1. Notice that APC can exceed 1 at low income levels due to dissaving, which makes APS negative. If MPC is 0.8, what exact fraction of an extra ₹100 income goes into savings?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight rows while writing algebraic proofs APC + APS = 1 and MPC + MPS = 1.",
+              "easy_analogy": "If you get ₹100 Diwali gift, spending ₹80 leaves ₹20 for your piggy bank, so MPC 0.8 + MPS 0.2 = 1."
+            },
+            {
+              "concept_title": "Autonomous Investment (I = Ī)",
+              "diagram_title": "Horizontal Autonomous Investment Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Autonomous Investment\n    Characteristics\n      Independent of National Income Level Y\n      Driven by Profit Expectations and Government Policy\n      Represented as a horizontal parallel line I = Ī\n    Significance\n      Acts as an exogenous injection in two-sector model\n      Shifts Aggregate Demand curve vertically upwards",
+              "what_to_explain": "Notice how the investment line remains completely flat regardless of whether national income rises or falls. Why does autonomous investment not change when income increases...?",
+              "timing_and_cue": "Step 3 (Example Check): Review algebraic properties",
+              "easy_analogy": "Building a national highway network because it is needed, regardless of whether citizens' current daily earnings went up or down."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -1557,22 +2296,33 @@
                     4500
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      4000,
-                      3250
-                    ],
-                    [
-                      4000,
-                      4000
-                    ]
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 4000,
+                      "y": 3250,
+                      "label": "(4000, 3250)"
+                    },
+                    {
+                      "x": 4000,
+                      "y": 4000,
+                      "label": "(4000, 4000)"
+                    }
                   ],
                   "segments": [
                     [
@@ -1595,7 +2345,78 @@
             "How does a parametric shift in slope (c) differ graphically from a parametric shift in intercept (Ā)?",
             "Why does the fixed-price assumption rely on the existence of unused resources in the short run?"
           ],
-          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path."
+          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a sweet shop that bakes 100 boxes of laddus expecting 100 buyers; if only 80 buyers arrive, 20 unsold boxes pile up on the counter. To fix this inventory buildup next week, the owner reduces production until daily output matches customer demand perfectly.",
+            "simple_rule_of_thumb": "Equilibrium occurs where total planned expenditure equals total output, automatically guided by inventory corrections.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Vertical Addition of C and Ī to Obtain AD",
+              "diagram_title": "Vertical Addition of Consumption and Autonomous Investment to form AD Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Aggregate Demand Curve Construction\n    Consumption C\n      Upward sloping function C = C̄ + cY\n    Autonomous Investment Ī\n      Constant vertical injection Ī = 15\n    Aggregate Demand AD\n      Vertical summation AD = C + Ī\n      Parallel upward shift above consumption line",
+              "what_to_explain": "Observe how the aggregate demand line sits parallel and strictly above the consumption line by the exact amount of investment. Can you see why the vertical distance between C and AD never shrinks...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Adding cheese toppings to your base pizza crust: the base rises by a fixed extra layer everywhere."
+            },
+            {
+              "concept_title": "45° Aggregate Supply Line (Fixed-Price Unused-Resources Assumption)",
+              "diagram_title": "45-Degree Guideline Representing Aggregate Supply (AS = Y)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Plot the 45-degree Aggregate Supply line AS = Y along with aggregate demand AD = 35 + 0.6Y to locate equilibrium income at Y = 87.5.",
+              "what_to_explain": "The 45-degree line forms a geometric locus where total output on the horizontal axis equals total income on the vertical axis. In our short-run model, prices are fixed and firms supply whatever output is demanded along this line. Where does aggregate expenditure balance national output on this graph?",
+              "timing_and_cue": "Step 2 (Mechanism): Overlay 45-degree ray on AD graph to pinpoint equilibrium intersection point.",
+              "easy_analogy": "A mirror reflecting exact expenditure into income; every point on the 45° diagonal has X equal to Y.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      87.5,
+                      0
+                    ],
+                    "to": [
+                      87.5,
+                      87.5
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "45 degree line aggregate supply macroeconomic equilibrium graph",
+              "search_video_query": "aggregate demand and aggregate supply equilibrium class 12 economics"
+            },
+            {
+              "concept_title": "Algebraic Solution: Yₑ = (C̄ + Ī) ÷ (1 − c)",
+              "diagram_title": "Derivation Flow of Short-Run Equilibrium National Income",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Equilibrium Condition: Y = AD\"] --> B[\"Substitute AD Component: Y = C̄ + cY + Ī\"]\n    B --> C[\"Group Income Terms: Y - cY = C̄ + Ī\"]\n    C --> D[\"Factor Out Y: Y 1 - c = Ā\"]\n    D --> E[\"Final Equilibrium Formula: Yₑ = Ā ÷ 1 - c\"]",
+              "what_to_explain": "This flowchart traces how basic national income identities simplify directly into our equilibrium equation. By substituting the consumption function into AD and factoring out Y, we find that income depends on autonomous spending divided by MPS. If autonomous spending is ₹35 Crore and MPC is 0.6, what is the exact equilibrium output?",
+              "timing_and_cue": "Step 3 (Example Check): Solve algebraic steps sequentially after showing graphic intersection.",
+              "easy_analogy": "Solving a simple linear balance equation to find how much total dough is needed to make a specific weight of rotis."
+            },
+            {
+              "concept_title": "Equilibrium Restoration via Unplanned Inventory Adjustment",
+              "diagram_title": "Dynamic Inventory Adjustment State Machine to Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Disequilibrium_High: Planned AD < AS\n    Disequilibrium_High --> Unplanned_Inventory_Accumulation: Unsold stock rises\n    Unplanned_Inventory_Accumulation --> Cut_Production: Producers reduce output & employment\n    Cut_Production --> Equilibrium: Income drops to Yₑ\n    [*] --> Disequilibrium_Low: Planned AD > AS\n    Disequilibrium_Low --> Unplanned_Inventory_Depletion: Stocks run out\n    Unplanned_Inventory_Depletion --> Raise_Production: Producers expand output & hiring\n    Raise_Production --> Equilibrium: Income rises to Yₑ\n    Equilibrium --> [*]: Planned AD = AS",
+              "what_to_explain": "Follow the feedback loops whenever actual demand diverges from current production levels. When demand falls short, unexpected stock piles up in warehouses, prompting managers to cut factory shifts until production matches demand. How does unplanned inventory depletion restore balance when Aggregate Demand exceeds supply?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace both upper and lower paths to explain self-correcting macroeconomic forces.",
+              "easy_analogy": "An automatic water tank valve adjusting pump speed based on water consumption in taps."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -1655,23 +2476,38 @@
                     350
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "60 + 0.8x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "60 + 0.8x",
+                      "label": "60 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      250,
-                      260
-                    ],
-                    [
-                      300,
-                      300
-                    ]
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 250,
+                      "y": 260,
+                      "label": "(250, 260)"
+                    },
+                    {
+                      "x": 300,
+                      "y": 300,
+                      "label": "(300, 300)"
+                    }
                   ],
                   "segments": [
                     [
@@ -1722,23 +2558,38 @@
                     300
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "50 + 0.5x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "50 + 0.5x",
+                      "label": "50 + 0.5x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0,
-                      50
-                    ],
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      100,
-                      100
-                    ]
+                    {
+                      "x": 0,
+                      "y": 50,
+                      "label": "(0, 50)"
+                    },
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 100,
+                      "y": 100,
+                      "label": "(100, 100)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -1754,7 +2605,56 @@
             "Explain why collective thrift reduces equilibrium income in a demand-constrained economy.",
             "What are the minimum and maximum theoretical values of the investment multiplier?"
           ],
-          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically."
+          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically.",
+          "easy_intuition": {
+            "everyday_hook": "When a factory invests ₹100 Crore hiring workers, those workers spend ₹80 on groceries, the grocer spends ₹64 on clothes, creating a chain reaction. Ultimately, total economy income grows by much more than the initial ₹100 Crore injected.",
+            "simple_rule_of_thumb": "Initial investment creates a chain reaction of spending, multiplying national income by a factor of 1 ÷ MPS.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Parallel Upward Shift of AD from ΔĪ",
+              "diagram_title": "Multiplier Effect of Investment Increase on Income Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Investment Multiplier Graph Shift\n    Initial Equilibrium\n      AD1 intersects 45 degree line at Y1\n    Autonomous Injection ΔĪ\n      AD curve shifts upward parallel to AD2\n    New Equilibrium\n      Intersection moves to higher income Y2\n      Income expansion ΔY exceeds initial investment ΔI",
+              "what_to_explain": "See how the vertical shift in investment pushes the entire AD line upward, creating a wider horizontal gap in national income. Why is the horizontal increase in income larger than the vertical shift in investment...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Adding a booster rocket stage to a satellite launch vehicle, multiplying the final altitude reached."
+            },
+            {
+              "concept_title": "Round-by-Round Multiplier Table & Geometric Series",
+              "diagram_title": "Round-by-Round Transmission of Initial Investment Injection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Round | Increase in Investment (ΔI) | Increase in Income (ΔY) | Induced Consumption ΔC (MPC = 0.8) | Induced Saving ΔS (MPS = 0.2)\nRound 1 | ₹100.00 Cr | ₹100.00 Cr | ₹80.00 Cr | ₹20.00 Cr\nRound 2 | - | ₹80.00 Cr | ₹64.00 Cr | ₹16.00 Cr\nRound 3 | - | ₹64.00 Cr | ₹51.20 Cr | ₹12.80 Cr\nRound 4 | - | ₹51.20 Cr | ₹40.96 Cr | ₹10.24 Cr\nAll Later Rounds | - | ₹204.84 Cr | ₹163.84 Cr | ₹41.00 Cr\nTotal Cumulative | ₹100.00 Cr | ₹500.00 Cr | ₹400.00 Cr | ₹100.00 Cr",
+              "what_to_explain": "Notice how each person's spending becomes the next person's income in an infinite geometric series. Because MPC is 0.8, 80 percent of newly earned income is spent in each subsequent round until total income expansion reaches ₹500 Crore. What would happen to the total cumulative income if MPC were 0.5 instead of 0.8?",
+              "timing_and_cue": "Step 2 (Mechanism): Build table round-by-round while summing the geometric progression ΔY = ΔI × (1 ÷ (1-c)).",
+              "easy_analogy": "Passing a cricket ball down a line where each player keeps 20% weight and passes 80% to the next player."
+            },
+            {
+              "concept_title": "Multiplier Formula: k = ΔY ÷ ΔI = 1 ÷ (1 − c) = 1 ÷ s",
+              "diagram_title": "Investment Multiplier Mechanism Vector Illustration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector schematic illustration of the Investment Multiplier mechanism. Shows an initial cash vault labeled 'Injection ΔI = ₹100' flowing into a central economic flywheel labeled 'Income Generation ΔY'. Two outcome channels diverge: an upper blue curved arrow for 'Induced Consumption ΔC = c × ΔY' feeding back into the flywheel, and a lower green drain pipe labeled 'Leakage into Saving ΔS = s × ΔY'. Clear textbook typography with key formulas highlighted.",
+              "what_to_explain": "This schematic illustrates how money loops through the economic engine while saving acts as a gradual leakage drain. Smaller leakages mean money circulates more times, yielding a larger multiplier k. Why does a higher propensity to save reduce the value of the investment multiplier?",
+              "timing_and_cue": "Step 2 (Mechanism): Display schematic while deriving k = 1 / (1 - MPC) = 1 / MPS.",
+              "easy_analogy": "A water fountain loop where a minor leak determines how many times water recirculates before draining out.",
+              "search_image_query": "investment multiplier circular flow diagram economics",
+              "search_video_query": "investment multiplier formula derivation class 12 economics"
+            },
+            {
+              "concept_title": "Paradox of Thrift (Downward Swing of AD Line)",
+              "diagram_title": "Paradox of Thrift Graph Showing Unchanged Equilibrium Saving",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Paradox of Thrift\n    Individual Behavior\n      Attempting to save more shifts saving curve upward\n    Macroeconomic Result\n      Aggregate demand drops due to reduced consumption\n      Equilibrium national income falls\n    Paradox Outcome\n      Total aggregate savings remain unchanged at autonomous investment level Ī",
+              "what_to_explain": "Observe how individual attempts to save more end up contracting overall national income without raising total societal savings. Why does total savings remain locked at the level of autonomous investment...?",
+              "timing_and_cue": "Step 3 (Example Check): Review NCERT paradox of thrift numerical problems",
+              "easy_analogy": "Everyone in a stadium standing up to get a better view, resulting in nobody seeing any better than before."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -1819,23 +2719,38 @@
                     1200
                   ],
                   "formulas": [
-                    "200 + 0.75x",
-                    "250 + 0.75x",
-                    "x"
+                    {
+                      "expr": "200 + 0.75x",
+                      "label": "200 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "250 + 0.75x",
+                      "label": "250 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      800,
-                      800
-                    ],
-                    [
-                      1000,
-                      950
-                    ],
-                    [
-                      1000,
-                      1000
-                    ]
+                    {
+                      "x": 800,
+                      "y": 800,
+                      "label": "(800, 800)"
+                    },
+                    {
+                      "x": 1000,
+                      "y": 950,
+                      "label": "(1000, 950)"
+                    },
+                    {
+                      "x": 1000,
+                      "y": 1000,
+                      "label": "(1000, 1000)"
+                    }
                   ],
                   "segments": [
                     [
@@ -1858,7 +2773,56 @@
             "Compare the impact of a tax cut vs an increase in government spending on deficient demand.",
             "Can an economy remain stuck in equilibrium below full employment without policy intervention?"
           ],
-          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies."
+          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine an IPL stadium with 50,000 seats. If only 30,000 fans turn up, thousands of seats stay empty (deflationary gap); but if 70,000 fans scramble for 50,000 seats, seat capacity cannot expand, so ticket prices skyrocket on the black market (inflationary gap).",
+            "simple_rule_of_thumb": "Full employment is output capacity; demand below it creates joblessness while demand above it creates pure inflation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Full Employment & Involuntary Unemployment",
+              "diagram_title": "Taxonomy of Employment States and Labor Market Gaps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Labor Force Statuses\n    Full Employment\n      All willing and able workers hired at prevailing wage\n      Frictional Unemployment present\n      Structural Unemployment present\n    Involuntary Unemployment\n      Willing workers unable to find employment\n      Caused by Deficient Aggregate Demand\n      Requires macroeconomic intervention\n    Voluntary Unemployment\n      Workers choosing not to work at prevailing wage\n      Not counted in macro unemployment figures",
+              "what_to_explain": "Full employment does not mean zero unemployment because workers switching jobs create a natural baseline. Involuntary unemployment occurs when able citizens want jobs at ongoing market wages but cannot find them due to insufficient total demand. Why is voluntary unemployment excluded when measuring macroeconomic distress?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present mindmap taxonomy before illustrating AD demand gaps.",
+              "easy_analogy": "Standing in a queue ready to buy a ticket at standard rates but the counter closes due to lack of electricity."
+            },
+            {
+              "concept_title": "Deficient Demand (Deflationary Gap) — Output, Employment & Price Effects",
+              "diagram_title": "Deficient Demand and Deflationary Gap Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Deflationary Gap\n    Definition\n      Planned AD falls short of full employment output level\n    Consequences\n      Involuntary unemployment rises\n      Downward pressure on general price level\n    Correction Tools\n      Increase government spending G\n      Reduce taxes T\n      Expand money supply via RBI repo rate cuts",
+              "what_to_explain": "Examine how the deficient AD curve intersects the income axis below the full employment line, creating a deflationary shortfall gap. What happens to factory employment when this gap appears...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "An undercooked cake sitting in an oven that lacks sufficient heat to rise to the required baking tin height."
+            },
+            {
+              "concept_title": "Excess Demand (Inflationary Gap) — Price-Only Effect",
+              "diagram_title": "Excess Demand and Inflationary Gap Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Inflationary Gap\n    Definition\n      Planned AD exceeds full employment output capacity\n    Consequences\n      Real output cannot expand further\n      Pure price inflation surges across the economy\n    Correction Tools\n      Cut government spending G\n      Raise taxes T\n      Increase repo rate and CRR to suck out liquidity",
+              "what_to_explain": "Notice how excess demand pushes the desired spending line above full employment capacity when factories are already running at 100 percent. Why does this extra demand result purely in higher prices rather than more output...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Ten customers fighting over the last three plates of samosas at a canteen, driving up the bidding price instantly."
+            },
+            {
+              "concept_title": "Fiscal & Monetary Measures to Correct AD Gaps",
+              "diagram_title": "Macroeconomic Policy Tools for Demand Gap Correction",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "A comprehensive textbook policy toolkit diagram for Aggregate Demand stabilization. Divided into two main columns: 'Fiscal Policy (Government Budget)' in blue and 'Monetary Policy (RBI Control)' in green. Left column shows levers for Government Spending (G) up/down and Taxes (T) down/up. Right column shows Repo Rate, Cash Reserve Ratio (CRR), Reverse Repo, and Open Market Operations (OMO). Arrows connect these policy levers to 'Aggregate Demand Restoration' at full employment.",
+              "what_to_explain": "This chart shows how government and RBI coordinate macro controls to stabilize economic swings. To cure a deflationary gap, government boosts public spending while RBI lowers repo rate and CRR to inject liquid money. How does increasing the RBI Repo rate help curb an inflationary gap?",
+              "timing_and_cue": "Step 3 (Example Check): Display policy toolkit vector to summarize policy responses to AD imbalances.",
+              "easy_analogy": "A car accelerator (fiscal spending / rate cuts) to speed up in slow traffic and brakes (higher taxes / rate hikes) to prevent crashing when going too fast.",
+              "search_image_query": "fiscal and monetary policy tools macroeconomics diagram",
+              "search_video_query": "excess and deficient demand RBI monetary fiscal policy class 12 economics"
+            }
+          ]
         }
       ]
     },
@@ -1929,7 +2893,8 @@
               "1m exact fiscal interpretation"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Government Budget))\n    Objectives\n      Allocation\n      Redistribution\n      Stabilisation\n    Receipts\n      Revenue Receipts\n        Tax\n        Non-Tax\n      Capital Receipts\n        Debt-Creating\n        Non-Debt-Creating\n    Expenditure\n      Revenue Expenditure\n      Capital Expenditure\n    Deficits\n      Revenue Deficit\n      Fiscal Deficit\n      Primary Deficit\n    Fiscal Policy\n      Multipliers\n      Automatic Stabilisers"
       },
       "modules": [
         {
@@ -2011,7 +2976,54 @@
             "How does Input Tax Credit under GST eliminate the cascading effect of older indirect taxes?",
             "Why are wealth tax and gift tax historically referred to as 'paper taxes'?"
           ],
-          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives."
+          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the government budget as a giant family financial planner like your household mom managing monthly grocery expenses, emergency savings, and building a new room. Just as she balances school fees, electricity bills, and investing in gold, the government collects taxes to build metro rails and provide free vaccines for the nation.",
+            "simple_rule_of_thumb": "Receipts = Money coming in; Expenditure = Money going out; Capital items create or break assets/liabilities.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Article 112 Annual Financial Statement & Three Budget Objectives",
+              "diagram_title": "Three Core Macro Objectives of Government Budget",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Budget Objectives))\n    Allocation\n      Public Goods\n      Non-rivalrous\n      Non-excludable\n    Redistribution\n      Progressive Taxes\n      Welfare Transfers\n    Stabilisation\n      Monetary Balance\n      Price Stability",
+              "what_to_explain": "Notice how the three pillars of the budget branch out from allocation of public goods to redistribution and macroeconomic stabilisation. Can you spot which objective directly uses progressive income tax to reduce inequality?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish macroeconomic framework",
+              "easy_analogy": "Like a colony RWA collecting maintenance to build a common park (allocation) and waiving fees for lower-income security guards (redistribution)."
+            },
+            {
+              "concept_title": "Public Goods (Non-Rivalrous, Non-Excludable, Free-Riders) vs Private Goods",
+              "diagram_title": "Public Goods Characteristics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Goods & Services\"] --> B[\"Public Goods\"]\n  A --> C[\"Private Goods\"]\n  B --> D[\"Non-Rivalrous\"]\n  B --> E[\"Non-Excludable\"]\n  E --> F[\"Creates Free-Rider Problem\"]\n  C --> G[\"Rivalrous & Excludable\"]",
+              "what_to_explain": "Look at how public goods allow free-riders because you cannot stop anyone from breathing clean streetlamp light. Why can private goods like a bottle of cold drink never be classified as public goods?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal during the public vs private goods discussion",
+              "easy_analogy": "Streetlights outside your house illuminate the road for everyone whether they pay property tax or not, unlike a personal torch."
+            },
+            {
+              "concept_title": "Revenue Receipts vs Capital Receipts (Debt vs Non-Debt Creating)",
+              "diagram_title": "Budget Receipts Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  R[\"Receipts\"] --> Rev[\"Revenue Receipts\"]\n  R --> Cap[\"Capital Receipts\"]\n  Rev --> R1[\"No Asset Creation\"]\n  Rev --> R2[\"No Liability Reduction\"]\n  Cap --> C1[\"Creates Liability e.g. Borrowings\"]\n  Cap --> C2[\"Reduces Assets e.g. Disinvestment\"]",
+              "what_to_explain": "Observe how capital receipts alter the asset-liability sheet, whereas revenue receipts do not. If the government takes a loan from the World Bank, does it fall under revenue or capital receipts?",
+              "timing_and_cue": "Step 2 (Core Rule): Display right before solving receipt classification numericals",
+              "easy_analogy": "Taking your salary (revenue receipt) versus selling your ancestral gold chain to clear a debt (capital receipt)."
+            },
+            {
+              "concept_title": "Revenue Expenditure vs Capital Expenditure",
+              "diagram_title": "Budget Expenditures Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Revenue Expenditure | Capital Expenditure\nImpact | Neither creates assets nor reduces liability | Creates assets or reduces liability\nNature | Recurring & routine | Non-recurring & developmental\nExamples | Salaries, pensions, interest payments | Construction of highways, metro rail, loans given",
+              "what_to_explain": "Check out the stark contrast between paying daily office electricity bills versus constructing a brand-new national highway. Can you tell which category pays the salary of a school teacher?",
+              "timing_and_cue": "Step 3 (Example Check): Use table comparison right before practice questions",
+              "easy_analogy": "Buying daily milk packets (revenue expenditure) versus buying a residential apartment (capital expenditure)."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -2077,18 +3089,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      2.6
-                    ],
-                    [
-                      2,
-                      5.6
-                    ],
-                    [
-                      3,
-                      2.0
-                    ]
+                    {
+                      "x": 1,
+                      "y": 2.6,
+                      "label": "(1, 2.6)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 5.6,
+                      "label": "(2, 5.6)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 2,
+                      "label": "(3, 2)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2105,7 +3120,7 @@
                     },
                     {
                       "x": 3,
-                      "height": 2.0,
+                      "height": 2,
                       "label": "Primary Deficit (2.0%)"
                     }
                   ]
@@ -2120,7 +3135,98 @@
             "Explain the 'crowding-out' effect and when public infrastructure spending avoids becoming a burden on future generations.",
             "What is Ricardian Equivalence?"
           ],
-          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences."
+          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running your monthly household budget where your salary falls short of your expenses. If you borrow money from your uncle to buy groceries, that loan is your fiscal deficit, while the routine shortfall of pocket money versus chai bills is your revenue deficit!",
+            "simple_rule_of_thumb": "Fiscal Deficit = Total Borrowing Requirement; Primary Deficit = Fiscal Deficit minus past interest obligations.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Revenue Deficit (Government Dissaving & Implications)",
+              "diagram_title": "Revenue Deficit Flow and Implications",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Revenue deficit graph showing expenditure outpacing receipts over time.",
+              "what_to_explain": "Observe the widening gap between revenue expenditure and revenue receipts that signifies government dissaving. What happens to future generations when current revenue deficits are funded via borrowings?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of deficit analysis",
+              "easy_analogy": "Borrowing money from a credit card just to pay your monthly grocery bill instead of capital investment.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Fiscal Deficit (Total Borrowing Requirement & Financing Sources)",
+              "diagram_title": "Fiscal Deficit and Financing Mix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Fiscal Deficit))\n    Total Borrowing\n      Domestic Borrowing\n        RBI\n        Commercial Banks\n      External Borrowing\n        Foreign Governments\n        International Agencies",
+              "what_to_explain": "See how fiscal deficit represents the exact borrowing requirement of the government from domestic and external sources. Which domestic institution acts as the lender of last resort when commercial banks refuse to buy government bonds?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining financing sources",
+              "easy_analogy": "Your total monthly credit card debt that you must clear either by taking money from savings or borrowing from a friend."
+            },
+            {
+              "concept_title": "Primary Deficit (Fiscal Deficit − Net Interest Liabilities)",
+              "diagram_title": "Primary Deficit Decomposition",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Graph highlighting fiscal deficit vs primary deficit excluding interest payments.",
+              "what_to_explain": "Notice how subtracting past interest payments from the fiscal deficit yields the primary deficit, showing current fiscal health. Why is a zero primary deficit a healthy sign for a developing economy?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during formula derivation",
+              "easy_analogy": "Your current month's actual restaurant bill versus the total card bill which also includes last month's unpaid interest.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      5,
+                      6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Deficit (Flow) vs Public Debt (Stock), Crowding Out & FRBMA 2003",
+              "diagram_title": "Flow vs Stock Concept",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Attribute | Deficit (Flow Variable) | Public Debt (Stock Variable)\nDefinition | Excess of expenditure over receipts during a fiscal year | Accumulated total of all past borrowings remaining unpaid\nMeasurement | Measured over a period of time (e.g., per year) | Measured at a particular point in time\nEconomic Impact | Increases the stock of debt | Leads to interest burden and crowding out",
+              "what_to_explain": "Examine the vital distinction between annual deficit as a flow and public debt as a stock. How does heavy government borrowing lead to the crowding out of private investors?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to summarize structural macro implications",
+              "easy_analogy": "Deficit is water flowing into a tank per hour (flow), while public debt is the total water volume stored in the tank right now (stock)."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -2180,19 +3286,33 @@
                     2600
                   ],
                   "formulas": [
-                    "375 + 0.75x",
-                    "575 + 0.75x",
-                    "x"
+                    {
+                      "expr": "375 + 0.75x",
+                      "label": "375 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "575 + 0.75x",
+                      "label": "575 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      1500,
-                      1500
-                    ],
-                    [
-                      2300,
-                      2300
-                    ]
+                    {
+                      "x": 1500,
+                      "y": 1500,
+                      "label": "(1500, 1500)"
+                    },
+                    {
+                      "x": 2300,
+                      "y": 2300,
+                      "label": "(2300, 2300)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2270,7 +3390,98 @@
             "In Example 5.3 (c = 0.75), why does a ₹20 rise in G increase income by ₹80 while a ₹20 rise in transfers raises income by only ₹60?",
             "Why can a budget deficit widen automatically during a recession even when the government does not change tax rates or spending laws?"
           ],
-          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G."
+          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G.",
+          "easy_intuition": {
+            "everyday_hook": "Think of government expenditure as pumping water into an agricultural field through pipes. Every rupee spent by the government circulates in the economy multiple times, multiplying national income just like a viral trend multiplies followers overnight!",
+            "simple_rule_of_thumb": "Government expenditure multiplier is larger than the tax multiplier by exactly 1 because taxes only indirectly affect spending via marginal propensity to consume.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Government Expenditure Multiplier: k_G = 1 ÷ (1 − c)",
+              "diagram_title": "Keynesian Expenditure Multiplier Chain",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Govt Spend ΔG\"] --> B[\"Income Rises ΔY\"]\n  B --> C[\"Consumption Rises cΔY\"]\n  C --> D[\"Further Income Generation\"]\n  D --> E[\"Total Multiplier k_G = 1 / (1-c)\"]",
+              "what_to_explain": "Trace the circular flow of income where initial government spending generates rounds of consumption based on the marginal propensity to consume c. What happens to the multiplier value if c increases closer to 1?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of multiplier derivations",
+              "easy_analogy": "Investing ₹100 in local laborers who immediately spend ₹80 at the local kirana store, creating a cascading chain of income."
+            },
+            {
+              "concept_title": "Tax Multiplier: k_T = −c ÷ (1 − c) & Transfer Multiplier: k_TR = c ÷ (1 − c)",
+              "diagram_title": "Tax vs Transfer Multiplier Magnitude",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Comparison graph of multiplier impacts.",
+              "what_to_explain": "Look at why the tax multiplier is negative and smaller in absolute magnitude than the government expenditure multiplier. Can you explain why a tax cut has a weaker impact than direct government spending?",
+              "timing_and_cue": "Step 2 (Core Rule): Show during algebraic comparison",
+              "easy_analogy": "A tax hike takes money out of people's pockets, some of which would have been saved anyway, reducing its deflationary punch.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      5,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Balanced Budget Multiplier = 1 (when ΔG = ΔT)",
+              "diagram_title": "Balanced Budget Multiplier Proof",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formula / Value | Economic Interpretation\nGovt Spending Increase (ΔG) | +1 / (1-c) | Expands output directly\nTax Increase (ΔT) | -c / (1-c) | Contracts output via reduced consumption\nNet Balanced Budget Change | [1 / (1-c)] + [-c / (1-c)] = 1 | Output expands exactly by the amount of initial budget change",
+              "what_to_explain": "Check out how equal increases in government spending and taxes still lead to a net expansion in national income equal to 1. Why is this unity result such a powerful tool for fiscal policy?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to verify numerical derivations",
+              "easy_analogy": "Lifting a bucket of water with both hands where equal and opposite forces result in a net upward movement."
+            },
+            {
+              "concept_title": "Proportional Tax Multiplier: 1 ÷ [1 − c(1 − t)] as Automatic Stabiliser",
+              "diagram_title": "Automatic Stabilisation via Proportional Tax",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Graph showing damped income fluctuations with proportional tax.",
+              "what_to_explain": "Observe how the proportional tax rate t flattens the slope of the aggregate demand line and acts as an automatic stabiliser. How do progressive income taxes naturally cushion economic recessions without fresh legislation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during stabilization discussion",
+              "easy_analogy": "Shock absorbers in a car that automatically compress when hitting a pothole, smoothing out the bumpy ride.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      8
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2343,7 +3554,8 @@
               "0.5m value 2"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((root((Open Economy))\nMacroeconomics))\n    Balance of Payments\n      Current Account\n        Trade in Goods\n        Net Invisibles\n        Unilateral Transfers\n      Capital Account\n        FDI and Portfolio\n        External Borrowings\n      Autonomous and Accommodating\n    Foreign Exchange Market\n      Demand and Supply\n      Flexible Exchange Rate\n      Fixed Exchange Rate\n      Managed Floating\n    Open-Economy Multiplier\n      Import Function\n      Leakages\n      Income Determination"
       },
       "modules": [
         {
@@ -2424,7 +3636,54 @@
             "How does IMF's BPM6 three-account split differ from the traditional two-account BoP presentation?",
             "Is a Current Account Deficit always alarming? Explain when it can be growth-enhancing."
           ],
-          "success_criteria": "Student classifies any international transaction into Current/Capital and Credit/Debit accurately and distinguishes autonomous from accommodating items."
+          "success_criteria": "Student classifies any international transaction into Current/Capital and Credit/Debit accurately and distinguishes autonomous from accommodating items.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a bustling Kirana store where your family buys fancy chocolates from abroad while sending money to your uncle working in Dubai. The Balance of Payments is simply your family's global khata book, recording every rupee going out and coming into India!",
+            "simple_rule_of_thumb": "Current Account tracks goods and services, Capital Account tracks assets and borrowings!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Current Account: Balance of Trade + Net Invisibles",
+              "diagram_title": "Current Account Components Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Current Account))\n    Balance of Trade\n      Visible Exports\n      Visible Imports\n    Net Invisibles\n      Factor Services\n      Non-Factor Services\n      Unilateral Transfers",
+              "what_to_explain": "Notice how the Current Account splits into visible goods and invisible services like software exports or remittances from Uncle in Dubai. Can you guess which one includes IT services exported from Bengaluru?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module 6.1 to map out trade and invisibles clearly.",
+              "easy_analogy": "Like itemizing your monthly grocery bill versus your online subscription services."
+            },
+            {
+              "concept_title": "Capital Account: FDI, FII/Portfolio, External Borrowings & Assistance",
+              "diagram_title": "Capital Account Asset Flows",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Transaction Type | Credit (Inflow) | Debit (Outflow) \n--- | --- | ---\nForeign Direct Investment (FDI) | Foreigner sets up factory in India | Indian firm invests abroad\nPortfolio Investment (FII) | Foreign institutional buys Indian shares | Indian buys foreign stocks\nExternal Borrowings | Raising commercial loans abroad | Repaying foreign loans",
+              "what_to_explain": "We classify capital transactions based on whether foreign currency enters or leaves India, altering our asset ownership. When a US fund manager buys Reliance shares, does it count as a credit or debit entry?",
+              "timing_and_cue": "Step 2 (Mechanism): Display alongside the asset creation explanation.",
+              "easy_analogy": "Selling or buying family land and taking bank loans versus daily grocery expenses."
+            },
+            {
+              "concept_title": "BoP Deficit, Surplus & Official Reserve Transactions",
+              "diagram_title": "Autonomous vs Accommodating BoP Ledger",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Total Autonomous Receipts\"] --> B{\"Compare\"}\n  C[\"Total Autonomous Payments\"] --> B\n  B -->|Receipts > Payments| D[\"BoP Surplus\"]\n  B -->|Receipts < Payments| E[\"BoP Deficit\"]\n  D --> F[\"RBI Accumulates Reserves\"]\n  E --> G[\"RBI Draws Down Reserves\"]",
+              "what_to_explain": "Observe how autonomous trade and capital flows determine the gap, which the RBI fills using official reserve transactions below the line. Why must the overall BoP balance always sum to zero?",
+              "timing_and_cue": "Step 3 (Example Check): Use after discussing surplus and deficit mechanics.",
+              "easy_analogy": "Covering a monthly household budget deficit by dipping into your emergency piggy bank."
+            },
+            {
+              "concept_title": "Autonomous ('Above the Line') vs Accommodating ('Below the Line') Items",
+              "diagram_title": "Above vs Below the Line Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Autonomous Transactions\" as Auto\n  state \"Accommodating Transactions\" as Accom\n  [*] --> Auto : Profit driven, independent of BoP state\n  Auto --> Accom : Triggers official reserve adjustment if gap exists\n  Accom --> [*]",
+              "what_to_explain": "Above-the-line items happen purely for profit, while below-the-line reserve movements fix any resulting deficit or surplus. Would an Apple smartphone export be classified above or below the line?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when contrasting profit motivation with central bank intervention.",
+              "easy_analogy": "Earning salary from your regular job versus withdrawing savings to pay urgent hospital bills."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -2490,19 +3749,33 @@
                     90
                   ],
                   "formulas": [
-                    "80 - 6x",
-                    "20 + 6x",
-                    "95 - 6x"
+                    {
+                      "expr": "80 - 6x",
+                      "label": "80 - 6x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "20 + 6x",
+                      "label": "20 + 6x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "95 - 6x",
+                      "label": "95 - 6x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      5,
-                      50
-                    ],
-                    [
-                      6.25,
-                      57.5
-                    ]
+                    {
+                      "x": 5,
+                      "y": 50,
+                      "label": "(5, 50)"
+                    },
+                    {
+                      "x": 6.25,
+                      "y": 57.5,
+                      "label": "(6.25, 57.5)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -2549,7 +3822,128 @@
             "Explain why fixing the exchange rate below market equilibrium (e₂ < e) can trigger a black market for dollars.",
             "State two merits of a flexible exchange rate regime over a fixed exchange rate regime."
           ],
-          "success_criteria": "Student analyses forex demand/supply shifts graphically, computes PPP and real exchange rates, and compares all three exchange rate regimes."
+          "success_criteria": "Student analyses forex demand/supply shifts graphically, computes PPP and real exchange rates, and compares all three exchange rate regimes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of buying US dollars like purchasing foreign tomatoes when local ones become expensive; the more people want dollars for iPhones or foreign trips, the higher its rupee price climbs!",
+            "simple_rule_of_thumb": "Higher forex demand pushes exchange rate up; higher forex supply pushes it down.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Demand for & Supply of Foreign Exchange (Inverse vs Direct Price Relations)",
+              "diagram_title": "Forex Market Equilibrium Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Forex market equilibrium with downward demand and upward supply curves.",
+              "what_to_explain": "Notice how the downward-sloping demand curve intersects the upward-sloping supply curve to determine the equilibrium exchange rate. Why does a higher exchange rate cause a fall in the quantity of foreign exchange demanded?",
+              "timing_and_cue": "Step 1 (Visual Hook): Plot at the start of forex market equilibrium discussions.",
+              "easy_analogy": "The vegetable mandi where tomato prices adjust based on buyer demand and farmer supply.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      9
+                    ],
+                    "to": [
+                      9,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      1
+                    ],
+                    "to": [
+                      9,
+                      9
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Flexible Exchange Rate: Market Equilibrium, Depreciation & Appreciation",
+              "diagram_title": "Shift in Forex Demand Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Shift of forex demand rightwards causing depreciation of domestic currency.",
+              "what_to_explain": "Observe how an increase in import demand shifts the forex demand curve rightward, raising the domestic price per dollar. Can you define this loss in domestic currency value as depreciation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when explaining market-driven rate shifts.",
+              "easy_analogy": "Sudden wedding season gold demand pushing up per-gram gold prices.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      8
+                    ],
+                    "to": [
+                      8,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      8
+                    ],
+                    "to": [
+                      10,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      3
+                    ],
+                    "to": [
+                      9,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Fixed Exchange Rate: Official Intervention, Devaluation, Revaluation & Speculative Attacks",
+              "diagram_title": "Central Bank Pegging Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Market Pressure to Depreciate\"] --> B{\"Fixed Rate Regime\"}\n  B -->|Central Bank Buys Domestic Currency| C[\"Reserves Fall\"]\n  B -->|Speculative Attack Exceeds Reserves| D[\"Forced Devaluation\"]\n  C --> E[\"Peg Maintained Successfully\"]",
+              "what_to_explain": "Here the central bank steps in to absorb excess demand or supply to maintain its official peg. What happens when speculative traders bet against depleted central bank foreign reserves?",
+              "timing_and_cue": "Step 2 (Mechanism): Use during the comparison of fixed versus flexible systems.",
+              "easy_analogy": "A government fixing retail petrol prices while global crude prices skyrocket."
+            },
+            {
+              "concept_title": "Managed Floating ('Dirty Floating') & Purchasing Power Parity (PPP)",
+              "diagram_title": "Managed Float Intervention Band",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Free Market Fluctuations\" as Market\n  state \"Central Bank Intervention Corridor\" as RBI\n  [*] --> Market\n  Market --> RBI : Rate breaches upper or lower limit\n  RBI --> Market : Buy/Sell forex to stabilize band",
+              "what_to_explain": "The central bank allows market forces to determine rates most days but steps in quietly when volatility spikes. Why is this hybrid system nicknamed dirty floating?",
+              "timing_and_cue": "Step 3 (Example Check): Review toward the end of exchange rate policy topics.",
+              "easy_analogy": "Training wheels on a bicycle allowing free riding while preventing severe crashes."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -2655,7 +4049,109 @@
             "Why does a ₹10 increase in exports improve Net Exports by LESS than ₹10?",
             "Distinguish between 'domestic demand for goods' and 'demand for domestic goods'."
           ],
-          "success_criteria": "Student solves open-economy equilibrium income, budget balance, and trade balance problems with both lump-sum and proportional taxes."
+          "success_criteria": "Student solves open-economy equilibrium income, budget balance, and trade balance problems with both lump-sum and proportional taxes.",
+          "easy_intuition": {
+            "everyday_hook": "When you buy imported Chinese smartphones instead of locally made Lava phones, some of your hard-earned pocket money leaks out of the Indian circular flow, reducing the overall local economic boost!",
+            "simple_rule_of_thumb": "Imports act as leakages that shrink the open-economy income multiplier.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Demand for Domestic Goods vs Domestic Demand for Goods",
+              "diagram_title": "Open Economy Aggregate Demand Vector",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Aggregate demand curves incorporating net exports in open economy.",
+              "what_to_explain": "See how subtracting imports from domestic demand gives us the true demand curve for domestically produced goods. How does a rise in foreign income shift this curve upward?",
+              "timing_and_cue": "Step 1 (Visual Hook): Plot when introducing open-economy aggregate demand components.",
+              "easy_analogy": "Counting only dishes cooked in your own kitchen versus total meals ordered from outside.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      9,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      4
+                    ],
+                    "to": [
+                      9,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Import Function (M = M̄ + mY) & Marginal Propensity to Import (m)",
+              "diagram_title": "Linear Import Function",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Import function line starting from autonomous import intercept with slope m.",
+              "what_to_explain": "Notice how imports rise steadily as national income Y grows, determined by the marginal propensity to import m. What does the vertical intercept represent?",
+              "timing_and_cue": "Step 2 (Mechanism): Display while deriving the mathematical import equation.",
+              "easy_analogy": "Buying more imported luxury gadgets automatically as your monthly salary increases.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      9,
+                      7
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Open-Economy Multiplier: k_open = 1 ÷ (1 − c + m)",
+              "diagram_title": "Multiplier Formula Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Economy Type | Multiplier Formula | Key Leakage Term\n--- | --- | ---\nClosed Economy | 1 ÷ (1 − c) | Only Savings (1 − c)\nOpen Economy | 1 ÷ (1 − c + m) | Savings (1 − c) + Imports (m)",
+              "what_to_explain": "Adding the marginal propensity to import in the denominator makes the open-economy multiplier smaller than the closed-economy one. Why does a larger import coefficient dampen government fiscal stimulus?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when comparing closed versus open multipliers.",
+              "easy_analogy": "A bucket with a small side hole leaking water as you pour more in.",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Export Multiplier (+k_open) vs Autonomous Import Multiplier (−k_open)",
+              "diagram_title": "Export and Import Multiplier Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Rise in Exports (ΔX)\"] --> B[\"+k_open × ΔX boost to Income\"]\n  C[\"Rise in Autonomous Imports (ΔM̄)\"] --> D[\"−k_open × ΔM̄ reduction in Income\"]\n  B --> E[\"Net Effect on Equilibrium Output\"]\n  D --> E",
+              "what_to_explain": "Exports inject spending to boost domestic income, whereas autonomous imports drain income away. Can you calculate the net income change if exports and autonomous imports rise by the same amount?",
+              "timing_and_cue": "Step 3 (Example Check): Use during numerical problem-solving sessions.",
+              "easy_analogy": "Foreign tourists spending money at your resort versus your family taking vacations abroad."
+            }
+          ]
         }
       ]
     }

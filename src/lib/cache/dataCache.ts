@@ -215,6 +215,12 @@ interface GlobalDataCaches {
   enrollments: InMemoryTTLStore
   userMemories: InMemoryTTLStore
   studyPlan: InMemoryTTLStore
+  tokenWallet: InMemoryTTLStore
+  focusLeaderboard: InMemoryTTLStore
+  toolArtifacts: InMemoryTTLStore
+  notifications: InMemoryTTLStore
+  weeklyTests: InMemoryTTLStore
+  dailyCheckin: InMemoryTTLStore
 }
 
 function getGlobalCaches(): GlobalDataCaches {
@@ -234,9 +240,28 @@ function getGlobalCaches(): GlobalDataCaches {
       enrollments: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, prefix: 'ai_tutor_enr_' }),
       userMemories: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, persistToSessionStorage: false }),
       studyPlan: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 20 * 60 * 1000, prefix: 'ai_tutor_splan_' }),
-    } satisfies GlobalDataCaches
+    }
   }
-  return g.__aiTutorDataCachesV2 as GlobalDataCaches
+  const c = g.__aiTutorDataCachesV2
+  if (!c.tokenWallet) {
+    c.tokenWallet = new InMemoryTTLStore(45 * 1000, { swrMs: 2 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.focusLeaderboard) {
+    c.focusLeaderboard = new InMemoryTTLStore(45 * 1000, { swrMs: 2 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.toolArtifacts) {
+    c.toolArtifacts = new InMemoryTTLStore(60 * 1000, { swrMs: 3 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.notifications) {
+    c.notifications = new InMemoryTTLStore(45 * 1000, { swrMs: 2 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.weeklyTests) {
+    c.weeklyTests = new InMemoryTTLStore(60 * 1000, { swrMs: 3 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.dailyCheckin) {
+    c.dailyCheckin = new InMemoryTTLStore(60 * 1000, { swrMs: 3 * 60 * 1000, persistToSessionStorage: false })
+  }
+  return c as GlobalDataCaches
 }
 
 const caches = getGlobalCaches()
@@ -255,6 +280,12 @@ export const userProgressCacheStore = caches.userProgress
 export const enrollmentsCacheStore = caches.enrollments
 export const userMemoriesCacheStore = caches.userMemories
 export const studyPlanCacheStore = caches.studyPlan
+export const tokenWalletCacheStore = caches.tokenWallet
+export const focusLeaderboardCacheStore = caches.focusLeaderboard
+export const toolArtifactsCacheStore = caches.toolArtifacts
+export const notificationsCacheStore = caches.notifications
+export const weeklyTestsCacheStore = caches.weeklyTests
+export const dailyCheckinCacheStore = caches.dailyCheckin
 
 // 2. Catalog Cached Fetchers
 
@@ -693,6 +724,53 @@ export function invalidatePyqCache(): void {
 export function invalidateUserProfileCache(userId?: string): void {
   if (!userId) return
   profileCacheStore.delete(`profile_${userId}`)
+  tokenWalletCacheStore.invalidateByPrefix(`wallet_${userId}_`)
+  focusLeaderboardCacheStore.clear()
+  notificationsCacheStore.delete(`notifications_${userId}`)
+  dailyCheckinCacheStore.invalidateByPrefix(`checkin_${userId}_`)
+}
+
+export function invalidateUserWalletCache(userId?: string, email?: string | null): void {
+  if (userId) {
+    tokenWalletCacheStore.invalidateByPrefix(`wallet_${userId}_`)
+    notificationsCacheStore.delete(`notifications_${userId}`)
+    dailyCheckinCacheStore.invalidateByPrefix(`checkin_${userId}_`)
+  }
+  const norm = email ? email.trim().toLowerCase() : ''
+  if (norm) {
+    tokenWalletCacheStore.invalidateByPrefix(`wallet_email_${norm}`)
+  }
+}
+
+export function invalidateFocusCaches(userId?: string): void {
+  focusLeaderboardCacheStore.clear()
+  if (userId) {
+    notificationsCacheStore.delete(`notifications_${userId}`)
+    dailyCheckinCacheStore.invalidateByPrefix(`checkin_${userId}_`)
+  }
+}
+
+export function invalidateUserToolArtifactsCache(userId?: string): void {
+  if (!userId) return
+  toolArtifactsCacheStore.invalidateByPrefix(`artifacts_${userId}_`)
+}
+
+export function invalidateUserNotificationsCache(userId?: string): void {
+  if (!userId) return
+  notificationsCacheStore.delete(`notifications_${userId}`)
+}
+
+export function invalidateUserWeeklyTestsCache(userId?: string): void {
+  if (userId) {
+    weeklyTestsCacheStore.invalidateByPrefix(`wtests_${userId}_`)
+  } else {
+    weeklyTestsCacheStore.clear()
+  }
+}
+
+export function invalidateUserCheckinCache(userId?: string): void {
+  if (!userId) return
+  dailyCheckinCacheStore.invalidateByPrefix(`checkin_${userId}_`)
 }
 
 export function invalidateUserProgressCache(userId?: string, moduleId?: string): void {

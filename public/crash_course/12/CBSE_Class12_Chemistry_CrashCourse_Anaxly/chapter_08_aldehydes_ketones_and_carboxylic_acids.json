@@ -80,7 +80,8 @@
               "0.5m Anhyd. AlCl₃ coordinates with −COOH"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Aldehydes Ketones and Carboxylic Acids))\n    Nomenclature and Structure\n      Carbonyl sp² hybrid 120°\n      Carboxyl dimer H-bonding\n    Preparations\n      Aldehydes Only\n        Rosenmund\n        Stephen\n        DIBAL-H\n        Etard\n        Gattermann-Koch\n      General Ketones\n        RCOCl + R₂Cd\n        Friedel-Crafts\n      Carboxylic Acids\n        Grignard + CO₂\n        Alkylbenzene oxidation\n        Nitrile hydrolysis\n    Chemical Reactions\n      Nucleophilic Addition\n        HCN and NaHSO₃\n        Grignard and Alcohols\n      Alpha Hydrogen\n        Aldol Condensation\n        Cross Aldol\n        Cannizzaro\n      Reductions\n        Clemmensen\n        Wolff-Kishner\n      Board Tests\n        Tollens\n        Fehling\n        Iodoform"
       },
       "modules": [
         {
@@ -189,7 +190,65 @@
             "Why is dialkylcadmium (R₂Cd) used instead of Grignard reagent directly with acid chlorides to prepare ketones?",
             "What is the product when propyne is hydrated in the presence of HgSO₄ and dilute H₂SO₄?"
           ],
-          "success_criteria": "Student recalls all named preparations of aldehydes and ketones and chooses exact selective reagents like PCC, DIBAL-H, and CrO₂Cl₂."
+          "success_criteria": "Student recalls all named preparations of aldehydes and ketones and chooses exact selective reagents like PCC, DIBAL-H, and CrO₂Cl₂.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the carbonyl group like a loaded grocery cart where the oxygen is a greedy shopkeeper pulling electron cash towards itself, leaving the carbon with a positive delta charge. Just like how different packaging styles in a kirana store decide how fast goods sell, the structure of aldehydes and ketones dictates their physical boiling points and reactivities.",
+            "simple_rule_of_thumb": "Polar C=O bond gives dipole moments, higher boiling points than alkanes, but no intermolecular H-bonding of its own like alcohols.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Carbonyl sp² planar structure (120°) with polar C(δ⁺)=O(δ⁻) resonance hybrid",
+              "diagram_title": "Carbonyl Group Sp² Planar Geometry and Resonance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> NeutralStructure\n  NeutralStructure --> DipolarResonance: Pi electrons pulled to O\n  state NeutralStructure {\n    direction LR\n    C -->|sigma bond| O\n    C -->|pi bond| O\n  }\n  state DipolarResonance {\n    direction LR\n    C_pos: C(δ⁺) sp² planar 120°\n    O_neg: O(δ⁻)\n    C_pos --> O_neg\n  }",
+              "what_to_explain": "Notice how the carbon atom adopts trigonal planar geometry with 120° bond angles, while the oxygen hogs the electron cloud. Can you guess why this makes the carbonyl carbon extremely vulnerable to incoming nucleophiles...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a tug-of-war rope where oxygen is much stronger, permanently pulling the center knot toward its side."
+            },
+            {
+              "concept_title": "Common preparations: alcohol oxidation/dehydrogenation (Cu/573 K), ozonolysis of alkenes, hydration of alkynes (HgSO₄/H₂SO₄)",
+              "diagram_title": "General Synthesis Routes to Carbonyl Compounds",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  Alc[\"1°/2° Alcohols\"] -->|Oxidation PCC or Cu/573K| Carb[\"Aldehydes & Ketones\"]\n  Alk[\"Alkenes\"] -->|Ozonolysis Zn/H₂O| Carb\n  Alky[\"Alkynes\"] -->|Hydration HgSO₄/H₂SO₄| Carb",
+              "what_to_explain": "We trace three classic feeder pathways from alcohols, alkenes, and alkynes straight to our carbonyl hub. What reagent specifically cleaves an alkene bond during ozonolysis without over-oxidizing it...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like transforming raw milk into curd or paneer using different starter agents."
+            },
+            {
+              "concept_title": "Aldehyde-only syntheses: Rosenmund (H₂/Pd–BaSO₄), Stephen (SnCl₂/HCl), DIBAL-H, Etard (CrO₂Cl₂), CrO₃/(CH₃CO)₂O, side-chain chlorination + hydrolysis, Gattermann–Koch (CO, HCl, AlCl₃/CuCl)",
+              "diagram_title": "Aldehyde-Specific Name Reactions",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "Rich vector graphic showing an industrial reaction vessel with five distinct inlet pipes labeled Rosenmund (H₂/Pd-BaSO₄), Stephen (SnCl₂/HCl), DIBAL-H, Etard (CrO₂Cl₂), and Gattermann-Koch (CO/HCl). Color-coded arrows in green point to a central collection flask yielding pure benzaldehyde and aliphatic aldehydes, complete with poison catalyst tags like BaSO₄.",
+              "what_to_explain": "Observe how poisoned catalysts like BaSO₄ in Rosenmund act like speed breakers so the reaction stops right at the aldehyde stage instead of crashing into an alcohol. Why can't we use unpoisoned palladium here...?",
+              "timing_and_cue": "Step 3 (Board Special): Highlight before moving to ketones",
+              "easy_analogy": "Like setting an automatic cooking timer so the whistle blows right when rice is half-cooked instead of burning."
+            },
+            {
+              "concept_title": "Ketone-only syntheses: RCOCl + R₂Cd, RCN + R'MgX then H₃O⁺, Friedel–Crafts acylation (ArH + RCOCl/AlCl₃)",
+              "diagram_title": "Ketone Synthesis Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Acyl Chloride RCOCl\"] -->|Dialkylcadmium R₂Cd| K[\"Ketone\"]\n  B[\"Nitrile RCN\"] -->|Grignard R'MgX| K\n  C[\"Benzene Ring ArH\"] -->|RCOCl + AlCl₃| K",
+              "what_to_explain": "Here we build ketones using organometallic machinery and Friedel-Crafts acylation with anhydrous aluminum chloride. What happens if you try to use reactive Grignard directly on RCOCl instead of dialkylcadmium...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like assembling customized double-decker burger layers using specific matching clamps."
+            },
+            {
+              "concept_title": "Physical properties: boiling points higher than alkanes/ethers (dipole–dipole) but lower than alcohols (no intermolecular H-bonding); lower members water-miscible",
+              "diagram_title": "Boiling Point and Solubility Trends",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Boiling Point and Solubility Trends))\n    Notice how alcohols tower above carbonyls in boiling point due to\n    Tug-of-war rope strength determining how tightly molecules hold o",
+              "what_to_explain": "Notice how alcohols tower above carbonyls in boiling point due to strong O-H hydrogen bonds. Why do lower aldehydes dissolve in water easily?",
+              "timing_and_cue": "Step 3 (Example Check): Review trends against molecular mass",
+              "easy_analogy": "Tug-of-war rope strength determining how tightly molecules hold onto each other.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -296,7 +355,64 @@
             "How does NaHSO₃ help in the separation and purification of aldehydes?",
             "Does the haloform reaction affect a carbon–carbon double bond present in an α,β-unsaturated methyl ketone?"
           ],
-          "success_criteria": "Student solves 5-mark board structure-elucidation problems using 2,4-DNP, Tollens', Fehling's, and iodoform clues and writes Clemmensen/Wolff–Kishner reductions."
+          "success_criteria": "Student solves 5-mark board structure-elucidation problems using 2,4-DNP, Tollens', Fehling's, and iodoform clues and writes Clemmensen/Wolff–Kishner reductions.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine welcoming guests into a home; if the doorway is blocked by heavy furniture, guests struggle to enter. Similarly, bulky alkyl groups around the carbonyl carbon create steric hindrance, blocking incoming nucleophiles like unwanted intruders.",
+            "simple_rule_of_thumb": "HCHO > RCHO > ArCHO > RCOR' is the golden reactivity order for nucleophilic addition.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Nucleophilic addition mechanism: perpendicular Nu⁻ attack on sp² C → sp³ tetrahedral alkoxide → protonation",
+              "diagram_title": "Nucleophilic Addition Mechanism",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "Detailed 3D vector mechanism showing a tetrahedral intermediate transition state. A blue nucleophile approaches perpendicularly at 90 degrees to the sp² plane of the C=O bond, converting into an sp³ tetrahedral alkoxide ion shown in red, followed by an incoming green proton (H⁺) arrow.",
+              "what_to_explain": "Look at the incoming nucleophile attacking from right above the flat plane like a helicopter landing on a helipad. Why does the hybridization shift from sp² to sp³ during this attack...?",
+              "timing_and_cue": "Step 1 (Mechanism Hook): Walk through step-by-step",
+              "easy_analogy": "Like a football player receiving a vertical lob pass perpendicular to the ground and instantly shifting posture."
+            },
+            {
+              "concept_title": "Reactivity: HCHO > RCHO > ArCHO > RCOR' (steric + electronic + resonance factors)",
+              "diagram_title": "Reactivity Trends in Carbonyl Compounds",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Steric vs Electronic Reactivity\n  x-axis Low Steric Hindrance --> High Steric Hindrance\n  y-axis High Positive Charge --> Low Positive Charge\n  quadrant-1 HCHO\n  quadrant-2 RCHO\n  quadrant-3 RCOR'\n  quadrant-4 ArCHO",
+              "what_to_explain": "Formaldehyde sits at the top-left with maximum charge and zero steric crowding, making it lightning-fast. Why does benzaldehyde show lower reactivity than propanal...?",
+              "timing_and_cue": "Step 2 (Comparison): Contrast reactivity behavior",
+              "easy_analogy": "Like a VIP counter with zero crowd (HCHO) versus a crowded ticket window surrounded by bulky guards (ketones)."
+            },
+            {
+              "concept_title": "Additions: HCN (cyanohydrin, base-catalysed), NaHSO₃ (crystalline adduct for purification), ROH/dry HCl (hemiacetal/acetal; ketal with ethylene glycol), NH₂–Z derivatives (controlled pH)",
+              "diagram_title": "Derivative Additions and Protection",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Nucleophilic Additions))\n    HCN\n      Cyanohydrin\n      Base catalyzed\n    NaHSO₃\n      Crystalline adduct\n      Purification tool\n    Alcohols\n      Hemiacetal\n      Acetal and Ketal\n    Ammonia Derivatives\n      2 4-DNP test\n      Oximes and Semicarbazones",
+              "what_to_explain": "Various reagents latch onto the carbonyl group for synthesis or purification. What color precipitate does 2,4-DNP give when it reacts with an active aldehyde or ketone...?",
+              "timing_and_cue": "Step 2 (Reactions): Detail multiple reaction pathways",
+              "easy_analogy": "Like dressing up a mannequin with different hats and coats for specific weather conditions."
+            },
+            {
+              "concept_title": "Reductions: to alcohols (NaBH₄/LiAlH₄) and to hydrocarbons (Clemmensen Zn–Hg/HCl; Wolff–Kishner NH₂NH₂, KOH/glycol)",
+              "diagram_title": "Reduction Pathways: Alcohols vs Hydrocarbons",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  Carbonyl[\"C=O Group\"] -->|NaBH₄ or LiAlH₄| Alcohol[\"1° or 2° Alcohol\"]\n  Carbonyl -->|Zn-Hg / conc. HCl| Hydrocarbon1[\"Clemmensen Reduction CH₂\"]\n  Carbonyl -->|NH₂NH₂ / KOH, Ethylene Glycol, Δ| Hydrocarbon2[\"Wolff-Kishner Reduction CH₂\"]",
+              "what_to_explain": "Notice how mild hydrides take you halfway to an alcohol, while harsh Clemmensen or Wolff-Kishner treatments strip away oxygen completely into a methylene group. When would you choose Wolff-Kishner over Clemmensen...?",
+              "timing_and_cue": "Step 3 (Board Focus): Compare reduction conditions",
+              "easy_analogy": "Like taking a staircase down halfway (alcohol) versus riding the elevator all the way to the basement parking (hydrocarbon)."
+            },
+            {
+              "concept_title": "Oxidations & Tests: Tollens' ([Ag(NH₃)₂]⁺ → Ag mirror), Fehling's (Cu²⁺ → Cu₂O red ppt, aliphatic aldehydes only), Haloform (NaOX → CHI₃ yellow ppt for CH₃CO−)",
+              "diagram_title": "Board Distinction Tests for Carbonyls",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Tollens, Fehling, and Iodoform tests across reagent composition, positive observation, and species tested.",
+              "what_to_explain": "These classic test tube reactions separate aldehydes from ketones and check for methyl ketones in board exams. Why does benzaldehyde give a positive Tollens test but fail Fehling's test...?",
+              "timing_and_cue": "Step 3 (Practical Exam): Emphasize color changes",
+              "easy_analogy": "Like different litmus papers changing colors to instantly fingerprint a suspect compound."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -403,7 +519,64 @@
             "Why is the α-hydrogen of an aldehyde acidic enough to be abstracted by dilute NaOH?",
             "What is formalin and what is its main practical use?"
           ],
-          "success_criteria": "Student distinguishes aldol vs Cannizzaro substrates instantaneously, writes all cross-aldol products, and converts ethanal through aldol pathways."
+          "success_criteria": "Student distinguishes aldol vs Cannizzaro substrates instantaneously, writes all cross-aldol products, and converts ethanal through aldol pathways.",
+          "easy_intuition": {
+            "everyday_hook": "Think of alpha-hydrogens like the loose bricks at the edge of a balcony wall; because the neighboring carbonyl electron sink pulls hard, these hydrogens get acidic, easily pop off, and allow molecules to shake hands and condense into bigger structures like dancers forming pairs.",
+            "simple_rule_of_thumb": "Presence of at least one alpha-hydrogen enables Aldol condensation; absence forces Cannizzaro disproportionation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Acidity of α-hydrogen: strong −I effect of C=O and resonance stabilisation of the enolate anion",
+              "diagram_title": "Enolate Resonance Stabilization",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> CarbonylWithAlphaH\n  CarbonylWithAlphaH --> EnolateAnion: Base abstracts α-H\n  state EnolateAnion {\n    direction LR\n    Resonance1: [ CH₂--C--O ]⁻\n    Resonance2: [ CH₂=C--O⁻ ]\n    Resonance1 --> Resonance2: Delocalization\n  }",
+              "what_to_explain": "The electron-withdrawing carbonyl group acidic-activates neighboring protons, stabilizing the resulting enolate through resonance. Can you identify how many alpha-hydrogens are present in 22-dimethylpropanal...?",
+              "timing_and_cue": "Step 1 (Concept Hook): Explain acidity roots",
+              "easy_analogy": "Like a heavy anchor pulling down a trampoline canvas so tightly that pebbles bounce right off."
+            },
+            {
+              "concept_title": "Aldol condensation (dil. NaOH, ≥ 1 α-H): ethanal → 3-hydroxybutanal (aldol) → (−H₂O, Δ) → but-2-enal; propanone → 4-methylpent-3-en-2-one",
+              "diagram_title": "Aldol Condensation Mechanism and Dehydration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  Ald[\"2 Molecules Ethanal\"] -->|dilute NaOH| Aldol[\"3-Hydroxybutanal Aldol\"]\n  Aldol -->|Heat -H₂O| Enone[\"But-2-enal α,β-unsaturated aldehyde\"]",
+              "what_to_explain": "Two aldehyde molecules join to form a beta-hydroxy aldehyde, which upon heating releases water to form a conjugated enone. Why is the final dehydration step so favorable here...?",
+              "timing_and_cue": "Step 2 (Reaction Flow): Walk through condensation",
+              "easy_analogy": "Like two puzzle pieces clicking together and then squeezing out a water droplet to lock permanently."
+            },
+            {
+              "concept_title": "Cross-aldol condensation: two different α-H aldehydes give 4 products (2 self + 2 cross); PhCHO + PhCOCH₃ gives single major product (benzalacetophenone)",
+              "diagram_title": "Cross-Aldol Product Distribution",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table listing the 4 possible cross-aldol products when mixing ethanal and propanal under basic conditions.",
+              "what_to_explain": "Mixing two different aldehydes with alpha-hydrogens creates a chaotic mixture of four different products. How does using benzaldehyde (which lacks alpha-H) simplify cross-aldol reactions...?",
+              "timing_and_cue": "Step 2 (Board Trap): Highlight the 4-product mixture",
+              "easy_analogy": "Like a dance party where mixing two different dance squads results in four possible pairing combinations."
+            },
+            {
+              "concept_title": "Cannizzaro reaction (conc. NaOH, NO α-H): 2HCHO → CH₃OH + HCOONa; 2C₆H₅CHO → C₆H₅CH₂OH + C₆H₅COONa",
+              "diagram_title": "Cannizzaro Disproportionation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  Start[\"2 Molecules Benzaldehyde No α-H\"] -->|conc. NaOH| Redox[\"Simultaneous Oxidation & Reduction\"]\n  Redox --> Alcohol[\"Benzyl Alcohol C₆H₅CH₂OH\"]\n  Redox --> Salt[\"Sodium Benzoate C₆H₅COONa\"]",
+              "what_to_explain": "Without alpha hydrogens to form enolates, concentrated alkali forces a redox split where one molecule reduces and another oxidizes. What special term describes this self-oxidation-reduction process...?",
+              "timing_and_cue": "Step 3 (Special Reaction): Focus on disproportionation",
+              "easy_analogy": "Like Robin Hood taking from one rich molecule to make another richer while completely transforming himself."
+            },
+            {
+              "concept_title": "Electrophilic substitution in benzaldehyde: −CHO is meta-directing and deactivating (nitration gives m-nitrobenzaldehyde)",
+              "diagram_title": "Benzaldehyde Ring Substitution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Benzaldehyde Substitution))\n    Formyl Group Effect\n      Deactivating ring\n      Meta-directing nature\n    Nitration Example\n      Conc HNO₃ + H₂SO₄\n      Product is m-Nitrobenzaldehyde\n    Limitation\n      No Friedel-Crafts reaction due to AlCl₃ catalyst complexation",
+              "what_to_explain": "The electron-withdrawing formyl group sucks electron density from the ring, shutting down ortho-para positions and directing incoming electrophiles to the meta spot. Why does benzaldehyde fail Friedel-Crafts alkylation...?",
+              "timing_and_cue": "Step 3 (Ring Chemistry): Review directing effects",
+              "easy_analogy": "Like a security guard blocking front gates (ortho-para) and forcing guests to enter through a side alley (meta)."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -507,7 +680,64 @@
             "Write the equation for the Hell–Volhard–Zelinsky reaction of propanoic acid with Br₂/red P.",
             "Why is water or ester continuously removed during acid-catalysed esterification?"
           ],
-          "success_criteria": "Student explains carboxylic acid acidity quantitatively via −I/+I and resonance, performs 1-carbon ascent syntheses, and writes HVZ, decarboxylation, and NaHCO₃ tests."
+          "success_criteria": "Student explains carboxylic acid acidity quantitatively via −I/+I and resonance, performs 1-carbon ascent syntheses, and writes HVZ, decarboxylation, and NaHCO₃ tests.",
+          "easy_intuition": {
+            "everyday_hook": "Think of carboxylic acid molecules as affectionate best friends who refuse to walk alone; they form cyclic dimers through hydrogen bonding even in vapor phase, effectively doubling their molecular weight and boosting their boiling points sky-high.",
+            "simple_rule_of_thumb": "Carboxylic acids are stronger acids than phenols and alcohols because their carboxylate anions enjoy two equivalent resonance structures.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Preparation of RCOOH: 1° alcohol/aldehyde oxidation (KMnO₄, Jones reagent), alkylbenzene side-chain oxidation (KMnO₄/KOH → benzoic acid regardless of chain length), nitrile/amide hydrolysis, Grignard + CO₂ (dry ice), acyl halide/anhydride/ester hydrolysis",
+              "diagram_title": "Carboxylic Acid Synthesis Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  Alc[\"1° Alcohol or Aldehyde\"] -->|KMnO₄ or Jones| Acid[\"Carboxylic Acid\"]\n  Alkyl[\"Alkylbenzene\"] -->|alkaline KMnO₄| Acid\n  Nitrile[\"Nitrile or Amide\"] -->|H₃O⁺ hydrolysis| Acid\n  Grignard[\"RMgX\"] -->|1. Solid CO₂ 2. H₃O⁺| Acid",
+              "what_to_explain": "We can forge carboxylic acids from alcohols, alkylbenzenes, nitriles, or even dry ice reacting with Grignard reagents. What happens to the carbon chain length when you convert a nitrile to a carboxylic acid...?",
+              "timing_and_cue": "Step 1 (Synthesis Overview): Map out starting routes",
+              "easy_analogy": "Like multiple tributaries flowing from different mountain ranges into one grand river delta."
+            },
+            {
+              "concept_title": "Physical properties: higher boiling points than alcohols of comparable mass due to cyclic H-bonded dimers even in vapour/aprotic phase",
+              "diagram_title": "Cyclic Dimer Hydrogen Bonding Structure",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "Vector illustration showing two carboxylic acid molecules mirrored and locked together by two simultaneous dashed hydrogen bonds between their carbonyl oxygens and hydroxyl hydrogens, forming an 8-membered cyclic dimer ring.",
+              "what_to_explain": "See how the two acid molecules hug each other with double hydrogen bonds to form a stable cyclic dimer ring. Can you explain why this makes their boiling points even higher than corresponding alcohols...?",
+              "timing_and_cue": "Step 2 (Structural Feature): Highlight dimer bonding",
+              "easy_analogy": "Like two friends walking arm-in-arm through a crowded corridor, making it much harder to separate them."
+            },
+            {
+              "concept_title": "Acidity: RCOOH > phenol > ROH because carboxylate ion has 2 equivalent resonance forms; EWG (−F, −Cl, −CN, −NO₂) increases acidity (stronger when closer to −COOH); PhCOOH > CH₃COOH due to sp² carbon",
+              "diagram_title": "Acidity Comparison and Resonance Stabilization",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> CarboxylicAcid\n  CarboxylicAcid --> CarboxylateAnion: Loses H⁺\n  state CarboxylateAnion {\n    direction LR\n    ResA: R-C(=O)-O⁻\n    ResB: R-C(O⁻)=O\n    ResA --> ResB: Equal energy resonance structures\n  }",
+              "what_to_explain": "The negative charge on a carboxylate ion spreads equally over two oxygen atoms, providing massive resonance stability. How do electron-withdrawing groups like chlorine affect this acidity when placed nearby...?",
+              "timing_and_cue": "Step 2 (Acidity Trends): Analyze resonance stabilization",
+              "easy_analogy": "Like sharing a heavy backpack between two strong shoulders instead of carrying it all on one."
+            },
+            {
+              "concept_title": "Reactions: Na/NaOH/NaHCO₃ (effervescence of CO₂ distinguishes acids from phenols!), PCl₅/PCl₃/SOCl₂, esterification, NH₃ + Δ → amide (phthalimide from phthalic acid), LiAlH₄ reduction (NaBH₄ does NOT reduce RCOOH)",
+              "diagram_title": "Chemical Reactions of Carboxylic Acids",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Carboxylic Reactions))\n    Acid-Base\n      NaHCO₃ test gives CO₂ effervescence\n    Derivative Formation\n      SOCl₂ or PCl₅ gives acyl chlorides\n      Esterification with alcohols\n    Reduction\n      LiAlH₄ reduces to 1° alcohol\n      NaBH₄ is unreactive with RCOOH\n    Amide Formation\n      Ammonia + heat",
+              "what_to_explain": "Carboxylic acids react with sodium bicarbonate to release brisk carbon dioxide effervescence, a hallmark board test distinguishing them from phenols. Why does sodium bicarbonate react with carboxylic acids but fail with phenols...?",
+              "timing_and_cue": "Step 3 (Board Tests): Emphasize NaHCO₃ effervescence",
+              "easy_analogy": "Like opening a fresh bottle of soda water, fizzing up instantly to prove its true character."
+            },
+            {
+              "concept_title": "Decarboxylation (soda lime NaOH + CaO, Δ; Kolbe electrolysis) and Hell–Volhard–Zelinsky (X₂/red P then H₂O → α-halo acid); benzoic acid undergoes m-nitration/m-bromination (NO Friedel–Crafts)",
+              "diagram_title": "HVZ Reaction and Decarboxylation Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  Acid[\"Carboxylic Acid with α-H\"] -->|X₂ / Red P followed by H₂O| HVZ[\"Alpha-Halo Acid HVZ Product\"]\n  AcidSoda[\"Carboxylic Acid salt\"] -->|Soda Lime NaOH + CaO, Heat| Decarbox[\"Alkane + Na₂CO₃\"]\n  Kolbe[\"Carboxylate Salt Solution\"] -->|Electrolysis| AlkaneKolbe[\"Alkanes at Anode + CO₂\"]",
+              "what_to_explain": "The HVZ reaction halogenates the alpha carbon smoothly, while soda-lime chops off the carboxyl group entirely as sodium carbonate. What catalyst mixture defines the classic soda-lime decarboxylation reagent...?",
+              "timing_and_cue": "Step 3 (Named Reactions): Review HVZ and decarboxylation",
+              "easy_analogy": "Like pruning a tree branch right at the joint to shorten its overall length."
+            }
+          ]
         }
       ]
     }

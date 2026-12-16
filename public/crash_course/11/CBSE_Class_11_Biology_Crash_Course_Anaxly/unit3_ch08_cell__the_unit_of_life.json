@@ -1,0 +1,466 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 8,
+      "chapter_title": "Cell: The Unit of Life",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo108.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-23",
+          "2027-01-24",
+          "2027-01-25"
+        ],
+        "board_weightage_marks": 6,
+        "high_yield_tags": [
+          "Cell Theory (Schleiden, Schwann & Rudolf Virchow)",
+          "Prokaryotic Cell Envelope, Mesosomes & 70S Ribosomes",
+          "Fluid Mosaic Model of Plasma Membrane (Singer & Nicolson)",
+          "Endomembrane System (ER, Golgi, Lysosomes, Vacuoles)",
+          "Mitochondria, Plastids, Cytoskeleton, Cilia/Flagella & Nucleus"
+        ],
+        "summary_60s": [
+          "Cell Theory (Schleiden & Schwann 1838–39; modified by Rudolf Virchow 1855: Omnis cellula-e cellula): all living organisms are composed of cells and products of cells, and all cells arise from pre-existing cells.",
+          "Prokaryotic Cells (bacteria, BGA, Mycoplasma): lack membrane-bound nucleus/organelles; cell envelope = glycocalyx + cell wall + plasma membrane; mesosomes (plasma membrane infoldings for cell wall formation, DNA replication, respiration); 70S ribosomes (50S + 30S) form polysomes; plasmid DNA.",
+          "Fluid Mosaic Model (Singer & Nicolson 1972): quasi-fluid lipid bilayer (phospholipids) enables lateral movement of integral and peripheral proteins; passive vs active transport (Na⁺/K⁺ pump).",
+          "Endomembrane System (coordinated functions): Endoplasmic Reticulum (RER for protein synthesis; SER for lipid/steroidal hormone synthesis), Golgi apparatus (cis/trans faces; packaging & glycoprotein/glycolipid formation), Lysosomes (acid hydrolases), and Vacuoles (tonoplast).",
+          "Semi-autonomous double-membrane organelles: Mitochondria (cristae, F₀–F₁ oxysomes, aerobic ATP synthesis, circular DNA + 70S ribosomes) and Plastids (chloroplasts with grana/stroma thylakoids, chromoplasts, leucoplasts: amyloplasts, elaioplasts, aleuroplasts).",
+          "Cytoskeleton (microtubules, microfilaments, intermediate filaments), Cilia & Flagella (9 + 2 axoneme arrangement), Centrosome (two perpendicular centrioles with 9 + 0 cartwheel organisation), and Nucleus (nuclear pores, nucleolus for rRNA synthesis, chromatin, and 4 chromosome types: metacentric, sub-metacentric, acrocentric, telocentric)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Who modified the Cell Theory to state ‘Omnis cellula-e cellula’ (all cells arise from pre-existing cells)?",
+            "answer": "Rudolf Virchow (1855).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Rudolf Virchow (1855)"
+            ]
+          },
+          {
+            "question": "Compare the microtubule arrangement in the axoneme of eukaryotic cilia/flagella versus a centriole.",
+            "answer": "Eukaryotic cilia/flagella have a 9 + 2 array (9 peripheral doublets + 2 central singlet microtubules), whereas centrioles have a 9 + 0 cartwheel organisation (9 peripheral triplets + 0 central microtubules).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 9 + 2 in cilia/flagella",
+              "0.5m 9 + 0 in centrioles"
+            ]
+          },
+          {
+            "question": "Name the four organelles included in the eukaryotic endomembrane system and explain why mitochondria and chloroplasts are excluded.",
+            "answer": "Endoplasmic reticulum (ER), Golgi complex, lysosomes, and vacuoles; mitochondria, chloroplasts, and peroxisomes are excluded because their functions are not coordinated with the endomembrane system.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m ER, Golgi, lysosomes, vacuoles",
+              "0.5m functions not coordinated with endomembrane system"
+            ]
+          },
+          {
+            "question": "Name the subunits of prokaryotic (70S) and eukaryotic cytoplasmic (80S) ribosomes.",
+            "answer": "Prokaryotic 70S ribosome consists of 50S and 30S subunits; eukaryotic 80S ribosome consists of 60S and 40S subunits (‘S’ = Svedberg’s unit).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 70S = 50S + 30S",
+              "0.5m 80S = 60S + 40S"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Cell The Unit of Life))\n    Cell Theory\n      Schleiden and Schwann\n      Virchow Omnis cellula-e cellula\n    Prokaryotic Cells\n      Cell Envelope\n      Mesosomes and Plasmids\n      70S Ribosomes and Polysomes\n    Eukaryotic Cells\n      Fluid Mosaic Model\n      Endomembrane System\n        ER and Golgi\n        Lysosomes and Vacuoles\n      Energy Organelles\n        Mitochondria\n        Plastids\n      Nucleus and Cytoskeleton\n        9+2 Axoneme\n        Centromere Types"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "8.1 What is a Cell?, 8.2 Cell Theory, 8.3 Overview & 8.4 Prokaryotic Cells",
+          "description": "The cell is the fundamental structural and functional unit of all living organisms, unified under Schleiden, Schwann, and Virchow’s Cell Theory. Prokaryotic cells lack membrane-bound nuclei and organelles, compensating with a complex three-layered cell envelope, mesosomes, plasmids, and 70S ribosomes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Discovery of Live Cell (Leeuwenhoek), Nucleus (Robert Brown) & Cell Theory (Virchow)",
+            "Cell Size Benchmarks (Mycoplasma 0.3 μm, Bacteria 3–5 μm, Human RBC 7.0 μm, Ostrich Egg)",
+            "Prokaryotic Cell Envelope (Glycocalyx: Slime Layer vs Capsule, Cell Wall, Plasma Membrane)",
+            "Mesosomes, Chromatophores, Flagella (Filament, Hook, Basal Body), Pili, Fimbriae & Polysomes"
+          ],
+          "subtopics": [
+            "8.1 What is a Cell? & 8.2 Cell Theory",
+            "8.3 An Overview of Cell",
+            "8.4 Prokaryotic Cells: 8.4.1 Cell Envelope & 8.4.2 Ribosomes and Inclusion Bodies"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cell Theory",
+              "definition": "The foundational biological principle formulated by Schleiden and Schwann and completed by Rudolf Virchow stating that (i) all living organisms are composed of cells and products of cells, and (ii) all cells arise from pre-existing cells (Omnis cellula-e cellula).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Mesosome",
+              "definition": "A special membranous structure formed by extensions of the plasma membrane into the prokaryotic cell (vesicles, tubules, lamellae) that helps in cell wall formation, DNA replication and distribution, respiration, secretion, and increasing surface area.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying Robert Brown discovered the cell (Exercise 8 Q.1)—Robert Hooke discovered dead cork cells and Anton Von Leeuwenhoek first saw a live cell, whereas Robert Brown discovered the NUCLEUS!",
+            "Confusing pili/fimbriae with motility—bacterial pili and fimbriae do NOT play a role in motility; fimbriae attach bacteria to rocks/host tissues, and flagella provide motility."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 8 Q.1, Q.2, Q.5 & Q.8",
+              "problem": "Q.1 & Q.2: Identify the incorrect statement regarding Cell Theory and state where new cells arise from. Q.5: What is a mesosome in a prokaryotic cell? Mention four functions it performs. Q.8: List the key characteristics of prokaryotic cells.",
+              "given": "NCERT Sections 8.2 and 8.4.",
+              "formula": "Prokaryotic Organisation = Nucleoid (Naked Circular DNA) + Plasmid + 70S Ribosomes + 3-Layer Cell Envelope",
+              "substitution": "Incorrect statement in Q.1: ‘Robert Brown discovered the cell’ (he discovered the nucleus). New cells generate from pre-existing cells (Virchow). Mesosome functions: (1) cell wall formation, (2) DNA replication and distribution to daughter cells, (3) respiration and secretion processes, (4) increasing plasma membrane surface area and enzymatic content.",
+              "calculation": "Verify all prokaryotic features: absence of nuclear membrane, presence of plasmid DNA (confers antibiotic resistance), Gram-positive vs Gram-negative staining based on cell envelope, and reserve inclusion bodies (phosphate granules, cyanophycean granules, glycogen granules, gas vacuoles).",
+              "finalAnswer": "Robert Brown discovered the nucleus (not the cell); new cells arise from pre-existing cells; mesosomes aid cell wall synthesis, DNA replication, respiration, and secretion.",
+              "unit": "Cellular structures",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table contrasting Prokaryotic vs Eukaryotic cells across Nucleus, Membrane-bound Organelles, Ribosomes, Cell Wall, and DNA."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between a slime layer and a capsule in bacterial glycocalyx.",
+            "What are plasmids, and why are they useful in genetic engineering?",
+            "Name the three parts of a bacterial flagellum.",
+            "What are gas vacuoles, and in which prokaryotes are they found?"
+          ],
+          "success_criteria": "Student states Cell Theory accurately and describes every prokaryotic cell structure and its function.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a sprawling Indian mega-city is divided into specialized municipal wards, police stations, and residential complexes to run smoothly, a living cell compartmentalizes its metabolic factory into distinct regions. Think of prokaryotes as a bustling single-room village grocery shop where everything happens in one open space without internal partitions!",
+            "simple_rule_of_thumb": "Prokaryotes keep it open-plan and simple; Eukaryotes build a luxury apartment complex with strict room partitions!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Discovery of Live Cell (Leeuwenhoek), Nucleus (Robert Brown) & Cell Theory (Virchow)",
+              "diagram_title": "Milestones of Cell Theory Evolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title History of Cell Discovery\n  1674 : Leeuwenhoek Live Cell\n  1831 : Robert Brown Nucleus\n  1838 : Schleiden and Schwann Cell Theory\n  1855 : Virchow Omnis cellula-e cellula",
+              "what_to_explain": "Notice how each scientist added a critical piece to our biological jigsaw puzzle, building from basic microscopic observation to the dynamic rule of pre-existing cells. Can you recall what Virchow's Latin phrase means for every new cell in your body...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to build historical foundation",
+              "easy_analogy": "Like building the constitution of a nation step-by-step over decades."
+            },
+            {
+              "concept_title": "Cell Size Benchmarks (Mycoplasma 0.3 μm, Bacteria 3–5 μm, Human RBC 7.0 μm, Ostrich Egg)",
+              "diagram_title": "Comparative Cellular Dimensions Bar Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar graph illustrating contrasting cell sizes from tiny Mycoplasma up to giant human RBCs.",
+              "what_to_explain": "Observe the dramatic jump in micrometer scale as we move from microscopic bacteria up to standard human red blood cells. Why do you think biological cells remain so microscopically small instead of growing as large as an orange...?",
+              "timing_and_cue": "Step 2 (Scale Analysis): Display right after introducing cell dimensions",
+              "easy_analogy": "Comparing the size of a single grain of mustard seed to a giant cricket stadium.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Mycoplasma",
+                    "value": 0.3
+                  },
+                  {
+                    "label": "Bacteria",
+                    "value": 4
+                  },
+                  {
+                    "label": "Human RBC",
+                    "value": 7
+                  }
+                ],
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ]
+              }
+            },
+            {
+              "concept_title": "Prokaryotic Cell Envelope (Glycocalyx: Slime Layer vs Capsule, Cell Wall, Plasma Membrane)",
+              "diagram_title": "Three-Layered Protective Envelope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Prokaryotic Envelope))\n    Glycocalyx\n      Slime Layer\n      Capsule\n    Cell Wall\n      Structural Support\n      Shape Maintenance\n    Plasma Membrane\n      Semi-permeable\n      Infoldings",
+              "what_to_explain": "See how the three layers tightly wrap around the bacterial cytoplasm like a heavy winter jacket combined with body armor. How does the outermost capsule help harmful bacteria evade our white blood cells...?",
+              "timing_and_cue": "Step 3 (Structural Breakdown): Reveal when discussing bacterial defenses",
+              "easy_analogy": "A security guard wearing bulletproof armor inside a heavily gated apartment colony."
+            },
+            {
+              "concept_title": "Mesosomes, Chromatophores, Flagella (Filament, Hook, Basal Body), Pili, Fimbriae & Polysomes",
+              "diagram_title": "Bacterial Surface Appendages and Internal Infoldings",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> BasalBody\n  BasalBody --> Hook\n  Hook --> Filament\n  state Flagella {\n    BasalBody --> Hook\n    Hook --> Filament\n  }",
+              "what_to_explain": "Trace how the basal body acts as a microscopic motor driving the external hook and whip-like filament for bacterial swimming. Can you guess which appendage helps bacteria stick firmly to rocks in a swift river stream...?",
+              "timing_and_cue": "Step 4 (Locomotion & Appendages): Present during motility discussions",
+              "easy_analogy": "An outboard motor attached to a small wooden fishing boat."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "8.5 Eukaryotic Cells: Cell Membrane, Cell Wall & Endomembrane System (8.5.1 – 8.5.3)",
+          "description": "Eukaryotic cells compartmentalise metabolism using membrane-bound organelles. The fluid mosaic plasma membrane regulates passive and active transport, while the endomembrane system coordinates synthesis, packaging, digestion, and storage.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Fluid Mosaic Model (Singer & Nicolson 1972) & Membrane Transport (Passive, Osmosis, Active Na⁺/K⁺ Pump)",
+            "Plant Cell Wall (Primary Wall, Secondary Wall, Middle Lamella of Calcium Pectate, Plasmodesmata)",
+            "Endoplasmic Reticulum (RER vs SER) & Golgi Apparatus (Cis/Forming vs Trans/Maturing Faces)",
+            "Lysosomes (Hydrolytic Enzymes at Acidic pH) & Vacuoles (Tonoplast, Contractile & Food Vacuoles)"
+          ],
+          "subtopics": [
+            "8.5.1 Cell Membrane",
+            "8.5.2 Cell Wall",
+            "8.5.3 Endomembrane System (ER, Golgi Apparatus, Lysosomes, Vacuoles)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Fluid Mosaic Model",
+              "definition": "The plasma membrane model proposed by Singer and Nicolson (1972) stating that the quasi-fluid nature of the lipid bilayer enables lateral movement of proteins within the overall bilayer.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Tonoplast",
+              "definition": "The single semi-permeable membrane bounding the plant vacuole that facilitates active transport of ions and other materials against concentration gradients into the vacuole.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking polar molecules cross the non-polar lipid bilayer by simple diffusion—polar molecules require carrier proteins (facilitated transport) or ATP-driven pumps (active transport).",
+            "Mixing up the chemical composition of algal cell walls (cellulose, galactans, mannans, CaCO₃) with higher plant cell walls (cellulose, hemicellulose, pectins, proteins)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 8 Q.6 & Q.12 (Membrane Transport & Lysosomes vs Vacuoles)",
+              "problem": "Q.6: How do neutral solutes move across the plasma membrane? Can polar molecules also move across it in the same way? If not, how are they transported? Q.12: Both lysosomes and vacuoles are endomembrane structures, yet they differ in functions. Comment.",
+              "given": "NCERT Sections 8.5.1 and 8.5.3.",
+              "formula": "Transport Mechanisms = Simple Diffusion (Neutral) + Facilitated Diffusion (Polar, Passive) + Active Transport (ATP-Dependent)",
+              "substitution": "Q.6: Neutral solutes move across the lipid bilayer by simple diffusion along the concentration gradient (high to low). Polar molecules cannot pass through the non-polar lipid bilayer directly; they require a carrier protein of the membrane (facilitated transport) or ATP-powered active transport against the concentration gradient (e.g., Na⁺/K⁺ pump). Q.12: Lysosomes are formed by packaging in the Golgi apparatus and contain hydrolytic enzymes (lipases, proteases, carbohydrases) active at acidic pH to digest macromolecules; Vacuoles (bounded by tonoplast, occupying up to 90% of plant cell volume) store water, sap, and excretory products, maintain turgor, and aid osmoregulation (contractile vacuole in Amoeba) or engulfment (food vacuoles in protists).",
+              "calculation": "Verify functional contrast between intracellular digestion (lysosomes) and storage/osmoregulation (vacuoles).",
+              "finalAnswer": "Neutral solutes diffuse directly while polar molecules require carrier proteins or ATP-driven active transport; lysosomes carry out acidic enzymatic digestion whereas vacuoles perform storage, turgor maintenance, and osmoregulation.",
+              "unit": "Cellular physiology",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Endomembrane biosynthetic pathway: RER/SER → Transport Vesicles → Cis Golgi → Trans Golgi → Secretory Vesicles / Lysosomes."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What are the approximate percentages of protein and lipid in the human erythrocyte membrane (52% protein, 40% lipid)?",
+            "What is the middle lamella composed of, and what is its function?",
+            "Name the two distinct faces of Golgi cisternae and state how materials move through them.",
+            "Distinguish between Rough Endoplasmic Reticulum (RER) and Smooth Endoplasmic Reticulum (SER)."
+          ],
+          "success_criteria": "Student explains the fluid mosaic model, transport mechanisms, and functional coordination within the endomembrane system.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the eukaryotic plasma membrane like an upscale Mumbai apartment gate with smart-card security that lets residents pass while checking every visitor. Inside, the endomembrane system operates like a coordinated Amazon delivery hub where the ER manufactures items, the Golgi packs them, and lysosomes act as the waste recycling unit!",
+            "simple_rule_of_thumb": "Membrane is fluid and mosaic; the endomembrane system works together like a well-oiled factory assembly line.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Fluid Mosaic Model (Singer & Nicolson 1972) & Membrane Transport (Passive, Osmosis, Active Na⁺/K⁺ Pump)",
+              "diagram_title": "Fluid Mosaic Plasma Membrane Architecture",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "A detailed textbook vector illustration of a lipid bilayer with hydrophilic heads pointing outwards, hydrophobic tails inwards, embedded integral and peripheral globular proteins, cholesterol molecules, and an active Na⁺/K⁺ pump channel protein actively transporting ions across with ATP expenditure.",
+              "what_to_explain": "Notice the sea of yellow phospholipid heads with embedded blue proteins floating dynamically like icebergs. Why is this lateral fluidity absolutely essential for cellular intake and transport processes...?",
+              "timing_and_cue": "Step 1 (Membrane Structure): Render when introducing Singer and Nicolson's model",
+              "easy_analogy": "People moving freely on a crowded dance floor or oil droplets floating on water."
+            },
+            {
+              "concept_title": "Plant Cell Wall (Primary Wall, Secondary Wall, Middle Lamella of Calcium Pectate, Plasmodesmata)",
+              "diagram_title": "Layers of the Plant Cell Wall",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "| Wall Layer | Main Chemical Composition | Functional Role |\n| Middle Lamella | Calcium and Magnesium Pectate | Glues adjacent plant cells together |\n| Primary Wall | Cellulose hemicellulose pectin | Capable of growth in young cells |\n| Secondary Wall | Cellulose and Lignin depositions | Provides rigid structural strength |",
+              "what_to_explain": "Examine how the middle lamella acts like cement holding neighboring brick walls together in a building. What happens to a plant tissue if calcium pectate dissolves during fruit ripening...?",
+              "timing_and_cue": "Step 2 (Plant Support): Present when comparing plant vs animal cells",
+              "easy_analogy": "Mortar holding red bricks together in a sturdy boundary wall."
+            },
+            {
+              "concept_title": "Endoplasmic Reticulum (RER vs SER) & Golgi Apparatus (Cis/Forming vs Trans/Maturing Faces)",
+              "diagram_title": "Endomembrane Secretory Pathway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant RER as Rough ER\n  participant Vesicle as Transport Vesicle\n  participant Golgi as Golgi Cis Face\n  participant Trans as Golgi Trans Face\n  RER->>Vesicle: Synthesized Proteins\n  Vesicle->>Golgi: Fusion at Cis Face\n  Golgi->>Trans: Modification & Packaging\n  Trans-->>Cell: Secretory Vesicles",
+              "what_to_explain": "Follow the glowing protein packet as it travels smoothly from the ribosome-studded RER to the receiving cis face of the Golgi apparatus. How do cis and trans faces differ in their processing duties...?",
+              "timing_and_cue": "Step 3 (Protein Highway): Reveal step-by-step during secretion lecture",
+              "easy_analogy": "An automated packaging line at an e-commerce warehouse."
+            },
+            {
+              "concept_title": "Lysosomes (Hydrolytic Enzymes at Acidic pH) & Vacuoles (Tonoplast, Contractile & Food Vacuoles)",
+              "diagram_title": "Lysosomal Action and Vacuolar Storage",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> NeutralCytoplasm\n  NeutralCytoplasm --> PumpProtons: Active Transport\n  PumpProtons --> AcidicLysosome: pH maintained near 4-5\n  AcidicLysosome --> DigestSubstrate: Hydrolytic Enzymes Active\n  DigestSubstrate --> [*]",
+              "what_to_explain": "See how proton pumps flood the lysosome interior with hydrogen ions to maintain a destructive acidic pH. Why must these powerful digestive enzymes be locked away inside a membrane vesicle...?",
+              "timing_and_cue": "Step 4 (Cellular Recycling): Display when discussing waste management",
+              "easy_analogy": "A high-security hazardous waste treatment plant inside a city."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Mitochondria, Plastids, Ribosomes, Cytoskeleton, Cilia/Flagella, Centrosome, Nucleus & Microbodies (8.5.4 – 8.5.11)",
+          "description": "Energy-converting mitochondria and chloroplasts contain their own circular DNA and 70S ribosomes, while the cytoskeleton, cilia/flagella, and centrioles govern cell shape, motility, and division. The nucleus houses chromatin and nucleoli and classifies chromosomes by centromere position.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Mitochondria (Cristae, Matrix, Aerobic ATP) & Plastids (Chloroplasts, Chromoplasts, Leucoplasts)",
+            "Cytoskeleton, Cilia & Flagella (9 + 2 Axoneme) & Centrosome/Centrioles (9 + 0)",
+            "Nucleus (Nuclear Envelope, Nuclear Pores, Nucleolus, Chromatin)",
+            "Four Chromosome Types by Centromere Position (Metacentric, Sub-metacentric, Acrocentric, Telocentric) & Satellites"
+          ],
+          "subtopics": [
+            "8.5.4 Mitochondria & 8.5.5 Plastids",
+            "8.5.6 Ribosomes & 8.5.7 Cytoskeleton",
+            "8.5.8 Cilia and Flagella & 8.5.9 Centrosome and Centrioles",
+            "8.5.10 Nucleus & 8.5.11 Microbodies"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cristae and Thylakoids",
+              "definition": "Cristae are infoldings of the inner mitochondrial membrane toward the matrix that increase surface area; thylakoids are flattened membranous sacs in the chloroplast stroma stacked into grana.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Satellite Chromosome",
+              "definition": "A non-staining secondary constriction at a constant location on certain chromosomes that gives the appearance of a small fragment called a satellite.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Cristae (inner mitochondrial membrane folds), Cisternae (disc-shaped Golgi sacs), and Thylakoids (chloroplast stroma sacs) (Exercise 8 Q.3).",
+            "Thinking mature human erythrocytes and vascular plant sieve tube cells have a nucleus—both lack a nucleus at maturity!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 19,
+              "exact_heading": "Exercise 8 Q.3, Q.7, Q.11 & Q.14",
+              "problem": "Q.3: Match Cristae, Cisternae, Thylakoids. Q.7: Compare the two double-membrane-bound organelles. Q.11: What are nuclear pores and their function? Q.14: Classify chromosomes based on centromere position.",
+              "given": "NCERT Sections 8.5.4, 8.5.5, and 8.5.10.",
+              "formula": "Chromosome Classification = Position of Primary Constriction (Centromere) + Arm Ratio",
+              "substitution": "Q.3: Cristae → Infoldings in mitochondria; Cisternae → Disc-shaped sacs in Golgi apparatus; Thylakoids → Flat membranous sacs in stroma. Q.7: Mitochondria (aerobic respiration/ATP synthesis) & Chloroplasts (photosynthesis); both have double membranes, circular dsDNA, RNA, and 70S ribosomes. Q.11: Nuclear pores are minute passages formed by fusion of outer and inner nuclear membranes allowing bidirectional movement of RNA and protein molecules between nucleus and cytoplasm. Q.14: (1) Metacentric (middle centromere, two equal arms), (2) Sub-metacentric (slightly away from middle, one shorter & one longer arm), (3) Acrocentric (close to one end, one extremely short & one very long arm), (4) Telocentric (terminal centromere).",
+              "calculation": "Verify all four chromosome shapes and kinetochore disc structures on centromere sides.",
+              "finalAnswer": "Double-membrane organelles are Mitochondria and Plastids; nuclear pores traffic RNA and proteins; chromosomes are metacentric, sub-metacentric, acrocentric, or telocentric.",
+              "unit": "Ultrastructural classification",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 8.13 showing all 4 chromosome types (Metacentric, Sub-metacentric, Acrocentric with satellite, Telocentric) and kinetochores."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between amyloplasts, elaioplasts, and aleuroplasts with examples.",
+            "What is the function of the nucleolus, and why is it larger/more numerous in cells actively carrying out protein synthesis?",
+            "Name the central proteinaceous hub and peripheral spokes in a centriole’s cartwheel structure.",
+            "What are microbodies, and in which cells are they present?"
+          ],
+          "success_criteria": "Student contrasts mitochondria and plastids, describes cytoskeleton/cilia/centrioles, and classifies chromosomes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of mitochondria as the thermal power stations generating electricity for the entire city, while chloroplasts act as solar panel farms converting sunlight into chemical glucose food. The cytoskeleton acts like iron scaffolding keeping the skyscraper from collapsing!",
+            "simple_rule_of_thumb": "Mitochondria make ATP energy; chloroplasts harness solar energy; cytoskeleton gives shape and motion.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Mitochondria (Cristae, Matrix, Aerobic ATP) & Plastids (Chloroplasts, Chromoplasts, Leucoplasts)",
+              "diagram_title": "Mitochondrial Ultrastructure & ATP Production",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "A detailed textbook vector illustration of a cutaway mitochondrion showing double membranes, inner folding cristae, fluid matrix containing circular DNA, 70S ribosomes, and glowing ATP synthase particles embedded along the inner membrane.",
+              "what_to_explain": "Observe the intricate folding of the inner cristae membrane which massively increases surface area for cellular respiration. Why does a metabolically active muscle cell contain thousands more mitochondria than a dormant fat cell...?",
+              "timing_and_cue": "Step 1 (Powerhouse View): Render when discussing cellular energy factories",
+              "easy_analogy": "A thermal power plant with massive cooling towers and generator turbines."
+            },
+            {
+              "concept_title": "Cytoskeleton, Cilia & Flagella (9 + 2 Axoneme) & Centrosome/Centrioles (9 + 0)",
+              "diagram_title": "Axonemal 9 + 2 Microtubule Arrangement",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Microtubule Structures))\n    Axoneme 9 plus 2\n      Nine Doublets Peripheral\n      Two Central Single Tubules\n    Centriole 9 plus 0\n      Nine Peripheral Triplets\n      No Central Tubules\n    Cytoskeleton\n      Microfilaments\n      Microtubules\n      Intermediate Filaments",
+              "what_to_explain": "Count the nine peripheral doublets ringing around the twin central microtubules in this cross-section of a cilium. How does sliding microtubule doublet action cause a sperm tail to whip back and forth...?",
+              "timing_and_cue": "Step 2 (Motility Scaffold): Present during structural mechanics lecture",
+              "easy_analogy": "Tent poles and guy-ropes supporting a circus marquee."
+            },
+            {
+              "concept_title": "Nucleus (Nuclear Envelope, Nuclear Pores, Nucleolus, Chromatin)",
+              "diagram_title": "Eukaryotic Nucleus and Chromatin Network",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> ChromatinNetwork\n  ChromatinNetwork --> CellDivision: Condensation into Chromosomes\n  CellDivision --> Anaphase: Separation at Centromere\n  Anaphase --> Telophase: Decondensation back to Chromatin\n  Telophase --> [*]",
+              "what_to_explain": "Trace how loose, active chromatin threads coil tightly into visible chromosomes right before cell division begins. Can you point out where ribosomal RNA is synthesized within the dense spherical nucleolus...?",
+              "timing_and_cue": "Step 3 (Control Center): Display during genetics and nuclear overview",
+              "easy_analogy": "The master server room storing classified blueprints of a corporate headquarters."
+            },
+            {
+              "concept_title": "Four Chromosome Types by Centromere Position (Metacentric, Sub-metacentric, Acrocentric, Telocentric) & Satellites",
+              "diagram_title": "Classification of Chromosomes by Centromere",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Centromere Positions))\n    Metacentric\n      Middle Centromere\n      Equal Arms\n    Sub-metacentric\n      Slightly Off-Center\n      One Shorter Arm\n    Acrocentric\n      Sub-Terminal\n      Extremely Short Arm\n    Telocentric\n      Terminal Centromere\n      Single Visible Arm",
+              "what_to_explain": "Examine how the position of the centromere pinches the chromosome into V, L, J, or i shapes during anaphase movement. Which chromosome type features a terminal centromere located right at the very tip...?",
+              "timing_and_cue": "Step 4 (Chromosome Morphology): Reveal during karyotyping discussion",
+              "easy_analogy": "A skipping rope tied with a knot exactly in the middle versus tied near one handle."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

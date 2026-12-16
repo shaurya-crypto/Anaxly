@@ -25,6 +25,11 @@ import {
   dispatchTokenBalanceSync,
   getToolTokenPricing,
 } from '@/lib/tokens/tokenPricing'
+import {
+  fetchClientCached,
+  invalidateClientCache,
+  peekClientCache,
+} from '@/lib/cache/clientApiCache'
 import { TokenBalancePill } from '../tokens/TokenBalancePill'
 import { AppSideNav } from '../AppSideNav'
 import { AnimatedSelect } from '@/components/ui/AnimatedSelect'
@@ -246,53 +251,76 @@ export function ToolWorkspaceClient({
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/notifications', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (cancelled || !j?.ok || !Array.isArray(j.items)) return
-        let readSet = new Set<string>()
-        try {
-          const raw = window.localStorage.getItem(`anaxly_notif_read_${userId}`)
-          if (raw) {
-            const parsed = JSON.parse(raw)
-            if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
-          }
-        } catch {}
-        const unread = j.items.filter((it: any) => !readSet.has(it.id))
-        setNotifBadge({
-          unreadCount: unread.length,
-          hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
-        })
+    const applyNotif = (j: any) => {
+      if (cancelled || !j?.ok || !Array.isArray(j.items)) return
+      let readSet = new Set<string>()
+      try {
+        const raw = window.localStorage.getItem(`anaxly_notif_read_${userId}`)
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
+        }
+      } catch {}
+      const unread = j.items.filter((it: any) => !readSet.has(it.id))
+      setNotifBadge({
+        unreadCount: unread.length,
+        hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
       })
-      .catch(() => {})
+    }
+    const cachedNotif = peekClientCache<any>(`notif:${userId}`)
+    if (cachedNotif) applyNotif(cachedNotif)
+    void fetchClientCached<any>({
+      key: `notif:${userId}`,
+      url: '/api/notifications',
+      ttlMs: 45_000,
+      validate: (j) => Boolean(j?.ok && Array.isArray(j.items)),
+      onFresh: applyNotif,
+    }).then((j) => {
+      if (j) applyNotif(j)
+    })
     return () => {
       cancelled = true
     }
   }, [userId])
 
-  const refreshSavedList = useCallback(() => {
+  const refreshSavedList = useCallback((force = false) => {
     const localItems = listPersistedToolArtifacts(userId, toolSlug)
-    setSavedList(localItems)
+    const mergeRemote = (json: any) => {
+      if (!json || !Array.isArray(json.artifacts)) return
+      const byId = new Map<string, PersistedToolArtifact>()
+      for (const item of localItems) byId.set(item.id, item)
+      for (const dbItem of json.artifacts as PersistedToolArtifact[]) {
+        byId.set(dbItem.id, dbItem)
+        savePersistedToolArtifact(userId, dbItem)
+      }
+      setSavedList(
+        Array.from(byId.values()).sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        )
+      )
+    }
+
     if (toolSlug === '3d-models' || toolSlug === 'mock-test' || toolSlug === 'last-minute-revision') {
+      setSavedList(localItems)
       return
     }
-    fetch(`/api/tools/artifacts?toolSlug=${encodeURIComponent(toolSlug)}&limit=30`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (!json || !Array.isArray(json.artifacts)) return
-        const byId = new Map<string, PersistedToolArtifact>()
-        for (const item of localItems) byId.set(item.id, item)
-        for (const dbItem of json.artifacts as PersistedToolArtifact[]) {
-          byId.set(dbItem.id, dbItem)
-          savePersistedToolArtifact(userId, dbItem)
-        }
-        setSavedList(
-          Array.from(byId.values()).sort(
-            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          )
-        )
-      })
-      .catch(() => {})
+    const cacheKey = `tools:slug:${userId}:${toolSlug}`
+    const cached = !force ? peekClientCache<any>(cacheKey) : null
+    if (cached) {
+      mergeRemote(cached)
+    } else {
+      setSavedList(localItems)
+    }
+    void fetchClientCached<any>({
+      key: cacheKey,
+      url: `/api/tools/artifacts?toolSlug=${encodeURIComponent(toolSlug)}&limit=30`,
+      ttlMs: 60_000,
+      force,
+      validate: (j) => Boolean(j && Array.isArray(j.artifacts)),
+      onFresh: mergeRemote,
+    }).then((json) => {
+      if (json) mergeRemote(json)
+    })
   }, [userId, toolSlug])
 
   const generateContent = useCallback(
@@ -418,10 +446,12 @@ export function ToolWorkspaceClient({
           payload,
         }
         savePersistedToolArtifact(userId, artifact)
+        invalidateClientCache('tools:')
+        invalidateClientCache('practice:artifacts:')
         setData(payload)
         setActiveArtifactId(newId)
         setSelectedSavedChapterKey(null)
-        refreshSavedList()
+        refreshSavedList(true)
       } catch (err: any) {
         setError(err?.message || 'Unable to generate right now. Try again.')
       } finally {
@@ -1267,6 +1297,7 @@ export function ToolWorkspaceClient({
                 createdAt: new Date().toISOString(),
                 payload: preset,
               })
+              invalidateClientCache('tools:')
               setActiveArtifactId(id)
             }}
           />
@@ -2565,7 +2596,13 @@ function QuickPracticeSprintStudio({
         gotItCount: gotIt,
         totalCount: cards.length,
       }),
-    }).catch(() => {})
+    })
+      .then(() => {
+        invalidateClientCache('practice:artifacts:')
+        invalidateClientCache('leaderboard:')
+        invalidateClientCache('notif:')
+      })
+      .catch(() => {})
   }, [started, cards.length, results, artifactId, data?.chapterTitle])
 
   if (loading) {
@@ -2962,6 +2999,7 @@ function SketchPadStudio({
           analyzedStrokeCount: nextAnalyzedCount,
         },
       })
+      invalidateClientCache('tools:')
       onSavedArtifact?.(id)
       return { id, imageDataUrl }
     },

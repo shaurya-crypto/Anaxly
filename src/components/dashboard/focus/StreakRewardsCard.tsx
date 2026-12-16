@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { fetchClientCached, peekClientCache, writeClientCache } from '@/lib/cache/clientApiCache'
 
 interface MilestoneTier {
   id: string
@@ -45,12 +46,21 @@ export function StreakRewardsCard({
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/focus/daily-checkin', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
+    const cached = peekClientCache<CheckinState>('checkin:me')
+    if (cached && (cached as any)?.ok !== false) {
+      setState(cached)
+    }
+    void fetchClientCached<CheckinState & { ok?: boolean }>({
+      key: 'checkin:me',
+      url: '/api/focus/daily-checkin',
+      ttlMs: 60_000,
+      validate: (j) => Boolean(j?.ok),
+      onFresh: (j) => {
         if (!cancelled && j?.ok) setState(j)
-      })
-      .catch(() => {})
+      },
+    }).then((j) => {
+      if (!cancelled && j?.ok) setState(j)
+    })
     return () => {
       cancelled = true
     }
@@ -65,6 +75,7 @@ export function StreakRewardsCard({
       const j = await res.json().catch(() => null)
       if (res.ok && j?.ok) {
         setState(j)
+        writeClientCache('checkin:me', j, 60_000)
         if (j.newlyClaimed && j.awarded) {
           setStatusMsg(
             j.awarded.tokens > 0

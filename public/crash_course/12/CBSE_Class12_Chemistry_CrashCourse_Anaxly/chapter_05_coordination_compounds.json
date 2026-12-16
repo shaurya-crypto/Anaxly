@@ -79,7 +79,8 @@
               "0.5m High-spin weak field case"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  Coordination Compounds\n    5.1-5.3 Werner's Theory, Definitions & IUPAC Nomenclature\n      Werner's Postulates\n      Double Salts vs Coordination Complexes\n      Ligands (Types & Chelation)\n      Homoleptic vs Heteroleptic\n      Coordination Polyhedron & Oxidation Number\n      IUPAC Naming Rules\n    5.4 Isomerism in Coordination Compounds\n      Structural Isomerism\n        Linkage Isomerism\n        Coordination Isomerism\n        Ionisation Isomerism\n        Solvate Isomerism\n      Stereoisomerism\n        Geometrical Isomerism\n          Square Planar MX₂L₂\n          Square Planar MABCD\n          Octahedral MX₂L₄\n          Octahedral MX₂(AA)₂\n          Octahedral Ma₃b₃\n        Optical Isomerism\n          M(AA)₃\n          cis-MX₂(AA)₂\n    5.5-5.7 Bonding, Carbonyls & Applications\n      Valence Bond Theory (VBT)\n        Hybridisation & Geometry\n        Magnetic Properties\n      Crystal Field Theory (CFT)\n        Octahedral Splitting (Δ_o)\n        Tetrahedral Splitting (Δ_t)\n        Spectrochemical Series\n        Colour & d-d Transitions\n      Metal Carbonyls\n        Synergic Bonding\n      Applications\n        Biological\n        Industrial"
       },
       "modules": [
         {
@@ -189,7 +190,64 @@
             "Write the IUPAC name of [Co(NH₃)₅(CO₃)]Cl and Hg[Co(SCN)₄].",
             "Explain the difference between a homoleptic and a heteroleptic complex with one example each."
           ],
-          "success_criteria": "Student translates smoothly between IUPAC names and formulas for neutral, cationic, and anionic complexes and determines primary/secondary valences."
+          "success_criteria": "Student translates smoothly between IUPAC names and formulas for neutral, cationic, and anionic complexes and determines primary/secondary valences.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a wedding necklace with a central gem and smaller pearls attached. Werner's theory is like understanding which parts of the necklace are fixed (the gem and its direct setting - secondary valence) and which can fall off if shaken (the smaller pearls - primary valence).\nSimilarly, in coordination compounds, some parts are tightly bound (ligands) and define the core structure, while others can dissociate in water (counter ions) like loose pearls.",
+            "simple_rule_of_thumb": "Primary valence is the metal's oxidation state (ionisable), secondary valence is its coordination number (non-ionisable, defines shape).",
+            "board_flow": "Step 1 Visual: Draw a simple diagram of K₄[Fe(CN)₆] showing K⁺ ions outside and [Fe(CN)₆]⁴⁻ inside. Show AgCl precipitation test for K⁺ but not for [Fe(CN)₆]⁴⁻. -> Step 2 Core Rule: Explain primary (ionisable, AgCl test) vs secondary (non-ionisable, fixed geometry) valences. -> Step 3 Example Check: Ask: If [Co(NH₃)₅Cl]Cl₂ gives 2 AgCl on reaction with AgNO₃, what are the primary and secondary valences of Co?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Werner's postulates: primary (ionisable, oxidation state) vs secondary (non-ionisable, coordination number) valence; AgCl precipitation stoichiometry",
+              "diagram_title": "Werner's Theory: Primary vs Secondary Valence",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "A diagram showing two coordination complexes side-by-side. Left: [Co(NH₃)₆]Cl₃. Show 6 NH₃ ligands directly bonded to Co (secondary valence). Show 3 Cl⁻ ions outside the coordination sphere (primary valence). An arrow points from the outer Cl⁻ to a beaker with AgNO₃, showing precipitation of 3 AgCl. Right: [Co(NH₃)₅Cl]Cl₂. Show 5 NH₃ and 1 Cl⁻ bonded to Co (secondary valence). Show 2 Cl⁻ ions outside (primary valence). An arrow points from the outer 2 Cl⁻ to a beaker with AgNO₃, showing precipitation of 2 AgCl. Label 'Primary Valence (Ionisable)' and 'Secondary Valence (Non-ionisable, Coordination Number)' clearly.",
+              "what_to_explain": "See how the outer chloride ions in [Co(NH₃)₆]Cl₃ precipitate as AgCl, showing they are ionisable primary valences. The chloride inside, bonded to Cobalt, does not precipitate, showing it's a non-ionisable secondary valence, part of the coordination sphere. What does the number of AgCl precipitates tell us about the metal's oxidation state?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Primary valence is like the loose change in your pocket (ionisable), while secondary valence is like the fixed buttons on your shirt (non-ionisable, part of the structure)."
+            },
+            {
+              "concept_title": "Double salts (Mohr's salt, carnallite, potash alum) vs coordination complexes (K₄[Fe(CN)₆])",
+              "diagram_title": "Double Salts vs. Coordination Complexes",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Feature | Double Salt | Coordination Complex\n---|---|---\nDefinition | Forms by simple ionic combination of two or more salts in stoichiometric ratio, retaining individual ions in solution | Contains a central metal atom/ion bonded to ligands via coordinate bonds, forming a complex ion\nExample | Mohr's Salt (NH₄)₂FeSO₄·6H₂O | Potassium hexacyanoferrate(II) K₄[Fe(CN)₆]\nDissociation in Water | Dissociates into all constituent ions (e.g., Fe²⁺, NH₄⁺, SO₄²⁻) | Retains the complex ion intact; only counter ions dissociate (e.g., K⁺, [Fe(CN)₆]⁴⁻)\nProperties | Properties are average of constituent salts | Properties are distinct from constituent ions",
+              "what_to_explain": "Notice how Mohr's salt gives tests for Fe²⁺, NH₄⁺, and SO₄²⁻ ions in solution, unlike K₄[Fe(CN)₆] which keeps the [Fe(CN)₆]⁴⁻ unit together. This difference in behaviour in water is key. Can you name another common double salt you might have encountered?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display table after introducing Werner's theory to contrast simple ionic compounds with complex ones.",
+              "easy_analogy": "A double salt is like a mixed bag of sweets (each sweet retains its identity), while a coordination complex is like a ladoo (all ingredients are mixed and form a new entity)."
+            },
+            {
+              "concept_title": "Ligands: unidentate, didentate (en, C₂O₄²⁻), hexadentate (EDTA⁴⁻), ambidentate (NO₂⁻/ONO⁻, SCN⁻/NCS⁻), chelate effect",
+              "diagram_title": "Types of Ligands and Chelation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Ligands\"] --> B(\"Unidentate: Donate 1 pair, e.g., Cl⁻, NH₃, H₂O\")\nA --> C(\"Polydentate: Donate >1 pair\")\nC --> D(\"Didentate: Donate 2 pairs, e.g., en, C₂O₄²⁻\")\nC --> E(\"Hexadentate: Donate 6 pairs, e.g., EDTA⁴⁻\")\nA --> F(\"Ambidentate: Can donate via 2 different atoms, e.g., NO₂⁻/ONO⁻, SCN⁻/NCS⁻\")\nB --> G(\"Chelate Effect: Polydentate ligands form stable rings\")\nD --> H(Example: [Ni(\"en\")₂]²⁺ - forms 2 rings)\nE --> I(Example: [Co(\"EDTA\")]⁻ - forms 1 large ring)",
+              "what_to_explain": "Observe how ligands are classified by their donor atoms. Unidentate ligands like Cl⁻ donate one pair, while polydentate ones like ethylenediamine (en) donate two pairs, forming stable rings – this is the chelate effect. What happens to the stability of a complex when a bidentate ligand replaces two monodentate ligands?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show the flowchart to introduce ligand types and the concept of chelation.",
+              "easy_analogy": "Think of a handshake: unidentate is one hand, bidentate is two hands (like holding both hands of a friend), which is much more stable!"
+            },
+            {
+              "concept_title": "Homoleptic vs heteroleptic complexes; coordination polyhedron and oxidation number calculation",
+              "diagram_title": "Homoleptic vs. Heteroleptic Complexes",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Feature | Homoleptic Complex | Heteroleptic Complex\n---|---|---\nDefinition | Contains only one type of ligand | Contains more than one type of ligand\nExample | [Co(NH₃)₆]³⁺ | [Co(NH₃)₄Cl₂]⁺\nVisual | Metal bonded to 6 identical ligands | Metal bonded to 4 NH₃ and 2 Cl⁻ ligands\nOxidation State Calculation | Simple (e.g., for [Co(NH₃)₆]³⁺, Co = +3)\n | More complex (e.g., for [Co(NH₃)₄Cl₂]⁺, 4(0) + 2(-1) + x = +1 ⇒ x = +3)\nCoordination Polyhedron | Determined by coordination number (e.g., Octahedral for CN=6) | Determined by coordination number (e.g., Octahedral for CN=6)",
+              "what_to_explain": "In homoleptic complexes like [Co(NH₃)₆]³⁺, all ligands are the same, simplifying things. In heteroleptic ones like [Co(NH₃)₄Cl₂]⁺, we have different ligands, requiring careful calculation of the metal's oxidation state and understanding the coordination polyhedron. How would you determine the oxidation state of Ni in [Ni(CN)₄]²⁻?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table after ligand types to distinguish complex compositions.",
+              "easy_analogy": "Homoleptic is like a uniform school, all students wearing the same dress. Heteroleptic is like a college with different streams (Arts, Science, Commerce) – different groups present."
+            },
+            {
+              "concept_title": "IUPAC rules: alphabetical ligand order, bis/tris/tetrakis for ligands with numerical prefixes, anionic -ate suffix",
+              "diagram_title": "IUPAC Naming of Coordination Compounds",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Start Naming\"] --> B{\"Is it an anionic complex?\"}\nB -- Yes --> C[\"Add '-ate' suffix to metal name\"]\nB -- No --> D[\"Use metal name as is\"]\nC --> E[\"e.g., Ferrate, Argentate\"]\nD --> F[\"e.g., Iron, Silver\"]\nA --> G{\"List Ligands Alphabetically\"}\nG --> H[\"Use prefixes di-, tri-, tetra- for simple ligands\"]\nG --> I[\"Use bis-, tris-, tetrakis- for complex ligands with prefixes\"]\nH --> J[\"e.g., ammine, chloro, aqua\"]\nI --> K[\"e.g., bis(\"ethylenediamine\"), tris(\"acetylacetonato\")\"]\nA --> L[\"Determine Metal Oxidation State\"]\nL --> M[\"Enclose in Roman Numerals (parentheses)\"]\nA --> N[\"Write Cation First, then Anion\"]\nN --> O[Example: K₄[Fe(\"CN\")₆]]\nO --> P[\"Potassium hexacyanidoferrate(\"II\")\"]",
+              "what_to_explain": "Follow this flowchart step-by-step: list ligands alphabetically, use prefixes correctly (di- vs bis-), add '-ate' for anionic complexes, and finally, determine the metal's oxidation state. It's like following a recipe precisely! What is the IUPAC name for [Co(NH₃)₅Cl]Cl₂?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display flowchart to guide students through the naming process.",
+              "easy_analogy": "IUPAC naming is like giving a full address: House number (metal), Street name (ligands, alphabetized), Locality (complex type, -ate suffix), City (cation/anion), and Pin code (oxidation state)."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -298,7 +356,54 @@
             "Which isomer of [Pt(NH₃)₂Cl₂] is used in chemotherapy to inhibit tumour growth?",
             "Why do [Co(NH₃)₅(NO₂)]Cl₂ yellow and red forms constitute linkage isomers?"
           ],
-          "success_criteria": "Student classifies and draws all structural, geometrical (cis/trans, fac/mer), and optical isomers and correctly identifies chiral complexes."
+          "success_criteria": "Student classifies and draws all structural, geometrical (cis/trans, fac/mer), and optical isomers and correctly identifies chiral complexes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine arranging identical chairs in a hall versus arranging different types of chairs. Geometrical isomerism is like arranging the same chairs (e.g., two red, two blue) in different patterns (cis vs trans). Optical isomerism is like having your left and right hands – they look similar but are mirror images and don't fit perfectly on each other.",
+            "simple_rule_of_thumb": "Isomerism in coordination compounds arises from different spatial arrangements of ligands around the metal ion.",
+            "board_flow": "Step 1 Visual: Draw cis- and trans- [Ma₂b₂] octahedral complexes. -> Step 2 Core Rule: Explain geometrical (spatial arrangement) vs optical (non-superimposable mirror images) isomerism. -> Step 3 Example Check: Ask: Which type of isomerism is shown by [Co(en)₃]³⁺?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Geometrical isomerism in square planar [MX₂L₂] (cis-platin vs trans-platin) and [MABCD] (3 isomers)",
+              "diagram_title": "Geometrical Isomerism: Square Planar Complexes",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Draw a square planar complex with the metal M at the center. Show two distinct arrangements for [MX₂L₂]: 1. Cis isomer: X ligands adjacent (90°). 2. Trans isomer: X ligands opposite (180°). Label 'cis' and 'trans'. For [MABCD], show three isomers: M with A-B-C-D in sequence around the square, highlighting different relative positions of A and B, A and C, A and D. Label 'Isomer 1', 'Isomer 2', 'Isomer 3'.",
+              "what_to_explain": "Look at the square planar complex: in the 'cis' form, the two X ligands are next to each other, while in the 'trans' form, they are across. This difference in spatial arrangement is geometrical isomerism. For [MABCD], notice how many different relative positions A can have with respect to B, C, and D. How many pairs of identical ligands are needed to potentially show cis-trans isomerism?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to introduce geometrical isomerism with simple examples.",
+              "easy_analogy": "Cis is like two friends sitting side-by-side on a bench, trans is like them sitting at opposite ends."
+            },
+            {
+              "concept_title": "Geometrical isomerism in octahedral [MX₂L₄], [MX₂(AA)₂] (cis/trans), and [Ma₃b₃] (fac/mer)",
+              "diagram_title": "Geometrical Isomerism: Octahedral Complexes",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Draw an octahedral complex with M at the center. Show: 1. [MX₂L₄]: Cis (X at 90°) and Trans (X at 180°). 2. [MX₂(AA)₂]: Cis (X at 90°, AA bidentate forming a ring) and Trans (X at 180°, AA bidentate forming a ring). 3. [Ma₃b₃]: Fac (three 'a' ligands on one face) and Mer (three 'a' ligands along one meridian). Clearly label each isomer.",
+              "what_to_explain": "In octahedral complexes, 'cis' means adjacent (90°) and 'trans' means opposite (180°) for identical ligands. For [Ma₃b₃], 'fac' means the 'a' ligands are on one triangular face, and 'mer' means they lie along a meridian (like the equator). Can a complex like [MA₆] show geometrical isomerism?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display octahedral examples after square planar ones to show complexity.",
+              "easy_analogy": "Facial (fac) is like three friends sitting on one side of a square table, while meridional (mer) is like them sitting along one edge of the table."
+            },
+            {
+              "concept_title": "Optical isomerism (non-superimposable mirror images d/l) in [Co(en)₃]³⁺ and cis-[CoCl₂(en)₂]⁺ (trans is optically inactive due to plane of symmetry)",
+              "diagram_title": "Optical Isomerism: Chirality",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Draw the octahedral complex [Co(en)₃]³⁺. Show its mirror image. Demonstrate that they are non-superimposable (dextro and levo forms). Then, draw cis-[CoCl₂(en)₂]⁺, show its mirror image, and demonstrate they are non-superimposable. Finally, draw trans-[CoCl₂(en)₂]⁺ and show a plane of symmetry passing through it, making it optically inactive.",
+              "what_to_explain": "Here, [Co(en)₃]³⁺ and cis-[CoCl₂(en)₂]⁺ are chiral – their mirror images are different and cannot be superimposed, like your hands. Trans-[CoCl₂(en)₂]⁺, however, has a plane of symmetry, making it achiral and optically inactive. What property of light is affected by optically active compounds?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce after geometrical isomerism to cover the other type of stereoisomerism.",
+              "easy_analogy": "Optical isomers are like your left and right gloves; they are mirror images but you can't wear the left glove on your right hand."
+            },
+            {
+              "concept_title": "Structural isomerism: Linkage (NO₂⁻ vs ONO⁻), Coordination ([Co(NH₃)₆][Cr(CN)₆]), Ionisation ([Co(NH₃)₅(SO₄)]Br), Solvate ([Cr(H₂O)₆]Cl₃ vs [Cr(H₂O)₅Cl]Cl₂·H₂O)",
+              "diagram_title": "Structural Isomerism Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Isomer Type | Description | Example Complex\n---|---|---\nLinkage | Ligand can attach via two different donor atoms | [Co(NH₃)₅(NO₂)]Cl₂ (nitro) vs [Co(NH₃)₅(ONO)]Cl₂ (nitrito)\nCoordination | Cation and anion parts of the coordination sphere swap ligands | [Co(NH₃)₆][Cr(CN)₆] vs [Cr(NH₃)₆][Co(CN)₆]\nIonisation | Counter ion outside sphere can act as ligand and vice versa | [Co(NH₃)₅Br]SO₄ (precipitates BaSO₄) vs [Co(NH₃)₅SO₄]Br (precipitates AgBr)\nSolvate | Solvent molecules in crystal lattice can be replaced by ligands | [Cr(H₂O)₆]Cl₃ (purple) vs [Cr(H₂O)₅Cl]Cl₂·H₂O (grey-green)",
+              "what_to_explain": "Structural isomers have the same formula but different connectivity. Linkage isomers differ in the donor atom of the ligand (e.g., NO₂⁻ vs ONO⁻). Coordination isomers swap ligands between complex cation and anion. Ionisation isomers differ in which ion precipitates with a specific reagent. Solvate isomers involve solvent molecules. Which type of isomerism involves a ligand that can bind through two different atoms?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table to categorize the different ways structures can vary while maintaining the same formula.",
+              "easy_analogy": "Linkage is like using a fork vs. a spoon to eat the same food. Coordination is like swapping players between two teams. Ionisation is like having money in your wallet vs. in your bank account. Solvate is like water molecules in ice vs. liquid water."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -407,7 +512,134 @@
             "Explain how synergic bonding strengthens the M–C bond and slightly weakens the C–O bond in metal carbonyls.",
             "Why is tetrahedral crystal field splitting energy Δ_t only (4 ÷ 9)Δ_o?"
           ],
-          "success_criteria": "Student predicts hybridisation, geometry, magnetic moment, and colour using both VBT and CFT and explains synergic bonding in metal carbonyls."
+          "success_criteria": "Student predicts hybridisation, geometry, magnetic moment, and colour using both VBT and CFT and explains synergic bonding in metal carbonyls.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a crowded room (octahedral field) where people (electrons) can sit close to the walls (d_x²-y², d_z²) or in the gaps between walls (d_xy, d_yz, d_zx). Crystal Field Theory explains that sitting near the walls requires more energy! Valence Bond Theory is like figuring out how many people can hold hands (form bonds) and in what arrangement.",
+            "simple_rule_of_thumb": "VBT predicts hybridisation and geometry; CFT predicts splitting of d-orbitals, magnetic properties, and colour.",
+            "board_flow": "Step 1 Visual: Draw CFT splitting diagram for octahedral complexes (e_g and t₂g). -> Step 2 Core Rule: Explain VBT (hybridisation, geometry) and CFT (d-orbital splitting, Δo, Δt, spectrochemical series, colour). -> Step 3 Example Check: Ask: For [Co(NH₃)₆]³⁺, is it inner orbital or outer orbital complex according to VBT, and why?"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "VBT hybridisation: [Co(NH₃)₆]³⁺ (d²sp³, diamagnetic, inner orbital) vs [CoF₆]³⁻ (sp³d², paramagnetic n = 4, outer orbital); [Ni(CN)₄]²⁻ (dsp²) vs [NiCl₄]²⁻ (sp³)",
+              "diagram_title": "VBT Hybridisation and Geometry",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Metal Ion\"] --> B{\"Determine Oxidation State\"}\nB --> C{\"Determine d-electron configuration\"}\nC --> D{\"Coordination Number 6\"}\nD --> E{\"Strong Field Ligand (e.g., NH₃, CN⁻)\"}\nE --> F[\"Inner Orbital Hybridisation: d²sp³ (Octahedral)\"]\nE --> G[e.g., [Co(\"NH₃\")₆]³⁺, [Fe(\"CN\")₆]⁴⁻]\nD --> H{\"Weak Field Ligand (e.g., F⁻, Cl⁻, H₂O)\"}\nH --> I[\"Outer Orbital Hybridisation: sp³d² (Octahedral)\"]\nH --> J[e.g., [CoF₆]³⁻, [FeF₆]³⁻]\nC --> K{\"Coordination Number 4\"}\nK --> L{\"Square Planar Geometry\"}\nL --> M[\"Hybridisation: dsp²\"]\nM --> N[e.g., [Ni(\"CN\")₄]²⁻, [PtCl₄]²⁻]\nK --> O{\"Tetrahedral Geometry\"}\nO --> P[\"Hybridisation: sp³\"]\nP --> Q[e.g., [NiCl₄]²⁻, [Zn(\"CN\")₄]²⁻]",
+              "what_to_explain": "This flowchart guides VBT: find oxidation state, electron config, then based on CN and ligand strength, determine hybridisation (d²sp³, sp³d², dsp², sp³) and geometry. Strong field ligands favour inner orbital complexes. What is the hybridisation of the central metal ion in [Cu(NH₃)₄]²⁺?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display flowchart to systematically determine hybridisation.",
+              "easy_analogy": "VBT hybridisation is like forming a study group: the metal ion provides orbitals (seats), and ligands provide electrons (students) to fill them, forming new hybrid orbitals (study rooms) for bonding."
+            },
+            {
+              "concept_title": "CFT Octahedral splitting: e_g (d_x²−y², d_z² at +⅗Δ_o) vs t₂g (d_xy, d_yz, d_zx at −⅖Δ_o); spectrochemical series I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < en < CN⁻ < CO",
+              "diagram_title": "Crystal Field Splitting in Octahedral Complexes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "what_to_make": "Crystal Field Splitting in Octahedral Complexes coordinate plot",
+              "what_to_explain": "In an octahedral field, the five d-orbitals split into two sets: the higher energy e_g set (d_x²-y², d_z²) and the lower energy t₂g set (d_xy, d_yz, d_zx). The energy difference is Δ_o. The spectrochemical series tells us how strongly ligands split these orbitals. Why are ligands like CO and CN⁻ considered strong field ligands?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render graph at start to visualize d-orbital splitting.",
+              "easy_analogy": "Imagine 5 students (d-orbitals) in a room (metal ion). When 6 people (ligands) approach from specific directions (octahedral), the students near those directions get pushed higher (e_g), and others settle lower (t₂g).",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  2
+                ],
+                "range": [
+                  -1,
+                  1.5
+                ],
+                "formulas": [
+                  {
+                    "expr": "0.6",
+                    "color": "blue",
+                    "label": "e_g"
+                  },
+                  {
+                    "expr": "-0.4",
+                    "color": "red",
+                    "label": "t_2g"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ],
+                    "label": "Barycenter"
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "CFT Tetrahedral splitting: inverted (t₂ above e), Δ_t = (4 ÷ 9)Δ_o ⇒ Δ_t < P always, so tetrahedral complexes are almost always high-spin",
+              "diagram_title": "Crystal Field Splitting in Tetrahedral Complexes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "what_to_make": "Crystal Field Splitting in Tetrahedral Complexes coordinate plot",
+              "what_to_explain": "Tetrahedral splitting is inverted and smaller than octahedral (Δ_t ≈ 4/9 Δ_o). Since Δ_t is always less than the pairing energy (P), tetrahedral complexes are almost always high-spin, meaning electrons occupy higher orbitals before pairing up. Why does the smaller splitting in tetrahedral complexes usually prevent them from being low-spin?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display graph after octahedral splitting for comparison.",
+              "easy_analogy": "In a tetrahedral arrangement, the ligands don't directly 'face' the d-orbitals as much as in octahedral, leading to less splitting and favouring high-spin configurations.",
+              "mafs_graph_config": {
+                "domain": [
+                  -2,
+                  2
+                ],
+                "range": [
+                  -1,
+                  1.5
+                ],
+                "formulas": [
+                  {
+                    "expr": "-0.4",
+                    "color": "red",
+                    "label": "t_2"
+                  },
+                  {
+                    "expr": "0.6",
+                    "color": "blue",
+                    "label": "e"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ],
+                    "label": "Barycenter"
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Origin of colour via d–d transitions (e.g., [Ti(H₂O)₆]³⁺ purple, heating CuSO₄·5H₂O removes H₂O ligand → colourless) and limitations of VBT & CFT",
+              "diagram_title": "Colour in Coordination Compounds & CFT Limitations",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram showing a metal ion M with ligands. Show light (visible spectrum) hitting the complex. Show d-orbitals splitting into t₂g and e_g. Illustrate an electron absorbing a photon of specific energy (e.g., green light) to jump from t₂g to e_g. Show the transmitted light as the complementary colour (e.g., purple). Include a small inset showing blue CuSO₄·5H₂O turning pale/colourless upon heating (loss of water ligand). Add text: 'VBT cannot explain colour; CFT explains colour via d-d transitions but cannot predict Δ_o value accurately or explain colour intensity well.'",
+              "what_to_explain": "The beautiful colours of coordination compounds arise from d-d transitions: an electron absorbs a photon of specific energy (matching the Δ_o gap) and jumps to a higher orbital. The colour we see is the complementary colour of the absorbed light. Notice how heating copper sulfate loses its water ligands and colour. What is the main limitation of CFT regarding colour intensity?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render diagram to explain the origin of colour.",
+              "easy_analogy": "Colour is like a filter: the complex absorbs certain colours (energies) from white light and lets the remaining colours pass through, which we perceive as its colour."
+            },
+            {
+              "concept_title": "Metal carbonyls (synergic σ + π back-bonding) and applications (chlorophyll Mg, haemoglobin Fe, vitamin B₁₂ Co, EDTA, Wilkinson catalyst, cis-platin)",
+              "diagram_title": "Synergic Bonding in Metal Carbonyls & Applications",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Metal Carbonyl (e.g., Ni(\"CO\")₄)\"] --> B(\"Bonding: Synergic Effect\")\nB --> C(\"1. Sigma Donation: CO lone pair to metal empty orbital\")\nB --> D(\"2. Pi Back-Bonding: Metal filled d-orbital to CO π* antibonding orbital\")\nD --> E(\"Strengthens M-C bond\")\nD --> F(\"Weakens C-O bond\")\nA --> G(\"Applications\")\nG --> H(Biological: Haemoglobin (Fe), Chlorophyll (Mg), Vitamin B₁₂ (Co))\nG --> I(Industrial: Wilkinson's catalyst (Rh), Cis-platin (Pt))\nG --> J(Chelating Agent: EDTA (complex ligand))\nE --> K(\"Result: Stable complexes\")",
+              "what_to_explain": "In metal carbonyls, bonding is synergistic: CO donates electrons (sigma) and the metal donates back electrons into CO's antibonding orbital (pi back-bonding), strengthening the M-C bond and weakening the C-O bond. This unique bonding explains their stability and diverse applications. Can you name a coordination compound used as an anticancer drug?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show flowchart to explain bonding and list key applications.",
+              "easy_analogy": "Synergic bonding is like a mutual help agreement: CO helps the metal by donating electrons, and the metal helps CO by accepting electrons back, making both stronger together."
+            }
+          ]
         }
       ]
     }

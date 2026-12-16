@@ -1,0 +1,1063 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Final-Term",
+      "chapter_number": 5,
+      "chapter_title": "Measures of Central Tendency",
+      "session_count": 4,
+      "ncert_pdf_filename": "kest105.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-15",
+          "2027-01-16",
+          "2027-01-17",
+          "2027-01-18"
+        ],
+        "board_weightage_marks": 9,
+        "high_yield_tags": [
+          "Arithmetic Mean (Direct, Assumed, Step-Deviation)",
+          "Properties of Arithmetic Mean & Weighted Mean",
+          "Median (Individual, Discrete & Continuous)",
+          "Quartiles Q₁ and Q₃",
+          "Mode (Discrete & Continuous Formula)",
+          "Relative Position of Mean, Median & Mode"
+        ],
+        "summary_60s": [
+          "Arithmetic Mean (Ungrouped): x̄ = ΣX ÷ N; Assumed Mean: x̄ = A + (Σd ÷ N); Step-Deviation: x̄ = A + (Σd' ÷ N) × c where d' = (X − A) ÷ c.",
+          "Arithmetic Mean (Grouped): Direct x̄ = Σfm ÷ Σf; Step-Deviation x̄ = A + (Σfd' ÷ Σf) × c. Key properties: Σ(X − x̄) = 0, and Mean is sensitive to extreme outliers.",
+          "Median (Individual/Discrete): Size of [(N + 1) ÷ 2]ᵗʰ item in an ordered array. Continuous Series: Median = L + [(N ÷ 2 − cf) ÷ f] × h.",
+          "Quartiles: Q₁ = Size of [(N + 1) ÷ 4]ᵗʰ item (Continuous: L + [(N ÷ 4 − cf) ÷ f] × h); Q₃ = Size of [3(N + 1) ÷ 4]ᵗʰ item (Continuous: L + [(3N ÷ 4 − cf) ÷ f] × h).",
+          "Mode (Continuous Equal Exclusive Classes): Mₒ = L + [D₁ ÷ (D₁ + D₂)] × h, where D₁ = f₁ − f₀ and D₂ = f₁ − f₂.",
+          "Choice of Average: Mean for algebraic rigor; Median for open-ended/skewed/qualitative data; Mode for most typical/fashionable item (e.g., shoe or garment sizes)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the algebraic sum of deviations of a set of n observations from their Arithmetic Mean?",
+            "answer": "Zero; symbolically Σ(X − x̄) = 0.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Zero",
+              "0.5m Σ(X − x̄) = 0"
+            ]
+          },
+          {
+            "question": "Which measure of central tendency is unaffected by extreme values and suitable for open-ended distributions?",
+            "answer": "Median.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Median"
+            ]
+          },
+          {
+            "question": "State True or False: ‘The sum of deviations of items from Median is zero.’",
+            "answer": "False. The sum of deviations from Arithmetic Mean is zero; for Median, the sum of absolute deviations Σ|X − Median| is minimum.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m False",
+              "0.5m clarifies property belongs to Arithmetic Mean"
+            ]
+          },
+          {
+            "question": "Which average is most suitable for determining the average size of readymade garments?",
+            "answer": "Mode (as it identifies the size with maximum frequency/demand).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Mode"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Measures of Central Tendency))\n    Arithmetic Mean\n      Ungrouped Data\n      Grouped Data\n      Key Properties\n      Weighted Mean\n    Median and Partitioning\n      Sorting Series\n      Position Formulas\n      Continuous Series Formula\n      Missing Frequency Solutions\n    Quartiles\n      Lower Q₁ and Upper Q₃\n      Fractional Interpolation\n      Continuity Adjustments\n      Economic Income Quarters\n    Mode and Relative Positions\n      Modal Modalities\n      Continuous Formula\n      Cumulative Conversions\n      Skewed Distributions"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "1. Introduction & 2. Arithmetic Mean (Ungrouped, Grouped, Weighted)",
+          "description": "Arithmetic mean condenses a distribution into a single representative average by dividing total value by total frequency. Assumed Mean and Step-Deviation methods streamline calculations on large numbers without changing the exact result.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Direct, Assumed Mean, and Step-Deviation Methods",
+            "Grouped Discrete and Continuous Mean",
+            "Two Properties of Arithmetic Mean",
+            "Weighted Arithmetic Mean"
+          ],
+          "subtopics": [
+            "Arithmetic Mean for Ungrouped Data",
+            "Arithmetic Mean for Grouped Data",
+            "Two Interesting Properties of A.M.",
+            "Weighted Arithmetic Mean"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Arithmetic Mean",
+              "definition": "The sum of the values of all observations divided by the total number of observations, denoted by x̄.",
+              "si_units": "Same unit as variable"
+            },
+            {
+              "concept": "Weighted Arithmetic Mean",
+              "definition": "An average calculated by multiplying each observation by its assigned weight of importance and dividing by the sum of weights: x̄ᵥ = ΣWX ÷ ΣW.",
+              "si_units": "Same unit as variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to multiply by common factor c in Step-Deviation: x̄ = A + (Σfd' ÷ Σf) × c.",
+            "Using cumulative (‘More than’ or ‘Less than’) frequencies directly instead of subtracting consecutive frequencies first (Exercise 5 Q.6)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 6,
+              "exact_heading": "Example 4",
+              "problem": "Calculate average marks of 70 students using (a) Direct method and (b) Step-deviation method: 0–10 (5), 10–20 (12), 20–30 (15), 30–40 (25), 40–50 (8), 50–60 (3), 60–70 (2).",
+              "given": "Classes 0–10 to 60–70 (c = 10); f = [5, 12, 15, 25, 8, 3, 2]; mid-points m = [5, 15, 25, 35, 45, 55, 65].",
+              "formula": "(a) Direct: x̄ = Σfm ÷ Σf; (b) Step-Deviation: x̄ = A + (Σfd' ÷ Σf) × c",
+              "substitution": "Σf = 70. Direct: fm = [25, 180, 375, 875, 360, 165, 130]. Step-Deviation (A = 35, c = 10): d' = [−3, −2, −1, 0, 1, 2, 3]; fd' = [−15, −24, −15, 0, 8, 6, 6].",
+              "calculation": "(a) Σfm = 2110 → x̄ = 2110 ÷ 70 = 30.14 marks. (b) Σfd' = −34 → x̄ = 35 + (−34 ÷ 70) × 10 = 35 − 4.86 = 30.14 marks.",
+              "finalAnswer": "30.14",
+              "unit": "marks",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 5.3 with columns Marks, f, m, fm, d', fd' showing Σf = 70, Σfm = 2110, Σfd' = −34."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 5 Q.5 & Q.6",
+              "problem": "Q.5: Daily income (₹) of 10 workers: 120, 150, 180, 200, 250, 300, 220, 350, 370, 260. Find arithmetic mean. Q.6: Daily income of 150 families: More than 75 (150), >85 (140), >95 (115), >105 (95), >115 (70), >125 (60), >135 (40), >145 (25). Calculate arithmetic mean.",
+              "given": "Q.5: N = 10. Q.6: Converted exclusive classes (h = 10): 75–85 (10), 85–95 (25), 95–105 (20), 105–115 (25), 115–125 (10), 125–135 (20), 135–145 (15), 145–155 (25); Σf = 150.",
+              "formula": "Q.5: x̄ = ΣX ÷ N; Q.6: x̄ = A + (Σfd' ÷ Σf) × c",
+              "substitution": "Q.5: ΣX = 120 + 150 + 180 + 200 + 250 + 300 + 220 + 350 + 370 + 260 = 2400. Q.6: m = [80, 90, 100, 110, 120, 130, 140, 150]; take A = 110, c = 10 → d' = [−3, −2, −1, 0, 1, 2, 3, 4]; fd' = [−30, −50, −20, 0, 10, 40, 45, 100].",
+              "calculation": "Q.5: x̄ = 2400 ÷ 10 = ₹240. Q.6: Σfd' = −100 + 195 = +95 → x̄ = 110 + (95 ÷ 150) × 10 = 110 + 6.33 = ₹116.33 ≈ ₹116.3.",
+              "finalAnswer": "Q.5: ₹240; Q.6: ₹116.3",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table converting ‘More than’ CF into 8 exclusive classes 75–85 to 145–155 with Σf = 150 and Σfd' = 95."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Verify Σ(X − x̄) = 0 for the observations {4, 6, 8, 10, 12}.",
+            "What happens to the arithmetic mean if every observation in a dataset is increased by 2?",
+            "Why is Weighted Arithmetic Mean preferred over Simple Arithmetic Mean when comparing commodity price changes?",
+            "In Example 2 (weekly income of 10 families = ₹1,116), verify that Direct, Assumed Mean, and Step-Deviation all yield ₹1,116.",
+            "In Example 3 (housing colony plots: 100 sq.m × 200, 200 sq.m × 50, 300 sq.m × 10), verify mean plot size = 126.92 sq.m."
+          ],
+          "success_criteria": "Student computes Arithmetic Mean via Direct, Assumed, and Step-Deviation methods including cumulative and missing-frequency series.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine spliting a restaurant dinner bill equally among 5 friends regardless of who ate how many samosas. That single shared bill per head is the Arithmetic Mean, giving everyone one simple summary number.",
+            "simple_rule_of_thumb": "Mean balances the total sum equally across all observations, but a single massive bill item skews it for everyone.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Direct, Assumed Mean, and Step-Deviation Methods",
+              "diagram_title": "Comparison of Ungrouped Mean Computation Methods",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Formula | When to Use | Calculation Trick\nDirect Method | x̄ = ΣX ÷ N | Small data values (e.g. 5, 8, 12) | Sum directly and divide by N\nAssumed Mean Method | x̄ = A + (Σd ÷ N) | Large raw numbers (e.g. 450, 480, 520) | Subtract arbitrary central value A, sum deviations d = X − A\nStep-Deviation Method | x̄ = A + (Σd' ÷ N) × c | Large numbers with common factor c | Scale down deviations via d' = (X − A) ÷ c before summing",
+              "what_to_explain": "Look at how each column reduces arithmetic complexity while keeping the final average identical. Notice how step-deviation extracts common factor c to save manual calculation time. Which method would you pick if raw numbers are multiples of 100?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of lecture before solving sample problems to set formula context.",
+              "easy_analogy": "Direct method is like paying cash with exact change; Step-deviation is like using ₹100 tokens to count thousands easily.",
+              "interactive_math_formula": "x̄ = A + \\left(\\frac{\\sum d'}{N}\\right) \\times c",
+              "mafs_graph_config": {},
+              "mermaid_kind": "",
+              "search_image_query": "step deviation method formula table statistics cbse",
+              "search_video_query": "assumed mean step deviation method statistics class 11"
+            },
+            {
+              "concept_title": "Grouped Discrete and Continuous Mean",
+              "diagram_title": "Mid-point Frequency Weighting in Continuous Series",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Histogram-style bar plot of continuous class intervals (10-20, 20-30, 30-40) with mid-points (15, 25, 35) highlighted at peak of each bar.",
+              "what_to_explain": "Notice how continuous class intervals are converted into single representative mid-points 'm' before multiplying by frequency 'f'. Observe that the area of each rectangle represents total value contribution of that class. Can you identify why class interval width 'h' must be uniform for step-deviation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while introducing grouped frequency distributions.",
+              "easy_analogy": "Treating every student scoring 10 to 20 marks as if they scored exactly 15 marks for quick ledger accounting.",
+              "interactive_math_formula": "x̄ = \\frac{\\sum f m}{\\sum f}",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "10-20 (m=15)",
+                    "value": 4
+                  },
+                  {
+                    "label": "20-30 (m=25)",
+                    "value": 8
+                  },
+                  {
+                    "label": "30-40 (m=35)",
+                    "value": 6
+                  }
+                ],
+                "domain": [
+                  0,
+                  40
+                ],
+                "formulas": [],
+                "points": [
+                  {
+                    "label": "Mid m=15",
+                    "x": 15,
+                    "y": 4
+                  },
+                  {
+                    "label": "Mid m=25",
+                    "x": 25,
+                    "y": 8
+                  },
+                  {
+                    "label": "Mid m=35",
+                    "x": 35,
+                    "y": 6
+                  }
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": []
+              },
+              "mermaid_kind": "",
+              "search_image_query": "grouped continuous frequency distribution arithmetic mean histogram",
+              "search_video_query": "grouped mean continuous series calculation economics class 11"
+            },
+            {
+              "concept_title": "Two Properties of Arithmetic Mean",
+              "diagram_title": "Zero Sum of Algebraic Deviations from Mean",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Scatter plot of values relative to mean line y=0 showing positive deviations above balancing negative deviations below.",
+              "what_to_explain": "The horizontal line represents the mean x̄. Notice that positive deviations above the line exactly cancel out negative deviations below it, making Σ(X − x̄) equal to zero. Why does the sum of squared deviations reaching a minimum make Arithmetic Mean unique?",
+              "timing_and_cue": "Step 3 (Example Check): Draw during property validation proof.",
+              "easy_analogy": "A balanced see-saw where children sitting on the right balance children on the left around the pivot.",
+              "interactive_math_formula": "\\sum (X - \\bar{x}) = 0",
+              "mafs_graph_config": {
+                "bars": [],
+                "domain": [
+                  -5,
+                  5
+                ],
+                "formulas": [
+                  {
+                    "color": "#2563eb",
+                    "expr": "0",
+                    "label": "Mean Line (x̄)"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "+3",
+                    "x": 3,
+                    "y": 3
+                  },
+                  {
+                    "label": "+2",
+                    "x": 2,
+                    "y": 2
+                  },
+                  {
+                    "label": "-1",
+                    "x": -1,
+                    "y": -1
+                  },
+                  {
+                    "label": "-4",
+                    "x": -4,
+                    "y": -4
+                  }
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "label": "+3",
+                    "to": [
+                      3,
+                      3
+                    ]
+                  },
+                  {
+                    "from": [
+                      -4,
+                      0
+                    ],
+                    "label": "-4",
+                    "to": [
+                      -4,
+                      -4
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "",
+              "search_image_query": "algebraic properties of arithmetic mean zero deviation graph",
+              "search_video_query": "properties of arithmetic mean class 11 economics"
+            },
+            {
+              "concept_title": "Weighted Arithmetic Mean",
+              "diagram_title": "Weighted Average Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Weighted Mean))\n    Assign Weights W\n      Importance per item\n      Subject credit hours\n    Multiply X by W\n      Product XW column\n    Sum Products\n      Calculate ΣXW\n    Divide by Total Weights\n      x̄w = ΣXW ÷ ΣW",
+              "what_to_explain": "This mindmap details how relative importance weights W modify standard averages. Observe how higher weights pull the final mean toward their corresponding values. What happens to weighted mean when all weights are equal?",
+              "timing_and_cue": "Step 2 (Mechanism): Display when comparing simple vs weighted averages.",
+              "easy_analogy": "Final board exam marks where Board exam carries 80% weightage while internal test carries 20%.",
+              "interactive_math_formula": "\\bar{x}_w = \\frac{\\sum W X}{\\sum W}",
+              "mafs_graph_config": {},
+              "mermaid_kind": "mindmap",
+              "search_image_query": "weighted arithmetic mean mindmap formula",
+              "search_video_query": "weighted arithmetic mean class 11 statistics"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "3. Median (Individual, Discrete, Continuous) & Missing Frequency Problems",
+          "description": "Median locates the exact middle observation of an ordered series so 50% of values lie below and 50% above it. Unlike the Mean, Median resists distortion from extreme outliers and works cleanly on open-ended distributions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Sorting Series First (Ascending/Descending)",
+            "Individual & Discrete Position: (N + 1) ÷ 2",
+            "Continuous Series Formula: L + [(N ÷ 2 − cf) ÷ f] × h",
+            "Missing Frequency + Median Combined Board Questions"
+          ],
+          "subtopics": [
+            "Computation of Median (Individual, Discrete, Continuous)",
+            "Median in Open-Ended and Outlier Series"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Median",
+              "definition": "The positional value of the variable that divides an ordered distribution into two equal halves, with half the observations greater than or equal to it and half less than or equal to it.",
+              "si_units": "Same unit as variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using (N + 1) ÷ 2 instead of N ÷ 2 to find the median class in a continuous distribution.",
+            "Substituting the cumulative frequency of the median class itself instead of the preceding class (cf).",
+            "Forgetting to sort descending data into ascending order before computing cumulative frequencies (Example 8)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 5 Q.4",
+              "problem": "If the arithmetic mean of the data given below is 28, find (a) the missing frequency, and (b) the median of the series. Profit per retail shop (₹): 0–10 (12), 10–20 (18), 20–30 (27), 30–40 (missing f), 40–50 (17), 50–60 (6).",
+              "given": "x̄ = 28; Classes = 0–10 to 50–60 (h = 10); m = [5, 15, 25, 35, 45, 55]; f = [12, 18, 27, f, 17, 6].",
+              "formula": "(a) x̄ = Σfm ÷ Σf; (b) Median = L + [(N ÷ 2 − cf) ÷ fₘ] × h",
+              "substitution": "Σf = 80 + f; Σfm = 60 + 270 + 675 + 35f + 765 + 330 = 2100 + 35f.",
+              "calculation": "(a) 28 = (2100 + 35f) ÷ (80 + f) → 2240 + 28f = 2100 + 35f → 7f = 140 → f = 20. (b) N = 100, N ÷ 2 = 50. Cumulative frequencies: 12, 30, 57, 77, 94, 100. Median class = 20–30 (L = 20, cf = 30, fₘ = 27, h = 10). Median = 20 + [(50 − 30) ÷ 27] × 10 = 20 + (200 ÷ 27) = 20 + 7.41 = ₹27.41.",
+              "finalAnswer": "(a) Missing frequency = 20; (b) Median = ₹27.41",
+              "unit": "shops / ₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table showing Profit Classes, f, m, fm, and cf with Median Class 20–30 highlighted."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 5 Q.7 & Example 8",
+              "problem": "Q.7: Size of land holdings of 380 families: Less than 100 (40), 100–200 (89), 200–300 (148), 300–400 (64), 400 and above (39). Find median land holding. Example 8: Descending daily wages 55–60 (7), 50–55 (13), 45–50 (15), 40–45 (20), 35–40 (30), 30–35 (33), 25–30 (28), 20–25 (14). Find median daily wage.",
+              "given": "Q.7: N = 380, cf = [40, 129, 277, 341, 380]. Example 8: Sorted ascending 20–25 to 55–60, N = 160, cf = [14, 42, 75, 105, 135, 150, 153, 160].",
+              "formula": "Median = L + [(N ÷ 2 − cf) ÷ f] × h",
+              "substitution": "Q.7: N ÷ 2 = 190 → median class 200–300 (L = 200, cf = 129, f = 148, h = 100). Ex 8: N ÷ 2 = 80 → median class 35–40 (L = 35, cf = 75, f = 30, h = 5).",
+              "calculation": "Q.7: Median = 200 + [(190 − 129) ÷ 148] × 100 = 200 + (6100 ÷ 148) = 200 + 41.22 = 241.22 acres. Ex 8: Median = 35 + [(80 − 75) ÷ 30] × 5 = 35 + (25 ÷ 30) = 35 + 0.83 = ₹35.83.",
+              "finalAnswer": "Q.7: 241.22 acres; Example 8: ₹35.83",
+              "unit": "acres / ₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 5.6 showing ascending daily wage classes, frequencies, and cumulative frequencies with median class 35–40."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is Median unaffected if the largest wage in a factory jumps from ₹500 to ₹50,000?",
+            "Does unequal class width affect the continuous Median formula?",
+            "In Exercise 5 Q.7 (open-ended land holdings), why can Median be computed easily while Arithmetic Mean cannot without assuming bounds?",
+            "How do you find the Median of 20 ungrouped marks (Example 6: 45.5 marks)?",
+            "In Example 7 (discrete income: ₹10: 2, ₹20: 4, ₹30: 10, ₹40: 4), show why the 10.5th item yields Median = ₹30."
+          ],
+          "success_criteria": "Student solves missing-frequency Mean problems and computes continuous Median accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Think of students lining up by height for morning assembly. The student standing dead-center in the line is the median height, completely unaffected if the tallest kid grows ten feet taller!",
+            "simple_rule_of_thumb": "Median is the exact positional middle (50th percentile) of an ordered dataset.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Sorting Series First (Ascending/Descending)",
+              "diagram_title": "Data Ordering Pipeline for Positional Measures",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Raw Unordered Data\"] --> B[\"Sort in Ascending Order\"]\n    B --> C[\"Assign Rank Positions 1 to N\"]\n    C --> D[\"Locate Positional Value (N+1)/2\"]\n    style B fill:#bbf,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Follow the green path showing raw data transforming into an ordered array. Notice why position calculation fails if data sorting step B is skipped. What error occurs in finding median if duplicate values are omitted during sorting?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display immediately before introducing median formulas.",
+              "easy_analogy": "Sorting cards in your hand by value before picking the middle card.",
+              "interactive_math_formula": "\\text{Position} = \\frac{N + 1}{2}",
+              "mafs_graph_config": {},
+              "mermaid_kind": "flowchart LR",
+              "search_image_query": "array sorting step median calculation flowchart",
+              "search_video_query": "how to calculate median discrete series sorting step"
+            },
+            {
+              "concept_title": "Individual & Discrete Position: (N + 1) ÷ 2",
+              "diagram_title": "Positional Location of Median in Ordered Series",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Bar graph of 7 ordered observations with 4th bar highlighted as the median split point.",
+              "what_to_explain": "The bars represent values sorted from smallest to largest. Notice that the 4th bar splits the 7 observations into exactly 3 items below and 3 items above. How do you adjust the calculation when total observations N is an even number?",
+              "timing_and_cue": "Step 2 (Mechanism): Show while solving individual series examples.",
+              "easy_analogy": "Finding the central seat in a movie theater row with 7 seats.",
+              "interactive_math_formula": "\\text{Median Item} = \\left(\\frac{N + 1}{2}\\right)^{\\text{th}} \\text{ term}",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Obs 1",
+                    "value": 10
+                  },
+                  {
+                    "label": "Obs 2",
+                    "value": 15
+                  },
+                  {
+                    "label": "Obs 3",
+                    "value": 20
+                  },
+                  {
+                    "label": "Obs 4 (Med)",
+                    "value": 28
+                  },
+                  {
+                    "label": "Obs 5",
+                    "value": 35
+                  },
+                  {
+                    "label": "Obs 6",
+                    "value": 40
+                  },
+                  {
+                    "label": "Obs 7",
+                    "value": 50
+                  }
+                ],
+                "domain": [
+                  0,
+                  8
+                ],
+                "formulas": [],
+                "points": [
+                  {
+                    "label": "Median = 28",
+                    "x": 4,
+                    "y": 28
+                  }
+                ],
+                "range": [
+                  0,
+                  60
+                ],
+                "segments": []
+              },
+              "mermaid_kind": "",
+              "search_image_query": "median individual series middle observation positional graph",
+              "search_video_query": "median individual and discrete series class 11 economics"
+            },
+            {
+              "concept_title": "Continuous Series Formula: L + [(N ÷ 2 − cf) ÷ f] × h",
+              "diagram_title": "Ogive Curve Interpolation for Median",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Calculate_N_div_2\n    Calculate_N_div_2 --> Find_Cumulative_Frequency_Class: Match cf >= N/2\n    Find_Cumulative_Frequency_Class --> Extract_Parameters: L, cf_prev, f, h\n    Extract_Parameters --> Apply_Interpolation_Formula: L + [(N/2 - cf)/f] * h\n    Apply_Interpolation_Formula --> [*]",
+              "what_to_explain": "This state diagram walks through continuous median computation steps. Observe how cf_prev represents cumulative frequency of the class preceding the median class. Why do we use N/2 instead of (N+1)/2 for continuous series?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while deriving continuous median formula.",
+              "easy_analogy": "Using a map scale to estimate exact house location within a known street segment.",
+              "interactive_math_formula": "\\text{Median} = L + \\frac{\\frac{N}{2} - cf}{f} \\times h",
+              "mafs_graph_config": {},
+              "mermaid_kind": "stateDiagram-v2",
+              "search_image_query": "continuous series median interpolation steps flow diagram",
+              "search_video_query": "median continuous series formula numericals class 11"
+            },
+            {
+              "concept_title": "Missing Frequency + Median Combined Board Questions",
+              "diagram_title": "Missing Frequency Calculation Steps",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Given Parameter | Known Value | Algebraic Substitution | Output Equation\nTotal Frequency (N) | 100 | f₁ + f₂ + known_f = 100 | f₁ + f₂ = 55\nMedian Value | 32 (lies in 30-40) | L=30, h=10, f=30 | 32 = 30 + [(50 - (15+f₁))/30] × 10\nSolved f₁ | 25 | Substitute into total equation | f₁ = 25\nSolved f₂ | 30 | 55 - 25 | f₂ = 30",
+              "what_to_explain": "This table outlines the two-equation strategy for solving missing frequencies f₁ and f₂. Notice how identifying the median class gives us equation 2 independently of equation 1. How does knowing total N help establish the first linear relation?",
+              "timing_and_cue": "Step 3 (Example Check): Present during high-yield CBSE board question walkthrough.",
+              "easy_analogy": "Solving a 2-variable linear puzzle using two independent clues given by a detective.",
+              "interactive_math_formula": "f_1 + f_2 = N - \\sum f_{\\text{known}}",
+              "mafs_graph_config": {},
+              "mermaid_kind": "",
+              "search_image_query": "missing frequency median statistics board question table",
+              "search_video_query": "find missing frequency when median is given class 11 economics"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "4. Quartiles (Q₁ and Q₃)",
+          "description": "Quartiles divide an ordered dataset into four equal 25% quarters: Q₁ marks the 25th percentile (lower quartile), Q₂ equals the Median (50%), and Q₃ marks the 75th percentile (upper quartile). The central 50% of all observations lie between Q₁ and Q₃.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Lower Quartile (Q₁) and Upper Quartile (Q₃)",
+            "Fractional Position Interpolation in Individual Series",
+            "Continuous Series Quartile Formulas with Continuity Adjustment",
+            "Economic Interpretation of Top 25% and Bottom 25%"
+          ],
+          "subtopics": [
+            "Quartiles and Percentiles Overview",
+            "Calculation of Q₁ and Q₃ in Individual and Continuous Series"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Lower Quartile (Q₁) & Upper Quartile (Q₃)",
+              "definition": "Q₁ is the positional value below which 25% of observations lie; Q₃ is the positional value below which 75% (and above which 25%) of observations lie.",
+              "si_units": "Same unit as variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing ‘minimum income earned by top 25% workers’ with Q₁—since 75% earn below them, that boundary is Q₃!",
+            "Forgetting the ±0.5 adjustment on inclusive intervals (10–14, 15–19, ...) in Exercise 5 Q.8."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 5 Q.8",
+              "problem": "Daily income of workers (inclusive): 10–14 (5), 15–19 (10), 20–24 (15), 25–29 (20), 30–34 (10), 35–39 (5). Compute (a) highest income of lowest 50% (Median), (b) maximum income of lowest 25% (Q₁), and (c) minimum income of top 25% (Q₃).",
+              "given": "Adjusted continuous classes (h = 5): 9.5–14.5 (5), 14.5–19.5 (10), 19.5–24.5 (15), 24.5–29.5 (20), 29.5–34.5 (10), 34.5–39.5 (5). Total N = 65; cf = [5, 15, 30, 50, 60, 65].",
+              "formula": "Median = L + [(N ÷ 2 − cf) ÷ f] × h; Q₁ = L + [(N ÷ 4 − cf) ÷ f] × h; Q₃ = L + [(3N ÷ 4 − cf) ÷ f] × h",
+              "substitution": "N ÷ 2 = 32.5 (class 24.5–29.5); N ÷ 4 = 16.25 (class 19.5–24.5); 3N ÷ 4 = 48.75 (class 24.5–29.5).",
+              "calculation": "(a) Median = 24.5 + [(32.5 − 30) ÷ 20] × 5 = 24.5 + 0.625 = ₹25.125 ≈ ₹25.11. (b) Q₁ = 19.5 + [(16.25 − 15) ÷ 15] × 5 = 19.5 + 0.417 = ₹19.92. (c) Q₃ = 24.5 + [(48.75 − 30) ÷ 20] × 5 = 24.5 + 4.6875 = ₹29.19.",
+              "finalAnswer": "(a) Median = ₹25.11; (b) Q₁ = ₹19.92; (c) Q₃ = ₹29.19",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Adjusted continuous distribution table with cf column marking Q₁ (16.25th), Median (32.5th), and Q₃ (48.75th)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Example 9 & Activity (Individual Series Q₁ and Q₃)",
+              "problem": "Calculate Q₁ and Q₃ from the marks of 10 students: 22, 26, 14, 30, 18, 11, 35, 41, 12, 32.",
+              "given": "N = 10 observations. Sorted ascending: 11, 12, 14, 18, 22, 26, 30, 32, 35, 41.",
+              "formula": "Q₁ = Size of [(N + 1) ÷ 4]ᵗʰ item; Q₃ = Size of [3(N + 1) ÷ 4]ᵗʰ item",
+              "substitution": "Q₁ position = 11 ÷ 4 = 2.75ᵗʰ item = 2nd item + 0.75 × (3rd − 2nd). Q₃ position = 33 ÷ 4 = 8.25ᵗʰ item = 8th item + 0.25 × (9th − 8th).",
+              "calculation": "Q₁ = 12 + 0.75 × (14 − 12) = 12 + 1.5 = 13.5 marks. Q₃ = 32 + 0.25 × (35 − 32) = 32 + 0.75 = 32.75 marks.",
+              "finalAnswer": "Q₁ = 13.5 marks; Q₃ = 32.75 marks.",
+              "unit": "marks",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Ordered array from 11 to 41 divided into four 25% quarters at Q₁ = 13.5, Median = 24, and Q₃ = 32.75."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What percentage of observations lie between Q₁ and Q₃?",
+            "Which percentile corresponds to the Median?",
+            "Why must inclusive classes be converted to continuous boundaries before applying quartile formulas?",
+            "Explain what an 82nd percentile score means if 1,00,000 candidates appeared in an examination."
+          ],
+          "success_criteria": "Student computes Q₁ and Q₃ across ungrouped and inclusive continuous distributions.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine cutting a birthday cake into 4 equal slices. The 3 knife cuts represent Q₁, Q₂ (Median), and Q₃, dividing all party guests into 4 equal 25% quota groups!",
+            "simple_rule_of_thumb": "Quartiles split ordered data into four equal quarters: Q1 at 25%, Q2 at 50%, and Q3 at 75%.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Lower Quartile (Q₁) and Upper Quartile (Q₃)",
+              "diagram_title": "Quartile Partitioning of Data Distribution",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Horizontal box plot visualization showing Q1 at 25%, Median (Q2) at 50%, and Q3 at 75% along a numerical axis.",
+              "what_to_explain": "Look at how Q1 and Q3 enclose the middle 50% interquartile range of data. Notice that 25% of observations fall below Q1 and 25% lie above Q3. What proportion of data lies between Q1 and Q3?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of quartile topic.",
+              "easy_analogy": "A football match split into four 15-minute quarters with time markers at Q1, Q2, Q3.",
+              "interactive_math_formula": "Q_1 = \\left(\\frac{N+1}{4}\\right)^{\\text{th}}, \\quad Q_3 = \\left(\\frac{3(N+1)}{4}\\right)^{\\text{th}}",
+              "mafs_graph_config": {
+                "bars": [],
+                "domain": [
+                  0,
+                  100
+                ],
+                "formulas": [
+                  {
+                    "color": "#16a34a",
+                    "expr": "0",
+                    "label": "Data Axis"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "Q1 (25%)",
+                    "x": 25,
+                    "y": 0
+                  },
+                  {
+                    "label": "Q2/Med (50%)",
+                    "x": 50,
+                    "y": 0
+                  },
+                  {
+                    "label": "Q3 (75%)",
+                    "x": 75,
+                    "y": 0
+                  }
+                ],
+                "range": [
+                  -1,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      25,
+                      0
+                    ],
+                    "label": "Interquartile Range",
+                    "to": [
+                      75,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "",
+              "search_image_query": "quartiles q1 q2 q3 distribution graph percentile breakdown",
+              "search_video_query": "quartiles q1 and q3 calculation class 11 statistics"
+            },
+            {
+              "concept_title": "Fractional Position Interpolation in Individual Series",
+              "diagram_title": "Decimal Position Interpolation Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Calculate Position e.g. 3.25\"] --> B[\"Separate Integer Part 3 and Decimal Part 0.25\"]\n    B --> C[\"Identify 3rd term and 4th term\"]\n    C --> D[\"Value = 3rd Term + 0.25 * Difference 4th - 3rd\"]\n    style D fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "This flowchart shows how to interpolate when (N+1)/4 yields a fractional rank like 3.25. Notice how we add 0.25 times the difference between adjacent items to the 3rd item value. Why is simple rounding off incorrect in statistics?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when position calculation results in decimals.",
+              "easy_analogy": "Estimating a runner's position between mark 3 and mark 4 on a racetrack.",
+              "interactive_math_formula": "Q_1 = X_k + f \\cdot (X_{k+1} - X_k)",
+              "mafs_graph_config": {},
+              "mermaid_kind": "flowchart TD",
+              "search_image_query": "fractional position interpolation quartiles formula diagram",
+              "search_video_query": "quartile decimal position interpolation class 11 statistics"
+            },
+            {
+              "concept_title": "Continuous Series Quartile Formulas with Continuity Adjustment",
+              "diagram_title": "Inclusive to Exclusive Class Interval Adjustment Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Class Interval Type | Original Interval | Correction Factor (d/2) | Adjusted Continuous Interval\nInclusive Series | 10 - 19, 20 - 29 | (20 - 19)/2 = 0.5 | 9.5 - 19.5, 19.5 - 29.5\nContinuous Q₁ Formula | N/4 = 25 | cf preceding continuous class | L₁ + [(N/4 - cf)/f] × h\nContinuous Q₃ Formula | 3N/4 = 75 | cf preceding continuous class | L₃ + [(3N/4 - cf)/f] × h",
+              "what_to_explain": "Examine how subtracting 0.5 from lower limits and adding 0.5 to upper limits closes class gaps. Notice why formulas require continuous boundaries to calculate exact quartile values L. What gap value d causes a correction factor of 0.5?",
+              "timing_and_cue": "Step 2 (Mechanism): Show before solving inclusive class quartile problems.",
+              "easy_analogy": "Bridging gaps between adjacent railway tracks so the train runs without jumping.",
+              "interactive_math_formula": "Q_k = L + \\frac{\\frac{k N}{4} - cf}{f} \\times h",
+              "mafs_graph_config": {},
+              "mermaid_kind": "",
+              "search_image_query": "inclusive to exclusive class conversion statistics table",
+              "search_video_query": "continuous series quartiles inclusive class conversion class 11"
+            },
+            {
+              "concept_title": "Economic Interpretation of Top 25% and Bottom 25%",
+              "diagram_title": "Income Quartile Inequality Distribution Diagram",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Vector diagram depicting household population sorted by income. Lower 25% colored red labeled Bottom Quarter Poverty Zone below Q1, middle 50% blue labeled Middle Class between Q1 and Q3, and top 25% green labeled Top Wealth Tier above Q3 with Lorenz-style income share callouts.",
+              "what_to_explain": "Observe how economic data uses Q1 and Q3 to segregate income groups for policy targeting. Notice that the top 25% tier controls a disproportionately larger share of national income wealth. How do policymakers use Q1 to target food subsidy schemes?",
+              "timing_and_cue": "Step 3 (Example Check): Show to connect quartile statistics with Indian economic application.",
+              "easy_analogy": "Dividing electricity consumers into slabs where bottom 25% get free basic lifeline power.",
+              "interactive_math_formula": "\\text{Interquartile Range} = Q_3 - Q_1",
+              "mafs_graph_config": {},
+              "mermaid_kind": "",
+              "search_image_query": "income distribution quartiles top 25 bottom 25 economics diagram",
+              "search_video_query": "economic interpretation of quartiles Indian economy class 11"
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "5. Mode & 6. Relative Position of Mean, Median, and Mode",
+          "description": "Mode is the most frequently observed value in a series—crucial for manufacturers sizing shoes or garments. Comparing Mean, Median, and Mode shows that Median always lies between Mean and Mode in moderately skewed distributions.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Unimodal, Bimodal, Multimodal, and No-Mode Series",
+            "Continuous Mode Formula: Mₒ = L + [D₁ ÷ (D₁ + D₂)] × h",
+            "Converting Less-Than Cumulative Table to Exclusive Frequency Table",
+            "Relative Position: Mₑ > Mᵢ > Mₒ or Mₑ < Mᵢ < Mₒ"
+          ],
+          "subtopics": [
+            "Computation of Mode (Discrete & Continuous)",
+            "Relative Position of Arithmetic Mean, Median and Mode"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Mode (Mₒ)",
+              "definition": "The value of the variable that occurs most frequently in a distribution (point of maximum concentration), derived from French ‘la Mode’.",
+              "si_units": "Same unit as variable"
+            }
+          ],
+          "common_misconceptions": [
+            "Applying the continuous Mode formula when class intervals are unequal or inclusive without adjusting first.",
+            "Picking the largest cumulative frequency instead of converting cumulative frequencies into ordinary class frequencies first."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 11",
+              "problem": "Calculate modal worker family’s monthly income (in ’000 ₹) from Less-than cumulative frequencies: <50 (97), <45 (95), <40 (90), <35 (80), <30 (60), <25 (30), <20 (12), <15 (4).",
+              "given": "Converted exclusive classes (h = 5): 10–15 (4), 15–20 (8), 20–25 (18), 25–30 (30), 30–35 (20), 35–40 (10), 40–45 (5), 45–50 (2).",
+              "formula": "Mₒ = L + [D₁ ÷ (D₁ + D₂)] × h, where D₁ = f₁ − f₀ and D₂ = f₁ − f₂",
+              "substitution": "Modal class = 25–30 (max f = 30) → L = 25, f₁ = 30, f₀ = 18, f₂ = 20, h = 5; D₁ = 30 − 18 = 12; D₂ = 30 − 20 = 10.",
+              "calculation": "Mₒ = 25 + [12 ÷ (12 + 10)] × 5 = 25 + (60 ÷ 22) = 25 + 2.727 = 27.273 (’000 ₹) = ₹27,273.",
+              "finalAnswer": "₹27,273 (27.273 thousand ₹)",
+              "unit": "₹ per month",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table converting Less-Than CF into exclusive classes 10–15 through 45–50 with modal class 25–30 highlighted."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 5 Q.9 (Combined Mean, Median & Mode of 150 Farms)",
+              "problem": "Production yield (kg/hectare) of wheat of 150 farms: 50–53 (3), 53–56 (8), 56–59 (14), 59–62 (30), 62–65 (36), 65–68 (28), 68–71 (16), 71–74 (10), 74–77 (5). Calculate Mean, Median, and Mode.",
+              "given": "N = 150, h = 3; mid-points m = [51.5, 54.5, 57.5, 60.5, 63.5, 66.5, 69.5, 72.5, 75.5]; cf = [3, 11, 25, 55, 91, 119, 135, 145, 150].",
+              "formula": "x̄ = A + (Σfd' ÷ Σf) × h; Median = L + [(N ÷ 2 − cf) ÷ f] × h; Mₒ = L + [D₁ ÷ (D₁ + D₂)] × h",
+              "substitution": "Mean (A = 63.5, h = 3): d' = [−4, −3, −2, −1, 0, 1, 2, 3, 4], fd' = [−12, −24, −28, −30, 0, 28, 32, 30, 20]. Median (N ÷ 2 = 75 → class 62–65): L = 62, cf = 55, f = 36, h = 3. Mode (max f = 36 → class 62–65): D₁ = 36 − 30 = 6, D₂ = 36 − 28 = 8.",
+              "calculation": "Mean: Σfd' = +16 → x̄ = 63.5 + (16 ÷ 150) × 3 = 63.5 + 0.32 = 63.82 kg/ha. Median = 62 + [(75 − 55) ÷ 36] × 3 = 62 + (60 ÷ 36) = 62 + 1.67 = 63.67 kg/ha. Mode = 62 + [6 ÷ (6 + 8)] × 3 = 62 + (18 ÷ 14) = 62 + 1.29 = 63.29 kg/ha. Note: Mean (63.82) > Median (63.67) > Mode (63.29).",
+              "finalAnswer": "Mean = 63.82 kg/hectare, Median = 63.67 kg/hectare, Mode = 63.29 kg/hectare.",
+              "unit": "kg per hectare",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master computation table for 150 farms verifying Mean > Median > Mode in class 62–65."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Give an example of a dataset with no mode and one with two modes (bimodal).",
+            "In a moderately skewed distribution where Mean = 63.82 and Mode = 63.29, what can you predict about the Median?",
+            "Why is Mode the best average for a shoe manufacturer?",
+            "Can Mode be determined graphically? Name the diagram.",
+            "In Example 10 (Variable: 10, 20, 30, 40, 50; Frequency: 2, 8, 20, 10, 5), why is Mode = 30 rather than 20?"
+          ],
+          "success_criteria": "Student computes Mode from ordinary and cumulative distributions and compares Mean, Median, and Mode.",
+          "easy_intuition": {
+            "everyday_hook": "Walk into a shoe store and ask for the most common shoe size sold. The store manager doesn't calculate mean or median; they stock size 8 because it has the highest frequency peak—that's Mode!",
+            "simple_rule_of_thumb": "Mode is the value that occurs most frequently in a dataset.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Unimodal, Bimodal, Multimodal, and No-Mode Series",
+              "diagram_title": "Types of Frequency Distributions by Modal Peaks",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Multi-curve plot depicting Unimodal single peak curve, Bimodal twin peak curve, and No-Mode flat rectangular distribution.",
+              "what_to_explain": "Observe the single sharp peak in the unimodal curve versus the two twin summits in the bimodal curve. Notice that a flat distribution has no single peak, meaning mode is ill-defined. What business decision would a clothing brand make if customer sizes are bimodal?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display when introducing modal classifications.",
+              "easy_analogy": "A traffic rush hour graph with two daily peaks: 9 AM office commute and 6 PM return home.",
+              "interactive_math_formula": "M_o = \\text{Value with maximum frequency } f",
+              "mafs_graph_config": {
+                "bars": [],
+                "domain": [
+                  0,
+                  10
+                ],
+                "formulas": [
+                  {
+                    "color": "#2563eb",
+                    "expr": "Math.exp(-Math.pow(x-5, 2))",
+                    "label": "Unimodal"
+                  },
+                  {
+                    "color": "#dc2626",
+                    "expr": "Math.exp(-Math.pow(x-3, 2)) + Math.exp(-Math.pow(x-7, 2))",
+                    "label": "Bimodal"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "Peak Mo=5",
+                    "x": 5,
+                    "y": 1
+                  },
+                  {
+                    "label": "Peak 1",
+                    "x": 3,
+                    "y": 1
+                  },
+                  {
+                    "label": "Peak 2",
+                    "x": 7,
+                    "y": 1
+                  }
+                ],
+                "range": [
+                  0,
+                  1.5
+                ],
+                "segments": []
+              },
+              "mermaid_kind": "",
+              "search_image_query": "unimodal bimodal multimodal curves frequency graph",
+              "search_video_query": "types of mode unimodal bimodal multimodal class 11 statistics"
+            },
+            {
+              "concept_title": "Continuous Mode Formula: Mₒ = L + [D₁ ÷ (D₁ + D₂)] × h",
+              "diagram_title": "Modal Class Frequency Interpolation Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Locate Modal Class with Maximum f1\"] --> B[\"Identify Preceding Frequency f0 and Succeeding f2\"]\n    B --> C[\"Compute Delta 1 = f1 - f0 and Delta 2 = f1 - f2\"]\n    C --> D[\"Apply Formula: Mo = L + D1 / D1 + D2 * h\"]\n    style A fill:#fbbf24,stroke:#333,stroke-width:2px",
+              "what_to_explain": "This flowchart maps out the continuous mode formula parameters D1 and D2. Notice how D1 measures frequency rise from preceding class, while D2 measures frequency drop to succeeding class. How does a larger D1 shift the mode relative to lower limit L?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while deriving continuous mode formula.",
+              "easy_analogy": "Locating the highest mountain peak between two surrounding hill slopes.",
+              "interactive_math_formula": "M_o = L + \\left(\\frac{f_1 - f_0}{(f_1 - f_0) + (f_1 - f_2)}\\right) \\times h",
+              "mafs_graph_config": {},
+              "mermaid_kind": "flowchart TD",
+              "search_image_query": "continuous mode formula delta 1 delta 2 diagram",
+              "search_video_query": "continuous mode formula delta method class 11 statistics"
+            },
+            {
+              "concept_title": "Converting Less-Than Cumulative Table to Exclusive Frequency Table",
+              "diagram_title": "Cumulative to Simple Frequency Conversion Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Less-Than Interval | Cumulative Frequency (cf) | Exclusive Class Interval | Simple Frequency (f)\nLess than 10 | 5 | 0 - 10 | 5\nLess than 20 | 18 | 10 - 20 | 18 - 5 = 13\nLess than 30 | 30 | 20 - 30 | 30 - 18 = 12\nLess than 40 | 45 | 30 - 40 | 45 - 30 = 15",
+              "what_to_explain": "Follow the subtraction steps converting cumulative frequencies into simple individual class frequencies. Notice that simple frequency for any class equals upper cf minus lower cf. Why must we convert cumulative tables to exclusive format before finding mode?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when solving cumulative table conversion problems.",
+              "easy_analogy": "Calculating your runs scored in the 3rd over by subtracting total runs at over 2 from total runs at over 3.",
+              "interactive_math_formula": "f_k = cf_k - cf_{k-1}",
+              "mafs_graph_config": {},
+              "mermaid_kind": "",
+              "search_image_query": "converting less than cumulative frequency table to simple frequency table",
+              "search_video_query": "convert cumulative frequency to simple frequency class 11 economics"
+            },
+            {
+              "concept_title": "Relative Position: Mₑ > Mᵢ > Mₒ or Mₑ < Mᵢ < Mₒ",
+              "diagram_title": "Empirical Relationship in Skewed Distributions",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Positively skewed frequency curve showing relative positions of Mode at peak, Median in middle, and Mean pulled right towards extreme values.",
+              "what_to_explain": "Look at how extreme high values pull the Arithmetic Mean furthest to the right in a positively skewed distribution. Notice that Median always stays sandwiched between Mean and Mode. Where does Median lie relative to Mean and Mode in a negatively skewed distribution?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal during empirical formula Karl Pearson summary.",
+              "easy_analogy": "In a village with one billionaire, Mean income skyrockets rightward while Median stays grounded with common villagers.",
+              "interactive_math_formula": "\\text{Mean} - \\text{Mode} = 3 (\\text{Mean} - \\text{Median})",
+              "mafs_graph_config": {
+                "bars": [],
+                "domain": [
+                  0,
+                  10
+                ],
+                "formulas": [
+                  {
+                    "color": "#2563eb",
+                    "expr": "x * Math.exp(-0.5 * x)",
+                    "label": "Positively Skewed Curve"
+                  }
+                ],
+                "points": [
+                  {
+                    "label": "Mode (x=2)",
+                    "x": 2,
+                    "y": 0.736
+                  },
+                  {
+                    "label": "Median (x=2.67)",
+                    "x": 2.67,
+                    "y": 0.69
+                  },
+                  {
+                    "label": "Mean (x=3)",
+                    "x": 3,
+                    "y": 0.669
+                  }
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "label": "Mode",
+                    "to": [
+                      2,
+                      0.736
+                    ]
+                  },
+                  {
+                    "from": [
+                      2.67,
+                      0
+                    ],
+                    "label": "Median",
+                    "to": [
+                      2.67,
+                      0.69
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "label": "Mean",
+                    "to": [
+                      3,
+                      0.669
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "",
+              "search_image_query": "mean median mode relative position skewed distribution graph",
+              "search_video_query": "relationship between mean median mode empirical formula class 11"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

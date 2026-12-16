@@ -130,7 +130,10 @@ export async function sendEmailCode(email: string) {
   }
 
   const supabase = await createClient()
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/^(https?:\/\/)www\./i, '$1')
 
   const { error } = await supabase.auth.signInWithOtp({
     email: trimmed,
@@ -317,7 +320,10 @@ export async function requestPasswordReset(formData: FormData) {
     return { error: 'Please enter a valid email address.' }
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/^(https?:\/\/)www\./i, '$1')
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${siteUrl}/auth/callback?next=/onboarding`,
@@ -354,7 +360,10 @@ export async function resendVerificationEmail(formData: FormData) {
     return { error: 'Please enter a valid email address.' }
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/^(https?:\/\/)www\./i, '$1')
 
   const { error } = await supabase.auth.resend({
     type: 'signup',

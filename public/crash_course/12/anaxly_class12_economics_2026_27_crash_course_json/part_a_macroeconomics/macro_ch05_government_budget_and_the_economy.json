@@ -67,7 +67,8 @@
               "1m exact fiscal interpretation"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Government Budget))\n    Objectives\n      Allocation\n      Redistribution\n      Stabilisation\n    Receipts\n      Revenue Receipts\n        Tax\n        Non-Tax\n      Capital Receipts\n        Debt-Creating\n        Non-Debt-Creating\n    Expenditure\n      Revenue Expenditure\n      Capital Expenditure\n    Deficits\n      Revenue Deficit\n      Fiscal Deficit\n      Primary Deficit\n    Fiscal Policy\n      Multipliers\n      Automatic Stabilisers"
       },
       "modules": [
         {
@@ -149,7 +150,54 @@
             "How does Input Tax Credit under GST eliminate the cascading effect of older indirect taxes?",
             "Why are wealth tax and gift tax historically referred to as 'paper taxes'?"
           ],
-          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives."
+          "success_criteria": "Student classifies any budget item using the asset/liability test with 100% accuracy and explains all three budget objectives.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the government budget as a giant family financial planner like your household mom managing monthly grocery expenses, emergency savings, and building a new room. Just as she balances school fees, electricity bills, and investing in gold, the government collects taxes to build metro rails and provide free vaccines for the nation.",
+            "simple_rule_of_thumb": "Receipts = Money coming in; Expenditure = Money going out; Capital items create or break assets/liabilities.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Article 112 Annual Financial Statement & Three Budget Objectives",
+              "diagram_title": "Three Core Macro Objectives of Government Budget",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Budget Objectives))\n    Allocation\n      Public Goods\n      Non-rivalrous\n      Non-excludable\n    Redistribution\n      Progressive Taxes\n      Welfare Transfers\n    Stabilisation\n      Monetary Balance\n      Price Stability",
+              "what_to_explain": "Notice how the three pillars of the budget branch out from allocation of public goods to redistribution and macroeconomic stabilisation. Can you spot which objective directly uses progressive income tax to reduce inequality?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to establish macroeconomic framework",
+              "easy_analogy": "Like a colony RWA collecting maintenance to build a common park (allocation) and waiving fees for lower-income security guards (redistribution)."
+            },
+            {
+              "concept_title": "Public Goods (Non-Rivalrous, Non-Excludable, Free-Riders) vs Private Goods",
+              "diagram_title": "Public Goods Characteristics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Goods & Services\"] --> B[\"Public Goods\"]\n  A --> C[\"Private Goods\"]\n  B --> D[\"Non-Rivalrous\"]\n  B --> E[\"Non-Excludable\"]\n  E --> F[\"Creates Free-Rider Problem\"]\n  C --> G[\"Rivalrous & Excludable\"]",
+              "what_to_explain": "Look at how public goods allow free-riders because you cannot stop anyone from breathing clean streetlamp light. Why can private goods like a bottle of cold drink never be classified as public goods?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal during the public vs private goods discussion",
+              "easy_analogy": "Streetlights outside your house illuminate the road for everyone whether they pay property tax or not, unlike a personal torch."
+            },
+            {
+              "concept_title": "Revenue Receipts vs Capital Receipts (Debt vs Non-Debt Creating)",
+              "diagram_title": "Budget Receipts Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  R[\"Receipts\"] --> Rev[\"Revenue Receipts\"]\n  R --> Cap[\"Capital Receipts\"]\n  Rev --> R1[\"No Asset Creation\"]\n  Rev --> R2[\"No Liability Reduction\"]\n  Cap --> C1[\"Creates Liability e.g. Borrowings\"]\n  Cap --> C2[\"Reduces Assets e.g. Disinvestment\"]",
+              "what_to_explain": "Observe how capital receipts alter the asset-liability sheet, whereas revenue receipts do not. If the government takes a loan from the World Bank, does it fall under revenue or capital receipts?",
+              "timing_and_cue": "Step 2 (Core Rule): Display right before solving receipt classification numericals",
+              "easy_analogy": "Taking your salary (revenue receipt) versus selling your ancestral gold chain to clear a debt (capital receipt)."
+            },
+            {
+              "concept_title": "Revenue Expenditure vs Capital Expenditure",
+              "diagram_title": "Budget Expenditures Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Revenue Expenditure | Capital Expenditure\nImpact | Neither creates assets nor reduces liability | Creates assets or reduces liability\nNature | Recurring & routine | Non-recurring & developmental\nExamples | Salaries, pensions, interest payments | Construction of highways, metro rail, loans given",
+              "what_to_explain": "Check out the stark contrast between paying daily office electricity bills versus constructing a brand-new national highway. Can you tell which category pays the salary of a school teacher?",
+              "timing_and_cue": "Step 3 (Example Check): Use table comparison right before practice questions",
+              "easy_analogy": "Buying daily milk packets (revenue expenditure) versus buying a residential apartment (capital expenditure)."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -215,18 +263,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      2.6
-                    ],
-                    [
-                      2,
-                      5.6
-                    ],
-                    [
-                      3,
-                      2.0
-                    ]
+                    {
+                      "x": 1,
+                      "y": 2.6,
+                      "label": "(1, 2.6)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 5.6,
+                      "label": "(2, 5.6)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 2,
+                      "label": "(3, 2)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -243,7 +294,7 @@
                     },
                     {
                       "x": 3,
-                      "height": 2.0,
+                      "height": 2,
                       "label": "Primary Deficit (2.0%)"
                     }
                   ]
@@ -258,7 +309,98 @@
             "Explain the 'crowding-out' effect and when public infrastructure spending avoids becoming a burden on future generations.",
             "What is Ricardian Equivalence?"
           ],
-          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences."
+          "success_criteria": "Student computes Revenue, Fiscal, and Primary Deficits from any budget table and explains their macroeconomic consequences.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running your monthly household budget where your salary falls short of your expenses. If you borrow money from your uncle to buy groceries, that loan is your fiscal deficit, while the routine shortfall of pocket money versus chai bills is your revenue deficit!",
+            "simple_rule_of_thumb": "Fiscal Deficit = Total Borrowing Requirement; Primary Deficit = Fiscal Deficit minus past interest obligations.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Revenue Deficit (Government Dissaving & Implications)",
+              "diagram_title": "Revenue Deficit Flow and Implications",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Revenue deficit graph showing expenditure outpacing receipts over time.",
+              "what_to_explain": "Observe the widening gap between revenue expenditure and revenue receipts that signifies government dissaving. What happens to future generations when current revenue deficits are funded via borrowings?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of deficit analysis",
+              "easy_analogy": "Borrowing money from a credit card just to pay your monthly grocery bill instead of capital investment.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      5,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Fiscal Deficit (Total Borrowing Requirement & Financing Sources)",
+              "diagram_title": "Fiscal Deficit and Financing Mix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Fiscal Deficit))\n    Total Borrowing\n      Domestic Borrowing\n        RBI\n        Commercial Banks\n      External Borrowing\n        Foreign Governments\n        International Agencies",
+              "what_to_explain": "See how fiscal deficit represents the exact borrowing requirement of the government from domestic and external sources. Which domestic institution acts as the lender of last resort when commercial banks refuse to buy government bonds?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining financing sources",
+              "easy_analogy": "Your total monthly credit card debt that you must clear either by taking money from savings or borrowing from a friend."
+            },
+            {
+              "concept_title": "Primary Deficit (Fiscal Deficit − Net Interest Liabilities)",
+              "diagram_title": "Primary Deficit Decomposition",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Graph highlighting fiscal deficit vs primary deficit excluding interest payments.",
+              "what_to_explain": "Notice how subtracting past interest payments from the fiscal deficit yields the primary deficit, showing current fiscal health. Why is a zero primary deficit a healthy sign for a developing economy?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during formula derivation",
+              "easy_analogy": "Your current month's actual restaurant bill versus the total card bill which also includes last month's unpaid interest.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      3
+                    ],
+                    "to": [
+                      5,
+                      6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Deficit (Flow) vs Public Debt (Stock), Crowding Out & FRBMA 2003",
+              "diagram_title": "Flow vs Stock Concept",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Attribute | Deficit (Flow Variable) | Public Debt (Stock Variable)\nDefinition | Excess of expenditure over receipts during a fiscal year | Accumulated total of all past borrowings remaining unpaid\nMeasurement | Measured over a period of time (e.g., per year) | Measured at a particular point in time\nEconomic Impact | Increases the stock of debt | Leads to interest burden and crowding out",
+              "what_to_explain": "Examine the vital distinction between annual deficit as a flow and public debt as a stock. How does heavy government borrowing lead to the crowding out of private investors?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to summarize structural macro implications",
+              "easy_analogy": "Deficit is water flowing into a tank per hour (flow), while public debt is the total water volume stored in the tank right now (stock)."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -318,19 +460,33 @@
                     2600
                   ],
                   "formulas": [
-                    "375 + 0.75x",
-                    "575 + 0.75x",
-                    "x"
+                    {
+                      "expr": "375 + 0.75x",
+                      "label": "375 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "575 + 0.75x",
+                      "label": "575 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      1500,
-                      1500
-                    ],
-                    [
-                      2300,
-                      2300
-                    ]
+                    {
+                      "x": 1500,
+                      "y": 1500,
+                      "label": "(1500, 1500)"
+                    },
+                    {
+                      "x": 2300,
+                      "y": 2300,
+                      "label": "(2300, 2300)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -408,7 +564,98 @@
             "In Example 5.3 (c = 0.75), why does a ₹20 rise in G increase income by ₹80 while a ₹20 rise in transfers raises income by only ₹60?",
             "Why can a budget deficit widen automatically during a recession even when the government does not change tax rates or spending laws?"
           ],
-          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G."
+          "success_criteria": "Student solves lump-sum and proportional-tax fiscal multiplier problems accurately and explains why |k_T| < k_G.",
+          "easy_intuition": {
+            "everyday_hook": "Think of government expenditure as pumping water into an agricultural field through pipes. Every rupee spent by the government circulates in the economy multiple times, multiplying national income just like a viral trend multiplies followers overnight!",
+            "simple_rule_of_thumb": "Government expenditure multiplier is larger than the tax multiplier by exactly 1 because taxes only indirectly affect spending via marginal propensity to consume.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Government Expenditure Multiplier: k_G = 1 ÷ (1 − c)",
+              "diagram_title": "Keynesian Expenditure Multiplier Chain",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Govt Spend ΔG\"] --> B[\"Income Rises ΔY\"]\n  B --> C[\"Consumption Rises cΔY\"]\n  C --> D[\"Further Income Generation\"]\n  D --> E[\"Total Multiplier k_G = 1 / (1-c)\"]",
+              "what_to_explain": "Trace the circular flow of income where initial government spending generates rounds of consumption based on the marginal propensity to consume c. What happens to the multiplier value if c increases closer to 1?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of multiplier derivations",
+              "easy_analogy": "Investing ₹100 in local laborers who immediately spend ₹80 at the local kirana store, creating a cascading chain of income."
+            },
+            {
+              "concept_title": "Tax Multiplier: k_T = −c ÷ (1 − c) & Transfer Multiplier: k_TR = c ÷ (1 − c)",
+              "diagram_title": "Tax vs Transfer Multiplier Magnitude",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Comparison graph of multiplier impacts.",
+              "what_to_explain": "Look at why the tax multiplier is negative and smaller in absolute magnitude than the government expenditure multiplier. Can you explain why a tax cut has a weaker impact than direct government spending?",
+              "timing_and_cue": "Step 2 (Core Rule): Show during algebraic comparison",
+              "easy_analogy": "A tax hike takes money out of people's pockets, some of which would have been saved anyway, reducing its deflationary punch.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      5,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Balanced Budget Multiplier = 1 (when ΔG = ΔT)",
+              "diagram_title": "Balanced Budget Multiplier Proof",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Parameter | Formula / Value | Economic Interpretation\nGovt Spending Increase (ΔG) | +1 / (1-c) | Expands output directly\nTax Increase (ΔT) | -c / (1-c) | Contracts output via reduced consumption\nNet Balanced Budget Change | [1 / (1-c)] + [-c / (1-c)] = 1 | Output expands exactly by the amount of initial budget change",
+              "what_to_explain": "Check out how equal increases in government spending and taxes still lead to a net expansion in national income equal to 1. Why is this unity result such a powerful tool for fiscal policy?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to verify numerical derivations",
+              "easy_analogy": "Lifting a bucket of water with both hands where equal and opposite forces result in a net upward movement."
+            },
+            {
+              "concept_title": "Proportional Tax Multiplier: 1 ÷ [1 − c(1 − t)] as Automatic Stabiliser",
+              "diagram_title": "Automatic Stabilisation via Proportional Tax",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Graph showing damped income fluctuations with proportional tax.",
+              "what_to_explain": "Observe how the proportional tax rate t flattens the slope of the aggregate demand line and acts as an automatic stabiliser. How do progressive income taxes naturally cushion economic recessions without fresh legislation?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during stabilization discussion",
+              "easy_analogy": "Shock absorbers in a car that automatically compress when hitting a pothole, smoothing out the bumpy ride.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      8
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         }
       ]
     }

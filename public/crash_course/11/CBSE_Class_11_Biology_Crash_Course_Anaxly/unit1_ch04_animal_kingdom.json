@@ -1,0 +1,546 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 4,
+      "chapter_title": "Animal Kingdom",
+      "session_count": 4,
+      "ncert_pdf_filename": "kebo104.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-12",
+          "2027-01-13",
+          "2027-01-14",
+          "2027-01-15"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Six Bases of Animal Classification (Symmetry, Germ Layers, Coelom)",
+          "Non-Chordate Phyla (Porifera to Hemichordata)",
+          "Chordata vs Non-Chordata & Protochordates",
+          "Vertebrate Classes (Cyclostomata to Mammalia)"
+        ],
+        "summary_60s": [
+          "Six classification criteria: Levels of organisation (cellular, tissue, organ, organ-system), Symmetry (asymmetrical, radial, bilateral), Germ layers (diploblastic vs triploblastic), Coelom (acoelomate, pseudocoelomate Aschelminthes, eucoelomate), Segmentation (metamerism first in Annelida), and Notochord.",
+          "Non-Chordate Highlights: Porifera (water canal system + choanocytes), Coelenterata (cnidoblasts + metagenesis in Obelia), Ctenophora (8 comb plates + bioluminescence), Platyhelminthes (flame cells), Aschelminthes (pseudocoelom + muscular pharynx), Annelida (nephridia + metameric segmentation), Arthropoda (largest phylum, chitinous exoskeleton + jointed appendages + Malpighian tubules), Mollusca (mantle + radula), Echinodermata (water vascular system + bilateral larva / radial adult), Hemichordata (proboscis gland + stomochord).",
+          "Phylum Chordata is defined by: (1) Notochord, (2) Dorsal hollow single nerve cord, (3) Paired pharyngeal gill slits, (4) Ventral heart, and (5) Post-anal tail.",
+          "Chordata Subphyla: Urochordata (notochord only in larval tail: Ascidia), Cephalochordata (notochord head-to-tail persistent: Branchiostoma), and Vertebrata (notochord replaced by cartilaginous or bony vertebral column).",
+          "Vertebrate Classes: Cyclostomata (jawless ectoparasites), Chondrichthyes (cartilaginous, placoid scales, gill slits without operculum, no air bladder), Osteichthyes (bony, cycloid/ctenoid scales, 4 gill pairs with operculum, air bladder), Amphibia (3-chambered heart, moist skin), Reptilia (dry cornified scales, mostly 3-chambered heart except 4-chambered crocodile), Aves (feathers, pneumatic bones, 4-chambered heart, warm-blooded), Mammalia (mammary glands, hair, pinnae, 4-chambered heart)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Water vascular system is the characteristic feature of which phylum: (a) Porifera (b) Ctenophora (c) Echinodermata (d) Chordata?",
+            "answer": "(c) Echinodermata (do NOT confuse with the water canal system of Porifera).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m option (c) Echinodermata"
+            ]
+          },
+          {
+            "question": "True segmentation (metamerism) in the body is first observed in which phylum?",
+            "answer": "Annelida (e.g., earthworm).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Phylum Annelida"
+            ]
+          },
+          {
+            "question": "Name the excretory organs in (i) Platyhelminthes, (ii) Annelida, and (iii) Arthropoda.",
+            "answer": "(i) Flame cells, (ii) Nephridia, (iii) Malpighian tubules.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m all three exact structures"
+            ]
+          },
+          {
+            "question": "Justify: ‘All vertebrates are chordates, but all chordates are not vertebrates.’",
+            "answer": "All vertebrates possess a notochord during the embryonic period (hence are chordates), whereas protochordates (Urochordata and Cephalochordata) are chordates that never develop a vertebral column.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m vertebrates have embryonic notochord",
+              "0.5m Urochordata/Cephalochordata lack vertebral column"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Classes of Animals\n    3 Basis of Classification\n      4 Levels of Organisation\n        5 Cellular\n        5 Tissue\n        5 Organ\n        5 Organ-System\n      4 Symmetry\n        5 Asymmetrical\n        5 Radial\n        5 Bilateral\n      4 Germ Layers\n        5 Diploblastic\n        5 Triploblastic\n      4 Coelom\n        5 Acoelomate\n        5 Pseudocoelomate\n        5 Eucoelomate\n      4 Segmentation\n      4 Notochord\n    3 Non-Chordates\n      4 Porifera\n        5 Water Canal System\n        5 Choanocytes\n      4 Coelenterata\n        5 Cnidoblasts\n        5 Polyp Medusa\n        5 Metagenesis\n      4 Ctenophora\n        5 Comb Plates\n        5 Bioluminescence\n      4 Platyhelminthes\n        5 Flame Cells\n      4 Aschelminthes\n        5 Pseudocoelom\n        5 Muscular Pharynx\n      4 Annelida\n        5 Metamerism\n        5 Parapodia\n        5 Nephridia\n      4 Arthropoda\n        5 Chitin Exoskeleton\n        5 Jointed Appendages\n        5 Malpighian Tubules\n      4 Mollusca\n        5 Mantle\n        5 Radula\n      4 Echinodermata\n        5 Water Vascular System\n      4 Hemichordata\n        5 Proboscis Gland\n        5 Stomochord\n    3 Chordates\n      4 Key Features\n        5 Notochord\n        5 Dorsal Nerve Cord\n        5 Gill Slits\n      4 Subphyla\n        5 Urochordata\n        5 Cephalochordata\n        5 Vertebrata\n      4 Vertebrate Classes\n        5 Cyclostomata\n        5 Chondrichthyes\n        5 Osteichthyes\n        5 Amphibia\n        5 Reptilia\n        5 Aves\n        5 Mammalia"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "4.1 Basis of Classification",
+          "description": "Six fundamental anatomical and developmental features allow biologists to classify over a million animal species systematically. Mastering symmetry, germ layers, and coelom types unlocks the classification of every phylum.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Levels of Organisation (Cellular, Tissue, Organ, Organ-System)",
+            "Asymmetrical, Radial Symmetry, and Bilateral Symmetry",
+            "Diploblastic (Mesoglea) vs Triploblastic (Mesoderm)",
+            "Acoelomate, Pseudocoelomate, and Eucoelomate + Metamerism & Notochord"
+          ],
+          "subtopics": [
+            "4.1.1 Levels of Organisation",
+            "4.1.2 Symmetry",
+            "4.1.3 Diploblastic and Triploblastic Organisation",
+            "4.1.4 Coelom, 4.1.5 Segmentation & 4.1.6 Notochord"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Coelom",
+              "definition": "The body cavity lined by mesoderm; animals possessing a true coelom are coelomates, those with scattered mesodermal pouches are pseudocoelomates (Aschelminthes), and those lacking a body cavity are acoelomates (Platyhelminthes).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Metamerism",
+              "definition": "Serial repetition of at least some organs in externally and internally divided body segments, as seen in earthworm (Annelida).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking adult Echinoderms have bilateral symmetry—adult echinoderms exhibit RADIAL symmetry, whereas their larvae are bilaterally symmetrical.",
+            "Confusing incomplete digestive system (single opening: Coelenterata, Ctenophora, Platyhelminthes) with complete digestive system (two openings: mouth and anus, starting from Aschelminthes)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.2, Q.3, Q.4 & Q.5",
+              "problem": "Q.2: What steps do you follow to classify an unknown animal specimen? Q.3: How useful is body cavity/coelom in classification? Q.4: Distinguish intracellular vs extracellular digestion. Q.5: Distinguish direct vs indirect development.",
+              "given": "NCERT Section 4.1 classification hierarchy.",
+              "formula": "Classification Key: Organisation Level → Symmetry → Germ Layers → Coelom → Segmentation → Notochord",
+              "substitution": "Coelom separates Acoelomates (Porifera–Platyhelminthes), Pseudocoelomates (Aschelminthes), and Coelomates (Annelida–Chordata). Intracellular digestion occurs inside food vacuoles (Porifera), while extracellular occurs in a gastrovascular/alimentary cavity. Direct development lacks a larval stage (young resemble adult), whereas indirect development passes through morphologically distinct larval stages.",
+              "calculation": "Apply the 6-step dichotomous key sequentially to place any specimen into its exact phylum.",
+              "finalAnswer": "6-step classification workflow defined; coelom separates triploblastic phyla into acoelomate, pseudocoelomate, and coelomate grades.",
+              "unit": "Taxonomic key",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "NCERT Fig. 4.4 Broad Classification of Kingdom Animalia tree diagram from Cellular/Tissue level down to all 11 Phyla."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the two phyla that are diploblastic with radial symmetry.",
+            "Distinguish between open and closed circulatory systems.",
+            "Which phylum is the first to exhibit organ-level organisation and bilateral symmetry?",
+            "What is the embryonic origin of the notochord (mesodermal, dorsal side)?"
+          ],
+          "success_criteria": "Student classifies any animal phylum using the six fundamental bases in Fig. 4.4.",
+          "easy_intuition": {
+            "everyday_hook": "Think about how your mom sorts spices in the kitchen – some are whole, some powdered, some in small packets. Similarly, scientists classify animals based on their body structure and development, from simple to complex. It’s like organizing your school bag, putting books, then notebooks, then pens in separate sections!",
+            "simple_rule_of_thumb": "Animals are classified by their body's internal 'blueprint' – how they're built, layered, and if they have a central support structure.",
+            "board_flow": "Step 1 Visual (Body Plan Diagram) -> Step 2 Core Rule (Classification Criteria) -> Step 3 Example Check (Is a jellyfish radially symmetrical?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Levels of Organisation (Cellular, Tissue, Organ, Organ-System)",
+              "diagram_title": "Animal Body Organisation Levels",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Animal Kingdom\"] --> B(\"Levels of Organisation\")\n    B --> C{\"Cellular Level\"}\n    B --> D{\"Tissue Level\"}\n    B --> E{\"Organ Level\"}\n    B --> F{\"Organ-System Level\"}\n    C --> C1[\"Sponges\"]\n    D --> D1[\"Coelenterates\"]\n    E --> E1[\"Platyhelminthes\"]\n    F --> F1[\"Annelids, Arthropods, Molluscs, Echinoderms, Chordates\"]",
+              "what_to_explain": "See how we start with simple cells in sponges, then group cells into tissues in jellyfish, tissues into organs in flatworms, and finally organs into complex systems in us? This progression shows increasing complexity.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before explaining levels to anchor intuition.",
+              "easy_analogy": "Like building with Lego bricks: first individual bricks (cells), then small structures (tissues), then bigger models (organs), and finally a complete toy car (organ-system)."
+            },
+            {
+              "concept_title": "Asymmetrical, Radial Symmetry, and Bilateral Symmetry",
+              "diagram_title": "Animal Body Symmetry Types",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "Shape",
+              "what_to_make": "A circle with no clear division (asymmetrical), a circle with lines radiating from the center like a pizza (radial), and a human silhouette or butterfly shape (bilateral).",
+              "what_to_explain": "Notice how an asymmetrical animal like a sponge can't be cut into equal halves no matter how you slice it, while a starfish (radial) can be cut through the center in many ways, and a frog (bilateral) only has one specific cut down the middle.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show these shapes immediately after introducing symmetry.",
+              "easy_analogy": "Asymmetrical is like a dropped 'roti', radial is like a 'gulab jamun' (can be cut many ways), and bilateral is like a 'samosa' (only one way to cut it equally)."
+            },
+            {
+              "concept_title": "Diploblastic (Mesoglea) vs Triploblastic (Mesoderm)",
+              "diagram_title": "Germ Layer Development",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Side-by-side cross-sections of two simple animals. Left: Diploblastic. Outer ectoderm layer, inner endoderm layer, with a jelly-like mesoglea in between. Right: Triploblastic. Outer ectoderm, inner endoderm, and a distinct middle mesoderm layer. Use distinct colors for each layer and label them clearly. Arrows should point to the layers.",
+              "what_to_explain": "Observe the two simple layers in the diploblastic animal, separated by jelly, versus the three distinct layers in the triploblastic animal, where the middle mesoderm layer is crucial for developing complex organs. Which layer is absent in diploblastic animals?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after symmetry, before coelom, to show germ layer origin.",
+              "easy_analogy": "Diploblastic is like a 'papad' (just two layers), while triploblastic is like a 'sandwich' with bread, filling, and another bread (three distinct layers)."
+            },
+            {
+              "concept_title": "Acoelomate, Pseudocoelomate, and Eucoelomate + Metamerism & Notochord",
+              "diagram_title": "Coelom Types and Body Cavity",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Three cross-sections. 1. Acoelomate: Solid body, no cavity between gut and body wall. 2. Pseudocoelomate: Body cavity (pseudocoelom) present but not fully lined by mesoderm. 3. Eucoelomate: True coelom fully lined by mesoderm. Add a small diagram showing segmentation (metamerism) and another showing a notochord.",
+              "what_to_explain": "See the difference: acoelomates have no body cavity, pseudocoelomates have a partially lined cavity, and eucoelomates have a true, fully lined coelom. The segmented body of annelids and the notochord in chordates are further advancements. Which type of coelom allows for better organ development?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show these diagrams together after germ layers to illustrate body cavity evolution.",
+              "easy_analogy": "Acoelomate is like a solid 'laddu', pseudocoelomate is like a 'pani puri' (filling in a cavity, but not perfectly contained), and eucoelomate is like a 'kheer' with ingredients floating in a well-defined bowl."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "4.2 Non-Chordate Phyla: Porifera to Annelida (4.2.1 – 4.2.6)",
+          "description": "Lower non-chordate phyla progress from pore-bearing cellular sponges and stinging cnidarians to flatworms, roundworms, and segmented annelids. Each phylum exhibits signature structures and physiological adaptations.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Porifera (Ostia → Spongocoel → Osculum, Choanocytes) & Coelenterata (Cnidoblasts, Polyp/Medusa, Metagenesis)",
+            "Ctenophora (Comb Plates, Bioluminescence) & Platyhelminthes (Hooks/Suckers, Flame Cells)",
+            "Aschelminthes (Pseudocoelom, Muscular Pharynx, Dioecious Sexual Dimorphism)",
+            "Annelida (Metamerism, Parapodia in Nereis, Nephridia, Closed Circulation)"
+          ],
+          "subtopics": [
+            "4.2.1 Porifera & 4.2.2 Coelenterata (Cnidaria)",
+            "4.2.3 Ctenophora & 4.2.4 Platyhelminthes",
+            "4.2.5 Aschelminthes & 4.2.6 Annelida"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Metagenesis (Alternation of Generations in Cnidaria)",
+              "definition": "Alternation between two basic body forms in cnidarians like Obelia, where polyps produce medusae asexually and medusae form polyps sexually.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking all annelids are hermaphrodites—earthworms and leeches are monoecious, whereas aquatic Nereis is dioecious!",
+            "Confusing sponges (spicules/spongin fibres, internal fertilisation) with coelenterates (calcium carbonate skeleton in corals, cnidoblasts)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.6 & Q.15 (Parasitic Adaptations & Human Parasites)",
+              "problem": "Q.6: What peculiar features are found in parasitic Platyhelminthes? Q.15: Prepare a list of animals parasitic on humans from NCERT.",
+              "given": "NCERT Sections 4.2.4 (Platyhelminthes), 4.2.5 (Aschelminthes), 4.2.6 (Annelida), and 4.2.7 (Arthropoda).",
+              "formula": "Parasitic Adaptation = Attachment Organs + Direct Nutrient Absorption + High Reproductive Output",
+              "substitution": "Parasitic Platyhelminthes (Taenia, Fasciola): presence of hooks and suckers for firm host attachment, thick tegument, and direct absorption of nutrients from host through body surface. Human parasites in NCERT: Taenia (tapeworm), Fasciola (liver fluke), Ascaris (roundworm), Wuchereria (filarial worm), Ancylostoma (hookworm), Hirudinaria (blood-sucking leech), Anopheles/Culex/Aedes (vectors).",
+              "calculation": "Verify phylum assignment of each listed parasite.",
+              "finalAnswer": "Hooks, suckers, and direct surface nutrient absorption characterise parasitic flatworms; NCERT human parasites span Platyhelminthes, Aschelminthes, and Annelida.",
+              "unit": "Taxonomic examples",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Summary table of Phyla Porifera to Annelida: Symmetry, Coelom, Digestive/Circulatory System, Signature Structure, and 3 Examples."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Trace the pathway of water through the canal system of a sponge.",
+            "Name the stinging capsules present on cnidoblasts and state their three functions.",
+            "What is bioluminescence, and in which phylum is it well-marked?",
+            "How can you distinguish a female Ascaris from a male Ascaris externally?"
+          ],
+          "success_criteria": "Student identifies defining structures and examples for Porifera, Coelenterata, Ctenophora, Platyhelminthes, Aschelminthes, and Annelida.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a sponge soaking up water – it has tiny pores all over! Then think of a jellyfish stinging you – it has special stinging cells. These are early animal designs, showing how life started simple and got more complex with specialized parts.",
+            "simple_rule_of_thumb": "Early animals evolved from simple filter-feeders to those with stinging cells, then flat bodies, round bodies, and finally segmented bodies.",
+            "board_flow": "Step 1 Visual (Phylum Silhouettes) -> Step 2 Core Rule (Key Features) -> Step 3 Example Check (Does a tapeworm have a coelom?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Porifera (Ostia → Spongocoel → Osculum, Choanocytes) & Coelenterata (Cnidoblasts, Polyp/Medusa, Metagenesis)",
+              "diagram_title": "Porifera and Coelenterata Structures",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Two diagrams. Left: A sponge showing water flow: ostia (incurrent pores) leading to spongocoel, then out through osculum. Highlight choanocytes (collar cells) lining the spongocoel. Right: A jellyfish showing cnidoblasts on tentacles and the two body forms: polyp (vase-like) and medusa (bell-shaped). Indicate metagenesis (alternation of generations).",
+              "what_to_explain": "See the sponge's unique water canal system, with choanocytes filtering food, and the jellyfish's stinging cells and dual body forms. Which part of the sponge is responsible for drawing water in?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render these at the start of the module to introduce the phyla.",
+              "easy_analogy": "Porifera is like a 'channi' (sieve) for water, and Coelenterata is like a 'balloon' with stinging darts (cnidoblasts) that can be a vase (polyp) or an umbrella (medusa)."
+            },
+            {
+              "concept_title": "Ctenophora (Comb Plates, Bioluminescence) & Platyhelminthes (Hooks/Suckers, Flame Cells)",
+              "diagram_title": "Ctenophora and Platyhelminthes Features",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Two diagrams. Left: A comb jelly (Ctenophore) showing eight rows of shimmering comb plates used for locomotion. Indicate bioluminescence with glowing effect. Right: A flatworm (Platyhelminthes) like Planaria, showing its flattened body, and highlighting hooks/suckers if it's parasitic (like tapeworm), and the network of flame cells for excretion.",
+              "what_to_explain": "Notice the Ctenophore's unique comb plates for movement and its ability to glow, and the Platyhelminthes' flat body and specialized flame cells for waste removal. What function do the comb plates serve in Ctenophores?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show these after Porifera/Coelenterata to highlight new adaptations.",
+              "easy_analogy": "Ctenophora is like a 'disco ball' with light-up comb plates, and Platyhelminthes is like a 'paper' that needs a special 'wiper' (flame cell) to clean itself."
+            },
+            {
+              "concept_title": "Aschelminthes (Pseudocoelom, Muscular Pharynx, Dioecious Sexual Dimorphism)",
+              "diagram_title": "Aschelminthes (Roundworm) Anatomy",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "A diagram of a roundworm (e.g., Ascaris). Clearly show the body wall, the digestive tract, and the space between them as the pseudocoelom. Highlight the muscular pharynx and indicate sexual dimorphism (male and female worms looking different).",
+              "what_to_explain": "Observe the roundworm's body cavity – it's a pseudocoelom, not a true coelom. Notice the muscular pharynx for feeding and how the male and female worms often have different shapes. What is the key difference in the body cavity of Aschelminthes compared to Annelids?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after Platyhelminthes to show the evolution of the body cavity.",
+              "easy_analogy": "Aschelminthes is like a 'tube within a tube' where the inner tube (gut) isn't perfectly snug in the outer tube (body wall), leaving a space; and the male and female look like different 'sizes' of the same thing."
+            },
+            {
+              "concept_title": "Annelida (Metamerism, Parapodia in Nereis, Nephridia, Closed Circulation)",
+              "diagram_title": "Annelida (Earthworm/Nereis) Anatomy",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram of an earthworm or Nereis. Clearly illustrate metameric segmentation (repeated body segments). Show parapodia with setae in Nereis for locomotion. Depict the paired nephridia in each segment for excretion and a closed circulatory system with dorsal and ventral blood vessels.",
+              "what_to_explain": "See the Annelid's body divided into repeating segments (metamerism), the specialized parapodia for movement in Nereis, the excretory nephridia, and the efficient closed circulatory system. How does metamerism benefit the animal?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this after Aschelminthes to highlight segmentation and advanced systems.",
+              "easy_analogy": "Annelida is like a 'train' with many identical compartments (segments), each with its own 'toilet' (nephridia) and a direct 'express train' route (closed circulation)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "Higher Non-Chordates: Arthropoda to Hemichordata (4.2.7 – 4.2.10)",
+          "description": "Higher non-chordate phyla include the overwhelmingly diverse Arthropoda, soft-bodied Mollusca, spiny-skinned Echinodermata, and worm-like marine Hemichordata. Each phylum possesses unique respiratory, locomotory, and excretory structures.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Arthropoda (Largest Phylum: Chitin, Jointed Appendages, Gills/Book Gills/Book Lungs/Tracheae, Statocysts, Malpighian Tubules)",
+            "Mollusca (Second Largest Phylum: Head, Muscular Foot, Visceral Hump, Mantle, Radula)",
+            "Echinodermata (Calcareous Ossicles, Water Vascular System, No Excretory System)",
+            "Hemichordata (Proboscis, Collar, Trunk; Stomochord; Proboscis Gland)"
+          ],
+          "subtopics": [
+            "4.2.7 Phylum – Arthropoda",
+            "4.2.8 Phylum – Mollusca",
+            "4.2.9 Phylum – Echinodermata",
+            "4.2.10 Phylum – Hemichordata"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Radula",
+              "definition": "A file-like rasping organ for feeding contained inside the mouth of molluscs.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Hemichordata is still a subphylum of Chordata—it is now placed as a separate phylum under Non-Chordata because its ‘stomochord’ is only rudimentary and not a true notochord.",
+            "Thinking Echinoderms have a specialised excretory system—an excretory system is completely ABSENT in Echinodermata."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.7 & Q.14 (Arthropod Success & Diagnostic Matches)",
+              "problem": "Q.7: Why do arthropods constitute the largest group of the animal kingdom? Q.14: Match (a) Operculum, (b) Parapodia, (c) Scales, (d) Comb plates, (e) Radula, (f) Hairs, (g) Choanocytes, (h) Gill slits.",
+              "given": "NCERT Section 4.2.7 and Exercise Q.14 columns.",
+              "formula": "Arthropod Success = Tough Chitinous Cuticle + Jointed Appendages + Diverse Respiratory Organs + Efficient Excretion & Sensory Organs",
+              "substitution": "Q.14 Matches: (a) Operculum → (viii) Osteichthyes; (b) Parapodia → (v) Annelida; (c) Scales → (iv) Reptilia; (d) Comb plates → (i) Ctenophora; (e) Radula → (ii) Mollusca; (f) Hairs → (vii) Mammalia; (g) Choanocytes → (iii) Porifera; (h) Gill slits → (vi) Cyclostomata and Chondrichthyes.",
+              "calculation": "Verify all 8 one-to-one matches and list 4 structural drivers of arthropod dominance (over two-thirds of all named species).",
+              "finalAnswer": "Chitinous exoskeleton, jointed appendages, diverse respiratory organs, and sensory/excretory efficiency explain arthropod dominance; Q.14 matches verified.",
+              "unit": "Taxonomic synthesis",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table comparing Arthropoda, Mollusca, Echinodermata, and Hemichordata across Body Divisions, Respiration, Excretion, and Examples."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Classify the following arthropods as economically important, vectors, or living fossil: Apis, Bombyx, Laccifer, Anopheles, Locusta, Limulus.",
+            "What is the mantle cavity in molluscs, and what functions do feather-like gills perform there?",
+            "State three functions of the water vascular system in Echinoderms.",
+            "Name the three body regions of Balanoglossus and Saccoglossus."
+          ],
+          "success_criteria": "Student contrasts Arthropoda, Mollusca, Echinodermata, and Hemichordata and completes diagnostic matching items.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the sheer variety of insects, snails, starfish, and sea cucumbers – they look so different! This module explores the 'superstars' of the invertebrate world, each with unique body plans and survival strategies.",
+            "simple_rule_of_thumb": "The largest invertebrate phyla (Arthropoda, Mollusca) and unique ones like Echinodermata show incredible diversity in body coverings, appendages, and internal systems.",
+            "board_flow": "Step 1 Visual (Phylum Icons) -> Step 2 Core Rule (Key Features) -> Step 3 Example Check (Does a snail have an exoskeleton?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Arthropoda (Largest Phylum: Chitin, Jointed Appendages, Gills/Book Gills/Book Lungs/Tracheae, Statocysts, Malpighian Tubules)",
+              "diagram_title": "Arthropoda Diversity and Features",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Collage of diverse arthropods (insect, spider, crab). Highlight: segmented body, jointed appendages, chitinous exoskeleton. Show different respiratory organs: gills (crab), book gills (horseshoe crab), book lungs (spider), tracheae (insect). Include statocysts for balance and Malpighian tubules for excretion.",
+              "what_to_explain": "Marvel at the Arthropods' success: their tough exoskeleton, versatile jointed legs, and varied breathing methods. Notice the specialized organs for balance and waste removal. What makes the exoskeleton both an advantage and a challenge for arthropods?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start of the module to showcase diversity.",
+              "easy_analogy": "Arthropods are like 'armored knights' with jointed swords (appendages) and helmets (exoskeleton), breathing through different 'vents' (respiratory organs)."
+            },
+            {
+              "concept_title": "Mollusca (Second Largest Phylum: Head, Muscular Foot, Visceral Hump, Mantle, Radula)",
+              "diagram_title": "Mollusca Anatomy (Snail/Octopus)",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram of a typical mollusc (e.g., snail). Clearly label the head, muscular foot, visceral hump (containing organs), and the mantle. Show the radula inside the mouth for feeding. Use arrows to indicate the mantle cavity.",
+              "what_to_explain": "Examine the Mollusc's unique body plan: a muscular foot for movement, a visceral hump housing organs, and the mantle that often secretes a shell. See the radula, a toothed ribbon for scraping food. What is the primary function of the mantle?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show after Arthropoda to contrast body plans.",
+              "easy_analogy": "Molluscs are like 'soft-bodied creatures' with a strong 'leg' (foot) and a 'cloak' (mantle) that can sometimes make a 'shield' (shell)."
+            },
+            {
+              "concept_title": "Echinodermata (Calcareous Ossicles, Water Vascular System, No Excretory System)",
+              "diagram_title": "Echinodermata Water Vascular System",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram of a starfish. Highlight the radial symmetry (pentamerous). Focus on the water vascular system: madreporite, stone canal, ring canal, radial canals, and tube feet. Show the calcareous endoskeleton (ossicles) beneath the skin.",
+              "what_to_explain": "Witness the Echinoderm's unique water vascular system, powering their tube feet for locomotion and feeding, and notice their radial symmetry. Interestingly, they lack a dedicated excretory system. How does the water vascular system aid in both movement and feeding?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after Mollusca to show another distinct phylum.",
+              "easy_analogy": "Echinoderms are like 'water-powered robots' (water vascular system) with spiky skin (ossicles) and tube-like 'hands' (tube feet)."
+            },
+            {
+              "concept_title": "Hemichordata (Proboscis, Collar, Trunk; Stomochord; Proboscis Gland)",
+              "diagram_title": "Hemichordata Body Plan",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram of a Balanoglossus (acorn worm). Clearly delineate the three body parts: proboscis, collar, and trunk. Highlight the stomochord (a diverticulum of the gut) and the proboscis gland (involved in excretion/circulation).",
+              "what_to_explain": "Observe the Hemichordate's three-part body and the unique stomochord, which was once thought to be a notochord. Notice the proboscis gland's role. What is the significance of the stomochord in understanding chordate evolution?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this last in the non-chordate section as a link to chordates.",
+              "easy_analogy": "Hemichordates are like 'early messengers' with a 'nose' (proboscis), a 'collar', and a 'body' (trunk), carrying a 'support stick' (stomochord)."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "4.2.11 Phylum Chordata & Vertebrate Classes (Cyclostomata to Mammalia)",
+          "description": "Chordates share a notochord, dorsal hollow nerve cord, and pharyngeal gill slits, contrasting sharply with non-chordates. Within Vertebrata, classes evolve from jawless cyclostomes and cartilaginous/bony fishes to tetrapod amphibians, reptiles, birds, and mammals.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Chordata vs Non-Chordata (Table 4.1 Five Contrasts)",
+            "Urochordata vs Cephalochordata vs Vertebrata",
+            "Cyclostomata, Chondrichthyes vs Osteichthyes",
+            "Tetrapoda: Amphibia, Reptilia, Aves, Mammalia"
+          ],
+          "subtopics": [
+            "4.2.11 Phylum – Chordata",
+            "Class Cyclostomata, Chondrichthyes, Osteichthyes",
+            "Class Amphibia, Reptilia, Aves, Mammalia"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Poikilothermous vs Homoiothermous",
+              "definition": "Poikilothermous (cold-blooded) animals lack the capacity to regulate their body temperature (fishes, amphibians, reptiles), whereas homoiothermous (warm-blooded) animals maintain a constant body temperature (birds and mammals).",
+              "si_units": "°C"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking all mammals are viviparous—Ornithorhynchus (Platypus) is an oviparous mammal!",
+            "Thinking all reptiles have a 3-chambered heart—Crocodiles have a 4-chambered heart!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.10, Q.11 & Q.12 (Vertebrate Adaptations)",
+              "problem": "Q.10: How important is the presence of an air bladder in Pisces? Q.11: What flight modifications are observed in birds (Aves)? Q.12: Could the number of eggs/young ones produced by an oviparous and viviparous mother be equal? Why?",
+              "given": "NCERT Section 4.2.11 vertebrate classes.",
+              "formula": "Buoyancy Control (Osteichthyes) + Flight Adaptations (Aves) + Parental Care Trade-off",
+              "substitution": "Q.10: Air bladder in Osteichthyes regulates buoyancy so they do not have to swim constantly to avoid sinking (unlike Chondrichthyes). Q.11: Forelimbs modified into wings, pneumatic (hollow air-filled) long bones, streamlined body, feathers, oil gland at tail base, absence of urinary bladder. Q.12: No—oviparous animals lay many eggs because external embryos face high predation/environmental mortality, whereas viviparous mothers carry embryos internally with high survival and parental care, producing fewer young.",
+              "calculation": "Compare Chondrichthyes vs Osteichthyes and oviparous vs viviparous reproductive strategies.",
+              "finalAnswer": "Air bladder provides buoyancy in bony fishes; pneumatic bones, wings, and feathers enable avian flight; oviparous mothers produce far more eggs than viviparous mothers produce young.",
+              "unit": "Physiological comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Chondrichthyes vs Osteichthyes and 4 Tetrapod classes (Heart Chambers, Thermoregulation, Skin, Examples)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List the five differences between Chordates and Non-chordates from NCERT Table 4.1.",
+            "Compare Chondrichthyes and Osteichthyes on four anatomical points (skeleton, scales, operculum, air bladder).",
+            "Name one limbless amphibian (Ichthyophis) and one flightless bird (Struthio / Ostrich).",
+            "State the unique defining features of Class Mammalia."
+          ],
+          "success_criteria": "Student contrasts chordates vs non-chordates and classifies all seven vertebrate classes with exceptions.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a secret code that all chordates share – a notochord, a nerve cord, and gill slits! This module reveals that code and how it evolved into the diverse vertebrates we see today, from fish to humans.",
+            "simple_rule_of_thumb": "Chordates have a defining set of features, and vertebrates are chordates with a backbone, evolving through fish, amphibians, reptiles, birds, and mammals.",
+            "board_flow": "Step 1 Visual (Chordate Features) -> Step 2 Core Rule (Chordate vs Non-Chordate) -> Step 3 Example Check (Does a frog have a notochord?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Chordata vs Non-Chordata (Table 4.1 Five Contrasts)",
+              "diagram_title": "Chordate vs Non-Chordate Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Feature | Chordata | Non-Chordata\n---|---|---\nNotochord | Present (at some stage) | Absent\nNerve Cord | Dorsal, hollow | Ventral, solid (if present)\nGill Slits | Pharyngeal, present (at some stage) | Absent (or absent in this form)\nHeart | Ventral | Dorsal (if present)\nSegmentation | Present (in many) | Present (in Annelida, Arthropoda, Mollusca - different type)",
+              "what_to_explain": "Look at these key differences: chordates have a notochord and dorsal nerve cord, while non-chordates typically don't. Notice the ventral heart in chordates versus a dorsal heart in some non-chordates. Which feature is unique to chordates?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start of the Chordata section to establish the defining characteristics.",
+              "easy_analogy": "Chordates are like 'VIPs' with a special 'backbone support' (notochord) and 'central command' (nerve cord), while others are 'general public' with different features."
+            },
+            {
+              "concept_title": "Urochordata vs Cephalochordata vs Vertebrata",
+              "diagram_title": "Chordate Subphyla Evolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A(\"Phylum Chordata\")\n    A --> B(\"Subphylum Urochordata - e.g., Ascidia\")\n    A --> C(\"Subphylum Cephalochordata - e.g., Branchiostoma\")\n    A --> D(\"Subphylum Vertebrata\")\n    B --> B1[\"Notochord in larval tail only\"]\n    C --> C1[\"Notochord persistent, head to tail\"]\n    D --> D1[\"Notochord replaced by vertebral column\"]\n    D1 --> D2(\"Includes Cyclostomata, Chondrichthyes, Osteichthyes, Amphibia, Reptilia, Aves, Mammalia\")",
+              "what_to_explain": "See how the notochord's presence and persistence define these subphyla: only in the tail for urochordates, all along the body for cephalochordates, and replaced by a backbone in vertebrates. Which subphylum shows the most advanced notochord development?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show after the Chordata vs Non-Chordata table to detail the subphyla.",
+              "easy_analogy": "Urochordates are like 'tadpoles' that lose their tail support, Cephalochordates are like 'persistent students' with support throughout, and Vertebrates are like 'upgraded models' with a strong internal frame."
+            },
+            {
+              "concept_title": "Cyclostomata, Chondrichthyes vs Osteichthyes",
+              "diagram_title": "Jawless Fish, Cartilaginous Fish, and Bony Fish",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Three distinct diagrams. 1. Cyclostomata (e.g., Lamprey): Show lack of jaws, cartilaginous skeleton, sucking mouth. 2. Chondrichthyes (e.g., Shark): Show cartilaginous skeleton, jaws, paired fins, ventral mouth, gill slits (not covered). 3. Osteichthyes (e.g., Rohu): Show bony skeleton, jaws, paired fins, operculum covering gills, swim bladder.",
+              "what_to_explain": "Compare the evolution: jawless cyclostomes, cartilaginous sharks, and bony fish. Notice the key differences in skeleton, jaws, and gill coverings. What adaptation allowed Chondrichthyes and Osteichthyes to be more successful predators than Cyclostomata?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render these after introducing Vertebrata to show the first classes.",
+              "easy_analogy": "Cyclostomes are like 'slimy straws', Sharks are like 'sleek submarines' made of cartilage, and Rohu are like 'armored tanks' with bones and air pockets."
+            },
+            {
+              "concept_title": "Tetrapoda: Amphibia, Reptilia, Aves, Mammalia",
+              "diagram_title": "Evolution of Tetrapods",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Evolution of Tetrapods\n    2000\n    1990\n    1980\n    1970\n    1960\n    1950\n    1940\n    1930\n    1920\n    1910\n    1900\n    1890\n    1880\n    1870\n    1860\n    1850\n    1840\n    1830\n    1820\n    1810\n    1800\n    1790\n    1780\n    1770\n    1760\n    1750\n    1740\n    1730\n    1720\n    1710\n    1700\n    1690\n    1680\n    1670\n    1660\n    1650\n    1640\n    1630\n    1620\n    1610\n    1600\n    1590\n    1580\n    1570\n    1560\n    1550\n    1540\n    1530\n    1520\n    1510\n    1500\n    1490\n    1480\n    1470\n    1460\n    1450\n    1440\n    1430\n    1420\n    1410\n    1400\n    1390\n    1380\n    1370\n    1360\n    1350\n    1340\n    1330\n    1320\n    1310\n    1300\n    1290\n    1280\n    1270\n    1260\n    1250\n    1240\n    1230\n    1220\n    1210\n    1200\n    1190\n    1180\n    1170\n    1160\n    1150\n    1140\n    1130\n    1120\n    1110\n    1100\n    1090\n    1080\n    1070\n    1060\n    1050\n    1040\n    1030\n    1020\n    1010\n    1000\n    990\n    980\n    970\n    960\n    950\n    940\n    930\n    920\n    910\n    900\n    890\n    880\n    870\n    860\n    850\n    840\n    830\n    820\n    810\n    800\n    790\n    780\n    770\n    760\n    750\n    740\n    730\n    720\n    710\n    700\n    690\n    680\n    670\n    660\n    650\n    640\n    630\n    620\n    610\n    600\n    590\n    580\n    570\n    560\n    550\n    540\n    530\n    520\n    510\n    500\n    490\n    480\n    470\n    460\n    450\n    440\n    430\n    420\n    410\n    400\n    390\n    380\n    370\n    360\n    350\n    340\n    330\n    320\n    310\n    300\n    290\n    280\n    270\n    260\n    250\n    240\n    230\n    220\n    210\n    200\n    190\n    180\n    170\n    160\n    150\n    140\n    130\n    120\n    110\n    100\n    90\n    80\n    70\n    60\n    50\n    40\n    30\n    20\n    10\n    0\n    Amphibia (e.g., Frog)\n    Reptilia (e.g., Lizard)\n    Aves (e.g., Bird)\n    Mammalia (e.g., Human)",
+              "what_to_explain": "Trace the evolutionary path from amphibians, who need water to reproduce, to reptiles with dry, scaly skin, then birds with feathers and flight, and finally mammals with hair and mammary glands. Which group is the most adapted for terrestrial life?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after introducing fish to show the transition to land.",
+              "easy_analogy": "It's like upgrading your phone: Amphibians are the first smartphone (basic land/water), Reptiles are the upgraded version (better land features), Birds are the sleek new model (flight), and Mammals are the latest flagship (most advanced features)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

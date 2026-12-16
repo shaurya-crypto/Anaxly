@@ -1,0 +1,484 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Plant Kingdom",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Artificial, Natural & Phylogenetic Classification Systems",
+          "Three Classes of Algae (Chloro-, Phaeo-, Rhodophyceae)",
+          "Bryophytes (Liverworts & Mosses — Amphibians of Plant Kingdom)",
+          "Pteridophytes & Heterospory (Seed Habit Precursor)",
+          "Gymnosperms (Naked Seeds, Mycorrhiza & Coralloid Roots) & Angiosperms"
+        ],
+        "summary_60s": [
+          "Classification systems: Artificial (Linnaeus, superficial vegetative/androecium traits), Natural (Bentham & Hooker, internal + external affinities), and Phylogenetic (evolutionary relationships, supported by Numerical Taxonomy, Cytotaxonomy, Chemotaxonomy).",
+          "Algae (Table 3.1): Chlorophyceae (chlorophyll a, b; starch; cellulose wall; 2–8 equal apical flagella), Phaeophyceae (chlorophyll a, c, fucoxanthin; mannitol/laminarin; cellulose + algin; 2 unequal lateral flagella), Rhodophyceae (chlorophyll a, d, r-phycoerythrin; floridean starch; cellulose + pectin + polysulphate esters; flagella ABSENT).",
+          "Bryophytes (amphibians of plant kingdom): dominant haploid gametophyte bears antheridia and archegonia; water required for fertilisation; sporophyte is dependent on gametophyte. Divided into Liverworts (Marchantia, gemmae) and Mosses (Funaria, Polytrichum, Sphagnum; protonema + leafy stage).",
+          "Pteridophytes: first terrestrial plants with vascular tissues (xylem & phloem); dominant diploid sporophyte; mostly homosporous, while Selaginella and Salvinia are heterosporous (precursor to seed habit).",
+          "Gymnosperms: naked ovules/seeds (no ovary wall); heterosporous; Cycas has coralloid roots with N₂-fixing cyanobacteria, Pinus has mycorrhiza; male/female gametophytes have no independent free-living existence. Angiosperms: enclosed seeds in fruits, divided into Dicotyledons and Monocotyledons."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Mention the ploidy level of: (i) protonemal cell of a moss, (ii) primary endosperm nucleus in a dicot, (iii) prothallus cell of a fern, and (iv) gemma cell in Marchantia.",
+            "answer": "(i) Haploid (n), (ii) Triploid (3n), (iii) Haploid (n), (iv) Haploid (n).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.25m each exact ploidy: n, 3n, n, n"
+            ]
+          },
+          {
+            "question": "Name two heterosporous pteridophytes and explain why heterospory is evolutionarily significant.",
+            "answer": "Selaginella and Salvinia. Retention of the female gametophyte on the parent sporophyte and development of the zygote into a young embryo inside the female gametophyte is a precursor to the seed habit.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Selaginella and Salvinia",
+              "0.5m precursor to seed habit"
+            ]
+          },
+          {
+            "question": "Which class of algae completely lacks flagellated motile stages and stores food as floridean starch?",
+            "answer": "Rhodophyceae (Red algae).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Rhodophyceae"
+            ]
+          },
+          {
+            "question": "Name three groups of plants that bear archegonia.",
+            "answer": "Bryophytes, Pteridophytes, and Gymnosperms.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Bryophytes, Pteridophytes, Gymnosperms"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Plant Kingdom))\n    Classification Systems\n      Artificial System\n      Natural System\n      Phylogenetic System\n      Modern Taxonomy\n    Algae\n      Chlorophyceae\n      Phaeophyceae\n      Rhodophyceae\n    Bryophytes\n      Liverworts\n      Mosses\n    Pteridophytes\n      Vascular Progression\n      Homospory vs Heterospory\n    Gymnosperms\n      Naked Seeds\n      Xerophytic Adaptations\n    Angiosperms\n      Enclosed Ovules\n      Dicots vs Monocots"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Introduction (Classification Systems) & 3.1 Algae (Chloro-, Phaeo-, Rhodophyceae)",
+          "description": "Plant classification progressed from artificial morphological groupings to natural and evolutionary phylogenetic systems. Algae are chlorophyll-bearing thalloid aquatic organisms classified into green, brown, and red algae based on pigments, stored food, cell wall, and flagella.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Artificial, Natural, and Phylogenetic Systems + Modern Taxonomy Tools",
+            "Isogamous, Anisogamous, and Oogamous Reproduction in Algae",
+            "Economic Importance of Algae (CO₂ Fixation, Agar, Algin, Carrageen, Chlorella)",
+            "Complete Table 3.1: Chlorophyceae, Phaeophyceae, Rhodophyceae"
+          ],
+          "subtopics": [
+            "Classification Systems (Artificial, Natural, Phylogenetic)",
+            "3.1.1 Chlorophyceae",
+            "3.1.2 Phaeophyceae",
+            "3.1.3 Rhodophyceae"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Phylogenetic Classification System",
+              "definition": "A classification system based on evolutionary relationships between various organisms, assuming organisms belonging to the same taxa share a common ancestor.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Oogamous Reproduction",
+              "definition": "Sexual reproduction involving fusion between one large, non-motile (static) female gamete and a smaller, motile male gamete (e.g., Volvox, Fucus).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming Ulothrix and Spirogyra have identical gametes—Ulothrix has flagellated isogametes, whereas Spirogyra has non-flagellated (non-motile) isogametes!",
+            "Confusing algin (from brown algae) with carrageen and agar (from red algae: Gelidium, Gracilaria)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 3 Q.1, Q.5 & Q.9(i) (Table 3.1 Master Comparison)",
+              "problem": "Compare Chlorophyceae, Phaeophyceae, and Rhodophyceae across major pigments, stored food, cell wall composition, and flagellar number/position, and list four economic uses of algae.",
+              "given": "NCERT Table 3.1 (p. 5) and Section 3.1.",
+              "formula": "Algal Classification = Pigments + Storage Reserve + Cell Wall + Flagella",
+              "substitution": "Chlorophyceae: Chl a, b; Starch; Cellulose; 2–8 equal apical. Phaeophyceae: Chl a, c, fucoxanthin; Mannitol & laminarin; Cellulose + algin; 2 unequal lateral. Rhodophyceae: Chl a, d, r-phycoerythrin; Floridean starch; Cellulose, pectin & polysulphate esters; Flagella absent.",
+              "calculation": "Economic uses: (1) Fix at least half of total CO₂ on Earth via photosynthesis; (2) Primary producers of energy-rich food compounds for aquatic animals; (3) Hydrocolloids: algin (brown algae) and carrageen (red algae), plus agar from Gelidium/Gracilaria for microbes and ice-creams; (4) Chlorella is protein-rich food supplement for space travellers.",
+              "finalAnswer": "Exact Table 3.1 comparison across all four criteria plus four economic uses of algae.",
+              "unit": "Taxonomic comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "NCERT Table 3.1 comparing Chlorophyceae, Phaeophyceae, and Rhodophyceae."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between Numerical Taxonomy, Cytotaxonomy, and Chemotaxonomy.",
+            "Name the three parts of the plant body in Phaeophyceae (holdfast, stipe, frond).",
+            "Give one example each of isogamous, anisogamous (Eudorina), and oogamous algae.",
+            "Why can red algae grow at great depths in oceans where relatively little light penetrates?"
+          ],
+          "success_criteria": "Student reproduces Table 3.1 accurately and explains algal reproductive modes and economic value.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine sorting your kitchen spices based purely on their outer container shapes versus sorting them by their actual ingredients and chemical flavor profiles. Just like relying only on jar shape leads to confusion, early plant taxonomists grouped unrelated plants based merely on surface traits like leaf shapes before molecular DNA unlocked real evolutionary roots.",
+            "simple_rule_of_thumb": "Artificial looks at outer appearance, Natural looks at structural anatomy, and Phylogenetic traces ancestry history.",
+            "board_flow": "Step 1 Visual -> Compare outer jar shapes with inner spice DNA chemistry. Step 2 Core Rule -> Evolution and pigments dictate biological classification hierarchy. Step 3 Example Check -> Classify green, brown, and red algae based on stored starch type."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Artificial, Natural, and Phylogenetic Systems + Modern Taxonomy Tools",
+              "diagram_title": "Hierarchy of Botanical Classification Systems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Taxonomy Systems))\n    Artificial Systems\n      Linnaeus\n      Superficial Traits\n      Androecium Structure\n    Natural Systems\n      Bentham and Hooker\n      Internal Anatomy\n      Phytochemistry\n    Phylogenetic Systems\n      Evolutionary Lineages\n      Numerical Taxonomy\n      Cytotaxonomy\n      Chemotaxonomy",
+              "what_to_explain": "Notice how classification evolved from simple visual features like stamen counts to inner cellular chromosome numbers and chemical constituents. Which modern taxonomic branch relies heavily on computer algorithms to analyze hundreds of traits simultaneously?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before detailed algal groups to establish historical taxonomy context.",
+              "easy_analogy": "Sorting books in a library by cover color versus sorting them by genre and author history.",
+              "mermaid_kind": "mindmap",
+              "search_image_query": "botanical classification systems taxonomy tree diagram",
+              "search_video_query": "artificial vs natural vs phylogenetic classification plants animation"
+            },
+            {
+              "concept_title": "Isogamous, Anisogamous, and Oogamous Reproduction in Algae",
+              "diagram_title": "Gamete Fusion Types in Algae",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_illustration",
+              "what_to_make": "A clear comparison diagram showing three algae fusion modes. Left panel shows two identical flagellated gametes fusing (Isogamy in Chlamydomonas). Middle panel shows one larger flagellated gamete and one smaller flagellated gamete fusing (Anisogamy). Right panel shows a large non-motile stationary egg cell fertilized by a small motile flagellated sperm cell (Oogamy in Volvox/Fucus). Render using green and blue vector highlights with labeled fusion arrows.",
+              "what_to_explain": "Observe how gamete size and mobility change across the three modes. In oogamy, why is it advantageous for the female egg cell to remain large and non-motile while storing nutrients?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while discussing algal sexual reproduction pathways.",
+              "easy_analogy": "Isogamy is like two identical coins trading places, while Oogamy is like a small delivery bike arriving at a large stationary warehouse.",
+              "search_image_query": "isogamous anisogamous oogamous algae reproduction diagram",
+              "search_video_query": "isogamy anisogamy oogamy plant kingdom biology concept"
+            },
+            {
+              "concept_title": "Economic Importance of Algae (CO₂ Fixation, Agar, Algin, Carrageen, Chlorella)",
+              "diagram_title": "Global Ecological and Commercial Shares of Algae Products",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie title Economic and Ecological Roles of Algae\n  \"Global Carbon Dioxide Fixation\" : 50\n  \"Hydrocolloids (Agar, Algin, Carrageen)\" : 25\n  \"Primary Producers in Marine Food Webs\" : 15\n  \"Single Cell Protein (Chlorella)\" : 10",
+              "what_to_explain": "This chart highlights that algae carry out at least half of the total carbon dioxide fixation on Earth through photosynthesis. What key commercial hydrocolloid extracted from red algae Gelidium is essential for growing bacteria in laboratories?",
+              "timing_and_cue": "Step 3 (Application): Present when highlighting the practical human and environmental benefits of aquatic algae.",
+              "easy_analogy": "Algae act as Earth's primary underwater air purifiers and natural gel makers for ice creams and jellies.",
+              "mermaid_kind": "pie",
+              "search_image_query": "economic importance of algae pie chart diagram",
+              "search_video_query": "commercial uses of algae biology standard 11"
+            },
+            {
+              "concept_title": "Complete Table 3.1: Chlorophyceae, Phaeophyceae, Rhodophyceae",
+              "diagram_title": "Comparative Analysis of Algal Classes (CBSE Table 3.1)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Algal Class | Major Pigments | Stored Food | Cell Wall Composition | Flagellar Number & Insertion |\n| :--- | :--- | :--- | :--- | :--- |\n| Chlorophyceae | Chlorophyll a, b | Starch | Cellulose | 2–8, equal, apical |\n| Phaeophyceae | Chlorophyll a, c, Fucoxanthin | Mannitol, Laminarin | Cellulose and Algin | 2, unequal, lateral |\n| Rhodophyceae | Chlorophyll a, d, r-Phycoerythrin | Floridean Starch | Cellulose, Pectin, Polysulphate Esters | Absent |",
+              "what_to_explain": "Compare the row entries for red algae against brown algae. Which photosynthetic accessory pigment gives Rhodophyceae its distinct red color and allows it to survive in deep ocean waters?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal fully to lock in mandatory tabular memory points for CBSE exams.",
+              "easy_analogy": "Think of green algae as standard lawn grass, brown algae as tough marine kelp rope with algin coats, and red algae as deep-sea coral-like velvet.",
+              "search_image_query": "chlorophyceae phaeophyceae rhodophyceae table 3.1 ncert",
+              "search_video_query": "difference between green brown red algae class 11"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "3.2 Bryophytes (Liverworts & Mosses) & 3.3 Pteridophytes",
+          "description": "Bryophytes are non-vascular amphibians of the plant kingdom with a dominant haploid gametophyte, whereas Pteridophytes are the first vascular land plants with a dominant diploid sporophyte. Heterospory in certain pteridophytes marks a critical evolutionary step toward seeds.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Bryophytes: Dependent Sporophyte on Dominant Haploid Gametophyte",
+            "Liverworts (Marchantia, Gemmae) vs Mosses (Protonema + Leafy Stage, Sphagnum Peat)",
+            "Pteridophytes: Dominant Sporophyte, Sporophylls/Strobili & Independent Prothallus",
+            "Homosporous vs Heterosporous Pteridophytes (Selaginella, Salvinia)"
+          ],
+          "subtopics": [
+            "3.2.1 Liverworts",
+            "3.2.2 Mosses",
+            "3.3 Pteridophytes (Psilopsida, Lycopsida, Sphenopsida, Pteropsida)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gemmae",
+              "definition": "Green, multicellular, asexual buds produced in small receptacles called gemma cups on the thalli of liverworts (e.g., Marchantia) that detach to form new individuals.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Prothallus",
+              "definition": "The small, inconspicuous, multicellular, free-living, mostly photosynthetic thalloid haploid gametophyte formed upon spore germination in pteridophytes.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the dominant plant body: in Bryophytes it is the haploid GAMETOPHYTE (n), whereas in Pteridophytes it is the diploid SPOROPHYTE (2n).",
+            "Thinking mosses have true roots, stems, and leaves—they possess root-like rhizoids, stem-like, and leaf-like structures."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 3 Q.2, Q.4 & Q.9(ii)–(iii)",
+              "problem": "Q.2: Where and when does reduction division (meiosis) take place in a liverwort, a moss, a fern, a gymnosperm, and an angiosperm? Q.4: State ploidy of: protonemal cell of moss, PEN in dicot, leaf cell of moss, prothallus cell of fern, gemma cell in Marchantia, meristem cell of monocot, ovum of liverwort, zygote of fern.",
+              "given": "Alternation of generations across all five plant divisions.",
+              "formula": "Meiosis converts 2n Spore Mother Cells → n Haploid Spores",
+              "substitution": "Meiosis sites: Liverwort & Moss → inside capsule of sporophyte; Fern → inside sporangia on sporophylls; Gymnosperm → inside microsporangia and megasporangia; Angiosperm → inside microsporangia (anther) and megasporangium (ovule).",
+              "calculation": "Ploidy check: protonemal cell of moss (n), PEN in dicot (3n), leaf cell of moss (n), prothallus cell of fern (n), gemma cell in Marchantia (n), meristem cell of monocot (2n), ovum of liverwort (n), zygote of fern (2n).",
+              "finalAnswer": "Exact meiosis locations and ploidies (n, 3n, n, n, n, 2n, n, 2n) verified.",
+              "unit": "Ploidy (n / 2n / 3n)",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Liverworts vs Mosses and Homosporous vs Heterosporous Pteridophytes."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are bryophytes called the amphibians of the plant kingdom?",
+            "Name the two stages of the gametophyte in a moss life cycle.",
+            "Why are pteridophytes restricted to narrow geographical regions for fertilisation?",
+            "Give one example each of the four classes of Pteridophytes (Psilotum, Selaginella/Lycopodium, Equisetum, Dryopteris/Pteris/Adiantum)."
+          ],
+          "success_criteria": "Student contrasts bryophytes and pteridophytes, identifies ploidy of every structure, and explains heterospory.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a frog that needs a pond to lay its eggs even though it lives on land. Bryophytes are just like amphibians—they live in shady moist soil on land, but absolute fertilisation fails without a layer of water for sperm swimming!",
+            "simple_rule_of_thumb": "Bryophytes are non-vascular gametophyte-dominant amphibians; Pteridophytes are vascular sporophyte-dominant pioneer land plants.",
+            "board_flow": "Step 1 Visual -> Show Marchantia gametophyte with dependent sporophyte umbrella. Step 2 Core Rule -> Haploid n gametophyte dominates bryophytes; diploid 2n sporophyte dominates pteridophytes. Step 3 Example Check -> Identify seed habit precursor in heterosporous Selaginella."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bryophytes: Dependent Sporophyte on Dominant Haploid Gametophyte",
+              "diagram_title": "Marchantia Thallus with Attached Sporophyte Parasite Structure",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_illustration",
+              "what_to_make": "Detailed anatomical cross-section vector illustration of Marchantia. Bottom section shows green flat haploid gametophyte thallus with rhizoids attached to soil. Top section shows an attached erect diploid sporophyte consisting of Foot, Seta, and Capsule. Use clear green for gametophyte (n) and brown/tan for sporophyte (2n) with explicit nutrient flow arrows from thallus into the capsule.",
+              "what_to_explain": "Notice how the sporophyte lacks independent green photosynthetic roots and depends directly on the leafy gametophyte below. Why is the sporophyte termed parasitic on the gametophyte in bryophytes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display immediately when defining bryophyte body organisation.",
+              "easy_analogy": "A tiny solar-powered backpack attached to a larger green battery base, drawing water and nutrients directly from it.",
+              "search_image_query": "bryophyte sporophyte dependent on gametophyte diagram marchantia",
+              "search_video_query": "bryophytes life cycle alternation of generations NCERT"
+            },
+            {
+              "concept_title": "Liverworts (Marchantia, Gemmae) vs Mosses (Protonema + Leafy Stage, Sphagnum Peat)",
+              "diagram_title": "Structural & Developmental Comparison: Liverworts vs Mosses",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Feature | Liverworts (e.g., Marchantia) | Mosses (e.g., Funaria, Sphagnum) |\n| :--- | :--- | :--- |\n| Plant Body | Dorsoventral, flattened thallus | Erect axis with spirally arranged leaves |\n| Asexual Reproduction | Gemmae in green gemma cups | Fragmentation and secondary protonema budding |\n| Juvenile Stage | Absent | Filamentous green stage (Protonema) |\n| Ecological Significance | Prevention of soil erosion on damp slopes | Peat formation (Sphagnum) with high water retention |",
+              "what_to_explain": "Examine how mosses develop through two distinct gametophytic stages—the initial protonema and the upright leafy stage. How does Sphagnum peat moss help pack live plants for long-distance transport?",
+              "timing_and_cue": "Step 2 (Core Rule): Present during subtopic breakdown between liverworts and mosses.",
+              "easy_analogy": "Liverworts spread like flat green carpets, while mosses grow like mini upright soft velvet bushes with buds.",
+              "search_image_query": "liverworts vs mosses comparison ncert biology",
+              "search_video_query": "marchantia gemma cup vs funaria protonema explanation"
+            },
+            {
+              "concept_title": "Pteridophytes: Dominant Sporophyte, Sporophylls/Strobili & Independent Prothallus",
+              "diagram_title": "Alternation of Generations in Ferns (Pteridophytes)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> DiploidSporophyte : 2n Dominant Body\n  DiploidSporophyte --> Sporophylls : Bears Sporangia\n  Sporophylls --> Meiosis : Spore Formation\n  Meiosis --> HaploidSpores : n Spores Released\n  HaploidSpores --> IndependentProthallus : Germinates into photosynthetic heart thallus\n  IndependentProthallus --> Fertilisation : Archegonia + Antheridia (Water required)\n  Fertilisation --> DiploidSporophyte : Zygote (2n) grows into new plant",
+              "what_to_explain": "Follow the cycle from the main vascular plant body down to the tiny heart-shaped prothallus. Unlike bryophytes, why is the fern prothallus described as independent and free-living?",
+              "timing_and_cue": "Step 2 (Mechanism): Diagram step-by-step while explaining fern life cycle transitions.",
+              "easy_analogy": "A large independent mother tree sending small independent self-powered green tents into moist shade to handle fertilization.",
+              "mermaid_kind": "stateDiagram-v2",
+              "search_image_query": "pteridophytes fern life cycle state diagram prothallus",
+              "search_video_query": "pteridophyte life cycle dominant sporophyte prothallus animation"
+            },
+            {
+              "concept_title": "Homosporous vs Heterosporous Pteridophytes (Selaginella, Salvinia)",
+              "diagram_title": "Evolutionary Quadrant: Spore Differentiation and Seed Habit Precursor",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Spore Type vs Evolutionary Seed Habit Precursor\n  x-axis Low Seed Precursor Horizon --> High Seed Precursor Horizon\n  y-axis Single Spore Type --> Differentiated Spore Types\n  quadrant-1 Heterosporous Advanced (Selaginella, Salvinia)\n  quadrant-2 Heterosporous Transition\n  quadrant-3 Homosporous Primitive (Dryopteris, Pteris)\n  quadrant-4 Homosporous Intermediate",
+              "what_to_explain": "This matrix places pteridophytes based on spore uniformity versus differentiation. Why is heterospory in Selaginella considered a critical evolutionary milestone toward true seeds in gymnosperms?",
+              "timing_and_cue": "Step 3 (Example Check): Use after introducing Selaginella retention of megaspores inside sporangia.",
+              "easy_analogy": "Homospory is like issuing uniform one-size coins, while heterospory creates specialized micro-coins and macro-vaults for targeted embryo development.",
+              "mermaid_kind": "quadrantChart",
+              "search_image_query": "homosporous vs heterosporous pteridophytes diagram",
+              "search_video_query": "heterospory and origin of seed habit in selaginella class 11"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "3.4 Gymnosperms & 3.5 Angiosperms",
+          "description": "Gymnosperms bear exposed ovules that develop into naked seeds without fruit walls, featuring reduced dependent gametophytes. Angiosperms enclose ovules inside ovaries and seeds inside fruits, divided into dicotyledons and monocotyledons.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gymnosperms: Naked Ovules/Seeds, Tap Roots, Mycorrhiza (Pinus) & Coralloid Roots (Cycas)",
+            "Needle-Like Leaves & Thick Cuticle Xerophytic Adaptations in Conifers",
+            "Male & Female Cones, Pollen Tube & Reduced Dependent Gametophytes",
+            "Angiosperms: Enclosed Seeds, Flowers, Dicotyledons vs Monocotyledons"
+          ],
+          "subtopics": [
+            "3.4 Gymnosperms",
+            "3.5 Angiosperms"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Gymnosperms",
+              "definition": "Seed-bearing vascular plants (gymnos = naked, sperma = seeds) in which ovules are not enclosed by any ovary wall and remain exposed both before and after fertilisation.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking gymnosperm gametophytes live independently like fern prothalli—in gymnosperms, male and female gametophytes remain retained within sporangia on the sporophyte.",
+            "Assuming all gymnosperms have bisexual cones—in Pinus cones are borne on the same tree (monoecious), whereas in Cycas male cones and megasporophylls are borne on different trees (dioecious)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 14,
+              "exact_heading": "Exercise 3 Q.6, Q.10 & Q.11",
+              "problem": "Q.6: Both gymnosperms and angiosperms bear seeds, then why are they classified separately? Q.10: Match Chlamydomonas, Cycas, Selaginella, Sphagnum. Q.11: Describe key characteristics of gymnosperms.",
+              "given": "NCERT Sections 3.4 and 3.5.",
+              "formula": "Gymnosperms = Naked Seeds (No Ovary/Fruit) vs Angiosperms = Enclosed Seeds (Inside Ovary/Fruit)",
+              "substitution": "Q.10 Match: (a) Chlamydomonas → (iii) Algae; (b) Cycas → (iv) Gymnosperm; (c) Selaginella → (ii) Pteridophyte; (d) Sphagnum → (i) Moss.",
+              "calculation": "In gymnosperms, ovules lie exposed on megasporophylls without ovary walls, producing naked seeds and cones without true flowers or fruits; in angiosperms, ovules develop inside enclosed carpels/ovaries and undergo double fertilisation to form seeds inside fruits.",
+              "finalAnswer": "Separated because gymnosperms have naked seeds (no ovary wall) while angiosperms have enclosed seeds inside fruits; Q.10: a–iii, b–iv, c–ii, d–i.",
+              "unit": "Taxonomic classification",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table contrasting Gymnosperms vs Angiosperms across Ovule Enclosure, Reproductive Structures, Endosperm/Seed, and Examples."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the tallest tree species among gymnosperms (giant redwood tree Sequoia).",
+            "Compare the specialised roots of Pinus and Cycas.",
+            "How do conifer leaves reduce water loss in extreme temperatures and wind?",
+            "Name the smallest and tallest angiosperms mentioned in NCERT (Wolffia and Eucalyptus)."
+          ],
+          "success_criteria": "Student explains gymnosperm anatomy/reproduction and distinguishes gymnosperms from angiosperms.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a pine cone sitting exposed on a dry Himalayan mountain slope versus an apple hiding its seeds inside a sweet fleshy skin. Gymnosperms leave their seeds 'naked' without fruit armor, while angiosperms wrap their seeds safely inside flowers and fruit walls!",
+            "simple_rule_of_thumb": "Gymnosperms have naked ovules and open cones; Angiosperms enclose ovules within ovaries that ripen into fruits.",
+            "board_flow": "Step 1 Visual -> Compare naked pine cone ovule with covered angiosperm flower ovary. Step 2 Core Rule -> Naked seeds + xerophytic needles = Gymnosperm; Covered seeds + double fertilisation = Angiosperm. Step 3 Example Check -> Identify mycorrhizal Pinus versus coralloid Cycas roots."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gymnosperms: Naked Ovules/Seeds, Tap Roots, Mycorrhiza (Pinus) & Coralloid Roots (Cycas)",
+              "diagram_title": "Gymnosperm Anatomical Adaptations & Root Symbiosis",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_illustration",
+              "what_to_make": "Detailed split vector illustration of two gymnosperm root structures. Left section shows Pinus taproot intertwined with fungal hyphae network (Mycorrhiza) highlighted in golden-yellow. Right section shows Cycas coralloid root clusters near surface containing blue-green cyanobacteria colonies (Anabaena/Nostoc) for N2 fixation highlighted in bright green-blue. Top shows naked exposed ovules sitting on megasporophyll scale.",
+              "what_to_explain": "Observe how Pinus partners with fungal hyphae while Cycas partners with N2-fixing cyanobacteria. What structural difference makes gymnosperm ovules 'naked' compared to angiosperm ovules?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present right at the start of Gymnosperms to explain specialized root symbioses.",
+              "easy_analogy": "Pinus root is like having a fungal sponge wifi receiver for mineral uptake, while Cycas root hosts tiny nitrogen-fixing bio-factories.",
+              "search_image_query": "pinus mycorrhiza and cycas coralloid roots diagram ncert",
+              "search_video_query": "gymnosperms characteristics mycorrhiza coralloid roots class 11"
+            },
+            {
+              "concept_title": "Needle-Like Leaves & Thick Cuticle Xerophytic Adaptations in Conifers",
+              "diagram_title": "Transpiration Rate vs Leaf Surface Adaptation Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Graph displaying water loss reduction in conifers under extreme temperature stress.",
+              "what_to_explain": "Look at the curve showing how transpiration rate drops dramatically as cuticle thickness increases and stomata become sunken. How do needle-like leaves help conifers survive freezing winter dry winds?",
+              "timing_and_cue": "Step 2 (Core Rule): Plot graph when explaining xerophytic features of Pinus leaves.",
+              "easy_analogy": "Needle leaves with thick cuticles act like wearing a sealed waterproof raincoat during a harsh cold dry winter storm.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      85
+                    ],
+                    "to": [
+                      8,
+                      15
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "conifer xerophytic leaf cross section sunken stomata cuticle",
+              "search_video_query": "conifers leaf adaptations xerophytic traits biology"
+            },
+            {
+              "concept_title": "Male & Female Cones, Pollen Tube & Reduced Dependent Gametophytes",
+              "diagram_title": "Gymnosperm Pollination and Fertilisation Transmission Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant MaleCone as Male Cone (Microsporophyll)\n  participant Pollen as Microspore (Pollen Grain)\n  participant Wind as Wind Current\n  participant FemaleCone as Female Cone (Megasporophyll / Naked Ovule)\n  participant PollenTube as Pollen Tube\n  MaleCone->>Pollen: Microsporogenesis produces pollen grains\n  Pollen->>Wind: Released into air currents\n  Wind->>FemaleCone: Carried to micropyle of exposed ovule\n  FemaleCone->>PollenTube: Pollen tube grows through nucellus\n  PollenTube->>FemaleCone: Delivers male gametes to archegonia fertilisation",
+              "what_to_explain": "Track the path of pollen grains carried by wind straight to the naked ovules. Why does gymnosperm fertilisation require a siphonogamous pollen tube instead of free water swimming?",
+              "timing_and_cue": "Step 2 (Mechanism): Walk through sequence steps during pollination mechanism delivery.",
+              "easy_analogy": "Wind acts like a postal service delivering airborne micro-letters straight into the open slot of the female cone.",
+              "mermaid_kind": "sequenceDiagram",
+              "search_image_query": "gymnosperm life cycle sequence diagram pollen tube ovule",
+              "search_video_query": "gymnosperm pollination mechanism pollen tube animation"
+            },
+            {
+              "concept_title": "Angiosperms: Enclosed Seeds, Flowers, Dicotyledons vs Monocotyledons",
+              "diagram_title": "Taxonomic Comparison: Dicotyledons vs Monocotyledons",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Feature | Dicotyledons (Dicots) | Monocotyledons (Monocots) |\n| :--- | :--- | :--- |\n| Cotyledons in Seed | Two cotyledons | Single cotyledon (e.g., Scutellum) |\n| Leaf Venation | Reticulate (net-like) | Parallel venation |\n| Flower Symmetry / Petals | Tetramerous or Pentamerous (4 or 5 members) | Trimerous (3 members) |\n| Vascular Bundles in Stem | Arranged in a ring, open (cambium present) | Scattered, closed (cambium absent) |\n| Root System | Tap root system | Fibrous root system |",
+              "what_to_explain": "Compare the leaf venation and stem vascular bundle patterns between dicots and monocots. If you pick up a leaf with parallel veins and 3 floral petals, which angiosperm class does it belong to?",
+              "timing_and_cue": "Step 3 (Application): Reveal table to summarize core distinguishing features of angiosperms for CBSE board exams.",
+              "easy_analogy": "Dicots are like two-halved rajma beans with branched leaf veins, while Monocots are like single maize kernels with straight parallel striped leaf lines.",
+              "search_image_query": "dicot vs monocot comparative table ncert biology",
+              "search_video_query": "difference between dicots and monocots plant kingdom class 11"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

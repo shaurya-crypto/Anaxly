@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 
 /** Compact Focus Points badge; refreshes live when the classroom/practice flows emit `anaxly:focus-updated`. */
 export function FocusPointsPill({ initialPoints, onSelect, dark = false }: { initialPoints?: number | null; onSelect?: () => void; dark?: boolean }) {
@@ -12,12 +13,21 @@ export function FocusPointsPill({ initialPoints, onSelect, dark = false }: { ini
   useEffect(() => {
     let cancelled = false
     if (points === null) {
-      fetch('/api/focus/leaderboard?mode=weekly', { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => {
+      const cached = peekClientCache<any>('leaderboard:weekly')
+      if (cached?.me && typeof cached.me.focusPoints === 'number') {
+        setPoints(Number(cached.me.focusPoints))
+      }
+      void fetchClientCached<any>({
+        key: 'leaderboard:weekly',
+        url: '/api/focus/leaderboard?mode=weekly',
+        ttlMs: 45_000,
+        validate: (j) => Boolean(j?.ok && j?.me),
+        onFresh: (j) => {
           if (!cancelled && j?.me) setPoints(Number(j.me.focusPoints))
-        })
-        .catch(() => {})
+        },
+      }).then((j) => {
+        if (!cancelled && j?.me) setPoints(Number(j.me.focusPoints))
+      })
     }
     const onUpdate = (e: Event) => {
       const fp = (e as CustomEvent).detail?.focusPoints

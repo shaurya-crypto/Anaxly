@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
-import { getCachedUserProfile, getCachedUserEnrollments } from '@/lib/cache/dataCache'
+import {
+  getCachedUserProfile,
+  getCachedUserEnrollments,
+  invalidateUserWeeklyTestsCache,
+  weeklyTestsCacheStore,
+} from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import { todayIST } from '@/lib/programAccess'
@@ -71,78 +76,79 @@ export async function GET(req: NextRequest) {
         stream: cohortStream,
         dayNumber: matchDay.dayNumber,
       })
+      invalidateUserWeeklyTestsCache(user.id)
     }
   }
 
-  const unlockedInfos = unlockedDays
-    .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  const buildResponsePayload = async () => {
+    const unlockedInfos = unlockedDays
+      .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
-  const admin = createAdminClient()
-  const unlockedKeys = unlockedInfos.map((i) => i.examKey)
+    const admin = createAdminClient()
+    const unlockedKeys = unlockedInfos.map((i) => i.examKey)
 
-  const [testsRes, attemptsRes] = await Promise.all([
-    unlockedKeys.length > 0
-      ? admin
-          .from('weekly_crash_tests')
-          .select(
-            'exam_key, class_level, stream, day_number, week_number, scheduled_date, title, subjects, chapters, total_questions, total_marks, duration_minutes, status, generated_at'
-          )
-          .in('exam_key', unlockedKeys)
-      : Promise.resolve({ data: [] as any[] }),
-    unlockedKeys.length > 0
-      ? supabase
-          .from('mock_exam_attempts')
-          .select('exam_key, status, score_percent, earned_marks, submitted_at, remaining_seconds')
-          .eq('user_id', user.id)
-          .in('exam_key', unlockedKeys)
-      : Promise.resolve({ data: [] as any[] }),
-  ])
+    const [testsRes, attemptsRes] = await Promise.all([
+      unlockedKeys.length > 0
+        ? admin
+            .from('weekly_crash_tests')
+            .select(
+              'exam_key, class_level, stream, day_number, week_number, scheduled_date, title, subjects, chapters, total_questions, total_marks, duration_minutes, status, generated_at'
+            )
+            .in('exam_key', unlockedKeys)
+        : Promise.resolve({ data: [] as any[] }),
+      unlockedKeys.length > 0
+        ? supabase
+            .from('mock_exam_attempts')
+            .select('exam_key, status, score_percent, earned_marks, submitted_at, remaining_seconds')
+            .eq('user_id', user.id)
+            .in('exam_key', unlockedKeys)
+        : Promise.resolve({ data: [] as any[] }),
+    ])
 
-  const rowByKey = new Map<string, any>(
-    (testsRes.data || []).map((r: any) => [String(r.exam_key), r])
-  )
-  const attemptByKey = new Map<string, any>(
-    (attemptsRes.data || []).map((a: any) => [String(a.exam_key), a])
-  )
+    const rowByKey = new Map<string, any>(
+      (testsRes.data || []).map((r: any) => [String(r.exam_key), r])
+    )
+    const attemptByKey = new Map<string, any>(
+      (attemptsRes.data || []).map((a: any) => [String(a.exam_key), a])
+    )
 
-  const tests = unlockedInfos
-    .map((info) => {
-      const dbRow = rowByKey.get(info.examKey)
-      const attempt = attemptByKey.get(info.examKey)
-      return {
-        examKey: info.examKey,
-        weekNumber: info.weekNumber,
-        dayNumber: info.dayNumber,
-        scheduledDate: info.scheduledDate,
-        isFinalMock: info.isFinalMock,
-        title:
-          dbRow?.title ||
-          (info.isFinalMock
-            ? `Final Weekly Mock Test (Week ${info.weekNumber})`
-            : `Weekly Combined Test — Week ${info.weekNumber}`),
-        subjects: dbRow?.subjects?.length ? dbRow.subjects : info.subjects,
-        chapters: dbRow?.chapters?.length ? dbRow.chapters : info.chapters,
-        totalQuestions: dbRow?.total_questions ?? (info.isFinalMock ? 30 : 25),
-        totalMarks: dbRow?.total_marks ?? (info.isFinalMock ? 80 : 55),
-        durationMinutes: dbRow?.duration_minutes ?? (info.isFinalMock ? 180 : 90),
-        ready: dbRow?.status === 'ready',
-        status: dbRow?.status || 'pending',
-        solved: attempt?.status === 'submitted',
-        inProgress: attempt?.status === 'in_progress',
-        scorePercent: typeof attempt?.score_percent === 'number' ? attempt.score_percent : null,
-        earnedMarks: typeof attempt?.earned_marks === 'number' ? Number(attempt.earned_marks) : null,
-        submittedAt: attempt?.submitted_at || null,
-      }
-    })
-    .sort((a, b) => b.scheduledDate.localeCompare(a.scheduledDate))
+    const tests = unlockedInfos
+      .map((info) => {
+        const dbRow = rowByKey.get(info.examKey)
+        const attempt = attemptByKey.get(info.examKey)
+        return {
+          examKey: info.examKey,
+          weekNumber: info.weekNumber,
+          dayNumber: info.dayNumber,
+          scheduledDate: info.scheduledDate,
+          isFinalMock: info.isFinalMock,
+          title:
+            dbRow?.title ||
+            (info.isFinalMock
+              ? `Final Weekly Mock Test (Week ${info.weekNumber})`
+              : `Weekly Combined Test — Week ${info.weekNumber}`),
+          subjects: dbRow?.subjects?.length ? dbRow.subjects : info.subjects,
+          chapters: dbRow?.chapters?.length ? dbRow.chapters : info.chapters,
+          totalQuestions: dbRow?.total_questions ?? (info.isFinalMock ? 30 : 25),
+          totalMarks: dbRow?.total_marks ?? (info.isFinalMock ? 80 : 55),
+          durationMinutes: dbRow?.duration_minutes ?? (info.isFinalMock ? 180 : 90),
+          ready: dbRow?.status === 'ready',
+          status: dbRow?.status || 'pending',
+          solved: attempt?.status === 'submitted',
+          inProgress: attempt?.status === 'in_progress',
+          scorePercent: typeof attempt?.score_percent === 'number' ? attempt.score_percent : null,
+          earnedMarks: typeof attempt?.earned_marks === 'number' ? Number(attempt.earned_marks) : null,
+          submittedAt: attempt?.submitted_at || null,
+        }
+      })
+      .sort((a, b) => b.scheduledDate.localeCompare(a.scheduledDate))
 
-  const upcomingInfo = upcomingDay
-    ? getWeekChaptersForTestDay(classLevel, cohortStream, upcomingDay.dayNumber)
-    : null
+    const upcomingInfo = upcomingDay
+      ? getWeekChaptersForTestDay(classLevel, cohortStream, upcomingDay.dayNumber)
+      : null
 
-  return NextResponse.json(
-    {
+    return {
       today,
       classLevel,
       stream: cohortStream,
@@ -160,7 +166,17 @@ export async function GET(req: NextRequest) {
             durationMinutes: upcomingInfo.isFinalMock ? 180 : 90,
           }
         : null,
-    },
-    { headers: { 'Cache-Control': 'no-store' } }
-  )
+    }
+  }
+
+  const cacheKey = `wtests_${user.id}_${today}`
+  let payload: Awaited<ReturnType<typeof buildResponsePayload>>
+  if (ensureKey) {
+    payload = await buildResponsePayload()
+    weeklyTestsCacheStore.set(cacheKey, payload)
+  } else {
+    payload = await weeklyTestsCacheStore.getOrSet(cacheKey, buildResponsePayload)
+  }
+
+  return NextResponse.json(payload, { headers: { 'Cache-Control': 'no-store' } })
 }

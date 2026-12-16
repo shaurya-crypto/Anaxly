@@ -16,6 +16,7 @@ import {
   dispatchTokenBalanceSync,
 } from '@/lib/tokens/tokenPricing'
 import { loadRazorpayScript } from '@/lib/tokens/razorpayClient'
+import { fetchClientCached, invalidateClientCache, peekClientCache } from '@/lib/cache/clientApiCache'
 
 export interface TokenTransactionItem {
   id: string
@@ -119,22 +120,32 @@ export function TokenStoreView({
   useEffect(() => {
     if (!userId) return
     let active = true
-    fetch('/api/tokens/wallet')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (!active || !json?.ok) return
-        if (typeof json.balance === 'number') {
-          setBalance(json.balance)
-          dispatchTokenBalanceSync(json.balance)
-        }
-        if (typeof json.hasCrashCourse === 'boolean') {
-          setCrashActive(json.hasCrashCourse)
-        }
-        if (Array.isArray(json.transactions)) {
-          setTransactions(json.transactions)
-        }
-      })
-      .catch(() => {})
+    const applyWallet = (json: any) => {
+      if (!active || !json?.ok) return
+      if (typeof json.balance === 'number') {
+        setBalance(json.balance)
+        dispatchTokenBalanceSync(json.balance)
+      }
+      if (typeof json.hasCrashCourse === 'boolean') {
+        setCrashActive(json.hasCrashCourse)
+      }
+      if (Array.isArray(json.transactions)) {
+        setTransactions(json.transactions)
+      }
+    }
+
+    const cached = peekClientCache<any>(`wallet:${userId}`)
+    if (cached) applyWallet(cached)
+
+    void fetchClientCached<any>({
+      key: `wallet:${userId}`,
+      url: '/api/tokens/wallet',
+      ttlMs: 45_000,
+      validate: (j) => Boolean(j?.ok),
+      onFresh: applyWallet,
+    }).then((json) => {
+      if (json) applyWallet(json)
+    })
 
     const handleSync = (evt: Event) => {
       const custom = evt as CustomEvent<{ balance?: number }>
@@ -211,17 +222,22 @@ export function TokenStoreView({
             const updatedBalance = Number(verifyJson.balance ?? balance + pack.tokens)
             setBalance(updatedBalance)
             dispatchTokenBalanceSync(updatedBalance)
+            invalidateClientCache(`wallet:${userId}`)
+            invalidateClientCache(`notif:${userId}`)
             setCheckoutBanner({
               tone: 'success',
               message: `+${verifyJson.tokensGranted ?? pack.tokens} tokens credited to your account (${pack.name}). New balance: ${updatedBalance.toLocaleString('en-IN')} tokens.`,
             })
 
-            const walletRes = await fetch('/api/tokens/wallet')
-            if (walletRes.ok) {
-              const walletJson = await walletRes.json().catch(() => null)
-              if (Array.isArray(walletJson?.transactions)) {
-                setTransactions(walletJson.transactions)
-              }
+            const walletJson = await fetchClientCached<any>({
+              key: `wallet:${userId}`,
+              url: '/api/tokens/wallet',
+              force: true,
+              ttlMs: 45_000,
+              validate: (j) => Boolean(j?.ok),
+            })
+            if (Array.isArray(walletJson?.transactions)) {
+              setTransactions(walletJson.transactions)
             }
           } catch (err: any) {
             setCheckoutBanner({

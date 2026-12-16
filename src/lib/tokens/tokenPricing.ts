@@ -1,4 +1,5 @@
 import type { CanonicalToolSlug } from '@/lib/tools/toolsCatalog'
+import { patchCachedWalletBalance } from '@/lib/cache/clientApiCache'
 
 export const CRASH_COURSE_FREE_TOKENS = 20
 export const LIVE_TOOL_EXPLANATION_TOKENS_PER_MIN = 1
@@ -181,7 +182,9 @@ export function getDashboardTokenPack(packId: unknown): DashboardTokenPack | nul
 
 export function dispatchTokenBalanceSync(balance: number) {
   if (typeof window === 'undefined' || !Number.isFinite(balance)) return
+  const safeBalance = Math.max(0, Math.floor(balance))
+  patchCachedWalletBalance(safeBalance)
   window.dispatchEvent(
-    new CustomEvent('anaxly:tokens-updated', { detail: { balance: Math.max(0, Math.floor(balance)) } })
+    new CustomEvent('anaxly:tokens-updated', { detail: { balance: safeBalance } })
   )
 }

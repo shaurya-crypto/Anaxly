@@ -1,0 +1,586 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 11,
+      "chapter_title": "Photosynthesis in Higher Plants",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo111.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-01",
+          "2027-02-02",
+          "2027-02-03"
+        ],
+        "board_weightage_marks": 5,
+        "high_yield_tags": [
+          "Early Experiments (Priestley, Ingenhousz, Sachs, Engelmann, Van Niel)",
+          "Pigments, PS I (P₇₀₀) & PS II (P₆₈₀), Z-Scheme & Water Splitting",
+          "Chemiosmotic Hypothesis of ATP Synthesis",
+          "Calvin Cycle (C₃ Pathway: Carboxylation, Reduction, Regeneration)",
+          "C₄ Pathway (Hatch & Slack / Kranz Anatomy) & Photorespiration",
+          "Blackman’s Law of Limiting Factors"
+        ],
+        "summary_60s": [
+          "Overall equation: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂ (in presence of light & chlorophyll); Cornelis van Niel proved O₂ evolved comes from H₂O, not CO₂.",
+          "Photosynthetic pigments separated by paper chromatography: Chlorophyll a (bright/blue-green, chief reaction centre), Chlorophyll b (yellow-green), Xanthophylls (yellow), Carotenoids (yellow to yellow-orange; accessory pigments broaden light absorption and prevent photo-oxidation).",
+          "Light Reaction (Thylakoid membranes): Non-cyclic photophosphorylation (Z-scheme) involves PS II (P₆₈₀) and PS I (P₇₀₀), splits water (2H₂O → 4H⁺ + O₂ + 4e⁻) on the lumen side, and produces both ATP and NADPH + H⁺; Cyclic photophosphorylation (stroma lamellae, only PS I) produces ATP only.",
+          "Chemiosmotic Hypothesis: proton accumulation in the thylakoid lumen (from water splitting, PQ proton pump, and stromal NADP⁺ reduction) creates a proton gradient whose breakdown through CF₀–CF₁ ATP synthase drives ATP synthesis.",
+          "Calvin Cycle (C₃, Stroma of all photosynthetic plants): Carboxylation (RuBP 5C + CO₂ → 2 × 3-PGA via RuBisCO), Reduction (uses 2 ATP + 2 NADPH per CO₂), Regeneration (uses 1 ATP per CO₂). Fixing 1 glucose (6 CO₂) requires 18 ATP and 12 NADPH.",
+          "C₄ Plants (maize, sorghum; Kranz anatomy): initial CO₂ fixation in mesophyll by PEPcase into OAA (4C) → malate/aspartate → bundle sheath cells release CO₂ around RuBisCO, eliminating wasteful photorespiration (which consumes ATP without producing sugar or ATP/NADPH)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "How many ATP and NADPH molecules are required to synthesise one molecule of glucose through the Calvin (C₃) cycle?",
+            "answer": "18 ATP and 12 NADPH (3 ATP and 2 NADPH per CO₂ fixed × 6 turns).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 18 ATP",
+              "0.5m 12 NADPH"
+            ]
+          },
+          {
+            "question": "Why does photorespiration NOT occur in C₄ plants?",
+            "answer": "Because C₄ plants possess Kranz anatomy and pump CO₂ from mesophyll cells into bundle sheath cells, maintaining a high intracellular CO₂ concentration around RuBisCO so it functions exclusively as a carboxylase rather than an oxygenase.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Kranz anatomy / CO₂ pumping into bundle sheath",
+              "0.5m high CO₂ favours carboxylase activity of RuBisCO"
+            ]
+          },
+          {
+            "question": "Where are the water-splitting complex and NADP reductase enzyme located on the thylakoid membrane?",
+            "answer": "The water-splitting complex (associated with PS II) is on the inner (lumen) side of the thylakoid membrane, while NADP reductase is on the outer (stroma) side.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m water-splitting on lumen side",
+              "0.5m NADP reductase on stroma side"
+            ]
+          },
+          {
+            "question": "State Blackman’s Law of Limiting Factors (1905).",
+            "answer": "If a chemical process is affected by more than one factor, its rate will be determined by the factor which is nearest to its minimal value (the factor that directly affects the process if its quantity is changed).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m rate governed by factor nearest its minimal value"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Photosynthesis in Higher Plants))\n    Early Discoveries and Pigments\n      Priestley Bell Jar Experiment\n      Ingenhousz Hydrilla Bubbles\n      Engelmann Action Spectrum\n      Van Niel Water Splitting Hypothesis\n      Paper Chromatography Pigment Bands\n    Light Dependent Reactions\n      Photochemical Phase in Thylakoids\n      Z Scheme Non-Cyclic Photophosphorylation\n      Cyclic Photophosphorylation in Stroma Lamellae\n      Photolysis of Water at PS II\n      Chemiosmosis Proton Gradient across Thylakoid Lumen\n    Biosynthetic Phase Light Independent\n      Calvin C³ Cycle Carboxylation Reduction Regeneration\n      C⁴ Hatch Slack Pathway Kranz Anatomy\n      Photorespiration C² Wasteful Pathway\n    Factors Affecting Photosynthesis\n      Blackman Law of Limiting Factors\n      Light Intensity Saturation Curve\n      CO₂ Concentration Greenhouse Crops\n      Temperature Optima C³ versus C⁴\n      Water Stress Stomatal Closure"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "11.1–11.4 Early Experiments, Chloroplast Site & Pigments; 11.5–11.6 Light Reaction & Chemiosmosis",
+          "description": "Classic experiments by Priestley, Ingenhousz, Sachs, Engelmann, and Van Niel established the inputs and oxygen source of photosynthesis. Inside thylakoids, PS II and PS I drive electron transport and build a lumenal proton gradient that powers CF₀–CF₁ ATP synthesis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Key Milestones (Priestley Bell Jar, Ingenhousz Bubbles, Engelmann Action Spectrum, Van Niel H₂O → O₂)",
+            "Chloroplast Division of Labour & Four Leaf Pigments (Chl a, Chl b, Xanthophylls, Carotenoids)",
+            "Cyclic vs Non-Cyclic Photophosphorylation & Water Splitting",
+            "Chemiosmotic Hypothesis (Three Drivers of Thylakoid Lumen Proton Gradient)"
+          ],
+          "subtopics": [
+            "11.1 What do we Know? & 11.2 Early Experiments",
+            "11.3 Where does Photosynthesis take place? & 11.4 Pigments",
+            "11.5 What is Light Reaction? & 11.6 Electron Transport (Splitting of Water, Cyclic/Non-Cyclic, Chemiosmotic Hypothesis)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Photophosphorylation",
+              "definition": "The synthesis of ATP from ADP and inorganic phosphate in the presence of light inside chloroplasts (non-cyclic involving PS II and PS I; cyclic involving only PS I).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking stroma lamellae perform non-cyclic photophosphorylation—stroma lamellae lack BOTH PS II and NADP reductase, so they perform ONLY cyclic photophosphorylation!",
+            "Saying proton concentration is higher in the stroma during light reaction—protons accumulate inside the THYLAKOID LUMEN (lowering lumen pH), while stromal pH rises."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 11 Q.5 & Q.9(b) (Accessory Pigments & Cyclic vs Non-Cyclic Photophosphorylation)",
+              "problem": "Q.5: If a plant had high Chlorophyll b but lacked Chlorophyll a, would it carry out photosynthesis? Why do plants have accessory pigments? Q.9(b): Compare Cyclic and Non-Cyclic Photophosphorylation.",
+              "given": "NCERT Sections 11.4 and 11.6.2.",
+              "formula": "2H₂O → 4H⁺ + O₂ + 4e⁻ (PS II Lumen Side)",
+              "substitution": "Q.5: No—Chlorophyll a forms the reaction centre (P₆₈₀ / P₇₀₀) that converts light energy into chemical energy; accessory pigments (Chl b, xanthophylls, carotenoids) absorb light at other wavelengths and transfer energy to Chl a while protecting Chl a from photo-oxidation. Q.9(b): Non-cyclic uses PS II + PS I, splits H₂O (evolves O₂), produces ATP + NADPH; Cyclic uses PS I only, does not split H₂O (no O₂), produces ATP only.",
+              "calculation": "Verify location: grana thylakoids (both cyclic & non-cyclic) vs stroma lamellae (cyclic only).",
+              "finalAnswer": "Photosynthesis requires Chlorophyll a as reaction centre; Non-cyclic produces ATP, NADPH, and O₂ using both photosystems whereas Cyclic produces only ATP using PS I.",
+              "unit": "Photochemical comparison",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 11.7 Chemiosmotic ATP synthesis across thylakoid membrane showing Lumen (high H⁺), PQ H⁺-carrier, PS II water splitting, PS I NADP reductase, and CF₀–CF₁ ATP synthase."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which organism did T.W. Engelmann use to plot the first action spectrum of photosynthesis (Cladophora with aerobic bacteria)?",
+            "List the three events that create a proton gradient across the thylakoid membrane.",
+            "How do chloroplasts align themselves inside mesophyll cells under high vs low light intensity?",
+            "Name the two parts of ATP synthase and state which part forms the transmembrane proton channel."
+          ],
+          "success_criteria": "Student explains light-reaction electron transport, water splitting, cyclic vs non-cyclic pathways, and chemiosmosis.",
+          "easy_intuition": {
+            "everyday_hook": "Just as a rooftop solar panel converts sunlight into electrical current stored inside an inverter battery, thylakoid membranes trap photon energy into ATP and NADPH fuel cells. Without the light-driven splitting of water molecules, earth's entire oxygen grid would shut down like a blown grid transformer!",
+            "simple_rule_of_thumb": "Light reactions split water to release O₂ and pump protons into the lumen to build ATP and NADPH power.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Key Milestones (Priestley Bell Jar, Ingenhousz Bubbles, Engelmann Action Spectrum, Van Niel H₂O → O₂)",
+              "diagram_title": "Historical Evolution of Photosynthetic Discoveries",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Milestone Discoveries in Photosynthesis\n  1770 : Priestley : Bell Jar Candle & Mint Leaf (Discovered Oxygen)\n  1779 : Ingenhousz : Aquatic Plant Bubbles in Sunlight vs Dark\n  1854 : Sachs : Green Substance Chlorophyll Makes Starch\n  1888 : Engelmann : Cladophora Action Spectrum with Aerobic Bacteria\n  1931 : Van Niel : Purple Sulfur Bacteria H₂S/H₂O Hydrogen Donor Proves O₂ Origin",
+              "what_to_explain": "This timeline highlights how classic experiments systematically unraveled the inputs and outputs of green plant nutrition over two centuries. Notice how Van Niel's microbial work with hydrogen donors finally proved that oxygen gas originates from water rather than carbon dioxide. Does Van Niel's discovery imply that purple sulfur bacteria evolve oxygen gas during photosynthesis?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of chapter before molecular mechanisms to ground historical context.",
+              "easy_analogy": "Like piecing together clues in a detective investigation to identify the real source of a missing item.",
+              "search_image_query": "Priestley bell jar Ingenhousz Engelmann photosynthesis experiments diagram",
+              "search_video_query": "Van Niel water splitting experiment animation photosynthesis history"
+            },
+            {
+              "concept_title": "Chloroplast Division of Labour & Four Leaf Pigments (Chl a, Chl b, Xanthophylls, Carotenoids)",
+              "diagram_title": "Chloroplast Ultrastructure and Paper Chromatography Separation",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "what_to_make": "Detailed cross-section of double-membrane chloroplast showing outer membrane, inner membrane, stacked thylakoid grana in emerald green, stroma matrix in pale yellow, and stroma lamellae. Beside it, a paper chromatography strip showing four separated bands: Chlorophyll a (blue-green band), Chlorophyll b (yellow-green band), Xanthophylls (yellow band), and Carotenoids (yellow-orange band) with labeled light absorption spectra.",
+              "what_to_explain": "Observe how the membrane system traps light energy while the liquid stroma houses enzymatic CO₂ fixation. On the chromatography strip, Chlorophyll a serves as the chief reaction center while accessory pigments broaden light absorption wavelengths and shield against photo-oxidation. Which pigment forms the distinct blue-green band at the chief reaction center?",
+              "timing_and_cue": "Step 2 (Mechanism): Render when introducing leaf pigments and structural sites.",
+              "easy_analogy": "A cricket stadium setup where Chlorophyll a is the main batsman taking direct hits, while accessory pigments act as fielders passing the ball to him.",
+              "search_image_query": "chloroplast structure paper chromatography photosynthetic pigments leaf",
+              "search_video_query": "paper chromatography photosynthetic pigments separation explanation"
+            },
+            {
+              "concept_title": "Cyclic vs Non-Cyclic Photophosphorylation & Water Splitting",
+              "diagram_title": "Z-Scheme Non-Cyclic and Cyclic Electron Transport Chain",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "what_to_make": "Detailed Z-scheme vector illustration of non-cyclic photophosphorylation. Left side shows PS II (P680) absorbing 680nm photons, triggering photolysis of water (2H₂O → 4H⁺ + O₂ + 4e⁻) in the thylakoid lumen. Electrons pass downhill through Pheophytin, Cytochrome b6f complex, and Plastocyanin to PS I (P700), excited to Ferredoxin, and transferred to NADP⁺ Reductase forming NADPH + H⁺. Inset depicts cyclic flow in stroma lamellae where electrons recycle through Cytochrome b6f producing only ATP without NADP⁺ reduction.",
+              "what_to_explain": "Track the downhill flow of excited electrons forming a characteristic Z-shape as energy drops across electron acceptors. Non-cyclic transport yields both ATP and NADPH alongside oxygen, whereas cyclic transport in stroma lamellae produces ATP exclusively. Why is water photolysis localized exclusively on the inner lumen side of PS II?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while tracing electron energy transport.",
+              "easy_analogy": "A water park slide where electrons gain high potential energy at the top tower (light absorption) and release energy to turn micro-turbines as they slide down.",
+              "search_image_query": "Z scheme non cyclic photophosphorylation chloroplast thylakoid diagram",
+              "search_video_query": "Z scheme light reaction photophosphorylation electron transport animation"
+            },
+            {
+              "concept_title": "Chemiosmotic Hypothesis (Three Drivers of Thylakoid Lumen Proton Gradient)",
+              "diagram_title": "Thylakoid Membrane Chemiosmotic ATP Synthesis Model",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "what_to_make": "Vector diagram of a thylakoid lipid bilayer membrane illustrating chemiosmotic proton gradient formation. Shows 1) Water splitting releasing H⁺ into lumen, 2) Plastoelektron/PQ proton pump translocating H⁺ from stroma to lumen, and 3) NADP⁺ reductase consuming H⁺ on stroma side. Demonstrates high lumenal proton concentration building a proton motive force that drives H⁺ out through CF₀ trans-membrane channel, activating the CF₁ headpiece to convert ADP + Pi into ATP.",
+              "what_to_explain": "Notice how three distinct processes accumulate protons inside the narrow thylakoid lumen while removing them from the stroma, building a powerful concentration gradient. The rush of protons through the CF₀-CF₁ complex acts like water driving a hydroelectric turbine to forge ATP. What component of the ATP synthase complex undergoes conformational change when protons pass through?",
+              "timing_and_cue": "Step 3 (Example Check): Display during synthesis phase of light reaction summary.",
+              "easy_analogy": "Pumping air tightly into a cycle tire so that releasing it through a small whistle valve spins a tiny rotor blade.",
+              "search_image_query": "chemiosmotic hypothesis thylakoid lumen proton gradient ATP synthase diagram",
+              "search_video_query": "chemiosmosis thylakoid membrane ATP synthase mechanism animation"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "11.7 The Calvin Cycle (C₃), 11.8 The C₄ Pathway & 11.9 Photorespiration",
+          "description": "In the stroma, the Calvin cycle fixes CO₂ into triose phosphate using ATP and NADPH from the light reactions. C₄ plants overcome RuBisCO’s wasteful oxygenase activity through Kranz anatomy and a two-cell CO₂-concentrating pump.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Three Stages of Calvin Cycle (Carboxylation, Reduction, Regeneration) & ATP/NADPH Balance",
+            "C₄ Pathway (Hatch & Slack): Mesophyll PEPcase → OAA → Malate → Bundle Sheath Decarboxylation",
+            "Kranz Anatomy (Dimorphic Chloroplasts: Granular in Mesophyll, Agranal in Bundle Sheath)",
+            "Photorespiration (C₂ Cycle: RuBP + O₂ → 1 PGA + 1 Phosphoglycolate)"
+          ],
+          "subtopics": [
+            "11.7.1 The Primary Acceptor of CO₂ & 11.7.2 The Calvin Cycle",
+            "11.8 The C₄ Pathway",
+            "11.9 Photorespiration"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Kranz Anatomy",
+              "definition": "The specialised leaf anatomy in C₄ plants (e.g., maize, sorghum) where large bundle sheath cells form wreath-like concentric layers around vascular bundles, having thick walls impervious to gaseous exchange, no intercellular spaces, and numerous chloroplasts.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying the Calvin cycle does not occur in C₄ plants—the Calvin cycle (RuBisCO) DOES occur in C₄ plants, inside the BUNDLE SHEATH cells!",
+            "Thinking C₄ plants require fewer ATP per glucose than C₃ plants—C₄ plants use 2 extra ATP per CO₂ for PEP regeneration (30 ATP + 12 NADPH per glucose vs 18 ATP + 12 NADPH in C₃), trading extra ATP for zero photorespiration and higher productivity."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Exercise 11 Q.1, Q.2, Q.3, Q.4 & Q.9(a),(c)",
+              "problem": "Compare C₃ and C₄ plants across primary CO₂ acceptor, first stable product, carboxylase enzymes, leaf anatomy (Kranz), photorespiration, and temperature optima.",
+              "given": "NCERT Sections 11.7, 11.8, and 11.9.",
+              "formula": "C₃: 6CO₂ + 18ATP + 12NADPH → C₆H₁₂O₆; C₄: 6CO₂ + 30ATP + 12NADPH → C₆H₁₂O₆",
+              "substitution": "Primary CO₂ acceptor: RuBP (5C) in C₃ vs PEP (3C) in C₄ mesophyll. First stable product: 3-PGA (3C) vs OAA (4C). Primary fixing enzyme: RuBisCO vs PEPcase (lacks oxygenase activity). Photorespiration: Present/high in C₃ vs Negligible/absent in C₄.",
+              "calculation": "Note that externally C₃ and C₄ leaves look similar, so internal T.S. (Kranz anatomy around vascular bundles) distinguishes them.",
+              "finalAnswer": "Complete C₃ vs C₄ pathway and leaf anatomy comparison table.",
+              "unit": "Biochemical & anatomical comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comprehensive comparison table of C₃ vs C₄ plants across 8 board parameters."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is RuBisCO named Ribulose bisphosphate Carboxylase-Oxygenase?",
+            "What are the products formed when RuBP binds with O₂ instead of CO₂ during photorespiration?",
+            "Why do C₄ plants show saturation at lower CO₂ concentrations (~360 μl L⁻¹) than C₃ plants (> 450 μl L⁻¹)?",
+            "Name the enzyme that regenerates PEP from pyruvate in C₄ mesophyll cells (pyruvate phosphate dikinase, consuming ATP → AMP)."
+          ],
+          "success_criteria": "Student traces C₃ and C₄ cycles, accounts for ATP/NADPH inputs, and explains why C₄ plants avoid photorespiration.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a sweet maker taking raw sugar syrup and using heat cash to mold it into gulab jamuns; the Calvin cycle takes raw atmospheric CO₂ and spends ATP cash to forge glucose sweets! Tropical C₄ crops like sugarcane and maize use a dual-chamber VIP system so RuBisCO never gets distracted by oxygen gas.",
+            "simple_rule_of_thumb": "Calvin cycle spends 3 ATP and 2 NADPH per CO₂ fixed, while C₄ plants bypass photorespiration via Kranz anatomy.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three Stages of Calvin Cycle (Carboxylation, Reduction, Regeneration) & ATP/NADPH Balance",
+              "diagram_title": "The Calvin C3 Biosynthetic Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Carboxylation : CO₂ + H₂O + RuBP (5C)\n  Carboxylation --> Reduction : 2 x 3-PGA (3C) formed by RuBisCO\n  state Reduction {\n    2_3PGA --> 2_TriosePhosphate : Spends 2 ATP + 2 NADPH\n  }\n  Reduction --> Sugar : 1/6th Triose Phosphate yields Glucose\n  Reduction --> Regeneration : 5/6th Triose Phosphate\n  state Regeneration {\n    TriosePhosphate --> RuBP_Acceptor : Spends 1 ATP\n  }\n  Regeneration --> [*] : RuBP regenerated for next turn",
+              "what_to_explain": "Trace the continuous three-stage cycle operating inside the stroma matrix: Carboxylation, Reduction, and Acceptor Regeneration. Each single turn fixes one CO₂ molecule at the cost of 3 ATP and 2 NADPH molecules. How many total turns of the Calvin cycle are required to synthesize one full 6-carbon glucose molecule?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present when introducing the dark biosynthetic phase.",
+              "easy_analogy": "A 3-step currency converter booth where raw paper (CO₂) gets stamped, converted using coins (ATP/NADPH), and the machine re-primes itself for the next bill.",
+              "search_image_query": "Calvin cycle C3 pathway carboxylation reduction regeneration diagram",
+              "search_video_query": "Calvin cycle step by step biochemical pathway animation"
+            },
+            {
+              "concept_title": "C₄ Pathway (Hatch & Slack): Mesophyll PEPcase → OAA → Malate → Bundle Sheath Decarboxylation",
+              "diagram_title": "Hatch and Slack Two-Cell Interlocking C4 Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  subgraph Mesophyll Cell\n    Atmospheric_CO2[\"HCO₃⁻ + PEP 3C\"] -->|PEPcase| OAA[\"OAA 4C Acid\"]\n    OAA --> Malate[\"Malate / Aspartate 4C\"]\n  end\n  subgraph Plasmodesmata\n    Malate --> Translocation[\"Transport to Bundle Sheath\"]\n  end\n  subgraph Bundle Sheath Cell\n    Translocation --> Decarb[\"Decarboxylation Release CO₂\"]\n    Decarb -->|CO₂| Calvin[\"Calvin Cycle via RuBisCO\"]\n    Decarb --> C3Acid[\"Pyruvate 3C Acid\"]\n  end\n  C3Acid -->|Transport Back| Mesophyll Cell",
+              "what_to_explain": "Notice how C₄ plants spatially separate initial CO₂ fixation in mesophyll cells from the Calvin cycle in bundle sheath cells. PEPcase acts as a high-affinity CO₂ sponge that never binds oxygen, effectively pumping concentrated CO₂ directly to RuBisCO. Why does PEPcase avoid binding oxygen even under elevated leaf temperatures?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when introducing metabolic adaptations of tropical grasses.",
+              "easy_analogy": "A VIP delivery courier picking up parcels outside in a busy crowd (mesophyll) and handing them into a secure air-conditioned room (bundle sheath).",
+              "search_image_query": "Hatch and Slack C4 pathway mesophyll bundle sheath diagram",
+              "search_video_query": "C4 pathway Hatch Slack cycle detailed animation"
+            },
+            {
+              "concept_title": "Kranz Anatomy (Dimorphic Chloroplasts: Granular in Mesophyll, Agranal in Bundle Sheath)",
+              "diagram_title": "Kranz Anatomy Leaf Cross-Section Brief",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "render_svg_diagram",
+              "what_to_make": "Detailed cross-section illustration of C4 leaf (maize/sugarcane) showing Kranz (wreath-like) anatomy. Features central vascular bundle (xylem/phloem) tightly encircled by a thick ring of large bundle sheath cells with rich agranal chloroplasts, thick gas-impermeable cell walls, and no intercellular spaces. Outer ring displays mesophyll cells containing granal chloroplasts and air channels.",
+              "what_to_explain": "Examine the wreath-like ring of bundle sheath cells surrounding the central leaf vein, which creates a tight barrier against oxygen diffusion. Bundle sheath cells feature large agranal chloroplasts lacking PS II grana, preventing local oxygen production around RuBisCO. What structural characteristic of bundle sheath cell walls prevents gas leakage?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during discussion of leaf anatomical distinctions.",
+              "easy_analogy": "A protective ring of bodyguards forming a dense circle (wreath) around a celebrity to block out unwanted noise.",
+              "search_image_query": "Kranz anatomy leaf cross section C4 plant sugarcane maize diagram",
+              "search_video_query": "Kranz anatomy light microscopy C4 leaf structure"
+            },
+            {
+              "concept_title": "Photorespiration (C₂ Cycle: RuBP + O₂ → 1 PGA + 1 Phosphoglycolate)",
+              "diagram_title": "Photosynthesis vs Photorespiration (C2 Wasteful Pathway)",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | Normal Calvin Cycle (C₃) | Photorespiration (C₂ Cycle) | C₄ Adaptation |\n| :--- | :--- | :--- | :--- |\n| Primary Enzyme | RuBisCO (Carboxylase activity) | RuBisCO (Oxygenase activity) | PEPcase in Mesophyll |\n| Substrate Bound | CO₂ + RuBP | O₂ + RuBP | HCO₃⁻ + PEP |\n| Immediate Products | 2 molecules of 3-PGA (3C) | 1 PGA (3C) + 1 Phosphoglycolate (2C) | OAA (4C) |\n| Energy & Carbon Yield | Fixes carbon; Yields net Sugar | Consumes ATP; Releases 25% CO₂ back | High Net Sugar; Zero Photorespiration |\n| Organelles Involved | Chloroplast Stroma | Chloroplast, Peroxisome, Mitochondria | Mesophyll & Bundle Sheath Chloroplasts |",
+              "what_to_explain": "Compare how RuBisCO's active site binds oxygen under high O₂:CO₂ ratios, initiating a wasteful multi-organelle relay that consumes ATP without generating sugar. C₄ plants completely bypass this energy drain by maintaining high CO₂ partial pressure around RuBisCO. Does photorespiration synthesize ATP or release previously fixed carbon dioxide?",
+              "timing_and_cue": "Step 3 (Example Check): Present when assessing photosynthetic efficiency and yield loss.",
+              "easy_analogy": "A factory machine running in reverse gear: consuming electricity and breaking down finished products into raw waste instead of making goods.",
+              "search_image_query": "Photorespiration C2 cycle chloroplast peroxisome mitochondria diagram",
+              "search_video_query": "photorespiration mechanism RuBisCO oxygenase activity animation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "11.10 Factors Affecting Photosynthesis (Light, CO₂, Temperature, Water)",
+          "description": "Photosynthetic rate is governed simultaneously by internal leaf traits and external environmental variables. Under Blackman’s Law of Limiting Factors, whichever input sits closest to its minimum caps the overall rate.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Blackman’s Law of Limiting Factors (1905)",
+            "Light Intensity Curve (Linear Region A, Transition B, Light Saturation C–D at 10% Full Sunlight)",
+            "Carbon Dioxide Concentration (Major Limiting Factor in Nature; Greenhouse Tomatoes & Bell Peppers)",
+            "Temperature Optima (C₄ > C₃) & Water Stress Effects (Stomatal Closure + Leaf Wilting)"
+          ],
+          "subtopics": [
+            "11.10.1 Light",
+            "11.10.2 Carbon dioxide Concentration",
+            "11.10.3 Temperature",
+            "11.10.4 Water"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Law of Limiting Factors (Blackman, 1905)",
+              "definition": "If a chemical process is affected by more than one factor, then its rate will be determined by the factor which is nearest to its minimal value.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking light is frequently a limiting factor for sun-exposed outdoor plants—NCERT notes light saturation occurs at just 10% of full sunlight, so light is rarely limiting except in shade or dense forests.",
+            "Thinking water limits photosynthesis directly as a chemical reactant—water stress limits photosynthesis mainly indirectly by causing stomatal closure (blocking CO₂ entry) and leaf wilting (reducing surface area)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 22,
+              "exact_heading": "Exercise 11 Q.8 (Fig. 11.10 Light Intensity Curve Analysis)",
+              "problem": "Based on Figure 11.10 (Rate of photosynthesis vs Light intensity with regions A, B, C, and D): (a) At which point/s is light a limiting factor? (b) What could be the limiting factor/s in region A? (c) What do C and D represent on the curve?",
+              "given": "Fig. 11.10 response curve showing linear rise (A), shoulder (B), and flat plateau (C–D).",
+              "formula": "Rate = f(Light, CO₂, Temperature) governed by minimum factor",
+              "substitution": "(a) Light is a limiting factor in region A (and partially B) where rate increases linearly with light intensity. (b) In region A, light intensity itself is the limiting factor. (c) Point C represents the light saturation point where rate plateaus, and D represents maximum photosynthetic rate limited by other factors such as CO₂ concentration or temperature.",
+              "calculation": "Verify that beyond C (10% full sunlight), increasing light intensity causes no further increase in photosynthesis.",
+              "finalAnswer": "(a) Region A (and B); (b) Light intensity; (c) C is light saturation point and D is the plateau limited by CO₂ or temperature.",
+              "unit": "Graphical analysis",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 11.10 Rate of Photosynthesis vs Light Intensity curve showing linear region A, transition B, saturation point C, and plateau D."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does increasing CO₂ concentration in greenhouses boost yields of crops like tomatoes and bell peppers?",
+            "Why are dark reactions more temperature-sensitive than light reactions?",
+            "How does water stress reduce photosynthetic rate in two distinct ways?",
+            "Why do shaded leaves often appear darker green than sun-exposed leaves (Exercise 11 Q.7)?"
+          ],
+          "success_criteria": "Student applies Blackman’s Law of Limiting Factors to light, CO₂, temperature, and water scenarios.",
+          "easy_intuition": {
+            "everyday_hook": "Think of preparing tea: even if you have litres of milk and kilograms of sugar, if your LPG gas flame is turned down to a tiny flicker, your tea brewing rate is strictly limited by heat! Blackman's Law proves that plant photosynthesis is governed entirely by whichever single input sits closest to its minimum threshold.",
+            "simple_rule_of_thumb": "Photosynthetic rate is capped by whichever environmental factor is present at sub-optimal levels.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Blackman’s Law of Limiting Factors (1905)",
+              "diagram_title": "Blackman's Law Multi-Factor Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Blackman Law of Limiting Factors 1905))\n    Core Principle\n      Sub Optimal Factor Caps Overall Pace\n      Process Rate Responds Directly to Pace Limiting Input\n    Key External Drivers\n      Light Intensity\n      CO₂ Concentration\n      Ambient Temperature\n      Soil Water Availability\n    Agricultural Application\n      Greenhouse Enrichment\n      Controlled Temperature Hydroponics",
+              "what_to_explain": "This map illustrates how multiple environmental factors interact simultaneously to control photosynthetic rate. When a biochemical process is governed by multiple variables, its rate is determined by the factor closest to its minimum value. If light intensity and temperature are optimal but CO₂ drops below normal levels, which factor dictates the rate?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of limiting factors discussion.",
+              "easy_analogy": "A assembly line where overall car production speed is capped by the slowest worker on the line.",
+              "search_image_query": "Blackman law of limiting factors photosynthesis diagram",
+              "search_video_query": "Blackman law of limiting factors explanation biology"
+            },
+            {
+              "concept_title": "Light Intensity Curve (Linear Region A, Transition B, Light Saturation C–D at 10% Full Sunlight)",
+              "diagram_title": "Photosynthetic Response to Light Intensity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Light intensity response curve plotting Light Intensity on the x-axis against Rate of Photosynthesis on the y-axis.",
+              "what_to_explain": "Follow the curve from Region A where light intensity is directly proportional to photosynthetic rate, through transition Region B, to Region C where the curve flattens into saturation. Light saturation occurs at roughly 10% of full sunlight, after which light is no longer the limiting factor. At what point does increasing light intensity cease to increase photosynthetic rate?",
+              "timing_and_cue": "Step 2 (Mechanism): Render while analyzing light saturation data.",
+              "easy_analogy": "Charging a smartphone where speed increases with charger wattage until reaching maximum battery intake capacity.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      5.1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      5.1
+                    ],
+                    "to": [
+                      9,
+                      7.95
+                    ]
+                  },
+                  {
+                    "from": [
+                      9,
+                      7.95
+                    ],
+                    "to": [
+                      10,
+                      8
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      5.1
+                    ]
+                  },
+                  {
+                    "from": [
+                      9,
+                      0
+                    ],
+                    "to": [
+                      9,
+                      7.95
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "light intensity curve photosynthesis saturation point diagram",
+              "search_video_query": "light intensity curve photosynthesis saturation explanation"
+            },
+            {
+              "concept_title": "Carbon Dioxide Concentration (Major Limiting Factor in Nature; Greenhouse Tomatoes & Bell Peppers)",
+              "diagram_title": "CO2 Saturation Response Curves for C3 vs C4 Plants",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Graph displaying photosynthetic response curves as CO₂ concentration increases from 0 to 800 ppm for C3 and C4 plants.",
+              "what_to_explain": "Compare how C₄ plants achieve CO₂ saturation early at around 360 ppm, while C₃ plants continue responding up to 450 ppm. Because ambient CO₂ (0.03-0.04%) is sub-optimal for C₃ plants, growing crops like bell peppers in CO₂-enriched greenhouses enhances crop yield. Why do C₃ greenhouse plants show higher productivity under elevated CO₂ conditions?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when discussing agricultural applications of photosynthetic response curves.",
+              "easy_analogy": "Adding extra fuel injectors to a car engine that can burn more oxygen to generate extra horsepower.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  800
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      360,
+                      7.36
+                    ]
+                  },
+                  {
+                    "from": [
+                      360,
+                      7.36
+                    ],
+                    "to": [
+                      800,
+                      7.36
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      450,
+                      6.1
+                    ]
+                  },
+                  {
+                    "from": [
+                      450,
+                      6.1
+                    ],
+                    "to": [
+                      800,
+                      8.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      360,
+                      0
+                    ],
+                    "to": [
+                      360,
+                      7.36
+                    ]
+                  },
+                  {
+                    "from": [
+                      450,
+                      0
+                    ],
+                    "to": [
+                      450,
+                      6.1
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "CO2 concentration response curve C3 C4 plants greenhouse diagram",
+              "search_video_query": "CO2 limiting factor greenhouse crops photosynthesis animation"
+            },
+            {
+              "concept_title": "Temperature Optima (C₄ > C₃) & Water Stress Effects (Stomatal Closure + Leaf Wilting)",
+              "diagram_title": "Temperature Optima and Water Stress Impact Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | C₃ Plants | C₄ Plants | Water Stress Impact |\n| :--- | :--- | :--- | :--- |\n| Temperature Optimum | Moderate (20°C – 25°C) | High (30°C – 45°C) | Indirectly lowers temperature tolerance via transpiration reduction |\n| Enzymatic Sensitivity | Dark reaction enzymes heat sensitive | PEPcase thermostable at higher temp | Thermal damage if cooling transpiration drops |\n| Stomatal Action | Open for CO₂ influx | Open for CO₂ influx | Closes stomata to prevent water loss |\n| Metabolic Result | High photorespiration at high temp | Minimal photorespiration at high temp | CO₂ intake halts; leaves wilt reducing surface area |",
+              "what_to_explain": "Notice how tropical C₄ plants are adapted to thrive at higher temperatures compared to temperate C₃ plants. Water stress indirectly reduces photosynthesis by forcing stomata to close—blocking CO₂ entry—and causing leaf wilting that diminishes light capture area. How does stomatal closure during drought affect CO₂ availability inside the leaf?",
+              "timing_and_cue": "Step 3 (Example Check): Display as summary assessment of environmental factors.",
+              "easy_analogy": "Closing window shutters during a hot summer sandstorm: it keeps dust out, but blocks fresh air circulation inside.",
+              "search_image_query": "temperature optima C3 C4 water stress stomata photosynthesis table",
+              "search_video_query": "water stress effect on photosynthesis stomatal closure explanation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

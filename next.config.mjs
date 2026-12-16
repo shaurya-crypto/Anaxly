@@ -38,6 +38,41 @@ const nextConfig = {
   outputFileTracingExcludes: {
     '*': ['./public/**/*.pdf', './public/hero-all-keyframes.mp4', './public/hero-scroll.mp4'],
   },
+  async redirects() {
+    const cdnRedirects = [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.anaxly.in' }],
+        destination: 'https://anaxly.in/:path*',
+        permanent: true,
+      },
+      { source: '/landing_images/:path*', destination: `${assetCdnOrigin}/landing_images/:path*`, permanent: true },
+      { source: '/hero-frames/:path*', destination: `${assetCdnOrigin}/hero-frames/:path*`, permanent: true },
+      { source: '/avatars/:path*', destination: `${assetCdnOrigin}/avatars/:path*`, permanent: true },
+      { source: '/excalidraw-assets/:path*', destination: `${assetCdnOrigin}/excalidraw-assets/:path*`, permanent: true },
+      { source: '/tool-cards/:slug.jpg', destination: `${assetCdnOrigin}/tool-cards/:slug.jpg`, permanent: true },
+      { source: '/demo.mp4', destination: `${assetCdnOrigin}/demo.mp4`, permanent: true },
+      { source: '/demo-poster.jpg', destination: `${assetCdnOrigin}/demo-poster.jpg`, permanent: true },
+      { source: '/intro-480.mp4', destination: `${assetCdnOrigin}/intro-480.mp4`, permanent: true },
+      { source: '/intro-720.mp4', destination: `${assetCdnOrigin}/intro-720.mp4`, permanent: true },
+      { source: '/anaxly-logo.png', destination: `${assetCdnOrigin}/anaxly-logo.png`, permanent: true },
+    ]
+    for (const wav of [
+      '/q0_language.wav',
+      '/q2_name.wav',
+      '/q4_class.wav',
+      '/q5_board.wav',
+      '/q7_pace.wav',
+      '/q10_voice.wav',
+    ]) {
+      cdnRedirects.push({
+        source: wav,
+        destination: `${assetCdnOrigin}${wav}`,
+        permanent: true,
+      })
+    }
+    return cdnRedirects
+  },
   async headers() {
     return [
       {

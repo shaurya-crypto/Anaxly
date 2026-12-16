@@ -67,7 +67,8 @@
               "1m exact economic term"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Macroeconomics Intro))\n    Emergence\n      Micro vs Macro\n      Classical vs Keynesian\n      Great Depression 1929\n    Capitalist Economy\n      Private Ownership\n      Wage Labour\n      Profit Motive\n    Four Sectors\n      Households\n      Firms\n      Government\n      External Sector"
       },
       "modules": [
         {
@@ -166,18 +167,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      3
-                    ],
-                    [
-                      2,
-                      25
-                    ],
-                    [
-                      3,
-                      33
-                    ]
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "label": "(1, 3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 25,
+                      "label": "(2, 25)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 33,
+                      "label": "(3, 33)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -209,7 +213,81 @@
             "Why did the Great Depression refute the classical claim that factories automatically run at full capacity?",
             "If 80 million people are employed and 20 million are jobless while actively seeking work, compute the unemployment rate."
           ],
-          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone."
+          "success_criteria": "Student clearly differentiates microeconomics from macroeconomics on four bases and cites exact 1929–1933 Depression statistics and Keynes's 1936 milestone.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine zooming out from tracking a single kirana store's daily milk sales to looking at the total milk consumption of the entire Delhi NCR region. Microeconomics looks at that one neighbourhood shop, while macroeconomics studies the whole country's inflation and GDP grocery cart.",
+            "simple_rule_of_thumb": "Micro studies the trees; Macro studies the entire forest.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Microeconomics vs Macroeconomics Scope and Agents",
+              "diagram_title": "Scope Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Feature, Microeconomics, Macroeconomics. Row 1: Focus, Individual consumer/firm, Economy-wide aggregates. Row 2: Central Variable, Price of a commodity, General price level and national income. Row 3: Decision Makers, Households and private firms, State and Central Bank (RBI).",
+              "what_to_explain": "Notice how micro looks at individual prices while macro tracks overall inflation indices across all markets. Can you tell me which category RBI repo rate decisions fall under?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to establish the dual framework before diving into theory.",
+              "easy_analogy": "Comparing a single cricket player's batting average (Micro) to the Indian cricket team's net run-rate in a World Cup (Macro)."
+            },
+            {
+              "concept_title": "Co-movement of Output, Prices, and Employment",
+              "diagram_title": "Economic Aggregates Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Aggregate Demand\"] -->|Sparks| B[\"Total Output\"]\n  B -->|Creates| C[\"Employment Opportunities\"]\n  C -->|Generates| D[\"National Income & General Prices\"]\n  D -->|Feeds Back To| A",
+              "what_to_explain": "We trace how rising demand pushes output up, hiring more workers in factories across India. How does a sudden drop in aggregate demand impact daily factory wage employment?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining circular output loops.",
+              "easy_analogy": "A bustling Diwali festival market where higher buyer demand forces local artisans to hire extra help and produce more diyas.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Classical Tradition of Full Capacity and Employment",
+              "diagram_title": "Classical Full Employment Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Mathematical graph showing vertical Aggregate Supply at full employment capacity.",
+              "what_to_explain": "This vertical red line shows the classical belief that markets automatically correct to full employment without government help. Why did this assumption fail during major economic slumps?",
+              "timing_and_cue": "Step 2 (Theory): Show before discussing Keynesian revolution.",
+              "easy_analogy": "An automatic railway ticket vending machine that classical economists assumed never broke down or suffered queues.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      5,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      null,
+                      -10
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "classical economics full employment graph",
+              "search_video_query": "great depression keynesian economics class 12 macroeconomics"
+            },
+            {
+              "concept_title": "Great Depression (1929–1933) and Keynes (1936)",
+              "diagram_title": "Great Depression Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Great Depression & Keynesian Revolution\n  1929 : Wall Street Crash : Output plummets\n  1931 : US Unemployment hits 25 percent : Classical models fail\n  1936 : Keynes publishes General Theory : Birth of Modern Macroeconomics",
+              "what_to_explain": "We see the devastating 1929 crash that forced John Maynard Keynes to write his 1936 masterpiece. What role did government intervention play after this realization?",
+              "timing_and_cue": "Step 3 (Historical Context): Review at conclusion of historical overview.",
+              "easy_analogy": "Like a massive nationwide power grid blackout that proved manual emergency generators are mandatory when automated systems fail.",
+              "mermaid_kind": "timeline"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -321,7 +399,56 @@
             "Besides merchandise trade, what third linkage connects the domestic economy to the external sector?",
             "What economic functions does the State perform beyond maintaining law and order?"
           ],
-          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors."
+          "success_criteria": "Student identifies all features of capitalism, maps factor payments accurately, and explains all four macroeconomic sectors.",
+          "easy_intuition": {
+            "everyday_hook": "Think of running a private Reliance Jio or Tata retail store where you buy inputs, hire workers for daily wages, and sell items for profit, contrasted with an ancestral family farm where everyone eats what they grow together.",
+            "simple_rule_of_thumb": "Capitalism runs on private property, market sale, and wage labour.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Three Defining Features of a Capitalist Economy",
+              "diagram_title": "Capitalist Pillars Mindmap",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Capitalism))\n    Private Ownership\n      Factories\n      Land\n      Machinery\n    Market Sale\n      Profit Motive\n      Price Mechanism\n    Wage Labour\n      Sale of Services\n      Employment Contracts",
+              "what_to_explain": "This mindmap highlights private ownership and wage labour as core pillars of a capitalist system. Can you name one major sector in India that operates strictly under private capitalist ownership?",
+              "timing_and_cue": "Step 1 (Core Concept): Render at start of module two.",
+              "easy_analogy": "Operating a private franchise restaurant where you own the equipment, hire chefs on salary, and sell burgers for profit.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Factors of Production, Revenue, Profit & Investment Expenditure",
+              "diagram_title": "Circular Flow of Capital",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "A crisp vector diagram with four distinct coloured nodes: Land (Green), Labour (Blue), Capital (Orange), and Entrepreneurship (Purple). Arrows loop from households providing factors to firms paying rent, wages, interest, and profits, culminating in net investment expenditure.",
+              "what_to_explain": "Here we trace how factor payments from firms turn into household incomes and subsequent investments. How does profit incentive drive new capital formation in factories?",
+              "timing_and_cue": "Step 2 (Process): Explain while detailing firm expenditure loops.",
+              "easy_analogy": "A bustling local bakery owner paying rent to the landlord, wages to the baker, and investing remaining cash in a new oven."
+            },
+            {
+              "concept_title": "Capitalist Firms vs Peasant and Tribal Societies",
+              "diagram_title": "Firm vs Peasant Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Economy Type, Production Purpose, Labour Organization, Market Dependence. Row 1: Capitalist Firm, Profit maximization, Contractual wage labour, Complete dependence on markets. Row 2: Peasant Farm, Subsistence and family consumption, Family members, Minimal market exchange. Row 3: Tribal Community, Communal sharing, Community cooperation, Self-contained barter/foraging.",
+              "what_to_explain": "This table contrasts profit-driven capitalist firms with self-sustained tribal and peasant setups. Why do tribal societies rely less on market wage labour?",
+              "timing_and_cue": "Step 2 (Comparison): Display during sociological contrast discussion.",
+              "easy_analogy": "A corporate IT office in Bengaluru versus a self-sufficient farming household in rural Jharkhand."
+            },
+            {
+              "concept_title": "Four Macroeconomic Sectors (Households, Firms, Government, External)",
+              "diagram_title": "Four Sector Economy Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  H[\"Households\"] <-->|Consumption & Factor Services| F[\"Firms\"]\n  H & F <-->|Taxes & Subsidies| G[\"Government\"]\n  H & F <-->|Exports & Imports| E[\"External Sector\"]",
+              "what_to_explain": "This flowchart maps the four pillars of macroeconomics interacting through trade, taxes, and expenditures. How does the external sector through imports affect our domestic firms?",
+              "timing_and_cue": "Step 3 (Synthesis): Use as final overarching structural review.",
+              "easy_analogy": "A game of cricket where players (households), team owners (firms), referees (government), and overseas guest players (external sector) all make the tournament run.",
+              "mermaid_kind": "flowchart LR"
+            }
+          ]
         }
       ]
     }

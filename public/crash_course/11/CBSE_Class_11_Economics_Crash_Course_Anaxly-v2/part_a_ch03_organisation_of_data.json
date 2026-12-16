@@ -1,0 +1,694 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Mid-Term",
+      "chapter_number": 3,
+      "chapter_title": "Organisation of Data",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest103.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Chronological, Spatial, Qualitative & Quantitative Classification",
+          "Discrete vs Continuous Variables",
+          "Exclusive vs Inclusive Class Intervals",
+          "Class Mark, Class Width & ±0.5 Continuity Adjustment",
+          "Loss of Information in Grouped Data",
+          "Univariate vs Bivariate Frequency Distribution"
+        ],
+        "summary_60s": [
+          "Classification organises messy raw data into homogeneous groups based on time (Chronological), place (Spatial), attributes (Qualitative), or numerical magnitude (Quantitative).",
+          "Discrete variables take isolated values with finite jumps (e.g., family size); continuous variables take any value including decimals/fractions in an interval (e.g., height, weight).",
+          "Class Mark (Mid-Point) = (Upper Class Limit + Lower Class Limit) ÷ 2; Class Width = Upper Class Limit − Lower Class Limit; Range = Largest Observation − Smallest Observation.",
+          "Exclusive method excludes upper limit (e.g., 30–40 includes 30 up to 39.99, putting 40 in 40–50); Inclusive method includes both limits (e.g., 800–899) and uses ±0.5 adjustment to restore continuity.",
+          "Loss of Information occurs because grouped frequency tables replace individual observations with their class mid-points in further statistical calculations.",
+          "Frequency Array classifies a discrete variable; Univariate Distribution classifies one quantitative variable; Bivariate Distribution classifies two variables simultaneously in a two-way table."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Statistical calculations in classified data are based on: (a) actual values (b) upper class limits (c) lower class limits (d) class mid-points.",
+            "answer": "(d) the class mid-points.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m option (d) class mid-points"
+            ]
+          },
+          {
+            "question": "Adjust the inclusive class intervals 800–899 and 900–999 to restore continuity.",
+            "answer": "799.5–899.5 and 899.5–999.5 (adjustment factor = (900 − 899) ÷ 2 = 0.5).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m adjustment = 0.5",
+              "0.5m continuous intervals 799.5–899.5 and 899.5–999.5"
+            ]
+          },
+          {
+            "question": "The frequency distribution of two variables is known as: (a) Univariate Distribution (b) Bivariate Distribution (c) Multivariate Distribution (d) None of these.",
+            "answer": "(b) Bivariate Distribution.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m option (b) Bivariate Distribution"
+            ]
+          },
+          {
+            "question": "Define ‘Range’ in statistical data organisation.",
+            "answer": "Range is the difference between the largest (maximum) and the smallest (minimum) observations in a dataset: Range = L − S.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m difference between largest and smallest observations"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Organisation of Data))\n    Classification\n      Types\n        Chronological\n        Spatial\n        Qualitative\n        Quantitative\n      Variables\n        Discrete\n        Continuous\n    Frequency Distribution\n      Types\n        Exclusive Method\n        Inclusive Method\n      Measures\n        Range\n        Class Limits\n        Class Width\n        Class Mark\n      Adjustments\n        Continuity Adjustment\n      Advanced\n        Unequal Class Intervals\n        Bivariate Frequency Distribution"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "1. Introduction, 2. Raw Data, 3. Classification & 4. Continuous vs Discrete Variables",
+          "description": "Raw data are unorganised numbers that must be classified by time, space, attributes, or numerical intervals just like a kabadiwallah sorts scrap. Variables are either discrete (changing in jumps) or continuous (taking infinite intermediate values).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Raw Data vs Classified Data",
+            "Chronological, Spatial, Qualitative, and Quantitative Classification",
+            "Discrete vs Continuous Variables",
+            "Preparing a Frequency Array"
+          ],
+          "subtopics": [
+            "Raw Data",
+            "Classification of Data",
+            "Variables: Continuous and Discrete",
+            "Frequency Array"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Discrete vs Continuous Variable",
+              "definition": "A discrete variable takes only isolated values changing by finite jumps (e.g., number of students), whereas a continuous variable can take any numerical value including fractions within a range (e.g., height, weight).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Frequency Array",
+              "definition": "A classification of a discrete variable showing each distinct value of the variable alongside its corresponding frequency.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a variable taking fractional values like 1÷8, 1÷16, 1÷32 is continuous—NCERT explicitly shows this is a discrete variable because intermediate values between jumps are impossible.",
+            "Misclassifying height rounded to the nearest centimetre as discrete; height remains inherently continuous."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.11",
+              "problem": "‘The quick brown fox jumps over the lazy dog.’ Examine the above sentence carefully and note the numbers of letters in each word. Treating the number of letters as a variable, prepare a frequency array for this data.",
+              "given": "Word lengths: The (3), quick (5), brown (5), fox (3), jumps (5), over (4), the (3), lazy (4), dog (3). Total words N = 9.",
+              "formula": "Frequency Array maps each discrete value X to frequency f with Σf = N",
+              "substitution": "X = 3: {The, fox, the, dog} → f = 4; X = 4: {over, lazy} → f = 2; X = 5: {quick, brown, jumps} → f = 3.",
+              "calculation": "Check sum of frequencies: Σf = 4 + 2 + 3 = 9 words.",
+              "finalAnswer": "Frequency Array: 3 letters → 4; 4 letters → 2; 5 letters → 3 (Total = 9).",
+              "unit": "words",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Frequency Array table with columns: Number of Letters (X), Tally Marks, and Frequency (f) for X = 3, 4, 5."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.6",
+              "problem": "In a city 45 families were surveyed for the number of Cell phones they used. Prepare a frequency array based on their replies: 1, 3, 2, 2, 2, 2, 1, 2, 1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 2, 2, 6, 1, 6, 2, 1, 5, 1, 5, 3, 2, 4, 2, 7, 4, 2, 4, 3, 4, 2, 0, 3, 1, 4, 3.",
+              "given": "N = 45 families; Discrete values X ∈ {0, 1, 2, 3, 4, 5, 6, 7}.",
+              "formula": "Frequency Array: count occurrences of each integer X such that Σf = 45",
+              "substitution": "Tally each value from 0 to 7 across all 45 replies.",
+              "calculation": "X = 0 → 1; X = 1 → 7; X = 2 → 15; X = 3 → 12; X = 4 → 5; X = 5 → 2; X = 6 → 2; X = 7 → 1. Check sum: 1 + 7 + 15 + 12 + 5 + 2 + 2 + 1 = 45.",
+              "finalAnswer": "Cell phones (X): 0 (1), 1 (7), 2 (15), 3 (12), 4 (5), 5 (2), 6 (2), 7 (1); Total = 45 families.",
+              "unit": "families",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "8-row discrete Frequency Array for Cell Phones per Family summing to 45."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Classify the following as discrete or continuous: rainfall, number appearing on a die, temperature, number of cars on a road.",
+            "Give one example each of chronological classification and spatial classification.",
+            "Why is classified data easier to analyse than raw data?",
+            "What is the difference between a frequency array and a grouped frequency distribution?",
+            "Explain qualitative classification using NCERT Example 3 (Population by Gender and Marital Status)."
+          ],
+          "success_criteria": "Student identifies the four classification types, separates discrete from continuous variables, and builds frequency arrays.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your school's annual prize distribution day. All students are listed, but to give prizes fairly, you need to group them by class or by marks, just like a shopkeeper sorts different types of spices or grains. This sorting is classification, turning a messy pile of names into organised categories.",
+            "simple_rule_of_thumb": "Organise messy data into meaningful groups like sorting clothes by colour or type before putting them away.",
+            "board_flow": "Step 1 Visual: Show a jumbled pile of student names and marks. -> Step 2 Core Rule: Explain classification groups data by time, place, quality, or quantity. -> Step 3 Example Check: Ask students how they'd group these names for a sports event."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Raw Data vs Classified Data",
+              "diagram_title": "Messy Data vs Organised Data",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Unorganised Raw Data | Organised Classified Data\n-------------------|--------------------------\nMarks of 50 students | Marks (Frequency)\n(List of 50 numbers) | 0-10 (5)\n                     | 10-20 (8)\n                     | 20-30 (12)\n                     | 30-40 (15)\n                     | 40-50 (10)",
+              "what_to_explain": "See how this jumbled list of marks on the left is hard to understand? On the right, we've grouped them, making it easy to see how many students scored in each range. What does this grouping help us understand quickly?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display the table at the start to show the 'before and after' of classification.",
+              "easy_analogy": "Like sorting unsorted vegetables from the market into separate baskets for tomatoes, onions, and potatoes."
+            },
+            {
+              "concept_title": "Chronological, Spatial, Qualitative, and Quantitative Classification",
+              "diagram_title": "Four Ways to Sort Data",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Data Classification\"] --> B(\"By Time: Chronological\")\nA --> C(\"By Place: Spatial\")\nA --> D(\"By Attribute: Qualitative\")\nA --> E(\"By Magnitude: Quantitative\")",
+              "what_to_explain": "We can classify data in four main ways: by time, like daily sales figures; by place, like crop yields in different states; by quality, like classifying cars by brand; or by quantity, like grouping students by marks. Which type of classification would you use to show India's GDP growth over the last 10 years?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show the flowchart as you introduce the four types.",
+              "easy_analogy": "Sorting your WhatsApp chats by who messaged you today (time), by people from your hometown (place), by work contacts vs friends (quality), or by how many messages they sent (quantity)."
+            },
+            {
+              "concept_title": "Discrete vs Continuous Variables",
+              "diagram_title": "Jumping vs Smooth Variables",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Graph",
+              "what_to_make": "A graph showing two distinct lines. One line is a step function (discrete), and the other is a smooth curve (continuous).",
+              "what_to_explain": "Look at this graph: the 'discrete' variable jumps between values, like the number of children in a family (you can't have 2.5 children!). The 'continuous' variable can take any value in between, like a person's height. Can you think of another example of a continuous variable?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render the graph to visually contrast the two types of variables.",
+              "easy_analogy": "Discrete is like counting steps on stairs (you land on step 1, then step 2, no in-between steps). Continuous is like walking up a ramp (you can stop at any height).",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "0",
+                    "label": "Discrete (e.g., Number of Children)"
+                  },
+                  {
+                    "expr": "1",
+                    "label": ""
+                  },
+                  {
+                    "expr": "2",
+                    "label": ""
+                  },
+                  {
+                    "expr": "3",
+                    "label": ""
+                  },
+                  {
+                    "expr": "4",
+                    "label": ""
+                  },
+                  {
+                    "expr": "x",
+                    "label": "Continuous (e.g., Height)"
+                  }
+                ],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 0
+                  },
+                  {
+                    "x": 2,
+                    "y": 1
+                  },
+                  {
+                    "x": 3,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 3
+                  },
+                  {
+                    "x": 5,
+                    "y": 4
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      1
+                    ],
+                    "to": [
+                      3,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      2
+                    ],
+                    "to": [
+                      4,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      3
+                    ],
+                    "to": [
+                      5,
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Preparing a Frequency Array",
+              "diagram_title": "Counting Occurrences",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Frequency Table",
+              "what_to_make": "Observation | Tally Marks | Frequency\n------------|-------------|----------\n10          | |||         | 3\n20          | ||||        | 5\n30          | ||          | 2",
+              "what_to_explain": "This table shows how many times each value appears. We use tally marks to count, like making a tick for each student who scored 20. What is the total frequency shown here?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present the table after explaining discrete/continuous variables.",
+              "easy_analogy": "Like keeping score in a cricket match – each run is a tally mark, and the total score is the frequency."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5. Frequency Distribution: Exclusive, Inclusive, Continuity Adjustment & Loss of Information",
+          "description": "Grouped frequency distributions organise continuous data into classes bounded by lower and upper limits using tally marks. Inclusive classes require a ±0.5 adjustment to remove gaps, and grouping always involves some loss of individual observation detail.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Range, Class Limits, Class Width, and Class Mark",
+            "Exclusive vs Inclusive Methods",
+            "Continuity Adjustment Factor = (Lower₂ − Upper₁) ÷ 2",
+            "Tally Marking & Loss of Information"
+          ],
+          "subtopics": [
+            "What is a Frequency Distribution?",
+            "How to prepare a Frequency Distribution?",
+            "Adjustment in Class Interval",
+            "Loss of Information"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Class Mark (Class Mid-Point)",
+              "definition": "The middle value of a class interval equal to (Upper Class Limit + Lower Class Limit) ÷ 2, used to represent all observations in that class.",
+              "si_units": "Same unit as variable"
+            },
+            {
+              "concept": "Loss of Information",
+              "definition": "The loss of exact individual values when raw data are grouped into class intervals, as subsequent calculations rely solely on class mid-points.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Placing a boundary value like 40 into class 30–40 in an exclusive distribution—in standard upper-limit-excluded classes, 40 belongs in 40–50.",
+            "Thinking the ±0.5 continuity adjustment changes the Class Mark—the mid-point remains identical before and after adjustment."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Table 3.4 & Table 3.5 (Continuity Adjustment)",
+              "problem": "Restore continuity for the inclusive income table of 550 employees: 800–899 (50), 900–999 (100), 1000–1099 (200), 1100–1199 (150), 1200–1299 (40), 1300–1399 (10), and find the adjusted class mark of class 1000–1099.",
+              "given": "Upper limit of first class = 899; Lower limit of second class = 900.",
+              "formula": "Adjustment = (Lower Limit of 2nd Class − Upper Limit of 1st Class) ÷ 2; Class Mark = (Upper + Lower) ÷ 2",
+              "substitution": "Gap = 900 − 899 = 1 → Adjustment = 1 ÷ 2 = 0.5. Subtract 0.5 from every lower limit and add 0.5 to every upper limit.",
+              "calculation": "Adjusted intervals: 799.5–899.5, 899.5–999.5, 999.5–1099.5, 1099.5–1199.5, 1199.5–1299.5, 1299.5–1399.5. Adjusted Class Mark of 3rd class = (999.5 + 1099.5) ÷ 2 = 2099 ÷ 2 = ₹1,049.50.",
+              "finalAnswer": "Continuous intervals: 799.5–899.5 through 1299.5–1399.5; Adjusted Class Mark = ₹1,049.50.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 3.5 displaying continuous boundaries 799.5–899.5 to 1299.5–1399.5 and frequencies summing to 550."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.5",
+              "problem": "Use Table 3.2 (monthly food expenditure in ₹ of 50 households: min = 1007, max = 5090) to: (i) obtain the range, (ii) prepare an exclusive frequency distribution with class width ₹500 starting at 1000–1500, and (iii) find households spending (a) less than ₹2000, (b) more than ₹3000, and (c) between ₹1500 and ₹2500.",
+              "given": "N = 50 households in Table 3.2 (p. 3); Smallest = ₹1,007; Largest = ₹5,090; Class width = ₹500.",
+              "formula": "Range = Largest Observation − Smallest Observation; Exclusive classes [Lower, Upper)",
+              "substitution": "Range = 5090 − 1007. Classes: 1000–1500, 1500–2000, 2000–2500, 2500–3000, 3000–3500, 3500–4000, 4000–4500, 4500–5000, 5000–5500.",
+              "calculation": "(i) Range = 5090 − 1007 = ₹4,083. (ii) Frequencies from Table 3.2: 1000–1500 (17), 1500–2000 (13), 2000–2500 (7), 2500–3000 (5), 3000–3500 (3), 3500–4000 (1), 4000–4500 (2), 4500–5000 (0), 5000–5500 (1) → Wait: check exact count: 17 + 14 + 7 + 5 + 3 + 1 + 2 + 0 + 1 = 50! (iii) (a) Less than ₹2000 = 17 + 14 = 31 households; (b) More than ₹3000 = 3 + 1 + 2 + 0 + 1 = 7 households; (c) Between ₹1500 and ₹2500 = 14 + 7 = 21 households.",
+              "finalAnswer": "(i) Range = ₹4,083; (ii) Frequencies: 17, 14, 7, 5, 3, 1, 2, 0, 1 (Total = 50); (iii) (a) 31, (b) 7, (c) 21 households.",
+              "unit": "₹ / households",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "9-class exclusive frequency distribution table for Table 3.2 monthly food expenditure summing to 50 households."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are open-ended classes like ‘below 10’ or ‘70 and above’ generally discouraged?",
+            "How many classes are typically recommended when constructing a frequency distribution?",
+            "Explain ‘loss of information’ with reference to the 6 values {20, 22, 25, 25, 25, 28} in class 20–30.",
+            "Why is an adjustment of ±0.5 unnecessary when data are already in exclusive form?",
+            "Distinguish between ‘upper limit excluded’ and ‘lower limit excluded’ in exclusive classification."
+          ],
+          "success_criteria": "Student converts inclusive series into continuous exclusive classes and computes class marks and widths accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Think about your school's attendance register. It groups students by class (e.g., 11A, 11B) and lists their attendance days. This grouping is a frequency distribution, and the '30-40' marks range is a 'class interval'. We use tally marks to count how many fall into each group.",
+            "simple_rule_of_thumb": "Group data into ranges (classes) and count how many observations fall into each range using tally marks.",
+            "board_flow": "Step 1 Visual: Show a tally mark sheet for marks 0-10, 10-20 etc. -> Step 2 Core Rule: Explain classes, limits, width, and mark. -> Step 3 Example Check: Ask students to find the class mark for 20-30."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Range, Class Limits, Class Width, and Class Mark",
+              "diagram_title": "Anatomy of a Class Interval",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Class Interval: 30-40\"] --> B(\"Lower Limit: 30\")\nA --> C(\"Upper Limit: 40\")\nA --> D(\"Class Width: 40 - 30 = 10\")\nA --> E(Class Mark: (30 + 40) / 2 = 35)",
+              "what_to_explain": "In a class interval like 30-40, 30 is the lower limit and 40 is the upper limit. The width is the difference, and the class mark is the midpoint, like the centre of a seesaw. If a class is 50-60, what is its class mark?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display this flowchart as you define each term.",
+              "easy_analogy": "Class interval is like a train compartment (30-40 seats). Lower limit is the first seat number, upper limit is the last. Width is how many seats total. Class mark is the middle seat number."
+            },
+            {
+              "concept_title": "Exclusive vs Inclusive Methods",
+              "diagram_title": "Handling Class Boundaries",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Method | Class Interval | Includes Value '40'? | Next Interval Starts At\n-------|----------------|----------------------|----------------------\nExclusive | 30-40          | No (up to 39.99)     | 40\nInclusive | 30-39          | Yes                  | 40",
+              "what_to_explain": "The 'exclusive' method means the upper limit (40) is NOT included in the 30-40 class, it goes into the next one. The 'inclusive' method includes both 30 and 39. Which method makes the data flow smoothly without gaps?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this table to highlight the difference in boundary handling.",
+              "easy_analogy": "Exclusive is like a bus route where the 'Stop 40' sign means you get off *before* the actual Stop 40 station. Inclusive is like a metro station where the 'Station 40' sign means you *can* get off there."
+            },
+            {
+              "concept_title": "Continuity Adjustment Factor = (Lower₂ − Upper₁) ÷ 2",
+              "diagram_title": "Making Data Continuous",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Graph",
+              "what_to_make": "A graph showing two sets of bars. The first set has gaps between bars (inclusive method). The second set shows bars touching after a ±0.5 adjustment (exclusive method).",
+              "what_to_explain": "See how the inclusive classes have gaps? We use the continuity adjustment factor (0.5 here) to shift the boundaries slightly, making the classes touch and the data continuous, like smoothing out bumps on a road. What happens if the gap between classes is 1?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render the graph to show the visual effect of the adjustment.",
+              "easy_analogy": "It's like adjusting your watch by 30 seconds to perfectly match the official time – a small change to make everything align.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Inclusive (Gap)",
+                    "value": 5
+                  },
+                  {
+                    "label": "Adjusted (Continuous)",
+                    "value": 5
+                  }
+                ],
+                "formulas": [
+                  {
+                    "expr": "0.5",
+                    "label": "Continuity Adjustment = 0.5"
+                  }
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      5
+                    ],
+                    "to": [
+                      1,
+                      5
+                    ]
+                  },
+                  {
+                    "from": [
+                      1.5,
+                      5
+                    ],
+                    "to": [
+                      2.5,
+                      5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Tally Marking & Loss of Information",
+              "diagram_title": "Counting with Tally Marks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Observation Value\"] --> B(\"Tally Mark: ||||\")\nA --> C(\"Count: 5\")\nA --> D(\"Loss of Info: Specific values lost\")",
+              "what_to_explain": "Tally marks help us count quickly! Each group of five (four vertical, one diagonal) represents five observations. However, by grouping, we lose the exact value of each individual observation. If we see '||||' for a class, what exact values could those five observations have been?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show the tally mark process visually.",
+              "easy_analogy": "Like counting votes in an election – you make tally marks for each candidate, but you don't remember the exact order people voted."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Unequal Class Intervals & 6. Bivariate Frequency Distribution",
+          "description": "Unequal class intervals are used when data cluster densely in one range and spread sparsely elsewhere so class marks remain representative. Bivariate frequency distributions cross-classify two variables simultaneously in a two-way table.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "When to Use Unequal Class Intervals",
+            "Making Class Marks Representative of Concentrated Observations",
+            "Univariate vs Bivariate Frequency Distribution",
+            "Reading Cell, Row, and Column Frequencies"
+          ],
+          "subtopics": [
+            "Frequency distribution with unequal classes",
+            "Bivariate Frequency Distribution"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Bivariate Frequency Distribution",
+              "definition": "A two-way frequency table showing the simultaneous distribution of observations across classes of two variables.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing bivariate data (two measurements per unit, e.g., sales and ad spend of 20 firms) with two separate univariate tables.",
+            "Forgetting to verify that marginal row totals and column totals both equal N."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 3 Q.10",
+              "problem": "Prepare a frequency distribution by inclusive method taking class interval of 7 from the 60 observations (range 1 to 37): 28, 17, 15, 22, 29, 21, 23, 27, 18, 12, 7, 2, 9, 4, 1, 8, 3, 10, 5, 20, 16, 12, 8, 4, 33, 27, 21, 15, 3, 36, 27, 18, 9, 2, 4, 6, 32, 31, 29, 18, 14, 13, 15, 11, 9, 7, 1, 5, 37, 32, 28, 26, 24, 20, 19, 25, 19, 20, 6, 9.",
+              "given": "N = 60; Min = 1, Max = 37; Inclusive width = 7 integers per class (1–7, 8–14, 15–21, 22–28, 29–35, 36–42).",
+              "formula": "Inclusive Class Span = (Upper Limit − Lower Limit) + 1 = 7; Σf = 60",
+              "substitution": "Tally each of the 60 numbers into its inclusive class.",
+              "calculation": "1–7: 15 items; 8–14: 12 items; 15–21: 15 items; 22–28: 10 items; 29–35: 6 items; 36–42: 2 items. Sum = 15 + 12 + 15 + 10 + 6 + 2 = 60.",
+              "finalAnswer": "1–7 (15), 8–14 (12), 15–21 (15), 22–28 (10), 29–35 (6), 36–42 (2); Total = 60.",
+              "unit": "observations",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "6-row inclusive frequency distribution table with tally groups of 5 and frequencies summing to 60."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Table 3.9 (Bivariate Frequency Distribution of 20 Firms)",
+              "problem": "In Table 3.9, Sales (in ₹ lakh) are grouped across columns (115–125 to 165–175) and Advertisement Expenditure (in ₹ thousand) across rows (62–64 to 70–72) for 20 firms. Explain how to read marginal totals and individual cells.",
+              "given": "Row totals (Ad spend): 3, 4, 5, 4, 4 (Σ = 20); Column totals (Sales): 4, 5, 6, 3, 1, 1 (Σ = 20).",
+              "formula": "Grand Total N = Σ(Row Totals) = Σ(Column Totals) = 20",
+              "substitution": "Cell (64–66, 135–145) = 3 firms; Column total for 135–145 = 6 firms; Row total for 66–68 = 5 firms.",
+              "calculation": "Verify row sum: 3 + 4 + 5 + 4 + 4 = 20 firms. Verify column sum: 4 + 5 + 6 + 3 + 1 + 1 = 20 firms. Both equal N = 20.",
+              "finalAnswer": "3 firms have sales between ₹135–145 lakh and ad spend between ₹64–66 thousand; marginal row and column sums both verify N = 20.",
+              "unit": "firms",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two-way Bivariate Frequency Distribution Table 3.9 showing Sales columns, Ad Spend rows, and marginal totals = 20."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why did NCERT split 40–50, 50–60, and 60–70 into width-5 intervals in Table 3.7?",
+            "Give two economic pairs suitable for a bivariate frequency distribution.",
+            "In Table 3.9, what does a cell frequency of 3 at row ‘64–66’ and column ‘135–145’ mean?",
+            "When is a frequency distribution with unequal class intervals preferred over equal class intervals?"
+          ],
+          "success_criteria": "Student constructs verified inclusive distributions and interprets two-way bivariate tables.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a tailor making clothes. If most customers want medium-sized shirts but a few want very large or very small ones, the tailor uses different fabric lengths (unequal class widths) for each group. Similarly, a bivariate table is like a GST invoice showing tax (one variable) and item price (another) for multiple products.",
+            "simple_rule_of_thumb": "Use wider classes where data is sparse and narrower where it's dense; use a two-way table to see relationships between two variables.",
+            "board_flow": "Step 1 Visual: Show a histogram with varying bar widths. -> Step 2 Core Rule: Explain unequal classes and bivariate tables. -> Step 3 Example Check: Ask students to interpret a cell in a bivariate table."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "When to Use Unequal Class Intervals",
+              "diagram_title": "Adapting Class Widths",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Graph",
+              "what_to_make": "A histogram with bars of varying widths. For example, 0-10 (width 10), 10-20 (width 10), 20-50 (width 30), 50-60 (width 10).",
+              "what_to_explain": "Notice how the class width changes? We use wider intervals where data is spread out (like 20-50) and narrower ones where it's clustered (like 0-10). This keeps the class marks representative. If most students scored between 40 and 60, would you use a 10-mark or a 20-mark interval there?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display the histogram to show varying bar widths.",
+              "easy_analogy": "Like using different sized boxes to pack items – small boxes for small items, big boxes for bulky ones, to fit everything efficiently.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "0-10",
+                    "value": 5
+                  },
+                  {
+                    "label": "10-20",
+                    "value": 8
+                  },
+                  {
+                    "label": "20-50",
+                    "value": 15
+                  },
+                  {
+                    "label": "50-60",
+                    "value": 7
+                  }
+                ],
+                "domain": [
+                  0,
+                  10,
+                  20,
+                  50,
+                  60
+                ],
+                "range": [
+                  0,
+                  15
+                ]
+              }
+            },
+            {
+              "concept_title": "Making Class Marks Representative of Concentrated Observations",
+              "diagram_title": "Midpoint Matters",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Concentrated Data Range: 20-50\"] --> B(\"Class Mark: 35\")\nA --> C(\"Representative of 20-50\")\nA --> D(\"Unequal Width Helps\")\nE[\"Sparse Data Range: 50-60\"] --> F(\"Class Mark: 55\")\nE --> G(\"Representative of 50-60\")",
+              "what_to_explain": "When data is concentrated, like between 20 and 50, the class mark (35) represents that whole group well. Using unequal intervals ensures our class marks accurately reflect where most data points lie. If a class is 100-150, is its class mark closer to 100 or 150?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this flowchart after introducing unequal intervals.",
+              "easy_analogy": "It's like choosing a central meeting point for a group spread across a neighbourhood – you pick a spot that's reasonably close for most people."
+            },
+            {
+              "concept_title": "Univariate vs Bivariate Frequency Distribution",
+              "diagram_title": "One Variable vs Two Variables",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Univariate Table | Bivariate Table\n-----------------|----------------\nMarks | Frequency | Marks | Income\n10-20 | 5         | 10-20 | Low: 2\n20-30 | 8         |       | Medium: 3\n      |           | 20-30 | Low: 1\n      |           |       | Medium: 6",
+              "what_to_explain": "A univariate table shows frequency for just ONE variable, like marks. A bivariate table shows frequencies for TWO variables together, like marks AND income, helping us see if they are related. If we see 2 students in the '10-20 Marks, Low Income' cell, what does that mean?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present this table to contrast the two types.",
+              "easy_analogy": "Univariate is like a list of students and their heights. Bivariate is like a list showing each student's height AND weight."
+            },
+            {
+              "concept_title": "Reading Cell, Row, and Column Frequencies",
+              "diagram_title": "Decoding a Bivariate Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Bivariate Frequency Table",
+              "what_to_make": "Income Level | Marks 0-20 | Marks 20-40 | Marks 40-60 | Row Total\n-------------|------------|-------------|-------------|----------\nLow          | 5          | 3           | 2           | 10\nMedium       | 2          | 6           | 4           | 12\nHigh         | 1          | 2           | 5           | 8\nColumn Total | 8          | 11          | 11          | 30",
+              "what_to_explain": "This table shows income vs marks. The 'cell' value (e.g., 6) is for Medium Income AND 20-40 Marks. The 'row total' (12) is for ALL Medium Income people. The 'column total' (11) is for ALL people scoring 20-40 marks. What is the total frequency for High Income OR 40-60 Marks?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display the table and point to different parts as you explain.",
+              "easy_analogy": "Like reading a train timetable: a specific train (cell) on a specific day (row) at a specific time (column)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

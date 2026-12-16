@@ -1,0 +1,513 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "Respiration in Plants",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo112.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-04",
+          "2027-02-05",
+          "2027-02-06"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Glycolysis (EMP Pathway — 10 Steps in Cytoplasm)",
+          "Alcoholic & Lactic Acid Fermentation (< 7% Energy Release)",
+          "TCA / Krebs’ Cycle & Mitochondrial ETS (Complexes I–V)",
+          "Respiratory Balance Sheet (Net 38 ATP Theoretical Gain)",
+          "Amphibolic Pathway & Respiratory Quotient (RQ)"
+        ],
+        "summary_60s": [
+          "Cellular respiration oxidises C–C bonds of respiratory substrates (mainly carbohydrates; also fats, proteins, organic acids) to trap energy as ATP: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy.",
+          "Glycolysis (EMP pathway, cytoplasm, common to both aerobic and anaerobic organisms): 1 Glucose (6C) → 2 Pyruvic acid (3C), consuming 2 ATP and producing 4 ATP + 2 NADH + H⁺ (net direct gain = 2 ATP + 2 NADH + H⁺).",
+          "Fermentation (anaerobic, cytoplasm): Alcoholic fermentation (yeast: pyruvic acid → ethanol + CO₂ via pyruvate decarboxylase & alcohol dehydrogenase) and Lactic acid fermentation (muscles/bacteria: pyruvic acid → lactic acid via lactate dehydrogenase); releases < 7% of glucose energy with net 2 ATP.",
+          "Aerobic Respiration (Mitochondria): Link reaction (2 Pyruvate → 2 Acetyl-CoA + 2CO₂ + 2NADH) + Krebs’ Cycle (matrix: 2 Acetyl-CoA → 4CO₂ + 6NADH + 2FADH₂ + 2GTP/ATP) + ETS (inner membrane Complexes I–IV + Complex V ATP synthase; O₂ is terminal electron acceptor reduced to H₂O).",
+          "Theoretical Respiratory Balance Sheet: 1 NADH = 3 ATP, 1 FADH₂ = 2 ATP → 2 (Glycolysis) + 6 (Glycolysis NADH) + 6 (Link NADH) + 18 (Krebs NADH) + 4 (Krebs FADH₂) + 2 (Krebs GTP) = 38 ATP per glucose.",
+          "Respiratory pathway is AMPHIBOLIC (both catabolic breakdown and anabolic synthesis of fatty acids/amino acids). Respiratory Quotient RQ = (Volume of CO₂ evolved) ÷ (Volume of O₂ consumed): Carbohydrates = 1.0, Fats (tripalmitin) = 0.7, Proteins ≈ 0.9, Organic acids > 1.0, Anaerobic = ∞."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Calculate the Respiratory Quotient (RQ) for complete oxidation of tripalmitin (fat): 2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + Energy.",
+            "answer": "RQ = 102 CO₂ ÷ 145 O₂ = 0.70 (0.7).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula CO₂ evolved ÷ O₂ consumed",
+              "0.5m 102 ÷ 145 = 0.7"
+            ]
+          },
+          {
+            "question": "Name the five enzyme complexes of the mitochondrial Electron Transport System (ETS) and identify the terminal electron acceptor.",
+            "answer": "Complex I (NADH dehydrogenase), Complex II (Succinate dehydrogenase), Complex III (Cytochrome bc₁), Complex IV (Cytochrome c oxidase), and Complex V (ATP synthase); Oxygen (O₂) is the terminal electron acceptor.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Complexes I–V",
+              "0.5m Oxygen (O₂) as terminal acceptor"
+            ]
+          },
+          {
+            "question": "Why is the respiratory pathway considered an ‘amphibolic pathway’ rather than purely catabolic?",
+            "answer": "Because respiratory intermediates (such as acetyl-CoA, α-ketoglutarate, and DHAP) are both broken down (catabolism) and withdrawn to synthesise fatty acids, amino acids, and glycerol (anabolism).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m catabolism + anabolism",
+              "0.5m specific intermediate example (e.g., acetyl-CoA)"
+            ]
+          },
+          {
+            "question": "What percentage of the energy in glucose is released during lactic acid or alcoholic fermentation?",
+            "answer": "Less than 7 per cent (and not all of it is trapped as high-energy bonds of ATP; yeast poisons itself when alcohol concentration reaches about 13%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m less than 7%"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Respiration in Plants))\n    Gaseous Exchange and Glycolysis\n      Stomata and Lenticels\n      EMP Pathway 10 Steps\n      Fermentation Alcoholic and Lactic\n    Aerobic Respiration\n      Link Reaction Acetyl CoA\n      Krebs Cycle Matrix\n      ETS Inner Membrane\n      Chemiosmosis Complex V\n    Energetics and Integration\n      Balance Sheet 38 ATP\n      Amphibolic Pathways\n      Respiratory Quotient RQ"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "12.1 Do Plants Breathe?, 12.2 Glycolysis & 12.3 Fermentation",
+          "description": "Plants exchange respiratory gases through stomata and lenticels without specialised breathing organs. Glycolysis splits glucose into two pyruvate molecules in the cytoplasm without oxygen, after which anaerobic cells regenerate NAD⁺ via alcoholic or lactic acid fermentation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Gaseous Exchange in Plants (Stomata & Lenticels) & Stepwise Energy Release",
+            "Glycolysis (EMP Pathway: Embden, Meyerhof, Parnas) — ATP Investment & Payoff Steps",
+            "Alcoholic Fermentation vs Lactic Acid Fermentation",
+            "Net ATP Gain and Low Energy Efficiency (< 7%) of Fermentation"
+          ],
+          "subtopics": [
+            "12.1 Do Plants Breathe?",
+            "12.2 Glycolysis",
+            "12.3 Fermentation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Glycolysis (EMP Pathway)",
+              "definition": "The ten-step anaerobic enzymatic pathway occurring in the cytoplasm of all living organisms that partially oxidises one molecule of glucose (6C) into two molecules of pyruvic acid (3C).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking CO₂ is evolved during glycolysis or lactic acid fermentation—ZERO CO₂ is evolved in glycolysis and lactic acid fermentation; CO₂ is evolved in alcoholic fermentation (by pyruvate decarboxylase)!",
+            "Forgetting that 2 ATP are consumed in glycolysis (hexokinase and phosphofructokinase steps) before 4 ATP are produced, leaving a net direct gain of 2 ATP."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 12 Q.1(a),(c), Q.3 & Q.7(b)",
+              "problem": "Give the schematic sequence of Glycolysis (EMP pathway) indicating ATP consumption, ATP synthesis, and NADH formation, and contrast Alcoholic vs Lactic Acid Fermentation.",
+              "given": "1 molecule of Glucose (6C) in cytoplasm.",
+              "formula": "Glucose + 2ATP + 2NAD⁺ + 4ADP + 2Pᵢ → 2 Pyruvic acid + 2ADP + 2NADH + 2H⁺ + 4ATP",
+              "substitution": "Investment: Glucose → Glucose-6-P (−1 ATP) → Fructose-6-P → Fructose-1,6-bisphosphate (−1 ATP). Cleavage: 2 × Triose phosphate (PGAL 3C). Payoff (× 2): 2 PGAL → 2 × 1,3-bisphosphoglycerate (+2 NADH + H⁺) → 2 × 3-PGA (+2 ATP) → 2 × 2-PGA → 2 × PEP → 2 × Pyruvic acid (+2 ATP).",
+              "calculation": "Direct ATP produced = 4 ATP; ATP consumed = 2 ATP; Net direct ATP = 2 ATP + 2 NADH + H⁺. In fermentation, those 2 NADH + H⁺ are re-oxidised to NAD⁺ while reducing pyruvate to ethanol + CO₂ (yeast) or lactic acid (muscles), leaving net gain = 2 ATP.",
+              "finalAnswer": "Glycolysis yields 2 Pyruvate + 2 net ATP + 2 NADH + H⁺; Fermentation yields 2 net ATP with CO₂ evolved only in alcoholic fermentation.",
+              "unit": "ATP / NADH molecules",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 12.1 10-step Glycolysis pathway showing −2 ATP, +2 NADH + H⁺, and +4 ATP, branching into Ethanol + CO₂ and Lactic Acid."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List three reasons why plants can get along without respiratory organs like animals.",
+            "Name the two enzymes involved in alcoholic fermentation in yeast.",
+            "At what alcohol concentration do yeasts poison themselves to death (~13%)?",
+            "Name the enzyme that converts glucose to glucose-6-phosphate in step 1 of glycolysis."
+          ],
+          "success_criteria": "Student traces all 10 steps of glycolysis and contrasts alcoholic and lactic acid fermentation.",
+          "easy_intuition": {
+            "everyday_hook": "When you burn wood in a campfire, energy bursts out all at once as uncontrolled fire and smoke. Plants burn glucose like controlled micro-inverters in a solar battery setup, releasing tiny packets of energy step-by-step so the cell doesn't burn up!",
+            "simple_rule_of_thumb": "Glycolysis breaks 6-Carbon Glucose into two 3-Carbon Pyruvates in the cytoplasm, yielding a quick 2 ATP profit without needing any oxygen.",
+            "board_flow": "Step 1 Visual: Leaf Stomata vs Cytoplasm Glycolysis Split -> Step 2 Core Rule: 1 Glucose → 2 Pyruvate + 2 ATP + 2 NADH -> Step 3 Example Check: Yeast fermentation vs Muscle Lactic Cramps."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gaseous Exchange in Plants (Stomata & Lenticels) & Stepwise Energy Release",
+              "diagram_title": "Stomatal/Lenticel Gas Pathways & Controlled Multi-Step Energy Trapping",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector_illustration",
+              "what_to_make": "A vivid split illustration showing a cross-section of a green leaf stomatal pore and bark lenticel on the left with blue O2 entering and red CO2 exiting. On the right, a staircase diagram showing step-by-step oxidation of glucose dropping energy into small ATP buckets versus a giant single explosion combustion flame.",
+              "what_to_explain": "Notice how plants diffuse gases directly through stomata and lenticels without lungs. On the right staircase, watch how energy is trapped gradually into ATP instead of bursting into heat; why is stepwise release safer for the cell?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of module to explain why plants lack breathing organs and how energy release is controlled.",
+              "easy_analogy": "Like releasing water from a dam through small hydro-turbines bit by bit to generate electricity instead of blowing up the dam all at once."
+            },
+            {
+              "concept_title": "Glycolysis (EMP Pathway: Embden, Meyerhof, Parnas) — ATP Investment & Payoff Steps",
+              "diagram_title": "EMP Glycolysis Pathway: Investment vs Payoff Phases",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Glucose_6C\n    Glucose_6C --> Fructose16BP_6C: Consumes 2 ATP (Investment Phase)\n    Fructose16BP_6C --> PGAL_3C: Cleavage into 2x Triose Phosphate\n    PGAL_3C --> BPGA_3C: 2 NADH produced\n    BPGA_3C --> PyruvicAcid_3C: 4 ATP produced (Payoff Phase)\n    PyruvicAcid_3C --> [*]: Net Gain = 2 ATP + 2 NADH",
+              "what_to_explain": "Observe the two distinct halves of Glycolysis in the cytoplasm. The top red section shows where 2 ATPs are invested to phosphorylate hexose, while the lower green section generates 4 ATPs and 2 NADHs; what is our net direct ATP profit?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while walking students through the 10 enzymatic reactions of Glycolysis.",
+              "easy_analogy": "Like spending ₹20 to buy raw tea leaves and sugar, then selling brewed chai cups for ₹40, making a net ₹20 cash profit."
+            },
+            {
+              "concept_title": "Alcoholic Fermentation vs Lactic Acid Fermentation",
+              "diagram_title": "Comparison of Anaerobic Fermentation Pathways",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparative_table",
+              "what_to_make": "Feature | Alcoholic Fermentation | Lactic Acid Fermentation\nPrimary Organism/Site | Yeast, Anaerobic Microbes | Human Skeleton Muscle (strenuous exercise), Lactobacilli\nEnd Products | Ethanol (2C) + CO₂ | Lactic Acid (3C) (No CO₂)\nKey Enzymes | Pyruvate Decarboxylase & Alcohol Dehydrogenase | Lactate Dehydrogenase\nNADH Oxidation | Re-oxidised to NAD⁺ | Re-oxidised to NAD⁺\nHazard Threshold | Yeast dies at 13% alcohol Concentration | Causes muscle fatigue and cramps",
+              "what_to_explain": "Compare the end products in both columns. Notice that Yeast produces carbon dioxide gas bubbles alongside ethanol, whereas muscle cells form lactic acid without any gas release; why does muscle fermentation produce no CO2?",
+              "timing_and_cue": "Step 3 (Comparison): Display after completing glycolysis to show how cells recycle NAD+ when oxygen is absent.",
+              "easy_analogy": "Dosa batter rising due to yeast CO2 bubbles versus muscle cramps after running a 400m sprint."
+            },
+            {
+              "concept_title": "Net ATP Gain and Low Energy Efficiency (< 7%) of Fermentation",
+              "diagram_title": "Energy Efficiency Comparison: Fermentation vs Total Potential Energy",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing percentage energy extracted from glucose during anaerobic fermentation versus complete aerobic respiration.",
+              "what_to_explain": "Look at the height of the fermentation bar showing less than 7 percent of glucose energy trapped as ATP. Most potential energy remains locked inside ethanol or lactic acid; how much energy is wasted as heat in anaerobic conditions?",
+              "timing_and_cue": "Step 4 (Summary Check): Display at the end of module 1 to contrast low anaerobic yield with high aerobic yield.",
+              "easy_analogy": "Like burning fuel in an inefficient old auto-rickshaw engine that converts only 7% of petrol into movement while wasting the rest as heat.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      7
+                    ]
+                  },
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      100
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      38
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "12.4 Aerobic Respiration: Tricarboxylic Acid (TCA) Cycle & Electron Transport System (ETS)",
+          "description": "In aerobic eukaryotes, pyruvate enters the mitochondrial matrix, undergoes oxidative decarboxylation to acetyl-CoA, and completes oxidation in the Krebs’ cycle. NADH and FADH₂ then pass electrons along inner-membrane ETS complexes to oxygen, driving oxidative phosphorylation.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Oxidative Decarboxylation of Pyruvate (Pyruvate Dehydrogenase, Mg²⁺)",
+            "TCA / Krebs’ Cycle (Citrate Synthase, 2 Decarboxylations, 3 NADH, 1 FADH₂, 1 GTP per Acetyl-CoA)",
+            "ETS Complexes I–IV & Mobile Carriers (Ubiquinone & Cytochrome c)",
+            "Oxidative Phosphorylation via Complex V (F₀–F₁ ATP Synthase; 4H⁺ per ATP)"
+          ],
+          "subtopics": [
+            "12.4.1 Tricarboxylic Acid Cycle",
+            "12.4.2 Electron Transport System (ETS) and Oxidative Phosphorylation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Oxidative Phosphorylation",
+              "definition": "The synthesis of ATP from ADP and inorganic phosphate driven by energy released during oxidation-reduction reactions of the mitochondrial electron transport system with O₂ as final electron acceptor.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing photophosphorylation (light energy drives proton gradient in chloroplasts) with oxidative phosphorylation (oxidation-reduction energy drives proton gradient in mitochondria).",
+            "Thinking Succinate Dehydrogenase (Complex II) floats free in the mitochondrial matrix—unlike all other Krebs’ cycle enzymes in the matrix, Complex II is embedded in the INNER MITOCHONDRIAL MEMBRANE!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 12 Q.4, Q.5, Q.6 & Q.11",
+              "problem": "Trace the complete Krebs’ cycle (per Acetyl-CoA) and explain how electrons flow through ETS Complexes I–IV to power Complex V (F₀–F₁ ATP synthase).",
+              "given": "2 Pyruvic acid entering mitochondria from 1 Glucose.",
+              "formula": "Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H₂O + ADP + Pᵢ → 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP",
+              "substitution": "Krebs’ sequence: Acetyl-CoA (2C) + OAA (4C) → Citric acid (6C, citrate synthase) → Isocitrate (6C) → α-ketoglutaric acid (5C, −CO₂, +NADH) → Succinyl-CoA (4C, −CO₂, +NADH) → Succinic acid (4C, +GTP/ATP) → Fumaric acid (4C, +FADH₂) → Malic acid (4C) → OAA (4C, +NADH).",
+              "calculation": "ETS Electron Flow: NADH → Complex I (FMN, Fe-S) → Ubiquinone (UQ) → Complex III (Cyt bc₁) → Cytochrome c → Complex IV (Cyt a, a₃, 2 Cu centres) → ½O₂ + 2H⁺ → H₂O. FADH₂ enters at Complex II → UQ → Complex III → Cyt c → Complex IV → O₂. Every 4H⁺ passing through F₀ channel yields 1 ATP at F₁ headpiece.",
+              "finalAnswer": "Each pyruvate yields 3CO₂ + 4NADH + 1FADH₂ + 1ATP; ETS transfers electrons to O₂ while pumping protons that power F₀–F₁ ATP synthase.",
+              "unit": "Coenzymes / H⁺ / ATP",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 12.3 Citric Acid Cycle and Fig. 12.4 Mitochondrial ETS Complexes I–V across the inner mitochondrial membrane."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which mobile electron carrier protein is attached to the outer surface of the inner mitochondrial membrane (Cytochrome c)?",
+            "How many protons (H⁺) pass through F₀ from the intermembrane space to the matrix for each ATP synthesised (4H⁺)?",
+            "Name the two copper-containing cytochromes in Complex IV.",
+            "Why does FADH₂ yield 2 ATP whereas NADH yields 3 ATP?"
+          ],
+          "success_criteria": "Student outlines the Krebs’ cycle and traces electron and proton transport across ETS Complexes I–V.",
+          "easy_intuition": {
+            "everyday_hook": "Think of pyruvate as raw sugarcane coming from the farm (cytoplasm) into the processing mill (mitochondria). Inside the mill, it gets chopped, stripped of carbon gas, attached to a high-energy key (Coenzyme A), and fed into a spinning power-wheel!",
+            "simple_rule_of_thumb": "Pyruvate link reaction produces Acetyl-CoA, which spins the Krebs cycle to produce NADH, FADH2, and GTP; ETS then converts those electron carriers into massive ATP output.",
+            "board_flow": "Step 1 Visual: Pyruvate Entry into Mitochondrial Matrix -> Step 2 Core Rule: Krebs Cycle Wheel (Citrate → OAA) -> Step 3 Example Check: ETS proton pumping across inner membrane."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Oxidative Decarboxylation of Pyruvate (Pyruvate Dehydrogenase, Mg²⁺)",
+              "diagram_title": "The Link Reaction: Pyruvate to Acetyl-CoA Gateway",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    participant Cytoplasm as Cytoplasm (Pyruvate 3C)\n    participant Matrix as Mitochondrial Matrix\n    participant Enzyme as Pyruvate Dehydrogenase (Mg²⁺)\n    participant Products as Acetyl-CoA (2C) + CO₂ + NADH\n    Cytoplasm->>Matrix: Pyruvate enters via transport protein\n    Matrix->>Enzyme: Combines with CoA-SH + NAD⁺\n    Enzyme->>Products: Yields Acetyl-CoA + CO₂ + NADH + H⁺",
+              "what_to_explain": "Follow the arrow carrying 3-carbon pyruvate into the mitochondrial matrix. Pyruvate dehydrogenase trims off one carbon as CO2 and attaches Coenzyme A; how many NADH molecules are formed per glucose molecule during this gateway step?",
+              "timing_and_cue": "Step 1 (Gateway): Display right as pyruvate transitions from cytoplasm into the matrix.",
+              "easy_analogy": "Exchanging a 2000-rupee note at a metro kiosk into a token and small change before entering the subway turnstile."
+            },
+            {
+              "concept_title": "TCA / Krebs’ Cycle (Citrate Synthase, 2 Decarboxylations, 3 NADH, 1 FADH₂, 1 GTP per Acetyl-CoA)",
+              "diagram_title": "TCA / Krebs Cycle Rotary Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Oxaloacetate_4C\n    Oxaloacetate_4C --> Citrate_6C: Acetyl-CoA (2C) + Citrate Synthase\n    Citrate_6C --> Alpha_Ketoglutarate_5C: CO₂ + NADH released\n    Alpha_Ketoglutarate_5C --> Succinyl_CoA_4C: CO₂ + NADH released\n    Succinyl_CoA_4C --> Succinate_4C: GTP (ATP) formed\n    Succinate_4C --> Fumarate_4C: FADH₂ formed\n    Fumarate_4C --> Oxaloacetate_4C: NADH formed",
+              "what_to_explain": "Track the 6-carbon citrate going full circle back to 4-carbon oxaloacetate. Count the two points where CO2 drops off and the key nodes where 3 NADH, 1 FADH2, and 1 GTP are synthesized; why is Krebs called a cyclic pathway?",
+              "timing_and_cue": "Step 2 (Core Mechanism): Use while walking through the matrix cycle steps in detail.",
+              "easy_analogy": "A giant Ferris wheel at an Indian mela that loads Acetyl-CoA passengers at the top and drops off CO2 and filled NADH battery packs with every turn."
+            },
+            {
+              "concept_title": "ETS Complexes I–IV & Mobile Carriers (Ubiquinone & Cytochrome c)",
+              "diagram_title": "Electron Transport System (ETS) in Inner Mitochondrial Membrane",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector_illustration",
+              "what_to_make": "A detailed cross-sectional diagram of the inner mitochondrial membrane showing Complex I (NADH dehydrogenase), Complex II (Succinate dehydrogenase), Ubiquinone (UQ) in lipid bilayer, Complex III (Cytochrome bc1), Cytochrome c on outer surface, and Complex IV (Cytochrome c oxidase) passing electrons to oxygen forming water while protons (H+) are pumped into intermembrane space.",
+              "what_to_explain": "Trace the path of high-energy electrons flowing from Complex I and II through Ubiquinone and Cytochrome c to Complex IV. Notice how proton pumps push H+ ions into the intermembrane space; who acts as the final terminal electron acceptor?",
+              "timing_and_cue": "Step 3 (ETS Cascade): Display while explaining electron transfers and creation of the proton gradient.",
+              "easy_analogy": "A bucket-brigade water line passing water buckets down a row of firefighters, using the movement energy to pump water up into an overhead tank."
+            },
+            {
+              "concept_title": "Oxidative Phosphorylation via Complex V (F₀–F₁ ATP Synthase; 4H⁺ per ATP)",
+              "diagram_title": "Chemiosmotic ATP Synthesis via Complex V Rotor",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector_illustration",
+              "what_to_make": "High-detail vector visual of Complex V embedded in inner mitochondrial membrane: F0 channel spanning lipid bilayer, F1 headpiece in matrix, showing 4 H+ ions rushing down concentration gradient from intermembrane space to matrix through F0, rotating the stalk and converting ADP + Pi into ATP at F1.",
+              "what_to_explain": "Observe how accumulated H+ protons in the intermembrane space rush through the F0 channel back into the matrix. This movement rotates the F1 headpiece, joining ADP and phosphate to synthesize ATP; how many protons must pass to synthesize 1 ATP?",
+              "timing_and_cue": "Step 4 (Chemiosmosis): Render to demonstrate how proton-motive force turns into chemical ATP bond energy.",
+              "easy_analogy": "Water stored high up in an overhead water tank rushing down through a turbine to turn a generator shaft and generate electrical power."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "12.5 Respiratory Balance Sheet, 12.6 Amphibolic Pathway & 12.7 Respiratory Quotient",
+          "description": "Summing ATP from glycolysis, link reaction, and Krebs’ cycle yields a theoretical maximum of 38 ATP per glucose under ideal sequential assumptions. In living cells, respiration operates as an amphibolic hub whose CO₂-to-O₂ ratio (RQ) diagnoses the substrate being oxidised.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Step-by-Step ATP Accounting (38 ATP Total) & Four Theoretical Assumptions",
+            "Amphibolic Nature of Respiration (Fig. 12.6 Interconnections with Fats & Proteins)",
+            "Respiratory Quotient (RQ) Formula & Values Across Substrates"
+          ],
+          "subtopics": [
+            "12.5 The Respiratory Balance Sheet",
+            "12.6 Amphibolic Pathway",
+            "12.7 Respiratory Quotient"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Respiratory Quotient (RQ)",
+              "definition": "The ratio of the volume of CO₂ evolved to the volume of O₂ consumed during respiration: RQ = (Volume of CO₂ evolved) ÷ (Volume of O₂ consumed).",
+              "si_units": "Unit-free ratio"
+            },
+            {
+              "concept": "Amphibolic Pathway",
+              "definition": "A metabolic pathway that participates in both breakdown (catabolism) and synthesis (anabolism) of biomolecules, such as the respiratory pathway.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Treating the 38 ATP figure as a rigid physiological constant in living cells—NCERT emphasises that 38 ATP is a theoretical calculation assuming isolated sequential pathways without intermediate withdrawal.",
+            "Thinking pure proteins or pure fats are ever respired in isolation in living organisms—usually mixed substrates are oxidised."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 12 Q.8, Q.9 & Q.10 (ATP Balance Sheet & RQ Calculations)",
+              "problem": "Q.8: Show the complete arithmetic breakdown of 38 ATP per glucose and list the 4 theoretical assumptions. Q.10: Calculate RQ for (a) Glucose (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O) and (b) Tripalmitin (2C₅₁H₉₈O₆ + 145O₂ → 102CO₂ + 98H₂O).",
+              "given": "1 NADH → 3 ATP; 1 FADH₂ → 2 ATP.",
+              "formula": "Net ATP = Direct Substrate-Level ATP + (NADH × 3) + (FADH₂ × 2); RQ = V(CO₂) ÷ V(O₂)",
+              "substitution": "Glycolysis: 2 ATP + 2 NADH (6 ATP) = 8 ATP. Link Reaction: 2 NADH (6 ATP) = 6 ATP. Krebs’ Cycle: 2 GTP/ATP + 6 NADH (18 ATP) + 2 FADH₂ (4 ATP) = 24 ATP.",
+              "calculation": "Total ATP = 8 + 6 + 24 = 38 ATP (or 36 ATP if cytosolic NADH uses glycerol-phosphate shuttle). RQ(Glucose) = 6 ÷ 6 = 1.0; RQ(Tripalmitin) = 102 ÷ 145 = 0.703 ≈ 0.7.",
+              "finalAnswer": "Net theoretical yield = 38 ATP; RQ(Carbohydrates) = 1.0, RQ(Tripalmitin fat) = 0.7.",
+              "unit": "ATP / ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Respiratory Balance Sheet table (Stage, Direct ATP, NADH, FADH₂, Total ATP = 38) and RQ values table."
+              }
+            }
+          ],
+          "concept_questions": [
+            "State the four assumptions required to calculate the net gain of 38 ATP per glucose.",
+            "How do fats and proteins enter the respiratory pathway in Fig. 12.6?",
+            "Why is the RQ of fats less than 1 (0.7)?",
+            "What is the RQ value for proteins (~0.9)?"
+          ],
+          "success_criteria": "Student tabulates the 38-ATP balance sheet, justifies the amphibolic concept, and computes RQ values.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running an international business where you receive foreign currency (NADH and FADH2) and local rupees (direct ATP). At the end of the day, you visit the bank counter (ETS) to convert all foreign notes into crisp 38 local ATP notes!",
+            "simple_rule_of_thumb": "Complete aerobic oxidation of 1 glucose theoretically yields 38 ATP, while RQ (CO2 evolved / O2 consumed) reveals whether the cell is burning carbs, fats, or proteins.",
+            "board_flow": "Step 1 Visual: 38 ATP Theoretical Ledger Table -> Step 2 Core Rule: Respiration is Amphibolic (Breakdown + Synthesis) -> Step 3 Example Check: RQ Calculation for Tripalmitin vs Glucose."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Step-by-Step ATP Accounting (38 ATP Total) & Four Theoretical Assumptions",
+              "diagram_title": "Comprehensive Theoretical Respiratory ATP Balance Sheet",
+              "preferred_tool": "draw_table",
+              "diagram_type": "accounting_table",
+              "what_to_make": "Respiration Stage | Direct Substrate ATP/GTP | NADH Produced | FADH₂ Produced | Net ATP Equivalent (1 NADH=3 ATP, 1 FADH₂=2 ATP)\nGlycolysis (Cytoplasm) | 2 ATP | 2 NADH | 0 | 8 ATP (or 6 depending on shuttle)\nLink Reaction (Matrix) | 0 | 2 NADH | 0 | 6 ATP\nKrebs Cycle (Matrix) | 2 GTP (=2 ATP) | 6 NADH | 2 FADH₂ | 24 ATP\nTotal Theoretical Maximum | 4 ATP | 10 NADH | 2 FADH₂ | 38 ATP Net Profit",
+              "what_to_explain": "Examine this ledger row by row. Notice how the bulk of ATP (34 out of 38) comes indirectly from oxidative phosphorylation of NADH and FADH2 in ETS; what four theoretical assumptions make this 38 ATP figure ideal rather than real?",
+              "timing_and_cue": "Step 1 (Accounting): Display at start of Module 3 to consolidate total cellular energy yield.",
+              "easy_analogy": "A passbook balance sheet summing cash deposits, online UPI credits, and cheque clearances into total bank balance."
+            },
+            {
+              "concept_title": "Amphibolic Nature of Respiration (Fig. 12.6 Interconnections with Fats & Proteins)",
+              "diagram_title": "Interconnected Amphibolic Respiratory Hub (Catabolism & Anabolism)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Amphibolic Central Hub))\n    Carbohydrates\n      Glucose\n      Glucose 6-Phosphate\n      PGAL\n    Fats and Lipids\n      Glycerol enters at PGAL\n      Fatty Acids enter at Acetyl CoA\n    Proteins\n      Amino Acids enter at Pyruvate\n      Amino Acids enter at Acetyl CoA\n      Amino Acids enter at Krebs Intermediates",
+              "what_to_explain": "Observe how respiration is not just a breakdown pathway (catabolic). When the cell needs to synthesize fats or proteins, intermediates like Acetyl-CoA or Oxaloacetate are withdrawn from this central hub; why is respiration called amphibolic instead of purely catabolic?",
+              "timing_and_cue": "Step 2 (Integration): Display to shift student understanding from simple breakdown to dual biosynthetic hub.",
+              "easy_analogy": "A major railway junction station where trains not only unload incoming goods (catabolism) but also load new freight for outward shipment (anabolism)."
+            },
+            {
+              "concept_title": "Respiratory Quotient (RQ) Formula & Values Across Substrates",
+              "diagram_title": "Respiratory Quotient (RQ) Values for Organic Substrates",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart illustrating RQ ratio values (Volume CO2 evolved / Volume O2 consumed) for Carbohydrates (1.0), Proteins (0.9), Fats/Tripalmitin (0.7), and Organic Acids (1.33).",
+              "what_to_explain": "Compare the RQ values across substrates. Carbohydrates equal 1.0 because equal volumes of CO2 and O2 are exchanged, whereas fats like tripalmitin require more O2 for oxidation, dropping RQ to 0.7; what substrate is being oxidized if RQ is measured at 0.9?",
+              "timing_and_cue": "Step 3 (Diagnostic Tool): Present as the final diagnostic metric for metabolic substrate utilization.",
+              "easy_analogy": "A mileage calculator comparing kilometres driven per litre of petrol versus diesel versus CNG.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  2
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      2,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      0.7
+                    ]
+                  },
+                  {
+                    "from": [
+                      3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      0.9
+                    ]
+                  },
+                  {
+                    "from": [
+                      4,
+                      0
+                    ],
+                    "to": [
+                      4,
+                      1.33
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

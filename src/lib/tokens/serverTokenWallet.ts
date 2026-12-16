@@ -2,7 +2,11 @@ import 'server-only'
 
 import { createAdminClient } from '@/utils/supabase/admin'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
-import { invalidateUserProfileCache } from '@/lib/cache/dataCache'
+import {
+  invalidateUserProfileCache,
+  invalidateUserWalletCache,
+  tokenWalletCacheStore,
+} from '@/lib/cache/dataCache'
 
 export interface TokenTransactionRecord {
   id: string
@@ -47,48 +51,50 @@ export async function ensureAndGetUserWallet(user: {
     }
   }
 
-  const entitlement = await getWaitlistEntitlementForEmail(email)
-  const hasCrashCourse = Boolean(entitlement.hasCrashCourse)
-  const admin = createAdminClient()
+  return tokenWalletCacheStore.getOrSet(`wallet_${user.id}_${email}`, async () => {
+    const entitlement = await getWaitlistEntitlementForEmail(email)
+    const hasCrashCourse = Boolean(entitlement.hasCrashCourse)
+    const admin = createAdminClient()
 
-  const { data: rpcData, error: rpcErr } = await admin.rpc('ensure_crash_course_free_tokens', {
-    p_user_id: user.id,
-    p_email: email,
-    p_grant_crash_bonus: hasCrashCourse,
+    const { data: rpcData, error: rpcErr } = await admin.rpc('ensure_crash_course_free_tokens', {
+      p_user_id: user.id,
+      p_email: email,
+      p_grant_crash_bonus: hasCrashCourse,
+    })
+
+    if (rpcErr) {
+      console.warn('[TokenWallet] ensure_crash_course_free_tokens error:', rpcErr.message)
+    }
+
+    const grantedCrashBonus = Boolean(rpcData?.granted_crash_bonus)
+    if (grantedCrashBonus) {
+      invalidateUserProfileCache(user.id)
+    }
+
+    const { data: txRows } = await admin
+      .from('waitlist_token_transactions')
+      .select('id, transaction_type, token_delta, metadata, created_at')
+      .eq('email', email)
+      .order('created_at', { ascending: false })
+      .limit(15)
+
+    const transactions: TokenTransactionRecord[] = Array.isArray(txRows)
+      ? txRows.map((row: any) => ({
+          id: String(row.id),
+          transaction_type: row.transaction_type,
+          token_delta: Number(row.token_delta || 0),
+          metadata: (row.metadata && typeof row.metadata === 'object' ? row.metadata : {}) as Record<string, any>,
+          created_at: String(row.created_at),
+        }))
+      : []
+
+    return {
+      balance: Number(rpcData?.balance ?? 0),
+      crashBonusGranted: grantedCrashBonus,
+      hasCrashCourse,
+      transactions,
+    }
   })
-
-  if (rpcErr) {
-    console.warn('[TokenWallet] ensure_crash_course_free_tokens error:', rpcErr.message)
-  }
-
-  const grantedCrashBonus = Boolean(rpcData?.granted_crash_bonus)
-  if (grantedCrashBonus) {
-    invalidateUserProfileCache(user.id)
-  }
-
-  const { data: txRows } = await admin
-    .from('waitlist_token_transactions')
-    .select('id, transaction_type, token_delta, metadata, created_at')
-    .eq('email', email)
-    .order('created_at', { ascending: false })
-    .limit(15)
-
-  const transactions: TokenTransactionRecord[] = Array.isArray(txRows)
-    ? txRows.map((row: any) => ({
-        id: String(row.id),
-        transaction_type: row.transaction_type,
-        token_delta: Number(row.token_delta || 0),
-        metadata: (row.metadata && typeof row.metadata === 'object' ? row.metadata : {}) as Record<string, any>,
-        created_at: String(row.created_at),
-      }))
-    : []
-
-  return {
-    balance: Number(rpcData?.balance ?? 0),
-    crashBonusGranted: grantedCrashBonus,
-    hasCrashCourse,
-    transactions,
-  }
 }
 
 /**
@@ -150,6 +156,7 @@ export async function chargeUserTokens(opts: {
 
   if (rpcData?.ok) {
     invalidateUserProfileCache(opts.user.id)
+    invalidateUserWalletCache(opts.user.id, email)
     return {
       ok: true,
       balance: Number(rpcData.balance ?? 0),
@@ -260,6 +267,7 @@ export async function grantDailyStreakTokens(opts: {
     .eq('id', opts.userId)
 
   invalidateUserProfileCache(opts.userId)
+  invalidateUserWalletCache(opts.userId, email)
   return { granted: true, balance: nextBalance }
 }
 

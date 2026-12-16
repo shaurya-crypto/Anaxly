@@ -79,7 +79,8 @@
               "0.5m Balanced equation or exclusion of air/light"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Haloalkanes and Haloarenes))\n    Classification\n      sp³ C-X\n        1° 2° 3° Alcohols\n        Allylic Benzylic\n      sp² C-X\n        Vinylic Aryl\n    Preparation\n      Alcohols\n        SOCl₂ Darzen\n        HX PBr₃ PI₃\n      Hydrocarbons\n        Free Radical\n        Markovnikov\n      Halogen Exchange\n        Finkelstein\n        Swarts\n      Haloarenes\n        Electrophilic\n        Sandmeyer\n    Reactions Haloalkanes\n      Nucleophilic Substitution\n        SN2 Backside Walden\n        SN1 Carbocation Racemisation\n      Elimination\n        alc KOH Zaitsev\n      Metals\n        Grignard\n        Wurtz\n    Reactions Haloarenes\n      Inertness Reasons\n        Resonance sp² C\n        Phenyl Cation\n      Substitution\n        Nucleophilic o p NO₂\n        Electrophilic Halogenation\n        Wurtz Fittig Fittig\n    Polyhalogen Compounds\n      CHCl₃ Chloroform\n      CHI₃ Iodoform\n      Freons DDT"
       },
       "modules": [
         {
@@ -189,7 +190,86 @@
             "Write the chemical equation for Swarts reaction to prepare CH₃F from CH₃Br.",
             "Although haloalkanes are polar, why are they immiscible with water?"
           ],
-          "success_criteria": "Student writes IUPAC names, distinguishes allylic/benzylic/vinylic halides, and recalls Darzen's, Finkelstein, Swarts, and Sandmeyer preparations."
+          "success_criteria": "Student writes IUPAC names, distinguishes allylic/benzylic/vinylic halides, and recalls Darzen's, Finkelstein, Swarts, and Sandmeyer preparations.",
+          "easy_intuition": {
+            "everyday_hook": "Just like sorting items in a kirana store warehouse based on how easily accessible their shelves are, carbon atoms classify haloalkanes by how crowded their neighborhood is. Halogen exchange reactions work like exchanging old currency notes at the RBI counter for brand new ones without changing your total wealth.",
+            "simple_rule_of_thumb": "Darzen's method is king for pure alkyl chlorides because gaseous byproducts simply fly away, leaving zero purification headache.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classification: sp³ C–X (1°, 2°, 3°, allylic, benzylic) vs sp² C–X (vinylic, aryl); gem-dihalides vs vic-dihalides",
+              "diagram_title": "Taxonomy of Haloalkane and Haloarene Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((C-X Classification))\n    sp³ Carbon\n      Alkyl Halide\n        Primary 1°\n        Secondary 2°\n        Tertiary 3°\n      Allylic\n        C=C-C-X\n      Benzylic\n        Benzene-C-X\n    sp² Carbon\n      Vinylic\n        C=C-X\n      Aryl\n        Benzene ring X\n    Dihalides\n      Geminal\n        Same carbon\n      Vicinal\n        Adjacent carbons",
+              "what_to_explain": "Notice how sp³ carbon categories depend directly on the number of neighboring carbon atoms attached to the main halogen-bearing carbon. Can you identify why a benzylic halide resembles both an alkyl halide and an aromatic ring at the same time?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Classifying carbon types is like sorting apartments in a building by whether they are on the ground floor, corner plot, or penthouse suite."
+            },
+            {
+              "concept_title": "Preparation from alcohols (HX/ZnCl₂, PBr₃, PI₃, SOCl₂), hydrocarbons (free-radical halogenation, Markovnikov addition, Br₂/CCl₄ test), and halogen exchange (Finkelstein & Swarts)",
+              "diagram_title": "Preparation Routes for Alkyl Halides",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Alcohols R-OH\"] -->|SOCl₂ pyridine| B[\"R-Cl + SO₂↑ + HCl↑\"]\n  A -->|NaBr + H₂SO₄| C[\"R-Br\"]\n  A -->|Red P + I₂| D[\"R-I\"]\n  E[\"Hydrocarbons\"] -->|Markovnikov Addition| F[\"R-X\"]\n  G[\"Alkyl Chloride / Bromide\"] -->|NaI in Dry Acetone| H[\"Finkelstein R-I\"]\n  I[\"Alkyl Chloride / Bromide\"] -->|AgF or Hg₂F₂| J[\"Swarts R-F\"]",
+              "what_to_explain": "Trace how Darzen's method uses thionyl chloride to push gaseous SO₂ and HCl out of the vessel, leaving behind ultra-pure R-Cl. Why does Finkelstein reaction precipitate out NaCl in dry acetone to drive the equilibrium forward?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining synthesis pathways",
+              "easy_analogy": "Darzen's reaction is like baking bread where carbon dioxide escapes as gas, ensuring the loaf rises perfectly clean without residues."
+            },
+            {
+              "concept_title": "Preparation of haloarenes: electrophilic halogenation (Fe/FeCl₃ in dark) and Sandmeyer reaction (ArN₂⁺Cl⁻ + Cu₂X₂; KI for ArI)",
+              "diagram_title": "Aromatic Halide Synthesis Pathways",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_chemical_pathway",
+              "what_to_make": "A vibrant SVG vector diagram illustrating aniline converting to diazonium salt via NaNO₂ + HCl at 273-278K, followed by Sandmeyer reaction branches showing Cu₂Cl₂ yielding chlorobenzene, Cu₂Br₂ yielding bromobenzene, and KI yielding iodobenzene with N₂ gas evolving as upward arrows in green.",
+              "what_to_explain": "Observe how the unstable diazonium intermediate cleanly ejects nitrogen gas, acting as an exceptional launching pad for aryl halides. What drives the Sandmeyer reaction forward so reliably across different halogens?",
+              "timing_and_cue": "Step 2: Display during discussion of aromatic substitution synthesis",
+              "easy_analogy": "The Sandmeyer reaction acts like a high-speed railway switchboard where the diazonium engine gets routed onto different halogen tracks instantly."
+            },
+            {
+              "concept_title": "Boiling point trends: R–I > R–Br > R–Cl > R–F; decreases with branching; p-dichlorobenzene has higher melting point than o- and m-isomers due to tighter crystal packing",
+              "diagram_title": "Boiling Point and Symmetry Trends",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_plot",
+              "what_to_make": "Mathematical graph showing boiling point magnitude across alkyl halides and isomer branching effects.",
+              "what_to_explain": "Look at the upward curve showing how heavier halogen atoms increase van der Waals forces and boiling points. Why does symmetrical para-dichlorobenzene pack so tightly into crystals that it out-melts ortho and meta isomers?",
+              "timing_and_cue": "Step 3 (Example Check): Display physical property trend graph",
+              "easy_analogy": "Like packing rectangular books neatly into a carton versus throwing round footballs loosely.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      2
+                    ],
+                    "to": [
+                      4,
+                      8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Water insolubility despite polarity (cannot break water H-bonds or form strong new H-bonds)",
+              "diagram_title": "Intermolecular Forces in Haloalkane-Water Mixture",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "schematic_box",
+              "what_to_make": "A schematic block showing haloalkane molecules clustering together while water molecules maintain their tight hydrogen-bonded network, rejecting the polar alkyl halide due to unfavorable energy balance.",
+              "what_to_explain": "See how water's strong hydrogen bonding network refuses to let go of its own molecules to accommodate the haloalkane. Can you explain why polar bonds do not automatically guarantee water solubility?",
+              "timing_and_cue": "Step 3: Conclude physical properties module with solubility check",
+              "easy_analogy": "Haloalkanes in water act like oil droplets in a cup of chai; they are polar enough to touch but too stubborn to mix."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -328,7 +408,64 @@
             "Why does allylic chloride react much faster than n-propyl chloride in an SN1 reaction?",
             "How does the reaction of alkyl chloride with aqueous KOH differ from alcoholic KOH?"
           ],
-          "success_criteria": "Student predicts SN1/SN2 rates and stereochemical outcomes, resolves ambident nucleophile products, and solves multi-step haloalkane roadmaps."
+          "success_criteria": "Student predicts SN1/SN2 rates and stereochemical outcomes, resolves ambident nucleophile products, and solves multi-step haloalkane roadmaps.",
+          "easy_intuition": {
+            "everyday_hook": "An SN2 reaction is like a stealthy pickpocket executing a swift backside snatch in a crowded local train while moving forward. An SN1 reaction is like a dramatic two-step dance where the leader first lets go of their partner completely before anyone picks a new partner from either side.",
+            "simple_rule_of_thumb": "Crowded 3° carbons block SN2 completely via steric hindrance, but they love SN1 because their carbocation is heavily stabilized.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "SN2 mechanism: concerted backside attack, pentavalent transition state, 2nd order, Walden inversion, 1° > 2° > 3°",
+              "diagram_title": "SN2 Concerted Backside Attack Mechanism",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_reaction_mechanism",
+              "what_to_make": "An SVG vector illustration depicting a nucleophile (OH⁻) attacking an alkyl halide from the rear opposite to the leaving group (X⁻), passing through a dashed pentavalent carbon transition state with three umbrella-inverting alkyl groups.",
+              "what_to_explain": "Notice how the incoming nucleophile forces the umbrella-like hydrogen atoms to flip completely inside out, producing a classic Walden inversion. Why does a bulky tertiary carbon completely shut down this backside path?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render before mechanisms to establish spatial attack geometry",
+              "easy_analogy": "An SN2 backside attack is like opening an umbrella against a heavy gust of wind so it flips inside out instantly."
+            },
+            {
+              "concept_title": "SN1 mechanism: two-step via planar carbocation, 1st order, racemisation, 3° > 2° > 1° (allylic & benzylic stabilised by resonance)",
+              "diagram_title": "SN1 Two-Step Carbocation Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> AlkylHalide\n  AlkylHalide --> Carbocation : Step 1 Slow Leaving Group departs\n  state Carbocation {\n    [*] --> Planar\n    Planar --> AttackTop : 50% retention\n    Planar --> AttackBottom : 50% inversion\n  }\n  Carbocation --> RacemicProduct : Step 2 Fast Nucleophile attack",
+              "what_to_explain": "Observe how the planar carbocation intermediate allows the incoming nucleophile an equal chance to attack from either top or bottom. What causes the final product mixture to become optically inactive?",
+              "timing_and_cue": "Step 2: Reveal during stereochemical explanation of SN1",
+              "easy_analogy": "A planar carbocation is like a revolving glass door where anyone can exit or enter equally from the front or back."
+            },
+            {
+              "concept_title": "Optical activity essentials: chiral carbon, enantiomers, plane-polarised light, racemic mixture (±), retention vs inversion vs racemisation",
+              "diagram_title": "Chirality and Optical Rotation Concept",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "flowchart LR\n  A[\"Chiral Carbon Center\"] --> B[\"Non-Superimposable Mirror Images\"]\n  B --> C[\"Enantiomers Rotate PPL\"]\n  C --> D[\"50:50 Racemic Mixture (Zero Optical Rotation)\"]",
+              "what_to_explain": "Look at how mirror images that cannot be superimposed rotate plane-polarized light in opposite directions. Can you identify your own hands as a classic macroscopic example of chirality?",
+              "timing_and_cue": "Step 3 (Example Check): Review optical isomers",
+              "easy_analogy": "Like your left and right hands which look identical in a mirror but cannot overlap."
+            },
+            {
+              "concept_title": "Ambident nucleophiles: KCN vs AgCN, KNO₂ vs AgNO₂",
+              "diagram_title": "Ambident Nucleophile Bonding Variations",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Reagent, Ionic vs Covalent Character, Major Product Bond, Explanation. Rows: KCN vs AgCN, KNO₂ vs AgNO₂ with detailed chemical formulas.",
+              "what_to_explain": "Compare how ionic KCN donates through carbon for stable R-CN, whereas covalent AgCN forces attack through nitrogen yielding R-NC. Why does altering reagent ionicity completely switch the connecting atom?",
+              "timing_and_cue": "Step 2: Present table during nucleophilic substitution variations",
+              "easy_analogy": "Ambident nucleophiles are like a two-handed batsman who can play both a textbook cover drive and a reverse sweep with equal ease."
+            },
+            {
+              "concept_title": "β-Elimination (alc. KOH, Zaitsev's rule) vs aqueous KOH substitution; Grignard reagent (R–MgX) and Wurtz reaction (2RX + 2Na → R–R)",
+              "diagram_title": "Elimination vs Substitution and Metal Coupling",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  RX -->|Aqueous KOH| A[\"Substitution Alcohol R-OH\"]\n  RX -->|Alcoholic KOH + Heat| B[\"Elimination Alkene Zaitsev product\"]\n  RX -->|Mg / Dry Ether| C[\"Grignard Reagent R-MgX\"]\n  2RX -->|2Na / Dry Ether| D[\"Wurtz Higher Alkane R-R\"]",
+              "what_to_explain": "Notice how switching from aqueous solvent to alcoholic solvent transforms the reaction outcome from substitution to alkene elimination. Why does the Wurtz reaction fail when attempting to couple two different alkyl halides?",
+              "timing_and_cue": "Step 3: Review summary of competing pathways",
+              "easy_analogy": "Choosing between aqueous and alcoholic KOH is like deciding whether to turn your milk into paneer or churn it straight into butter."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -434,7 +571,64 @@
             "How do Freons (CFCs) deplete the stratospheric ozone layer?",
             "Why was the use of DDT banned in many countries despite its effectiveness against mosquitoes?"
           ],
-          "success_criteria": "Student explains haloarene reactivity and o/p-directing behaviour using resonance structures, executes Wurtz–Fittig/Fittig conversions, and states hazards of CHCl₃, Freons, and DDT."
+          "success_criteria": "Student explains haloarene reactivity and o/p-directing behaviour using resonance structures, executes Wurtz–Fittig/Fittig conversions, and states hazards of CHCl₃, Freons, and DDT.",
+          "easy_intuition": {
+            "everyday_hook": "Haloarenes are like armored knights wearing thick steel shields; trying to attack their benzene ring with a simple nucleophile is impossible unless you heat them under extreme pressure or decorate their armor with electron-withdrawing nitro spikes.",
+            "simple_rule_of_thumb": "Nitro groups at ortho and para positions act like electron-withdrawing magnets, pulling electron density away and making nucleophilic attack a breeze.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four reasons haloarenes resist nucleophilic substitution: resonance (partial C=X double bond), sp² carbon (shorter 169 pm C–Cl bond), unstable phenyl cation, electron-rich ring repulsion",
+              "diagram_title": "Four-Fold Resistance in Haloarenes",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Haloarene Inertness))\n    Resonance Effect\n      Partial double bond\n    Hybridisation\n      shorter sp² C-Cl bond\n    Cation Stability\n      Unstable phenyl cation\n    Electronic Repulsion\n      Electron rich ring repels Nu⁻",
+              "what_to_explain": "Examine how resonance gives the carbon-chlorine bond a partial double-bond character that resists being broken easily. Can you explain why the shorter 169 pm bond length makes haloarenes much tougher than haloalkanes?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display before discussing chlorobenzene reactions",
+              "easy_analogy": "Resonance in haloarenes is like reinforced concrete pillars that refuse to crack under normal demolition pressure."
+            },
+            {
+              "concept_title": "Dow's process (623 K, 300 atm) and progressive facilitation by o/p −NO₂ groups (2,4,6-trinitrochlorobenzene hydrolyses with warm H₂O alone); NO effect of m-NO₂",
+              "diagram_title": "Nitro Group Activation in Chlorobenzene",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_reaction_mechanism",
+              "what_to_make": "An SVG vector diagram showing chlorobenzene requiring drastic 623K and 300 atm conditions for Dow's process, transitioning progressively down to 2,4,6-trinitrochlorobenzene which hydrolyses effortlessly in warm water alone with electron withdrawal arrows pointing outward.",
+              "what_to_explain": "Observe how adding nitro groups at ortho and para positions drains electron density away from the ring to stabilize the intermediate carbanion. Why does a meta-nitro group fail to provide this activating effect?",
+              "timing_and_cue": "Step 2: Reveal step-by-step during aromatic nucleophilic substitution",
+              "easy_analogy": "Nitro groups acting on a benzene ring are like suction pumps draining water from a flooded basement so rescue workers can enter easily."
+            },
+            {
+              "concept_title": "Electrophilic substitution of chlorobenzene: halogenation, nitration, sulphonation, Friedel–Crafts alkylation & acylation (para major)",
+              "diagram_title": "Electrophilic Substitution Orientation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Reaction Type, Reagents, Major Product Isomer, Minor Isomer. Rows: Halogenation, Nitration, Sulphonation, Friedel-Crafts Alkylation, Friedel-Crafts Acylation.",
+              "what_to_explain": "Check how chlorine's +R inductive and resonance effects direct incoming electrophiles predominantly to the stable para position. Why is the para isomer consistently formed in higher yields than the ortho isomer?",
+              "timing_and_cue": "Step 2: Review table during electrophilic aromatic substitution",
+              "easy_analogy": "Directing groups on a benzene ring are like traffic police directing incoming cars into specific lanes."
+            },
+            {
+              "concept_title": "Wurtz–Fittig (ArX + RX + 2Na → Ar–R) and Fittig reaction (2ArX + 2Na → Ar–Ar diphenyl)",
+              "diagram_title": "Wurtz-Fittig and Fittig Coupling Reactions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"ArX + RX + 2Na\"] -->|Dry Ether| B[\"Ar-R Wurtz-Fittig Alkylbenzene\"]\n  C[\"2ArX + 2Na\"] -->|Dry Ether| D[\"Ar-Ar Fittig Diphenyl\"]",
+              "what_to_explain": "Notice how sodium metal abstracts halogen atoms to stitch aromatic rings together with alkyl groups or other phenyl rings. Can you distinguish between Wurtz, Fittig, and Wurtz-Fittig reactions based on their starting materials?",
+              "timing_and_cue": "Step 3: Use during metal coupling summary check",
+              "easy_analogy": "Wurtz-Fittig reactions act like a chemistry jigsaw puzzle snapping matching molecular pieces together using sodium hooks."
+            },
+            {
+              "concept_title": "Polyhalogen compounds: CH₂Cl₂, CHCl₃ (phosgene oxidation), CHI₃ (antiseptic via liberated I₂), CCl₄ (ozone depletion), Freon-12 (CCl₂F₂), DDT (non-biodegradable)",
+              "diagram_title": "Polyhalogen Compounds and Environmental Impact",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Columns: Compound Name, Formula, Medical/Industrial Use, Environmental Hazard. Rows: Methylene chloride, Chloroform, Iodoform, Carbon tetrachloride, Freon-12, DDT.",
+              "what_to_explain": "Review how versatile polyhalogen solvents like chloroform and DDT carry severe risks of phosgene toxicity and biological magnification. Why must chloroform be stored in dark, amber-colored bottles filled to the brim?",
+              "timing_and_cue": "Step 3: Conclude chapter with environmental and medical impact review",
+              "easy_analogy": "Storing chloroform without air or light is like keeping a ticking time bomb in a dark, sealed vault to prevent accidental explosions."
+            }
+          ]
         }
       ]
     }

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 
 interface Quest {
   subject: string
@@ -15,12 +16,21 @@ export function RecoveryQuestCard({ userId }: { userId: string }) {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/focus/leaderboard?mode=weekly', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (!cancelled && j?.me?.activeRecoveryQuest) setQuest(j.me.activeRecoveryQuest)
-      })
-      .catch(() => {})
+    const cached = peekClientCache<any>('leaderboard:weekly')
+    if (cached?.me?.activeRecoveryQuest) {
+      setQuest(cached.me.activeRecoveryQuest)
+    }
+    void fetchClientCached<any>({
+      key: 'leaderboard:weekly',
+      url: '/api/focus/leaderboard?mode=weekly',
+      ttlMs: 45_000,
+      validate: (j) => Boolean(j?.ok && j?.me),
+      onFresh: (j) => {
+        if (!cancelled) setQuest(j?.me?.activeRecoveryQuest || null)
+      },
+    }).then((j) => {
+      if (!cancelled && j?.me) setQuest(j.me.activeRecoveryQuest || null)
+    })
     return () => {
       cancelled = true
     }

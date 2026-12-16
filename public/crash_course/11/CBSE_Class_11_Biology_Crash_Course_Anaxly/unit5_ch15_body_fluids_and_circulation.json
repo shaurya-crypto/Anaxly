@@ -1,0 +1,488 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 15,
+      "chapter_title": "Body Fluids and Circulation",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo115.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-13",
+          "2027-02-14",
+          "2027-02-15"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Blood Plasma & Formed Elements (RBC, WBC Types, Platelets)",
+          "ABO & Rh Blood Grouping (Erythroblastosis Foetalis) & Coagulation",
+          "Human Heart Structure, Nodal Tissue (SAN Pacemaker) & Cardiac Cycle (0.8 s)",
+          "Cardiac Output (5,000 mL/min), Heart Sounds & Standard ECG",
+          "Double Circulation & Circulatory Disorders"
+        ],
+        "summary_60s": [
+          "Blood = 55% Plasma (90–92% water, 6–8% proteins: fibrinogen for clotting, globulins for defence, albumins for osmotic balance) + 45% Formed Elements: Erythrocytes/RBCs (5–5.5 million/mm³, non-nucleated biconcave, 120-day lifespan, destroyed in spleen), Leucocytes/WBCs (6,000–8,000/mm³: Granulocytes — Neutrophils 60–65% phagocytic, Eosinophils 2–3% resist infections/allergy, Basophils 0.5–1% secrete histamine/serotonin/heparin; Agranulocytes — Lymphocytes 20–25% B & T immune response, Monocytes 6–8% phagocytic), and Platelets/Thrombocytes (1.5–3.5 lakh/mm³ from megakaryocytes).",
+          "Blood Groups: ABO (O = universal donor, AB = universal recipient) and Rh factor (Erythroblastosis foetalis occurs in subsequent Rh⁺ pregnancies of an Rh⁻ mother unless anti-Rh antibodies are administered immediately after first delivery). Coagulation cascade: Prothrombin → Thrombin (via thrombokinase + Ca²⁺) → converts soluble Fibrinogen → insoluble Fibrin threads.",
+          "Heart Nodal Tissue (myogenic): SAN (pacemaker, 70–75 action potentials/min) → AVN → AV bundle (Bundle of His) → Right & Left Purkinje fibres. Cardiac Cycle = 0.8 s (Atrial systole 0.1 s, Ventricular systole 0.3 s, Joint diastole 0.4 s). Cardiac Output = Stroke Volume (70 mL) × Heart Rate (72/min) = 5,040 mL ≈ 5 L/min. Sounds: ‘Lub’ (tricuspid & bicuspid closure), ‘Dub’ (semilunar closure).",
+          "Standard ECG: P-wave (atrial depolarisation), QRS complex (ventricular depolarisation; counting QRS complexes gives heart rate), T-wave (ventricular repolarisation; end of T-wave marks end of systole).",
+          "Complete Double Circulation (pulmonary + systemic circuits; hepatic portal system connects digestive tract to liver) + neural/adrenal regulation. Disorders: Hypertension (≥ 140/90 mm Hg), Coronary Artery Disease (CAD / atherosclerosis), Angina pectoris (acute chest pain from low O₂ to heart muscle), Heart failure (heart pumps insufficiently to meet body needs; distinct from cardiac arrest and heart attack)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Calculate the Cardiac Output of a person whose heart rate is 75 beats/min and stroke volume is 70 mL.",
+            "answer": "5,250 mL/min (or 5.25 Litres/min), calculated as Stroke Volume (70 mL) × Heart Rate (75 beats/min).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula Stroke Volume × Heart Rate",
+              "0.5m 5,250 mL/min (5.25 L/min)"
+            ]
+          },
+          {
+            "question": "What do the P-wave, QRS complex, and T-wave represent in a standard Electrocardiogram (ECG)?",
+            "answer": "P-wave: atrial depolarisation (contraction); QRS complex: ventricular depolarisation (ventricular contraction); T-wave: ventricular repolarisation (return to normal state; end of T-wave marks end of systole).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m all three waves accurately defined"
+            ]
+          },
+          {
+            "question": "Which leucocytes are the most abundant (60–65%) and least abundant (0.5–1%) in human blood?",
+            "answer": "Most abundant: Neutrophils (60–65%); Least abundant: Basophils (0.5–1%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Neutrophils (60–65%)",
+              "0.5m Basophils (0.5–1%)"
+            ]
+          },
+          {
+            "question": "What causes the first (‘lub’) and second (‘dub’) heart sounds during each cardiac cycle?",
+            "answer": "‘Lub’ is caused by closure of the tricuspid and bicuspid (mitral) valves at the start of ventricular systole; ‘Dub’ is caused by closure of the semilunar valves at the start of ventricular diastole.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m lub = tricuspid/bicuspid closure",
+              "0.5m dub = semilunar closure"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Body Fluids and Circulation))\n    Blood Components\n      Plasma 55 percent\n        Water 90-92 percent\n        Proteins Fibrinogen Globulin Albumin\n      Formed Elements 45 percent\n        Erythrocytes RBCs\n        Leucocytes Granulocytes and Agranulocytes\n        Thrombocytes Platelets\n    Blood Groups and Coagulation\n      ABO System\n      Rh Factor and Foetal Erythroblastosis\n      Coagulation Cascade Thrombokinase to Fibrin\n      Lymph Interstitial Fluid\n    Heart Architecture and Conduction\n      Vertebrate Evolution 2 3 and 4 Chambered\n      Human Heart Valves\n      Nodal System SAN Pacemaker to Purkinje\n    Cardiac Cycle and ECG\n      Phases 0.8 s Systole and Diastole\n      Cardiac Output Stroke Volume times HR\n      ECG Waves P QRS T\n    Circulation and Disorders\n      Double Circulation Systemic and Pulmonary\n      Special Portals Hepatic and Coronary\n      Neural and Hormonal Control\n      Disorders Hypertension CAD Angina Failure"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "15.1 Blood (Plasma, Formed Elements, ABO & Rh Groups, Coagulation) & 15.2 Lymph",
+          "description": "Blood is a fluid connective tissue transporting nutrients, gases, and immune cells while preventing haemorrhage through enzymatic fibrin clotting. Lymph (tissue fluid) drains interstitial spaces via lacteals and lymphatic vessels, returning proteins and absorbed fats to the venous blood.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Plasma Proteins (Fibrinogen, Globulins, Albumins) & Serum (Plasma − Clotting Factors)",
+            "Formed Elements: Erythrocytes, Five Leucocyte Types & Thrombocytes",
+            "ABO Compatibility (Table 15.1) & Rh Incompatibility (Erythroblastosis Foetalis)",
+            "Cascade of Blood Coagulation (Role of Thrombokinase & Ca²⁺) & Lymph Functions"
+          ],
+          "subtopics": [
+            "15.1.1 Plasma & 15.1.2 Formed Elements",
+            "15.1.3 Blood Groups & 15.1.4 Coagulation of Blood",
+            "15.2 Lymph (Tissue Fluid)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Serum",
+              "definition": "Blood plasma without the clotting factors (fibrinogen).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Erythroblastosis Foetalis",
+              "definition": "A haemolytic condition in a second or subsequent Rh⁺ foetus carried by an Rh⁻ mother whose anti-Rh antibodies cross the placenta and destroy foetal RBCs, causing severe anaemia and jaundice.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing antigens on RBCs with antibodies in plasma—Blood Group A has A antigens on RBCs and anti-B antibodies in plasma; Blood Group O has NO antigens on RBCs (universal donor) and both anti-A, B antibodies in plasma!",
+            "Thinking lymph contains RBCs and large plasma proteins—lymph is a colourless fluid lacking RBCs and most large proteins, containing specialised lymphocytes and absorbing fats via intestinal lacteals."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 15 Q.1, Q.2, Q.3 & Q.5",
+              "problem": "Q.1 & Q.2: State the functions of all formed elements and the three major plasma proteins. Q.3: Match Eosinophils, RBC, AB Group, Platelets, Systole. Q.5: Differentiate Blood and Lymph.",
+              "given": "NCERT Sections 15.1 and 15.2 (Table 15.1).",
+              "formula": "Prothrombin → Thrombin (Thrombokinase, Ca²⁺) → Fibrinogen → Fibrin Clot",
+              "substitution": "Q.3 Matches: (a) Eosinophils → (iii) Resist Infections; (b) RBC → (v) Gas transport; (c) AB Group → (ii) Universal Recipient; (d) Platelets → (i) Coagulation; (e) Systole → (iv) Contraction of Heart.",
+              "calculation": "Verify plasma protein roles: Fibrinogen (clotting), Globulins (defence mechanisms), Albumins (osmotic balance). Contrast Blood (red, RBCs + platelets + all WBCs, bidirectional systemic/pulmonary flow) vs Lymph (colourless, rich in lymphocytes, unidirectional drainage from tissues to subclavian veins).",
+              "finalAnswer": "Q.3: a–iii, b–v, c–ii, d–i, e–iv; Blood vs Lymph and plasma/formed element functions verified.",
+              "unit": "Haematological classification",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 15.1 (ABO Blood Groups, Antigens, Antibodies, Donor Compatibility) and Blood vs Lymph comparison table."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which mineral ion plays a critical role in blood clotting (Ca²⁺)?",
+            "How is Erythroblastosis foetalis prevented immediately after the delivery of the first Rh⁺ child?",
+            "Name the two phagocytic white blood cells in human blood (Neutrophils and Monocytes).",
+            "What are lacteals, and what nutrient is absorbed through them?"
+          ],
+          "success_criteria": "Student accounts for plasma, formed elements, ABO/Rh compatibility, clotting cascade, and lymph.",
+          "easy_intuition": {
+            "everyday_hook": "Think of blood as a bustling Indian Highway Express line where plasma is the fluid asphalt carrying distinct customized supply trucks. Serum is simply this highway after removing emergency puncture-repair crews known as clotting factors!",
+            "simple_rule_of_thumb": "Plasma transports and balances, formed elements carry oxygen and fight, while fibrin seals every leak.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Plasma Proteins (Fibrinogen, Globulins, Albumins) & Serum (Plasma − Clotting Factors)",
+              "diagram_title": "Composition and Function Breakdown of Blood Plasma & Serum",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Column headers: Plasma Component | Share in Plasma | Primary Physiological Function | Clinical Impact of Deficiency. Rows: Fibrinogen | 0.6–0.8% | Blood Clotting & Enzymatic Coagulation | Uncontrolled Bleeding / Haemorrhage; Globulins | 2–3% | Immunological Defence & Antibodies (IgG, IgM) | High Susceptibility to Recurrent Infections; Albumins | 3.5–5% | Osmotic Pressure & Retaining Fluid in Capillaries | Edema & Interstitial Fluid Accumulation; Serum | N/A (Plasma − Clotting Factors) | Fluid leftover after clot formation | Cannot form clots (used for diagnostic antibody tests).",
+              "what_to_explain": "Notice how Albumins act like sponge-like salt retainers keeping fluid inside capillaries, whereas Globulins form your body's immune police force. Why does clear serum remain liquid even inside a test tube left standing at room temperature?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render table at start before equations to anchor plasma vs serum distinction.",
+              "easy_analogy": "Plasma is coconut water filled with vital solutes, while proteins are floating emergency kits and security guards.",
+              "search_image_query": "blood plasma protein composition table serum diagram",
+              "search_video_query": "plasma proteins fibrinogen globulin albumin serum difference"
+            },
+            {
+              "concept_title": "Formed Elements: Erythrocytes, Five Leucocyte Types & Thrombocytes",
+              "diagram_title": "Anatomy and Morphological Diversity of Human Formed Elements",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Cellular Anatomy Vector Diagram",
+              "what_to_make": "Detailed vector visual of human formed elements: Red biconcave non-nucleated Erythrocyte (7.2 µm, crimson red), Neutrophil (multi-lobed nucleus, purple granules, 60–65%), Eosinophil (bilobed nucleus, pink-orange granules, 2–3%), Basophil (S-shaped nucleus, coarse dark blue granules, 0.5–1%), Monocyte (kidney-bean nucleus, grey-blue cytoplasm, 6–8%), Lymphocyte (large round nucleus filling cell, 20–25%), and Platelets (tiny cell fragments from megakaryocyte, purple-stained).",
+              "what_to_explain": "Look at the distinct nuclear shapes—the kidney-shaped monocyte acts as a giant macrophage while the multi-lobed neutrophil responds instantly to bacterial invaders. Which of these five leucocyte types increases sharply during an asthma or allergic attack?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal vector diagram while explaining differential WBC count.",
+              "easy_analogy": "RBCs are courier autos delivering oxygen, WBCs are five specialised police units, and platelets are highway repair workers.",
+              "search_image_query": "formed elements blood cells RBC WBC types platelets diagram",
+              "search_video_query": "leucocytes types neutrophil eosinophil basophil monocyte lymphocyte function"
+            },
+            {
+              "concept_title": "ABO Compatibility (Table 15.1) & Rh Incompatibility (Erythroblastosis Foetalis)",
+              "diagram_title": "ABO Blood Grouping and Rh Factor Transfusion Dynamics",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Compatibility Matrix",
+              "what_to_make": "Column headers: Blood Group | Surface Antigen on RBCs | Antibodies in Plasma | Compatible Donors | Compatible Recipients. Rows: A | A | Anti-B | A, O | A, AB; B | B | Anti-A | B, O | B, AB; AB | A and B | Nil | A, B, AB, O (Universal Recipient) | AB; O | Nil | Anti-A and Anti-B | O | A, B, AB, O (Universal Donor). (Footer note: Rh⁻ mother carrying Rh⁺ foetus requires Anti-Rh antibodies immediately after 1st delivery to prevent Erythroblastosis Foetalis).",
+              "what_to_explain": "Observe how Group O has no surface antigens so recipient immune systems won't attack it, making it the universal donor. What critical intervention prevents maternal Rh antibodies from destroying fetal RBCs during a second Rh⁺ pregnancy?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during blood grouping and pregnancy risk explanation.",
+              "easy_analogy": "Antigens are entry passes on RBC surfaces; plasma antibodies are security guards rejecting unauthorized passes.",
+              "search_image_query": "ABO blood group table Rh incompatibility erythroblastosis foetalis diagram",
+              "search_video_query": "ABO blood grouping system and erythroblastosis foetalis mechanism"
+            },
+            {
+              "concept_title": "Cascade of Blood Coagulation (Role of Thrombokinase & Ca²⁺) & Lymph Functions",
+              "diagram_title": "Enzymatic Coagulation Cascade and Lymphatics Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Injury: Tissue / Platelet Damage\n    Injury --> Thrombokinase: Release of Thromboplastins\n    Thrombokinase --> ProthrombinActivation: Inactive Prothrombin + Ca²⁺ → Active Thrombin\n    ProthrombinActivation --> FibrinogenConversion: Soluble Fibrinogen + Thrombin → Insoluble Fibrin Threads\n    FibrinogenConversion --> ClotFormation: Fibrin Mesh Traps Formed Elements → Reddish Brown Clot\n    ClotFormation --> LymphDrainage: Interstitial Fluid Drains via Lymphatic Vessels",
+              "what_to_explain": "Follow the enzymatic cascade where inactive prothrombin turns into active thrombin like unlocking a spring-loaded latch using calcium ions. How does tissue fluid or lymph differ from blood plasma after passing through capillary beds?",
+              "timing_and_cue": "Step 2 (Mechanism): Draw state diagram step-by-step during clot formation analysis.",
+              "easy_analogy": "Coagulation is like a multi-stage emergency siren that weaves a fishing net of fibrin threads across a ruptured pipe.",
+              "mermaid_kind": "stateDiagram-v2",
+              "search_image_query": "blood coagulation cascade clotting factors diagram lymph drain",
+              "search_video_query": "blood clotting cascade mechanism thrombokinase fibrinogen thrombin"
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "15.3 Circulatory Pathways (Vertebrate Hearts, Human Heart, Nodal System, Cardiac Cycle & ECG)",
+          "description": "Vertebrate hearts evolve from 2-chambered single circulation in fishes to 4-chambered complete double circulation in birds and mammals. The autoexcitable human heart coordinates atrial and ventricular contractions over a 0.8-second cardiac cycle tracked clinically on an ECG.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Evolution of Vertebrate Hearts (2-Chambered Fish, 3-Chambered Amphibian/Reptile, 4-Chambered Crocodile/Bird/Mammal)",
+            "Human Heart Valves (Tricuspid, Bicuspid/Mitral, Semilunar) & Nodal Tissue (SAN → AVN → Bundle of His → Purkinje Fibres)",
+            "Cardiac Cycle Phases (0.8 s) & Cardiac Output = Stroke Volume × Heart Rate",
+            "Standard Electrocardiogram (P, QRS, T Waves)"
+          ],
+          "subtopics": [
+            "15.3 Circulatory Pathways & 15.3.1 Human Circulatory System",
+            "15.3.2 Cardiac Cycle",
+            "15.3.3 Electrocardiogram (ECG)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Cardiac Output",
+              "definition": "The volume of blood pumped out by each ventricle per minute, equal to Stroke Volume (~70 mL) multiplied by Heart Rate (~72 beats/min), averaging 5,000 mL (5 litres) in a healthy individual.",
+              "si_units": "mL min⁻¹ or L min⁻¹"
+            },
+            {
+              "concept": "Myogenic Heart",
+              "definition": "A heart whose normal contractile activities are regulated intrinsically by specialised autoexcitable cardiac nodal musculature (SAN) without external neural stimulation.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying atrial systole pumps 100% of blood into the ventricles—70% of ventricular filling occurs passively during joint diastole, and atrial systole boosts blood flow into the ventricles by only ~30%!",
+            "Confusing the P-wave (atrial depolarisation) with T-wave (ventricular repolarisation) (Exercise 15 Q.7d)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 15 Q.8, Q.9, Q.10, Q.11 & Q.14",
+              "problem": "Explain why SAN is called the pacemaker, trace impulse conduction to the ventricles, and interpret a standard ECG (P, QRS, T).",
+              "given": "NCERT Sections 15.3.1–15.3.3 (Fig. 15.3).",
+              "formula": "Cardiac Cycle Duration = 60 s ÷ 72 beats = 0.8 s; Cardiac Output = 70 mL × 72 min⁻¹ = 5,040 mL/min",
+              "substitution": "SAN generates maximum action potentials (70–75 min⁻¹), setting the rhythmic pace. Impulse travels: SAN → atria → AVN → AV bundle (Bundle of His) → left & right bundle branches → Purkinje fibres → ventricular contraction.",
+              "calculation": "ECG segments: P-wave = electrical excitation (depolarisation) of atria; QRS complex = depolarisation of ventricles (initiates ventricular contraction shortly after Q); T-wave = return of ventricles from excited to normal state (repolarisation; end of T-wave marks end of systole).",
+              "finalAnswer": "SAN is the pacemaker (70–75 min⁻¹); AV bundle/Purkinje fibres conduct impulse throughout ventricles; ECG P, QRS, and T waves map atrial depolarisation, ventricular depolarisation, and ventricular repolarisation.",
+              "unit": "seconds / beats min⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 15.3 Standard ECG waveform showing P-wave, QRS complex, and T-wave aligned with cardiac cycle events."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between single circulation (fishes), incomplete double circulation (amphibians/reptiles), and complete double circulation (birds/mammals).",
+            "Why are the walls of the left ventricle much thicker than those of the atria?",
+            "How do athletes increase their cardiac output compared to an ordinary person?",
+            "Which valves prevent backflow of blood into the ventricles during ventricular diastole?"
+          ],
+          "success_criteria": "Student traces cardiac conduction, computes cardiac cycle/output, and interprets a standard ECG.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your heart as a non-stop dual-action water pump in an Indian apartment building, operating on a strict 0.8-second timer for every single push-and-fill cycle. The SAN node acts as the automatic generator firing electrical shocks to pump 5 litres of blood every single minute!",
+            "simple_rule_of_thumb": "SAN sets the 0.8-second pulse; 0.1s atrial squeeze + 0.3s ventricular blast + 0.4s joint chill.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Evolution of Vertebrate Hearts (2-Chambered Fish, 3-Chambered Amphibian/Reptile, 4-Chambered Crocodile/Bird/Mammal)",
+              "diagram_title": "Comparative Evolutionary Trajectory of Vertebrate Hearts",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Evolutionary Comparison Table",
+              "what_to_make": "Column headers: Vertebrate Class | Heart Chambers | Atria / Ventricles | Type of Circulation | Mixing of Oxygenated & Deoxygenated Blood. Rows: Fishes | 2 Chambers | 1 Atrium, 1 Ventricle | Single Circulation (Gills → Body → Heart) | Deoxygenated blood only in heart; Amphibians & Reptiles | 3 Chambers | 2 Atria, 1 Ventricle | Incomplete Double Circulation | Mixed blood in single ventricle; Crocodiles, Birds & Mammals | 4 Chambers | 2 Atria, 2 Ventricles | Complete Double Circulation | Zero mixing; strict physical separation.",
+              "what_to_explain": "Notice how evolution progressively separated oxygenated and deoxygenated blood streams from single circulation in fish to 4-chambered separation in birds and mammals. Why is double circulation in birds and mammals necessary for maintaining high metabolic body temperatures?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present evolutionary progression at start of heart architecture topic.",
+              "easy_analogy": "Upgrading from a single-lane road (fish heart) to a dual-carriageway express lane (mammalian 4-chamber heart).",
+              "search_image_query": "evolution of vertebrate hearts 2 3 4 chambered comparison diagram",
+              "search_video_query": "vertebrate heart evolution fish amphibian reptile bird mammal circulation"
+            },
+            {
+              "concept_title": "Human Heart Valves (Tricuspid, Bicuspid/Mitral, Semilunar) & Nodal Tissue (SAN → AVN → Bundle of His → Purkinje Fibres)",
+              "diagram_title": "Internal Conduction System and Valve Anatomy of Human Heart",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Anatomical Vector Schema",
+              "what_to_make": "Detailed anatomical diagram of the human heart showing 4 internal chambers, SAN node in upper right atrium (bright yellow start node), AVN in lower right atrium, AV Bundle of His traversing interventricular septum, splitting into left and right branches, and fine Purkinje fibers spreading through ventricular myocardium. Indicate Tricuspid valve (right AV), Bicuspid/Mitral valve (left AV), and Semilunar valves at pulmonary artery & aorta bases.",
+              "what_to_explain": "Trace the electrical impulse starting at the SAN pacemaker, travelling down the AV bundle and exploding across Purkinje fibers to trigger ventricular contraction. What causes the characteristic 'Lub' sound heard through a stethoscope during cardiac valve operation?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight electrical conduction pathways sequentially on SVG vector.",
+              "easy_analogy": "SAN is the main circuit breaker sending an electric pulse down wiring cables (Bundle of His) to light up bulbs (Purkinje fibers).",
+              "search_image_query": "human heart conduction system SAN AVN bundle of his valves diagram",
+              "search_video_query": "cardiac conduction system SAN AVN Purkinje fibers heart valves function"
+            },
+            {
+              "concept_title": "Cardiac Cycle Phases (0.8 s) & Cardiac Output = Stroke Volume × Heart Rate",
+              "diagram_title": "Cardiac Cycle Duration Distribution and Cardiac Output Math",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Bar Graph Plot",
+              "what_to_make": "Interactive bar chart showing durations of cardiac cycle phases adding up to 0.8 s along with stroke volume constant line. Domain 0 to 1, range 0 to 140.",
+              "what_to_explain": "Observe the breakdown of the 0.8 second cardiac cycle into 0.1 second atrial systole, 0.3 second ventricular systole, and 0.4 second joint relaxation phase. If an athlete's heart rate drops to 60 beats per minute while stroke volume increases to 85 mL, what is their cardiac output?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot cycle phase durations before deriving Cardiac Output equation.",
+              "easy_analogy": "A cardiac cycle is like a 0.8-second traffic signal cycle: short green for atria, medium amber for ventricles, and long red for joint resting.",
+              "interactive_math_formula": "\\text{Cardiac Output} = \\text{Stroke Volume (70 mL)} \\times \\text{Heart Rate (72 bpm)} = 5040 \\text{ mL/min} \\approx 5 \\text{ L/min}",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  140
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      70
+                    ],
+                    "label": "Stroke Volume (70 mL)",
+                    "to": [
+                      0.8,
+                      70
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "cardiac cycle phases timeline stroke volume cardiac output graph",
+              "search_video_query": "cardiac cycle 0.8 seconds atrial ventricular systole joint diastole calculation"
+            },
+            {
+              "concept_title": "Standard Electrocardiogram (P, QRS, T Waves)",
+              "diagram_title": "Clinical ECG Waveform Analysis",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Mathematical Function Graph",
+              "what_to_make": "Plot of standard ECG curve over time with P wave, QRS complex spike, and T wave. Domain 0 to 1, range -2 to 3.",
+              "what_to_explain": "Look at the baseline recording where the rounded P wave represents atrial depolarization and the tall sharp QRS spike represents ventricular depolarization. How can a doctor determine a patient's exact heart rate simply by counting QRS complexes on an ECG strip over a given time?",
+              "timing_and_cue": "Step 3 (Example Check): Plot ECG wave to practice diagnostic wave identification.",
+              "easy_analogy": "An ECG is like an electrical pulse trace on a digital battery tester showing charge waves moving across heart muscle.",
+              "interactive_math_formula": "\\text{Heart Rate (bpm)} = \\frac{60}{\\text{R-R Interval (seconds)}}",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  -2,
+                  3
+                ]
+              },
+              "search_image_query": "standard electrocardiogram P QRS T wave clinical ECG diagram",
+              "search_video_query": "ECG wave interpretation P QRS complex T wave atrial ventricular depolarisation"
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "15.4 Double Circulation, 15.5 Regulation of Cardiac Activity & 15.6 Disorders",
+          "description": "Separate pulmonary and systemic circuits prevent mixing of oxygenated and deoxygenated blood while hepatic and coronary vessels serve specialised organs. Autonomic nerves and adrenal medullary hormones modulate heart rate, whereas vascular blockages and high blood pressure cause cardiovascular disorders.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Pulmonary vs Systemic Circulation + Hepatic Portal & Coronary Systems",
+            "Neural Regulation (Medulla: Sympathetic Accelerates vs Parasympathetic Slows) & Adrenal Hormones",
+            "Hypertension, Coronary Artery Disease (CAD), Angina Pectoris & Heart Failure"
+          ],
+          "subtopics": [
+            "15.4 Double Circulation",
+            "15.5 Regulation of Cardiac Activity",
+            "15.6 Disorders of Circulatory System"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Double Circulation",
+              "definition": "The complete separation of pulmonary circulation (right ventricle → lungs → left atrium) and systemic circulation (left ventricle → body tissues → right atrium) so oxygenated and deoxygenated blood never mix.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Heart Failure vs Cardiac Arrest vs Heart Attack",
+              "definition": "Heart failure is the state where the heart is not pumping blood effectively enough to meet body needs (often called congestive heart failure due to lung congestion); Cardiac arrest is when the heart stops beating; Heart attack is sudden damage to heart muscle caused by inadequate blood supply.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking pulmonary artery carries oxygenated blood and pulmonary vein carries deoxygenated blood—pulmonary artery carries DEOXYGENATED blood to the lungs, and pulmonary veins return OXYGENATED blood to the left atrium!",
+            "Confusing normal blood pressure (120/80 mm Hg: systolic/pumping over diastolic/resting) with hypertension (repeated checks ≥ 140/90 mm Hg)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 15 Q.6 & Sections 15.4–15.6",
+              "problem": "Trace the complete pathway of Double Circulation (including Hepatic Portal System) and differentiate the four circulatory disorders in NCERT Section 15.6.",
+              "given": "NCERT Sections 15.4, 15.5, and 15.6 (Fig. 15.4).",
+              "formula": "Pulmonary Circuit (RV → Lungs → LA) + Systemic Circuit (LV → Tissues → RA)",
+              "substitution": "Hepatic portal vein carries nutrient-rich blood from intestine to liver before it enters systemic inferior vena cava. Disorders: (1) Hypertension (≥ 140/90 mm Hg; harms heart, brain, kidneys), (2) CAD / Atherosclerosis (deposition of calcium, fat, cholesterol, and fibrous tissue narrowing coronary lumen), (3) Angina pectoris (acute chest pain when not enough O₂ reaches heart muscle), (4) Heart failure (ineffective pumping).",
+              "calculation": "Compare Sympathetic neural signals (increase heart rate, ventricular contraction strength, and cardiac output) vs Parasympathetic signals (decrease heart rate, action potential conduction speed, and cardiac output).",
+              "finalAnswer": "Double circulation prevents mixing of oxygenated and deoxygenated blood; autonomic medulla and adrenal hormones regulate cardiac output; four clinical disorders differentiated.",
+              "unit": "Cardiovascular pathways",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 15.4 Double Circulation schematic showing Pulmonary loop, Systemic loop, and Hepatic Portal Vein."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name the three histological layers of an artery and vein (tunica intima, tunica media, tunica externa) and note which is thinner in veins (tunica media).",
+            "What is the function of the coronary system of blood vessels?",
+            "How do adrenal medullary hormones affect cardiac output?",
+            "Distinguish between Angina pectoris and Atherosclerosis (CAD)."
+          ],
+          "success_criteria": "Student diagrams double circulation, explains autonomic cardiac control, and distinguishes cardiovascular disorders.",
+          "easy_intuition": {
+            "everyday_hook": "Think of double circulation as separate plumbing channels in a multi-story house: one dedicated loop sends water to the rooftop solar heater (lungs) to pick up oxygen, while an independent high-pressure system delivers it throughout all apartments. The hepatic portal vein is like an inline quality-checking pipeline taking raw kitchen drain water straight to the recycling plant before reaching the main city drain!",
+            "simple_rule_of_thumb": "Pulmonary re-oxygenates, Systemic delivers to tissue, Hepatic filters gut nutrients, Coronary feeds the heart itself.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Pulmonary vs Systemic Circulation + Hepatic Portal & Coronary Systems",
+              "diagram_title": "Complete Circuitry of Human Double Circulation and Portal Vessels",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Macro-Circulatory System Vector Schematic",
+              "what_to_make": "Comprehensive schematic of human double circulation: Right Ventricle pumping deoxygenated blood (blue) via Pulmonary Artery to Lungs, returning oxygenated blood (red) via Pulmonary Veins to Left Atrium. Left Ventricle pumping via Aorta to Systemic Capillaries (Head, Trunk, Organs). Show Hepatic Portal Vein connecting Intestine to Liver before Inferior Vena Cava, and Coronary Arteries/Veins servicing cardiac myocardium.",
+              "what_to_explain": "Follow the red oxygenated pathways leading from lungs to left atrium and out through the systemic aorta, while blue deoxygenated blood collects into the right atrium. What key advantage does carrying nutrient-rich intestinal blood directly to the liver via the hepatic portal vein provide?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present master double circulation diagram at module start.",
+              "easy_analogy": "Double circulation is like two synchronized city Metro lines—Pulmonary Loop transfers passengers for oxygen refilling, Systemic Loop delivers passengers to stations across the body.",
+              "search_image_query": "double circulation pulmonary systemic hepatic portal coronary system diagram",
+              "search_video_query": "human double circulation schematic pulmonary systemic hepatic portal system"
+            },
+            {
+              "concept_title": "Neural Regulation (Medulla: Sympathetic Accelerates vs Parasympathetic Slows) & Adrenal Hormones",
+              "diagram_title": "Autonomic and Hormonal Regulation of Cardiac Activity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    autonumber\n    participant Medulla as Medulla Oblongata (ANS Center)\n    participant Sympathetic as Sympathetic Nerves / Adrenal Medulla\n    participant Parasympathetic as Parasympathetic Nerves (Vagus)\n    participant SANode as SA Node (Pacemaker)\n    Medulla->>Sympathetic: Stress / Physical Exertion Trigger\n    Sympathetic->>SANode: Release Adrenaline / Noradrenaline\n    SANode-->>SANode: Increase Action Potential Rate -> Higher HR & Output\n    Medulla->>Parasympathetic: Rest / Relaxation Trigger\n    Parasympathetic->>SANode: Release Acetylcholine\n    SANode-->>SANode: Decrease Action Potential Rate -> Lower HR & Output",
+              "what_to_explain": "Trace how the cardiac center in the medulla oblongata acts like a speed governor, sending sympathetic signals to rev up heart rate during stress and parasympathetic signals to slow it down during rest. Which adrenal gland hormones assist sympathetic nerves in boosting heart rate during emergency 'fight or flight' responses?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace neural pathway sequence during autonomic control discussion.",
+              "easy_analogy": "Sympathetic nervous system is the accelerator pedal, parasympathetic is the brake pedal, and medulla is the driver.",
+              "mermaid_kind": "sequenceDiagram",
+              "search_image_query": "neural regulation of heart rate medulla sympathetic parasympathetic diagram",
+              "search_video_query": "autonomic nervous system regulation of heart rate medulla adrenal hormones"
+            },
+            {
+              "concept_title": "Hypertension, Coronary Artery Disease (CAD), Angina Pectoris & Heart Failure",
+              "diagram_title": "Pathology and Clinical Comparison of Cardiovascular Disorders",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Clinical Pathology Table",
+              "what_to_make": "Column headers: Cardiovascular Disorder | Clinical Definition / Pathology | Pathophysiology & Causes | Key Clinical Symptom / Sign. Rows: Hypertension | Persistent Blood Pressure ≥ 140/90 mmHg (Normal 120/80) | High vascular resistance; leads to kidney & heart damage | Asymptomatic initially, headaches, dizziness; Coronary Artery Disease (CAD / Atherosclerosis) | Deposition of Calcium, Fat, Cholesterol & Fibrous Tissue in Coronary Arteries | Arterial lumen narrows, restricting blood flow to myocardium | Angina, ischemia, heart attack risk; Angina Pectoris | Acute chest pain due to inadequate oxygen supply to heart muscle | Occurs during physical exertion when O₂ demand > supply | Sudden crushing chest pain radiating to left arm; Heart Failure | State of heart when it cannot pump blood effectively to meet body needs | Often congestion of lungs (Congestive Heart Failure) | Breathlessness, fatigue, pulmonary edema.",
+              "what_to_explain": "Compare how CAD physically narrows coronary lumen through atherosclerotic plaque buildup, directly triggering the acute chest pain of angina when myocardial oxygen demand surges. How does heart failure differ fundamentally from cardiac arrest or heart attack?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize pathology comparison table at chapter conclusion.",
+              "easy_analogy": "CAD is like rust and limescale narrowing water pipes; hypertension is excessive water pressure tearing the pipe joints.",
+              "search_image_query": "hypertension CAD angina heart failure pathology comparison table",
+              "search_video_query": "coronary artery disease atherosclerosis angina pectoris heart failure difference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

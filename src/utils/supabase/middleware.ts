@@ -21,6 +21,29 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(callbackUrl)
   }
 
+  const rawHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
+    .split(',')[0]
+    .split(':')[0]
+    .trim()
+    .toLowerCase()
+  const appHost = (process.env.NEXT_PUBLIC_APP_HOST || 'app.anaxly.in')
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, '')
+  const marketingHost = (process.env.NEXT_PUBLIC_MARKETING_HOST || 'anaxly.in')
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, '')
+
+  // Redirect any www.* request permanently (301) to the apex canonical host anaxly.in
+  if (rawHost === 'www.anaxly.in' || (marketingHost && rawHost === `www.${marketingHost}`)) {
+    const destHost = marketingHost || 'anaxly.in'
+    return NextResponse.redirect(
+      new URL(`https://${destHost}${pathname}${request.nextUrl.search}`),
+      301
+    )
+  }
+
   // 1. Static media & asset bypass: Never run auth or session checks on audio, video, images, or assets
   const isStaticAsset =
     pathname.startsWith('/_next') ||
@@ -36,14 +59,7 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse
   }
 
-  const rawHost = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
-    .split(',')[0]
-    .split(':')[0]
-    .trim()
-    .toLowerCase()
-  const appHost = (process.env.NEXT_PUBLIC_APP_HOST || 'app.anaxly.in').trim().toLowerCase()
-  const marketingHost = (process.env.NEXT_PUBLIC_MARKETING_HOST || 'anaxly.in').trim().toLowerCase()
-  const isMarketingHost = rawHost === marketingHost || rawHost === `www.${marketingHost}`
+  const isMarketingHost = rawHost === marketingHost
   const isAppHost = rawHost === appHost
 
   // 2. Bypass API, Auth callbacks, and Admin routes

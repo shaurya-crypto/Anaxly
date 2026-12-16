@@ -1,0 +1,369 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 18,
+      "chapter_title": "Neural Control and Coordination",
+      "session_count": 2,
+      "ncert_pdf_filename": "kebo118.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-22",
+          "2027-02-23"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Human Neural System (CNS, PNS: Somatic & Autonomic — Sympathetic/Parasympathetic)",
+          "Neuron Structure (Multipolar, Bipolar, Unipolar) & Myelinated vs Unmyelinated Axons",
+          "Generation & Conduction of Nerve Impulse (Na⁺/K⁺ Pump, Depolarisation, Repolarisation)",
+          "Electrical vs Chemical Synaptic Transmission",
+          "Human Brain (Forebrain, Midbrain, Hindbrain & Limbic System)"
+        ],
+        "summary_60s": [
+          "Human Neural System: CNS (Brain + Spinal cord) and PNS (afferent sensory & efferent motor fibres), subdivided into Somatic neural system (CNS → skeletal muscles) and Autonomic neural system (CNS → involuntary organs/smooth muscles: Sympathetic & Parasympathetic), plus Visceral nervous system.",
+          "Neuron types: Multipolar (1 axon + ≥ 2 dendrites: cerebral cortex), Bipolar (1 axon + 1 dendrite: retina of eye), Unipolar (cell body + 1 axon: embryonic stage). Myelinated axons (Schwann cells form myelin sheath separated by Nodes of Ranvier: spinal & cranial nerves) vs Unmyelinated axons (Schwann cell present without myelin sheath: autonomous & somatic systems).",
+          "Resting Potential: axonal membrane is more permeable to K⁺ and nearly impermeable to Na⁺ and negatively charged intracellular proteins; Na⁺/K⁺ pump actively transports 3 Na⁺ outwards for 2 K⁺ inwards → outer surface positively charged, inner surface negatively charged (polarised).",
+          "Action Potential (Nerve Impulse): stimulus triggers rapid influx of Na⁺ (depolarisation: outer negative, inner positive) → local circuit current conducts impulse ahead → rapid efflux of K⁺ restores resting potential (repolarisation).",
+          "Synapses: Electrical synapses (pre- and post-synaptic membranes in very close proximity, faster direct current flow, rare in humans) vs Chemical synapses (fluid-filled synaptic cleft; Ca²⁺ influx fuses synaptic vesicles to release neurotransmitters binding post-synaptic receptors, excitatory or inhibitory).",
+          "Human Brain (protected by cranial meninges: outer dura mater, middle arachnoid, inner pia mater): Forebrain = Cerebrum (two hemispheres joined by corpus callosum; motor, sensory & association areas) + Thalamus (major coordinating centre for sensory & motor signaling) + Hypothalamus (controls body temperature, urge for eating/drinking, neurosecretory hormones) + Limbic system (amygdala, hippocampus + inner cerebral lobes: olfaction, sexual behaviour, emotional reactions, motivation). Midbrain = cerebral aqueduct + corpora quadrigemina (4 round lobes). Hindbrain = Pons + Cerebellum (convoluted surface for balance/posture) + Medulla oblongata (controls respiration, cardiovascular reflexes, gastric secretions)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "How many Na⁺ and K⁺ ions are transported by the axonal sodium-potassium pump to maintain the resting membrane potential?",
+            "answer": "3 Na⁺ ions are actively transported outwards for every 2 K⁺ ions transported into the cell.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 3 Na⁺ outwards",
+              "0.5m 2 K⁺ inwards"
+            ]
+          },
+          {
+            "question": "Where in the human body are (i) bipolar neurons and (ii) multipolar neurons found?",
+            "answer": "(i) Bipolar neurons: retina of the eye; (ii) Multipolar neurons: cerebral cortex.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m bipolar = retina of eye",
+              "0.5m multipolar = cerebral cortex"
+            ]
+          },
+          {
+            "question": "Name the three cranial meninges of the human brain from outside to inside.",
+            "answer": "Outer Dura mater, middle Arachnoid (very thin), and inner Pia mater (in contact with brain tissue).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Dura mater → Arachnoid → Pia mater in exact order"
+            ]
+          },
+          {
+            "question": "Which part of the human brain contains centres controlling respiration, cardiovascular reflexes, and gastric secretions?",
+            "answer": "Medulla oblongata (part of the hindbrain).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Medulla oblongata"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  Neural Control and Coordination\n    1. Neural System & Neuron\n      CNS vs PNS\n      Neuron Structure & Types\n      Resting & Action Potential\n      Synapse Types\n    2. Central Neural System (Brain)\n      Cranial Meninges\n      Forebrain (Cerebrum, Thalamus, Hypothalamus, Limbic System)\n      Midbrain (Corpora Quadrigemina)\n      Hindbrain (Pons, Cerebellum, Medulla Oblongata)"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "18.1 Neural System, 18.2 Human Neural System & 18.3 Neuron (Impulse Conduction & Synapse)",
+          "description": "Neurons transmit rapid point-to-point electrical impulses via selective Na⁺ and K⁺ channel gating across polarised membranes. At chemical synapses, electrical action potentials convert into neurotransmitter signals across the synaptic cleft.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "CNS vs PNS (Afferent/Efferent, Somatic, Autonomic & Visceral Neural Systems)",
+            "Neuron Structure (Nissl’s Granules, Nodes of Ranvier) & Multipolar, Bipolar, Unipolar Types",
+            "Resting Potential (3 Na⁺ Out / 2 K⁺ In), Depolarisation (Na⁺ Influx) & Repolarisation (K⁺ Efflux)",
+            "Electrical Synapse vs Chemical Synapse Transmission"
+          ],
+          "subtopics": [
+            "18.1 Neural System & 18.2 Human Neural System",
+            "18.3 Neuron as Structural and Functional Unit of Neural System",
+            "18.3.1 Generation and Conduction of Nerve Impulse",
+            "18.3.2 Transmission of Impulses"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Resting Potential & Action Potential",
+              "definition": "Resting potential is the electrical potential difference across the resting polarised axonal membrane (outer positive, inner negative); Action potential (nerve impulse) is the rapid reversal of membrane polarity (depolarisation) caused by sudden Na⁺ influx upon stimulation.",
+              "si_units": "millivolts (mV)"
+            },
+            {
+              "concept": "Synapse",
+              "definition": "A functional junction formed by the membranes of a pre-synaptic neuron and a post-synaptic neuron, which may or may not be separated by a gap called the synaptic cleft.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Saying unmyelinated nerve fibres lack Schwann cells—unmyelinated nerve fibres ARE enclosed by a Schwann cell, which simply does NOT form a myelin sheath around the axon!",
+            "Confusing direction of current flow on inner vs outer membrane surface during impulse conduction (Fig. 18.2: inner surface current flows A → B; outer surface current flows B → A to complete the circuit)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 18 Q.2, Q.3, Q.6 & Q.7 (Impulse Conduction & Synaptic Transmission)",
+              "problem": "Q.7: Explain the role of Na⁺ in generating an action potential. Q.6: Describe the mechanism of synaptic transmission across a chemical synapse.",
+              "given": "NCERT Sections 18.3.1 and 18.3.2 (Figs. 18.2 & 18.3).",
+              "formula": "Stimulus → Na⁺ Influx (Depolarisation) → Ca²⁺ Entry at Synaptic Knob → Neurotransmitter Exocytosis → Post-Synaptic Ion Channel Opening",
+              "substitution": "Action potential: At rest, membrane is nearly impermeable to Na⁺; stimulus opens Na⁺ channels at site A, causing rapid Na⁺ influx and reversing polarity (outer negative, inner positive = action potential). Chemical synapse: (1) Action potential arrives at axon terminal (synaptic knob); (2) Stimulates movement of synaptic vesicles toward plasma membrane; (3) Vesicles fuse with pre-synaptic membrane and release neurotransmitters into synaptic cleft; (4) Neurotransmitters bind specific receptors on post-synaptic membrane, opening ion channels and generating a new excitatory or inhibitory post-synaptic potential.",
+              "calculation": "Verify K⁺ efflux restores resting potential within a fraction of a second.",
+              "finalAnswer": "Rapid Na⁺ influx drives depolarisation (action potential); chemical synapses convert action potentials into neurotransmitter release across the synaptic cleft.",
+              "unit": "Neurophysiology",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 18.2 Axon impulse conduction (sites A & B) and Fig. 18.3 Chemical Synapse showing vesicles, cleft, and receptors."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between afferent and efferent nerve fibres of the PNS.",
+            "Compare electrical synapses and chemical synapses on speed and structure.",
+            "What are Nissl’s granules, and in which parts of a neuron are they found (cell body and dendrites, absent in axon)?",
+            "Why is impulse conduction faster in myelinated nerve fibres (saltatory jumping between Nodes of Ranvier)?"
+          ],
+          "success_criteria": "Student explains ionic basis of resting/action potentials and traces chemical synaptic transmission.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your body like a busy railway network! The Central Railway Station (CNS) is your brain and spinal cord, directing all trains (messages). The PNS are the tracks and smaller stations connecting to every town (body part), with some lines carrying 'incoming' passenger info (sensory) and others sending 'outgoing' train schedules (motor).",
+            "simple_rule_of_thumb": "Neurons are like tiny messengers carrying electrical signals, and synapses are the handover points where one messenger passes the baton to the next, sometimes with a chemical whisper.",
+            "board_flow": "Step 1 Visual: Draw a neuron with its parts labeled. -> Step 2 Core Rule: Explain resting potential (battery off) and action potential (battery on, signal travels). -> Step 3 Example Check: Ask: 'If a neuron's Na+ channels are blocked, what happens to the action potential?'"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "CNS vs PNS (Afferent/Efferent, Somatic, Autonomic & Visceral Neural Systems)",
+              "diagram_title": "Human Neural System Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Human Neural System\"] --> B(\"Central Neural System - CNS\")\nB --> C[\"Brain\"]\nB --> D[\"Spinal Cord\"]\nA --> E(\"Peripheral Neural System - PNS\")\nE --> F(\"Afferent Fibres - Sensory\")\nE --> G(\"Efferent Fibres - Motor\")\nG --> H(\"Somatic Neural System - Voluntary\")\nG --> I(\"Autonomic Neural System - Involuntary\")\nI --> J(\"Sympathetic\")\nI --> K(\"Parasympathetic\")\nE --> L(\"Visceral Neural System\")",
+              "what_to_explain": "See how the Central Neural System (CNS) is the main hub, branching out to the Peripheral Neural System (PNS)? The PNS then splits into sensory input (Afferent) and motor output (Efferent), with motor further divided into voluntary (Somatic) and involuntary (Autonomic) control. Which part controls your heartbeat?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start to map the entire nervous system's organization.",
+              "easy_analogy": "Like a company's Head Office (CNS) and its branch offices/field agents (PNS) communicating information."
+            },
+            {
+              "concept_title": "Neuron Structure (Nissl’s Granules, Nodes of Ranvier) & Multipolar, Bipolar, Unipolar Types",
+              "diagram_title": "Neuron Anatomy and Types",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Neuron Diagram with Types",
+              "what_to_make": "Create a detailed illustration of a multipolar neuron. Show the cell body (soma) containing the nucleus and Nissl's granules (dark dots). Depict multiple dendrites branching from the soma and a single axon extending out. Mark the axon hillock, myelin sheath segments (formed by Schwann cells), and Nodes of Ranvier (gaps between myelin segments). Include small inset diagrams for a bipolar neuron (one dendrite, one axon) and a unipolar neuron (single process from soma). Use blue for dendrites, green for axon, yellow for myelin sheath, and red for Nodes of Ranvier. Label: Soma, Nucleus, Nissl's Granules, Dendrites, Axon Hillock, Axon, Myelin Sheath, Schwann Cell, Node of Ranvier, Axon Terminal.",
+              "what_to_explain": "Observe the central multipolar neuron: notice the cell body with Nissl's granules, the branching dendrites, and the long axon covered in myelin. The gaps, Nodes of Ranvier, are crucial for signal speed! Now look at the bipolar and unipolar types – how do their structures differ for their specific jobs?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after introducing the neuron as the basic unit to show its detailed structure and variations.",
+              "easy_analogy": "A neuron is like a tiny electrical wire: dendrites are the input ports, the cell body is the processing unit, and the axon is the long transmission cable, with Nodes of Ranvier like signal boosters."
+            },
+            {
+              "concept_title": "Resting Potential (3 Na⁺ Out / 2 K⁺ In), Depolarisation (Na⁺ Influx) & Repolarisation (K⁺ Efflux)",
+              "diagram_title": "Membrane Potential Changes During Nerve Impulse",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "plot_mathematical_graph",
+              "what_to_make": "Membrane Potential Changes During Nerve Impulse coordinate plot",
+              "what_to_explain": "This graph shows the voltage across the neuron's membrane over time. Notice the stable 'Resting Potential' where the outside is positive. When stimulated, rapid 'Depolarization' occurs as Na⁺ rushes in, making the inside positive. Then, 'Repolarization' happens as K⁺ flows out, restoring the negative charge inside. What ion movement causes the membrane potential to become positive?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal after explaining neuron structure, showing the dynamic electrical changes.",
+              "easy_analogy": "Like charging a phone battery (resting) and then using its power (action potential), before it needs recharging again (repolarization).",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Resting",
+                    "value": -70
+                  },
+                  {
+                    "label": "Depolarization",
+                    "value": 30
+                  },
+                  {
+                    "label": "Repolarization",
+                    "value": -70
+                  },
+                  {
+                    "label": "Hyperpolarization",
+                    "value": -80
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "formulas": [
+                  {
+                    "color": "blue",
+                    "expr": "-70 + 0*x",
+                    "label": "Resting Potential (-70mV)"
+                  },
+                  {
+                    "color": "red",
+                    "expr": "-70 + 100*Math.min(1, Math.max(0, (x-1)/0.1))",
+                    "label": "Depolarization (Na+ Influx)"
+                  },
+                  {
+                    "color": "green",
+                    "expr": "-70 + 100*Math.min(1, Math.max(0, (x-1.1)/0.1)) - 100*Math.min(1, Math.max(0, (x-1.2)/0.1))",
+                    "label": "Repolarization (K+ Efflux)"
+                  },
+                  {
+                    "color": "purple",
+                    "expr": "-70 - 10*Math.min(1, Math.max(0, (x-1.3)/0.1))",
+                    "label": "Hyperpolarization"
+                  }
+                ],
+                "range": [
+                  -90,
+                  50
+                ],
+                "segments": []
+              }
+            },
+            {
+              "concept_title": "Electrical Synapse vs Chemical Synapse Transmission",
+              "diagram_title": "Synaptic Transmission Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Feature | Electrical Synapse | Chemical Synapse\n---|---|---\nGap | Very narrow (0.2 nm) | Wider (20-50 nm) synaptic cleft\nConnection | Direct ion flow via gap junctions | Indirect via neurotransmitters\nSpeed | Very fast | Slower\nDirection | Bidirectional | Unidirectional\nIntegration | Limited | High (excitatory/inhibitory)\nExamples | Cardiac muscle, some neurons | Neuromuscular junction, most synapses",
+              "what_to_explain": "Here's how signals jump between neurons: Electrical synapses are like direct wires, allowing ions to flow instantly between cells. Chemical synapses, however, use messenger molecules called neurotransmitters released into a gap. Which type of synapse would be faster for a rapid reflex action?",
+              "timing_and_cue": "Step 3 (Application): Present after action potential, contrasting the two main ways neurons communicate.",
+              "easy_analogy": "Electrical synapse is like a direct phone call; chemical synapse is like sending a WhatsApp message that needs to be read and acted upon."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "18.4 Central Neural System (Human Brain: Forebrain, Midbrain & Hindbrain)",
+          "description": "The human brain acts as the central information-processing command organ, protected by the skull and three cranial meninges. Its three major divisions—forebrain, midbrain, and hindbrain—integrate sensory perception, memory, homeostasis, motor balance, and vital autonomic reflexes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Cranial Meninges (Dura Mater, Arachnoid, Pia Mater)",
+            "Forebrain: Cerebrum (Corpus Callosum, Association Areas), Thalamus, Hypothalamus & Limbic System",
+            "Midbrain: Cerebral Aqueduct & Corpora Quadrigemina",
+            "Hindbrain: Pons, Cerebellum & Medulla Oblongata (Brain Stem Components)"
+          ],
+          "subtopics": [
+            "18.4 Central Neural System",
+            "18.4.1 Forebrain, 18.4.2 Midbrain & 18.4.3 Hindbrain"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Corpus Callosum",
+              "definition": "A thick tract of nerve fibres that connects the left and right cerebral hemispheres of the human forebrain.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Brain Stem",
+              "definition": "The region forming the connections between the brain and spinal cord, comprising three major regions: Midbrain, Pons, and Medulla oblongata.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Including the Cerebellum in the Brain Stem—NCERT explicitly states that the brain stem is formed by THREE regions: midbrain, pons, and medulla oblongata (excluding the cerebellum)!",
+            "Confusing the functions of Cerebrum (intelligence, memory, consciousness, voluntary motor/sensory association) with Cerebellum (highly convoluted surface for posture, equilibrium, and muscular coordination)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Exercise 18 Q.1, Q.8(c),(d) & Q.9",
+              "problem": "Q.1: Briefly describe the structure and functions of the three major divisions of the human brain. Q.8(c),(d): Differentiate Thalamus vs Hypothalamus and Cerebrum vs Cerebellum. Q.9: Which part of the brain is most developed?",
+              "given": "NCERT Section 18.4 (Fig. 18.4).",
+              "formula": "Human Brain = Forebrain (Cerebrum, Thalamus, Hypothalamus) + Midbrain + Hindbrain (Pons, Cerebellum, Medulla)",
+              "substitution": "Thalamus (major coordinating centre for sensory & motor signaling wrapped by cerebrum) vs Hypothalamus (lies at base of thalamus; regulates body temperature, hunger/thirst, and secretes hypothalamic hormones). Cerebrum (largest, most developed part of human brain; grey matter cerebral cortex + white matter inner tract) vs Cerebellum (hindbrain; convoluted surface providing space for many more neurons to coordinate balance and movement).",
+              "calculation": "Verify Limbic system components (inner cerebral hemispheres + amygdala + hippocampus) and functions (olfaction, autonomic responses, sexual behaviour, emotional expressions like excitement/pleasure/rage/fear, and motivation).",
+              "finalAnswer": "Cerebrum is the most developed part; structural and functional distinctions of Forebrain, Midbrain, and Hindbrain verified.",
+              "unit": "Neuroanatomy",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 18.4 Sagittal section of Human Brain labelling Cerebrum, Corpus callosum, Thalamus, Hypothalamus, Pituitary, Midbrain, Pons, Cerebellum, Medulla, and Spinal cord."
+              }
+            }
+          ],
+          "concept_questions": [
+            "What are ‘association areas’ in the cerebral cortex, and what complex functions do they perform (intersensory associations, memory, communication)?",
+            "Why is the outer layer of the cerebral cortex called ‘grey matter’ while the inner part is ‘white matter’?",
+            "Name the canal that passes through the midbrain (cerebral aqueduct).",
+            "List the four dorsal round swellings of the midbrain (corpora quadrigemina)."
+          ],
+          "success_criteria": "Student identifies all parts of the forebrain, midbrain, and hindbrain and states their specific functions.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your brain is the Prime Minister's Office (Forebrain), handling complex decisions and memory, while the Cerebellum is like the efficient Chief of Security, ensuring smooth operations and balance. The brainstem is the essential support staff, managing vital functions like breathing, just like the security guards ensure the building's basic systems run.",
+            "simple_rule_of_thumb": "The brain is a layered command center: the forebrain thinks and feels, the midbrain relays information, and the hindbrain handles basic survival and coordination.",
+            "board_flow": "Step 1 Visual: Draw the three main brain parts (Forebrain, Midbrain, Hindbrain) and their key components. -> Step 2 Core Rule: Explain the primary function of each major division. -> Step 3 Example Check: Ask: 'If someone has trouble with balance and coordination after an accident, which part of the brain might be injured?'"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Cranial Meninges (Dura Mater, Arachnoid, Pia Mater)",
+              "diagram_title": "Protective Layers of the Brain",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Meninges Layers Diagram",
+              "what_to_make": "Illustrate a cross-section of the brain's protective layers. Start with the skull bone on the outside. Beneath it, show the tough, fibrous Dura Mater (outer layer, blue). Below that, depict the Arachnoid Mater (web-like, middle layer, light grey) with the subarachnoid space containing cerebrospinal fluid (CSF) indicated by small blue dots. Finally, show the delicate Pia Mater (inner layer, adheres to brain surface, dark grey/brown). Use clear labels pointing to each layer and the CSF space. Add arrows indicating the direction from skull to brain.",
+              "what_to_explain": "See these three protective coverings around the brain? The tough outer Dura Mater, the weblike Arachnoid Mater, and the delicate Pia Mater clinging to the brain surface. The space between Arachnoid and Pia contains CSF, acting as a shock absorber. What is the primary function of these meninges and CSF?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the beginning of the brain section to establish its protection.",
+              "easy_analogy": "Like layers of security and padding around a valuable artifact: the skull is the hard case, and the meninges are the foam padding inside."
+            },
+            {
+              "concept_title": "Forebrain: Cerebrum (Corpus Callosum, Association Areas), Thalamus, Hypothalamus & Limbic System",
+              "diagram_title": "Human Forebrain Structure and Functions",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Forebrain Anatomy",
+              "what_to_make": "Draw a sagittal view of the human brain, highlighting the forebrain. Show the large Cerebrum, divided into two hemispheres, connected by the Corpus Callosum (a thick band of white matter). Indicate general areas for Association Areas (e.g., frontal, parietal, temporal, occipital lobes). Clearly label the Thalamus (relay center) and the Hypothalamus (below thalamus, controlling basic drives). Show the Limbic System components (e.g., Amygdala, Hippocampus) interconnected with the Hypothalamus. Use distinct colors for Cerebrum (light blue), Corpus Callosum (white), Thalamus (pink), Hypothalamus (orange), and Limbic System structures (purple). Add small icons or labels for key functions like 'Thought', 'Memory', 'Emotion', 'Homeostasis'.",
+              "what_to_explain": "Here's the forebrain, our control center! The massive Cerebrum handles thinking and memory, linked by the Corpus Callosum. Below it, the Thalamus acts as a relay station, and the Hypothalamus controls basic needs like hunger and temperature. The Limbic System is key for emotions. What vital role does the Hypothalamus play in maintaining body balance?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render after introducing brain divisions to detail the most complex part.",
+              "easy_analogy": "The Forebrain is like the 'CEO's office' – handling strategy (Cerebrum), communication (Corpus Callosum), reception (Thalamus), and essential services (Hypothalamus & Limbic System)."
+            },
+            {
+              "concept_title": "Midbrain: Cerebral Aqueduct & Corpora Quadrigemina",
+              "diagram_title": "Human Midbrain Structure",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Midbrain Anatomy",
+              "what_to_make": "Illustrate a simplified cross-section of the midbrain, showing its position between the forebrain and hindbrain. Clearly depict the narrow Cerebral Aqueduct (a channel for CSF) running through it. Show the Corpora Quadrigemina on the dorsal side, typically divided into two superior colliculi (visual reflexes) and two inferior colliculi (auditory reflexes). Use distinct colors: light blue for the Cerebral Aqueduct, and perhaps two shades of green for the superior and inferior colliculi. Add arrows indicating the flow of CSF and sensory input pathways.",
+              "what_to_explain": "The Midbrain acts as a crucial relay center. Notice the Cerebral Aqueduct, a passageway for cerebrospinal fluid. On its dorsal side are the Corpora Quadrigemina – the superior parts handle visual reflexes, and the inferior parts process auditory information. What kind of reflex might the inferior colliculi be involved in?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal after the forebrain, showing the next section of the brainstem.",
+              "easy_analogy": "The Midbrain is like the 'security checkpoint' and 'information desk' between the main offices (forebrain) and the operational floors (hindbrain)."
+            },
+            {
+              "concept_title": "Hindbrain: Pons, Cerebellum & Medulla Oblongata (Brain Stem Components)",
+              "diagram_title": "Human Hindbrain Structure",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Hindbrain Anatomy",
+              "what_to_make": "Draw a view of the hindbrain, clearly showing its three main parts: the Pons (bridge connecting brain parts), the Cerebellum (large, folded structure at the back, responsible for balance and coordination), and the Medulla Oblongata (connecting to the spinal cord, controlling vital autonomic functions like heart rate and breathing). Use distinct colors: light brown for Pons, dark green for Cerebellum, and red for Medulla Oblongata. Add small icons or labels indicating 'Balance', 'Coordination', 'Breathing', 'Heart Rate'. Show the continuous line from Medulla Oblongata down to the Spinal Cord.",
+              "what_to_explain": "Finally, the Hindbrain! The Pons acts as a bridge, the Cerebellum ensures smooth movement and balance, and the Medulla Oblongata is the vital control center for breathing and heart rate. If the Cerebellum is damaged, what specific function would be most affected?",
+              "timing_and_cue": "Step 3 (Application): Render last in the brain section to complete the overview of major divisions.",
+              "easy_analogy": "The Hindbrain is like the 'operations and maintenance crew' – the Pons manages communication flow, the Cerebellum ensures smooth running (balance), and the Medulla Oblongata keeps the essential life support systems (breathing, heart) going."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 16,
+      "chapter_title": "Excretory Products and their Elimination",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo116.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-16",
+          "2027-02-17",
+          "2027-02-18"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Ammonotelism, Ureotelism & Uricotelism + Invertebrate Excretory Structures",
+          "Human Kidney & Nephron Structure (Cortical vs Juxtamedullary)",
+          "Urine Formation (Ultrafiltration, Reabsorption, Secretion) & GFR (125 mL/min)",
+          "Counter-Current Mechanism (300 to 1200 mOsmol L⁻¹)",
+          "Regulation (ADH, RAAS, ANF), Micturition & Excretory Disorders"
+        ],
+        "summary_60s": [
+          "Nitrogenous wastes: Ammonia (most toxic, high water needed → ammonotelic bony fishes, aquatic amphibians/insects), Urea (moderate toxicity, conserved water → ureotelic mammals, terrestrial amphibians, marine fishes), Uric acid (least toxic, pellet/paste → uricotelic birds, reptiles, land snails, insects).",
+          "Excretory structures across phyla: Protonephridia/flame cells (Platyhelminthes, rotifers, Amphioxus), Nephridia (earthworms/annelids), Malpighian tubules (cockroaches/insects), Antennal/green glands (crustaceans like prawns).",
+          "Human Nephron: Glomerulus + Bowman’s capsule (podocytes with slit pores) = Malpighian corpuscle → PCT (cuboidal brush-border epithelium; reabsorbs 70–80% electrolytes/water + 100% glucose/amino acids) → Henle’s loop (descending permeable to H₂O, impermeable to electrolytes; ascending impermeable to H₂O, transports electrolytes) → DCT → Collecting duct. Cortical nephrons (short loop, reduced/absent vasa recta) vs Juxtamedullary nephrons (long loop deep in medulla, well-developed vasa recta).",
+          "Urine Formation: Renal blood flow = 1,100–1,200 mL/min (1/5th cardiac output); Glomerular Filtration Rate (GFR) = 125 mL/min = 180 L/day, while urine output = ~1.5 L/day (~99% reabsorbed). Adult excretes 25–30 g urea/day.",
+          "Counter-Current Mechanism between Henle’s loop and vasa recta maintains medullary osmolarity gradient from 300 mOsmol L⁻¹ (cortex) to 1,200 mOsmol L⁻¹ (inner medulla) using NaCl and urea, concentrating urine 4×.",
+          "Regulation: ADH/vasopressin (facilitates water reabsorption in DCT/collecting duct, prevents diuresis; deficiency causes Diabetes Insipidus), JGA/RAAS (low GFR releases renin → angiotensinogen → angiotensin I → angiotensin II vasoconstrictor + aldosterone for Na⁺/water reabsorption), ANF (from heart atria, vasodilator checking RAAS). Disorders: Uremia (treated by haemodialysis), Renal calculi, Glomerulonephritis."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the normal Glomerular Filtration Rate (GFR) in a healthy human per minute and per day?",
+            "answer": "125 mL/minute, which equals 180 litres/day.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m 125 mL/min",
+              "0.5m 180 litres/day"
+            ]
+          },
+          {
+            "question": "Compare the permeability of the descending limb and ascending limb of Henle’s loop to water and electrolytes.",
+            "answer": "Descending limb is permeable to water and almost impermeable to electrolytes (concentrates filtrate); Ascending limb is impermeable to water and transports electrolytes actively/passively (dilutes filtrate).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m descending: water permeable, electrolytes impermeable",
+              "0.5m ascending: water impermeable, electrolytes permeable"
+            ]
+          },
+          {
+            "question": "Name the chordate animal that possesses flame cells (protonephridia) as excretory structures.",
+            "answer": "Amphioxus (Branchiostoma, a cephalochordate).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Amphioxus / Branchiostoma"
+            ]
+          },
+          {
+            "question": "How does Atrial Natriuretic Factor (ANF) act as a check on the Renin-Angiotensin mechanism?",
+            "answer": "Increased blood flow to the heart atria triggers ANF release, which causes vasodilation (dilation of blood vessels) and thereby decreases blood pressure.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m released by heart atria on high blood flow",
+              "0.5m causes vasodilation to lower BP"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Excretory Products and their Elimination\n    3 Modes of Nitrogenous Excretion\n      4 Ammonotelism\n      4 Ureotelism\n      4 Uricotelism\n    3 Phylum-Wise Excretory Organs\n      4 Protonephridia\n      4 Nephridia\n      4 Malpighian Tubules\n      4 Antennal Glands\n    3 Human Excretory System\n      4 Gross Anatomy of Kidney\n        5 Cortex\n        5 Medullary Pyramids\n        5 Columns of Bertini\n        5 Hilum\n        5 Pelvis\n      4 Structure of Nephron\n        5 Malpighian Corpuscle\n        5 Proximal Convoluted Tubule (PCT)\n        5 Henle's Loop\n        5 Distal Convoluted Tubule (DCT)\n        5 Collecting Duct\n      4 Types of Nephrons\n        5 Cortical Nephrons\n        5 Juxtamedullary Nephrons\n        5 Vasa Recta\n    3 Urine Formation\n      4 Ultrafiltration\n        5 Glomerulus\n        5 Bowman's Capsule\n        5 Podocytes\n        5 GFR\n      4 Tubular Reabsorption\n        5 PCT\n        5 Henle's Loop (Desc/Asc)\n        5 DCT\n        5 Collecting Duct\n      4 Tubular Secretion\n        5 H⁺, K⁺, NH₃\n    3 Counter-Current Mechanism\n      4 Henle's Loop\n      4 Vasa Recta\n      4 Osmotic Gradient\n    3 Regulation of Kidney Function\n      4 ADH Feedback\n      4 JGA & RAAS\n      4 ANF Counter-Regulation\n    3 Micturition Reflex\n    3 Other Organs in Excretion\n      4 Lungs\n      4 Liver\n      4 Skin\n    3 Disorders of Excretory System\n      4 Uremia\n      4 Renal Calculi\n      4 Glomerulonephritis\n      4 Haemodialysis"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Introduction (Excretory Modes) & 16.1 Human Excretory System (Kidney & Nephron)",
+          "description": "Animals excrete ammonia, urea, or uric acid depending on water availability and habitat. The human kidney houses roughly one million nephrons divided into cortical and juxtamedullary types, each combining a filtration corpuscle with specialised reabsorptive tubules.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ammonotelism, Ureotelism, and Uricotelism + Phylum-Wise Excretory Organs",
+            "Gross Anatomy of Human Kidney (Cortex, Medullary Pyramids, Columns of Bertini, Hilum, Pelvis)",
+            "Structure of Nephron (Malpighian Corpuscle, PCT, Henle’s Loop, DCT, Collecting Duct)",
+            "Cortical Nephrons vs Juxtamedullary Nephrons & Vasa Recta"
+          ],
+          "subtopics": [
+            "Modes of Nitrogenous Excretion",
+            "16.1 Human Excretory System (Kidney & Nephron Structure)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Columns of Bertini",
+              "definition": "Projections of the renal cortex extending between the medullary pyramids inside the human kidney.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Vasa Recta",
+              "definition": "A minute U-shaped capillary vessel branching from the peritubular network that runs parallel to Henle’s loop in juxtamedullary nephrons to maintain the medullary osmotic gradient.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking bony fishes excrete ammonia through their kidneys—ammonia diffuses across body surfaces or gill surfaces as NH₄⁺, and kidneys play NO significant role in its removal!",
+            "Thinking all nephrons have a well-developed vasa recta—vasa recta is absent or highly reduced in cortical nephrons and well-developed only in juxtamedullary nephrons."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Exercise 16 Q.9 & Q.11",
+              "problem": "Q.9: Why are terrestrial animals generally either ureotelic or uricotelic, not ammonotelic? Q.11: Name (a) a chordate having flame cells, (b) cortical projections between medullary pyramids, and (c) capillary loop parallel to Henle’s loop.",
+              "given": "NCERT Introduction and Section 16.1.",
+              "formula": "Water Conservation = Conversion of Toxic Ammonia → Less Toxic Urea / Uric Acid",
+              "substitution": "Q.9: Ammonia is highly toxic and requires large volumes of water for elimination; terrestrial adaptation required water conservation by converting ammonia in the liver into less toxic urea (mammals/amphibians) or minimal-water uric acid pellets/paste (birds/reptiles/insects). Q.11: (a) Amphioxus (cephalochordate), (b) Columns of Bertini, (c) Vasa recta.",
+              "calculation": "Verify all three naming items and physiological rationale.",
+              "finalAnswer": "Terrestrial animals conserve water by excreting less toxic urea or uric acid; Q.11: (a) Amphioxus, (b) Columns of Bertini, (c) Vasa recta.",
+              "unit": "Anatomical & physiological terms",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 16.3 Diagrammatic representation of a Nephron showing Afferent/Efferent arterioles, Bowman’s capsule, PCT, Loop of Henle, DCT, Collecting duct, and Vasa recta."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Trace the pathway of urine from the collecting duct to the exterior of the human body.",
+            "Compare afferent arteriole and efferent arteriole diameter and explain how this creates filtration pressure.",
+            "Name the excretory organs in earthworms, cockroaches, and prawns.",
+            "How many nephrons are present in each human kidney (~1 million)?"
+          ],
+          "success_criteria": "Student describes kidney and nephron anatomy and contrasts cortical vs juxtamedullary nephrons.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your body like a busy kitchen after a big meal. The cook (kidneys) needs to efficiently separate the useful ingredients (nutrients) from the waste water and peels (nitrogenous wastes) to keep the kitchen clean and the food safe. Different animals, like different households, have unique ways of dealing with their kitchen scraps based on how much water they have.",
+            "simple_rule_of_thumb": "Our body's waste disposal system is like a smart filter, removing toxins and balancing water, with different animals using different strategies based on their environment.",
+            "board_flow": "Step 1 Visual: Draw a simple diagram showing different animals (fish, frog, bird) releasing different waste products (ammonia, urea, uric acid). -> Step 2 Core Rule: Explain that waste type depends on water availability and toxicity. -> Step 3 Example Check: Ask: 'Why do desert animals like camels produce less urine than fish?'"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ammonotelism, Ureotelism, and Uricotelism + Phylum-Wise Excretory Organs",
+              "diagram_title": "Animal Waste Excretion Strategies",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Waste Product | Toxicity | Water Needed | Excreted By | Example Organs\nAmmonia | Very High | Very High | Ammonotelic | Bony Fishes, Aquatic Amphibians\nUrea | Moderate | Moderate | Ureotelic | Mammals, Terrestrial Amphibians, Marine Fishes\nUric Acid | Very Low | Very Low | Uricotelic | Birds, Reptiles, Land Snails, Insects",
+              "what_to_explain": "See how the table clearly shows ammonia needs lots of water because it's toxic, while uric acid is like a dry paste, saving water for birds and reptiles. Which waste product do you think is the most efficient for animals living in dry deserts?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display table at the start to introduce the main waste products and their strategies.",
+              "easy_analogy": "It's like deciding how to dispose of kitchen waste: throwing away banana peels (ammonia) needs a bin and water, while dry tea leaves (uric acid) can be collected easily."
+            },
+            {
+              "concept_title": "Gross Anatomy of Human Kidney (Cortex, Medullary Pyramids, Columns of Bertini, Hilum, Pelvis)",
+              "diagram_title": "Human Kidney Anatomy",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Anatomical Illustration",
+              "what_to_make": "A detailed, realistic illustration of a human kidney, bisected longitudinally. Clearly label the outer cortex (light brown), inner medulla containing conical medullary pyramids (darker brown), the renal columns of Bertini separating pyramids, the hilum as an indentation on the side, and the funnel-shaped renal pelvis within the hilum. Use subtle shading to differentiate layers and indicate blood vessel entry/exit at the hilum. Add callout lines with clear text labels for each part.",
+              "what_to_explain": "Observe the kidney's layered structure: the outer cortex, the inner medulla with its pyramid shapes, and the columns of Bertini in between. The hilum is where the main blood vessels and the ureter connect. Can you point to the region where the filtering units, the nephrons, are primarily located?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this diagram as the first visual when introducing the human kidney.",
+              "easy_analogy": "Imagine the kidney is like a multi-layered 'dal makhani' dish: the top creamy layer is the cortex, the lentil base is the medulla with its 'pyramids' of lentils, and the serving spoon's entry point is the hilum."
+            },
+            {
+              "concept_title": "Structure of Nephron (Malpighian Corpuscle, PCT, Henle’s Loop, DCT, Collecting Duct)",
+              "diagram_title": "The Human Nephron",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Biological Structure Illustration",
+              "what_to_make": "A clear, detailed diagram of a single nephron. Show the Malpighian corpuscle (glomerulus within Bowman's capsule, with podocytes and filtration slits highlighted). Trace the convoluted path of the PCT with a brush-border appearance, the hairpin-shaped Henle's loop (descending and ascending limbs distinct), the coiled DCT, and the final collecting duct. Use different colors for different segments and indicate the flow of filtrate with arrows.",
+              "what_to_explain": "Follow the filtrate's journey: starting in the Malpighian corpuscle, then through the PCT, the U-turn of Henle's loop, the DCT, and finally the collecting duct. Notice the brush border on the PCT cells, which increases surface area. Where does most of the water and salt reabsorption happen?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display this diagram after the kidney anatomy to show the functional unit.",
+              "easy_analogy": "The nephron is like a tiny water purification plant with different stages: the filter (Malpighian corpuscle), the main processing unit (PCT), a special water-saving loop (Henle's loop), a fine-tuning station (DCT), and a collection pipe (collecting duct)."
+            },
+            {
+              "concept_title": "Cortical Nephrons vs Juxtamedullary Nephrons & Vasa Recta",
+              "diagram_title": "Types of Nephrons",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart (Comparison)",
+              "what_to_make": "flowchart TD\n    A[\"Nephrons\"] --> B{\"Cortical Nephron\"}\n    A --> C{\"Juxtamedullary Nephron\"}\n    B --> B1[\"Short Henle's Loop\"]\n    B --> B2[\"Little/No Vasa Recta\"]\n    C --> C1[\"Long Henle's Loop\"]\n    C --> C2[\"Well-developed Vasa Recta\"]\n    C1 --> C3[\"Extends deep into medulla\"]\n    C2 --> C4[\"Parallel to Henle's Loop\"]\n    C3 --> D(\"Concentrates Urine\")",
+              "what_to_explain": "This flowchart highlights the two main types of nephrons. Notice how juxtamedullary nephrons have a longer loop of Henle that dips deep into the medulla, which is crucial for concentrating urine. What is the primary function of the vasa recta that runs parallel to the Henle's loop?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this flowchart after explaining the basic nephron structure to differentiate the two types.",
+              "easy_analogy": "Think of two types of water pipes in a building: short, stubby ones (cortical) for general use, and long, deep ones (juxtamedullary) that go down to the basement to access stored water for special needs."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "16.2 Urine Formation, 16.3 Function of Tubules & 16.4 Counter-Current Mechanism",
+          "description": "Urine formation combines non-selective glomerular ultrafiltration with selective tubular reabsorption and secretion along the nephron. The counter-current multiplier between Henle’s loop and the vasa recta builds a fourfold medullary osmotic gradient to produce hypertonic urine.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Ultrafiltration Across 3 Layers (Podocytes/Slit Pores) & GFR (125 mL/min = 180 L/day)",
+            "Segment-Wise Tubular Functions (PCT, Descending/Ascending Henle’s Loop, DCT, Collecting Duct)",
+            "Active vs Passive Reabsorption & Selective Secretion (H⁺, K⁺, NH₃ for pH/Ionic Balance)",
+            "Counter-Current Mechanism (300 → 1,200 mOsmol L⁻¹ Gradient via NaCl & Urea)"
+          ],
+          "subtopics": [
+            "16.2 Urine Formation",
+            "16.3 Function of the Tubules",
+            "16.4 Mechanism of Concentration of the Filtrate"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Ultrafiltration",
+              "definition": "The fine filtration of blood plasma through three glomerular layers (capillary endothelium, Bowman’s capsule podocyte epithelium, and basement membrane) such that all plasma constituents except proteins pass into Bowman’s capsule lumen.",
+              "si_units": "mL min⁻¹"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking glucose and amino acids are reabsorbed passively—glucose, amino acids, and Na⁺ are reabsorbed ACTIVELY in the PCT, whereas nitrogenous wastes are absorbed by passive transport.",
+            "Mixing up counter-current flow directions—filtrate flows in opposite directions in the two limbs of Henle’s loop, AND blood flows in opposite directions in the two limbs of vasa recta!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 16 Q.1, Q.3 & Q.4 (GFR & Counter-Current Mechanism)",
+              "problem": "Q.1: Define GFR and show how 99% tubular reabsorption converts 180 L/day filtrate into ~1.5 L/day urine. Q.4: Give a concise account of the counter-current mechanism.",
+              "given": "GFR = 125 mL/min; 1 day = 1,440 minutes; Daily urine output = 1.5 L.",
+              "formula": "Daily Filtrate = GFR × 1,440 min; Reabsorbed Volume = Daily Filtrate − Urine Output",
+              "substitution": "Daily Filtrate = 125 mL/min × 1,440 min = 1,80,000 mL = 180 L/day. Reabsorbed = 180 − 1.5 = 178.5 L/day (99.17% ≈ 99%).",
+              "calculation": "Counter-current steps: (1) NaCl is transported out by the ascending limb of Henle’s loop and exchanged with the descending limb of vasa recta; (2) NaCl is returned to the interstitium by the ascending portion of vasa recta; (3) Small amounts of urea enter the thin segment of ascending limb of Henle’s loop and are transported back to interstitium by the collecting tubule; (4) This builds an osmolarity gradient from 300 mOsmol L⁻¹ in cortex to 1,200 mOsmol L⁻¹ in inner medulla, drawing water out of the collecting duct by osmosis to concentrate urine 4 times.",
+              "finalAnswer": "GFR = 125 mL/min (180 L/day), with ~99% reabsorbed; counter-current NaCl and urea cycling creates a 300–1,200 mOsmol L⁻¹ gradient that concentrates urine fourfold.",
+              "unit": "mL min⁻¹ / mOsmol L⁻¹",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 16.6 Counter-Current Mechanism showing cortex (300 mOsmol L⁻¹) to inner medulla (1,200 mOsmol L⁻¹), NaCl transport, and urea recycling."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which substances are selectively secreted by PCT, DCT, and collecting duct to maintain blood pH and ionic balance?",
+            "What type of epithelium lines the Proximal Convoluted Tubule, and how does it aid reabsorption?",
+            "What is the pH and physical appearance of normal human urine (slightly acidic, pH 6.0, light yellow watery fluid)?",
+            "How much urea is excreted per day by a healthy adult human (25–30 g/day)?"
+          ],
+          "success_criteria": "Student accounts for ultrafiltration, segmental tubular transport, and the counter-current concentrating mechanism.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine you're making lemonade. You first filter out the pulp (ultrafiltration), then you adjust the sugar and lemon juice to taste (reabsorption and secretion). The counter-current mechanism is like a clever way to keep the lemonade concentrated by passing hot and cold water pipes next to each other, making the cold water hotter and the hot water cooler.",
+            "simple_rule_of_thumb": "Urine formation is a three-step process: filter, reabsorb what's needed, and secrete what's extra, all while a special counter-current system concentrates the final product.",
+            "board_flow": "Step 1 Visual: Draw a simplified nephron showing filtration, reabsorption, and secretion arrows. -> Step 2 Core Rule: Explain the three main processes: ultrafiltration, tubular reabsorption, and tubular secretion. -> Step 3 Example Check: Ask: 'If GFR is 180L/day but urine output is 1.5L, what does this tell you about reabsorption?'"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ultrafiltration Across 3 Layers (Podocytes/Slit Pores) & GFR (125 mL/min = 180 L/day)",
+              "diagram_title": "Glomerular Ultrafiltration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Cross-section Illustration",
+              "what_to_make": "A magnified cross-section of the glomerulus and Bowman's capsule interface. Show the capillary endothelium with fenestrations, the glomerular basement membrane, and the podocytes on the outer surface of the capillaries, forming filtration slits. Illustrate blood plasma components (water, ions, glucose, urea) passing through these three layers into Bowman's capsule, while larger molecules like proteins and blood cells are retained. Use arrows to show the direction of filtration.",
+              "what_to_explain": "Here, we see the three barriers that blood plasma must cross to become filtrate: the capillary wall, the basement membrane, and the podocytes with their slit pores. This process is so efficient that 180 litres of fluid are filtered daily! What prevents large proteins from passing through these slits?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this diagram immediately after introducing urine formation to explain the initial filtration step.",
+              "easy_analogy": "It's like a very fine sieve used in a spice shop, allowing fine powders (like salt and sugar) to pass through but holding back larger particles (like whole spices)."
+            },
+            {
+              "concept_title": "Segment-Wise Tubular Functions (PCT, Descending/Ascending Henle’s Loop, DCT, Collecting Duct)",
+              "diagram_title": "Nephron Tubule Functions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart (Process)",
+              "what_to_make": "flowchart TD\n    A[\"Filtrate enters PCT\"] --> B(\"PCT: Reabsorbs 70-80% electrolytes & water, 100% glucose & amino acids\")\n    B --> C{\"Henle's Loop\"}\n    C --> C1[\"Descending Limb: Permeable to H₂O, impermeable to electrolytes\"]\n    C1 --> C2[\"Ascending Limb: Impermeable to H₂O, actively transports electrolytes\"]\n    C2 --> D(\"DCT: Fine-tuning reabsorption of Na⁺, Cl⁻, H₂O; Secretion of K⁺, H⁺, NH₃\")\n    D --> E(\"Collecting Duct: Reabsorbs H₂O under ADH influence; Urea reabsorption; Secretion of H⁺, K⁺\")\n    E --> F[\"Urine Output\"]",
+              "what_to_explain": "Follow the filtrate's path through each segment. Notice the PCT's massive reabsorption, Henle's loop's water-salt exchange, and the DCT/Collecting Duct's fine-tuning and secretion. What happens to glucose if the PCT's reabsorption capacity is overwhelmed?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display this flowchart as the filtrate moves through the nephron, highlighting each segment's role.",
+              "easy_analogy": "Think of it like a factory assembly line: the PCT is the main packing station, Henle's loop is a special water-saving machine, and the DCT/Collecting Duct are quality control and final packaging."
+            },
+            {
+              "concept_title": "Active vs Passive Reabsorption & Selective Secretion (H⁺, K⁺, NH₃ for pH/Ionic Balance)",
+              "diagram_title": "Tubular Transport Mechanisms",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Process | Mechanism | Substances Involved | Location\nPassive Reabsorption | Diffusion, Osmosis | Water, Urea, Cl⁻, K⁺ | Henle's Loop (Desc), Collecting Duct\nActive Reabsorption | Carrier Proteins, Pumps | Glucose, Amino Acids, Na⁺, K⁺, Cl⁻ | PCT, Ascending Limb, DCT, Collecting Duct\nSelective Secretion | Pumps, Channels | H⁺, K⁺, NH₃, Drugs | PCT, DCT, Collecting Duct",
+              "what_to_explain": "This table distinguishes between passive movement (like water following salt) and active transport (which requires energy to move substances against their gradient), plus selective secretion to fine-tune blood pH and ion levels. Why is active reabsorption crucial for essential nutrients like glucose?",
+              "timing_and_cue": "Step 1 (Visual Hook): Use this table to contrast the different transport methods occurring in the tubules.",
+              "easy_analogy": "Passive reabsorption is like water flowing downhill; active reabsorption is like pumping water uphill using a motor; secretion is like actively adding a specific spice to a dish."
+            },
+            {
+              "concept_title": "Counter-Current Mechanism (300 → 1,200 mOsmol L⁻¹ Gradient via NaCl & Urea)",
+              "diagram_title": "Counter-Current Mechanism for Urine Concentration",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Osmotic Gradient Plot",
+              "what_to_make": "The MAFS graph should show a plot with the x-axis representing the depth in the renal medulla (from cortex to inner medulla) and the y-axis representing osmotic concentration (mOsmol/L). It should depict two main curves: one for the interstitial fluid's osmotic gradient (rising from ~300 mOsmol/L in the cortex to ~1200 mOsmol/L in the deep medulla) and another for the vasa recta's blood (showing a similar gradient, entering with ~300 and exiting with ~300, maintaining the gradient). Include labels for key points and regions.",
+              "what_to_explain": "This graph visualizes how the osmotic concentration increases dramatically from the cortex to the deep medulla, creating a gradient from 300 to 1200 mOsmol/L. The counter-current flow in Henle's loop and vasa recta is key to establishing and maintaining this gradient. What would happen to urine concentration if the vasa recta's counter-current exchange was impaired?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render this graph after explaining tubular functions to illustrate how concentrated urine is produced.",
+              "easy_analogy": "It's like a heat exchanger in a power plant, where hot and cold fluids flow in opposite directions, transferring heat efficiently to create a temperature difference.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1200
+                ],
+                "range": [
+                  0,
+                  1400
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      300
+                    ],
+                    "to": [
+                      100,
+                      1200
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "16.5 Regulation of Kidney Function, 16.6 Micturition, 16.7 Other Organs & 16.8 Disorders",
+          "description": "Homeostatic feedback loops via ADH, JGA/RAAS, and ANF dynamically adjust water and sodium retention to stabilise blood volume and GFR. Beyond kidneys, the lungs, liver, and skin eliminate CO₂, bile pigments, and sweat, while clinical disorders include uremia, renal calculi, and glomerulonephritis.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "ADH / Vasopressin Feedback Loop & Diabetes Insipidus",
+            "Juxtaglomerular Apparatus (JGA) & Renin–Angiotensin–Aldosterone Mechanism (RAAS)",
+            "Atrial Natriuretic Factor (ANF) Counter-Regulation & Micturition Reflex",
+            "Excretory Roles of Lungs, Liver, Skin (Sweat & Sebaceous Glands) & Kidney Disorders (Haemodialysis)"
+          ],
+          "subtopics": [
+            "16.5 Regulation of Kidney Function",
+            "16.6 Micturition & 16.7 Role of other Organs in Excretion",
+            "16.8 Disorders of the Excretory System"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Micturition",
+              "definition": "The process of release of urine from the urinary bladder, initiated by stretch receptors sending signals to the CNS which triggers contraction of smooth bladder muscles and simultaneous relaxation of the urethral sphincter.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Haemodialysis",
+              "definition": "Clinical removal of accumulated urea from blood in uremic patients by pumping anticoagulated (heparinised) radial-artery blood through a cellophane tube bathed in dialysing fluid having the same composition as plasma except nitrogenous wastes.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing Diabetes Insipidus (ADH deficiency causing dilute polyuria without glucose in urine) with Diabetes Mellitus (insulin deficiency causing glycosuria and ketonuria)!",
+            "Thinking dialysis fluid contains urea—dialysing fluid has the exact same composition as plasma EXCEPT nitrogenous wastes so urea diffuses out down a concentration gradient."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 11,
+              "exact_heading": "Exercise 16 Q.2, Q.5, Q.6 & Q.10 (JGA/RAAS, Other Organs & Micturition)",
+              "problem": "Q.2 & Q.10: Explain the JGA autoregulatory mechanism (RAAS) when GFR falls. Q.5: Describe the excretory roles of lungs, liver, and skin.",
+              "given": "NCERT Sections 16.5 and 16.7.",
+              "formula": "Fall in GFR → JGA Releases Renin → Angiotensinogen → Angiotensin I → Angiotensin II → Aldosterone → GFR Restored",
+              "substitution": "Angiotensin II acts as a powerful vasoconstrictor (increasing glomerular blood pressure & GFR) and stimulates adrenal cortex to release Aldosterone (reabsorbs Na⁺ and water from DCT, raising BP and GFR). Other organs: Lungs remove ~200 mL/min of CO₂ and water; Liver secretes bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins, and drugs into bile; Skin sweat glands eliminate NaCl, small urea, and lactic acid, while sebaceous glands eliminate sterols, hydrocarbons, and waxes via sebum.",
+              "calculation": "Verify anti-heparin addition before returning dialysed blood to a vein.",
+              "finalAnswer": "JGA triggers RAAS to restore blood pressure and GFR; lungs, liver, and skin supplement renal excretion of CO₂, bile pigments, salts, and sebum.",
+              "unit": "Homeostatic regulation",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "RAAS cascade flowchart vs ANF counter-regulation and ADH osmoreceptor feedback loop."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does ADH affect blood pressure in addition to increasing tubular water reabsorption (constrictory effect on blood vessels)?",
+            "What are renal calculi and glomerulonephritis?",
+            "Name the two clinical indicators in urine that diagnose Diabetes mellitus (glycosuria and ketonuria).",
+            "Why is micturition described as a neural reflex?"
+          ],
+          "success_criteria": "Student explains ADH, RAAS, and ANF regulation, micturition, extrarenal excretion, and haemodialysis.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your body's water level is like a water tank. Hormones like ADH are like a sensor that tells the tap (kidneys) to either let more water in or less, depending on how full the tank is. The JGA is like a pressure gauge that helps regulate this, while ANF is a safety valve that releases pressure when the tank is too full.",
+            "simple_rule_of_thumb": "Kidney function is dynamically regulated by hormones and reflexes to maintain water balance and blood pressure, with other organs assisting in waste removal.",
+            "board_flow": "Step 1 Visual: Draw a simple feedback loop for ADH. -> Step 2 Core Rule: Explain hormonal regulation (ADH, RAAS, ANF) and the micturition reflex. -> Step 3 Example Check: Ask: 'What happens to urine output if ADH levels are high?'"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "ADH / Vasopressin Feedback Loop & Diabetes Insipidus",
+              "diagram_title": "ADH Regulation of Water Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Feedback Loop",
+              "what_to_make": "flowchart TD\n    A[\"Dehydration / High Blood Osmolarity\"] --> B(\"Hypothalamus detects change\")\n    B --> C(\"Posterior Pituitary releases ADH\")\n    C --> D(\"ADH acts on Collecting Ducts & DCT\")\n    D --> E(\"Increased H₂O reabsorption\")\n    E --> F[\"Blood Osmolarity decreases / Normal\"]\n    F --> G(\"Feedback to Hypothalamus\")\n    H[\"Diabetes Insipidus: ADH deficiency/resistance\"] --> I(\"Reduced H₂O reabsorption\")\n    I --> J[\"Excessive dilute urine output\"]",
+              "what_to_explain": "This loop shows how ADH helps conserve water when the body is dehydrated. When blood osmolarity rises, ADH is released, making the kidneys reabsorb more water. In Diabetes Insipidus, this system fails. What is the main consequence of ADH deficiency?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present this loop when discussing hormonal regulation to illustrate ADH's role.",
+              "easy_analogy": "ADH is like a 'water-saving' mode on your phone that activates when the battery (body water) is low, reducing non-essential functions (urine output)."
+            },
+            {
+              "concept_title": "Juxtaglomerular Apparatus (JGA) & Renin–Angiotensin–Aldosterone Mechanism (RAAS)",
+              "diagram_title": "Renin-Angiotensin-Aldosterone System (RAAS)",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Sequence Diagram",
+              "what_to_make": "sequenceDiagram\n    participant JGA\n    participant Kidney\n    participant Liver\n    participant Lungs\n    participant Adrenal Cortex\n    A[Low Blood Pressure/Volume detected by JGA] ->> JGA: Release Renin\n    Renin ->> Kidney: Converts Angiotensinogen to Angiotensin I\n    Angiotensin I ->> Lungs: Converted to Angiotensin II (by ACE)\n    Angiotensin II ->> Adrenal Cortex: Stimulates Aldosterone release\n    Angiotensin II ->> Kidney: Vasoconstriction (increases BP)\n    Aldosterone ->> Kidney: Increases Na⁺ & H₂O reabsorption\n    Note over Kidney, Adrenal Cortex: Blood Pressure & Volume Increase",
+              "what_to_explain": "This sequence shows how the RAAS system kicks in when blood pressure drops. Renin from the JGA triggers a cascade that ultimately leads to increased sodium and water reabsorption, raising blood pressure. What is the role of Angiotensin II in this system beyond stimulating Aldosterone?",
+              "timing_and_cue": "Step 1 (Visual Hook): Use this diagram to explain the complex RAAS pathway triggered by low blood pressure.",
+              "easy_analogy": "It's like a chain reaction: a small leak (low BP) triggers a repair crew (Renin), who call for reinforcements (Angiotensin II), leading to a full-scale operation (Aldosterone) to fix the problem."
+            },
+            {
+              "concept_title": "Atrial Natriuretic Factor (ANF) Counter-Regulation & Micturition Reflex",
+              "diagram_title": "ANF and Micturition Reflex",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart (Dual Process)",
+              "what_to_make": "flowchart TD\n    subgraph ANF Regulation\n        A[\"High Blood Volume/Pressure detected by Atria\"]\n        A --> B(\"Atria release ANF\")\n        B --> C(\"ANF acts on Kidneys & Vasculature\")\n        C --> D{\"Vasodilation & Decreased Na⁺/H₂O reabsorption\"}\n        D --> E[\"Blood Volume/Pressure decreases\"]\n    end\n    subgraph Micturition Reflex\n        F[\"Bladder Stretch Receptors activated\"]\n        F --> G(\"Parasympathetic signals to bladder wall\")\n        G --> H(\"Detrusor muscle contracts\")\n        G --> I(\"Internal Sphincter relaxes\")\n        I --> J(\"Voluntary relaxation of External Sphincter\")\n        J --> K[\"Urine Expelled\"]\n    end",
+              "what_to_explain": "This flowchart shows two key regulatory processes: ANF, which lowers blood pressure and volume, and the micturition reflex, controlling urination. Notice how ANF opposes RAAS. What is the primary target organ for ANF's action to reduce blood volume?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present ANF as the counter-balance to RAAS, and then introduce the micturition reflex.",
+              "easy_analogy": "ANF is like a 'pressure release valve' for the body's water system, while the micturition reflex is the 'flush button' for the bladder."
+            },
+            {
+              "concept_title": "Excretory Roles of Lungs, Liver, Skin (Sweat & Sebaceous Glands) & Kidney Disorders (Haemodialysis)",
+              "diagram_title": "Other Excretory Organs & Kidney Disorders",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Organ | Primary Excretory Role | Waste Products\nLungs | Gas Exchange | CO₂, Water Vapor\nLiver | Bile Production | Bile Pigments (bilirubin), Cholesterol, Steroids, Drugs\nSkin (Sweat Glands) | Thermoregulation, Waste Removal | Urea, Salts, Lactic Acid, Water\nSkin (Sebaceous Glands) | Lubrication, Protection | Waxy substances (sebum)\nKidney Disorders | Uremia, Renal Calculi, Glomerulonephritis | Accumulation of metabolic wastes\nHaemodialysis | Artificial kidney function | Removes excess urea, salts, water",
+              "what_to_explain": "This table summarizes how other organs contribute to excretion and lists common kidney problems. Notice how the liver plays a crucial role in breaking down toxins. What is the main purpose of haemodialysis for patients with kidney failure?",
+              "timing_and_cue": "Step 1 (Visual Hook): Use this table to broaden the scope beyond kidneys and introduce common clinical issues.",
+              "easy_analogy": "Think of the body as a house: lungs are the ventilation system, the liver is the waste treatment plant, skin is the outer cleaning crew, and kidneys are the main sewage system; haemodialysis is like hiring an external cleaning service when the main system fails."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

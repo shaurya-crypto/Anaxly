@@ -4,6 +4,11 @@ import { createAdminClient } from '@/utils/supabase/admin'
 import { notifyParentOfScore } from '@/lib/parent/parentNotifications'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
+import {
+  invalidateFocusCaches,
+  invalidateUserToolArtifactsCache,
+  invalidateUserWeeklyTestsCache,
+} from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
@@ -201,6 +206,9 @@ export async function POST(req: NextRequest) {
 
   let focusAward: { delta: number; focusPoints: number } | null = null
   if (status === 'submitted') {
+    invalidateUserToolArtifactsCache(user.id)
+    invalidateUserWeeklyTestsCache(user.id)
+    invalidateFocusCaches(user.id)
     const pct = scorePercent ?? 70
     const delta = pct >= 80 ? 15 : 8
     const istDate = toISTDateString()

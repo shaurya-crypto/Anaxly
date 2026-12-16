@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { resolveCanonicalToolSlug, type PersistedToolArtifact } from '@/lib/tools/toolsCatalog'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
+import {
+  invalidateUserToolArtifactsCache,
+  toolArtifactsCacheStore,
+} from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,117 +48,137 @@ export async function GET(req: NextRequest) {
   const limit = Number.isFinite(limitParam) ? Math.min(100, Math.max(1, Math.round(limitParam))) : 30
 
   if (id) {
-    const { data, error } = await supabase
-      .from('user_tool_artifacts')
-      .select('*')
-      .eq('id', id)
-      .eq('user_id', user.id)
-      .maybeSingle()
+    try {
+      const payload = await toolArtifactsCacheStore.getOrSet(
+        `artifacts_${user.id}_id_${id}`,
+        async () => {
+          const { data, error } = await supabase
+            .from('user_tool_artifacts')
+            .select('*')
+            .eq('id', id)
+            .eq('user_id', user.id)
+            .maybeSingle()
 
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+          if (error) {
+            throw new Error(error.message)
+          }
+          if (!data) {
+            return null
+          }
+          return { artifact: mapRowToArtifact(data), meta: data }
+        }
+      )
+
+      if (!payload) {
+        return NextResponse.json({ error: 'Not found' }, { status: 404 })
+      }
+      return NextResponse.json(payload, { headers: { 'Cache-Control': 'no-store' } })
+    } catch (err: any) {
+      return NextResponse.json({ error: err?.message || 'Unable to load artifact' }, { status: 500 })
     }
-    if (!data) {
-      return NextResponse.json({ error: 'Not found' }, { status: 404 })
-    }
-    return NextResponse.json(
-      { artifact: mapRowToArtifact(data), meta: data },
-      { headers: { 'Cache-Control': 'no-store' } }
-    )
   }
 
-  let query = supabase
-    .from('user_tool_artifacts')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false })
-    .limit(limit)
-
-  if (rawSlugs) {
-    const slugs = rawSlugs
-      .split(',')
-      .map((s) => resolveCanonicalToolSlug(s) || s.trim())
-      .filter(Boolean)
-    if (slugs.length > 0) {
-      query = query.in('tool_slug', slugs)
-    }
-  } else if (rawSlug) {
-    const canonical = resolveCanonicalToolSlug(rawSlug) || rawSlug
-    query = query.eq('tool_slug', canonical)
-  }
-
-  const { data, error } = await query
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
-  }
-
-  let artifacts = (data || []).map(mapRowToArtifact)
-
-  if (includeSolved && artifacts.length > 0) {
-    const [examRes, cardFocusRes] = await Promise.all([
-      supabase
-        .from('mock_exam_attempts')
-        .select('exam_key, score_percent, earned_marks, submitted_at, status')
+  try {
+    const cacheKey = `artifacts_${user.id}_list_${rawSlug || ''}_${rawSlugs || ''}_${includeSolved ? '1' : '0'}_${limit}`
+    const artifacts = await toolArtifactsCacheStore.getOrSet(cacheKey, async () => {
+      let query = supabase
+        .from('user_tool_artifacts')
+        .select('*')
         .eq('user_id', user.id)
-        .eq('status', 'submitted'),
-      supabase
-        .from('focus_point_events')
-        .select('metadata, created_at')
-        .eq('user_id', user.id)
-        .eq('reason_code', 'quick_practice_cards_completed'),
-    ])
+        .order('created_at', { ascending: false })
+        .limit(limit)
 
-    const solvedByKey = new Map<
-      string,
-      { scorePercent: number | null; earnedMarks: number | null; solvedAt: string | null }
-    >()
+      if (rawSlugs) {
+        const slugs = rawSlugs
+          .split(',')
+          .map((s) => resolveCanonicalToolSlug(s) || s.trim())
+          .filter(Boolean)
+        if (slugs.length > 0) {
+          query = query.in('tool_slug', slugs)
+        }
+      } else if (rawSlug) {
+        const canonical = resolveCanonicalToolSlug(rawSlug) || rawSlug
+        query = query.eq('tool_slug', canonical)
+      }
 
-    for (const row of examRes.data || []) {
-      const k = String(row.exam_key || '').trim()
-      if (!k) continue
-      solvedByKey.set(k, {
-        scorePercent: typeof row.score_percent === 'number' ? row.score_percent : null,
-        earnedMarks: typeof row.earned_marks === 'number' ? Number(row.earned_marks) : null,
-        solvedAt: row.submitted_at || null,
-      })
-    }
+      const { data, error } = await query
+      if (error) {
+        throw new Error(error.message)
+      }
 
-    for (const ev of cardFocusRes.data || []) {
-      const meta = (ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {}) as Record<string, any>
-      const cardId = String(meta.cardId || '').trim()
-      if (!cardId) continue
-      const existing = solvedByKey.get(cardId)
-      const acc = typeof meta.accuracy === 'number' ? meta.accuracy : null
-      if (!existing || (acc !== null && (existing.scorePercent === null || acc > existing.scorePercent))) {
-        solvedByKey.set(cardId, {
-          scorePercent: acc,
-          earnedMarks: typeof meta.gotItCount === 'number' ? meta.gotItCount : null,
-          solvedAt: ev.created_at || null,
+      let mapped = (data || []).map(mapRowToArtifact)
+
+      if (includeSolved && mapped.length > 0) {
+        const [examRes, cardFocusRes] = await Promise.all([
+          supabase
+            .from('mock_exam_attempts')
+            .select('exam_key, score_percent, earned_marks, submitted_at, status')
+            .eq('user_id', user.id)
+            .eq('status', 'submitted'),
+          supabase
+            .from('focus_point_events')
+            .select('metadata, created_at')
+            .eq('user_id', user.id)
+            .eq('reason_code', 'quick_practice_cards_completed'),
+        ])
+
+        const solvedByKey = new Map<
+          string,
+          { scorePercent: number | null; earnedMarks: number | null; solvedAt: string | null }
+        >()
+
+        for (const row of examRes.data || []) {
+          const k = String(row.exam_key || '').trim()
+          if (!k) continue
+          solvedByKey.set(k, {
+            scorePercent: typeof row.score_percent === 'number' ? row.score_percent : null,
+            earnedMarks: typeof row.earned_marks === 'number' ? Number(row.earned_marks) : null,
+            solvedAt: row.submitted_at || null,
+          })
+        }
+
+        for (const ev of cardFocusRes.data || []) {
+          const meta = (ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {}) as Record<string, any>
+          const cardId = String(meta.cardId || '').trim()
+          if (!cardId) continue
+          const existing = solvedByKey.get(cardId)
+          const acc = typeof meta.accuracy === 'number' ? meta.accuracy : null
+          if (!existing || (acc !== null && (existing.scorePercent === null || acc > existing.scorePercent))) {
+            solvedByKey.set(cardId, {
+              scorePercent: acc,
+              earnedMarks: typeof meta.gotItCount === 'number' ? meta.gotItCount : null,
+              solvedAt: ev.created_at || null,
+            })
+          }
+        }
+
+        mapped = mapped.map((art) => {
+          const hit = solvedByKey.get(art.id)
+          return hit
+            ? {
+                ...art,
+                solved: true,
+                scorePercent: hit.scorePercent,
+                earnedMarks: hit.earnedMarks,
+                solvedAt: hit.solvedAt,
+              }
+            : {
+                ...art,
+                solved: false,
+                scorePercent: null,
+                earnedMarks: null,
+                solvedAt: null,
+              }
         })
       }
-    }
 
-    artifacts = artifacts.map((art) => {
-      const hit = solvedByKey.get(art.id)
-      return hit
-        ? {
-            ...art,
-            solved: true,
-            scorePercent: hit.scorePercent,
-            earnedMarks: hit.earnedMarks,
-            solvedAt: hit.solvedAt,
-          }
-        : {
-            ...art,
-            solved: false,
-            scorePercent: null,
-            earnedMarks: null,
-            solvedAt: null,
-          }
+      return mapped
     })
-  }
 
-  return NextResponse.json({ artifacts }, { headers: { 'Cache-Control': 'no-store' } })
+    return NextResponse.json({ artifacts }, { headers: { 'Cache-Control': 'no-store' } })
+  } catch (err: any) {
+    return NextResponse.json({ error: err?.message || 'Unable to load artifacts' }, { status: 500 })
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -218,6 +242,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
+  invalidateUserToolArtifactsCache(user.id)
   return NextResponse.json({ artifact: mapRowToArtifact(data) })
 }
 
@@ -255,5 +280,6 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
+  invalidateUserToolArtifactsCache(user.id)
   return NextResponse.json({ deleted: true, id })
 }

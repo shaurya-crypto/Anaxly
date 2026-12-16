@@ -1,0 +1,597 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Introductory Microeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 13,
+      "chapter_title": "Market Equilibrium",
+      "session_count": 3,
+      "ncert_pdf_filename": "leec205.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-10",
+          "2027-02-11",
+          "2027-02-12"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Market Equilibrium, Excess Demand & Excess Supply",
+          "Shifts in Demand and Supply (Fixed Number of Firms)",
+          "Simultaneous Shifts Table",
+          "Free Entry and Exit (p = min AC & Equilibrium Number of Firms)",
+          "Labour Market Wage Determination (w = VMP_L)",
+          "Price Ceiling (Rationing & Black Market) vs Price Floor (MSP)"
+        ],
+        "summary_60s": [
+          "Market equilibrium occurs where market demand equals market supply: q_D(pₑ) = q_S(pₑ) (zero excess demand and zero excess supply). Below pₑ, excess demand drives price up; above pₑ, excess supply drives price down (‘Invisible Hand’).",
+          "Fixed Number of Firms: rightward demand shift raises BOTH pₑ and qₑ; rightward supply shift lowers pₑ and raises qₑ.",
+          "Simultaneous Shifts: same-direction shifts change equilibrium quantity unambiguously (price ambiguous); opposite-direction shifts change equilibrium price unambiguously (quantity ambiguous).",
+          "Free Entry & Exit: identical firms earn zero super-normal profit in equilibrium, fixing price permanently at p₀ = min AC; equilibrium quantity q₀ = q_D(p₀), and equilibrium number of firms n₀ = q₀ ÷ q₀f. Demand shifts change q₀ and n₀ without altering p₀!",
+          "Labour Market: firms hire labour up to w = MRP_L = VMP_L (= p × MP_L); household individual labour supply bends backward at high wages (income effect > substitution effect), while market labour supply slopes upward.",
+          "Price Controls: Price Ceiling (maximum legal price set BELOW pₑ for essentials like wheat/sugar) causes excess demand, rationing queues, and black markets; Price Floor (minimum legal price set ABOVE pₑ like MSP or minimum wage) causes excess supply requiring government buffer-stock procurement."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "If both demand and supply curves shift rightward simultaneously, which variable changes unambiguously and in what direction?",
+            "answer": "Equilibrium quantity increases unambiguously, whereas equilibrium price may increase, decrease, or remain unchanged depending on the relative magnitudes of the shifts.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Equilibrium quantity increases unambiguously",
+              "0.5m Equilibrium price depends on shift magnitudes"
+            ]
+          },
+          {
+            "question": "What economic problem is created when the government imposes a binding Price Ceiling below the market equilibrium price?",
+            "answer": "Excess demand (shortage), leading to rationing/long queues at fair-price shops and the emergence of a black market.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Excess demand / shortage",
+              "0.5m rationing queues / black market"
+            ]
+          },
+          {
+            "question": "In a perfectly competitive market with free entry and exit of identical firms, what determines the long-run equilibrium price?",
+            "answer": "The minimum average cost (min AC) of the firms: p₀ = min AC, where every firm earns normal profit.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m p₀ = min AC (normal profit)"
+            ]
+          },
+          {
+            "question": "State the profit-maximising hiring rule for a competitive firm in the labour market.",
+            "answer": "The firm hires labour up to the point where the wage rate equals the Value of Marginal Product of Labour: w = VMP_L (= p × MP_L).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m w = VMP_L = p × MP_L"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Market Equilibrium))\n    Fixed Number of Firms\n      Market Equilibrium\n        Demand equals Supply\n        Excess Demand and Supply\n      Shifts in Curves\n        Demand Shifts\n        Supply Shifts\n        Simultaneous Shifts\n      Labour Market\n        Wage Determination\n        Backward Bending Supply\n    Free Entry and Exit\n      Zero Profit Condition\n        Price equals Min AC\n      Equilibrium Number of Firms\n        Total Output divided by Firm Output\n      Demand Shift Responses\n        Constant Long Run Price\n    Government Interventions\n      Price Ceiling\n        Below Equilibrium\n        Excess Demand and Black Markets\n      Price Floor\n        Above Equilibrium\n        Surplus and Minimum Support Price"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "5.1 Equilibrium, Excess Demand, Excess Supply & Shifts (Fixed Number of Firms)",
+          "description": "In a perfectly competitive market with a fixed number of firms, equilibrium price clears the market where demand equals supply. Single or simultaneous shifts in demand and supply alter equilibrium price and quantity predictably via Adam Smith’s price adjustment mechanism.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Market Equilibrium q_D(pₑ) = q_S(pₑ), Excess Demand & Excess Supply",
+            "Effects of Demand Shifts vs Supply Shifts",
+            "Four Cases of Simultaneous Shifts (Table 5.1)",
+            "Competitive Labour Market Equilibrium (w = VMP_L & Backward-Bending Individual Supply)"
+          ],
+          "subtopics": [
+            "5.1 Equilibrium, Excess Demand, Excess Supply",
+            "5.1.1 Market Equilibrium: Fixed Number of Firms",
+            "Wage Determination in Labour Market",
+            "Shifts in Demand, Shifts in Supply & Simultaneous Shifts"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Market Equilibrium",
+              "definition": "A state where the plans of all consumers and firms match and the market clears, i.e., aggregate quantity demanded equals aggregate quantity supplied: q_D(pₑ) = q_S(pₑ).",
+              "si_units": "Price in ₹; Quantity in physical units"
+            },
+            {
+              "concept": "Value of Marginal Product of Labour (VMP_L)",
+              "definition": "For a perfectly competitive firm, the extra revenue generated by hiring one additional hour of labour: VMP_L = p × MP_L; profit maximisation requires w = VMP_L.",
+              "si_units": "₹ per labour-hour"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking an increase in the price of shoes raises the price of socks—shoes and socks are complements, so higher shoe prices shift sock demand LEFT, lowering BOTH the price and quantity of socks (Exercise 5 Q.10)!",
+            "Confusing individual labour supply (backward-bending at high wages) with market labour supply (upward-sloping)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 3,
+              "exact_heading": "Example 5.1 & Exercise 5 Q.24",
+              "problem": "Example 5.1: Market demand for wheat is q_D = 200 − p (0 ≤ p ≤ 200) and supply is q_S = 120 + p (p ≥ 10). Find equilibrium price, equilibrium quantity, excess demand at p = ₹25, and excess supply at p = ₹45. Exercise Q.24: Salt demand is q_D = 1,000 − p and supply is q_S = 700 + 2p; (a) find equilibrium; (b) find new equilibrium if input cost rise shifts supply to q_S = 400 + 2p; (c) find new equilibrium if government imposes a ₹3 per unit tax on salt.",
+              "given": "Ex 5.1: q_D = 200 − p, q_S = 120 + p. Ex Q.24: q_D = 1000 − p, initial q_S = 700 + 2p, new q_S = 400 + 2p, unit tax t = ₹3.",
+              "formula": "Equilibrium: q_D(pₑ) = q_S(pₑ); Unit tax t shifts supply to q_S(p − t) = 700 + 2(p − 3)",
+              "substitution": "Ex 5.1: 200 − pₑ = 120 + pₑ. Ex Q.24(a): 1000 − pₑ = 700 + 2pₑ; (b) 1000 − pₑ' = 400 + 2pₑ'; (c) q_S_tax = 700 + 2(p − 3) = 694 + 2p → 1000 − pₑ'' = 694 + 2pₑ''.",
+              "calculation": "Ex 5.1: 2pₑ = 80 → pₑ = ₹40 per kg; qₑ = 200 − 40 = 160 kg; ED(25) = 175 − 145 = 30 kg; ES(45) = 165 − 155 = 10 kg. Ex Q.24: (a) 3pₑ = 300 → pₑ = ₹100, qₑ = 900 units. (b) 3pₑ' = 600 → pₑ' = ₹200 (price rises), qₑ' = 800 units (quantity falls). (c) 3pₑ'' = 306 → pₑ'' = ₹102, qₑ'' = 1000 − 102 = 898 units.",
+              "finalAnswer": "Ex 5.1: pₑ = ₹40, qₑ = 160 kg, ED(25) = 30 kg, ES(45) = 10 kg; Ex Q.24: (a) (₹100, 900), (b) (₹200, 800), (c) (₹102, 898).",
+              "unit": "₹ / kg or units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    210
+                  ],
+                  "range": [
+                    0,
+                    210
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "200 - x",
+                      "label": "200 - x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x - 120",
+                      "label": "x - 120",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 160,
+                      "y": 40,
+                      "label": "(160, 40)"
+                    },
+                    {
+                      "x": 175,
+                      "y": 25,
+                      "label": "(175, 25)"
+                    },
+                    {
+                      "x": 145,
+                      "y": 25,
+                      "label": "(145, 25)"
+                    },
+                    {
+                      "x": 155,
+                      "y": 45,
+                      "label": "(155, 45)"
+                    },
+                    {
+                      "x": 165,
+                      "y": 45,
+                      "label": "(165, 45)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Demand DD and Supply SS intersecting at E(qₑ = 160, pₑ = 40) with excess demand at p = 25 and excess supply at p = 45."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 5 Q.22 (Market Equilibrium with Fixed Firms)",
+              "problem": "Suppose demand and supply of commodity X in a perfectly competitive market are q_D = 700 − p and q_S = 500 + 3p for p ≥ 15 (and 0 for 0 ≤ p < 15). Identify why supply is zero below ₹15, and find equilibrium price and quantity.",
+              "given": "q_D = 700 − p; q_S = 500 + 3p (p ≥ 15).",
+              "formula": "q_D(pₑ) = q_S(pₑ)",
+              "substitution": "700 − pₑ = 500 + 3pₑ",
+              "calculation": "4pₑ = 200 → pₑ = ₹50; qₑ = 700 − 50 = 650 units. Supply is zero for p < ₹15 because ₹15 is the minimum average variable cost (shut-down price) of the firms.",
+              "finalAnswer": "Supply is zero below ₹15 because p < min AVC (shut-down point); Equilibrium price = ₹50, Equilibrium quantity = 650 units.",
+              "unit": "₹ / units",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    720
+                  ],
+                  "range": [
+                    0,
+                    100
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "700 - x",
+                      "label": "700 - x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "(x - 500) / 3",
+                      "label": "(x - 500) ÷ 3",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 650,
+                      "y": 50,
+                      "label": "(650, 50)"
+                    },
+                    {
+                      "x": 545,
+                      "y": 15,
+                      "label": "(545, 15)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Equilibrium intersection at (Q = 650, P = 50) with supply starting at P = 15."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how the ‘Invisible Hand’ restores equilibrium when market price is above pₑ.",
+            "Why does the individual labour supply curve bend backward at high wage rates?",
+            "If coffee prices rise, show what happens to the equilibrium price and quantity of tea.",
+            "Complete Table 5.1: when demand shifts rightward and supply shifts leftward, what happens to equilibrium price and quantity?"
+          ],
+          "success_criteria": "Student solves algebraic equilibrium equations, computes excess demand/supply, and predicts single and simultaneous shift outcomes.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying fresh tomatoes at a busy sabzi mandi where the price settles only when all baskets empty out at sunset. If vendors price them too high, leftover tomatoes rot in heaps, forcing them to slash prices overnight.",
+            "simple_rule_of_thumb": "Market clears where buyers and sellers agree: Excess demand pushes price up, excess supply pulls price down.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Market Equilibrium q_D(pₑ) = q_S(pₑ), Excess Demand & Excess Supply",
+              "diagram_title": "Market Equilibrium and Price Adjustment",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_and_point_plot",
+              "what_to_make": "Market equilibrium graph showing downward sloping demand and upward sloping supply intersecting at equilibrium price pe and quantity qe.",
+              "what_to_explain": "Notice how the blue demand line and red supply line cross precisely at the equilibrium point where surplus and shortage vanish. Can you tell what happens when the market price is artificially set above this intersection point?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like negotiating ticket prices outside a sold-out cricket match until scalpers and fans find a matching rate.",
+              "interactive_math_formula": "Demand: 10 - x, Supply: x + 2",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      8,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      8,
+                      10
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Effects of Demand Shifts vs Supply Shifts",
+              "diagram_title": "Comparative Statics of Demand and Supply Shifts",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "shift_plot",
+              "what_to_make": "Graph displaying a rightward shift of the demand curve leading to a higher equilibrium price and larger equilibrium quantity.",
+              "what_to_explain": "Observe how the entire demand curve slides to the right, creating a new intersection point higher up on the stable supply curve. Why does a festival rush push both price and quantity upward together?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like sudden high demand for firecrackers right before Diwali causing both prices and boxes sold to soar.",
+              "interactive_math_formula": "New Demand: 12 - x, Supply: x + 2",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  12
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      12
+                    ],
+                    "to": [
+                      8,
+                      4
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      8,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Four Cases of Simultaneous Shifts (Table 5.1)",
+              "diagram_title": "Simultaneous Shift Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "matrix_table",
+              "what_to_make": "Table with columns Shift in Demand, Shift in Supply, Change in Equilibrium Price, and Change in Equilibrium Quantity covering all four directional combinations.",
+              "what_to_explain": "Check how opposing shifts make either price or quantity ambiguous depending on which force is stronger. If demand increases while supply decreases, why is the final price definitively higher while quantity remains uncertain?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize with the comparative table",
+              "easy_analogy": "Like a tug-of-war where one team pulls left and another pulls forward; the exact diagonal destination depends on pull strengths."
+            },
+            {
+              "concept_title": "Competitive Labour Market Equilibrium (w = VMP_L & Backward-Bending Individual Supply)",
+              "diagram_title": "Labour Market and Backward Bending Supply",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n[*] --> LowWage\nLowWage --> SubstitutionEffect : Wage Rises\nSubstitutionEffect --> IncomeEffect : High Income Reached\nIncomeEffect --> BackwardBending : Leisure Preferred Over Extra Work",
+              "what_to_explain": "Look at how workers initially work longer hours for higher wages until they earn enough to buy more leisure time. Why does higher salary eventually cause people to reduce total working hours?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal state transitions for labour supply",
+              "easy_analogy": "Like working overtime for extra pocket money until you reach a monthly target and prefer taking weekends off."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "5.1.2 Market Equilibrium: Free Entry and Exit",
+          "description": "When identical firms can freely enter and exit the industry, super-normal profits attract entrants and losses drive exits until every firm earns normal profit at p₀ = min AC. Consequently, demand shifts change market output and the number of firms while leaving long-run equilibrium price unchanged.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Zero Super-Normal Profit Condition: p₀ = min AC",
+            "Equilibrium Number of Firms: n₀ = q₀ ÷ q₀f",
+            "Demand Shifts Under Free Entry & Exit (Constant Price p₀, Larger Quantity Effect)",
+            "Comparing Fixed-Firms vs Free-Entry Demand Shift Responses"
+          ],
+          "subtopics": [
+            "5.1.2 Market Equilibrium: Free Entry and Exit",
+            "Shifts in Demand under Free Entry and Exit"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Free Entry and Exit Equilibrium",
+              "definition": "In a competitive market with identical firms and free entry/exit, equilibrium price always equals minimum average cost (p₀ = min AC), market quantity is q₀ = q_D(p₀), and equilibrium number of firms is n₀ = q₀ ÷ q₀f.",
+              "si_units": "Price in ₹; Firms in integer count"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating market demand with a single firm’s supply curve when free entry and exit are permitted—with free entry, price is pinned at p₀ = min AC, and market supply adjusts via the number of firms n₀!",
+            "Thinking a rightward demand shift raises equilibrium price under free entry and exit—price rises only temporarily, attracting new firms until price returns to min AC."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 5.2 & Exercise 5 Q.23",
+              "problem": "Example 5.2: Market demand is q_D = 200 − p (0 ≤ p ≤ 200) and each identical firm’s supply is q_fS = 10 + p for p ≥ 20 (else 0). With free entry and exit, find equilibrium price, market quantity, and number of firms. Exercise Q.23: With q_D = 700 − p and firm supply q_fS = 8 + 3p for p ≥ 20 (else 0), find (a) significance of p = 20, (b) equilibrium price, and (c) equilibrium quantity and number of firms.",
+              "given": "Ex 5.2: min AC = ₹20, q_D = 200 − p, q_fS = 10 + p. Ex Q.23: min AC = ₹20, q_D = 700 − p, q_fS = 8 + 3p.",
+              "formula": "p₀ = min AC; q₀ = q_D(p₀); q₀f = q_fS(p₀); n₀ = q₀ ÷ q₀f",
+              "substitution": "Ex 5.2: p₀ = 20; q₀ = 200 − 20; q₀f = 10 + 20. Ex Q.23: p₀ = 20; q₀ = 700 − 20; q₀f = 8 + 3(20).",
+              "calculation": "Ex 5.2: p₀ = ₹20; q₀ = 180 kg; q₀f = 30 kg; n₀ = 180 ÷ 30 = 6 firms. Ex Q.23: (a) p = ₹20 is minimum average cost (shut-down/break-even threshold below which firms produce 0); (b) p₀ = ₹20 because free entry/exit eliminates super-normal profits and losses; (c) q₀ = 700 − 20 = 680 units; q₀f = 8 + 60 = 68 units; n₀ = 680 ÷ 68 = 10 firms.",
+              "finalAnswer": "Ex 5.2: p₀ = ₹20, q₀ = 180 kg, n₀ = 6 firms; Ex Q.23: p₀ = ₹20, q₀ = 680 units, n₀ = 10 firms.",
+              "unit": "₹ / units / firms",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    210
+                  ],
+                  "range": [
+                    0,
+                    50
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "20",
+                      "label": "20",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "200 - x",
+                      "label": "200 - x",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 180,
+                      "y": 20,
+                      "label": "(180, 20)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Horizontal long-run supply line p₀ = min AC = 20 intersecting downward market demand DD at E(q₀ = 180, p₀ = 20)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does a demand shift have a larger impact on equilibrium quantity and zero impact on equilibrium price under free entry and exit?",
+            "What happens if market price temporarily exceeds min AC when entry is free?",
+            "Why is the horizontal line p = min AC the long-run industry supply curve with identical firms?",
+            "Compare Exercise 5 Q.22 (fixed firms: pₑ = ₹50, qₑ = 650) with Q.23 (free entry: p₀ = ₹20, q₀ = 680, n₀ = 10)."
+          ],
+          "success_criteria": "Student computes equilibrium price, quantity, and number of firms under free entry and exit.",
+          "easy_intuition": {
+            "everyday_hook": "If a local photocopy shop makes massive profits next to a college gate, five new photocopy shops open up within a month until prices drop back to normal.",
+            "simple_rule_of_thumb": "Free entry and exit wipe out abnormal profits, anchoring long-run price permanently at minimum average cost.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Zero Super-Normal Profit Condition: p₀ = min AC",
+              "diagram_title": "Long Run Firm Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph showing a firm's average cost curve tangent to the market price line at its minimum point.",
+              "what_to_explain": "See how the horizontal price line touches the exact bottom dip of the average cost curve where profit is zero. Why do firms refuse to stay in business if the market price dips even slightly below this minimum point?",
+              "timing_and_cue": "Step 1 (Visual Hook): Highlight minimum average cost tangent point",
+              "easy_analogy": "Like auto-rickshaw fares settling at a standard per-kilometer rate where nobody makes luxury windfalls."
+            },
+            {
+              "concept_title": "Equilibrium Number of Firms: n₀ = q₀ ÷ q₀f",
+              "diagram_title": "Deriving Number of Firms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Total Firms n0))\n    Total Market Output q0\n    Individual Firm Output q0f\n    Ratio Division\n      q0 divided by q0f",
+              "what_to_explain": "Trace how total national demand divided by one firm's output gives the total count of active competing factories. If total market demand doubles, how does the number of active firms adjust in the long run?",
+              "timing_and_cue": "Step 2 (Calculation): Walk through the mathematical division ratio",
+              "easy_analogy": "Dividing total daily milk litres consumed in a colony by the daily delivery capacity of one milkman."
+            },
+            {
+              "concept_title": "Demand Shifts Under Free Entry & Exit (Constant Price p₀, Larger Quantity Effect)",
+              "diagram_title": "Long Run Industry Supply and Demand Shift",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph demonstrating a horizontal long-run industry supply curve where demand shifts only expand quantity while price remains locked at p0.",
+              "what_to_explain": "Notice how the price stays completely flat because new firms enter to absorb every bit of extra demand. Why does a permanent demand surge change only the number of operating shops rather than changing the item price?",
+              "timing_and_cue": "Step 3 (Application): Contrast fixed-firm outcome with free-entry outcome",
+              "easy_analogy": "Like unlimited roadside tea stalls springing up so a busy railway station never charges more per cup of chai."
+            },
+            {
+              "concept_title": "Comparing Fixed-Firms vs Free-Entry Demand Shift Responses",
+              "diagram_title": "Fixed Firms vs Free Entry Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "comparison_table",
+              "what_to_make": "Table comparing Fixed Firms and Free Entry across columns Feature, Price Impact, Quantity Impact, and Profit Status.",
+              "what_to_explain": "Examine how fixed firms absorb demand surges through higher prices, whereas free-entry markets absorb them through new competitor setups. Can you name which market structure protects consumers better from inflationary price spikes?",
+              "timing_and_cue": "Step 3 (Review): Wrap up module with side-by-side comparison",
+              "easy_analogy": "Comparing a single bridge toll monopoly with an open multi-lane highway."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "5.2 Applications: Price Ceiling and Price Floor",
+          "description": "Governments intervene in competitive markets using Price Ceilings to protect poor consumers on essential goods and Price Floors to protect farmers and workers. Setting legal limits away from equilibrium generates predictable excess demand or excess supply.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Price Ceiling (Maximum Legal Price < pₑ): Excess Demand, Rationing & Black Market",
+            "Price Floor (Minimum Legal Price > pₑ): Excess Supply, MSP & Minimum Wage",
+            "Comparing Causes and Consequences of Price Ceiling vs Price Floor"
+          ],
+          "subtopics": [
+            "5.2.1 Price Ceiling",
+            "5.2.2 Price Floor"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Price Ceiling",
+              "definition": "A government-imposed upper limit on the price of a good or service, fixed below the market equilibrium price (p_c < pₑ) to keep essentials affordable.",
+              "si_units": "₹ per unit"
+            },
+            {
+              "concept": "Price Floor",
+              "definition": "A government-imposed lower limit on the price that may be charged for a good or service, fixed above the market equilibrium price (p_f > pₑ), e.g., Minimum Support Price (MSP) and minimum wage.",
+              "si_units": "₹ per unit"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a price ceiling fixed ABOVE pₑ is binding—a ceiling above pₑ has no effect because the market already clears at pₑ!",
+            "Confusing Price Ceiling (upper limit → shortage/excess demand) with Price Floor (lower limit → surplus/excess supply)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 5 Q.20 & Q.25",
+              "problem": "Q.20: Name commodities on which price ceiling is imposed in India and explain its consequences. Q.25: If the government imposes rent control (price ceiling) below equilibrium rent on apartments, what impact will it have on the housing market?",
+              "given": "Equilibrium rent/price = pₑ, quantity = qₑ; imposed ceiling p_c < pₑ.",
+              "formula": "Excess Demand at p_c = q_D(p_c) − q_S(p_c) > 0",
+              "substitution": "At p_c < pₑ, quantity demanded q_c exceeds quantity supplied q_c'.",
+              "calculation": "Step 1: Examples in India: wheat, rice, kerosene, sugar sold via Fair Price Shops (PDS), and urban rent control. Step 2: At p_c < pₑ, excess demand (q_c − q_c') emerges. Step 3: Adverse consequences: (a) long queues/rationing coupons for rationed staples or difficulty finding rental apartments, and (b) emergence of a black market where desperate buyers/tenants pay illegal prices above p_c.",
+              "finalAnswer": "Price ceiling below equilibrium creates excess demand (shortage), leading to rationing/long queues and black-market transactions.",
+              "unit": "Conceptual & diagrammatic analysis",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side Fig. 5.7 (Price Ceiling p_c < pₑ showing excess demand q_c'q_c) and Fig. 5.8 (Price Floor p_f > pₑ showing excess supply q_fq_f')."
+              }
+            }
+          ],
+          "concept_questions": [
+            "How does the government handle the excess supply created by an agricultural Price Floor (MSP)?",
+            "Give two real-world Indian examples of a Price Floor.",
+            "Why does a Price Ceiling on wheat require ration coupons and Fair Price Shops?",
+            "What happens if a Price Floor is set BELOW the equilibrium price pₑ?"
+          ],
+          "success_criteria": "Student diagrams and contrasts Price Ceiling and Price Floor, explaining excess demand, rationing, black markets, and buffer-stock procurement.",
+          "easy_intuition": {
+            "everyday_hook": "When the government caps maximum rental prices in Mumbai housing societies, landlords stop renting out extra rooms and long waiting queues form overnight.",
+            "simple_rule_of_thumb": "Price ceilings create artificial shortages; price floors create artificial surpluses.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Price Ceiling (Maximum Legal Price < pₑ): Excess Demand, Rationing & Black Market",
+              "diagram_title": "Price Ceiling Market Distortion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph featuring a horizontal price ceiling line drawn below the equilibrium intersection, highlighting the resulting excess demand gap.",
+              "what_to_explain": "Observe the massive horizontal gap between consumer demand and producer supply underneath the ceiling line. Why does setting a legal price below equilibrium inevitably spawn illegal black markets and rationing queues?",
+              "timing_and_cue": "Step 1 (Visual Hook): Draw ceiling line below market equilibrium",
+              "easy_analogy": "Like government-capped cinema ticket prices creating massive queues and ticket scalpers outside the gate."
+            },
+            {
+              "concept_title": "Price Floor (Minimum Legal Price > pₑ): Excess Supply, MSP & Minimum Wage",
+              "diagram_title": "Price Floor Market Distortion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph showing a horizontal price floor line set above the equilibrium intersection, marking the resulting excess supply surplus.",
+              "what_to_explain": "See how the high price floor forces suppliers to produce surplus goods that consumers refuse to buy at that rate. How does the government manage surplus food grains purchased under Minimum Support Price schemes?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace excess supply above the floor line",
+              "easy_analogy": "Like government assuring a high Minimum Support Price (MSP) for wheat, causing overflowing FCI godowns."
+            },
+            {
+              "concept_title": "Comparing Causes and Consequences of Price Ceiling vs Price Floor",
+              "diagram_title": "Price Controls Summary Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "control_table",
+              "what_to_make": "Table contrasting Price Ceiling and Price Floor across Interventions, Target Group, Market Result, and Policy Example.",
+              "what_to_explain": "Review the summary table contrasting consumer protection ceilings against producer protection floors. Which intervention results in unbought surplus stocks piling up in government warehouses?",
+              "timing_and_cue": "Step 3 (Summary): Complete final review table",
+              "easy_analogy": "Comparing maximum retail price caps on medicines with minimum wage guarantees for factory workers."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

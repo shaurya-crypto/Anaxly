@@ -1,0 +1,665 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Introductory Microeconomics)",
+      "term": "Final-Term",
+      "chapter_number": 12,
+      "chapter_title": "The Theory of the Firm under Perfect Competition",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec204.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-06",
+          "2027-02-07",
+          "2027-02-08",
+          "2027-02-09"
+        ],
+        "board_weightage_marks": 7,
+        "high_yield_tags": [
+          "Features of Perfect Competition & Price-Taking",
+          "TR, AR, MR & Horizontal Price Line (p = AR = MR)",
+          "Three Conditions of Profit Maximisation",
+          "Short-Run & Long-Run Supply Curve of a Firm",
+          "Shut-Down Point & Break-Even Point",
+          "Determinants of Supply & Price Elasticity of Supply"
+        ],
+        "summary_60s": [
+          "Four features of Perfect Competition: (1) Large number of buyers and sellers, (2) Homogeneous product, (3) Free entry and exit, (4) Perfect information → firms and buyers are price-takers.",
+          "Revenue under Perfect Competition: TR = p × q (upward ray from origin with slope p); AR = TR ÷ q = p; MR = ΔTR ÷ Δq = p → horizontal Price Line p = AR = MR (perfectly elastic demand curve).",
+          "Three Profit-Maximisation Conditions at positive q₀: (1) p = MC (MR = MC), (2) MC is non-decreasing (upward-sloping) at q₀, and (3) p ≥ AVC in short run (p ≥ LRAC in long run).",
+          "Short-Run Supply Curve: rising portion of SMC curve from and above minimum AVC (plus q = 0 for all p < min AVC). Long-Run Supply Curve: rising portion of LRMC from and above minimum LRAC.",
+          "Shut-Down Point: minimum AVC in short run (minimum LRAC in long run). Break-Even Point: minimum SAC/LRAC where firm earns only Normal Profit (zero super-normal profit).",
+          "Supply Shifts: technological progress shifts supply RIGHT; rise in input price or imposition of a unit tax (t) shifts supply LEFT. Market supply = horizontal summation of firm supply curves. Price Elasticity of Supply e_S = (%ΔQ ÷ %ΔP) = (ΔQ ÷ ΔP) × (P ÷ Q) = Mq₀ ÷ Oq₀."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the relationship between market price (p), Average Revenue (AR), and Marginal Revenue (MR) for a perfectly competitive firm?",
+            "answer": "p = AR = MR at all levels of output, represented graphically by a horizontal straight line (Price Line) parallel to the X-axis.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m p = AR = MR",
+              "0.5m horizontal price line"
+            ]
+          },
+          {
+            "question": "If a straight-line upward-sloping supply curve passes through the origin, what is its price elasticity of supply at any point?",
+            "answer": "e_S = 1 (unitary elastic), because the horizontal intercept M coincides with origin O so Mq₀ ÷ Oq₀ = Oq₀ ÷ Oq₀ = 1.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m e_S = 1",
+              "0.5m geometric ratio Oq₀ ÷ Oq₀ = 1"
+            ]
+          },
+          {
+            "question": "What is the short-run shut-down point of a competitive firm?",
+            "answer": "The minimum point of its Average Variable Cost (AVC) curve where SMC cuts AVC; below this price, the firm produces zero output.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m minimum point of AVC curve"
+            ]
+          },
+          {
+            "question": "How does the imposition of a per-unit tax of ₹t affect a firm’s supply curve?",
+            "answer": "It raises MC and AC vertically by ₹t at every output, shifting the firm’s supply curve to the left (upward).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m shifts supply curve leftward/upward",
+              "0.5m increases MC and AC by ₹t"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((root((Theory of Firm))\n  Perfect Competition))\n    Features\n      Large Buyers Sellers\n      Homogeneous Product\n      Free Entry Exit\n      Perfect Information\n    Revenue\n      Total Revenue TR = p × q\n      Average Revenue AR = p\n      Marginal Revenue MR = p\n      Horizontal Price Line\n    Profit Maximisation\n      p = MC Condition\n      Rising SMC Segment\n      p ≥ AVC Short Run\n      p ≥ LRAC Long Run\n    Supply Curve\n      Short Run SMC above AVC\n      Long Run LRMC above AC\n      Horizontal Summation\n      Elasticity of Supply es"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "4.1 Perfect Competition: Defining Features & 4.2 Revenue (TR, AR, MR)",
+          "description": "In a perfectly competitive market, numerous small firms sell an identical product under perfect information and free entry/exit, making every firm a price-taker. Because price stays constant regardless of a firm’s sales, Average Revenue and Marginal Revenue both equal market price.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Four Defining Features of Perfect Competition",
+            "Price-Taking Behaviour of Firms and Buyers",
+            "Total Revenue Curve (TR = p × q) Through Origin",
+            "Price Line: p = AR = MR (Perfectly Elastic Firm Demand)"
+          ],
+          "subtopics": [
+            "4.1 Perfect Competition: Defining Features",
+            "4.2 Revenue (TR, AR, MR, Price Line)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Price-Taking Firm",
+              "definition": "A firm that believes it cannot sell any output if it sets a price above the prevailing market price, and can sell any quantity it desires at the market price.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Price Line",
+              "definition": "The horizontal straight line at height p showing the relationship between market price and a competitive firm’s output; it simultaneously represents the firm’s AR curve, MR curve, and perfectly elastic demand curve.",
+              "si_units": "₹ per unit"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the downward-sloping MARKET demand curve with the horizontal FIRM demand curve (Price Line) under perfect competition.",
+            "Thinking a competitive firm would ever charge less than the market price—since it can sell any quantity at p, undercutting p only reduces revenue."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 4 Q.19 & Q.20",
+              "problem": "Q.19: Compute TR, MR, and AR for Quantity Sold q = [0, 1, 2, 3, 4, 5, 6] when market price is ₹10. Q.20: Given q = [0..7], TR = [0, 5, 10, 15, 20, 25, 30, 35], TC = [5, 7, 10, 12, 15, 23, 33, 40], calculate profit at each output and determine market price.",
+              "given": "Q.19: p = ₹10. Q.20: TR and TC schedules for q = 0 to 7.",
+              "formula": "TR = p × q; AR = TR ÷ q; MR = TR_q − TR_{q−1}; Profit (π) = TR − TC",
+              "substitution": "Q.19: TR = 10q; AR = 10; MR = 10. Q.20: p = TR ÷ q = 5 ÷ 1 = ₹5; π = TR − TC.",
+              "calculation": "Q.19: TR = [0, 10, 20, 30, 40, 50, 60]; MR = [−, 10, 10, 10, 10, 10, 10]; AR = [−, 10, 10, 10, 10, 10, 10]. Q.20: Market price p = ₹5. Profit π = [−5, −2, 0, +3, +5, +2, −3, −5]. Maximum profit = ₹5 at q = 4 units.",
+              "finalAnswer": "Q.19: TR rises by ₹10 per unit while AR = MR = ₹10; Q.20: Market price = ₹5, maximum profit = ₹5 at q = 4 units.",
+              "unit": "₹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    7
+                  ],
+                  "range": [
+                    0,
+                    65
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "10x",
+                      "label": "10x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "10",
+                      "label": "10",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "(0, 0)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 10,
+                      "label": "(1, 10)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 20,
+                      "label": "(2, 20)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 30,
+                      "label": "(3, 30)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 60,
+                      "label": "(6, 60)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Upward ray TR = 10q from origin alongside horizontal Price Line AR = MR = 10."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why does free entry and exit matter for maintaining a large number of firms?",
+            "Why does the TR curve of a price-taking firm pass through the origin as a straight line?",
+            "Prove algebraically why MR = p when output changes from q₁ to q₂.",
+            "What happens to a competitive firm’s sales if it raises price even ₹0.50 above market price?"
+          ],
+          "success_criteria": "Student states the four features of perfect competition and proves p = AR = MR.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine walking into a massive wholesale onion mandi in Azadpur where thousands of farmers sell identical red onions at exactly ₹20 per kilo. Because no single farmer can charge ₹21 without losing all customers, every vendor is merely a helpless price-taker accepting the market rate.",
+            "simple_rule_of_thumb": "In perfect competition, Price equals Average Revenue and Marginal Revenue because every extra unit sells at the exact same market rate.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four Defining Features of Perfect Competition",
+              "diagram_title": "Taxonomy of Market Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Perfect Competition))\n    Features\n      (Large Number of Firms and Buyers)\n      (Homogeneous Product)\n      (Free Entry and Exit)\n      (Perfect Market Information)",
+              "what_to_explain": "Notice how all four pillars lock together to ensure no individual producer has market power over consumers. Can you see why a branded item like Nike shoes would violate the homogeneous product assumption...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor market conditions",
+              "easy_analogy": "Like identical loose wheat grains sold by lakhs of farmers across Punjab mandis."
+            },
+            {
+              "concept_title": "Price-Taking Behaviour of Firms and Buyers",
+              "diagram_title": "Market Interaction Sequence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant Market as Industry Equilibrium\n  participant Firm as Individual Farmer\n  participant Buyer as Consumer\n  Market->>Firm: Dictates Market Price p = ₹20\n  Market->>Buyer: Dictates Market Price p = ₹20\n  Firm->>Buyer: Sells quantity q at constant price p\n  Note over Firm,Buyer: Firm has zero pricing power",
+              "what_to_explain": "Observe how the price signal flows straight from the macro industry down to both helpless buyer and price-taking firm. Why is it financial suicide for this firm to independently raise its price to ₹22...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining price-taking",
+              "easy_analogy": "Like a small tea stall vendor in a railway station who must sell chai at ₹10 because everyone else does."
+            },
+            {
+              "concept_title": "Total Revenue Curve (TR = p × q) Through Origin",
+              "diagram_title": "Total Revenue Mathematical Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Mathematical graph showing Total Revenue rising linearly from origin.",
+              "what_to_explain": "Look at the straight purple ray shooting up from the origin at a constant slope representing our fixed market price. Why does this total revenue line start strictly at zero when output is zero?",
+              "timing_and_cue": "Step 3 (Example Check): Display during revenue calculations",
+              "easy_analogy": "A UPI auto-rickshaw fare meter where total collection increases at a perfectly steady rate for every kilometer driven.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  200
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      10,
+                      200
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Price Line: p = AR = MR (Perfectly Elastic Firm Demand)",
+              "diagram_title": "Revenue Comparison Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Quantity (q) | Price (p) | Total Revenue (TR) | Average Revenue (AR) | Marginal Revenue (MR) |\n|---|---|---|---|---|\n| 1 | 20 | 20 | 20 | 20 |\n| 2 | 20 | 40 | 20 | 20 |\n| 3 | 20 | 60 | 20 | 20 |\n| 4 | 20 | 80 | 20 | 20 |",
+              "what_to_explain": "Look at how AR and MR remain permanently pinned at ₹20 no matter how many units are sold. Why are Average and Marginal revenues identical to the market price here...?",
+              "timing_and_cue": "Step 3 Example Check: Review table values with students",
+              "easy_analogy": "Like a fixed admission ticket price of ₹100 per head at a village mela."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "4.3 Profit Maximisation (Three Conditions & Graphical Representation)",
+          "description": "A profit-maximising competitive firm chooses output q₀ where price equals marginal cost on the rising segment of MC, provided price covers average variable cost in the short run (and average cost in the long run).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Condition 1: p = MC (MR = MC)",
+            "Condition 2: MC Must Be Non-Decreasing at q₀",
+            "Condition 3: p ≥ AVC (Short Run) and p ≥ LRAC (Long Run)",
+            "Geometric Profit Rectangle (Area EpAB = TR − TC)"
+          ],
+          "subtopics": [
+            "4.3.1 Condition 1 (p = MC)",
+            "4.3.2 Condition 2 (MC Non-Decreasing)",
+            "4.3.3 Condition 3 (p ≥ AVC in Short Run; p ≥ AC in Long Run)",
+            "4.3.4 Graphical Representation of Profit Maximisation"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Profit Maximisation Conditions (Short Run)",
+              "definition": "For positive output q₀ to maximise profit: (1) p = SMC, (2) SMC is non-decreasing at q₀, and (3) p ≥ AVC at q₀.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Picking the first intersection of p = MC where MC is downward sloping (point A in Fig. 4.3)—that point minimises profit (maximises loss) rather than maximising profit!",
+            "Thinking a firm shuts down in the short run whenever p < SAC—if min AVC ≤ p < SAC, producing covers all variable costs and part of fixed costs, reducing losses below −TFC."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.21",
+              "problem": "Given TC for q = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as [5, 15, 22, 27, 31, 38, 49, 63, 81, 101, 123] and market price p = ₹10, calculate profit at each output and find the profit-maximising output.",
+              "given": "p = ₹10; TFC = TC(0) = ₹5; TR = 10q.",
+              "formula": "π(q) = TR(q) − TC(q); verify p = SMC on rising SMC with p ≥ AVC",
+              "substitution": "TR = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]; SMC = [−, 10, 7, 5, 4, 7, 11, 14, 18, 20, 22].",
+              "calculation": "Profit π = [−5, −5, −2, +3, +9, +12, +11, +7, −1, −11, −23]. Notice at q = 1, p = SMC = 10, but SMC is falling (10 → 7) and π = −5. At q = 5, π = +₹12 is maximum (up to q = 5, p = 10 > SMC = 7; for q = 6, SMC = 11 > p = 10).",
+              "finalAnswer": "Profit-maximising output = 5 units, yielding maximum profit = ₹12.",
+              "unit": "units / ₹",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table showing q (0–10), TR, TC, SMC, AVC, and Profit highlighting peak profit ₹12 at q = 5."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why will a competitive firm never produce positive output where the MC curve is downward sloping?",
+            "Prove using Fig. 4.4 why a firm produces zero output in the short run when p < min AVC.",
+            "In Fig. 4.6, what do the areas OpAq₀, OEBq₀, and EpAB represent?",
+            "Why is the long-run minimum price threshold p ≥ LRAC stricter than the short-run threshold p ≥ AVC?"
+          ],
+          "success_criteria": "Student applies all three profit-maximising conditions algebraically and graphically.",
+          "easy_intuition": {
+            "everyday_hook": "Think of running a local bakery where you keep baking cakes as long as selling the next cake brings in more cash than the flour and electricity cost to bake it, stopping right where extra revenue matches extra cost.",
+            "simple_rule_of_thumb": "Maximise profits where price equals marginal cost on the upward-sloping stretch of cost curves.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Condition 1: p = MC (MR = MC)",
+              "diagram_title": "Profit Maximisation Equilibrium Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph showing horizontal Price Line intersecting U-shaped Marginal Cost curve at two points, highlighting the rightward intersection where MC is rising.",
+              "what_to_explain": "We locate the exact output where the flat price line crosses the upward-sloping marginal cost curve. Why do we ignore the first intersection where MC is falling...?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal when introducing profit conditions",
+              "easy_analogy": "Like continuing to serve tables in a restaurant until hiring one more waiter adds more salary cost than extra food sales."
+            },
+            {
+              "concept_title": "Condition 2: MC Must Be Non-Decreasing at q₀",
+              "diagram_title": "State Transition in Cost Slope",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Falling MC (Unstable)\" as Falling\n  state \"Rising MC (Stable Equilibrium)\" as Rising\n  [*] --> Falling\n  Falling --> Rising: Past Minimum Efficient Scale\n  Rising --> [*]: Profit Maximised at p = MC",
+              "what_to_explain": "This state diagram emphasizes that production must operate on the upward slope of the cost curve. What happens to total profit if you expand output when MC is still falling below market price...?",
+              "timing_and_cue": "Step 2 (Mechanism): Explain stability condition",
+              "easy_analogy": "Like accelerating a car down a downhill slope versus maintaining steady speed on an uphill climb."
+            },
+            {
+              "concept_title": "Condition 3: p ≥ AVC (Short Run) and p ≥ LRAC (Long Run)",
+              "diagram_title": "Viability Thresholds Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Horizon | Viability Condition | Shut-down Rule |\n|---|---|---|\n| Short Run | p ≥ Minimum AVC | Stop production if p < min AVC |\n| Long Run | p ≥ Minimum LRAC | Exit industry if p < min LRAC |",
+              "what_to_explain": "Compare the short-run shutdown threshold against the long-run exit threshold. Why can firms tolerate losses covering fixed costs in the short run but not in the long run...?",
+              "timing_and_cue": "Step 3 Example Check: Contrast short run vs long run rules",
+              "easy_analogy": "Like keeping a locked factory open during a temporary lockdown if rent is already paid."
+            },
+            {
+              "concept_title": "Geometric Profit Rectangle (Area EpAB = TR − TC)",
+              "diagram_title": "Economic Profit Vector Illustration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "A clean SVG vector graphic of a competitive firm graph showing Price line at p0, U-shaped Average Cost curve, and an exact shaded rectangular area representing total economic profit (TR minus TC) bounded by optimal output q0.",
+              "what_to_explain": "Observe the shaded rectangular box where height represents profit per unit and width represents total output. Can you calculate total profit if price is ₹50, average cost is ₹30, and output is 100 units...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display when calculating exact profit areas",
+              "easy_analogy": "Like calculating net profit per saree sold multiplied by total sarees sold in a boutique."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "4.4 Supply Curve of a Firm, Shut-Down & Break-Even Points & 4.5 Determinants",
+          "description": "Tracing profit-maximising outputs across prices reveals that a firm’s short-run supply curve is the rising portion of SMC above minimum AVC. Technological progress shifts supply right, while higher input prices or a per-unit tax shift supply left.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Derivation of Short-Run & Long-Run Supply Curves",
+            "Shut-Down Point (min AVC / min LRAC) vs Break-Even Point (min SAC / min LRAC)",
+            "Normal Profit vs Super-Normal Profit",
+            "Shifts in Supply: Technology, Input Prices, and Unit Tax"
+          ],
+          "subtopics": [
+            "4.4.1 Short Run Supply Curve & 4.4.2 Long Run Supply Curve",
+            "4.4.3 The Shut Down Point & 4.4.4 Normal Profit and Break-even Point",
+            "4.5 Determinants of a Firm’s Supply Curve & Impact of a Unit Tax"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Shut-Down Point vs Break-Even Point",
+              "definition": "Shut-down point is the minimum point of AVC in the short run (or minimum LRAC in the long run) below which output is zero; Break-even point is the point of minimum average cost (SAC or LRAC) where the firm earns only normal profit.",
+              "si_units": "₹ per unit"
+            },
+            {
+              "concept": "Normal Profit",
+              "definition": "The minimum level of profit required to keep a firm in its existing business (opportunity cost of entrepreneurship), already included in total cost.",
+              "si_units": "₹"
+            }
+          ],
+          "common_misconceptions": [
+            "Equating the short-run shut-down point (min AVC) with the short-run break-even point (min SAC)—they coincide ONLY in the long run (both at min LRAC)!",
+            "Thinking normal profit means zero accounting income—normal profit is the entrepreneur’s opportunity cost, so earning normal profit means zero economic/super-normal profit."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 4 Q.14, Q.15 & Q.16",
+              "problem": "Explain how (a) technological progress, (b) imposition of a unit tax of ₹t, and (c) an increase in input price affect a firm’s supply curve.",
+              "given": "Firm supply curve = rising portion of MC above min AVC / min LRAC.",
+              "formula": "With unit tax t: MC_new(q) = MC_old(q) + t and AC_new(q) = AC_old(q) + t",
+              "substitution": "(a) Innovation lowers MC at every output. (b) Unit tax raises MC and AC vertically by ₹t. (c) Higher wages/raw material prices raise MC and AC.",
+              "calculation": "(a) MC shifts downward/right → supply curve shifts RIGHT (more supplied at any price). (b) MC and min LRAC shift upward by ₹t → supply curve shifts LEFT/upward (less supplied at any price). (c) MC shifts upward/left → supply curve shifts LEFT.",
+              "finalAnswer": "(a) Shifts supply right; (b) Shifts supply left/upward by t; (c) Shifts supply left.",
+              "unit": "Directional shift",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Diagram (Fig. 4.11 & 4.12) showing LRMC⁰/LRAC⁰ shifting upward by unit tax t to LRMC¹/LRAC¹ and supply shifting left from S⁰ to S¹."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Define a firm’s short-run supply curve in one complete sentence.",
+            "Why does a unit tax of ₹2 per unit raise the minimum price required for long-run production from p⁰ to p⁰ + 2?",
+            "How is opportunity cost illustrated in NCERT’s ₹1,000 family business vs bank deposit example?",
+            "In the short run, why are the shut-down point and break-even point at two different prices?"
+          ],
+          "success_criteria": "Student distinguishes shut-down from break-even points and analyses shifts from technology, input prices, and unit taxes.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a street-side juice vendor who decides how many glasses of mausambi juice to make based on whether the selling price covers the cost of cutting fresh fruit.",
+            "simple_rule_of_thumb": "A firm's short-run supply curve is simply its marginal cost curve starting right from the minimum average variable cost upward.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Derivation of Short-Run & Long-Run Supply Curves",
+              "diagram_title": "Supply Derivation Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph tracing out the rising segment of SMC above minimum AVC as the active short-run supply curve, with zero output below AVC.",
+              "what_to_explain": "We trace the upward-sloping SMC curve from the shutdown point upwards to form the firm's supply schedule. Why does output drop straight to zero if price dips below minimum AVC...?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace supply curve along SMC",
+              "easy_analogy": "Like a cab driver deciding whether to take rides based on whether fares cover petrol and maintenance."
+            },
+            {
+              "concept_title": "Shut-Down Point (min AVC / min LRAC) vs Break-Even Point (min SAC / min LRAC)",
+              "diagram_title": "Critical Thresholds Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Critical Operating Thresholds\n  x-axis Low Price --> High Price\n  y-axis Short Run --> Long Run\n  quadrant-1 Shut-Down Point (p < min AVC)\n  quadrant-2 Break-Even Point (p = min SAC)\n  quadrant-3 Operating with Loss\n  quadrant-4 Super-Normal Profit Zone",
+              "what_to_explain": "This quadrant matrix maps out critical price thresholds where firms switch from profit to loss to shutdown. What distinguishes the break-even point from the shutdown point in terms of cost coverage...?",
+              "timing_and_cue": "Step 3 Example Check: Review operating thresholds",
+              "easy_analogy": "Like deciding whether to close a restaurant for the season or keep cooking through winter."
+            },
+            {
+              "concept_title": "Normal Profit vs Super-Normal Profit",
+              "diagram_title": "Profit Classification Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Profit Type | Condition | Market Signal |\n|---|---|---|\n| Normal Profit | p = minimum LRAC | Zero economic profit; no entry/exit |\n| Super-Normal Profit | p > minimum LRAC | Positive profit; attracts new firms to enter |\n| Sub-Normal Loss | p < minimum LRAC | Economic loss; forces firms to exit |",
+              "what_to_explain": "Notice how normal profit represents zero economic profit while covering all opportunity costs. Why do super-normal profits naturally disappear in the long run under perfect competition...?",
+              "timing_and_cue": "Step 2 (Core Rule): Explain long-run adjustment",
+              "easy_analogy": "Like earning standard market interest on savings versus making a jackpot windfall in real estate."
+            },
+            {
+              "concept_title": "Shifts in Supply: Technology, Input Prices, and Unit Tax",
+              "diagram_title": "Supply Shift Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Initial Supply Curve\"] --> B{\"Exogenous Shock\"}\n  B -->|Better Tech or Subsidy| C[\"Rightward Shift in Supply\"]\n  B -->|Higher Wage or Unit Tax| D[\"Leftward Shift in Supply\"]",
+              "what_to_explain": "This flowchart traces how external shocks like taxes or technology shift the entire supply curve right or left. How does imposing a per-unit GST on output alter the firm's marginal cost curve...?",
+              "timing_and_cue": "Step 3 Example Check: Analyze tax impact on supply",
+              "easy_analogy": "Like a subsidy making solar panels cheaper to manufacture, shifting market supply outward."
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "4.6 Market Supply Curve & 4.7 Price Elasticity of Supply",
+          "description": "Horizontal summation of individual firm supply curves yields the market supply curve. Price elasticity of supply measures how strongly quantity supplied responds to price changes, both numerically via percentage changes and geometrically via horizontal intercepts.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Horizontal Summation of Firm Supply Curves (Piecewise Market Supply)",
+            "Effect of Number of Firms on Market Supply",
+            "Percentage/Proportionate Formula: e_S = (ΔQ ÷ ΔP) × (P ÷ Q)",
+            "Geometric Method: e_S = Mq₀ ÷ Oq₀ (>1, =1, <1)"
+          ],
+          "subtopics": [
+            "4.6 Market Supply Curve",
+            "4.7 Price Elasticity of Supply & The Geometric Method"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Price Elasticity of Supply (e_S)",
+              "definition": "The responsiveness of quantity supplied to changes in price: e_S = (%ΔQ_S) ÷ (%ΔP) = (ΔQ ÷ ΔP) × (P ÷ Q).",
+              "si_units": "Unit-free (positive pure number)"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a steeper linear supply curve always has e_S < 1—elasticity depends on WHERE the extended line cuts the X-axis: negative X-intercept (positive P-intercept) gives e_S > 1; through origin gives e_S = 1; positive X-intercept gives e_S < 1!",
+            "Using new revenue instead of quantity in Exercise 4 Q.25—divide revenue by price first to find Q₁ and Q₂."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 18,
+              "exact_heading": "Exercise 4 Q.25, Q.26 & Q.27",
+              "problem": "Q.25: A firm earns revenue ₹50 at p = ₹10, and ₹150 at p = ₹15. Find e_S. Q.26: Price changes from ₹5 to ₹20, quantity rises by 15 units, and e_S = 0.5; find initial and final output. Q.27: At p = ₹10, Q = 4 units; price rises to ₹30 and e_S = 1.25; find new quantity.",
+              "given": "Q.25: P₁ = 10, TR₁ = 50; P₂ = 15, TR₂ = 150. Q.26: P₁ = 5, P₂ = 20, ΔQ = 15, e_S = 0.5. Q.27: P₁ = 10, Q₁ = 4, P₂ = 30, e_S = 1.25.",
+              "formula": "Q = TR ÷ P; e_S = (ΔQ ÷ ΔP) × (P₁ ÷ Q₁)",
+              "substitution": "Q.25: Q₁ = 50 ÷ 10 = 5, Q₂ = 150 ÷ 15 = 10, ΔQ = 5, ΔP = 5. Q.26: 0.5 = (15 ÷ 15) × (5 ÷ Q₁). Q.27: 1.25 = (ΔQ ÷ 20) × (10 ÷ 4).",
+              "calculation": "Q.25: e_S = (5 ÷ 5) × (10 ÷ 5) = 1 × 2 = 2.0. Q.26: 0.5 = 1 × (5 ÷ Q₁) → Q₁ = 5 ÷ 0.5 = 10 units; Q₂ = 10 + 15 = 25 units. Q.27: 1.25 = ΔQ ÷ 8 → ΔQ = 10 units → Q₂ = 4 + 10 = 14 units.",
+              "finalAnswer": "Q.25: e_S = 2; Q.26: Initial output = 10 units, Final output = 25 units; Q.27: New quantity = 14 units.",
+              "unit": "Pure number / units",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Three panels of Fig. 4.14 showing linear supply curves cutting negative Q-axis (e_S > 1), origin (e_S = 1), and positive Q-axis (e_S < 1)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 17,
+              "exact_heading": "Exercise 4 Q.22, Q.23 & Q.24 (Market Supply Schedules)",
+              "problem": "Q.22: Two firms have SS₁ = [0, 0, 0, 1, 2, 3, 4] and SS₂ = [0, 0, 0, 1, 2, 3, 4] for p = ₹0..6; find market supply. Q.23: Two firms have SS₁ = [0, 0, 0, 1, 2, 3, 4, 5, 6] and SS₂ = [0, 0, 0, 0, 0.5, 1, 1.5, 2, 2.5] kg for p = ₹0..8; find market supply. Q.24: Three identical firms each have SS₁ = [0, 0, 2, 4, 6, 8, 10, 12, 14] for p = ₹0..8; find market supply.",
+              "given": "Individual firm supply schedules across prices ₹0 to ₹8.",
+              "formula": "Market Supply S_m(p) = ΣSSᵢ(p) at each price p",
+              "substitution": "Q.22: S_m = SS₁ + SS₂. Q.23: S_m = SS₁ + SS₂. Q.24: S_m = 3 × SS₁.",
+              "calculation": "Q.22: S_m = [0, 0, 0, 2, 4, 6, 8] units. Q.23: S_m = [0, 0, 0, 1, 2.5, 4, 5.5, 7, 8.5] kg. Q.24: S_m = [0, 0, 6, 12, 18, 24, 30, 36, 42] units.",
+              "finalAnswer": "Q.22: [0, 0, 0, 2, 4, 6, 8] units; Q.23: [0, 0, 0, 1, 2.5, 4, 5.5, 7, 8.5] kg; Q.24: [0, 0, 6, 12, 18, 24, 30, 36, 42] units.",
+              "unit": "units / kg",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Horizontal summation tables for Exercises 22, 23, and 24."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Derive the market supply function for S₁(p) = p − 10 (p ≥ 10) and S₂(p) = p − 15 (p ≥ 15) across all price ranges.",
+            "What is the price elasticity of supply of a vertical supply curve?",
+            "In the cricket balls example (p rises from ₹10 to ₹30, Q rises from 200 to 1,000), verify e_S = 2.",
+            "Prove geometrically why e_S = Mq₀ ÷ Oq₀ for any straight-line supply curve."
+          ],
+          "success_criteria": "Student derives piecewise and tabular market supply curves and solves numerical and geometric price elasticity of supply problems.",
+          "easy_intuition": {
+            "everyday_hook": "Think of calculating total milk supplied to a city cooperative by adding up the milk cans brought in by every individual dairy farmer in neighboring villages.",
+            "simple_rule_of_thumb": "Market supply is found by horizontally adding up individual firm quantities at every given price.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Horizontal Summation of Firm Supply Curves (Piecewise Market Supply)",
+              "diagram_title": "Horizontal Summation Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "draw_flowchart",
+              "what_to_make": "Graph showing two individual firm supply curves horizontally added together at each price level to form a kinked piecewise market supply curve.",
+              "what_to_explain": "We add individual quantities horizontally at each price to build the aggregate market curve. Why do we sum quantities horizontally instead of vertically adding prices...?",
+              "timing_and_cue": "Step 2 (Mechanism): Demonstrate horizontal summation",
+              "easy_analogy": "Like counting total apples brought to market by summing baskets from grower A and grower B."
+            },
+            {
+              "concept_title": "Effect of Number of Firms on Market Supply",
+              "diagram_title": "Industry Scale Timeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Evolution of Market Supply\n  period 1 : Low Price : Few Firms : Low Aggregate Supply\n  period 2 : Super-Normal Profits : Entry of New Firms : Rightward Shift in Market Supply\n  period 3 : Long Run Equilibrium : Zero Economic Profit : Stable Market Supply",
+              "what_to_explain": "This timeline illustrates how new entrants join the industry when profits rise, expanding total market supply. What happens to equilibrium price as more firms enter the market...?",
+              "timing_and_cue": "Step 3 Example Check: Trace firm entry dynamics",
+              "easy_analogy": "Like more coaching institutes opening up in Kota when exam success rates surge."
+            },
+            {
+              "concept_title": "Percentage/Proportionate Formula: e_S = (ΔQ ÷ ΔP) × (P ÷ Q)",
+              "diagram_title": "Elasticity Calculation Formula",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Parameter | Variable | Meaning |\n|---|---|---|\n| Initial Price | P | Starting market price |\n| Initial Quantity | Q | Starting market supply |\n| Change in Q | ΔQ | Response in quantity supplied |\n| Change in P | ΔP | Change in market price |",
+              "what_to_explain": "We use this formula to measure how responsive suppliers are to percentage price swings. What does an elasticity value greater than one tell us about producer responsiveness...?",
+              "timing_and_cue": "Step 2 (Core Rule): Introduce elasticity formula",
+              "easy_analogy": "Like a farmer drastically increasing wheat cultivation when MSP prices jump significantly."
+            },
+            {
+              "concept_title": "Geometric Method: e_S = Mq₀ ÷ Oq₀ (>1, =1, <1)",
+              "diagram_title": "Geometric Elasticity Graph",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "xychart-beta",
+              "what_to_make": "Linear supply curve starting from price axis intercept M, showing ratio of intercept segment to output segment.",
+              "what_to_explain": "Look at the price axis intercept ratio relative to output quantity on our linear supply curve graph. What is the value of price elasticity of supply if the supply curve passes directly through the origin?",
+              "timing_and_cue": "Step 1 (Visual Hook): Plot geometric intercept ratios",
+              "easy_analogy": "Using a scale to measure map distances proportionally relative to actual ground distances.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      2
+                    ],
+                    "to": [
+                      10,
+                      10
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

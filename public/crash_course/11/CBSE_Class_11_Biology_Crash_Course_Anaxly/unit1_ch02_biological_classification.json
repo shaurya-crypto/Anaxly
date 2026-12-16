@@ -1,0 +1,439 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 2,
+      "chapter_title": "Biological Classification",
+      "session_count": 3,
+      "ncert_pdf_filename": "kebo102.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "R.H. Whittaker’s Five Kingdom Classification",
+          "Archaebacteria & Eubacteria (Cyanobacteria, Mycoplasma)",
+          "Protista (Diatoms, Dinoflagellates, Euglenoids, Slime Moulds, Protozoa)",
+          "Four Classes of Fungi (Phyco-, Asco-, Basidio-, Deuteromycetes)",
+          "Viruses, Viroids, Prions & Lichens"
+        ],
+        "summary_60s": [
+          "R.H. Whittaker (1969) proposed Five Kingdoms—Monera, Protista, Fungi, Plantae, Animalia—based on cell structure, body organisation, mode of nutrition, reproduction, and phylogenetic relationships.",
+          "Kingdom Monera (all prokaryotes): Archaebacteria (halophiles, thermoacidophiles, methanogens with distinct cell wall structure) and Eubacteria (cyanobacteria like Nostoc/Anabaena with heterocysts, chemosynthetic autotrophs, heterotrophs, and wall-less Mycoplasma).",
+          "Kingdom Protista (single-celled eukaryotes): Chrysophytes (diatoms with indestructible silica walls forming diatomaceous earth), Dinoflagellates (Gonyaulax causing red tides), Euglenoids (pellicle + mixotrophic nutrition), Slime Moulds (saprophytic plasmodium), and Protozoans (amoeboid, flagellated, ciliated, sporozoans).",
+          "Kingdom Fungi (chitin cell walls, heterotrophic, dikaryophase in Ascomycetes & Basidiomycetes): Phycomycetes (coenocytic aseptate hyphae: Rhizopus), Ascomycetes (sac fungi: Yeast, Penicillium, Neurospora), Basidiomycetes (club fungi: Agaricus, Puccinia, Ustilago), Deuteromycetes (imperfect fungi lacking known sexual stage: Alternaria, Trichoderma).",
+          "Acellular entities excluded from Five Kingdoms: Viruses (nucleoprotein + obligate intracellular parasites; Ivanowsky, Beijerinck, Stanley), Viroids (T.O. Diener 1971; free low-MW infectious RNA without protein coat), Prions (abnormally folded infectious proteins causing BSE/CJD), and Lichens (symbiotic phycobiont + mycobiont; pollution indicators)."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "How do Viroids differ from Viruses?",
+            "answer": "Viroids (discovered by T.O. Diener) are smaller than viruses and consist solely of free low-molecular-weight infectious RNA lacking a protein coat, whereas viruses contain DNA or RNA enclosed inside a protein capsid.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m free low-MW RNA",
+              "0.5m absence of protein coat"
+            ]
+          },
+          {
+            "question": "What is the chemical nature of cell walls in Diatoms, and what industrial deposit do they form?",
+            "answer": "Diatom cell walls are embedded with indestructible silica (forming two overlapping soap-box shells), accumulating over billions of years as diatomaceous earth.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m embedded with silica",
+              "0.5m diatomaceous earth"
+            ]
+          },
+          {
+            "question": "Name the causal organism of ‘red tides’ in the sea and its Protistan group.",
+            "answer": "Gonyaulax, belonging to Dinoflagellates.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Gonyaulax",
+              "0.5m Dinoflagellates"
+            ]
+          },
+          {
+            "question": "What do the terms ‘phycobiont’ and ‘mycobiont’ signify in a lichen?",
+            "answer": "Phycobiont is the autotrophic algal partner (prepares food) and mycobiont is the heterotrophic fungal partner (provides shelter and absorbs water/minerals).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m phycobiont = algal partner",
+              "0.5m mycobiont = fungal partner"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Biological Classification))\n    Monera\n      Archaebacteria\n        Halophiles\n        Thermoacidophiles\n        Methanogens\n      Eubacteria\n        Cyanobacteria\n        Chemosynthetic\n        Mycoplasma\n    Protista\n      Chrysophytes\n      Dinoflagellates\n      Euglenoids\n      SlimeMoulds\n      Protozoans\n    Fungi\n      Phycomycetes\n      Ascomycetes\n      Basidiomycetes\n      Deuteromycetes\n    Acellular & Others\n      Viruses\n      Viroids\n      Prions\n      Lichens"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "Introduction (Five Kingdoms) & 2.1 Kingdom Monera",
+          "description": "Classification evolved from Aristotle and Linnaeus’s Two-Kingdom system to R.H. Whittaker’s Five-Kingdom framework to separate prokaryotes, unicellular eukaryotes, and non-photosynthetic fungi. Kingdom Monera encompasses all bacteria, from extremophile archaebacteria to nitrogen-fixing cyanobacteria and tiny wall-less Mycoplasma.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Limitations of Two-Kingdom System & Whittaker’s Five Criteria",
+            "Archaebacteria: Halophiles, Thermoacidophiles, Methanogens",
+            "Eubacteria: Cyanobacteria (Heterocysts), Chemosynthetic & Heterotrophic Bacteria",
+            "Mycoplasma (Smallest Living Cells Without Cell Wall)"
+          ],
+          "subtopics": [
+            "Evolution of Classification Systems (Table 2.1)",
+            "2.1.1 Archaebacteria",
+            "2.1.2 Eubacteria"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Heterocysts",
+              "definition": "Specialised thick-walled cells present in filamentous cyanobacteria such as Nostoc and Anabaena that fix atmospheric nitrogen.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Mycoplasma",
+              "definition": "The smallest known living prokaryotic cells that completely lack a cell wall and can survive without oxygen.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Classifying blue-green algae (cyanobacteria) under Kingdom Plantae—they are prokaryotes belonging to Kingdom Monera.",
+            "Saying archaebacteria have peptidoglycan cell walls—their distinct cell wall composition enables survival in extreme habitats."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.1 & Q.2",
+              "problem": "Q.1: Discuss how classification systems have undergone several changes over time. Q.2: State two economically important uses each of (a) heterotrophic bacteria and (b) archaebacteria.",
+              "given": "Historical progression: Aristotle → Linnaeus (2 Kingdoms) → Whittaker (5 Kingdoms, 1969).",
+              "formula": "Whittaker’s 5 Criteria: Cell Structure + Body Organisation + Nutrition + Reproduction + Phylogeny",
+              "substitution": "(a) Heterotrophic bacteria: (1) making curd from milk, (2) producing antibiotics and fixing nitrogen in legume roots. (b) Archaebacteria (methanogens): (1) producing biogas (methane) from dung of ruminants, (2) aiding cellulose digestion in ruminant guts.",
+              "calculation": "Contrast Two-Kingdom flaws (grouped prokaryotes with eukaryotes, unicellular Chlamydomonas with multicellular Spirogyra, and chitin-walled fungi with cellulose-walled plants) against Five-Kingdom separation.",
+              "finalAnswer": "Classification shifted from superficial morphology to cellular/phylogenetic criteria; heterotrophic bacteria aid curd/antibiotic production while methanogens produce biogas.",
+              "unit": "Conceptual synthesis",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "NCERT Table 2.1 comparing Cell Type, Cell Wall, Nuclear Membrane, Body Organisation, and Mode of Nutrition across all Five Kingdoms."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why was Chlamydomonas shifted from Plantae/Algae into Kingdom Protista under Whittaker’s system?",
+            "Where are methanogens found, and what gas do they produce?",
+            "How do chemosynthetic autotrophic bacteria obtain energy for ATP production?",
+            "Name the four shapes of bacteria (coccus, bacillus, vibrium, spirillum)."
+          ],
+          "success_criteria": "Student explains Whittaker’s five criteria and distinguishes archaebacteria, cyanobacteria, heterotrophic bacteria, and Mycoplasma.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a modern housing society segregates families based on income, occupation, and food habits rather than lumping everyone into 'veg' and 'non-veg', Whittaker upgraded biology from a clumsy two-group system into a refined five-kingdom apartment complex!",
+            "simple_rule_of_thumb": "Whittaker separated organisms using five pillars: Cell type, cell wall, body organisation, nutrition mode, and phylogenic relation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Limitations of Two-Kingdom System & Whittaker’s Five Criteria",
+              "diagram_title": "Evolution of Classification Systems",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: System, Key Criteria, Major Flaw | Row 1: Linnaeus Two-Kingdom | Morphology & Mobility only | Lumped prokaryotes (bacteria) with eukaryotes (fungi/plants) | Row 2: Whittaker Five-Kingdom | Cell structure, nutrition, phylogeny | Separated unicellular/multicellular and autotrophs/heterotrophs cleanly",
+              "what_to_explain": "Notice how the old Linnaeus system mixed up fungi and plants just because both cannot walk. Can you spot why grouping bacteria with green plants is a biological blunder...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like categorizing a car and a bicycle together simply because both have wheels."
+            },
+            {
+              "concept_title": "Archaebacteria: Halophiles, Thermoacidophiles, Methanogens",
+              "diagram_title": "Archaebacterial Extremophiles Taxonomy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Archaebacteria))\n    Halophiles\n      Salty Areas\n    Thermoacidophiles\n      Hot Springs & Acid\n    Methanogens\n      Marshy & Gut of Cows\n      Produces Biogas",
+              "what_to_explain": "Observe how these ancient survivors occupy hostile niches thanks to their unique branched-chain cell membrane lipids. Why do you think methanogens thrive inside a cow's rumen...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like extreme mountaineers living in Siachen glacier while normal people stay in Delhi."
+            },
+            {
+              "concept_title": "Eubacteria: Cyanobacteria (Heterocysts), Chemosynthetic & Heterotrophic Bacteria",
+              "diagram_title": "Eubacterial Diversity",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector",
+              "what_to_make": "A vibrant textbook vector diagram of a filament of Anabaena featuring a thick-walled circular heterocyst cell in the middle for nitrogen fixation, surrounded by photosynthetic vegetative cells enclosed in a gelatinous sheath, with arrows showing N₂ conversion to NH₃.",
+              "what_to_explain": "Notice the specialized thick-walled heterocyst cell blocking oxygen entry so nitrogenase enzyme can fix atmospheric nitrogen. How does this help paddy crop farmers in India...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like an oxygen-free welding chamber inside a factory making specialized alloy parts."
+            },
+            {
+              "concept_title": "Mycoplasma (Smallest Living Cells Without Cell Wall)",
+              "diagram_title": "Mycoplasma Structure and Traits",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Mycoplasma Organism\"] --> B[\"Smallest Living Cells\"]\n  A --> C[\"Completely Lacks Cell Wall\"]\n  A --> D[\"Survives Without Oxygen\"]\n  C --> E[\"Pleomorphic / Changes Shape\"]\n  D --> F[\"Pathogenic in Plants and Animals\"]",
+              "what_to_explain": "See how lacking a rigid cell wall makes Mycoplasma pleomorphic and completely immune to penicillin. Why do antibiotics like penicillin fail against it...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a water balloon changing its shape easily because it has no hard outer box."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "2.2 Kingdom Protista & 2.3 Kingdom Fungi",
+          "description": "Kingdom Protista unites all single-celled eukaryotes linking plants, animals, and fungi, whereas Kingdom Fungi comprises eukaryotic heterotrophs with chitinous cell walls. Fungi are divided into four classes based on mycelium morphology, spore formation, and fruiting bodies.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Protista Groups: Chrysophytes, Dinoflagellates, Euglenoids, Slime Moulds, Protozoans",
+            "Fungal Body (Hyphae, Mycelium, Coenocytic vs Septate) & Sexual Cycle (Plasmogamy → Karyogamy → Meiosis)",
+            "Dikaryophase in Ascomycetes and Basidiomycetes",
+            "Four Fungal Classes: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes"
+          ],
+          "subtopics": [
+            "2.2.1 Chrysophytes, 2.2.2 Dinoflagellates, 2.2.3 Euglenoids, 2.2.4 Slime Moulds, 2.2.5 Protozoans",
+            "2.3.1 Phycomycetes, 2.3.2 Ascomycetes, 2.3.3 Basidiomycetes, 2.3.4 Deuteromycetes"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Dikaryon (Dikaryophase)",
+              "definition": "An intervening fungal phase (n + n, two nuclei per cell) occurring between plasmogamy and delayed karyogamy in Ascomycetes and Basidiomycetes.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Diatomaceous Earth",
+              "definition": "Gritty deposits formed over billions of years from indestructible silica-embedded cell walls of dead diatoms, used in polishing and filtration of oils and syrups.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming Euglenoids have a cell wall—they have a flexible protein-rich layer called a pellicle instead of a cell wall.",
+            "Saying Deuteromycetes reproduce sexually—they are called ‘imperfect fungi’ precisely because only their asexual/vegetative phases are known."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.6, Q.9 & Q.10",
+              "problem": "Q.6: Describe the four major groups of Protozoa with one example each. Q.9: Compare the four classes of Kingdom Fungi on (i) mode of nutrition and (ii) mode of reproduction. Q.10: State characteristic features of Euglenoids.",
+              "given": "NCERT Sections 2.2.3, 2.2.5, and 2.3.1–2.3.4.",
+              "formula": "Fungal Sexual Cycle: Plasmogamy → Karyogamy → Meiosis in Zygote/Fruiting Body",
+              "substitution": "Protozoa: (1) Amoeboid (Amoeba, Entamoeba), (2) Flagellated (Trypanosoma), (3) Ciliated (Paramoecium), (4) Sporozoans (Plasmodium). Fungi: Phycomycetes (aseptate coenocytic; zoospores/aplanospores; zygospore), Ascomycetes (septate; conidia; endogenous ascospores in asci), Basidiomycetes (septate; fragmentation; exogenous basidiospores on basidia), Deuteromycetes (septate; conidia only; sexual stage absent).",
+              "calculation": "Organise every comparison point clearly with NCERT diagnostic keywords (endogenous vs exogenous spores, dikaryophase presence).",
+              "finalAnswer": "Complete comparative matrix of the four Protozoan groups, four Fungal classes, and Euglenoid pellicle/mixotrophy.",
+              "unit": "Taxonomic comparison",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-class Fungi comparison table (Mycelium, Asexual Spores, Sexual Spores, Fruiting Body, Examples)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between conidia (Ascomycetes) and sporangiospores (Phycomycetes) in terms of origin.",
+            "Why is Neurospora widely used in biochemical and genetic research?",
+            "How does a slime mould survive unfavourable conditions?",
+            "Name the causal organisms of wheat rust and smut disease and their fungal class."
+          ],
+          "success_criteria": "Student classifies Protists and Fungi using diagnostic wall, spore, and reproductive criteria.",
+          "easy_intuition": {
+            "everyday_hook": "Protists are the ultimate evolutionary chameleons—acting like plants by day, animals by night, and fungi on weekends! Meanwhile, Fungi run the world's greatest underground recycling network like efficient kabadiwalas.",
+            "simple_rule_of_thumb": "Protists are single-celled eukaryotes; Fungi are chitin-walled multinucleate decomposers passing through a dikaryophase.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Protista Groups: Chrysophytes, Dinoflagellates, Euglenoids, Slime Moulds, Protozoans",
+              "diagram_title": "Kingdom Protista Overview",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Protista))\n    Chrysophytes\n      Diatoms\n      Diatomaceous Earth\n    Dinoflagellates\n      Gonyaulax\n      Red Tides\n    Euglenoids\n      Pellicle\n      Mixotrophic\n    SlimeMoulds\n      Plasmodium\n    Protozoans\n      Amoeboid\n      Flagellated\n      Ciliated\n      Sporozoans",
+              "what_to_explain": "Trace how these five groups bridge unicellular simplicity with complex eukaryotic traits. Can you name the dinoflagellate responsible for toxic red tides in coastal waters...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a multi-utility smartphone hosting apps for photography, navigation, and gaming all in one device."
+            },
+            {
+              "concept_title": "Fungal Body (Hyphae, Mycelium, Coenocytic vs Septate) & Sexual Cycle (Plasmogamy → Karyogamy → Meiosis)",
+              "diagram_title": "Fungal Sexual Reproduction Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Mycelium_N\n  Mycelium_N --> Plasmogamy: Fusion of Cytoplasm\n  state Plasmogamy {\n    [*] --> Dikaryotic_N_plus_N\n  }\n  Dikaryotic_N_plus_N --> Karyogamy: Fusion of Nuclei\n  Karyogamy --> Zygote_2N\n  Zygote_2N --> Meiosis: Reduction Division\n  Meiosis --> Spores_N\n  Spores_N --> [*]",
+              "what_to_explain": "Follow the magic path where cytoplasm fuses first, holding two nuclei apart in a dikaryophase before final nuclear fusion. Why don't the two haploid nuclei fuse immediately after plasmogamy in higher fungi...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a arranged marriage where groom and bride families meet first but take months before the official wedding ceremony."
+            },
+            {
+              "concept_title": "Dikaryophase in Ascomycetes and Basidiomycetes",
+              "diagram_title": "Dikaryophase vs Diplophase Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Feature, Ascomycetes (Sac Fungi), Basidiomycetes (Club Fungi) | Row 1: Dikaryophase Duration | Extensive / Forms Ascocarp | Highly prominent / Forms Basidiocarp | Row 2: Spore Type | Ascospores inside Ascus | Basidiospores on Basidium | Row 3: Examples | Aspergillus, Neurospora | Agaricus (Mushroom), Puccinia",
+              "what_to_explain": "Check how both classes manage an exclusive n + n phase before making spores. Which of these two produces mushrooms we buy in the vegetable market...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like sharing a flat with a roommate where both have separate bedrooms but share the same kitchen."
+            },
+            {
+              "concept_title": "Four Fungal Classes: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes",
+              "diagram_title": "Classification of Fungi",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Kingdom Fungi\"] --> B[\"Phycomycetes - Aseptate / Coenocytic\"]\n  A --> C[\"Ascomycetes - Septate / Sac Fungi\"]\n  A --> D[\"Basidiomycetes - Septate / Club Fungi\"]\n  A --> E[\"Deuteromycetes - Imperfect Fungi / No Sexual Stage\"]",
+              "what_to_explain": "See how mycologists sorted fungi based on mycelium structure and fruiting bodies. Why is Deuteromycetes nicknamed the 'imperfect fungi'...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like sorting a library of books into fiction, science, history, and miscellaneous."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "2.4 Plantae, 2.5 Animalia & 2.6 Viruses, Viroids, Prions and Lichens",
+          "description": "Kingdoms Plantae and Animalia represent multicellular autotrophs and holozoic heterotrophs respectively. Acellular infectious agents—viruses, viroids, and prions—along with symbiotic lichens sit outside Whittaker’s five kingdoms yet hold major ecological and medical significance.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Partially Heterotrophic Plants (Bladderwort, Venus Fly Trap, Cuscuta)",
+            "Viruses: Contributions of Ivanowsky, Beijerinck & W.M. Stanley",
+            "Genetic Material of Plant Viruses (ssRNA) vs Bacteriophages (dsDNA)",
+            "Viroids (T.O. Diener), Prions (BSE / CJD), and Lichens (SO₂ Pollution Indicators)"
+          ],
+          "subtopics": [
+            "2.4 Kingdom Plantae & 2.5 Kingdom Animalia",
+            "2.6 Viruses, Viroids, Prions and Lichens"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Virus",
+              "definition": "A non-cellular nucleoprotein infectious agent inert outside a host cell that takes over the host cell machinery to replicate once inside.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Prions",
+              "definition": "Abnormally folded infectious protein agents similar in size to viruses that cause neurological diseases such as bovine spongiform encephalopathy (mad cow disease) and Cr–Jacob disease (CJD).",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking a virus contains both DNA and RNA—no virus contains both; it contains either DNA or RNA.",
+            "Confusing viroids (infectious free RNA without protein) with prions (infectious misfolded protein without nucleic acid)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 2 Q.5, Q.7 & Q.11",
+              "problem": "Q.5: How are viroids different from viruses? Q.7: Name partially heterotrophic plants. Q.11: Give an account of virus structure, genetic material, and four common viral diseases.",
+              "given": "NCERT Sections 2.4 and 2.6.",
+              "formula": "Virus = Nucleic Acid (DNA or RNA) + Protein Capsid (Capsomeres); Viroid = Free RNA only; Prion = Protein only",
+              "substitution": "Q.7: Insectivorous plants (Bladderwort, Venus fly trap) and parasitic plant (Cuscuta). Q.11: Plant viruses generally have single-stranded RNA; animal viruses have ssRNA, dsRNA, or dsDNA; bacteriophages usually have double-stranded DNA. Four diseases: mumps, small pox, herpes, influenza (plus AIDS/tobacco mosaic).",
+              "calculation": "Contrast Viruses (nucleoprotein capsid + DNA/RNA) vs Viroids (free low-MW RNA causing potato spindle tuber disease, discovered by T.O. Diener in 1971).",
+              "finalAnswer": "Viroids lack a protein coat and consist only of free RNA; partially heterotrophic plants include Venus fly trap, Bladderwort, and Cuscuta; viral diseases include mumps, smallpox, herpes, and influenza.",
+              "unit": "Conceptual synthesis",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Comparison table of Viruses, Viroids, Prions, and Lichens across Composition, Discoverer, and Example/Disease."
+              }
+            }
+          ],
+          "concept_questions": [
+            "State the specific contributions of D.J. Ivanowsky (1892), M.W. Beijerinck (1898), and W.M. Stanley (1935) to virology.",
+            "What are capsomeres, and how are they arranged in Tobacco Mosaic Virus (TMV)?",
+            "Why are lichens considered very good pollution indicators?",
+            "Name the disease caused by viroids in potatoes."
+          ],
+          "success_criteria": "Student contrasts viruses, viroids, prions, and lichens and cites key historical discoveries and diseases.",
+          "easy_intuition": {
+            "everyday_hook": "Viruses and prions are like rogue computer malware—they have no cellular factory of their own, so they hijack innocent human cellular machinery to replicate and crash the system!",
+            "simple_rule_of_thumb": "Acellular infectious agents sit outside Whittaker's tree, while lichens symbolize symbiotic harmony between algae and fungi.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Partially Heterotrophic Plants (Bladderwort, Venus Fly Trap, Cuscuta)",
+              "diagram_title": "Nutritional Adaptations in Plants",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Plantae Exceptions\"] --> B[\"Insectivorous Plants\"]\n  B --> C[\"Venus Fly Trap\"]\n  B --> D[\"Bladderwort\"]\n  C --> E[\"Trap Insects for Nitrogen\"]\n  A --> F[\"Parasitic Plants\"]\n  F --> G[\"Cuscuta / Amarbel\"]\n  G --> H[\"Strips Host Nutrients\"]",
+              "what_to_explain": "Observe how insectivorous plants supplement their nitrogen diet in swampy soils. Why do Venus fly traps catch insects even though they perform photosynthesis...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a wealthy person taking protein supplements because their home-cooked meal lacks specific nutrients."
+            },
+            {
+              "concept_title": "Viruses: Contributions of Ivanowsky, Beijerinck & W.M. Stanley",
+              "diagram_title": "Historical Milestones of Virology",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Virology Pioneers\n  1892 : D. Ivanowsky : Discovered tobacco mosaic virus agents pass bacterial filters\n  1898 : M.W. Beijerinck : Contagium vivum fluidum (infectious living fluid)\n  1935 : W.M. Stanley : Crystallized virus proteins (mainly TMV)",
+              "what_to_explain": "Trace how three scientists stepwise proved that viruses are smaller and stranger than bacteria. Whose experiment showed that virus crystals can still infect healthy plants...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like detective work where footprint, fingerprint, and DNA evidence progressively catch a hidden culprit."
+            },
+            {
+              "concept_title": "Genetic Material of Plant Viruses (ssRNA) vs Bacteriophages (dsDNA)",
+              "diagram_title": "Viral Nucleic Acid Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Columns: Virus Type, Typical Genetic Material, Protective Coat (Capsid), Example | Row 1: Plant Viruses | Single-stranded RNA (ssRNA) | Polyhedral / Helical Capsid | Tobacco Mosaic Virus (TMV) | Row 2: Bacteriophages | Double-stranded DNA (dsDNA) | Head, Sheath & Tail Fibers | Bacterial Virus T2",
+              "what_to_explain": "Compare how plant attackers prefer RNA while bacterial attackers prefer double-stranded DNA. What proteinaceous shell shields this delicate genetic cargo...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like sending classified documents either in an envelope or inside a steel briefcase depending on the target."
+            },
+            {
+              "concept_title": "Viroids (T.O. Diener), Prions (BSE / CJD), and Lichens (SO₂ Pollution Indicators)",
+              "diagram_title": "Acellular Agents and Symbiosis",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector",
+              "what_to_make": "A detailed textbook vector illustration of a Lichen cross-section showing upper fungal cortex, algal zone containing green algal cells, loose fungal medulla hyphae, and lower cortex with rhizines anchoring to rock, flanked by small icon callouts for Viroid (naked RNA) and Prion (abnormal folded protein).",
+              "what_to_explain": "Look at the mutual partnership where the fungal partner provides shelter and algal partner provides food. Why do lichens vanish immediately in heavily polluted industrial cities like Delhi or Kanpur...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a joint family business where one partner brings capital and the other brings raw materials."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

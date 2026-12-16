@@ -80,7 +80,8 @@
               "0.5m S cm² mol⁻¹"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Electrochemistry\n    2.1-2.3 Galvanic Cells, Nernst Eq & Gibbs Energy\n      Galvanic cell vs electrolytic cell\n      Standard Hydrogen Electrode (SHE)\n      E°_cell = E°_R - E°_L\n      Nernst equation\n      Equilibrium constant K_c\n      Gibbs energy Δ_r G°\n    2.4 Conductance & Kohlrausch Law\n      Resistance, Conductance, Conductivity\n      Molar Conductivity Λ_m\n      Strong vs Weak Electrolyte Dilution\n      Kohlrausch's Law\n      Degree of Dissociation α\n      Acid Dissociation Constant K_a\n    2.5 Electrolytic Cells & Faraday's Laws\n      Faraday's First Law (m = ZIt)\n      Faraday's Second Law (M/n)\n      1 Faraday (F)\n      Products of Electrolysis (Molten vs Aqueous)\n      Overpotential\n    2.6-2.8 Batteries, Fuel Cells & Corrosion\n      Primary Batteries (Dry, Mercury)\n      Secondary Batteries (Lead Storage, Ni-Cd)\n      Fuel Cells (H₂-O₂)\n      Corrosion of Iron\n      Sacrificial Protection"
       },
       "modules": [
         {
@@ -222,7 +223,64 @@
             "How do you calculate the electrode potential of a hydrogen electrode in contact with a solution of pH = 10?",
             "What role does a salt bridge play in a galvanic cell?"
           ],
-          "success_criteria": "Student writes correct IUPAC cell notation, applies the Nernst equation with stoichiometric exponents, and converts between E°_cell, Δ_r G°, and K_c."
+          "success_criteria": "Student writes correct IUPAC cell notation, applies the Nernst equation with stoichiometric exponents, and converts between E°_cell, Δ_r G°, and K_c.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a battery in your remote control. When it's new, the TV works perfectly. As it drains, the signal weakens. This is like a galvanic cell's voltage dropping as the reaction proceeds, explained by the Nernst equation. The energy released is like the 'charge' you feel after solving a tough problem, related to Gibbs energy.",
+            "simple_rule_of_thumb": "Cell voltage depends on reactant/product concentrations, and the total energy change is directly linked to the cell's voltage and the number of electrons transferred.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Galvanic cell vs electrolytic cell (E_ext < 1.1 V, = 1.1 V, > 1.1 V in Daniell cell)",
+              "diagram_title": "Galvanic vs Electrolytic Cell Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Galvanic Cell\"] --> B{\"Spontaneous Reaction\"}\n    B --> C[\"External Voltage < Cell EMF\"]\n    C --> D[\"Generates Electricity\"]\n    E[\"Electrolytic Cell\"] --> F{\"Non-spontaneous Reaction\"}\n    F --> G[\"External Voltage > Cell EMF\"]\n    G --> H[\"Consumes Electricity\"]",
+              "what_to_explain": "See how a Galvanic cell uses a spontaneous reaction to create electricity, while an Electrolytic cell needs external power to force a non-spontaneous reaction? Notice the difference in voltage requirements for each. What happens if the external voltage exactly matches the cell's EMF?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to anchor the fundamental difference.",
+              "easy_analogy": "A Galvanic cell is like a water wheel generating power from a natural waterfall, while an Electrolytic cell is like using a pump to push water uphill."
+            },
+            {
+              "concept_title": "Standard Hydrogen Electrode (SHE: E° = 0.00 V) and E°_cell = E°_R − E°_L",
+              "diagram_title": "Standard Hydrogen Electrode (SHE) Setup",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "A diagram showing a glass tube with a platinum electrode immersed in 1 M HCl solution at 25°C and 1 atm pressure. Hydrogen gas (H₂) bubbles over the platinum surface, where the reaction 2H⁺(aq) + 2e⁻ → H₂(g) occurs. Label the electrode as 'Pt' and the gas as 'H₂'. Indicate 1 M H⁺ and 1 atm H₂.",
+              "what_to_explain": "This is our standard reference point, the SHE. Notice the specific conditions: 1 M acid, 1 atm H₂ pressure, and 25°C, all giving it a potential of exactly 0.00 V. Why is having a standard reference so crucial in electrochemistry?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render when introducing electrode potentials to establish the baseline.",
+              "easy_analogy": "It's like setting the sea level as zero altitude; we need a common reference to measure all other 'heights' (potentials)."
+            },
+            {
+              "concept_title": "Nernst equation: E_cell = E°_cell − (0.059 ÷ n) log([Products] ÷ [Reactants]) at 298 K",
+              "diagram_title": "Nickel-Cadmium (Ni-Cd) Cell",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "graph TD",
+              "what_to_make": "graph TD\n    A[\"Ni-Cd Rechargeable Cell\"] --> B[\"Anode: Cadmium metal reacting with OH⁻\"]\n    A --> C[\"Cathode: Nickel dioxide / hydroxide paste\"]\n    D[\"Advantages: Longer lifespan and compact size\"]\n    E[\"Disadvantages: Higher cost and toxic cadmium disposal\"]",
+              "what_to_explain": "See how the compact Ni-Cd battery offers longer cycle life than lead storage cells despite higher manufacturing costs. Why is proper recycling of cadmium crucial for environmental safety...?",
+              "timing_and_cue": "Step 3 (Example Check): Discuss during secondary cell comparisons",
+              "easy_analogy": "Like investing in a premium rechargeable power bank instead of cheap single-use cells."
+            },
+            {
+              "concept_title": "Equilibrium constant from Nernst equation: E°_cell = (0.059 ÷ n) log K_c",
+              "diagram_title": "Hydrogen-Oxygen Fuel Cell",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A detailed textbook vector illustration of an H₂-O₂ fuel cell. Two porous carbon electrode plates embedded with finely divided platinum or palladium catalyst are separated by an aqueous sodium hydroxide (NaOH) electrolyte compartment. Hydrogen gas is fed continuously into the anode chamber while oxygen gas enters the cathode chamber. Clear arrows show hydrogen oxidation releasing electrons to the external circuit and oxygen reduction forming water. Callout labels highlight water product outflow and high 70% energy efficiency. Color scheme: electric blue for hydrogen gas, red for oxygen, and dark charcoal for porous carbon.",
+              "what_to_explain": "Observe how hydrogen and oxygen gases feed continuously into porous carbon plates to generate clean electrical power and pure water vapor. Why did NASA rely on these fuel cells for Apollo space missions instead of standard batteries...?",
+              "timing_and_cue": "Step 2 (Core Rule): Present during clean energy discussions",
+              "easy_analogy": "Like a running water tap that generates electricity instead of letting water waste away."
+            },
+            {
+              "concept_title": "Thermodynamic relation: Δ_r G° = −nFE°_cell = −2.303 RT log K_c",
+              "diagram_title": "Gibbs Energy and Cell Potential",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Spontaneous Reaction (ΔG < 0)\"] --> B[\"Positive E°_cell\"]\n    B --> C[\"Large K_c\"]\n    D[\"Non-spontaneous Reaction (ΔG > 0)\"] --> E[\"Negative E°_cell\"]\n    E --> F[\"Small K_c\"]\n    G[\"Equilibrium (ΔG = 0)\"] --> H[\"Zero E°_cell\"]\n    H --> I[\"K_c = 1\"]",
+              "what_to_explain": "This shows the deep connection between spontaneity (ΔG°), electrical work (E°_cell), and the extent of reaction (K_c). A negative ΔG° means a spontaneous reaction, a positive E°_cell, and a large K_c. What does it mean if ΔG° is zero?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after K_c relation, linking thermodynamics.",
+              "easy_analogy": "Think of ΔG° as your 'willpower' to do work. High willpower (negative ΔG°) means you can achieve a lot (positive E°_cell, large K_c)."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -345,14 +403,23 @@
                     420
                   ],
                   "formulas": [
-                    "y = 150 - 87.5 × x",
-                    "y = 390.5 ÷ (1 + 220 × x)"
+                    {
+                      "expr": "150 - 87.5 * x",
+                      "label": "y = 150 - 87.5 × x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "390.5 / (1 + 220 * x)",
+                      "label": "y = 390.5 ÷ (1 + 220 × x)",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0.032,
-                      48.15
-                    ]
+                    {
+                      "x": 0.032,
+                      "y": 48.15,
+                      "label": "(0.032, 48.15)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -368,7 +435,130 @@
             "Why does Λ_m increase sharply on dilution for acetic acid but only marginally for KCl?",
             "How can you calculate Λ°_m of pure water using Kohlrausch's law from strong electrolytes?"
           ],
-          "success_criteria": "Student calculates G∗, κ, Λ_m, α, and K_a cleanly across SI and CGS units and distinguishes strong vs weak electrolyte Λ_m vs √c plots."
+          "success_criteria": "Student calculates G∗, κ, Λ_m, α, and K_a cleanly across SI and CGS units and distinguishes strong vs weak electrolyte Λ_m vs √c plots.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine trying to push water through a narrow pipe versus a wide one – the resistance is different. Similarly, different solutions resist electric current differently. Molar conductivity is like asking, 'How much current can one mole of this solution carry?'",
+            "simple_rule_of_thumb": "Conductivity decreases with dilution, but molar conductivity generally increases, especially for weak electrolytes, as more ions become available to carry charge.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Resistance R = ρ(l ÷ A), conductance G = 1 ÷ R, conductivity κ = G × G∗ (where G∗ = l ÷ A)",
+              "diagram_title": "Electrical Resistance and Conductivity",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Resistance (R)\"] -- Opposes Flow --> B[\"Conductance (G = 1/R)\"]\n    C[\"Resistivity (ρ)\"] -- Material Property --> D[\"Conductivity (κ = 1/ρ)\"]\n    A -- Depends on l, A --> E[\"R = ρ(l/A)\"]\n    B -- Depends on l, A --> F[\"G = κ(A/l)\"]\n    G[\"Cell Constant (G* = l/A)\"] -- Geometry Factor --> F",
+              "what_to_explain": "Resistance is how much a material fights electric flow, while conductance is how easily it allows flow. Conductivity is the material's intrinsic ability to conduct. Notice how resistance depends on length and area, while conductivity is independent of shape. What happens to conductance if resistance doubles?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the beginning of the section to define basic terms.",
+              "easy_analogy": "Resistance is like traffic jams on a road; conductance is how smoothly traffic flows. Conductivity is like the road's width and material quality."
+            },
+            {
+              "concept_title": "Molar conductivity Λ_m = (κ × 1000) ÷ c (S cm² mol⁻¹) or κ ÷ c (SI, with c in mol m⁻³)",
+              "diagram_title": "Molar Conductivity Calculation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "A Mafs plot showing molar conductivity rising as concentration decreases.",
+              "what_to_explain": "Observe how molar conductivity surges upward as concentration approaches zero, especially for weak electrolytes. What causes this rapid increase in conducting power upon dilution...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while plotting dilution curves",
+              "easy_analogy": "Like runners spreading out on a marathon track so everyone can run faster without bumping into each other.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  400
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.5,
+                      50
+                    ],
+                    "to": [
+                      3.5,
+                      350
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Debye–Hückel–Onsager linear plot for strong electrolytes: Λ_m = Λ°_m − A√c",
+              "diagram_title": "Debye-Hückel-Onsager Plot",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "A Mafs straight-line graph with a negative slope intercepting the y-axis at infinite dilution.",
+              "what_to_explain": "Notice how strong electrolytes follow a straight line that lets us extrapolate back to zero concentration. Why can't we obtain Λ°_m for weak electrolytes using this direct straight-line extrapolation...?",
+              "timing_and_cue": "Step 2 (Core Rule): Use during strong electrolyte discussion",
+              "easy_analogy": "Like extrapolating a linear trendline on graph paper to find the starting intercept.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  2
+                ],
+                "range": [
+                  50,
+                  150
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      140
+                    ],
+                    "to": [
+                      1.5,
+                      80
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Steep curved increase of Λ_m on dilution for weak electrolytes (CH₃COOH) due to increase in α",
+              "diagram_title": "Weak Electrolyte Dilution Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "A Mafs exponential-style curve shooting up steeply near the y-axis for weak acids.",
+              "what_to_explain": "Look at that sharp vertical climb near zero concentration caused by a sudden boost in dissociation fraction alpha. How does adding more water make acetic acid molecules dissociate more completely...?",
+              "timing_and_cue": "Step 3 (Example Check): Highlight during weak electrolyte analysis",
+              "easy_analogy": "Like opening classroom doors wide so shy students finally step out and participate.",
+              "mafs_graph_config": {
+                "domain": [
+                  0.1,
+                  3
+                ],
+                "range": [
+                  0,
+                  400
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.2,
+                      350
+                    ],
+                    "to": [
+                      2.5,
+                      20
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Kohlrausch's Law of independent migration of ions: Λ°_m = ν₊λ°₊ + ν₋λ°₋, α = Λ_m ÷ Λ°_m, K_a = cα² ÷ (1 − α)",
+              "diagram_title": "Kohlrausch's Law: Independent Ion Migration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Kohlrausch's Law\"] --> B{\"Λ°_m = ν₊λ°₊ + ν₋λ°₋\"}\n    B --> C[\"Sum of molar ionic conductivities at infinite dilution\"]\n    C --> D[\"Cations (λ°₊) and Anions (λ°₋) contribute independently\"]\n    D --> E[\"ν₊, ν₋ are stoichiometric coefficients\"]",
+              "what_to_explain": "This law is powerful! It states that the molar conductivity of an electrolyte at infinite dilution is the sum of the contributions from its individual ions, regardless of the other ion. Think of it as each ion having its own 'speed limit'. How can we use this to find the Λ°_m of a weak acid like CH₃COOH?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after dilution curves, providing a calculation method.",
+              "easy_analogy": "Like calculating the total cost of a meal by adding the price of each dish (ion contribution) separately, irrespective of what other dishes are ordered."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -475,7 +665,64 @@
             "How many coulombs are needed to oxidise 1 mol of H₂O to O₂?",
             "Why does the cathode reaction in aqueous NaCl produce H₂ gas instead of Na metal?"
           ],
-          "success_criteria": "Student computes electrodeposited masses and Faraday requirements with zero unit slips and accurately predicts electrolysis products using E° and overpotential."
+          "success_criteria": "Student computes electrodeposited masses and Faraday requirements with zero unit slips and accurately predicts electrolysis products using E° and overpotential.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine charging your phone: the amount of charge determines how much battery you get. Faraday's laws are like the phone's charging manual, telling us exactly how much metal gets deposited or gas is produced for a given amount of electrical charge.",
+            "simple_rule_of_thumb": "The amount of substance produced or consumed at an electrode is directly proportional to the total charge passed.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Faraday's First Law: m = Z × I × t = (M × I × t) ÷ (n × F)",
+              "diagram_title": "Faraday's First Law of Electrolysis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Electrolysis\"] --> B{\"Charge Passed (Q = I × t)\"}\n    B --> C[\"Mass Deposited (m)\"]\n    C -- Proportional to --> B\n    C -- Formula --> D[\"m = Z × Q = Z × I × t\"]\n    D -- Where Z = M / (n × F) --> E[\"Molar Mass (M), Number of electrons (n), Faraday Constant (F)\"]",
+              "what_to_explain": "Faraday's First Law states that the mass of a substance deposited (m) is directly proportional to the total charge (Q = I × t) passed. The proportionality constant 'Z' incorporates the substance's molar mass and the number of electrons involved. What does 'n' represent in the formula?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render when introducing quantitative electrolysis.",
+              "easy_analogy": "It's like a vending machine: the more coins (charge) you put in, the more snacks (mass deposited) you get out."
+            },
+            {
+              "concept_title": "Faraday's Second Law: masses liberated by same charge are proportional to chemical equivalent weights (M ÷ n)",
+              "diagram_title": "Faraday's Second Law of Electrolysis",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Same Charge Passed\"] --> B{\"Different Electrolytes in Series\"}\n    B --> C[\"Masses Liberated (m₁, m₂)\"]\n    C -- Proportional to --> D[\"Equivalent Weights (E₁, E₂)\"]\n    D -- E = M/n --> E[\"m₁/E₁ = m₂/E₂\"]",
+              "what_to_explain": "This law compares different electrolytes. If you pass the same amount of charge through different cells in series, the masses of substances liberated are proportional to their equivalent weights (M/n). This means elements with smaller equivalent weights deposit more. Why is this useful for comparing different metals?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after the first law, showing its comparative power.",
+              "easy_analogy": "If you give the same amount of 'work points' (charge) to different workers (elements), those who need fewer points per task (lower equivalent weight) will complete more tasks (deposit more mass)."
+            },
+            {
+              "concept_title": "1 Faraday (F) = N_A × e = 96487 C mol⁻¹ (≈ 96500 C mol⁻¹)",
+              "diagram_title": "The Faraday Constant",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"1 Mole of Electrons\"] --> B[\"Charge Carried\"]\n    B -- Equal to --> C[\"Faraday Constant (F)\"]\n    C -- Calculated as --> D[\"Avogadro's Number (N_A) × Elementary Charge (e)\"]\n    D -- Value --> E[\"96487 C mol⁻¹ ≈ 96500 C mol⁻¹\"]",
+              "what_to_explain": "One Faraday is the charge carried by one mole of electrons. It's a fundamental constant derived from Avogadro's number and the charge of a single electron. Why do we often approximate it to 96500 C/mol in calculations?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render when introducing Faraday's laws to define the key constant.",
+              "easy_analogy": "It's like knowing the exact weight of a dozen eggs; it's a standard unit for a 'mole' of charge."
+            },
+            {
+              "concept_title": "Products of electrolysis: molten NaCl vs aqueous NaCl (overpotential of O₂ favours Cl₂ evolution at anode)",
+              "diagram_title": "Electrolysis of NaCl: Molten vs Aqueous",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    direction LR\n    state MoltenNaCl {\n        [*] --> Anode\n        Anode: 2Cl⁻ → Cl₂ + 2e⁻\n        Anode --> [*]\n        [*] --> Cathode\n        Cathode: Na⁺ + e⁻ → Na\n        Cathode --> [*]\n    }\n    state AqueousNaCl {\n        [*] --> Anode\n        Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻ (Higher potential than Cl⁻ oxidation due to overpotential)\n        Anode --> [*]\n        [*] --> Cathode\n        Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (or Na⁺ + e⁻ → Na, but water reduction is easier)\n        Cathode --> [*]\n    }",
+              "what_to_explain": "Look at the difference! In molten NaCl, we get Na metal and Cl₂ gas. But in aqueous NaCl, water's higher oxidation potential (due to overpotential for O₂) means we get H₂ gas at the cathode and O₂ at the anode, not Na and Cl₂. What is 'overpotential' and why does it matter here?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after Faraday's laws, illustrating product determination.",
+              "easy_analogy": "Molten NaCl is like pure ingredients; aqueous NaCl is like adding water, which changes the recipe and outcome."
+            },
+            {
+              "concept_title": "Aqueous H₂SO₄ (dilute → O₂ at anode; concentrated → S₂O₈²⁻ peroxodisulphate at anode) and CuSO₄ with Pt vs Cu electrodes",
+              "diagram_title": "Electrolysis of H₂SO₄ and CuSO₄",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Aqueous H₂SO₄ (Dilute)\"] --> B{\"Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻\"}\n    A --> C{\"Cathode: 2H⁺ + 2e⁻ → H₂\"}\n    D[\"Aqueous H₂SO₄ (Conc.)\"] --> E{\"Anode: 2SO₄²⁻ → S₂O₈²⁻ + 2e⁻\"}\n    D --> F{\"Cathode: 2H⁺ + 2e⁻ → H₂\"}\n    G[\"CuSO₄ (Pt Electrodes)\"] --> H{\"Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻\"}\n    G --> I{\"Cathode: Cu²⁺ + 2e⁻ → Cu\"}\n    J[\"CuSO₄ (Cu Electrodes)\"] --> K{\"Anode: Cu → Cu²⁺ + 2e⁻\"}\n    J --> L{\"Cathode: Cu²⁺ + 2e⁻ → Cu\"}",
+              "what_to_explain": "Notice how concentration and electrode material drastically change electrolysis products! Dilute H₂SO₄ gives O₂, but concentrated gives peroxodisulphate. With CuSO₄, inert Pt electrodes give O₂, but active Cu electrodes lead to Cu dissolving and plating. Why does the anode material matter in the CuSO₄ case?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after NaCl example, showing more complex cases.",
+              "easy_analogy": "It's like cooking: the ingredients (H₂SO₄, CuSO₄), the heat (concentration), and the pot material (electrodes) all affect the final dish."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -584,7 +831,64 @@
             "Why does galvanised iron remain protected from rusting even if the zinc coating gets scratched?",
             "Name two fuels other than hydrogen that can be used in fuel cells."
           ],
-          "success_criteria": "Student writes exact balanced anode/cathode reactions for dry cell, mercury cell, lead storage battery, H₂–O₂ fuel cell, and rusting of iron."
+          "success_criteria": "Student writes exact balanced anode/cathode reactions for dry cell, mercury cell, lead storage battery, H₂–O₂ fuel cell, and rusting of iron.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your phone battery: it works until it's dead, then you recharge it (secondary). A disposable battery is like a one-time use item. Rusting is like metal 'getting sick' electrochemically, and sacrificial protection is like giving it a 'medicine' to prevent sickness.",
+            "simple_rule_of_thumb": "Batteries convert chemical energy to electrical energy (discharging) or vice versa (recharging), while fuel cells generate electricity continuously from fuel, and corrosion is an electrochemical process.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Primary batteries (non-rechargeable): Dry cell (Leclanché, 1.5 V) and Mercury cell (1.35 V constant)",
+              "diagram_title": "Primary Batteries: Dry Cell and Mercury Cell",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram of a Leclanché dry cell: Zinc container (anode), MnO₂ and C rod (cathode), NH₄Cl paste electrolyte. Label anode reaction (Zn → Zn²⁺ + 2e⁻) and cathode reaction (2MnO₂ + 2NH₄⁺ + 2e⁻ → Mn₂O₃ + 2NH₃ + H₂O). Also, show a Mercury cell: Zn-Hg amalgam (anode), HgO + C (cathode), KOH paste electrolyte. Label anode (Zn + 2OH⁻ → ZnO + H₂O + 2e⁻) and cathode (HgO + H₂O + 2e⁻ → Hg + 2OH⁻).",
+              "what_to_explain": "Here are two common primary cells. The Leclanché cell gives about 1.5V, while the Mercury cell provides a stable 1.35V. Notice the different materials used as anodes, cathodes, and electrolytes. Why is the mercury cell voltage so constant during discharge?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render when introducing batteries to show practical examples.",
+              "easy_analogy": "Dry cells are like disposable lighters; Mercury cells are like long-lasting button cells in watches."
+            },
+            {
+              "concept_title": "Secondary batteries (rechargeable): Lead storage battery (38% H₂SO₄, Pb anode, PbO₂ cathode) discharging and recharging reactions",
+              "diagram_title": "Lead Storage Battery: Discharge and Recharge",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    direction LR\n    state Discharging {\n        [*] --> Anode\n        Anode: Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻\n        Anode --> [*]\n        [*] --> Cathode\n        Cathode: PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l)\n        Cathode --> [*]\n    }\n    state Recharging {\n        [*] --> Anode\n        Anode: PbSO₄(s) + 2H₂O(l) → PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻\n        Anode --> [*]\n        [*] --> Cathode\n        Cathode: PbSO₄(s) + 2e⁻ → Pb(s) + SO₄²⁻(aq)\n        Cathode --> [*]\n    }",
+              "what_to_explain": "This is the car battery! During discharge, both Pb and PbO₂ turn into PbSO₄. During recharge, the process reverses. Notice how the electrodes and electrolyte change. What happens to the concentration of H₂SO₄ during discharge?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after primary cells, showing reversible reactions.",
+              "easy_analogy": "It's like a rechargeable water bottle: you drink from it (discharge), then refill it (recharge)."
+            },
+            {
+              "concept_title": "Nickel–cadmium cell: longer life than lead storage cell but more expensive",
+              "diagram_title": "Nickel-Cadmium (Ni-Cd) Cell",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Ni-Cd Battery\"] --> B{\"Anode: Cd(\"s\") + 2OH⁻(aq) → Cd(\"OH\")₂(s) + 2e⁻\"}\n    B --> C{\"Cathode: Ni₂O₃(s) + H₂O(\"l\") + 2e⁻ → Ni₂O₂(s) + 2OH⁻(aq)\"}\n    C --> D{\"Overall: Cd + Ni₂O₃ + H₂O → Cd(\"OH\")₂ + Ni₂O₂\"}\n    E[\"Advantages: Longer life, lighter\"] --> F[\"Disadvantages: More expensive, environmental concerns (Cadmium)\"]",
+              "what_to_explain": "The Ni-Cd cell is another rechargeable option, known for its durability and lighter weight compared to lead-acid batteries, though it's pricier and cadmium poses environmental risks. Notice the hydroxide ions (OH⁻) involved. How does its voltage compare to a lead-acid battery?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal alongside lead-acid, offering another rechargeable example.",
+              "easy_analogy": "It's like choosing between a sturdy but heavy suitcase (lead-acid) and a lighter, more durable but expensive designer bag (Ni-Cd)."
+            },
+            {
+              "concept_title": "H₂–O₂ Fuel cell: porous carbon electrodes with Pt/Pd catalyst, aqueous NaOH electrolyte, ~70% efficiency, pollution-free",
+              "diagram_title": "Hydrogen-Oxygen Fuel Cell",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram showing a fuel cell with two porous carbon electrodes. Hydrogen gas is fed to the anode, and oxygen to the cathode. An aqueous NaOH solution acts as the electrolyte. Label anode reaction (2H₂ + 4OH⁻ → 4H₂O + 4e⁻) and cathode reaction (O₂ + 2H₂O + 4e⁻ → 4OH⁻). Show electrons flowing through an external circuit and water as the only byproduct.",
+              "what_to_explain": "This fuel cell generates electricity cleanly from hydrogen and oxygen, producing only water! Its high efficiency (~70%) and lack of pollution make it promising. Notice the catalyst (Pt/Pd) and the role of hydroxide ions. What happens if we use an acidic electrolyte instead?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after secondary batteries, showcasing a continuous power source.",
+              "easy_analogy": "It's like a continuous gas stove that burns fuel (H₂) with oxygen to produce energy (electricity) and steam (water)."
+            },
+            {
+              "concept_title": "Corrosion (rusting of Fe): electrochemical cell on iron surface forming Fe₂O₃·xH₂O and sacrificial protection (Zn/Mg)",
+              "diagram_title": "Rusting of Iron: An Electrochemical Process",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Diagram",
+              "what_to_make": "Diagram showing a drop of water on an iron surface. Identify the anode area (Fe oxidation: Fe → Fe²⁺ + 2e⁻) and cathode area (O₂ reduction: O₂ + 2H₂O + 4e⁻ → 4OH⁻). Show Fe²⁺ ions moving and reacting with O₂ and H₂O to form Fe₂O₃·xH₂O (rust). Indicate H⁺ ions in acidic conditions aiding corrosion. Also, show a piece of zinc (sacrificial anode) connected to iron.",
+              "what_to_explain": "Rusting isn't simple oxidation; it's an electrochemical process forming a galvanic cell on the iron surface. Water and oxygen are key. Notice how iron gets oxidized at the anode and oxygen reduced at the cathode. How does coating iron with zinc prevent rusting?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after fuel cells, explaining a common electrochemical degradation.",
+              "easy_analogy": "Rusting is like iron getting 'electrocuted' by water and air, forming a flaky 'scab' (rust). Sacrificial protection is like giving it a bodyguard (like zinc) that gets 'hurt' instead."
+            }
+          ]
         }
       ]
     }

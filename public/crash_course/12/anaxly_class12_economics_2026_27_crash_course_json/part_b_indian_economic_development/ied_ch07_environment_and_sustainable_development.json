@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 7,
+      "chapter_number": 13,
       "chapter_title": "Environment and Sustainable Development",
       "session_count": 3,
       "ncert_pdf_filename": "keec107.pdf",
@@ -70,7 +70,8 @@
               "0.5m affluence/industrial threat"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Environment and Sustainable Development))\n    Environment Functions\n      Renewable Resources\n      NonRenewable Resources\n      Waste Assimilation\n      Life Support & Aesthetics\n    Carrying Capacity\n      Absorptive Capacity\n      Supply Demand Reversal\n      Opportunity Costs\n    Global Crises\n      Global Warming\n        Kyoto Protocol 1997\n      Ozone Depletion\n        Montreal Protocol\n    Indias Environment\n      Natural Endowment\n      Poverty vs Affluence\n      Five Priority Crises\n      CPCB and Regulations\n      Chipko & Appiko Movements\n    Sustainable Development\n      Brundtland Definition\n      UN SDGs 2030\n      Strategies\n        Clean Energy\n        Traditional Knowledge\n        Biocomposting"
       },
       "modules": [
         {
@@ -152,7 +153,76 @@
             "How does stratospheric ozone depletion harm both human health and marine food chains?",
             "Give two examples each of overuse and misuse of environmental resources (Exercise Q.12)."
           ],
-          "success_criteria": "Student states all four environmental functions, explains supply–demand reversal and opportunity costs, and distinguishes Global Warming from Ozone Depletion accurately."
+          "success_criteria": "Student states all four environmental functions, explains supply–demand reversal and opportunity costs, and distinguishes Global Warming from Ozone Depletion accurately.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the earth as a massive family kitchen pantry that refills its dal and rice jars every night while you sleep. But when guests multiply and keep hoarding snacks without letting the jars refill, the kitchen goes dry.",
+            "simple_rule_of_thumb": "Extract slower than nature regenerates, and dump waste slower than nature digests.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Four Functions of Environment & Renewable vs Non-Renewable Resources",
+              "diagram_title": "Four Ecological Pillars of Planet Earth",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Environment))\n    Supplies Resources\n      Renewable Trees Fish\n      NonRenewable Coal Oil\n    Assimilates Waste\n      Carbon Dioxide\n      Sewage & Garbage\n    Sustains Life\n      Biodiversity\n      Ozone Shield\n    Aesthetic Services\n      Scenic Beauty\n      Recreation",
+              "what_to_explain": "Notice how the environment acts as both our storehouse for raw materials and our ultimate garbage disposal system. Can you name which of these four functions fails first when a river turns into an open drain...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a kirana shop owner who both buys fresh stock from the mandi and sweeps out rotten vegetables every evening."
+            },
+            {
+              "concept_title": "Carrying Capacity, Absorptive Capacity & Supply–Demand Reversal",
+              "diagram_title": "Carrying Capacity and Assimilation Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    state \"Normal Safe Balance\" as Normal\n    state \"Extraction > Regeneration\" as Crisis\n    state \"Waste > Absorptive Capacity\" as Overflow\n    state \"Environmental Crisis & Supply-Demand Reversal\" as Collapse\n    \n    [*] --> Normal\n    Normal --> Crisis : Rapid Industrialization\n    Normal --> Overflow : Population Explosion\n    Crisis --> Collapse\n    Overflow --> Collapse",
+              "what_to_explain": "Observe the tipping point where resource extraction exceeds nature's speed limit, triggering a total supply-demand reversal. What happens to the cost of clean drinking water when we cross this red line...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a highway bridge built for 100 cars that suddenly has 1000 trucks jammed on it, leading to structural collapse."
+            },
+            {
+              "concept_title": "High Opportunity Costs of Environmental Degradation",
+              "diagram_title": "Opportunity Cost Spike in Healthcare & R&D",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line",
+              "what_to_make": "Mathematical graph showing rising opportunity cost curve against degradation level",
+              "what_to_explain": "Look at how steeply the health expenditure and water treatment costs shoot up as environmental pollution increases. Why is ignoring pollution today actually more expensive than investing in green filters right now...?",
+              "timing_and_cue": "Step 3 (Example Check): Use after defining opportunity costs",
+              "easy_analogy": "Like ignoring a minor tooth cavity until you need a root canal surgery costing ten times more.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      8,
+                      90
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Global Warming (CO₂, CH₄, Kyoto 1997) & Ozone Depletion (CFCs, Montreal Protocol)",
+              "diagram_title": "Global Environmental Treaties and Greenhouse Gas Drivers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Global Climate Agreements\n    1750 : Industrial Baseline : CO₂ and CH₄ rise\n    1987 : Montreal Protocol : Phase out CFCs\n    1997 : Kyoto Protocol : Binding GHG reduction",
+              "what_to_explain": "Trace the timeline from industrial greenhouse gas spikes to the historic Montreal and Kyoto diplomatic interventions. Why did developed nations face stricter emission cuts under the Kyoto protocol...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of global issues discussion",
+              "easy_analogy": "Like installing window AC units with safe eco-friendly coolants after realizing the old ones were leaking gas into the bedroom."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -209,18 +279,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      2.5
-                    ],
-                    [
-                      2,
-                      17
-                    ],
-                    [
-                      3,
-                      20
-                    ]
+                    {
+                      "x": 1,
+                      "y": 2.5,
+                      "label": "(1, 2.5)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 17,
+                      "label": "(2, 17)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 20,
+                      "label": "(3, 20)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -252,7 +325,86 @@
             "List four regulatory and awareness functions performed by India's Pollution Control Boards (Box 7.4).",
             "Why are ground-level vehicular emissions especially hazardous in metropolitan cities?"
           ],
-          "success_criteria": "Student backs India's environmental profile with exact NCERT data, names six land-degradation causes, and explains CPCB and the poverty–affluence dichotomy."
+          "success_criteria": "Student backs India's environmental profile with exact NCERT data, names six land-degradation causes, and explains CPCB and the poverty–affluence dichotomy.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine an overcrowded local train where 10 people are crammed into a compartment meant for 4 passengers. Everyone is stepping on each other's toes, making the air stuffy and unbearable.",
+            "simple_rule_of_thumb": "Poverty forces people to exploit forests for daily firewood, while affluence pollutes with factories and cars.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "India's Abundant Natural Endowments (Soils, Rivers, Forests, 8% World Iron Ore)",
+              "diagram_title": "India's Mineral and Agricultural Wealth",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Resource Category | Regional Distribution | Economic Significance\nBlack Cotton Soil | Deccan Plateau | Perfect for cotton and agriculture\nIron Ore Reserves | Jharkhand & Odisha | 8 percent of global mineral wealth\nPerennial Rivers | Indo-Gangetic Plains | Water supply and hydroelectric power\nForest Cover | Himalayan & Western Ghats | Biodiversity and timber reserves",
+              "what_to_explain": "Review our immense geological endowments ranging from Deccan black soils to rich iron ore deposits. Why has possessing 8 percent of world iron ore not automatically made every citizen prosperous...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display before discussing resource degradation",
+              "easy_analogy": "Like inheriting a massive ancestral haveli filled with gold jewelry, but having leaky roofs and broken doors."
+            },
+            {
+              "concept_title": "Dichotomy of Threats (Poverty-Induced vs Affluence/Industrial Pollution)",
+              "diagram_title": "Twin Pressures on Indian Ecosystems",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n    title Twin Ecological Pressures in India\n    x-axis Low Affluence --> High Affluence\n    y-axis Low Poverty --> High Poverty\n    quadrant-1 Industrial Smog & Vehicles\n    quadrant-2 Urban Affluent Waste\n    quadrant-3 Pristine Tribal Reserves\n    quadrant-4 Fuelwood & Soil Erosion\n    Poverty Degradation: [0.25, 0.75]\n    Affluence Pollution: [0.75, 0.25]",
+              "what_to_explain": "Notice how India faces a double whammy: rural poverty driving deforestation versus urban affluence choking cities with vehicular smog. Which of these two pressures do you think causes more immediate respiratory distress in Delhi...?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal during poverty versus affluence discussion",
+              "easy_analogy": "Like a household where elders cut indoor furniture for cooking fire while teenagers burn extra electricity with ACs."
+            },
+            {
+              "concept_title": "Five Priority Issues & Twelve Causes of Land Degradation",
+              "diagram_title": "Five Priority Environmental Challenges in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n    root((Five Priority Issues))\n      Land Degradation\n        Soil Erosion\n        Salinity\n      Air Pollution\n        Vehicular Exhaust\n        Industrial Smog\n      Water Pollution\n        Untreated Sewage\n        Industrial Effluents\n      Solid Waste Management\n        Electronic Waste\n        Plastic Accumulation\n      Loss of Biodiversity\n        Habitat Destruction\n        Poaching",
+              "what_to_explain": "Examine the five major ecological emergencies threatening our subcontinent today. Can you identify which one of these five directly ruins our food grain production capacity...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the start of India's environmental state lecture",
+              "easy_analogy": "Like a checklist of five major illnesses in a patient requiring simultaneous treatment."
+            },
+            {
+              "concept_title": "Vehicular Air Pollution (3 Lakh in 1951 → 35 Crore in 2022) & CPCB (1974)",
+              "diagram_title": "Explosion of Vehicles and CPCB Regulation",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "exponential",
+              "what_to_make": "Mathematical graph showing exponential growth of vehicles from 1951 to 2022",
+              "what_to_explain": "Look at the staggering jump from 3 lakh vehicles in 1951 to 35 crore in 2022. Why did setting up the Central Pollution Control Board in 1974 become mandatory as this curve went vertical...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when discussing CPCB and urban air quality",
+              "easy_analogy": "Like trading a quiet bicycle lane for an 8-lane expressway packed with roaring diesel trucks.",
+              "mafs_graph_config": {
+                "domain": [
+                  1950,
+                  2030
+                ],
+                "range": [
+                  0,
+                  40
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1951,
+                      0.3
+                    ],
+                    "to": [
+                      2022,
+                      35
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "People's Movements: Chipko (Himalayas) & Appiko (Karnataka, 1983)",
+              "diagram_title": "Grassroots Environmental Resistance in India",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title People Forest Movements\n    1973 : Chipko Movement : Uttarakhand Himalayan tree hugging\n    1983 : Appiko Movement : Karnataka Western Ghats conservation\n    1980s : Joint Forest Management : Community partnership",
+              "what_to_explain": "Trace how ordinary villagers hugged trees in Chipko and Appiko to stop commercial loggers. Why were local rural communities more protective of forests than distant commercial contractors...?",
+              "timing_and_cue": "Step 3 (Example Check): Highlight during grassroots conservation lecture",
+              "easy_analogy": "Like kids forming a human chain around their favorite neighborhood banyan tree to stop road widening."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -326,7 +478,54 @@
             "How do snakes, owls, peacocks, and lizards function as natural biopest controllers?",
             "How does Edward Barbier's definition connect sustainable development directly to poverty reduction?"
           ],
-          "success_criteria": "Student recites UNCED/Brundtland and Daly's 5 rules accurately and explains all nine NCERT sustainable development strategies with Indian examples."
+          "success_criteria": "Student recites UNCED/Brundtland and Daly's 5 rules accurately and explains all nine NCERT sustainable development strategies with Indian examples.",
+          "easy_intuition": {
+            "everyday_hook": "Think of driving a family car on a long road trip: you don't press the accelerator so hard that you burn out the engine in the first 50 kilometers. You pace your fuel so you reach your destination safely.",
+            "simple_rule_of_thumb": "Meet present needs without stealing resources from your grandchildren.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "UNCED / Brundtland Definition & Intergenerational Equity",
+              "diagram_title": "Brundtland Commission Intergenerational Balance",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    state \"Present Generation Needs\" as Present\n    state \"Future Generation Needs\" as Future\n    state \"Brundtland Sustainable Equilibrium\" as Balance\n    \n    Present --> Balance : Resource Conservation\n    Future --> Balance : Ecological Restraint\n    Balance --> [*]",
+              "what_to_explain": "Observe how sustainable development acts as a bridge ensuring neither present consumption nor future survival is compromised. What does intergenerational equity mean for our use of groundwater today...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce at start of sustainable development topic",
+              "easy_analogy": "Like sharing a single jar of pickles between parents and visiting grandchildren so nobody finishes it all."
+            },
+            {
+              "concept_title": "Edward Barbier's Grassroots Definition & UN 17 SDGs (2030)",
+              "diagram_title": "UN Sustainable Development Goals Framework",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector illustration of a circular 17-part UN SDG wheel with glowing icons for zero hunger, clean water, climate action, and life on land, connected by arrows pointing to a central green planet earth symbol.",
+              "what_to_explain": "Notice how Edward Barbier's grassroots lens links poverty eradication directly with the 17 UN Sustainable Development Goals. Can you spot which goal targets clean energy transition for rural households...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal while discussing 2030 global targets",
+              "easy_analogy": "Like a school report card with 17 subjects where a student must pass every single one to graduate."
+            },
+            {
+              "concept_title": "Herman Daly's Five Rules (Plimsoll-Line Carrying Capacity)",
+              "diagram_title": "Herman Daly Plimsoll Line Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Ecological Rule | Description | Action Standard\nRenewable Harvesting | Rate must not exceed regeneration | Sustainable yield limits\nNon-renewable Depletion | Depletion rate <= creation of renewables | Substitute research\nWaste Assimilation | Waste emission <= absorptive capacity | Zero toxic overflow\nPopulation Scale | Keep human scale within carrying capacity | Stable demographic targets\nTechnological Efficiency | Increase efficiency rather than sheer throughput | Green technology upgrades",
+              "what_to_explain": "Examine Herman Daly's five strict ecological rules for economic survival. What happens to a ship if cargo crosses the Plimsoll line marked on its hull...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present after Brundtland definition",
+              "easy_analogy": "Like a cargo ship loading containers up to the red waterline mark to avoid sinking in rough seas."
+            },
+            {
+              "concept_title": "Nine Strategies for Sustainable Development in India",
+              "diagram_title": "Nine Pillar Strategies for Green Economy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n    root((9 Sustainable Strategies))\n      Clean Energy\n        Solar PV & Wind\n        LPG & Gobar Gas\n        Mini-Hydel Plants\n      Traditional Knowledge\n        15000 Medicinal Plants\n        Ayurveda practices\n      Organic Farming\n        Biocomposting worms\n        Neem pest control\n      Public Transport\n        CNG Buses & Metro\n      Recycling\n        Waste segregation",
+              "what_to_explain": "Check out these nine practical pathways for achieving sustainable growth across rural and urban India. Why is switching to solar energy and gobar gas a game-changer for village women...?",
+              "timing_and_cue": "Step 3 (Example Check): Use during final strategy review",
+              "easy_analogy": "Like upgrading an old petrol scooter to an electric vehicle with rooftop solar charging at home."
+            }
+          ]
         }
       ]
     }

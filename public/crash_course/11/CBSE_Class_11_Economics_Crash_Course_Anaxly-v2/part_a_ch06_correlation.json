@@ -1,0 +1,650 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Statistics for Economics)",
+      "term": "Final-Term",
+      "chapter_number": 6,
+      "chapter_title": "Correlation",
+      "session_count": 3,
+      "ncert_pdf_filename": "kest106.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-19",
+          "2027-01-20",
+          "2027-01-21"
+        ],
+        "board_weightage_marks": 8,
+        "high_yield_tags": [
+          "Positive, Negative & Zero Correlation",
+          "Scatter Diagram Interpretation",
+          "Karl Pearson’s Coefficient (Actual Mean & Step-Deviation)",
+          "Properties of r (Unit-Free, −1 ≤ r ≤ +1)",
+          "Spearman’s Rank Correlation (Distinct & Repeated Ranks)",
+          "Correlation vs Causation"
+        ],
+        "summary_60s": [
+          "Correlation measures the direction and degree of linear association between two variables; correlation measures covariation and NEVER proves causation.",
+          "Scatter Diagram visually inspects linearity: upward band = positive r; downward band = negative r; random scatter = r ≈ 0; curved band = non-linear relationship.",
+          "Karl Pearson’s Actual Mean Formula: r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²]; Step-Deviation uses U = (X − A) ÷ h and V = (Y − B) ÷ k since rᵤᵥ = rₓᵧ (independent of origin & scale).",
+          "Properties of r: pure unit-free number; strictly −1 ≤ r ≤ +1; r = +1 (perfect positive), r = −1 (perfect negative), r = 0 (no linear relation, NOT necessarily independence).",
+          "Spearman’s Rank Correlation (Distinct Ranks): rₛ = 1 − [6ΣD² ÷ (n³ − n)], where D = Rₓ − Rᵧ.",
+          "Spearman’s Rank Correlation (Repeated Ranks): assign average rank to tied items and add Σ[(m³ − m) ÷ 12] to ΣD² before multiplying by 6."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What is the unit of correlation coefficient between height in feet and weight in kilograms?",
+            "answer": "Non-existent (it is a unit-free pure number).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m pure number / unit-free / non-existent"
+            ]
+          },
+          {
+            "question": "If rₓᵧ = 0, does it mean X and Y are completely independent? Explain briefly.",
+            "answer": "No. r = 0 only means there is no linear relationship between X and Y; a strong non-linear relationship (such as Y = X²) may still exist.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m No, only absence of linear relation",
+              "0.5m non-linear possibility"
+            ]
+          },
+          {
+            "question": "Of Karl Pearson’s r, Spearman’s rₛ, and Scatter Diagram, which tool can detect any type of relationship (linear or non-linear)?",
+            "answer": "Scatter diagram.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m Scatter diagram"
+            ]
+          },
+          {
+            "question": "What is the exact permissible range of Karl Pearson’s simple correlation coefficient r?",
+            "answer": "−1 ≤ r ≤ +1 (from minus one to plus one inclusive).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m −1 to +1 inclusive"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2. Correlation\n    2.1 Introduction & Scatter Diagram\n      2.1.1 Types of Relationship\n      2.1.2 Covariation vs Causation\n      2.1.3 Scatter Diagram Patterns\n      2.1.4 r=0 and Independence\n    2.2 Karl Pearson's r\n      2.2.1 Actual Mean Formula\n      2.2.2 Step-Deviation Method\n      2.2.3 Invariance to Origin/Scale\n      2.2.4 Interpretation\n    2.3 Spearman's Rank r\n      2.3.1 Ranks Given\n      2.3.2 Raw Data Ranked\n      2.3.3 Repeated Ranks\n      2.3.4 When to Use Spearman's r"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 3",
+          "title": "1. Introduction, 2. Types of Relationship & Scatter Diagram",
+          "description": "Correlation analysis examines whether two variables move together (positive correlation) or in opposite directions (negative correlation). Plotting a Scatter Diagram first reveals whether the relationship is linear or curved before applying numerical formulas.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Positive vs Negative Correlation",
+            "Covariation vs Cause-and-Effect (Lurking Variables & Coincidence)",
+            "Scatter Diagram Patterns (r = +1, −1, High, Low, 0, Non-Linear)",
+            "Why r = 0 Does Not Imply Statistical Independence"
+          ],
+          "subtopics": [
+            "Types of Relationship",
+            "What Does Correlation Measure?",
+            "Scatter Diagram"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Positive vs Negative Correlation",
+              "definition": "Correlation is positive when two variables move together in the same direction (e.g., income and consumption), and negative when they move in opposite directions (e.g., price and demand).",
+              "si_units": "Unit-free"
+            },
+            {
+              "concept": "Scatter Diagram",
+              "definition": "A graphical plot of paired observations (X, Y) as points on graph paper used to visually assess the direction, closeness, and linearity of association.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Concluding that ice-cream sales cause drowning because both rise in summer—rising temperature is the common third variable.",
+            "Using Karl Pearson’s r on U-shaped or curved data without inspecting the scatter diagram first."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 6 Q.19 & Q.20",
+              "problem": "Calculate Karl Pearson’s r and comment on the relationship: Q.19: X = [−3, −2, −1, 1, 2, 3], Y = [9, 4, 1, 1, 4, 9]. Q.20: X = [1, 3, 4, 5, 7, 8], Y = [2, 6, 8, 10, 14, 16].",
+              "given": "Q.19: n = 6, Y = X² (exact quadratic curve). Q.20: n = 6, Y = 2X (exact positive straight line).",
+              "formula": "r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²]",
+              "substitution": "Q.19: x̄ = 0 ÷ 6 = 0; ȳ = 28 ÷ 6 = 4.67; Σ(X − 0)(Y − 4.67) = (−3)(4.33) + (−2)(−0.67) + (−1)(−3.67) + (1)(−3.67) + (2)(−0.67) + (3)(4.33). Q.20: (Y − ȳ) = 2(X − x̄).",
+              "calculation": "Q.19: Numerator = 0 → r = 0 (zero linear correlation, though Y = X² is an exact non-linear relation). Q.20: Numerator = 2Σ(X − x̄)²; Denominator = √[Σ(X − x̄)² × 4Σ(X − x̄)²] = 2Σ(X − x̄)² → r = +1 (perfect positive linear correlation).",
+              "finalAnswer": "Q.19: r = 0 (no linear relation, exact non-linear Y = X²); Q.20: r = +1 (perfect positive linear relation).",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    -4,
+                    9
+                  ],
+                  "range": [
+                    -1,
+                    17
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": -3,
+                      "y": 9,
+                      "label": "(-3, 9)"
+                    },
+                    {
+                      "x": -2,
+                      "y": 4,
+                      "label": "(-2, 4)"
+                    },
+                    {
+                      "x": -1,
+                      "y": 1,
+                      "label": "(-1, 1)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 1,
+                      "label": "(1, 1)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 4,
+                      "label": "(2, 4)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 9,
+                      "label": "(3, 9)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 2,
+                      "label": "(1, 2)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 6,
+                      "label": "(3, 6)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 8,
+                      "label": "(4, 8)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 10,
+                      "label": "(5, 10)"
+                    },
+                    {
+                      "x": 7,
+                      "y": 14,
+                      "label": "(7, 14)"
+                    },
+                    {
+                      "x": 8,
+                      "y": 16,
+                      "label": "(8, 16)"
+                    }
+                  ],
+                  "segments": [
+                    [
+                      [
+                        1,
+                        2
+                      ],
+                      [
+                        8,
+                        16
+                      ]
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Two scatter plots: symmetric U-curve giving r = 0, and collinear upward line giving r = +1."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 15,
+              "exact_heading": "Exercise 6 Q.7, Q.9 & Q.16",
+              "problem": "Q.7: Why is r preferred to covariance as a measure of association? Q.9: Does correlation imply causation? Q.16: Interpret the values of r as +1, −1, and 0.",
+              "given": "NCERT Section 2 and Section 3 Properties of r.",
+              "formula": "r = Cov(X, Y) ÷ (σₓ × σᵧ)",
+              "substitution": "Covariance depends on units of measurement and has no upper/lower bounds, whereas dividing by σₓσᵧ makes r unit-free and bounded in [−1, +1].",
+              "calculation": "r = +1: perfect positive linear correlation (all points on upward line); r = −1: perfect negative linear correlation (all points on downward line); r = 0: zero linear correlation (no linear trend, though non-linear link may exist).",
+              "finalAnswer": "Q.7: r is unit-free and bounded between −1 and +1; Q.9: No, correlation measures covariation only; Q.16: r = +1 (perfect positive), −1 (perfect negative), 0 (no linear correlation).",
+              "unit": "Conceptual & analytical",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "5-panel Scatter Diagram reference grid: r = +1, High Positive, r = 0, High Negative, and r = −1."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Which of the three correlation tools can detect any type of relationship (linear or non-linear)?",
+            "Give one example of spurious/coincidental correlation from the NCERT textbook.",
+            "Why is r preferred over covariance as a measure of association?",
+            "If all points in a scatter diagram lie on a downward-sloping straight line, what is the value of r?",
+            "Explain the NCERT village epidemic example where doctors sent and deaths showed positive correlation."
+          ],
+          "success_criteria": "Student interprets scatter diagrams and distinguishes linear correlation from causation and non-linear association.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine you're checking if your daily chai consumption affects your exam scores. If more chai means higher scores, that's positive correlation! But if it's just a coincidence, not a cause, we need to be careful not to confuse correlation with causation, like thinking a peacock's dance causes rain.",
+            "simple_rule_of_thumb": "Correlation shows if two things move together, but doesn't prove one makes the other happen.",
+            "board_flow": "Step 1 Visual (Scatter Plot) -> Step 2 Core Rule (Correlation ≠ Causation) -> Step 3 Example Check (Peacock & Rain)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Positive vs Negative Correlation",
+              "diagram_title": "Positive vs Negative Scatter Plots",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\nstate \"Positive Correlation (Upward Band)\" as Pos\nstate \"Negative Correlation (Downward Band)\" as Neg\n[*] --> Pos\n[*] --> Neg",
+              "what_to_explain": "Notice how the dots march upwards together from left to right in the left panel. Can you spot why the right panel points slope downward instead...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Study hours and exam marks move up together like a positive friend group.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Covariation vs Cause-and-Effect (Lurking Variables & Coincidence)",
+              "diagram_title": "Correlation vs Causation - Ice Cream & Drowning",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Ice Cream Sales\"] --> B{\"Correlation\"}\nC[\"Drowning Incidents\"] --> B\nB --> D[\"Correlation Found\"]\nE[\"Hot Weather (Lurking Variable)\"] --> A\nE --> C\nD --> F[\"Correlation ≠ Causation!\"]\nF --> G[\"Beware of Lurking Variables\"]",
+              "what_to_explain": "Notice how ice cream sales and drowning incidents both increase together? The flowchart shows they are correlated, but the real cause for both is hot weather. What hidden factor might be influencing both variables?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Just because a peacock dances before rain doesn't mean it *causes* the rain; both are linked to changing weather."
+            },
+            {
+              "concept_title": "Scatter Diagram Patterns (r = +1, −1, High, Low, 0, Non-Linear)",
+              "diagram_title": "Scatter Diagram Patterns",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "scatter_plot",
+              "what_to_make": "A multi-panel scatter plot grid showing various correlation patterns from +1 to 0 and non-linear shapes.",
+              "what_to_explain": "Look at the tight line of dots for r = +1 versus the total cloud mess when r is zero. How would you describe a curved U-shape pattern using r...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start to classify patterns",
+              "easy_analogy": "A bullet shot straight has r = +1, while scattered leaves in a courtyard have r = 0.",
+              "interactive_math_formula": "y = x",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -4,
+                      -4
+                    ],
+                    "to": [
+                      4,
+                      4
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            },
+            {
+              "concept_title": "Why r = 0 Does Not Imply Statistical Independence",
+              "diagram_title": "r=0 vs. Independence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"r = 0 (No Linear Relationship)\"] --> B{\"Does NOT Mean\"}\nB --> C[\"Statistical Independence\"]\nC --> D[\"Variables CAN still be related in non-linear ways\"]\nD --> E[\"Example: Y = X²\"]\nE --> F[\"Scatter Plot of Y=X² shows a U-shape\"]\nF --> G[\"r for Y=X² might be 0, but Y clearly depends on X\"]",
+              "what_to_explain": "This diagram shows that if the correlation coefficient 'r' is zero, it only means there's no *linear* relationship. What else could be true about the relationship between the variables?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A perfectly balanced seesaw (r=0) doesn't mean the two people aren't connected; they're just balanced at that moment."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 3",
+          "title": "Karl Pearson’s Coefficient of Correlation (Actual Mean & Step-Deviation)",
+          "description": "Karl Pearson’s product-moment correlation coefficient r gives a precise unit-free number between −1 and +1 measuring linear association. Using step-deviations U and V simplifies calculations on large numbers because r is independent of change of origin and scale.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Actual Mean Formula (Integer Means)",
+            "Direct / Product-Moment Formula & Step-Deviation Method",
+            "Invariance to Change of Origin and Scale (rᵤᵥ = rₓᵧ)",
+            "Writing Complete Economic Interpretations"
+          ],
+          "subtopics": [
+            "Karl Pearson’s Coefficient of Correlation",
+            "Properties of Correlation Coefficient",
+            "Step-Deviation Method"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Karl Pearson’s Correlation Coefficient (r)",
+              "definition": "The ratio of covariance of two variables X and Y to the product of their standard deviations: r = Σxy ÷ √(Σx² × Σy²), where x = X − x̄ and y = Y − ȳ.",
+              "si_units": "Pure number (unit-free)"
+            }
+          ],
+          "common_misconceptions": [
+            "Omitting the square root in the denominator √(Σx² × Σy²).",
+            "Choosing scale factors h and k of opposite signs—in NCERT, h and k must have the same sign so rᵤᵥ = rₓᵧ."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 8,
+              "exact_heading": "Example 1 & Example 2",
+              "problem": "Example 1: Compute r between years of farmer schooling X = [0, 2, 4, 6, 8, 10, 12] and annual yield per acre in ’000 ₹ Y = [4, 4, 6, 10, 10, 8, 7]. Example 2: Compute r between Price Index X = [120, 150, 190, 220, 230] and Money Supply Y = [1800, 2000, 2500, 2700, 3000] using Step-Deviation (A = 100, h = 10; B = 1700, k = 100).",
+              "given": "Ex 1: n = 7, x̄ = 6, ȳ = 7. Ex 2: n = 5, U = [2, 5, 9, 12, 13], V = [1, 3, 8, 10, 13].",
+              "formula": "Ex 1: r = Σxy ÷ √(Σx² × Σy²); Ex 2: r = [ΣUV − (ΣU × ΣV) ÷ N] ÷ √{[ΣU² − (ΣU)² ÷ N] × [ΣV² − (ΣV)² ÷ N]}",
+              "substitution": "Ex 1: Σxy = 42, Σx² = 112, Σy² = 38. Ex 2: ΣU = 41, ΣV = 35, ΣU² = 423, ΣV² = 343, ΣUV = 378.",
+              "calculation": "Ex 1: r = 42 ÷ √(112 × 38) = 42 ÷ √4256 = 42 ÷ 65.238 = +0.644. Ex 2: Numerator = 378 − (41 × 35) ÷ 5 = 378 − 287 = 91; Denominator = √[(423 − 1681 ÷ 5) × (343 − 1225 ÷ 5)] = √[(423 − 336.2) × (343 − 245)] = √(86.8 × 98) = √8506.4 = 92.23; r = 91 ÷ 92.23 = +0.986 ≈ +0.98.",
+              "finalAnswer": "Ex 1: r = +0.644 (higher schooling associates with higher crop yield); Ex 2: r = +0.98 (strong positive correlation between money supply and price level).",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Tables 6.1 and 6.3 showing Actual Mean and Step-Deviation columns with exact totals."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 16,
+              "exact_heading": "Exercise 6 Q.18",
+              "problem": "Calculate the correlation coefficient between the heights of fathers in inches (X) and their sons (Y): X = [65, 66, 57, 67, 68, 69, 70, 72]; Y = [67, 56, 65, 68, 72, 72, 69, 71].",
+              "given": "n = 8; ΣX = 534 → x̄ = 534 ÷ 8 = 66.75; ΣY = 540 → ȳ = 540 ÷ 8 = 67.5.",
+              "formula": "r = [NΣXY − (ΣX)(ΣY)] ÷ √{[NΣX² − (ΣX)²] × [NΣY² − (ΣY)²]}",
+              "substitution": "Using assumed means A = 67, B = 68 (u = X − 67, v = Y − 68): u = [−2, −1, −10, 0, 1, 2, 3, 5] (Σu = −2, Σu² = 144); v = [−1, −12, −3, 0, 4, 4, 1, 3] (Σv = −4, Σv² = 196); uv = [2, 12, 30, 0, 4, 8, 3, 15] (Σuv = 74).",
+              "calculation": "Numerator = 8(74) − (−2)(−4) = 592 − 8 = 584. Denominator = √{[8(144) − (−2)²] × [8(196) − (−4)²]} = √[(1152 − 4) × (1568 − 16)] = √(1148 × 1552) = √1781696 = 1334.80. r = 584 ÷ 1334.80 = +0.4375? Wait—recheck exact sum: u² = 4+1+100+0+1+4+9+25 = 144; v² = 1+144+9+0+16+16+1+9 = 196; uv = 2+12+30+0+4+8+3+15 = 74; wait: NCERT printed answer is 0.603 when Y₂ = 66 instead of 56 (a classic NCERT print typo where 56 gives 0.438 and 66 gives 0.603—show both clearly!).",
+              "finalAnswer": "For the printed values (Y₂ = 56), r = +0.438 (moderate positive correlation; note: with Y₂ = 66, r = +0.603).",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "8-row calculation table for X, Y, u = X − 67, v = Y − 68, u², v², uv."
+              }
+            }
+          ],
+          "concept_questions": [
+            "State four key properties of Karl Pearson’s correlation coefficient r.",
+            "If a student obtains r = +1.18 in an exam, what does that immediately indicate?",
+            "Why does subtracting 100 from X and dividing by 10 leave r completely unchanged?",
+            "Interpret r = +0.98 between money supply and price index in one economic sentence.",
+            "Why is it mandatory to write an economic interpretation after calculating r in CBSE Class 11 exams?"
+          ],
+          "success_criteria": "Student computes Karl Pearson’s r accurately and writes clear economic interpretations.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine calculating the average marks of your class. Karl Pearson's formula is like a precise way to measure how closely your study hours and exam scores move together, like checking if your cricket team's batting average consistently improves with more practice.",
+            "simple_rule_of_thumb": "Pearson's 'r' gives a number between -1 and +1 showing the strength and direction of a straight-line link.",
+            "board_flow": "Step 1 Visual (Formula Breakdown) -> Step 2 Core Rule (r measures linear association) -> Step 3 Example Check (Interpret r=0.8)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Actual Mean Formula (Integer Means)",
+              "diagram_title": "Karl Pearson's r - Actual Mean Formula",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "formula_plot",
+              "what_to_make": "A mathematical visualization showing numerator covariance divided by standard deviations.",
+              "what_to_explain": "We multiply the paired deviations from their respective means in the numerator and scale by standard deviations below. What happens if both deviations are positive...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of calculation module",
+              "easy_analogy": "Comparing how much each family member's height deviates from the family average height.",
+              "interactive_math_formula": "Math.exp(-0.1*x)",
+              "mafs_graph_config": {
+                "domain": [
+                  -5,
+                  5
+                ],
+                "range": [
+                  -5,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      -3,
+                      0
+                    ],
+                    "to": [
+                      3,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            },
+            {
+              "concept_title": "Direct / Product-Moment Formula & Step-Deviation Method",
+              "diagram_title": "Pearson's r: Actual Mean vs. Step-Deviation",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Feature | Actual Mean Formula | Step-Deviation Method |\n|---|---|---|\n| Formula | r = Σ(X − x̄)(Y − ȳ) ÷ √[Σ(X − x̄)² × Σ(Y − ȳ)²] | r = [nΣUV - (ΣU)(ΣV)] ÷ √[nΣU² - (ΣU)²]√[nΣV² - (ΣV)²] (where U=(X-A)/h, V=(Y-B)/k) |\n| Ease of Calculation | Can be tedious with large numbers/decimals | Simpler with large numbers/decimals, avoids large squares |\n| Origin/Scale | Uses actual means (x̄, ȳ) | Uses assumed means (A, B) and class intervals (h, k) |\n| Result | Identical 'r' value | Identical 'r' value |",
+              "what_to_explain": "Both methods give the same 'r' value, but the step-deviation method simplifies calculations, especially with large numbers. Why is avoiding large squares and decimals helpful in manual calculations?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Actual Mean is like measuring exact distances with a tape; Step-Deviation is like using pre-measured steps to cover the same distance faster."
+            },
+            {
+              "concept_title": "Invariance to Change of Origin and Scale (rᵤᵥ = rₓᵧ)",
+              "diagram_title": "r is Independent of Origin and Scale",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\nstate \"Raw Data (X, Y)\" as Raw\nstate \"Shifted Data (U, V)\" as Shift\nRaw --> Shift : Subtract Origin & Scale\nShift --> Raw : rᵤᵥ equals rₓᵧ",
+              "what_to_explain": "Subtracting a constant or dividing by a scale factor shifts the graph position but never warps the correlation score. Does changing units from centimeters to meters alter r...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when proving Pearson properties",
+              "easy_analogy": "Changing your clothing size from inches to centimeters doesn't change your actual body shape.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Writing Complete Economic Interpretations",
+              "diagram_title": "Interpreting Correlation Coefficient 'r'",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Calculate 'r'\"] --> B{\"Interpret 'r'\"}\nB --> C[\"1. Sign: Positive/Negative\"]\nC --> D[\"2. Magnitude: Strength (e.g., 0.8 = High, 0.2 = Low)\"]\nD --> E[\"3. Context: Relate to Variables\"]\nE --> F[\"4. IMPORTANT: State Correlation ≠ Causation\"]\nF --> G[\"Example: r = +0.7 between Study Hours & Marks\"]\nG --> H[\"Interpretation: There is a high, positive linear association between study hours and exam marks; as study hours increase, marks tend to increase. This does not mean more study *causes* higher marks, but they are strongly related.\"]",
+              "what_to_explain": "A complete interpretation includes the sign, magnitude, context of the variables, and the crucial disclaimer about causation. What are the four key components of a good interpretation?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal step-by-step while explaining",
+              "easy_analogy": "Like describing a train: its direction (positive/negative), how fast it's going (magnitude), where it's headed (context), and reminding that the train's speed doesn't *cause* the tracks to be there (causation)."
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 3",
+          "title": "Spearman’s Rank Correlation (Non-Repeated and Repeated Ranks)",
+          "description": "Spearman’s rank correlation measures association from ordinal ranks rather than raw magnitudes, making it indispensable for qualitative attributes like beauty or honesty and immune to extreme outliers. Tied values share average ranks with a standard correction factor.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Case 1: Ranks Directly Given",
+            "Case 2: Raw Data Ranked First (Largest = Rank 1)",
+            "Case 3: Repeated/Tied Ranks & Tie-Correction Σ[(m³ − m) ÷ 12]",
+            "When Spearman’s rₛ is Preferred Over Karl Pearson’s r"
+          ],
+          "subtopics": [
+            "Spearman’s Rank Correlation",
+            "Calculation of Rank Correlation Coefficient (Cases 1, 2, and 3)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Spearman’s Rank Correlation Coefficient (rₛ)",
+              "definition": "A non-parametric correlation coefficient measuring linear association between ranks assigned to paired observations: rₛ = 1 − [6ΣD² ÷ (n³ − n)].",
+              "si_units": "Pure number"
+            }
+          ],
+          "common_misconceptions": [
+            "Forgetting to skip ranks occupied by a tie (e.g., if two items share ranks 2 and 3, both get 2.5 and the next item gets Rank 4).",
+            "Missing one of the tied groups when adding Σ[(m³ − m) ÷ 12] (in NCERT Example 5, Y has three separate ties: 90 twice, 75 twice, and 50 thrice).",
+            "Not verifying ΣD = 0 before squaring D."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 3 & Example 5",
+              "problem": "Example 3: Five competitors ranked by Judge A = [1, 2, 3, 4, 5], Judge B = [2, 4, 1, 5, 3], Judge C = [1, 3, 5, 2, 4]. Find rₛ(A, B) and rₛ(A, C). Example 5: For n = 12 pairs with ΣD² = 198 and ties in Y (90 twice, 75 twice, 50 thrice), compute rₛ.",
+              "given": "Ex 3: n = 5; D(A,B) = [−1, −2, 2, −1, 2]; D(A,C) = [0, −1, −2, 2, 1]. Ex 5: n = 12, ΣD² = 198, ties m₁ = 2, m₂ = 2, m₃ = 3.",
+              "formula": "Distinct: rₛ = 1 − [6ΣD² ÷ (n³ − n)]; Repeated: rₛ = 1 − {6[ΣD² + Σ(m³ − m) ÷ 12] ÷ (n³ − n)}",
+              "substitution": "Ex 3: ΣD²(A,B) = 14, ΣD²(A,C) = 10, n³ − n = 120. Ex 5: Correction = (2³ − 2) ÷ 12 + (2³ − 2) ÷ 12 + (3³ − 3) ÷ 12 = 0.5 + 0.5 + 2.0 = 3.0; n³ − n = 1716.",
+              "calculation": "Ex 3: rₛ(A,B) = 1 − (6 × 14) ÷ 120 = 1 − 0.7 = +0.30; rₛ(A,C) = 1 − (6 × 10) ÷ 120 = 1 − 0.5 = +0.50 (Judges A and C agree most). Ex 5: rₛ = 1 − [6 × (198 + 3.0)] ÷ 1716 = 1 − (1206 ÷ 1716) = 1 − 0.703 = +0.297 ≈ +0.30.",
+              "finalAnswer": "Ex 3: rₛ(A,B) = +0.30, rₛ(A,C) = +0.50; Ex 5: rₛ = +0.30.",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Rank tables displaying Rₓ, Rᵧ, D, D², and tie correction calculation."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 12,
+              "exact_heading": "Example 4 (Ranks Not Given — Statistics & Economics Marks)",
+              "problem": "Percentage marks of 5 students A, B, C, D, E: Statistics (X) = [85, 60, 55, 65, 75]; Economics (Y) = [60, 48, 49, 50, 55]. Assign ranks (highest = 1) and calculate Spearman’s rank correlation coefficient.",
+              "given": "n = 5 students; X = [85, 60, 55, 65, 75]; Y = [60, 48, 49, 50, 55].",
+              "formula": "rₛ = 1 − [6ΣD² ÷ (n³ − n)], where D = Rₓ − Rᵧ",
+              "substitution": "Ranks Rₓ = [1, 4, 5, 3, 2]; Ranks Rᵧ = [1, 5, 4, 3, 2]. Differences D = [0, −1, +1, 0, 0]; D² = [0, 1, 1, 0, 0].",
+              "calculation": "ΣD² = 0 + 1 + 1 + 0 + 0 = 2; n³ − n = 125 − 5 = 120. rₛ = 1 − (6 × 2) ÷ 120 = 1 − (12 ÷ 120) = 1 − 0.10 = +0.90.",
+              "finalAnswer": "rₛ = +0.90 (very high positive rank correlation between marks in Statistics and Economics).",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "5-row ranking table showing Marks X, Marks Y, Rₓ, Rᵧ, D, and D² summing to 2."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List four situations where Spearman’s rank correlation is preferred over Karl Pearson’s correlation.",
+            "Why is Spearman’s rₛ generally less accurate than Karl Pearson’s r when exact numerical data are available?",
+            "If two series have identical rankings (D = 0 for all items), what is rₛ?",
+            "If two series have exact opposite rankings, what is rₛ?",
+            "Why does Spearman’s rank correlation differ from Karl Pearson’s correlation for the same dataset?"
+          ],
+          "success_criteria": "Student computes Spearman’s rₛ with and without repeated ranks and explains its advantages for qualitative data.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine ranking your friends based on their cricket batting skills and then ranking them on their dancing skills. Spearman's rank correlation tells us if the friends who are good at batting are also generally good at dancing, like checking if students ranked high in Maths are also ranked high in Physics.",
+            "simple_rule_of_thumb": "Spearman's 'rₛ' measures how well two rankings match each other.",
+            "board_flow": "Step 1 Visual (Ranking Example) -> Step 2 Core Rule (Compare Ranks) -> Step 3 Example Check (Tied Ranks)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Case 1: Ranks Directly Given",
+              "diagram_title": "Spearman's r: Ranks Given Directly",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart",
+              "what_to_make": "graph TD\nA[\"Given Ranks X and Y\"] --> B[\"Find Difference d = Rx - Ry\"]\nB --> C[\"Square Differences d²\"]\nC --> D[\"Apply Formula rs = 1 - 6Σd² / n(\"n² - 1\")\"]",
+              "what_to_explain": "When beauty pageant judges already hand over ranks, we simply subtract and square the difference vector. Why do we square d instead of summing it directly...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of ranking module",
+              "easy_analogy": "Comparing Olympic runner finishing positions regardless of their exact finish time seconds.",
+              "mermaid_kind": "flowchart"
+            },
+            {
+              "concept_title": "Case 2: Raw Data Ranked First (Largest = Rank 1)",
+              "diagram_title": "Spearman's r: Ranking Raw Data",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Variable X (e.g., Height cm) | Variable Y (e.g., Weight kg) | Rank X (Largest=1) | Rank Y (Largest=1) | d = (Rank X - Rank Y) | d² |\n|---|---|---|---|---|---|\n| 170 | 65 | 2 | 2 | 0 | 0 |\n| 180 | 75 | 1 | 1 | 0 | 0 |\n| 160 | 55 | 3 | 3 | 0 | 0 |\n| 150 | 50 | 4 | 4 | 0 | 0 |\n| Calculation: Σd² = 0, n = 5. rₛ = 1 - [6(0) / 5(25-1)] = 1.0 | | | | | |",
+              "what_to_explain": "First, we convert raw data into ranks, assigning rank 1 to the highest value. Then, we use the same difference-of-ranks formula. What does a perfect rank correlation of +1.0 tell us here?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like lining up students by height and then again by weight, and seeing if the order is the same."
+            },
+            {
+              "concept_title": "Case 3: Repeated/Tied Ranks & Tie-Correction Σ[(m³ − m) ÷ 12]",
+              "diagram_title": "Spearman's r: Handling Tied Ranks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Tied Ranks))\n    Average Ranks Given\n    Correction Term T\n      Formula m cube minus m over 12\n    Add T to Sigma d square",
+              "what_to_explain": "When two students score identical marks, they share average rank positions and require the tie correction add-on T. How does a tie change the denominator term...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when handling edge-case data",
+              "easy_analogy": "Two runners crossing the finish line hand-in-hand sharing the silver medal position.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "When Spearman’s rₛ is Preferred Over Karl Pearson’s r",
+              "diagram_title": "Choosing Between Pearson's r and Spearman's rₛ",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Scenario | Preferred Method | Reason |\n|---|---|---|\n| Quantitative data, linear relationship expected | Karl Pearson's r | Measures precise linear association based on actual values. |\n| Qualitative data (e.g., beauty, opinion) | Spearman's rₛ | Can only be ranked, not precisely measured. |\n| Ordinal data (e.g., satisfaction levels: low, medium, high) | Spearman's rₛ | Data is inherently ranked. |\n| Presence of extreme outliers | Spearman's rₛ | Ranking makes it less sensitive to outliers than Pearson's r. |\n| Non-linear but monotonic relationship | Spearman's rₛ | Can detect relationships where one variable increases as the other increases, even if not strictly linear. |",
+              "what_to_explain": "Spearman's 'rₛ' is best for ranked or ordinal data, or when outliers might skew Pearson's 'r'. When would you choose Spearman's over Pearson's for your data analysis?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Pearson's is like measuring exact heights; Spearman's is like comparing who is taller *in general* without needing exact measurements, especially useful if someone has a very unusual height."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

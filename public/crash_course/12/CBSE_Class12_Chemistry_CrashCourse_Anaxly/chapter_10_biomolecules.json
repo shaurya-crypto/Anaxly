@@ -79,7 +79,8 @@
               "0.5m Reacts with both acids and bases"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Biomolecules))\n    Carbohydrates\n      Monosaccharides\n        Glucose\n        Fructose\n      Disaccharides\n        Sucrose\n        Maltose\n        Lactose\n      Polysaccharides\n        Starch\n        Cellulose\n        Glycogen\n    Proteins\n      Amino Acids\n        Zwitterion\n        Essential\n      Structures\n        Primary to Quaternary\n        Fibrous vs Globular\n      Enzymes\n        Biocatalysts\n    Vitamins\n      Fat Soluble\n      Water Soluble\n    Nucleic Acids\n      DNA\n      RNA\n    Hormones\n      Steroids\n      Polypeptides"
       },
       "modules": [
         {
@@ -194,7 +195,64 @@
             "What is the structural difference between glycogen and amylopectin?",
             "Why does fructose (a ketohexose) form a five-membered furanose ring?"
           ],
-          "success_criteria": "Student writes all 6 open-chain reactions and 3 cyclic proofs of glucose, predicts disaccharide hydrolysis products, and contrasts starch, cellulose, and glycogen."
+          "success_criteria": "Student writes all 6 open-chain reactions and 3 cyclic proofs of glucose, predicts disaccharide hydrolysis products, and contrasts starch, cellulose, and glycogen.",
+          "easy_intuition": {
+            "everyday_hook": "Think of carbohydrates like a thali at a local dhaba: monosaccharides are pure glucose shots giving instant energy like sweet jalebi, while polysaccharides are the slow-burning dal-chawal powering you through the whole day! Just like a grocery ledger tracking incoming and outgoing stocks, organic chemists use specific chemical tests to track every single functional group in D-glucose.",
+            "simple_rule_of_thumb": "Glucose has five hydroxyls and one aldehyde; when it rings up into pyranose, C1 becomes an anomeric carbon.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classification: monosaccharides, oligosaccharides (disaccharides), polysaccharides; reducing vs non-reducing sugars",
+              "diagram_title": "Carbohydrate Hierarchy and Reducing Properties",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Carbohydrates))\n    Monosaccharides\n      Glucose\n      Fructose\n    Oligosaccharides\n      Disaccharides\n        Sucrose (Non-Reducing)\n        Maltose (Reducing)\n        Lactose (Reducing)\n    Polysaccharides\n      Starch\n      Cellulose\n      Glycogen",
+              "what_to_explain": "Notice how monosaccharides cannot be hydrolyzed further, while disaccharides yield two units. Can you spot why sucrose fails Tollen's test while maltose reduces it?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor classification",
+              "easy_analogy": "Like single currency notes versus bundled wedding envelopes of cash."
+            },
+            {
+              "concept_title": "D-Glucose open-chain structural proofs (HI, NH₂OH, HCN, Br₂ water, Ac₂O, HNO₃) and D/L configuration relative to (+)-glyceraldehyde",
+              "diagram_title": "Reagents Proving Open-Chain Glucose Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Reagent | Observation / Product | Conclusion Inferred\nHI, heat | n-Hexane | All 6 carbons form a straight chain\nHydroxylamine (NH₂OH) | Oxime formed | Presence of carbonyl group (>C=O)\nBromine water (Br₂ water) | Gluconic acid | Carbonyl is an aldehyde (−CHO)\nAcetic anhydride (Ac₂O) | Pentaacetate | Exactly five −OH groups present\nNitric acid (HNO₃) | Saccharic acid | Presence of primary alcoholic group (−CH₂OH)",
+              "what_to_explain": "Observe how each specific chemical reagent acts like a detective fingerprinting a hidden functional group. Why does acetic anhydride substitute five hydrogens instead of six?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining chemical evidence",
+              "easy_analogy": "Like testing a mysterious parcel with different chemical litmus strips to identify its components."
+            },
+            {
+              "concept_title": "Cyclic hemiacetal (pyranose) structure of D-glucose: α- and β-anomers differing at C1; 3 reactions open-chain fails to explain",
+              "diagram_title": "Alpha and Beta D-Glucose Anomers",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector illustration showing a 6-membered pyranose ring chair conformation in blue with oxygen at top right. Carbon 1 on the right highlights the −OH pointing downwards in alpha-D-glucose and upwards in beta-D-glucose with green dashed hydrogen bonds. Red callout text points to C1 as the anomeric carbon.",
+              "what_to_explain": "Look at the spatial orientation of the hydroxyl group at C1 in alpha versus beta forms. What phenomenon causes these two interconvertible isomers in aqueous solution?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during cyclic structure discussion",
+              "easy_analogy": "Like a revolving restaurant door where patrons enter facing either inward or outward."
+            },
+            {
+              "concept_title": "Disaccharides & glycosidic linkages: Sucrose (α-C1 to β-C2, invert sugar), Maltose (α-C1 to C4), Lactose (β-galactose C1 to β-glucose C4)",
+              "diagram_title": "Glycosidic Linkage Network in Disaccharides",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Sucrose\n    Sucrose --> AlphaGlucose: Hydrolysis yields C1\n    Sucrose --> BetaFructose: Hydrolysis yields C2\n    state Sucrose {\n        [*] --> NonReducing\n        NonReducing --> GlycosidicC1C2: Both anomeric carbons linked\n    }\n    [*] --> Maltose\n    Maltose --> ReducingState: Free aldehyde at C1\n    [*] --> Lactose\n    Lactose --> ReducingState: Beta galactose linkage",
+              "what_to_explain": "Notice how sucrose locks up both anomeric carbons, making it non-reducing. Which bond makes maltose a reducing sugar?",
+              "timing_and_cue": "Step 3 (Example Check): Use when comparing disaccharide properties",
+              "easy_analogy": "Like two train compartments locked back-to-back versus coupled with an open door."
+            },
+            {
+              "concept_title": "Polysaccharides: Starch (amylose linear α-1,4 + amylopectin branched α-1,4/α-1,6), Cellulose (linear β-1,4), Glycogen (animal starch, more branched than amylopectin)",
+              "diagram_title": "Structural Comparison of Polysaccharides",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Polysaccharide | Monomer Unit | Linkage Type | Primary Biological Role\nAmylose (Starch) | α-D-Glucose | C1–C4 linear | Water-soluble energy storage\nAmylopectin (Starch) | α-D-Glucose | C1–C4 & C1–C6 branched | Insoluble energy storage\nCellulose | β-D-Glucose | C1–C4 linear | Plant structural cell wall\nGlycogen | α-D-Glucose | Highly branched C1–C4/C1–C6 | Animal energy reserve in liver",
+              "what_to_explain": "Examine how branching frequency changes water solubility and compact storage in plants versus animals. Why can cows digest cellulose while humans cannot?",
+              "timing_and_cue": "Step 3 (Example Check): Summarize at the end of module carbohydrates",
+              "easy_analogy": "Like comparing a straight thread of wool to a heavily tangled ball of yarn."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -301,7 +359,64 @@
             "How does a single amino acid change in haemoglobin cause sickle-cell anaemia? Which level of protein structure is altered?",
             "How do enzymes accelerate biochemical reactions without being consumed?"
           ],
-          "success_criteria": "Student explains zwitterion behaviour, distinguishes fibrous vs globular proteins and 1°–4° structures, and states exact effects of denaturation."
+          "success_criteria": "Student explains zwitterion behaviour, distinguishes fibrous vs globular proteins and 1°–4° structures, and states exact effects of denaturation.",
+          "easy_intuition": {
+            "everyday_hook": "Think of amino acids like alphabet blocks in a child's toy box: with just 20 standard letters, you can spell out millions of different proteins from keratin in your hair to insulin regulating your sugar! When you boil an egg for breakfast, the heat unfolds its delicate protein coils permanently—that is the exact science of denaturation.",
+            "simple_rule_of_thumb": "Proteins are polyamide chains folded into specific 3D shapes driven by hydrogen bonding and disulfide bridges.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "α-Amino acids: glycine (only optically inactive), acidic/basic/neutral, essential (10, e.g., valine, leucine, lysine) vs non-essential (glycine, alanine); zwitterion explains high m.p. and amphoteric nature",
+              "diagram_title": "Amino Acid Zwitterion Equilibrium",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector illustration of a central carbon atom bonded to R group, H, an ammonium ion group (−NH₃⁺ in blue) on the left, and a carboxylate group (−COO⁻ in red) on the right. Double-headed equilibrium arrows connect this zwitterionic form to cationic and anionic forms under varying pH.",
+              "what_to_explain": "Look at the internal proton transfer creating simultaneous positive and negative charges. How does this dipolar zwitterion structure explain why amino acids have exceptionally high melting points?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce zwitterions before peptide bond formation",
+              "easy_analogy": "Like a coin that shows both heads and tails simultaneously in an electric field."
+            },
+            {
+              "concept_title": "Peptide linkage (−CO−NH−) formed between −COOH of one amino acid and −NH₂ of another (polypeptides > 100 amino acids ÷ M > 10000 u = proteins; insulin = 51 amino acids)",
+              "diagram_title": "Peptide Bond Formation Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Amino Acid 1 (COOH)\"] -->|Condensation / Loss of H₂O| C(\"Peptide Bond −CO−NH−\")\n    B[\"Amino Acid 2 (NH₂)\"] --> C\n    C --> D[\"Dipeptide Product\"]\n    D --> E[\"Polypeptide Chain\"]\n    E -->|M > 10000 u| F[\"Functional Protein\"]",
+              "what_to_explain": "Trace how water is eliminated when two amino acids join hands. Can you name the specific functional group formed at the junction?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during condensation reactions",
+              "easy_analogy": "Like snapping two Lego bricks together by removing a tiny spacer block."
+            },
+            {
+              "concept_title": "Fibrous proteins (parallel chains held by H and disulphide bonds, water-insoluble: keratin, myosin) vs Globular proteins (spherical coiled, water-soluble: insulin, albumins)",
+              "diagram_title": "Fibrous versus Globular Protein Architecture",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Property | Fibrous Proteins | Globular Proteins\nMolecular Shape | Thread-like, fiber or rod | Folded, spherical, ball-like\nWater Solubility | Insoluble in water | Soluble in water\nPrimary Function | Structural support and protection | Metabolic, enzymatic, and transport\nRepresentative Examples | Keratin (hair, nails), Myosin (muscles) | Insulin, Egg Albumin, Hemoglobin",
+              "what_to_explain": "Compare the rigid thread-like strands of hair keratin with the compact soluble globes of egg albumin. Why are structural proteins water-insoluble?",
+              "timing_and_cue": "Step 3 (Example Check): Use when discussing structural protein classes",
+              "easy_analogy": "Like comparing steel ropes used in suspension bridges to coiled spring balls in a mattress."
+            },
+            {
+              "concept_title": "4 levels of protein structure: 1° (amino acid sequence), 2° (α-helix via intramolecular H-bonds & β-pleated sheet via intermolecular H-bonds), 3° (overall 3D folding: H-bonds, disulphide, van der Waals, electrostatic), 4° (spatial arrangement of subunits)",
+              "diagram_title": "Four Hierarchical Levels of Protein Structure",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Protein Structure))\n    Primary\n      Linear amino acid sequence\n    Secondary\n      Alpha helix\n      Beta pleated sheet\n    Tertiary\n      3D folding\n      Disulfide linkages\n    Quaternary\n      Multisubunit assembly\n      Hemoglobin complexes",
+              "what_to_explain": "Observe how each higher level builds upon the folding of the previous one. Which specific bond stabilizes the secondary alpha-helix structure?",
+              "timing_and_cue": "Step 2 (Mechanism): Present hierarchical folding sequentially",
+              "easy_analogy": "Like folding a piece of paper from a simple flat line into a complex origami sculpture."
+            },
+            {
+              "concept_title": "Denaturation (destroys 2° & 3°, preserves 1°; boiled egg, curdling of milk) and Enzymes (globular biocatalysts, specific, lower E_a: e.g., invertase, maltase)",
+              "diagram_title": "Protein Denaturation and Enzyme Action",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector illustration showing a folded 3D globular protein in blue unraveling into a loose random coil chain under heat exposure represented by red wavy flame arrows. A separate callout box illustrates a lock-and-key enzyme active site binding a substrate molecule.",
+              "what_to_explain": "Notice how heating uncoils the intricate 3D folds while leaving the primary amino acid backbone intact. Why does a boiled egg never return to its liquid state upon cooling?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude protein module with real-life kitchen examples",
+              "easy_analogy": "Like straightening a tightly coiled telephone cord with a hot iron."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -408,7 +523,64 @@
             "How do insulin and glucagon work together to maintain blood glucose balance?",
             "Why is sodium iodide added to commercial table salt ('iodised salt')?"
           ],
-          "success_criteria": "Student matches all Table 10.3 vitamins to deficiency diseases, differentiates nucleoside/nucleotide and DNA/RNA, and classifies key hormones."
+          "success_criteria": "Student matches all Table 10.3 vitamins to deficiency diseases, differentiates nucleoside/nucleotide and DNA/RNA, and classifies key hormones.",
+          "easy_intuition": {
+            "everyday_hook": "Think of vitamins and hormones like master keychains: even a tiny drop of key-chain oil keeps a massive engine running smoothly, whereas a single missing key causes a complete breakdown like scurvy or goitre! DNA works like a secure ancestral locker storing family blueprints passed down through generations.",
+            "simple_rule_of_thumb": "Vitamins regulate metabolism, DNA stores genetic inheritance, and hormones act as long-distance chemical messengers.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Vitamins: Fat-soluble (A, D, E, K — stored in liver/adipose) vs Water-soluble (B-complex, C — excreted in urine, EXCEPT Vitamin B₁₂ stored in liver)",
+              "diagram_title": "Vitamin Solubility Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Vitamins))\n    Fat Soluble\n      Vitamin A\n      Vitamin D\n      Vitamin E\n      Vitamin K\n      Stored in liver and adipose tissue\n    Water Soluble\n      Vitamin B complex\n      Vitamin C\n      Excreted in urine\n      Exception B12 stored in liver",
+              "what_to_explain": "Check why water-soluble vitamins need daily dietary intake while fat-soluble ones accumulate in body fat. Can you name the sole water-soluble vitamin stored in the liver?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce vitamin classes before deficiency charts",
+              "easy_analogy": "Like keeping cash in your wallet for daily expenses versus keeping gold locked in a bank locker."
+            },
+            {
+              "concept_title": "Key deficiency diseases (Table 10.3): A (xerophthalmia/night blindness), B₁ (beri-beri), B₂ (cheilosis), B₆ (convulsions), B₁₂ (pernicious anaemia), C (scurvy), D (rickets/osteomalacia), E (RBC fragility/muscular weakness), K (increased blood clotting time)",
+              "diagram_title": "Vitamin Deficiency Disorders Overview",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Vitamin | Chemical Name / Source | Major Deficiency Disease | Key Symptom\nVitamin A | Retinol | Xerophthalmia / Night Blindness | Hardening of cornea / poor night vision\nVitamin B₁ | Thiamine | Beri-beri | Loss of appetite / nervous fatigue\nVitamin C | Ascorbic Acid | Scurvy | Bleeding gums / joint pain\nVitamin D | Ergocalciferol | Rickets / Osteomalacia | Soft, easily bent bones in children\nVitamin K | Phylloquinone | Increased Blood Clotting Time | Excessive bleeding from minor cuts",
+              "what_to_explain": "Review how each deficiency targets specific physiological systems like bones, blood, or vision. Which vitamin deficiency directly leads to bleeding gums?",
+              "timing_and_cue": "Step 2 (Mechanism): Walk through table rows systematically",
+              "easy_analogy": "Like warning lights blinking on a car dashboard when specific engine fluids run low."
+            },
+            {
+              "concept_title": "Nucleic acids: Nucleoside = Base + Pentose sugar; Nucleotide = Base + Sugar + Phosphate; joined by 5′–3′ phosphodiester linkage",
+              "diagram_title": "Nucleoside and Nucleotide Building Blocks",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Pentose Sugar + Nitrogenous Base\"] -->|Forms| B[\"Nucleoside\"]\n    B -->|Adds Phosphate Group| C[\"Nucleotide\"]\n    C -->|5prime to 3prime Linkage| D[\"Phosphodiester Backbone of Nucleic Acid\"]",
+              "what_to_explain": "Trace the addition of phosphate to a nucleoside to form a nucleotide. Where does the phosphodiester bond attach on the pentose sugar?",
+              "timing_and_cue": "Step 2 (Mechanism): Build nucleic acid components step-by-step",
+              "easy_analogy": "Like adding a charm pendant (base) to a bracelet ring (sugar), then attaching a clasp (phosphate)."
+            },
+            {
+              "concept_title": "DNA (β-D-2-deoxyribose; A, G, C, T; double helix with complementary H-bonds A=T, G≡C; self-replication) vs RNA (β-D-ribose; A, G, C, U; single strand; mRNA, rRNA, tRNA for protein synthesis)",
+              "diagram_title": "DNA versus RNA Structural Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | DNA (Deoxyribonucleic Acid) | RNA (Ribonucleic Acid)\nPentose Sugar | β-D-2-Deoxyribose | β-D-Ribose\nNitrogenous Bases | Adenine, Guanine, Cytosine, Thymine | Adenine, Guanine, Cytosine, Uracil\nStructural Conformation | Double-stranded helix | Usually single-stranded\nPrimary Biological Function | Genetic data storage & self-replication | Protein synthesis (mRNA, tRNA, rRNA)",
+              "what_to_explain": "Compare the thymine base in DNA with uracil in RNA. Why does DNA form a stable double helix while RNA remains single-stranded?",
+              "timing_and_cue": "Step 3 (Example Check): Compare genetic storage molecules",
+              "easy_analogy": "Like comparing a master architectural blue print kept safe in a vault to a photocopy used on the construction site."
+            },
+            {
+              "concept_title": "Hormones (intercellular messengers): Steroids (testosterone, estradiol, progesterone, glucocorticoids/mineralocorticoids), Polypeptides (insulin, endorphins), Amino acid derivatives (epinephrine, thyroxine — low I₂ causes hypothyroidism/goitre)",
+              "diagram_title": "Endocrine Hormone Classification and Roles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Hormones))\n    Steroids\n      Testosterone\n      Estradiol\n      Cortisol\n    Polypeptides\n      Insulin\n      Endorphins\n    Amino Acid Derivatives\n      Epinephrine\n      Thyroxine\n      Iodine deficiency causes goitre",
+              "what_to_explain": "Observe how chemical messengers span from steroid lipids to peptide chains and amino acid derivatives. What medical condition results from iodine deficiency affecting thyroxine production?",
+              "timing_and_cue": "Step 3 (Example Check): Conclude chapter with endocrine messengers",
+              "easy_analogy": "Like WhatsApp broadcast messages sent across the entire body to coordinate simultaneous actions."
+            }
+          ]
         }
       ]
     }

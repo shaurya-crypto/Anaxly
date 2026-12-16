@@ -1,0 +1,1045 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Economics (Introductory Microeconomics)",
+      "term": "Mid-Term",
+      "chapter_number": 10,
+      "chapter_title": "Theory of Consumer Behaviour",
+      "session_count": 4,
+      "ncert_pdf_filename": "leec202.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-29",
+          "2027-01-30",
+          "2027-01-31",
+          "2027-02-01"
+        ],
+        "board_weightage_marks": 14,
+        "high_yield_tags": [
+          "TU, MU & Law of Diminishing Marginal Utility",
+          "Indifference Curve, MRS & Monotonic Preferences",
+          "Budget Set, Budget Line & Slope (−p₁ ÷ p₂)",
+          "Consumer’s Optimum (Tangency: MRS = p₁ ÷ p₂)",
+          "Law of Demand, Shifts vs Movements, Normal/Inferior Goods",
+          "Price Elasticity of Demand (Percentage, Geometric & Expenditure Methods)"
+        ],
+        "summary_60s": [
+          "Cardinal Utility: MUₙ = TUₙ − TUₙ₋₁ and TUₙ = ΣMU. Law of Diminishing MU states MU falls as consumption increases; when MU = 0, TU is maximum; when MU < 0, TU falls.",
+          "Ordinal Utility (Indifference Curves): ICs slope downward, are strictly convex to the origin due to Diminishing MRS (|Δx₂ ÷ Δx₁|), higher IC gives higher utility (monotonic preferences), and two ICs NEVER intersect.",
+          "Budget Line: p₁x₁ + p₂x₂ = M, with horizontal intercept M ÷ p₁, vertical intercept M ÷ p₂, and slope −(p₁ ÷ p₂). Income change shifts budget line parallel; single-good price change pivots it.",
+          "Consumer’s Optimum: tangency of budget line with highest attainable IC where MRS = p₁ ÷ p₂ (willingness to substitute equals market rate of exchange).",
+          "Demand & Shifts: own-price change causes movement along demand curve; changes in income (Normal ↑ right, Inferior ↑ left), substitute price (same direction), or complement price (opposite direction) shift the demand curve. Market demand = horizontal summation of individual demand curves.",
+          "Price Elasticity of Demand: |e_D| = (%ΔQ ÷ %ΔP) = (ΔQ ÷ ΔP) × (P ÷ Q) = Lower Segment ÷ Upper Segment on linear demand. Inelastic (|e_D| < 1): price & expenditure move in SAME direction; Elastic (|e_D| > 1): OPPOSITE direction; Unit-elastic (|e_D| = 1): expenditure constant."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "What happens to the budget set if both prices (p₁, p₂) as well as the consumer’s income (M) double?",
+            "answer": "The budget set and budget line remain completely unchanged because (2p₁)x₁ + (2p₂)x₂ ≤ 2M simplifies directly back to p₁x₁ + p₂x₂ ≤ M.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m remains unchanged",
+              "0.5m algebraic proof dividing by 2"
+            ]
+          },
+          {
+            "question": "Suppose price elasticity of demand for a good is −0.2. How will total expenditure on the good be affected if there is a 10% increase in price?",
+            "answer": "Total expenditure will increase, because demand is price inelastic (|e_D| = 0.2 < 1), so quantity demanded falls by only 2% while price rises by 10%.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Expenditure increases",
+              "0.5m |e_D| < 1 (inelastic demand)"
+            ]
+          },
+          {
+            "question": "Suppose the price elasticity of demand for a good is −0.2. If there is a 5% increase in price, by what percentage will demand go down?",
+            "answer": "Demand will go down by 1% (%ΔQ = −0.2 × 5% = −1%).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m formula %ΔQ = e_D × %ΔP",
+              "0.5m 1% decrease"
+            ]
+          },
+          {
+            "question": "What is the shape of an indifference curve when two goods are perfect substitutes (e.g., ₹5 notes and ₹5 coins)?",
+            "answer": "A downward-sloping straight line with constant Marginal Rate of Substitution (MRS = 1:1).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m downward-sloping straight line",
+              "0.5m constant MRS"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Theory of Consumer Behaviour))\n    Cardinal Utility\n      Total Utility TU\n      Marginal Utility MU\n      Law of Diminishing MU\n    Ordinal Utility\n      Indifference Curves IC\n      Monotonic Preferences\n      Diminishing MRS\n    Budget Constraint\n      Budget Line M\n      Intercepts and Slope\n      Shifts and Pivots\n    Consumer Optimum\n      Tangency Condition\n      MRS = p₁ ÷ p₂\n    Demand Analysis\n      Law of Demand\n      Shifts vs Movements\n      Price Elasticity of Demand"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 4",
+          "title": "2.1 Utility: Cardinal Utility Analysis & Ordinal Utility (Indifference Curves)",
+          "description": "Consumers choose bundles to maximise satisfaction, analysed either numerically via Total and Marginal Utility or ordinally by ranking bundles along convex Indifference Curves. Monotonic preferences and diminishing Marginal Rate of Substitution shape the properties of an indifference map.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Total Utility (TU), Marginal Utility (MU), and Law of Diminishing MU",
+            "Indifference Curve & Law of Diminishing MRS",
+            "Straight-Line IC for Perfect Substitutes (Constant MRS = 1:1)",
+            "Monotonic Preferences & Four Properties of Indifference Curves"
+          ],
+          "subtopics": [
+            "2.1.1 Cardinal Utility Analysis (TU, MU, Single-Commodity Demand Curve)",
+            "2.1.2 Ordinal Utility Analysis (IC, MRS, Monotonic Preferences, Indifference Map)"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Law of Diminishing Marginal Utility",
+              "definition": "Marginal utility derived from consuming each additional unit of a commodity declines as its consumption increases, keeping consumption of other commodities constant.",
+              "si_units": "Utils (cardinal units)"
+            },
+            {
+              "concept": "Marginal Rate of Substitution (MRS)",
+              "definition": "The amount of good 2 (mangoes) that a consumer is willing to give up to obtain one additional unit of good 1 (bananas) while keeping total utility constant: MRS = |Δx₂ ÷ Δx₁|.",
+              "si_units": "Units of good 2 per unit of good 1"
+            },
+            {
+              "concept": "Monotonic Preferences",
+              "definition": "Preferences such that between any two bundles, the consumer strictly prefers the bundle containing more of at least one good and no less of the other good.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking TU starts falling as soon as MU starts falling—TU continues rising as long as MU > 0, peaks when MU = 0, and falls only when MU < 0.",
+            "Claiming a consumer with monotonic preferences can be indifferent between (5, 6) and (6, 6)—false, because (6, 6) has more of good 1 and no less of good 2, so (6, 6) must be strictly preferred (Exercise 2 Q.13)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise 2 Q.11, Q.12 & Q.13 (Monotonic Preferences)",
+              "problem": "Q.11: If a consumer has monotonic preferences, can she be indifferent between (10, 8) and (8, 6)? Q.12: Rank (10, 10), (10, 9), and (9, 9) under monotonic preferences. Q.13: Your friend is indifferent between (5, 6) and (6, 6); are her preferences monotonic?",
+              "given": "Definition of monotonic preferences: (x₁, x₂) ≻ (y₁, y₂) if x₁ ≥ y₁ and x₂ ≥ y₂ with at least one strict inequality.",
+              "formula": "Monotonicity Comparison Rule across Bundle Coordinates",
+              "substitution": "Q.11: Compare (10, 8) vs (8, 6): 10 > 8 and 8 > 6. Q.12: Compare (10, 10) vs (10, 9) vs (9, 9). Q.13: Compare (6, 6) vs (5, 6): 6 > 5 and 6 = 6.",
+              "calculation": "Q.11: No, she must strictly prefer (10, 8). Q.12: Strict ranking (10, 10) ≻ (10, 9) ≻ (9, 9). Q.13: No, her preferences are NOT monotonic because she is indifferent despite (6, 6) offering more of good 1.",
+              "finalAnswer": "Q.11: No, strictly prefers (10, 8); Q.12: (10, 10) > (10, 9) > (9, 9); Q.13: No, not monotonic.",
+              "unit": "Preference ranking",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Proof diagram (Fig. 2.8) of two intersecting ICs through A(7,10), B(9,7) on IC₁, and C(9,5) on IC₂ showing contradiction of monotonicity."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 2,
+              "exact_heading": "Table 2.1 & Table 2.2 (TU–MU Schedule & Diminishing MRS)",
+              "problem": "From Table 2.1, Units = [1, 2, 3, 4, 5, 6] yield TU = [12, 18, 22, 24, 24, 22]; verify MUₙ = TUₙ − TUₙ₋₁ and identify saturation. From Table 2.2, bundles A(1, 15), B(2, 12), C(3, 10), D(4, 9) lie on one IC; compute MRS across moves A→B, B→C, C→D.",
+              "given": "Table 2.1 TU values; Table 2.2 bundles of (Bananas, Mangoes).",
+              "formula": "MUₙ = TUₙ − TUₙ₋₁; MRS = |ΔMangoes ÷ ΔBananas|",
+              "substitution": "MU = [12, 18 − 12, 22 − 18, 24 − 22, 24 − 24, 22 − 24]. MRS: A→B = |12 − 15| ÷ 1; B→C = |10 − 12| ÷ 1; C→D = |9 − 10| ÷ 1.",
+              "calculation": "MU = [12, 6, 4, 2, 0, −2] (TU peaks at 24 utils on 4th/5th unit where MU = 0, then falls when MU = −2). MRS falls from 3:1 (A→B) to 2:1 (B→C) to 1:1 (C→D), making the IC convex to the origin.",
+              "finalAnswer": "MU = [12, 6, 4, 2, 0, −2]; MRS diminishes 3:1 → 2:1 → 1:1.",
+              "unit": "utils / ratio",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Side-by-side Table 2.1 (Units, TU, MU) and Table 2.2 (Combinations A–D, Qx, Qy, MRS)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Prove why two indifference curves can never intersect each other using Fig. 2.8.",
+            "Why is an indifference curve convex to the origin for ordinary goods, but a straight line for ₹5 notes and ₹5 coins?",
+            "From Table 2.1, at which unit of consumption is Total Utility maximised (24 utils)?",
+            "How does the Law of Diminishing Marginal Utility explain the downward slope of a single-commodity demand curve?"
+          ],
+          "success_criteria": "Student explains TU–MU relationships, proves IC properties, and evaluates bundle rankings under monotonic preferences.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine eating plates of golgappas at a roadside stall where the first plate gives immense joy, but by the fifth plate, you feel entirely full and each extra bite adds zero satisfaction. Similarly, economists measure consumer satisfaction using numerical utils or ranking bundles via curves.",
+            "simple_rule_of_thumb": "Extra satisfaction drops as consumption climbs, and indifference curves are strictly convex because we love variety!",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Total Utility (TU), Marginal Utility (MU), and Law of Diminishing MU",
+              "diagram_title": "Total and Marginal Utility Curves",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Plot showing TU rising at a decreasing rate to a peak while MU steadily slopes downward intersecting the horizontal axis at the point of maximum saturation.",
+              "what_to_explain": "Notice how TU peaks right when MU hits zero on the horizontal axis before plunging into negative territory. Can you see why total satisfaction must fall when marginal utility turns negative?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like drinking glasses of water on a hot summer afternoon—the first glass is nectar, but the fifth feels like a chore.",
+              "interactive_math_formula": "10*x - x*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  -5,
+                  30
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      25
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Indifference Curve & Law of Diminishing MRS",
+              "diagram_title": "Indifference Curve Convexity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve_plot",
+              "what_to_make": "A downward sloping convex curve representing combinations of good 1 and good 2 yielding identical satisfaction levels.",
+              "what_to_explain": "Observe how the curve bows inward toward the origin, showing that as you have more of good 1, you give up fewer units of good 2. Does this constant trade-off rule reflect human desire for balance?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Trading samosas for cups of chai at the college canteen while keeping your overall snack happiness constant.",
+              "interactive_math_formula": "10 / (x + 0.5)",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      6.6
+                    ],
+                    "to": [
+                      6,
+                      1.4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Straight-Line IC for Perfect Substitutes (Constant MRS = 1:1)",
+              "diagram_title": "Perfect Substitutes Indifference Map",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Downward sloping parallel straight lines representing a constant 1-to-1 marginal rate of substitution.",
+              "what_to_explain": "Notice the completely straight negative slope indicating that the consumer swaps goods at a fixed ratio everywhere. Why do red pens and blue pens of equal quality create such straight indifference lines?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during discussion of substitute goods",
+              "easy_analogy": "Swapping a Cadbury dairy milk chocolate bar for another identical chocolate bar without caring about brand difference.",
+              "interactive_math_formula": "10 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Monotonic Preferences & Four Properties of Indifference Curves",
+              "diagram_title": "Indifference Map Properties",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((IC Properties))\n    Downward\n      Slope\n      Negative\n    Convex\n      Diminishing\n      MRS\n    No Intersection\n      Consistency\n      Principle\n    Higher IC\n      More Utility\n      Monotonic",
+              "what_to_explain": "Here are the four golden rules governing every valid consumer indifference map in economic theory. Can you guess why two indifference curves can never cross each other without breaking logical consistency?",
+              "timing_and_cue": "Step 3 (Rules): Summarize core properties before problem-solving",
+              "easy_analogy": "Like elevation contour lines on a trekking map where higher lines always mean a higher mountain peak.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 4",
+          "title": "2.2 The Consumer’s Budget & 2.3 Optimal Choice of the Consumer",
+          "description": "A consumer’s affordable combinations form the budget set bounded by the budget line p₁x₁ + p₂x₂ = M. Rational choice places the consumer at the tangency point where the budget line touches the highest possible indifference curve (MRS = p₁ ÷ p₂).",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Budget Constraint (p₁x₁ + p₂x₂ ≤ M) vs Budget Line (p₁x₁ + p₂x₂ = M)",
+            "Horizontal Intercept (M ÷ p₁), Vertical Intercept (M ÷ p₂), Slope (−p₁ ÷ p₂)",
+            "Parallel Shifts (Income Changes) vs Pivots (Price Changes)",
+            "Consumer’s Optimum Condition: MRS = p₁ ÷ p₂"
+          ],
+          "subtopics": [
+            "2.2.1 Budget Set and Budget Line",
+            "2.2.2 Changes in the Budget Set",
+            "2.3 Optimal Choice of the Consumer"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Budget Set vs Budget Line",
+              "definition": "The budget set is the collection of all bundles (x₁, x₂) costing less than or equal to income M (p₁x₁ + p₂x₂ ≤ M); the budget line consists of all bundles costing exactly M (p₁x₁ + p₂x₂ = M).",
+              "si_units": "Bundles of (x₁, x₂)"
+            },
+            {
+              "concept": "Consumer’s Equilibrium (Optimum)",
+              "definition": "The affordable bundle (x₁₀, x₂₀) on the budget line where the budget line is tangent to the highest attainable indifference curve, satisfying MRS = p₁ ÷ p₂.",
+              "si_units": "Optimal bundle"
+            }
+          ],
+          "common_misconceptions": [
+            "Writing the slope of the budget line as −(p₂ ÷ p₁) instead of −(p₁ ÷ p₂) when x₁ is on the horizontal axis.",
+            "Saying a point strictly inside the budget line can be optimal—with monotonic preferences, spending remaining income moves the consumer onto a higher IC."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise 2 Q.4, Q.5, Q.6 & Q.7",
+              "problem": "Q.4: Prices are p₁ = ₹4, p₂ = ₹5, and income M = ₹20. Find (i) budget line equation, (ii) max good 1, (iii) max good 2, (iv) slope. Q.5: What happens if M rises to ₹40? Q.6: What happens if p₂ falls to ₹4? Q.7: What happens if both prices and income double?",
+              "given": "p₁ = ₹4, p₂ = ₹5, M = ₹20.",
+              "formula": "Budget Line: p₁x₁ + p₂x₂ = M; Slope = −(p₁ ÷ p₂)",
+              "substitution": "Q.4: 4x₁ + 5x₂ = 20. Horizontal intercept = 20 ÷ 4; Vertical intercept = 20 ÷ 5; Slope = −(4 ÷ 5).",
+              "calculation": "Q.4: (i) 4x₁ + 5x₂ = 20; (ii) 5 units of good 1; (iii) 4 units of good 2; (iv) Slope = −4 ÷ 5 = −0.8. Q.5: Parallel outward shift (intercepts double to 10 and 8, slope stays −0.8). Q.6: Pivots outward along vertical axis (vertical intercept rises from 4 to 20 ÷ 4 = 5; horizontal intercept stays 5; slope becomes −4 ÷ 4 = −1). Q.7: 8x₁ + 10x₂ ≤ 40 divides by 2 back to 4x₁ + 5x₂ ≤ 20 → budget set and budget line remain unchanged.",
+              "finalAnswer": "Q.4: 4x₁ + 5x₂ = 20, max x₁ = 5, max x₂ = 4, slope = −0.8; Q.5: Parallel outward shift; Q.6: Vertical outward pivot to 5; Q.7: Unchanged.",
+              "unit": "units / ₹",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    11
+                  ],
+                  "range": [
+                    0,
+                    9
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "4 - 0.8x",
+                      "label": "4 - 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "8 - 0.8x",
+                      "label": "8 - 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "5 - x",
+                      "label": "5 - x",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 5,
+                      "y": 0,
+                      "label": "(5, 0)"
+                    },
+                    {
+                      "x": 0,
+                      "y": 4,
+                      "label": "(0, 4)"
+                    },
+                    {
+                      "x": 10,
+                      "y": 0,
+                      "label": "(10, 0)"
+                    },
+                    {
+                      "x": 0,
+                      "y": 8,
+                      "label": "(0, 8)"
+                    },
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "label": "(0, 5)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Graph showing initial budget line (4x₁ + 5x₂ = 20), parallel shift (M = 40), and vertical pivot (p₂ = 4)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 27,
+              "exact_heading": "Exercise 2 Q.8 & Q.9 (Income from Intercepts & Integer Bundles)",
+              "problem": "Q.8: A consumer can afford 6 units of good 1 or 8 units of good 2 if she spends her entire income; prices are p₁ = ₹6 and p₂ = ₹8. Find her income. Q.9: Two goods are equally priced at ₹10 and income M = ₹40 (integer units only); list all affordable bundles and those costing exactly ₹40.",
+              "given": "Q.8: x₁_max = 6, p₁ = 6; x₂_max = 8, p₂ = 8. Q.9: p₁ = 10, p₂ = 10, M = 40.",
+              "formula": "M = p₁ × x₁_max = p₂ × x₂_max; Budget Set: 10x₁ + 10x₂ ≤ 40 → x₁ + x₂ ≤ 4",
+              "substitution": "Q.8: M = 6 × 6 = 36? Check vertical intercept: 8 × 8 = 64! (In NCERT Q.8, spending entire income on good 1 gives 6 units → M = 36, whereas spending on good 2 gives 8 units → M = 64; if she buys the bundle (6, 8) together, M = 6(6) + 8(8) = 36 + 64 = ₹100!). Q.9: Non-negative integer pairs (x₁, x₂) with x₁ + x₂ ≤ 4.",
+              "calculation": "Q.8: Buying (6, 8) costs (6 × ₹6) + (8 × ₹8) = ₹36 + ₹64 = ₹100. Q.9: 15 affordable bundles: (0,0), (0,1), (0,2), (0,3), (0,4), (1,0), (1,1), (1,2), (1,3), (2,0), (2,1), (2,2), (3,0), (3,1), (4,0). Exact ₹40 bundles (x₁ + x₂ = 4): (0, 4), (1, 3), (2, 2), (3, 1), (4, 0).",
+              "finalAnswer": "Q.8: Income M = ₹100; Q.9: 15 affordable bundles, of which 5 cost exactly ₹40.",
+              "unit": "₹ / bundles",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Grid listing all 15 integer bundles in the budget set for p₁ = p₂ = ₹10, M = ₹40, highlighting the 5 budget-line bundles."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Suppose MRS = 2 while p₁ ÷ p₂ = 1. How will a rational consumer adjust her consumption of bananas and mangoes to reach equilibrium?",
+            "Why is the budget line downward sloping from left to right?",
+            "Why does an increase in price of good 1 make the budget line steeper?",
+            "Explain why tangency between budget line and IC represents maximum attainable satisfaction."
+          ],
+          "success_criteria": "Student writes budget equations, graphs shifts/pivots, and explains the MRS = p₁ ÷ p₂ equilibrium condition.",
+          "easy_intuition": {
+            "everyday_hook": "When you visit a local market with a fixed pocket money of Rs 500, you cannot buy everything you want because prices act as boundaries. The budget line represents this exact financial wall you hit while shopping.",
+            "simple_rule_of_thumb": "You reach optimal bliss where your budget line kisses the highest possible indifference curve.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Budget Constraint (p₁x₁ + p₂x₂ ≤ M) vs Budget Line (p₁x₁ + p₂x₂ = M)",
+              "diagram_title": "Budget Set and Line",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "A triangular budget set shaded region bounded by a straight line connecting horizontal and vertical intercepts.",
+              "what_to_explain": "Look at the shaded triangle representing all affordable bundles inside your income limit. Why must a rational consumer spend right on the boundary line rather than inside the shaded area?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce budget constraints graphically",
+              "easy_analogy": "Your monthly UPI wallet balance deciding the maximum combination of movies and snacks you can purchase.",
+              "interactive_math_formula": "20 - 2*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Horizontal Intercept (M ÷ p₁), Vertical Intercept (M ÷ p₂), Slope (−p₁ ÷ p₂)",
+              "diagram_title": "Budget Line Intercepts and Slope",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "A straight budget line clearly labeling the x-intercept as M/p1, y-intercept as M/p2, and slope as -p1/p2.",
+              "what_to_explain": "Notice how the vertical intercept measures total units of good 2 you can buy if you spend all income on it. How does the market price ratio determine the steepness of this slope?",
+              "timing_and_cue": "Step 2 (Calculation): Walk through coordinate formulas step-by-step",
+              "easy_analogy": "Calculating how many autorickshaw rides you can take instead of buying cups of filter coffee.",
+              "interactive_math_formula": "15 - 1.5*x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      15
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Parallel Shifts (Income Changes) vs Pivots (Price Changes)",
+              "diagram_title": "Shifts and Pivots of Budget Line",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> InitialBudget\n  InitialBudget --> IncomeRise : Parallel Shift Outward\n  InitialBudget --> IncomeFall : Parallel Shift Inward\n  InitialBudget --> Price1Cheaper : Pivot Outward on X Axis\n  InitialBudget --> Price1Costlier : Pivot Inward on X Axis",
+              "what_to_explain": "Observe how an increase in salary shifts the entire boundary outward, while a change in just one item's price pivots the line. Can you explain why a price change alters the slope while an income change keeps it parallel?",
+              "timing_and_cue": "Step 2 (Comparative Statics): Analyze parameter changes visually",
+              "easy_analogy": "Getting a Diwali bonus shifts your entire shopping capacity outward, whereas a sudden hike in movie ticket prices pivots your entertainment choices.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Consumer’s Optimum Condition: MRS = p₁ ÷ p₂",
+              "diagram_title": "Consumer Optimum Tangency",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve_plot",
+              "what_to_make": "A budget line tangent to the highest indifference curve at a single optimal consumption bundle point.",
+              "what_to_explain": "See the exact tangency point where the slope of the indifference curve matches the market price ratio. Why is this specific point the ultimate destination for maximizing consumer happiness?",
+              "timing_and_cue": "Step 3 (Synthesis): Bring equilibrium curves together",
+              "easy_analogy": "Finding the sweet spot where your personal craving rate perfectly matches market item exchange rates.",
+              "interactive_math_formula": "12 / (x + 0.8)",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  8
+                ],
+                "range": [
+                  0,
+                  15
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      12
+                    ],
+                    "to": [
+                      6,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 3,
+          "session_label": "Session 3 of 4",
+          "title": "2.4 Demand & 2.5 Market Demand",
+          "description": "Demand relates quantity demanded to own price, income, related-good prices, and tastes. Own-price changes generate movements along the demand curve (Law of Demand via substitution and income effects), whereas changes in other determinants shift the entire demand curve.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Law of Demand, Substitution Effect & Income Effect",
+            "Normal Goods vs Inferior Goods (and Giffen Goods)",
+            "Substitutes vs Complements",
+            "Movement Along vs Shift in Demand Curve & Market Demand Summation"
+          ],
+          "subtopics": [
+            "2.4.1 Demand Curve and the Law of Demand",
+            "2.4.2 Deriving Demand Curve from IC & Budget Line",
+            "2.4.3 Normal and Inferior Goods",
+            "2.4.4 Substitutes and Complements",
+            "2.4.5 Shifts vs 2.4.6 Movements & 2.5 Market Demand"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Law of Demand",
+              "definition": "Other things being equal (ceteris paribus), there is an inverse relationship between the price of a commodity and its quantity demanded.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Normal vs Inferior Good",
+              "definition": "For a normal good, demand increases as consumer income increases; for an inferior good (e.g., coarse cereals), demand decreases as consumer income increases.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Calling a rise in quantity demanded due to a fall in own price a ‘rightward shift’—it is a downward movement (expansion) along the same demand curve.",
+            "Adding individual linear demand functions blindly across all prices without checking individual choke prices (where dᵢ(p) drops to 0)!"
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 2 Q.14 & Q.15 (Market Demand Function)",
+              "problem": "Q.14: Find the market demand function for two consumers with d₁(p) = 20 − p (for p ≤ 20, else 0) and d₂(p) = 30 − 2p (for p ≤ 15, else 0). Q.15: Find the market demand function for 20 identical consumers each with d(p) = 10 − 3p (for p ≤ 10 ÷ 3, else 0).",
+              "given": "Q.14: Choke prices: Consumer 2 stops buying at p = 15; Consumer 1 stops buying at p = 20. Q.15: 20 identical consumers, choke price = 10 ÷ 3.",
+              "formula": "Market Demand D(p) = Σdᵢ(p) over valid price intervals",
+              "substitution": "Q.14: For 0 ≤ p ≤ 15, D(p) = (20 − p) + (30 − 2p); for 15 < p ≤ 20, d₂ = 0 so D(p) = 20 − p; for p > 20, D(p) = 0. Q.15: D(p) = 20 × (10 − 3p).",
+              "calculation": "Q.14: 0 ≤ p ≤ 15 → D(p) = 50 − 3p; 15 < p ≤ 20 → D(p) = 20 − p; p > 20 → D(p) = 0. Q.15: 0 ≤ p ≤ 10 ÷ 3 → D(p) = 200 − 60p; p > 10 ÷ 3 → D(p) = 0.",
+              "finalAnswer": "Q.14: D(p) = 50 − 3p (0 ≤ p ≤ 15), 20 − p (15 < p ≤ 20), 0 (p > 20); Q.15: D(p) = 200 − 60p (0 ≤ p ≤ 10 ÷ 3), 0 (p > 10 ÷ 3).",
+              "unit": "units of good",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    55
+                  ],
+                  "range": [
+                    0,
+                    22
+                  ],
+                  "formulas": [],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 20,
+                      "label": "(0, 20)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 15,
+                      "label": "(5, 15)"
+                    },
+                    {
+                      "x": 50,
+                      "y": 0,
+                      "label": "(50, 0)"
+                    },
+                    {
+                      "x": 15,
+                      "y": 0,
+                      "label": "(15, 0)"
+                    },
+                    {
+                      "x": 30,
+                      "y": 0,
+                      "label": "(30, 0)"
+                    }
+                  ],
+                  "segments": [
+                    [
+                      [
+                        50,
+                        0
+                      ],
+                      [
+                        5,
+                        15
+                      ]
+                    ],
+                    [
+                      [
+                        5,
+                        15
+                      ],
+                      [
+                        0,
+                        20
+                      ]
+                    ]
+                  ],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Kinked market demand curve with Quantity on X-axis and Price on Y-axis, kinking at (Q = 5, P = 15)."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 2 Q.16 (Tabular Market Demand Summation)",
+              "problem": "Consider a market with two consumers whose demands at prices p = [1, 2, 3, 4, 5, 6] are d₁ = [9, 8, 7, 6, 5, 4] and d₂ = [24, 20, 18, 16, 14, 12]. Calculate the market demand schedule.",
+              "given": "p = [1, 2, 3, 4, 5, 6]; d₁ = [9, 8, 7, 6, 5, 4]; d₂ = [24, 20, 18, 16, 14, 12].",
+              "formula": "Market Demand D(p) = d₁(p) + d₂(p) at each price p",
+              "substitution": "p = 1: 9 + 24; p = 2: 8 + 20; p = 3: 7 + 18; p = 4: 6 + 16; p = 5: 5 + 14; p = 6: 4 + 12.",
+              "calculation": "D(1) = 33, D(2) = 28, D(3) = 25, D(4) = 22, D(5) = 19, D(6) = 16 units.",
+              "finalAnswer": "Market demand D(p) = [33, 28, 25, 22, 19, 16] at prices ₹1 through ₹6.",
+              "unit": "units",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "4-column table showing Price (p), d₁, d₂, and Market Demand D = d₁ + d₂."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Explain how substitution effect and income effect together make the demand curve downward sloping.",
+            "How does an increase in the price of sugar affect the demand curve for tea? Why?",
+            "Can the same good be a normal good at low income and an inferior good at high income? Give NCERT’s example.",
+            "Distinguish between a movement along a demand curve and a shift of a demand curve.",
+            "What is a Giffen good, and how do its income and substitution effects interact?"
+          ],
+          "success_criteria": "Student distinguishes shifts from movements and derives piecewise and tabular market demand functions accurately.",
+          "easy_intuition": {
+            "everyday_hook": "When petrol prices shoot up, car owners immediately drive less or switch to metro trains. This everyday reaction to price tags forms the foundational Law of Demand in economics.",
+            "simple_rule_of_thumb": "As price rises, quantity demanded falls, driven by substitution and income effects.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Law of Demand, Substitution Effect & Income Effect",
+              "diagram_title": "Deriving Law of Demand",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "A downward sloping demand curve plotting price on the vertical axis against quantity demanded on the horizontal axis.",
+              "what_to_explain": "Notice the downward slope illustrating that cheaper goods attract higher quantity purchases. Can you see how substitution and real income changes combine to create this negative relationship?",
+              "timing_and_cue": "Step 1 (Visual Hook): Introduce the downward sloping demand curve",
+              "easy_analogy": "Buying more mangoes when seasonal prices drop because they become cheaper than apples.",
+              "interactive_math_formula": "10 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Normal Goods vs Inferior Goods (and Giffen Goods)",
+              "diagram_title": "Normal vs Inferior Goods Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Good Category | Income Effect | Demand Response to Income | Example |\n| Normal Goods | Positive | Demand rises as income rises | Branded clothing |\n| Inferior Goods | Negative | Demand falls as income rises | Coarse cereals |\n| Giffen Goods | Extreme Negative | Violates Law of Demand | Staple inferior food |",
+              "what_to_explain": "Review how different goods react uniquely when your disposable income increases or decreases. Why do inferior goods experience a drop in purchases as households grow wealthier?",
+              "timing_and_cue": "Step 2 (Classification): Present comparative table of good types",
+              "easy_analogy": "Switching from unpolished local rice to basmati rice the moment you get a salary hike.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Substitutes vs Complements",
+              "diagram_title": "Cross-Price Effects Interaction",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  Substitutes -->|Tea Price Up| Tea[\"Demand Falls\"]\n  Substitutes -->|Coffee Demand Up| Coffee[\"Coffee Rises\"]\n  Complements -->|Car Price Up| Car[\"Cars Fall\"]\n  Complements -->|Petrol Demand Down| Petrol[\"Petrol Falls\"]",
+              "what_to_explain": "Examine how a price change in one good spills over to shift demand for related substitute or complementary goods. Can you explain why tea and coffee have positive cross-price elasticity while cars and petrol have negative cross-price elasticity?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace cross-market interactions",
+              "easy_analogy": "A spike in printer cartridge prices instantly reducing how many reams of printing paper people buy.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Movement Along vs Shift in Demand Curve & Market Demand Summation",
+              "diagram_title": "Shifts versus Movements in Demand",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Two parallel demand curves illustrating a rightward shift alongside arrows showing point-to-point movement along a single curve.",
+              "what_to_explain": "Observe the clear distinction between sliding along a curve due to price versus shifting the entire curve due to income or fashion. What factor causes the entire demand line to jump outward?",
+              "timing_and_cue": "Step 3 (Differentiation): Contrast movements and shifts clearly",
+              "easy_analogy": "Buying more umbrellas because of a rainy season shift versus buying fewer because prices doubled.",
+              "interactive_math_formula": "12 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  12
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      12
+                    ],
+                    "to": [
+                      12,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "order_index": 4,
+          "session_label": "Session 4 of 4",
+          "title": "2.6 Price Elasticity of Demand (Percentage, Linear/Geometric & Expenditure Methods)",
+          "description": "Price elasticity of demand measures the percentage responsiveness of quantity demanded to a 1% change in price. Elasticity varies from ∞ to 0 along a linear demand curve and directly governs whether total consumer expenditure rises or falls when price changes.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Percentage & Proportionate Formula: e_D = (ΔQ ÷ ΔP) × (P ÷ Q)",
+            "Elasticity Along a Linear Demand Curve & Geometric Lower/Upper Segment Rule",
+            "Constant Elasticity Curves (Vertical e_D = 0, Horizontal e_D = ∞, Rectangular Hyperbola |e_D| = 1)",
+            "Determinants of Elasticity & Total Expenditure Method"
+          ],
+          "subtopics": [
+            "2.6.1 Elasticity along a Linear Demand Curve & Geometric Method",
+            "Constant Elasticity Demand Curves",
+            "2.6.2 Factors Determining Price Elasticity of Demand",
+            "2.6.3 Elasticity and Expenditure"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Price Elasticity of Demand (e_D)",
+              "definition": "The percentage change in quantity demanded of a good divided by the percentage change in its price: e_D = (%ΔQ) ÷ (%ΔP) = (ΔQ ÷ ΔP) × (P ÷ Q).",
+              "si_units": "Unit-free (pure number)"
+            }
+          ],
+          "common_misconceptions": [
+            "Assuming a straight-line downward demand curve has constant elasticity—its slope (−b) is constant, but elasticity |e_D| = b(P ÷ Q) varies from ∞ at the Y-intercept to 1 at the midpoint to 0 at the X-intercept!",
+            "Forgetting the negative sign in e_D when applying %ΔQ = e_D × %ΔP (Exercise 2 Q.24)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 28,
+              "exact_heading": "Exercise 2 Q.22, Q.23 & Q.26",
+              "problem": "Q.22: At price ₹4, demand is 25 units; when price rises to ₹5, demand falls to 20 units. Calculate price elasticity. Q.23: For demand curve D(p) = 10 − 3p, find elasticity at price p = 5 ÷ 3. Q.26: A 4% decrease in price increases expenditure by 2%; what can you say about elasticity?",
+              "given": "Q.22: P₁ = 4, Q₁ = 25, P₂ = 5, Q₂ = 20. Q.23: D(p) = 10 − 3p, slope ΔD ÷ Δp = −3, p = 5 ÷ 3. Q.26: Price falls 4%, Expenditure rises 2%.",
+              "formula": "e_D = (ΔQ ÷ ΔP) × (P ÷ Q)",
+              "substitution": "Q.22: ΔQ = 20 − 25 = −5; ΔP = 5 − 4 = +1; e_D = (−5 ÷ 1) × (4 ÷ 25). Q.23: At p = 5 ÷ 3, q = 10 − 3(5 ÷ 3) = 5; e_D = −3 × [(5 ÷ 3) ÷ 5]. Q.26: Price ↓ and Expenditure ↑ (opposite directions).",
+              "calculation": "Q.22: e_D = −5 × 0.16 = −0.80 (|e_D| = 0.80, inelastic). Q.23: e_D = −3 × (1 ÷ 3) = −1 (|e_D| = 1, unitary elastic, exact midpoint). Q.26: Since expenditure rises when price falls, demand is Price Elastic (|e_D| > 1; specifically %ΔQ ≈ +6%, so |e_D| ≈ 6 ÷ 4 = 1.5 > 1).",
+              "finalAnswer": "Q.22: e_D = −0.8 (|e_D| = 0.8); Q.23: e_D = −1 (|e_D| = 1); Q.26: Demand is price elastic (|e_D| > 1).",
+              "unit": "Pure number",
+              "visual_cue": {
+                "preferred_tool": "plot_mathematical_graph",
+                "mafs_graph_config": {
+                  "domain": [
+                    0,
+                    11
+                  ],
+                  "range": [
+                    0,
+                    4
+                  ],
+                  "formulas": [
+                    {
+                      "expr": "(10 - x) / 3",
+                      "label": "(10 - x) ÷ 3",
+                      "color": "#2563EB"
+                    }
+                  ],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 3.33,
+                      "label": "(0, 3.33)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 1.67,
+                      "label": "(5, 1.67)"
+                    },
+                    {
+                      "x": 10,
+                      "y": 0,
+                      "label": "(10, 0)"
+                    }
+                  ],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Linear demand curve D(p) = 10 − 3p showing |e_D| = ∞ at vertical intercept, |e_D| = 1 at midpoint (Q = 5, P = 5÷3), and |e_D| = 0 at horizontal intercept."
+              }
+            },
+            {
+              "source": "textbook",
+              "pdf_page": 21,
+              "exact_heading": "Example 2.2 & Exercise 2 Q.24 & Q.25",
+              "problem": "Example 2.2: A consumer buys 15 bananas at ₹5 per banana; when price rises to ₹7, demand falls to 12 bananas. Find |e_D|. Q.24 & Q.25: If e_D = −0.2, find % change in demand for a 5% price rise, and direction of expenditure change for a 10% price rise.",
+              "given": "Ex 2.2: P₁ = 5, Q₁ = 15, P₂ = 7, Q₂ = 12. Q.24 & Q.25: e_D = −0.2.",
+              "formula": "%ΔQ = [(Q₂ − Q₁) ÷ Q₁] × 100; %ΔP = [(P₂ − P₁) ÷ P₁] × 100; e_D = %ΔQ ÷ %ΔP",
+              "substitution": "Ex 2.2: %ΔQ = [(12 − 15) ÷ 15] × 100 = −20%; %ΔP = [(7 − 5) ÷ 5] × 100 = +40%. Q.24: %ΔQ = −0.2 × 5%. Q.25: %ΔQ = −0.2 × 10% = −2%.",
+              "calculation": "Ex 2.2: |e_D| = 20% ÷ 40% = 0.5 (inelastic). Q.24: Demand falls by 1%. Q.25: Price rises 10% while demand falls only 2% (|e_D| = 0.2 < 1, inelastic), so total expenditure INCREASES (by ~7.8%).",
+              "finalAnswer": "Ex 2.2: |e_D| = 0.5; Q.24: Demand falls by 1%; Q.25: Total expenditure increases.",
+              "unit": "Pure number / %",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Table 2.5 summary showing Expenditure Direction vs Price Change for Price Inelastic, Price Elastic, and Unit Elastic demand."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why is demand for salt or essential medicines price inelastic while demand for luxury cars is price elastic?",
+            "What is the shape of a demand curve that has unitary elasticity (|e_D| = 1) at every single point?",
+            "Explain geometrically why elasticity at the midpoint of a linear demand curve equals 1.",
+            "Complete Table 2.5’s rule: when price falls by 10% and quantity rises by 7%, what happens to total expenditure and what is the nature of elasticity?"
+          ],
+          "success_criteria": "Student computes elasticity via percentage, linear slope, geometric segment, and total expenditure methods.",
+          "easy_intuition": {
+            "everyday_hook": "When movie theatre ticket prices double, do ticket sales drop by half or stay the same? Price elasticity measures this exact sensitivity and determines whether theatre owners make more or less total revenue.",
+            "simple_rule_of_thumb": "Elasticity tells you how sharply buyers react when price tags swing.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Percentage & Proportionate Formula: e_D = (ΔQ ÷ ΔP) × (P ÷ Q)",
+              "diagram_title": "Elasticity Computation Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Elasticity Formula))\n    Numerator\n      Percentage Change in Quantity\n      ΔQ ÷ Q\n    Denominator\n      Percentage Change in Price\n      ΔP ÷ P\n    Result\n      Responsiveness Measure\n      Negative Sign Convention",
+              "what_to_explain": "Here is the core mathematical blueprint for measuring percentage responsiveness in consumer demand. Can you compute the elasticity if a 10% price hike causes a 20% drop in quantity demanded?",
+              "timing_and_cue": "Step 1 (Formula Hook): Introduce elasticity computation structure",
+              "easy_analogy": "Checking how sensitive your weight is to a 10% increase in daily dessert consumption.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Elasticity Along a Linear Demand Curve & Geometric Lower/Upper Segment Rule",
+              "diagram_title": "Geometric Method of Elasticity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "A linear demand curve touching both axes with midpoint marked as unitary elasticity (e=1), upper segment elastic, and lower segment inelastic.",
+              "what_to_explain": "Look at the midpoint where elasticity equals exactly one, dividing the elastic upper half from the inelastic lower half. Why is demand elastic at high prices but inelastic at low prices along a straight line?",
+              "timing_and_cue": "Step 2 (Geometric Analysis): Demonstrate lower segment over upper segment rule",
+              "easy_analogy": "Walking down a sloping ramp where the top half feels steep and sensitive while the bottom half feels flat.",
+              "interactive_math_formula": "10 - x",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Constant Elasticity Curves (Vertical e_D = 0, Horizontal e_D = ∞, Rectangular Hyperbola |e_D| = 1)",
+              "diagram_title": "Constant Elasticity Curves",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "curve_plot",
+              "what_to_make": "A rectangular hyperbola curve depicting unitary elasticity across all points alongside vertical and horizontal extremes.",
+              "what_to_explain": "Observe the smooth hyperbolic curve maintaining constant unitary elasticity throughout its entire length. Why does a vertical demand curve represent absolute zero price sensitivity?",
+              "timing_and_cue": "Step 2 (Advanced Curves): Display special elasticity curves",
+              "easy_analogy": "Life-saving medicines having zero elasticity versus luxury vacation packages having infinite elasticity.",
+              "interactive_math_formula": "8 / x",
+              "mafs_graph_config": {
+                "domain": [
+                  1,
+                  8
+                ],
+                "range": [
+                  0,
+                  8
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      8,
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Determinants of Elasticity & Total Expenditure Method",
+              "diagram_title": "Total Expenditure and Elasticity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "| Price Change Direction | Elastic Demand (e>1) | Unitary Elastic Demand (e=1) | Inelastic Demand (e<1) |\n| Price Rises | Total Expenditure Falls | Total Expenditure Unchanged | Total Expenditure Rises |\n| Price Falls | Total Expenditure Rises | Total Expenditure Unchanged | Total Expenditure Falls |",
+              "what_to_explain": "Study how total consumer expenditure moves in opposite directions depending on whether demand is elastic or inelastic. Can you see why a shopkeeper raises prices only when facing inelastic consumer demand?",
+              "timing_and_cue": "Step 3 (Practical Application): Connect elasticity to total revenue",
+              "easy_analogy": "A kirana store owner checking daily sales collection totals after increasing biscuit prices.",
+              "interactive_math_formula": "",
+              "mafs_graph_config": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

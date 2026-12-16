@@ -79,7 +79,8 @@
               "0.5m 0.01 s⁻¹"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Chemical Kinetics))\n    Rate of Reaction\n      Average vs Instantaneous\n      Rate Law and k units\n      Order vs Molecularity\n    Integrated Rate Laws\n      Zero Order Kinetics\n      First Order Kinetics\n      Half-Life Expressions\n    Temperature Dependence\n      Arrhenius Equation\n      Activation Energy\n      Collision Theory"
       },
       "modules": [
         {
@@ -190,7 +191,86 @@
             "Why does decomposition of NH₃ on a hot platinum surface follow zero-order kinetics at high pressure?",
             "If the concentration of reactant X in a second-order reaction is tripled, by what factor does the rate increase?"
           ],
-          "success_criteria": "Student determines order and k from initial-rate tables and units, and clearly contrasts order and molecularity."
+          "success_criteria": "Student determines order and k from initial-rate tables and units, and clearly contrasts order and molecularity.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a busy UPI payment gateway where the speed of transactions can be measured over a whole hour (average rate) or right this second during a flash sale (instantaneous rate). Just like dividing charges among partners, we balance stoichiometric coefficients so everyone pays their fair share!",
+            "simple_rule_of_thumb": "Rate law is found only by experiment, never by guessing from balanced stoichiometry.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Average rate (−Δ[R] ÷ Δt) vs instantaneous rate (−d[R] ÷ dt) and stoichiometric division",
+              "diagram_title": "Concentration vs Time Tangent Slopes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Plot showing reactant concentration decreasing over time with a secant line for average rate and a tangent line for instantaneous rate.",
+              "what_to_explain": "Notice how the secant gives the average drop over a long time interval, whereas the steeper tangent gives the exact speed at one instant. Can you see why reactant slopes always carry a negative sign?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Car trip odometer giving total average speed vs speedometer reading right now.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1,
+                      8
+                    ],
+                    "to": [
+                      8,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Rate law expression Rate = k[A]ˣ[B]ʸ determined strictly experimentally",
+              "diagram_title": "Experimental Rate Law Workflow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Initial Concentrations\"] --> B[\"Measure Initial Rate\"]\nB --> C[Vary [A] and [B]]\nC --> D[\"Determine x and y experimentally\"]\nD --> E[Write Rate = k[\"A\"]ˣ[B]ʸ]",
+              "what_to_explain": "We systematically double one reactant while keeping others constant to see how the rate jumps. Can you tell why stoichiometry cannot be trusted to write x and y directly?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Checking how adding extra chili powder affects the spiciness of a curry by tasting trials."
+            },
+            {
+              "concept_title": "Order of reaction (x + y) and general unit of k = (mol L⁻¹)¹⁻ⁿ s⁻¹",
+              "diagram_title": "Order vs Rate Constant Units",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table with columns: Reaction Order n, Rate Law, Unit of k. Rows for n = 0, n = 1, n = 2.",
+              "what_to_explain": "Here we plug different order values into the universal unit formula to see how the units change dynamically. What happens to the unit when n equals 1?",
+              "timing_and_cue": "Step 3 (Example Check): Review unit derivation",
+              "easy_analogy": "Different ticket pricing tiers for kids, adults, and seniors based on age order."
+            },
+            {
+              "concept_title": "Elementary vs complex reactions; rate-determining step (slowest step)",
+              "diagram_title": "Multi-Step Reaction Energy Profile",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A vibrant SVG vector illustration showing a multi-step reaction coordinate diagram with two transition states. The first step has a small activation energy hump, while the second step has a massive activation energy hump labeled 'Rate-Determining Step (Slow)'. Color-coded in crimson and navy with clear peak labels.",
+              "what_to_explain": "Observe the two mountain peaks; the higher mountain limits the speed of the entire journey. Why is the slowest step considered the bottleneck of the reaction?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A factory assembly line where the slowest worker dictates how many cars roll out per day."
+            },
+            {
+              "concept_title": "Distinction between Order and Molecularity (4 CBSE board comparison points)",
+              "diagram_title": "Order vs Molecularity Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Order and Molecularity across Definition, Experimental vs Theoretical, Fractional values, and Mechanism relevance.",
+              "what_to_explain": "This is a guaranteed high-yield CBSE board question comparing experimental numbers with theoretical collision counts. Which of the two can be zero or fractional?",
+              "timing_and_cue": "Step 3 (Example Check): Board revision highlight",
+              "easy_analogy": "Order is how many tickets are actually sold at the box office, whereas molecularity is how many actors are scripted to be on stage."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -252,17 +332,23 @@
                     1.2
                   ],
                   "formulas": [
-                    "y = (0.0304 ÷ 2.303) × x"
+                    {
+                      "expr": "(0.0304 / 2.303) * x",
+                      "label": "y = (0.0304 ÷ 2.303) × x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0,
-                      0
-                    ],
-                    [
-                      60,
-                      0.7924
-                    ]
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "label": "(0, 0)"
+                    },
+                    {
+                      "x": 60,
+                      "y": 0.7924,
+                      "label": "(60, 0.7924)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -340,7 +426,108 @@
             "All natural and artificial radioactive decays follow which order of kinetics?",
             "In Example 3.6 (2N₂O₅ → 2N₂O₄ + O₂), why is the partial pressure of N₂O₅ equal to (3p_i − 2p_t) instead of (2p_i − p_t)?"
           ],
-          "success_criteria": "Student solves first-order concentration, gas-pressure, and percentage-completion problems fluently and identifies reaction order from linear graphs."
+          "success_criteria": "Student solves first-order concentration, gas-pressure, and percentage-completion problems fluently and identifies reaction order from linear graphs.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine draining a water tank where the tap flow is constant regardless of water level (zero order) versus draining it through a narrow straw where flow slows down as pressure drops (first order). These integrated equations let us predict exactly when the tank will be half empty!",
+            "simple_rule_of_thumb": "First-order half-life is completely independent of initial concentration.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Zero order integrated law: k = ([R]₀ − [R]) ÷ t; t_½ = [R]₀ ÷ (2k); graph [R] vs t",
+              "diagram_title": "Zero Order Concentration Plot",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Linear downward sloping graph of [R] vs t for a zero-order reaction with a slope equal to negative k.",
+              "what_to_explain": "Notice how the straight line falls steadily at a constant rate until reactants are completely exhausted. What does the Y-intercept represent on this graph?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of zero-order kinetics",
+              "easy_analogy": "Withdrawing a fixed crisp 500-rupee note from your wallet every single day like clockwork.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      0
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "First order integrated law: k = (2.303 ÷ t) log([R]₀ ÷ [R]); graph log([R]₀ ÷ [R]) vs t (slope = k ÷ 2.303)",
+              "diagram_title": "First Order Logarithmic Plot",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Straight line graph passing through origin for log([R]₀/[R]) versus time t.",
+              "what_to_explain": "Plotting the log ratio gives a clean upward straight line whose slope directly yields our rate constant k. Can you see why time t is plotted on the horizontal axis?",
+              "timing_and_cue": "Step 2 (Mechanism): Derive slope and rate constant",
+              "easy_analogy": "Radioactive decay of phone battery percentage where loss is proportional to remaining charge.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      5,
+                      4
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "First order half-life: t_½ = 0.693 ÷ k (independent of initial concentration [R]₀)",
+              "diagram_title": "First Order Half-Life Independence",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((First Order t₁ₐ₂))\n    Expression\n      t₁ₐ₂ = 0.693 ÷ k\n    Key Property\n      Independent of R₀\n    Implication\n      Takes same time to go from 100g to 50g as 10g to 5g",
+              "what_to_explain": "Notice that initial concentration [R]₀ does not appear anywhere in the half-life formula. Why does it take the exact same time to drop from 100g to 50g as it does from 2g to 1g?",
+              "timing_and_cue": "Step 3 (Example Check): Concept test",
+              "easy_analogy": "Halving your speed every 10 minutes regardless of how fast you were originally driving."
+            },
+            {
+              "concept_title": "Gas-phase first order kinetics using total pressure p_t: k = (2.303 ÷ t) log(p_i ÷ (2p_i − p_t))",
+              "diagram_title": "Gas Phase Pressure Setup",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "An SVG vector diagram of a sealed reaction vessel fitted with a Bourdon pressure gauge. Shows reactant gas A decomposing into gases B and C with color-coded partial pressure indicators and stoichiometric table inset.",
+              "what_to_explain": "Instead of measuring concentrations in solution, we monitor total pressure buildup on the gauge over time. Can you tell how we isolate the initial pressure pi at time zero?",
+              "timing_and_cue": "Step 2 (Mechanism): Gas-phase numerical derivation",
+              "easy_analogy": "Monitoring pressure gauge in a pressure cooker while boiling lentils."
+            },
+            {
+              "concept_title": "Pseudo first order reactions: inversion of cane sugar and acid hydrolysis of ethyl acetate",
+              "diagram_title": "Pseudo First Order Mechanism",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Cane Sugar + Excess Water\"] --> B[Rate = k'[Sugar][Water]]\nB --> C[\"Water Concentration is Constant\"]\nC --> D[Rate = k[\"Sugar\"] (Pseudo First Order)]",
+              "what_to_explain": "Water is present in such massive excess that its concentration barely changes during the reaction, masquerading the bimolecular reaction as first order. What makes this reaction pseudo rather than true first order?",
+              "timing_and_cue": "Step 3 (Example Check): Special case review",
+              "easy_analogy": "Taking a bucket of water from a vast swimming pool—the pool level doesn't visibly drop."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -401,17 +588,23 @@
                     1
                   ],
                   "formulas": [
-                    "y = 0.476 - 2192.8 × x"
+                    {
+                      "expr": "0.476 - 2192.8 * x",
+                      "label": "y = 0.476 - 2192.8 × x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0.002,
-                      -3.912
-                    ],
-                    [
-                      0.001429,
-                      -2.659
-                    ]
+                    {
+                      "x": 0.002,
+                      "y": -3.912,
+                      "label": "(0.002, -3.912)"
+                    },
+                    {
+                      "x": 0.001429,
+                      "y": -2.659,
+                      "label": "(0.001429, -2.659)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -458,7 +651,109 @@
             "Explain with an energy profile diagram how a catalyst accelerates a chemical reaction.",
             "What does the factor exp(−E_a ÷ RT) physically represent in the Arrhenius equation?"
           ],
-          "success_criteria": "Student solves two-temperature Arrhenius numericals cleanly in J mol⁻¹ and kJ mol⁻¹, interprets ln k vs 1 ÷ T slopes, and explains catalyst and orientation factors."
+          "success_criteria": "Student solves two-temperature Arrhenius numericals cleanly in J mol⁻¹ and kJ mol⁻¹, interprets ln k vs 1 ÷ T slopes, and explains catalyst and orientation factors.",
+          "easy_intuition": {
+            "everyday_hook": "Raising soup temperature by just 10 degrees makes it bubble much faster because more molecules gain enough thermal energy to break the surface tension barrier. A catalyst acts like an underground tunnel, letting molecules cross the mountain with half the effort!",
+            "simple_rule_of_thumb": "A catalyst lowers activation energy equally for both forward and reverse reactions.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Maxwell–Boltzmann energy distribution: at T + 10 K, the shaded area of molecules with E ≥ E_a nearly doubles",
+              "diagram_title": "Maxwell Boltzmann Energy Curve",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Asymmetric bell-shaped molecular fraction vs kinetic energy plot showing two temperature curves with shaded threshold energy tails.",
+              "what_to_explain": "Observe how a slight temperature shift moves the curve to the right, doubling the shaded area of energetic molecules. Why does this double the reaction rate for a 10-degree rise?",
+              "timing_and_cue": "Step 1 (Visual Hook): Temperature effect introduction",
+              "easy_analogy": "Giving students a slight grade bonus so twice as many clear the passing cutoff mark.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      7,
+                      0
+                    ],
+                    "to": [
+                      7,
+                      0.5
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Arrhenius equation: k = A × exp(−E_a ÷ RT); ln k = ln A − E_a ÷ (RT); slope of ln k vs 1 ÷ T is −E_a ÷ R",
+              "diagram_title": "Arrhenius Slope Plot",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Downward straight line plot of ln k versus 1/T with slope labeled as negative Ea over R.",
+              "what_to_explain": "Plotting natural log of rate constant against inverse temperature yields a straight line with a negative slope. How do we calculate activation energy Ea from that slope value?",
+              "timing_and_cue": "Step 2 (Mechanism): Arrhenius linear form",
+              "easy_analogy": "Climbing a steep mountain trail where higher elevation corresponds to lower reciprocal temperature.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  10
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      9
+                    ],
+                    "to": [
+                      5,
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Two-temperature form: log(k₂ ÷ k₁) = (E_a ÷ (2.303 R)) × ((T₂ − T₁) ÷ (T₁ × T₂))",
+              "diagram_title": "Two Temperature Calculation Steps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\nA[\"Note k₁, T₁ and k₂, T₂\"] --> B[\"Apply Two-Temperature Arrhenius Formula\"]\nB --> C[\"Substitute R = 8.314 J K⁻¹ mol⁻¹\"]\nC --> D[\"Calculate Activation Energy E_a\"]",
+              "what_to_explain": "This formula lets us find activation energy without even drawing a graph, just by measuring rate constants at two temperatures. What units must temperature always be converted into?",
+              "timing_and_cue": "Step 3 (Example Check): Numerical problem solver",
+              "easy_analogy": "Comparing engine performance on a chilly winter morning versus a hot summer afternoon."
+            },
+            {
+              "concept_title": "Effect of catalyst: lowers E_a equally for forward and reverse reactions without altering ΔG or K_eq",
+              "diagram_title": "Catalytic Pathway Energy Profile",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "An SVG vector illustration showing two energy profile curves: a tall activation energy hill for the uncatalyzed reaction in red, and a shortened lower hill for the catalyzed reaction in green. Clear energy barrier arrows and reactant/product baseline levels marked.",
+              "what_to_explain": "See how the green catalyzed pathway provides an alternative shortcut with a lower activation barrier. Does the catalyst change the overall energy difference between reactants and products?",
+              "timing_and_cue": "Step 2 (Mechanism): Catalyst mechanism breakdown",
+              "easy_analogy": "Building a tunnel right through a mountain instead of climbing over the rocky peak.",
+              "mafs_graph_config": {}
+            },
+            {
+              "concept_title": "Collision theory: Rate = P × Z_AB × exp(−E_a ÷ RT); effective collisions require both threshold energy and proper orientation",
+              "diagram_title": "Effective vs Ineffective Collisions",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n[*] --> Collision\nCollision --> ImproperOrientation : Ineffective\nCollision --> ProperOrientation\nProperOrientation --> EnergySufficient : E >= E_a\nEnergySufficient --> Products : Reaction Successful\nEnergySufficient --> ImproperOrientation : E < E_a",
+              "what_to_explain": "Molecules must collide not just with enough energy, but also facing the exact right direction like a key in a lock. Why do most random molecular collisions still fail to form products?",
+              "timing_and_cue": "Step 3 (Example Check): Collision theory wrap-up",
+              "easy_analogy": "Trying to thread a needle while wearing thick winter gloves—orientation and timing must match perfectly."
+            }
+          ]
         }
       ]
     }

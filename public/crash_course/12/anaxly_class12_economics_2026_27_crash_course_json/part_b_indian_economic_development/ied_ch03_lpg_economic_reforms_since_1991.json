@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Mid-Term",
-      "chapter_number": 3,
+      "chapter_number": 9,
       "chapter_title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
       "session_count": 4,
       "ncert_pdf_filename": "keec103.pdf",
@@ -70,7 +70,8 @@
               "1m operational autonomy logic"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((1991 NEP Appraisal))\n    Crisis And Reform\n      1991 BoP Crisis\n      Stabilisation vs Structural\n    Five Pillars\n      Industrial Deregulation\n      Financial Reforms\n      Tax and Forex\n      Trade and Investment\n    Privatisation Globalisation\n      Disinvestment\n      Navratnas and Maharatnas\n      Outsourcing and WTO\n    Appraisal and Policy\n      GDP Growth and Services\n      Agricultural Neglect\n      Demonetisation and GST"
       },
       "modules": [
         {
@@ -146,7 +147,54 @@
             "Distinguish between Strategic Sale and Minority Sale in privatisation.",
             "Why were export duties removed under trade liberalisation?"
           ],
-          "success_criteria": "Student explains the 1991 BoP crisis triggers and details concrete measures across all five liberalisation pillars."
+          "success_criteria": "Student explains the 1991 BoP crisis triggers and details concrete measures across all five liberalisation pillars.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your family having only ₹500 left in your UPI wallet while the monthly electricity bill is due tomorrow, forcing you to borrow from your uncle under strict repayment terms. That exact emergency forced India to rush to the World Bank in 1991 with our gold pledged abroad!",
+            "simple_rule_of_thumb": "When your wallet is empty and debts pile up, you must take emergency loans first (Stabilisation) and then fix your budget permanently (Structural Reforms).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "1991 BoP Crisis Causes (< 2 Weeks Forex, Fiscal Deficit, Inflation)",
+              "diagram_title": "1991 Balance of Payments Collapse",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Rising Fiscal Deficits\"] --> B[\"Double Digit Inflation\"]\n  B --> C[\"Import Surges Exceeding Exports\"]\n  C --> D[\"Forex Reserves Drop Below Two Weeks\"]\n  D --> E[\"World Bank and IMF Emergency Loan of USD 7 Billion\"]\n  E --> F[\"New Economic Policy 1991 Launched\"]",
+              "what_to_explain": "Notice how deficits cascaded into an empty foreign exchange vault, forcing harsh international loan conditions. Can you name the two global lenders who bailed us out...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of lecture before discussing macro figures to build emotional context.",
+              "easy_analogy": "Running a household on credit cards until the bank blocks your card."
+            },
+            {
+              "concept_title": "Stabilisation (Short-Term) vs Structural Reforms (Long-Term)",
+              "diagram_title": "Stabilisation vs Structural Reform Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Stabilisation Measures | Structural Reforms\nObjective | Correct BoP & Control Inflation | Improve Efficiency & Global Competitiveness\nTime Horizon | Short-term | Long-term\nKey Instruments | Devaluing Rupee, Tightening Money Supply | Industrial Deregulation, Trade Liberalisation, Privatisation\nAnalogy | First-aid medicine for fever | Permanent daily gym membership for health",
+              "what_to_explain": "Observe how short-term measures stop immediate bleeding while long-term reforms build economic muscle. Which type of reform tackles deep industrial inefficiencies...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during policy classification discussion.",
+              "easy_analogy": "Applying a bandage versus undergoing surgery."
+            },
+            {
+              "concept_title": "Industrial Deregulation & Financial Sector Reforms (RBI Facilitator)",
+              "diagram_title": "Evolution of RBI Role and Industrial Policy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> LicenseRaj\n  state LicenseRaj {\n    State1 : Strict Licensing\n    State2 : Public Sector Monopoly\n  }\n  LicenseRaj --> Post1991 : Abolition of Licensing\n  state Post1991 {\n    Reform1 : Only 6 Core Industries Retained\n    Reform2 : RBI Shifted from Regulator to Facilitator\n    Reform3 : Private and Foreign Banks Entry Allowed\n  }\n  Post1991 --> [*]",
+              "what_to_explain": "Notice the transition from tight government permission slips to market-driven freedom with RBI acting as a guide. What was the core shift in RBI's role...?",
+              "timing_and_cue": "Step 3 (Example Check): Use when transitioning from manufacturing to banking reforms.",
+              "easy_analogy": "Moving from a strict school principal checking uniforms to a friendly mentor guiding a sports team."
+            },
+            {
+              "concept_title": "Tax Reforms, 1991 Rupee Devaluation & Trade/Investment Liberalisation",
+              "diagram_title": "Trade and Tax Liberalisation Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Liberalisation Pillars))\n    Tax Reforms\n      Lower Direct Taxes\n      Simplified Compliance\n    Rupee Devaluation\n      Make Exports Cheaper\n      Market Determined Rate\n    Trade Policy\n      Removal of Quantitative Restrictions\n      Tariff Reduction\n      Export Duty Abolition",
+              "what_to_explain": "See how lowering taxes and removing import quotas opened India's windows to global trade winds. Why did devaluing the rupee help exports...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Display before summarizing trade impacts.",
+              "easy_analogy": "Lowering toll taxes on highways to speed up cargo trucks."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -226,7 +274,54 @@
             "Cite two Indian companies from Box 3.2 that built a global footprint after liberalisation.",
             "Why did Critics object when disinvestment proceeds (e.g., ₹3,040 cr in 1991–92; ₹46,000 cr in 2022–23) were used to bridge budget shortfalls instead of modernising PSEs?"
           ],
-          "success_criteria": "Student differentiates privatisation modes, explains PSE autonomy tiers, evaluates outsourcing, and critiques WTO symmetrically."
+          "success_criteria": "Student differentiates privatisation modes, explains PSE autonomy tiers, evaluates outsourcing, and critiques WTO symmetrically.",
+          "easy_intuition": {
+            "everyday_hook": "When a local tea stall is losing money, handing it over to an efficient private manager turns losses into profits within months because efficiency replaces red tape.",
+            "simple_rule_of_thumb": "Privatisation brings market discipline, while globalisation connects local shops to international digital marketplaces.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Privatisation Modes & Disinvestment Objectives",
+              "diagram_title": "Privatisation Pathways Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"State Ownership\"] --> B[\"Outright Sale of PSU\"]\n  A --> C[\"Withdrawal of State Management\"]\n  A --> D[\"Disinvestment\"]\n  D --> E[\"Minority Stake Sale < 50pct\"]\n  D --> F[\"Majority Stake Transfer\"]",
+              "what_to_explain": "Trace how the government steps back either by selling partial equity or full ownership. What is selling a minority equity stake called...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at the start of the privatisation topic.",
+              "easy_analogy": "Selling shares of your family bakery to an external investor to bring in professional baking expertise."
+            },
+            {
+              "concept_title": "Maharatna, Navratna & Miniratna Autonomy (Box 3.1)",
+              "diagram_title": "Public Sector Enterprise Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((PSE Autonomy))\n    Maharatnas\n      IOCL and NTPC\n      Highest Financial Powers\n    Navratnas\n      HAL and MTNL\n      Operational Freedom\n    Miniratnas\n      BSNL and AAI\n      Profit Making Units",
+              "what_to_explain": "Notice how top-performing public enterprises were granted financial independence to compete globally. Which category holds the highest financial autonomy...?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight during the discussion on PSE reforms.",
+              "easy_analogy": "Promoting a diligent branch manager to regional director with cheque-signing authority."
+            },
+            {
+              "concept_title": "Globalisation & India as a Global Outsourcing Destination",
+              "diagram_title": "Globalisation and Outsourcing Loop",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant US as US Firm\n  participant IN as Indian BPO/IT Hub\n  participant CU as Global Consumer\n  US->>IN: Outsource Back-Office & IT Tasks\n  IN->>IN: Process Using Skilled English-Speaking Workforce\n  IN->>CU: Deliver Software and Support Services\n  CU-->>US: Lower Cost & High Efficiency Achieved",
+              "what_to_explain": "Observe the seamless transmission of service tasks across continents via high-speed fibre optic networks. Why is India a preferred outsourcing destination...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present when discussing BPOs and IT exports.",
+              "easy_analogy": "Hiring a specialized remote accountant in another city because their fees are lower and work is faster."
+            },
+            {
+              "concept_title": "World Trade Organisation (WTO 1995) — Role & Developing-Country Debates",
+              "diagram_title": "WTO Multilateral Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title WTO Rules and Developing Nation Impacts\n  x-axis Developed Nations --> Developing Nations\n  y-axis Unequal Power --> Fair Multilateral Rules\n  quadrant-1 Fair Tariff Reductions\n  quadrant-2 Agricultural Subsidy Disputes\n  quadrant-3 Non-Tariff Barriers\n  quadrant-4 Intellectual Property Rights",
+              "what_to_explain": "See how global trade rules established in 1995 created both market access and intense subsidy debates. What was WTO's predecessor organisation called...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Display before international trade summary.",
+              "easy_analogy": "Playing a cricket match under neutral international umpires with contested rule interpretations."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -282,30 +377,36 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      5.6
-                    ],
-                    [
-                      2,
-                      6.4
-                    ],
-                    [
-                      3,
-                      7.8
-                    ],
-                    [
-                      4,
-                      8.2
-                    ],
-                    [
-                      5,
-                      5.6
-                    ],
-                    [
-                      6,
-                      9.4
-                    ]
+                    {
+                      "x": 1,
+                      "y": 5.6,
+                      "label": "(1, 5.6)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 6.4,
+                      "label": "(2, 6.4)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 7.8,
+                      "label": "(3, 7.8)"
+                    },
+                    {
+                      "x": 4,
+                      "y": 8.2,
+                      "label": "(4, 8.2)"
+                    },
+                    {
+                      "x": 5,
+                      "y": 5.6,
+                      "label": "(5, 5.6)"
+                    },
+                    {
+                      "x": 6,
+                      "y": 9.4,
+                      "label": "(6, 9.4)"
+                    }
                   ],
                   "segments": [
                     [
@@ -383,7 +484,76 @@
             "What caused the Siricilla powerloom weavers' crisis in Box 3.3?",
             "Which five export categories demonstrated India's post-1991 international competitiveness?"
           ],
-          "success_criteria": "Student supports reform appraisal with exact Table 3.1, forex, and FDI figures while articulating agricultural, industrial, and equity critiques."
+          "success_criteria": "Student supports reform appraisal with exact Table 3.1, forex, and FDI figures while articulating agricultural, industrial, and equity critiques.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a car speeding smoothly on a new highway while the tyres on the back are flat; that is India post-1991 where IT and services boomed, but agriculture suffered flat growth.",
+            "simple_rule_of_thumb": "While overall GDP soared and foreign reserves ballooned, agricultural neglect and jobless growth left millions behind.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Positive Outcomes: GDP Growth (5.6% → 9.4%), Services Boom, Forex ($6B → $646B), FDI/FII ($100M → $23B)",
+              "diagram_title": "Post-1991 Economic Indicators Surge",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Economic indicators growth trajectory",
+              "what_to_explain": "Notice the sharp upward trajectory of foreign exchange reserves and GDP growth rates following reforms. What drove this massive service sector boom...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the beginning of the economic appraisal.",
+              "easy_analogy": "A runner breaking personal speed records after switching to professional coaching.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Agricultural Neglect (Falling Public Investment, Fertiliser Subsidy Cuts, Cash-Crop Shift)",
+              "diagram_title": "Agricultural Sector Decline Factors",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Public Investment Drop in Irrigation and Infrastructure\"] --> B[\"Fertiliser Subsidy Cuts Raise Input Costs\"]\n  B --> C[\"Shift to Export-Oriented Cash Crops\"]\n  C --> D[\"Food Grain Security Vulnerability & Agrarian Distress\"]",
+              "what_to_explain": "Trace how reduced public investment and subsidy cuts squeezed small farmers into cash crop risks. Why did farmers shift towards cash crops...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal when discussing sectoral imbalances.",
+              "easy_analogy": "Starving a plant of water and fertilizer while expecting it to yield sweet fruits."
+            },
+            {
+              "concept_title": "Industrial Slowdown (Cheaper Imports, Poor Infrastructure, Developed-World Non-Tariff Barriers)",
+              "diagram_title": "Causes of Industrial Slowdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Industrial Slowdown))\n    Cheap Imports\n      Global Competition\n    Infrastructure Bottlenecks\n      Power Outages\n      Poor Roads\n    Non-Tariff Barriers\n      Strict Sanitary Rules in Developed Nations\n    Domestic Demand Constraints\n      Agricultural Income Stagnation",
+              "what_to_explain": "Observe how cheap foreign goods and domestic power cuts choked local manufacturing plants. What are trade barriers other than taxes called...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present during industrial critique.",
+              "easy_analogy": "A local handicraft weaver competing against cheap machine-made factory imports."
+            },
+            {
+              "concept_title": "Fiscal Squeeze, Disinvestment Critique & Inequality (Siricilla Tragedy, Box 3.3)",
+              "diagram_title": "Social Sector Impacts of Fiscal Squeeze",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Reform Area | Expected Benefit | Actual Social Impact\nTax Cuts | Boost Tax Compliance | Revenue Fall Leading to Social Sector Squeeze\nDisinvestment | Efficiency & Market Valuation | Distress Sale of Profitable PSUs below Market Value\nGlobalisation | Export Competitiveness | Closure of Powerloom Units (Siricilla Tragedy) due to Cheap Imports",
+              "what_to_explain": "Notice how tax revenue cuts and asset sales disproportionately impacted vulnerable workers. What tragedy highlighted powerloom worker distress...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Conclude the appraisal with social equity lens.",
+              "easy_analogy": "Cutting hospital maintenance budgets to build a luxury corporate highway."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -458,7 +628,54 @@
             "Why did banks gain greater lending capacity at potentially lower interest rates following demonetisation?",
             "Name four Central taxes and four State taxes subsumed under GST."
           ],
-          "success_criteria": "Student explains GST's constitutional basis, ITC anti-cascading logic, exclusions, and balanced short- vs long-run impacts of Demonetisation."
+          "success_criteria": "Student explains GST's constitutional basis, ITC anti-cascading logic, exclusions, and balanced short- vs long-run impacts of Demonetisation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine replacing 29 different state toll gates with one single FASTag pass on your national highway journey; that is exactly how GST replaced a maze of confusing indirect taxes.",
+            "simple_rule_of_thumb": "Demonetisation cleaned up cash channels and pushed digital payments, while GST united India into one single tax market.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Demonetisation (Nov 2016): Objectives, Mechanics & Short-Run vs Long-Run Effects",
+              "diagram_title": "Demonetisation Mechanism and Effects",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nov 2016 Withdrawal of 500 and 1000 Banknotes\"] --> B[\"Short Run Cash Shortage & Informal Sector Strain\"]\n  A --> C[\"Long Run Formalisation & Tax Compliance Boost\"]\n  A --> D[\"Digital Transactions Surge UPI Expansion\"]",
+              "what_to_explain": "Trace how the sudden withdrawal of high-value currency notes triggered short-term cash crunches but long-term digital growth. What percentage of currency was withdrawn...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Show at the start of contemporary policy reforms.",
+              "easy_analogy": "Clearing out a cluttered storeroom, causing temporary dust and chaos before finding total order."
+            },
+            {
+              "concept_title": "GST (101st Constitutional Amendment, Article 246A, Rolled Out 1 July 2017)",
+              "diagram_title": "GST Constitutional Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((GST Framework))\n    Constitutional Basis\n      101st Amendment Act 2016\n      Article 246A\n    Core Principle\n      One Nation One Tax One Market\n    Taxes Levied\n      CGST Central\n      SGST State\n      IGST Integrated",
+              "what_to_explain": "Notice how the 101st Amendment knitted states and center under Article 246A for a unified tax structure. Which amendment introduced GST...?",
+              "timing_and_cue": "Step 2 (Mechanism): Present during GST architecture lecture.",
+              "easy_analogy": "Merging multiple utility bills into a single consolidated monthly bill."
+            },
+            {
+              "concept_title": "Destination-Based Consumption Tax & Input Tax Credit (Eliminating Cascading)",
+              "diagram_title": "Input Tax Credit Elimination of Cascading Tax",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  participant M as Manufacturer\n  participant W as Wholesaler\n  participant C as Consumer\n  M->>W: Sells Goods & Pays Tax\n  W->>W: Claims Input Tax Credit on Prior Tax Paid\n  W->>C: Sells Final Good without Tax on Tax (No Cascading)",
+              "what_to_explain": "Observe how Input Tax Credit prevents tax being charged on tax at every stage of production. Why is GST called a destination-based tax...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step during tax calculation breakdown.",
+              "easy_analogy": "Getting a discount coupon at checkout for taxes you already paid at the wholesale market."
+            },
+            {
+              "concept_title": "Subsumed Taxes, Excluded Items (5 Petroleum Products, Alcohol) & Standard Slabs",
+              "diagram_title": "GST Structure and Exemptions Table",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Details / Items\nSubsumed Indirect Taxes | Excise Duty, VAT, Service Tax, Luxury Tax\nExcluded Items (Outside GST) | 5 Petroleum Products (Petrol, Diesel, Crude, ATF, Natural Gas) & Alcohol\nStandard GST Slabs | 0%, 5%, 12%, 18%, 28%",
+              "what_to_explain": "Examine the list of subsumed taxes and items kept outside GST purview. Which petroleum products are excluded from GST...?",
+              "timing_and_cue": "Step 3 (Wrap Up): Use as a summary slide before chapter revision.",
+              "easy_analogy": "A departmental store bill where groceries, electronics, and exempted items are billed separately."
+            }
+          ]
         }
       ]
     }

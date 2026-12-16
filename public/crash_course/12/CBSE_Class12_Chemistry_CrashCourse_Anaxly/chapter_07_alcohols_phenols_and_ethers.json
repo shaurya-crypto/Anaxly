@@ -79,7 +79,8 @@
               "0.5m Dilute acid hydrolysis to phenol + acetone"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Alcohols, Phenols & Ethers\n    3 Nomenclature, Structures, Preparation & Physical Properties\n      4 Classification & Geometry\n      4 Alcohol Prep - Alkenes (Hydration, Hydroboration-Oxidation)\n      4 Alcohol Prep - Carbonyls & Grignard\n      4 Phenol Prep (Dow's, Cumene, etc.)\n      4 Physical Properties (BP, Solubility)\n    3 Chemical Reactions of Alcohols & Phenols\n      4 Acidity Comparison (Phenol vs Alcohol, EWG/EDG effects)\n      4 Esterification (Aspirin synthesis)\n      4 C-O Cleavage Reactions (Lucas Test, Dehydration to Ethene)\n      4 Oxidation Reactions (PCC, KMnO4, Cu)\n      4 Phenol Electrophilic Substitution (Nitration, Bromination)\n      4 Named Phenol Reactions (Kolbe's, Reimer-Tiemann, Zn)\n    3 Ethers - Preparation, Properties & Reactions\n      4 Ether Prep (Dehydration 413K SN2, Williamson Synthesis)\n      4 Ether Physical Properties\n      4 Ether Reactions (C-O Cleavage by HX, Electrophilic Substitution)"
       },
       "modules": [
         {
@@ -182,7 +183,128 @@
             "How do you convert propene to propan-1-ol in one synthetic sequence?",
             "Write the chemical equation for manufacturing phenol from cumene."
           ],
-          "success_criteria": "Student writes the alkene hydration mechanism, selects Grignard/carbonyl pairs for 1°/2°/3° alcohols, and writes all four phenol preparations."
+          "success_criteria": "Student writes the alkene hydration mechanism, selects Grignard/carbonyl pairs for 1°/2°/3° alcohols, and writes all four phenol preparations.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your water bottle (alcohol) and a steel tumbler (phenol). Alcohols are like simple water, easy to mix and react. Phenols are more like a sturdy steel tumbler, a bit more rigid and special in how they behave, especially when you try to make them react or mix them with other things.",
+            "simple_rule_of_thumb": "Alcohols are flexible and reactive like water, while phenols are more stable and have unique reactions due to their benzene ring attachment.",
+            "board_flow": "Step 1 Visual (Bottle vs Tumbler) -> Step 2 Core Rule (Alcohol = flexible, Phenol = rigid/special) -> Step 3 Example Check (Why does phenol resist some reactions alcohols do?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Classification (1°, 2°, 3°, allylic, benzylic, vinylic) and functional group geometries (108.9° methanol, 109° phenol with 136 pm C–O, 111.7° ether)",
+              "diagram_title": "Alcohol, Phenol, and Ether Functional Group Shapes",
+              "preferred_tool": "draw_shape",
+              "diagram_type": "3D molecular models",
+              "what_to_make": "Render 3D models of methanol (CH₃OH), ethanol (CH₃CH₂OH), phenol (C₆H₅OH), and dimethyl ether (CH₃OCH₃). Show tetrahedral geometry around sp³ carbons in alcohols/ethers and the sp² carbon bonded to oxygen in phenol. Highlight bond angles: ~109° for C-O-H in methanol, ~108.9° for H-C-O in methanol, ~111.7° for C-O-C in ether. Show C-O bond lengths: 142 pm in methanol, 136 pm in phenol.",
+              "what_to_explain": "Notice how the carbon attached to the -OH group determines the alcohol type: one R group is primary, two is secondary, three is tertiary. Phenol is special because its -OH is directly on a benzene ring, affecting its shape and reactivity.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start to show the basic shapes and classifications.",
+              "easy_analogy": "Imagine different types of handles on a door: a simple knob (1° alcohol), a lever (2° alcohol), or a complex lock (3° alcohol). Phenol's handle is attached to a fancy metal plate (benzene ring)."
+            },
+            {
+              "concept_title": "Alcohol preparation from alkenes: acid-catalysed hydration (Markovnikov + 3-step mechanism) and hydroboration–oxidation (anti-Markovnikov)",
+              "diagram_title": "Alkene to Alcohol: Markovnikov vs Anti-Markovnikov",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Comparison of reaction pathways",
+              "what_to_make": "This is a conceptual graph showing two distinct pathways from an alkene to an alcohol. The x-axis represents the reaction progress, and the y-axis represents energy. Pathway 1 (Hydration) shows a higher activation energy for the first step (carbocation formation) and leads to a Markovnikov product. Pathway 2 (Hydroboration-Oxidation) shows a concerted, lower-energy pathway leading to an anti-Markovnikov product. Label key intermediates or transition states.",
+              "what_to_explain": "See how the two methods give different alcohol products? Hydration follows Markovnikov's rule, adding -OH to the more substituted carbon, while hydroboration-oxidation gives the opposite, anti-Markovnikov product.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to contrast the two methods before detailing mechanisms.",
+              "easy_analogy": "Imagine adding toppings to a dosa: hydration is like adding chutney to the side that already has more filling (Markovnikov), while hydroboration-oxidation is like carefully adding a different topping to the side with less filling (anti-Markovnikov).",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "0.5*x",
+                    "label": "Hydration (Markovnikov)"
+                  },
+                  {
+                    "expr": "0.3*x + 1",
+                    "label": "Hydroboration-Oxidation (Anti-Markovnikov)"
+                  }
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      2,
+                      1.6
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Alcohol preparation from aldehydes/ketones/acids (H₂/Pd, NaBH₄, LiAlH₄) and Grignard reagents",
+              "diagram_title": "Building Alcohols: Carbonyls and Grignard",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart of synthetic routes",
+              "what_to_make": "flowchart TD\nA[\"Aldehydes/Ketones/Acids\"] --> B{\"Reduction (H₂/Pd, NaBH₄, LiAlH₄)\"}\nB --> C[\"Alcohols (1°, 2°, 3°)\"]\nD[\"Carbonyl Compounds\"] --> E{\"Grignard Reagent (RMgX)\"}\nE --> F[\"Alcohols (1°, 2°, 3°)\"]\nG[\"Esters\"] --> E",
+              "what_to_explain": "See how we can build alcohols? Reducing carbonyls gives specific alcohol types, while Grignard reagents offer more flexibility, even creating tertiary alcohols from esters!",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to show the variety of starting materials and reagents for alcohol synthesis.",
+              "easy_analogy": "Think of building with LEGOs: carbonyls are like basic blocks you can reshape (reduce) into different structures (alcohols), while Grignard reagents are like special connector pieces that let you build more complex structures.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Phenol preparation: chlorobenzene (Dow's 623 K, 300 atm), oleum/NaOH fusion, benzenediazonium chloride + warm H₂O, and cumene process",
+              "diagram_title": "Industrial Routes to Phenol",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic industrial process diagrams",
+              "what_to_make": "Create a diagram showing three main industrial routes to phenol. 1. Dow's Process: Benzene → Chlorobenzene (Cl₂, FeCl₃) → Phenol (NaOH, 623K, 300atm). 2. Cumene Process: Benzene + Propene → Cumene (H₃PO₄ catalyst) → Cumene hydroperoxide (O₂) → Phenol + Acetone (H⁺ catalyst). 3. Benzenediazonium Salt: Aniline → Diazonium Salt (NaNO₂, HCl) → Phenol (H₂O, warm). Clearly label reactants, conditions, and products for each pathway.",
+              "what_to_explain": "Observe the different starting materials and harsh conditions needed for phenol synthesis. The cumene process is most common today, producing valuable acetone as a byproduct.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to introduce the industrial scale and variety of methods for phenol production.",
+              "easy_analogy": "Making phenol is like making special sweets: Dow's is like using a tough, old recipe; the cumene process is a modern, efficient method with a bonus sweet (acetone); and the diazonium route is like a multi-step baking process.",
+              "search_image_query": "industrial phenol production diagram"
+            },
+            {
+              "concept_title": "Physical properties: intermolecular H-bonding drives high boiling points (alcohols > aldehydes > ethers > alkanes) and water miscibility of lower alcohols",
+              "diagram_title": "Boiling Point Trends & Hydrogen Bonding",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Bar chart comparing boiling points",
+              "what_to_make": "A bar chart comparing the boiling points of representative compounds: Methane (alkane), Dimethyl ether (ether), Ethanol (alcohol), and Acetaldehyde (aldehyde) of similar molecular weights. Show Ethanol having the highest boiling point due to strong H-bonding, followed by Acetaldehyde and Dimethyl Ether (dipole-dipole), and Methane having the lowest (van der Waals).",
+              "what_to_explain": "See how alcohols have much higher boiling points? That's because of strong hydrogen bonds between molecules, like tiny ropes pulling them together, which requires more heat to break.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to show the stark difference in boiling points and introduce H-bonding.",
+              "easy_analogy": "Imagine trying to pull apart a group of friends holding hands tightly (H-bonding in alcohols) versus friends just standing near each other (alkanes). It takes much more effort to separate the ones holding hands!",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Methane",
+                    "value": -161.5
+                  },
+                  {
+                    "label": "Dimethyl Ether",
+                    "value": -24.8
+                  },
+                  {
+                    "label": "Acetaldehyde",
+                    "value": 20.2
+                  },
+                  {
+                    "label": "Ethanol",
+                    "value": 78.37
+                  }
+                ],
+                "range": [
+                  -200,
+                  100
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -288,7 +410,67 @@
             "Why is pyridine added during acetylation of alcohols/phenols with acetyl chloride?",
             "What reagent oxidises a primary alcohol selectively to an aldehyde without over-oxidation to carboxylic acid?"
           ],
-          "success_criteria": "Student writes ethanol dehydration mechanism, ranks substituted phenol acidities, and executes Kolbe's, Reimer–Tiemann, and aspirin reactions."
+          "success_criteria": "Student writes ethanol dehydration mechanism, ranks substituted phenol acidities, and executes Kolbe's, Reimer–Tiemann, and aspirin reactions.",
+          "easy_intuition": {
+            "everyday_hook": "Think about how a strong acid like lemon juice (phenol) can react differently than plain water (alcohol). Phenol's acidity is boosted by its stable ring structure, making it more eager to donate a proton, like a shopkeeper giving change readily.",
+            "simple_rule_of_thumb": "Phenols are more acidic than alcohols because their negative charge after losing H⁺ is spread out on the benzene ring, making them more stable.",
+            "board_flow": "Step 1 Visual (Lemon vs Water) -> Step 2 Core Rule (Phenoxide resonance stability) -> Step 3 Example Check (Why is p-nitrophenol even more acidic?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Acidity order: phenols > H₂O > 1° alcohols > 2° alcohols > 3° alcohols; EWG (−NO₂) enhances and EDG (−CH₃) lowers phenol acidity",
+              "diagram_title": "Acidity Comparison: Phenols vs Alcohols",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "| Compound Class | pK_a Value | Reason |\n|---|---|---|\n| Phenol | ~10.0 | Resonance stabilization of phenoxide ion |\n| Water | ~15.7 | Moderate polarity, some H-bonding |\n| 1° Alcohol | ~16-18 | Alkyl group is slightly electron-donating |\n| 2° Alcohol | ~17-18 | More electron-donating alkyl groups |\n| 3° Alcohol | ~18-19 | Most electron-donating alkyl groups |\n| p-Nitrophenol | ~7.1 | Strong EWG (-NO₂) stabilizes phenoxide ion |\n| p-Cresol (p-CH₃-phenol) | ~10.2 | Weak EDG (-CH₃) slightly destabilizes phenoxide ion |",
+              "what_to_explain": "Notice the trend: phenols are much more acidic than alcohols. Electron-withdrawing groups like -NO₂ make phenols even stronger acids by stabilizing the negative charge, while electron-donating groups like -CH₃ weaken them.",
+              "timing_and_cue": "Step 1 (Comparison): Present this table after introducing alcohol and phenol structures to highlight their key chemical difference.",
+              "easy_analogy": "Acidity is like how easily a person gives away their money. Phenols are like someone who readily gives change because they know they'll get it back easily (resonance). Adding a 'debt collector' group (-NO₂) makes them give money even faster!"
+            },
+            {
+              "concept_title": "Esterification (acid/anhydride/acid chloride) including salicylic acid + (CH₃CO)₂O → aspirin (acetylsalicylic acid)",
+              "diagram_title": "Making Aspirin: Esterification of Salicylic Acid",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Reaction pathway diagram",
+              "what_to_make": "flowchart TD\nA[\"Salicylic Acid (Phenol + Carboxylic Acid)\"] --> B{\"React with Acetic Anhydride ((CH₃CO)₂O)\"}\nB --> C[\"Aspirin (Acetylsalicylic Acid)\"]\nC --> D[\"Acetic Acid (Byproduct)\"]",
+              "what_to_explain": "Here's how we make aspirin! Salicylic acid has both a phenol and a carboxylic acid group. Acetic anhydride selectively acetylates the phenolic -OH group to form aspirin.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this reaction as a prime example of phenol's reactivity and a famous drug synthesis.",
+              "easy_analogy": "Making aspirin is like adding a special flavouring (acetyl group) to a fruit salad (salicylic acid) using a special spice mix (acetic anhydride).",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "C–O cleavage: Lucas test (3° > 2° > 1°), dehydration of ethanol to ethene (conc. H₂SO₄, 443 K; 3-step mechanism), oxidation (PCC → aldehyde, KMnO₄ → acid, Cu/573 K)",
+              "diagram_title": "Alcohol Reactivity: C-O Bond Cleavage",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Schematic of reaction mechanisms",
+              "what_to_make": "Illustrate the Lucas test and dehydration mechanism. For Lucas test: Show three test tubes with 1°, 2°, 3° alcohols reacting with Lucas reagent (anhydrous ZnCl₂ in conc. HCl). Indicate rapid cloudiness for 3°, slower for 2°, and none for 1° at room temp. For dehydration: Show a step-by-step mechanism for ethanol to ethene using H₂SO₄ at 443K: (1) Protonation of -OH, (2) Loss of H₂O to form ethyl carbocation, (3) Deprotonation of adjacent carbon to form C=C bond.",
+              "what_to_explain": "The Lucas test quickly tells us alcohol type by carbocation stability: 3° form fastest. Dehydration involves protonation, carbocation formation, and then elimination of a proton to create the double bond.",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to introduce the concept of C-O bond cleavage and its diagnostic/synthetic uses.",
+              "easy_analogy": "Lucas test is like a 'quick check' for alcohol types: 3° alcohols are impatient and react immediately, 2° are a bit slower, and 1° are very patient. Dehydration is like removing a 'water molecule' from the alcohol to make it more energetic (double bond).",
+              "search_image_query": "lucas test alcohol reaction mechanism"
+            },
+            {
+              "concept_title": "Electrophilic substitution of phenol: dil. HNO₃ (o/p-nitrophenol, separated by steam distillation) vs conc. HNO₃ (picric acid); Br₂/CS₂ vs Br₂/H₂O",
+              "diagram_title": "Phenol's Electrophilic Aromatic Substitution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart comparing reaction conditions",
+              "what_to_make": "flowchart TD\nA[\"Phenol\"] --> B{\"Reaction with Br₂/H₂O\"}\nB --> C[\"2,4,6-Tribromophenol (White ppt)\"]\nA --> D{\"Reaction with Br₂/CS₂ (cold)\"}\nD --> E[\"p-Bromophenol (Major product)\"]\nA --> F{\"Reaction with dil. HNO₃\"}\nF --> G[\"o/p-Nitrophenol mixture (steam distilled)\"]\nA --> H{\"Reaction with conc. HNO₃\"}\nH --> I[\"Picric Acid (2,4,6-Trinitrophenol)\"]",
+              "what_to_explain": "Phenol is highly reactive towards electrophilic substitution due to the activating -OH group. Mild conditions like Br₂/H₂O give tribromination, while specific conditions like Br₂/CS₂ or dil. HNO₃ yield specific isomers.",
+              "timing_and_cue": "Step 1 (Visual Hook): Show this flowchart to highlight how reaction conditions drastically alter phenol's substitution products.",
+              "easy_analogy": "Phenol is like a very popular person at a party (highly activated ring). Adding a little bit of attention (mild reagent) makes everyone crowd around (tribromination), but specific invitations (controlled conditions) can get specific friends to come (mono/di-substitution).",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Named phenol reactions: Kolbe's (salicylic acid), Reimer–Tiemann (salicylaldehyde), Zn dust (benzene), Na₂Cr₂O₇/H₂SO₄ (benzoquinone); wood spirit (CH₃OH) and fermentation/denaturation of C₂H₅OH",
+              "diagram_title": "Key Named Reactions of Phenol",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table of Named Reactions",
+              "what_to_make": "| Reaction Name | Reactants | Product | Key Conditions |\n|---|---|---|---|\n| Kolbe's Reaction | Phenol + NaOH + CO₂ | Salicylic Acid | High Temp & Pressure |\n| Reimer-Tiemann | Phenol + CHCl₃ + aq. NaOH | Salicylaldehyde | Heating |\n| Phenol + Zn dust | Phenol + Zn dust | Benzene | Heating |\n| Oxidation of Phenol | Phenol + Na₂Cr₂O₇/H₂SO₄ | Benzoquinone | Acidic medium |",
+              "what_to_explain": "These named reactions are crucial for synthesizing specific compounds from phenol. Kolbe's gives salicylic acid, Reimer-Tiemann gives salicylaldehyde, and heating with Zn dust removes the -OH group entirely to form benzene.",
+              "timing_and_cue": "Step 1 (Overview): Present this table to summarize the important named reactions of phenol.",
+              "easy_analogy": "These are like special 'recipes' for phenol: Kolbe's is like making a special spice (salicylic acid), Reimer-Tiemann is like adding a specific flavour (aldehyde), and Zn dust is like stripping it back to its basic form (benzene)."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -389,7 +571,106 @@
             "Why is the boiling point of ethoxyethane (307.6 K) much lower than that of its isomer butan-1-ol (390 K)?",
             "Predict the products when anisole reacts with (i) CH₃Cl ÷ anhyd. AlCl₃ and (ii) conc. HNO₃ ÷ conc. H₂SO₄."
           ],
-          "success_criteria": "Student designs valid Williamson syntheses, predicts HI cleavage products across SN1/SN2/aryl cases, and writes ethanol-to-ether and anisole reactions."
+          "success_criteria": "Student designs valid Williamson syntheses, predicts HI cleavage products across SN1/SN2/aryl cases, and writes ethanol-to-ether and anisole reactions.",
+          "easy_intuition": {
+            "everyday_hook": "Think about making tea: adding milk and sugar (Williamson synthesis) to make a sweet chai versus boiling water vigorously to get steam (dehydration to alkene). Ethers are like the stable, less reactive middle ground, often formed by carefully combining things.",
+            "simple_rule_of_thumb": "Ethers are formed by gentle reactions (like Williamson synthesis) or controlled dehydration, and they are less reactive than alcohols, especially at the C-O bond.",
+            "board_flow": "Step 1 Visual (Tea making vs Boiling water) -> Step 2 Core Rule (Ether formation is controlled, less reactive) -> Step 3 Example Check (Why does Williamson synthesis need specific reactants?)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Dehydration of ethanol at 413 K (excess ethanol + H₂SO₄) → ethoxyethane via SN2 mechanism (vs 443 K → ethene)",
+              "diagram_title": "Ether Synthesis: Controlled Dehydration",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Mechanism flowchart",
+              "what_to_make": "flowchart TD\nA[\"Excess Ethanol (C₂H₅OH)\"] --> B{\"Conc. H₂SO₄, 413 K\"}\nB --> C[\"Ethoxyethane (C₂H₅OC₂H₅)\"]\nC --> D[\"SN2 Mechanism: Ethanol attacks protonated ethanol\"]\nD --> E[\"Forms Ether Linkage\"]\nF[\"Ethanol (Less excess)\"] --> G{\"Conc. H₂SO₄, 443 K\"}\nG --> H[\"Ethene (C₂H₄)\"]\nH --> I[\"Elimination Mechanism: Forms alkene\"]",
+              "what_to_explain": "At a lower temperature (413 K) with excess ethanol, sulfuric acid promotes an SN2 reaction where one ethanol molecule attacks another protonated ethanol, forming an ether. At higher temperatures (443 K), elimination to form ethene dominates.",
+              "timing_and_cue": "Step 1 (Mechanism): Show this flowchart to contrast the conditions and mechanisms for ether vs. alkene formation from ethanol.",
+              "easy_analogy": "Making ether is like carefully simmering milk to make kheer (controlled heating, excess liquid). Making ethene is like boiling water vigorously to get steam (high heat, elimination).",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Williamson synthesis (R–X + R'–ONa → R–O–R'): R–X MUST be primary; 3° halide + alkoxide undergoes elimination to alkene",
+              "diagram_title": "Williamson Synthesis: Choosing Reactants Wisely",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart illustrating reaction conditions",
+              "what_to_make": "flowchart TD\nA[\"Primary Alkyl Halide (R-X)\"] --> B{\"React with Alkoxide (R'-ONa)\"}\nB --> C[\"Ether (R-O-R')\"]\nA --> D[\"Secondary Alkyl Halide (R-X)\"] --> B --> C (Possible Elimination)\nE[\"Tertiary Alkyl Halide (R-X)\"] --> B\nE --> F[\"Alkene (Elimination Product)\"]\nG[\"Primary Alkoxide (R'-ONa)\"] --> B",
+              "what_to_explain": "For Williamson synthesis, always use a primary alkyl halide (R-X) and an alkoxide (R'-ONa). If you use a tertiary halide, elimination to form an alkene will be the main reaction, not ether formation.",
+              "timing_and_cue": "Step 1 (Rule Highlight): Render this flowchart to emphasize the critical rule for successful Williamson ether synthesis.",
+              "easy_analogy": "Williamson synthesis is like a careful handshake: a small, agile person (primary halide) shaking hands with a strong partner (alkoxide) makes a stable bond (ether). If the first person is large and clumsy (tertiary halide), they're more likely to knock things over (elimination).",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Cleavage of C–O bond by HX (reactivity HI > HBr > HCl): SN2 gives smaller R–I when both groups are 1°/2°; SN1 gives 3°/benzylic R–I when one group is 3°/benzylic",
+              "diagram_title": "Ether Cleavage by HX: SN1 vs SN2 Selectivity",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "Conceptual graph of reaction pathways",
+              "what_to_make": "This graph will illustrate two distinct reaction pathways for ether cleavage by HX. Pathway 1 (SN1) will show a higher activation energy for the initial carbocation formation, leading to the cleavage of the more substituted or benzylic C-O bond first. Pathway 2 (SN2) will show a concerted, lower-energy pathway, where the halide attacks the less hindered carbon, leading to cleavage of the smaller alkyl group as the halide. Label the axes as 'Reaction Progress' and 'Energy'.",
+              "what_to_explain": "When cleaving ethers with HX, the reaction can be SN1 or SN2. SN1 favors forming a carbocation, so it cleaves the 3° or benzylic side first. SN2 attacks the less hindered side, typically yielding the smaller alkyl halide.",
+              "timing_and_cue": "Step 1 (Mechanism Contrast): Render to visually compare the SN1 and SN2 pathways for ether cleavage.",
+              "easy_analogy": "Cleaving an ether is like breaking a chain. If the chain has a weak link (3°/benzylic carbon), it breaks there easily (SN1). If all links are strong, you break off the smallest piece (SN2).",
+              "mafs_graph_config": {
+                "formulas": [
+                  {
+                    "expr": "0.6*x",
+                    "label": "SN1 Pathway (Carbocation)"
+                  },
+                  {
+                    "expr": "0.4*x + 1",
+                    "label": "SN2 Pathway (Concerted)"
+                  }
+                ],
+                "range": [
+                  0,
+                  5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      2,
+                      1.2
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      2,
+                      1.8
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Cleavage of alkyl aryl ethers (anisole + HI → phenol + CH₃I exclusively; sp² Ar–O bond resists cleavage)",
+              "diagram_title": "Selective Cleavage of Alkyl Aryl Ethers",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart showing selective cleavage",
+              "what_to_make": "flowchart TD\nA[\"Anisole (C₆H₅OCH₃)\"] --> B{\"Reaction with HI\"}\nB --> C[\"Phenol (C₆H₅OH)\"]\nB --> D[\"Methyl Iodide (CH₃I)\"]\nE[\"Alkyl Aryl Ether (R-O-Ar)\"] --> F{\"Reaction with HI\"}\nF --> G[\"Phenol (ArOH)\"]\nF --> H[\"Alkyl Iodide (R-I)\"]",
+              "what_to_explain": "When cleaving alkyl aryl ethers like anisole with HX, the bond between the alkyl group and oxygen breaks (SN2), while the stronger aryl-oxygen bond remains intact, yielding phenol and the alkyl halide.",
+              "timing_and_cue": "Step 1 (Selectivity): Show this to highlight the specific outcome of cleaving alkyl aryl ethers.",
+              "easy_analogy": "Breaking an alkyl aryl ether is like trying to break a necklace where one part is a strong metal chain (aryl-O) and the other is a delicate thread (alkyl-O). The thread breaks first, leaving the metal chain intact.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Electrophilic substitution of anisole (−OCH₃ is activating, o/p-directing): Br₂/CH₃COOH (no FeBr₃, 90% p-bromoanisole), Friedel–Crafts alkylation/acylation, nitration",
+              "diagram_title": "Electrophilic Substitution on Anisole",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "Flowchart of substitution reactions",
+              "what_to_make": "flowchart TD\nA[\"Anisole (C₆H₅OCH₃)\"] --> B{\"Bromination (Br₂/CH₃COOH)\"}\nB --> C[\"p-Bromoanisole (Major)\"]\nB --> D[\"o-Bromoanisole (Minor)\"]\nA --> E{\"Nitration (HNO₃/H₂SO₄)\"}\nE --> F[\"p-Nitroanisole (Major)\"]\nE --> G[\"o-Nitroanisole (Minor)\"]\nA --> H{\"Friedel-Crafts Alkylation/Acylation\"}\nH --> I[\"Alkylated/Acylated Anisole (o/p mixture)\"]",
+              "what_to_explain": "The methoxy group (−OCH₃) in anisole is activating and o,p-directing. This means electrophilic substitution occurs readily at the ortho and para positions, with the para product usually being major due to less steric hindrance.",
+              "timing_and_cue": "Step 1 (Directing Effects): Use this flowchart to show how the -OCH₃ group influences substitution patterns.",
+              "easy_analogy": "Anisole is like a house with a welcoming porch light (−OCH₃). People (electrophiles) are attracted to the front door (para) and side windows (ortho), but rarely go to the back (meta).",
+              "mermaid_kind": "flowchart TD"
+            }
+          ]
         }
       ]
     }

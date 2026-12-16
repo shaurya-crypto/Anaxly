@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { buildNotificationsFeed } from '@/lib/notifications/buildNotificationsFeed'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
+import { notificationsCacheStore } from '@/lib/cache/dataCache'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,10 +28,14 @@ export async function GET(req: Request) {
     })
     if (limited) return limited
 
-    const payload = await buildNotificationsFeed({
-      id: user.id,
-      email: user.email,
-    })
+    const payload = await notificationsCacheStore.getOrSet(
+      `notifications_${user.id}`,
+      () =>
+        buildNotificationsFeed({
+          id: user.id,
+          email: user.email,
+        })
+    )
 
     return NextResponse.json(payload, {
       headers: { 'Cache-Control': 'no-store' },

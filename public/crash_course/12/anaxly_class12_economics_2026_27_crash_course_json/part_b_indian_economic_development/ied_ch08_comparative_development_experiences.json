@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Final-Term",
-      "chapter_number": 8,
+      "chapter_number": 14,
       "chapter_title": "Comparative Development Experiences of India and Its Neighbours",
       "session_count": 4,
       "ncert_pdf_filename": "keec108.pdf",
@@ -71,7 +71,8 @@
               "0.5m sex-ratio imbalance"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Comparative Development Experiences))\n    Developmental Paths\n      Regional Groupings\n      Early Planning\n      China Pre-1978\n      China 1978 Reforms\n      Pakistan Policy Arc\n    Demographic Indicators\n      Population Size and Growth\n      Population Density\n      Sex Ratio and Son Preference\n      Fertility and Urbanisation\n    GDP and Sectoral Development\n      PPP GDP Size\n      Cultivable Land Constraint\n      Sectoral GVA and Workforce\n      Structural Transformation\n    Human and Liberty Development\n      HDI and 11 Social Indicators\n      Liberty Indicators\n      Roots of China Lead\n      Causes of Pakistan Slowdown"
       },
       "modules": [
         {
@@ -152,7 +153,54 @@
             "Outline the major phases of Pakistan's economic policy from the late 1950s through 1988.",
             "What was the Great Proletarian Cultural Revolution (1966–76)?"
           ],
-          "success_criteria": "Student contrasts the exact planning and reform timelines of India, China, and Pakistan and explains GLF, communes, TVEs, dual pricing, and SEZs."
+          "success_criteria": "Student contrasts the exact planning and reform timelines of India, China, and Pakistan and explains GLF, communes, TVEs, dual pricing, and SEZs.",
+          "easy_intuition": {
+            "everyday_hook": "Think of three kirana shop owners in the same neighborhood starting their businesses at the same time: one strictly follows a family dictatorial rule (China), one relies heavily on government rationing and occasional borrowed capital (Pakistan), and one builds a chaotic democratic partnership (India). Over decades, their financial health diverges dramatically based on how quickly they opened up to foreign suppliers and foreign investment.",
+            "simple_rule_of_thumb": "Different governance models and reform timelines dictate whether economic growth becomes self-sustained or relies on external crutches.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Regional Groupings & Similarities in Early Five Year Planning (1951, 1953, 1956)",
+              "diagram_title": "Post-Independence Planning Timelines",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Early Five-Year Planning Milestones\n  1947 : India and Pakistan Independence\n  1949 : People's Republic of China Founded\n  1951 : India First FYP\n  1953 : China First FYP\n  1956 : Pakistan First FYP",
+              "what_to_explain": "Notice how all three nations launched planned development nearly simultaneously within a single decade despite different political systems. Can you spot which country initiated its first five-year plan first...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like three athletes starting a marathon within seconds of each other, but taking completely different training routes."
+            },
+            {
+              "concept_title": "China Pre-1978: One-Party State, GLF (1958, 26,000 Communes), Cultural Revolution (1966–76)",
+              "diagram_title": "China Command Economy Phases",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> OnePartyState\n  OnePartyState --> GreatLeapForward : 1958 Backyard Furnaces and 26000 Communes\n  GreatLeapForward --> EconomicSetback : Drought and ~30M Deaths\n  EconomicSetback --> CulturalRevolution : 1966-1976 Ideological Purges\n  CulturalRevolution --> PhasedReforms1978 : Need for Pragmatic Pivot\n  PhasedReforms1978 --> [*]",
+              "what_to_explain": "Observe the heavy state control and radical experiments like the Great Leap Forward that led to massive setbacks before reaching the 1978 reform crossroads. Why did the command structure ultimately fail to sustain basic human needs during this era...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a rigid school principal forcing all students to build bicycles in the chemistry lab instead of studying textbooks."
+            },
+            {
+              "concept_title": "China 1978 Phased Reforms: Household Plots, TVEs, SOE Competition, Dual Pricing, SEZs",
+              "diagram_title": "China 1978 Open Door Policy Pillars",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((China 1978 Reforms))\n    Agriculture\n      Household Land Plots\n    Rural Enterprises\n      Township and Village Enterprises (TVEs)\n    Industry\n      SOE Competition\n      Dual Pricing System\n    Global Integration\n      Special Economic Zones (SEZs)",
+              "what_to_explain": "Look at how China decentralized control by splitting land into household plots and setting up Special Economic Zones to attract global trade. How did allowing township and village enterprises boost rural incomes so rapidly...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a strict household finally letting older kids earn pocket money by setting up small stalls outside the main gate."
+            },
+            {
+              "concept_title": "Pakistan's Policy Arc: Import Substitution, Green Revolution, 1970s Nationalisation, 1980s Denationalisation & 1988 Reforms",
+              "diagram_title": "Pakistan Economic Policy Evolution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n  title Pakistan Policy Evolution\n  1950s-60s : Import Substitution and Green Revolution\n  1970s : Capital Goods Nationalisation\n  1980s : Denationalisation and Western Aid\n  1988 : IMF-supported Structural Reforms",
+              "what_to_explain": "Trace Pakistan's pendulum swings between state nationalization in the 1970s and market denationalization aided by remittances in the 1980s. What external shock forced Pakistan to seek IMF structural reforms in 1988...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a driver constantly switching between accelerator and brake on a hilly road, depending on whether friends are pushing the car."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -213,18 +261,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      36
-                    ],
-                    [
-                      2,
-                      65
-                    ],
-                    [
-                      3,
-                      38
-                    ]
+                    {
+                      "x": 1,
+                      "y": 36,
+                      "label": "(1, 36)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 65,
+                      "label": "(2, 65)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 38,
+                      "label": "(3, 38)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -256,7 +307,102 @@
             "Why do all three countries exhibit sex ratios well below 1,000 females per 1,000 males?",
             "How does Pakistan's urbanisation (38%) compare with India's (36%) and China's (65%)?"
           ],
-          "success_criteria": "Student cites updated 2021–23 Table 8.1 benchmarks accurately and evaluates the multi-decade consequences of China's one-child norm."
+          "success_criteria": "Student cites updated 2021–23 Table 8.1 benchmarks accurately and evaluates the multi-decade consequences of China's one-child norm.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine comparing three housing societies in Mumbai: one sprawling complex with rapid new family additions (Pakistan), one massive complex with strict single-child rules leading to greying senior citizens (China), and one steady middle-ground society (India). Population growth rates dictate whether a nation has an energetic workforce or a burden of dependents.",
+            "simple_rule_of_thumb": "Population size alone does not matter; demographic velocity, density, and age composition determine economic pressure.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Population Size & Growth: India (1,428M, 0.81%), China (1,411M, −0.10%), Pakistan (240M, 1.96%)",
+              "diagram_title": "Demographic Growth Comparison",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing population growth rates",
+              "what_to_explain": "Observe how Pakistan holds the highest population growth rate of 1.96% while China's growth has turned slightly negative. Can you see why Pakistan's smaller total population still expands at more than double India's pace...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like three families adding members at vastly different speeds around the dining table.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "Pakistan",
+                    "value": 1.96
+                  },
+                  {
+                    "label": "India",
+                    "value": 0.81
+                  },
+                  {
+                    "label": "China",
+                    "value": -0.1
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  -1,
+                  3
+                ]
+              }
+            },
+            {
+              "concept_title": "Population Density (India 473 highest vs China 150 lowest)",
+              "diagram_title": "Population Density Across Nations",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing population density per square kilometer",
+              "what_to_explain": "Look at India's staggering density of 473 people per square kilometer compared to China's 150. Why does China have a much lower density despite having a comparable total population size...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like comparing how crowded a local Mumbai local train compartment is versus a spacious suburban bus.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "India",
+                    "value": 473
+                  },
+                  {
+                    "label": "Pakistan",
+                    "value": 300
+                  },
+                  {
+                    "label": "China",
+                    "value": 150
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  500
+                ]
+              }
+            },
+            {
+              "concept_title": "Sex Ratio & Son Preference Across All Three Nations",
+              "diagram_title": "Sex Ratio Imbalances",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Sex Ratio Imbalance))\n    Cultural Factors\n      Deep Rooted Son Preference\n      Patriarchal Norms\n    Technological Factors\n      Misuse of Prenatal Diagnostic Tests\n    Consequences\n      Skewed Child Sex Ratio\n      Long-term Societal Challenges",
+              "what_to_explain": "Notice how patriarchal norms and son preference create skewed sex ratios across all three South and East Asian nations. What social repercussions emerge when the number of young males significantly exceeds females...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like an unbalanced cricket team selection where certain crucial positions are consistently overlooked."
+            },
+            {
+              "concept_title": "Fertility Rate, Urbanisation (China 65% vs India 36%) & One-Child Norm Implications",
+              "diagram_title": "Urbanisation and Fertility Dynamics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Urbanisation vs Fertility Rate\n  x-axis Low Urbanisation --> High Urbanisation\n  y-axis Low Fertility --> High Fertility\n  quadrant-1 High Urban / High Fertility\n  quadrant-2 Low Urban / High Fertility\n  quadrant-3 Low Urban / Low Fertility\n  quadrant-4 High Urban / Low Fertility\n  Pakistan: [0.3, 0.8]\n  India: [0.36, 0.5]\n  China: [0.65, 0.2]",
+              "what_to_explain": "Examine how China's high urbanisation rate of 65% pairs with extremely low fertility due to past one-child policies, creating an aging workforce. How does Pakistan's lower urbanisation rate correlate with its higher fertility rate...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like people living in multi-storey city apartments having fewer children than those in large joint family farmhouses."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -312,42 +458,51 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      5.7
-                    ],
-                    [
-                      2,
-                      7.3
-                    ],
-                    [
-                      3,
-                      6.5
-                    ],
-                    [
-                      1,
-                      10.3
-                    ],
-                    [
-                      2,
-                      6.8
-                    ],
-                    [
-                      3,
-                      5.0
-                    ],
-                    [
-                      1,
-                      6.3
-                    ],
-                    [
-                      2,
-                      5.3
-                    ],
-                    [
-                      3,
-                      3.1
-                    ]
+                    {
+                      "x": 1,
+                      "y": 5.7,
+                      "label": "(1, 5.7)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 7.3,
+                      "label": "(2, 7.3)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 6.5,
+                      "label": "(3, 6.5)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 10.3,
+                      "label": "(1, 10.3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 6.8,
+                      "label": "(2, 6.8)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 5,
+                      "label": "(3, 5)"
+                    },
+                    {
+                      "x": 1,
+                      "y": 6.3,
+                      "label": "(1, 6.3)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 5.3,
+                      "label": "(2, 5.3)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 3.1,
+                      "label": "(3, 3.1)"
+                    }
                   ],
                   "segments": [
                     [
@@ -372,7 +527,7 @@
                       2,
                       6.8,
                       3,
-                      5.0
+                      5
                     ],
                     [
                       1,
@@ -400,7 +555,119 @@
             "Using Table 8.4, which sector drove India's output growth during 2014–18 vs Pakistan's deceleration across all three sectors?",
             "How did India's bilateral trade with China (2024–25: exports ₹1,20,617 cr vs imports ₹9,59,666 cr) evolve in the textbook activity table?"
           ],
-          "success_criteria": "Student compares PPP GDP, growth trends (Table 8.2), and sectoral GVA/workforce patterns (Table 8.3) accurately across all three neighbours."
+          "success_criteria": "Student compares PPP GDP, growth trends (Table 8.2), and sectoral GVA/workforce patterns (Table 8.3) accurately across all three neighbours.",
+          "easy_intuition": {
+            "everyday_hook": "Think of three manufacturing and service hubs: China is a massive factory churning out goods for the entire global market, while India and Pakistan skipped straight from farming wheat in fields to running IT help desks and call centers without building heavy industrial workshops first.",
+            "simple_rule_of_thumb": "Classical structural transformation moves labor from agriculture to industry then services; bypassing industry creates employment bottlenecks.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "PPP GDP Size & Annual Growth Trajectory (Table 8.2: 1980–90, 2015–17, 2024)",
+              "diagram_title": "GDP Size and Growth Trajectory",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Line graph showing comparative GDP size and growth velocity across decades",
+              "what_to_explain": "Analyze the upward trajectory of China's GDP dwarfing India and Pakistan over the decades through sustained double-digit historical growth. Why did China's growth rate moderate in recent years compared to its explosive 1980s pace...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like comparing the sales turnover of a mega supermarket chain with local corner stationery shops.",
+              "mafs_graph_config": {
+                "domain": [
+                  1980,
+                  2025
+                ],
+                "range": [
+                  0,
+                  35
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      1980,
+                      1
+                    ],
+                    "label": "Pakistan",
+                    "to": [
+                      2024,
+                      1.5
+                    ]
+                  },
+                  {
+                    "from": [
+                      1980,
+                      2
+                    ],
+                    "label": "India",
+                    "to": [
+                      2024,
+                      15
+                    ]
+                  },
+                  {
+                    "from": [
+                      1980,
+                      3
+                    ],
+                    "label": "China",
+                    "to": [
+                      2024,
+                      35
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Cultivable Land Constraint in China (10% of Land; 40% of India's Cultivable Area)",
+              "diagram_title": "Cultivable Land Availability",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing total cultivable land share",
+              "what_to_explain": "Observe how China feeds its massive population with only 10% of its total land area, which is roughly 40% of India's cultivable land. How did China overcome severe geographical land constraints to ensure food security...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like two families trying to grow vegetables, but one has only a tiny balcony garden while the other has a large backyard.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "India Cultivable Share",
+                    "value": 100
+                  },
+                  {
+                    "label": "China Cultivable Share",
+                    "value": 40
+                  }
+                ],
+                "domain": [
+                  0,
+                  3
+                ],
+                "range": [
+                  0,
+                  120
+                ]
+              }
+            },
+            {
+              "concept_title": "Sectoral GVA vs Workforce Shares (Table 8.3, 2022)",
+              "diagram_title": "Sectoral GVA and Workforce Mismatch",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Table comparing Sector, India Workforce %, India GVA %, China Workforce %, China GVA %\nAgriculture | 43% | 18% | 23% | 8%\nIndustry | 25% | 30% | 28% | 40%\nServices | 32% | 52% | 49% | 52%",
+              "what_to_explain": "Examine the mismatch where 43% of India's workforce produces only 18% of GVA in agriculture, whereas China's agricultural workforce is much leaner at 23%. What does this structural disparity tell us about productivity differences in farming...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like having too many cooks crowded around a single small stove in a restaurant kitchen."
+            },
+            {
+              "concept_title": "Classical Agri → Industry → Services Path (China) vs Direct Agri → Services Leap (India & Pakistan)",
+              "diagram_title": "Structural Transformation Pathways",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_illustration",
+              "what_to_make": "Rich vector illustration showing two distinct economic pathways. Top path (China): Agriculture icon connected via solid blue arrow to a heavy Factory/Industry icon, connected to a Service icon. Bottom path (India & Pakistan): Agriculture icon connected via dashed orange arrow directly leaping over Industry to a Service laptop icon. Callout labels highlight 'Classical Manufacturing Foundation' versus 'Direct Services Leap', with colored arrows and percentage badges.",
+              "what_to_explain": "Notice how China followed the textbook path through heavy manufacturing before services, while India jumped straight from farms to IT services. Why is a strong industrial base considered safer for absorbing surplus low-skilled labor than services...?",
+              "timing_and_cue": "Step 3 (Example Check): Review pathway differences before concluding",
+              "easy_analogy": "Like building a strong multi-story building foundation (industry) versus trying to build upper floors on stilts."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -456,18 +723,21 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      0.685
-                    ],
-                    [
-                      2,
-                      0.797
-                    ],
-                    [
-                      3,
-                      0.544
-                    ]
+                    {
+                      "x": 1,
+                      "y": 0.685,
+                      "label": "(1, 0.685)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 0.797,
+                      "label": "(2, 0.797)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 0.544,
+                      "label": "(3, 0.544)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -499,7 +769,78 @@
             "How does China's retention of collective land ownership support rural social security compared to privatisation in India and Pakistan?",
             "Group the nine Exercise Q.13 features cleanly under India, China, and Pakistan."
           ],
-          "success_criteria": "Student compares India, China, and Pakistan using updated Table 8.5 data, defines Liberty Indicators, and explains the root causes behind China's surge and Pakistan's slowdown."
+          "success_criteria": "Student compares India, China, and Pakistan using updated Table 8.5 data, defines Liberty Indicators, and explains the root causes behind China's surge and Pakistan's slowdown.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine checking three report cards: one student scores top marks in health, nutrition, and academics (China), one scores moderately well but struggles with attendance (India), and one repeatedly fails health and sanitation tests despite borrowing notes (Pakistan). Human development is the true ultimate test of an economy.",
+            "simple_rule_of_thumb": "High income without social human development creates fragile and unequal societies.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "HDI & 11 Social/Income Indicators (Table 8.5: China 0.797 > India 0.685 > Pakistan 0.544)",
+              "diagram_title": "Human Development Index Ranking",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart comparing HDI scores across China, India, and Pakistan",
+              "what_to_explain": "Observe how China leads comfortably with an HDI score of 0.797, followed by India at 0.685 and Pakistan at 0.544. Which specific health and education indicators pull Pakistan behind in this composite ranking...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like an overall school grade card combining sports, academics, art, and discipline.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "China",
+                    "value": 0.797
+                  },
+                  {
+                    "label": "India",
+                    "value": 0.685
+                  },
+                  {
+                    "label": "Pakistan",
+                    "value": 0.544
+                  }
+                ],
+                "domain": [
+                  0,
+                  4
+                ],
+                "range": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "concept_title": "Liberty Indicators & Incompleteness of HDI Alone",
+              "diagram_title": "Liberty and Human Development",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Development Scope))\n    Standard HDI\n      Life Expectancy\n      Education Access\n      Per Capita Income\n    Liberty Indicators\n      Political Freedom\n      Constitutional Rights\n      Voice and Accountability\n    Comprehensive Appraisal\n      Material Well-being + Human Freedom",
+              "what_to_explain": "Look at how standard HDI measures material progress but misses political freedoms and civil liberties. Why are liberty indicators essential to evaluate a citizen's true quality of life alongside economic metrics...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like having a luxurious house with all amenities but being locked inside without permission to step out."
+            },
+            {
+              "concept_title": "Roots of China's HDI Lead (Pre-1978 Rural Health, Education, Land Reforms & Communes)",
+              "diagram_title": "Roots of China Social Foundation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> Pre1978Communes\n  Pre1978Communes --> BasicHealthSetup : Barefoot Doctors and Primary Clinics\n  BasicHealthSetup --> MassEducation : Universal Literacy Initiatives\n  MassEducation --> StrongSocialFoundation : High HDI Baseline Before Economic Reforms\n  StrongSocialFoundation --> [*]",
+              "what_to_explain": "Trace how China built a robust social health and education foundation through rural communes and barefoot doctors long before launching market reforms in 1978. How did this pre-existing social capital help China absorb economic reforms faster...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like preparing the soil with rich manure and water before planting expensive crop seeds."
+            },
+            {
+              "concept_title": "Causes of Pakistan's Slow Growth & Re-emergence of Poverty",
+              "diagram_title": "Causes of Pakistan Economic Slowdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Pakistan Slowdown))\n    Political Instability\n      Frequent Regime Changes\n      Governance Deficits\n    Macroeconomic Imbalances\n      Fiscal and Current Account Deficits\n      Dependence on Foreign Debt\n    External Shocks\n      Agricultural Volatility\n      Geopolitical Conflicts\n    Social Impact\n      Re-emergence of Poverty",
+              "what_to_explain": "Examine how political instability, heavy reliance on foreign loans, and agricultural volatility triggered the re-emergence of poverty in Pakistan. What lessons does Pakistan's economic trajectory offer regarding sustainable fiscal management...?",
+              "timing_and_cue": "Step 3 (Example Check): Review key takeaways before chapter conclusion",
+              "easy_analogy": "Like running a household on borrowed credit cards without a stable monthly salary."
+            }
+          ]
         }
       ]
     }

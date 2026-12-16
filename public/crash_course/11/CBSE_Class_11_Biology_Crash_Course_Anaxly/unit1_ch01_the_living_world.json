@@ -1,0 +1,322 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Mid-Term",
+      "chapter_number": 1,
+      "chapter_title": "The Living World",
+      "session_count": 2,
+      "ncert_pdf_filename": "kebo101.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-01-04",
+          "2027-01-05"
+        ],
+        "board_weightage_marks": 4,
+        "high_yield_tags": [
+          "Binomial Nomenclature Rules (ICBN & ICZN)",
+          "Taxonomy vs Systematics",
+          "Seven Obligate Taxonomic Categories",
+          "Taxonomic Hierarchy of Man, Housefly, Mango & Wheat"
+        ],
+        "summary_60s": [
+          "Biodiversity refers to the number and types of organisms present on Earth (~1.7–1.8 million species known and described).",
+          "Binomial nomenclature (Carolus Linnaeus) assigns every organism a two-word Latinised scientific name: Genus (capitalised) + specific epithet (lowercase), italicised in print or underlined separately when handwritten (e.g., Mangifera indica Linn.).",
+          "Taxonomy encompasses characterisation, identification, classification, and nomenclature; Systematics goes further by incorporating evolutionary (phylogenetic) relationships among organisms (Systema Naturae).",
+          "Seven obligate taxonomic categories in ascending hierarchy: Species → Genus → Family → Order → Class → Phylum (Animals) or Division (Plants) → Kingdom.",
+          "As we move higher from Species to Kingdom, the number of common characteristics decreases while the difficulty of determining relationships at the same level increases."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Identify the correctly written scientific name of Mango according to binomial nomenclature rules: (a) Mangifera Indica (b) Mangifera indica (c) mangifera indica (d) Mangifera Indica Linn.",
+            "answer": "(b) Mangifera indica (Genus starts with a capital letter, specific epithet starts with a small letter, both italicised).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m selecting (b) Mangifera indica",
+              "0.5m Genus capitalised and specific epithet lowercase"
+            ]
+          },
+          {
+            "question": "Arrange the following taxonomic categories in ascending order: Order, Species, Kingdom, Genus, Family, Class, Phylum.",
+            "answer": "Species → Genus → Family → Order → Class → Phylum → Kingdom.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact 7-step ascending sequence"
+            ]
+          },
+          {
+            "question": "Assertion (A): As we go higher from species to kingdom, the number of common characteristics goes on decreasing. Reason (R): Lower the taxa, more are the characteristics that the members within the taxon share.",
+            "answer": "Both Assertion (A) and Reason (R) are True, and Reason (R) is the correct explanation of Assertion (A).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m both A and R True",
+              "0.5m R correctly explains A"
+            ]
+          },
+          {
+            "question": "Name the family and order to which Wheat (Triticum aestivum) belongs.",
+            "answer": "Family: Poaceae; Order: Poales.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m Family Poaceae",
+              "0.5m Order Poales"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((The Living World))\n    A(1.1 Diversity in Living World)\n      A1(Nomenclature, Taxonomy & Systematics)\n        A1a(Biodiversity)\n        A1b(Binomial Nomenclature)\n        A1c(Taxonomy vs Systematics)\n    B(1.2 Taxonomic Categories)\n      B1(Species to Kingdom Hierarchy)\n      B2(Table 1.1 Examples)\n        B2a(Man)\n        B2b(Housefly)\n        B2c(Mango)\n        B2d(Wheat)"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "1.1 Diversity in the Living World (Nomenclature, Taxonomy & Systematics)",
+          "description": "Standardising organism names globally prevents regional confusion through universal binomial nomenclature governed by ICBN and ICZN. Taxonomy organises organisms using observable traits, whereas systematics integrates evolutionary history into classification.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Biodiversity (~1.7–1.8 Million Described Species)",
+            "Identification, Nomenclature, ICBN & ICZN",
+            "Four Universal Rules of Binomial Nomenclature (Carolus Linnaeus)",
+            "Taxonomy vs Systematics (Systema Naturae)"
+          ],
+          "subtopics": [
+            "1.1 Diversity in the Living World",
+            "Binomial Nomenclature",
+            "Classification, Taxonomy and Systematics"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Binomial Nomenclature",
+              "definition": "The universal system of naming organisms introduced by Carolus Linnaeus in which each scientific name has two components: the Generic name and the specific epithet.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Systematics",
+              "definition": "The branch of biology dealing with diversity of organisms and their comparative and evolutionary relationships, derived from the Latin word ‘systema’ meaning systematic arrangement.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Capitalising the first letter of the specific epithet (writing ‘Mangifera Indica’ instead of ‘Mangifera indica’).",
+            "Drawing a single continuous underline beneath both words when handwriting—each word must be underlined separately.",
+            "Italicising the author citation ‘Linn.’—author abbreviation is written in Roman (non-italic) script."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Exercise 1 Q.1, Q.4 & Q.5",
+              "problem": "Q.1: Why are living organisms classified? Q.4: What do we learn from identification of individuals and populations? Q.5: Identify the correctly written scientific name of Mango between ‘Mangifera Indica’ and ‘Mangifera indica’ and state all four ICBN rules.",
+              "given": "Two candidate names for Mango; 1.7–1.8 million diverse species on Earth.",
+              "formula": "ICBN Binomial Nomenclature Rules (4 Mandatory Conventions)",
+              "substitution": "Rule 1: Latinised origin, printed in italics. Rule 2: First word = Genus, second word = specific epithet. Rule 3: Handwritten words underlined separately. Rule 4: Genus starts with capital letter, specific epithet starts with small letter.",
+              "calculation": "Step 1: Classification groups vast diversity into convenient categories based on easily observable characters. Step 2: Identification assigns correct place and scientific name so an organism is known by the exact same name worldwide. Step 3: ‘Mangifera indica’ obeys all four rules (capital M, lowercase i).",
+              "finalAnswer": "Correct name: Mangifera indica; classification enables systematic study of diversity, while identification links organisms to universal nomenclature.",
+              "unit": "Taxonomic rules",
+              "visual_cue": {
+                "preferred_tool": "draw_flowchart",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Flowchart: Characterisation → Identification → Classification → Binomial Nomenclature (ICBN / ICZN)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Why are scientific names derived from Latin regardless of their geographical origin?",
+            "Expand ICBN and ICZN and state their respective roles.",
+            "How does Systematics differ from Taxonomy?",
+            "What does ‘Linn.’ at the end of Mangifera indica Linn. signify?"
+          ],
+          "success_criteria": "Student applies all four binomial nomenclature rules and distinguishes identification, taxonomy, and systematics.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your school's attendance register. If every student had a unique, universally understood name, like 'Rahul Sharma, Class 11A', instead of just 'Rahul', it would be much easier to avoid confusion, right? Similarly, scientists need a standard way to name organisms worldwide.",
+            "simple_rule_of_thumb": "Every living thing gets a unique two-part scientific name, like a special ID card, to avoid mix-ups.",
+            "board_flow": "Step 1 Visual (Biodiversity) -> Step 2 Core Rule (Binomial Nomenclature) -> Step 3 Example Check (Scientific Names)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Biodiversity (~1.7–1.8 Million Described Species)",
+              "diagram_title": "Earth's Rich Tapestry of Life",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "SVG Illustration",
+              "what_to_make": "A vibrant, stylized illustration of Earth teeming with diverse life forms. Show distinct regions with representative flora and fauna: a coral reef with fish and corals, a rainforest with monkeys and colourful birds, a savanna with elephants and giraffes, and microscopic organisms depicted as swirling patterns. Use a color palette that emphasizes variety and vibrancy. Include callout labels for 'Insects', 'Plants', 'Fungi', 'Mammals', 'Fish', 'Microbes'.",
+              "what_to_explain": "Look at this amazing variety of life, from tiny microbes to giant whales! This vastness, around 1.7 to 1.8 million known species, is what we call biodiversity. Can you name one organism from each of these different groups?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like the countless different items you find in a big supermarket, from dal and rice to biscuits and soap."
+            },
+            {
+              "concept_title": "Identification, Nomenclature, ICBN & ICZN",
+              "diagram_title": "The Universal Naming System",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Organism Found\"] --> B(\"Identification: What is it?\")\nB --> C{\"Is it known?\"}\nC -- Yes --> D[\"Nomenclature: Assign Scientific Name\"]\nC -- No --> E[\"New Species Discovery\"]\nE --> D\nD --> F[\"Classification: Place in Hierarchy\"]\nG[\"ICBN/ICZN Rules\"]:::rule --> D\nclassDef rule fill:#f9f,stroke:#333,stroke-width:2px\nstyle G fill:#ccf,stroke:#333,stroke-width:2px",
+              "what_to_explain": "When we find a new organism, we first identify it, then give it a scientific name using rules from bodies like ICBN and ICZN, and finally classify it. What happens if we find an organism that no one has ever described before?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like getting a unique Aadhaar number for every Indian citizen, ensuring no two people have the same ID."
+            },
+            {
+              "concept_title": "Four Universal Rules of Binomial Nomenclature (Carolus Linnaeus)",
+              "diagram_title": "Binomial Nomenclature Rules",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Rule | Explanation | Example\n---|---|---\n1. Two-part name | Genus + Specific Epithet | *Mangifera indica*\n2. Latinised | Names derived from Latin or Greek | *Homo sapiens*\n3. Genus Capitalised | First word starts with a capital letter | *Panthera* leo\n4. Epithet Lowercase | Second word starts with a small letter | *indica*",
+              "what_to_explain": "These four rules, established by Linnaeus, ensure every organism's scientific name is unique and universally understood. Notice how 'Mangifera' is capitalized and 'indica' is lowercase. What would be the correct way to write the scientific name for lion if 'Panthera' is the genus and 'leo' is the species?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after explaining nomenclature",
+              "easy_analogy": "Like writing your full name: 'First Name' (Genus) 'Last Name' (Species), where the first name is always written first and capitalized."
+            },
+            {
+              "concept_title": "Taxonomy vs Systematics (Systema Naturae)",
+              "diagram_title": "Taxonomy and Systematics Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Taxonomy: Study of Organisms\"]\nA --> B(\"Characterisation\")\nA --> C(\"Identification\")\nA --> D(\"Classification\")\nA --> E(\"Nomenclature\")\nF[\"Systematics: Taxonomy + Evolutionary History\"]\nF --> A\nF --> G(\"Phylogenetic Relationships\")\nstyle F fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "Taxonomy focuses on classifying organisms based on their traits, while Systematics expands this by including their evolutionary history, as detailed in Linnaeus's 'Systema Naturae'. What crucial element does Systematics add to Taxonomy?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Taxonomy is like sorting your clothes by type (shirts, pants), while Systematics is like sorting them by when you bought them, showing which came first."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "1.2 Taxonomic Categories (Species to Kingdom & Table 1.1)",
+          "description": "Classification is a multi-step hierarchy where each rank represents a unit of classification called a taxon. Tracing four NCERT benchmark organisms—Man, Housefly, Mango, and Wheat—from Species up to Kingdom reinforces exact board-exam recall.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Taxon vs Taxonomic Category",
+            "Seven Obligate Categories: Species, Genus, Family, Order, Class, Phylum/Division, Kingdom",
+            "Shared Characteristics Trend Across Hierarchy",
+            "Complete Table 1.1 (Man, Housefly, Mango, Wheat)"
+          ],
+          "subtopics": [
+            "1.2.1 Species",
+            "1.2.2 Genus",
+            "1.2.3 Family",
+            "1.2.4 Order",
+            "1.2.5 Class",
+            "1.2.6 Phylum",
+            "1.2.7 Kingdom"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Taxon",
+              "definition": "A concrete biological group of real organisms assigned to any rank in the taxonomic hierarchy (e.g., Dogs, Mammals, Wheat).",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Species",
+              "definition": "A group of individual organisms with fundamental morphological similarities that can be distinguished from other closely related species.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Using ‘Phylum’ for plants instead of ‘Division’ (plants use Division such as Angiospermae, whereas animals use Phylum such as Chordata).",
+            "Confusing Family suffixes in plants (-aceae, e.g., Solanaceae, Poaceae) with Order suffixes (-ales, e.g., Polymoniales, Poales)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 9,
+              "exact_heading": "Exercise 1 Q.6, Q.7 & Q.10 (Table 1.1 Taxonomic Hierarchy)",
+              "problem": "Illustrate the complete 7-rank taxonomic hierarchy with NCERT Table 1.1 examples for one plant (Mango and Wheat) and one animal (Man and Housefly).",
+              "given": "NCERT Table 1.1 (p. 8) benchmark organisms.",
+              "formula": "Species → Genus → Family → Order → Class → Phylum/Division → Kingdom",
+              "substitution": "Man: Homo sapiens → Homo → Hominidae → Primata → Mammalia → Chordata → Animalia. Housefly: Musca domestica → Musca → Muscidae → Diptera → Insecta → Arthropoda → Animalia. Mango: Mangifera indica → Mangifera → Anacardiaceae → Sapindales → Dicotyledonae → Angiospermae → Plantae. Wheat: Triticum aestivum → Triticum → Poaceae → Poales → Monocotyledonae → Angiospermae → Plantae.",
+              "calculation": "Verify all 7 ranks for each organism and note that shared traits are highest at Species level and lowest at Kingdom level.",
+              "finalAnswer": "Complete 7-rank hierarchy tabulated for Man, Housefly, Mango, and Wheat.",
+              "unit": "Taxonomic ranks",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "NCERT Table 1.1 displaying Common Name, Biological Name, Genus, Family, Order, Class, Phylum/Division for Man, Housefly, Mango, and Wheat."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Name three species belonging to Genus Panthera and distinguish them from Genus Felis.",
+            "On what basis are families Solanaceae and Convolvulaceae placed together in Order Polymoniales?",
+            "Why is it harder to classify organisms at Kingdom level than at Genus level?",
+            "Which taxonomic category lies immediately between Family and Class?"
+          ],
+          "success_criteria": "Student reproduces Table 1.1 from memory and defines every rank from Species to Kingdom.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your school's grade system: Class 1, Class 2, ... up to Class 12. Each class is a broader category, and within Class 11, you have specific streams like Science or Commerce. This hierarchical grouping helps organize everyone. Similarly, organisms are grouped into nested categories.",
+            "simple_rule_of_thumb": "Living things are organized in a nested hierarchy, from specific species to broad kingdoms, like Russian dolls.",
+            "board_flow": "Step 1 Visual (Hierarchy Diagram) -> Step 2 Core Rule (7 Categories) -> Step 3 Example Check (Table 1.1)"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Taxon vs Taxonomic Category",
+              "diagram_title": "Hierarchy Levels",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Kingdom\"] --> B(\"Phylum/Division\")\nB --> C(\"Class\")\nC --> D(\"Order\")\nD --> E(\"Family\")\nE --> F(\"Genus\")\nF --> G(\"Species\")\nstyle A fill:#f9f,stroke:#333,stroke-width:2px\nstyle B fill:#f9f,stroke:#333,stroke-width:2px\nstyle C fill:#f9f,stroke:#333,stroke-width:2px\nstyle D fill:#f9f,stroke:#333,stroke-width:2px\nstyle E fill:#f9f,stroke:#333,stroke-width:2px\nstyle F fill:#f9f,stroke:#333,stroke-width:2px\nstyle G fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "This diagram shows the hierarchy of classification. Each level, like 'Kingdom' or 'Phylum', is a taxonomic category, and the organisms at that level form a taxon. Notice how each category contains the one below it. What is the most specific taxonomic category shown here?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like different levels in a company: CEO (Kingdom), Vice Presidents (Phylum), Managers (Class), etc."
+            },
+            {
+              "concept_title": "Seven Obligate Categories: Species, Genus, Family, Order, Class, Phylum/Division, Kingdom",
+              "diagram_title": "The Taxonomic Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Taxonomic Hierarchy))\n    A(Kingdom)\n      B(Phylum/Division)\n        C(Class)\n          D(Order)\n            E(Family)\n              F(Genus)\n                G(Species)",
+              "what_to_explain": "These seven categories form the backbone of biological classification, arranged from broadest (Kingdom) to most specific (Species). Each level represents a progressively more inclusive group. Which category comes immediately after 'Family' in this hierarchy?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after hierarchy visual",
+              "easy_analogy": "Like the address system: Country (Kingdom), State (Phylum), District (Class), City (Order), Locality (Family), Street (Genus), House Number (Species)."
+            },
+            {
+              "concept_title": "Shared Characteristics Trend Across Hierarchy",
+              "diagram_title": "Characteristics Across Hierarchy",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\nA[\"Kingdom: Broadest, Fewest Shared Traits\"]\nB[\"Phylum/Division\"]\nC[\"Class\"]\nD[\"Order\"]\nE[\"Family\"]\nF[\"Genus\"]\nG[\"Species: Most Specific, Most Shared Traits\"]\nA --> B --> C --> D --> E --> F --> G\nstyle A fill:#ccf,stroke:#333,stroke-width:2px\nstyle G fill:#f9f,stroke:#333,stroke-width:2px",
+              "what_to_explain": "As we move down the hierarchy from Kingdom to Species, organisms become more similar, sharing more specific characteristics. Conversely, moving up means fewer shared traits. Which end of the hierarchy has organisms that are most alike?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after hierarchy visual",
+              "easy_analogy": "Like a family tree: distant cousins (Kingdom) share fewer traits than siblings (Species)."
+            },
+            {
+              "concept_title": "Complete Table 1.1 (Man, Housefly, Mango, Wheat)",
+              "diagram_title": "Taxonomic Classification Examples",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Table",
+              "what_to_make": "Organism | Kingdom | Phylum/Division | Class | Order | Family | Genus | Species\n---|---|---|---|---|---|---|---\nMan | Animalia | Chordata | Mammalia | Primates | Hominidae | Homo | sapiens\nHousefly | Animalia | Arthropoda | Insecta | Diptera | Muscidae | Musca | domestica\nMango | Plantae | Angiospermae | Dicotyledonae | Sapindales | Anacardiaceae | Mangifera | indica\nWheat | Plantae | Angiospermae | Monocotyledonae | Graminales | Poaceae | Triticum | aestivum",
+              "what_to_explain": "This table shows how four different organisms are classified using the seven taxonomic categories. Notice how 'Animalia' and 'Plantae' are broad kingdoms, while 'sapiens' and 'domestica' are very specific species. Can you identify the Class for Mango and Wheat?",
+              "timing_and_cue": "Step 3 (Example Check): Reveal after explaining categories and trends",
+              "easy_analogy": "Like filling out a form: you start with broad details (Country, State) and end with specific ones (House Number, Name)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

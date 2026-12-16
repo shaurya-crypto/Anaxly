@@ -15,6 +15,7 @@ import {
 } from '@/lib/tools/toolsCatalog'
 import { SectionHeader } from '../primitives'
 import { getToolTokenPricing } from '@/lib/tokens/tokenPricing'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 
 interface ToolsHubViewProps {
   userId: string
@@ -49,31 +50,44 @@ export function ToolsHubView({
     for (const tool of STUDY_TOOLS_CATALOG) {
       next[tool.slug] = listPersistedToolArtifacts(userId, tool.slug)
     }
-    setSavedMap(next)
+
+    const mergeAndSet = (remoteArtifacts?: PersistedToolArtifact[] | null) => {
+      if (!active) return
+      if (!Array.isArray(remoteArtifacts)) {
+        setSavedMap(next)
+        return
+      }
+      const merged: Partial<Record<CanonicalToolSlug, PersistedToolArtifact[]>> = {}
+      for (const tool of STUDY_TOOLS_CATALOG) {
+        const byId = new Map<string, PersistedToolArtifact>()
+        for (const localItem of next[tool.slug] || []) {
+          byId.set(localItem.id, localItem)
+        }
+        for (const dbItem of remoteArtifacts) {
+          if (dbItem.toolSlug === tool.slug) {
+            byId.set(dbItem.id, dbItem)
+          }
+        }
+        merged[tool.slug] = Array.from(byId.values()).sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        )
+      }
+      setSavedMap(merged)
+    }
+
+    const cached = peekClientCache<{ artifacts?: PersistedToolArtifact[] }>(`tools:hub:${userId}`)
+    mergeAndSet(cached?.artifacts)
 
     // Hydrate from DB so saved decks, flowcharts, and practice papers appear across devices
-    fetch('/api/tools/artifacts?limit=40')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data || !Array.isArray(data.artifacts)) return
-        const merged: Partial<Record<CanonicalToolSlug, PersistedToolArtifact[]>> = {}
-        for (const tool of STUDY_TOOLS_CATALOG) {
-          const byId = new Map<string, PersistedToolArtifact>()
-          for (const localItem of next[tool.slug] || []) {
-            byId.set(localItem.id, localItem)
-          }
-          for (const dbItem of data.artifacts as PersistedToolArtifact[]) {
-            if (dbItem.toolSlug === tool.slug) {
-              byId.set(dbItem.id, dbItem)
-            }
-          }
-          merged[tool.slug] = Array.from(byId.values()).sort(
-            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-          )
-        }
-        setSavedMap(merged)
-      })
-      .catch(() => {})
+    void fetchClientCached<{ artifacts?: PersistedToolArtifact[] }>({
+      key: `tools:hub:${userId}`,
+      url: '/api/tools/artifacts?limit=40',
+      ttlMs: 60_000,
+      validate: (d) => Boolean(d && Array.isArray(d.artifacts)),
+      onFresh: (d) => mergeAndSet(d?.artifacts),
+    }).then((d) => {
+      if (d?.artifacts) mergeAndSet(d.artifacts)
+    })
 
     return () => {
       active = false

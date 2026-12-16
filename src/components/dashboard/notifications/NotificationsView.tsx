@@ -28,6 +28,7 @@ import {
   type NotificationsFeedPayload,
   type NotificationsSummary,
 } from '@/lib/notifications/notificationTypes'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 import { NotificationsEmptyIllustration } from './NotificationsEmptyIllustration'
 
 const READ_STORAGE_PREFIX = 'anaxly_notif_read_'
@@ -233,17 +234,9 @@ export function NotificationsView({ userId }: { userId: string }) {
     setReadIds(readStoredIds(userId))
   }, [userId])
 
-  const loadFeed = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch('/api/notifications', { cache: 'no-store' })
-      const json = (await res.json().catch(() => null)) as NotificationsFeedPayload | null
-      if (!res.ok || !json?.ok) {
-        throw new Error((json as any)?.error || 'Could not load notifications.')
-      }
+  const applyNotificationPayload = useCallback(
+    (json: NotificationsFeedPayload) => {
       setPayload(json)
-
       try {
         const snapKey = `${LB_SNAPSHOT_PREFIX}${userId}`
         const rawPrev = window.localStorage.getItem(snapKey)
@@ -295,16 +288,51 @@ export function NotificationsView({ userId }: { userId: string }) {
           })
         )
       } catch {}
-    } catch (e: any) {
-      setError(e?.message || 'Unable to load notifications right now.')
-    } finally {
-      setLoading(false)
-    }
-  }, [userId])
+    },
+    [userId]
+  )
+
+  const loadFeed = useCallback(
+    async (force = false) => {
+      const cacheKey = `notif:${userId}`
+      const cached = !force ? peekClientCache<NotificationsFeedPayload>(cacheKey) : null
+      if (cached?.ok && Array.isArray(cached.items)) {
+        applyNotificationPayload(cached)
+        setLoading(false)
+      } else {
+        setLoading(true)
+      }
+      setError(null)
+      try {
+        const json = await fetchClientCached<NotificationsFeedPayload>({
+          key: cacheKey,
+          url: '/api/notifications',
+          ttlMs: 45_000,
+          force,
+          validate: (j) => Boolean(j?.ok && Array.isArray(j.items)),
+          onFresh: applyNotificationPayload,
+        })
+        if (!json?.ok) {
+          if (!cached) {
+            throw new Error('Could not load notifications.')
+          }
+          return
+        }
+        applyNotificationPayload(json)
+      } catch (e: any) {
+        if (!cached) {
+          setError(e?.message || 'Unable to load notifications right now.')
+        }
+      } finally {
+        setLoading(false)
+      }
+    },
+    [userId, applyNotificationPayload]
+  )
 
   useEffect(() => {
-    void loadFeed()
-    const onRefresh = () => void loadFeed()
+    void loadFeed(false)
+    const onRefresh = () => void loadFeed(true)
     window.addEventListener('anaxly:page-refresh', onRefresh)
     return () => window.removeEventListener('anaxly:page-refresh', onRefresh)
   }, [loadFeed])

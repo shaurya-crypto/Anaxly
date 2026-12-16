@@ -80,7 +80,8 @@
               "0.5m Applied on solution side across semipermeable membrane"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Solutions))\n    Concentration and Henry Law\n      Types of Binary Solutions\n      Concentration Units\n      Temperature Dependence\n      Henrys Law and Applications\n    Vapour Pressure and Raoult Law\n      Raoult Law Equations\n      Vapour Phase Composition\n      Ideal vs Non Ideal Solutions\n      Azeotropic Mixtures\n    Colligative Properties\n      Relative Lowering VP\n      Elevation Boiling Point\n      Depression Freezing Point\n      Osmosis and RO\n    Abnormal Mass and vant Hoff\n      Abnormal Molar Mass\n      vant Hoff Factor i\n      Modified Equations\n      Degree of Dissociation\n      Degree of Association"
       },
       "modules": [
         {
@@ -204,20 +205,25 @@
                 "mafs_graph_config": {
                   "domain": [
                     0,
-                    2e-05
+                    0.00002
                   ],
                   "range": [
                     0,
                     1.5
                   ],
                   "formulas": [
-                    "y = 76480 × x"
+                    {
+                      "expr": "76480 * x",
+                      "label": "y = 76480 × x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      1.29e-05,
-                      0.987
-                    ]
+                    {
+                      "x": 0.0000129,
+                      "y": 0.987,
+                      "label": "(0.0000129, 0.987)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -265,7 +271,119 @@
             "What is anoxia and how is it explained using Henry's law at high altitudes?",
             "Why is 1 molar aqueous solution always more concentrated than 1 molal aqueous solution for solutes with density around 1 g mL⁻¹?"
           ],
-          "success_criteria": "Student accurately computes mole fraction, molarity, molality, and Henry's law gas solubility with zero unit conversion errors and explains all three NCERT applications of Henry's law."
+          "success_criteria": "Student accurately computes mole fraction, molarity, molality, and Henry's law gas solubility with zero unit conversion errors and explains all three NCERT applications of Henry's law.",
+          "easy_intuition": {
+            "everyday_hook": "Think of making a cup of sweet cutting chai where you dissolve sugar in hot tea until the sweetness is just right. If you add water, the sweetness per sip dilutes, showing how concentration is simply the amount of solute packed into a specific amount of solvent.",
+            "simple_rule_of_thumb": "Molarity changes with temperature because liquid volume expands on heating, but molality stays constant because mass never expands.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Binary solution classification by physical state of solute and solvent (9 types)",
+              "diagram_title": "Classification Matrix of 9 Binary Solution Types",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Solute State | Solvent State | Solution Type | Common Everyday Example\nGas | Gas | Gas-Gas | Air (O₂ and N₂ mixture)\nLiquid | Gas | Liquid-Gas | Humidity in air / Chloroform in N₂\nSolid | Gas | Solid-Gas | Camphor in nitrogen gas / Smoke\nGas | Liquid | Gas-Liquid | Aerated soda water (CO₂ in H₂O)\nLiquid | Liquid | Liquid-Liquid | Ethanol dissolved in water\nSolid | Liquid | Solid-Liquid | Sugar dissolved in water / Glucose solution\nGas | Solid | Gas-Solid | Solution of H₂ in Palladium metal\nLiquid | Solid | Liquid-Solid | Amalgam of Mercury with Sodium\nSolid | Solid | Solid-Solid | Copper dissolved in Gold (22k alloy)",
+              "what_to_explain": "Notice how the physical state of the final solution always matches the physical state of the solvent. Can you identify which solute-solvent combination represents a carbonated soft drink?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like choosing tea leaves (solid), milk (liquid), or steam (gas) as the main body of your drink.",
+              "search_image_query": "binary solutions classification 9 types table chemistry",
+              "search_video_query": "types of solutions class 12 chemistry classification"
+            },
+            {
+              "concept_title": "Mass %, volume %, ppm, mole fraction (x), molarity (M), and molality (m)",
+              "diagram_title": "Master Formula Comparison for Concentration Units",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Concentration Unit | Formula Expression | Units | Temp Dependent?\nMass % | (w₂ / w_total) × 100 | Unitless (%) | No\nVolume % | (V₂ / V_total) × 100 | Unitless (%) | Yes\nppm (Parts per million) | (w₂ / w_total) × 10⁶ | ppm | No\nMole Fraction (x₂) | n₂ / (n₁ + n₂) | Unitless | No\nMolarity (M) | n₂ / V_solution(L) | mol/L or M | Yes (V changes with T)\nMolality (m) | n₂ / w_solvent(kg) | mol/kg or m | No (mass constant)",
+              "what_to_explain": "We highlight Molarity in red because it relies on solution volume, while Molality is highlighted in green because it depends strictly on mass. Why does an analytical chemist prefer molality when measuring precise reactions in summer and winter?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Molarity is like counting rupees per bottle size, which changes if the bottle stretches in heat; molality is counting rupees per kilogram of flour, which stays constant anywhere.",
+              "search_image_query": "concentration terms formulas table molarity molality mole fraction",
+              "search_video_query": "molarity vs molality calculation CBSE class 12"
+            },
+            {
+              "concept_title": "Temperature dependence of molarity vs temperature independence of molality and mole fraction",
+              "diagram_title": "Thermal Impact Flow on Solution Concentration Metrics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Temperature Increase ΔT > 0\"] --> B{\"Property Affected\"}\n    B -->|Mass of Solute & Solvent| C[\"Mass Unchanged\"]\n    B -->|Volume of Solution| D[\"Volume Expands ΔV > 0\"]\n    C --> E[\"Molality m & Mole Fraction x Remain Constant\"]\n    D --> F[\"Molarity M Decreases: M = n / V\"]",
+              "what_to_explain": "This flowchart traces what happens when you warm up a flask: volume expands while mass remains completely untouched. If temperature rises by 15°C, what will happen to the molarity reading of a 1M NaOH solution?",
+              "timing_and_cue": "Step 2 (Mechanism): Display during temperature-dependence discussion",
+              "easy_analogy": "A heated balloon swells up changing its volume, but the weight of rubber inside it stays exactly the same.",
+              "mermaid_kind": "flowchart TD",
+              "search_image_query": "temperature dependence of molarity and molality flowchart",
+              "search_video_query": "why molarity changes with temperature chemistry"
+            },
+            {
+              "concept_title": "Solubility of solids in liquids (Le Chatelier's principle for Δ_sol H)",
+              "diagram_title": "Solubility vs Temperature for Endothermic and Exothermic Dissolution",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Mathematical graph plotting solubility curves against temperature for endothermic and exothermic solutes.",
+              "what_to_explain": "The blue line shows endothermic dissolution where solubility increases with temperature, while the red line shows exothermic dissolution where heating actually reduces solubility. If dissolving salt absorbs heat, will heating the water help dissolve more salt?",
+              "timing_and_cue": "Step 2 (Mechanism): Show when introducing Le Chatelier's principle on solubility",
+              "easy_analogy": "Dissolving sugar in hot milk is easy because it takes in heat, just like an endothermic process.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      100,
+                      90
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "solubility vs temperature graph endothermic exothermic",
+              "search_video_query": "le chatelier principle solubility of solids in liquids"
+            },
+            {
+              "concept_title": "Henry's Law (p = K_H × x), effect of temperature on K_H, and biological/industrial applications",
+              "diagram_title": "Partial Pressure vs Mole Fraction of Dissolved Gas (Henry's Law)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Linear plot of partial pressure p against mole fraction x in solution, illustrating slope equal to Henry's law constant K_H.",
+              "what_to_explain": "The steep slope represents a high K_H value, meaning lower gas solubility at a given partial pressure. Why do cold water fish swim deeper in rivers during hot Indian summers?",
+              "timing_and_cue": "Step 3 (Example Check): Plot while calculating gas solubility problems",
+              "easy_analogy": "Sealing a soda bottle under high pressure forces CO₂ gas inside, but opening the cap releases pressure and causes fizziness.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      80
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "henry law partial pressure vs mole fraction graph",
+              "search_video_query": "henrys law applications scuba diving soda bottle bends"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -335,23 +453,38 @@
                     450
                   ],
                   "formulas": [
-                    "y = 415 × x",
-                    "y = 200 × (1 - x)",
-                    "y = 200 + 215 × x"
+                    {
+                      "expr": "415 * x",
+                      "label": "y = 415 × x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "200 * (1 - x)",
+                      "label": "y = 200 × (1 - x)",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "200 + 215 * x",
+                      "label": "y = 200 + 215 × x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0.688,
-                      347.9
-                    ],
-                    [
-                      0.688,
-                      285.5
-                    ],
-                    [
-                      0.688,
-                      62.4
-                    ]
+                    {
+                      "x": 0.688,
+                      "y": 347.9,
+                      "label": "(0.688, 347.9)"
+                    },
+                    {
+                      "x": 0.688,
+                      "y": 285.5,
+                      "label": "(0.688, 285.5)"
+                    },
+                    {
+                      "x": 0.688,
+                      "y": 62.4,
+                      "label": "(0.688, 62.4)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -399,7 +532,150 @@
             "Can a 95% ethanol-water azeotropic mixture be separated into 100% pure ethanol by fractional distillation? Explain.",
             "Under what condition does Henry's law become identical to Raoult's law?"
           ],
-          "success_criteria": "Student sketches vapour pressure vs mole fraction diagrams for ideal, positive-deviation, and negative-deviation mixtures, identifies azeotrope types, and solves Raoult + Dalton numericals."
+          "success_criteria": "Student sketches vapour pressure vs mole fraction diagrams for ideal, positive-deviation, and negative-deviation mixtures, identifies azeotrope types, and solves Raoult + Dalton numericals.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine mixing water and alcohol: the molecules either push each other away in excitement or cling together tightly. How these volatile molecules interact determines whether the mixture boils faster or slower than the pure liquids.",
+            "simple_rule_of_thumb": "Stronger solute-solvent attraction lowers vapor pressure (negative deviation, max-boiling), while weaker attraction boosts vapor pressure (positive deviation, min-boiling).",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Raoult's law for liquid-liquid solutions: p₁ = p₁°x₁, p₂ = p₂°x₂, p_total = p₁° + (p₂° − p₁°)x₂",
+              "diagram_title": "Ideal Vapour Pressure Curves for Binary Volatile Mixture",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Linear plot of vapor pressure against mole fraction x2 showing individual partial pressures and linear total vapor pressure curve.",
+              "what_to_explain": "The solid red top line shows how total vapour pressure varies linearly between pure component 1 and pure component 2. At mole fraction x₂ = 0.5, what fraction of total pressure comes from component 2 if its pure vapour pressure is double component 1?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present before deriving total vapour pressure equations",
+              "easy_analogy": "Like two petrol tanks connected together; total fuel vapor is simply the sum of vapors released by each tank individually.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      40
+                    ],
+                    "to": [
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      0
+                    ],
+                    "to": [
+                      1,
+                      80
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      40
+                    ],
+                    "to": [
+                      1,
+                      80
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "raoult law total vapour pressure mole fraction graph ideal solution",
+              "search_video_query": "raoult law liquid liquid solutions class 12 chemistry"
+            },
+            {
+              "concept_title": "Vapour phase composition using Dalton's law: yᵢ = pᵢ ÷ p_total (vapour is richer in the more volatile component)",
+              "diagram_title": "Sequence of Vaporization and Phase Composition Enrichment",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n    participant L as Liquid Mixture (x1, x2)\n    participant V as Vapour Phase (y1, y2)\n    L->>V: Volatile Evaporation (p1 = p1°x1, p2 = p2°x2)\n    Note over V: Dalton Law: y1 = p1 / P_total\n    V-->>L: Equilibrium Reached (y1 > x1 for more volatile component)",
+              "what_to_explain": "This sequence shows how the more volatile liquid evaporates faster, making the vapour phase richer in its molecules than the liquid phase. If liquid A has a higher vapour pressure than liquid B, which liquid has a higher mole fraction in the vapour phase?",
+              "timing_and_cue": "Step 2 (Mechanism): Walk through during fractional distillation explanation",
+              "easy_analogy": "In a mixed crowd of sprinters and walkers, the sprinters reach the top floor first, populating the upper floor in higher ratio.",
+              "mermaid_kind": "sequenceDiagram",
+              "search_image_query": "dalton law vapor phase composition relative enrichment sequence",
+              "search_video_query": "vapour phase composition daltons law raoults law class 12"
+            },
+            {
+              "concept_title": "Raoult's law as a special case of Henry's law (when K_H = p₁°)",
+              "diagram_title": "Equivalence Mapping: Raoult's Law vs Henry's Law",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    subgraph Raoult [Raoult Law for Volatile Solvent]\n        R[\"p1 = p1° × x1\"]\n    end\n    subgraph Henry [Henry Law for Dissolved Gas]\n        H[\"p = KH × x\"]\n    end\n    Raoult ---|When KH equals p1°| Henry",
+              "what_to_explain": "Both laws state that partial pressure of a gas or volatile component is directly proportional to its mole fraction in liquid. What physical quantity in Raoult's Law takes the place of Henry's constant K_H?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight during comparison of gas vs liquid laws",
+              "easy_analogy": "Two different tax rules giving the exact same final tax amount when you set the baseline rate to match.",
+              "mermaid_kind": "flowchart LR",
+              "search_image_query": "raoult law as special case of henry law diagram",
+              "search_video_query": "raoult law special case of henry law derivation"
+            },
+            {
+              "concept_title": "Ideal solutions (Δ_mix H = 0, Δ_mix V = 0; A–B ≈ A–A, B–B) vs Non-ideal positive and negative deviations",
+              "diagram_title": "Comparative Matrix: Ideal vs Positive vs Negative Non-Ideal Solutions",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Property | Ideal Solution | Positive Deviation | Negative Deviation\nIntermolecular Attraction | A–B = A–A, B–B | A–B < A–A, B–B | A–B > A–A, B–B\nΔ_mix H | Zero (0) | Endothermic (> 0) | Exothermic (< 0)\nΔ_mix V | Zero (0) | Expansion (> 0) | Contraction (< 0)\nVapour Pressure | Equal to Raoult VP | Higher than Raoult VP | Lower than Raoult VP\nBoiling Point | Intermediate | Minimum Boiling Azeotrope | Maximum Boiling Azeotrope\nClassic Example | n-Hexane + n-Heptane | Ethanol + Acetone | Acetone + Chloroform",
+              "what_to_explain": "Notice how weak A-B attraction leads to positive deviation with higher vapour pressure, while strong A-B hydrogen bonding leads to negative deviation. If mixing two liquids produces heat and shrinks total volume, which type of deviation is present?",
+              "timing_and_cue": "Step 3 (Example Check): Present comparison table before numericals",
+              "easy_analogy": "Ideal is like quiet roommates who don't affect each other; positive deviation is like hostile roommates pushing apart; negative deviation is like best friends hugging tight.",
+              "search_image_query": "ideal non ideal solutions table positive negative deviation",
+              "search_video_query": "ideal vs non ideal solutions class 12 chemistry comparison"
+            },
+            {
+              "concept_title": "Minimum boiling azeotropes (positive deviation) and maximum boiling azeotropes (negative deviation)",
+              "diagram_title": "Vapour Pressure Curves for Positive and Negative Deviation Azeotropes",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Curves showing maximum vapour pressure peak (minimum boiling azeotrope) and minimum vapour pressure trough (maximum boiling azeotrope).",
+              "what_to_explain": "The top green curve shows a positive deviation peak where vapour pressure is maximum, causing the liquid mixture to boil at a minimum temperature. Why is it impossible to separate pure ethanol from 95.4% ethanol-water mixture by simple distillation?",
+              "timing_and_cue": "Step 2 (Mechanism): Display when defining azeotropic distillation limits",
+              "easy_analogy": "A duet singing so perfectly in sync that their voices cannot be separated into individual singers by a simple audio filter.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  120
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      40
+                    ],
+                    "to": [
+                      0.5,
+                      110
+                    ]
+                  },
+                  {
+                    "from": [
+                      0.5,
+                      110
+                    ],
+                    "to": [
+                      1,
+                      80
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "azeotropes minimum maximum boiling vapour pressure graph",
+              "search_video_query": "azeotropic mixtures minimum and maximum boiling class 12"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -576,7 +852,138 @@
             "Why do people consuming excessive salty food suffer from edema (tissue swelling)?",
             "Which semipermeable membrane material is commonly used in desalination plants for reverse osmosis?"
           ],
-          "success_criteria": "Student derives and computes molar mass from all four colligative properties and explains osmosis, isotonicity, and reverse osmosis."
+          "success_criteria": "Student derives and computes molar mass from all four colligative properties and explains osmosis, isotonicity, and reverse osmosis.",
+          "easy_intuition": {
+            "everyday_hook": "Adding salt to water makes it harder for water molecules to escape into steam, raising the boiling point of your dal, and harder to freeze into ice, keeping roads clear in snowy hill stations.",
+            "simple_rule_of_thumb": "Colligative properties care only about the total headcount of dissolved solute particles, never their identity or mass.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Relative lowering of vapour pressure: (p₁° − p₁) ÷ p₁° = x₂ ≈ (w₂ × M₁) ÷ (M₂ × w₁)",
+              "diagram_title": "Vapour Pressure Lowering by Non-Volatile Solute Surface Occupation",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_graphic",
+              "what_to_make": "Detailed vector artwork showing two sealed glass containers side-by-side. Left container holds pure solvent with blue liquid molecules evaporating freely into blue vapor above. Right container holds solution with non-volatile red solute particles occupying surface sites, resulting in significantly fewer blue vapor molecules floating above liquid surface. Clear callout arrows mark p1° and p1.",
+              "what_to_explain": "Notice how non-volatile solute particles block surface sites on the right container, reducing the number of escaping solvent molecules. How does doubling the number of dissolved solute particles impact the relative lowering ratio?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display at start of colligative properties topic",
+              "easy_analogy": "Like placing stationary speed breakers on a runway, reducing the rate at which airplanes can take off.",
+              "search_image_query": "relative lowering of vapour pressure container diagram non volatile solute",
+              "search_video_query": "relative lowering of vapour pressure class 12 animation"
+            },
+            {
+              "concept_title": "Elevation of boiling point: ΔT_b = T_b − T_b° = K_b × m = (K_b × w₂ × 1000) ÷ (M₂ × w₁)",
+              "diagram_title": "Vapour Pressure vs Temperature Curve for Elevation of Boiling Point",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Plot of vapour pressure vs temperature curves for pure solvent and solution, illustrating shift in boiling point T_b > T_b°.",
+              "what_to_explain": "The blue solvent curve reaches 1 atm vapour pressure at 100°C (373 K), but the red solution curve requires a higher temperature T_b to reach 1 atm. What constant K_b relates this temperature jump to solution molality?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot while deriving the ebullioscopic equation",
+              "easy_analogy": "Adding heavy cargo to a boat makes it sink deeper, requiring more engine power to push it up to cruising speed.",
+              "mafs_graph_config": {
+                "domain": [
+                  360,
+                  390
+                ],
+                "range": [
+                  0,
+                  1.5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      373,
+                      0
+                    ],
+                    "to": [
+                      373,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      380,
+                      0
+                    ],
+                    "to": [
+                      380,
+                      1
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "elevation of boiling point vapor pressure vs temperature graph",
+              "search_video_query": "elevation of boiling point class 12 chemistry derivation"
+            },
+            {
+              "concept_title": "Depression of freezing point: ΔT_f = T_f° − T_f = K_f × m = (K_f × w₂ × 1000) ÷ (M₂ × w₁)",
+              "diagram_title": "Vapour Pressure vs Temperature Curve for Freezing Point Depression",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Vapour pressure vs temperature graph showing intersection of liquid solution curve with frozen solvent curve at a lower temperature T_f.",
+              "what_to_explain": "The point where the liquid solution vapour pressure line hits the frozen solvent curve shifts left, depressing the freezing temperature. Why do municipal workers sprinkle salt over ice-covered roads in Kashmir during winters?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot during cryoscopic constant numerical practice",
+              "easy_analogy": "Putting obstacles on a crowded dance floor prevents people from organizing into neat orderly rows quickly.",
+              "mafs_graph_config": {
+                "domain": [
+                  260,
+                  280
+                ],
+                "range": [
+                  0,
+                  1.5
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      273,
+                      0
+                    ],
+                    "to": [
+                      273,
+                      1
+                    ]
+                  },
+                  {
+                    "from": [
+                      267,
+                      0
+                    ],
+                    "to": [
+                      267,
+                      1
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "depression of freezing point phase diagram graph",
+              "search_video_query": "depression of freezing point numericals class 12"
+            },
+            {
+              "concept_title": "Osmotic pressure: π = C × R × T = (w₂ × R × T) ÷ (M₂ × V); advantage for macromolecules",
+              "diagram_title": "U-Tube Osmometer Setup for Osmotic Pressure Measurement",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_graphic",
+              "what_to_make": "Vector schematic of a U-shaped glass osmometer tube divided at the bottom curve by a semi-permeable membrane (SPM). Left side filled with pure solvent, right side filled with polymer solution. Liquid level on right side rises by height h. A downward piston on the right side applies extra pressure equal to osmotic pressure pi to stop solvent flow. Color-coded molecules show net flow of solvent.",
+              "what_to_explain": "The external force applied on the piston to stop pure water from crossing the membrane is the exact measure of osmotic pressure π. Why is osmotic pressure preferred over boiling point elevation to find the molar mass of biomolecules like proteins?",
+              "timing_and_cue": "Step 2 (Mechanism): Render while deriving π = CRT equation",
+              "easy_analogy": "Water naturally flowing into a dry sponge across tiny pores until you press down with your palm to stop it.",
+              "search_image_query": "osmotic pressure u tube semipermeable membrane diagram",
+              "search_video_query": "osmotic pressure macromolecules molar mass class 12"
+            },
+            {
+              "concept_title": "Isotonic (0.9% w/v NaCl), hypertonic (cell shrinkage), hypotonic (cell swelling), and reverse osmosis",
+              "diagram_title": "Red Blood Cell Behavior in Tonic Solutions & Reverse Osmosis Unit",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "vector_graphic",
+              "what_to_make": "Two-panel medical vector illustration. Left panel shows three red blood cells (RBCs): normal biconcave RBC in 0.9% NaCl (isotonic), shriveled crenated RBC in hypertonic salt solution (>0.9%), and swollen/burst RBC in hypotonic pure water (<0.9%). Right panel shows industrial Reverse Osmosis cell with high pressure P > pi pushing saline water through porous RO membrane to produce clean drinking water.",
+              "what_to_explain": "In hypertonic solution, water flows out of the red blood cell causing shrinkage, while in reverse osmosis, excess external pressure forces pure water out of seawater. What happens if a patient is injected with an intravenous fluid containing 2.0% NaCl solution?",
+              "timing_and_cue": "Step 3 (Example Check): Present during biological applications of osmosis",
+              "easy_analogy": "A dried raisin swelling up when soaked in plain water overnight versus a fresh grape shrinking when kept in dense sugar syrup.",
+              "search_image_query": "red blood cell isotonic hypertonic hypotonic reverse osmosis diagram",
+              "search_video_query": "isotonic hypertonic hypotonic reverse osmosis class 12"
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -714,7 +1121,129 @@
             "Between 0.1 M urea, 0.1 M NaCl, and 0.1 M BaCl₂, which aqueous solution has the lowest freezing point and why?",
             "Why does acetic acid give i ≈ 0.5 in benzene but i > 1 in water?"
           ],
-          "success_criteria": "Student computes i, α, K_a, and abnormal molar masses for both dissociating electrolytes and associating carboxylic acids."
+          "success_criteria": "Student computes i, α, K_a, and abnormal molar masses for both dissociating electrolytes and associating carboxylic acids.",
+          "easy_intuition": {
+            "everyday_hook": "If you buy 100 pairs of socks (association) or cut 100 chalk sticks into two halves each (dissociation), your item count changes completely. Because colligative properties count particles, splitting or grouping of solute molecules skews molar mass calculations.",
+            "simple_rule_of_thumb": "Dissociation splits particles making i > 1 and lowering molar mass, while association groups particles making i < 1 and increasing molar mass.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Abnormal molar mass: dissociation lowers observed molar mass (i > 1), association increases it (i < 1)",
+              "diagram_title": "Particle Count Shift: Dissociation vs Association State Diagram",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> NeutralSolute: Dissolve in Water\n    state NeutralSolute {\n        NaCl_Solid --> Na_Plus + Cl_Minus : Dissociation (i = 2)\n    }\n    [*] --> DimerSolute: Dissolve in Benzene\n    state DimerSolute {\n        2_AceticAcid --> Benzene_Dimer : Association (i = 0.5)\n    }\n    Na_Plus --> ObservedMassLower: M_exp = M_normal / 2\n    Benzene_Dimer --> ObservedMassHigher: M_exp = M_normal * 2",
+              "what_to_explain": "Dissociation doubles particle numbers leading to an observed molar mass half the actual value, whereas association halves particle numbers. If acetic acid forms a dimer in benzene, what value will you measure for its molar mass relative to 60 g/mol?",
+              "timing_and_cue": "Step 1 (Visual Hook): Display before introducing van't Hoff factor equations",
+              "easy_analogy": "A bus carrying 50 couples (associated) counts as 50 tickets, but if they split into 100 individual passengers (dissociated), the ticket headcount doubles.",
+              "mermaid_kind": "stateDiagram-v2",
+              "search_image_query": "abnormal molar mass dissociation association state diagram",
+              "search_video_query": "abnormal molar mass vant hoff factor concept class 12"
+            },
+            {
+              "concept_title": "Three equivalent definitions of van't Hoff factor i (normal/abnormal M, observed/calculated colligative property, total moles after/before)",
+              "diagram_title": "Three Pillars of van't Hoff Factor Definition",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Definition Basis | Mathematical Ratio | Condition for Dissociation (i > 1) | Condition for Association (i < 1)\nMolar Mass Ratio | i = Normal Molar Mass / Abnormal Molar Mass | M_normal > M_abnormal | M_normal < M_abnormal\nColligative Property Ratio | i = Observed Colligative Prop / Calculated Colligative Prop | Observed > Calculated | Observed < Calculated\nParticle Count Ratio | i = Total moles of particles after / Moles before | Particles increase | Particles decrease",
+              "what_to_explain": "All three formulas yield the exact same value of i for any solution. If a compound dissociates completely into 3 ions in water, what is its van't Hoff factor i?",
+              "timing_and_cue": "Step 2 (Mechanism): Present table while solving i factor numericals",
+              "easy_analogy": "Measuring family size by counting individuals, counting pairs, or comparing grocery bill ratios—all lead to the exact same family count.",
+              "search_image_query": "vant hoff factor three definitions table formulas",
+              "search_video_query": "three definitions of vant hoff factor class 12"
+            },
+            {
+              "concept_title": "Modified colligative equations incorporating i",
+              "diagram_title": "Standard vs Modified Colligative Equations Matrix",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Colligative Property | Non-Electrolyte Formula (i = 1) | Electrolyte Formula (With i Factor)\nRelative Lowering of VP | (p₁° − p₁) / p₁° = x₂ | (p₁° − p₁) / p₁° = i × x₂\nElevation of Boiling Point | ΔT_b = K_b × m | ΔT_b = i × K_b × m\nDepression of Freezing Point | ΔT_f = K_f × m | ΔT_f = i × K_f × m\nOsmotic Pressure | π = C × R × T | π = i × C × R × T",
+              "what_to_explain": "Notice how multiplying every standard colligative formula by i accounts for electrolytes that dissociate or associate. Why will a 0.1 M CaCl₂ solution show nearly three times higher osmotic pressure than 0.1 M glucose?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight before board numerical practice",
+              "easy_analogy": "Multiplying individual entry ticket price by total family headcount to get the final bill amount.",
+              "search_image_query": "modified colligative equations vant hoff factor table",
+              "search_video_query": "modified colligative properties formulas class 12 chemistry"
+            },
+            {
+              "concept_title": "Degree of dissociation: i = 1 + (n − 1)α and acid dissociation constant K_a = (c × α²) ÷ (1 − α)",
+              "diagram_title": "van't Hoff Factor i vs Degree of Dissociation α",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Linear plot of van't Hoff factor i against degree of dissociation alpha for binary (n=2) and ternary (n=3) electrolytes.",
+              "what_to_explain": "The blue line shows NaCl (n=2) rising from i=1 to i=2 as dissociation α increases from 0 to 1. If a weak acid is 20% dissociated (α = 0.2) in binary solution, what is its van't Hoff factor i?",
+              "timing_and_cue": "Step 3 (Example Check): Display while deriving degree of dissociation alpha",
+              "easy_analogy": "If 20 out of 100 couple groups decide to walk separately, the total count of distinct units increases systematically.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  1,
+                  3
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "degree of dissociation alpha vs vant hoff factor graph",
+              "search_video_query": "degree of dissociation and ka calculation class 12 chemistry"
+            },
+            {
+              "concept_title": "Degree of association (dimerisation n = 2): i = 1 − α ÷ 2",
+              "diagram_title": "van't Hoff Factor i vs Degree of Association α (Dimerisation)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Linear plot showing van't Hoff factor i dropping from 1.0 down to 0.5 as association degree alpha increases to 1.0 for dimerisation.",
+              "what_to_explain": "As dimerization proceeds toward completion (α = 1), the van't Hoff factor drops straight down to 0.5 because two molecules join into one. What is the value of i if benzoic acid undergoes 80% dimerization in benzene?",
+              "timing_and_cue": "Step 3 (Example Check): Plot when solving dimerisation board numericals",
+              "easy_analogy": "If single people pair up into couples, the total number of independent groups drops toward half the original headcount.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  0,
+                  1
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      1
+                    ],
+                    "to": [
+                      1,
+                      0.5
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "degree of association dimerisation vant hoff factor graph",
+              "search_video_query": "degree of association dimerisation numericals class 12"
+            }
+          ]
         }
       ]
     }

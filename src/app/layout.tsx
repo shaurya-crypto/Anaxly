@@ -15,8 +15,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://anaxly.in'),
   title: "Anaxly - 1-on-1 Socratic Learning",
   description: "Real-time, low-latency live Socratic AI tutor",
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    url: 'https://anaxly.in',
+    siteName: 'Anaxly',
+    title: "Anaxly - 1-on-1 Socratic Learning",
+    description: "Real-time, low-latency live Socratic AI tutor",
+    type: 'website',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

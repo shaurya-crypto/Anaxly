@@ -70,7 +70,8 @@
               "1m exact definition"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root Determination of Income and Employment\n    Aggregate Demand Components\n      Ex-Ante vs Ex-Post Variables\n      Consumption Function C = C̄ + cY\n      Saving Function S = -C̄ + sY\n      Propensity Identities APC + APS = 1\n    Short-Run Equilibrium\n      45 Degree Aggregate Supply Line\n      AD Line Vertical Addition\n      Algebraic Equilibrium Ye = Ā ÷ 1-c\n      Unplanned Inventory Adjustment\n    Multiplier and Paradox of Thrift\n      Investment Multiplier k = ΔY ÷ ΔI\n      Round-by-Round Multiplier Process\n      Paradox of Thrift Mechanism\n    AD Gaps and Policy Remedies\n      Involuntary Unemployment\n      Deficient Demand Deflationary Gap\n      Excess Demand Inflationary Gap\n      Fiscal and Monetary Policy Tools"
       },
       "modules": [
         {
@@ -136,27 +137,43 @@
                     700
                   ],
                   "formulas": [
-                    "100 + 0.8x",
-                    "-100 + 0.2x",
-                    "x"
+                    {
+                      "expr": "100 + 0.8x",
+                      "label": "100 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "-100 + 0.2x",
+                      "label": "-100 + 0.2x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0,
-                      100
-                    ],
-                    [
-                      500,
-                      500
-                    ],
-                    [
-                      0,
-                      -100
-                    ],
-                    [
-                      500,
-                      0
-                    ]
+                    {
+                      "x": 0,
+                      "y": 100,
+                      "label": "(0, 100)"
+                    },
+                    {
+                      "x": 500,
+                      "y": 500,
+                      "label": "(500, 500)"
+                    },
+                    {
+                      "x": 0,
+                      "y": -100,
+                      "label": "(0, -100)"
+                    },
+                    {
+                      "x": 500,
+                      "y": 0,
+                      "label": "(500, 0)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -172,7 +189,78 @@
             "If a producer plans ₹100 of inventory addition but unexpected extra sales drain ₹30 from stock, compare ex-ante vs ex-post investment.",
             "Why is autonomous investment drawn as a horizontal straight line against income?"
           ],
-          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically."
+          "success_criteria": "Student derives S from C (and vice versa), computes APC/APS/MPC/MPS, and locates the break-even point graphically.",
+          "easy_intuition": {
+            "everyday_hook": "Think of ex-ante as your monthly household budget planned on paper at the start of the month, while ex-post is your actual UPI bank statement at the end of the month. Even if income drops to zero, minimum expenditure on basic food and chai still happens from past savings, establishing autonomous consumption.",
+            "simple_rule_of_thumb": "Planned spending drives income creation, but autonomous consumption persists even when income hits zero.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Ex-Ante vs Ex-Post Consumption and Investment",
+              "diagram_title": "Comparison of Ex-Ante (Planned) vs Ex-Post (Actual) Variables",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Dimension | Ex-Ante Variables | Ex-Post Variables\nDefinition | Planned or intended economic values at start of period | Realised or actual accounting outcomes at end of period\nKey Function | Determines national equilibrium income (Ex-ante AD = Ex-ante AS) | Used in national income accounting balance sheets (Ex-post I = Ex-post S)\nExample | Planned buying of ₹5000 groceries | Actual ₹4800 spent after discount\nDiscrepancy | Differs due to unexpected price changes or supply shortages | Always balances by definition in accounting",
+              "what_to_explain": "Notice how ex-ante represents forward-looking intentions while ex-post records historical realizations. When planned spending exceeds actual production, unplanned inventory depletion bridges the gap. Can you explain why equilibrium condition relies strictly on ex-ante figures instead of ex-post accounting?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present table at start to eliminate confusion between accounting identities and equilibrium conditions.",
+              "easy_analogy": "Ex-ante is your target study schedule for 6 hours; ex-post is the actual 4.5 hours you logged on your timer."
+            },
+            {
+              "concept_title": "Consumption Function (C = C̄ + cY) & Saving Function (S = −C̄ + sY)",
+              "diagram_title": "Linear Consumption and Saving Schedules with Break-Even Point",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Plot linear consumption C = 20 + 0.6Y and saving S = -20 + 0.4Y showing the y-intercept at autonomous consumption and the break-even intersection where C = Y and S = 0.",
+              "what_to_explain": "Look at the blue consumption line starting at positive 20 on the vertical axis while the green saving line starts at negative 20. At income level 50, consumption exactly equals income so saving crosses zero at the break-even point. What happens to savings when income rises beyond 50?",
+              "timing_and_cue": "Step 2 (Mechanism): Plot lines while defining autonomous consumption C̄ and marginal propensity to consume c.",
+              "easy_analogy": "Autonomous consumption is minimum daily grocery spending financed by past savings when out of a job.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  -30,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      50,
+                      0
+                    ],
+                    "to": [
+                      50,
+                      50
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "linear consumption and saving function graph economics",
+              "search_video_query": "derivation of consumption and saving function class 12 economics"
+            },
+            {
+              "concept_title": "APC, APS, MPC, MPS Identities and Value Ranges",
+              "diagram_title": "Propensity to Consume and Save Mathematical Identities",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Ratio | Formula | Range | Core Mathematical Property\nAverage Propensity to Consume (APC) | C ÷ Y | APC > 0 (Can be > 1 when C > Y) | APC + APS = 1\nAverage Propensity to Save (APS) | S ÷ Y | APS < 1 (Can be < 0 when C > Y) | APS = 1 - APC\nMarginal Propensity to Consume (MPC) | ΔC ÷ ΔY | 0 ≤ MPC ≤ 1 | MPC + MPS = 1\nMarginal Propensity to Save (MPS) | ΔS ÷ ΔY | 0 ≤ MPS ≤ 1 | MPS = 1 - MPC",
+              "what_to_explain": "Every additional rupee of income must be split between spending and saving, making MPC plus MPS equal exactly 1. Notice that APC can exceed 1 at low income levels due to dissaving, which makes APS negative. If MPC is 0.8, what exact fraction of an extra ₹100 income goes into savings?",
+              "timing_and_cue": "Step 2 (Mechanism): Highlight rows while writing algebraic proofs APC + APS = 1 and MPC + MPS = 1.",
+              "easy_analogy": "If you get ₹100 Diwali gift, spending ₹80 leaves ₹20 for your piggy bank, so MPC 0.8 + MPS 0.2 = 1."
+            },
+            {
+              "concept_title": "Autonomous Investment (I = Ī)",
+              "diagram_title": "Horizontal Autonomous Investment Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Autonomous Investment\n    Characteristics\n      Independent of National Income Level Y\n      Driven by Profit Expectations and Government Policy\n      Represented as a horizontal parallel line I = Ī\n    Significance\n      Acts as an exogenous injection in two-sector model\n      Shifts Aggregate Demand curve vertically upwards",
+              "what_to_explain": "Notice how the investment line remains completely flat regardless of whether national income rises or falls. Why does autonomous investment not change when income increases...?",
+              "timing_and_cue": "Step 3 (Example Check): Review algebraic properties",
+              "easy_analogy": "Building a national highway network because it is needed, regardless of whether citizens' current daily earnings went up or down."
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -232,22 +320,33 @@
                     4500
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      4000,
-                      3250
-                    ],
-                    [
-                      4000,
-                      4000
-                    ]
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 4000,
+                      "y": 3250,
+                      "label": "(4000, 3250)"
+                    },
+                    {
+                      "x": 4000,
+                      "y": 4000,
+                      "label": "(4000, 4000)"
+                    }
                   ],
                   "segments": [
                     [
@@ -270,7 +369,78 @@
             "How does a parametric shift in slope (c) differ graphically from a parametric shift in intercept (Ā)?",
             "Why does the fixed-price assumption rely on the existence of unused resources in the short run?"
           ],
-          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path."
+          "success_criteria": "Student solves equilibrium income via both AD = AS and S = I, diagnoses disequilibrium accurately, and describes the inventory-adjustment path.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a sweet shop that bakes 100 boxes of laddus expecting 100 buyers; if only 80 buyers arrive, 20 unsold boxes pile up on the counter. To fix this inventory buildup next week, the owner reduces production until daily output matches customer demand perfectly.",
+            "simple_rule_of_thumb": "Equilibrium occurs where total planned expenditure equals total output, automatically guided by inventory corrections.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Vertical Addition of C and Ī to Obtain AD",
+              "diagram_title": "Vertical Addition of Consumption and Autonomous Investment to form AD Curve",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Aggregate Demand Curve Construction\n    Consumption C\n      Upward sloping function C = C̄ + cY\n    Autonomous Investment Ī\n      Constant vertical injection Ī = 15\n    Aggregate Demand AD\n      Vertical summation AD = C + Ī\n      Parallel upward shift above consumption line",
+              "what_to_explain": "Observe how the aggregate demand line sits parallel and strictly above the consumption line by the exact amount of investment. Can you see why the vertical distance between C and AD never shrinks...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Adding cheese toppings to your base pizza crust: the base rises by a fixed extra layer everywhere."
+            },
+            {
+              "concept_title": "45° Aggregate Supply Line (Fixed-Price Unused-Resources Assumption)",
+              "diagram_title": "45-Degree Guideline Representing Aggregate Supply (AS = Y)",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "graph",
+              "what_to_make": "Plot the 45-degree Aggregate Supply line AS = Y along with aggregate demand AD = 35 + 0.6Y to locate equilibrium income at Y = 87.5.",
+              "what_to_explain": "The 45-degree line forms a geometric locus where total output on the horizontal axis equals total income on the vertical axis. In our short-run model, prices are fixed and firms supply whatever output is demanded along this line. Where does aggregate expenditure balance national output on this graph?",
+              "timing_and_cue": "Step 2 (Mechanism): Overlay 45-degree ray on AD graph to pinpoint equilibrium intersection point.",
+              "easy_analogy": "A mirror reflecting exact expenditure into income; every point on the 45° diagonal has X equal to Y.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  100
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      87.5,
+                      0
+                    ],
+                    "to": [
+                      87.5,
+                      87.5
+                    ]
+                  }
+                ]
+              },
+              "search_image_query": "45 degree line aggregate supply macroeconomic equilibrium graph",
+              "search_video_query": "aggregate demand and aggregate supply equilibrium class 12 economics"
+            },
+            {
+              "concept_title": "Algebraic Solution: Yₑ = (C̄ + Ī) ÷ (1 − c)",
+              "diagram_title": "Derivation Flow of Short-Run Equilibrium National Income",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n    A[\"Equilibrium Condition: Y = AD\"] --> B[\"Substitute AD Component: Y = C̄ + cY + Ī\"]\n    B --> C[\"Group Income Terms: Y - cY = C̄ + Ī\"]\n    C --> D[\"Factor Out Y: Y 1 - c = Ā\"]\n    D --> E[\"Final Equilibrium Formula: Yₑ = Ā ÷ 1 - c\"]",
+              "what_to_explain": "This flowchart traces how basic national income identities simplify directly into our equilibrium equation. By substituting the consumption function into AD and factoring out Y, we find that income depends on autonomous spending divided by MPS. If autonomous spending is ₹35 Crore and MPC is 0.6, what is the exact equilibrium output?",
+              "timing_and_cue": "Step 3 (Example Check): Solve algebraic steps sequentially after showing graphic intersection.",
+              "easy_analogy": "Solving a simple linear balance equation to find how much total dough is needed to make a specific weight of rotis."
+            },
+            {
+              "concept_title": "Equilibrium Restoration via Unplanned Inventory Adjustment",
+              "diagram_title": "Dynamic Inventory Adjustment State Machine to Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> Disequilibrium_High: Planned AD < AS\n    Disequilibrium_High --> Unplanned_Inventory_Accumulation: Unsold stock rises\n    Unplanned_Inventory_Accumulation --> Cut_Production: Producers reduce output & employment\n    Cut_Production --> Equilibrium: Income drops to Yₑ\n    [*] --> Disequilibrium_Low: Planned AD > AS\n    Disequilibrium_Low --> Unplanned_Inventory_Depletion: Stocks run out\n    Unplanned_Inventory_Depletion --> Raise_Production: Producers expand output & hiring\n    Raise_Production --> Equilibrium: Income rises to Yₑ\n    Equilibrium --> [*]: Planned AD = AS",
+              "what_to_explain": "Follow the feedback loops whenever actual demand diverges from current production levels. When demand falls short, unexpected stock piles up in warehouses, prompting managers to cut factory shifts until production matches demand. How does unplanned inventory depletion restore balance when Aggregate Demand exceeds supply?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace both upper and lower paths to explain self-correcting macroeconomic forces.",
+              "easy_analogy": "An automatic water tank valve adjusting pump speed based on water consumption in taps."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -330,23 +500,38 @@
                     350
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "60 + 0.8x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "60 + 0.8x",
+                      "label": "60 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      250,
-                      260
-                    ],
-                    [
-                      300,
-                      300
-                    ]
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 250,
+                      "y": 260,
+                      "label": "(250, 260)"
+                    },
+                    {
+                      "x": 300,
+                      "y": 300,
+                      "label": "(300, 300)"
+                    }
                   ],
                   "segments": [
                     [
@@ -397,23 +582,38 @@
                     300
                   ],
                   "formulas": [
-                    "50 + 0.8x",
-                    "50 + 0.5x",
-                    "x"
+                    {
+                      "expr": "50 + 0.8x",
+                      "label": "50 + 0.8x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "50 + 0.5x",
+                      "label": "50 + 0.5x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      0,
-                      50
-                    ],
-                    [
-                      250,
-                      250
-                    ],
-                    [
-                      100,
-                      100
-                    ]
+                    {
+                      "x": 0,
+                      "y": 50,
+                      "label": "(0, 50)"
+                    },
+                    {
+                      "x": 250,
+                      "y": 250,
+                      "label": "(250, 250)"
+                    },
+                    {
+                      "x": 100,
+                      "y": 100,
+                      "label": "(100, 100)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -429,7 +629,56 @@
             "Explain why collective thrift reduces equilibrium income in a demand-constrained economy.",
             "What are the minimum and maximum theoretical values of the investment multiplier?"
           ],
-          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically."
+          "success_criteria": "Student builds a 4-round multiplier table for any MPC and proves the Paradox of Thrift numerically and graphically.",
+          "easy_intuition": {
+            "everyday_hook": "When a factory invests ₹100 Crore hiring workers, those workers spend ₹80 on groceries, the grocer spends ₹64 on clothes, creating a chain reaction. Ultimately, total economy income grows by much more than the initial ₹100 Crore injected.",
+            "simple_rule_of_thumb": "Initial investment creates a chain reaction of spending, multiplying national income by a factor of 1 ÷ MPS.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Parallel Upward Shift of AD from ΔĪ",
+              "diagram_title": "Multiplier Effect of Investment Increase on Income Equilibrium",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Investment Multiplier Graph Shift\n    Initial Equilibrium\n      AD1 intersects 45 degree line at Y1\n    Autonomous Injection ΔĪ\n      AD curve shifts upward parallel to AD2\n    New Equilibrium\n      Intersection moves to higher income Y2\n      Income expansion ΔY exceeds initial investment ΔI",
+              "what_to_explain": "See how the vertical shift in investment pushes the entire AD line upward, creating a wider horizontal gap in national income. Why is the horizontal increase in income larger than the vertical shift in investment...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Adding a booster rocket stage to a satellite launch vehicle, multiplying the final altitude reached."
+            },
+            {
+              "concept_title": "Round-by-Round Multiplier Table & Geometric Series",
+              "diagram_title": "Round-by-Round Transmission of Initial Investment Injection",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Round | Increase in Investment (ΔI) | Increase in Income (ΔY) | Induced Consumption ΔC (MPC = 0.8) | Induced Saving ΔS (MPS = 0.2)\nRound 1 | ₹100.00 Cr | ₹100.00 Cr | ₹80.00 Cr | ₹20.00 Cr\nRound 2 | - | ₹80.00 Cr | ₹64.00 Cr | ₹16.00 Cr\nRound 3 | - | ₹64.00 Cr | ₹51.20 Cr | ₹12.80 Cr\nRound 4 | - | ₹51.20 Cr | ₹40.96 Cr | ₹10.24 Cr\nAll Later Rounds | - | ₹204.84 Cr | ₹163.84 Cr | ₹41.00 Cr\nTotal Cumulative | ₹100.00 Cr | ₹500.00 Cr | ₹400.00 Cr | ₹100.00 Cr",
+              "what_to_explain": "Notice how each person's spending becomes the next person's income in an infinite geometric series. Because MPC is 0.8, 80 percent of newly earned income is spent in each subsequent round until total income expansion reaches ₹500 Crore. What would happen to the total cumulative income if MPC were 0.5 instead of 0.8?",
+              "timing_and_cue": "Step 2 (Mechanism): Build table round-by-round while summing the geometric progression ΔY = ΔI × (1 ÷ (1-c)).",
+              "easy_analogy": "Passing a cricket ball down a line where each player keeps 20% weight and passes 80% to the next player."
+            },
+            {
+              "concept_title": "Multiplier Formula: k = ΔY ÷ ΔI = 1 ÷ (1 − c) = 1 ÷ s",
+              "diagram_title": "Investment Multiplier Mechanism Vector Illustration",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "Vector schematic illustration of the Investment Multiplier mechanism. Shows an initial cash vault labeled 'Injection ΔI = ₹100' flowing into a central economic flywheel labeled 'Income Generation ΔY'. Two outcome channels diverge: an upper blue curved arrow for 'Induced Consumption ΔC = c × ΔY' feeding back into the flywheel, and a lower green drain pipe labeled 'Leakage into Saving ΔS = s × ΔY'. Clear textbook typography with key formulas highlighted.",
+              "what_to_explain": "This schematic illustrates how money loops through the economic engine while saving acts as a gradual leakage drain. Smaller leakages mean money circulates more times, yielding a larger multiplier k. Why does a higher propensity to save reduce the value of the investment multiplier?",
+              "timing_and_cue": "Step 2 (Mechanism): Display schematic while deriving k = 1 / (1 - MPC) = 1 / MPS.",
+              "easy_analogy": "A water fountain loop where a minor leak determines how many times water recirculates before draining out.",
+              "search_image_query": "investment multiplier circular flow diagram economics",
+              "search_video_query": "investment multiplier formula derivation class 12 economics"
+            },
+            {
+              "concept_title": "Paradox of Thrift (Downward Swing of AD Line)",
+              "diagram_title": "Paradox of Thrift Graph Showing Unchanged Equilibrium Saving",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Paradox of Thrift\n    Individual Behavior\n      Attempting to save more shifts saving curve upward\n    Macroeconomic Result\n      Aggregate demand drops due to reduced consumption\n      Equilibrium national income falls\n    Paradox Outcome\n      Total aggregate savings remain unchanged at autonomous investment level Ī",
+              "what_to_explain": "Observe how individual attempts to save more end up contracting overall national income without raising total societal savings. Why does total savings remain locked at the level of autonomous investment...?",
+              "timing_and_cue": "Step 3 (Example Check): Review NCERT paradox of thrift numerical problems",
+              "easy_analogy": "Everyone in a stadium standing up to get a better view, resulting in nobody seeing any better than before."
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -494,23 +743,38 @@
                     1200
                   ],
                   "formulas": [
-                    "200 + 0.75x",
-                    "250 + 0.75x",
-                    "x"
+                    {
+                      "expr": "200 + 0.75x",
+                      "label": "200 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "250 + 0.75x",
+                      "label": "250 + 0.75x",
+                      "color": "#2563EB"
+                    },
+                    {
+                      "expr": "x",
+                      "label": "x",
+                      "color": "#2563EB"
+                    }
                   ],
                   "points": [
-                    [
-                      800,
-                      800
-                    ],
-                    [
-                      1000,
-                      950
-                    ],
-                    [
-                      1000,
-                      1000
-                    ]
+                    {
+                      "x": 800,
+                      "y": 800,
+                      "label": "(800, 800)"
+                    },
+                    {
+                      "x": 1000,
+                      "y": 950,
+                      "label": "(1000, 950)"
+                    },
+                    {
+                      "x": 1000,
+                      "y": 1000,
+                      "label": "(1000, 1000)"
+                    }
                   ],
                   "segments": [
                     [
@@ -533,7 +797,56 @@
             "Compare the impact of a tax cut vs an increase in government spending on deficient demand.",
             "Can an economy remain stuck in equilibrium below full employment without policy intervention?"
           ],
-          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies."
+          "success_criteria": "Student diagnoses inflationary vs deflationary gaps from graphs/data, calculates required ΔG, and prescribes aligned fiscal and monetary policies.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine an IPL stadium with 50,000 seats. If only 30,000 fans turn up, thousands of seats stay empty (deflationary gap); but if 70,000 fans scramble for 50,000 seats, seat capacity cannot expand, so ticket prices skyrocket on the black market (inflationary gap).",
+            "simple_rule_of_thumb": "Full employment is output capacity; demand below it creates joblessness while demand above it creates pure inflation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Full Employment & Involuntary Unemployment",
+              "diagram_title": "Taxonomy of Employment States and Labor Market Gaps",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Labor Force Statuses\n    Full Employment\n      All willing and able workers hired at prevailing wage\n      Frictional Unemployment present\n      Structural Unemployment present\n    Involuntary Unemployment\n      Willing workers unable to find employment\n      Caused by Deficient Aggregate Demand\n      Requires macroeconomic intervention\n    Voluntary Unemployment\n      Workers choosing not to work at prevailing wage\n      Not counted in macro unemployment figures",
+              "what_to_explain": "Full employment does not mean zero unemployment because workers switching jobs create a natural baseline. Involuntary unemployment occurs when able citizens want jobs at ongoing market wages but cannot find them due to insufficient total demand. Why is voluntary unemployment excluded when measuring macroeconomic distress?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present mindmap taxonomy before illustrating AD demand gaps.",
+              "easy_analogy": "Standing in a queue ready to buy a ticket at standard rates but the counter closes due to lack of electricity."
+            },
+            {
+              "concept_title": "Deficient Demand (Deflationary Gap) — Output, Employment & Price Effects",
+              "diagram_title": "Deficient Demand and Deflationary Gap Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Deflationary Gap\n    Definition\n      Planned AD falls short of full employment output level\n    Consequences\n      Involuntary unemployment rises\n      Downward pressure on general price level\n    Correction Tools\n      Increase government spending G\n      Reduce taxes T\n      Expand money supply via RBI repo rate cuts",
+              "what_to_explain": "Examine how the deficient AD curve intersects the income axis below the full employment line, creating a deflationary shortfall gap. What happens to factory employment when this gap appears...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "An undercooked cake sitting in an oven that lacks sufficient heat to rise to the required baking tin height."
+            },
+            {
+              "concept_title": "Excess Demand (Inflationary Gap) — Price-Only Effect",
+              "diagram_title": "Excess Demand and Inflationary Gap Graph",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root Inflationary Gap\n    Definition\n      Planned AD exceeds full employment output capacity\n    Consequences\n      Real output cannot expand further\n      Pure price inflation surges across the economy\n    Correction Tools\n      Cut government spending G\n      Raise taxes T\n      Increase repo rate and CRR to suck out liquidity",
+              "what_to_explain": "Notice how excess demand pushes the desired spending line above full employment capacity when factories are already running at 100 percent. Why does this extra demand result purely in higher prices rather than more output...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Ten customers fighting over the last three plates of samosas at a canteen, driving up the bidding price instantly."
+            },
+            {
+              "concept_title": "Fiscal & Monetary Measures to Correct AD Gaps",
+              "diagram_title": "Macroeconomic Policy Tools for Demand Gap Correction",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg",
+              "what_to_make": "A comprehensive textbook policy toolkit diagram for Aggregate Demand stabilization. Divided into two main columns: 'Fiscal Policy (Government Budget)' in blue and 'Monetary Policy (RBI Control)' in green. Left column shows levers for Government Spending (G) up/down and Taxes (T) down/up. Right column shows Repo Rate, Cash Reserve Ratio (CRR), Reverse Repo, and Open Market Operations (OMO). Arrows connect these policy levers to 'Aggregate Demand Restoration' at full employment.",
+              "what_to_explain": "This chart shows how government and RBI coordinate macro controls to stabilize economic swings. To cure a deflationary gap, government boosts public spending while RBI lowers repo rate and CRR to inject liquid money. How does increasing the RBI Repo rate help curb an inflationary gap?",
+              "timing_and_cue": "Step 3 (Example Check): Display policy toolkit vector to summarize policy responses to AD imbalances.",
+              "easy_analogy": "A car accelerator (fiscal spending / rate cuts) to speed up in slow traffic and brakes (higher taxes / rate hikes) to prevent crashing when going too fast.",
+              "search_image_query": "fiscal and monetary policy tools macroeconomics diagram",
+              "search_video_query": "excess and deficient demand RBI monetary fiscal policy class 12 economics"
+            }
+          ]
         }
       ]
     }

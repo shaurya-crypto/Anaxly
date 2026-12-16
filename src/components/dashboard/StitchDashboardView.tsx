@@ -23,6 +23,7 @@ import { HomeExtras } from './HomeExtras'
 import { ToolsHubView } from './tools/ToolsHubView'
 import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
+import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
@@ -135,6 +136,7 @@ interface Profile {
   last_class_date?: string | null
   completed_chapters_count?: number | null
   token_balance?: number | null
+  focus_points?: number | null
 }
 
 interface StitchDashboardViewProps {
@@ -449,27 +451,36 @@ export function StitchDashboardView({
   // Sync header notification bell badge with live feed + read state
   useEffect(() => {
     let cancelled = false
+    const applyFeed = (j: any) => {
+      if (cancelled || !j?.ok || !Array.isArray(j.items)) return
+      let readSet = new Set<string>()
+      try {
+        const raw = window.localStorage.getItem(`anaxly_notif_read_${user.id}`)
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
+        }
+      } catch {}
+      const unread = j.items.filter((it: any) => !readSet.has(it.id))
+      setNotifBadge({
+        unreadCount: unread.length,
+        hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
+      })
+      if (j.summary) setNotifSummary(j.summary)
+    }
+
     const syncFromFeed = () => {
-      fetch('/api/notifications', { cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => {
-          if (cancelled || !j?.ok || !Array.isArray(j.items)) return
-          let readSet = new Set<string>()
-          try {
-            const raw = window.localStorage.getItem(`anaxly_notif_read_${user.id}`)
-            if (raw) {
-              const parsed = JSON.parse(raw)
-              if (Array.isArray(parsed)) readSet = new Set(parsed.map(String))
-            }
-          } catch {}
-          const unread = j.items.filter((it: any) => !readSet.has(it.id))
-          setNotifBadge({
-            unreadCount: unread.length,
-            hasFocusDrop: unread.some((it: any) => it.category === 'focus_drop'),
-          })
-          if (j.summary) setNotifSummary(j.summary)
-        })
-        .catch(() => {})
+      const cached = peekClientCache<any>(`notif:${user.id}`)
+      if (cached) applyFeed(cached)
+      void fetchClientCached<any>({
+        key: `notif:${user.id}`,
+        url: '/api/notifications',
+        ttlMs: 45_000,
+        validate: (j) => Boolean(j?.ok && Array.isArray(j.items)),
+        onFresh: applyFeed,
+      }).then((j) => {
+        if (j) applyFeed(j)
+      })
     }
     if (initialView !== 'notifications') {
       syncFromFeed()
@@ -950,7 +961,10 @@ export function StitchDashboardView({
               initialBalance={profile.token_balance}
               onSelect={() => goToView('tokens')}
             />
-            <FocusPointsPill onSelect={() => goToView('leaderboard')} />
+            <FocusPointsPill
+              initialPoints={typeof profile?.focus_points === 'number' ? profile.focus_points : 100}
+              onSelect={() => goToView('leaderboard')}
+            />
             <div className="relative">
               <button
                 type="button"

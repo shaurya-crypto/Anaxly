@@ -1,0 +1,336 @@
+{
+  "chapters": [
+    {
+      "course_mode": "crash_course",
+      "board": "CBSE",
+      "class_level": "Class 11",
+      "subject": "Biology",
+      "term": "Final-Term",
+      "chapter_number": 19,
+      "chapter_title": "Chemical Coordination and Integration",
+      "session_count": 2,
+      "ncert_pdf_filename": "kebo119.pdf",
+      "crash_course_meta": {
+        "scheduled_dates": [
+          "2027-02-24",
+          "2027-02-25"
+        ],
+        "board_weightage_marks": 3,
+        "high_yield_tags": [
+          "Hypothalamus & Pituitary Gland (Adenohypophysis & Neurohypophysis)",
+          "Pineal, Thyroid, Parathyroid & Thymus Glands",
+          "Adrenal Gland (Cortex 3 Layers & Medulla Catecholamines) & Pancreas",
+          "Gonads (Testis & Ovary) + Hormones of Heart, Kidney & GI Tract",
+          "Mechanism of Hormone Action (Membrane-Bound vs Intracellular Receptors)"
+        ],
+        "summary_60s": [
+          "Hormones are non-nutrient chemicals acting as intercellular messengers produced in trace amounts by ductless endocrine glands.",
+          "Hypothalamus regulates anterior pituitary via portal circulation (releasing hormones like GnRH; inhibiting hormones like Somatostatin) and synthesises Oxytocin & Vasopressin/ADH stored/released by posterior pituitary (neurohypophysis). Anterior pituitary (pars distalis) secretes GH, PRL, TSH, ACTH, LH, FSH; pars intermedia secretes MSH.",
+          "Pineal (melatonin: 24-hour diurnal rhythm, sleep–wake cycle, body temperature, pigmentation, menstrual cycle); Thyroid (T₄ thyroxine & T₃: BMR, RBC formation, water/electrolyte balance; plus protein hormone TCT/thyrocalcitonin lowering blood Ca²⁺); Parathyroid (PTH: hypercalcemic peptide hormone increasing blood Ca²⁺ via bone resorption, renal reabsorption, gut absorption); Thymus (thymosins: T-lymphocyte differentiation & antibody production; degenerates in old age).",
+          "Adrenal Gland: Medulla secretes emergency/fight-or-flight catecholamines (adrenaline/epinephrine & noradrenaline); Cortex has 3 zones from outside in — Zona glomerulosa (mineralocorticoids: aldosterone), Zona fasciculata (glucocorticoids: cortisol), Zona reticularis (androgenic steroids).",
+          "Pancreas (composite gland; Islets of Langerhans): α-cells secrete Glucagon (hyperglycemic: glycogenolysis + gluconeogenesis) and β-cells secrete Insulin (hypoglycemic: cellular glucose uptake + glycogenesis). Testis (Leydig cells → testosterone); Ovary (follicles → estrogen; corpus luteum → progesterone).",
+          "Non-endocrine organ hormones: Heart atria (ANF), Kidney JGA (Erythropoietin), GI Tract (Gastrin, Secretin, Cholecystokinin/CCK, Gastric Inhibitory Peptide/GIP). Hormone action: Water-soluble peptide/protein/catecholamine hormones bind MEMBRANE-BOUND receptors generating second messengers (cAMP, IP₃, Ca²⁺); lipid-soluble steroid/iodothyronine hormones bind INTRACELLULAR nuclear receptors regulating gene expression."
+        ],
+        "exam_blitz_questions": [
+          {
+            "question": "Name the hyperglycemic hormone, hypoglycemic hormone, hypercalcemic hormone, and hypocalcemic hormone in humans.",
+            "answer": "Hyperglycemic: Glucagon; Hypoglycemic: Insulin; Hypercalcemic: Parathyroid hormone (PTH); Hypocalcemic: Thyrocalcitonin (TCT).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.25m each exact hormone"
+            ]
+          },
+          {
+            "question": "Which hormonal deficiency is responsible for: (i) Diabetes mellitus, (ii) Simple Goitre, and (iii) Diabetes insipidus?",
+            "answer": "(i) Insulin deficiency, (ii) Dietary iodine / thyroid hormone deficiency, (iii) Antidiuretic hormone (ADH / Vasopressin) deficiency.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m all three exact deficiencies"
+            ]
+          },
+          {
+            "question": "List the three layers of the Adrenal Cortex from outer to inner and name the main hormone secreted by each.",
+            "answer": "Outer Zona glomerulosa (Aldosterone / mineralocorticoids), Middle Zona fasciculata (Cortisol / glucocorticoids), Inner Zona reticularis (Androgenic steroids).",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "1m exact outer-to-inner zones and hormones"
+            ]
+          },
+          {
+            "question": "How does Follicle Stimulating Hormone (FSH) act on ovarian target cells?",
+            "answer": "Being a water-soluble glycoprotein hormone, FSH binds to membrane-bound receptors on ovarian cells (does not enter the cell) and generates second messengers (such as cyclic AMP) to regulate ovarian growth and follicular development.",
+            "time_limit_sec": 45,
+            "marking_key": [
+              "0.5m membrane-bound receptor binding",
+              "0.5m second messenger (cAMP) generation"
+            ]
+          }
+        ],
+        "chapter_mermaid_overview": "mindmap\n  2 Chemical Coordination and Integration\n    3 Modules\n      4 Module 1 - Hypothalamus, Pituitary, Pineal, Thyroid, Parathyroid & Thymus\n        5 Key Concepts\n          6 Hypothalamic Releasing/Inhibiting Hormones & Pituitary Divisions\n          6 Pituitary Disorders\n          6 Pineal Gland & Thyroid Gland\n          6 Parathyroid Gland & Thymus\n      4 Module 2 - Adrenal, Pancreas, Gonads, Non-Endocrine Hormones & Mechanism of Action\n        5 Key Concepts\n          6 Adrenal Medulla & Cortex\n          6 Pancreas & Gonads\n          6 Hormones of Heart, Kidney & GI Tract\n          6 Mechanism of Hormone Action"
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "session_label": "Session 1 of 2",
+          "title": "19.1 Endocrine Glands & 19.2.1–19.2.6 Hypothalamus, Pituitary, Pineal, Thyroid, Parathyroid & Thymus",
+          "description": "The hypothalamus links neural signals to the pituitary gland, controlling growth, metabolism, reproduction, and water balance. Downstream glands including the pineal, thyroid, parathyroid, and thymus govern circadian rhythms, basal metabolic rate, calcium homeostasis, and T-cell immunity.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Hypothalamic Releasing/Inhibiting Hormones & Pituitary Divisions (Adenohypophysis vs Neurohypophysis)",
+            "Pituitary Disorders (Dwarfism, Gigantism, Acromegaly, Diabetes Insipidus)",
+            "Pineal Gland (Melatonin) & Thyroid Gland (T₃, T₄, TCT; Goitre, Cretinism, Exophthalmic Goitre/Graves’ Disease)",
+            "Parathyroid Gland (PTH Calcium Balance) & Thymus (Thymosins & Ageing)"
+          ],
+          "subtopics": [
+            "19.1 Endocrine Glands and Hormones",
+            "19.2.1 The Hypothalamus & 19.2.2 The Pituitary Gland",
+            "19.2.3 The Pineal Gland & 19.2.4 Thyroid Gland",
+            "19.2.5 Parathyroid Gland & 19.2.6 Thymus"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Hormone (Modern Scientific Definition)",
+              "definition": "Non-nutrient chemicals which act as intercellular messengers and are produced in trace amounts.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Thinking Oxytocin and Vasopressin are synthesised by the posterior pituitary—they are synthesised by HYPOTHALAMIC neurosecretory cells and transported axonally to the neurohypophysis for storage and release!",
+            "Confusing Cretinism (hypothyroidism during pregnancy causing stunted physical/mental growth in the baby) with Pituitary Dwarfism (GH deficiency in childhood causing stunted stature with normal intelligence)."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 19 Q.3(a)–(d),(i), Q.5(a)–(c) & Q.7",
+              "problem": "List all hormones of Hypothalamus, Pituitary, Thyroid, Parathyroid, and Thymus, and explain the causes and symptoms of Acromegaly, Cretinism, and Exophthalmic Goitre.",
+              "given": "NCERT Sections 19.2.1–19.2.6.",
+              "formula": "Hypothalamus → Portal Blood / Axons → Pituitary → Target Endocrine Glands",
+              "substitution": "Acromegaly: excess secretion of GH in adults (especially middle age) causing severe disfigurement of face and serious complications/premature death. Cretinism: hypothyroidism during pregnancy causing stunted growth, mental retardation, low IQ, abnormal skin, and deaf-mutism. Exophthalmic goitre (Graves’ disease): hyperthyroidism marked by thyroid enlargement, protrusion of eyeballs, increased BMR, and weight loss.",
+              "calculation": "Verify antagonistic calcium regulation: PTH increases blood Ca²⁺ (bone resorption + renal Ca²⁺ reabsorption + gut Ca²⁺ absorption), whereas TCT lowers blood Ca²⁺.",
+              "finalAnswer": "Complete hormone inventory and endocrine disorder profiles for Hypothalamus, Pituitary, Pineal, Thyroid, Parathyroid, and Thymus.",
+              "unit": "Endocrine physiology",
+              "visual_cue": {
+                "preferred_tool": "draw_table",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Master Gland–Hormone–Target–Disorder table for Hypothalamus, Pituitary, Pineal, Thyroid, Parathyroid, and Thymus."
+              }
+            }
+          ],
+          "concept_questions": [
+            "Distinguish between the roles of LH and FSH in human males versus human females.",
+            "Why is iodine essential for normal rate of hormone synthesis in the thyroid?",
+            "Why are immune responses weak in old persons (degeneration of thymus reduces thymosin production)?",
+            "What is the function of Melanocyte Stimulating Hormone (MSH)?"
+          ],
+          "success_criteria": "Student lists hormones, functions, and hypo/hypersecretion disorders for the cranial, neck, and thoracic endocrine glands.",
+          "easy_intuition": {
+            "everyday_hook": "Think of your body like a busy Indian household! The hypothalamus is the 'ghar ka mukhiya' (head of the family) who receives messages from outside and tells the pituitary, the 'manager', what to do. The pituitary then directs other family members like the thyroid (the 'cook' managing energy) and parathyroid (the 'accountant' managing calcium savings) to keep everything running smoothly.",
+            "simple_rule_of_thumb": "Hormones are like tiny messengers from specialized glands, controlled by a master gland (pituitary) directed by the brain's control center (hypothalamus), coordinating all body functions.",
+            "board_flow": "Step 1 Visual: Draw a simple house with a 'Head' (Hypothalamus) on top, a 'Manager' (Pituitary) below it, and various 'Specialists' (Thyroid, Parathyroid, Pineal, Thymus) in different rooms. -> Step 2 Core Rule: Hypothalamus controls Pituitary, which controls other endocrine glands releasing hormones for specific jobs. -> Step 3 Example Check: If the 'Manager' (Pituitary) doesn't get instructions, or fails, the 'Specialists' might overwork or underwork, causing problems like dwarfism or goitre."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Hypothalamic Releasing/Inhibiting Hormones & Pituitary Divisions (Adenohypophysis vs Neurohypophysis)",
+              "diagram_title": "Hypothalamus-Pituitary Axis Control",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph LR\n    A[\"Hypothalamus\"] -->|Releasing Hormones (e.g., GnRH)| B(\"Anterior Pituitary - Adenohypophysis\")\n    A -->|Inhibiting Hormones (e.g., Somatostatin)| B\n    A -->|Synthesizes Oxytocin & ADH| C(\"Posterior Pituitary - Neurohypophysis\")\n    B -->|Secretes GH, PRL, TSH, ACTH, LH, FSH, MSH| D(\"Target Glands/Organs\")\n    C -->|Releases Oxytocin & ADH| E(\"Target Organs - Uterus, Mammary Glands, Kidneys\")",
+              "what_to_explain": "See how the Hypothalamus sends 'orders' (releasing/inhibiting hormones) to the Anterior Pituitary, telling it what to release, while it sends 'ready-made' hormones to the Posterior Pituitary for storage and release? What happens if the Hypothalamus stops sending releasing hormones to the Anterior Pituitary?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at the start of the section to show the hierarchical control system.",
+              "easy_analogy": "The Hypothalamus is like the school principal giving instructions to the school office (Anterior Pituitary) about which letters to send out, and also storing important messages (Posterior Pituitary) to be delivered later."
+            },
+            {
+              "concept_title": "Pituitary Disorders (Dwarfism, Gigantism, Acromegaly, Diabetes Insipidus)",
+              "diagram_title": "Consequences of Pituitary Hormone Imbalance",
+              "preferred_tool": "draw_table",
+              "diagram_type": "Comparison Table",
+              "what_to_make": "Hormone Imbalance | Disorder | Affected Hormone | Key Feature\n---|---|---|---\nGrowth Hormone (GH) Deficiency (Childhood) | Dwarfism | GH | Stunted growth, normal proportions\nGrowth Hormone (GH) Excess (Childhood) | Gigantism | GH | Excessive growth in height, normal proportions\nGrowth Hormone (GH) Excess (Adulthood) | Acromegaly | GH | Enlarged hands, feet, facial bones; thickened skin\nADH Deficiency | Diabetes Insipidus | Antidiuretic Hormone (ADH) | Excessive thirst and urination",
+              "what_to_explain": "This table shows how too much or too little of specific pituitary hormones leads to distinct conditions. Notice how GH issues affect growth differently depending on age, while ADH deficiency causes problems with water balance? What is the main difference between Gigantism and Acromegaly?",
+              "timing_and_cue": "Step 2 (Core Rule): Reveal after explaining pituitary hormones to link function to dysfunction.",
+              "easy_analogy": "Imagine a 'growth' fund managed by the pituitary. Too little investment (GH deficiency) leads to a 'small' company (dwarfism), too much early on leads to a 'tall' company (gigantism), and too much later leads to 'over-expansion' of specific parts (acromegaly)."
+            },
+            {
+              "concept_title": "Pineal Gland (Melatonin) & Thyroid Gland (T₃, T₄, TCT; Goitre, Cretinism, Exophthalmic Goitre/Graves’ Disease)",
+              "diagram_title": "Pineal and Thyroid Gland Functions & Malfunctions",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Diagram",
+              "what_to_make": "A stylized human torso showing the brain with a small pineal gland above, and the neck region with a butterfly-shaped thyroid gland. The pineal gland is labeled 'Melatonin' with a crescent moon and sun icon indicating diurnal rhythm. The thyroid gland is labeled 'T3 & T4' with icons for metabolism (a flame) and 'TCT' with a calcium ion (Ca²⁺) symbol. Arrows point from T3/T4 to 'BMR', 'RBC', 'Water/Electrolytes'. Arrows point from TCT to '↓ Blood Ca²⁺'. Show a swollen neck for 'Goitre', a small figure for 'Cretinism', and bulging eyes for 'Exophthalmic Goitre'.",
+              "what_to_explain": "Observe the pineal gland's role in our sleep-wake cycle and the thyroid's control over our body's energy use and calcium levels. See how deficiencies or excesses manifest as goitre, cretinism, or Graves' disease? What is the primary function of Melatonin?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to introduce the glands and their general locations and primary roles.",
+              "easy_analogy": "The Pineal gland is like the 'night watchman' ensuring you sleep and wake on time, while the Thyroid is the 'energy regulator' of your body, like the thermostat in your home."
+            },
+            {
+              "concept_title": "Parathyroid Gland (PTH Calcium Balance) & Thymus (Thymosins & Ageing)",
+              "diagram_title": "Parathyroid and Thymus Gland Roles",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    state",
+              "what_to_explain": "This diagram illustrates the feedback loop for calcium regulation by the parathyroid hormone (PTH) and the role of thymosins in immunity, which declines with age. Notice how PTH increases blood calcium by acting on bones, kidneys, and gut? What happens to the thymus gland as a person gets older?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to show the dynamic balance and age-related changes.",
+              "easy_analogy": "The Parathyroid is like a 'calcium bank manager', ensuring your body always has enough calcium, while the Thymus is like a 'school for immune soldiers' (T-cells) that gets smaller as you grow older."
+            }
+          ]
+        },
+        {
+          "order_index": 2,
+          "session_label": "Session 2 of 2",
+          "title": "Adrenal Gland, Pancreas, Gonads (19.2.7 – 19.2.10), Non-Endocrine Hormones (19.3) & Mechanism of Hormone Action (19.4)",
+          "description": "The adrenal glands, endocrine pancreas, and gonads coordinate stress responses, blood glucose homeostasis, and reproductive development, supplemented by hormones from the heart, kidney, and GI tract. At target cells, hormones act via either membrane-bound second messengers or intracellular nuclear receptors.",
+          "estimated_minutes": 45,
+          "key_concepts": [
+            "Adrenal Medulla (Emergency Catecholamines) & Adrenal Cortex (Aldosterone, Cortisol, Androgens; Addison’s Disease)",
+            "Pancreas (Glucagon vs Insulin; Diabetes Mellitus) & Gonads (Testosterone; Estrogen & Progesterone)",
+            "Hormones of Heart (ANF), Kidney (Erythropoietin) & GI Tract (Gastrin, Secretin, CCK, GIP)",
+            "Mechanism of Hormone Action (Membrane-Bound vs Intracellular Receptors; 4 Chemical Classes)"
+          ],
+          "subtopics": [
+            "19.2.7 Adrenal Gland & 19.2.8 Pancreas",
+            "19.2.9 Testis & 19.2.10 Ovary",
+            "19.3 Hormones of Heart, Kidney and Gastrointestinal Tract",
+            "19.4 Mechanism of Hormone Action"
+          ],
+          "textbook_definitions": [
+            {
+              "concept": "Addison’s Disease",
+              "definition": "A disorder caused by underproduction of hormones by the adrenal cortex, altering carbohydrate metabolism and causing acute weakness and fatigue.",
+              "si_units": "Not applicable"
+            },
+            {
+              "concept": "Second Messengers",
+              "definition": "Intracellular signalling molecules (such as cyclic AMP, IP₃, and Ca²⁺) generated when water-soluble hormones bind to membrane-bound receptors, regulating cellular metabolism.",
+              "si_units": "Not applicable"
+            }
+          ],
+          "common_misconceptions": [
+            "Confusing the actions of Secretin and Cholecystokinin (CCK) in the GI tract—Secretin acts on the EXOCRINE pancreas to stimulate secretion of WATER and BICARBONATE ions, whereas CCK acts on BOTH pancreas and gall bladder to stimulate secretion of PANCREATIC ENZYMES and BILE JUICE!",
+            "Thinking steroid hormones generate cyclic AMP at the cell surface—steroids and iodothyronines enter the cell and bind INTRACELLULAR (mostly nuclear) receptors to regulate gene expression directly."
+          ],
+          "worked_examples": [
+            {
+              "source": "textbook",
+              "pdf_page": 13,
+              "exact_heading": "Exercise 19 Q.3(e)–(l), Q.5(d)–(f), Q.8 & Q.9",
+              "problem": "Compare the four GI tract hormones, explain Insulin vs Glucagon glucose homeostasis, and contrast the two mechanisms of hormone action (FSH vs Estrogen).",
+              "given": "NCERT Sections 19.2.7–19.4 (Figs. 19.5a & 19.5b).",
+              "formula": "Peptide Hormone + Membrane Receptor → Second Messenger (cAMP/IP₃/Ca²⁺); Steroid/Iodothyronine + Intracellular Receptor → Hormone-Receptor Complex → Genome Transcription",
+              "substitution": "GI Hormones: Gastrin (gastric glands → HCl & pepsinogen), Secretin (exocrine pancreas → H₂O & HCO₃⁻), CCK (pancreas & gall bladder → pancreatic enzymes & bile), GIP (inhibits gastric secretion & motility). Four chemical classes: (i) Peptide/polypeptide/protein (insulin, glucagon, pituitary & hypothalamic hormones), (ii) Steroids (cortisol, testosterone, estradiol, progesterone), (iii) Iodothyronines (thyroid hormones), (iv) Amino-acid derivatives (epinephrine).",
+              "calculation": "Verify Exercise Q.9 match: (a) T₄ → (ii) Thyroid; (b) PTH → (iv) Parathyroid; (c) GnRH → (i) Hypothalamus; (d) LH → (iii) Pituitary.",
+              "finalAnswer": "GI tract hormones, Insulin–Glucagon antagonism, membrane vs nuclear receptor mechanisms, and Exercise Q.9 matches (a–ii, b–iv, c–i, d–iii) verified.",
+              "unit": "Endocrine mechanisms",
+              "visual_cue": {
+                "preferred_tool": "render_svg_diagram",
+                "mafs_graph_config": {
+                  "domain": [
+                    -5,
+                    5
+                  ],
+                  "range": [
+                    -5,
+                    5
+                  ],
+                  "formulas": [],
+                  "points": [],
+                  "segments": [],
+                  "vectors": [],
+                  "bars": []
+                },
+                "svg_spec": "Fig. 19.5a (FSH binding ovarian membrane receptor → cAMP → biochemical & physiological response) vs Fig. 19.5b (Estrogen binding uterine nuclear receptor → mRNA → protein)."
+              }
+            }
+          ],
+          "concept_questions": [
+            "List four physiological functions of Cortisol (gluconeogenesis, lipolysis, proteolysis, anti-inflammatory & immune suppression, RBC production).",
+            "What is erythropoiesis, and which hormone secreted by kidney JGA cells stimulates it?",
+            "Name the hormone secreted by the corpus luteum that supports pregnancy and stimulates mammary alveoli.",
+            "Why are adrenaline and noradrenaline called emergency hormones?"
+          ],
+          "success_criteria": "Student explains adrenal, pancreatic, gonadal, and non-endocrine organ hormones and contrasts membrane vs intracellular receptor mechanisms.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine your body as a bustling city! The Adrenal glands are like the 'emergency response team' (police/firefighters) for stress, the Pancreas is the 'food distribution manager' controlling sugar for everyone, and the Gonads are the 'city planners' for reproduction. Other organs also send out 'public service announcements' (hormones) to keep the city running.",
+            "simple_rule_of_thumb": "Hormones from adrenal glands, pancreas, and gonads manage stress, sugar, and reproduction, while other organs contribute to overall health, all acting through specific cellular mechanisms.",
+            "board_flow": "Step 1 Visual: Draw a city map with icons for 'Emergency Services' (Adrenals), 'Food Supply' (Pancreas), 'City Planning' (Gonads), and 'Public Announcements' (Heart, Kidney, GI). -> Step 2 Core Rule: Different glands and organs produce hormones that regulate stress, metabolism, reproduction, and other vital functions via specific cellular pathways. -> Step 3 Example Check: If the 'Emergency Services' (Adrenals) are understaffed (Addison's), the city struggles with stress; if the 'Food Supply' (Pancreas) fails, sugar levels go haywire (Diabetes)."
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Adrenal Medulla (Emergency Catecholamines) & Adrenal Cortex (Aldosterone, Cortisol, Androgens; Addison’s Disease)",
+              "diagram_title": "Adrenal Gland Structure and Function",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "Diagram",
+              "what_to_make": "A cross-section of the adrenal gland showing the outer Cortex and inner Medulla. The Cortex is divided into three layers: Zona Glomerulosa (labeled 'Aldosterone', arrow to '↑ Na⁺ reabsorption, ↓ K⁺ excretion'), Zona Fasciculata (labeled 'Cortisol', arrow to '↑ Blood Glucose, Anti-inflammatory'), and Zona Reticularis (labeled 'Androgens', arrow to 'Secondary Sex Characteristics'). The Medulla is labeled 'Adrenaline & Noradrenaline' with arrows pointing to '↑ Heart Rate, ↑ Blood Pressure, Fight-or-Flight'. Include a small icon representing 'Addison's Disease' linked to cortex dysfunction.",
+              "what_to_explain": "This diagram shows the two main parts of the adrenal gland: the cortex, producing hormones for long-term regulation and stress, and the medulla, for immediate 'fight-or-flight' responses. Notice how different layers of the cortex have distinct functions? What is the primary role of the Adrenal Medulla?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to illustrate the gland's structure and the distinct roles of its parts.",
+              "easy_analogy": "The Adrenal Medulla is like the 'panic button' for immediate danger, while the Adrenal Cortex is like the 'long-term planning department' managing resources and stress responses."
+            },
+            {
+              "concept_title": "Pancreas (Glucagon vs Insulin; Diabetes Mellitus) & Gonads (Testosterone; Estrogen & Progesterone)",
+              "diagram_title": "Pancreas and Gonad Hormonal Control",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mafs_graph",
+              "what_to_make": "Graph illustrating blood glucose regulation curves where insulin lowers glucose and glucagon raises it over time.",
+              "what_to_explain": "Observe the antagonistic curves of insulin and glucagon intersecting to maintain stable blood glucose levels. What medical condition arises when pancreatic beta cells fail to produce sufficient insulin...?",
+              "timing_and_cue": "Step 2 Core Rule: Plot graph while explaining metabolic feedback",
+              "easy_analogy": "Like a pair of kitchen scales balancing flour and sugar to bake a perfect cake.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  90,
+                  150
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      130
+                    ],
+                    "to": [
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "Hormones of Heart (ANF), Kidney (Erythropoietin) & GI Tract (Gastrin, Secretin, CCK, GIP)",
+              "diagram_title": "Hormonal Contributions from Non-Endocrine Organs",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Heart\"] -->|ANF| B(\"↓ Blood Pressure\")\n    C[\"Kidney\"] -->|Erythropoietin| D(\"↑ RBC Production\")\n    E[\"Stomach\"] -->|Gastrin| F(\"↑ HCl Secretion\")\n    G[\"Duodenum\"] -->|Secretin| H(\"↑ Bicarbonate Secretion\")\n    I[\"Duodenum\"] -->|CCK| J(\"↑ Pancreatic Enzyme & Bile Release\")\n    K[\"Duodenum\"] -->|GIP| L(\"↑ Insulin Release\")",
+              "what_to_explain": "This flowchart shows how organs not traditionally considered endocrine glands also produce vital hormones. Notice how ANF from the heart helps regulate blood pressure, and hormones from the kidney and GI tract manage blood cell production and digestion? What triggers the release of Secretin?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to introduce the concept that hormones come from more than just dedicated glands.",
+              "easy_analogy": "The Heart sends out a 'calming signal' (ANF) when pressure is high, the Kidney sends a 'production order' (Erythropoietin) for red blood cells, and the Stomach/Intestines send 'digestive instructions' (Gastrin, Secretin, etc.)."
+            },
+            {
+              "concept_title": "Mechanism of Hormone Action (Membrane-Bound vs Intracellular Receptors; 4 Chemical Classes)",
+              "diagram_title": "Hormone Action Pathways",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "graph TD\n    A[\"Hormone (Peptide/Protein/Catecholamine)\"] --> B{\"Binds to Membrane-Bound Receptor\"}\n    B --> C[\"Generates Second Messenger (cAMP, IP₃, Ca²⁺)\"]\n    C --> D[\"Activates/Inactivates Enzymes\"]\n    D --> E[\"Cellular Response\"]\n    F[\"Hormone (Steroid/Thyroid)\"] --> G{\"Enters Cell, Binds to Intracellular Receptor\"}\n    G --> H[\"Forms Hormone-Receptor Complex\"]\n    H --> I[\"Binds to DNA/Gene Regulation\"]\n    I --> J[\"Alters Gene Expression\"]\n    J --> K[\"Cellular Response\"]",
+              "what_to_explain": "This diagram contrasts how different types of hormones trigger cellular responses: some bind to surface receptors and use 'second messengers', while others enter the cell to directly influence gene expression. See the different pathways? What is the key difference in where steroid hormones bind compared to peptide hormones?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render to show the two fundamental ways hormones communicate with cells.",
+              "easy_analogy": "Some hormones are like 'keys' that only fit locks on the cell's 'doorbell' (membrane receptors), sending a message inside. Others are like 'master keys' that can go inside the house (cell) and directly change the 'rules' (gene expression)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

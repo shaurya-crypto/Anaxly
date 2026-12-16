@@ -91,10 +91,45 @@ function getCrashCourseSubdirs(classFolder: string): string[] {
 }
 
 function readCrashCourseFilesInDir(folderPath: string): string[] {
-  const allJson = fs.readdirSync(folderPath).filter((f) => f.endsWith('.json'))
-  const individual = allJson.filter((f) => !/all_chapters|all_\d+_chapters|combined/i.test(f))
+  const allJson: string[] = []
+  function walk(dir: string) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+      } else if (entry.isFile() && entry.name.endsWith('.json')) {
+        allJson.push(path.relative(folderPath, full).replace(/\\/g, '/'))
+      }
+    }
+  }
+  walk(folderPath)
+  const bundleRe = /all_chapters|all_\d+_chapters|Complete_CrashCourse|combined|^part_[ab]_(?:introductory|indian_economic)/i
+  const individual = allJson.filter((rel) => !bundleRe.test(path.posix.basename(rel)))
   // Prefer individual chapter JSONs to avoid scanning large combined bundles when per-chapter files exist
-  return individual.length > 0 ? individual : allJson
+  return individual.length > 0 ? individual.sort() : allJson.sort()
+}
+
+function normalizeEconomicsPartBChapterNumber(ch: CrashCourseChapterJson, classFolder: string): CrashCourseChapterJson {
+  const chNum = typeof ch.chapter_number === 'number' ? ch.chapter_number : 0
+  const subj = (ch.subject || '').toLowerCase()
+  const pdf = (ch.ncert_pdf_filename || '').toLowerCase()
+  const c11Match = pdf.match(/^leec20([1-5])\.pdf$/i)
+  if (c11Match) {
+    const target = Number(c11Match[1]) + 8
+    return chNum === target ? ch : { ...ch, chapter_number: target }
+  }
+  if ((classFolder === '11' || /11/.test(ch.class_level || '')) && subj.includes('microeconomics') && chNum >= 1 && chNum <= 5) {
+    return { ...ch, chapter_number: chNum + 8 }
+  }
+  const c12Match = pdf.match(/^keec10([1-8])\.pdf$/i)
+  if (c12Match) {
+    const target = Number(c12Match[1]) + 6
+    return chNum === target ? ch : { ...ch, chapter_number: target }
+  }
+  if ((classFolder === '12' || /12/.test(ch.class_level || '')) && subj.includes('indian economic development') && chNum >= 1 && chNum <= 8) {
+    return { ...ch, chapter_number: chNum + 6 }
+  }
+  return ch
 }
 
 const crashCourseIndexCache = new Map<
@@ -123,8 +158,11 @@ function loadCrashCourseClassIndex(classFolder: string) {
           : parsed
           ? [parsed]
           : []
-        for (const ch of chapterList) {
-          if (ch) entries.push({ sub, file: f, isCombined, ch })
+        for (const rawCh of chapterList) {
+          if (rawCh) {
+            const ch = normalizeEconomicsPartBChapterNumber(rawCh, classFolder)
+            entries.push({ sub, file: f, isCombined, ch })
+          }
         }
       } catch {}
     }

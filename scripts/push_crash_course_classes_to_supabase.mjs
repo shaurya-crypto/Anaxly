@@ -88,7 +88,7 @@ function walkJsonFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.json') &&
-      !/all_chapters|all_\d+_chapters|Complete_CrashCourse|combined/i.test(entry.name)
+      !/all_chapters|all_\d+_chapters|Complete_CrashCourse|combined|^part_[ab]_(?:introductory|indian_economic)/i.test(entry.name)
     ) {
       out.push(full)
     }

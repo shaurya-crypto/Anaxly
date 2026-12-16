@@ -74,13 +74,77 @@ function cleanUnicodeMath(val) {
   return val
 }
 
+const MERMAID_HEADER_RE =
+  /^(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|journey|gantt|pie|quadrantChart|requirementDiagram|gitGraph|mindmap|timeline|sankey-beta|block-beta|xychart-beta|architecture-beta|packet-beta|kanban)\b/i
+
+function isValidMermaidHeader(code) {
+  if (!code || typeof code !== 'string') return false
+  const first = code
+    .trim()
+    .replace(/^```(?:mermaid)?\s*/i, '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .find((l) => l && !l.startsWith('%%'))
+  return Boolean(first && MERMAID_HEADER_RE.test(first))
+}
+
+function tryExtractMafsFromText(raw) {
+  if (!raw || typeof raw !== 'string') return null
+  const stripped = raw.replace(/^\s*mafs_graph_config\s*:\s*/i, '').trim()
+  if (!stripped.startsWith('{')) return null
+  try {
+    const parsed = JSON.parse(stripped)
+    const normalized = normalizeMafsConfig(parsed)
+    return isSubstantiveMafsConfig(normalized) ? normalized : null
+  } catch {
+    return null
+  }
+}
+
+function synthesizeValidMermaidFallback(cv) {
+  const safe = (s) =>
+    String(s || '')
+      .replace(/[:\[\]{}()"]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 65)
+  const title = safe(cv.diagram_title || cv.concept_title || 'Core Concept')
+  const explain = safe(cv.what_to_explain || 'Key visual takeaway')
+  const analogy = safe(cv.easy_analogy || 'Step-by-step intuition')
+  return `mindmap\n  root((${title}))\n    ${explain}\n    ${analogy}`
+}
+
 function sanitizeMermaidBlock(code) {
   if (!code || typeof code !== 'string') return ''
-  let trimmed = code.replace(/^```mermaid\s*/i, '').replace(/```\s*$/, '').trim()
+  let trimmed = code.replace(/^```(?:mermaid)?\s*/i, '').replace(/```\s*$/, '').trim()
   if (!trimmed) return ''
 
+  // Clean mindmap syntax so stray wrapper brackets or colons never trip Mermaid v11 mindmap parser
+  if (/^mindmap\b/i.test(trimmed)) {
+    const lines = trimmed.split(/\r?\n/)
+    const cleaned = lines.map((line, idx) => {
+      if (idx === 0) return 'mindmap'
+      const indentMatch = line.match(/^(\s*)(.*)$/)
+      const indent = indentMatch ? indentMatch[1] : '  '
+      let body = (indentMatch ? indentMatch[2] : line).trim()
+      if (!body) return ''
+      if (body.startsWith('root(')) {
+        const inner = body.replace(/^root\(\((.*)\)\)$/, '$1').replace(/^root\((.*)\)$/, '$1').trim()
+        return `${indent}root((${inner.replace(/[:\[\]{}]/g, ' - ').trim()}))`
+      }
+      body = body
+        .replace(/^\[(.+)\]$/, '$1')
+        .replace(/^\{(.+)\}$/, '$1')
+        .replace(/[\[\]{}]/g, '')
+        .replace(/\s*:\s*/g, ' - ')
+        .trim()
+      return `${indent}${body}`
+    })
+    return cleaned.filter((l, i) => i === 0 || l.trim().length > 0).join('\n')
+  }
+
   // Ensure node brackets inside flowchart TD / flowchart LR use safe double quotes when containing special chars
-  if (/^flowchart\s+(TD|TB|LR|RL|BT)/i.test(trimmed)) {
+  if (/^(?:flowchart|graph)\s+(TD|TB|LR|RL|BT)/i.test(trimmed)) {
     trimmed = trimmed
       .replace(/([A-Za-z0-9_]+)\(\(([^"()]+)\)\)/g, (_, id, label) => {
         const safe = label.replace(/"/g, "'").trim()
@@ -100,6 +164,89 @@ function sanitizeMermaidBlock(code) {
       })
   }
   return trimmed
+}
+
+function normalizeMafsConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object') return cfg
+  const out = { ...cfg }
+  if (Array.isArray(out.domain) && out.domain.length > 2) {
+    out.domain = [Number(out.domain[0]), Number(out.domain[out.domain.length - 1])]
+  }
+  if (Array.isArray(out.range) && out.range.length > 2) {
+    out.range = [Number(out.range[0]), Number(out.range[out.range.length - 1])]
+  }
+  if (Array.isArray(out.formulas)) {
+    out.formulas = out.formulas
+      .map((f) => {
+        if (typeof f === 'string') {
+          const rawLabel = f.trim()
+          const expr = rawLabel
+            .replace(/^\s*y\s*=\s*/i, '')
+            .replace(/×/g, '*')
+            .replace(/÷/g, '/')
+            .replace(/[−–—]/g, '-')
+            .trim()
+          return { expr, label: rawLabel, color: '#2563EB' }
+        }
+        if (f && typeof f === 'object' && typeof f.expr === 'string') {
+          return {
+            ...f,
+            expr: f.expr
+              .replace(/^\s*y\s*=\s*/i, '')
+              .replace(/×/g, '*')
+              .replace(/÷/g, '/')
+              .replace(/[−–—]/g, '-')
+              .trim(),
+          }
+        }
+        return f
+      })
+      .filter((f) => f && typeof f === 'object' && typeof f.expr === 'string' && f.expr.length > 0)
+  }
+  if (Array.isArray(out.points)) {
+    out.points = out.points
+      .map((p) => {
+        if (Array.isArray(p) && p.length >= 2) {
+          return { x: Number(p[0]), y: Number(p[1]), label: p[2] ? String(p[2]) : `(${p[0]}, ${p[1]})` }
+        }
+        return p
+      })
+      .filter((p) => p && typeof p === 'object' && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)))
+  }
+  return out
+}
+
+function normalizeEconomicsPartBChapter(ch) {
+  const chNum = typeof ch.chapter_number === 'number' ? ch.chapter_number : 0
+  const subj = String(ch.subject || '').toLowerCase()
+  const pdf = String(ch.ncert_pdf_filename || '').toLowerCase()
+  const c11Match = pdf.match(/^leec20([1-5])\.pdf$/i)
+  if (c11Match) {
+    const target = Number(c11Match[1]) + 8
+    if (chNum !== target) {
+      ch.chapter_number = target
+      return true
+    }
+    return false
+  }
+  if (/11/.test(String(ch.class_level || '')) && subj.includes('microeconomics') && chNum >= 1 && chNum <= 5) {
+    ch.chapter_number = chNum + 8
+    return true
+  }
+  const c12Match = pdf.match(/^keec10([1-8])\.pdf$/i)
+  if (c12Match) {
+    const target = Number(c12Match[1]) + 6
+    if (chNum !== target) {
+      ch.chapter_number = target
+      return true
+    }
+    return false
+  }
+  if (/12/.test(String(ch.class_level || '')) && subj.includes('indian economic development') && chNum >= 1 && chNum <= 8) {
+    ch.chapter_number = chNum + 6
+    return true
+  }
+  return false
 }
 
 function isSubstantiveMafsConfig(cfg) {
@@ -137,7 +284,7 @@ function walkJsonFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name.endsWith('.json') &&
-      !/all_chapters|all_\d+_chapters|Complete_CrashCourse|combined/i.test(entry.name)
+      !/all_chapters|all_\d+_chapters|Complete_CrashCourse|combined|^part_[ab]_(?:introductory|indian_economic)/i.test(entry.name)
     ) {
       out.push(full)
     }
@@ -174,6 +321,7 @@ function moduleNeedsUpgrade(ch, mod, options = {}) {
     const cv = findMatchedConceptVisual(cvs, kc)
     if (!cv || !cv.what_to_explain || !cv.easy_analogy || !cv.preferred_tool) return true
     if (cv.preferred_tool === 'search_and_show_image' || cv.diagram_type === 'search_and_show_image') return true
+    if (cv.preferred_tool === 'draw_flowchart' && !isValidMermaidHeader(cv.what_to_make)) return true
   }
   return false
 }
@@ -324,22 +472,30 @@ async function generateUpgradeWithRetry(ch) {
 Upgrade this chapter so an AI live tutor teaches effortlessly with everyday Indian analogies AND crystal-clear chalkboard visuals for EVERY single key_concept.
 
 STRICT RULES:
-1. "chapter_mermaid_overview": Valid Mermaid v12 syntax ("mindmap" or "flowchart TD") mapping the entire chapter cleanly. In flowchart nodes ALWAYS double-quote labels: A["Label here"], NEVER unquoted parentheses or brackets inside labels. No raw "*" or "^" anywhere; use Unicode superscripts (², ³, ⁻¹, ⁿ, ×, ÷, →).
+1. "chapter_mermaid_overview": Valid Mermaid v11 "mindmap" (clean 2-space indentation, plain text labels without square brackets or colons inside node lines) mapping the full chapter architecture cleanly. No raw "*" or "^" anywhere; use Unicode superscripts (², ³, ⁻¹, ⁿ, ×, ÷, →).
 2. For EVERY module in payload.modules (keep exact order_index):
    - "easy_intuition":
      * "everyday_hook": 2 crisp sentences using a relatable daily-life Indian analogy (e.g. kirana ledger, cricket run-rate, UPI wallet, metro map, pressure cooker, chai cup) that makes a struggling student immediately say "Oh, that's why!".
      * "simple_rule_of_thumb": 1 memorable single-line takeaway.
      * "board_flow": Exact 3-step live chalkboard order ("Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check").
-   - "concept_visuals": Produce ONE entry for EVERY item in module.key_concepts, matching its exact string in "concept_title"!
+   - "concept_visuals": Produce ONE entry for EVERY item in module.key_concepts, matching its exact string in "concept_title"! Vary tools smartly across each chapter so the student never sees only flowcharts:
      * Choose the BEST "preferred_tool" for that concept:
-       - Maths functions/coordinate/calculus/conics/statistics/economics curves (Demand/Supply/IC/MPC/AD-AS/Phillips)/kinematics s-t, v-t, P-V -> "plot_mathematical_graph" (MUST supply valid non-empty "mafs_graph_config" with domain, range, and formulas/points/segments/bars! Use pure JS math expressions like "x*x - 4", "2*x + 1" in formulas[].expr).
-       - Classification trees, decision rules, mechanisms, cycles, accounting/commerce workflows, proof steps -> "draw_flowchart" choosing the BEST diagram across ALL Mermaid v11 types (NEVER use "flowchart TD" for everything!): pick from "mindmap", "stateDiagram-v2", "sequenceDiagram", "timeline", "erDiagram", "classDiagram", "quadrantChart", "pie", "xychart-beta", "sankey-beta", "block-beta", or "flowchart TD"/"flowchart LR", putting VALID Mermaid v11 code in "what_to_make" and matching "mermaid_kind" (always double-quoting labels containing spaces, units, or math).
-       - Accounting T-accounts, Trial Balance, Journal entries, comparison differences (e.g., Proprietorship vs Company, Direct vs Indirect, Solids vs Liquids) -> "draw_table" ("what_to_make": exact column headers + 3–5 concrete sample rows).
-       - Geometric figures/partitions -> "draw_shape".
-       - Realistic physical apparatus, optics ray setups, galvanic cells, anatomical structures (chloroplast Z-scheme, nephron, synapse, heart), circular income flows -> "render_svg_diagram" ("what_to_make" MUST be a rich 25–45 word textbook illustration brief specifying spatial layout, 3D shading, colors, pointer callout labels, and exact values).
-     * "what_to_explain": 1–2 short spoken sentences explaining what the tutor points to on this visual.
-     * "timing_and_cue": e.g. "Step 1: Draw before equations to build intuition".
-     * "easy_analogy": Short everyday analogy tied directly to this concept.
+       - Economics curves (PPF, Indifference/Budget, Cost/Revenue, Supply-Demand equilibrium, AD-AS, Consumption/Saving), Statistics bars/scatter, and Chemistry quantitative plots (Henry's law, Raoult's law positive/negative deviation, zero/first-order kinetics [R] vs t and ln[R] vs t, Arrhenius) -> "plot_mathematical_graph" (MUST supply valid non-empty "mafs_graph_config" with domain, range, and formulas/points/segments/bars! Use pure JS math expressions like "x*x - 4", "2*x + 1", "Math.exp(-0.5*x)" in formulas[].expr).
+       - Classifications, mechanisms, sequences, cycles, entity relations, timelines, quadrant matrices, shares, and workflows -> "draw_flowchart" selecting the MOST EXPRESSIVE Mermaid v11 diagram type for that concept (DO NOT default everything to flowchart TD!):
+         * "mindmap" for taxonomic hierarchies, kingdoms, functional groups, policy pillars
+         * "stateDiagram-v2" for cell cycle, Krebs/Calvin cycle, cardiac cycle, SN1/SN2 states, chemical equilibrium shifts, business cycles
+         * "sequenceDiagram" for synaptic/hormonal signaling, RBI repo & credit creation transmission, forex/BoP flows, multi-step reaction players
+         * "timeline" for Five-Year Plans, 1991 LPG milestones, evolutionary/scientific discoveries
+         * "pie" for sectoral GDP/employment composition, atmospheric/biodiversity share
+         * "quadrantChart" for Raoult's deviation/azeotropes, market structures, elasticity zones
+         * "xychart-beta", "sankey-beta", "erDiagram", "classDiagram", "block-beta", or "flowchart LR" / "flowchart TD"
+         Put VALID Mermaid v11 code in "what_to_make" and matching exact header in "mermaid_kind".
+       - High-yield CBSE comparisons/distinctions (Micro vs Macro, SN1 vs SN2, C3 vs C4, Prokaryote vs Eukaryote, Direct vs Indirect Tax, Formal vs Informal Sector, Statistics schedules) -> "draw_table" ("what_to_make": exact column headers + 3–5 concrete sample rows).
+       - Geometric shapes or crystal/orbital spatial arrangements -> "draw_shape".
+       - Realistic anatomical, biological, chemical, or macroeconomic structures (EVERY Biology, Chemistry, and Macro/IED chapter MUST include 'render_svg_diagram' at its best visual moments, e.g. fluid mosaic membrane, Z-scheme chloroplast, nephron, sarcomere, neuron synapse, Daniell/galvanic cell, crystal-field d-orbital splitting, nucleophilic attack, circular flow of national income) -> "render_svg_diagram". "what_to_make" MUST be a rich 35–60 word textbook vector illustration brief specifying exact anatomical/apparatus parts, colors, arrows, callout labels, and key values!
+     * "what_to_explain": 2 crisp spoken teacher sentences explaining what colors/regions/arrows the tutor highlights on this visual, ALWAYS ENDING with ONE short focused Socratic checkpoint question ("...?") for the student!
+     * "timing_and_cue": Exact classroom trigger timing, e.g. "Step 1 (Visual Hook): Render at start before equations to anchor intuition", or "Step 2 (Mechanism): Reveal step-by-step while explaining".
+     * "easy_analogy": Short everyday Indian analogy tied directly to this concept.
 
 Chapter Input JSON:
 ${JSON.stringify(payload)}`
@@ -397,6 +553,11 @@ async function processFile(filePath, options) {
   for (const origCh of chapters) {
     let ch = cleanUnicodeMath(origCh)
 
+    // 1.4 Normalize Part B Economics chapter numbers (Class 11 Micro: 9..13, Class 12 IED: 7..14)
+    if (normalizeEconomicsPartBChapter(ch)) {
+      dirty = true
+    }
+
     // 1.5 Fix malformed double-dot PDF filenames like "leac101..pdf"
     if (typeof ch.ncert_pdf_filename === 'string' && /\.{2,}pdf$/i.test(ch.ncert_pdf_filename)) {
       ch.ncert_pdf_filename = ch.ncert_pdf_filename.replace(/\.+pdf$/i, '.pdf')
@@ -409,8 +570,15 @@ async function processFile(filePath, options) {
       dirty = true
     }
 
-    // 3. Clean existing Mermaid & raw carets in modules
+    // 3. Clean existing Mermaid, raw carets, and worked_example mafs configs in modules
     for (const m of ch.modules || []) {
+      if (Array.isArray(m.worked_examples)) {
+        for (const we of m.worked_examples) {
+          if (we?.visual_cue?.mafs_graph_config) {
+            we.visual_cue.mafs_graph_config = normalizeMafsConfig(we.visual_cue.mafs_graph_config)
+          }
+        }
+      }
       if (Array.isArray(m.concept_visuals)) {
         for (const cv of m.concept_visuals) {
           if (cv.preferred_tool === 'search_and_show_image' || cv.diagram_type === 'search_and_show_image') {
@@ -418,11 +586,27 @@ async function processFile(filePath, options) {
             cv.diagram_type = 'render_svg_diagram'
             dirty = true
           }
-          if (cv.preferred_tool === 'draw_flowchart' && typeof cv.what_to_make === 'string') {
-            const fixed = sanitizeMermaidBlock(cv.what_to_make)
-            if (fixed !== cv.what_to_make) {
-              cv.what_to_make = fixed
+          if (cv.preferred_tool === 'draw_flowchart') {
+            if (isSubstantiveMafsConfig(cv.mafs_graph_config)) {
+              cv.mafs_graph_config = normalizeMafsConfig(cv.mafs_graph_config)
+              cv.preferred_tool = 'plot_mathematical_graph'
+              cv.diagram_type = 'plot_mathematical_graph'
               dirty = true
+            } else {
+              const extracted = tryExtractMafsFromText(cv.what_to_make)
+              if (extracted) {
+                cv.mafs_graph_config = extracted
+                cv.preferred_tool = 'plot_mathematical_graph'
+                cv.diagram_type = 'plot_mathematical_graph'
+                cv.what_to_make = `${cv.diagram_title || cv.concept_title} coordinate plot`
+                dirty = true
+              } else if (typeof cv.what_to_make === 'string') {
+                const fixed = sanitizeMermaidBlock(cv.what_to_make)
+                if (fixed !== cv.what_to_make) {
+                  cv.what_to_make = fixed
+                  dirty = true
+                }
+              }
             }
           }
         }
@@ -433,7 +617,7 @@ async function processFile(filePath, options) {
     if (needsAi && !options.skipAi) {
       const aiData = await generateUpgradeWithRetry(ch)
       if (!ch.crash_course_meta) ch.crash_course_meta = {}
-      if (!ch.crash_course_meta.chapter_mermaid_overview && aiData.chapter_mermaid_overview) {
+      if ((!ch.crash_course_meta.chapter_mermaid_overview || options.forceVisuals) && aiData.chapter_mermaid_overview) {
         ch.crash_course_meta.chapter_mermaid_overview = sanitizeMermaidBlock(aiData.chapter_mermaid_overview)
       }
 
@@ -456,7 +640,16 @@ async function processFile(filePath, options) {
           const existing = findMatchedConceptVisual(existingVisuals, kc)
           const generated = findMatchedConceptVisual(aiVisuals, kc) || aiVisuals[i] || null
 
-          let chosen = existing && !options.forceVisuals ? { ...existing } : generated ? { ...generated } : existing ? { ...existing } : null
+          let chosen =
+            existing &&
+            !options.forceVisuals &&
+            !(existing.preferred_tool === 'draw_flowchart' && !isValidMermaidHeader(existing.what_to_make))
+              ? { ...existing }
+              : generated
+              ? { ...generated }
+              : existing
+              ? { ...existing }
+              : null
           if (!chosen) continue
           if (chosen.preferred_tool === 'search_and_show_image') {
             chosen.preferred_tool = generated?.preferred_tool || 'render_svg_diagram'
@@ -471,25 +664,51 @@ async function processFile(filePath, options) {
             if (!chosen.search_image_query) chosen.search_image_query = generated.search_image_query
             if (!chosen.search_video_query) chosen.search_video_query = generated.search_video_query
 
-            if (chosen.preferred_tool === 'plot_mathematical_graph' && !isSubstantiveMafsConfig(chosen.mafs_graph_config)) {
-              if (isSubstantiveMafsConfig(generated.mafs_graph_config)) {
-                chosen.mafs_graph_config = generated.mafs_graph_config
-              } else if (!chosen.interactive_math_formula) {
-                chosen.preferred_tool = generated.preferred_tool === 'plot_mathematical_graph' ? 'draw_flowchart' : generated.preferred_tool
-                chosen.diagram_type = chosen.preferred_tool
-                if (chosen.preferred_tool === 'draw_flowchart' && generated.what_to_make) {
-                  chosen.what_to_make = generated.what_to_make
+            if (chosen.preferred_tool === 'plot_mathematical_graph') {
+              if (!isSubstantiveMafsConfig(chosen.mafs_graph_config)) {
+                if (isSubstantiveMafsConfig(generated.mafs_graph_config)) {
+                  chosen.mafs_graph_config = normalizeMafsConfig(generated.mafs_graph_config)
+                } else if (!chosen.interactive_math_formula) {
+                  chosen.preferred_tool = generated.preferred_tool === 'plot_mathematical_graph' ? 'draw_flowchart' : generated.preferred_tool
+                  chosen.diagram_type = chosen.preferred_tool
+                  if (chosen.preferred_tool === 'draw_flowchart' && generated.what_to_make) {
+                    chosen.what_to_make = generated.what_to_make
+                  }
                 }
+              } else {
+                chosen.mafs_graph_config = normalizeMafsConfig(chosen.mafs_graph_config)
               }
             }
           }
 
-          if (chosen.preferred_tool === 'draw_flowchart') {
-            chosen.what_to_make = sanitizeMermaidBlock(chosen.what_to_make)
+          if (chosen.preferred_tool === 'plot_mathematical_graph') {
+            if (!isSubstantiveMafsConfig(chosen.mafs_graph_config)) {
+              const extracted = tryExtractMafsFromText(chosen.what_to_make)
+              if (extracted) {
+                chosen.mafs_graph_config = extracted
+              }
+            }
+            chosen.mafs_graph_config = normalizeMafsConfig(chosen.mafs_graph_config)
           }
           if (chosen.preferred_tool === 'plot_mathematical_graph' && !isSubstantiveMafsConfig(chosen.mafs_graph_config) && !chosen.interactive_math_formula) {
-            chosen.preferred_tool = 'draw_flowchart'
-            chosen.diagram_type = 'flowchart'
+            if (isValidMermaidHeader(chosen.what_to_make)) {
+              chosen.preferred_tool = 'draw_flowchart'
+              chosen.diagram_type = 'flowchart'
+            } else {
+              chosen.preferred_tool = 'draw_flowchart'
+              chosen.diagram_type = 'mindmap'
+              chosen.mermaid_kind = 'mindmap'
+              chosen.what_to_make = synthesizeValidMermaidFallback(chosen)
+            }
+          }
+          if (chosen.preferred_tool === 'draw_flowchart') {
+            if (isValidMermaidHeader(chosen.what_to_make)) {
+              chosen.what_to_make = sanitizeMermaidBlock(chosen.what_to_make)
+            } else {
+              chosen.diagram_type = 'mindmap'
+              chosen.mermaid_kind = 'mindmap'
+              chosen.what_to_make = synthesizeValidMermaidFallback(chosen)
+            }
           }
 
           mergedVisuals.push(cleanUnicodeMath(chosen))
@@ -516,18 +735,75 @@ async function processFile(filePath, options) {
   return { file: path.relative(process.cwd(), filePath), updated: dirty }
 }
 
+function readChaptersFromFiles(filePaths) {
+  const out = []
+  for (const fp of filePaths) {
+    const parsed = JSON.parse(fs.readFileSync(fp, 'utf8'))
+    const arr = Array.isArray(parsed.chapters) ? parsed.chapters : parsed.chapter_number ? [parsed] : []
+    for (const ch of arr) out.push(ch)
+  }
+  return out.sort((a, b) => Number(a.chapter_number || 0) - Number(b.chapter_number || 0))
+}
+
+function rebuildFourSubjectBundles() {
+  const ccRoot = path.resolve(process.cwd(), 'public', 'crash_course')
+  const targets = [
+    {
+      bundle: path.join(ccRoot, '11', 'CBSE_Class_11_Biology_Crash_Course_Anaxly', 'all_chapters_class_11_biology.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '11', 'CBSE_Class_11_Biology_Crash_Course_Anaxly')),
+    },
+    {
+      bundle: path.join(ccRoot, '11', 'CBSE_Class_11_Economics_Crash_Course_Anaxly-v2', 'all_chapters_class_11_economics.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '11', 'CBSE_Class_11_Economics_Crash_Course_Anaxly-v2')),
+    },
+    {
+      bundle: path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json', 'part_a_introductory_macroeconomics.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json', 'part_a_macroeconomics')),
+    },
+    {
+      bundle: path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json', 'part_b_indian_economic_development.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json', 'part_b_indian_economic_development')),
+    },
+    {
+      bundle: path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json', 'all_chapters_class12_economics_combined.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '12', 'anaxly_class12_economics_2026_27_crash_course_json')),
+    },
+    {
+      bundle: path.join(ccRoot, '12', 'CBSE_Class12_Chemistry_CrashCourse_Anaxly', 'class_12_chemistry_all_chapters.json'),
+      sources: walkJsonFiles(path.join(ccRoot, '12', 'CBSE_Class12_Chemistry_CrashCourse_Anaxly')),
+    },
+  ]
+
+  for (const t of targets) {
+    if (!fs.existsSync(t.bundle) || t.sources.length === 0) continue
+    const existing = JSON.parse(fs.readFileSync(t.bundle, 'utf8'))
+    const mergedChapters = readChaptersFromFiles(t.sources)
+    const updated = { ...existing, chapters: mergedChapters }
+    fs.writeFileSync(t.bundle, JSON.stringify(updated, null, 2) + '\n', 'utf8')
+    console.log(`[RebuildBundle] ${path.relative(process.cwd(), t.bundle)} -> ${mergedChapters.length} chapters`)
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2)
   const dryRun = args.includes('--dry-run')
   const skipAi = args.includes('--skip-ai')
   const forceVisuals = args.includes('--force-visuals')
+  const rebuildBundles = args.includes('--rebuild-bundles')
   const filterArg = args.find((a) => a.startsWith('--filter='))?.split('=')[1]
   const limitArg = Number(args.find((a) => a.startsWith('--limit='))?.split('=')[1] || '0')
   const concurrency = Math.max(1, Number(args.find((a) => a.startsWith('--concurrency='))?.split('=')[1] || '3'))
 
   let files = walkJsonFiles(path.resolve(process.cwd(), 'public', 'crash_course'))
   if (filterArg) {
-    files = files.filter((f) => f.toLowerCase().includes(filterArg.toLowerCase()))
+    const tokens = filterArg
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+    files = files.filter((f) => {
+      const low = f.toLowerCase()
+      return tokens.some((tok) => low.includes(tok))
+    })
   }
   if (limitArg > 0) {
     files = files.slice(0, limitArg)
@@ -557,6 +833,9 @@ async function main() {
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()))
   console.log(`Done! Updated: ${updatedCount}/${files.length}, Failed: ${failed.length}`)
+  if (rebuildBundles && !dryRun) {
+    rebuildFourSubjectBundles()
+  }
   if (failed.length > 0) {
     console.log('Failed list:', JSON.stringify(failed, null, 2))
     process.exit(1)

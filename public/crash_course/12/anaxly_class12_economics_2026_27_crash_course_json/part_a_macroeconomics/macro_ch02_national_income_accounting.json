@@ -78,7 +78,8 @@
               "1m exact conversion"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((National Income Accounting))\n    Basic Concepts\n      End-Use Criterion\n      Final vs Intermediate\n      Stock vs Flow\n      Depreciation\n    Circular Flow and Methods\n      Two-Sector Flow\n      Value Added Method\n      Expenditure Method\n      Income Method\n      Pricing Framework\n    Macro Aggregates\n      Gross vs Net\n      Domestic vs National\n      Market Price vs Factor Cost\n      PI and PDI\n    GDP and Welfare\n      Nominal vs Real GDP\n      GDP Deflator\n      Welfare Limitations"
       },
       "modules": [
         {
@@ -165,7 +166,96 @@
             "If a factory installs a machine worth ₹10 lakh with a 20-year useful life, what is its annual straight-line depreciation?",
             "Why are household cars classified as consumer durables rather than capital goods?"
           ],
-          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation."
+          "success_criteria": "Student classifies any item via the end-use test, separates stocks from flows accurately, and computes net investment and depreciation.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine running a bustling kirana store where you buy wheat flour to bake and sell samosas to customers. The flour you consume inside the kitchen is just an input cost, but the final samosa sold across the counter is what adds actual value to your daily earnings!",
+            "simple_rule_of_thumb": "End-use decides everything: inputs vanish in production, final goods stand alone.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "End-Use Criterion: Final vs Intermediate Goods",
+              "diagram_title": "End-Use Decision Tree",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Production Stage))\n    Input Goods\n      Intermediate Goods\n        Used up within year\n        No double counting in GDP\n    Output Goods\n      Final Goods\n        Consumption Goods\n        Capital Goods\n        Included in GDP",
+              "what_to_explain": "Notice how intermediate goods branch off before reaching the final consumer, preventing any double-counting errors in our national ledger. Can you see why raw cotton bought by a spinning mill is not a final good?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Milk bought by a household is final, but milk bought by a sweet shop to make paneer is intermediate."
+            },
+            {
+              "concept_title": "Consumption Goods (Durables & Non-Durables) vs Capital Goods",
+              "diagram_title": "Consumer vs Capital Classification",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Category | Definition | Lifespan | Example\nNon-Durables | Single-use items | Immediate consumption | Milk and bread\nDurables | Multi-use household items | Several years | Television and refrigerator\nCapital Goods | Fixed assets for production | Long term (Years) | Factory machinery and trucks",
+              "what_to_explain": "Examine how capital goods stay in the production cycle for years generating more output, unlike non-durables that perish instantly. Would a personal laptop bought by a student be classified as a capital good or a consumption durable?",
+              "timing_and_cue": "Step 2 (Classification): Reveal table rows sequentially during explanation",
+              "easy_analogy": "A home kitchen mixer is a durable consumption good, while a commercial mixer in a bakery is a capital good."
+            },
+            {
+              "concept_title": "Stock vs Flow Variables",
+              "diagram_title": "Stock vs Flow Comparison",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Water Tank (Stock At Point in Time)\" as Tank\n  state \"Tap Inflow (Flow Over Period)\" as Inflow\n  state \"Tap Outflow (Flow Over Period)\" as Outflow\n  Inflow --> Tank\n  Tank --> Outflow\n  note right of Tank\n    Capital, Wealth, Inventory\n  end note\n  note right of Inflow\n    GDP, Investment, Depreciation\n  end note",
+              "what_to_explain": "Observe how the water level inside the tank represents a stock measured at midnight, while the running tap is a flow measured over an hour. If national wealth is a stock, what kind of variable is your monthly salary?",
+              "timing_and_cue": "Step 1 (Visual Hook): Use water tank metaphor before writing definitions",
+              "easy_analogy": "The water stored in your overhead tank is a stock, while the water flowing from the tap daily is a flow."
+            },
+            {
+              "concept_title": "Gross Investment, Depreciation & Net Investment",
+              "diagram_title": "Investment and Capital Consumption",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing Gross Investment minus Depreciation equals Net Investment over time periods.",
+              "what_to_explain": "Notice how Net Investment is simply Gross Investment stripped of normal wear and tear depreciation charges. Can net investment ever become negative during a severe economic depression?",
+              "timing_and_cue": "Step 2 (Formula Breakdown): Display formula graph alongside numerical calculations",
+              "easy_analogy": "Buying a new delivery scooter is gross investment, but losing value due to scratches and old age is depreciation.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      80
+                    ],
+                    "to": [
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      30
+                    ],
+                    "to": [
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      50
+                    ],
+                    "to": [
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -278,7 +368,64 @@
             "Why are imports (M) subtracted in the Expenditure identity GDP ≡ C + I + G + X − M?",
             "How do Net Production Taxes differ from Net Product Taxes?"
           ],
-          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices."
+          "success_criteria": "Student computes GDP identically via all three methods without double counting and converts among Factor Cost, Basic Prices, and Market Prices.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a UPI digital wallet chain where money spent by households on a meal directly becomes income for the restaurant owner, delivery agent, and vegetable farmer, proving that expenditure, output, and income are just three sides of the exact same coin.",
+            "simple_rule_of_thumb": "Product equals Income equals Expenditure in every closed loop.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Two-Sector Circular Flow (Real Flows vs Money Flows)",
+              "diagram_title": "Circular Flow Architecture",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_diagram",
+              "what_to_make": "Rich textbook vector illustration showing two major sectors: Households and Firms. Outer loop displays money flows (Factor Payments in green, Consumption Expenditure in blue) moving clockwise. Inner loop displays real flows (Factor Services and Goods & Services) moving counter-clockwise. Clear central arrows, distinct sector boxes, and clean callout labels.",
+              "what_to_explain": "Observe the outer money loop balancing the inner physical resource loop between households and firms. Why must total leakages equal total injections in a stable two-sector model?",
+              "timing_and_cue": "Step 1 (Visual Hook): Draw the circular flow loop before deriving any formulas",
+              "easy_analogy": "Households supply labor to the factory and receive wages, which they immediately spend back at the factory shop."
+            },
+            {
+              "concept_title": "Product / Value Added Method (GVAᵢ = Sales + ΔInventory − Intermediate Goods)",
+              "diagram_title": "Value Addition Pipeline",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Farmer Wheat Output\"] -->|Sales + Change in Inventory| B[\"Flour Mill GVA\"]\n  B -->|Intermediate Subtraction| C[\"Bakery Bread GVA\"]\n  C --> D[\"Total GDP sum GVA\"]",
+              "what_to_explain": "Notice how value is added incrementally at each stage of production without counting intermediate inputs twice. If a farmer sells wheat worth 500 to a mill that produces flour worth 800, what is the value added by the mill?",
+              "timing_and_cue": "Step 2 (Step-by-Step Calculation): Walk through each tier of the value chain",
+              "easy_analogy": "Turning raw sugarcane into packaged sugar cubes at a mill, adding value at each processing station."
+            },
+            {
+              "concept_title": "Planned vs Unplanned Inventory Changes",
+              "diagram_title": "Inventory Dynamics",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  state \"Expected Sales\" as ES\n  state \"Unplanned Inventory Accumulation\" as UIA\n  state \"Unplanned Inventory Decumulation\" as UID\n  ES --> UIA: Actual Sales < Planned Sales\n  ES --> UID: Actual Sales > Planned Sales",
+              "what_to_explain": "Examine how unsold stock piles up as unplanned inventory when consumer demand suddenly drops unexpectedly. What happens to planned production levels next quarter when unplanned inventory accumulation occurs?",
+              "timing_and_cue": "Step 2 (Equilibrium Shifts): Present during recession vs boom discussions",
+              "easy_analogy": "Holding extra winter sweaters in stock because festival sales were lower than expected."
+            },
+            {
+              "concept_title": "Expenditure Method (C + I + G + X − M) & Income Method (W + P + In + R)",
+              "diagram_title": "Three Methods Identity",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Method | Core Components | Focus Area | Aggregation Rule\nProduct Method | Gross Value Added across sectors (GVAᵢ) | Production origin | Sum of all gross value added\nExpenditure Method | C + I + G + (X - M) | Final demand side | Sum of all final expenditures\nIncome Method | W + Rent + Interest + Profit (Operating Surplus) | Factor distribution | Sum of factor incomes earned",
+              "what_to_explain": "Review how all three approaches arrive at the exact same macroeconomic aggregate total. Why must net exports (X - M) be explicitly added to domestic expenditure?",
+              "timing_and_cue": "Step 3 (Method Comparison): Use table to verify identity equivalence",
+              "easy_analogy": "Calculating restaurant earnings by checking total customer bills, total staff salaries plus owner profits, or total ingredients purchased."
+            },
+            {
+              "concept_title": "Factor Cost, Basic Prices & Market Prices (Net Production vs Product Taxes)",
+              "diagram_title": "CSO Pricing Bridge",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Valuation Bridge))\n    Factor Cost (FC)\n      Plus Net Production Taxes\n      Basic Prices\n        Plus Net Product Taxes / GST\n        Market Prices (MP)",
+              "what_to_explain": "Follow the CSO pricing bridge as we step from pure factor payments up to final market prices including indirect taxes. If GST on a commodity is 18 rupees and government subsidy is 5 rupees, what is the net product tax?",
+              "timing_and_cue": "Step 2 (Conversion Rule): Reveal step-by-step when solving numerical problems",
+              "easy_analogy": "Adding excise duty and GST to the factory gate price of a motorcycle to find its final showroom tag price."
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -489,7 +636,96 @@
             "Why are scholarships and pensions excluded from National Income yet added to Personal Income?",
             "How does National Disposable Income differ from Personal Disposable Income?"
           ],
-          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors."
+          "success_criteria": "Student executes multi-step conversions across all 8 aggregates, PI, PDI, and the deficit identity with zero sign errors.",
+          "easy_intuition": {
+            "everyday_hook": "Think of converting gross salary into take-home personal disposable income by deducting provident fund tax and adding festive government bonuses, just like bridging domestic product to national disposable income.",
+            "simple_rule_of_thumb": "Gross to Net remove depreciation; Domestic to National add NFIA.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Gross ↔ Net via Depreciation",
+              "diagram_title": "Gross to Net Conversion",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Gross Aggregate\"] -->|Subtract Depreciation| B[\"Net Aggregate\"]\n  B -->|Add Depreciation| A",
+              "what_to_explain": "Observe how subtracting consumption of fixed capital transitions any gross aggregate into its net equivalent. If Gross Domestic Product is 1000 and depreciation is 150, what is Net Domestic Product?",
+              "timing_and_cue": "Step 2 (Formula Application): Use before solving aggregate conversion problems",
+              "easy_analogy": "Deducting machinery wear-and-tear repair costs from total factory earnings to find net profit."
+            },
+            {
+              "concept_title": "Domestic ↔ National via NFIA",
+              "diagram_title": "Domestic to National Bridge",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Domestic Aggregate\"] -->|Add Net Factor Income from Abroad NFIA| B[\"National Aggregate\"]\n  B -->|Subtract NFIA| A",
+              "what_to_explain": "Notice how including earnings made by residents abroad while subtracting foreigner earnings inside India bridges domestic to national income. Can Net Factor Income from Abroad ever be negative for an emerging economy?",
+              "timing_and_cue": "Step 2 (Core Rule): Highlight NFIA sign conventions during conversion drills",
+              "easy_analogy": "Adding money remitted home by your uncle working in Dubai to total income earned inside your domestic household."
+            },
+            {
+              "concept_title": "Market Price ↔ Factor Cost via Net Indirect Taxes",
+              "diagram_title": "Market Price vs Factor Cost",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n  A[\"Factor Cost FC\"] -->|Add Net Indirect Taxes NIT| B[\"Market Price MP\"]\n  B -->|Subtract NIT| A",
+              "what_to_explain": "See how adding net indirect taxes bridges payments received by factors of production to final market retail prices. If Market Price is 500 and Net Indirect Taxes equal 60, what is the Factor Cost?",
+              "timing_and_cue": "Step 2 (Formula Check): Display during tax and subsidy adjustments",
+              "easy_analogy": "Adding sales tax to the wholesale cost of clothes to get the retail price tag."
+            },
+            {
+              "concept_title": "National Income → Personal Income → Personal Disposable Income",
+              "diagram_title": "Income Distribution Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((National Income NNP at FC))\n    Minus Corporate Tax and Undistributed Profits\n    Plus Government and Net Transfers\n    Personal Income (PI)\n      Minus Personal Tax and Fines\n      Personal Disposable Income (PDI)",
+              "what_to_explain": "Follow the hierarchical deductions from national income down to what households can actually spend at the store. Why must corporate profits retained by companies be subtracted to find Personal Income?",
+              "timing_and_cue": "Step 2 (Advanced Aggregates): Walk through each deduction tier carefully",
+              "easy_analogy": "Deducting company provident fund and income tax from gross salary to get net in-hand salary."
+            },
+            {
+              "concept_title": "Macroeconomic Deficit Identity: (I − S) + (G − T) ≡ M − X",
+              "diagram_title": "Triple Sector Deficit Balance",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph showing savings-investment gap plus government fiscal deficit balancing external net exports.",
+              "what_to_explain": "Observe how domestic savings-investment imbalances and government deficits must be financed through international trade deficits. If investment exceeds savings and government runs a fiscal deficit, what must happen to the trade balance?",
+              "timing_and_cue": "Step 3 (Example Check): Apply during macroeconomic identity problem solving",
+              "easy_analogy": "Balancing household borrowing against your credit card bill and foreign currency debt.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  10
+                ],
+                "range": [
+                  0,
+                  50
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      20
+                    ],
+                    "to": [
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "order_index": 4,
@@ -555,14 +791,16 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      100
-                    ],
-                    [
-                      2,
-                      83.33
-                    ]
+                    {
+                      "x": 1,
+                      "y": 100,
+                      "label": "(1, 100)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 83.33,
+                      "label": "(2, 83.33)"
+                    }
                   ],
                   "segments": [
                     [
@@ -627,7 +865,86 @@
             "How does an industrial plant polluting a river cause GDP to overestimate true social welfare?",
             "Give an example of rising GDP accompanied by declining welfare for 90% of the population."
           ],
-          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure."
+          "success_criteria": "Student calculates Real GDP, GDP Deflator, and CPI accurately and explains all three NCERT limitations of GDP as a welfare measure.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine buying ten samosas for 100 rupees last year, but buying only eight samosas for 100 rupees this year due to inflation. Nominal spending looks identical, but your real purchasing power has dropped significantly!",
+            "simple_rule_of_thumb": "Real GDP tracks physical output growth; Nominal GDP masks price inflation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Nominal GDP (Current Prices) vs Real GDP (Base-Year Constant Prices)",
+              "diagram_title": "Nominal vs Real GDP Output",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "line_graph",
+              "what_to_make": "Mathematical graph comparing divergent paths of Nominal GDP and Real GDP over time with inflation divergence.",
+              "what_to_explain": "Notice how Nominal GDP shoots upward due to pure price inflation while Real GDP isolates true physical output changes. If nominal GDP doubles while prices triple, what happened to real GDP?",
+              "timing_and_cue": "Step 1 (Visual Hook): Plot curves to contrast price inflation vs real output",
+              "easy_analogy": "Counting total pocket money spent on movie tickets across years versus counting actual movie tickets watched.",
+              "mafs_graph_config": {
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      90
+                    ]
+                  },
+                  {
+                    "from": [
+                      0,
+                      10
+                    ],
+                    "to": [
+                      5,
+                      50
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "concept_title": "GDP Deflator = (Nominal GDP ÷ Real GDP) × 100",
+              "diagram_title": "GDP Deflator Ratio",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Nominal GDP Current Prices\"] --> B{\"GDP Deflator Formula\"}\n  C[\"Real GDP Base Prices\"] --> B\n  B --> D[\"Price Level Index * 100\"]",
+              "what_to_explain": "Examine how the GDP deflator acts as a comprehensive macroeconomic price index dividing current output values by base values. If Nominal GDP is 1200 and Real GDP is 1000, what is the GDP deflator?",
+              "timing_and_cue": "Step 2 (Formula Derivation): Show ratio computation during numerical drills",
+              "easy_analogy": "Comparing bill totals for identical grocery carts across two different years to measure overall inflation."
+            },
+            {
+              "concept_title": "Consumer Price Index (CPI) vs Wholesale Price Index (WPI) vs GDP Deflator",
+              "diagram_title": "Price Indices Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Index Name | Basket Composition | Target Consumer | Coverage Scope\nConsumer Price Index CPI | Fixed retail consumer basket | Households / Public | Retail goods and consumer services\nWholesale Price Index WPI | Commodities at wholesale level | Businesses / Traders | Raw materials and manufactured goods at factory gate\nGDP Deflator | All domestically produced goods and services | Economy-wide | Comprehensive domestic production",
+              "what_to_explain": "Review how CPI tracks household retail baskets while the GDP deflator covers all newly produced domestic goods and services. Why does CPI include imported consumer goods while the GDP deflator excludes them?",
+              "timing_and_cue": "Step 2 (Comparison): Contrast retail indices with economy-wide deflator",
+              "easy_analogy": "Comparing street vendor retail prices (CPI) with large mandi wholesale commodity prices (WPI)."
+            },
+            {
+              "concept_title": "Three Limitations of GDP as a Welfare Index (Distribution, Non-Monetary Exchanges, Externalities)",
+              "diagram_title": "GDP Welfare Limitations",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((GDP Welfare Limits))\n    Income Distribution\n      High GDP with extreme inequality\n    Non-Monetary Exchanges\n      Barter and homemaker services omitted\n    Externalities\n      Pollution and environmental degradation not discounted",
+              "what_to_explain": "Observe how high GDP numbers can mask severe income inequality, unrecorded household work, and toxic industrial pollution. Why does a chemical factory raising output while polluting a river increase GDP but reduce overall human welfare?",
+              "timing_and_cue": "Step 3 (Critical Evaluation): Discuss welfare limits at chapter conclusion",
+              "easy_analogy": "A country earning high industrial revenue while its citizens breathe smoggy air and drink polluted water."
+            }
+          ]
         }
       ]
     }

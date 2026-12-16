@@ -67,7 +67,8 @@
               "1m M₃"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Money & Banking))\n    Functions of Money\n      Barter Drawbacks\n      Primary Functions\n      Secondary Functions\n      Store of Value\n    Supply of Money\n      Fiat Money\n      Legal Tender\n      M₁ to M₄ Aggregates\n      High Powered Money\n    Commercial Banking\n      Balance Sheet\n      Fractional Reserves\n      CRR and SLR\n      Money Multiplier\n    Central Bank RBI\n      Core Functions\n      Quantitative Tools\n      Qualitative Tools\n      Credit Control"
       },
       "modules": [
         {
@@ -149,7 +150,86 @@
             "Why is M₃ larger than M₁ in RBI's monetary statistics?",
             "How do Jan Dhan accounts and electronic wallets support a less-cash economy?"
           ],
-          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄."
+          "success_criteria": "Student explains all functions of money, distinguishes fiat money from legal tender, and accurately defines M₁–M₄.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine trying to buy a samosa at your local college canteen by offering your old chemistry textbook because the vendor doesn't want books, he wants wheat! That exhausting mismatch is why the barter system collapsed and we invented money.",
+            "simple_rule_of_thumb": "Money is what money does: it buys, it measures, and it saves.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Barter Drawbacks & Double Coincidence of Wants",
+              "diagram_title": "Barter Frictions vs Money Solution",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Barter Exchange))\n    Problems\n      Double Coincidence of Wants\n      Lack of Common Measure\n      Difficulty of Future Payments\n      Lack of Store of Value\n    Solution\n      Money as Medium\n      Standard Unit\n      Deferred Payment\n      Store of Value",
+              "what_to_explain": "Notice how the left side shows the endless maze of finding someone who wants exactly what you have. Can you see how money acts as the bridge on the right side to bypass this entire maze?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Swapping physics notes for notes from a friend instead of using cash.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Primary & Secondary Functions of Money",
+              "diagram_title": "Functions of Money Flowchart",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart TD",
+              "what_to_make": "flowchart TD\n  A[\"Money\"] --> B[\"Primary Functions\"]\n  A --> C[\"Secondary Functions\"]\n  B --> B1[\"Medium of Exchange\"]\n  B --> B2[\"Unit of Account\"]\n  C --> C1[\"Store of Value\"]\n  C --> C2[\"Standard of Deferred Payments\"]\n  C --> C3[\"Transfer of Value\"]",
+              "what_to_explain": "We trace the two main branches dividing money's role into daily transactions and long-term economic planning. Which branch does paying your monthly rent fall under?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "A Swiss Army knife where one blade is buying groceries and another is saving for college fees.",
+              "mermaid_kind": "flowchart TD"
+            },
+            {
+              "concept_title": "Fiat Money vs Legal Tender",
+              "diagram_title": "Legal Tender vs Non-Legal Tender Comparison",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Feature | Fiat Money | Bank Deposits (Cheques)\n-- | -- | --\nDefinition | Issued by order of government | Created by commercial banks\nLegal Status | Legal tender (cannot be refused) | Optional tender (can be refused)\nLiquidity | High physical currency | High electronic transfer",
+              "what_to_explain": "Observe how government backing separates physical currency notes from private bank cheques. If a shopkeeper refuses a ₹500 note, can they be legally prosecuted?",
+              "timing_and_cue": "Step 3 (Example Check): Use table to summarize distinctions",
+              "easy_analogy": "Your school ID card vs a movie ticket stub—only one has official institutional backing.",
+              "mermaid_kind": "table"
+            },
+            {
+              "concept_title": "Money Supply Measures (M₁, M₂, M₃, M₄) & High Powered Money",
+              "diagram_title": "Liquidity Hierarchy of Money Aggregates",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "bar_chart",
+              "what_to_make": "Bar chart showing liquidity from M1 to M4",
+              "what_to_explain": "We look at how liquidity drops as we move from narrow cash to broad time deposits. Which monetary measure is considered the most liquid narrow money?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render before discussing statistical aggregates",
+              "easy_analogy": "Cash in your pocket is like ice cream melting fast, while fixed deposits are like ice cream safely stored in a deep freezer.",
+              "mafs_graph_config": {
+                "bars": [
+                  {
+                    "label": "M1",
+                    "value": 90
+                  },
+                  {
+                    "label": "M2",
+                    "value": 70
+                  },
+                  {
+                    "label": "M3",
+                    "value": 40
+                  },
+                  {
+                    "label": "M4",
+                    "value": 20
+                  }
+                ],
+                "domain": [
+                  0,
+                  5
+                ],
+                "range": [
+                  0,
+                  100
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -246,14 +326,16 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      500
-                    ],
-                    [
-                      2,
-                      400
-                    ]
+                    {
+                      "x": 1,
+                      "y": 500,
+                      "label": "(1, 500)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 400,
+                      "label": "(2, 400)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
@@ -280,7 +362,81 @@
             "If initial deposits are ₹1,000 crore and CRR is 10%, how much total credit (loans) can the banking system create?",
             "What happens to credit creation if households hold cash at home rather than redepositing loan proceeds in banks?"
           ],
-          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR."
+          "success_criteria": "Student constructs multi-round credit creation tables, prepares bank balance sheets, and computes exact multiplier impacts for any CRR.",
+          "easy_intuition": {
+            "everyday_hook": "Think of a commercial bank like a massive UPI wallet where if 100 people put ₹100 each, the bank doesn't keep all ₹10,000 in the vault; it lends out ₹8,000 assuming everyone won't withdraw at the exact same second.",
+            "simple_rule_of_thumb": "Banks create money out of thin air through loans, bounded strictly by reserve requirements.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Bank Spread & Balance Sheet Accounting (Net Worth = Assets − Liabilities)",
+              "diagram_title": "Commercial Bank Balance Sheet Structure",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Liabilities (Sources) | Amount (₹) | Assets (Uses) | Amount (₹)\n-- | -- | -- | --\nDemand Deposits | 1000 | Reserves with RBI | 100\nTime Deposits | 2000 | Loans & Advances | 2500\nCapital/Net Worth | 500 | Investments | 400\nTotal Liabilities | 3500 | Total Assets | 3500",
+              "what_to_explain": "Notice how assets must always balance liabilities on a bank's ledger sheet. Can you spot where customer loans sit on this balance sheet?",
+              "timing_and_cue": "Step 1 (Visual Hook): Present ledger structure before calculation",
+              "easy_analogy": "A kirana store owner's ledger balancing what customers owe him versus what he owes the wholesale distributor.",
+              "mermaid_kind": "table"
+            },
+            {
+              "concept_title": "Fractional Reserve Lending Process",
+              "diagram_title": "Multi-Round Deposit Expansion Cycle",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n  [*] --> InitialDeposit\n  InitialDeposit --> KeepReserve: CRR cut\n  KeepReserve --> GrantLoan: Remaining lent out\n  GrantLoan --> Redeposit: Spent and re-enters banking system\n  Redeposit --> InitialDeposit: Next round begins",
+              "what_to_explain": "Follow the loop as a single loan becomes someone else's deposit in the next bank branch. What happens to total money supply after five rounds of this loop?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace cycles across multiple bank accounts",
+              "easy_analogy": "Passing a water bucket down a fire brigade human chain where every person keeps a few drops but passes the bulk forward.",
+              "mermaid_kind": "stateDiagram-v2"
+            },
+            {
+              "concept_title": "Cash Reserve Ratio (CRR) & Statutory Liquidity Ratio (SLR)",
+              "diagram_title": "Reserve Requirement Breakdown",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "pie",
+              "what_to_make": "pie\n  \"CRR with RBI\" : 5\n  \"SLR Liquid Assets\" : 18\n  \"Lendable Funds\" : 77",
+              "what_to_explain": "See how a slice of total deposits is locked away securely with the central bank and government bonds. Why does the RBI force banks to keep these mandatory reserves?",
+              "timing_and_cue": "Step 1 (Visual Hook): Highlight mandatory statutory safety cuts",
+              "easy_analogy": "A cautious traveler locking away emergency cash in a money belt before stepping out into the city market.",
+              "mermaid_kind": "pie"
+            },
+            {
+              "concept_title": "Money Multiplier (1 ÷ CRR) & Infinite Geometric Series Sum",
+              "diagram_title": "Money Multiplier Curve against CRR",
+              "preferred_tool": "plot_mathematical_graph",
+              "diagram_type": "mathematical_graph",
+              "what_to_make": "Plotting multiplier values against changing CRR percentages",
+              "what_to_explain": "Observe the steep downward curve of the multiplier as the CRR percentage increases. If CRR is 10 percent, what is the exact value of the money multiplier?",
+              "timing_and_cue": "Step 3 (Example Check): Plot graph to verify mathematical relationship",
+              "easy_analogy": "A magnifying glass where changing the lens curvature scales up the image size exponentially.",
+              "mafs_graph_config": {
+                "domain": [
+                  0.05,
+                  0.5
+                ],
+                "range": [
+                  0,
+                  25
+                ],
+                "segments": [
+                  {
+                    "from": [
+                      0.05,
+                      20
+                    ],
+                    "label": "Multiplier Curve",
+                    "to": [
+                      0.5,
+                      2
+                    ]
+                  }
+                ]
+              },
+              "mermaid_kind": "xychart-beta"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -365,7 +521,58 @@
             "If a bank's Margin Requirement is raised from 20% to 30%, how much loan can a borrower obtain against ₹10 lakh collateral?",
             "Why does a single Central Bank hold the monopoly right of note issue?"
           ],
-          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation."
+          "success_criteria": "Student distinguishes every RBI function and maps all quantitative and qualitative tools accurately to inflation vs deflation.",
+          "easy_intuition": {
+            "everyday_hook": "Think of the Reserve Bank of India as the strict RBI cricket umpire who flashes yellow and red cards—raising repo rates or CRR—whenever the commercial bank players start overheating the economy with reckless lending.",
+            "simple_rule_of_thumb": "Tight monetary policy cools inflation by making borrowing expensive; loose policy revives growth.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Core Functions of the Central Bank (RBI)",
+              "diagram_title": "RBI Apex Authority Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((RBI Functions))\n    Currency\n      Sole Authority of Issue\n    Government Bank\n      Manages Accounts\n      Advises on Policy\n    Bankers Bank\n      Supervises Commercial Banks\n      Holds Reserves\n    Lender of Last Resort\n      Emergency Bailout\n    Control of Money Supply\n      Quantitative Tools\n      Qualitative Tools",
+              "what_to_explain": "We map out the five foundational pillars of the central bank governing India's financial system. Which function deals directly with bailing out a failing scheduled bank?",
+              "timing_and_cue": "Step 1 (Visual Hook): Establish apex regulatory structure",
+              "easy_analogy": "The head coach and referee panel controlling all franchise teams in an IPL tournament.",
+              "mermaid_kind": "mindmap"
+            },
+            {
+              "concept_title": "Quantitative Instruments: CRR, SLR, Bank Rate, Repo Rate, Reverse Repo Rate, OMO",
+              "diagram_title": "Quantitative Policy Transmission Transmission Flow",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "sequenceDiagram",
+              "what_to_make": "sequenceDiagram\n  actor RBI\n  participant CB as Commercial Banks\n  participant P as Public Borrowers\n  RBI->>CB: Raise Repo Rate\n  CB->>CB: Cost of borrowing increases\n  CB->>P: Increase lending interest rates\n  P->>CB: Reduce loan demand and aggregate spending",
+              "what_to_explain": "Follow the chain reaction as a repo rate hike by the RBI trickles down to higher EMI payments for home buyers. Can you trace how this cools down booming inflation?",
+              "timing_and_cue": "Step 2 (Mechanism): Trace step-by-step monetary policy transmission",
+              "easy_analogy": "A car driver pressing the brake pedal to slow down speed on a highway.",
+              "mermaid_kind": "sequenceDiagram"
+            },
+            {
+              "concept_title": "Qualitative Instruments: Margin Requirements & Moral Suasion",
+              "diagram_title": "Selective Credit Control Matrix",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "quadrantChart",
+              "what_to_make": "quadrantChart\n  title Qualitative Credit Controls\n  x-axis Low Regulation --> High Regulation\n  y-axis General Sector --> Priority Sector\n  quadrant-1 Agricultural Credit Boost\n  quadrant-2 Moral Suasion Direct Advice\n  quadrant-3 Margin Requirement Tightening\n  quadrant-4 Rationing of Credit Quotas",
+              "what_to_explain": "Observe how qualitative tools target specific sectors rather than applying blanket rate hikes across the board. When would the RBI raise margin requirements on real estate loans?",
+              "timing_and_cue": "Step 3 (Example Check): Compare broad vs selective instruments",
+              "easy_analogy": "A doctor prescribing targeted cough syrup rather than a general body injection.",
+              "mermaid_kind": "quadrantChart"
+            },
+            {
+              "concept_title": "High Powered Money (Monetary Base)",
+              "diagram_title": "High Powered Money Components",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_vector",
+              "what_to_make": "Vector illustration showing a central vault labeled 'RBI' emitting currency notes to public hands and vault reserves to commercial banks, with clear callout boxes and gold-green color coding.",
+              "what_to_explain": "Look at the central core where currency in circulation and commercial bank reserves originate directly from the RBI. How does high powered money differ from regular broad money aggregates?",
+              "timing_and_cue": "Step 1 (Visual Hook): Anchor the base money concept visually before equations",
+              "easy_analogy": "The foundational water reservoir in a city from which all individual household taps receive supply.",
+              "mermaid_kind": "render_svg_diagram"
+            }
+          ]
         }
       ]
     }

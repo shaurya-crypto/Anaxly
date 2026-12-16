@@ -6,7 +6,7 @@
       "class_level": "Class 12",
       "subject": "Economics (Indian Economic Development)",
       "term": "Mid-Term",
-      "chapter_number": 2,
+      "chapter_number": 8,
       "chapter_title": "Indian Economy 1950–1990",
       "session_count": 3,
       "ncert_pdf_filename": "keec102.pdf",
@@ -68,7 +68,8 @@
               "0.5m quotas (quantity limit)"
             ]
           }
-        ]
+        ],
+        "chapter_mermaid_overview": "mindmap\n  root((Indian Economy 1950-1990))\n    Economic Systems & Planning\n      Capitalist Socialist Mixed\n      Planning Commission & Mahalanobis\n      Four Goals\n        Growth\n        Modernisation\n        Self-Reliance\n        Equity\n    Agriculture & Reforms\n      Land Reforms\n      Green Revolution\n      Subsidy Debate\n    Industry & Trade\n      IPR 1956\n      Small Scale Industries\n      Import Substitution"
       },
       "modules": [
         {
@@ -150,7 +151,55 @@
             "Explain with an example how two goals of a Five Year Plan can conflict.",
             "Match correctly (Exercise Q.19): Prime Minister, GDP, Quota, Land Reforms, HYV Seeds, Subsidy."
           ],
-          "success_criteria": "Student contrasts all three economic systems and explains all four Five Year Plan goals with concrete NCERT illustrations."
+          "success_criteria": "Student contrasts all three economic systems and explains all four Five Year Plan goals with concrete NCERT illustrations.",
+          "easy_intuition": {
+            "everyday_hook": "Just like a family budget decides whether to spend money on immediate groceries or long-term school fees, independent India had to choose between letting the free market run wild or having the government steer the ship. By adopting a mixed economy, India decided the government would build massive public factories while letting local kirana stores operate freely.",
+            "simple_rule_of_thumb": "Mixed economy means the state steers the heavy industries while the private sector pedals the retail wheels.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Capitalist vs Socialist vs Mixed Economy (3 Central Problems)",
+              "diagram_title": "Economic Systems and the Three Central Problems",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: System, Allocation Mechanism, Ownership of Resources, Key Problem Addressed. Row 1: Capitalist, Price Mechanism (Market Forces), Private Individuals, Consumer Sovereignty vs Inequality. Row 2: Socialist, Central Planning Authority, Government (State), Shortages vs Lack of Freedom. Row 3: Mixed Economy, Both Market and State, Coexistence of Public and Private, Balancing Profit Motive with Social Welfare.",
+              "what_to_explain": "Notice how the capitalist system relies purely on prices, whereas our mixed economy blends private initiative with public guidance to prevent extreme inequality. Can you see which system leaves resource allocation entirely to market forces?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start before equations to anchor intuition",
+              "easy_analogy": "Like a football match where the referee (State) sets strict rules but lets the players (Private sector) decide how to score."
+            },
+            {
+              "concept_title": "Planning Commission (1950), Perspective Plan (20 Years) & P.C. Mahalanobis",
+              "diagram_title": "Evolution of Indian Planning and Perspective Architecture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "timeline",
+              "what_to_make": "timeline\n    title Evolution of Indian Planning\n    1950 : Planning Commission Established : PM as Chairperson\n    1951-1956 : First Five Year Plan : Focus on Agriculture\n    1956-1961 : Second Five Year Plan : Mahalanobis Heavy Industry Strategy\n    20 Years : Perspective Plan Vision : Long-term Goals Alignment",
+              "what_to_explain": "We trace how Professor Mahalanobis shifted our focus from short-term fixes to heavy machinery and long-term 20-year perspective goals. Which famous statistician architected our Second Five Year Plan...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like planning the construction of an entire housing colony before laying the bricks for the first individual house."
+            },
+            {
+              "concept_title": "Four Goals: Growth, Modernisation, Self-Reliance, Equity",
+              "diagram_title": "The Four Pillars of Five Year Plans",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Four Planning Goals))\n    Growth\n      Increase GDP\n      More Goods & Services\n    Modernisation\n      New Technology\n      Social Outlook Equality\n    Self-Reliance\n      Domestic Production\n      Avoid Foreign Control\n    Equity\n      Reduce Wealth Gap\n      Basic Needs for All",
+              "what_to_explain": "Look at how modernisation means adopting new machinery while simultaneously ensuring women enjoy equal rights in society. Which of these four goals deals directly with reducing the gap between the rich and the poor...?",
+              "timing_and_cue": "Step 3 (Example Check): Display during review of planning objectives",
+              "easy_analogy": "Like preparing for a marathon by building speed (growth), upgrading shoes (modernisation), cooking your own protein (self-reliance), and sharing water equally with teammates (equity)."
+            },
+            {
+              "concept_title": "Structural Composition & Service Sector Share (40.59% by 1990)",
+              "diagram_title": "Sectoral Shift in GDP Composition",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Sectoral Shift in GDP Composition))\n    Notice how the service sector bar shoots upward to over 40 percen\n    Shifting family income from farming paddy fields to opening a loc",
+              "what_to_explain": "Notice how the service sector bar shoots upward to over 40 percent by 1990 while agriculture's share shrinks. Why did India leapfrog straight into services instead of building giant factories like Europe...?",
+              "timing_and_cue": "Step 3 (Example Check): Display after discussing GDP shifts",
+              "easy_analogy": "Shifting family income from farming paddy fields to opening a local grocery store and IT repair shop.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 2,
@@ -231,7 +280,65 @@
             "How do free electricity and free water distort 'prices as signals' (Box 2.6)?",
             "Why was marketed surplus more transformative for the national economy than higher farm output consumed on-farm?"
           ],
-          "success_criteria": "Student evaluates land reforms, traces both phases of the Green Revolution, balances the subsidy debate, and explains persistent agrarian employment."
+          "success_criteria": "Student evaluates land reforms, traces both phases of the Green Revolution, balances the subsidy debate, and explains persistent agrarian employment.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine renting a tiny patch of land where the landlord takes 90% of your wheat without ever lifting a shovel. Land reforms were designed to say 'land to the tiller' so the actual farmer finally kept the fruits of their sweat.",
+            "simple_rule_of_thumb": "Abolish middlemen and use HYV seeds so the soil feeds the entire nation.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Institutional Reforms: Abolition of Intermediaries & Land Ceiling",
+              "diagram_title": "Flow of Institutional Land Reforms",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> FeudalIntermediaries\n    FeudalIntermediaries --> AbolitionOfIntermediaries : 200 Lakh Tenants Freed\n    AbolitionOfIntermediaries --> LandCeilingFixing : Limit Maximum Land Holding\n    LandCeilingFixing --> StateSurplusDistribution : Redistribution to Landless\n    StateSurplusDistribution --> SuccessfulStates : Kerala and West Bengal\n    StateSurplusDistribution --> LegalLoopholes : Court Litigation in Other States",
+              "what_to_explain": "We highlight how freeing 200 lakh tenants broke feudal chains, though legal loopholes slowed progress in many states. Why did Kerala and West Bengal succeed dramatically while others faltered...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of agriculture module",
+              "easy_analogy": "Like cutting off corrupt brokers in a stock market so the actual investor keeps their dividend."
+            },
+            {
+              "concept_title": "Green Revolution (Phase 1 & Phase 2): HYV Seeds, Irrigation, Fertilisers",
+              "diagram_title": "Two Phases of the Green Revolution",
+              "preferred_tool": "render_svg_diagram",
+              "diagram_type": "svg_illustration",
+              "what_to_make": "A detailed textbook vector diagram showing two farm test tubes and crop fields. Left panel: Phase 1 (Mid-1960s to Mid-1970s) showing wheat crops in Punjab, Andhra Pradesh, and Tamil Nadu using bright green HYV seed packets, blue irrigation water droplets, and orange fertiliser bags. Right panel: Phase 2 (Mid-1970s to Mid-1980s) spreading across a wider variety of crops and states. Bold arrows link inputs to a central golden wheat sheaf labeled Marketed Surplus. Bright callout boxes point to tube-wells and chemical containers.",
+              "what_to_explain": "Observe how Phase 1 targeted specific wheat-growing regions like Punjab before Phase 2 expanded seeds to a wider variety of crops across India. Which state was the pioneer beneficiary of Phase 1...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like upgrading from a hand-pushed lawnmower to a turbocharged tractor with automated sprinklers."
+            },
+            {
+              "concept_title": "Marketed Surplus, Relative Food-Price Drop & Buffer Stocks",
+              "diagram_title": "From Farm Production to Buffer Stock",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "flowchart LR",
+              "what_to_make": "flowchart LR\n    A[\"Total Farm Production\"] --> B[\"Subsistence Consumption\"]\n    A --> C[\"Marketed Surplus Sold in Market\"]\n    C --> D[\"Relative Food Price Drop\"]\n    C --> E[\"FCI Procures Buffer Stocks\"]\n    E --> F[\"Food Security for Droughts\"]",
+              "what_to_explain": "Notice how the surplus portion sold to urban markets drove down food prices for non-farmers and built national food security stocks. What do we call that portion of agricultural produce sold in the market by farmers...?",
+              "timing_and_cue": "Step 3 (Example Check): Display during market surplus discussion",
+              "easy_analogy": "Like baking extra rotis at home so you have emergency meals stored in the fridge for unexpected guests."
+            },
+            {
+              "concept_title": "Subsidy Debate (Equity & Risk vs Fiscal Burden & Price-Signal Distortion)",
+              "diagram_title": "The Agricultural Input Subsidy Debate",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Argument Dimension, Pro-Subsidy View (Support), Anti-Subsidy View (Critique). Row 1: Risk & Equity, Protects poor small farmers from high HYV input costs, Benefits rich commercial farmers and fertilizer lobbyists. Row 2: Financial Health, Ensures food self-sufficiency during droughts, Imposes massive fiscal deficit burden on government budget. Row 3: Resource Efficiency, Encourages adoption of modern tech, Distorts price signals leading to overuse of water and chemical fertilizers.",
+              "what_to_explain": "We compare how subsidies protect struggling small farmers from risk while simultaneously straining government finances and wasting water. Does the subsidy benefit small farmers more or fertilizer companies...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during subsidy debate",
+              "easy_analogy": "Like subsidized electricity in a hostel that helps poor students study late, but leads everyone to leave ACs running all day."
+            },
+            {
+              "concept_title": "Failure of Non-Farm Sectors to Absorb Surplus Farm Labour (67.5% → 64.9%)",
+              "diagram_title": "Stagnant Occupational Structure in Agriculture",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Stagnant Occupational Structure in Agriculture))\n    Notice how the agricultural workforce bar barely moves over forty\n    Ten people working on a small family grocery counter where only t",
+              "what_to_explain": "Notice how the agricultural workforce bar barely moves over forty years despite massive industrial growth. Why couldn't factories absorb workers leaving Indian farms...?",
+              "timing_and_cue": "Step 3 (Example Check): Display when discussing employment census data",
+              "easy_analogy": "Ten people working on a small family grocery counter where only two are actually needed.",
+              "mermaid_kind": "mindmap"
+            }
+          ]
         },
         {
           "order_index": 3,
@@ -292,37 +399,43 @@
                   ],
                   "formulas": [],
                   "points": [
-                    [
-                      1,
-                      59.0
-                    ],
-                    [
-                      1.4,
-                      34.9
-                    ],
-                    [
-                      2,
-                      13.0
-                    ],
-                    [
-                      2.4,
-                      24.6
-                    ],
-                    [
-                      3,
-                      28.0
-                    ],
-                    [
-                      3.4,
-                      40.5
-                    ]
+                    {
+                      "x": 1,
+                      "y": 59,
+                      "label": "(1, 59)"
+                    },
+                    {
+                      "x": 1.4,
+                      "y": 34.9,
+                      "label": "(1.4, 34.9)"
+                    },
+                    {
+                      "x": 2,
+                      "y": 13,
+                      "label": "(2, 13)"
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 24.6,
+                      "label": "(2.4, 24.6)"
+                    },
+                    {
+                      "x": 3,
+                      "y": 28,
+                      "label": "(3, 28)"
+                    },
+                    {
+                      "x": 3.4,
+                      "y": 40.5,
+                      "label": "(3.4, 40.5)"
+                    }
                   ],
                   "segments": [],
                   "vectors": [],
                   "bars": [
                     {
                       "x": 1,
-                      "height": 59.0,
+                      "height": 59,
                       "label": "Agri 1950–51"
                     },
                     {
@@ -332,7 +445,7 @@
                     },
                     {
                       "x": 2,
-                      "height": 13.0,
+                      "height": 13,
                       "label": "Ind 1950–51"
                     },
                     {
@@ -342,7 +455,7 @@
                     },
                     {
                       "x": 3,
-                      "height": 28.0,
+                      "height": 28,
                       "label": "Serv 1950–51"
                     },
                     {
@@ -362,7 +475,54 @@
             "Why is Modern Bread or state-run hotels cited as an example of public-sector overreach?",
             "Should public sector undertakings be judged purely by financial profit or by social welfare contribution?"
           ],
-          "success_criteria": "Student outlines IPR 1956's three categories, explains Karve Committee SSI rationale, and critically appraises import substitution."
+          "success_criteria": "Student outlines IPR 1956's three categories, explains Karve Committee SSI rationale, and critically appraises import substitution.",
+          "easy_intuition": {
+            "everyday_hook": "Imagine a country setting up a protective glass dome over its toy makers so foreign robot toys can't enter. That is exactly how import substitution and the permit-license raj tried to nurture homegrown industries.",
+            "simple_rule_of_thumb": "Protect domestic industries with tariffs and quotas until they learn to walk on their own.",
+            "board_flow": "Step 1 Visual -> Step 2 Core Rule -> Step 3 Example Check"
+          },
+          "concept_visuals": [
+            {
+              "concept_title": "Public Sector Leading Role (Capital Shortage, Small Market, Socialist Pattern)",
+              "diagram_title": "Why Public Sector Led Industrialisation",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Public Sector Leadership))\n    Capital Scarcity\n      Private industrialists lacked huge funds\n    Market Size Limit\n      Low consumer purchasing power\n    Socialist Objective\n      Prevent wealth concentration\n      Equitable regional development",
+              "what_to_explain": "Observe how lack of private capital and tiny market size forced the government to take the commanding heights. Why couldn't private industrialists build steel plants in 1950...?",
+              "timing_and_cue": "Step 1 (Visual Hook): Render at start of industry module",
+              "easy_analogy": "Like a cricket captain having to bat themselves because all junior players are too inexperienced to face fast bowling."
+            },
+            {
+              "concept_title": "Industrial Policy Resolution 1956 (3 Categories & Licensing for Regional Equality)",
+              "diagram_title": "IPR 1956 Threefold Classification",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "stateDiagram-v2",
+              "what_to_make": "stateDiagram-v2\n    [*] --> IPR1956\n    IPR1956 --> ScheduleA : Exclusive State Ownership (17 Industries)\n    IPR1956 --> ScheduleB : State-Led with Private Supplement (12 Industries)\n    IPR1956 --> ScheduleC : Remaining Private Sector (Licensed)",
+              "what_to_explain": "We categorize Indian industries into Schedule A state monopolies, Schedule B joint ventures, and Schedule C licensed private units. Which schedule gave exclusive ownership rights entirely to the state...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal step-by-step while explaining",
+              "easy_analogy": "Like a restaurant kitchen where the head chef handles the main stove, assistants handle salads, and guests only bake cookies under supervision."
+            },
+            {
+              "concept_title": "Small-Scale Industries (Karve Committee 1955: Employment & Protection)",
+              "diagram_title": "Karve Committee SSI Framework",
+              "preferred_tool": "draw_flowchart",
+              "diagram_type": "mindmap",
+              "what_to_make": "mindmap\n  root((Karve Committee 1955))\n    Employment Focus\n      Labour intensive production\n      Absorb surplus village labour\n    State Protection\n      Investment limit raised to 1 crore\n      Reserved product list\n      Tax concessions and cheap credit",
+              "what_to_explain": "Look at how Small-Scale Industries were protected through reserved product lists and investment limits to generate massive employment. Who chaired the committee that promoted village and small-scale industries in 1955...?",
+              "timing_and_cue": "Step 2 (Mechanism): Reveal during SSI discussion",
+              "easy_analogy": "Like a handicraft weaver making handmade sarees protected against massive automated textile mills."
+            },
+            {
+              "concept_title": "Import Substitution (Tariffs & Quotas) — Achievements vs Criticisms",
+              "diagram_title": "Import Substitution Policy Balance Sheet",
+              "preferred_tool": "draw_table",
+              "diagram_type": "table",
+              "what_to_make": "Column Headers: Evaluation Category, Achievements, Criticisms / Failures. Row 1: Industrial Diversification, Growth of electronics, autos, and capital goods, Emergence of uncompetitive domestic monopolies. Row 2: Foreign Exchange, Protection from foreign competition saving forex, Failure to generate competitive export surplus. Row 3: Efficiency & Quality, Establishment of indigenous industrial base, Creation of permit-license raj and PSU inefficiencies.",
+              "what_to_explain": "We weigh how import substitution successfully diversified our industries into electronics and autos, while breeding uncompetitive monopolies behind high tariff walls. Did import substitution encourage global quality standards or inward-looking complacency...?",
+              "timing_and_cue": "Step 3 (Example Check): Review during trade policy summary",
+              "easy_analogy": "Like wearing local handmade shoes that protect your feet from thorns, but never letting you run in international marathons."
+            }
+          ]
         }
       ]
     }
