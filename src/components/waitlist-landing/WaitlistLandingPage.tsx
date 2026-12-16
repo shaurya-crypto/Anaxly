@@ -18,7 +18,7 @@ import { LineField } from './LineField'
 import { LandingNav } from './LandingNav'
 import { LandingFooter } from './LandingFooter'
 import { AuthCtaPair, WidePrimaryAuthCta } from './AuthActionButtons'
-import { LaunchCard, LaunchRibbon } from './LaunchAnnouncement'
+import { LaunchPill, LaunchRibbon } from './LaunchAnnouncement'
 import { BlurFade, BorderBeam, GradientText, Marquee, NumberTicker, StaggerText, TiltCard } from './Magic'
 
 const HEADLINES = [
@@ -186,7 +186,7 @@ export function WaitlistLandingPage() {
       <main className="wl-main">
         <section className="wl-hero">
           <div className="wl-hero-inner">
-            <LaunchCard />
+            <LaunchPill />
             <h1 className="wl-hero-title">
               <span key={headline} className="wl-headline-swap">
                 <span>{HEADLINES[headline][0]}</span>{' '}
