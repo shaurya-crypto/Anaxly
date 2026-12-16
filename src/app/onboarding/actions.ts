@@ -1,11 +1,13 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { cookies } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
 import {
   invalidateUserProfileCache,
   invalidateUserEnrollmentsCache,
   invalidateUserProgressCache,
+  rememberUserScope,
 } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import {
@@ -88,78 +90,52 @@ export async function completeOnboardingAction(data: Phase4OnboardingData): Prom
 
   // 4. Auto-enroll student into the first chapter capsule for their class, stream, and board
   try {
-    let crashQuery = supabase
-      .from('curriculums')
-      .select('id, title')
-      .eq('class_level', classLevel)
-      .eq('is_published', true)
-      .eq('board', targetBoard)
-      .eq('course_mode', 'crash_course')
-
-    if (streamOption?.subjects?.length) {
-      crashQuery = crashQuery.in('category', streamOption.subjects)
-    }
-
-    const { data: crashCurriculums } = await crashQuery.limit(1)
-
-    let matchedCurriculum =
-      crashCurriculums && crashCurriculums.length > 0 ? crashCurriculums[0] : null
-
-    if (!matchedCurriculum && streamOption?.subjects?.length) {
-      const { data: streamCrashAny } = await supabase
+    // Candidate lookups run in parallel (they used to run one after another, each a
+    // round trip on the signup -> dashboard path). Priority order is unchanged:
+    // crash course for board+stream, crash course for stream on any board,
+    // any course for the board, then any course for the class.
+    const streamSubjects = streamOption?.subjects?.length ? streamOption.subjects : null
+    const published = () =>
+      supabase
         .from('curriculums')
         .select('id, title')
         .eq('class_level', classLevel)
         .eq('is_published', true)
-        .eq('course_mode', 'crash_course')
-        .in('category', streamOption.subjects)
-        .limit(1)
-      matchedCurriculum = streamCrashAny && streamCrashAny.length > 0 ? streamCrashAny[0] : null
-    }
 
-    if (!matchedCurriculum) {
-      const { data: boardCurriculums } = await supabase
-        .from('curriculums')
-        .select('id, title')
-        .eq('class_level', classLevel)
-        .eq('is_published', true)
-        .eq('board', targetBoard)
-        .limit(1)
-      matchedCurriculum =
-        boardCurriculums && boardCurriculums.length > 0 ? boardCurriculums[0] : null
-    }
+    let crashBoardQuery = published().eq('board', targetBoard).eq('course_mode', 'crash_course')
+    if (streamSubjects) crashBoardQuery = crashBoardQuery.in('category', streamSubjects)
 
-    if (!matchedCurriculum) {
-      const { data: fallbackCurriculums } = await supabase
-        .from('curriculums')
-        .select('id, title')
-        .eq('class_level', classLevel)
-        .eq('is_published', true)
-        .limit(1)
-      if (fallbackCurriculums && fallbackCurriculums.length > 0) {
-        matchedCurriculum = fallbackCurriculums[0]
-      }
-    }
+    const candidates = await Promise.all([
+      crashBoardQuery.limit(1),
+      streamSubjects
+        ? published().eq('course_mode', 'crash_course').in('category', streamSubjects).limit(1)
+        : Promise.resolve({ data: null }),
+      published().eq('board', targetBoard).limit(1),
+      published().limit(1),
+    ])
+
+    const matchedCurriculum = candidates.map((r) => r.data?.[0]).find(Boolean) ?? null
 
     if (matchedCurriculum) {
-      await supabase
-        .from('enrollments')
-        .upsert(
-          {
-            user_id: user.id,
-            curriculum_id: matchedCurriculum.id,
-            status: 'active',
-          },
-          { onConflict: 'user_id,curriculum_id' }
-        )
-
-      const { data: firstModule } = await supabase
-        .from('syllabus_modules')
-        .select('id')
-        .eq('curriculum_id', matchedCurriculum.id)
-        .order('order_index', { ascending: true })
-        .limit(1)
-        .maybeSingle()
+      const [, { data: firstModule }] = await Promise.all([
+        supabase
+          .from('enrollments')
+          .upsert(
+            {
+              user_id: user.id,
+              curriculum_id: matchedCurriculum.id,
+              status: 'active',
+            },
+            { onConflict: 'user_id,curriculum_id' }
+          ),
+        supabase
+          .from('syllabus_modules')
+          .select('id')
+          .eq('curriculum_id', matchedCurriculum.id)
+          .order('order_index', { ascending: true })
+          .limit(1)
+          .maybeSingle(),
+      ])
 
       if (firstModule) {
         await supabase
@@ -183,6 +159,19 @@ export async function completeOnboardingAction(data: Phase4OnboardingData): Prom
   invalidateUserProfileCache(user.id)
   invalidateUserEnrollmentsCache(user.id)
   invalidateUserProgressCache(user.id)
+  // Lets the dashboard's first render load courses in its first batch.
+  rememberUserScope(user.id, classLevel, targetBoard)
+
+  // Same cookie the middleware sets once it sees onboarding is done; setting it here
+  // spares the first dashboard request a profile lookup in middleware.
+  ;(await cookies()).set('anx_onboarded', user.id, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 30,
+  })
+
   revalidatePath('/', 'layout')
 
   return { ok: true, redirectTo: `/dashboard/${user.id}` }

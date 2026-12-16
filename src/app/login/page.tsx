@@ -334,16 +334,14 @@ function LoginForm() {
     setErrorMsg(null)
 
     const res = await verifyEmailCode(email, cleanCode)
-    setIsLoading(false)
 
     if (res.error) {
+      setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      if (res.onboardingCompleted) {
-        router.push(`/dashboard/${res.userId}`)
-      } else {
-        router.push('/onboarding')
-      }
+      // Leave the button in its loading state until the next page replaces this one;
+      // resetting it first made the screen look stuck while the dashboard loaded.
+      router.replace(res.onboardingCompleted ? `/dashboard/${res.userId}` : '/onboarding')
     }
   }
 
@@ -369,16 +367,14 @@ function LoginForm() {
     formData.append('password', password)
 
     const res = await loginWithPassword(formData)
-    setIsLoading(false)
 
     if (res.error) {
+      setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      if (res.onboardingCompleted) {
-        router.push(`/dashboard/${res.userId}`)
-      } else {
-        router.push('/onboarding')
-      }
+      // Leave the button in its loading state until the next page replaces this one;
+      // resetting it first made the screen look stuck while the dashboard loaded.
+      router.replace(res.onboardingCompleted ? `/dashboard/${res.userId}` : '/onboarding')
     }
   }
 
