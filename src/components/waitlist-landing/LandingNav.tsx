@@ -26,7 +26,7 @@ export function LandingNav() {
       </nav>
 
       <div className="wl-nav-right">
-        <AuthCtaPair size="md" signedInLabel="Go to Dashboard" />
+        <AuthCtaPair size="md" signedInLabel="Go to Dashboard" showPricing={false} />
       </div>
     </header>
   )

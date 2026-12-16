@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   Activity,
+  TrendingUp,
   Check,
   CheckSquare,
   FileText,
@@ -19,7 +20,6 @@ import { LandingNav } from './LandingNav'
 import { LandingFooter } from './LandingFooter'
 import { AuthCtaPair, WidePrimaryAuthCta } from './AuthActionButtons'
 import { LaunchRibbon } from './LaunchAnnouncement'
-// import { LaunchPill, LaunchRibbon } from './LaunchAnnouncement'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 import { BlurFade, BorderBeam, GradientText, Marquee, NumberTicker, StaggerText, TiltCard } from './Magic'
 
@@ -115,7 +115,7 @@ export function WaitlistLandingPage() {
   const [headline, setHeadline] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setInterval(() => setHeadline((h) => (h + 1) % HEADLINES.length), 3500)
+    const id = window.setInterval(() => setHeadline((h) => (h + 1) % HEADLINES.length), 5500)
     return () => window.clearInterval(id)
   }, [])
 
@@ -264,7 +264,7 @@ export function WaitlistLandingPage() {
               <b>∑</b>
               <b>⚛</b>
               <b>⚗</b>
-              <b>📈</b>
+              <b><TrendingUp size={16} strokeWidth={2} aria-hidden="true" /></b>
             </span>
             <strong>
               Your syllabus,
@@ -351,7 +351,6 @@ export function WaitlistLandingPage() {
               ref={video}
               src={cdnAssetUrl('/demo.mp4')}
               poster={cdnAssetUrl('/demo-poster.jpg')}
-              muted={videoMuted}
               onPlaying={() => setVideoStarted(true)}
               loop
               playsInline
@@ -366,17 +365,17 @@ export function WaitlistLandingPage() {
               type="button"
               className="wl-video-sound-toggle"
               onClick={toggleVideoSound}
-              aria-label={!videoStarted ? 'Play video with sound' : videoMuted ? 'Turn video sound on' : 'Mute video sound'}
+              aria-label={videoMuted ? 'Turn video sound on' : 'Mute video sound'}
               aria-pressed={!videoMuted}
             >
-              {!videoStarted ? (
+              {!videoStarted && videoMuted ? (
                 <Play size={17} aria-hidden="true" />
               ) : videoMuted ? (
                 <Volume2 size={17} aria-hidden="true" />
               ) : (
                 <VolumeX size={17} aria-hidden="true" />
               )}
-              <span>{!videoStarted ? 'Play video' : videoMuted ? 'Turn sound on' : 'Mute sound'}</span>
+              <span>{videoMuted ? 'Turn sound on' : 'Mute sound'}</span>
             </button>
             {videoSoundError && (
               <p className="wl-video-sound-message" role="status">

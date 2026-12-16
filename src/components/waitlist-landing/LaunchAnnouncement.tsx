@@ -17,14 +17,3 @@ export function LaunchRibbon() {
     </Link>
   )
 }
-
-/** Small, quiet pill above the hero headline. */
-export function LaunchPill() {
-  return (
-    <Link href="/crash-course" className="wl-launch-pill">
-      <span className="wl-launch-dot" aria-hidden="true" />
-      Crash Course live today · Day 1 free
-      <ArrowRight size={13} strokeWidth={2.2} aria-hidden="true" />
-    </Link>
-  )
-}
