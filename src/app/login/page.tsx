@@ -240,9 +240,13 @@ function LoginForm() {
             if (pending) {
               try {
                 const parsed = JSON.parse(pending)
+                const onboardingRes = await completeOnboardingAction(parsed)
+                if (onboardingRes?.error) {
+                  router.push('/onboarding')
+                  return
+                }
                 localStorage.removeItem('pending_onboarding')
-                await completeOnboardingAction(parsed)
-                router.push(`/dashboard/${user.id}`)
+                window.location.assign(onboardingRes?.redirectTo || `/dashboard/${user.id}`)
                 return
               } catch {}
             }

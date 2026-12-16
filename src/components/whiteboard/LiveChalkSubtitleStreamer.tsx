@@ -76,7 +76,8 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
     if (clean !== lastTextRef.current) {
       lastTextRef.current = clean
       const words = clean.split(/\s+/).filter(Boolean)
-      const recentWords = words.slice(-24)
+      const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640
+      const recentWords = words.slice(isNarrow ? -16 : -22)
       setDisplayedWords(recentWords)
       setStatusNotice(null)
       setIsVisible(true)
@@ -145,23 +146,25 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
                 {statusNotice}
               </p>
             ) : (
-              <p className="line-clamp-2 text-[13.5px] sm:text-[15.5px] font-medium leading-[1.42] tracking-[0.01em] text-white">
+              <p className="text-[13.5px] sm:text-[15.5px] font-medium leading-[1.42] tracking-[0.01em] text-white break-words">
                 {latestTranscriptSender === 'user' && (
                   <span className="mr-1.5 font-semibold text-[#8AB4F8]">You:</span>
                 )}
                 {displayedWords.map((word, idx) => {
                   const isHighlighted = isWordHighlighted(word)
                   return (
-                    <span
-                      key={`${word}-${idx}`}
-                      className={
-                        isHighlighted
-                          ? 'mr-1 inline-block rounded bg-yellow-400/20 px-1 font-semibold text-[#FDE047]'
-                          : 'mr-1 inline'
-                      }
-                    >
-                      {word}
-                    </span>
+                    <React.Fragment key={`${word}-${idx}`}>
+                      <span
+                        className={
+                          isHighlighted
+                            ? 'inline rounded bg-yellow-400/20 px-1 font-semibold text-[#FDE047]'
+                            : 'inline'
+                        }
+                      >
+                        {word}
+                      </span>
+                      {idx < displayedWords.length - 1 ? ' ' : ''}
+                    </React.Fragment>
                   )
                 })}
               </p>

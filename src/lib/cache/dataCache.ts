@@ -221,30 +221,32 @@ interface GlobalDataCaches {
   notifications: InMemoryTTLStore
   weeklyTests: InMemoryTTLStore
   dailyCheckin: InMemoryTTLStore
+  userScopeHint: InMemoryTTLStore
+  scopeCurriculumIds: InMemoryTTLStore
 }
 
 function getGlobalCaches(): GlobalDataCaches {
   const g = globalThis as any
   if (!g.__aiTutorDataCachesV2) {
     g.__aiTutorDataCachesV2 = {
-      curriculum: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_curr_' }),
-      module: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_mod_' }),
-      sibling: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_sib_' }),
+      curriculum: new InMemoryTTLStore(30 * 60 * 1000, { swrMs: 90 * 60 * 1000, prefix: 'ai_tutor_curr_' }),
+      module: new InMemoryTTLStore(20 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_mod_' }),
+      sibling: new InMemoryTTLStore(20 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_sib_' }),
       counts: new InMemoryTTLStore(30 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_cnt_' }),
       nextChapter: new InMemoryTTLStore(30 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_next_' }),
-      curriculumModules: new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, prefix: 'ai_tutor_cmods_' }),
+      curriculumModules: new InMemoryTTLStore(20 * 60 * 1000, { swrMs: 60 * 60 * 1000, prefix: 'ai_tutor_cmods_' }),
       pyq: new InMemoryTTLStore(10 * 60 * 1000, { swrMs: 30 * 60 * 1000, prefix: 'ai_tutor_pyq_' }),
       adminCurriculums: new InMemoryTTLStore(10 * 60 * 1000, { persistToSessionStorage: false }),
-      profile: new InMemoryTTLStore(3 * 60 * 1000, { swrMs: 12 * 60 * 1000, prefix: 'ai_tutor_prof_' }),
-      userProgress: new InMemoryTTLStore(2 * 60 * 1000, { swrMs: 10 * 60 * 1000, prefix: 'ai_tutor_uprog_' }),
-      enrollments: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, prefix: 'ai_tutor_enr_' }),
+      profile: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 20 * 60 * 1000, prefix: 'ai_tutor_prof_' }),
+      userProgress: new InMemoryTTLStore(3 * 60 * 1000, { swrMs: 12 * 60 * 1000, prefix: 'ai_tutor_uprog_' }),
+      enrollments: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 20 * 60 * 1000, prefix: 'ai_tutor_enr_' }),
       userMemories: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 15 * 60 * 1000, persistToSessionStorage: false }),
       studyPlan: new InMemoryTTLStore(5 * 60 * 1000, { swrMs: 20 * 60 * 1000, prefix: 'ai_tutor_splan_' }),
     }
   }
   const c = g.__aiTutorDataCachesV2
   if (!c.tokenWallet) {
-    c.tokenWallet = new InMemoryTTLStore(45 * 1000, { swrMs: 2 * 60 * 1000, persistToSessionStorage: false })
+    c.tokenWallet = new InMemoryTTLStore(90 * 1000, { swrMs: 5 * 60 * 1000, persistToSessionStorage: false })
   }
   if (!c.focusLeaderboard) {
     c.focusLeaderboard = new InMemoryTTLStore(45 * 1000, { swrMs: 2 * 60 * 1000, persistToSessionStorage: false })
@@ -260,6 +262,12 @@ function getGlobalCaches(): GlobalDataCaches {
   }
   if (!c.dailyCheckin) {
     c.dailyCheckin = new InMemoryTTLStore(60 * 1000, { swrMs: 3 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.userScopeHint) {
+    c.userScopeHint = new InMemoryTTLStore(15 * 60 * 1000, { swrMs: 45 * 60 * 1000, persistToSessionStorage: false })
+  }
+  if (!c.scopeCurriculumIds) {
+    c.scopeCurriculumIds = new InMemoryTTLStore(20 * 60 * 1000, { swrMs: 60 * 60 * 1000, persistToSessionStorage: false })
   }
   return c as GlobalDataCaches
 }
@@ -286,6 +294,47 @@ export const toolArtifactsCacheStore = caches.toolArtifacts
 export const notificationsCacheStore = caches.notifications
 export const weeklyTestsCacheStore = caches.weeklyTests
 export const dailyCheckinCacheStore = caches.dailyCheckin
+export const userScopeHintCacheStore = caches.userScopeHint
+export const scopeCurriculumIdsCacheStore = caches.scopeCurriculumIds
+
+export function rememberUserScope(
+  userId?: string | null,
+  classLevel?: string | null,
+  board?: string | null
+): void {
+  if (!userId || !classLevel) return
+  userScopeHintCacheStore.set(`scope_${userId}`, {
+    classLevel,
+    board: board || null,
+  })
+}
+
+export function peekUserScope(userId?: string | null): {
+  classLevel?: string | null
+  board?: string | null
+} | null {
+  if (!userId) return null
+  return userScopeHintCacheStore.peekStale<{ classLevel?: string | null; board?: string | null }>(`scope_${userId}`)?.data ?? null
+}
+
+export function rememberScopeCurriculumIds(
+  classLevel?: string | null,
+  board?: string | null,
+  curriculumIds?: string[]
+): void {
+  if (!curriculumIds?.length) return
+  const key = `curr_ids_${classLevel || 'all'}_${board || 'all'}`
+  scopeCurriculumIdsCacheStore.set(key, Array.from(new Set(curriculumIds)))
+}
+
+export function peekScopeCurriculumIds(
+  classLevel?: string | null,
+  board?: string | null
+): string[] | null {
+  if (!classLevel) return null
+  const key = `curr_ids_${classLevel}_${board || 'all'}`
+  return scopeCurriculumIdsCacheStore.peekStale<string[]>(key)?.data ?? null
+}
 
 // 2. Catalog Cached Fetchers
 
@@ -390,7 +439,13 @@ export async function getCachedCurriculums(
       console.warn('[DataCache] Failed fetching curriculums:', error.message)
       return []
     }
-    return data || []
+    const rows = data || []
+    rememberScopeCurriculumIds(
+      filters?.classLevel,
+      filters?.board,
+      rows.map((c: any) => c.id).filter(Boolean)
+    )
+    return rows
   })
 }
 
@@ -533,6 +588,9 @@ export async function getCachedUserProfile(
     if (error) {
       console.warn(`[DataCache] Failed fetching profile ${userId}:`, error.message)
       return null
+    }
+    if (data?.class_level) {
+      rememberUserScope(userId, data.class_level, data.target_board || data.board)
     }
     return data
   })
@@ -701,6 +759,7 @@ export function invalidateCurriculumCache(): void {
   adminCurriculumsCacheStore.clear()
   countsCacheStore.clear()
   nextChapterCacheStore.clear()
+  scopeCurriculumIdsCacheStore.clear()
 }
 
 export function invalidateModuleCache(moduleId?: string, curriculumId?: string): void {
@@ -724,6 +783,7 @@ export function invalidatePyqCache(): void {
 export function invalidateUserProfileCache(userId?: string): void {
   if (!userId) return
   profileCacheStore.delete(`profile_${userId}`)
+  userScopeHintCacheStore.delete(`scope_${userId}`)
   tokenWalletCacheStore.invalidateByPrefix(`wallet_${userId}_`)
   focusLeaderboardCacheStore.clear()
   notificationsCacheStore.delete(`notifications_${userId}`)

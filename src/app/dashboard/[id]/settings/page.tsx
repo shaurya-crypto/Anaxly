@@ -3,6 +3,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { SettingsView } from '@/components/settings/SettingsView'
 import { getCachedUserProfile, getCachedActiveStudyPlan } from '@/lib/cache/dataCache'
+import { getFastServerUser } from '@/lib/auth/serverAuth'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 
 export const dynamic = 'force-dynamic'
@@ -12,12 +13,8 @@ export default async function SettingsPage({
 }: {
   params: Promise<{ id: string }>
 }) {
-  const resolvedParams = await params
-  const supabase = await createClient()
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const [resolvedParams, supabase] = await Promise.all([params, createClient()])
+  const user = await getFastServerUser(supabase)
 
   if (!user || user.id !== resolvedParams.id) {
     redirect('/login')

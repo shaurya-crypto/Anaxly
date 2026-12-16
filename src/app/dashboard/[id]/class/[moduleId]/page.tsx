@@ -1364,6 +1364,8 @@ export default function ModuleClassroomPage() {
     sendBoardContext,
     sendTextMessage,
     setAwaitingStudentAnswer,
+    resetConceptTeachingProgress,
+    markConceptVisualRendered,
     pedagogicalStateManager,
   } = useGeminiLive()
 
@@ -2662,6 +2664,7 @@ CRITICAL DIRECTIVE:
   const hasSessionStartedRef = useRef<boolean>(false)
   const isUserTerminatedRef = useRef<boolean>(false)
   const isStartingClassRef = useRef<boolean>(false)
+  const [isStartingClass, setIsStartingClass] = useState<boolean>(false)
   const reconnectAttemptsRef = useRef<number>(0)
   const hasConfirmedUnderstandingRef = useRef<boolean>(false)
   const studentHasActiveDoubtRef = useRef<boolean>(false)
@@ -3959,14 +3962,12 @@ CRITICAL DIRECTIVE:
           const cleanFormula = gExpr.replace(/^(?:y|f\(x\))\s*=\s*/i, '').trim()
           const domain = step.content.graph?.domain || [-4, 6]
           const range = step.content.graph?.range || [-8, 8]
-          if (!isPhoneViewport()) {
-            setActiveGraph({
-              formula: cleanFormula,
-              domain: [Number(domain[0]), Number(domain[1])],
-              range: [Number(range[0]), Number(range[1])],
-              title: step.content.graph?.title || step.title || 'Mathematical Graph',
-            })
-          }
+          setActiveGraph({
+            formula: cleanFormula,
+            domain: [Number(domain[0]), Number(domain[1])],
+            range: [Number(range[0]), Number(range[1])],
+            title: step.content.graph?.title || step.title || 'Mathematical Graph',
+          })
           chalkboardRef.current?.drawGraph(step.content.graph?.title || 'linear')
         } else if (step.type === 'DIAGRAM') {
           chalkboardRef.current?.handleAiDirective(`[DIAGRAM: ${step.title}]`)
@@ -4057,9 +4058,8 @@ CRITICAL DIRECTIVE:
           : null
 
       if (mafsPayload) {
-        if (!isPhoneViewport()) {
-          setActiveGraph(mafsPayload)
-        }
+        setActiveGraph(mafsPayload)
+        markConceptVisualRendered?.('mafs')
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
@@ -4090,6 +4090,7 @@ CRITICAL DIRECTIVE:
         imagesRenderedPerConceptRef.current.set(conceptIdx, 1)
         imageSlotClaimedPerConceptRef.current.add(conceptIdx)
         chalkboardRef.current.drawImage?.(conceptImageUrl, imageTitle, imageCaption, false)
+        markConceptVisualRendered?.('diagram')
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
@@ -4107,12 +4108,14 @@ CRITICAL DIRECTIVE:
 
       if (isFlowchart) {
         chalkboardRef.current.drawFlowchart?.(matchedConceptVisual?.what_to_make || targetConcept)
+        markConceptVisualRendered?.('mermaid')
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
 
       if (conceptSvg && typeof conceptSvg === 'string' && conceptSvg.includes('<svg')) {
         chalkboardRef.current.drawSvgDiagram?.(conceptTitle, conceptSvg, conceptCaption)
+        markConceptVisualRendered?.('diagram')
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
@@ -4121,6 +4124,7 @@ CRITICAL DIRECTIVE:
       const defaultCapsuleSvg = customPlan?.diagram_svg || customPlan?.svg || activeModule?.diagram_svg
       if (conceptIdx === 0 && defaultCapsuleSvg && typeof defaultCapsuleSvg === 'string' && defaultCapsuleSvg.includes('<svg')) {
         chalkboardRef.current.drawSvgDiagram?.(customPlan?.diagram_idea || targetConcept, defaultCapsuleSvg, customPlan?.what_to_make || targetConcept)
+        markConceptVisualRendered?.('diagram')
         triggerBackgroundSvgPregeneration(conceptIdx)
         return
       }
@@ -4661,6 +4665,7 @@ CRITICAL DIRECTIVE:
 
     // Reset pedagogical state for new concept
     pedagogicalStateManager?.resetStages?.()
+    resetConceptTeachingProgress?.()
 
     // Persist instant session state locally first
     if (moduleId) {
@@ -5264,6 +5269,7 @@ ${nextDossier}`
       return
     }
     isStartingClassRef.current = true
+    setIsStartingClass(true)
     clearError()
     try {
 
@@ -5968,7 +5974,7 @@ ${careerHook ? `- ${careerHook}\n` : ''}${favoriteHook ? `- ${favoriteHook}\n` :
       ? `[SESSION START - RESUMING ACTIVE QUESTION ON CONCEPT ${currentConceptIndex + 1}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet ${studentFirstName || 'me'} briefly ("Welcome back${studentFirstName ? `, ${studentFirstName}` : ''}!"). Remind me directly that we left off at our checkpoint question on the board: [see EXACT RESUME STATE above]. DO NOT restart from Concept 1, DO NOT re-write notes, and NEVER reveal or solve the question automatically! Read/summarize the active question in 1–2 short sentences and ask if I have my answer or need a small hint. HARD STOP: Wait silently for my response!`
       : isResumed
       ? `[SESSION START - EXACT RESUME AT CONCEPT ${currentConceptIndex + 1} OF ${keyConcepts.length}: "${currentConcept}"]: Speak FIRST immediately in ${studentPreferredLanguage}! Give a quick 1-line welcome back ("Welcome back${studentFirstName ? `, ${studentFirstName}` : ''}!") and pick up IMMEDIATELY from the exact last explanation/step shown in EXACT RESUME STATE & LAST SPOKEN CONVERSATION EXCHANGES above (2–3 crisp conversational sentences). DO NOT restart from Concept 1, DO NOT repeat already-written notes or re-draw existing images on the board, and write only the VERY NEXT step on the chalkboard via write_chalkboard as you speak. Then ask a brief check-in or next question and wait silently.`
-      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}") and introduce today's topic ("${firstConcept}") naturally (without forcing the textbook panel open — share NCERT PDF Page ${activeTargetPage} as reference if needed). Immediately write the Topic heading via write_chalkboard(action="draw_title", content="${firstConcept}"), write ONE crisp intuition hook note via write_chalkboard(action="draw_note", content="Intuition: <everyday hook>", color="botanical"), AND pick the SINGLE BEST visual tool for "${firstConcept}" (use YOUR own mind: Mafs \`plot_mathematical_graph\` for coordinate planes/curves/motion/bars/vectors, OR the right Mermaid v11 diagram from \`mindmap\` / \`stateDiagram-v2\` / \`sequenceDiagram\` / \`timeline\` / \`erDiagram\` / \`quadrantChart\` / \`sankey-beta\` / \`pie\` / \`xychart-beta\` / \`block-beta\` / \`flowchart\` via \`draw_flowchart\`, OR realistic \`render_svg_diagram\`) WHILE speaking 2 to 3 deep yet easy conversational sentences explaining the intuition and explicitly naming plotted colors/visual parts in the SAME turn! NEVER dump regular notes into boxes (\`draw_highlight_box\` is ONLY for 1 short core formula/law). Then ask 1 brief check-in aloud ("${isMath ? 'Did you follow this concept so far?' : 'Did you catch this intuition?'}" — never via draw_question) and wait silently.`
+      : `[SESSION START]: Speak FIRST immediately in ${studentPreferredLanguage}! Warmly greet me by my name ("${langGreeting}") and drive the step-by-step teaching loop yourself from Turn 1 (do NOT call \`draw_question\` or pose an exercise problem in Turn 1 — teach Step 1 basics + visual first, then Step 2 core rule/formula, then Step 3 Worked Example #1!): in Turn 1, introduce "${firstConcept}" from scratch in plain everyday words via write_chalkboard(action="draw_title", content="${firstConcept}"), write a crisp everyday intuition + prerequisite note via write_chalkboard(action="draw_note", content="Intuition: <simple hook>", color="botanical"), AND render ONE clear visual for "${firstConcept}" (Mafs \`plot_mathematical_graph\`, OR best Mermaid v11 diagram via \`draw_flowchart\`, OR realistic \`render_svg_diagram\`) WHILE speaking 2–3 clear, easy sentences explaining the basics and explicitly naming plotted colors/visual parts aloud! Ask 1 brief check-in aloud ("${isMath ? 'Did that everyday intuition and visual make sense? Ready for the rule and Example 1?' : 'Did that everyday intuition and diagram make sense?'}" — never via draw_question) and wait silently.`
 
     const kickoffPrompt =
       !selectedPyqQuestion && !isResumed && kickoffOverride
@@ -6458,7 +6464,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 setBookCurrentPage((prev) => (prev === qSmart.page ? prev : qSmart.page))
               }
             }
-            if (!isPhoneViewport() && Date.now() - lastExplicitGraphAtRef.current > 4000) {
+            if (Date.now() - lastExplicitGraphAtRef.current > 4000) {
               const autoGraph = extractAutoGraphFromProblemText(questionPayload, resolvedSubject)
               if (autoGraph) {
                 lastExplicitGraphAtRef.current = Date.now()
@@ -6749,11 +6755,9 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               return { status: 'rejected', reason: 'Empty or meaningless graph payload; include explicit formula, points, segments, circles, or polygons.' }
             }
 
-            // Launch interactive MafsGraphCanvas directly on desktop/tablet (never auto-open graph overlay on phones)
+            // Launch interactive MafsGraphCanvas directly across desktop, tablet, and phone (stacked layout on phones)
             lastExplicitGraphAtRef.current = Date.now()
-            if (!isPhoneViewport()) {
-              setActiveGraph(candidatePayload)
-            }
+            setActiveGraph(candidatePayload)
             const renderedGraphSummary = describeGraphForTutor(candidatePayload)
             return {
               status: 'ok',
@@ -6789,7 +6793,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             const numPages = chapterTextbookPagesRef.current
             if (typeof numericalData === 'object' && numericalData !== null) {
               const probStr = String(numericalData.problem || numericalData.given || '')
-              if (!isPhoneViewport() && Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
+              if (Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
                 const autoGraph = extractAutoGraphFromProblemText(`${probStr} ${numericalData.given || ''}`, resolvedSubject)
                 if (autoGraph) {
                   lastExplicitGraphAtRef.current = Date.now()
@@ -6810,7 +6814,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             } else {
               const parsedNumerical = parseNumericalSolutionPayload(String(numericalData || ''))
               const probStr = String(parsedNumerical?.problem || parsedNumerical?.given || '')
-              if (!isPhoneViewport() && Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
+              if (Date.now() - lastExplicitGraphAtRef.current > 4000 && probStr) {
                 const autoGraph = extractAutoGraphFromProblemText(`${probStr} ${parsedNumerical?.given || ''}`, resolvedSubject)
                 if (autoGraph) {
                   lastExplicitGraphAtRef.current = Date.now()
@@ -7163,12 +7167,10 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           }
           const plan = await res.json()
           if (plan?.visualGraphSpec && isLegitimateGraphTopic(plan.visualGraphSpec.title || questionOrTopic, resolvedSubject, plan.visualGraphSpec)) {
-            if (!isPhoneViewport()) {
-              setActiveGraph({
-                ...plan.visualGraphSpec,
-                title: plan.visualGraphSpec.title || questionOrTopic,
-              })
-            }
+            setActiveGraph({
+              ...plan.visualGraphSpec,
+              title: plan.visualGraphSpec.title || questionOrTopic,
+            })
             renderedVisualConceptsRef.current.add(currentConceptIndexRef.current)
           }
           return plan
@@ -7196,7 +7198,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           if (isBoardOrGraphAdjustmentRequest(cleanSpoken)) {
             const boardText = chalkboardRef.current?.getCompactBoardContext?.(currentConceptIndexRef.current) || ''
             const autoGraph = extractAutoGraphFromProblemText(boardText, resolvedSubject)
-            if (autoGraph && !isPhoneViewport()) {
+            if (autoGraph) {
               lastExplicitGraphAtRef.current = Date.now()
               setActiveGraph(autoGraph)
             }
@@ -7220,10 +7222,21 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       {
         isReconnect: Boolean(startOpts?.isReconnect ?? wasPausedSession),
         resetResumption: Boolean(startOpts?.resetResumption),
+        enforceTeachBeforeQuestion:
+          (resolvedMode.kind === 'standard' || resolvedMode.kind === 'crashcourse') &&
+          !selectedPyqQuestion &&
+          !isCompletedModule &&
+          !/exercise\s*solver|ncert\s*exercise|\bexercises?\s+\d+\.\d+|end[-\s]+of[-\s]+chapter/i.test(
+            String(activeModule?.title || '')
+          ),
+        initialConceptFoundationReady: Boolean(
+          isResumed && (hasExistingContent || hasPendingQuestion)
+        ),
       }
     )
     } finally {
       isStartingClassRef.current = false
+      setIsStartingClass(false)
     }
   }
 
@@ -7959,10 +7972,11 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                     id="start-module-spoken-class-btn"
                     type="button"
                     onClick={() => {
+                      if (isLoadingLesson || isStartingClassRef.current || isStartingClass) return
                       setIsPaused(false)
-                      handleStartClass()
+                      void handleStartClass()
                     }}
-                    disabled={isLoadingLesson}
+                    disabled={isLoadingLesson || isStartingClass}
                     className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-white px-6 py-3 text-base font-semibold text-accent-primary shadow-xs transition-colors hover:bg-accent-primary-soft disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-accent-primary"
                   >
                     <Play className="w-5 h-5 fill-current" />

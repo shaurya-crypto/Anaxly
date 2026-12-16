@@ -24,6 +24,7 @@ import { ToolsHubView } from './tools/ToolsHubView'
 import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
+import { saveDashboardSnapshot } from '@/lib/cache/dashboardSnapshotCache'
 import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
@@ -228,6 +229,62 @@ export function StitchDashboardView({
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [initialView])
+
+  useEffect(() => {
+    saveDashboardSnapshot({
+      user,
+      profile,
+      primaryCurriculum,
+      enrolledCurriculums,
+      allCurriculums,
+      modules,
+      progressRecords,
+      memories,
+      studyPlan,
+      entitlement,
+    })
+  }, [
+    user,
+    profile,
+    primaryCurriculum,
+    enrolledCurriculums,
+    allCurriculums,
+    modules,
+    progressRecords,
+    memories,
+    studyPlan,
+    entitlement,
+  ])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !user?.id) return
+    const prefetchAll = () => {
+      const routes = [
+        `/dashboard/${user.id}/settings`,
+        `/dashboard/${user.id}/tools`,
+        `/dashboard/${user.id}/tool/practice-paper`,
+        `/dashboard/${user.id}/tool/flashcards`,
+        `/dashboard/${user.id}/tool/quick-practice-cards`,
+      ]
+      for (const r of routes) {
+        try { router.prefetch(r) } catch {}
+      }
+      // Pre-warm notifications & leaderboard caches silently so tab switches render instantly
+      void fetchClientCached<any>({
+        key: `leaderboard:${user.id}:weekly`,
+        url: '/api/focus/leaderboard?mode=weekly',
+        ttlMs: 45_000,
+        validate: (j) => Boolean(j?.ok),
+      })
+    }
+    const w = window as any
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(prefetchAll, { timeout: 1800 })
+      return () => w.cancelIdleCallback?.(id)
+    }
+    const t = setTimeout(prefetchAll, 350)
+    return () => clearTimeout(t)
+  }, [router, user.id])
 
   const view: DashboardViewId = clientView
   const activeNav = view
@@ -1006,6 +1063,7 @@ export function StitchDashboardView({
               avatarUrl={studentAvatar}
               track={studentTrack}
               onOpenQuickPreferences={() => setPreferencesOpen(true)}
+              onOpenProgress={() => goToView('progress')}
             />
           </div>
         </header>

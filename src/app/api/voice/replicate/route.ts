@@ -92,23 +92,6 @@ export async function POST(req: Request) {
         (replicatedVoice as any).id ||
         `voicekey_${Date.now()}`
 
-      // If user is authenticated, persist custom_voice_key to user profile
-      try {
-        const supabase = await createClient()
-        const {
-          data: { user },
-        } = await supabase.auth.getUser()
-
-        if (user) {
-          await supabase
-            .from('profiles')
-            .update({ custom_voice_key: voiceKey })
-            .eq('id', user.id)
-        }
-      } catch (dbErr) {
-        console.warn('[api/voice/replicate] Non-critical profile voice key save error:', dbErr)
-      }
-
       return NextResponse.json({
         success: true,
         voiceKey,

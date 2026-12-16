@@ -18,6 +18,8 @@ import { LineField } from './LineField'
 import { LandingNav } from './LandingNav'
 import { LandingFooter } from './LandingFooter'
 import { AuthCtaPair, WidePrimaryAuthCta } from './AuthActionButtons'
+import { LaunchRibbon } from './LaunchAnnouncement'
+// import { LaunchPill, LaunchRibbon } from './LaunchAnnouncement'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 import { BlurFade, BorderBeam, GradientText, Marquee, NumberTicker, StaggerText, TiltCard } from './Magic'
 
@@ -218,7 +220,8 @@ export function WaitlistLandingPage() {
   }
 
   return (
-    <div className="wl-root">
+    <div className="wl-root wl-has-ribbon">
+      <LaunchRibbon />
       <LineField />
       <LandingNav />
 

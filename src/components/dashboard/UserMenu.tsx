@@ -30,6 +30,7 @@ interface UserMenuProps {
   avatarUrl?: string | null
   track?: string
   onOpenQuickPreferences?: () => void
+  onOpenProgress?: () => void
 }
 
 const itemClass =
@@ -110,6 +111,7 @@ export function UserMenu({
   avatarUrl,
   track,
   onOpenQuickPreferences,
+  onOpenProgress,
 }: UserMenuProps) {
   const [pending, startTransition] = useTransition()
   const settings = (tab: string) => `/dashboard/${userId}/settings?tab=${tab}`
@@ -150,7 +152,11 @@ export function UserMenu({
           </div>
 
           <Menu.Group className="mt-1.5">
-            <Item href={`/dashboard/${userId}/progress`} icon={NotebookPen} label="Lessons & notes" />
+            {onOpenProgress ? (
+              <Item icon={NotebookPen} label="Lessons & notes" onSelect={onOpenProgress} />
+            ) : (
+              <Item href={`/dashboard/${userId}/progress`} icon={NotebookPen} label="Lessons & notes" />
+            )}
             <Item href={settings('account')} icon={User} label="Account" />
             {onOpenQuickPreferences && (
               <Item icon={SlidersHorizontal} label="Quick preferences" onSelect={onOpenQuickPreferences} />

@@ -175,6 +175,12 @@ export class GeminiLiveClient {
   private turnHasBoardWrite: boolean = false;
   private turnHasTableWrite: boolean = false;
   private conceptVisualToolsUsed: string[] = [];
+  private enforceTeachBeforeQuestion: boolean = false;
+  private conceptRuleOrLawWritten: boolean = false;
+  private conceptWorkedExampleCount: number = 0;
+  private conceptStepWriteCount: number = 0;
+  private studentRequestedPractice: boolean = false;
+  private turnHasTeacherTranscript: boolean = false;
   private turnTeacherTranscriptText: string = "";
   private lastExecutedToolAction: string | null = null;
   private lastTurnHadBlockedToolCall: boolean = false;
@@ -200,6 +206,9 @@ export class GeminiLiveClient {
   private usedResumptionOnConnect: boolean = false;
   private continuityWatchdogTimer: ReturnType<typeof setTimeout> | null = null;
   private continuityNudgeCount: number = 0;
+  private kickoffDispatchTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastKickoffSentAt: number = 0;
+  private lastAudioEmittedAt: number = 0;
 
   constructor(
     authTokenOrApiKey: string,
@@ -217,11 +226,17 @@ export class GeminiLiveClient {
       pedagogicalStateManager?: PedagogicalStateManager;
       resumptionHandle?: string | null;
       initialImage?: { base64Data: string; mimeType: string; caption?: string } | null;
+      enforceTeachBeforeQuestion?: boolean;
+      initialConceptFoundationReady?: boolean;
     }
   ) {
     this.apiKey = authTokenOrApiKey;
     this.callbacks = callbacks;
     this.pedagogicalStateManager = options?.pedagogicalStateManager || new PedagogicalStateManager();
+    this.enforceTeachBeforeQuestion = Boolean(options?.enforceTeachBeforeQuestion);
+    if (options?.initialConceptFoundationReady) {
+      this.resetConceptTeachingProgress({ visualRendered: true, workedExampleDone: true, ruleWritten: true });
+    }
     this.resumptionHandle = options?.resumptionHandle ?? null;
     this.pendingInitialImage = options?.initialImage ?? null;
     let model = options?.model || "gemini-3.8-live";
@@ -249,7 +264,14 @@ export class GeminiLiveClient {
     this.enableFunctionCalling = options?.enableFunctionCalling ?? false;
     this.avatarConfig = options?.avatarConfig;
     this.systemInstruction = options?.systemInstruction || `You are a warm, sharp 1-on-1 faculty mentor at a live chalkboard for Classes 9 to 12 (CBSE, ICSE, IB).
-1. Human Voice & Teacher-First Deep Simplicity: Speak naturally in Hinglish, Hindi, or English as requested. Keep each spoken turn to 2 or 3 crisp sentences while writing or plotting on the board. Teach deeply yet simply from everyday life FIRST—never ask the student to explain untaught concepts.
+1. Human Voice & Step-by-Step Self-Guided Teaching Loop (Follow Every Step In Order):
+   Speak naturally in Hinglish, Hindi, or English as requested (2 to 3 crisp sentences per micro-turn while writing/plotting on the board). Handle the entire lesson step-by-step yourself without waiting to be nudged:
+   - Step 1 (Everyday Hook + Prerequisites + Visual): Start from zero with a relatable daily-life picture (cricket, bike, chai, mobile data, kitchen, torch), explain any earlier-class prerequisite simply, write the topic heading + brief intuition note, and show ONE clear visual (plot_mathematical_graph, Mermaid draw_flowchart, draw_table, or render_svg_diagram) narrated aloud -> ask a brief check-in and wait silently.
+   - Step 2 (Core Rule / Law / Formula): Once intuition is clear, state the theorem/law/formula in plain words first, write the exact formula/law on the board (draw_highlight_box or draw_step) with SI units, explain WHY each symbol is there -> check understanding and wait silently.
+   - Step 3 (Worked Example #1 Demonstrated Completely): Solve Worked Example #1 completely step-by-step on the board (draw_numerical or draw_step + visual) before asking the student to solve anything -> confirm they followed every step and wait silently.
+   - Step 4 (Guided Practice via draw_question): Pose ONE fresh practice/textbook problem via draw_question, read it in 1–2 sentences, and STOP speaking silently for their attempt.
+   - Step 5 (Diagnostic Feedback & Doubts): Grade with draw_answer_verdict. If the student has any doubt or struggles, yield immediately, simplify with a fresh everyday analogy + visual on the same board page, and re-check.
+   - Step 6 (Mastery Advancement): Call concept_completed ONLY after the checkpoint is solved/confirmed with zero active doubts.
 2. Everyday Real-World Examples First: Ground every concept in both Mathematics and Science in daily life students recognize, such as cricket throws, bike braking, mobile data packs, pressure cookers, torch circuits, or rusting gates.
 3. Concept-Adaptive Teaching Style (Tutor Teaches Deeply & Visually First):
    - Mathematics Theorems & Proofs: Start with a real-life hook -> plot via plot_mathematical_graph (points, segments, polygons, curves) -> state the theorem verbatim -> prove deductively step-by-step -> solve Worked Example #1 completely first! Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
@@ -300,6 +322,28 @@ export class GeminiLiveClient {
 
   public setStudentMicMuted(muted: boolean): void {
     this.isStudentMicMuted = Boolean(muted);
+  }
+
+  public setEnforceTeachBeforeQuestion(enabled: boolean): void {
+    this.enforceTeachBeforeQuestion = Boolean(enabled);
+  }
+
+  public resetConceptTeachingProgress(opts?: {
+    visualRendered?: boolean;
+    workedExampleDone?: boolean;
+    ruleWritten?: boolean;
+  }): void {
+    this.conceptVisualToolsUsed = opts?.visualRendered ? ['preset_visual'] : [];
+    this.conceptRuleOrLawWritten = Boolean(opts?.ruleWritten);
+    this.conceptWorkedExampleCount = opts?.workedExampleDone ? 1 : 0;
+    this.conceptStepWriteCount = opts?.workedExampleDone ? 2 : 0;
+    this.studentRequestedPractice = false;
+  }
+
+  public markConceptVisualRendered(kind: string = 'preset_visual'): void {
+    if (!this.conceptVisualToolsUsed.includes(kind)) {
+      this.conceptVisualToolsUsed.push(kind);
+    }
   }
 
   public setAwaitingStudentAnswer(awaiting: boolean): void {
@@ -631,16 +675,54 @@ export class GeminiLiveClient {
           reason: "STOP! Wait for the student to answer the current question before posting another question.",
         };
       }
+      if (this.enforceTeachBeforeQuestion && !this.studentRequestedPractice) {
+        const hasVisual = this.conceptVisualToolsUsed.length > 0;
+        const hasRuleOrFormula = this.conceptRuleOrLawWritten;
+        const hasWorkedExample = this.conceptWorkedExampleCount >= 1 || this.conceptStepWriteCount >= 2;
+        if (!hasVisual || !hasRuleOrFormula || !hasWorkedExample) {
+          const missingParts: string[] = [];
+          if (!hasRuleOrFormula) {
+            missingParts.push("explain basics simply + write the core formula/rule (`draw_highlight_box` or `draw_step`)");
+          }
+          if (!hasVisual) {
+            missingParts.push("show and explain a live visual (`plot_mathematical_graph`, Mermaid `draw_flowchart`, `draw_table`, or `render_svg_diagram`)");
+          }
+          if (!hasWorkedExample) {
+            missingParts.push("solve Worked Example #1 completely (`draw_numerical` or step-by-step `draw_step`s)");
+          }
+          console.warn(`[GeminiLive] Pedagogical Teach-First Gate blocked premature ${effectiveAction} (missing: ${missingParts.join('; ')})`);
+          return {
+            result: "blocked",
+            status: "blocked_teach_before_question",
+            reason:
+              `STOP! Do NOT ask a practice question yet because the student has not been shown how to solve it. Missing: ${missingParts.join(' AND ')}. ` +
+              "First teach the ultra-basics in plain everyday words, state the formula/rule clearly, show and explain a visual aloud, demonstrate Worked Example #1 step-by-step on the board, ask if the student followed it, and ONLY THEN pose a practice question via draw_question.",
+          };
+        }
+      }
       // Prevent posing the exact question that was already solved in draw_numerical earlier in this turn
       if (this.solvedProblemsInTurn.length > 0 && rawContentText.trim()) {
+        const genericQuestionStopWords = new Set([
+          'find', 'calculate', 'determine', 'compute', 'evaluate', 'prove', 'show', 'verify',
+          'what', 'which', 'when', 'where', 'between', 'distance', 'point', 'points',
+          'value', 'values', 'using', 'given', 'from', 'with', 'that', 'this', 'line',
+          'segment', 'equation', 'solve', 'example', 'worked', 'practice', 'ncert', 'the', 'and',
+        ]);
         const qNormTokens = rawContentText
           .toLowerCase()
           .replace(/[^a-z0-9\s]/g, ' ')
           .split(/\s+/)
-          .filter((w) => w.length >= 3);
+          .filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !genericQuestionStopWords.has(w));
         const alreadySolved = this.solvedProblemsInTurn.some((solvedStr) => {
-          const overlap = qNormTokens.filter((tok) => solvedStr.includes(tok)).length;
-          return qNormTokens.length >= 3 && overlap >= Math.min(4, Math.ceil(qNormTokens.length * 0.55));
+          const solvedTokens = new Set(
+            solvedStr
+              .toLowerCase()
+              .replace(/[^a-z0-9\s]/g, ' ')
+              .split(/\s+/)
+              .filter(Boolean)
+          );
+          const overlap = qNormTokens.filter((tok) => solvedTokens.has(tok) || solvedStr.includes(tok)).length;
+          return qNormTokens.length >= 2 && overlap >= Math.min(4, Math.ceil(qNormTokens.length * 0.65));
         });
         if (alreadySolved) {
           console.warn(`[GeminiLive] Blocked posing ${effectiveAction} for an already-solved problem in the same turn.`);
@@ -678,7 +760,11 @@ export class GeminiLiveClient {
     }
 
     if (!this.pedagogicalStateManager.handleToolCall(name, args)) {
-      return { result: "Progression blocked: finish current stage first" };
+      return {
+        result: "blocked",
+        status: "blocked_premature_stage",
+        reason: "Progression blocked: finish teaching and checking the current concept before advancing.",
+      };
     }
     if (callId) {
       if (this.executedToolCallIds.has(callId)) {
@@ -744,6 +830,28 @@ export class GeminiLiveClient {
         if (['draw_step', 'step', 'board_step', 'draw_numerical', 'numerical', 'worked_example', 'solve', 'draw_highlight_box', 'highlight_box', 'box', 'draw_answer_verdict', 'answer_verdict', 'verdict', 'draw_note', 'note', 'draw_table', 'table', 'draw_flowchart', 'flowchart'].includes(actLow)) {
           this.turnHasSolutionOrStepWrite = true;
         }
+        if (['draw_highlight_box', 'highlight_box', 'box', 'draw_step', 'step', 'board_step'].includes(actLow)) {
+          this.conceptRuleOrLawWritten = true;
+        }
+        if (actLow === 'draw_note' || actLow === 'note') {
+          const noteBody = typeof payload === 'string'
+            ? payload
+            : String(payload?.content ?? payload?.text ?? payload?.note ?? written);
+          const isIntuitionOnly = /^\s*intuition:/i.test(noteBody);
+          if (!isIntuitionOnly && (/(?:^|\b)(?:law|formula|theorem|property|rule|definition|concept|equation|method|key\s*idea|principle)\b|[=→⇌]/i.test(noteBody))) {
+            this.conceptRuleOrLawWritten = true;
+          }
+          if (
+            !isIntuitionOnly &&
+            /\b(?:worked\s+example|example\b|for\s+instance|illustration\b|proof\b|activity\b|solution\b|case\s*\d+)\b/i.test(noteBody)
+          ) {
+            this.conceptWorkedExampleCount++;
+            this.conceptRuleOrLawWritten = true;
+          }
+        }
+        if (['draw_step', 'step', 'board_step'].includes(actLow)) {
+          this.conceptStepWriteCount++;
+        }
         if (['draw_table', 'table'].includes(actLow)) {
           this.turnHasTableWrite = true;
           this.conceptVisualToolsUsed.push('table');
@@ -757,10 +865,12 @@ export class GeminiLiveClient {
         if (['draw_graph', 'plot_mathematical_graph', 'draw_shape', 'render_svg_diagram', 'draw_svg_diagram', 'draw_flowchart', 'flowchart', 'draw_table', 'table', 'draw_image'].includes(actLow)) {
           this.turnHasVisualToolCall = true;
         }
-        if (['concept_done', 'concept_completed', 'concept_focus'].includes(actLow)) {
-          this.conceptVisualToolsUsed = [];
+        if (['concept_done', 'concept_completed'].includes(actLow)) {
+          this.resetConceptTeachingProgress();
         }
         if (['draw_numerical', 'numerical', 'worked_example', 'solve', 'solve_step_by_step_numerical'].includes(actLow)) {
+          this.conceptWorkedExampleCount++;
+          this.conceptRuleOrLawWritten = true;
           const probSummary = typeof payload === 'object' && payload !== null
             ? `${payload.problem || ''} ${payload.given || ''}`
             : String(payload || '');
@@ -861,6 +971,7 @@ export class GeminiLiveClient {
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "execute_visual_action") {
       this.turnHasVisualToolCall = true;
+      this.conceptVisualToolsUsed.push('visual_scene');
       const action = args.action || "";
       const parameters = args.parameters || {};
       this.callbacks.onVisualAction?.(action, parameters);
@@ -869,6 +980,7 @@ export class GeminiLiveClient {
       return await resolveBoardCallback("draw_graph", args);
     } else if (name === "open_interactive_simulation") {
       this.turnHasVisualToolCall = true;
+      this.conceptVisualToolsUsed.push('3d_sim');
       const sceneType = args.sceneType || "geometry";
       const parameters = args.parameters || {};
       const title = args.title || parameters.title;
@@ -877,6 +989,7 @@ export class GeminiLiveClient {
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "update_interactive_simulation") {
       this.turnHasVisualToolCall = true;
+      this.conceptVisualToolsUsed.push('3d_sim');
       const parameters = args.parameters || args;
       const title = args.title || parameters.title;
       this.callbacks.onVisualAction?.("UPDATE_SCENE", { title, ...parameters });
@@ -975,7 +1088,6 @@ export class GeminiLiveClient {
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
       return await resolveBoardCallback("concept_done", cName);
     } else if (name === "concept_focus" || name === "focus_concept") {
-      this.conceptVisualToolsUsed = [];
       const cName = args.conceptName || args.concept || (typeof args === "string" ? args : "");
       this.callbacks.onChalkboardToolCall?.("concept_focus", cName);
       return recordDedupIfSucceeded({ result: "ok" });
@@ -1387,7 +1499,10 @@ export class GeminiLiveClient {
             this.lastTurnHadBlockedToolCall = true;
           }
           if (isBlockedOrRejected) {
-            const steer = "\n\n<INSTRUCTION>Action blocked: remain on the current concept/page, answer the student's doubt or wait cleanly for their answer, and write step-by-step support on the board instead of advancing.</INSTRUCTION>";
+            const steer =
+              statusStr === 'blocked_teach_before_question'
+                ? "\n\n<INSTRUCTION>Action blocked because you have not finished teaching this concept yet. Teach the basics simply from scratch, write the exact formula/rule on the board, render and walk through a live visual (Mafs graph, Mermaid diagram, table, or SVG), and solve Worked Example #1 completely BEFORE asking the student a practice question.</INSTRUCTION>"
+                : "\n\n<INSTRUCTION>Action blocked: remain on the current concept/page, answer the student's doubt or wait cleanly for their answer, and write step-by-step support on the board instead of advancing.</INSTRUCTION>";
             responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Action blocked."}${steer}`;
           } else if (isSkippedOrIgnored) {
             responsePayload.reason = responsePayload.reason || "Already shown on board.";
@@ -1505,6 +1620,7 @@ export class GeminiLiveClient {
              this.turnHasQuestionWrite = false;
              this.turnHasVisualToolCall = false;
              this.turnEmittedAudio = false;
+             this.turnHasTeacherTranscript = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";
              this.solvedProblemsInTurn = [];
@@ -1532,6 +1648,10 @@ export class GeminiLiveClient {
                this.visualNudgeCount = 0;
                this.questionEndNudgeCount = 0;
              }
+             this.pedagogicalStateManager.handleUserCommand(userSpoken);
+             if (/\b(?:ask\s+me\s+(?:a\s+)?question|give\s+me\s+(?:a\s+)?(?:question|problem|practice)|test\s+me|quiz\s+me|question\s+pucho|sawal\s+pucho|ready\s+(?:for|to\s+try)\s+(?:a\s+)?(?:question|practice|problem))\b/i.test(userSpoken)) {
+               this.studentRequestedPractice = true;
+             }
              this.continuityNudgeCount = 0;
              this.clearContinuityWatchdog();
              this.recentTranscriptHistory = [...this.recentTranscriptHistory.slice(-5), { sender: "user", text: userSpoken.trim() }];
@@ -1548,19 +1668,17 @@ export class GeminiLiveClient {
              }
            }
            
-           let hasTeacherTranscript = false;
            if (content.outputTranscription && content.outputTranscription.text) {
-             if (this.isSessionPaused) {
-               hasTeacherTranscript = true;
-             } else {
+             this.turnHasTeacherTranscript = true;
+             if (!this.isSessionPaused) {
                const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(content.outputTranscription.text) || '');
                if (cleaned) {
                  this.turnTeacherTranscriptText += ` ${cleaned}`;
                  this.callbacks.onTranscript(cleaned, "teacher");
                }
-               hasTeacherTranscript = true;
              }
            } else if (content.outputTranscription && content.outputTranscription.parts) {
+             this.turnHasTeacherTranscript = true;
              if (!this.isSessionPaused) {
                for (const part of content.outputTranscription.parts) {
                  if (part.text) {
@@ -1568,12 +1686,9 @@ export class GeminiLiveClient {
                    if (cleaned) {
                      this.turnTeacherTranscriptText += ` ${cleaned}`;
                      this.callbacks.onTranscript(cleaned, "teacher");
-                     hasTeacherTranscript = true;
                    }
                  }
                }
-             } else {
-               hasTeacherTranscript = true;
              }
            }
 
@@ -1581,10 +1696,15 @@ export class GeminiLiveClient {
            if (content.modelTurn && content.modelTurn.parts && !this.isSessionPaused) {
              this.isModelGenerating = true;
              this.clearContinuityWatchdog();
+             if (this.visualNudgeTimer) {
+               clearTimeout(this.visualNudgeTimer);
+               this.visualNudgeTimer = null;
+             }
              const partFunctionCalls: any[] = [];
              for (const part of content.modelTurn.parts) {
                if (part.inlineData && part.inlineData.data) {
                  this.turnEmittedAudio = true;
+                 this.lastAudioEmittedAt = Date.now();
                  this.silentTurnNudgeCount = 0;
                  if (this.silentTurnNudgeTimer) {
                    clearTimeout(this.silentTurnNudgeTimer);
@@ -1599,10 +1719,11 @@ export class GeminiLiveClient {
                    this.callbacks.onAudioData(pcm16, 24000); // SDK returns 24kHz
                  }
                }
-               // Deliver model turn text if it contains chalkboard bracket tags or if no audio transcript was emitted
+               // Deliver model turn text strictly if no outputTranscription was emitted in this turn
                if (part.text) {
                  const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(part.text) || '');
-                 if (cleaned && (part.text.includes("[") || part.text.includes("write_chalkboard") || part.text.includes("write_chalkboardd") || !hasTeacherTranscript)) {
+                 if (this.turnHasTeacherTranscript) continue;
+                 if (cleaned && (part.text.includes("[") || part.text.includes("write_chalkboard") || part.text.includes("write_chalkboardd"))) {
                    this.turnTeacherTranscriptText += ` ${cleaned}`;
                    this.callbacks.onTranscript(cleaned, "teacher");
                  }
@@ -1642,7 +1763,9 @@ export class GeminiLiveClient {
                this.lastTurnHadBlockedToolCall ||
                isSilentStateTransition ||
                this.turnHasQuestionWrite ||
-               Date.now() - this.suppressedSilenceNudgeTurnAt < 2500;
+               Date.now() - this.suppressedSilenceNudgeTurnAt < 2500 ||
+               Date.now() - this.lastKickoffSentAt < 4500 ||
+               Date.now() - this.lastAudioEmittedAt < 4000;
              if (
                this.turnToolCallsExecuted > 0 &&
                !this.turnEmittedAudio &&
@@ -1662,7 +1785,7 @@ export class GeminiLiveClient {
                    clearTimeout(this.silentTurnNudgeTimer);
                    this.silentTurnNudgeTimer = null;
                  }
-                 // Wait 2200ms so trailing audio/setup turns settle and cancel cleanly
+                 // Wait 2800ms so trailing audio/setup turns settle and cancel cleanly without colliding
                  this.silentTurnNudgeTimer = setTimeout(() => {
                    this.silentTurnNudgeTimer = null;
                    if (
@@ -1673,10 +1796,11 @@ export class GeminiLiveClient {
                      !this.isStudentMicMuted &&
                      !this.awaitingStudentAnswer &&
                      !this.turnHasQuestionWrite &&
+                     Date.now() - this.lastAudioEmittedAt >= 3500 &&
                      this.silentTurnNudgeCount < 2
                    ) {
                      this.silentTurnNudgeCount++;
-                     console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${lastToolAction}) and zero audio after 1500ms. Prompting bounded spoken explanation...`);
+                     console.log(`[GeminiLive] Turn ended with chalkboard tool calls (${lastToolAction}) and zero audio after 2800ms. Prompting bounded spoken explanation...`);
                      try {
                        this.session?.sendClientContent({
                          turns: [{ role: "user", parts: [{ text: nudgePrompt }] }],
@@ -1684,89 +1808,49 @@ export class GeminiLiveClient {
                        });
                      } catch {}
                    }
-                 }, 1500);
+                 }, 2800);
                }
              }
-             const canEnforceBoardOrVisual =
+             const canCheckPostTurn =
                this.turnEmittedAudio &&
                !this.isSessionPaused &&
                !isSilentStateTransition &&
                !this.lastTurnHadBlockedToolCall &&
                !this.isStudentMicMuted &&
                !this.awaitingStudentAnswer &&
-               this.visualNudgeCount < 4;
-
-             const spokeDifferenceWithoutTable =
-               canEnforceBoardOrVisual &&
-               !this.turnHasTableWrite &&
-               !this.turnHasQuestionWrite &&
-               spokenWordCount >= 10 &&
-               /\b(?:difference\s+between|differences\s+between|differentiate\s+between|distinguish\s+between|compare\s+and\s+contrast|versus|\bvs\.?\b)\b|(?:अंतर|फर्क|तुलना)/i.test(this.turnTeacherTranscriptText);
-
-             const missingAnyVisualForConcept =
-               canEnforceBoardOrVisual &&
-               !spokeDifferenceWithoutTable &&
-               this.conceptVisualToolsUsed.length === 0 &&
-               !this.turnHasQuestionWrite &&
-               spokenWordCount >= 8;
-
-             const needsVisualForTurn =
-               canEnforceBoardOrVisual &&
-               !spokeDifferenceWithoutTable &&
-               !missingAnyVisualForConcept &&
-               !this.turnHasVisualToolCall &&
-               !this.turnHasQuestionWrite &&
-               ((!this.turnHasSolutionOrStepWrite && spokenWordCount >= 18) ||
-               (spokenWordCount >= 10 &&
-               /\b(?:imagine|picture\s+this|visuali[sz]e|suppose\s+(?:a|an|that|you)|for\s+example|cricket|ball|train|car|bike|rocket|mirror|lens|circuit|triangle|circle|parabola|slope|graph|cycle|process|steps|structure|parts?|layers?|flow|stages?|types?|classification|socho|kalpana|maan\s+lo)\b/i.test(this.turnTeacherTranscriptText)));
-               canEnforceBoardOrVisual &&
-               !spokeDifferenceWithoutTable &&
-               !missingAnyVisualForConcept &&
-               !this.turnHasVisualToolCall &&
-               !this.turnHasQuestionWrite &&
-               spokenWordCount >= 12 &&
-               /\b(?:imagine|picture\s+this|visuali[sz]e|suppose\s+(?:a|an|that|you)|for\s+example|cricket|ball|train|car|bike|rocket|mirror|lens|circuit|triangle|circle|parabola|slope|graph|cycle|process|steps|socho|kalpana|maan\s+lo)\b|(?:उदाहरण|कल्पना|सोचो|मान\s+लो)/i.test(this.turnTeacherTranscriptText);
-
-             const needsBoardNotesForTurn =
-               canEnforceBoardOrVisual &&
-               !spokeDifferenceWithoutTable &&
-               !missingAnyVisualForConcept &&
-               !needsVisualForTurn &&
-               !this.turnHasBoardWrite &&
-               !this.turnHasQuestionWrite &&
-               spokenWordCount >= 16;
+               Date.now() - this.lastKickoffSentAt > 6000;
 
              const trimmedTeacherSpeech = this.turnTeacherTranscriptText.trim();
              const endsWithQuestion =
                /\?\s*["')]*$/.test(trimmedTeacherSpeech) ||
                /\b(?:did you follow|does that make sense|what do you think|shall we|ready for|samjhe|samajh aaya|kya lagta hai|batao|calculate karo|solve karo|your turn)\s*[?.!]*$/i.test(trimmedTeacherSpeech);
 
+             // Only intervene after a genuine long lecture monologue with zero board/visual writes or no closing check-in
+             const needsLongMonologueBoardOrVisual =
+               canCheckPostTurn &&
+               !this.turnHasBoardWrite &&
+               !this.turnHasVisualToolCall &&
+               !this.turnHasQuestionWrite &&
+               spokenWordCount >= 40 &&
+               this.visualNudgeCount < 2;
+
              const needsQuestionEndForTurn =
-               canEnforceBoardOrVisual &&
-               !spokeDifferenceWithoutTable &&
-               !missingAnyVisualForConcept &&
-               !needsVisualForTurn &&
-               !needsBoardNotesForTurn &&
+               canCheckPostTurn &&
+               !needsLongMonologueBoardOrVisual &&
                !this.turnHasQuestionWrite &&
                !endsWithQuestion &&
-               spokenWordCount >= 24 &&
+               spokenWordCount >= 32 &&
                this.questionEndNudgeCount < 2;
 
-             if ((spokeDifferenceWithoutTable || missingAnyVisualForConcept || needsVisualForTurn || needsBoardNotesForTurn || needsQuestionEndForTurn) && this.isSocketOpen()) {
+             if ((needsLongMonologueBoardOrVisual || needsQuestionEndForTurn) && this.isSocketOpen()) {
                if (this.visualNudgeTimer) {
                  clearTimeout(this.visualNudgeTimer);
                  this.visualNudgeTimer = null;
                }
                const snippet = trimmedTeacherSpeech.slice(0, 140);
-               const enforcementMsg = spokeDifferenceWithoutTable
-                 ? `[BOARD ASSIST — COMPARISON TABLE]: You just contrasted a difference ("${snippet}"). Put that comparison cleanly into a topper table now using write_chalkboard(action="draw_table", content="Parameter | ... | ...\\n...") so it saves into the student's revision notes.`
-                 : missingAnyVisualForConcept
-                 ? `[BOARD ASSIST — PICK THE BEST VISUAL]: Bring "${snippet}" to life using the single BEST visual tool for this topic: \`plot_mathematical_graph\` (Mafs curves/coordinates/vectors/bars), \`draw_flowchart\` with the best Mermaid v11 type (\`mindmap\`, \`sequenceDiagram\`, \`stateDiagram-v2\`, \`timeline\`, \`erDiagram\`, \`quadrantChart\`, \`pie\`, \`sankey-beta\`, \`xychart-beta\`, \`block-beta\`, or \`flowchart\`), or \`render_svg_diagram(title, what, question_context)\`, then narrate its colors/parts aloud!`
-                 : needsVisualForTurn
-                 ? `[BOARD ASSIST — SHOW VISUAL NOW]: In "${snippet}", visualize what you just explained on the board right now — preferably a Mermaid v11 diagram via write_chalkboard(action="draw_flowchart") (pick the best type: mindmap, flowchart, stateDiagram-v2, sequenceDiagram, timeline, quadrantChart, pie) or a realistic illustration via render_svg_diagram(title, what, question_context); use plot_mathematical_graph only for equations/coordinates — then explain each part aloud.`
-                 : needsQuestionEndForTurn
-                 ? `[PEDAGOGICAL CADENCE — END WITH A QUESTION]: Ask ONE crisp, encouraging question aloud right now based on what you just taught ("${snippet}" — e.g., an understanding check like "Did you follow that concept?" or asking the next tiny reasoning step), then STOP speaking and wait silently.`
-                 : `[BOARD ASSIST — TOPPER NOTES & VISUAL]: You shared a detailed explanation ("${snippet}") aloud; summarize the key formula, definition, or visual cleanly on the chalkboard right now (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`) so the student has complete written topper notes.`;
+               const enforcementMsg = needsLongMonologueBoardOrVisual
+                 ? `[BOARD ASSIST — WRITE & VISUALIZE]: You just gave a long spoken explanation ("${snippet}") without writing on the chalkboard. Summarize the key rule/steps cleanly on the board (\`draw_note\`, \`draw_highlight_box\`, \`draw_flowchart\`, or \`plot_mathematical_graph\`), then check understanding and wait.`
+                 : `[PEDAGOGICAL CADENCE — END WITH A QUESTION]: Ask ONE crisp check-in question aloud right now based on what you just taught ("${snippet}" — e.g., "Did you follow that concept?"), then STOP speaking and wait silently.`;
                const isQuestionCadenceNudge = needsQuestionEndForTurn;
                this.visualNudgeTimer = setTimeout(() => {
                  this.visualNudgeTimer = null;
@@ -1776,7 +1860,7 @@ export class GeminiLiveClient {
                    !this.isModelGenerating &&
                    !this.isStudentMicMuted &&
                    !this.awaitingStudentAnswer &&
-                   (isQuestionCadenceNudge ? this.questionEndNudgeCount < 2 : this.visualNudgeCount < 4)
+                   (isQuestionCadenceNudge ? this.questionEndNudgeCount < 2 : this.visualNudgeCount < 2)
                  ) {
                    if (isQuestionCadenceNudge) {
                      this.questionEndNudgeCount++;
@@ -1793,9 +1877,9 @@ export class GeminiLiveClient {
                      });
                    } catch {}
                  }
-               }, 750);
+               }, 900);
              }
-             // Mid-class continuity watchdog: if the tutor stops without asking anything, gently restart teaching.
+             // Single bounded continuity nudge if the tutor stops completely without asking a check-in question
              const anyNudgeQueued = Boolean(this.visualNudgeTimer || this.silentTurnNudgeTimer);
              if (
                !anyNudgeQueued &&
@@ -1805,7 +1889,8 @@ export class GeminiLiveClient {
                !endsWithQuestion &&
                !this.isStudentMicMuted &&
                !isSilentStateTransition &&
-               this.continuityNudgeCount < 2
+               Date.now() - this.lastKickoffSentAt > 6000 &&
+               this.continuityNudgeCount < 1
              ) {
                this.continuityWatchdogTimer = setTimeout(() => {
                  this.continuityWatchdogTimer = null;
@@ -1816,17 +1901,17 @@ export class GeminiLiveClient {
                    !this.awaitingStudentAnswer &&
                    !this.isStudentMicMuted &&
                    !this.visualNudgeTimer &&
-                   this.continuityNudgeCount < 2
+                   this.continuityNudgeCount < 1
                  ) {
                    this.continuityNudgeCount++;
                    try {
                      this.session?.sendClientContent({
-                       turns: [{ role: "user", parts: [{ text: "[CONTINUE LESSON SMOOTHLY]: Keep teaching the active concept step-by-step from where you just paused — draw or point out a visual on the chalkboard (Mermaid diagram via draw_flowchart or realistic illustration via render_svg_diagram) and end with ONE short check-in question." }] }],
+                       turns: [{ role: "user", parts: [{ text: "[CONTINUE LESSON SMOOTHLY]: Continue the active concept step-by-step from where you paused (write/visualize on the chalkboard and end with ONE short check-in question)." }] }],
                        turnComplete: true,
                      });
                    } catch {}
                  }
-               }, 11000);
+               }, 12000);
              }
              this.turnToolCallsExecuted = 0;
              this.turnHasSolutionOrStepWrite = false;
@@ -1836,6 +1921,7 @@ export class GeminiLiveClient {
              this.turnHasBoardWrite = false;
              this.turnHasTableWrite = false;
              this.turnEmittedAudio = false;
+             this.turnHasTeacherTranscript = false;
              this.lastTurnHadBlockedToolCall = false;
              this.turnTeacherTranscriptText = "";
              this.solvedProblemsInTurn = [];
@@ -1968,8 +2054,18 @@ export class GeminiLiveClient {
       console.log("[GeminiLive] Handshake verified and session ready.");
       this.callbacks.onSetupComplete();
 
+      if (this.kickoffDispatchTimer) {
+        clearTimeout(this.kickoffDispatchTimer);
+        this.kickoffDispatchTimer = null;
+      }
       if (this.pendingKickoffText && !this.hasSentKickoff && !this.resumptionHandle && !this.isSessionPaused) {
-        setTimeout(() => this.sendKickoff(this.pendingKickoffText!), 500);
+        const queuedKickoff = this.pendingKickoffText;
+        this.kickoffDispatchTimer = setTimeout(() => {
+          this.kickoffDispatchTimer = null;
+          if (!this.hasSentKickoff && queuedKickoff) {
+            this.sendKickoff(queuedKickoff);
+          }
+        }, 650);
       }
     } catch (err: any) {
       console.error("[GeminiLive] Connection error during setup:", err);
@@ -1994,6 +2090,10 @@ export class GeminiLiveClient {
   }
 
   public sendKickoff(text: string): void {
+    if (this.kickoffDispatchTimer) {
+      clearTimeout(this.kickoffDispatchTimer);
+      this.kickoffDispatchTimer = null;
+    }
     if (this.isSessionPaused) {
       console.log("[GeminiLive] Session paused; suppressing kickoff prompt dispatch.");
       return;
@@ -2002,7 +2102,7 @@ export class GeminiLiveClient {
       clearTimeout(this.silentTurnNudgeTimer);
       this.silentTurnNudgeTimer = null;
     }
-    if (this.hasSentKickoff) {
+    if (this.hasSentKickoff || (this.lastKickoffSentAt > 0 && Date.now() - this.lastKickoffSentAt < 2500)) {
       console.log("[GeminiLive] Kickoff already dispatched, ignoring repeat.");
       return;
     }
@@ -2011,11 +2111,11 @@ export class GeminiLiveClient {
       this.pendingKickoffText = text;
       return;
     }
-    // Note: GreenChalkboard.goToPage already manages the clean concept page title.
-    // Never write internal kickoff control headers onto the chalkboard.
+    // Reserve single-shot kickoff lock IMMEDIATELY before dispatch so concurrent timers/callbacks can NEVER double-fire
+    this.hasSentKickoff = true;
+    this.lastKickoffSentAt = Date.now();
+    this.pendingKickoffText = null;
 
-    // Use sendClientContent with a user-role turn to trigger the model to respond with audio speech.
-    // If reconnecting after a dropped handle, inject compact recent conversation + board state so tutor never forgets context.
     let kickoffInstruction = (text.includes('[SESSION START') || text.includes('[SESSION RECONNECTED]') || text.includes('Speak FIRST'))
       ? text
       : `The student has just joined the class. The topic is: ${text}. Begin the class NOW by warmly greeting the student and immediately starting to teach. You MUST speak your greeting and explanation aloud (produce audio) AND write key points on the chalkboard simultaneously. Start speaking immediately.`;
@@ -2030,6 +2130,9 @@ export class GeminiLiveClient {
         : '';
       kickoffInstruction = `${text}${historyBlock}${boardBlock}${muteNote}`;
     }
+
+    this.lastSentTextMessage = kickoffInstruction;
+    this.lastSentTextAt = Date.now();
 
     try {
       const initialImg = this.pendingInitialImage;
@@ -2079,11 +2182,11 @@ export class GeminiLiveClient {
           this.session.sendRealtimeInput({ text: kickoffInstruction });
           console.log("[GeminiLive] Kickoff fallback dispatched via sendRealtimeInput.");
         } catch (fallbackErr) {
+          this.hasSentKickoff = false;
           console.error("[GeminiLive] Failed to send kickoff via sendRealtimeInput:", fallbackErr);
         }
       }
     }
-    this.hasSentKickoff = true;
   }
 
   private lastSentBoardContextHash: string = '';
@@ -2262,6 +2365,10 @@ export class GeminiLiveClient {
     if (this.visualNudgeTimer) {
       clearTimeout(this.visualNudgeTimer);
       this.visualNudgeTimer = null;
+    }
+    if (this.kickoffDispatchTimer) {
+      clearTimeout(this.kickoffDispatchTimer);
+      this.kickoffDispatchTimer = null;
     }
     this.clearContinuityWatchdog();
     this.isManuallyClosed = true;

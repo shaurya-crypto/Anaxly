@@ -6,9 +6,15 @@ import {
   getCachedCurriculums,
   getCachedUserProfile,
   getCachedUserProgressList,
+  peekScopeCurriculumIds,
+  peekUserScope,
+  rememberScopeCurriculumIds,
+  rememberUserScope,
 } from '@/lib/cache/dataCache'
+import { getFastServerUser } from '@/lib/auth/serverAuth'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
 import { getCurriculumCourseMode, isMainCourseLaunched } from '@/lib/programAccess'
+import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
 import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import { ToolChapterOption, ToolWorkspaceClient } from './ToolWorkspaceClient'
@@ -31,25 +37,49 @@ export async function DashboardToolRoute({
     notFound()
   }
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getFastServerUser(supabase)
 
   if (!user || user.id !== id) {
     redirect('/login')
   }
 
-  const [profile, progressData, wallet] = await Promise.all([
+  const scopeHint = peekUserScope(user.id)
+  const hintCurrIds = scopeHint?.classLevel
+    ? peekScopeCurriculumIds(scopeHint.classLevel, scopeHint.board)
+    : null
+  const entitlementPromise = getWaitlistEntitlementForEmail(user.email)
+
+  const [profile, progressData, wallet, prewarmedCurriculums, prewarmedModules] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: false }),
-    ensureAndGetUserWallet(user),
+    entitlementPromise.then((ent) => ensureAndGetUserWallet(user, ent)),
+    scopeHint?.classLevel
+      ? getCachedCurriculums(supabase, {
+          classLevel: scopeHint.classLevel,
+          board: scopeHint.board || undefined,
+          isPublished: true,
+        })
+      : Promise.resolve(null),
+    hintCurrIds && hintCurrIds.length > 0
+      ? getCachedCurriculumModules(supabase, hintCurrIds)
+      : Promise.resolve(null),
   ])
 
-  const rawCurriculums = await getCachedCurriculums(supabase, {
-    classLevel: profile?.class_level,
-    board: profile?.board,
-    isPublished: true,
-  })
+  const resolvedBoard = profile?.target_board || profile?.board || null
+  if (profile?.class_level) {
+    rememberUserScope(user.id, profile.class_level, resolvedBoard)
+  }
+
+  const rawCurriculums =
+    prewarmedCurriculums &&
+    scopeHint?.classLevel === profile?.class_level &&
+    (scopeHint?.board || null) === resolvedBoard
+      ? prewarmedCurriculums
+      : await getCachedCurriculums(supabase, {
+          classLevel: profile?.class_level,
+          board: resolvedBoard || undefined,
+          isPublished: true,
+        })
 
   const studentStream =
     profile?.stream ||
@@ -81,8 +111,17 @@ export async function DashboardToolRoute({
     : crashCurrs
 
   const curriculumIds = prioritizedCurriculums.map((c: any) => c.id).filter(Boolean)
+  rememberScopeCurriculumIds(profile?.class_level, resolvedBoard, curriculumIds)
+  const hintSet = hintCurrIds ? new Set(hintCurrIds) : null
   const allModules =
-    curriculumIds.length > 0 ? await getCachedCurriculumModules(supabase, curriculumIds) : []
+    prewarmedModules &&
+    hintSet &&
+    curriculumIds.length > 0 &&
+    curriculumIds.every((id: string) => hintSet.has(id))
+      ? prewarmedModules
+      : curriculumIds.length > 0
+      ? await getCachedCurriculumModules(supabase, curriculumIds)
+      : []
 
   const notesByModuleId = new Map<string, string>()
   for (const p of progressData || []) {

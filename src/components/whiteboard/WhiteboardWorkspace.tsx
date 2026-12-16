@@ -187,12 +187,12 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
     const hasDockedGraph = Boolean(activeGraph && isValidGraphPayload(activeGraph) && graphMode === 'docked')
 
     return (
-      <div 
-        ref={workspaceContainerRef} 
-        className="relative w-full h-full flex flex-row overflow-hidden bg-[#F4F1EA] p-2 sm:p-2.5 gap-3"
+      <div
+        ref={workspaceContainerRef}
+        className="relative w-full h-full flex flex-col sm:flex-row overflow-hidden bg-[#F4F1EA] p-2 sm:p-2.5 gap-2 sm:gap-3"
       >
-        {/* Main Digital Chalkboard Canvas (Expands to full width or shares row with docked panels) */}
-        <div className="relative flex-1 h-full min-w-0 rounded-2xl overflow-hidden flex flex-col">
+        {/* Main Digital Chalkboard Canvas (Expands to full width or shares split with docked panels) */}
+        <div className="relative flex-1 min-h-0 sm:h-full min-w-0 rounded-2xl overflow-hidden flex flex-col">
           {/* Whiteboard Visual Progress Box */}
           {generatingDiagramTitle && (
             <div className="absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none animate-in fade-in slide-in-from-top-4 duration-300">
@@ -306,9 +306,9 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
           )}
         </div>
 
-        {/* MODE A: Docked Side-Panel Inside the Chalkboard (Right 45% of workspace, fullscreen overlay on narrow phones) */}
+        {/* MODE A: Docked Panel Inside Workspace (Bottom split on mobile phones, right side-panel on desktop) */}
         {hasDockedGraph && activeGraph && isValidGraphPayload(activeGraph) && (
-          <div className="max-sm:absolute max-sm:inset-2 max-sm:w-auto max-sm:h-auto max-sm:z-40 sm:relative sm:w-[460px] md:w-[480px] lg:w-[520px] h-full shrink-0 rounded-2xl border border-[#E2E6EA] bg-[#FFFFFF] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-right duration-300">
+          <div className="max-sm:h-[43%] max-sm:w-full sm:relative sm:w-[460px] md:w-[480px] lg:w-[520px] sm:h-full shrink-0 rounded-2xl border border-[#E2E6EA] bg-[#FFFFFF] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-bottom sm:slide-in-from-right duration-300">
             <MafsGraphCanvas
               {...activeGraph}
               displayMode="docked"

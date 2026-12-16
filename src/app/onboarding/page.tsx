@@ -77,14 +77,11 @@ const QUESTIONS: QuestionConfig[] = [
   {
     id: 'classLevel',
     title: 'What grade are you in?',
-    subtitle: 'Loads your authentic board syllabus from Classes 6 to 12',
+    subtitle: 'Loads your authentic board syllabus for Classes 9 to 12',
     sobiExpression: 'small-attentive',
     type: 'select',
     audioFile: cdnAssetUrl('/q4_class.wav'),
     options: [
-      { value: 'Class 6', label: '6th grade' },
-      { value: 'Class 7', label: '7th grade' },
-      { value: 'Class 8', label: '8th grade' },
       { value: 'Class 9', label: '9th grade' },
       { value: 'Class 10', label: '10th grade' },
       { value: 'Class 11', label: '11th grade' },
@@ -175,6 +172,7 @@ export default function OnboardingPage() {
   const [ingestedClasses, setIngestedClasses] = useState<string[]>(['Class 9', 'Class 10', 'Class 11', 'Class 12'])
   const [lockedClassLevel, setLockedClassLevel] = useState<string | null>(null)
   const [classWarningMessage, setClassWarningMessage] = useState<string | null>(null)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const textInputRef = useRef<HTMLInputElement | null>(null)
 
   // Parent Voice Cloning State
@@ -440,6 +438,8 @@ export default function OnboardingPage() {
   }
 
   const handleSkipToDefaultMaleVoice = async () => {
+    setSubmitError(null)
+    setClonedVoiceKey(null)
     const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Charon'
     const finalAnswers = { ...answers, preferredVoice: langVoice, customVoiceKey: null }
     setAnswers(finalAnswers)
@@ -447,6 +447,7 @@ export default function OnboardingPage() {
   }
 
   const submitOnboarding = async (dataToSubmit: Record<string, any>) => {
+    setSubmitError(null)
     setIsSubmitting(true)
     const langVoice = getLanguageVoiceConfig(dataToSubmit.preferredLanguage).defaultVoice || 'Charon'
     const payload: Phase4OnboardingData = {
@@ -457,19 +458,30 @@ export default function OnboardingPage() {
       preferredLanguage: dataToSubmit.preferredLanguage || 'English',
       learningPace: dataToSubmit.learningPace || 'steady_and_balanced',
       preferredVoice: dataToSubmit.preferredVoice || langVoice,
-      customVoiceKey: dataToSubmit.customVoiceKey || clonedVoiceKey || undefined,
     }
 
-    const res = await completeOnboardingAction(payload)
-    if (res?.error) {
-      if (res.error.includes('Authentication required')) {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('pending_onboarding', JSON.stringify(payload))
+    try {
+      const res = await completeOnboardingAction(payload)
+      if (res?.error) {
+        if (res.error.includes('Authentication required')) {
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('pending_onboarding', JSON.stringify(payload))
+          }
+          router.push('/login')
+          return
         }
-        router.push('/login')
+        setSubmitError(res.error)
+        setIsSubmitting(false)
         return
       }
-      alert(res.error)
+      if (res?.redirectTo && typeof window !== 'undefined') {
+        window.location.assign(res.redirectTo)
+        return
+      }
+      router.push('/dashboard')
+    } catch (err) {
+      console.error('[Onboarding] Submit failed:', err)
+      setSubmitError('Unable to save your learning profile right now. Please try again.')
       setIsSubmitting(false)
     }
   }
@@ -887,7 +899,16 @@ export default function OnboardingPage() {
                 </div>
               </div>
 
-              {/* Final Submit Button */}
+              {/* Final Submit Error Banner & Button */}
+              {submitError && (
+                <div
+                  role="alert"
+                  className="w-full flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
+                >
+                  <Info className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+                  <span>{submitError}</span>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => submitOnboarding(answers)}

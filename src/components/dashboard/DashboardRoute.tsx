@@ -13,8 +13,13 @@ import {
   getCachedActiveStudyPlan,
   invalidateUserProfileCache,
   invalidateUserEnrollmentsCache,
+  peekScopeCurriculumIds,
+  peekUserScope,
   profileCacheStore,
+  rememberScopeCurriculumIds,
+  rememberUserScope,
 } from "@/lib/cache/dataCache";
+import { getFastServerUser } from "@/lib/auth/serverAuth";
 import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
 import { getCurriculumCourseMode, isMainCourseLaunched } from "@/lib/programAccess";
 import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
@@ -29,18 +34,24 @@ export async function DashboardRoute({
   view?: DashboardViewId;
 }) {
   const [supabase, resolvedParams] = await Promise.all([createClient(), params]);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getFastServerUser(supabase);
 
   if (!user || user.id !== resolvedParams.id) {
     redirect("/login");
   }
 
-  // Peek warm profile cache so `curriculums` can run in the exact same first parallel batch
+  // Peek warm profile & scope hints so curriculums + syllabus_modules run IN THE SAME FIRST BATCH
   const warmProfile = profileCacheStore.peekStale<any>(`profile_${user.id}`)?.data || null;
+  const scopeHint = warmProfile
+    ? { classLevel: warmProfile.class_level, board: warmProfile.target_board || warmProfile.board }
+    : peekUserScope(user.id);
+  const hintCurrIds = scopeHint?.classLevel
+    ? peekScopeCurriculumIds(scopeHint.classLevel, scopeHint.board)
+    : null;
 
-  // 1. Single parallel batch for ALL user-scoped queries (+ curriculums when profile is warm)
+  const entitlementPromise = getWaitlistEntitlementForEmail(user.email);
+
+  // 1. Single parallel batch for ALL user-scoped queries + catalog queries when scope hint is warm
   const [
     fetchedProfile,
     enrollmentsData,
@@ -48,6 +59,7 @@ export async function DashboardRoute({
     memoriesData,
     studyPlan,
     prewarmedCurriculums,
+    prewarmedModules,
     waitlistEntitlement,
     tokenWallet,
   ] = await Promise.all([
@@ -56,15 +68,18 @@ export async function DashboardRoute({
     getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: true }),
     getCachedUserMemories(supabase, user.id, 10),
     getCachedActiveStudyPlan(supabase, user.id),
-    warmProfile
+    scopeHint?.classLevel
       ? getCachedCurriculums(supabase, {
-          classLevel: warmProfile.class_level,
-          board: warmProfile.board,
+          classLevel: scopeHint.classLevel,
+          board: scopeHint.board || undefined,
           isPublished: true,
         })
       : Promise.resolve(null),
-    getWaitlistEntitlementForEmail(user.email),
-    ensureAndGetUserWallet(user),
+    hintCurrIds && hintCurrIds.length > 0
+      ? getCachedCurriculumModules(supabase, hintCurrIds)
+      : Promise.resolve(null),
+    entitlementPromise,
+    entitlementPromise.then((ent) => ensureAndGetUserWallet(user, ent)),
   ]);
 
   let profile = fetchedProfile;
@@ -157,15 +172,19 @@ export async function DashboardRoute({
       .eq("id", user.id);
   }
 
-  // 3. Resolve curriculums (already fetched in Batch 1 if profile was warm)
+  // 3. Resolve curriculums (already fetched in Batch 1 if scope hint was warm)
+  const resolvedProfileBoard = profile?.target_board || profile?.board || null;
+  if (profile?.class_level) {
+    rememberUserScope(user.id, profile.class_level, resolvedProfileBoard);
+  }
   const allCurriculums =
     prewarmedCurriculums &&
-    warmProfile?.class_level === profile?.class_level &&
-    warmProfile?.board === profile?.board
+    scopeHint?.classLevel === profile?.class_level &&
+    (scopeHint?.board || null) === resolvedProfileBoard
       ? prewarmedCurriculums
       : await getCachedCurriculums(supabase, {
           classLevel: profile?.class_level,
-          board: profile?.board,
+          board: resolvedProfileBoard || undefined,
           isPublished: true,
         });
 
@@ -174,13 +193,23 @@ export async function DashboardRoute({
     .map((e) => (Array.isArray(e.curriculums) ? e.curriculums[0] : e.curriculums))
     .filter(Boolean);
 
-  // 4. Fetch slim syllabus modules (cached via SWR) alongside any pending streak write
+  // 4. Fetch slim syllabus modules (reusing Batch 1 modules whenever curriculum set matches!)
   const enrolledCurriculumIds = enrolledCurriculums.map((c: any) => c.id).filter(Boolean);
   const allCurriculumIds = allCurriculums.map((c: any) => c.id).filter(Boolean);
   const targetCurriculumIds = Array.from(new Set([...enrolledCurriculumIds, ...allCurriculumIds]));
+  rememberScopeCurriculumIds(profile?.class_level, resolvedProfileBoard, targetCurriculumIds);
+
+  const hintSet = hintCurrIds ? new Set(hintCurrIds) : null;
+  const modulesAlreadyPrewarmed =
+    Boolean(prewarmedModules) &&
+    Boolean(hintSet) &&
+    targetCurriculumIds.length > 0 &&
+    targetCurriculumIds.every((id) => hintSet!.has(id));
 
   const [allModules] = await Promise.all([
-    targetCurriculumIds.length > 0
+    modulesAlreadyPrewarmed
+      ? Promise.resolve(prewarmedModules!)
+      : targetCurriculumIds.length > 0
       ? getCachedCurriculumModules(supabase, targetCurriculumIds)
       : curriculumModulesCacheStore.getOrSet(
           `fallback_mods_${profile?.class_level || "all"}`,

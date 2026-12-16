@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { createAdminClient } from '@/utils/supabase/admin'
-import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
+import { getWaitlistEntitlementForEmail, type WaitlistEntitlement } from '@/lib/waitlistEntitlement'
 import {
   invalidateUserProfileCache,
   invalidateUserWalletCache,
@@ -37,10 +37,13 @@ export interface ChargeTokensResult {
  * (idempotent via unique source_key `crash_course_20:<email>`), recomputes DB token_balance,
  * and returns recent token ledger entries.
  */
-export async function ensureAndGetUserWallet(user: {
-  id: string
-  email?: string | null
-}): Promise<UserTokenWallet> {
+export async function ensureAndGetUserWallet(
+  user: {
+    id: string
+    email?: string | null
+  },
+  preloadedEntitlement?: WaitlistEntitlement | null
+): Promise<UserTokenWallet> {
   const email = (user.email || '').trim().toLowerCase()
   if (!email) {
     return {
@@ -52,7 +55,7 @@ export async function ensureAndGetUserWallet(user: {
   }
 
   return tokenWalletCacheStore.getOrSet(`wallet_${user.id}_${email}`, async () => {
-    const entitlement = await getWaitlistEntitlementForEmail(email)
+    const entitlement = preloadedEntitlement || (await getWaitlistEntitlementForEmail(email))
     const hasCrashCourse = Boolean(entitlement.hasCrashCourse)
     const admin = createAdminClient()
 

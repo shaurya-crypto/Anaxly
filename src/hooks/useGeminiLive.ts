@@ -70,6 +70,8 @@ export function useGeminiLive() {
     }) => Promise<any>;
     onUserTranscript?: (text: string) => void;
     initialImage?: { base64Data: string; mimeType: string; caption?: string } | null;
+    enforceTeachBeforeQuestion?: boolean;
+    initialConceptFoundationReady?: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -444,6 +446,8 @@ export function useGeminiLive() {
           thinkingLevel: config.thinkingLevel,
           resumptionHandle: resumptionHandleRef.current,
           initialImage: isResuming ? null : opts.initialImage ?? null,
+          enforceTeachBeforeQuestion: Boolean(opts.enforceTeachBeforeQuestion),
+          initialConceptFoundationReady: Boolean(opts.initialConceptFoundationReady),
         }
       );
 
@@ -487,7 +491,12 @@ export function useGeminiLive() {
     }) => Promise<any>,
     onUserTranscript?: (text: string) => void,
     initialImage?: { base64Data: string; mimeType: string; caption?: string } | null,
-    startOptions?: { isReconnect?: boolean; resetResumption?: boolean }
+    startOptions?: {
+      isReconnect?: boolean;
+      resetResumption?: boolean;
+      enforceTeachBeforeQuestion?: boolean;
+      initialConceptFoundationReady?: boolean;
+    }
   ) => {
     const generation = ++sessionGenerationRef.current;
     const isReconnectStart = Boolean(startOptions?.isReconnect);
@@ -531,6 +540,8 @@ export function useGeminiLive() {
       onPlanTeachingMove,
       onUserTranscript,
       initialImage: initialImage ?? null,
+      enforceTeachBeforeQuestion: Boolean(startOptions?.enforceTeachBeforeQuestion),
+      initialConceptFoundationReady: Boolean(startOptions?.initialConceptFoundationReady),
     };
     activeSessionOptionsRef.current = opts;
 
@@ -812,6 +823,9 @@ export function useGeminiLive() {
     sendBoardContext,
     sendTextMessage,
     setAwaitingStudentAnswer: (awaiting: boolean) => geminiClientRef.current?.setAwaitingStudentAnswer(awaiting),
+    resetConceptTeachingProgress: (opts?: { visualRendered?: boolean; workedExampleDone?: boolean; ruleWritten?: boolean }) =>
+      geminiClientRef.current?.resetConceptTeachingProgress(opts),
+    markConceptVisualRendered: (kind?: string) => geminiClientRef.current?.markConceptVisualRendered(kind),
     pedagogicalStateManager: pedagogicalStateManager.current,
   };
 }

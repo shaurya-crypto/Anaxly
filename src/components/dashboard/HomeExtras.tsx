@@ -50,6 +50,7 @@ export function HomeExtras({
   candidates = [],
   onOpenQuiz,
   onOpenSchedule,
+  onOpenPractice,
   onOpenTools,
 }: HomeExtrasProps) {
   const [schedule, setSchedule] = useState<ScheduleState>(() => {
@@ -88,6 +89,13 @@ export function HomeExtras({
       tasks: schedule.tasks.map((t) => (t.id === taskId ? { ...t, done: !t.done } : t)),
     })
     setSchedule(next)
+  }
+
+  const handlePracticeNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onOpenPractice && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault()
+      onOpenPractice()
+    }
   }
 
   const handleScheduleNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -293,6 +301,7 @@ export function HomeExtras({
               )}
               <Link
                 href={`/dashboard/${userId}/practice`}
+                onClick={handlePracticeNav}
                 className="flex w-full items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-primary transition-colors hover:border-border-strong hover:bg-canvas active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
               >
                 <span>Weekly tests &amp; tools</span>

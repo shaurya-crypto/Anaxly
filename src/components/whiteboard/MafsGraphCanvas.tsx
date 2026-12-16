@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Mafs,
   Coordinates,
@@ -725,8 +725,25 @@ export function MafsGraphCanvas({
       ? `Annotated Coordinate Plane`
       : `Mathematical Graph: ${rawFormulaTitle || 'Functions'}`)
 
-  const resolvedHeight =
+  const graphViewportRef = useRef<HTMLDivElement | null>(null)
+  const [measuredViewportHeight, setMeasuredViewportHeight] = useState<number | null>(null)
+
+  useEffect(() => {
+    const el = graphViewportRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const update = () => {
+      const h = Math.round(el.clientHeight)
+      if (h >= 180) setMeasuredViewportHeight(h)
+    }
+    update()
+    const obs = new ResizeObserver(update)
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  const fallbackHeight =
     height || (displayMode === 'maximized' ? 640 : displayMode === 'docked' ? 500 : 400)
+  const resolvedHeight = height || measuredViewportHeight || fallbackHeight
   const yLabelOffset = Math.max(0.35, (viewRange[1] - viewRange[0]) * 0.045)
 
   const placedLabels = useMemo(() => {
@@ -891,12 +908,14 @@ export function MafsGraphCanvas({
       {/* 1. Top Header & Toolbar (High-Taste Scholastic Layout) */}
       <div className="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <div 
-            className="drag-handle-graph cursor-grab active:cursor-grabbing p-1 rounded-md hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-colors" 
-            title="Drag to move graph box"
-          >
-            <GripHorizontal className="w-4 h-4" />
-          </div>
+          {displayMode === 'floating' && (
+            <div
+              className="drag-handle-graph cursor-grab active:cursor-grabbing p-1 rounded-md hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] transition-colors"
+              title="Drag to move graph box"
+            >
+              <GripHorizontal className="w-4 h-4" />
+            </div>
+          )}
           <Activity className="w-4 h-4 text-[#2563EB] animate-pulse shrink-0" />
           <h4 className="text-xs font-bold tracking-wide text-[#0F172A] uppercase font-mono truncate">
             {displayTitle}
@@ -1015,7 +1034,10 @@ export function MafsGraphCanvas({
       </div>
 
       {/* 2. High-Precision Interactive Vector Graph / Pie Chart Viewport (Pure White Chalkboard Theme) */}
-      <div className="flex-1 w-full bg-[#FFFFFF] relative flex justify-center items-center overflow-hidden mafs-white-viewport">
+      <div
+        ref={graphViewportRef}
+        className="flex-1 min-h-0 w-full bg-[#FFFFFF] relative flex justify-center items-center overflow-hidden mafs-white-viewport"
+      >
         {isPieOnlyChart ? (
           <div className="w-full h-full flex flex-col sm:flex-row items-center justify-center gap-6 p-5 overflow-y-auto bg-white">
             {pieTotal <= 0 ? (
