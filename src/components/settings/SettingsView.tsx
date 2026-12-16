@@ -31,7 +31,6 @@ import {
   sendParentOtpAction,
   verifyParentOtpAction,
   updateVerifiedParentNameAction,
-  sendParentMockEmailAction,
   getParentNotificationLogAction,
 } from '@/app/dashboard/actions'
 import {
@@ -1344,30 +1343,6 @@ export function SettingsView({ user, profile, studyPlan = null, lockedClassLevel
 
                   <Section
                     title="Recently sent"
-                    action={
-                      <button
-                        type="button"
-                        disabled={busy === 'parentMock' || !savedParentEmail}
-                        title={savedParentEmail ? `Send a mock daily report to ${savedParentEmail}` : 'Verify and save a parent email first'}
-                        onClick={() =>
-                          run(
-                            'parentMock',
-                            () => sendParentMockEmailAction(),
-                            `Mock email sent to ${savedParentEmail}`
-                          ).then((r) => {
-                            if (r && !r.error) loadParentLog()
-                          })
-                        }
-                        className={ghostBtn}
-                      >
-                        {busy === 'parentMock' ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Mail className="h-4 w-4" />
-                        )}
-                        Send mock email
-                      </button>
-                    }
                   >
                   <div className="px-5 py-4 sm:px-6">
                     {parentLog === null ? (
