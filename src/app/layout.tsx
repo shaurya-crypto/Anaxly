@@ -4,6 +4,7 @@ import "./globals.css";
 import { MascotLazy } from "@/components/mascot/MascotLazy";
 import { CookieConsentBanner } from "@/components/privacy/CookieConsentBanner";
 import { Inter } from "next/font/google";
+import { IntroSplash } from "@/components/intro/IntroSplash";
 
 // Self-hosted by Next at build time: no render-blocking Google Fonts request.
 const inter = Inter({
@@ -78,6 +79,7 @@ export default function RootLayout({
       <body
         className="font-sans bg-canvas min-h-[100dvh] flex flex-col antialiased selection:bg-primary-fixed selection:text-ink-primary"
       >
+        <IntroSplash />
         {children}
         <PrefsRuntime />
         <MascotLazy />
