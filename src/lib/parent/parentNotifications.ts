@@ -209,10 +209,20 @@ export async function sendMockParentReportEmail(args: {
 
   const bodyHtml = [
     renderAnaxlyKpiStrip([
+      { label: 'Classes Today', value: '2/2', hint: '14 total taken', tone: 'sage' },
+      { label: 'Schedule Tasks', value: 'All Done', hint: '100% complete', tone: 'sage' },
+      { label: 'Study Time', value: '65m', hint: '6d streak' },
       { label: 'Focus Points', value: '148', hint: '+47 today', tone: 'sage' },
-      { label: 'Tutor Rating', value: '8.8/10', hint: '7-day avg' },
-      { label: 'Study Time', value: '65m', hint: 'On schedule' },
-      { label: 'Quiz Score', value: '86%', hint: 'Sample module', tone: 'sage' },
+    ]),
+    renderAnaxlyDetailTable([
+      { label: 'Classes taken today', value: '2 classes (65 min)', tone: 'sage' },
+      { label: 'Total classes taken overall', value: '14 classes' },
+      { label: "Today's schedule status", value: '2 of 2 scheduled tasks done', tone: 'sage' },
+      { label: 'Chapters completed overall', value: '6 chapters (8/9 concepts today)' },
+      { label: 'Practice & quizzes done today', value: '1 completed (avg 86%)', tone: 'sage' },
+      { label: 'Tutor rating (rolling avg)', value: '8.8/10' },
+      { label: 'Study tokens used today', value: '3 tokens' },
+      { label: 'Active study streak', value: '6 days' },
     ]),
     renderAnaxlyCallout({
       tone: 'neutral',
@@ -223,13 +233,13 @@ export async function sendMockParentReportEmail(args: {
 
   const html = renderAnaxlyEmailShell({
     subjectTitle: `${studentName}’s Sample Study Report · ${todayLabel}`,
-    preheader: `Preview of the daily 8:00 PM IST parent digest for ${studentName}.`,
+    preheader: `Preview: 2 classes today (14 total) · Schedule: All Done · Focus Pts: 148.`,
     categoryLabel: 'Daily Study Digest · Preview',
     statusBadge: { label: 'Daily 8:00 PM IST format', tone: 'neutral' },
     titleHtml: `${esc(studentName)}’s Sample Report`,
     subtitleHtml: `${esc(todayLabel)} · ${esc(track)}`,
     greetingHtml: `Hi ${parent},`,
-    leadHtml: `Here is a preview of the daily 8:00 PM IST parent study report for ${esc(studentName)} (${esc(track)}), showing Focus Points, schedule adherence, tutor remarks, and quiz results.`,
+    leadHtml: `Here is a preview of the daily 8:00 PM IST parent study report for ${esc(studentName)} (${esc(track)}), showing classes taken, schedule task completion, quiz scores, tutor remarks, and Focus Points.`,
     bodyHtml,
     footerHtml: `Sent as a sample preview from Settings → Parent updates. <a href="${unsubUrl}" style="color:#1F3852;text-decoration:underline;margin-left:4px;">Stop these emails</a>`,
   })

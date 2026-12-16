@@ -13,6 +13,7 @@ import {
 } from '@/lib/focus/focusPointsEngine'
 import {
   renderAnaxlyCallout,
+  renderAnaxlyDetailTable,
   renderAnaxlyEmailShell,
   renderAnaxlyKpiStrip,
   renderAnaxlySectionHeading,
@@ -62,7 +63,7 @@ export async function buildAndSendDailyParentReport(params: {
   const { data: profile, error: profErr } = await admin
     .from('profiles')
     .select(
-      'id, full_name, class_level, target_board, parent_name, parent_email, parent_alert_mode, daily_digest_enabled, focus_points, weekly_focus_points, avg_tutor_rating, current_streak'
+      'id, full_name, class_level, target_board, stream, parent_name, parent_email, parent_alert_mode, daily_digest_enabled, focus_points, weekly_focus_points, avg_tutor_rating, current_streak'
     )
     .eq('id', params.userId)
     .maybeSingle()
@@ -110,6 +111,8 @@ export async function buildAndSendDailyParentReport(params: {
     { data: examsToday },
     { data: tokenTxsToday },
     { data: focusEventsToday },
+    { count: allTimeClassesCount },
+    { count: totalCompletedModulesCount },
     { data: weeklyLogs },
     { data: weeklyEvents },
     { data: lastWeekEvents },
@@ -117,7 +120,7 @@ export async function buildAndSendDailyParentReport(params: {
   ] = await Promise.all([
     admin
       .from('study_session_logs')
-      .select('id, duration_minutes, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, metadata, completed_at')
+      .select('id, duration_minutes, active_seconds, notes, tutor_rating, tutor_remark, strengths, improvements, conduct_flags, metadata, completed_at')
       .eq('user_id', params.userId)
       .neq('status', 'skipped')
       .eq('scheduled_date', istDate)
@@ -147,6 +150,16 @@ export async function buildAndSendDailyParentReport(params: {
       .eq('user_id', params.userId)
       .eq('ist_date', istDate)
       .order('created_at', { ascending: true }),
+    admin
+      .from('study_session_logs')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', params.userId)
+      .neq('status', 'skipped'),
+    admin
+      .from('user_progress')
+      .select('syllabus_module_id', { count: 'exact', head: true })
+      .eq('user_id', params.userId)
+      .eq('status', 'completed'),
     sundayRollup
       ? admin
           .from('study_session_logs')
@@ -181,17 +194,49 @@ export async function buildAndSendDailyParentReport(params: {
       : Promise.resolve({ count: 0 } as any),
   ])
 
-  const daySchedule = getCrashCourseDayByDate(istDate, profile.class_level || 'Class 9')
+  const daySchedule = getCrashCourseDayByDate(istDate, profile.class_level || 'Class 9', profile.stream || null)
   const logs = sessionLogs || []
   const prog = progressToday || []
   const exams = examsToday || []
   const txs = tokenTxsToday || []
   const fpEvents = focusEventsToday || []
 
+  const classesTakenToday = logs.length
+  const totalClassesTaken = Math.max(classesTakenToday, Number(allTimeClassesCount || 0))
+  const totalModulesCompleted = Number(totalCompletedModulesCount || 0)
+
   const totalMinutesToday =
-    logs.reduce((acc: number, l: any) => acc + Math.max(0, Number(l.duration_minutes || 0)), 0) ||
-    prog.length * 20
+    logs.reduce((acc: number, l: any) => {
+      const mins = Number(l.duration_minutes || 0)
+      if (mins > 0) return acc + mins
+      const secs = Number(l.active_seconds || 0)
+      return acc + (secs > 0 ? Math.round(secs / 60) : 0)
+    }, 0) || prog.length * 20
   const tokensUsedToday = txs.reduce((acc: number, t: any) => acc + Math.abs(Number(t.amount || 0)), 0)
+
+  const scoresToday: number[] = [
+    ...prog
+      .map((p: any) => (typeof p.score === 'number' ? Math.round(p.score) : null))
+      .filter((s: number | null): s is number => s !== null),
+    ...exams
+      .map((ex: any) => (typeof ex.score_percent === 'number' ? Math.round(ex.score_percent) : null))
+      .filter((s: number | null): s is number => s !== null),
+  ]
+  const practiceQuizzesDoneToday = scoresToday.length + exams.filter((ex: any) => typeof ex.score_percent !== 'number').length
+  const avgScoreToday =
+    scoresToday.length > 0
+      ? Math.round(scoresToday.reduce((a: number, b: number) => a + b, 0) / scoresToday.length)
+      : null
+
+  let conceptsMasteredToday = 0
+  let conceptsTotalToday = 0
+  for (const l of logs) {
+    const meta = (l.metadata && typeof l.metadata === 'object' ? l.metadata : {}) as Record<string, any>
+    if (typeof meta.conceptsCompleted === 'number' && typeof meta.totalConcepts === 'number') {
+      conceptsMasteredToday += Math.max(0, meta.conceptsCompleted)
+      conceptsTotalToday += Math.max(0, meta.totalConcepts)
+    }
+  }
 
   const netFocusDelta = fpEvents.reduce((acc: number, e: any) => acc + Number(e.delta || 0), 0)
   const earnedFpToday = fpEvents.filter((e: any) => Number(e.delta) > 0).reduce((a: number, e: any) => a + Number(e.delta), 0)
@@ -228,20 +273,70 @@ export async function buildAndSendDailyParentReport(params: {
     year: 'numeric',
   }).format(new Date(`${istDate}T12:00:00+05:30`))
 
+  const evaluatedSessions =
+    daySchedule && Array.isArray(daySchedule.sessions)
+      ? daySchedule.sessions.map((s) => {
+          const subjShort = s.subject.toLowerCase().slice(0, 4)
+          const done =
+            prog.some((p: any) => {
+              const mod = Array.isArray(p.syllabus_modules) ? p.syllabus_modules[0] : p.syllabus_modules
+              const cur = Array.isArray(mod?.curriculums) ? mod.curriculums[0] : mod?.curriculums
+              return `${cur?.category || ''} ${cur?.title || ''} ${mod?.title || ''}`.toLowerCase().includes(subjShort)
+            }) ||
+            logs.some((l: any) => String(l.notes || '').toLowerCase().includes(subjShort))
+          return { session: s, done }
+        })
+      : []
+
+  const scheduledClassesCount = daySchedule?.type === 'class' ? evaluatedSessions.length : 0
+  const scheduledClassesDone = evaluatedSessions.filter((item) => item.done).length
+  const scheduledClassesMissed =
+    scheduledClassesCount > 0 && !isPreview ? Math.max(0, scheduledClassesCount - scheduledClassesDone) : 0
+  const scheduleCompletionPct =
+    scheduledClassesCount > 0 ? Math.round((scheduledClassesDone / scheduledClassesCount) * 100) : null
+
+  const isAssessmentDay = daySchedule?.type === 'mock' || daySchedule?.type === 'sunday_practice'
+  const assessmentDoneToday = isAssessmentDay && exams.length > 0
+
+  let scheduleTaskLabel = 'Flex day'
+  let scheduleTaskDetail = 'No scheduled Crash Course class today'
+  let scheduleTaskTone: 'neutral' | 'sage' | 'amber' | 'crimson' = 'neutral'
+  if (scheduledClassesCount > 0) {
+    if (scheduledClassesDone >= scheduledClassesCount) {
+      scheduleTaskLabel = 'All Done'
+      scheduleTaskDetail = `${scheduledClassesDone} of ${scheduledClassesCount} scheduled tasks done`
+      scheduleTaskTone = 'sage'
+    } else if (scheduledClassesDone > 0) {
+      scheduleTaskLabel = `${scheduledClassesDone}/${scheduledClassesCount} Done`
+      scheduleTaskDetail = `${scheduledClassesDone} done, ${scheduledClassesCount - scheduledClassesDone} ${isPreview ? 'pending' : 'missed'}`
+      scheduleTaskTone = 'amber'
+    } else {
+      scheduleTaskLabel = isPreview ? 'Pending' : 'Not Done'
+      scheduleTaskDetail = `0 of ${scheduledClassesCount} scheduled tasks ${isPreview ? 'completed yet' : 'completed (missed)'}`
+      scheduleTaskTone = isPreview ? 'neutral' : 'crimson'
+    }
+  } else if (isAssessmentDay) {
+    const label = daySchedule?.type === 'mock' ? 'Mock exam' : 'Weekly practice test'
+    if (assessmentDoneToday) {
+      scheduleTaskLabel = 'Done'
+      scheduleTaskDetail = `${label} submitted today`
+      scheduleTaskTone = 'sage'
+    } else {
+      scheduleTaskLabel = isPreview ? 'Pending' : 'Not Done'
+      scheduleTaskDetail = `${label} ${isPreview ? 'scheduled today' : 'not submitted today'}`
+      scheduleTaskTone = isPreview ? 'neutral' : 'crimson'
+    }
+  } else if (daySchedule?.type === 'holiday') {
+    scheduleTaskLabel = 'Holiday'
+    scheduleTaskDetail = daySchedule.holidayTitle || 'Scheduled holiday'
+  }
+
   const scheduleRowsHtml =
-    daySchedule && daySchedule.sessions?.length > 0
-      ? daySchedule.sessions
-          .map((s) => {
-            const subjShort = s.subject.toLowerCase().slice(0, 4)
-            const touched =
-              prog.some((p: any) => {
-                const mod = Array.isArray(p.syllabus_modules) ? p.syllabus_modules[0] : p.syllabus_modules
-                const cur = Array.isArray(mod?.curriculums) ? mod.curriculums[0] : mod?.curriculums
-                return `${cur?.category || ''} ${cur?.title || ''} ${mod?.title || ''}`.toLowerCase().includes(subjShort)
-              }) ||
-              logs.some((l: any) => String(l.notes || '').toLowerCase().includes(subjShort))
-            const statusLabel = touched ? 'Completed / Studied' : isPreview ? 'Scheduled' : 'Missed'
-            const statusColor = touched ? '#15803D' : isPreview ? '#475569' : '#B91C1C'
+    evaluatedSessions.length > 0
+      ? evaluatedSessions
+          .map(({ session: s, done }) => {
+            const statusLabel = done ? 'Done' : isPreview ? 'Pending' : 'Not Done (Missed)'
+            const statusColor = done ? '#15803D' : isPreview ? '#475569' : '#B91C1C'
             return `<tr>
               <td style="padding:8px 10px;border-bottom:1px solid #EFECE6;font-size:13px;color:#1F3852">${esc(s.subject)} — ${esc(s.chapterLabel)}</td>
               <td style="padding:8px 10px;border-bottom:1px solid #EFECE6;font-size:12px;color:#64748B;text-align:center">${esc(s.sessionLabel || '')}</td>
@@ -249,7 +344,13 @@ export async function buildAndSendDailyParentReport(params: {
             </tr>`
           })
           .join('')
-      : `<tr><td colspan="3" style="padding:10px;font-size:13px;color:#64748B">No scheduled weekday Crash Course classes on ${esc(readableDate)}.</td></tr>`
+      : isAssessmentDay
+        ? `<tr>
+            <td style="padding:8px 10px;font-size:13px;color:#1F3852">${esc(daySchedule?.type === 'mock' ? (daySchedule.mockScope || 'Full-syllabus Mock Exam') : 'Sunday Weekly Combined Practice Test')}</td>
+            <td style="padding:8px 10px;font-size:12px;color:#64748B;text-align:center">${daySchedule?.type === 'mock' ? '180 min' : 'Weekly test'}</td>
+            <td style="padding:8px 10px;font-size:12px;font-weight:600;color:${assessmentDoneToday ? '#15803D' : isPreview ? '#475569' : '#B91C1C'};text-align:right">${assessmentDoneToday ? 'Done' : isPreview ? 'Pending' : 'Not Done'}</td>
+          </tr>`
+        : `<tr><td colspan="3" style="padding:10px;font-size:13px;color:#64748B">${esc(scheduleTaskDetail)} on ${esc(readableDate)}.</td></tr>`
 
   const remarksHtml =
     logs.filter((l: any) => l.tutor_remark).length > 0
@@ -338,15 +439,23 @@ export async function buildAndSendDailyParentReport(params: {
   const digestBodyHtml = [
     renderAnaxlyKpiStrip([
       {
-        label: 'Focus Points',
-        value: String(Number(profile.focus_points ?? 100)),
-        hint: `${netFocusDelta >= 0 ? `+${netFocusDelta}` : netFocusDelta} today`,
-        tone: netFocusDelta >= 0 ? 'sage' : 'crimson',
+        label: 'Classes Today',
+        value: scheduledClassesCount > 0 ? `${classesTakenToday}/${scheduledClassesCount}` : String(classesTakenToday),
+        hint: `${totalClassesTaken} total taken`,
+        tone: classesTakenToday > 0 ? 'sage' : scheduledClassesCount > 0 && !isPreview ? 'crimson' : 'neutral',
       },
       {
-        label: 'Tutor Rating',
-        value: profile.avg_tutor_rating != null ? `${Number(profile.avg_tutor_rating).toFixed(1)}/10` : '—',
-        hint: 'Rolling average',
+        label: 'Schedule Tasks',
+        value: scheduleTaskLabel,
+        hint:
+          scheduleCompletionPct != null
+            ? `${scheduleCompletionPct}% complete`
+            : isAssessmentDay
+              ? daySchedule?.type === 'mock'
+                ? 'Mock exam day'
+                : 'Weekly test day'
+              : 'Flex day',
+        tone: scheduleTaskTone,
       },
       {
         label: 'Study Time',
@@ -354,9 +463,54 @@ export async function buildAndSendDailyParentReport(params: {
         hint: `${Number(profile.current_streak || 0)}d streak`,
       },
       {
-        label: 'Tokens Used',
-        value: String(tokensUsedToday),
-        hint: 'Study tools',
+        label: 'Focus Points',
+        value: String(Number(profile.focus_points ?? 100)),
+        hint: `${netFocusDelta >= 0 ? `+${netFocusDelta}` : netFocusDelta} today`,
+        tone: netFocusDelta >= 0 ? 'sage' : 'crimson',
+      },
+    ]),
+    renderAnaxlySectionHeading('Daily progress snapshot'),
+    renderAnaxlyDetailTable([
+      {
+        label: 'Classes taken today',
+        value: `${classesTakenToday} ${classesTakenToday === 1 ? 'class' : 'classes'} (${totalMinutesToday} min)`,
+        tone: classesTakenToday > 0 ? 'sage' : 'neutral',
+      },
+      {
+        label: 'Total classes taken overall',
+        value: `${totalClassesTaken} ${totalClassesTaken === 1 ? 'class' : 'classes'}`,
+      },
+      {
+        label: "Today's schedule status",
+        value: scheduleTaskDetail,
+        tone: scheduleTaskTone,
+      },
+      {
+        label: 'Chapters completed overall',
+        value:
+          conceptsTotalToday > 0
+            ? `${totalModulesCompleted} chapters (${conceptsMasteredToday}/${conceptsTotalToday} concepts today)`
+            : `${totalModulesCompleted} ${totalModulesCompleted === 1 ? 'chapter' : 'chapters'}`,
+      },
+      {
+        label: 'Practice & quizzes done today',
+        value:
+          practiceQuizzesDoneToday > 0
+            ? `${practiceQuizzesDoneToday} completed${avgScoreToday != null ? ` (avg ${avgScoreToday}%)` : ''}`
+            : 'None today',
+        tone: avgScoreToday != null && avgScoreToday >= 70 ? 'sage' : avgScoreToday != null && avgScoreToday < 50 ? 'amber' : 'neutral',
+      },
+      {
+        label: 'Tutor rating (rolling avg)',
+        value: profile.avg_tutor_rating != null ? `${Number(profile.avg_tutor_rating).toFixed(1)}/10` : 'No rating yet',
+      },
+      {
+        label: 'Study tokens used today',
+        value: `${tokensUsedToday} ${tokensUsedToday === 1 ? 'token' : 'tokens'}`,
+      },
+      {
+        label: 'Active study streak',
+        value: `${Number(profile.current_streak || 0)} ${Number(profile.current_streak || 0) === 1 ? 'day' : 'days'}`,
       },
     ]),
     renderAnaxlySectionHeading('Schedule adherence'),
@@ -372,7 +526,7 @@ export async function buildAndSendDailyParentReport(params: {
 
   const html = renderAnaxlyEmailShell({
     subjectTitle: `${studentFirst}’s Study Summary — ${readableDate}`,
-    preheader: `${studentFirst} (${Number(profile.focus_points ?? 100)} Focus Pts): ${dailySummaryVerdict.headline}`,
+    preheader: `${classesTakenToday} ${classesTakenToday === 1 ? 'class' : 'classes'} today (${totalClassesTaken} total) · Schedule: ${scheduleTaskLabel} · Focus Pts: ${Number(profile.focus_points ?? 100)}.`,
     categoryLabel: isPreview ? 'Daily 8:00 PM IST Digest · Preview' : 'Daily 8:00 PM IST Digest',
     statusBadge: { label: dailySummaryVerdict.badge, tone: verdictTone },
     titleHtml: `${esc(studentFirst)}’s daily study report`,
@@ -385,7 +539,7 @@ export async function buildAndSendDailyParentReport(params: {
   })
 
   const subjectPrefix = isPreview ? '[Preview] ' : ''
-  const subject = `${subjectPrefix}Anaxly Daily Report: ${studentFirst} (${Number(profile.focus_points ?? 100)} Focus Pts · ${readableDate})`
+  const subject = `${subjectPrefix}Anaxly Daily Report: ${studentFirst} (${classesTakenToday} ${classesTakenToday === 1 ? 'class' : 'classes'} · ${scheduleTaskLabel} · ${readableDate})`
 
   const sent = await sendEmail({
     to: profile.parent_email,
@@ -401,6 +555,17 @@ export async function buildAndSendDailyParentReport(params: {
     totalMinutesToday,
     tokensUsedToday,
     avgTutorRating: profile.avg_tutor_rating,
+    classesTakenToday,
+    totalClassesTaken,
+    scheduledClassesCount,
+    scheduledClassesDone,
+    scheduledClassesMissed,
+    scheduleTaskLabel,
+    practiceQuizzesDoneToday,
+    avgScoreToday,
+    totalModulesCompleted,
+    conceptsMasteredToday,
+    conceptsTotalToday,
     badge: dailySummaryVerdict.badge,
   }
 
