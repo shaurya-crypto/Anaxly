@@ -529,10 +529,10 @@ html {
 }
 
 
-/* Handwritten Excalifont subsets served via Cloudflare R2 CDN for DOM chalk overlays & subtitles */
+/* Handwritten Excalifont subsets served same-origin (64 KB total) to avoid CDN font CORS mismatch */
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -540,7 +540,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -548,7 +548,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -556,7 +556,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -564,7 +564,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -572,7 +572,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -580,7 +580,7 @@ html {
 }
 @font-face {
   font-family: 'Excalifont';
-  src: url('https://cdn.anaxly.in/excalidraw-assets/fonts/Excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2') format('woff2');
+  src: url('/chalk-fonts/fonts/Excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

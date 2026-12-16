@@ -1,7 +1,24 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-const PUBLIC_PATHS = new Set(['/', '/privacy', '/terms'])
+const PUBLIC_EXACT_PATHS = new Set([
+  '/',
+  '/pricing',
+  '/privacy',
+  '/terms',
+  '/refund',
+  '/cookies',
+  '/about',
+  '/careers',
+  '/how-it-works',
+  '/join',
+])
+const PUBLIC_PREFIX_PATHS = ['/crash-course', '/cbse-board-exam']
+
+function isPublicMarketingPath(pathname: string): boolean {
+  if (PUBLIC_EXACT_PATHS.has(pathname)) return true
+  return PUBLIC_PREFIX_PATHS.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+}
 // Remembers "this user finished onboarding" so the profile lookup doesn't run on
 // every request. Value is the user id, so it never applies to a different account.
 const ONBOARDED_COOKIE = 'anx_onboarded'
@@ -81,7 +98,7 @@ export async function updateSession(request: NextRequest) {
 
   // 2b. Public marketing pages never redirect based on auth state, so skip the
   // Supabase round trips entirely (except `/` on app.anaxly.in, which routes to login/dashboard).
-  if (PUBLIC_PATHS.has(pathname) && !(isAppHost && pathname === '/')) {
+  if (isPublicMarketingPath(pathname) && !(isAppHost && pathname === '/')) {
     return supabaseResponse
   }
 

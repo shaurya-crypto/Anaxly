@@ -20,6 +20,7 @@ import {
   NotebookPen,
   ClipboardCheck,
   CheckCircle2,
+  LineChart,
 } from 'lucide-react'
 
 export interface ClassroomControlBarProps {
@@ -44,6 +45,8 @@ export interface ClassroomControlBarProps {
   onOpenNotes?: () => void
   onOpenQuiz: () => void
   onMarkComplete?: () => void
+  isGraphOpen?: boolean
+  onToggleGraph?: () => void
   elapsed: string
   title: string
 }
@@ -113,6 +116,8 @@ export function ClassroomControlBar(props: ClassroomControlBarProps) {
     onOpenNotes,
     onOpenQuiz,
     onMarkComplete,
+    isGraphOpen = false,
+    onToggleGraph,
     elapsed,
     title,
   } = props
@@ -261,6 +266,7 @@ export function ClassroomControlBar(props: ClassroomControlBarProps) {
               {menuItem('Understood · next concept', CheckCircle2, onNextConcept, true)}
               {menuItem('Concepts', Layers, () => onTogglePanel('concepts'), true)}
               {menuItem('Chat with tutor', MessageSquare, () => onTogglePanel('chat'), true)}
+              {onToggleGraph && menuItem(isGraphOpen ? 'Close graph' : 'Open graph', LineChart, onToggleGraph)}
               {onOpenNotes && menuItem('Chapter notes', NotebookPen, onOpenNotes)}
               {menuItem('Take mastery quiz', ClipboardCheck, onOpenQuiz)}
               {onMarkComplete && menuItem('Mark chapter complete', CheckCircle2, onMarkComplete)}

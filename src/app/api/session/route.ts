@@ -19,7 +19,7 @@ export async function GET(req: Request) {
     const ipBlocked = await enforceApiRateLimit({
       req,
       routeKey: 'live_session_ip',
-      ipLimit: 20,
+      ipLimit: 40,
       windowSeconds: 60,
       errorMessage: 'Too many live session requests from this network. Please wait a moment.',
     })
@@ -39,12 +39,12 @@ export async function GET(req: Request) {
       )
     }
 
-    // 3. Per-student persistent burst rate limiter
+    // 3. Per-student persistent burst rate limiter (allows pause/resume & mobile network drops cleanly)
     const userBlocked = await enforceApiRateLimit({
       req,
       routeKey: 'live_session_user',
       userId: user.id,
-      userLimit: 4,
+      userLimit: 12,
       windowSeconds: 60,
       errorMessage: 'Session start rate limit exceeded. Please wait a minute before reconnecting.',
     })

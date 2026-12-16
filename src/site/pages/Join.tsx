@@ -71,7 +71,7 @@ export default function Join() {
   const chosen = crash
     ? { name: crash.name, monthly: 0, annual: 0 }
     : PLANS.find((p) => p.id === plan)!
-  const changeTo = crash ? '/crash-course' : '/reserve'
+  const changeTo = crash ? '/crash-course' : '/pricing'
   const isTokenPack = Boolean(tokenPack)
   const isPaidPlan = plan !== 'free' && !isTokenPack
   const basePaise = isTokenPack
@@ -485,7 +485,7 @@ export default function Join() {
                       : crash ? `${formatInr(basePaise)} one-time for 60 days`
                       : plan === 'free' ? '50 starter tokens (one time)'
                       : `₹${(cycle === 'annual' ? chosen.annual : chosen.monthly).toLocaleString('en-IN')}/mo (${cycle === 'annual' ? `${formatInr(basePaise)}/yr` : 'billed monthly'})`}
-                    {!isTokenPack && <> <Link className="plain-link" to="/reserve">Change plan</Link></>}
+                    {!isTokenPack && <> <Link className="plain-link" to={changeTo}>Change plan</Link></>}
                   </p>
                 </div>
 

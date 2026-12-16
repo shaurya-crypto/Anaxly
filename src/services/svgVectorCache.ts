@@ -99,6 +99,20 @@ export function buildCanonicalHash(input: SvgSituationInput): string {
 }
 
 /**
+ * Concept/module-agnostic hash over normalized class, subject, title, and visual content
+ * so identical diagrams hit cache even when triggered across different crash course capsules or rephrased questions.
+ */
+export function buildCoreSituationHash(input: SvgSituationInput): string {
+  const payload = [
+    normText(normalizeClassLevel(input.classLevel)),
+    normText(normalizeSubject(input.subject)),
+    normText(input.title),
+    normText(input.whatIsShown),
+  ].join('||')
+  return crypto.createHash('sha256').update(payload).digest('hex')
+}
+
+/**
  * Extracts normalized numeric magnitudes and exclusive qualitative situation qualifiers
  * so semantically close paraphrases never collide when exact numbers or optical/scenario positions differ.
  */
@@ -273,7 +287,6 @@ export function buildEmbeddingDocument(input: SvgSituationInput): string {
   const parts = [
     `Class: ${cls}`,
     `Subject: ${subj}`,
-    input.moduleName ? `Module: ${input.moduleName}` : '',
     input.topic ? `Topic: ${input.topic}` : '',
     input.conceptName ? `Concept: ${input.conceptName}` : '',
     `Diagram Title: ${input.title}`,
@@ -312,18 +325,22 @@ export async function findMatchingSvgInVectorDb(
   client?: SupabaseClient
 ): Promise<SvgVectorMatchResult> {
   const canonicalHash = buildCanonicalHash(input)
+  const coreHash = buildCoreSituationHash(input)
+  const candidateHashes = Array.from(new Set([canonicalHash, coreHash]))
   const situationText = [input.title, input.whatIsShown, input.triggerQuestion || ''].join(' ')
   const queryTokens = extractSituationTokens(situationText)
   const supabase = client || createAdminClient()
 
-  // Gate 1: Exact canonical hash lookup
+  // Gate 1: Exact canonical / core situation hash lookup
   try {
     const { data: exactRow } = await supabase
       .from('svg_diagrams')
       .select(
         'id, module_id, module_name, class_level, subject, topic, concept_name, concept_index, diagram_title, what_is_shown, trigger_question, what_to_explain, numeric_tokens, canonical_hash, svg_markup, model_used, hit_count'
       )
-      .eq('canonical_hash', canonicalHash)
+      .in('canonical_hash', candidateHashes)
+      .order('hit_count', { ascending: false })
+      .limit(1)
       .maybeSingle()
 
     if (exactRow && exactRow.svg_markup && areSituationTokensCompatible(queryTokens, exactRow.numeric_tokens)) {

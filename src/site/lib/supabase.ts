@@ -201,7 +201,7 @@ export function getPublicSiteOrigin(
   if (loc && loc.hostname !== 'localhost' && loc.hostname !== '127.0.0.1') {
     return loc.origin.replace(/\/+$/, '')
   }
-  return 'https://www.anaxly.in'
+  return 'https://anaxly.in'
 }
 
 // Referral helpers live in ./referral so pages can use them without loading the Supabase client.

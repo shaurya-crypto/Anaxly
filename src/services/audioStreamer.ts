@@ -159,8 +159,8 @@ export class AudioStreamer {
     }
     const rms = Math.sqrt(sum / inputData.length);
     const now = Date.now();
-    const SILENCE_TAIL_MS = 950;
-    const SPEECH_HANGOVER_MS = 900;
+    const SILENCE_TAIL_MS = 650;
+    const SPEECH_HANGOVER_MS = 320;
 
     let allowUpstreamAudio = false;
     let emitDigitalSilence = false;

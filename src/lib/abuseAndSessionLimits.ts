@@ -365,7 +365,7 @@ export async function evaluateLiveClassLimits(opts: {
     if (opts.isReconnect) {
       const reconnWindow = await checkDistributedRateLimit({
         key: `live_reconn_30m:${opts.userId}`,
-        maxRequests: 4,
+        maxRequests: 15,
         windowSeconds: 30 * 60,
       })
       if (reconnWindow.success) {
@@ -419,7 +419,7 @@ export async function evaluateLiveClassLimits(opts: {
         abuseStrikes: abuse.strikes,
       }
     }
-  } else if (dailySessionsUsed >= dailySessionsLimit) {
+  } else if (!opts.isReconnect && dailySessionsUsed >= dailySessionsLimit) {
     return {
       allowed: false,
       reason: 'daily_class_limit_reached',

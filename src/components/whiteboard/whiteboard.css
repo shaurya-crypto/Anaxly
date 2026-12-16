@@ -56,14 +56,13 @@
   filter: contrast(1.1) drop-shadow(0.45px 0.35px 0px rgba(34, 34, 31, 0.38));
 }
 
-/* Bold dry-chalk writing overlay calibrated to match committed Excalidraw canvas weight */
+/* Live chalk typing overlay calibrated 1:1 with committed Excalidraw canvas typography */
 .chalk-live-overlay {
-  font-weight: 600;
-  letter-spacing: 0.008em;
-  -webkit-text-stroke: 0.25px currentColor;
-  text-shadow:
-    0 0 1px rgba(46, 48, 45, 0.2),
-    0.45px 0.35px 0 rgba(34, 34, 31, 0.24);
+  font-family: 'Excalifont', 'Xiaolai', 'Segoe UI Emoji', sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+  filter: contrast(1.1) drop-shadow(0.45px 0.35px 0px rgba(34, 34, 31, 0.38));
   will-change: contents, transform;
 }
 

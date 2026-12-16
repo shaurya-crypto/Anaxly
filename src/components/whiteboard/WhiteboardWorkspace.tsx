@@ -56,6 +56,7 @@ export interface WhiteboardWorkspaceProps {
   onStepChange?: (stepIndex: number, step: LessonStep) => void
   onSaveProgress?: (stepIndex: number, completedStepIds: string[]) => void
   latestTranscript?: string
+  latestTranscriptSender?: 'user' | 'teacher'
   isTeacherSpeaking?: boolean
   isListening?: boolean
   onSubmitStudentAnswer?: (answer: string) => void
@@ -103,6 +104,7 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
       onStepChange,
       onSaveProgress,
       latestTranscript = '',
+      latestTranscriptSender = 'teacher',
       isTeacherSpeaking = false,
       isListening = true,
       onSubmitStudentAnswer,
@@ -231,9 +233,10 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
             onPagesStateChange={onPagesStateChange}
           />
 
-          {/* Live Word-by-Word Chalk Subtitle Streamer with Smooth Fade-out */}
+          {/* YouTube-style Live Closed Captions (CC) Bar */}
           <LiveChalkSubtitleStreamer
             latestTranscript={latestTranscript}
+            latestTranscriptSender={latestTranscriptSender}
             isTeacherSpeaking={isTeacherSpeaking}
             activeHighlight={activeHighlight}
             captionsOn={captionsOn}
@@ -303,9 +306,9 @@ export const WhiteboardWorkspace = forwardRef<GreenChalkboardRef, WhiteboardWork
           )}
         </div>
 
-        {/* MODE A: Docked Side-Panel Inside the Chalkboard (Right 45% of workspace) */}
+        {/* MODE A: Docked Side-Panel Inside the Chalkboard (Right 45% of workspace, fullscreen overlay on narrow phones) */}
         {hasDockedGraph && activeGraph && isValidGraphPayload(activeGraph) && (
-          <div className="relative w-full sm:w-[460px] md:w-[480px] lg:w-[520px] h-full shrink-0 rounded-2xl border border-[#E2E6EA] bg-[#FFFFFF] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-right duration-300">
+          <div className="max-sm:absolute max-sm:inset-2 max-sm:w-auto max-sm:h-auto max-sm:z-40 sm:relative sm:w-[460px] md:w-[480px] lg:w-[520px] h-full shrink-0 rounded-2xl border border-[#E2E6EA] bg-[#FFFFFF] shadow-sm overflow-hidden flex flex-col z-20 animate-in slide-in-from-right duration-300">
             <MafsGraphCanvas
               {...activeGraph}
               displayMode="docked"

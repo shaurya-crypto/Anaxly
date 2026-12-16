@@ -95,28 +95,28 @@ export function ClosingSection() {
               <RevealItem className="w-full sm:w-auto">
                 <div className="mt-11 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                   {authUserId ? (
-                    <Link
+                    <a
                       href={toAppUrl(`/dashboard/${authUserId}`)}
                       className="btn-aristotle-primary group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-mono text-sm uppercase tracking-wider text-white"
                     >
                       <span>Continue to Dashboard</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </Link>
+                    </a>
                   ) : (
                     <>
-                      <Link
+                      <a
                         href={toAppUrl('/onboarding')}
                         className="btn-aristotle-primary group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 font-mono text-sm uppercase tracking-wider text-white"
                       >
                         <span>Begin Free Session</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                      </Link>
-                      <Link
+                      </a>
+                      <a
                         href={toAppUrl('/login')}
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-coral-border bg-surface-white/80 backdrop-blur-xs px-7 py-4 font-mono text-sm tracking-wider text-coral-primary transition-all duration-300 hover:bg-coral-soft hover:border-coral-primary"
                       >
                         <span>Existing student sign in</span>
-                      </Link>
+                      </a>
                     </>
                   )}
                 </div>

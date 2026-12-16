@@ -1,240 +1,290 @@
 import React from 'react'
 import Link from 'next/link'
-import type { Metadata } from 'next'
-import { BookOpen, ArrowLeft, Lock, Mail, CheckCircle2 } from 'lucide-react'
-import { LandingFooter } from '@/components/landing/LandingFooter'
-import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
+import { SiteShell } from '@/site/SiteShell'
+import { metaFor } from '@/site/meta'
+import { JsonLd } from '@/site/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Anaxly',
-  description: 'Privacy Policy and data protection standards for the Anaxly Socratic learning platform.',
-}
+export const metadata = metaFor('/privacy')
+
+const COLLECT_ROWS = [
+  ['Email address; OTP (6-digit) verification status and time', 'Waitlist, sign-up, crash course and login', 'To verify ownership, reserve your seat, give access, and send service emails'],
+  ['Student name, class (9–12), school board', 'Sign-up or onboarding', 'To set the right syllabus and level'],
+  ['Consent record (through email verification)', 'Consent step', 'To obtain and prove parental consent'],
+  ['Plan, billing cycle, referral code, and the one referral or discount code used', 'Checkout', 'To activate your plan and apply our one-code-one-use rule'],
+  ['Razorpay order ID, payment ID, amount, validity dates', 'Payment', 'To confirm payment, issue receipts and keep records. We never see or store card numbers, CVV or UPI PIN'],
+  ['Token and plan records', 'Using the service', 'To track what you have bought or been given'],
+  ['Voice and text during lessons', 'Live tutoring', 'To let the tutor hear and reply to the student. Raw audio is not stored. If we need to send updates to parents, we store only a transcript or summary of the class'],
+  ['Chalkboard notes and drawings, textbook progress, quiz and mock-exam answers', 'During and after lessons', 'To teach, mark, and build revision notes'],
+  ['Photos of notebook work (optional)', 'When the student uses the camera check', 'To check working step by step'],
+  ['Learning progress: topics covered, strong and weak concepts, scores', 'During lessons', 'To make the next lesson fit the student. Used only inside Anaxly'],
+  ['Parent email for weekly progress summary (optional)', 'If you switch it on', 'To send the parent a summary of the child’s progress'],
+  ['Device type, browser, IP address, error logs', 'Automatically', 'To keep the service secure, fix faults, and prevent misuse'],
+  ['Messages you send us', 'Support and complaints', 'To reply and resolve your request'],
+] as const
+
+const PROVIDERS = [
+  ['Supabase (database, login, server functions)', 'Stores waitlist, OTPs, payment orders, learning progress; access limited by row-level security'],
+  ['Google Gemini API (paid service)', 'Produces tutor responses and checks homework. Google states that for paid services it does not use prompts or responses to improve its products. It logs them for a limited time to detect misuse, and may store them in any country where it has facilities'],
+  ['Razorpay', 'Processes UPI, card and net-banking payments'],
+  ['Brevo', 'Sends OTP emails, receipts and access emails'],
+  ['Vercel', 'Hosts the website and app, and provides cookieless Web Analytics'],
+] as const
+
+const STORAGE_ROWS = [
+  ['Supabase Auth cookies / storage', 'Keeps you signed in securely', 'Essential, first-party'],
+  ['sessionStorage item “anaxly_ref”', 'Remembers a referral code while you browse plans on the waitlist', 'Essential, cleared when you close the tab'],
+  ['Razorpay checkout cookies', 'Security and fraud prevention when the payment window opens', 'Essential, set by Razorpay'],
+  ['Vercel Web Analytics', 'Counts page views and speed. Vercel says it uses no cookies and identifies visitors by a hash that resets daily', 'Aggregated, cookieless'],
+  ['Analytics cookies (_clck, _clsk)', 'Understand how adults use our public pages', 'Optional, consent-based'],
+] as const
+
+const RETENTION_ROWS = [
+  ['Unpaid waitlist entries', 'Until you ask us to remove them'],
+  ['Account, lesson and learning data', 'While the account is active, and for 45 days after it ends. Then we delete or anonymise it'],
+  ['Voice audio and notebook images', 'Raw audio is not stored. Notebook images are kept while the account is active, then deleted. Transcripts and notes stay in the account until deleted'],
+  ['Payment and billing records', '8 years, as required by tax and accounting law'],
+  ['Security and access logs, and related data', 'At least one year, as the DPDP Rules require, then deleted'],
+  ['Parental consent records', 'While the account exists, plus 6 months'],
+] as const
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#2D2A26] flex flex-col font-sans selection:bg-[#EAE4D9]">
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 w-full border-b border-[#E8E4DC] bg-[#FAF8F4]/80 backdrop-blur-md">
-        <div className="mx-auto max-w-5xl px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
-            <AnaxlyLogoMark className="h-8 w-8 shrink-0" />
-            <span className="font-serif text-xl font-bold tracking-tight text-[#1B3B2B]">
-              Anaxly
-            </span>
-          </Link>
+    <SiteShell>
+      <JsonLd path="/privacy" />
+      <article className="legal">
+        <p className="eyebrow">Data Protection &amp; Storage Notice</p>
+        <h1>Anaxly Privacy Policy (including Cookie &amp; Storage Notice)</h1>
+        <p className="legal-updated">
+          Last updated: 16 December 2026 · Effective from: 16 December 2026
+          <br />
+          Applies to: anaxly.in, app.anaxly.in, our waitlist, crash course and checkout, and the Anaxly AI tutor
+        </p>
 
-          <div className="flex items-center gap-4 text-xs">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-[#555852] hover:text-[#1B3B2B] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Home</span>
-            </Link>
-            <Link
-              href="/login"
-              className="px-3.5 py-1.5 rounded-full bg-[#1B3B2B] text-white font-medium hover:bg-[#142D21] transition-colors"
-            >
-              Sign In
-            </Link>
-          </div>
+        <h2>1. Who we are</h2>
+        <p>
+          Anaxly is a personal AI tutor for school students in Classes 9–12. It is operated by{' '}
+          <strong>Bajrang Saran, sole proprietor, trading as Anaxly, India</strong> (&ldquo;Anaxly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;).
+          Anaxly is not a registered company or firm. When we register, we will email you and update this policy.
+        </p>
+        <p>
+          This policy covers anaxly.in, app.anaxly.in, our waitlist, crash course and checkout, and the Anaxly tutor (lessons,
+          notes, tests and related features). It explains what personal data we collect, why, who handles it, how long we keep
+          it, and your choices. It also serves as our cookie and storage notice (Section 7).
+        </p>
+
+        <h2>2. Our promises</h2>
+        <ul>
+          <li><strong>We use student data only to teach.</strong> That includes lessons, voice, notes, progress and learning behaviour inside the tutor. We use it only to teach that student better.</li>
+          <li><strong>We do not use student data for marketing,</strong> advertising profiles, or sale. We will not use a student&rsquo;s name, photo, voice, work or results in promotion without separate written consent, asked for only after the result.</li>
+          <li><strong>We do not use student data to train or improve any AI model,</strong> ours or anyone else&rsquo;s. We use it only to teach that student better.</li>
+          <li><strong>We never sell personal data</strong> and never show third-party advertisements.</li>
+          <li><strong>We do not track students</strong> across other websites or apps.</li>
+          <li><strong>We follow Indian law,</strong> including the Information Technology Act, 2000 and its SPDI Rules, 2011, and we build Anaxly to follow the Digital Personal Data Protection Act, 2023 and its Rules, 2025 as they come into force.</li>
+        </ul>
+
+        <h2>3. Students, parents and consent</h2>
+        <p>Indian law treats anyone under 18 as a child.</p>
+        <ul>
+          <li>A parent or legal guardian must give consent before a student under 18 uses Anaxly. We prefer that the parent or guardian creates and pays for the account, and the student uses it under that account.</li>
+          <li>We confirm that the person giving consent is the parent or guardian by a code sent to the parent&rsquo;s verified email. We keep a record of who consented, when and to what, through the record of their email and payment method.</li>
+          <li>Consent is always given by a clear action. We never use pre-ticked boxes.</li>
+          <li>A parent or guardian can view, correct or delete the child&rsquo;s data, or withdraw consent, at any time (Section 11).</li>
+          <li>Students aged 18 or over give their own consent.</li>
+        </ul>
+
+        <h2>4. What we collect, and why</h2>
+        <div className="legal-table-wrap">
+          <table className="legal-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>When</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COLLECT_ROWS.map(([data, when, why]) => (
+                <tr key={data}>
+                  <td><strong>{data}</strong></td>
+                  <td>{when}</td>
+                  <td>{why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </header>
+        <p>
+          We do not collect precise location or contacts. We collect photos only when a student chooses to upload a photo of a
+          question they want to ask, or of their written solution. We ask you not to type or upload any sensitive details
+          (such as home address, health information or other people&rsquo;s personal details) into lessons. You may choose not to give
+          some information, but then some features may not work.
+        </p>
 
-      {/* Main Content Container */}
-      <main className="flex-1 mx-auto max-w-4xl px-6 py-12 md:py-16">
-        <div className="space-y-4 border-b border-[#E8E4DC] pb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3EE] text-[#1B3B2B] text-xs font-mono font-medium border border-[#D1E3D8]">
-            <Lock className="w-3.5 h-3.5" />
-            <span>Student Data Protection &amp; Privacy</span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#1B3B2B] tracking-tight">
-            Privacy Policy
-          </h1>
-          <p className="text-sm font-mono text-[#78716C]">
-            Last Updated &amp; Effective Date: October 29, 2026
+        <h2>5. How we use data, and what we never do</h2>
+        <p>We use personal data to:</p>
+        <ul>
+          <li>1. teach, answer doubts, mark practice, and create notes and revision material;</li>
+          <li>2. remember what a student finds easy or hard, so each lesson builds on the last (inside Anaxly only);</li>
+          <li>3. verify accounts, process payments, apply discounts, and send receipts and service messages;</li>
+          <li>4. keep Anaxly secure, fix errors, and prevent fraud or misuse;</li>
+          <li>5. answer questions, requests and complaints; and</li>
+          <li>6. meet legal and tax obligations.</li>
+        </ul>
+        <p>
+          We do <strong>not</strong> use it for marketing, advertising, sale, or training AI models. We do not use a child&rsquo;s
+          data to monitor the child for anything other than teaching them. We do not allow our providers to use student data for
+          their own advertising or to train their models.
+        </p>
+
+        <h2>6. AI and the companies that help us</h2>
+        <p>
+          Lessons are delivered with AI. To make this work, a student&rsquo;s questions, answers, voice and optional notebook images
+          are sent to the providers below. They process data only for us and under confidentiality and security obligations.
+        </p>
+        <div className="legal-table-wrap">
+          <table className="legal-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>What it does for us</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PROVIDERS.map(([provider, what]) => (
+                <tr key={provider}>
+                  <td><strong>{provider}</strong></td>
+                  <td>{what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          AI can make mistakes. Please check important answers with your teacher or textbook. We may also share data when the
+          law, a court or a government authority requires it. If Anaxly is ever transferred to another owner or company, your data
+          may go with it, and the new owner must honour this policy.
+        </p>
+        <p>
+          <strong>Voice and camera.</strong> The tutor listens only during a lesson that the student starts. Camera access is used
+          only when the student chooses the notebook check. Students and parents can turn off microphone or camera access in their
+          device settings at any time, though some features will then not work.
+        </p>
+
+        <h2 id="cookies">7. Cookies and browser storage</h2>
+        <p>
+          We keep browser storage minimal. We do not use third-party advertising cookies or cross-site behavioural tracking. Full
+          details are also available on our dedicated <Link href="/cookies">Cookie Notice</Link> page.
+        </p>
+        <div className="legal-table-wrap">
+          <table className="legal-table">
+            <thead>
+              <tr>
+                <th>What</th>
+                <th>Purpose</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STORAGE_ROWS.map(([what, purpose, type]) => (
+                <tr key={what}>
+                  <td><strong>{what}</strong></td>
+                  <td>{purpose}</td>
+                  <td>{type}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          You can clear or block cookies and site storage in your browser settings. If you block essential storage or Razorpay
+          cookies, login or checkout may not work.
+        </p>
+
+        <h2>8. How long we keep data</h2>
+        <div className="legal-table-wrap">
+          <table className="legal-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>How long</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RETENTION_ROWS.map(([data, howLong]) => (
+                <tr key={data}>
+                  <td><strong>{data}</strong></td>
+                  <td>{howLong}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          When you or your parent asks us to delete data, we remove your profile and learning content from active use within 7
+          business days. We must still keep certain records and logs that the law requires, for the periods above, and then
+          delete them.
+        </p>
+
+        <h2>9. Security and data breaches</h2>
+        <p>
+          We use reasonable safeguards: encrypted connections, access controls, row-level database security, limited staff access,
+          logs, backups, and providers that follow recognised security standards. No online service is completely secure. If a
+          breach affects your data, we will tell you without delay, with what happened, the likely effect, what we are doing,
+          and what you can do. We will also report it to the Data Protection Board of India within the time the law requires.
+        </p>
+
+        <h2>10. Where data is stored</h2>
+        <p>
+          Some providers may store or process data outside India. We use only providers bound by confidentiality and security
+          duties, and we follow any limits that Indian law sets on transfers.
+        </p>
+
+        <h2>11. Your rights and how to use them</h2>
+        <p>You, or a parent or guardian for a student under 18, can:</p>
+        <ul>
+          <li>ask what personal data we hold, how we use it, and who we have shared it with;</li>
+          <li>ask us to correct, complete or update it;</li>
+          <li>ask us to delete it;</li>
+          <li>withdraw consent at any time, as easily as it was given, by emailing <a href="mailto:support@anaxly.in">support@anaxly.in</a>. Withdrawing may stop some features;</li>
+          <li>nominate someone to exercise your rights if you die or cannot act; and</li>
+          <li>make a complaint (Section 12).</li>
+        </ul>
+        <p>
+          Send requests from the email address on the account, and tell us the email or student name so we can find the account.
+          We may ask for proof of identity, and for students under 18, proof that you are the parent or guardian. We act on
+          requests within 7 business days where we can, and always within one month.
+        </p>
+
+        <h2>12. Grievance Officer and complaints</h2>
+        <div className="legal-box">
+          <h3>Bajrang Saran (Grievance Officer)</h3>
+          <p>
+            Email: <a href="mailto:support@anaxly.in">support@anaxly.in</a>
+          </p>
+          <p>
+            You can also contact us with any question about how we process your data at the email above. We acknowledge every
+            complaint within 48 hours and resolve it within one month. If you are not satisfied, you may complain to the Data
+            Protection Board of India after trying us first, or approach a consumer commission.
+          </p>
+          <p>
+            This notice is in English. On request, we will provide it in Hindi or another language listed in the Eighth Schedule to
+            the Constitution.
           </p>
         </div>
 
-        <div className="mt-10 space-y-10 text-sm leading-relaxed text-[#4A4742]">
-          {/* Section 1 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              1. Our Privacy Commitment
-            </h2>
-            <p>
-              At <strong>Anaxly</strong>, we believe educational technology must protect students first.
-              This Privacy Policy explains how we collect, process, and safeguard information when you use our
-              Socratic learning platform.
-            </p>
-            <p>
-              We adhere strictly to the <strong>Digital Personal Data Protection (DPDP) Act</strong>, the <strong>Children&apos;s Online Privacy Protection Act (COPPA)</strong>,
-              and global best practices. We strictly <strong>never sell student data, never display third-party advertisements, and never use student personal information for commercial marketing.</strong>
-            </p>
-          </section>
+        <h2>13. Changes to this policy</h2>
+        <p>
+          We will post any new version here with a new date. Earlier versions are available on request. For important changes,
+          including when Anaxly becomes a registered company, we will email the account holder, and we will ask for fresh consent
+          where the law requires it.
+        </p>
 
-          {/* Section 2 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              2. Information We Collect
-            </h2>
-            <p>We collect only the minimum information necessary to personalize Socratic tutoring sessions:</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E4DC] space-y-2">
-                <h3 className="font-serif font-bold text-sm text-[#1B3B2B]">A. Account &amp; Google OAuth Data</h3>
-                <p className="text-xs text-[#57534E] leading-relaxed">
-                  When you sign in via Google OAuth, we receive your name, verified email address, and profile picture avatar.
-                  This data is used solely to authenticate your session and personalize your student identity dossier.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E4DC] space-y-2">
-                <h3 className="font-serif font-bold text-sm text-[#1B3B2B]">B. Academic Dossier</h3>
-                <p className="text-xs text-[#57534E] leading-relaxed">
-                  During onboarding, you specify your academic class (Classes 6–12), curriculum board (CBSE, ICSE, IB),
-                  learning pace, and subject strengths/weaknesses. This context guides the AI tutor&apos;s Socratic cadence.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E4DC] space-y-2">
-                <h3 className="font-serif font-bold text-sm text-[#1B3B2B]">C. Real-Time Classroom Audio &amp; Text</h3>
-                <p className="text-xs text-[#57534E] leading-relaxed">
-                  When you speak or type in the classroom, your input is streamed in real-time to Google Gemini Live API.
-                  Audio streams are processed ephemerally to drive the conversation and are not retained as permanent biometric voiceprints.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white border border-[#E8E4DC] space-y-2">
-                <h3 className="font-serif font-bold text-sm text-[#1B3B2B]">D. Chalkboard Master Notes</h3>
-                <p className="text-xs text-[#57534E] leading-relaxed">
-                  The structured topper notes, vector formulas, and worked examples written to the digital chalkboard
-                  are securely saved to your private database profile in Supabase for revision and review.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 3 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              3. Google API Services User Data Policy Compliance
-            </h2>
-            <p>
-              Anaxly&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{' '}
-              <a
-                href="https://developers.google.com/terms/api-services-user-data-policy"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#255D88] underline hover:text-[#1B3B2B]"
-              >
-                Google API Services User Data Policy
-              </a>, including the Limited Use requirements.
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-[#57534E]">
-              <li>We request only basic user profile and email scopes for identity verification.</li>
-              <li>We do not transfer your Google data to third parties other than necessary infrastructure providers.</li>
-              <li>We do not use Google user data for serving advertisements or training generalized AI models.</li>
-            </ul>
-          </section>
-
-          {/* Section 4 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              4. Third-Party Sub-Processors &amp; Infrastructure
-            </h2>
-            <p>
-              We partner with enterprise-grade infrastructure providers under strict confidentiality and data protection agreements:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-[#57534E]">
-              <li><strong>Supabase (PostgreSQL):</strong> Encrypted database hosting and user authentication with Row Level Security (RLS).</li>
-              <li><strong>Google Gemini API:</strong> Socratic voice synthesis and curriculum decomposition via secure backend server endpoints.</li>
-              <li><strong>3D TalkingHead Avatar (In-Browser WebGL):</strong> Real-time local facial lip-sync and gesture animation processed directly in your browser without transmitting video streams externally.</li>
-              <li><strong>Vercel &amp; Vercel Analytics:</strong> Web hosting, edge delivery, and privacy-friendly, anonymized performance analytics without cookies.</li>
-            </ul>
-          </section>
-
-          {/* Section 5 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              5. Protection of Minor Students
-            </h2>
-            <p>
-              Because our platform is designed for school students aged approximately 11 to 18 (Classes 6–12), we maintain
-              heightened safeguards:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-[#57534E]">
-              <li>Zero behavioral profiling or cross-site tracking.</li>
-              <li>No public forums or unfiltered student-to-student messaging.</li>
-              <li>Parents and guardians may review, request modifications to, or delete their child&apos;s learning history at any time.</li>
-            </ul>
-          </section>
-
-          {/* Section 6 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              6. Your Data Rights &amp; Deletion
-            </h2>
-            <p>You have full ownership and control over your personal information:</p>
-            <div className="p-4 rounded-2xl bg-[#F4EFE6] border border-[#E3DBD0] text-[#3D3A35] space-y-2">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span className="font-semibold text-xs text-[#1B3B2B]">
-                  Right to Erasure &amp; Export:
-                </span>
-              </div>
-              <p className="text-xs">
-                To request permanent deletion of your account, learning history, and chalkboard notes, or to request a full export
-                of your personal data, email our Data Protection Officer at:
-              </p>
-              <p className="font-mono text-xs font-bold text-[#1B3B2B]">
-                <a href="mailto:shauryaprabhakar097@gmail.com" className="underline">
-                  shauryaprabhakar097@gmail.com
-                </a>
-              </p>
-              <p className="text-xs text-[#78716C]">
-                All data deletion requests are verified and executed within 7 business days.
-              </p>
-            </div>
-          </section>
-
-          {/* Section 7 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              7. Security Safeguards
-            </h2>
-            <p>
-              We implement comprehensive security measures including end-to-end HTTPS/TLS encryption, PostgreSQL Row Level Security (RLS) policies,
-              HMAC-signed session tokens, and automated rate-limiting guards against brute-force attacks.
-            </p>
-          </section>
-
-          {/* Section 8 */}
-          <section className="space-y-3">
-            <h2 className="font-serif text-xl font-bold text-[#1B3B2B]">
-              8. Contact &amp; Grievance Officer
-            </h2>
-            <p>
-              For any privacy concerns, data inquiries, or regulatory compliance questions, please contact:
-            </p>
-            <div className="p-4 rounded-xl bg-white border border-[#E8E4DC] flex items-center gap-3">
-              <Mail className="w-5 h-5 text-[#1B3B2B]" />
-              <div>
-                <p className="font-semibold text-xs text-[#1B3B2B]">Shaurya Prabhakar</p>
-                <p className="text-xs text-[#78716C]">Data Protection &amp; Grievance Lead</p>
-                <a
-                  href="mailto:shauryaprabhakar097@gmail.com"
-                  className="font-mono text-xs text-[#255D88] hover:underline"
-                >
-                  shauryaprabhakar097@gmail.com
-                </a>
-              </div>
-            </div>
-          </section>
+        <h2>14. Contact</h2>
+        <div className="legal-box">
+          <p><strong>Anaxly, Bajrang Saran</strong></p>
+          <p>Email: <a href="mailto:support@anaxly.in">support@anaxly.in</a></p>
         </div>
-      </main>
-
-      {/* Master Canonical Footer */}
-      <LandingFooter />
-    </div>
+      </article>
+    </SiteShell>
   )
 }

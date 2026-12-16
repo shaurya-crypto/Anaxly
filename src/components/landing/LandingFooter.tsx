@@ -2,74 +2,85 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { SOCIAL_PROFILES } from '@/site/seo/content'
 
 export function LandingFooter() {
   return (
-    <footer className="w-full px-3 sm:px-6 lg:px-8 py-8 sm:py-14 bg-[var(--canvas-base)]">
-      {/* Expanded Width Box Container with Crisp White Background */}
-      <div className="mx-auto w-full max-w-[1440px] rounded-3xl sm:rounded-[40px] border border-[var(--border-subtle)] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04),0_1px_3px_rgb(0,0,0,0.03)] overflow-hidden pt-12 sm:pt-16 pb-0">
+    <footer className="w-full px-3 sm:px-6 lg:px-8 py-8 sm:py-14 bg-[var(--canvas-base,#FAF8F4)]">
+      <div className="mx-auto w-full max-w-[1440px] rounded-3xl sm:rounded-[40px] border border-[var(--border-subtle,#E2E6EA)] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04),0_1px_3px_rgb(0,0,0,0.03)] overflow-hidden pt-12 sm:pt-16 pb-0">
         <div className="px-6 sm:px-12 text-center">
-          {/* Curated Navigation Links — Clean, readable standard font, Zero Icons */}
           <nav
             aria-label="Footer Navigation"
-            className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-3.5 text-sm sm:text-base font-medium text-[var(--ink-secondary)]"
+            className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 gap-y-3 text-sm font-medium text-[var(--ink-secondary,#334155)]"
           >
-            <Link href="/#experience" className="hover:text-[var(--ink-primary)] transition-colors">
-              Product
+            <Link href="/crash-course" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              Crash Course
             </Link>
-            <Link href="/#what-it-is" className="hover:text-[var(--ink-primary)] transition-colors">
-              About Us
+            <Link href="/how-it-works" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              How it works
             </Link>
-            <a
-              href="mailto:careers@anaxly.com?subject=Careers%20at%20Anaxly"
-              className="hover:text-[var(--ink-primary)] transition-colors"
-            >
+            <Link href="/pricing" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              Pricing
+            </Link>
+            <Link href="/cbse-board-exam" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              CBSE Exam Prep
+            </Link>
+            <Link href="/about" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              About
+            </Link>
+            <Link href="/careers" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
               Careers
-            </a>
+            </Link>
             <a
-              href="mailto:support@anaxly.com?subject=Contact%20Anaxly"
-              className="hover:text-[var(--ink-primary)] transition-colors"
+              href="mailto:support@anaxly.in?subject=Contact%20Anaxly"
+              className="hover:text-[var(--ink-primary,#0F172A)] transition-colors"
             >
               Contact
             </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--ink-primary)] transition-colors inline-flex items-center gap-1"
-            >
-              <span>Twitter</span>
-              <span className="text-[var(--ink-muted)] font-normal text-sm" aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[var(--ink-primary)] transition-colors inline-flex items-center gap-1"
-            >
-              <span>LinkedIn</span>
-              <span className="text-[var(--ink-muted)] font-normal text-sm" aria-hidden="true">↗</span>
-            </a>
           </nav>
 
-          {/* Secondary Row: Privacy, Terms & Copyright in standard font */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-[var(--ink-muted)] font-normal">
-            <Link href="/privacy" className="hover:text-[var(--ink-primary)] transition-colors">
+          <nav
+            aria-label="Social Media"
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-[var(--ink-secondary,#334155)]"
+          >
+            {SOCIAL_PROFILES.map((p) => (
+              <a
+                key={p.label}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label={`Anaxly on ${p.label} (${p.handle})`}
+                className="hover:text-[var(--ink-primary,#0F172A)] transition-colors"
+              >
+                {p.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[var(--ink-muted,#64748B)] font-normal">
+            <Link href="/privacy" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
               Privacy Policy
             </Link>
-            <span className="text-[var(--border-strong)]" aria-hidden="true">&bull;</span>
-            <Link href="/terms" className="hover:text-[var(--ink-primary)] transition-colors">
-              Terms of Service
+            <span className="text-[var(--border-strong,#CBD5E1)]" aria-hidden="true">&bull;</span>
+            <Link href="/terms" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              Terms &amp; Conditions
             </Link>
-            <span className="text-[var(--border-strong)]" aria-hidden="true">&bull;</span>
-            <span>&copy; {new Date().getFullYear()} Anaxly Inc.</span>
+            <span className="text-[var(--border-strong,#CBD5E1)]" aria-hidden="true">&bull;</span>
+            <Link href="/refund" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              Refund Policy
+            </Link>
+            <span className="text-[var(--border-strong,#CBD5E1)]" aria-hidden="true">&bull;</span>
+            <Link href="/cookies" className="hover:text-[var(--ink-primary,#0F172A)] transition-colors">
+              Cookie Notice
+            </Link>
+            <span className="text-[var(--border-strong,#CBD5E1)]" aria-hidden="true">&bull;</span>
+            <span>&copy; {new Date().getFullYear()} Anaxly (Bajrang Saran, India).</span>
           </div>
         </div>
 
-        {/* Monumental ANAXLY Big Text (Slightly refined size, in Capital, fading to white floor) */}
         <div className="relative w-full overflow-hidden select-none pointer-events-none mt-8 sm:mt-12 md:mt-14">
           <span
-            className="block w-full text-center font-sans font-black tracking-tight leading-[0.78] text-[clamp(4.25rem,16.5vw,19.5rem)] bg-gradient-to-b from-[var(--ink-primary)] via-[var(--ink-muted)]/50 to-transparent bg-clip-text text-transparent transform translate-y-2 sm:translate-y-4 md:translate-y-6 uppercase"
+            className="block w-full text-center font-sans font-black tracking-tight leading-[0.78] text-[clamp(4.25rem,16.5vw,19.5rem)] bg-gradient-to-b from-[var(--ink-primary,#0F172A)] via-[var(--ink-muted,#64748B)]/50 to-transparent bg-clip-text text-transparent transform translate-y-2 sm:translate-y-4 md:translate-y-6 uppercase"
             aria-hidden="true"
           >
             ANAXLY

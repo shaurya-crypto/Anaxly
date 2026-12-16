@@ -15,12 +15,14 @@ export class AudioPlayer {
   private turnEndedOnServer: boolean = false;
   private checkDrainTimeout: ReturnType<typeof setTimeout> | null = null;
   private playbackSpeed: number = 1.0;
+  private isPausedByUser: boolean = false;
 
   constructor(onPlaybackStateChange?: (isPlaying: boolean) => void) {
     this.onPlaybackStateChange = onPlaybackStateChange;
   }
 
   public async init(existingContext?: AudioContext, sampleRate = 24000): Promise<AudioContext> {
+    this.isPausedByUser = false;
     if (existingContext && existingContext.state !== "closed") {
       this.audioCtx = existingContext;
     } else if (!this.audioCtx || this.audioCtx.state === "closed") {
@@ -79,6 +81,7 @@ export class AudioPlayer {
    * Pause output by suspending the AudioContext.
    */
   public async pause(): Promise<void> {
+    this.isPausedByUser = true;
     if (this.audioCtx && this.audioCtx.state === "running") {
       await this.audioCtx.suspend();
     }
@@ -88,6 +91,7 @@ export class AudioPlayer {
    * Resume output by resuming the AudioContext.
    */
   public async resume(): Promise<void> {
+    this.isPausedByUser = false;
     if (this.audioCtx && this.audioCtx.state === "suspended") {
       await this.audioCtx.resume();
     }
@@ -123,6 +127,10 @@ export class AudioPlayer {
     if (this.checkDrainTimeout) {
       clearTimeout(this.checkDrainTimeout);
       this.checkDrainTimeout = null;
+    }
+    // Browser/OS may auto-suspend the context mid-lesson; recover unless the student paused.
+    if (this.audioCtx.state === "suspended" && !this.isPausedByUser) {
+      void this.audioCtx.resume().catch(() => {});
     }
 
     // Convert Int16 linear PCM to Float32 [-1.0, 1.0]

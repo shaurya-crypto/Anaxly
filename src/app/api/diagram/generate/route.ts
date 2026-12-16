@@ -302,6 +302,18 @@ export async function POST(req: Request) {
         isLiveClass: isLive,
         source: isLive ? 'live_classroom' : source,
       })
+
+      const sanitizedRefined = validateAndSanitizeSvg(result.svg)
+      if (sanitizedRefined.valid) {
+        result = { ...result, svg: sanitizedRefined.cleanSvg }
+        const saved = await saveGeneratedSvgToVectorDb({
+          input: situationInput,
+          svgMarkup: sanitizedRefined.cleanSvg,
+          modelUsed: result.modelUsed,
+        })
+        vectorId = saved.id
+        cacheSource = 'generated'
+      }
     }
 
     const dTitle = result.title || title

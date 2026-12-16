@@ -118,9 +118,49 @@ export function WaitlistLandingPage() {
   }, [])
 
   const video = useRef<HTMLVideoElement>(null)
+  const videoFrameRef = useRef<HTMLDivElement>(null)
   const [videoMuted, setVideoMuted] = useState(true)
   const [videoSoundError, setVideoSoundError] = useState(false)
   const [videoStarted, setVideoStarted] = useState(false)
+
+  // Progressive enhancement scroll-zoom fallback for browsers without CSS view-timeline support
+  useEffect(() => {
+    const frame = videoFrameRef.current
+    if (!frame || typeof window === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'view()')) return
+
+    let rafId = 0
+    const updateZoom = () => {
+      rafId = 0
+      const rect = frame.getBoundingClientRect()
+      const vh = window.innerHeight || 800
+      const startTop = vh * 0.96
+      const endTop = vh * 0.22
+      const rawProgress = Math.max(0, Math.min(1, (startTop - rect.top) / Math.max(1, startTop - endTop)))
+      const eased = rawProgress * rawProgress // ease-in progression
+      const scale = 0.76 + 0.24 * eased
+      const translateY = (1 - eased) * 28
+      const opacity = 0.88 + 0.12 * eased
+      frame.style.transform = `scale(${scale.toFixed(4)}) translateY(${translateY.toFixed(1)}px)`
+      frame.style.opacity = opacity.toFixed(3)
+    }
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateZoom)
+    }
+
+    updateZoom()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      frame.style.transform = ''
+      frame.style.opacity = ''
+    }
+  }, [])
 
   useEffect(() => {
     const el = video.current
@@ -303,7 +343,7 @@ export function WaitlistLandingPage() {
         </section>
 
         <section className="wl-video-sec" aria-label="Anaxly walkthrough">
-          <div className="wl-video-frame">
+          <div ref={videoFrameRef} className="wl-video-frame">
             <video
               ref={video}
               src={cdnAssetUrl('/demo.mp4')}

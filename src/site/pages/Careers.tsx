@@ -1,6 +1,6 @@
 'use client'
 
-const EMAIL = 'careers@anaxly.com'
+const EMAIL = 'careers@anaxly.in'
 
 // Add roles here when hiring opens; the empty state shows while this list is empty.
 const ROLES: { title: string; team: string; location: string }[] = []

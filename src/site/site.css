@@ -425,6 +425,11 @@
 :where(.site-root) .legal-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; font-size: 14px; }
 :where(.site-root) .legal-box p:last-child { margin-bottom: 0; }
 :where(.site-root) .legal-grid .legal-box { margin-bottom: 0; }
+:where(.site-root) .legal-table-wrap { overflow-x: auto; margin: 12px 0 20px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+:where(.site-root) .legal-table { width: 100%; border-collapse: collapse; min-width: 560px; text-align: left; font-size: 13.5px; line-height: 1.55; }
+:where(.site-root) .legal-table th { background: rgba(248, 250, 252, 0.9); color: var(--ink); font-weight: 700; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+:where(.site-root) .legal-table td { padding: 11px 14px; border-top: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+:where(.site-root) .legal-table td:first-child { min-width: 180px; }
 :where(.site-root) .consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Referral code on the join card */

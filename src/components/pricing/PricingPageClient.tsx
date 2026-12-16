@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Check, ArrowRight, HelpCircle, Star, Users, Tv, Clock, CheckCircle2, Loader2 } from 'lucide-react'
+import { toAppUrl } from '@/lib/appUrls'
 import { loadRazorpayScript } from '@/lib/tokens/razorpayClient'
 import {
   HairlineHeroIllustration,
@@ -99,10 +100,19 @@ export function PricingPageClient({
   const [enrolledPlan, setEnrolledPlan] = useState<string | null>(crashCoursePlan)
   const [checkoutBanner, setCheckoutBanner] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
 
+  const navigateApp = (path: string) => {
+    const dest = toAppUrl(path)
+    if (/^https?:\/\//i.test(dest)) {
+      window.location.assign(dest)
+      return
+    }
+    router.push(dest)
+  }
+
   const handleBuyCrashCourse = async (courseId: CrashPlanId) => {
     setCheckoutBanner(null)
     if (!userId || !userEmail) {
-      router.push(`/login?next=${encodeURIComponent('/pricing#crash-course')}`)
+      navigateApp(`/login?next=${encodeURIComponent('/pricing#crash-course')}`)
       return
     }
 
@@ -156,7 +166,7 @@ export function PricingPageClient({
             if (!verRes.ok || !verJson?.ok) {
               setCheckoutBanner({
                 type: 'err',
-                text: verJson?.error || 'Payment verification failed. Contact info@anaxly.in if debited.',
+                text: verJson?.error || 'Payment verification failed. Contact support@anaxly.in if debited.',
               })
               setBuyingPlanId(null)
               return
@@ -495,16 +505,16 @@ export function PricingPageClient({
   const normalizedStudentClass = (studentClassLevel || '').replace(/[^0-9]/g, '')
 
   return (
-    <div className="text-[var(--ink-primary)] antialiased selection:bg-[var(--accent-warm-soft)] selection:text-[var(--ink-primary)] font-sans">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-28 pb-24">
+    <div className="pricing-port text-[var(--ink-primary)] antialiased selection:bg-[var(--accent-warm-soft)] selection:text-[var(--ink-primary)] font-sans">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 pb-24">
         {userId && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href={`/dashboard/${userId}`}
+            <a
+              href={toAppUrl(`/dashboard/${userId}`)}
               className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink-secondary)] shadow-2xs transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
               <span>&larr; Back to dashboard</span>
-            </Link>
+            </a>
             {enrolledNow && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-sage-soft)] border border-[var(--accent-sage-border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-sage)]">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -662,13 +672,21 @@ export function PricingPageClient({
               )
             })}
           </div>
-          <p className="mt-4 text-center text-sm">
+          <p className="mt-4 text-center text-sm flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
-              href={userId ? `/dashboard/${userId}/schedule` : '/login'}
-              className="font-bold text-[var(--accent-primary)] underline underline-offset-4 hover:text-[var(--accent-warm)]"
+              href="/crash-course"
+              className="plain-link font-bold text-[var(--accent-primary)] underline underline-offset-4 hover:text-[var(--accent-warm)]"
             >
-              {userId ? 'View 45-day Crash Course schedule →' : 'Sign in to preview your class schedule →'}
+              See what the Crash Course covers &rarr;
             </Link>
+            {userId && (
+              <a
+                href={toAppUrl(`/dashboard/${userId}/schedule`)}
+                className="font-bold text-[var(--ink-secondary)] underline underline-offset-4 hover:text-[var(--ink-primary)]"
+              >
+                View 45-day schedule &rarr;
+              </a>
+            )}
           </p>
         </section>
 
@@ -779,7 +797,7 @@ export function PricingPageClient({
                   <button
                     type="button"
                     disabled={plan.id !== 'free'}
-                    onClick={() => router.push(userId ? `/dashboard/${userId}` : '/login')}
+                    onClick={() => navigateApp(userId ? `/dashboard/${userId}` : '/onboarding')}
                     className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-4 text-xs sm:text-sm font-semibold transition-all ${
                       plan.id !== 'free'
                         ? 'border border-[var(--border-subtle)] bg-[var(--canvas-soft)] text-[var(--ink-muted)] cursor-not-allowed'

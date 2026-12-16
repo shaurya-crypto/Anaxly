@@ -241,17 +241,24 @@ export function useGeminiLive() {
 
       const triggerTransparentReconnect = (reasonLabel: string) => {
         if (isManualEndRef.current || isTransparentReconnectingRef.current) return;
-        if (transparentReconnectAttemptsRef.current >= 3) {
-          console.warn(`[useGeminiLive] Max transparent reconnect attempts reached after ${reasonLabel}. Falling back to clean disconnect.`);
-          setConnectionState("DISCONNECTED");
-          endCallRef.current();
+        if (geminiClientRef.current?.isPaused()) {
+          console.log(`[useGeminiLive] Socket closed while student paused (${reasonLabel}); will reconnect cleanly on resume.`);
+          return;
+        }
+        if (transparentReconnectAttemptsRef.current >= 5) {
+          console.warn(`[useGeminiLive] Max transparent reconnect attempts reached after ${reasonLabel}. Preserving workspace for manual resume.`);
+          setConnectionState("ERROR");
           return;
         }
         isTransparentReconnectingRef.current = true;
         transparentReconnectAttemptsRef.current += 1;
         const attemptNum = transparentReconnectAttemptsRef.current;
-        const delayMs = attemptNum === 1 ? 350 : attemptNum === 2 ? 1200 : 2400;
-        console.log(`[useGeminiLive] Transparent reconnect scheduled (${reasonLabel}, attempt ${attemptNum}/3) keeping AudioStreamer alive...`);
+        if (attemptNum >= 2) {
+          // Avoid retrying indefinitely with a potentially stale server resumption handle
+          resumptionHandleRef.current = null;
+        }
+        const delayMs = attemptNum === 1 ? 350 : attemptNum === 2 ? 1000 : attemptNum === 3 ? 2000 : attemptNum === 4 ? 3500 : 5000;
+        console.log(`[useGeminiLive] Transparent reconnect scheduled (${reasonLabel}, attempt ${attemptNum}/5) keeping AudioStreamer alive...`);
 
         if (geminiClientRef.current) {
           geminiClientRef.current.disconnect({ preserveResumption: true });
@@ -279,14 +286,13 @@ export function useGeminiLive() {
           } catch (reconnErr: any) {
             console.warn("[useGeminiLive] Transparent reconnect attempt failed:", reconnErr);
             isTransparentReconnectingRef.current = false;
-            if (!reconnErr?.nonRetriable && transparentReconnectAttemptsRef.current < 3 && !isManualEndRef.current) {
+            if (!reconnErr?.nonRetriable && transparentReconnectAttemptsRef.current < 5 && !isManualEndRef.current) {
               triggerTransparentReconnect("retry");
             } else {
               if (reconnErr?.nonRetriable) {
                 setErrorMessage(reconnErr.message || "Live session access paused.");
               }
-              setConnectionState("DISCONNECTED");
-              endCallRef.current();
+              setConnectionState("ERROR");
             }
           }
         }, delayMs);
@@ -307,7 +313,8 @@ export function useGeminiLive() {
             isTransparentReconnectingRef.current = false;
             transparentReconnectAttemptsRef.current = 0;
             setConnectionState("CONNECTED");
-            const shouldKickoff = (!isResuming || !resumptionHandleRef.current) && !resumptionHandleRef.current && opts.kickoffPrompt;
+            const effectiveHandle = client.getResumptionHandle();
+            const shouldKickoff = !effectiveHandle && Boolean(opts.kickoffPrompt);
             if (shouldKickoff && opts.kickoffPrompt) {
               audioStreamerRef.current?.setTeacherSpeaking(true);
               const resumePrompt = isResuming
@@ -330,9 +337,7 @@ export function useGeminiLive() {
             }
           },
           onSessionResumptionUpdate: (handle, resumable) => {
-            if (resumable && handle) {
-              resumptionHandleRef.current = handle;
-            }
+            resumptionHandleRef.current = resumable && handle ? handle : null;
           },
           onGoAway: () => {
             triggerTransparentReconnect("goAway");
@@ -406,23 +411,24 @@ export function useGeminiLive() {
           onError: (err) => {
             if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
             console.error("[useGeminiLive] Connection error:", err);
-            if (!isManualEndRef.current && transparentReconnectAttemptsRef.current < 3 && audioStreamerRef.current) {
+            if (!isManualEndRef.current && !client.isPaused() && transparentReconnectAttemptsRef.current < 5 && audioStreamerRef.current) {
               triggerTransparentReconnect("error");
               return;
             }
-            setErrorMessage("Connection to Gemini Live was interrupted. Please check your network and try again.");
+            setErrorMessage("Connection to Gemini Live was interrupted. Click Resume or check your network to continue.");
             setConnectionState("ERROR");
-            endCallRef.current();
           },
           onClose: (event) => {
             if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
             console.log("[useGeminiLive] onClose callback triggered, event:", event);
-            if (!isManualEndRef.current && audioStreamerRef.current && transparentReconnectAttemptsRef.current < 3) {
+            if (!isManualEndRef.current && !client.isPaused() && audioStreamerRef.current && transparentReconnectAttemptsRef.current < 5) {
               triggerTransparentReconnect(`close_${event?.code || "unknown"}`);
               return;
             }
-            setConnectionState((prev) => (prev === "ERROR" ? "ERROR" : "DISCONNECTED"));
-            endCallRef.current();
+            setConnectionState((prev) => (prev === "ERROR" ? "ERROR" : client.isPaused() ? prev : "DISCONNECTED"));
+            if (!client.isPaused()) {
+              endCallRef.current();
+            }
           },
         },
         {
@@ -480,9 +486,14 @@ export function useGeminiLive() {
       struggleCount?: number;
     }) => Promise<any>,
     onUserTranscript?: (text: string) => void,
-    initialImage?: { base64Data: string; mimeType: string; caption?: string } | null
+    initialImage?: { base64Data: string; mimeType: string; caption?: string } | null,
+    startOptions?: { isReconnect?: boolean; resetResumption?: boolean }
   ) => {
     const generation = ++sessionGenerationRef.current;
+    const isReconnectStart = Boolean(startOptions?.isReconnect);
+    if (!isReconnectStart || startOptions?.resetResumption) {
+      resumptionHandleRef.current = null;
+    }
     // Close any prior WebSocket / audio stream synchronously so two live sessions can NEVER overlap
     if (transparentReconnectTimerRef.current) {
       clearTimeout(transparentReconnectTimerRef.current);
@@ -491,7 +502,7 @@ export function useGeminiLive() {
     if (geminiClientRef.current) {
       try {
         sessionController.current.terminateSession();
-        geminiClientRef.current.disconnect({ preserveResumption: true });
+        geminiClientRef.current.disconnect({ preserveResumption: isReconnectStart && !startOptions?.resetResumption });
       } catch {}
       geminiClientRef.current = null;
     }
@@ -525,7 +536,7 @@ export function useGeminiLive() {
 
     try {
       // 1. Fetch live session config from backend
-      const config = await fetchSessionConfig(true);
+      const config = await fetchSessionConfig(true, isReconnectStart);
       if (generation !== sessionGenerationRef.current || isManualEndRef.current) {
         return;
       }
@@ -596,7 +607,7 @@ export function useGeminiLive() {
       audioStreamerRef.current = streamer;
       }
 
-      await connectClientInstance(config, opts, false, generation);
+      await connectClientInstance(config, opts, isReconnectStart, generation);
       if (generation !== sessionGenerationRef.current || isManualEndRef.current) {
         return;
       }
@@ -699,18 +710,43 @@ export function useGeminiLive() {
     }
   }, []);
 
-  const pauseClass = useCallback(async () => {
-    geminiClientRef.current?.setPaused(true);
-    if (audioPlayerRef.current) {
-      await audioPlayerRef.current.pause();
+  const pauseClass = useCallback(() => {
+    if (transparentReconnectTimerRef.current) {
+      clearTimeout(transparentReconnectTimerRef.current);
+      transparentReconnectTimerRef.current = null;
     }
+    isTransparentReconnectingRef.current = false;
+    geminiClientRef.current?.setPaused(true);
+    audioPlayerRef.current?.stopAndClear();
+    void audioPlayerRef.current?.pause();
+    audioStreamerRef.current?.setTeacherSpeaking(false);
+    setConnectionState(isMutedRef.current ? "MUTED" : "LISTENING");
   }, []);
 
-  const resumeClass = useCallback(async () => {
-    geminiClientRef.current?.setPaused(false);
-    if (audioPlayerRef.current) {
-      await audioPlayerRef.current.resume();
+  const resumeClass = useCallback(async (resumePrompt?: string): Promise<boolean> => {
+    setErrorMessage(null);
+    const client = geminiClientRef.current;
+    if (client && client.isSocketOpen() && audioStreamerRef.current) {
+      try {
+        if (sharedAudioCtxRef.current && sharedAudioCtxRef.current.state === "suspended") {
+          await sharedAudioCtxRef.current.resume();
+        }
+        await audioPlayerRef.current?.resume();
+        client.setPaused(false);
+        setConnectionState(isMutedRef.current ? "MUTED" : "LISTENING");
+        if (resumePrompt?.trim()) {
+          client.sendTextMessage(resumePrompt.trim());
+        }
+        return true;
+      } catch (err) {
+        console.warn("[useGeminiLive] In-place resume failed, falling back to reconnect:", err);
+      }
     }
+    return false;
+  }, []);
+
+  const clearError = useCallback(() => {
+    setErrorMessage(null);
   }, []);
 
   const setPlaybackSpeed = useCallback((speed: number) => {
@@ -769,6 +805,7 @@ export function useGeminiLive() {
     setTeacherAudioMuted,
     pauseClass,
     resumeClass,
+    clearError,
     setPlaybackSpeed,
     endCall,
     resetToIdle,

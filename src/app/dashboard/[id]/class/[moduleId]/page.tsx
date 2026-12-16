@@ -1,6 +1,6 @@
 'use client'
 
-import { readLocalPrefs, prefsPromptLines, LAST_STUDY_DAY_KEY, localDayKey } from '@/lib/localPrefs'
+import { readLocalPrefs, writeLocalPrefs, prefsPromptLines, LAST_STUDY_DAY_KEY, localDayKey } from '@/lib/localPrefs'
 import React, { useEffect, useState, useRef, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useGeminiLive } from '@/hooks/useGeminiLive'
@@ -1358,6 +1358,7 @@ export default function ModuleClassroomPage() {
     toggleMute,
     pauseClass,
     resumeClass,
+    clearError,
     endCall,
     resetToIdle,
     sendBoardContext,
@@ -1846,6 +1847,7 @@ export default function ModuleClassroomPage() {
 
   const handlePauseClassRef = useRef<(() => void) | null>(null)
   const handleStartClassRef = useRef<(() => void) | null>(null)
+  const handleResumeClassRef = useRef<(() => Promise<void>) | null>(null)
 
   const handleStudentSubmitAnswer = async (answer: string) => {
     if (!answer?.trim()) return
@@ -1928,8 +1930,7 @@ export default function ModuleClassroomPage() {
     // 2. Resume intent
     if (isResumeIntent(cleanAnswer)) {
       if (isPaused) {
-        setIsPaused(false)
-        handleStartClassRef.current?.()
+        void handleResumeClassRef.current?.()
       }
       return
     }
@@ -2258,8 +2259,7 @@ CRITICAL DIRECTIVE:
     // 2. Resume intent
     if (isResumeIntent(cleanAnswer)) {
       if (isPaused) {
-        setIsPaused(false)
-        handleStartClassRef.current?.()
+        void handleResumeClassRef.current?.()
       }
       return
     }
@@ -3732,8 +3732,7 @@ CRITICAL DIRECTIVE:
         const resumeKey = `${transcriptId}:resume`
         if (!executedSceneDirectivesRef.current.has(resumeKey)) {
           executedSceneDirectivesRef.current.add(resumeKey)
-          setIsPaused(false)
-          handleStartClassRef.current?.()
+          void handleResumeClassRef.current?.()
           return
         }
       }
@@ -5258,13 +5257,14 @@ ${nextDossier}`
   }
 
   // Start Spoken Lesson: continuous teaching flow, explanation-first, worked-demonstrations second, strict chalkboard directives
-  const handleStartClass = async () => {
+  const handleStartClass = async (startOpts?: { isReconnect?: boolean; resetResumption?: boolean }) => {
     if (!activeModule) return
     if (isStartingClassRef.current) {
       console.log('[Classroom] Ignoring concurrent handleStartClass call while connection is already starting.')
       return
     }
     isStartingClassRef.current = true
+    clearError()
     try {
 
     const resolvedModeCheck =
@@ -6250,7 +6250,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 questionContext: explicitQuestionContext || selectedPyqQuestion || '',
                 classElapsedSeconds: elapsedSeconds,
                 context: targetConceptTitle,
-                existingSvg: matchedVisual?.svg || matchedVisual?.diagram_svg || '',
+                existingSvg: '',
                 whyNeeded: matchedVisual?.why_needed || '',
                 whatToExplain: matchedVisual?.what_to_explain || explicitCaption || '',
                 whatToMake: explicitWhat || matched?.what_to_make || '',
@@ -7216,12 +7216,92 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           chalkboardRef.current?.setPendingQuestionLock?.(false)
         }
       },
-      toolInitialImage
+      toolInitialImage,
+      {
+        isReconnect: Boolean(startOpts?.isReconnect ?? wasPausedSession),
+        resetResumption: Boolean(startOpts?.resetResumption),
+      }
     )
     } finally {
       isStartingClassRef.current = false
     }
   }
+
+  const lastGraphPayloadRef = useRef<MafsGraphCanvasProps | null>(null)
+  useEffect(() => {
+    if (activeGraph) {
+      lastGraphPayloadRef.current = activeGraph
+    }
+  }, [activeGraph])
+
+  const handleToggleGraph = useCallback(() => {
+    if (activeGraph) {
+      setActiveGraph(null)
+      return
+    }
+    if (lastGraphPayloadRef.current) {
+      lastExplicitGraphAtRef.current = Date.now()
+      setActiveGraph(lastGraphPayloadRef.current)
+      return
+    }
+    const concepts = parseKeyConcepts(activeModule?.key_concepts)
+    const currIdx = currentConceptIndexRef.current
+    const currConcept = concepts[currIdx] || activeModule?.title || ''
+    const customPlan = activeModule?.visual_lesson_plan
+    const conceptVisuals: any[] = Array.isArray(customPlan?.concept_visuals)
+      ? customPlan.concept_visuals
+      : Array.isArray(activeModule?.concept_visuals)
+      ? activeModule.concept_visuals
+      : []
+    const matchedConceptVisual = findMatchingConceptVisual(conceptVisuals, currConcept, concepts, currIdx)
+    if (matchedConceptVisual?.mafs_graph_config) {
+      const payload = buildGraphPayloadFromMafsConfig(
+        matchedConceptVisual.mafs_graph_config,
+        matchedConceptVisual.diagram_title || currConcept || 'Interactive Graph',
+        matchedConceptVisual.what_to_explain || currConcept
+      )
+      if (payload) {
+        lastExplicitGraphAtRef.current = Date.now()
+        setActiveGraph(payload)
+        return
+      }
+    }
+    const boardContextText = chalkboardRef.current?.getCompactBoardContext?.(currIdx) || currConcept
+    const autoGraph = extractAutoGraphFromProblemText(boardContextText, resolvedSubject)
+    if (autoGraph) {
+      lastExplicitGraphAtRef.current = Date.now()
+      setActiveGraph(autoGraph)
+      return
+    }
+    lastExplicitGraphAtRef.current = Date.now()
+    setActiveGraph({
+      title: currConcept || resolvedTitle || 'Coordinate Plane',
+      callout: 'Interactive 2-D Coordinate Plane',
+      domain: [-6, 6],
+      range: [-5, 5],
+      points: [{ x: 0, y: 0, label: 'Origin O(0, 0)', color: '#DC2626' }],
+    })
+  }, [activeGraph, activeModule, resolvedSubject, resolvedTitle])
+
+  const handleResumeClass = async () => {
+    clearError()
+    isUserTerminatedRef.current = false
+    reconnectAttemptsRef.current = 0
+    setIsReconnecting(false)
+    setIsPaused(false)
+    isPausedRef.current = false
+    const currentNotes = (chalkboardRef.current?.getBoardSummary()?.fullSummary || latestBoardSummary || chapterNotes || '').trim()
+    void saveNotesToSupabase(currentNotes, 'in_progress', false)
+    const concepts = parseKeyConcepts(activeModule?.key_concepts)
+    const currConcept = concepts[currentConceptIndexRef.current] || activeModule?.title || 'this concept'
+    const resumeDirective = `[RESUME LESSON]: Student resumed Concept ${currentConceptIndexRef.current + 1} ("${currConcept}"). Pick up seamlessly from your exact last step on the chalkboard (2-3 clear conversational sentences + live board write/visual as needed) without restarting.`
+    const resumedInPlace = await resumeClass(resumeDirective)
+    if (resumedInPlace) {
+      return
+    }
+    await handleStartClass({ isReconnect: hasSessionStartedRef.current, resetResumption: false })
+  }
+  handleResumeClassRef.current = handleResumeClass
 
   // Per-minute live metering when teaching a generated study tool (`?tool=<slug>`)
   useEffect(() => {
@@ -7352,7 +7432,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
         ) {
           reconnectAttemptsRef.current += 1
           console.log(`[Classroom Auto-Reconnect] Attempting to reconnect session preserving board context and concept index... (Attempt ${reconnectAttemptsRef.current}/3)`)
-          handleStartClass()
+          void handleStartClass({ isReconnect: true, resetResumption: reconnectAttemptsRef.current >= 2 })
         }
       }, 1500)
     } else if (connectionState === 'CONNECTED' || connectionState === 'LISTENING' || connectionState === 'TEACHER_SPEAKING') {
@@ -7831,7 +7911,14 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
                 onClick={() => {
                   reconnectAttemptsRef.current = 0
                   isUserTerminatedRef.current = false
-                  handleStartClass()
+                  if (isPaused) {
+                    void handleResumeClass()
+                  } else {
+                    void handleStartClass({
+                      isReconnect: hasSessionStartedRef.current,
+                      resetResumption: reconnectAttemptsRef.current >= 1,
+                    })
+                  }
                 }}
                 className="px-3 py-1 bg-white text-[#1F3852] font-semibold rounded-full hover:bg-white/90 transition-colors cursor-pointer text-xs"
               >
@@ -7972,6 +8059,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               handleOpenQuiz()
             }}
             latestTranscript={transcripts[transcripts.length - 1]?.text || ''}
+            latestTranscriptSender={transcripts[transcripts.length - 1]?.sender || 'teacher'}
             isTeacherSpeaking={connectionState === 'TEACHER_SPEAKING'}
             isListening={connectionState === 'LISTENING'}
             onSubmitStudentAnswer={handleStudentSubmitAnswer}
@@ -8242,9 +8330,17 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
           isCameraOn={camera.isOn}
           onToggleCamera={camera.toggle}
           isPaused={isPaused}
-          onTogglePause={isPaused ? handleStartClass : handlePauseClass}
+          onTogglePause={isPaused ? handleResumeClass : handlePauseClass}
           captionsOn={captionsOn}
-          onToggleCaptions={() => setCaptionsOn((c) => !c)}
+          onToggleCaptions={() =>
+            setCaptionsOn((c) => {
+              const next = !c
+              writeLocalPrefs({ ...readLocalPrefs(), captions: next })
+              return next
+            })
+          }
+          isGraphOpen={Boolean(activeGraph)}
+          onToggleGraph={handleToggleGraph}
           hasBook={!!bookPdfUrl}
           isBookOpen={isBookOpen}
           onToggleBook={() => setIsBookOpen((p) => !p)}

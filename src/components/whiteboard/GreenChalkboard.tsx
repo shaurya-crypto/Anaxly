@@ -27,10 +27,10 @@ import { ChalkDustParticleSystem, ChalkSoundEngine } from './chalkEffects'
 import { renderMermaidToSvg } from '@/lib/mermaidRenderer'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 
-// Configure Excalidraw to serve font subsets from CDN (prod) or public/excalidraw-assets/ (local)
-// so full Unicode math/handwriting subsets load deterministically without missing glyphs.
+// Serve lightweight Excalifont subsets (64 KB) same-origin first so canvas & DOM overlays never suffer CORS font fallback,
+// then fall back to the CDN for secondary assets.
 if (typeof window !== 'undefined' && !(window as any).EXCALIDRAW_ASSET_PATH) {
-  ;(window as any).EXCALIDRAW_ASSET_PATH = `${cdnAssetUrl('/excalidraw-assets')}/`
+  ;(window as any).EXCALIDRAW_ASSET_PATH = ['/chalk-fonts/', `${cdnAssetUrl('/excalidraw-assets')}/`]
 }
 
 // Keep the same handwritten Excalifont for prose and equations. The previous
@@ -796,6 +796,15 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       boxRect?: ActiveTypingItem['boxRect']
     ): Promise<void> => {
       if (typeof window === 'undefined' || lines.length === 0 || skipAnimation) return
+      try {
+        const fonts = (document as any).fonts
+        if (fonts?.load) {
+          await Promise.race([
+            fonts.load(`${fontSize}px Excalifont`),
+            new Promise((resolve) => setTimeout(resolve, 150)),
+          ])
+        }
+      } catch {}
       if (typingAnimationFrameRef.current !== null) window.cancelAnimationFrame(typingAnimationFrameRef.current)
       chalkSoundRef.current?.stopStroke(true)
       // A newer write replaces the previous overlay; always release its queue wait.
@@ -6401,11 +6410,20 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       queryContext = ''
     ) => {
       try {
+        const conceptIdx = currentPageIndexRef.current
+        const conceptTitle = keyConcepts?.[conceptIdx] || diagramTitle || moduleTitle
         const res = await fetch('/api/diagram/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             title: diagramTitle || 'Scientific Diagram',
+            moduleId,
+            moduleName: moduleTitle,
+            classLevel,
+            subject,
+            topic: moduleTitle,
+            conceptIndex: conceptIdx,
+            conceptTitle,
             context: caption || diagramTitle,
             whatToMake: caption ? `${diagramTitle}: ${caption}` : diagramTitle,
             questionContext: queryContext || diagramTitle,

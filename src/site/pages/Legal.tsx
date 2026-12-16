@@ -1,10 +1,8 @@
 'use client'
 
-// Waitlist, early-access checkout & Anaxly AI Tutor legal pages.
-// Aligned with India's Digital Personal Data Protection (DPDP) Act, 2023,
-// Consumer Protection (E-Commerce) Rules, and Razorpay merchant compliance.
+import Link from 'next/link'
 
-const UPDATED = 'November 30, 2026'
+const UPDATED = '16 December 2026'
 const CONTACT = 'support@anaxly.in'
 const Mail = () => <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
 
@@ -13,179 +11,102 @@ function Shell({ title, tag, children }: { title: string; tag: string; children:
     <article className="legal">
       <p className="eyebrow">{tag}</p>
       <h1>{title}</h1>
-      <p className="legal-updated">Last Updated &amp; Effective Date: {UPDATED}</p>
+      <p className="legal-updated">Last updated: {UPDATED} · Effective from: {UPDATED}</p>
       {children}
     </article>
   )
 }
 
-export function Privacy() {
-  return (
-    <Shell title="Privacy Policy" tag="Data Protection &amp; DPDP Compliance">
-      <h2>1. Our Privacy Commitment</h2>
-      <p>
-        This Privacy Policy explains how <strong>Anaxly Inc.</strong> (&ldquo;Anaxly&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;)
-        collects, uses, and protects personal data across both the <strong>Anaxly Waitlist &amp; Checkout</strong> site and
-        the <strong>Anaxly 1-on-1 AI Tutor</strong> platform. We comply with India&rsquo;s{' '}
-        <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and we{' '}
-        <strong>never sell your data, never show third-party advertisements, and never use student data for unrelated marketing.</strong>
-      </p>
-
-      <h2>2. Information We Collect</h2>
-      <p>Depending on whether you are joining the waitlist, subscribing, or learning in the classroom, we collect:</p>
-      <ul>
-        <li><strong>Account &amp; Verification Data:</strong> Email address, 6-digit OTP verification status and timestamps, student name, class (Classes 9–12), and school board (CBSE, ICSE, or IB).</li>
-        <li><strong>Subscription &amp; Billing Data:</strong> Selected plan (Free, Scholar, Topper Pro, Mastery Infinity, or 60-Day Crash Course), billing cycle, Razorpay order ID, payment ID, amount paid, and validity dates. <strong>We never collect or store raw card numbers, CVVs, or UPI PINs</strong>—all payment credentials are processed directly by Razorpay.</li>
-        <li><strong>Referral &amp; Promo Code Data:</strong> Your personal shareable referral code and the single referral or discount code applied at checkout.</li>
-        <li><strong>Learning &amp; Classroom Data (Main Platform):</strong> Live voice/audio and text interactions during Socratic tutoring, digital chalkboard notes/drawings, textbook progress, quiz/mock-exam responses, and optional notebook camera homework images uploaded by you for step-by-step error checking.</li>
-        <li><strong>Technical &amp; Analytics Data:</strong> Essential session storage (e.g., referral code persistence) and privacy-respecting usage telemetry (Microsoft Clarity and Vercel Analytics) to diagnose bugs and improve page performance.</li>
-      </ul>
-
-      <h2>3. How We Use Your Information</h2>
-      <ul>
-        <li>To verify email ownership via 6-digit OTP before reserving a waitlist seat or processing checkout.</li>
-        <li>To activate subscriptions, process Razorpay payments, and send transactional receipts and batch-access emails.</li>
-        <li>To deliver real-time 1-on-1 Socratic voice/video tutoring, chalkboard derivations, and personalized revision notes.</li>
-        <li>To enforce our &ldquo;One code, one use&rdquo; referral and promotional discount policy fairly.</li>
-        <li>To send optional parent weekly progress summaries where enabled.</li>
-      </ul>
-
-      <h2>4. Third-Party Sub-Processors</h2>
-      <ul>
-        <li><strong>Supabase (PostgreSQL, Auth &amp; Edge Functions):</strong> Stores waitlist, OTPs, payment orders, and learning progress, protected by Row Level Security (RLS).</li>
-        <li><strong>Google Gemini API:</strong> Powers real-time Socratic tutoring, chalkboard reasoning, and homework diagnostics.</li>
-        <li><strong>Simli:</strong> Renders the real-time face-to-face AI video teacher stream for Topper Pro and Mastery Infinity classes.</li>
-        <li><strong>Razorpay:</strong> Processes UPI, card, and net-banking payments securely.</li>
-        <li><strong>Brevo:</strong> Delivers email OTPs (from <code>no-reply@anaxly.in</code>) and receipts/access emails (from <code>support@anaxly.in</code>).</li>
-        <li><strong>Vercel &amp; Microsoft Clarity:</strong> Hosts the web application and provides aggregated UX diagnostics.</li>
-      </ul>
-
-      <h2>5. Protection of Minor Students (Classes 9–12)</h2>
-      <p>
-        Anaxly is built strictly for school students in <strong>Classes 9–12</strong>. If you are under 18, you must have a
-        parent or legal guardian review and consent to your waitlist registration, subscription payment, and platform use.
-        Parents and guardians may request access to, correction of, or deletion of their child&rsquo;s data at any time.
-      </p>
-
-      <h2>6. Retention, Your Rights &amp; Deletion</h2>
-      <div className="legal-box">
-        <p>
-          We retain your account and learning records while your subscription or waitlist entry is active, and retain
-          statutory payment/invoice records as required by Indian tax law. Under the DPDP Act, you have the right to
-          access, correct, or erase your personal data, and to withdraw consent. Email: <Mail />
-        </p>
-        <p>All verified deletion requests are executed within <strong>7 business days</strong>.</p>
-      </div>
-
-      <h2>7. Grievance Officer</h2>
-      <div className="legal-box">
-        <h3>Shaurya Prabhakar</h3>
-        <p>Data Protection &amp; Grievance Lead, Anaxly Inc.</p>
-        <p>Email: <Mail /></p>
-      </div>
-    </Shell>
-  )
-}
-
-export function Terms() {
-  return (
-    <Shell title="Terms &amp; Conditions" tag="Waitlist, Checkout &amp; Platform Terms">
-      <h2>1. Acceptance of Terms</h2>
-      <p>
-        These Terms &amp; Conditions govern your use of the <strong>Anaxly</strong> waitlist, early-access checkout, and AI
-        tutoring platform. By verifying your email, reserving a seat, or completing payment, you agree to these Terms, our
-        Privacy Policy, Refund Policy, and Cookie Policy. Anaxly serves school students in <strong>Classes 9 to 12</strong>.
-        If you are under 18, you confirm you have a parent or guardian&rsquo;s consent.
-      </p>
-
-      <h2>2. Subscriptions, Crash Courses &amp; Billing</h2>
-      <ul>
-        <li>Joining the free waitlist carries no charge and opens in rolling batches.</li>
-        <li>Paid plans (<strong>Scholar</strong>, <strong>Topper Pro</strong>, <strong>Mastery Infinity</strong>) and the <strong>60-Day Crash Course</strong> are one-time Razorpay payments in Indian Rupees (INR). <strong>Plans do not auto-renew</strong>; you may renew manually when your term ends.</li>
-        <li>Annual plan prices display the monthly equivalent, while the full 12-month total is billed upfront.</li>
-        <li>Monthly class/token allowances reset each period; separate one-time token packs (where offered) do not expire.</li>
-      </ul>
-
-      <h2>3. Referral &amp; Discount Codes (&ldquo;One Code, One Use&rdquo;)</h2>
-      <ul>
-        <li>Only <strong>one code</strong>—either a friend&rsquo;s referral code or a promo code—may be applied per checkout. Codes cannot be stacked.</li>
-        <li>Each email address may redeem a referral or promo code only once. Single-use vouchers deactivate immediately upon redemption.</li>
-        <li>Self-referrals and fake multi-account signups are prohibited and will result in code revocation.</li>
-      </ul>
-
-      <h2>4. Acceptable Use</h2>
-      <p>You agree NOT to:</p>
-      <ul>
-        <li>Verify or sign up with an email address you do not own or impersonate another student or parent.</li>
-        <li>Abuse referral/promo codes, run automated scrapers, or attempt to bypass authentication, rate limits, or payment checks.</li>
-        <li>Upload unlawful, abusive, or non-educational content to the classroom or homework camera tool.</li>
-      </ul>
-
-      <h2>5. Intellectual Property</h2>
-      <p>
-        The Anaxly name, logo, chalkboard engine, UI designs, and curriculum structuring are the intellectual property of
-        Anaxly Inc. You retain ownership of your own uploaded homework photos and personal study notes.
-      </p>
-
-      <h2>6. Educational Disclaimer</h2>
-      <p>
-        Anaxly is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis as a supplemental 1-on-1 learning
-        tool. While we align closely with CBSE/NCERT and board marking schemes, Anaxly does not guarantee specific exam
-        scores or rankings.
-      </p>
-
-      <h2>7. Governing Law &amp; Contact</h2>
-      <p>
-        These Terms are governed by the laws of India. For support or legal notices, contact <Mail />.
-      </p>
-    </Shell>
-  )
-}
-
 export function Refund() {
   return (
-    <Shell title="Refund &amp; Cancellation Policy" tag="Payments &amp; Razorpay Compliance">
-      <h2>1. 7-Day Satisfaction Refund Window</h2>
+    <Shell title="Anaxly Refund &amp; Cancellation Policy" tag="Payments &amp; Consumer Protection">
+      <h2>1. About this policy</h2>
       <p>
-        We want every student and parent to feel confident subscribing to Anaxly. You may request a full refund within{' '}
-        <strong>7 calendar days</strong> of your initial payment for any paid plan (<strong>Scholar</strong>,{' '}
-        <strong>Topper Pro</strong>, <strong>Mastery Infinity</strong>) or <strong>60-Day Crash Course</strong>, provided:
+        This policy applies to plans and courses bought on <Link href="/">anaxly.in</Link> from Anaxly, operated by{' '}
+        <strong>Bajrang Saran, sole proprietor, trading as Anaxly, India</strong>. Anaxly is not a registered company or firm.
+        It forms part of our <Link href="/terms">Terms &amp; Conditions</Link>. Refunds are requested by the parent, guardian or
+        adult account holder who paid.
+      </p>
+
+      <h2>2. 7-day refund window</h2>
+      <p>
+        You may ask for a full refund within <strong>7 calendar days</strong> of your first payment for any paid plan (Scholar,
+        Topper Pro, Mastery Infinity) or the 60-Day Crash Course, if either of these is true:
       </p>
       <ul>
-        <li>Fewer than <strong>2 live Socratic classes</strong> have been attended during the 7-day window, or</li>
-        <li>You experienced a verified technical issue on our platform that prevented you from accessing your classes and our support team could not resolve it within 48 hours.</li>
+        <li>fewer than <strong>2 live classes</strong> have been attended in that period; or</li>
+        <li>a technical problem on our platform stopped you from joining your classes, and our support team could not fix it within <strong>48 hours</strong> of your report.</li>
       </ul>
+      <p>A class counts as attended if the student joined for more than 5 minutes.</p>
 
-      <h2>2. Non-Refundable Cases</h2>
+      <h2>3. If we let you down: replacement, credit, refund</h2>
+      <p>
+        This applies even after the 7-day window. If a paid class or feature fails because of us (for example, a technical fault
+        on our side, a cancelled class, or a batch we do not run), we will:
+      </p>
       <ul>
-        <li>Requests made after 7 calendar days from the payment date, or after 2 or more live classes have been completed.</li>
-        <li>Accounts terminated for violating our Terms &amp; Conditions (such as referral/promo code abuse).</li>
-        <li>Promotional discounts or referral credits have no cash value and are not refunded separately.</li>
+        <li>1. give you a <strong>replacement class</strong> or fix the feature within 7 days; or, if that cannot be done,</li>
+        <li>2. give you <strong>credit</strong> (extra days or tokens) for the missed part, if you prefer; or</li>
+        <li>3. <strong>refund the unused part</strong> of what you paid, calculated in proportion to the unused period or classes.</li>
       </ul>
-
-      <h2>3. Duplicate or Failed Transactions</h2>
       <p>
-        If your bank account or UPI is debited for a failed transaction or you are accidentally charged twice for the same
-        order, the duplicate amount is automatically reversed by Razorpay or refunded in full upon verification.
+        If we withdraw a paid feature you have already paid for, we will refund the unused part. In every case where a refund is
+        due, we will pay it within 30 days of your request.
       </p>
 
-      <h2>4. Cancellations</h2>
+      <h2>4. What is not refundable</h2>
+      <ul>
+        <li>Requests made after the 7-day window, or after 2 or more live classes have been attended, unless Section 3 applies.</li>
+        <li>Accounts we close for a serious or repeated breach of our Terms (such as abusing referral or promo codes, or fraud), after we have told you why and given you a chance to reply.</li>
+        <li>Promotional discounts and referral credits have no cash value and are not refunded separately. A refund is of the amount you actually paid.</li>
+      </ul>
+      <p>We do not charge any cancellation fee.</p>
+
+      <h2>5. Failed or duplicate payments</h2>
       <p>
-        Because Anaxly plans are <strong>one-time payments with no auto-renewal</strong>, you will never be billed
-        automatically at the end of your month, year, or 60-day crash course. You can also request removal from the free
-        waitlist at any time.
+        If money leaves your bank account or UPI but your payment fails, or you are charged twice for the same order, the amount
+        is reversed automatically. For card payments, the RBI limit for this reversal is up to 5 days. UPI reversals are usually
+        faster. If you have not received the reversal after 7 days, email us at <Mail /> with the payment details. We will check
+        with Razorpay and, once we confirm a duplicate, refund the extra amount in full.
       </p>
 
-      <h2>5. How to Request a Refund &amp; Timelines</h2>
+      <h2>6. Cancellations</h2>
+      <p>
+        Anaxly plans are one-time payments with <strong>no auto-renewal</strong>. We will never charge you automatically at the end
+        of a month, year or 60-day course, so there is nothing to cancel. You can ask us at any time to remove you from the free
+        waitlist or to close your account (see our <Link href="/privacy">Privacy Policy</Link>).
+      </p>
+
+      <h2>7. How to ask for a refund, and how long it takes</h2>
       <div className="legal-box">
+        <ul>
+          <li>1. Email <Mail /> from the registered email address with your Razorpay Payment ID or Order ID and a short reason.</li>
+          <li>2. We will reply within 48 hours and tell you if we need anything else.</li>
+          <li>3. Approved refunds are started within <strong>2 business days</strong> and returned to your original payment method (UPI, card or bank account) within <strong>5–7 business days</strong>, depending on your bank. If GST was charged, it is refunded with the amount.</li>
+        </ul>
+      </div>
+
+      <h2>8. Complaints</h2>
+      <div className="legal-box">
+        <h3>Bajrang Saran (Grievance Officer)</h3>
+        <p>Email: <Mail /></p>
         <p>
-          Email <Mail /> from your registered email address with your <strong>Razorpay Payment ID</strong> or{' '}
-          <strong>Order ID</strong> and a brief reason.
+          We acknowledge every complaint within 48 hours and resolve it within one month. If you are not satisfied, you can
+          approach the National Consumer Helpline, a consumer commission, or any other forum open to you under Indian law. Nothing
+          in this policy limits your rights under the Consumer Protection Act, 2019.
         </p>
-        <p>
-          Approved refunds are initiated within <strong>2 business days</strong> and credited back to your original
-          payment method (UPI, card, or bank account) within <strong>5–7 business days</strong>, depending on your bank.
-        </p>
+      </div>
+
+      <h2>9. Changes to this policy</h2>
+      <p>
+        We may update this policy. A change will not apply to a plan you have already bought. We will post the new version with a
+        new date and email the account holder about important changes, including when Anaxly becomes a registered company.
+      </p>
+
+      <h2>10. Contact</h2>
+      <div className="legal-box">
+        <p><strong>Anaxly, Bajrang Saran</strong></p>
+        <p>Email: <Mail /></p>
       </div>
     </Shell>
   )
@@ -193,27 +114,63 @@ export function Refund() {
 
 export function Cookies() {
   return (
-    <Shell title="Cookie &amp; Storage Policy" tag="Cookies &amp; Browser Storage">
-      <h2>1. What We Use</h2>
+    <Shell title="Cookie &amp; Storage Notice" tag="Cookies &amp; Browser Storage">
+      <h2>1. Minimal storage by design</h2>
       <p>
-        Anaxly keeps browser storage minimal. We do <strong>not</strong> use third-party advertising cookies or cross-site
-        behavioral tracking. We only use essential storage and privacy-focused diagnostics:
-      </p>
-      <ul>
-        <li><strong>Essential Session &amp; Auth Storage:</strong> On the waitlist, <code>sessionStorage</code> (<code>anaxly_ref</code>) remembers a referral code while you browse plans. On the main learning platform, Supabase Auth uses essential first-party cookies/storage to keep you signed in securely.</li>
-        <li><strong>Payment Security (Razorpay):</strong> When you open the Razorpay checkout modal, Razorpay may set strictly necessary security/fraud-prevention cookies required by banking regulations.</li>
-        <li><strong>Performance &amp; UX Diagnostics:</strong> We use <strong>Microsoft Clarity</strong> and <strong>Vercel Analytics</strong> to understand aggregate page load speed, layout issues, and feature usage so we can fix bugs faster.</li>
-      </ul>
-
-      <h2>2. Managing Cookies</h2>
-      <p>
-        You can clear or block cookies and site storage anytime through your browser settings. Please note that disabling
-        essential storage or third-party payment cookies may prevent Razorpay checkout or login sessions from working
-        correctly.
+        We keep browser storage minimal. We do <strong>not</strong> use third-party advertising cookies or cross-site behavioural
+        tracking. Complete data governance details live in our <Link href="/privacy#cookies">Privacy Policy (Section 7)</Link>.
       </p>
 
-      <h2>3. Contact</h2>
-      <p>Questions about cookies or browser storage? Email <Mail />.</p>
+      <div className="legal-table-wrap">
+        <table className="legal-table">
+          <thead>
+            <tr>
+              <th>What</th>
+              <th>Purpose</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Supabase Auth cookies / storage</strong></td>
+              <td>Keeps you signed in securely</td>
+              <td>Essential, first-party</td>
+            </tr>
+            <tr>
+              <td><strong>sessionStorage item &ldquo;anaxly_ref&rdquo;</strong></td>
+              <td>Remembers a referral code while you browse plans on the waitlist</td>
+              <td>Essential, cleared when you close the tab</td>
+            </tr>
+            <tr>
+              <td><strong>Razorpay checkout cookies</strong></td>
+              <td>Security and fraud prevention when the payment window opens</td>
+              <td>Essential, set by Razorpay</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel Web Analytics</strong></td>
+              <td>Counts page views and speed without cookies using a daily resetting hash</td>
+              <td>Aggregated, cookieless</td>
+            </tr>
+            <tr>
+              <td><strong>Analytics cookies (_clck, _clsk)</strong></td>
+              <td>Understand how adults use our public pages</td>
+              <td>Optional, consent-based</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Managing cookies and site storage</h2>
+      <p>
+        You can clear or block cookies and site storage anytime through your browser settings or via the cookie banner. If you
+        block essential storage or Razorpay cookies, login or checkout may not work.
+      </p>
+
+      <h2>3. Grievance &amp; Contact</h2>
+      <div className="legal-box">
+        <p><strong>Bajrang Saran (Grievance Officer), Anaxly</strong></p>
+        <p>Email: <Mail /></p>
+      </div>
     </Shell>
   )
 }

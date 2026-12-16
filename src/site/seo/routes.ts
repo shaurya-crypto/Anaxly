@@ -1,8 +1,8 @@
 import { CRASH_COURSES } from '../lib/plans'
 import { BRAND_ALIASES, BRAND_MISSPELLINGS, CO_FOUNDER, FOUNDER, SOCIAL_PROFILES } from './content'
 
-/** Canonical origin. apex anaxly.in redirects here. */
-export const SITE = 'https://www.anaxly.in'
+/** Canonical apex origin (anaxly.in). */
+export const SITE = 'https://anaxly.in'
 
 export interface RouteMeta {
   path: string
@@ -190,12 +190,6 @@ export const ROUTES: RouteMeta[] = [
       'Compare Anaxly plans: Chalkboard Free, Scholar, Topper Pro and Mastery Infinity. Live AI tutoring for CBSE Maths, Science and Commerce, billed monthly or yearly.',
   },
   {
-    path: '/demo',
-    title: '5-Minute Live AI Classroom Demo | Anaxly',
-    description:
-      'Test a live 5-minute 1-on-1 AI tutoring session on Photosynthesis or Coordinate Geometry in Hinglish, English, or Hindi — with real-time chalkboard notes, graphs, flowcharts, tables, and video demos.',
-  },
-  {
     path: '/about',
     title: 'About Anaxly – Founders Bajrang Saran & Shaurya Prabhakar',
     description: 'Meet Anaxly’s leadership: Founder & CEO Bajrang Saran and Co-Founder & CTO Shaurya Prabhakar, building a 1-on-1 Socratic AI tutor for CBSE Classes 9–12.',
@@ -275,12 +269,6 @@ export const ROUTES: RouteMeta[] = [
     path: '/cookies',
     title: 'Cookie & Storage Policy | Anaxly',
     description: 'How Anaxly uses essential browser storage, Razorpay security cookies, and diagnostics.',
-  },
-  {
-    path: '/reserve',
-    title: 'Reserve your seat | Anaxly',
-    description: 'Choose a plan to reserve your seat on the Anaxly waitlist.',
-    noindex: true,
   },
   {
     path: '/join',

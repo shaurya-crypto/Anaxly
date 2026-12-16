@@ -13,8 +13,8 @@ export function ReserveButton({ onReserve, size = 'md' }: { onReserve: () => voi
 
 export function LiveDemoButton({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
-    <Link to="/demo" className={`btn btn-ghost ${size}`}>
-      <span>Live demo</span>
+    <Link to="/pricing" className={`btn btn-ghost ${size}`}>
+      <span>Pricing</span>
     </Link>
   )
 }

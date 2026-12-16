@@ -131,33 +131,33 @@ export function LandingNav() {
               The Progression
             </a>
             {!authenticatedUserId && (
-              <Link
+              <a
                 href={toAppUrl('/login')}
                 className="transition-colors duration-200 hover:text-ink-primary"
               >
                 Sign in
-              </Link>
+              </a>
             )}
           </nav>
 
           {/* Action CTAs & Mobile Menu */}
           <div className="flex items-center gap-3">
             {authenticatedUserId ? (
-              <Link
+              <a
                 href={toAppUrl(`/dashboard/${authenticatedUserId}`)}
                 className="btn-aristotle-primary group inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-xs sm:text-[13px] font-semibold text-white tracking-tight"
               >
                 <span>Dashboard</span>
                 <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
+              </a>
             ) : (
-              <Link
+              <a
                 href={toAppUrl('/onboarding')}
                 className="btn-aristotle-primary group inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-xs sm:text-[13px] font-semibold text-white tracking-tight"
               >
                 <span>Sign up</span>
                 <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
+              </a>
             )}
 
             {/* Mobile Menu Ghost Pill Trigger (HeyAristotle style) */}
@@ -241,31 +241,31 @@ export function LandingNav() {
               className="animate-aristotle-link my-3 border-t border-black/[0.06] pt-5 flex flex-col gap-3"
             >
               {authenticatedUserId ? (
-                <Link
+                <a
                   href={toAppUrl(`/dashboard/${authenticatedUserId}`)}
                   onClick={() => setMobileMenuOpen(false)}
                   className="btn-aristotle-primary flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white shadow-xs"
                 >
                   <span>Open Dashboard</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
               ) : (
                 <>
-                  <Link
+                  <a
                     href={toAppUrl('/login')}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-center rounded-full border border-black/[0.1] bg-white py-2.5 text-sm font-medium text-ink-primary hover:bg-surface-soft transition-colors"
                   >
                     Sign in to Account
-                  </Link>
-                  <Link
+                  </a>
+                  <a
                     href={toAppUrl('/onboarding')}
                     onClick={() => setMobileMenuOpen(false)}
                     className="btn-aristotle-primary flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white shadow-xs"
                   >
                     <span>Sign up</span>
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </a>
                 </>
               )}
             </div>
