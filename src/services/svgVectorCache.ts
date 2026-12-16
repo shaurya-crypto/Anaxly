@@ -359,6 +359,49 @@ export async function findMatchingSvgInVectorDb(
     console.warn('[SvgVectorCache] Exact hash lookup warning:', err instanceof Error ? err.message : err)
   }
 
+  // Gate 1b: Core situation match across different triggerQuestion/conceptName phrasings without needing a DB migration
+  const normClassForExact = normalizeClassLevel(input.classLevel)
+  const normSubjForExact = normalizeSubject(input.subject)
+  if (normClassForExact && normSubjForExact && input.title.trim()) {
+    try {
+      const escapedTitle = input.title.trim().replace(/[%_\\]/g, '\\$&')
+      const { data: titleCandidates } = await supabase
+        .from('svg_diagrams')
+        .select(
+          'id, module_id, module_name, class_level, subject, topic, concept_name, concept_index, diagram_title, what_is_shown, trigger_question, what_to_explain, numeric_tokens, canonical_hash, svg_markup, model_used, hit_count'
+        )
+        .eq('class_level', normClassForExact)
+        .eq('subject', normSubjForExact)
+        .ilike('diagram_title', escapedTitle)
+        .order('hit_count', { ascending: false })
+        .limit(5)
+
+      if (Array.isArray(titleCandidates)) {
+        const targetWhat = normText(input.whatIsShown)
+        const matched = titleCandidates.find(
+          (row) =>
+            Boolean(row?.svg_markup) &&
+            normText(row.what_is_shown) === targetWhat &&
+            areSituationTokensCompatible(queryTokens, row.numeric_tokens)
+        )
+        if (matched) {
+          await Promise.resolve(supabase.rpc('increment_svg_diagram_hit', { diagram_id: matched.id })).catch(() => {})
+          return {
+            hit: true,
+            matchType: 'exact_hash',
+            similarity: 1.0,
+            row: matched as CachedSvgDiagramRow,
+            embedding: null,
+            canonicalHash,
+            queryTokens,
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[SvgVectorCache] Core situation lookup warning:', err instanceof Error ? err.message : err)
+    }
+  }
+
   // Embed once and search vector DB
   const embeddingDoc = buildEmbeddingDocument(input)
   const embedding = await embedSvgSituation(embeddingDoc)
