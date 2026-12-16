@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Check, ArrowRight, HelpCircle, Star, Users, Tv, Clock, CheckCircle2, Loader2 } from 'lucide-react'
 import { toAppUrl } from '@/lib/appUrls'
-import { loadRazorpayScript } from '@/lib/tokens/razorpayClient'
+import { executeCrashCourseRazorpayCheckout, type CrashPlanId } from '@/lib/tokens/crashCourseCheckout'
 import {
   HairlineHeroIllustration,
   HairlineFreeCrest,
@@ -15,7 +15,6 @@ import {
 } from './HairlinePricingIllustration'
 
 type PlanId = 'free' | 'scholar' | 'topper' | 'mastery'
-type CrashPlanId = 'crash9' | 'crash10' | 'crash11' | 'crash12'
 
 const CRASH_COURSES: { id: CrashPlanId; cls: number; name: string; price: number }[] = [
   { id: 'crash9', cls: 9, name: 'Crash Course (Class 9)', price: 4499 },
@@ -117,98 +116,26 @@ export function PricingPageClient({
     }
 
     setBuyingPlanId(courseId)
-    try {
-      const orderRes = await fetch('/api/crash-course/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ planId: courseId }),
-      })
-      const orderJson = await orderRes.json().catch(() => ({}))
-      if (!orderRes.ok || !orderJson?.ok) {
+    await executeCrashCourseRazorpayCheckout({
+      planId: courseId,
+      studentName,
+      userEmail,
+      onVerified: ({ plan, tokensGranted, planName }) => {
+        setEnrolledNow(true)
+        setEnrolledPlan(plan)
         setCheckoutBanner({
-          type: 'err',
-          text: orderJson?.error || 'Could not initialize Crash Course payment.',
+          type: 'ok',
+          text: `Enrolled in ${planName}! All 45 days + ${tokensGranted} bonus tokens are unlocked.`,
         })
         setBuyingPlanId(null)
-        return
-      }
-
-      const loaded = await loadRazorpayScript()
-      if (!loaded || !window.Razorpay) {
-        setCheckoutBanner({
-          type: 'err',
-          text: 'Could not load Razorpay checkout. Please check your connection and retry.',
-        })
+        router.refresh()
+      },
+      onError: (message) => {
+        setCheckoutBanner({ type: 'err', text: message })
         setBuyingPlanId(null)
-        return
-      }
-
-      const rzp = new window.Razorpay({
-        key: orderJson.keyId,
-        amount: orderJson.amountPaise,
-        currency: orderJson.currency || 'INR',
-        name: 'Anaxly',
-        description: `${orderJson.plan?.name || 'Anaxly Crash Course'} · 60-day pass`,
-        order_id: orderJson.orderId,
-        prefill: {
-          name: studentName || undefined,
-          email: userEmail || undefined,
-        },
-        theme: { color: '#1F3852' },
-        handler: async (response) => {
-          try {
-            const verRes = await fetch('/api/crash-course/verify-payment', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(response),
-            })
-            const verJson = await verRes.json().catch(() => ({}))
-            if (!verRes.ok || !verJson?.ok) {
-              setCheckoutBanner({
-                type: 'err',
-                text: verJson?.error || 'Payment verification failed. Contact support@anaxly.in if debited.',
-              })
-              setBuyingPlanId(null)
-              return
-            }
-
-            setEnrolledNow(true)
-            setEnrolledPlan(verJson.plan || courseId)
-            setCheckoutBanner({
-              type: 'ok',
-              text: `Enrolled in ${orderJson.plan?.name || 'Crash Course'}! All 45 days + ${verJson.tokensGranted ?? 20} bonus tokens are unlocked.`,
-            })
-            setBuyingPlanId(null)
-            router.refresh()
-          } catch {
-            setCheckoutBanner({
-              type: 'err',
-              text: 'Unable to confirm payment right now. Please refresh your dashboard.',
-            })
-            setBuyingPlanId(null)
-          }
-        },
-        modal: {
-          ondismiss: () => setBuyingPlanId(null),
-        },
-      })
-
-      rzp.on('payment.failed', (err) => {
-        setCheckoutBanner({
-          type: 'err',
-          text: err?.error?.description || 'Payment failed or was cancelled.',
-        })
-        setBuyingPlanId(null)
-      })
-
-      rzp.open()
-    } catch {
-      setCheckoutBanner({
-        type: 'err',
-        text: 'Unexpected error while opening Razorpay checkout.',
-      })
-      setBuyingPlanId(null)
-    }
+      },
+      onCancel: () => setBuyingPlanId(null),
+    })
   }
 
   const plans: PricingPlan[] = [

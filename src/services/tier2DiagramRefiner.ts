@@ -138,7 +138,7 @@ REALISM & DESIGN INVARIANTS:
 
   const isLive = Boolean(input.isLiveClass || input.source === 'live_classroom')
   const preferredModels = isLive
-    ? ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']
+    ? ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash']
     : undefined
   const timeoutMs = isLive ? 18000 : 90000
   const thinkingBudget = isLive ? 0 : 2048

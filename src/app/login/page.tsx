@@ -225,6 +225,11 @@ function LoginForm() {
     }
   }, [searchParams])
 
+  const getSafeNextPath = (): string | null => {
+    const raw = searchParams.get('next')
+    return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : null
+  }
+
   // Redirect if already authenticated
   useEffect(() => {
     const supabase = createClient()
@@ -251,14 +256,14 @@ function LoginForm() {
               } catch {}
             }
             if (data?.onboarding_completed) {
-              router.push(`/dashboard/${user.id}`)
+              router.replace(getSafeNextPath() || `/dashboard/${user.id}`)
             } else {
-              router.push('/onboarding')
+              router.replace('/onboarding')
             }
           })
       }
     })
-  }, [router])
+  }, [router, searchParams])
 
   const requirePoliciesAccepted = (): boolean => {
     if (acceptedPolicies) {
@@ -334,16 +339,12 @@ function LoginForm() {
     setErrorMsg(null)
 
     const res = await verifyEmailCode(email, cleanCode)
-    setIsLoading(false)
 
     if (res.error) {
+      setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      if (res.onboardingCompleted) {
-        router.push(`/dashboard/${res.userId}`)
-      } else {
-        router.push('/onboarding')
-      }
+      router.replace(res.onboardingCompleted ? (getSafeNextPath() || `/dashboard/${res.userId}`) : '/onboarding')
     }
   }
 
@@ -369,16 +370,12 @@ function LoginForm() {
     formData.append('password', password)
 
     const res = await loginWithPassword(formData)
-    setIsLoading(false)
 
     if (res.error) {
+      setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      if (res.onboardingCompleted) {
-        router.push(`/dashboard/${res.userId}`)
-      } else {
-        router.push('/onboarding')
-      }
+      router.replace(res.onboardingCompleted ? (getSafeNextPath() || `/dashboard/${res.userId}`) : '/onboarding')
     }
   }
 

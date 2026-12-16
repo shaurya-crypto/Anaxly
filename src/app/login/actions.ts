@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { headers } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
 import { 
   checkRateLimit, 
@@ -9,6 +9,17 @@ import {
   recordFailedAttempt, 
   clearFailedAttempts 
 } from '@/lib/rateLimit'
+
+// Same cookie middleware checks so first dashboard navigation skips an extra profile query.
+async function markOnboarded(userId: string) {
+  ;(await cookies()).set('anx_onboarded', userId, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 30,
+  })
+}
 
 // Extended disposable email domain blocklist to preserve academic integrity
 const DISPOSABLE_DOMAINS = new Set([
@@ -231,6 +242,7 @@ export async function verifyEmailCode(email: string, code: string) {
     })
   }
 
+  if (profile?.onboarding_completed) await markOnboarded(data.user.id)
   revalidatePath('/', 'layout')
   return {
     success: true,
@@ -291,6 +303,7 @@ export async function loginWithPassword(formData: FormData) {
     })
   }
 
+  if (profile?.onboarding_completed) await markOnboarded(authData.user.id)
   revalidatePath('/', 'layout')
   return {
     success: true,

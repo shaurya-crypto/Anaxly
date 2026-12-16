@@ -175,14 +175,20 @@ export default function OnboardingPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const textInputRef = useRef<HTMLInputElement | null>(null)
 
-  // Parent Voice Cloning State
-  const [isRecording, setIsRecording] = useState(false)
+  // Parent Voice Cloning State (Google Voice Replication requires 24kHz mono WAV sample + spoken consent phrase)
+  const CONSENT_PHRASE =
+    'I am the owner of this voice and I consent to Google using this voice to create a synthetic voice model.'
+  const [recordingTarget, setRecordingTarget] = useState<'sample' | 'consent' | null>(null)
   const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null)
   const [recordedBase64, setRecordedBase64] = useState<string | null>(null)
+  const [consentAudioUrl, setConsentAudioUrl] = useState<string | null>(null)
+  const [consentBase64, setConsentBase64] = useState<string | null>(null)
   const [recordingSeconds, setRecordingSeconds] = useState(0)
   const [parentConsent, setParentConsent] = useState(false)
   const [isCloningVoice, setIsCloningVoice] = useState(false)
   const [clonedVoiceKey, setClonedVoiceKey] = useState<string | null>(null)
+  const [voiceError, setVoiceError] = useState<string | null>(null)
+  const isRecording = recordingTarget !== null
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const audioChunksRef = useRef<Blob[]>([])
   const recordingTimerRef = useRef<any>(null)
@@ -277,9 +283,66 @@ export default function OnboardingPage() {
     }
   }, [])
 
-  // Start parent voice recording
-  const startRecording = async () => {
+  const encodeBlobToWav24kDataUrl = async (blob: Blob): Promise<string> => {
     try {
+      const arr = await blob.arrayBuffer()
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      const ctx = new AudioCtx()
+      const decoded = await ctx.decodeAudioData(arr.slice(0))
+      await ctx.close().catch(() => {})
+
+      const targetRate = 24000
+      const frameCount = Math.max(1, Math.ceil(decoded.duration * targetRate))
+      const offline = new OfflineAudioContext(1, frameCount, targetRate)
+      const src = offline.createBufferSource()
+      src.buffer = decoded
+      src.connect(offline.destination)
+      src.start(0)
+      const rendered = await offline.startRendering()
+      const ch = rendered.getChannelData(0)
+
+      const wavBuf = new ArrayBuffer(44 + ch.length * 2)
+      const view = new DataView(wavBuf)
+      const writeStr = (off: number, s: string) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i))
+      }
+      writeStr(0, 'RIFF')
+      view.setUint32(4, 36 + ch.length * 2, true)
+      writeStr(8, 'WAVE')
+      writeStr(12, 'fmt ')
+      view.setUint32(16, 16, true)
+      view.setUint16(20, 1, true)
+      view.setUint16(22, 1, true)
+      view.setUint32(24, targetRate, true)
+      view.setUint32(28, targetRate * 2, true)
+      view.setUint16(32, 2, true)
+      view.setUint16(34, 16, true)
+      writeStr(36, 'data')
+      view.setUint32(40, ch.length * 2, true)
+      let pos = 44
+      for (let i = 0; i < ch.length; i++, pos += 2) {
+        const s = Math.max(-1, Math.min(1, ch[i]))
+        view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true)
+      }
+      const bytes = new Uint8Array(wavBuf)
+      let bin = ''
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+      }
+      return `data:audio/wav;base64,${btoa(bin)}`
+    } catch {
+      return await new Promise<string>((resolve) => {
+        const reader = new FileReader()
+        reader.onloadend = () => resolve((reader.result as string) || '')
+        reader.readAsDataURL(blob)
+      })
+    }
+  }
+
+  // Start parent voice recording
+  const startRecording = async (target: 'sample' | 'consent') => {
+    try {
+      setVoiceError(null)
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       audioChunksRef.current = []
       const recorder = new MediaRecorder(stream)
@@ -289,23 +352,23 @@ export default function OnboardingPage() {
         if (e.data.size > 0) audioChunksRef.current.push(e.data)
       }
 
-      recorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' })
-        const url = URL.createObjectURL(audioBlob)
-        setRecordedAudioUrl(url)
-
-        const reader = new FileReader()
-        reader.onloadend = () => {
-          const base64 = reader.result as string
-          setRecordedBase64(base64)
+      recorder.onstop = async () => {
+        const nativeMime = recorder.mimeType || audioChunksRef.current[0]?.type || 'audio/webm'
+        const rawBlob = new Blob(audioChunksRef.current, { type: nativeMime })
+        const url = URL.createObjectURL(rawBlob)
+        const wavDataUrl = await encodeBlobToWav24kDataUrl(rawBlob)
+        if (target === 'sample') {
+          setRecordedAudioUrl(url)
+          setRecordedBase64(wavDataUrl)
+        } else {
+          setConsentAudioUrl(url)
+          setConsentBase64(wavDataUrl)
         }
-        reader.readAsDataURL(audioBlob)
-
         stream.getTracks().forEach((track) => track.stop())
       }
 
       recorder.start()
-      setIsRecording(true)
+      setRecordingTarget(target)
       setRecordingSeconds(0)
       recordingTimerRef.current = setInterval(() => {
         setRecordingSeconds((prev) => {
@@ -317,7 +380,7 @@ export default function OnboardingPage() {
         })
       }, 1000)
     } catch {
-      alert('Microphone access is required to record a voice sample.')
+      setVoiceError('Microphone access is required to record a voice sample.')
     }
   }
 
@@ -326,27 +389,30 @@ export default function OnboardingPage() {
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
       mediaRecorderRef.current.stop()
     }
-    setIsRecording(false)
+    setRecordingTarget(null)
     if (recordingTimerRef.current) clearInterval(recordingTimerRef.current)
   }
 
   // Submit voice clone request
   const handleCloneVoice = async () => {
-    if (!recordedBase64 || !parentConsent) return
+    if (!recordedBase64 || !consentBase64 || !parentConsent) return
     setIsCloningVoice(true)
+    setVoiceError(null)
     try {
       const res = await fetch('/api/voice/replicate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ audioSample: recordedBase64 }),
+        body: JSON.stringify({ audioSample: recordedBase64, consentAudio: consentBase64 }),
       })
-      const data = await res.json()
-      if (data.voiceKey) {
-        setClonedVoiceKey(data.voiceKey)
-        setAnswers((prev) => ({ ...prev, customVoiceKey: data.voiceKey, preferredVoice: 'Charon' }))
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.voiceKey) {
+        setVoiceError(data.error || 'Could not verify voice sample. You can continue with Charon (Default).')
+        return
       }
-    } catch (err) {
-      console.warn('Voice replication fallback:', err)
+      setClonedVoiceKey(data.voiceKey)
+      setAnswers((prev) => ({ ...prev, customVoiceKey: data.voiceKey, preferredVoice: 'Charon' }))
+    } catch {
+      setVoiceError('Unable to reach the voice service right now. You can continue with Charon (Default).')
     } finally {
       setIsCloningVoice(false)
     }
@@ -797,35 +863,80 @@ export default function OnboardingPage() {
                   Record a 10–20 second audio sample of parent reading any textbook sentence. The AI tutor can synthesize lessons in this familiar parental voice.
                 </p>
 
-                {/* Recorder Controls */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {!isRecording ? (
-                    <button
-                      type="button"
-                      onClick={startRecording}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[var(--border-strong)] text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--canvas-soft)] transition-colors cursor-pointer"
-                    >
-                      <Mic className="w-4 h-4 text-[var(--accent-warm)]" />
-                      <span>{recordedAudioUrl ? 'Record Again' : 'Record Voice Sample (10-20s)'}</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={stopRecording}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors cursor-pointer animate-pulse"
-                    >
-                      <Square className="w-4 h-4 fill-current" />
-                      <span>Stop Recording ({recordingSeconds}s)</span>
-                    </button>
-                  )}
+                {/* Recorder Controls: 1. Sample, 2. Consent statement */}
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {recordingTarget !== 'sample' ? (
+                      <button
+                        type="button"
+                        disabled={isRecording}
+                        onClick={() => void startRecording('sample')}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[var(--border-strong)] text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--canvas-soft)] disabled:opacity-50 transition-colors cursor-pointer"
+                      >
+                        <Mic className="w-4 h-4 text-[var(--accent-warm)]" />
+                        <span>{recordedAudioUrl ? '1. Re-record Voice Sample' : '1. Record Voice Sample (10-20s)'}</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={stopRecording}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors cursor-pointer animate-pulse"
+                      >
+                        <Square className="w-4 h-4 fill-current" />
+                        <span>Stop Sample ({recordingSeconds}s)</span>
+                      </button>
+                    )}
 
-                  {recordedAudioUrl && !isRecording && (
-                    <audio src={recordedAudioUrl} controls className="h-8 max-w-[200px]" />
+                    {recordedAudioUrl && recordingTarget !== 'sample' && (
+                      <audio src={recordedAudioUrl} controls className="h-8 max-w-[200px]" />
+                    )}
+                  </div>
+
+                  {recordedAudioUrl && (
+                    <div className="rounded-xl border border-[var(--border-subtle)] bg-white/90 p-3 space-y-2">
+                      <p className="text-[11px] font-medium text-[var(--ink-secondary)]">
+                        2. Record yourself reading this exact consent phrase aloud:
+                      </p>
+                      <p className="text-xs font-semibold text-[var(--ink-primary)] italic">
+                        &ldquo;{CONSENT_PHRASE}&rdquo;
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        {recordingTarget !== 'consent' ? (
+                          <button
+                            type="button"
+                            disabled={isRecording}
+                            onClick={() => void startRecording('consent')}
+                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-[var(--border-strong)] text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--canvas-soft)] disabled:opacity-50 transition-colors cursor-pointer"
+                          >
+                            <Mic className="w-3.5 h-3.5 text-[var(--accent-warm)]" />
+                            <span>{consentAudioUrl ? 'Re-record Consent Phrase' : 'Record Consent Phrase (5-10s)'}</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={stopRecording}
+                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors cursor-pointer animate-pulse"
+                          >
+                            <Square className="w-3.5 h-3.5 fill-current" />
+                            <span>Stop Consent ({recordingSeconds}s)</span>
+                          </button>
+                        )}
+                        {consentAudioUrl && recordingTarget !== 'consent' && (
+                          <audio src={consentAudioUrl} controls className="h-8 max-w-[200px]" />
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
 
+                {voiceError && (
+                  <p role="alert" className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    {voiceError}
+                  </p>
+                )}
+
                 {/* Parent Consent Checkbox */}
-                {recordedAudioUrl && (
+                {recordedAudioUrl && consentAudioUrl && (
                   <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
                     <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[var(--ink-secondary)]">
                       <input

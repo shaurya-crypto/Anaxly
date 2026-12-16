@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { resilientGenerateContent } from '@/lib/geminiResilientGenerate'
+import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
   recordFocusEvent,
@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
 
         const result = await resilientGenerateContent(ai, {
           contents: prompt,
-          preferredModels: ['gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'],
+          preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'],
           maxRounds: 1,
           timeoutMs: 12000,
           label: 'FocusSessionRemark',
@@ -212,7 +212,7 @@ export async function POST(req: NextRequest) {
           },
         })
 
-        const parsed = JSON.parse(result.text || '{}')
+        const parsed = resilientJsonParse<Record<string, any>>(result.text || '{}', 'FocusSessionRemark')
         if (typeof parsed.tutorRating === 'number') {
           tutorRating = Math.min(10, Math.max(1, Math.round(parsed.tutorRating)))
         }

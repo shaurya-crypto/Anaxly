@@ -40,6 +40,7 @@ const nextConfig = {
   },
   async redirects() {
     const cdnRedirects = [
+      { source: '/join', destination: '/crash-course', permanent: false },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.anaxly.in' }],

@@ -316,7 +316,7 @@ export default function AdminPortalPage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [analysisStep, setAnalysisStep] = useState<string>('')
   const [analysisTimer, setAnalysisTimer] = useState<number>(0)
-  const [activeAnalysisModel, setActiveAnalysisModel] = useState<string>('gemini-2.5-flash')
+  const [activeAnalysisModel, setActiveAnalysisModel] = useState<string>('gemini-3.5-flash-lite')
   const [analysisLogs, setAnalysisLogs] = useState<Array<{ time: string; text: string; type: 'info' | 'model' | 'success' | 'warn' }>>([])
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
@@ -717,7 +717,7 @@ export default function AdminPortalPage() {
     setAnalysisLogs([
       { time: '0.0s', text: `Session initialized for ${selectedBoard} ${selectedClass} ${selectedSubject}`, type: 'info' },
       { time: '0.2s', text: `Payload prepared: ${inputTab === 'pdf' ? `Document "${selectedFile?.name}" (${Math.round((selectedFile?.size || 0)/1024)} KB)` : `Raw text outline (${rawText.length} chars)`}`, type: 'info' },
-      { time: '0.4s', text: 'Primary model connected: gemini-3-flash-preview (Cascade: gemini-3.8-flash, gemini-2.5-flash, gemini-2.5-flash-lite)', type: 'model' },
+      { time: '0.4s', text: 'Primary model connected: gemini-3.5-flash-lite (Cascade: gemini-3.8-flash, gemini-3.6-flash)', type: 'model' },
     ])
 
     const stages = [
@@ -777,7 +777,7 @@ export default function AdminPortalPage() {
       }
 
       const durationStr = ((json.generationTimeMs || (Date.now() - startSec)) / 1000).toFixed(1)
-      addLog(`Generation completed via ${json.modelUsed || 'gemini-2.5-flash'} in ${durationStr}s`, 'success')
+      addLog(`Generation completed via ${json.modelUsed || 'gemini-3.5-flash-lite'} in ${durationStr}s`, 'success')
 
       if (executionMode === 'commit') {
         addLog(`Auto-Seeded ${json.insertedCurriculumsCount} chapters and ${json.insertedModulesCount} capsules directly into database!`, 'success')

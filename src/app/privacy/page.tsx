@@ -7,7 +7,7 @@ import { JsonLd } from '@/site/JsonLd'
 export const metadata = metaFor('/privacy')
 
 const COLLECT_ROWS = [
-  ['Email address; OTP (6-digit) verification status and time', 'Waitlist, sign-up, crash course and login', 'To verify ownership, reserve your seat, give access, and send service emails'],
+  ['Email address; OTP (6-digit) verification status and time', 'Sign-up, crash course and login', 'To verify ownership, activate your plan, give access, and send service emails'],
   ['Student name, class (9–12), school board', 'Sign-up or onboarding', 'To set the right syllabus and level'],
   ['Consent record (through email verification)', 'Consent step', 'To obtain and prove parental consent'],
   ['Plan, billing cycle, referral code, and the one referral or discount code used', 'Checkout', 'To activate your plan and apply our one-code-one-use rule'],
@@ -23,7 +23,7 @@ const COLLECT_ROWS = [
 ] as const
 
 const PROVIDERS = [
-  ['Supabase (database, login, server functions)', 'Stores waitlist, OTPs, payment orders, learning progress; access limited by row-level security'],
+  ['Supabase (database, login, server functions)', 'Stores accounts, OTPs, payment orders, learning progress; access limited by row-level security'],
   ['Google Gemini API (paid service)', 'Produces tutor responses and checks homework. Google states that for paid services it does not use prompts or responses to improve its products. It logs them for a limited time to detect misuse, and may store them in any country where it has facilities'],
   ['Razorpay', 'Processes UPI, card and net-banking payments'],
   ['Brevo', 'Sends OTP emails, receipts and access emails'],
@@ -32,14 +32,14 @@ const PROVIDERS = [
 
 const STORAGE_ROWS = [
   ['Supabase Auth cookies / storage', 'Keeps you signed in securely', 'Essential, first-party'],
-  ['sessionStorage item “anaxly_ref”', 'Remembers a referral code while you browse plans on the waitlist', 'Essential, cleared when you close the tab'],
+  ['sessionStorage item “anaxly_ref”', 'Remembers a referral code while you browse plans', 'Essential, cleared when you close the tab'],
   ['Razorpay checkout cookies', 'Security and fraud prevention when the payment window opens', 'Essential, set by Razorpay'],
   ['Vercel Web Analytics', 'Counts page views and speed. Vercel says it uses no cookies and identifies visitors by a hash that resets daily', 'Aggregated, cookieless'],
   ['Analytics cookies (_clck, _clsk)', 'Understand how adults use our public pages', 'Optional, consent-based'],
 ] as const
 
 const RETENTION_ROWS = [
-  ['Unpaid waitlist entries', 'Until you ask us to remove them'],
+  ['Legacy pre-launch seat records', 'Until you ask us to remove them'],
   ['Account, lesson and learning data', 'While the account is active, and for 45 days after it ends. Then we delete or anonymise it'],
   ['Voice audio and notebook images', 'Raw audio is not stored. Notebook images are kept while the account is active, then deleted. Transcripts and notes stay in the account until deleted'],
   ['Payment and billing records', '8 years, as required by tax and accounting law'],
@@ -57,7 +57,7 @@ export default function PrivacyPolicyPage() {
         <p className="legal-updated">
           Last updated: 16 December 2026 · Effective from: 16 December 2026
           <br />
-          Applies to: anaxly.in, app.anaxly.in, our waitlist, crash course and checkout, and the Anaxly AI tutor
+          Applies to: anaxly.in, app.anaxly.in, crash course and checkout, and the Anaxly AI tutor
         </p>
 
         <h2>1. Who we are</h2>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
           Anaxly is not a registered company or firm. When we register, we will email you and update this policy.
         </p>
         <p>
-          This policy covers anaxly.in, app.anaxly.in, our waitlist, crash course and checkout, and the Anaxly tutor (lessons,
+          This policy covers anaxly.in, app.anaxly.in, crash course and checkout, and the Anaxly tutor (lessons,
           notes, tests and related features). It explains what personal data we collect, why, who handles it, how long we keep
           it, and your choices. It also serves as our cookie and storage notice (Section 7).
         </p>

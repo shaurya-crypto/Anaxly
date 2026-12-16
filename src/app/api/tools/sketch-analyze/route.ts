@@ -131,7 +131,7 @@ Return ONLY valid JSON:
           ],
         },
       ],
-      preferredModels: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'],
+      preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'],
       config: {
         responseMimeType: 'application/json',
         maxOutputTokens: 2048,

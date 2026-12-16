@@ -79,7 +79,7 @@ const crashCourseJsonLd = {
     priceCurrency: 'INR',
     category: 'Paid',
     availability: 'https://schema.org/InStock',
-    url: `${SITE}/join?plan=${c.id}`,
+    url: `${SITE}/crash-course/class-${c.cls}`,
   })),
 }
 
@@ -113,7 +113,7 @@ const classCourseJsonLd = (c: (typeof CRASH_COURSES)[number]) => ({
     priceCurrency: 'INR',
     category: 'Paid',
     availability: 'https://schema.org/InStock',
-    url: `${SITE}/join?plan=${c.id}`,
+    url: `${SITE}/crash-course/class-${c.cls}`,
   },
 })
 
@@ -269,12 +269,6 @@ export const ROUTES: RouteMeta[] = [
     path: '/cookies',
     title: 'Cookie & Storage Policy | Anaxly',
     description: 'How Anaxly uses essential browser storage, Razorpay security cookies, and diagnostics.',
-  },
-  {
-    path: '/join',
-    title: 'Join the waitlist | Anaxly',
-    description: 'Complete your Anaxly waitlist sign-up.',
-    noindex: true,
   },
 ]
 

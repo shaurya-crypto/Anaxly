@@ -316,7 +316,7 @@ ${prereqContext}`
     preResolvedCtx,
     prompt: userPrompt,
     taskSystemInstruction: systemPrompt,
-    preferredFallbackModels: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'],
+    preferredFallbackModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'],
     timeoutMs: 12000,
     label: 'TutorThinkCoPilot',
     config: {

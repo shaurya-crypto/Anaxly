@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import { useNavigate } from '@/site/router'
-import { ArrowRight, Check, Star } from 'lucide-react'
-import { storedReferral } from '../lib/referral'
+import { useEffect, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { ArrowRight, Check, CheckCircle2, Loader2, Star } from 'lucide-react'
 import { CRASH_COURSES } from '../lib/plans'
+import { toAppUrl } from '@/lib/appUrls'
+import { executeCrashCourseRazorpayCheckout, type CrashPlanId } from '@/lib/tokens/crashCourseCheckout'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FaqList from '../components/FaqList'
 import { crashCourseFaqs } from '../seo/content'
@@ -54,18 +55,94 @@ const CHECKING = [
 const h2 = 'font-sans text-3xl sm:text-4xl font-extrabold text-[var(--ink-primary)] tracking-tight'
 const card = 'lift-card rounded-3xl border border-[var(--border-subtle)] bg-white p-6 sm:p-7 shadow-xs'
 
-/** Hub at /crash-course, or a single-class page at /crash-course/class-N when `forClass` is set. */
-export default function CrashCourse({ forClass }: { forClass?: number }) {
-  const navigate = useNavigate()
-  const [cls, setCls] = useState<number>(forClass ?? 10)
-  const [showAll, setShowAll] = useState(false)
+export interface CrashCourseProps {
+  forClass?: number
+  userId?: string | null
+  userEmail?: string | null
+  studentName?: string | null
+  studentClassLevel?: string | null
+  hasCrashCourse?: boolean
+  crashCoursePlan?: string | null
+}
 
-  const enrol = (id: string) => {
-    const params = new URLSearchParams({ plan: id })
-    const ref = storedReferral()
-    if (ref) params.set('ref', ref)
-    navigate(`/join?${params.toString()}`)
+/** Hub at /crash-course, or a single-class page at /crash-course/class-N when `forClass` is set. */
+export default function CrashCourse({
+  forClass,
+  userId = null,
+  userEmail = null,
+  studentName = null,
+  studentClassLevel = null,
+  hasCrashCourse = false,
+  crashCoursePlan = null,
+}: CrashCourseProps) {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [cls, setCls] = useState<number>(() => {
+    if (forClass) return forClass
+    const buyParam = searchParams.get('buy') || ''
+    const match = buyParam.match(/^crash(9|10|11|12)$/)
+    if (match) return Number(match[1])
+    const classNum = studentClassLevel?.match(/\b(9|10|11|12)\b/)?.[1]
+    return classNum ? Number(classNum) : 10
+  })
+  const [showAll, setShowAll] = useState(false)
+  const [buyingPlanId, setBuyingPlanId] = useState<CrashPlanId | null>(null)
+  const [enrolledNow, setEnrolledNow] = useState(hasCrashCourse)
+  const [enrolledPlan, setEnrolledPlan] = useState<string | null>(crashCoursePlan)
+  const [checkoutBanner, setCheckoutBanner] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  useEffect(() => {
+    const buyParam = searchParams.get('buy') || ''
+    const match = buyParam.match(/^crash(9|10|11|12)$/)
+    if (match && !forClass) {
+      setCls(Number(match[1]))
+    }
+  }, [searchParams, forClass])
+
+  const goApp = (path: string) => {
+    const dest = toAppUrl(path)
+    if (/^https?:\/\//i.test(dest)) {
+      window.location.assign(dest)
+      return
+    }
+    router.push(dest)
   }
+
+  const buyCourse = async (id: CrashPlanId) => {
+    setCheckoutBanner(null)
+    if (!userId || !userEmail) {
+      goApp(`/login?next=${encodeURIComponent(`/crash-course?buy=${id}`)}`)
+      return
+    }
+    if (enrolledNow) {
+      goApp(`/dashboard/${userId}`)
+      return
+    }
+    setBuyingPlanId(id)
+    await executeCrashCourseRazorpayCheckout({
+      planId: id,
+      studentName,
+      userEmail,
+      onVerified: ({ plan, tokensGranted, planName }) => {
+        setEnrolledNow(true)
+        setEnrolledPlan(plan)
+        setCheckoutBanner({
+          type: 'ok',
+          text: `Enrolled in ${planName}! All 45 days + ${tokensGranted} bonus tokens are unlocked in your account.`,
+        })
+        setBuyingPlanId(null)
+        router.refresh()
+      },
+      onError: (message) => {
+        setCheckoutBanner({ type: 'err', text: message })
+        setBuyingPlanId(null)
+      },
+      onCancel: () => setBuyingPlanId(null),
+    })
+  }
+
+  const signInOrDashHref = toAppUrl(userId ? `/dashboard/${userId}` : '/login')
+  const signInOrDashLabel = userId ? 'Go to Dashboard' : 'Sign in free'
 
   return (
     <div className="pricing-port text-[var(--ink-primary)] antialiased font-sans">
@@ -87,11 +164,46 @@ export default function CrashCourse({ forClass }: { forClass?: number }) {
         </section>
 
         {/* Class picker + pricing */}
-        <div className="free-first-day"><strong>16 December · First day FREE</strong><span>The first day is free for everyone. Full course fees are listed below.</span></div>
+        <div className="free-first-day flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <strong>16 December · First day FREE</strong>{' '}
+            <span>The first day is free for everyone. Full course fees are listed below.</span>
+          </div>
+          <a
+            href={signInOrDashHref}
+            className="btn btn-primary sm shrink-0 whitespace-nowrap"
+          >
+            <span>{signInOrDashLabel}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        {checkoutBanner && (
+          <div
+            role="status"
+            className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm ${
+              checkoutBanner.type === 'ok'
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                : 'border-rose-300 bg-rose-50 text-rose-900'
+            }`}
+          >
+            <span>{checkoutBanner.text}</span>
+            {userId && checkoutBanner.type === 'ok' && (
+              <a href={toAppUrl(`/dashboard/${userId}`)} className="btn btn-primary sm whitespace-nowrap">
+                <span>Open Classroom</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        )}
+
         <section className="mt-6" aria-label="Crash course fees">
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {CRASH_COURSES.map((c) => {
               const on = c.cls === cls
+              const isBusy = buyingPlanId === c.id
+              const isEnrolledThis = enrolledNow && enrolledPlan === c.id
+              const disabledOtherEnrolled = enrolledNow && !isEnrolledThis
               return (
                 <div
                   key={c.id}
@@ -110,23 +222,39 @@ export default function CrashCourse({ forClass }: { forClass?: number }) {
                   <h3 className="text-2xl font-bold tracking-tight">Class {c.cls}</h3>
                   <p className="text-sm text-[var(--ink-secondary)] mt-1">Anaxly Crash Course · CBSE</p>
                   <div className="mt-4 text-sm leading-relaxed space-y-2">
-                    {c.cls <= 10 ? <p><strong>Subjects:</strong> Science &amp; Maths</p> : <><p><strong>Science stream:</strong> Physics, Chemistry, Maths &amp; Biology</p><p><strong>Commerce stream:</strong> Economics, Business Studies &amp; Accountancy</p><p className="text-xs text-[var(--ink-muted)]">Choose your stream at checkout.</p></>}
+                    {c.cls <= 10 ? <p><strong>Subjects:</strong> Science &amp; Maths</p> : <><p><strong>Science stream:</strong> Physics, Chemistry, Maths &amp; Biology</p><p><strong>Commerce stream:</strong> Economics, Business Studies &amp; Accountancy</p><p className="text-xs text-[var(--ink-muted)]">Choose your stream after sign-in.</p></>}
                   </div>
                   <div className="pt-4 flex items-baseline gap-1.5">
                     <span className="text-4xl font-black tracking-tight">₹{c.price.toLocaleString('en-IN')}</span>
                     <span className="text-xs text-[var(--ink-muted)] font-semibold">one-time</span>
                   </div>
                   <ul className="flex-1 py-5 space-y-2.5 text-sm text-[var(--ink-secondary)]">
-                    {['60 days: 45 teaching + 15 revision', 'Two-way voice & chalkboard classes', 'Weekly, monthly & final mock tests', 'Every feature unlocked on enrolment', 'Daily parent dashboard + weekly WhatsApp'].map((f) => (
+                    {['60 days: 45 teaching + 15 revision', 'Two-way voice & chalkboard classes', 'Weekly, monthly & final mock tests', 'Every feature unlocked on enrolment', 'Daily parent dashboard + weekly report'].map((f) => (
                       <li key={f} className="flex items-start gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-[var(--accent-primary)]" />{f}</li>
                     ))}
                   </ul>
                   <button
                     type="button"
-                    onClick={(e) => { e.stopPropagation(); enrol(c.id) }}
-                    className={`btn ${on ? 'btn-primary' : 'btn-ghost'} md w-full justify-center`}
+                    disabled={isBusy || disabledOtherEnrolled}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void buyCourse(c.id as CrashPlanId)
+                    }}
+                    className={`btn ${isEnrolledThis ? 'btn-ghost' : on ? 'btn-primary' : 'btn-ghost'} md w-full justify-center`}
                   >
-                    <span>Buy Class {c.cls} course</span>
+                    {isBusy ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Opening checkout...</span>
+                      </>
+                    ) : isEnrolledThis ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                        <span>Enrolled · Open Dashboard</span>
+                      </>
+                    ) : (
+                      <span>{userId ? `Buy Class ${c.cls} now` : `Buy Class ${c.cls} course`}</span>
+                    )}
                   </button>
                 </div>
               )
@@ -135,12 +263,16 @@ export default function CrashCourse({ forClass }: { forClass?: number }) {
 
           <div className="mt-8 text-center">
             <p className="text-sm text-[var(--ink-secondary)]">Payments by Razorpay: UPI, cards and net banking.</p>
-            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-              Not ready to pay?{' '}
-              <button type="button" className="plain-link inline-flex items-center gap-1 font-semibold cursor-pointer" onClick={() => enrol('free')}>
-                Join the free waitlist <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-[var(--ink-secondary)]">
+              <span>{userId ? 'Already signed in · explore Day 1 inside your dashboard:' : 'Want to try Day 1 free first?'}</span>
+              <a
+                href={signInOrDashHref}
+                className="btn btn-ghost sm inline-flex items-center gap-1"
+              >
+                <span>{signInOrDashLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -242,10 +374,20 @@ export default function CrashCourse({ forClass }: { forClass?: number }) {
             Crash course students get special benefits on their next full-year Anaxly plan. Questions? Email{' '}
             <a className="plain-link" href="mailto:support@anaxly.in">support@anaxly.in</a>.
           </p>
-          <div className="mt-6">
-            <button type="button" className="btn btn-primary lg" onClick={() => enrol(CRASH_COURSES.find((c) => c.cls === cls)?.id ?? 'free')}>
-              <span>Enrol in Class {cls} course</span>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              disabled={buyingPlanId !== null}
+              className="btn btn-primary lg"
+              onClick={() => void buyCourse((CRASH_COURSES.find((c) => c.cls === cls)?.id ?? 'crash10') as CrashPlanId)}
+            >
+              <span>{enrolledNow ? 'Open Dashboard' : userId ? `Buy Class ${cls} in my account` : `Enrol in Class ${cls} course`}</span>
             </button>
+            {!userId && (
+              <a href={signInOrDashHref} className="btn btn-ghost md">
+                <span>Sign in free</span>
+              </a>
+            )}
           </div>
         </section>
       </div>

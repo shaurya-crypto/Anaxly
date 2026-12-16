@@ -11,7 +11,6 @@ const PUBLIC_EXACT_PATHS = new Set([
   '/about',
   '/careers',
   '/how-it-works',
-  '/join',
 ])
 const PUBLIC_PREFIX_PATHS = ['/crash-course', '/cbse-board-exam']
 

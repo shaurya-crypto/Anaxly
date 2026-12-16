@@ -50,8 +50,31 @@ export async function DashboardRoute({
     : null;
 
   const entitlementPromise = getWaitlistEntitlementForEmail(user.email);
+  const profilePromise = getCachedUserProfile(supabase, user.id);
 
-  // 1. Single parallel batch for ALL user-scoped queries + catalog queries when scope hint is warm
+  // Courses depend on class + board. With a warm hint they load in Batch 1; on cold first sign-in
+  // chain them directly onto profilePromise so they run alongside wallet & entitlement calls.
+  const curriculumsPromise: Promise<{ classLevel: string; board: string | null; list: any[] } | null> =
+    scopeHint?.classLevel
+      ? getCachedCurriculums(supabase, {
+          classLevel: scopeHint.classLevel,
+          board: scopeHint.board || undefined,
+          isPublished: true,
+        }).then((list) => ({ classLevel: scopeHint.classLevel, board: scopeHint.board || null, list }))
+      : profilePromise
+          .then(async (p: any) => {
+            if (!p?.class_level) return null;
+            const board = p.target_board || p.board || null;
+            const list = await getCachedCurriculums(supabase, {
+              classLevel: p.class_level,
+              board: board || undefined,
+              isPublished: true,
+            });
+            return { classLevel: p.class_level, board, list };
+          })
+          .catch(() => null);
+
+  // 1. Single parallel batch for ALL user-scoped queries + catalog queries
   const [
     fetchedProfile,
     enrollmentsData,
@@ -63,18 +86,12 @@ export async function DashboardRoute({
     waitlistEntitlement,
     tokenWallet,
   ] = await Promise.all([
-    getCachedUserProfile(supabase, user.id),
+    profilePromise,
     getCachedUserEnrollments(supabase, user.id),
     getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: true }),
     getCachedUserMemories(supabase, user.id, 10),
     getCachedActiveStudyPlan(supabase, user.id),
-    scopeHint?.classLevel
-      ? getCachedCurriculums(supabase, {
-          classLevel: scopeHint.classLevel,
-          board: scopeHint.board || undefined,
-          isPublished: true,
-        })
-      : Promise.resolve(null),
+    curriculumsPromise,
     hintCurrIds && hintCurrIds.length > 0
       ? getCachedCurriculumModules(supabase, hintCurrIds)
       : Promise.resolve(null),
@@ -179,9 +196,9 @@ export async function DashboardRoute({
   }
   const allCurriculums =
     prewarmedCurriculums &&
-    scopeHint?.classLevel === profile?.class_level &&
-    (scopeHint?.board || null) === resolvedProfileBoard
-      ? prewarmedCurriculums
+    prewarmedCurriculums.classLevel === profile?.class_level &&
+    prewarmedCurriculums.board === resolvedProfileBoard
+      ? prewarmedCurriculums.list
       : await getCachedCurriculums(supabase, {
           classLevel: profile?.class_level,
           board: resolvedProfileBoard || undefined,
