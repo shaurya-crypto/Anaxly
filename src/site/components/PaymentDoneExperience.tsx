@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from '@/site/router'
 import { Check } from 'lucide-react'
 import BorderGlow from './BorderGlow'
-import Counter from './Counter'
 import GhostCursor, { type SmokeSourceState } from './GhostCursor'
 import HairlineFolio from './HairlineFolio'
 import { getPublicSiteOrigin } from '../lib/supabase'
@@ -78,8 +77,6 @@ export default function PaymentDoneExperience({
 
   const [copied, setCopied] = useState(false)
 
-  const [decCountdown, setDecCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-
   // Hide global fixed navbar cleanly while flying & unfolding, then smoothly glide it in when settled
   useEffect(() => {
     if (typeof document === 'undefined') return
@@ -93,21 +90,6 @@ export default function PaymentDoneExperience({
     }
   }, [phase])
 
-  useEffect(() => {
-    const target = new Date('2026-12-16T00:00:00+05:30').getTime()
-    const sync = () => {
-      const diff = Math.max(0, target - Date.now())
-      setDecCountdown({
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor((diff % 86400000) / 3600000),
-        minutes: Math.floor((diff % 3600000) / 60000),
-        seconds: Math.floor((diff % 60000) / 1000),
-      })
-    }
-    sync()
-    const id = window.setInterval(sync, 1000)
-    return () => window.clearInterval(id)
-  }, [])
 
   // Autonomous ultra-smooth paper plane flight -> multi-stage automatic paper unfold
   useEffect(() => {
@@ -317,15 +299,9 @@ export default function PaymentDoneExperience({
             {kind === 'paid' && showDec16Notice && (
               <div className="pde-schedule-band">
                 <div className="pde-schedule-copy">
-                  <strong>Classes will start from 16 December</strong>
-                  <span>1 on 1 live classes batch opens in</span>
+                  <strong>Classes are live from today, 16 December</strong>
+                  <span>Day 1 is free for everyone. Open your dashboard to join your first 1-on-1 live class.</span>
                 </div>
-                <span className="pde-counter-units">
-                  <Counter value={decCountdown.days} minDigits={2} fontSize={19} fontWeight={800} suffix="d" />
-                  <Counter value={decCountdown.hours} minDigits={2} fontSize={19} fontWeight={800} suffix="h" />
-                  <Counter value={decCountdown.minutes} minDigits={2} fontSize={19} fontWeight={800} suffix="m" />
-                  <Counter value={decCountdown.seconds} minDigits={2} fontSize={19} fontWeight={800} suffix="s" />
-                </span>
               </div>
             )}
 

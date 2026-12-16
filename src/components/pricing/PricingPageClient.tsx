@@ -578,7 +578,7 @@ export function PricingPageClient({
         >
           <div className="text-center space-y-1">
             <p className="text-xs font-black uppercase tracking-wider text-[var(--accent-warm-hover)]">
-              Starts Dec 16 · Anaxly Crash Course
+              Live from today, Dec 16 · Anaxly Crash Course
             </p>
             <h2 id="crash-pricing" className="text-2xl sm:text-3xl font-extrabold text-[var(--ink-primary)]">
               60 days to exam-ready, one-time fee
