@@ -38,6 +38,13 @@ const nextConfig = {
   outputFileTracingExcludes: {
     '*': ['./public/**/*.pdf', './public/hero-all-keyframes.mp4', './public/hero-scroll.mp4'],
   },
+  // Old marketing-site links: /reserve opened plan selection, /demo the live classroom demo.
+  async redirects() {
+    return [
+      { source: '/reserve', destination: '/pricing', permanent: false },
+      { source: '/demo', destination: '/login', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {
