@@ -21,9 +21,11 @@ export function LandingFooter() {
 
           <nav aria-label="Footer Navigation" className="wl-footer-nav">
             <Link href="/pricing">Pricing</Link>
-            <Link href="/#how-it-works">How it works</Link>
-            <Link href="/#about">About</Link>
-            <a href="mailto:careers@anaxly.in?subject=Careers%20at%20Anaxly">Careers</a>
+            <Link href="/crash-course">Crash Course</Link>
+            <Link href="/how-it-works">How it works</Link>
+            <Link href="/cbse-board-exam">Board exam prep</Link>
+            <Link href="/about">About</Link>
+            <Link href="/careers">Careers</Link>
             <a href="mailto:support@anaxly.in?subject=Contact%20Anaxly">Contact</a>
           </nav>
 
@@ -45,6 +47,10 @@ export function LandingFooter() {
             <Link href="/privacy">Privacy Policy</Link>
             <span aria-hidden="true">•</span>
             <Link href="/terms">Terms &amp; Conditions</Link>
+            <span aria-hidden="true">•</span>
+            <Link href="/refund">Refund Policy</Link>
+            <span aria-hidden="true">•</span>
+            <Link href="/cookies">Cookie Policy</Link>
             <span aria-hidden="true">•</span>
             <span>© {CURRENT_YEAR} Anaxly Inc.</span>
           </div>
