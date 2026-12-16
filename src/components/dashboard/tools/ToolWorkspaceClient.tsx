@@ -69,9 +69,9 @@ interface ToolWorkspaceClientProps {
 }
 
 const btnPrimary =
-  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:opacity-50'
+  'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 disabled:opacity-50'
 const btnGhost =
-  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2'
+  'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm focus-visible:ring-offset-2 max-sm:px-3'
 
 function subjectsCompatible(dbSubject: string, schedSubject: string): boolean {
   const a = dbSubject.toLowerCase()
@@ -593,13 +593,13 @@ export function ToolWorkspaceClient({
       <div className="md:pl-64">
       {/* Top Tool Bar */}
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto flex max-w-[1440px] flex-nowrap items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setNavOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm md:hidden"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm md:hidden"
             >
               <span aria-hidden="true" className="material-symbols-outlined">menu</span>
             </button>
@@ -611,13 +611,13 @@ export function ToolWorkspaceClient({
               <span aria-hidden="true" className="material-symbols-outlined text-xl">arrow_back</span>
             </Link>
             <div className="min-w-0">
-              <h1 className="truncate font-editorial text-xl leading-tight text-ink-primary sm:text-2xl">
+              <h1 className="truncate font-editorial text-lg leading-tight text-ink-primary sm:text-2xl">
                 {tool.title}
               </h1>
             </div>
           </div>
 
-          <div className="flex w-full min-w-0 flex-wrap items-center gap-2.5 sm:w-auto">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <TokenBalancePill userId={userId} initialBalance={initialTokenBalance} />
             <Link
               href={`/dashboard/${userId}/notifications`}
@@ -642,7 +642,8 @@ export function ToolWorkspaceClient({
             {toolSlug === 'sketch-pad' || toolSlug === 'practice-paper' || toolSlug === 'mock-test' || tool.comingSoon ? null : (
               <Link
                 href={buildLiveTutorHref()}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-subtle bg-surface px-3.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+                aria-label="Explain live"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface px-2.5 text-sm font-medium text-ink-primary transition-[background-color,border-color,transform] hover:border-border-strong hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:px-3.5"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">record_voice_over</span>
                 <span className="hidden sm:inline">Explain live</span>
@@ -652,12 +653,12 @@ export function ToolWorkspaceClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1440px] space-y-6 px-4 py-7 sm:px-8">
+      <main className="mx-auto max-w-[1440px] space-y-5 overflow-x-clip px-3 py-5 sm:space-y-6 sm:px-8 sm:py-7">
         {/* Chapter & Subject Controls Bar (for chapter-driven tools) */}
         {tool.requiresChapter && (
-          <DashCard size="sm" className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex flex-1 flex-wrap items-end gap-4">
-              <div className="space-y-1">
+          <DashCard size="sm" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
+            <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:flex-1 sm:flex-wrap sm:items-end sm:gap-4">
+              <div className="w-full space-y-1 sm:w-auto">
                 <label htmlFor="tool-subject-select" className="block text-xs font-medium text-ink-secondary">
                   Subject
                 </label>
@@ -665,12 +666,12 @@ export function ToolWorkspaceClient({
                   id="tool-subject-select"
                   value={selectedSubject}
                   onChange={setSelectedSubject}
-                  className="min-w-[155px]"
+                  className="w-full sm:w-auto sm:min-w-[155px]"
                   options={subjects.map((s) => ({ value: s, label: subjectLabel(s) }))}
                 />
               </div>
 
-              <div className="min-w-0 basis-full space-y-1 sm:min-w-[260px] sm:basis-0 sm:flex-1">
+              <div className="min-w-0 space-y-1 sm:min-w-[260px] sm:flex-1">
                 <label htmlFor="tool-chapter-select" className="block text-xs font-medium text-ink-secondary">
                   Selected chapter
                 </label>
@@ -694,7 +695,7 @@ export function ToolWorkspaceClient({
               </div>
 
               {toolSlug === 'chapter-flowcharts' && (
-                <div className="space-y-1">
+                <div className="w-full space-y-1 sm:w-auto">
                   <label htmlFor="fc-complexity-select" className="block text-xs font-medium text-ink-secondary">
                     Flowchart complexity
                   </label>
@@ -702,7 +703,7 @@ export function ToolWorkspaceClient({
                     id="fc-complexity-select"
                     value={flowchartComplexity}
                     onChange={(v) => setFlowchartComplexity(v as any)}
-                    className="min-w-[210px]"
+                    className="w-full sm:w-auto sm:min-w-[210px]"
                     options={[
                       { value: 'simple', label: 'Simple (core backbone)' },
                       { value: 'medium', label: 'Medium (balanced board)' },
@@ -714,7 +715,7 @@ export function ToolWorkspaceClient({
 
               {toolSlug === 'practice-paper' && (
                 <>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="pp-difficulty-select" className="block text-xs font-medium text-ink-secondary">
                       Difficulty
                     </label>
@@ -722,7 +723,7 @@ export function ToolWorkspaceClient({
                       id="pp-difficulty-select"
                       value={paperDifficulty}
                       onChange={(v) => setPaperDifficulty(v as any)}
-                      className="min-w-[175px]"
+                      className="w-full sm:w-auto sm:min-w-[175px]"
                       options={[
                         { value: 'Board Exam Mix', label: 'Board exam mix' },
                         { value: 'Easy', label: 'Easy (foundational)' },
@@ -731,7 +732,7 @@ export function ToolWorkspaceClient({
                       ]}
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="pp-pattern-select" className="block text-xs font-medium text-ink-secondary">
                       Paper pattern
                     </label>
@@ -739,7 +740,7 @@ export function ToolWorkspaceClient({
                       id="pp-pattern-select"
                       value={paperPattern}
                       onChange={(v) => setPaperPattern(v as any)}
-                      className="min-w-[200px]"
+                      className="w-full sm:w-auto sm:min-w-[200px]"
                       options={[
                         { value: 'balanced', label: 'Balanced CBSE (All sections)' },
                         { value: 'objective', label: 'MCQs + Assertion-Reason' },
@@ -748,7 +749,7 @@ export function ToolWorkspaceClient({
                       ]}
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="pp-count-select" className="block text-xs font-medium text-ink-secondary">
                       Questions
                     </label>
@@ -756,11 +757,11 @@ export function ToolWorkspaceClient({
                       id="pp-count-select"
                       value={String(paperQuestionCount)}
                       onChange={(v) => setPaperQuestionCount(Number(v))}
-                      className="min-w-[130px]"
+                      className="w-full sm:w-auto sm:min-w-[130px]"
                       options={[6, 10, 12, 16, 20, 25, 30].map((n) => ({ value: String(n), label: `${n} questions` }))}
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="pp-marks-select" className="block text-xs font-medium text-ink-secondary">
                       Target marks
                     </label>
@@ -768,7 +769,7 @@ export function ToolWorkspaceClient({
                       id="pp-marks-select"
                       value={String(paperTargetMarks)}
                       onChange={(v) => setPaperTargetMarks(Number(v))}
-                      className="min-w-[135px]"
+                      className="w-full sm:w-auto sm:min-w-[135px]"
                       options={[
                         { value: '0', label: 'Auto (by mix)' },
                         { value: '20', label: '20 marks' },
@@ -779,7 +780,7 @@ export function ToolWorkspaceClient({
                       ]}
                     />
                   </div>
-                  <div className="min-w-0 basis-full space-y-1 sm:min-w-[220px] sm:basis-0 sm:flex-1">
+                  <div className="min-w-0 space-y-1 sm:min-w-[220px] sm:flex-1">
                     <label htmlFor="pp-focus-input" className="block text-xs font-medium text-ink-secondary">
                       Custom focus or instructions (optional)
                     </label>
@@ -797,7 +798,7 @@ export function ToolWorkspaceClient({
 
               {toolSlug === 'flashcards' && (
                 <>
-                  <div className="min-w-0 basis-full space-y-1 sm:min-w-[180px] sm:basis-0 sm:flex-1">
+                  <div className="min-w-0 space-y-1 sm:min-w-[180px] sm:flex-1">
                     <label htmlFor="fc-focus-input" className="block text-xs font-medium text-ink-secondary">
                       Custom deck focus (optional)
                     </label>
@@ -810,7 +811,7 @@ export function ToolWorkspaceClient({
                       className="h-10 w-full rounded-lg border border-border-subtle bg-canvas px-3 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="fc-detail-select" className="block text-xs font-medium text-ink-secondary">
                       Detailing
                     </label>
@@ -818,7 +819,7 @@ export function ToolWorkspaceClient({
                       id="fc-detail-select"
                       value={flashcardDetailing}
                       onChange={(v) => setFlashcardDetailing(v as any)}
-                      className="min-w-[180px]"
+                      className="w-full sm:w-auto sm:min-w-[180px]"
                       options={[
                         { value: 'crisp', label: 'Crisp (1-line recall)' },
                         { value: 'standard', label: 'Standard (balanced)' },
@@ -826,7 +827,7 @@ export function ToolWorkspaceClient({
                       ]}
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="fc-count-select" className="block text-xs font-medium text-ink-secondary">
                       Number of cards
                     </label>
@@ -834,7 +835,7 @@ export function ToolWorkspaceClient({
                       id="fc-count-select"
                       value={String(flashcardCount)}
                       onChange={(v) => setFlashcardCount(Number(v))}
-                      className="min-w-[120px]"
+                      className="w-full sm:w-auto sm:min-w-[120px]"
                       options={[8, 12, 16, 20, 25].map((n) => ({ value: String(n), label: `${n} cards` }))}
                     />
                   </div>
@@ -843,7 +844,7 @@ export function ToolWorkspaceClient({
 
               {toolSlug === 'quick-practice-cards' && (
                 <>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="qp-detail-select" className="block text-xs font-medium text-ink-secondary">
                       Detailing
                     </label>
@@ -851,7 +852,7 @@ export function ToolWorkspaceClient({
                       id="qp-detail-select"
                       value={quickCardDetailing}
                       onChange={(v) => setQuickCardDetailing(v as any)}
-                      className="min-w-[190px]"
+                      className="w-full sm:w-auto sm:min-w-[190px]"
                       options={[
                         { value: 'rapid', label: 'Rapid (1m & traps)' },
                         { value: 'standard', label: 'Standard (2m & concepts)' },
@@ -859,7 +860,7 @@ export function ToolWorkspaceClient({
                       ]}
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full space-y-1 sm:w-auto">
                     <label htmlFor="qp-count-select" className="block text-xs font-medium text-ink-secondary">
                       Number of cards
                     </label>
@@ -867,7 +868,7 @@ export function ToolWorkspaceClient({
                       id="qp-count-select"
                       value={String(quickCardCount)}
                       onChange={(v) => setQuickCardCount(Number(v))}
-                      className="min-w-[130px]"
+                      className="w-full sm:w-auto sm:min-w-[130px]"
                       options={[8, 12, 16, 20].map((n) => ({ value: String(n), label: `${n} questions` }))}
                     />
                   </div>
@@ -876,7 +877,7 @@ export function ToolWorkspaceClient({
             </div>
 
             {toolSlug === 'last-minute-revision' ? (
-              <Link href={buildLiveTutorHref({ artifactId: null })} className={btnPrimary}>
+              <Link href={buildLiveTutorHref({ artifactId: null })} className={`${btnPrimary} w-full sm:w-auto sm:shrink-0`}>
                 <span aria-hidden="true" className="material-symbols-outlined text-lg">bolt</span>
                 <span>Start rapid revision in classroom</span>
               </Link>
@@ -885,7 +886,7 @@ export function ToolWorkspaceClient({
                 type="button"
                 disabled={loading}
                 onClick={() => void generateContent({ forceNew: true })}
-                className={btnPrimary}
+                className={`${btnPrimary} w-full sm:w-auto sm:shrink-0`}
               >
                 <span
                   aria-hidden="true"
@@ -1791,13 +1792,13 @@ ${mermaidSource}`
       </DashCard>
 
       {/* Pure-SVG Mermaid.js Flowchart Canvas */}
-      <DashCard size="md" className="overflow-x-auto bg-white p-4 sm:p-6">
+      <DashCard size="md" className="overflow-x-auto bg-white p-3 sm:p-6">
         {mermaidSvg ? (
           <div
             ref={svgContainerRef}
             role="img"
             aria-label={`Mermaid concept flowchart for ${data?.chapterTitle || 'selected chapter'}`}
-            className="mx-auto flex min-w-fit justify-center [&>svg]:h-auto [&>svg]:max-w-full"
+            className="mx-auto flex w-full justify-center overflow-x-auto [&>svg]:h-auto [&>svg]:min-w-[260px] [&>svg]:max-w-full"
             dangerouslySetInnerHTML={{ __html: mermaidSvg }}
           />
         ) : mermaidError ? (
@@ -2258,7 +2259,7 @@ function Interactive3DModelsStudio({
         )}
       </div>
 
-      <div className="h-[560px] lg:col-span-8">
+      <div className="h-[360px] sm:h-[460px] lg:col-span-8 lg:h-[560px]">
         <VisualizationViewport
           sceneType={active.sceneType}
           initialParams={active.params}
@@ -2421,7 +2422,7 @@ function FlashcardsDeckStudio({
           animate={{ rotateY: prefersReducedMotion ? 0 : flipped ? 180 : 0 }}
           transition={{ type: 'spring', bounce: 0, duration: 0.38 }}
           style={{ transformStyle: 'preserve-3d' }}
-          className="relative min-h-[290px] w-full cursor-pointer rounded-2xl border border-border-subtle bg-surface p-8 text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
+          className="relative min-h-[240px] w-full cursor-pointer rounded-2xl border border-border-subtle bg-surface p-5 text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:min-h-[290px] sm:p-8"
           aria-label={flipped ? 'Answer side. Click or press Space to flip to question.' : 'Question side. Click or press Space to reveal answer.'}
         >
           {/* Front */}
@@ -2464,15 +2465,15 @@ function FlashcardsDeckStudio({
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
           <button
             type="button"
             onClick={() => {
               setFlipped(false)
               setIndex((i) => (i - 1 + cards.length) % cards.length)
             }}
-            className={btnGhost}
+            className={`${btnGhost} w-full sm:w-auto`}
           >
             Previous
           </button>
@@ -2482,21 +2483,21 @@ function FlashcardsDeckStudio({
               setFlipped(false)
               setIndex((i) => (i + 1) % cards.length)
             }}
-            className={btnGhost}
+            className={`${btnGhost} w-full sm:w-auto`}
           >
             Next
           </button>
         </div>
 
         {flipped ? (
-          <div className="grid w-full grid-cols-4 gap-2 sm:w-auto" role="group" aria-label="How well did you recall this card?">
+          <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-4" role="group" aria-label="How well did you recall this card?">
             {FLASH_RATINGS.map((r) => (
               <button
                 key={r.id}
                 type="button"
                 onClick={() => rateAndAdvance(r.id)}
                 aria-keyshortcuts={r.key}
-                className={`min-h-11 cursor-pointer rounded-lg px-3.5 text-sm font-medium transition-[opacity,background-color] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${r.className}`}
+                className={`min-h-11 cursor-pointer rounded-lg px-3 text-sm font-medium transition-[opacity,background-color] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm sm:px-3.5 ${r.className}`}
               >
                 {r.label}
                 <span className="ml-1.5 hidden text-[11px] opacity-70 sm:inline">{r.key}</span>
@@ -2504,7 +2505,7 @@ function FlashcardsDeckStudio({
             ))}
           </div>
         ) : (
-          <button type="button" onClick={() => setFlipped(true)} className={btnPrimary + ' min-h-11'}>
+          <button type="button" onClick={() => setFlipped(true)} className={`${btnPrimary} min-h-11 w-full sm:w-auto`}>
             Show answer
             <span className="ml-1.5 hidden text-[11px] opacity-70 sm:inline">Space</span>
           </button>
@@ -3309,7 +3310,7 @@ function SketchPadStudio({
               type="button"
               disabled={launchingLive}
               onClick={() => void handleTeachInLiveClass()}
-              className={btnPrimary}
+              className={`${btnPrimary} w-full sm:w-auto`}
             >
               <span aria-hidden="true" className="material-symbols-outlined text-lg">
                 {launchingLive ? 'progress_activity' : 'record_voice_over'}
@@ -3366,7 +3367,7 @@ function SketchPadStudio({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="h-[540px] w-full cursor-crosshair touch-none block"
+          className="aspect-[4/3] min-h-[280px] max-h-[420px] w-full cursor-crosshair touch-none block sm:aspect-auto sm:h-[540px] sm:max-h-none"
           aria-label="Interactive rough-work and geometry sketch canvas"
         />
       </div>

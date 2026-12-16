@@ -154,7 +154,11 @@ export function ToolsHubView({
       )}
 
       {!compact && (
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter tools by category">
+        <div
+          className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          role="group"
+          aria-label="Filter tools by category"
+        >
           {CATEGORY_FILTERS.map((cat) => {
             const active = filter === cat.id
             const count =
@@ -167,7 +171,7 @@ export function ToolsHubView({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(cat.id)}
-                className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
+                className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                   active
                     ? 'border-primary bg-primary text-white'
                     : 'border-border-subtle bg-surface text-ink-secondary hover:bg-canvas-soft hover:text-ink-primary'
@@ -281,7 +285,7 @@ function ToolCard({
       </div>
 
       {/* Copy Body */}
-      <div className={`flex flex-col justify-between gap-4 p-5 ${featured ? '' : 'flex-1'} ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
+      <div className={`flex flex-col justify-between gap-3 p-4 sm:gap-4 sm:p-5 ${featured ? '' : 'flex-1'} ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
         <div className={`space-y-2 ${wide ? 'max-w-2xl' : ''}`}>
           {/* Meta row sits under the artwork so labels never fight busy illustrations */}
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-ink-muted">

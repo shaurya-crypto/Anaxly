@@ -89,7 +89,7 @@ export function AnimatedSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.985 }}
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full z-50 mt-1.5 max-h-64 w-full min-w-[180px] overflow-y-auto rounded-xl border border-border-subtle bg-surface p-1 shadow-soft focus:outline-none"
+            className="absolute left-0 top-full z-50 mt-1.5 max-h-64 w-full min-w-[min(180px,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-border-subtle bg-surface p-1 shadow-soft focus:outline-none"
           >
             {options.length === 0 ? (
               <li className="px-3 py-2 text-xs text-ink-muted">{placeholder}</li>
