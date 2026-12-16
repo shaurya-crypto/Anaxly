@@ -52,9 +52,8 @@ export async function DashboardRoute({
   const entitlementPromise = getWaitlistEntitlementForEmail(user.email);
   const profilePromise = getCachedUserProfile(supabase, user.id);
 
-  // Courses depend on class + board. With a warm hint they load in the first batch; with
-  // no hint (fresh server, first sign-in) chain them onto the profile fetch so they still
-  // load alongside the token-wallet calls instead of after the whole batch.
+  // Courses depend on class + board. With a warm hint they load in Batch 1; on cold first sign-in
+  // chain them directly onto profilePromise so they run alongside wallet & entitlement calls.
   const curriculumsPromise: Promise<{ classLevel: string; board: string | null; list: any[] } | null> =
     scopeHint?.classLevel
       ? getCachedCurriculums(supabase, {
@@ -75,7 +74,7 @@ export async function DashboardRoute({
           })
           .catch(() => null);
 
-  // 1. Single parallel batch for ALL user-scoped queries + catalog queries when scope hint is warm
+  // 1. Single parallel batch for ALL user-scoped queries + catalog queries
   const [
     fetchedProfile,
     enrollmentsData,

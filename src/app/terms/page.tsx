@@ -27,8 +27,8 @@ export default function TermsOfServicePage() {
 
         <h2>2. Accepting these Terms</h2>
         <p>
-          These Terms apply when you visit anaxly.in, use app.anaxly.in, join the waitlist, buy a plan, or use the Anaxly tutor.
-          By ticking the acceptance box yourself, verifying your email, reserving a seat, or paying, you agree to these Terms, our{' '}
+          These Terms apply when you visit anaxly.in, use app.anaxly.in, sign up for a plan, buy a plan, or use the Anaxly tutor.
+          By ticking the acceptance box yourself, verifying your email, creating an account, or paying, you agree to these Terms, our{' '}
           <Link href="/privacy">Privacy Policy</Link> (which includes our cookie and storage notice), and our{' '}
           <Link href="/refund">Refund &amp; Cancellation Policy</Link>. We never pre-tick boxes for you. These Terms are an
           electronic record and do not need a signature.
@@ -50,7 +50,7 @@ export default function TermsOfServicePage() {
           Some features are only in some plans.
         </p>
         <p>
-          <strong>Waitlist.</strong> Joining the free waitlist costs nothing. It opens in batches and does not guarantee a seat.
+          <strong>Free Day 1 &amp; Trial Access.</strong> Creating an account costs nothing and includes Day 1 access to explore the Crash Course before deciding whether to upgrade.
         </p>
 
         <h2>4. Using AI: what to expect</h2>

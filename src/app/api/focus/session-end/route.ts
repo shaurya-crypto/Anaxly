@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { GoogleGenAI, Type } from '@google/genai'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { resilientGenerateContent } from '@/lib/geminiResilientGenerate'
+import { resilientGenerateContent, resilientJsonParse } from '@/lib/geminiResilientGenerate'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
   recordFocusEvent,
@@ -198,21 +198,22 @@ export async function POST(req: NextRequest) {
 
         const result = await resilientGenerateContent(ai, {
           contents: prompt,
-          preferredModels: ['gemini-2.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'],
+          preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'],
           maxRounds: 1,
-          timeoutMs: 12000,
+          timeoutMs: 25000,
           label: 'FocusSessionRemark',
           config: {
             responseMimeType: 'application/json',
             responseSchema: SESSION_REMARK_SCHEMA,
             temperature: 0.25,
-            maxOutputTokens: 320,
+            maxOutputTokens: 1024,
+            thinkingConfig: { thinkingBudget: 0 },
             systemInstruction:
               'You are a CBSE/ICSE senior academic mentor writing a brief, honest end-of-class evaluation for a student and their parent. Score 8-10 ONLY when concepts were completed with active student dialogue; score 4-6 when 0 concepts finished or the student remained passive; score lower if conductFlags > 0.',
           },
         })
 
-        const parsed = JSON.parse(result.text || '{}')
+        const parsed = resilientJsonParse<Record<string, any>>(result.text || '{}', 'FocusSessionRemark')
         if (typeof parsed.tutorRating === 'number') {
           tutorRating = Math.min(10, Math.max(1, Math.round(parsed.tutorRating)))
         }

@@ -10,8 +10,7 @@ import {
   clearFailedAttempts 
 } from '@/lib/rateLimit'
 
-// Same cookie the middleware sets once it sees onboarding is done. Setting it at sign-in
-// spares the first dashboard request a profile lookup in middleware.
+// Same cookie middleware checks so first dashboard navigation skips an extra profile query.
 async function markOnboarded(userId: string) {
   ;(await cookies()).set('anx_onboarded', userId, {
     httpOnly: true,

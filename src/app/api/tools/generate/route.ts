@@ -19,9 +19,9 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 const TOOL_MODEL_CASCADE = [
-  'gemini-2.5-flash',
   'gemini-3.5-flash-lite',
-  'gemini-2.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
 ]
 
 const FLOWCHART_SCHEMA = {

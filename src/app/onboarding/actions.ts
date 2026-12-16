@@ -90,10 +90,6 @@ export async function completeOnboardingAction(data: Phase4OnboardingData): Prom
 
   // 4. Auto-enroll student into the first chapter capsule for their class, stream, and board
   try {
-    // Candidate lookups run in parallel (they used to run one after another, each a
-    // round trip on the signup -> dashboard path). Priority order is unchanged:
-    // crash course for board+stream, crash course for stream on any board,
-    // any course for the board, then any course for the class.
     const streamSubjects = streamOption?.subjects?.length ? streamOption.subjects : null
     const published = () =>
       supabase
@@ -159,11 +155,7 @@ export async function completeOnboardingAction(data: Phase4OnboardingData): Prom
   invalidateUserProfileCache(user.id)
   invalidateUserEnrollmentsCache(user.id)
   invalidateUserProgressCache(user.id)
-  // Lets the dashboard's first render load courses in its first batch.
   rememberUserScope(user.id, classLevel, targetBoard)
-
-  // Same cookie the middleware sets once it sees onboarding is done; setting it here
-  // spares the first dashboard request a profile lookup in middleware.
   ;(await cookies()).set('anx_onboarded', user.id, {
     httpOnly: true,
     sameSite: 'lax',
@@ -171,7 +163,6 @@ export async function completeOnboardingAction(data: Phase4OnboardingData): Prom
     path: '/',
     maxAge: 60 * 60 * 24 * 30,
   })
-
   revalidatePath('/', 'layout')
 
   return { ok: true, redirectTo: `/dashboard/${user.id}` }

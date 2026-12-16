@@ -73,8 +73,8 @@ export function Refund() {
       <h2>6. Cancellations</h2>
       <p>
         Anaxly plans are one-time payments with <strong>no auto-renewal</strong>. We will never charge you automatically at the end
-        of a month, year or 60-day course, so there is nothing to cancel. You can ask us at any time to remove you from the free
-        waitlist or to close your account (see our <Link href="/privacy">Privacy Policy</Link>).
+        of a month, year or 60-day course, so there is nothing to cancel. You can ask us at any time to download your notes
+        or to close your account (see our <Link href="/privacy">Privacy Policy</Link>).
       </p>
 
       <h2>7. How to ask for a refund, and how long it takes</h2>
@@ -138,7 +138,7 @@ export function Cookies() {
             </tr>
             <tr>
               <td><strong>sessionStorage item &ldquo;anaxly_ref&rdquo;</strong></td>
-              <td>Remembers a referral code while you browse plans on the waitlist</td>
+              <td>Remembers a referral code while you browse Crash Course and study plans</td>
               <td>Essential, cleared when you close the tab</td>
             </tr>
             <tr>

@@ -271,6 +271,47 @@ async function tryUpstreamNcert(
   }
 }
 
+async function tryCdnStream(
+  filename: string,
+  cdnBase: string,
+  req: NextRequest,
+  isHead: boolean
+): Promise<NextResponse | null> {
+  if (!cdnBase) return null
+  const cdnUrl = `${cdnBase}/${encodeURIComponent(filename)}`
+  const reqHeaders: Record<string, string> = {}
+  const rangeHeader = req.headers.get('range')
+  if (rangeHeader) {
+    reqHeaders['Range'] = rangeHeader
+  }
+
+  try {
+    const upstream = await fetch(cdnUrl, {
+      method: isHead ? 'HEAD' : 'GET',
+      headers: reqHeaders,
+      signal: AbortSignal.timeout(25000),
+    })
+    const ct = (upstream.headers.get('content-type') || '').toLowerCase()
+    if ((!upstream.ok && upstream.status !== 206) || (ct && ct.includes('text/html'))) {
+      return null
+    }
+
+    const extra: Record<string, string> = { 'X-PDF-Source': 'cloudflare-r2-stream' }
+    const cl = upstream.headers.get('content-length')
+    const cr = upstream.headers.get('content-range')
+    if (cl) extra['Content-Length'] = cl
+    if (cr) extra['Content-Range'] = cr
+
+    return new NextResponse(isHead ? null : upstream.body, {
+      status: upstream.status === 206 ? 206 : 200,
+      headers: buildPdfHeaders(filename, extra),
+    })
+  } catch (err) {
+    console.warn(`[pdf-proxy] Cloudflare CDN lookup failed for ${filename}:`, err)
+    return null
+  }
+}
+
 async function handlePdfRequest(req: NextRequest, isHead: boolean): Promise<Response> {
   if (!isHead) {
     const limited = await enforceApiRateLimit({
@@ -295,29 +336,26 @@ async function handlePdfRequest(req: NextRequest, isHead: boolean): Promise<Resp
     return new NextResponse('Forbidden: Invalid or disallowed textbook PDF path.', { status: 403 })
   }
 
-  // 0. Cloudflare R2 / CDN 302 redirect (zero origin bandwidth on Voroa)
-  const cdnBase = (process.env.PDF_CDN_BASE_URL || '').trim().replace(/\/+$/, '')
-  const localPath = getLocalPdfPath(filename)
-  if (cdnBase && (process.env.NODE_ENV === 'production' || !localPath)) {
-    const cdnUrl = `${cdnBase}/${encodeURIComponent(filename)}`
-    const res = NextResponse.redirect(cdnUrl, 302)
-    res.headers.set('Cache-Control', 'public, max-age=86400')
-    res.headers.set('X-PDF-Source', 'cloudflare-r2-redirect')
-    return res
-  }
-
   // 1. Local public/ disk (fastest local dev HTTP 206 Range streaming)
+  const localPath = getLocalPdfPath(filename)
   if (localPath) {
     return serveLocalFile(localPath, filename, req, isHead)
   }
 
-  // 2. Supabase Storage `textbooks` bucket (production Vercel serverless path)
+  // 2. Cloudflare R2 / CDN same-origin stream (never 302 cross-origin inside <iframe>, which causes "refused to connect")
+  const cdnBase = (process.env.PDF_CDN_BASE_URL || '').trim().replace(/\/+$/, '')
+  const cdnRes = await tryCdnStream(filename, cdnBase, req, isHead)
+  if (cdnRes) {
+    return cdnRes
+  }
+
+  // 3. Supabase Storage `textbooks` bucket
   const storageRes = await trySupabaseStorage(filename, req, isHead)
   if (storageRes) {
     return storageRes
   }
 
-  // 3. Upstream NCERT server fetch (validated application/pdf only, never HTML or 307 redirect)
+  // 4. Upstream NCERT server fetch (validated application/pdf only, never HTML or redirect)
   const upstreamRes = await tryUpstreamNcert(filename, req, isHead)
   if (upstreamRes) {
     return upstreamRes

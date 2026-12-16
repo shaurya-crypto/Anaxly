@@ -12,8 +12,8 @@ import {
 
 export const PRACTICE_PAPER_MODEL_CASCADE = [
   CONTEXT_CACHE_MODEL,
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
 ]
 
 const CBSE_PDF_SYSTEM_INSTRUCTION = `Senior CBSE Board Exam paper setter. Return ONLY valid compact JSON matching schema.

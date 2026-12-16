@@ -1,4 +1,5 @@
-import type { CrashPlanId, PlanId } from './supabase'
+export type CrashPlanId = 'crash9' | 'crash10' | 'crash11' | 'crash12'
+export type PlanId = 'free' | 'scholar' | 'topper' | 'mastery' | CrashPlanId
 
 export interface PlanDefinition {
   id: PlanId

@@ -1,6 +1,88 @@
 import fs from 'fs'
 import path from 'path'
+import Module from 'module'
+import ts from 'typescript'
 import { createClient } from '@supabase/supabase-js'
+
+function loadCrashCourseScheduleHelpers() {
+  const req = Module.createRequire(import.meta.url)
+  const origResolve = Module._resolveFilename
+  const origTs = req.extensions?.['.ts']
+  requireLike: {
+    const ext = Module._extensions
+    ext['.ts'] = function (mod, filename) {
+      const src = fs.readFileSync(filename, 'utf8')
+      const compiled = ts.transpileModule(src, {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2022,
+          esModuleInterop: true,
+        },
+      }).outputText
+      return mod._compile(compiled, filename)
+    }
+    Module._resolveFilename = function (request, parent, isMain, options) {
+      if (request.startsWith('@/')) {
+        request = path.resolve(process.cwd(), 'src', request.slice(2))
+      }
+      return origResolve.call(this, request, parent, isMain, options)
+    }
+    try {
+      const mod = req(path.resolve(process.cwd(), 'src/lib/schedule/crashCourseSchedule.ts'))
+      return mod
+    } finally {
+      Module._resolveFilename = origResolve
+      if (origTs) ext['.ts'] = origTs
+      else delete ext['.ts']
+    }
+  }
+}
+
+function buildScheduleLookup() {
+  const { getCrashCourseDays } = loadCrashCourseScheduleHelpers()
+  const slotMap = new Map()
+  const chapterDatesMap = new Map()
+
+  const specs = [
+    { cls: 'Class 9', streams: [null] },
+    { cls: 'Class 10', streams: [null] },
+    { cls: 'Class 11', streams: ['pcm', 'pcb', 'commerce_maths'] },
+    { cls: 'Class 12', streams: ['pcm', 'pcb', 'commerce_maths'] },
+  ]
+
+  for (const { cls, streams } of specs) {
+    for (const st of streams) {
+      const days = getCrashCourseDays(cls, st)
+      for (const d of days) {
+        if (d.type !== 'class') continue
+        for (const s of d.sessions) {
+          const cat = normalizeCategory(s.subject)
+          const chMatch = String(s.chapterLabel || '').match(/ch\.?\s*(\d+)/i)
+          const chNum = chMatch ? Number(chMatch[1]) : null
+          const sessMatch = String(s.sessionLabel || '').match(/session\s*(\d+)\s*of\s*(\d+)/i)
+          const sessNum = sessMatch ? Number(sessMatch[1]) : 1
+          if (chNum == null) continue
+
+          const chKey = `${cls}::${cat}::${chNum}`
+          if (!chapterDatesMap.has(chKey)) chapterDatesMap.set(chKey, [])
+          const chDates = chapterDatesMap.get(chKey)
+          if (!chDates.includes(d.date)) chDates.push(d.date)
+
+          const modKey = `${chKey}::${sessNum}`
+          if (!slotMap.has(modKey)) {
+            slotMap.set(modKey, {
+              date: d.date,
+              sessionLabel: s.sessionLabel || `Session ${sessNum}`,
+              dayNumber: d.dayNumber,
+            })
+          }
+        }
+      }
+    }
+  }
+
+  return { slotMap, chapterDatesMap }
+}
 
 function loadEnvLocal(filePath) {
   if (!fs.existsSync(filePath)) return
@@ -168,10 +250,13 @@ function buildChapterNotes(ch, mod) {
 async function main() {
   const classes = process.argv.slice(2)
   const targetClasses = classes.length > 0 ? classes : ['9', '10', '11', '12']
+  const { slotMap, chapterDatesMap } = buildScheduleLookup()
 
   let upsertedCurriculums = 0
   let upsertedModules = 0
+  let updatedJsonFiles = 0
   const seenChapterKeys = new Set()
+  const validChapterNumsByGroup = new Map()
 
   for (const cls of targetClasses) {
     const absDir = path.resolve(process.cwd(), 'public', 'crash_course', cls)
@@ -179,12 +264,15 @@ async function main() {
     console.log(`Class ${cls}: found ${files.length} JSON files`)
 
     for (const file of files) {
-      const json = JSON.parse(fs.readFileSync(file, 'utf8'))
+      const rawText = fs.readFileSync(file, 'utf8')
+      const json = JSON.parse(rawText)
       const chapters = Array.isArray(json.chapters)
         ? json.chapters
         : json.chapter_number
         ? [json]
         : []
+
+      let jsonDirty = false
 
       for (const ch of chapters) {
         const category = normalizeCategory(ch.subject)
@@ -194,8 +282,40 @@ async function main() {
         if (seenChapterKeys.has(dedupKey)) continue
         seenChapterKeys.add(dedupKey)
 
-        const currTitle = `Chapter ${ch.chapter_number}: ${ch.chapter_title}`
+        const groupKey = `${classLevel}::${board}::${category}`
+        if (!validChapterNumsByGroup.has(groupKey)) validChapterNumsByGroup.set(groupKey, new Set())
+        validChapterNumsByGroup.get(groupKey).add(Number(ch.chapter_number))
+
         const modules = Array.isArray(ch.modules) ? ch.modules : []
+        const chKey = `${classLevel}::${category}::${ch.chapter_number}`
+        const chScheduledDates = chapterDatesMap.get(chKey) || []
+        if (!ch.crash_course_meta || typeof ch.crash_course_meta !== 'object') {
+          ch.crash_course_meta = {}
+        }
+        const computedDates = []
+        for (let idx = 0; idx < modules.length; idx++) {
+          const mod = modules[idx]
+          const orderIdx = idx + 1
+          const slot = slotMap.get(`${chKey}::${orderIdx}`)
+          if (slot) {
+            if (mod.scheduled_date !== slot.date) {
+              mod.scheduled_date = slot.date
+              jsonDirty = true
+            }
+            if (mod.session_label !== slot.sessionLabel) {
+              mod.session_label = slot.sessionLabel
+              jsonDirty = true
+            }
+            if (!computedDates.includes(slot.date)) computedDates.push(slot.date)
+          }
+        }
+        const finalDates = computedDates.length > 0 ? computedDates : chScheduledDates
+        if (finalDates.length > 0 && JSON.stringify(ch.crash_course_meta.scheduled_dates || []) !== JSON.stringify(finalDates)) {
+          ch.crash_course_meta.scheduled_dates = finalDates
+          jsonDirty = true
+        }
+
+        const currTitle = `Chapter ${ch.chapter_number}: ${ch.chapter_title}`
         const currDesc = `[${board} ${ch.term || 'Crash Course'}] High-yield ${ch.session_count || modules.length}-session crash course on ${ch.chapter_title} (${ch.crash_course_meta?.board_weightage_marks ?? 5} marks weightage).`
         const notesSummary = toArray(ch.crash_course_meta?.summary_60s).map(cleanUnicodeMath).join('\n')
 
@@ -256,14 +376,17 @@ async function main() {
         for (let idx = 0; idx < modules.length; idx++) {
           const mod = modules[idx]
           const orderIdx = mod.order_index ?? idx + 1
+          const slot = slotMap.get(`${chKey}::${idx + 1}`)
+          const resolvedScheduledDate = mod.scheduled_date || slot?.date || null
+          const resolvedSessionLabel = mod.session_label || slot?.sessionLabel || `Session ${orderIdx} of ${modules.length}`
           const visualLessonPlan = {
             course_mode: 'crash_course',
             term: ch.term || 'Crash Course',
             chapter_number: ch.chapter_number,
             chapter_title: ch.chapter_title,
             ncert_pdf_filename: ch.ncert_pdf_filename || null,
-            session_label: mod.session_label || `Session ${orderIdx}`,
-            scheduled_date: mod.scheduled_date || null,
+            session_label: resolvedSessionLabel,
+            scheduled_date: resolvedScheduledDate,
             crash_course_meta: ch.crash_course_meta || null,
             textbook_definitions: mod.textbook_definitions || [],
             concept_questions: mod.concept_questions || [],
@@ -279,12 +402,20 @@ async function main() {
             order_index: orderIdx,
             key_concepts: (mod.key_concepts || []).map(cleanUnicodeMath),
             success_criteria: cleanUnicodeMath(mod.success_criteria || ''),
-            ai_system_prompt_context: buildModulePromptContext(ch, mod),
+            ai_system_prompt_context: buildModulePromptContext(ch, {
+              ...mod,
+              scheduled_date: resolvedScheduledDate,
+              session_label: resolvedSessionLabel,
+            }),
             subtopics: (mod.subtopics || []).map(cleanUnicodeMath),
             worked_examples: mod.worked_examples || [],
             common_misconceptions: (mod.common_misconceptions || []).map(formatMisconception).filter(Boolean),
             visual_lesson_plan: visualLessonPlan,
-            chapter_notes: buildChapterNotes(ch, mod),
+            chapter_notes: buildChapterNotes(ch, {
+              ...mod,
+              scheduled_date: resolvedScheduledDate,
+              session_label: resolvedSessionLabel,
+            }),
           }
 
           const existingModId = existingByOrder.get(orderIdx)
@@ -302,11 +433,48 @@ async function main() {
           }
           upsertedModules++
         }
+
+        // Remove stale extra modules in DB if a chapter was revised to fewer modules
+        const validModOrders = new Set(modules.map((m, idx) => m.order_index ?? idx + 1))
+        const staleModIds = (existingMods || [])
+          .filter((em) => !validModOrders.has(em.order_index))
+          .map((em) => em.id)
+        if (staleModIds.length > 0) {
+          await supabase.from('syllabus_modules').delete().in('id', staleModIds)
+        }
+      }
+
+      if (jsonDirty) {
+        fs.writeFileSync(file, JSON.stringify(json, null, 2) + '\n', 'utf8')
+        updatedJsonFiles++
       }
     }
   }
 
-  console.log(`Done! Upserted ${upsertedCurriculums} crash_course curriculums and ${upsertedModules} syllabus_modules.`)
+  // Prune stale crash_course curriculums (e.g. old Class 11 Economics ch 14 that no longer exists)
+  let prunedCurriculums = 0
+  for (const [groupKey, validSet] of validChapterNumsByGroup.entries()) {
+    const [classLevel, board, category] = groupKey.split('::')
+    const { data: dbCurrs } = await supabase
+      .from('curriculums')
+      .select('id, order_index')
+      .eq('course_mode', 'crash_course')
+      .eq('class_level', classLevel)
+      .eq('board', board)
+      .eq('category', category)
+    const staleCurrIds = (dbCurrs || [])
+      .filter((c) => !validSet.has(Number(c.order_index)))
+      .map((c) => c.id)
+    if (staleCurrIds.length > 0) {
+      await supabase.from('syllabus_modules').delete().in('curriculum_id', staleCurrIds)
+      await supabase.from('curriculums').delete().in('id', staleCurrIds)
+      prunedCurriculums += staleCurrIds.length
+    }
+  }
+
+  console.log(
+    `Done! Updated ${updatedJsonFiles} JSON files, upserted ${upsertedCurriculums} crash_course curriculums and ${upsertedModules} syllabus_modules (pruned ${prunedCurriculums} stale curriculums).`
+  )
 }
 
 main().catch((err) => {

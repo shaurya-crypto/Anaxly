@@ -19,25 +19,20 @@ export interface ResilientGenerateOptions {
 }
 
 /**
- * Verified models for curriculum decomposition, chapter synthesis, and deep scholastic reasoning:
- * 1. gemini-3.8-flash: Flagship high-intelligence engine with high thinking budget
- * 2. gemini-3.5-flash: Ultra-reliable workhorse with high thinking budget
- * 3. gemini-3-flash-preview: High-speed preview engine with high thinking budget
- * 4. gemini-2.5-flash: Standard flagship workhorse
- * Failover extensions:
- * 5. gemini-3.6-flash: High-speed reasoning engine with thinking
- * 6. gemini-3.5-flash-lite: Fast structured intelligence fallback
- * 7. gemini-2.5-flash-lite: Ultra-low latency safety net (0.9s response)
- * 8. gemini-flash-lite-latest: Emergency fallback
+ * Verified Gemini 3.x models for curriculum synthesis, scholastic reasoning, and JSON generation:
+ * 1. gemini-3.5-flash-lite: Primary fast structured intelligence engine
+ * 2. gemini-3.8-flash: High-intelligence flagship Flash fallback
+ * 3. gemini-3.6-flash: High-speed reasoning fallback
+ * 4. gemini-3.5-flash: Reliable deep reasoning fallback
+ * 5. gemini-3-flash-preview: Preview reasoning fallback
+ * 6. gemini-flash-lite-latest: Emergency latest alias
  */
 export const DEFAULT_MODEL_CASCADE = [
+  'gemini-3.5-flash-lite',
   'gemini-3.8-flash',
+  'gemini-3.6-flash',
   'gemini-3.5-flash',
   'gemini-3-flash-preview',
-  'gemini-2.5-flash',
-  'gemini-3.6-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-2.5-flash-lite',
   'gemini-flash-lite-latest',
 ]
 
@@ -76,10 +71,12 @@ export async function resilientGenerateContent(
         const modelConfig: any = { ...baseConfig }
 
         // Gemini 3.x models support thinkingConfig.
-        // Maintain high thinking budget (default 2048) for scholastic depth unless caller configured otherwise.
+        // Maintain high thinking budget (default 2048) only when maxOutputTokens has plenty of headroom,
+        // so compact JSON callers never lose output tokens or timeout to thinking overhead.
         if (model.startsWith('gemini-3')) {
           if (!modelConfig.thinkingConfig) {
-            modelConfig.thinkingConfig = { thinkingBudget: 2048 }
+            const maxOut = Number(modelConfig.maxOutputTokens ?? 65536)
+            modelConfig.thinkingConfig = { thinkingBudget: maxOut >= 2048 ? 2048 : 0 }
           }
         } else {
           // Gemini 2.x models or non-thinking endpoints do not accept thinkingConfig; delete to prevent API errors

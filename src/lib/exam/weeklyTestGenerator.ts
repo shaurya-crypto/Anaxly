@@ -317,7 +317,7 @@ STRICT QUALITY & OUTPUT RULES:
 
       const genRes = await resilientGenerateContent(ai, {
         contents,
-        preferredModels: ['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'],
+        preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'],
         maxRounds: 2,
         timeoutMs: 140000,
         label: `WeeklyTestGen(${scheduleInfo.examKey})`,

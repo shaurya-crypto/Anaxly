@@ -225,6 +225,11 @@ function LoginForm() {
     }
   }, [searchParams])
 
+  const getSafeNextPath = (): string | null => {
+    const raw = searchParams.get('next')
+    return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : null
+  }
+
   // Redirect if already authenticated
   useEffect(() => {
     const supabase = createClient()
@@ -251,14 +256,14 @@ function LoginForm() {
               } catch {}
             }
             if (data?.onboarding_completed) {
-              router.push(`/dashboard/${user.id}`)
+              router.replace(getSafeNextPath() || `/dashboard/${user.id}`)
             } else {
-              router.push('/onboarding')
+              router.replace('/onboarding')
             }
           })
       }
     })
-  }, [router])
+  }, [router, searchParams])
 
   const requirePoliciesAccepted = (): boolean => {
     if (acceptedPolicies) {
@@ -339,9 +344,7 @@ function LoginForm() {
       setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      // Leave the button in its loading state until the next page replaces this one;
-      // resetting it first made the screen look stuck while the dashboard loaded.
-      router.replace(res.onboardingCompleted ? `/dashboard/${res.userId}` : '/onboarding')
+      router.replace(res.onboardingCompleted ? (getSafeNextPath() || `/dashboard/${res.userId}`) : '/onboarding')
     }
   }
 
@@ -372,9 +375,7 @@ function LoginForm() {
       setIsLoading(false)
       setErrorMsg(res.error)
     } else {
-      // Leave the button in its loading state until the next page replaces this one;
-      // resetting it first made the screen look stuck while the dashboard loaded.
-      router.replace(res.onboardingCompleted ? `/dashboard/${res.userId}` : '/onboarding')
+      router.replace(res.onboardingCompleted ? (getSafeNextPath() || `/dashboard/${res.userId}`) : '/onboarding')
     }
   }
 

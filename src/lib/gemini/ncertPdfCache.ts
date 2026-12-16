@@ -7,8 +7,8 @@ import {
   type ChapterPdfCandidate,
 } from '@/lib/localPdfFinder'
 
-export const CONTEXT_CACHE_MODEL = 'gemini-2.5-flash'
-export const MIN_CONTEXT_CACHE_TOKENS = 2048 // Gemini 2.5 Flash explicit context caching floor
+export const CONTEXT_CACHE_MODEL = 'gemini-3.5-flash-lite'
+export const MIN_CONTEXT_CACHE_TOKENS = 2048 // Gemini Flash explicit context caching floor
 export const FILES_API_REFRESH_MS = 46 * 60 * 60 * 1000 // Refresh before 48h Gemini Files API TTL
 export const CACHE_TTL_SECONDS = Math.max(
   1800,
@@ -381,9 +381,9 @@ export async function generateWithCachedChapterPdf(params: {
   const res = await resilientGenerateContent(params.ai, {
     contents,
     preferredModels: params.preferredFallbackModels || [
-      CONTEXT_CACHE_MODEL,
       'gemini-3.5-flash-lite',
-      'gemini-2.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash',
     ],
     maxRounds: 2,
     timeoutMs: params.timeoutMs ?? 36000,

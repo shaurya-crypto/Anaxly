@@ -46,27 +46,35 @@ export async function POST(req: Request) {
         { status: 400 }
       )
     }
+    if (!consentAudio || typeof consentAudio !== 'string') {
+      return NextResponse.json(
+        { error: 'Please record the spoken consent statement aloud as well as your voice sample.' },
+        { status: 400 }
+      )
+    }
 
-    // Clean base64 strings: remove data URI prefix if present
-    const cleanSample = audioSample.replace(/^data:audio\/\w+;base64,/, '').trim()
-    const cleanConsent = (consentAudio && typeof consentAudio === 'string'
-      ? consentAudio.replace(/^data:audio\/\w+;base64,/, '').trim()
-      : cleanSample)
+    const extractAudioPayload = (raw: string) => {
+      const trimmed = raw.trim()
+      const m = trimmed.match(/^data:(audio\/[a-zA-Z0-9.+-]+)(?:;[^,]*)?;base64,([\s\S]+)$/i)
+      if (m) {
+        return { mimeType: m[1].toLowerCase(), data: m[2].trim() }
+      }
+      return { mimeType: 'audio/wav', data: trimmed.replace(/^data:[^,]+,/, '').trim() }
+    }
+
+    const source = extractAudioPayload(audioSample)
+    const consent = extractAudioPayload(consentAudio)
 
     const apiKey = process.env.GEMINI_API_KEY
     if (!apiKey) {
-      console.warn('[api/voice/replicate] GEMINI_API_KEY missing, returning simulated replicated voice key')
-      const fallbackKey = `voicekey_sim_${Date.now()}`
-      return NextResponse.json({
-        success: true,
-        voiceKey: fallbackKey,
-        isSimulated: true,
-      })
+      return NextResponse.json(
+        { error: 'Voice replication service is not configured yet.' },
+        { status: 503 }
+      )
     }
 
     try {
       const ai = new GoogleGenAI({ apiKey })
-      // Use Google GenAI Voices API for replicated voice cloning
       const replicatedVoice = await ai.voices.create({
         store: false,
         voice: {
@@ -74,12 +82,12 @@ export async function POST(req: Request) {
           type: 'replicated' as any,
           replicated: {
             source_audio: {
-              mime_type: 'audio/wav',
-              data: cleanSample,
+              mime_type: source.mimeType,
+              data: source.data,
             },
             consent_audio: {
-              mime_type: 'audio/wav',
-              data: cleanConsent,
+              mime_type: consent.mimeType,
+              data: consent.data,
             },
           },
         },
@@ -90,21 +98,36 @@ export async function POST(req: Request) {
         (replicatedVoice as any).voiceKey ||
         (replicatedVoice as any).key ||
         (replicatedVoice as any).id ||
-        `voicekey_${Date.now()}`
+        null
+
+      if (!voiceKey) {
+        return NextResponse.json(
+          { error: 'Could not generate a replicated voice key from this audio.' },
+          { status: 502 }
+        )
+      }
 
       return NextResponse.json({
         success: true,
         voiceKey,
       })
     } catch (genAiErr: any) {
-      console.error('[api/voice/replicate] Upstream voice replication error:', genAiErr)
-      // Provide resilient fallback so onboarding flow continues seamlessly
-      const fallbackKey = `voicekey_fallback_${Date.now()}`
-      return NextResponse.json({
-        success: true,
-        voiceKey: fallbackKey,
-        notice: 'Voice recorded successfully and cached for live session synthesis.',
-      })
+      const msg = String(genAiErr?.message || '')
+      if (msg.includes('FINISH_REASON_INPUT_VR_TAKEDOWN') || genAiErr?.statusCode === 400) {
+        console.warn('[api/voice/replicate] Consent verification failed (400).')
+        return NextResponse.json(
+          {
+            error:
+              'Consent verification failed: please record yourself clearly reading the exact consent sentence shown on screen.',
+          },
+          { status: 400 }
+        )
+      }
+      console.error('[api/voice/replicate] Upstream error:', msg || genAiErr)
+      return NextResponse.json(
+        { error: 'Could not verify voice sample right now. You can continue with Charon (Default).' },
+        { status: 502 }
+      )
     }
   } catch (err: any) {
     console.error('[api/voice/replicate] Internal error:', err)

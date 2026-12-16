@@ -20,6 +20,7 @@ import {
   type LiveSessionLimitsEvaluation,
 } from '@/lib/abuseAndSessionLimits'
 import type { ModuleCandidate } from '@/lib/schedule/crashCourseSchedule'
+import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 
 export interface ServerModuleAccessResponse extends Omit<ModuleAccessResult, 'reason'> {
   reason: ModuleAccessResult['reason'] | 'abuse_blocked' | 'daily_class_limit_reached' | 'rate_limited'
@@ -125,18 +126,25 @@ export async function checkServerModuleAccess(
     const targetIds = crashCurrIds.length > 0 ? crashCurrIds : curr?.id ? [curr.id] : []
     if (targetIds.length > 0) {
       const mods = await getCachedCurriculumModules(supabase, targetIds)
-      const currTitleById = new Map(currs.map((c: any) => [c.id, `${c.category || ''} ${c.title || ''}`.trim()]))
-      const currChapterById = new Map(currs.map((c: any) => [c.id, c.title || '']))
-      crashCandidates = mods.map((m: any) => ({
-        moduleId: m.id,
-        title: m.title,
-        subject: currTitleById.get(m.curriculum_id) || m.subject || curr?.category || curr?.title || '',
-        chapterTitle: currChapterById.get(m.curriculum_id) || curr?.title || '',
-        orderIndex: m.order_index,
-        completed: false,
-      }))
+      const currById = new Map(currs.map((c: any) => [c.id, c]))
+      crashCandidates = mods.map((m: any) => {
+        const c = currById.get(m.curriculum_id)
+        return {
+          moduleId: m.id,
+          title: m.title,
+          category: c?.category || '',
+          subject: `${c?.category || ''} ${c?.title || ''}`.trim() || m.subject || curr?.category || curr?.title || '',
+          chapterTitle: c?.title || curr?.title || '',
+          orderIndex: m.order_index,
+          completed: false,
+        }
+      })
     }
   }
+
+  const inferredStream =
+    profile?.stream ||
+    (isSeniorSecondaryClass(effectiveClass) ? inferStreamFromSubjects(profile?.strong_subjects) : null)
 
   const result = evaluateModuleClassAccess({
     module: mod,
@@ -144,7 +152,7 @@ export async function checkServerModuleAccess(
     entitlement,
     crashCandidates,
     studentClassLevel: effectiveClass,
-    studentStream: profile?.stream || null,
+    studentStream: inferredStream,
   })
 
   return {

@@ -13,8 +13,8 @@
       "crash_course_meta": {
         "scheduled_dates": [
           "2026-12-24",
-          "2026-12-25",
-          "2026-12-26"
+          "2026-12-26",
+          "2026-12-28"
         ],
         "board_weightage_marks": 5,
         "high_yield_tags": [
@@ -322,7 +322,7 @@
         {
           "order_index": 2,
           "session_label": "Session 2 of 3",
-          "scheduled_date": "2026-12-25",
+          "scheduled_date": "2026-12-26",
           "title": "Session 2: Adjoint, Inverse via Adjoint, Determinant Theorems & Polynomial Inverses",
           "description": "Computing adj(A) and A⁻¹ = (1 ÷ |A|) adj(A) for 2 × 2 and 3 × 3 matrices, verifying A(adj A) = |A|I and (AB)⁻¹ = B⁻¹A⁻¹, applying |adj A| = |A|ⁿ⁻¹, and extracting A⁻¹ directly from matrix polynomial equations.",
           "subtopics": [
@@ -459,7 +459,7 @@
         {
           "order_index": 3,
           "session_label": "Session 3 of 3",
-          "scheduled_date": "2026-12-26",
+          "scheduled_date": "2026-12-28",
           "title": "Session 3: Matrix Method for Linear Systems (X = A⁻¹B), Consistency & Word Problems",
           "description": "Diagnosing consistent vs inconsistent systems via |A| and (adj A)B, solving 2- and 3-variable linear equations via X = A⁻¹B, handling reciprocal variables (1÷x, 1÷y, 1÷z) and pre-multiplied products (Misc Example 19), and modelling word problems.",
           "subtopics": [

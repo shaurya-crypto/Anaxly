@@ -397,6 +397,7 @@ export function StitchDashboardView({
         .map((m) => ({
           moduleId: m.id,
           title: m.title,
+          category: c.category || '',
           subject: `${c.category || ''} ${c.title || ''}`.trim(),
           chapterTitle: c.title,
           orderIndex: m.order_index,
@@ -600,6 +601,7 @@ export function StitchDashboardView({
         .map((m) => ({
           moduleId: m.id,
           title: m.title,
+          category: c.category || '',
           subject: c.title,
           chapterTitle: c.title,
           orderIndex: m.order_index,

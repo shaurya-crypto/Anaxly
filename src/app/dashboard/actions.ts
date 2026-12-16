@@ -26,7 +26,7 @@ import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { getCrashCourseDayByDate } from '@/lib/schedule/crashCourseSchedule'
-import { getStreamOption, isSeniorSecondaryClass, normalizeStreamId } from '@/lib/streams'
+import { getStreamOption, inferStreamFromSubjects, isSeniorSecondaryClass, normalizeStreamId } from '@/lib/streams'
 
 export async function signOutAction() {
   const supabase = await createClient()
@@ -165,7 +165,7 @@ export async function completeCapsuleAction(payload: {
   // 3. Update student stats (minutes, lessons, streak) & track completed chapters
   const { data: profile } = await supabase
     .from('profiles')
-    .select('total_learning_minutes, total_classes_taken, current_streak, last_active_date, completed_chapters_count, class_level')
+    .select('total_learning_minutes, total_classes_taken, current_streak, last_active_date, completed_chapters_count, class_level, stream, strong_subjects')
     .eq('id', user.id)
     .single()
 
@@ -326,7 +326,12 @@ export async function completeCapsuleAction(payload: {
       })
     }
 
-    const daySpec = getCrashCourseDayByDate(istDate, profile?.class_level || 'Class 9')
+    const studentStream =
+      profile?.stream ||
+      (isSeniorSecondaryClass(profile?.class_level)
+        ? inferStreamFromSubjects(profile?.strong_subjects)
+        : null)
+    const daySpec = getCrashCourseDayByDate(istDate, profile?.class_level || 'Class 9', studentStream)
     if (daySpec && daySpec.type === 'class' && daySpec.sessions.length > 0) {
       const modLower = `${modTitle} ${currentMod?.chapter_title || ''}`.toLowerCase()
       const matchesToday = daySpec.sessions.some((s) => {
