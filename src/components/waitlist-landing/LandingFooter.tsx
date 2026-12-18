@@ -35,11 +35,8 @@ const FOOTER_GROUPS = [
     ],
   },
   {
-    heading: 'Support & Legal',
+    heading: 'Support',
     links: [
-      { label: 'Privacy & Cookies', href: '/privacy' },
-      { label: 'Terms & Conditions', href: '/terms' },
-      { label: 'Refund Policy', href: '/refund' },
       { label: 'Contact Support', href: 'mailto:support@anaxly.in?subject=Anaxly%20Support', external: true },
     ],
   },
@@ -93,8 +90,6 @@ export function LandingFooter() {
             <Link href="/refund">Refund Policy</Link>
             <span aria-hidden="true">•</span>
             <Link href="/cookies">Cookie Notice</Link>
-            <span aria-hidden="true">•</span>
-            <a href="mailto:careers@anaxly.in?subject=Careers%20at%20Anaxly">Careers</a>
             <span aria-hidden="true">•</span>
             <span>© {CURRENT_YEAR} Anaxly (Bajrang Saran, India).</span>
           </div>
