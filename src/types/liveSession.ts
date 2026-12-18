@@ -9,7 +9,7 @@ export type ConnectionState =
   | "ERROR"
   | "DISCONNECTED";
 
-export type GeminiVoice = "Leda" | "Puck" | "Aoede" | "Charon" | "Fenrir" | "Kore";
+export type GeminiVoice = "Sola" | "Leda" | "Puck" | "Aoede" | "Charon" | "Fenrir" | "Kore";
 
 export interface TranscriptItem {
   id: string;

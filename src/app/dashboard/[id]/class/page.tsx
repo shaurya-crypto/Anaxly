@@ -13,6 +13,7 @@ import {
 } from '@/lib/cache/dataCache'
 import {
   isMainCourseLaunched,
+  hasUnlimitedCurriculumAccess,
   getCurriculumCourseMode,
   evaluateCrashDayUnlock,
   evaluateModuleClassAccess,
@@ -67,7 +68,8 @@ export default function ClassRedirectPage() {
             .catch(() => null),
         ])
 
-        const effectiveClass = entRes?.lockedClassLevel || profile?.class_level || 'Class 9'
+        const entData = entRes?.entitlement || entRes || null
+        const effectiveClass = entData?.lockedClassLevel || profile?.class_level || 'Class 9'
         const effectiveStream =
           profile?.stream ||
           (isSeniorSecondaryClass(effectiveClass)
@@ -77,16 +79,23 @@ export default function ClassRedirectPage() {
         const profileHasCrash =
           typeof profile?.subscription_tier === 'string' &&
           /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
+        const profileUnlimited =
+          String(profile?.limit_type || '').toLowerCase() === 'unlimited' &&
+          typeof profile?.max_requests === 'number' &&
+          profile.max_requests >= 999999
         const entitlement = {
-          hasCrashCourse: Boolean(entRes?.hasCrashCourse || profileHasCrash),
-          lockedClassLevel: entRes?.lockedClassLevel || null,
-          crashCoursePlan: entRes?.crashCoursePlan || null,
-          hasMainPaidPlan: Boolean(entRes?.hasMainPaidPlan),
-          mainPlan: entRes?.mainPlan || null,
+          hasCrashCourse: Boolean(entData?.hasCrashCourse || profileHasCrash),
+          lockedClassLevel: entData?.lockedClassLevel || null,
+          crashCoursePlan: entData?.crashCoursePlan || null,
+          hasMainPaidPlan: Boolean(entData?.hasMainPaidPlan),
+          mainPlan: entData?.mainPlan || null,
+          unlockAllCrashDays: Boolean(entData?.unlockAllCrashDays || entData?.unlimitedAccess || profileUnlimited),
+          unlimitedAccess: Boolean(entData?.unlimitedAccess || profileUnlimited),
           testUnlockAll: false,
         }
 
-        const mainLaunched = isMainCourseLaunched()
+        const mainLaunched =
+          isMainCourseLaunched() || hasUnlimitedCurriculumAccess(entitlement, profile)
         const currs = await getCachedCurriculums(supabase, {
           classLevel: effectiveClass,
           isPublished: true,
@@ -162,7 +171,7 @@ export default function ClassRedirectPage() {
             purchasedClassLevel: entitlement.lockedClassLevel,
             targetClassLevel: effectiveClass,
             todayIso,
-            unlockAllCrashDays: false,
+            unlockAllCrashDays: Boolean(entitlement.unlockAllCrashDays),
           }).unlocked
         }
 

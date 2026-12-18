@@ -15,13 +15,13 @@ export class AudioStreamer {
   private isMuted: boolean = false;
   private isTeacherSpeaking: boolean = false;
   private teacherSpeakingHangoverTimer: NodeJS.Timeout | null = null;
-  private teacherSpeechStartTime: number = 0;
   private lastSpeechTime: number = 0;
   private consecutiveBargeInFrames: number = 0;
   private wasSpeechActive: boolean = false;
-  private pendingOnsetFrame: Float32Array | null = null;
-  private noiseFloor: number = 0.015;
+  private pendingOnsetFrames: Float32Array[] = [];
+  private noiseFloor: number = 0.008;
   private consecutiveSpeechFrames: number = 0;
+  private softBargeInFrames: number = 0;
   private speechStartTime: number = 0;
   private speechEndTime: number = 0;
   private onAudioChunk?: (base64Chunk: string) => void;
@@ -159,46 +159,73 @@ export class AudioStreamer {
     }
     const rms = Math.sqrt(sum / inputData.length);
     const now = Date.now();
-    const SILENCE_TAIL_MS = 650;
-    const SPEECH_HANGOVER_MS = 320;
+    const SILENCE_TAIL_MS = 550;
+    const SPEECH_HANGOVER_MS = 300;
 
     let allowUpstreamAudio = false;
     let emitDigitalSilence = false;
 
-    // 1. TEACHER SPEAKING & CLIENT-SIDE STRICT BARGE-IN GATE:
-    // Require sustained higher-amplitude speech (5 consecutive frames) before interrupting the teacher,
-    // and withhold raw mic audio while teacher is speaking so room hum / speaker bleed never triggers
-    // false server-side VAD interruptions.
+    // 1. TEACHER SPEAKING — NOISE-IMMUNE CONVERSATIONAL BARGE-IN GATE:
+    // Reject room hum, fan drone, distant background chatter, and speaker echo bleed (typically <= 0.018 RMS),
+    // while allowing real conversational student speech (>= 0.022 RMS over 3 frames / ~120ms, or >= 0.055 over 2 frames) to interrupt cleanly.
     if (this.isTeacherSpeaking) {
-      const bargeInThreshold = Math.max(0.085, this.noiseFloor * 4.8);
-      if (rms >= bargeInThreshold) {
+      const bargeInThreshold = Math.max(0.022, this.noiseFloor * 2.4);
+      const instantBargeInThreshold = Math.max(0.055, this.noiseFloor * 4.5);
+
+      const pushPendingOnset = (frame: Float32Array) => {
+        if (this.pendingOnsetFrames.length >= 3) {
+          this.pendingOnsetFrames.shift();
+        }
+        this.pendingOnsetFrames.push(new Float32Array(frame));
+      };
+
+      const triggerBargeIn = () => {
+        console.log(`[AudioStreamer] Student speech detected during teacher speech (RMS: ${rms.toFixed(4)}). Triggering barge-in.`);
+        this.isTeacherSpeaking = false;
+        this.consecutiveBargeInFrames = 0;
+        this.softBargeInFrames = 0;
+        this.consecutiveSpeechFrames = 3;
+        this.lastSpeechTime = now;
+        this.wasSpeechActive = true;
+        this.speechStartTime = now;
+        this.onBargeIn?.();
+        this.onSpeechStart?.();
+        allowUpstreamAudio = true;
+      };
+
+      if (rms >= instantBargeInThreshold) {
         this.consecutiveBargeInFrames++;
-        if (this.consecutiveBargeInFrames >= 5) {
-          console.log(`[AudioStreamer] Sustained student speech detected during teacher speech (RMS: ${rms.toFixed(4)}). Triggering barge-in.`);
-          this.isTeacherSpeaking = false;
-          this.consecutiveBargeInFrames = 0;
-          this.consecutiveSpeechFrames = 2;
-          this.lastSpeechTime = now;
-          this.wasSpeechActive = true;
-          this.speechStartTime = now;
-          this.onBargeIn?.();
-          this.onSpeechStart?.();
-          allowUpstreamAudio = true;
+        this.softBargeInFrames++;
+        if (this.consecutiveBargeInFrames >= 2) {
+          triggerBargeIn();
+        } else {
+          pushPendingOnset(inputData);
+        }
+      } else if (rms >= bargeInThreshold) {
+        this.consecutiveBargeInFrames++;
+        this.softBargeInFrames++;
+        if (this.consecutiveBargeInFrames >= 3) {
+          triggerBargeIn();
+        } else {
+          pushPendingOnset(inputData);
         }
       } else {
         this.consecutiveBargeInFrames = 0;
+        this.softBargeInFrames = 0;
+        this.pendingOnsetFrames = [];
       }
+
       if (!allowUpstreamAudio) {
         this.wasSpeechActive = false;
-        this.pendingOnsetFrame = null;
         return;
       }
     } else {
       this.consecutiveBargeInFrames = 0;
+      this.softBargeInFrames = 0;
 
       // 2. ADAPTIVE NOISE FLOOR & SPEECH ONSET GATE (IDLE / LISTENING):
-      const onsetThreshold = Math.max(0.028, this.noiseFloor * 2.8);
-      const sustainThreshold = Math.max(0.020, this.noiseFloor * 2.1);
+      const onsetThreshold = Math.max(0.018, this.noiseFloor * 2.2);
+      const sustainThreshold = Math.max(0.012, this.noiseFloor * 1.6);
 
       if (rms >= (this.wasSpeechActive ? sustainThreshold : onsetThreshold)) {
         this.consecutiveSpeechFrames++;
@@ -212,17 +239,17 @@ export class AudioStreamer {
           this.onSpeechStart?.();
           allowUpstreamAudio = true;
         } else {
-          // Buffer 1 onset frame so the first syllable is preserved once frame 2 confirms speech
-          this.pendingOnsetFrame = new Float32Array(inputData);
+          // Buffer onset frame so the first syllable is preserved once frame 2 confirms speech
+          this.pendingOnsetFrames = [new Float32Array(inputData)];
           return;
         }
       } else {
         this.consecutiveSpeechFrames = 0;
         if (!this.wasSpeechActive) {
-          this.pendingOnsetFrame = null;
-          // Track ambient noise floor smoothly during non-speech frames
-          if (rms < 0.045) {
-            this.noiseFloor = Math.min(0.032, Math.max(0.008, this.noiseFloor * 0.96 + rms * 0.04));
+          this.pendingOnsetFrames = [];
+          // Track ambient room noise floor smoothly during non-speech frames up to 0.022 without letting speech tails spike it
+          if (rms < 0.028 && rms < this.noiseFloor * 2.5 + 0.008) {
+            this.noiseFloor = Math.min(0.022, Math.max(0.005, this.noiseFloor * 0.94 + rms * 0.06));
           }
           // Send clean digital silence only briefly after speech ended so server VAD finishes the turn cleanly
           if (this.speechEndTime > 0 && now - this.speechEndTime <= SILENCE_TAIL_MS) {
@@ -243,12 +270,15 @@ export class AudioStreamer {
     }
 
     // 3. GATED AUDIO STREAMING TO SERVER VAD:
-    // Flush onset pre-roll frame if present so words never clip at start
-    if (allowUpstreamAudio && this.pendingOnsetFrame) {
-      const preRoll = this.resampleAudio(this.pendingOnsetFrame, inputRate, targetRate);
-      this.pendingOnsetFrame = null;
-      const prePcm = this.floatTo16BitPCM(preRoll);
-      this.onAudioChunk?.(this.arrayBufferToBase64(prePcm.buffer));
+    // Flush buffered onset pre-roll frames so first syllables never clip
+    if (allowUpstreamAudio && this.pendingOnsetFrames.length > 0) {
+      const buffered = this.pendingOnsetFrames;
+      this.pendingOnsetFrames = [];
+      for (const frame of buffered) {
+        const preRoll = this.resampleAudio(frame, inputRate, targetRate);
+        const prePcm = this.floatTo16BitPCM(preRoll);
+        this.onAudioChunk?.(this.arrayBufferToBase64(prePcm.buffer));
+      }
     }
 
     if (emitDigitalSilence) {
@@ -272,13 +302,18 @@ export class AudioStreamer {
     }
     if (speaking) {
       this.isTeacherSpeaking = true;
-      this.teacherSpeechStartTime = Date.now();
       this.consecutiveBargeInFrames = 0;
+      this.softBargeInFrames = 0;
+      this.pendingOnsetFrames = [];
     } else {
-      const delayMs = isAvatarActive ? 750 : 650;
+      if (!this.isTeacherSpeaking) {
+        return;
+      }
+      const delayMs = isAvatarActive ? 180 : 120;
       this.teacherSpeakingHangoverTimer = setTimeout(() => {
         this.isTeacherSpeaking = false;
         this.consecutiveBargeInFrames = 0;
+        this.softBargeInFrames = 0;
         this.teacherSpeakingHangoverTimer = null;
       }, delayMs);
     }
@@ -286,11 +321,12 @@ export class AudioStreamer {
 
   public setMuted(muted: boolean): void {
     this.isMuted = muted;
-    this.pendingOnsetFrame = null;
+    this.pendingOnsetFrames = [];
     if (!muted) {
       this.wasSpeechActive = false;
       this.consecutiveSpeechFrames = 0;
       this.consecutiveBargeInFrames = 0;
+      this.softBargeInFrames = 0;
       this.lastSpeechTime = Date.now();
       if (this.audioCtx && this.audioCtx.state === 'suspended') {
         this.audioCtx.resume().catch(() => {});
@@ -316,7 +352,7 @@ export class AudioStreamer {
   }
 
   public stop(): void {
-    this.pendingOnsetFrame = null;
+    this.pendingOnsetFrames = [];
     if (this.workletNode) {
       this.workletNode.disconnect();
       this.workletNode.port.onmessage = null;
@@ -390,6 +426,6 @@ export class AudioStreamer {
     for (let i = 0; i < len; i++) {
       binary += String.fromCharCode(bytes[i]);
     }
-    return window.btoa(binary);
+    return typeof btoa === "function" ? btoa(binary) : Buffer.from(bytes).toString("base64");
   }
 }

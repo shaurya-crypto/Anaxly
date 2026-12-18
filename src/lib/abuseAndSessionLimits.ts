@@ -221,22 +221,29 @@ export async function evaluateLiveClassLimits(opts: {
   userId: string
   hasCrashCourse: boolean
   isTestUser?: boolean
+  unlimitedAccess?: boolean
   isToolSession?: boolean
   profile?: any
   isReconnect?: boolean
   recordStart?: boolean
 }): Promise<LiveSessionLimitsEvaluation> {
-  const sessionMaxDurationSeconds = opts.isToolSession
+  const sessionMaxDurationSeconds = opts.unlimitedAccess
+    ? 24 * 60 * 60
+    : opts.isToolSession
     ? MAX_TOOL_SESSION_DURATION_SECONDS
     : MAX_CLASS_DURATION_SECONDS
 
-  const dailySessionsLimit = opts.isTestUser
+  const dailySessionsLimit = opts.unlimitedAccess
+    ? 999
+    : opts.isTestUser
     ? DAILY_CLASS_SESSION_LIMIT_TEST
     : opts.hasCrashCourse
     ? DAILY_CLASS_SESSION_LIMIT_PAID
     : DAILY_CLASS_SESSION_LIMIT_FREE
 
-  const dailyMinutesLimit = opts.isTestUser
+  const dailyMinutesLimit = opts.unlimitedAccess
+    ? 9999
+    : opts.isTestUser
     ? DAILY_CLASS_MINUTES_LIMIT_TEST
     : opts.hasCrashCourse
     ? DAILY_CLASS_MINUTES_LIMIT_PAID
@@ -294,6 +301,20 @@ export async function evaluateLiveClassLimits(opts: {
         dailyMinutesLimit,
         abuseStrikes: abuse.strikes,
       }
+    }
+  }
+
+  if (opts.unlimitedAccess) {
+    return {
+      allowed: true,
+      reason: 'ok',
+      message: 'Unlimited access granted',
+      sessionMaxDurationSeconds,
+      dailySessionsUsed: 0,
+      dailySessionsLimit,
+      dailyMinutesUsed: 0,
+      dailyMinutesLimit,
+      abuseStrikes: abuse.strikes,
     }
   }
 

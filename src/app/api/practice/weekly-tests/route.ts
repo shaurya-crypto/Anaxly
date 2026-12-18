@@ -10,7 +10,7 @@ import {
 } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
-import { todayIST } from '@/lib/programAccess'
+import { hasUnlimitedCurriculumAccess, todayIST } from '@/lib/programAccess'
 import {
   getScheduledWeeklyTestDays,
   getWeekChaptersForTestDay,
@@ -61,8 +61,9 @@ export async function GET(req: NextRequest) {
   const today = todayIST()
 
   const scheduledDays = getScheduledWeeklyTestDays(classLevel, cohortStream)
-  const unlockedDays = scheduledDays.filter((d) => d.date <= today)
-  const upcomingDay = scheduledDays.find((d) => d.date > today) || null
+  const unlockAllDays = hasUnlimitedCurriculumAccess(entitlement, profile)
+  const unlockedDays = unlockAllDays ? scheduledDays : scheduledDays.filter((d) => d.date <= today)
+  const upcomingDay = unlockAllDays ? null : scheduledDays.find((d) => d.date > today) || null
 
   const ensureKey = req.nextUrl.searchParams.get('ensureKey')?.trim() || ''
   if (ensureKey) {

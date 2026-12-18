@@ -20,10 +20,20 @@ export interface VoiceOption {
 
 export const VOICE_OPTIONS: VoiceOption[] = [
   {
+    id: 'Sola',
+    name: 'Sola',
+    gender: 'female',
+    label: 'Sola — Warm, relaxed, natural educational tutor (Default)',
+    desc: 'Warm, relaxed, steady conversational educational tutor voice built for clear step-by-step explanations.',
+    bestLanguages: ['English', 'Hinglish', 'Hindi', 'Spanish', 'French', 'German'],
+    isRecommended: true,
+    inflection: 'warm, relaxed, natural conversational educational tutor',
+  },
+  {
     id: 'Charon',
     name: 'Charon',
     gender: 'male',
-    label: 'Charon — Realistic, calm, authoritative male mentor (Default)',
+    label: 'Charon — Realistic, calm, authoritative male mentor',
     desc: 'Calm, authoritative, deeply patient pedagogical male mentor with articulate cadence for step-by-step problem solving.',
     bestLanguages: ['English', 'Hinglish', 'Hindi', 'German', 'Spanish', 'French'],
     isRecommended: true,
@@ -91,8 +101,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'English',
     primaryLanguageCode: 'en-IN',
     supportedLanguageCodes: ['en-IN', 'hi-IN'],
-    recommendedVoices: ['Charon', 'Puck', 'Leda'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Puck', 'Leda'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in English with a natural, fluid, and authentic Indian accent (en-IN). Use standard Indian educational terminology (sums, steps, marks, derivations) with warm, articulate clarity, and absolutely no complex, academic, or high-vocabulary words. Be friendly and conversational.',
   },
@@ -100,8 +110,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'English (Indian)',
     primaryLanguageCode: 'en-IN',
     supportedLanguageCodes: ['en-IN', 'hi-IN'],
-    recommendedVoices: ['Charon', 'Puck', 'Leda'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Puck', 'Leda'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in English with a natural, fluid, and authentic Indian accent (en-IN). Use standard Indian educational terminology (sums, steps, marks, derivations) with warm, articulate clarity, and absolutely no complex, academic, or high-vocabulary words. Be friendly and conversational.',
   },
@@ -109,8 +119,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'English (British)',
     primaryLanguageCode: 'en-GB',
     supportedLanguageCodes: ['en-GB', 'en-US'],
-    recommendedVoices: ['Charon', 'Fenrir'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Fenrir'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in English with a polished, measured British academic accent (en-GB) and scholastic poise.',
   },
@@ -118,8 +128,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'English (US)',
     primaryLanguageCode: 'en-US',
     supportedLanguageCodes: ['en-US', 'en-GB'],
-    recommendedVoices: ['Charon', 'Fenrir'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Fenrir'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in clear, warm, engaging American English (en-US) with enthusiastic pedagogical inflection.',
   },
@@ -127,8 +137,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'Hinglish',
     primaryLanguageCode: 'hi-IN',
     supportedLanguageCodes: ['hi-IN', 'en-IN'],
-    recommendedVoices: ['Puck', 'Leda', 'Charon'],
-    defaultVoice: 'Puck',
+    recommendedVoices: ['Sola', 'Puck', 'Leda', 'Charon'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in natural, authentic Indian Hinglish with a 100% native North/Urban-Indian accent (hi-IN + en-IN). Pronounce Hindi words with genuine native Hindi phonology (soft dental त/द/थ/ध and retroflex ट/ड, natural rhythm — internally vocalize Hindi words as Devanagari, NEVER in an American/British/foreign accent reading Romanized text). Use crisp Indian English for technical terms (Force, Velocity, Equation).',
   },
@@ -136,8 +146,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'Hindi',
     primaryLanguageCode: 'hi-IN',
     supportedLanguageCodes: ['hi-IN', 'en-IN'],
-    recommendedVoices: ['Puck', 'Leda', 'Charon'],
-    defaultVoice: 'Puck',
+    recommendedVoices: ['Sola', 'Puck', 'Leda', 'Charon'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in 100% pure, fluent native Indian Hindi (hi-IN) with a warm, natural North-Indian mother-tongue accent — authentic dental (त/द/थ/ध) and retroflex (ट/ड/ठ/ढ) consonants, natural अनुस्वार, and effortless Indian intonation. NEVER speak Hindi with an American, British, or foreigner accent; vocalize every Hindi sentence naturally in Devanagari phonology.',
   },
@@ -145,8 +155,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'Spanish',
     primaryLanguageCode: 'es-ES',
     supportedLanguageCodes: ['es-ES', 'es-419', 'en-US'],
-    recommendedVoices: ['Charon', 'Fenrir', 'Aoede'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Fenrir', 'Aoede'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in clear, warm Castilian or neutral Latin American Spanish with engaging scholastic cadence.',
   },
@@ -154,8 +164,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'French',
     primaryLanguageCode: 'fr-FR',
     supportedLanguageCodes: ['fr-FR', 'en-US'],
-    recommendedVoices: ['Charon', 'Aoede'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Aoede'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in articulate, standard French with warm, encouraging scholastic cadence.',
   },
@@ -163,8 +173,8 @@ export const LANGUAGE_VOICE_CONFIGS: Record<string, LanguageVoiceMapping> = {
     language: 'German',
     primaryLanguageCode: 'de-DE',
     supportedLanguageCodes: ['de-DE', 'en-US'],
-    recommendedVoices: ['Charon', 'Kore'],
-    defaultVoice: 'Charon',
+    recommendedVoices: ['Sola', 'Charon', 'Kore'],
+    defaultVoice: 'Sola',
     accentPromptInstruction:
       'Speak in clear, structured standard German (Hochdeutsch) with precise academic pronunciation.',
   },
@@ -185,7 +195,7 @@ const KNOWN_FEMALE_AVATAR_IDS = new Set([
 
 export function getVoiceGender(voiceName?: string | null): 'male' | 'female' {
   const v = (voiceName || '').trim().toLowerCase()
-  if (v === 'leda' || v === 'aoede' || v === 'kore') {
+  if (v === 'sola' || v === 'en-us-sola' || v === 'leda' || v === 'aoede' || v === 'kore') {
     return 'female'
   }
   return 'male'
@@ -217,17 +227,15 @@ export function resolveDefaultVoiceForAvatar(
 ): GeminiVoice {
   const id = (faceId || '').trim().toLowerCase()
   const langLow = (preferredLanguage || '').trim().toLowerCase()
-  const isIndianTone = !langLow || langLow.includes('hindi') || langLow.includes('hinglish') || langLow.includes('indian')
-  // Female teacher avatars (Dr. Elena Rostova, Prof. Sarah Jenkins)
-  if (isFemaleAvatarId(id)) {
-    return 'Leda'
+  // Explicit male teacher avatars (Prof. Vikram Raman, Prof. Marcus Chen)
+  if (KNOWN_MALE_AVATAR_IDS.has(id)) {
+    if (langLow.includes('hindi') || langLow.includes('hinglish')) {
+      return 'Puck'
+    }
+    return 'Charon'
   }
-  // Indian Hindi/Hinglish male mentors sound far more authentic with Puck than US-leaning Charon
-  if (isIndianTone && (langLow.includes('hindi') || langLow.includes('hinglish'))) {
-    return 'Puck'
-  }
-  // Male teacher avatars (Prof. Vikram Raman, Prof. Marcus Chen) or default
-  return 'Charon'
+  // Female avatars & global default resolve to Sola
+  return 'Sola'
 }
 
 /**

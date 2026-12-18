@@ -19,11 +19,15 @@ export function AppSideNav({
   activeId,
   mobileOpen,
   onMobileClose,
+  mainUnlocked = false,
+  unlockComingSoon = false,
 }: {
   userId: string
   activeId: string
   mobileOpen: boolean
   onMobileClose: () => void
+  mainUnlocked?: boolean
+  unlockComingSoon?: boolean
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -33,7 +37,7 @@ export function AppSideNav({
 
   const itemsBeforeAndTools: NavItem[] = [
     { id: 'home', label: 'Home', icon: 'home', onSelect: go('') },
-    ...(isMainCourseLaunched()
+    ...(mainUnlocked || isMainCourseLaunched()
       ? [{ id: 'syllabus', label: 'Syllabus', icon: 'menu_book', onSelect: go('/syllabus') }]
       : []),
     { id: 'schedule', label: 'Schedule', icon: 'calendar_month', onSelect: go('/schedule') },
@@ -86,7 +90,7 @@ export function AppSideNav({
                     </span>
                     <span className="truncate">{t.shortLabel}</span>
                   </span>
-                  {t.comingSoon && (
+                  {t.comingSoon && !unlockComingSoon && (
                     <span className="shrink-0 text-[10px] opacity-70">Soon</span>
                   )}
                 </Link>

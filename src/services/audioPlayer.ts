@@ -151,7 +151,7 @@ export class AudioPlayer {
     // Schedule seamlessly right after previous chunk, or right now if clock has drifted.
     // Adjust duration by playback speed so chunks tile perfectly without gaps or overlap.
     const adjustedDuration = audioBuffer.duration / Math.max(0.25, this.playbackSpeed);
-    const startTime = this.nextStartTime > currentTime ? this.nextStartTime : currentTime + 0.003;
+    const startTime = this.nextStartTime > currentTime ? this.nextStartTime : currentTime + 0.035;
     source.start(startTime);
     this.nextStartTime = startTime + adjustedDuration;
 
@@ -177,9 +177,9 @@ export class AudioPlayer {
       // If all scheduled buffers have finished playing
       if (this.scheduledNodes.length === 0) {
         if (this.checkDrainTimeout) clearTimeout(this.checkDrainTimeout);
-        // If server has already confirmed generation ended, short drain (150ms) is appropriate.
-        // If server generation is STILL active, allow a generous 1200ms grace period so streaming audio isn't cut off between natural sentence pauses or network packet jitter!
-        const drainGraceMs = this.turnEndedOnServer ? 150 : 1200;
+        // If server has already confirmed generation ended, short drain (50ms) transitions immediately.
+        // If server generation is STILL active, allow a 450ms grace period for natural pauses/jitter.
+        const drainGraceMs = this.turnEndedOnServer ? 80 : 600;
         this.checkDrainTimeout = setTimeout(() => {
           if (this.scheduledNodes.length === 0) {
             this.isPlaying = false;
@@ -223,6 +223,7 @@ export class AudioPlayer {
 
     for (const node of this.scheduledNodes) {
       try {
+        node.onended = null;
         node.stop();
         node.disconnect();
       } catch {
@@ -233,9 +234,12 @@ export class AudioPlayer {
     if (this.audioCtx) {
       this.nextStartTime = this.audioCtx.currentTime;
     }
+    const wasPlaying = this.isPlaying;
     this.isPlaying = false;
     this.turnEndedOnServer = false;
-    this.onPlaybackStateChange?.(false);
+    if (wasPlaying) {
+      this.onPlaybackStateChange?.(false);
+    }
   }
 
   /**

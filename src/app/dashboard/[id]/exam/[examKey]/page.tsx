@@ -4,7 +4,7 @@ import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { getCachedUserProfile, getCachedUserEnrollments } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
-import { evaluateCrashDayUnlock, todayIST } from '@/lib/programAccess'
+import { evaluateCrashDayUnlock, hasUnlimitedCurriculumAccess, todayIST } from '@/lib/programAccess'
 import { getCrashCourseDays, normalizeCohortStream } from '@/lib/schedule/crashCourseSchedule'
 import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import { ensureWeeklyTestPaper } from '@/lib/exam/weeklyTestGenerator'
@@ -138,7 +138,7 @@ export default async function ExamPaperPage({
       purchasedClassLevel: entitlement.lockedClassLevel,
       targetClassLevel: classLevel,
       todayIso: todayIST(),
-      unlockAllCrashDays: false,
+      unlockAllCrashDays: hasUnlimitedCurriculumAccess(entitlement, profile),
     })
 
     if (!access.unlocked) {

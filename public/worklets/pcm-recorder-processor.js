@@ -6,10 +6,10 @@
 class PCMRecorderProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
-    // Aggregate audio chunks to ~100ms (e.g. 2400 samples at 24kHz, 4800 at 48kHz, 1600 at 16kHz)
-    // Eliminates micro-chunk flooding to the main thread and Gemini WebSocket
+    // Aggregate audio chunks to ~40ms (e.g. 960 samples at 24kHz, 1920 at 48kHz, 640 at 16kHz)
+    // Ensures fast conversational barge-in without WebSocket frame flooding
     const rate = typeof sampleRate !== 'undefined' ? sampleRate : 24000;
-    this.bufferSize = Math.max(1024, Math.round(rate * 0.1));
+    this.bufferSize = Math.max(640, Math.round(rate * 0.04));
     this.buffer = new Float32Array(this.bufferSize);
     this.bufferIndex = 0;
   }

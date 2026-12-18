@@ -48,7 +48,7 @@ export class PedagogicalStateManager {
     let effectiveContent = content;
 
     // Unwrap write_chalkboard calls if action was passed inside content/args
-    if (['write_chalkboard', 'write_chalkboardd', 'write_board', 'chalkboard', 'whiteboard'].includes(act) && typeof content === 'object' && content !== null) {
+    if (['write_chalkboard', 'write_board', 'chalkboard', 'whiteboard'].includes(act) && typeof content === 'object' && content !== null) {
       if (content.action) {
         act = String(content.action).toLowerCase();
       }
@@ -111,8 +111,7 @@ export class PedagogicalStateManager {
       act === 'draw_numerical' ||
       act === 'draw_step' ||
       act === 'draw_rough_work' ||
-      act === 'numerical' ||
-      act === 'solve_step_by_step_numerical'
+      act === 'numerical'
     ) {
       if (this.getStageIndex() < 3) {
         this.currentStage = 'BOARD_NUMERICAL';

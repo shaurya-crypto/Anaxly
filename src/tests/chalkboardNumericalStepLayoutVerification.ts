@@ -532,16 +532,21 @@ async function runSuite7() {
     `Blocked draw_note / draw_highlight_box must NOT invoke onChalkboardToolCall (fired: ${firedBoardActions.join(', ')})`
   )
 
-  // 5. Voice persona stability helper
+  // 5. Voice persona stability helper (Sola is universal default unless an explicit male avatar is chosen)
   assert.strictEqual(
     resolveDefaultVoiceForAvatar('20cfe7d7-cfd7-43ee-9301-72a7c7056eaf'),
-    'Leda',
-    'Female avatar ID must resolve deterministically to Leda'
+    'Sola',
+    'Female avatar ID must resolve deterministically to Sola'
   )
   assert.strictEqual(
     resolveDefaultVoiceForAvatar('male-or-unknown'),
+    'Sola',
+    'Default/unknown avatar ID must resolve deterministically to Sola'
+  )
+  assert.strictEqual(
+    resolveDefaultVoiceForAvatar('80459b57-2d66-4ca7-8682-59e1c649bc53'),
     'Charon',
-    'Male or default avatar ID must resolve deterministically to Charon'
+    'Explicit male avatar ID must resolve deterministically to Charon'
   )
 
   // 6. page.tsx single-avatar viewport guard, /api/textbook/content loader, open_book_page, and reconnect separation

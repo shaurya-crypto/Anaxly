@@ -200,6 +200,7 @@ export async function POST(req: NextRequest) {
           contents: prompt,
           preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'],
           maxRounds: 1,
+          firstModelTimeoutMs: 50000,
           timeoutMs: 25000,
           label: 'FocusSessionRemark',
           config: {
@@ -207,7 +208,7 @@ export async function POST(req: NextRequest) {
             responseSchema: SESSION_REMARK_SCHEMA,
             temperature: 0.25,
             maxOutputTokens: 1024,
-            thinkingConfig: { thinkingBudget: 0 },
+            thinkingConfig: { thinkingLevel: 'MINIMAL' },
             systemInstruction:
               'You are a CBSE/ICSE senior academic mentor writing a brief, honest end-of-class evaluation for a student and their parent. Score 8-10 ONLY when concepts were completed with active student dialogue; score 4-6 when 0 concepts finished or the student remained passive; score lower if conductFlags > 0.',
           },

@@ -56,14 +56,27 @@ export async function checkServerModuleAccess(
   const profileHasCrash =
     typeof profile?.subscription_tier === 'string' &&
     /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
-  const entitlement: WaitlistEntitlement = profileHasCrash
-    ? { ...waitlistEntitlement, hasCrashCourse: true, testUnlockAll: false }
-    : { ...waitlistEntitlement, testUnlockAll: false }
+  const hasUnlimitedGrant = Boolean(
+    waitlistEntitlement.unlimitedAccess ||
+      waitlistEntitlement.unlockAllCrashDays ||
+      (String(profile?.limit_type || '').toLowerCase() === 'unlimited' &&
+        typeof profile?.max_requests === 'number' &&
+        profile.max_requests >= 999999)
+  )
+
+  const entitlement: WaitlistEntitlement = {
+    ...waitlistEntitlement,
+    hasCrashCourse: Boolean(waitlistEntitlement.hasCrashCourse || profileHasCrash),
+    unlockAllCrashDays: Boolean(waitlistEntitlement.unlockAllCrashDays || hasUnlimitedGrant),
+    unlimitedAccess: Boolean(waitlistEntitlement.unlimitedAccess || hasUnlimitedGrant),
+    testUnlockAll: false,
+  }
 
   const limits = await evaluateLiveClassLimits({
     userId: user.id,
     hasCrashCourse: Boolean(entitlement.hasCrashCourse),
     isTestUser: false,
+    unlimitedAccess: hasUnlimitedGrant,
     isToolSession: Boolean(canonicalTool),
     profile,
     isReconnect: Boolean(opts?.isReconnect),

@@ -6,19 +6,17 @@ import { AudioPlayer } from "@/services/audioPlayer";
 import { AudioStreamer } from "@/services/audioStreamer";
 import { GeminiLiveClient, LiveAvatarConfig } from "@/services/geminiWebSocket";
 import { PedagogicalStateManager } from "@/services/pedagogicalStateManager";
-import { SessionController } from "@/services/sessionController";
 import { stripSpeechControlArtifacts } from "@/components/whiteboard/chalkboardTypography";
 
 export function useGeminiLive() {
   const [connectionState, setConnectionState] = useState<ConnectionState>("IDLE");
   const pedagogicalStateManager = useRef(new PedagogicalStateManager());
-  const sessionController = useRef(SessionController.getInstance());
   const [isMuted, setIsMuted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [transcripts, setTranscripts] = useState<TranscriptItem[]>([]);
   const teacherVolumeRef = useRef(0);
   const userVolumeRef = useRef(0);
-  const [selectedVoice, setSelectedVoice] = useState<GeminiVoice>("Leda");
+  const [selectedVoice, setSelectedVoice] = useState<GeminiVoice>("Sola");
   const [latestVideoFrame, setLatestVideoFrame] = useState<string | null>(null);
   const [videoMimeType, setVideoMimeType] = useState<string>("image/jpeg");
   const [studentProfile, setStudentProfile] = useState<any>(null);
@@ -47,6 +45,28 @@ export function useGeminiLive() {
   const transparentReconnectAttemptsRef = useRef<number>(0);
   const transparentReconnectTimerRef = useRef<NodeJS.Timeout | null>(null);
   const isTransparentReconnectingRef = useRef<boolean>(false);
+  const thinkingDisabledRef = useRef<boolean>(false);
+  const suppressStaleTurnAudioRef = useRef<boolean>(false);
+  const staleAudioSuppressTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const clearTurnAudioSuppression = useCallback(() => {
+    suppressStaleTurnAudioRef.current = false;
+    if (staleAudioSuppressTimerRef.current) {
+      clearTimeout(staleAudioSuppressTimerRef.current);
+      staleAudioSuppressTimerRef.current = null;
+    }
+  }, []);
+
+  const beginTurnAudioSuppression = useCallback(() => {
+    suppressStaleTurnAudioRef.current = true;
+    if (staleAudioSuppressTimerRef.current) {
+      clearTimeout(staleAudioSuppressTimerRef.current);
+    }
+    staleAudioSuppressTimerRef.current = setTimeout(() => {
+      suppressStaleTurnAudioRef.current = false;
+      staleAudioSuppressTimerRef.current = null;
+    }, 450);
+  }, []);
   const activeSessionOptionsRef = useRef<{
     voiceOverride?: GeminiVoice;
     systemInstructionOverride?: string;
@@ -63,11 +83,6 @@ export function useGeminiLive() {
     };
     onGetBoardContent?: () => string;
     onHighlightText?: (text: string, target?: string, color?: string) => void;
-    onPlanTeachingMove?: (args: {
-      questionOrTopic: string;
-      studentMessage: string;
-      struggleCount?: number;
-    }) => Promise<any>;
     onUserTranscript?: (text: string) => void;
     initialImage?: { base64Data: string; mimeType: string; caption?: string } | null;
     enforceTeachBeforeQuestion?: boolean;
@@ -220,7 +235,6 @@ export function useGeminiLive() {
 
       if (geminiClientRef.current) {
         try {
-          sessionController.current.terminateSession();
           geminiClientRef.current.disconnect({ preserveResumption: isResuming });
         } catch {}
         geminiClientRef.current = null;
@@ -234,7 +248,7 @@ export function useGeminiLive() {
         lockedVoiceRef.current ||
         selectedVoice ||
         config.voiceName ||
-        "Charon") as GeminiVoice;
+        "Sola") as GeminiVoice;
       lockedVoiceRef.current = activeVoice;
       if (activeVoice !== selectedVoice) {
         setSelectedVoice(activeVoice);
@@ -312,31 +326,21 @@ export function useGeminiLive() {
               try { client.disconnect(); } catch {}
               return;
             }
+            clearTurnAudioSuppression();
             isTransparentReconnectingRef.current = false;
             transparentReconnectAttemptsRef.current = 0;
             setConnectionState("CONNECTED");
             const effectiveHandle = client.getResumptionHandle();
             const shouldKickoff = !effectiveHandle && Boolean(opts.kickoffPrompt);
             if (shouldKickoff && opts.kickoffPrompt) {
-              audioStreamerRef.current?.setTeacherSpeaking(true);
               const resumePrompt = isResuming
                 ? `[SESSION RECONNECTED]: Continue teaching smoothly from where we paused on the current chalkboard without repeating already-written notes.`
                 : opts.kickoffPrompt;
               client.sendKickoff(resumePrompt);
-              setTimeout(() => {
-                setConnectionState((current) => {
-                  if (current === "CONNECTED") {
-                    audioStreamerRef.current?.setTeacherSpeaking(false);
-                    return isMutedRef.current ? "MUTED" : "LISTENING";
-                  }
-                  return current;
-                });
-              }, 3500);
-            } else {
-              setConnectionState((current) =>
-                current === "CONNECTED" ? (isMutedRef.current ? "MUTED" : "LISTENING") : current
-              );
             }
+            setConnectionState((current) =>
+              current === "CONNECTED" ? (isMutedRef.current ? "MUTED" : "LISTENING") : current
+            );
           },
           onSessionResumptionUpdate: (handle, resumable) => {
             resumptionHandleRef.current = resumable && handle ? handle : null;
@@ -346,6 +350,7 @@ export function useGeminiLive() {
           },
           onAudioData: (pcm16, sampleRate) => {
             if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
+            if (suppressStaleTurnAudioRef.current) return;
             if (audioPlayerRef.current) {
               audioPlayerRef.current.playChunk(pcm16, sampleRate);
             }
@@ -359,12 +364,20 @@ export function useGeminiLive() {
           },
           onUserSpeechStart: () => {
             console.log("[useGeminiLive] onUserSpeechStart: Server detected voice activity");
-            setConnectionState((prev) =>
-              prev !== "MUTED" && prev !== "TEACHER_SPEAKING" ? "LISTENING" : prev
-            );
+            const wasTeacherActive = Boolean(audioPlayerRef.current?.getIsPlaying() || client.isGenerating());
+            if (wasTeacherActive) {
+              if (client.isGenerating()) {
+                beginTurnAudioSuppression();
+              }
+              audioPlayerRef.current?.stopAndClear();
+              opts.onSpeechInterrupted?.();
+              audioStreamerRef.current?.setTeacherSpeaking(false);
+            }
+            setConnectionState(isMutedRef.current ? "MUTED" : "LISTENING");
           },
           onInterrupted: () => {
             console.log("[useGeminiLive] onInterrupted: Server confirmed barge-in");
+            clearTurnAudioSuppression();
             if (audioPlayerRef.current) {
               audioPlayerRef.current.stopAndClear();
             }
@@ -374,9 +387,13 @@ export function useGeminiLive() {
           },
           onTurnComplete: () => {
             console.log("[useGeminiLive] onTurnComplete: Model finished generation");
+            clearTurnAudioSuppression();
             if (audioPlayerRef.current) {
               audioPlayerRef.current.onTurnComplete();
             }
+          },
+          onThinkingUnsupported: () => {
+            thinkingDisabledRef.current = true;
           },
           onTranscript: (text, sender) => {
             if (sender === "user") {
@@ -403,12 +420,6 @@ export function useGeminiLive() {
           },
           onGetBoardContent: () => {
             return opts.onGetBoardContent?.() || "";
-          },
-          onPlanTeachingMove: async (args) => {
-            if (opts.onPlanTeachingMove) {
-              return opts.onPlanTeachingMove(args);
-            }
-            return { result: "skipped", reason: "no_think_handler" };
           },
           onError: (err) => {
             if (targetGeneration !== sessionGenerationRef.current || geminiClientRef.current !== client) return;
@@ -443,7 +454,7 @@ export function useGeminiLive() {
           preferredLanguage: opts.languageOptions?.preferredLanguage || config.preferredLanguage,
           supportedLanguages: opts.languageOptions?.supportedLanguages || config.supportedLanguages || ["en-IN", "hi-IN"],
           languageCode: opts.languageOptions?.languageCode || config.languageCode || "en-IN",
-          thinkingLevel: config.thinkingLevel,
+          thinkingLevel: thinkingDisabledRef.current ? "NONE" : (config.thinkingLevel || "MINIMAL"),
           resumptionHandle: resumptionHandleRef.current,
           initialImage: isResuming ? null : opts.initialImage ?? null,
           enforceTeachBeforeQuestion: Boolean(opts.enforceTeachBeforeQuestion),
@@ -458,13 +469,12 @@ export function useGeminiLive() {
       geminiClientRef.current = client;
       client.setStudentMicMuted(isMutedRef.current);
       client.setRecentTranscriptHistory(transcriptsRef.current.slice(-6));
-      sessionController.current.initSession(client);
       await client.connect(isResuming ? undefined : opts.kickoffPrompt);
       if (isStaleGeneration()) {
         try { client.disconnect(); } catch {}
       }
     },
-    [addTranscript, fetchSessionConfig, selectedVoice]
+    [addTranscript, beginTurnAudioSuppression, clearTurnAudioSuppression, fetchSessionConfig, selectedVoice]
   );
 
   // Start Live Tutoring Session
@@ -484,11 +494,6 @@ export function useGeminiLive() {
     },
     onGetBoardContent?: () => string,
     onHighlightText?: (text: string, target?: string, color?: string) => void,
-    onPlanTeachingMove?: (args: {
-      questionOrTopic: string;
-      studentMessage: string;
-      struggleCount?: number;
-    }) => Promise<any>,
     onUserTranscript?: (text: string) => void,
     initialImage?: { base64Data: string; mimeType: string; caption?: string } | null,
     startOptions?: {
@@ -500,6 +505,10 @@ export function useGeminiLive() {
   ) => {
     const generation = ++sessionGenerationRef.current;
     const isReconnectStart = Boolean(startOptions?.isReconnect);
+    if (!isReconnectStart) {
+      thinkingDisabledRef.current = false;
+    }
+    clearTurnAudioSuppression();
     if (!isReconnectStart || startOptions?.resetResumption) {
       resumptionHandleRef.current = null;
     }
@@ -510,7 +519,6 @@ export function useGeminiLive() {
     }
     if (geminiClientRef.current) {
       try {
-        sessionController.current.terminateSession();
         geminiClientRef.current.disconnect({ preserveResumption: isReconnectStart && !startOptions?.resetResumption });
       } catch {}
       geminiClientRef.current = null;
@@ -537,7 +545,6 @@ export function useGeminiLive() {
       languageOptions,
       onGetBoardContent,
       onHighlightText,
-      onPlanTeachingMove,
       onUserTranscript,
       initialImage: initialImage ?? null,
       enforceTeachBeforeQuestion: Boolean(startOptions?.enforceTeachBeforeQuestion),
@@ -557,13 +564,12 @@ export function useGeminiLive() {
       let audioCtx = sharedAudioCtxRef.current;
       if (!player || !audioCtx || audioCtx.state === "closed") {
         player = new AudioPlayer((isPlaying) => {
+          audioStreamerRef.current?.setTeacherSpeaking(isPlaying);
           setConnectionState((prev) => {
             if (prev === "DISCONNECTED" || prev === "ERROR" || prev === "IDLE") return prev;
             if (isPlaying) {
-              audioStreamerRef.current?.setTeacherSpeaking(true);
               return "TEACHER_SPEAKING";
             } else {
-              audioStreamerRef.current?.setTeacherSpeaking(false);
               return isMutedRef.current ? "MUTED" : "LISTENING";
             }
           });
@@ -593,6 +599,9 @@ export function useGeminiLive() {
           },
           () => {
             console.log("[useGeminiLive] Client barge-in detected: stopping teacher playback immediately");
+            if (geminiClientRef.current?.isGenerating()) {
+              beginTurnAudioSuppression();
+            }
             if (audioPlayerRef.current) {
               audioPlayerRef.current.stopAndClear();
             }
@@ -657,6 +666,7 @@ export function useGeminiLive() {
   const endCall = useCallback(() => {
     sessionGenerationRef.current += 1;
     isManualEndRef.current = true;
+    clearTurnAudioSuppression();
     isTransparentReconnectingRef.current = false;
     transparentReconnectAttemptsRef.current = 0;
     if (transparentReconnectTimerRef.current) {
@@ -691,7 +701,7 @@ export function useGeminiLive() {
     }
 
     if (geminiClientRef.current) {
-      sessionController.current.terminateSession();
+      geminiClientRef.current.disconnect();
       geminiClientRef.current = null;
     }
 
@@ -774,6 +784,9 @@ export function useGeminiLive() {
 
   const sendTextMessage = useCallback((text: string, displayText?: string) => {
     if (geminiClientRef.current && text?.trim()) {
+      if (audioPlayerRef.current?.getIsPlaying() || geminiClientRef.current.isGenerating()) {
+        beginTurnAudioSuppression();
+      }
       if (audioPlayerRef.current) {
         audioPlayerRef.current.stopAndClear();
       }
@@ -783,7 +796,7 @@ export function useGeminiLive() {
         addTranscript(visibleText, "user");
       }
     }
-  }, [addTranscript]);
+  }, [addTranscript, beginTurnAudioSuppression]);
 
   useEffect(() => {
     return () => {

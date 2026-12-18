@@ -23,6 +23,7 @@ interface ToolsHubViewProps {
   compact?: boolean
   maxCards?: number
   onOpenTools?: () => void
+  unlockComingSoon?: boolean
 }
 
 const CATEGORY_FILTERS: { id: 'all' | ToolCategory; label: string }[] = [
@@ -39,6 +40,7 @@ export function ToolsHubView({
   compact = false,
   maxCards = 3,
   onOpenTools,
+  unlockComingSoon = false,
 }: ToolsHubViewProps) {
   const [filter, setFilter] = useState<'all' | ToolCategory>('all')
   const [savedMap, setSavedMap] = useState<Partial<Record<CanonicalToolSlug, PersistedToolArtifact[]>>>({})
@@ -200,6 +202,7 @@ export function ToolsHubView({
               tool={heroLeft}
               saved={savedMap[heroLeft.slug] || []}
               featured
+              unlockComingSoon={unlockComingSoon}
             />
           </div>
           <div className="lg:col-span-5">
@@ -208,6 +211,7 @@ export function ToolsHubView({
               tool={heroRight}
               saved={savedMap[heroRight.slug] || []}
               featured
+              unlockComingSoon={unlockComingSoon}
             />
           </div>
         </div>
@@ -220,7 +224,7 @@ export function ToolsHubView({
           const wide = !compact && gridTools.length % 3 === 1 && i === gridTools.length - 1
           return (
             <div key={tool.slug} className={wide ? 'sm:col-span-2 lg:col-span-3' : undefined}>
-              <ToolCard userId={userId} tool={tool} saved={savedMap[tool.slug] || []} wide={wide} />
+              <ToolCard userId={userId} tool={tool} saved={savedMap[tool.slug] || []} wide={wide} unlockComingSoon={unlockComingSoon} />
             </div>
           )
         })}
@@ -235,19 +239,24 @@ function ToolCard({
   saved,
   featured = false,
   wide = false,
+  unlockComingSoon = false,
 }: {
   userId: string
   tool: StudyToolDefinition
   saved: PersistedToolArtifact[]
   featured?: boolean
   wide?: boolean
+  unlockComingSoon?: boolean
 }) {
-  const href = getToolHref(userId, tool.slug)
+  const isComingSoon = Boolean(tool.comingSoon && !unlockComingSoon)
+  const href = tool.slug === 'mock-test' && unlockComingSoon ? `/dashboard/${userId}/tool/mock-test` : getToolHref(userId, tool.slug)
   const latestSaved = saved[0] || null
   const pricing = getToolTokenPricing(tool.slug)
   const plural = (n: number) => `${n} ${n === 1 ? 'token' : 'tokens'}`
-  const tokenLabel = tool.comingSoon
+  const tokenLabel = isComingSoon
     ? 'Coming soon'
+    : tool.slug === 'mock-test'
+    ? '180 min · 80 marks'
     : tool.slug === 'sketch-pad'
     ? 'Free · scan 1 token'
     : tool.slug === 'last-minute-revision'
@@ -256,7 +265,7 @@ function ToolCard({
     ? `Free · live ${pricing.liveTokensPerMin}/min`
     : `${plural(pricing.generateTokens)} · live ${pricing.liveTokensPerMin}/min`
   // Sentence case without breaking acronyms like "3D".
-  const openLabel = tool.comingSoon
+  const openLabel = isComingSoon
     ? 'Coming soon'
     : `Open ${tool.shortLabel.replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}`
 
@@ -279,7 +288,7 @@ function ToolCard({
           sizes={featured ? '(max-width: 1024px) 100vw, 45vw' : wide ? '(max-width: 1024px) 100vw, 38vw' : '(max-width: 768px) 100vw, 33vw'}
           priority={Boolean(featured)}
           className={`object-cover transition-transform duration-300 ease-out ${
-            tool.comingSoon ? 'opacity-80 grayscale-[20%]' : 'group-hover:scale-[1.025]'
+            isComingSoon ? 'opacity-80 grayscale-[20%]' : 'group-hover:scale-[1.025]'
           }`}
         />
       </div>
@@ -293,11 +302,11 @@ function ToolCard({
               <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">
                 {tool.icon}
               </span>
-              <span className="tabular-nums">{tool.metaLabel}</span>
+              <span className="tabular-nums">{isComingSoon ? tool.metaLabel : tool.slug === 'mock-test' ? 'Full board pattern' : tool.metaLabel}</span>
             </span>
             <span
               className={`rounded-md px-2 py-0.5 tabular-nums ${
-                tool.comingSoon
+                isComingSoon
                   ? 'border border-border-subtle bg-canvas-soft text-ink-muted'
                   : 'bg-canvas-soft text-ink-secondary'
               }`}
@@ -307,7 +316,7 @@ function ToolCard({
           </div>
           <h3
             className={`font-editorial leading-snug text-ink-primary transition-colors ${
-              tool.comingSoon ? '' : 'group-hover:text-primary'
+              isComingSoon ? '' : 'group-hover:text-primary'
             } ${featured ? 'text-xl md:text-2xl' : 'text-lg'}`}
           >
             {tool.title}
@@ -315,15 +324,15 @@ function ToolCard({
           <p className="text-sm leading-relaxed text-ink-secondary">{tool.description}</p>
         </div>
 
-        <div className={`flex items-center justify-between pt-1 text-sm font-medium ${tool.comingSoon ? 'text-ink-muted' : 'text-primary'}`}>
+        <div className={`flex items-center justify-between pt-1 text-sm font-medium ${isComingSoon ? 'text-ink-muted' : 'text-primary'}`}>
           <span>{openLabel}</span>
           <span
             aria-hidden="true"
             className={`material-symbols-outlined text-lg ${
-              tool.comingSoon ? '' : 'transition-transform duration-200 group-hover:translate-x-0.5'
+              isComingSoon ? '' : 'transition-transform duration-200 group-hover:translate-x-0.5'
             }`}
           >
-            {tool.comingSoon ? 'schedule' : 'arrow_forward'}
+            {isComingSoon ? 'schedule' : 'arrow_forward'}
           </span>
         </div>
       </div>
@@ -333,10 +342,10 @@ function ToolCard({
   return (
     <div
       className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(31,56,82,0.04)] transition-[border-color,box-shadow] duration-150 ${
-        tool.comingSoon ? 'opacity-90' : 'hover:border-border-strong hover:shadow-soft'
+        isComingSoon ? 'opacity-90' : 'hover:border-border-strong hover:shadow-soft'
       }`}
     >
-      {tool.comingSoon ? (
+      {isComingSoon ? (
         <div
           aria-disabled="true"
           className={`flex flex-1 flex-col cursor-not-allowed ${wide ? 'lg:flex-row' : ''}`}
@@ -353,7 +362,7 @@ function ToolCard({
       )}
 
       {/* Saved / Persisted Artifact Quick Link */}
-      {!tool.comingSoon && latestSaved && (
+      {!isComingSoon && latestSaved && (
         <div className="flex items-center justify-between gap-2 border-t border-border-subtle bg-canvas-soft/60 px-5 py-2.5 text-xs">
           <span className="truncate text-ink-secondary">
             Recent: <span className="font-medium text-ink-primary">{latestSaved.title.replace(/^Maths:/, 'Mathematics:')}</span>

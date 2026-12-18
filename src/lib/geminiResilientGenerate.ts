@@ -9,6 +9,7 @@ export interface ResilientGenerateOptions {
     systemInstruction?: any
     thinkingConfig?: {
       thinkingBudget?: number
+      thinkingLevel?: string
     }
     [key: string]: any
   }
@@ -16,6 +17,7 @@ export interface ResilientGenerateOptions {
   maxRounds?: number
   label?: string
   timeoutMs?: number
+  firstModelTimeoutMs?: number
 }
 
 /**
@@ -64,26 +66,40 @@ export async function resilientGenerateContent(
     for (let i = 0; i < models.length; i++) {
       const model = models[i]
       const nextModel = models[i + 1]
+      const attemptTimeoutMs =
+        round === 1 && i === 0 && options.firstModelTimeoutMs !== undefined
+          ? options.firstModelTimeoutMs
+          : timeoutLimit
 
       // Helper to execute generation with timeout guard and model-specific configuration
       const executeWithTimeout = async (): Promise<string> => {
         // Construct per-model config
         const modelConfig: any = { ...baseConfig }
 
-        // Gemini 3.x models support thinkingConfig.
-        // Maintain high thinking budget (default 2048) only when maxOutputTokens has plenty of headroom,
-        // so compact JSON callers never lose output tokens or timeout to thinking overhead.
+        // Gemini 3.x models support thinkingConfig, with model-specific constraints:
+        // - flash-lite rejects thinkingBudget: 0 (400 INVALID_ARGUMENT), but accepts thinkingLevel: 'MINIMAL'
+        // - non-lite Gemini 3.8+ rejects thinkingLevel: 'MINIMAL', accepting 'LOW' or thinkingBudget
         if (model.startsWith('gemini-3')) {
+          const isFlashLite = model.includes('flash-lite')
           if (!modelConfig.thinkingConfig) {
             const maxOut = Number(modelConfig.maxOutputTokens ?? 65536)
-            modelConfig.thinkingConfig = { thinkingBudget: maxOut >= 2048 ? 2048 : 0 }
+            modelConfig.thinkingConfig = isFlashLite
+              ? { thinkingLevel: maxOut >= 2048 ? 'LOW' : 'MINIMAL' }
+              : { thinkingBudget: maxOut >= 2048 ? 2048 : 0 }
+          } else if (isFlashLite && modelConfig.thinkingConfig.thinkingBudget === 0) {
+            modelConfig.thinkingConfig = { thinkingLevel: 'MINIMAL' }
+          } else if (
+            !isFlashLite &&
+            String(modelConfig.thinkingConfig.thinkingLevel || '').toUpperCase() === 'MINIMAL'
+          ) {
+            modelConfig.thinkingConfig = { thinkingLevel: 'LOW' }
           }
         } else {
           // Gemini 2.x models or non-thinking endpoints do not accept thinkingConfig; delete to prevent API errors
           delete modelConfig.thinkingConfig
         }
 
-        if (!timeoutLimit || timeoutLimit <= 0) {
+        if (!attemptTimeoutMs || attemptTimeoutMs <= 0) {
           const response = await ai.models.generateContent({
             model,
             contents: options.contents,
@@ -96,8 +112,8 @@ export async function resilientGenerateContent(
 
         const timeoutPromise = new Promise<never>((_, reject) => {
           timeoutTimer = setTimeout(() => {
-            reject(new Error(`Timeout: ${model} exceeded ${Math.round(timeoutLimit / 1000)}s response limit`))
-          }, timeoutLimit)
+            reject(new Error(`Timeout: ${model} exceeded ${Math.round(attemptTimeoutMs / 1000)}s response limit`))
+          }, attemptTimeoutMs)
         })
 
         try {

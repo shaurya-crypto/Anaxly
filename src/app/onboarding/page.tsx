@@ -138,7 +138,8 @@ const QUESTIONS: QuestionConfig[] = [
     type: 'voice_selection',
     audioFile: cdnAssetUrl('/q10_voice.wav'),
     options: [
-      { value: 'Charon', label: 'Charon — Realistic, calm, authoritative male mentor (Recommended Default)' },
+      { value: 'Sola', label: 'Sola — Warm, relaxed, natural educational tutor (Recommended Default)' },
+      { value: 'Charon', label: 'Charon — Realistic, calm, authoritative male mentor' },
       { value: 'Puck', label: 'Puck — Upbeat, lively, energetic male voice' },
       { value: 'Fenrir', label: 'Fenrir — Confident, energetic, and direct male voice' },
       { value: 'Leda', label: 'Leda — Warm, youthful, natural tone' },
@@ -160,7 +161,7 @@ export default function OnboardingPage() {
     targetBoard: 'CBSE',
     preferredLanguage: 'English',
     learningPace: 'steady_and_balanced',
-    preferredVoice: 'Charon',
+    preferredVoice: 'Sola',
     customVoiceKey: null,
   })
 
@@ -468,7 +469,7 @@ export default function OnboardingPage() {
 
     if (currentQ.id === 'preferredLanguage' && typeof valueToSave === 'string') {
       const langConfig = getLanguageVoiceConfig(valueToSave)
-      updatedAnswers.preferredVoice = langConfig.defaultVoice || 'Charon'
+      updatedAnswers.preferredVoice = langConfig.defaultVoice || 'Sola'
     }
 
     setAnswers(updatedAnswers)
@@ -497,7 +498,7 @@ export default function OnboardingPage() {
     if (currentStep < QUESTIONS.length - 1) {
       setCurrentStep((prev) => prev + 1)
     } else {
-      const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Charon'
+      const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Sola'
       const finalAnswers = { ...answers, preferredVoice: answers.preferredVoice || langVoice }
       submitOnboarding(finalAnswers)
     }
@@ -506,7 +507,7 @@ export default function OnboardingPage() {
   const handleSkipToDefaultMaleVoice = async () => {
     setSubmitError(null)
     setClonedVoiceKey(null)
-    const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Charon'
+    const langVoice = getLanguageVoiceConfig(answers.preferredLanguage).defaultVoice || 'Sola'
     const finalAnswers = { ...answers, preferredVoice: langVoice, customVoiceKey: null }
     setAnswers(finalAnswers)
     await submitOnboarding(finalAnswers)
@@ -515,7 +516,7 @@ export default function OnboardingPage() {
   const submitOnboarding = async (dataToSubmit: Record<string, any>) => {
     setSubmitError(null)
     setIsSubmitting(true)
-    const langVoice = getLanguageVoiceConfig(dataToSubmit.preferredLanguage).defaultVoice || 'Charon'
+    const langVoice = getLanguageVoiceConfig(dataToSubmit.preferredLanguage).defaultVoice || 'Sola'
     const payload: Phase4OnboardingData = {
       fullName: dataToSubmit.fullName || 'Student',
       classLevel: dataToSubmit.classLevel || 'Class 10',

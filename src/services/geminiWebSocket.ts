@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type, Behavior, FunctionResponseScheduling, StartSensitivity, EndSensitivity } from '@google/genai';
+import { GoogleGenAI, Type, Behavior, FunctionResponseScheduling, StartSensitivity, EndSensitivity, ActivityHandling } from '@google/genai';
 import { cleanChalkboardTypography, extractBracketDirectives, stripBracketDirectives, stripSpeechControlArtifacts } from '../components/whiteboard/chalkboardTypography';
 import { PedagogicalStateManager } from './pedagogicalStateManager';
 
@@ -136,11 +136,7 @@ export interface GeminiLiveCallbacks {
   onHighlightText?: (text: string, target?: string, color?: string) => void;
   onGoAway?: (timeLeftMs?: number) => void;
   onSessionResumptionUpdate?: (handle: string, resumable: boolean) => void;
-  onPlanTeachingMove?: (args: {
-    questionOrTopic: string;
-    studentMessage: string;
-    struggleCount?: number;
-  }) => Promise<any>;
+  onThinkingUnsupported?: () => void;
 }
 
 export class GeminiLiveClient {
@@ -164,7 +160,6 @@ export class GeminiLiveClient {
   private avatarConfig?: LiveAvatarConfig;
   private executedToolCallIds = new Set<string>();
   private lastExecutedToolCalls = new Map<string, number>();
-  private pendingBoardContext: string | null = null;
   private isModelGenerating: boolean = false;
   private turnToolCallsExecuted: number = 0;
   private turnEmittedAudio: boolean = false;
@@ -239,13 +234,12 @@ export class GeminiLiveClient {
     }
     this.resumptionHandle = options?.resumptionHandle ?? null;
     this.pendingInitialImage = options?.initialImage ?? null;
-    let model = options?.model || "gemini-3.8-live";
+    let model = options?.model || "gemini-live-1";
     if (model.startsWith("models/")) {
       model = model.replace("models/", "");
     }
-    // Low latency invariant: Do NOT use gemini-3.8-live-extended; strictly keep gemini-3.8-live
     if (model.includes("extended-thinking")) {
-      model = "gemini-3.8-live";
+      model = "gemini-live-1";
     }
     this.model = model;
     
@@ -257,10 +251,10 @@ export class GeminiLiveClient {
       options?.languageCode ||
       (options?.preferredLanguage?.toLowerCase().includes("hindi") ? "hi-IN" : "en-IN");
     
-    // Dynamic voice adaptation (use Indian-friendly Puck for hi-IN rather than US-leaning Fenrir)
-    this.voiceName = options?.voiceName || (this.languageCode === "hi-IN" ? "Puck" : "Leda");
+    // Default voice is Sola unless explicitly overridden by student preference
+    this.voiceName = options?.voiceName || "Sola";
     
-    this.thinkingLevel = options?.thinkingLevel || "";
+    this.thinkingLevel = options?.thinkingLevel !== undefined ? options.thinkingLevel : "MINIMAL";
     this.enableFunctionCalling = options?.enableFunctionCalling ?? false;
     this.avatarConfig = options?.avatarConfig;
     this.systemInstruction = options?.systemInstruction || `You are a warm, sharp 1-on-1 faculty mentor at a live chalkboard for Classes 9 to 12 (CBSE, ICSE, IB).
@@ -271,7 +265,7 @@ export class GeminiLiveClient {
    - Step 3 (Worked Example #1 Demonstrated Completely): Solve Worked Example #1 completely step-by-step on the board (draw_numerical or draw_step + visual) before asking the student to solve anything -> confirm they followed every step and wait silently.
    - Step 4 (Guided Practice via draw_question): Pose ONE fresh practice/textbook problem via draw_question, read it in 1–2 sentences, and STOP speaking silently for their attempt.
    - Step 5 (Diagnostic Feedback & Doubts): Grade with draw_answer_verdict. If the student has any doubt or struggles, yield immediately, simplify with a fresh everyday analogy + visual on the same board page, and re-check.
-   - Step 6 (Mastery Advancement): Call concept_completed ONLY after the checkpoint is solved/confirmed with zero active doubts.
+   - Step 6 (Mastery Advancement): FIRST ask the student aloud to confirm everything on this concept ("Is this completely clear, and are you ready to move to the next concept / wrap up?") and WAIT for their explicit confirmation BEFORE calling concept_completed or conclude_and_open_quiz. NEVER advance while you are still explaining or without student confirmation.
 2. Everyday Real-World Examples First: Ground every concept in both Mathematics and Science in daily life students recognize, such as cricket throws, bike braking, mobile data packs, pressure cookers, torch circuits, or rusting gates.
 3. Concept-Adaptive Teaching Style (Tutor Teaches Deeply & Visually First):
    - Mathematics Theorems & Proofs: Start with a real-life hook -> plot via plot_mathematical_graph (points, segments, polygons, curves) -> state the theorem verbatim -> prove deductively step-by-step -> solve Worked Example #1 completely first! Never recite dictionary definitions or ask "did you understand the definition?" in Maths; ask "Did you follow that concept?".
@@ -284,7 +278,7 @@ export class GeminiLiveClient {
 5. Visual-First Is MANDATORY — Mostly Mermaid.js & Realistic SVG Image Generation (Zero Text-Only Teaching):
    - Every concept and sub-topic explanation MUST include a live visual on the board. Use primarily Mermaid v11 diagrams (write_chalkboard with action="draw_flowchart") and vector-cached realistic SVG illustrations (render_svg_diagram); use plot_mathematical_graph for exact coordinate/function curves. Never lecture with text-only notes.
    - NEVER tell the student to "imagine" a scene by voice alone—visualize it live:
-     * draw_flowchart: Pick the BEST Mermaid.js syntax for the topic (NEVER default solely to flowchart TD): mindmap (chapter/concept trees), sequenceDiagram (interactions/signals over time), stateDiagram-v2 (states/phases/cycles), timeline (milestones), erDiagram/classDiagram (taxonomies/schemas), quadrantChart (2x2 trade-offs), pie (compositions), xychart-beta (trends), sankey-beta (energy/flux conservation), block-beta (layered anatomy/hardware), flowchart TD/LR (decision logic).
+     * draw_flowchart: MANDATORY MERMAID v11 DIVERSITY — DO NOT rely only on flowchart TD! Choose the exact fitting Mermaid diagram type across the class: mindmap (chapter/concept trees), sequenceDiagram (signals/reactions/step exchanges), stateDiagram-v2 (states/phases/cycles), timeline (milestones), erDiagram/classDiagram (taxonomies/schemas), quadrantChart (2x2 trade-offs), pie (compositions), xychart-beta (trends), sankey-beta (energy/flux conservation), block-beta (layered anatomy/hardware), flowchart LR/TD (multi-branch decisions — NEVER single-box plain paragraphs and NEVER Cartesian plots!).
      * plot_mathematical_graph (Mafs): Curves, trajectories, s-t/v-t/V-I/P-V plots, coordinates, connected polygons, circles, vectors, bar/line/pie charts, shaded areas, and slope triangles.
      * render_svg_diagram: Realistic 3D-shaded textbook SVG illustrations (lab glassware, ray optics mirrors/lenses with exact object positions, circuits, biological cells/organs) — ALWAYS provide rich 'what' plus exact 'question_context' (numbers, angles, object positions) so our vector cache matches or generates the exact scenario!
    - Use write_chalkboard(action="open_book_page", content="<Exercise/Topic>") whenever referring to textbook pages, figures, or questions.
@@ -293,7 +287,7 @@ export class GeminiLiveClient {
 7. VOCAL IDENTITY LOCK: Maintain one completely consistent voice persona ("${this.voiceName}"), pitch, speaking speed, and natural cadence across every turn, formula, English/Hindi switch, and reconnect.`;
     this.ai = new GoogleGenAI({
       apiKey: this.apiKey,
-      httpOptions: { apiVersion: "v1alpha" },
+      httpOptions: { apiVersion: "v1beta" },
     });
   }
 
@@ -311,6 +305,10 @@ export class GeminiLiveClient {
 
   public isPaused(): boolean {
     return this.isSessionPaused;
+  }
+
+  public isGenerating(): boolean {
+    return this.isModelGenerating;
   }
 
   private clearContinuityWatchdog(): void {
@@ -380,7 +378,7 @@ export class GeminiLiveClient {
     if (!rawText) return rawText;
 
     // 1. Match pseudo-code: write_chalkboard(...) or write_board(action="...", content="...", color="...")
-    const chalkboardRegex = /(?:write_chalkboard|write_chalkboardd|write_board|draw_board|chalkboard)\s*\(\s*(?:action\s*=\s*)?["']?([a-zA-Z0-9_\-]+)["']?\s*(?:,\s*(?:content\s*=\s*)?(?:["']([^"']*)["']|([^"',\)]*)))?(?:\s*,\s*(?:color\s*=\s*)?["']?([a-zA-Z0-9_#]+)["']?)?\s*\)/gi;
+    const chalkboardRegex = /(?:write_chalkboard|write_board|draw_board|chalkboard)\s*\(\s*(?:action\s*=\s*)?["']?([a-zA-Z0-9_\-]+)["']?\s*(?:,\s*(?:content\s*=\s*)?(?:["']([^"']*)["']|([^"',\)]*)))?(?:\s*,\s*(?:color\s*=\s*)?["']?([a-zA-Z0-9_#]+)["']?)?\s*\)/gi;
     let m;
     while ((m = chalkboardRegex.exec(rawText)) !== null) {
       const action = m[1]?.trim() || "";
@@ -437,39 +435,7 @@ export class GeminiLiveClient {
       }
     }
 
-    // 2. Match execute_visual_action(action="...", parameters={...})
-    const visualRegex = /execute_visual_action\s*\(\s*(?:action\s*=\s*)?["']?([a-zA-Z0-9_\-]+)["']?\s*(?:,\s*(?:parameters\s*=\s*)?(\{.*?\})|\s*,\s*([^,\)]+))?\s*\)/gi;
-    let vm;
-    while ((vm = visualRegex.exec(rawText)) !== null) {
-      const action = vm[1]?.trim() || "";
-      let parameters: Record<string, any> = {};
-      const rawParams = vm[2] || vm[3];
-      if (rawParams) {
-        try {
-          parameters = JSON.parse(rawParams);
-        } catch {
-          // ignore parsing error
-        }
-      }
-      if (action) {
-        this.handleSingleToolCall("execute_visual_action", { action, parameters });
-      }
-    }
-
-    // 3. Match draw_shape(...) with balanced-paren scanner
-    for (const rawArg of extractEmbeddedFunctionArgs(rawText, 'draw_shape')) {
-      const argStr = rawArg.trim();
-      if (!argStr) continue;
-      try {
-        if (argStr.startsWith('{')) {
-          this.handleSingleToolCall("draw_shape", JSON.parse(argStr));
-        } else {
-          this.handleSingleToolCall("draw_shape", { shape: argStr });
-        }
-      } catch {}
-    }
-
-    // 3b. Match plot_mathematical_graph(...) with balanced-paren scanner (handles sin(x), P(3,4), nested JSON)
+    // 2. Match plot_mathematical_graph(...) with balanced-paren scanner (handles sin(x), P(3,4), nested JSON)
     for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'plot_mathematical_graph')) {
       const body = rawBody.trim();
       if (!body) continue;
@@ -598,28 +564,6 @@ export class GeminiLiveClient {
       }
     }
 
-    // 4a2. Match search_and_show_image(...) with balanced-paren scanner
-    for (const rawBody of extractEmbeddedFunctionArgs(rawText, 'search_and_show_image')) {
-      const body = rawBody.trim();
-      if (!body) continue;
-      if (body.startsWith("{")) {
-        try {
-          const parsed = JSON.parse(body);
-          this.handleSingleToolCall("search_and_show_image", parsed);
-        } catch {}
-      } else {
-        const explicitQuery = body.match(/\bquery\s*=\s*["']([^"']*)["']/i);
-        const explicitTitle = body.match(/\btitle\s*=\s*["']([^"']*)["']/i);
-        const explicitCaption = body.match(/\bcaption\s*=\s*["']([^"']*)["']/i);
-        const query = explicitQuery ? explicitQuery[1] : body.split(',')[0]?.replace(/^["']|["']$/g, '').trim() || '';
-        const title = explicitTitle ? explicitTitle[1] : body.split(',')[1]?.replace(/^["']|["']$/g, '').trim() || query;
-        const caption = explicitCaption ? explicitCaption[1] : body.split(',')[2]?.replace(/^["']|["']$/g, '').trim() || '';
-        if (query) {
-          this.handleSingleToolCall("search_and_show_image", { query, title, caption });
-        }
-      }
-    }
-
     // 4c. Match concept_focus(...)
     const conceptFocusRegex = /(?:concept_focus|focus_concept)\s*\(\s*(?:(?:conceptName|concept)\s*=\s*)?["']?([^"'\)]*)["']?\s*\)/gi;
     let cfm;
@@ -630,13 +574,11 @@ export class GeminiLiveClient {
 
     // 5. Strip any leaked tool calls and bracket directives from spoken transcript text
     const toolNamesToStrip = [
-      "write_chalkboard", "write_chalkboardd", "write_board", "draw_board", "chalkboard",
-      "execute_visual_action", "plot_mathematical_graph", "open_interactive_simulation",
-      "update_interactive_simulation", "draw_shape", "solve_step_by_step_numerical",
+      "write_chalkboard", "write_board", "draw_board", "chalkboard",
+      "plot_mathematical_graph", "open_interactive_simulation",
       "conclude_and_open_quiz", "concept_completed", "concept_done", "next_concept",
       "advance_concept", "concept_focus", "focus_concept", "highlight_text",
       "highlight_word", "highlight_sentence", "render_svg_diagram",
-      "search_and_show_image",
     ];
     let cleanedText = stripBracketDirectives(rawText);
     for (const fnName of toolNamesToStrip) {
@@ -650,14 +592,14 @@ export class GeminiLiveClient {
         .replace(/\[(?:STAGE|PHASE|CONCEPT)[^\]]*\]/gi, "")
         .replace(/\[[A-Z_]+(?::\s*[^\]]*)?\]/gi, "")
         .replace(/(?:^|\n|\.\s+)(?:Now\s+(?:in|entering|moving\s+to)\s+)?(?:Stage|Phase)\s*\d+\s*[:\-–—]\s*/gi, "$1")
-        .replace(/\b(?:Executing|Calling|Triggering|Running)\s+(?:tool\s+|function\s+)?(?:write_chalkboard|write_chalkboardd|write_board|draw_board|draw_step|draw_note|draw_question|draw_answer_verdict|draw_numerical|plot_mathematical_graph|search_and_show_image|render_svg_diagram|concept_completed|highlight_text)\b(?:\([^)]*\))?[:\-–—.]?\s*/gi, "")
+        .replace(/\b(?:Executing|Calling|Triggering|Running)\s+(?:tool\s+|function\s+)?(?:write_chalkboard|write_board|draw_board|draw_step|draw_note|draw_question|draw_answer_verdict|draw_numerical|plot_mathematical_graph|render_svg_diagram|concept_completed|highlight_text)\b(?:\([^)]*\))?[:\-–—.]?\s*/gi, "")
     )
       .replace(/\s+/g, " ")
       .trim();
   }
 
   private async handleSingleToolCall(name: string, args: any, callId?: string): Promise<any> {
-    const isBoardWrite = ['write_chalkboard', 'write_chalkboardd', 'write_board', 'chalkboard', 'whiteboard', 'draw_chalkboard', 'draw_board'].includes(name);
+    const isBoardWrite = ['write_chalkboard', 'write_board', 'chalkboard', 'whiteboard', 'draw_chalkboard', 'draw_board'].includes(name);
     const effectiveAction = isBoardWrite && args?.action ? String(args.action).toLowerCase() : name.toLowerCase();
     const rawContentText = typeof args === 'string'
       ? args
@@ -752,7 +694,7 @@ export class GeminiLiveClient {
           'draw_table', 'table',
           'draw_flowchart', 'flowchart',
           'draw_answer_verdict', 'answer_verdict', 'verdict',
-          'draw_numerical', 'numerical', 'worked_example', 'solve', 'solve_step_by_step_numerical',
+          'draw_numerical', 'numerical', 'worked_example', 'solve',
           'concept_completed', 'concept_done', 'next_concept', 'advance_concept', 'conclude_and_open_quiz',
         ].includes(effectiveAction);
       if (isPrematureSelfSolve) {
@@ -865,16 +807,16 @@ export class GeminiLiveClient {
           this.conceptVisualToolsUsed.push('mermaid');
         } else if (['draw_graph', 'plot_mathematical_graph'].includes(actLow)) {
           this.conceptVisualToolsUsed.push('mafs');
-        } else if (['draw_shape', 'render_svg_diagram', 'draw_svg_diagram', 'draw_image'].includes(actLow)) {
+        } else if (['render_svg_diagram', 'draw_image'].includes(actLow)) {
           this.conceptVisualToolsUsed.push('diagram');
         }
-        if (['draw_graph', 'plot_mathematical_graph', 'draw_shape', 'render_svg_diagram', 'draw_svg_diagram', 'draw_flowchart', 'flowchart', 'draw_table', 'table', 'draw_image'].includes(actLow)) {
+        if (['draw_graph', 'plot_mathematical_graph', 'render_svg_diagram', 'draw_flowchart', 'flowchart', 'draw_table', 'table', 'draw_image'].includes(actLow)) {
           this.turnHasVisualToolCall = true;
         }
         if (['concept_done', 'concept_completed'].includes(actLow)) {
           this.resetConceptTeachingProgress();
         }
-        if (['draw_numerical', 'numerical', 'worked_example', 'solve', 'solve_step_by_step_numerical'].includes(actLow)) {
+        if (['draw_numerical', 'numerical', 'worked_example', 'solve'].includes(actLow)) {
           this.conceptWorkedExampleCount++;
           this.conceptRuleOrLawWritten = true;
           const probSummary = typeof payload === 'object' && payload !== null
@@ -909,7 +851,6 @@ export class GeminiLiveClient {
 
     if (
       name === "write_chalkboard" ||
-      name === "write_chalkboardd" ||
       name === "write_board" ||
       name === "chalkboard" ||
       name === "whiteboard" ||
@@ -966,6 +907,15 @@ export class GeminiLiveClient {
       } else if (action === "highlight_text" || action === "highlight_word" || action === "highlight_sentence") {
         this.callbacks.onHighlightText?.(textContent, "both", color || "amber");
         return recordDedupIfSucceeded({ result: "ok" });
+      } else if (isFlowchartAction) {
+        const res = await resolveBoardCallback(action, textContent, color);
+        if (res && typeof res === 'object' && res.status === 'ok' && res.diagramKind === 'flowchart') {
+          return {
+            ...res,
+            hint: 'Rendered flowchart. Use ALL Mermaid v11 tools across the session (mindmap, stateDiagram-v2, sequenceDiagram, timeline, erDiagram, classDiagram, quadrantChart, pie, xychart-beta, sankey-beta, block-beta) whenever they fit a concept better than a basic flowchart.',
+          };
+        }
+        return res;
       } else {
         return await resolveBoardCallback(action, textContent, color);
       }
@@ -974,13 +924,6 @@ export class GeminiLiveClient {
       const target = args.target || "both";
       const color = args.color || "amber";
       this.callbacks.onHighlightText?.(textToHighlight, target, color);
-      return recordDedupIfSucceeded({ result: "ok" });
-    } else if (name === "execute_visual_action") {
-      this.turnHasVisualToolCall = true;
-      this.conceptVisualToolsUsed.push('visual_scene');
-      const action = args.action || "";
-      const parameters = args.parameters || {};
-      this.callbacks.onVisualAction?.(action, parameters);
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "plot_mathematical_graph") {
       return await resolveBoardCallback("draw_graph", args);
@@ -993,17 +936,6 @@ export class GeminiLiveClient {
       const visualAction = args.update ? "UPDATE_SCENE" : "SHOW_SCENE";
       this.callbacks.onVisualAction?.(visualAction, { sceneType, title, ...parameters });
       return recordDedupIfSucceeded({ result: "ok" });
-    } else if (name === "update_interactive_simulation") {
-      this.turnHasVisualToolCall = true;
-      this.conceptVisualToolsUsed.push('3d_sim');
-      const parameters = args.parameters || args;
-      const title = args.title || parameters.title;
-      this.callbacks.onVisualAction?.("UPDATE_SCENE", { title, ...parameters });
-      return recordDedupIfSucceeded({ result: "ok" });
-    } else if (name === "draw_shape") {
-      return await resolveBoardCallback("draw_shape", args, args.color);
-    } else if (name === "solve_step_by_step_numerical") {
-      return await resolveBoardCallback("draw_numerical", cleanNumericalPayload(args));
     } else if (name === "render_svg_diagram") {
       this.turnHasVisualToolCall = true;
       this.turnHasBoardWrite = true;
@@ -1021,59 +953,12 @@ export class GeminiLiveClient {
         questionContext,
       });
       return recordDedupIfSucceeded({ result: "ok", title });
-    } else if (name === "search_and_show_image") {
-      const rawQuery = String(args.query || args.searchQuery || args.q || "").trim();
-      const title = args.title || rawQuery || "Scientific Illustration";
-      const caption = args.caption || "";
-      if (!rawQuery && !title) {
-        return { result: "skipped", status: "skipped", reason: "missing_query" };
-      }
-
-      this.turnHasVisualToolCall = true;
-      this.turnHasBoardWrite = true;
-      this.conceptVisualToolsUsed.push('diagram');
-
-      const detailedWhat = caption
-        ? `${title} (${rawQuery}): ${caption}. Draw a realistic, finely shaded textbook SVG illustration with clear non-overlapping callout labels, anatomical/apparatus details, and directional indicators.`
-        : `Realistic, publication-grade textbook SVG illustration for "${title}" (${rawQuery}): include lifelike gradients, fine anatomical/apparatus geometry, directional arrows, and crisp labels on pure white background.`;
-
-      if (typeof window !== "undefined") {
-        this.callbacks.onChalkboardToolCall?.("render_svg_diagram", {
-          title,
-          caption: caption || title,
-          what: detailedWhat,
-          questionContext: rawQuery,
-        });
-      }
-      return recordDedupIfSucceeded({
-        result: "ok",
-        status: "displayed_bespoke_svg",
-        tool_used: "render_svg_diagram",
-        title,
-      });
-    } else if (name === "plan_teaching_move") {
-      const questionOrTopic = String(args.questionOrTopic || args.topic || args.concept || "").trim();
-      const studentMessage = String(args.studentMessage || args.doubt || args.attempt || "").trim();
-      const struggleCount = typeof args.struggleCount === "number" ? args.struggleCount : undefined;
-      if (this.callbacks.onPlanTeachingMove) {
-        try {
-          const moveResult = await this.callbacks.onPlanTeachingMove({
-            questionOrTopic: questionOrTopic || "Current concept",
-            studentMessage: studentMessage || "Student needs a clearer intuitive explanation",
-            struggleCount,
-          });
-          return recordDedupIfSucceeded(
-            moveResult && typeof moveResult === "object"
-              ? { result: "ok", ...moveResult }
-              : { result: "ok", plan: moveResult }
-          );
-        } catch (err: any) {
-          console.warn("[GeminiLive] plan_teaching_move error:", err);
-          return { result: "fallback", error: err?.message || "Think co-pilot unavailable" };
-        }
-      }
-      return { result: "skipped", status: "skipped", reason: "no_think_handler" };
     } else if (name === "conclude_and_open_quiz") {
+      const quizGate = await resolveBoardCallback("open_quiz", args.summary || "10-MCQ Diagnostic Evaluation");
+      const gateStatus = String(quizGate?.status || "").toLowerCase();
+      if (gateStatus.startsWith("blocked") || gateStatus === "denied" || gateStatus === "rejected") {
+        return quizGate;
+      }
       if (args.summary) {
         this.callbacks.onChalkboardToolCall?.("chapter_summary", args.summary);
       }
@@ -1085,9 +970,8 @@ export class GeminiLiveClient {
           focusAreaToImprove: typeof args.focusAreaToImprove === "string" ? args.focusAreaToImprove : "",
         }));
       }
-      this.callbacks.onChalkboardToolCall?.("open_quiz", args.summary || "10-MCQ Diagnostic Evaluation");
       return recordDedupIfSucceeded({ result: "ok" });
-    } else if (name === "close_graph" || ((name === "write_chalkboard" || name === "write_chalkboardd") && args?.action === "close_graph")) {
+    } else if (name === "close_graph" || (name === "write_chalkboard" && args?.action === "close_graph")) {
       this.callbacks.onChalkboardToolCall?.("close_graph", "");
       return recordDedupIfSucceeded({ result: "ok" });
     } else if (name === "concept_completed" || name === "next_concept" || name === "advance_concept") {
@@ -1114,10 +998,7 @@ export class GeminiLiveClient {
     try {
       console.log(`[GeminiLive] Connecting session with model: ${this.model}, voice: ${this.voiceName}, enableFunctionCalling: ${this.enableFunctionCalling}, resuming: ${Boolean(this.resumptionHandle)}`);
 
-      const responseModalities =
-        this.model === "gemini-3.8-live" || !this.avatarConfig
-          ? ["AUDIO" as any]
-          : ["VIDEO" as any, "AUDIO" as any];
+      const responseModalities = ["AUDIO" as any];
 
       const liveConfig: any = {
         responseModalities,
@@ -1127,12 +1008,13 @@ export class GeminiLiveClient {
           ? { handle: this.resumptionHandle }
           : {},
         realtimeInputConfig: {
+          activityHandling: ActivityHandling.START_OF_ACTIVITY_INTERRUPTS,
           automaticActivityDetection: {
             disabled: false,
-            startOfSpeechSensitivity: StartSensitivity.START_SENSITIVITY_HIGH,
+            startOfSpeechSensitivity: StartSensitivity.START_SENSITIVITY_LOW,
             endOfSpeechSensitivity: EndSensitivity.END_SENSITIVITY_HIGH,
-            prefixPaddingMs: 120,
-            silenceDurationMs: 420,
+            prefixPaddingMs: 100,
+            silenceDurationMs: 480,
           },
         },
         contextWindowCompression: {
@@ -1151,30 +1033,31 @@ export class GeminiLiveClient {
         outputAudioTranscription: {},
       };
 
-      if (this.avatarConfig) {
-        liveConfig.avatarConfig = this.avatarConfig;
-      }
       this.usedResumptionOnConnect = Boolean(this.resumptionHandle);
 
-      // Zero Latency Degradation & Unsupported Model Guard:
-      // Thinking level is strictly unsupported for standard Gemini Live audio models (gemini-3.8-live, gemini-2.5-live).
-      // Passing thinkingConfig causes Google Live WebSockets to immediately close with code 1007.
+      // Enable MINIMAL thinking for gemini-live-1 (~0.4s first-audio latency + FunctionResponseScheduling.SILENT)
+      const normalizedThinking = (this.thinkingLevel ?? "MINIMAL").trim().toUpperCase();
       const isThinkingSupported =
-        this.model.includes("extended-thinking") ||
-        (this.model.includes("thinking") && !this.model.includes("live"));
+        this.model.includes("gemini-live-1") ||
+        this.model.includes("gemini-4-live") ||
+        this.model.includes("extended-thinking");
 
-      if (isThinkingSupported && this.thinkingLevel && this.thinkingLevel !== "minimal" && this.thinkingLevel !== "none") {
-        const safeThinkingLevel =
-          this.thinkingLevel === "high" || this.thinkingLevel === "medium"
-            ? "low"
-            : this.thinkingLevel || "low";
+      if (isThinkingSupported && normalizedThinking !== "" && normalizedThinking !== "NONE" && normalizedThinking !== "OFF") {
         liveConfig.thinkingConfig = {
-          thinkingLevel: safeThinkingLevel,
+          thinkingLevel: normalizedThinking,
         };
       }
 
+      const liveTools: any[] = [];
+      const supportsNativeGoogleSearch =
+        this.model.includes("gemini-live-1") ||
+        this.model.includes("gemini-4-live") ||
+        this.model.includes("gemini-3.8-live");
+      if (supportsNativeGoogleSearch) {
+        liveTools.push({ googleSearch: {} });
+      }
       if (this.enableFunctionCalling) {
-        liveConfig.tools = [
+        liveTools.push(
           {
             functionDeclarations: [
               {
@@ -1421,7 +1304,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "conclude_and_open_quiz",
-                description: "END-OF-CHAPTER QUIZ & TUTOR REMARK — Invocation Condition: Call ONLY when ALL concepts in the module roadmap have been fully taught, solved, and verified. Writes the final synthesis summary, records your 1-10 student engagement/comprehension rating and concise parent-facing remark, and opens the 10-MCQ evaluation.",
+                description: "END-OF-CHAPTER QUIZ & TUTOR REMARK — Invocation Condition: Call ONLY AFTER ALL concepts in the module roadmap are completed AND the student has explicitly confirmed they understood the final concept and are ready for the quiz. NEVER call this mid-explanation or without student confirmation.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1452,7 +1335,7 @@ export class GeminiLiveClient {
               },
               {
                 name: "concept_completed",
-                description: "CONCEPT ADVANCEMENT — Invocation Condition: Call ONLY after the student resolves the Stage 5/6 checkpoint question OR explicitly asks to move to the next concept. NEVER call this tool when the student asks a question, raises a doubt, says they don't understand, or asks to explain again. Stay on the current concept and resolve doubts thoroughly.",
+                description: "CONCEPT ADVANCEMENT — Invocation Condition: Call ONLY after the student resolves the Stage 5/6 checkpoint question AND explicitly confirms they understand and are ready to move on (or explicitly commands moving to the next concept). NEVER call this mid-explanation, and NEVER call this tool when the student asks a question, raises a doubt, says they don't understand, or asks to explain again. Stay on the current concept until confirmed.",
                 behavior: Behavior.NON_BLOCKING,
                 parameters: {
                   type: Type.OBJECT,
@@ -1475,13 +1358,18 @@ export class GeminiLiveClient {
                 },
               },
             ],
-          },
-        ];
+          }
+        );
+      }
+      if (liveTools.length > 0) {
+        liveConfig.tools = liveTools;
       }
 
       const dispatchToolCalls = async (calls: any[]) => {
         const responses: any[] = [];
-        const isExtendedThinking = this.model.includes("extended-thinking");
+        const isBackgroundThinking = ["LOW", "MEDIUM", "HIGH"].includes(
+          (this.thinkingLevel || "").trim().toUpperCase()
+        );
         for (const call of calls) {
           if (!call.id || this.executedToolCallIds.has(call.id)) {
             continue;
@@ -1518,31 +1406,27 @@ export class GeminiLiveClient {
             responsePayload.reason = `${responsePayload.reason || responsePayload.result || "Board write incomplete."}${steer}`;
           }
           const isQuestionTool = (
-            (call.name === 'write_chalkboard' || call.name === 'write_chalkboardd') &&
+            call.name === 'write_chalkboard' &&
             (call.args?.action === 'draw_question' || call.args?.action === 'draw_exam_question')
           ) || call.name === 'draw_question' || call.name === 'draw_exam_question';
           const isSilentBoardOrVisualTool = [
             'write_chalkboard',
-            'write_chalkboardd',
             'write_board',
             'chalkboard',
             'whiteboard',
             'draw_chalkboard',
             'draw_board',
             'plot_mathematical_graph',
-            'draw_shape',
             'highlight_text',
             'render_svg_diagram',
-            'search_and_show_image',
             'open_interactive_simulation',
-            'update_interactive_simulation',
             'concept_completed',
             'close_graph',
           ].includes(call.name);
           const isOpenBookCall =
-            (call.name === 'write_chalkboard' || call.name === 'write_chalkboardd') &&
+            call.name === 'write_chalkboard' &&
             String(call.args?.action || '').toLowerCase() === 'open_book_page';
-          // Only blocked/incomplete/failed writes and plan_teaching_move need WHEN_IDLE immediate follow-up.
+          // Only blocked/incomplete/failed writes need WHEN_IDLE immediate follow-up.
           // open_book_page and skipped duplicate writes respond SILENT so Gemini never wakes up rambling after pausing.
           const needsCorrection = isBlockedOrRejected || isIncompleteOrFailed;
           const shouldRespondSilently =
@@ -1561,9 +1445,11 @@ export class GeminiLiveClient {
             name: call.name,
             response: {
               ...responsePayload,
-              scheduling: shouldRespondSilently
+              scheduling: isBackgroundThinking
+                ? undefined
+                : shouldRespondSilently
                 ? FunctionResponseScheduling.SILENT
-                : (!isExtendedThinking ? FunctionResponseScheduling.WHEN_IDLE : undefined),
+                : FunctionResponseScheduling.WHEN_IDLE,
             },
           });
         }
@@ -1601,7 +1487,10 @@ export class GeminiLiveClient {
            const content = msg.serverContent;
            
            // Server Voice Activity Detection (VAD) events
-           const isVoiceActivityStart = msg.voiceActivity?.voiceActivityType === "ACTIVITY_START" || msg.voiceActivity?.type === "ACTIVITY_START";
+           const isVoiceActivityStart =
+             msg.voiceActivity?.voiceActivityType === "ACTIVITY_START" ||
+             msg.voiceActivity?.type === "ACTIVITY_START" ||
+             msg.voiceActivityDetectionSignal?.vadSignalType === "VAD_SIGNAL_TYPE_SOS";
            if (isVoiceActivityStart) {
               this.continuityNudgeCount = 0;
               this.clearContinuityWatchdog();
@@ -1632,7 +1521,6 @@ export class GeminiLiveClient {
              this.solvedProblemsInTurn = [];
              this.silentTurnNudgeCount = 0;
              if (this.visualNudgeTimer) { clearTimeout(this.visualNudgeTimer); this.visualNudgeTimer = null; }
-             this.pendingBoardContext = null;
              this.callbacks.onInterrupted();
              return;
            }
@@ -1729,7 +1617,7 @@ export class GeminiLiveClient {
                if (part.text) {
                  const cleaned = stripSpeechControlArtifacts(this.extractAndExecuteEmbeddedToolCalls(part.text) || '');
                  if (this.turnHasTeacherTranscript) continue;
-                 if (cleaned && (part.text.includes("[") || part.text.includes("write_chalkboard") || part.text.includes("write_chalkboardd"))) {
+                 if (cleaned && (part.text.includes("[") || part.text.includes("write_chalkboard"))) {
                    this.turnTeacherTranscriptText += ` ${cleaned}`;
                    this.callbacks.onTranscript(cleaned, "teacher");
                  }
@@ -1932,7 +1820,6 @@ export class GeminiLiveClient {
              this.turnTeacherTranscriptText = "";
              this.solvedProblemsInTurn = [];
              this.callbacks.onTurnComplete();
-             this.pendingBoardContext = null;
            }
         },
         onerror: (err: any) => {
@@ -1961,7 +1848,8 @@ export class GeminiLiveClient {
           }
           if (event?.reason?.toLowerCase().includes("thinking") || (event?.code === 1007 && event?.reason?.includes("Thinking"))) {
             console.warn(`[GeminiLive] WebSocket closed due to unsupported thinking config (${event?.reason}). Permanently clearing thinkingLevel for all reconnects.`);
-            this.thinkingLevel = "";
+            this.thinkingLevel = "NONE";
+            this.callbacks.onThinkingUnsupported?.();
           }
           if (!this.isManuallyClosed) {
              this.callbacks.onClose(event as CloseEvent);
@@ -1975,10 +1863,6 @@ export class GeminiLiveClient {
           config: liveConfig,
           callbacks: sessionCallbacks,
         });
-        // Generic kickoff removed. The session will now await the user-provided dynamic kickoff.
-        if (!this.hasSentKickoff) {
-          // No hardcoded greeting.
-        }
       } catch (initialConnectError: any) {
         let connectError: any = initialConnectError;
         let recovered = false;
@@ -2000,58 +1884,40 @@ export class GeminiLiveClient {
           }
         }
         if (!recovered) {
-        if (liveConfig.thinkingConfig && !this.model.includes("extended-thinking")) {
-          console.warn("[GeminiLive] Thinking config rejected by endpoint. Instant fallback without thinkingConfig for zero-latency audio streaming:", connectError);
-          delete liveConfig.thinkingConfig;
-          try {
-            this.session = await this.ai.live.connect({
-              model: this.model,
-              config: liveConfig,
-              callbacks: sessionCallbacks,
-            });
-            return;
-          } catch (noThinkingErr) {
-            console.warn("[GeminiLive] Standard connection retry with thinking disabled failed, cascading to next fallback:", noThinkingErr);
-          }
-        }
-        if (this.model.includes("extended-thinking")) {
-          console.warn("[GeminiLive] Extended thinking live model unavailable or rejected. Self-healing fallback to standard gemini-3.8-live:", connectError);
-          this.model = "gemini-3.8-live";
-          delete liveConfig.thinkingConfig;
-          try {
-            this.session = await this.ai.live.connect({
-              model: this.model,
-              config: liveConfig,
-              callbacks: sessionCallbacks,
-            });
-          } catch (retryError: any) {
-            if (this.avatarConfig) {
-              console.warn("[GeminiLive] Native video avatar modality rejected. Fallback to audio stream:", retryError);
-              this.avatarConfig = undefined;
-              liveConfig.responseModalities = ["AUDIO" as any];
-              delete liveConfig.avatarConfig;
+          if (liveConfig.thinkingConfig) {
+            console.warn("[GeminiLive] Thinking config rejected by endpoint; retrying without thinkingConfig:", connectError);
+            this.thinkingLevel = "NONE";
+            this.callbacks.onThinkingUnsupported?.();
+            delete liveConfig.thinkingConfig;
+            try {
               this.session = await this.ai.live.connect({
                 model: this.model,
                 config: liveConfig,
                 callbacks: sessionCallbacks,
               });
-            } else {
-              throw retryError;
+              recovered = true;
+            } catch (noThinkErr) {
+              connectError = noThinkErr;
             }
           }
-        } else if (this.avatarConfig) {
-          console.warn("[GeminiLive] Native video avatar modality rejected or unsupported by current endpoint/credentials. Self-healing fallback to high-fidelity audio stream:", connectError);
-          this.avatarConfig = undefined;
-          liveConfig.responseModalities = ["AUDIO" as any];
-          delete liveConfig.avatarConfig;
-          this.session = await this.ai.live.connect({
-            model: this.model,
-            config: liveConfig,
-            callbacks: sessionCallbacks,
-          });
-        } else {
-          throw connectError;
-        }
+          if (!recovered && Array.isArray(liveConfig.tools) && liveConfig.tools.some((t: any) => t && "googleSearch" in t)) {
+            const errMsg = String(connectError?.message || connectError || "").toLowerCase();
+            if (errMsg.includes("search") || errMsg.includes("ground") || errMsg.includes("tool")) {
+              console.warn("[GeminiLive] Native Google Search grounding rejected by endpoint; retrying without googleSearch:", connectError);
+              const filteredTools = liveConfig.tools.filter((t: any) => !t || !("googleSearch" in t));
+              if (filteredTools.length > 0) liveConfig.tools = filteredTools;
+              else delete liveConfig.tools;
+              this.session = await this.ai.live.connect({
+                model: this.model,
+                config: liveConfig,
+                callbacks: sessionCallbacks,
+              });
+              recovered = true;
+            }
+          }
+          if (!recovered) {
+            throw connectError;
+          }
         }
       }
 
@@ -2130,7 +1996,10 @@ export class GeminiLiveClient {
       const historyBlock = this.recentTranscriptHistory.length > 0
         ? `\n[RECENT CONVERSATION BEFORE RECONNECT]:\n${this.recentTranscriptHistory.map(t => `${t.sender === 'user' ? 'Student' : 'Tutor'}: ${t.text}`).join('\n')}`
         : '';
-      const boardBlock = this.latestBoardState ? `\n[CURRENT_BOARD_STATE]:\n${this.latestBoardState}` : '';
+      const boardBlock = this.latestBoardState ? `\n[BOARD_SYNC]:\n${this.latestBoardState}` : '';
+      if (this.latestBoardState) {
+        this.lastSentBoardContextHash = this.latestBoardState;
+      }
       const muteNote = this.isStudentMicMuted || this.awaitingStudentAnswer
         ? `\nIMPORTANT: The student is currently thinking/muted or solving an active question. Give a tiny 1-sentence encouraging reassurance or stay ready without solving their question or advancing concepts.`
         : '';
@@ -2198,6 +2067,27 @@ export class GeminiLiveClient {
   private lastSentBoardContextHash: string = '';
   private latestBoardState: string = '';
 
+  private syncBoardStateSilently(): void {
+    if (
+      !this.isSocketOpen() ||
+      this.isSessionPaused ||
+      !this.hasSentKickoff ||
+      !this.latestBoardState ||
+      this.lastSentBoardContextHash === this.latestBoardState
+    ) {
+      return;
+    }
+    try {
+      this.lastSentBoardContextHash = this.latestBoardState;
+      this.session.sendClientContent({
+        turns: [{ role: 'user', parts: [{ text: `[BOARD_SYNC]\n${this.latestBoardState}` }] }],
+        turnComplete: false,
+      });
+    } catch (err) {
+      console.warn('[GeminiLive] Silent board sync failed:', err);
+    }
+  }
+
   public sendTextMessage(text: string): void {
     if (this.isSessionPaused) {
       console.log("[GeminiLive] Session paused; blocked outgoing prompt dispatch:", text?.slice(0, 80));
@@ -2246,22 +2136,15 @@ export class GeminiLiveClient {
     ) {
       console.log("[GeminiLive] Suppressed background guard directive while student is muted or solving active question.");
       return;
-    } else if (/^\[(?:PEDAGOGICAL|TRANSITION|STUDENT QUESTION|STUDENT REQUEST|EXERCISE|CURRENT_BOARD)/i.test(rawTrimmed)) {
+    } else if (/^\[(?:PEDAGOGICAL|TRANSITION|STUDENT QUESTION|STUDENT REQUEST|EXERCISE|BOARD_SYNC)/i.test(rawTrimmed)) {
       this.suppressedSilenceNudgeTurnAt = Date.now();
     }
     try {
+      this.syncBoardStateSilently();
       let messageToSend = rawTrimmed;
       const currentStage = this.pedagogicalStateManager?.getStage?.() || 'REAL_LIFE_INTUITION';
       if (!messageToSend.includes('[TEACHING STATE') && !messageToSend.includes('[SESSION START')) {
         messageToSend = `[TEACHING STATE: Stage = ${currentStage}]\n${messageToSend}`;
-      }
-      if (
-        this.latestBoardState &&
-        !messageToSend.includes('[CURRENT_BOARD_STATE]') &&
-        this.lastSentBoardContextHash !== this.latestBoardState
-      ) {
-        this.lastSentBoardContextHash = this.latestBoardState;
-        messageToSend = `[CURRENT_BOARD_STATE]\n${this.latestBoardState}\n[CONTINUATION MANDATE: The notes and diagrams above are ALREADY VISIBLE on the student's chalkboard. Continue teaching directly without duplicating.]\n\n${messageToSend}`;
       }
 
       console.log("[GeminiLive] Dispatching text turn to model:", messageToSend.slice(0, 100));
@@ -2325,6 +2208,7 @@ export class GeminiLiveClient {
     }
     const trimmed = summaryText.trim();
     this.latestBoardState = trimmed;
+    this.syncBoardStateSilently();
   }
 
   public sendImageContext(base64Data: string, mimeType = "image/jpeg", caption?: string): void {
@@ -2333,7 +2217,7 @@ export class GeminiLiveClient {
     if (!cleanB64) return;
     try {
       this.session.sendRealtimeInput({
-        media: { mimeType, data: cleanB64 },
+        video: { mimeType, data: cleanB64 },
       });
       if (caption?.trim()) {
         this.session.sendClientContent({

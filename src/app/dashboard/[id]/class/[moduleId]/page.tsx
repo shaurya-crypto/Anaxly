@@ -741,13 +741,20 @@ function buildConceptMicroDossiers(
       matchedCv.interactive_math_formula.trim() !== 'x'
     )
     const preferredTool = String(matchedCv?.preferred_tool || '').trim()
+    const rawVisualText = String(matchedCv?.what_to_make || '').trim()
+    const hasMermaidOrEdges = Boolean(rawVisualText && (isMermaidSyntax(rawVisualText) || /(?:-->|-.->|==>|->|=>|→|⇒|\|)/.test(rawVisualText)))
+    const looksLikeGraphPlot = Boolean(
+      rawVisualText &&
+      /\b(?:plot|graph|x-intercept|y-intercept|intercept|slope|parabola|quadratic|coordinate|origin|axes|v-t|s-t|velocity.?time)\b/i.test(rawVisualText) &&
+      !hasMermaidOrEdges
+    )
     const isTable = Boolean(matchedCv && (matchedCv.diagram_type === 'draw_table' || preferredTool === 'draw_table'))
-    const isGraph = Boolean(matchedCv && hasValidMathFormula && isLegitGraph)
+    const isGraph = Boolean(matchedCv && (hasValidMathFormula || looksLikeGraphPlot) && isLegitGraph)
     const isFlowchart = Boolean(
       matchedCv &&
-      (matchedCv.diagram_type === 'draw_flowchart' ||
-        preferredTool === 'draw_flowchart' ||
-        (matchedCv.what_to_make && isMermaidSyntax(matchedCv.what_to_make)))
+      !looksLikeGraphPlot &&
+      (hasMermaidOrEdges ||
+        ((matchedCv.diagram_type === 'draw_flowchart' || preferredTool === 'draw_flowchart') && hasMermaidOrEdges))
     )
     const isImage = Boolean(
       matchedCv &&
@@ -1606,14 +1613,12 @@ export default function ModuleClassroomPage() {
       return false
     }
 
-    // Explicit single-phrase advancement commands
+    // Explicit single-phrase advancement commands (never treat bare "continue"/"proceed"/"go ahead" as jumping concepts)
     const explicitCommands = new Set([
       'next', 'next concept', 'next page', 'next topic', 'next question', 'next one',
-      'move', 'move on', 'move ahead', 'move forward', 'move to next', 'move to next concept', 'move to the next concept',
-      'yes move', 'ok move', 'yes move on', 'ok move on', 'yeah move on', 'lets move', "let's move", 'lets move on', "let's move on",
+      'move to next', 'move to next concept', 'move to the next concept',
       'advance', 'advance to next', 'advance to next concept', 'go to next', 'go to next concept', 'skip to next concept',
-      'go ahead', 'go forward', 'continue', 'proceed', 'lets proceed', "let's proceed", 'lets continue', "let's continue",
-      'ready for next', 'ready to move', 'ready to move on',
+      'ready for next', 'ready to move to next', 'ready to move on',
       'understood next', 'understood next concept', 'understood move on', 'understood move ahead',
       'yes next', 'ok next', 'yeah next', 'done next', 'yes understood next', 'all clear next', 'samajh gaya next',
       'aage badho', 'aage chalo', 'chalo aage', 'aage badho agle concept pe',
@@ -1623,23 +1628,46 @@ export default function ModuleClassroomPage() {
     if (explicitCommands.has(clean)) return true
 
     const explicitPatterns = [
-      /\b(?:move|go|step|head)\s+(?:on|ahead|forward)\b/i,
-      /\b(?:move|go|advance|proceed|step|skip|jump)\s*(?:on\s*|ahead\s*|forward\s*)?(?:to\s*)?(?:the\s*)?next(?:\s*(?:concept|page|topic|section|part|question|one))?\b/i,
-      /\bnext\s*(?:concept|page|topic|section|part|question|one)\b/i,
-      /\b(?:ready|prepared)\s*(?:for|to\s*move(?:\s*on)?(?:\s*to)?)\s*(?:the\s*)?next\b/i,
+      /\b(?:move|go|advance|proceed|step|skip|jump)\s*(?:on\s*|ahead\s*|forward\s*)?(?:to\s*)?(?:the\s*)?next\s*(?:concept|page|topic|section|part)\b/i,
+      /\bnext\s*(?:concept|page|topic)\b/i,
+      /\b(?:ready|prepared)\s*(?:for|to\s*move(?:\s*on)?(?:\s*to)?)\s*(?:the\s*)?next(?:\s*(?:concept|topic|page))?\b/i,
       /\b(?:aage|agle|agle\s*wale)\s*(?:concept|topic|page)?\s*(?:pe|par)?\s*(?:chalo|badho|aao|continue|le\s*chalo)\b/i,
-      /\b(?:understood|samajh\s*aaya|samajh\s*aa\s*gaya|got\s*it)\b.*\b(?:next|aage|move|proceed|advance)\b/i,
+      /\b(?:understood|samajh\s*aaya|samajh\s*aa\s*gaya|got\s*it)\b.*\b(?:next\s*(?:concept|topic|page)|aage\s*(?:badho|chalo)|move\s*(?:to\s*)?next)\b/i,
     ]
     return explicitPatterns.some((p) => p.test(clean))
   }
 
-  // Helper to detect when the tutor's latest turn explicitly offered to move to the next concept
+  // Helper to detect when the tutor explicitly offered/asked to move to the next concept inside the active concept
+  const TUTOR_ADVANCE_ASK_RE =
+    /\b(?:would\s+you\s+like\s+to\s+move|shall\s+we\s+(?:move|turn|proceed)|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+(?:move(?:\s+on)?(?:\s+to)?|start))\s+(?:the\s+)?(?:next\s*(?:concept|topic|page)?|(?:chapter\s+)?quiz)|ready\s+to\s+move\s+on|turn\s+(?:to\s+)?(?:the\s+)?next\s*page|go\s+to\s+(?:the\s+)?next\s*(?:concept|topic|page)|aage\s*(?:badh(?:e|en|oon)|chal(?:e|en))|agle\s*(?:concept|topic|page)\s*(?:pe|par)?\s*(?:chal(?:e|en)|badh(?:e|en)))\b/i
+
   const didTutorJustAskToAdvance = (): boolean => {
-    const lastTutorMsg = [...transcriptsRef.current].reverse().find((t) => t.sender !== 'user')?.text || ''
+    const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
+    const lastTutorMsg = [...conceptMsgs].reverse().find((t) => t.sender !== 'user')?.text || ''
     if (!lastTutorMsg) return false
-    return /\b(?:would\s+you\s+like\s+to\s+move|shall\s+we\s+move|move\s+(?:on\s+)?to\s+(?:the\s+)?next\s*(?:concept|topic|page)|ready\s+(?:for|to\s+move\s+(?:on\s+)?to)\s+(?:the\s+)?next\s*(?:concept|topic)|go\s+to\s+(?:the\s+)?next\s*(?:concept|topic))\b/i.test(
-      lastTutorMsg
-    )
+    return TUTOR_ADVANCE_ASK_RE.test(lastTutorMsg)
+  }
+
+  // Strictly requires the student's confirmation reply to arrive AFTER the tutor explicitly asked to advance
+  const didStudentConfirmAdvanceAfterAsk = (): boolean => {
+    const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
+    let lastTutorAskIdx = -1
+    let lastUserIdx = -1
+    for (let i = 0; i < conceptMsgs.length; i++) {
+      const m = conceptMsgs[i]
+      if (m.sender !== 'user' && TUTOR_ADVANCE_ASK_RE.test(String(m.text || ''))) {
+        lastTutorAskIdx = i
+      } else if (m.sender === 'user' && String(m.text || '').trim()) {
+        lastUserIdx = i
+      }
+    }
+    if (lastTutorAskIdx < 0 || lastUserIdx <= lastTutorAskIdx) return false
+    const reply = String(conceptMsgs[lastUserIdx]?.text || '')
+    const hasDoubt =
+      isRepeatIntent(reply) ||
+      isDontUnderstandIntent(reply) ||
+      /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(reply)
+    return !hasDoubt && isConfirmationOrNextIntent(reply)
   }
 
   // Helper to detect if student statement is confirming understanding or requesting next concept
@@ -2574,7 +2602,7 @@ CRITICAL DIRECTIVE:
   const [sidePanel, setSidePanel] = useState<'chat' | 'concepts' | null>(null)
   const [chatDraft, setChatDraft] = useState('')
   const [elapsedSec, setElapsedSec] = useState(0)
-  const [preferredVoice, setPreferredVoice] = useState<string>('Charon')
+  const [preferredVoice, setPreferredVoice] = useState<string>('Sola')
   const sessionActiveVoiceRef = useRef<string | null>(null)
   const [isPaused, setIsPaused] = useState<boolean>(false)
   const isPausedRef = useRef<boolean>(false)
@@ -2671,6 +2699,7 @@ CRITICAL DIRECTIVE:
   const hasConfirmedUnderstandingRef = useRef<boolean>(false)
   const studentHasActiveDoubtRef = useRef<boolean>(false)
   const doubtClearedAtMsgCountRef = useRef<number>(0)
+  const conceptEnteredAtMsgCountRef = useRef<number>(0)
   const sessionStartedAtRef = useRef<number>(Date.now())
   const sessionFocusKeyRef = useRef<string>(`${Date.now()}_${Math.random().toString(36).slice(2, 8)}`)
   const sessionFocusSubmittedRef = useRef<boolean>(false)
@@ -3028,7 +3057,7 @@ CRITICAL DIRECTIVE:
           setPreferredVoice(savedVoice)
           setSelectedVoice(savedVoice as any)
         } else {
-          const bestVoice = resolveDefaultVoiceForAvatar(faceId, resolvedPrefLang)
+          const bestVoice = faceId ? resolveDefaultVoiceForAvatar(faceId, resolvedPrefLang) : 'Sola'
           profileVoiceRef.current = bestVoice
           setPreferredVoice(bestVoice)
           setSelectedVoice(bestVoice)
@@ -4069,6 +4098,10 @@ CRITICAL DIRECTIVE:
         return
       }
 
+      const autoVisualText = String(matchedConceptVisual?.what_to_make || '').trim()
+      const autoVisualHasMermaid = Boolean(
+        autoVisualText && (isMermaidSyntax(autoVisualText) || /(?:-->|-.->|==>|->|=>|→|⇒|\|)/.test(autoVisualText))
+      )
       const isGraph = Boolean(
         matchedConceptVisual &&
         (matchedConceptVisual.diagram_type === 'graph' || matchedConceptVisual.interactive_math_formula) &&
@@ -4080,9 +4113,10 @@ CRITICAL DIRECTIVE:
       )
       const isFlowchart = Boolean(
         matchedConceptVisual &&
+        autoVisualHasMermaid &&
         (matchedConceptVisual.diagram_type === 'draw_flowchart' ||
           matchedConceptVisual.preferred_tool === 'draw_flowchart' ||
-          (matchedConceptVisual.what_to_make && isMermaidSyntax(matchedConceptVisual.what_to_make)))
+          isMermaidSyntax(autoVisualText))
       )
 
       // Image-First visual guarantee: ONLY 1 clean authentic image per concept page unless student asks
@@ -4623,6 +4657,7 @@ CRITICAL DIRECTIVE:
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
+    conceptEnteredAtMsgCountRef.current = transcriptsRef.current.length
 
     currentConceptIndexRef.current = nextIdx
     setCurrentConceptIndex(nextIdx)
@@ -4839,6 +4874,7 @@ ${nextDossier}`
     hasConfirmedUnderstandingRef.current = false
     studentHasActiveDoubtRef.current = false
     doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
+    conceptEnteredAtMsgCountRef.current = transcriptsRef.current.length
 
     currentConceptIndexRef.current = targetIdx
     setCurrentConceptIndex(targetIdx)
@@ -4978,18 +5014,18 @@ ${nextDossier}`
     const currentIdx = currentConceptIndexRef.current
     let matchedIdx = currentIdx
 
-    const latestStudentMsg = [...transcriptsRef.current].reverse().find((t) => t.sender === 'user')?.text || ''
+    const conceptMsgs = transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)
+    const latestStudentMsg = [...conceptMsgs].reverse().find((t) => t.sender === 'user')?.text || ''
     const hasRecentDoubtKeyword =
       isRepeatIntent(latestStudentMsg) ||
       isDontUnderstandIntent(latestStudentMsg) ||
       /\b(?:doubt|douth|douts|dought|daoubt|confus|unclear|samajh\s*nahi)\b/i.test(latestStudentMsg)
+    const confirmedAdvanceSinceAsk = didStudentConfirmAdvanceAfterAsk()
     const isExplicitUserCommand =
       conceptName === 'EXPLICIT_USER_ADVANCE' ||
-      isExplicitNextConceptIntent(conceptName || '') ||
       (!hasRecentDoubtKeyword &&
         Boolean(latestStudentMsg) &&
-        (isExplicitNextConceptIntent(latestStudentMsg) ||
-          (didTutorJustAskToAdvance() && isConfirmationOrNextIntent(latestStudentMsg))))
+        (isExplicitNextConceptIntent(latestStudentMsg) || confirmedAdvanceSinceAsk))
 
     if (!isExplicitUserCommand) {
       // Guard 0: Never self-advance while an academic question is still unanswered (unless student confirmed)
@@ -5003,7 +5039,7 @@ ${nextDossier}`
 
       // Guard 1: Active student doubt or repeat/re-explain request
       if (studentHasActiveDoubtRef.current) {
-        if (hasConfirmedUnderstandingRef.current || lastVerdictStatusRef.current === 'correct') {
+        if (hasConfirmedUnderstandingRef.current) {
           studentHasActiveDoubtRef.current = false
         } else {
           console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has an active doubt or re-explanation request.`)
@@ -5089,12 +5125,14 @@ ${nextDossier}`
         }
       }
 
-      // Mandatory Pedagogical Understanding Checkpoint Guard:
-      if (!hasConfirmedUnderstandingRef.current && lastVerdictStatusRef.current !== 'correct') {
-        console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Student has not confirmed understanding yet.`)
+      // Mandatory Confirmation-Before-Page-Change Guard:
+      // Even after completing 1 concept inside a module, NEVER change the page automatically —
+      // require the tutor to ask "Shall we move to the next concept?" AND wait for student confirmation after that ask.
+      if (!hasConfirmedUnderstandingRef.current || !confirmedAdvanceSinceAsk) {
+        console.warn(`[Classroom Socratic Guard] Blocked concept_completed for Concept ${currentIdx + 1} ("${keyConcepts[currentIdx]}"). Confirmation after advance prompt not received yet.`)
         return {
-          status: 'blocked_unconfirmed',
-          reason: `[PEDAGOGICAL CHECKPOINT GUARD]: Wait for the student to confirm understanding ("Did you understand this concept, or should we solve another problem together?") or solve the active checkpoint before calling concept_completed for Concept ${currentIdx + 1}.`,
+          status: 'blocked_needs_advance_confirmation',
+          reason: `[CONFIRMATION REQUIRED BEFORE CHANGING PAGE]: Do NOT flip the chalkboard page directly after finishing Concept ${currentIdx + 1}! First ask the student aloud ("Everything in Concept ${currentIdx + 1} is covered — is it completely clear, and shall we move to the next concept?") and WAIT silently for their confirmation reply before calling concept_completed.`,
         }
       }
     }
@@ -5332,7 +5370,7 @@ ${nextDossier}`
             localStorage.getItem('ai_tutor_selected_face_id'),
             studentPreferredLanguage
           )
-        : 'Puck'
+        : 'Sola'
     const rawLocked =
       sessionActiveVoiceRef.current ||
       profileVoiceRef.current ||
@@ -6046,16 +6084,16 @@ HOW TO TEACH LIKE A REAL MASTER TEACHER (Classes 9-12, Maths & Science):
 ========================================================================================
 Simple Core Principle: **Tutor Teaches Deeply & Easily First -> Explains Every Visual Element Aloud -> Demonstrates Example 1 Completely -> Then Coaches Practice.**
 
-1. Full Mermaid Toolkit & Mandatory Visual Narration (Never Default Only to \`flowchart TD\`):
-   - **Pick the RIGHT Mermaid Diagram via \`draw_flowchart\`**: Never use \`flowchart TD\` blindly for every idea! Choose from the full Mermaid v11 suite (wrap math/special labels in \`"..."\`):
-     * \`mindmap\`: Chapter overviews, taxonomy/classification trees, branches of a theorem.
-     * \`sequenceDiagram\`: Particle/signal/reaction interactions over time (synapse firing, enzyme-substrate lock, communication).
+1. **MANDATORY ALL-MERMAID v11 TOOLKIT & Visual Narration (NEVER Default Only to \`flowchart\`)**:
+   - **Pick the RIGHT Mermaid Diagram via \`draw_flowchart\` (Use ALL Mermaid tools across the class, NEVER plain text/plot prose!)**:
+     * \`mindmap\`: Chapter overview trees, classifications, formula families, branches of a theorem.
+     * \`sequenceDiagram\`: Particle/signal/reaction/algorithm interactions over time.
      * \`stateDiagram-v2\`: State transitions, chemical equilibria, cell cycle, carbon/nitrogen/water loops.
      * \`timeline\`: Historical discoveries, atomic models, chronological phases.
-     * \`erDiagram\` or \`classDiagram\`: Conceptual schemas, physical relationships, IUPAC families, theorem hierarchies.
-     * \`quadrantChart\`: 2x2 matrices (strong vs weak vs solubility, mirror/lens regimes).
-     * \`pie\` / \`xychart-beta\` / \`sankey-beta\` / \`block-beta\`: Proportions, discrete comparisons, energy conservation flux, layered hardware/cell stacks.
-     * \`flowchart TD\` / \`flowchart LR\`: Multi-path branching decisions & derivation chains.
+     * \`erDiagram\` or \`classDiagram\`: Conceptual schemas, physical relationships, IUPAC families, property hierarchies.
+     * \`quadrantChart\`: 2x2 matrices (strong vs weak, mirror/lens regimes, signs across quadrants).
+     * \`pie\` / \`xychart-beta\` / \`sankey-beta\` / \`block-beta\`: Proportions, discrete bar/line comparisons, energy conservation flux, layered hardware/cell stacks.
+     * \`flowchart LR\` / \`flowchart TD\`: Multi-path branching decisions & derivation chains ONLY (short node labels; NEVER send a single plain sentence or Cartesian plot like "Plot 4x + 3y = 12" to \`draw_flowchart\`!).
    - **Every Difference or Comparison**: Always compare side-by-side via \`write_chalkboard(action="draw_table", content="Parameter | Entity A | Entity B\\n...")\`.
    - **Formulas, Motion Curves, Coordinates, Polygons & Charts**: Plot dynamically with **Mafs** via \`plot_mathematical_graph(...)\`.
    - **Realistic Physical Scenes, Ray Optics, Circuits & Anatomy (Vector-Cached)**: Call \`render_svg_diagram(title, what, question_context)\` with full realistic details (shaded glass/metal/organic contours, exact angles, numbers, object positions like \`"object beyond C"\`, arrows, and non-overlapping labels) + \`question_context\` matching the exact problem!
@@ -6079,7 +6117,7 @@ Simple Core Principle: **Tutor Teaches Deeply & Easily First -> Explains Every V
    - Solve Worked Example #1 completely step-by-step via \`draw_numerical\` (\`Given with SI conversions -> To Find/Prove -> Named Formula -> Substitution -> Every Intermediate Calculation Step -> Verification -> Boxed Final Answer\`) while walking through every step + visual aloud.
    - Once confirmed, pose Practice Question #2 with \`draw_question\`, read it in 1–2 sentences, and pause silently for the student's try (offer a focused hint if asked; write full topper steps if still needed).
    - If the student asks to tweak a graph/board ("join points", "zoom in") or needs time ("one minute"), fulfill the visual tweak cleanly and pause patiently.
-   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (Mermaid/Mafs/realistic SVG), and only call \`concept_completed\` after genuine mastery or explicit student request (\`conclude_and_open_quiz\` when all concepts conclude).
+   - The moment the student interrupts or raises any doubt, yield warmly, re-explain simply on the current board with fresh visuals (Mermaid/Mafs/realistic SVG), and ALWAYS ask & wait for the student's confirmation before calling \`concept_completed\` (or \`conclude_and_open_quiz\` at the end of the final concept).
 5. Question-Final Teaching Cadence (Keep It Interactive!):
    - End almost every teaching turn (~85%+) with ONE crisp, direct question aloud (e.g., an understanding check like *"Did you follow that concept?"*, a prediction, or asking the next tiny calculation step) and STOP speaking to wait for the student's response. Never stack multiple questions or monologue for paragraphs without checking in!
 
@@ -6368,6 +6406,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply to the posed question before writing hints or notes.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             handleNoteRecorded(`• ${stringContent}`)
             return chalkboardRef.current.drawNote(stringContent, color)
           }
@@ -6375,6 +6414,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply or ask you to solve before writing Given/Formula/solution steps.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             handleNoteRecorded(`- Step: ${stringContent}`)
             return chalkboardRef.current.drawStep(stringContent, color)
           }
@@ -6382,6 +6422,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before boxing answers or hints.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             handleNoteRecorded(`**Core Formulation:** ${stringContent}`)
             return chalkboardRef.current.drawHighlightBox(stringContent, color)
           }
@@ -6398,6 +6439,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             return { status: 'ok' }
           }
           else if (action === 'draw_question' || action === 'question') {
+            hasConfirmedUnderstandingRef.current = false
             isAwaitingStudentAnswerRef.current = true
             setIsAwaitingStudentAnswer(true)
             hasUserRespondedSinceQuestionRef.current = false
@@ -6496,6 +6538,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
               doubtClearedAtMsgCountRef.current = transcriptsRef.current.length
             }
             const verdictRes = chalkboardRef.current.drawAnswerVerdict?.(stringContent, !isIncorrect, color)
+            hasConfirmedUnderstandingRef.current = false
             isAwaitingStudentAnswerRef.current = false
             setIsAwaitingStudentAnswer(false)
             setAwaitingStudentAnswer(false)
@@ -6504,6 +6547,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             return verdictRes || { status: 'ok' }
           }
           else if (action === 'draw_exam_question' || action === 'exam_question') {
+            hasConfirmedUnderstandingRef.current = false
             isAwaitingStudentAnswerRef.current = true
             setIsAwaitingStudentAnswer(true)
             hasUserRespondedSinceQuestionRef.current = false
@@ -6551,12 +6595,14 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before drawing flowchart hints.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             return chalkboardRef.current.drawFlowchart(content, color)
           }
           else if (action === 'draw_table' || action === 'table') {
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply before writing table hints.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             return chalkboardRef.current.drawTable?.(content) || { status: 'ok' }
           }
           else if (action === 'draw_geometry' || action === 'geometry') {
@@ -6778,6 +6824,7 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
               return { status: 'blocked_waiting_for_student', reason: 'STOP! Wait for the student to reply or ask you to solve before writing the numerical solution.' }
             }
+            hasConfirmedUnderstandingRef.current = false
             const cIdx = currentConceptIndexRef.current
             askedOrSolvedExercisesPerConceptRef.current.set(
               cIdx,
@@ -7072,11 +7119,42 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
             }
           }
           else if (action === 'start_quiz' || action === 'open_quiz') {
+            const keyConceptsList: string[] = parseKeyConcepts(activeModule?.key_concepts)
+            const curIdx = currentConceptIndexRef.current
+            const latestUserMsg = [...transcriptsRef.current.slice(conceptEnteredAtMsgCountRef.current)].reverse().find((t) => t.sender === 'user')?.text || ''
+            const explicitQuizConfirm =
+              (hasConfirmedUnderstandingRef.current && didStudentConfirmAdvanceAfterAsk()) ||
+              /\b(?:start\s*quiz|open\s*quiz|ready\s*for\s*(?:the\s*)?quiz)\b/i.test(latestUserMsg)
+            if (curIdx < Math.max(0, keyConceptsList.length - 1)) {
+              return {
+                status: 'blocked_premature_stage',
+                reason: `You are still on Concept ${curIdx + 1} of ${keyConceptsList.length}. Complete and confirm every concept before concluding with the quiz.`,
+              }
+            }
+            if (isAwaitingStudentAnswerRef.current && !hasUserRespondedSinceQuestionRef.current) {
+              return {
+                status: 'blocked_waiting_for_student',
+                reason: 'Wait silently for the student to answer the current question before opening the quiz.',
+              }
+            }
+            if (studentHasActiveDoubtRef.current) {
+              return {
+                status: 'blocked_active_doubt',
+                reason: 'Resolve the student’s active doubt on the final concept first before opening the quiz.',
+              }
+            }
+            if (!explicitQuizConfirm) {
+              return {
+                status: 'blocked_unconfirmed',
+                reason: 'Ask the student aloud if this final concept is completely clear and if they are ready to start the quiz, and wait for their confirmation before calling conclude_and_open_quiz.',
+              }
+            }
             markModuleAsCompleted(typeof content === 'string' ? content : undefined)
             setIsCompletedBefore(true)
             setModuleCompletedSuccess(true)
             setEndChapterConfirmPrompt(null)
             handleOpenQuiz()
+            return { status: 'ok' }
           }
           else if (action === 'chapter_summary') {
             chalkboardRef.current.drawTitle('Chapter Synthesis Summary', color)
@@ -7145,42 +7223,6 @@ RULES: Strictly ZERO emojis on board. Whiteboard is single source of truth for n
       (highlightText, target, color) => {
         if (target === 'chalkboard' || target === 'both' || !target) {
           chalkboardRef.current?.highlightText?.(highlightText, color)
-        }
-      },
-      async ({ questionOrTopic, studentMessage, struggleCount }) => {
-        try {
-          const boardState =
-            chalkboardRef.current?.getCompactBoardContext?.(currentConceptIndexRef.current) ||
-            chalkboardRef.current?.getBoardSummary?.()?.notesText ||
-            ''
-          const res = await fetch('/api/tutor/think', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              questionOrTopic,
-              studentMessage,
-              classLevel: resolvedClassLevel || activeCurriculum?.class_level || 10,
-              subject: resolvedSubject || activeCurriculum?.category || 'Mathematics',
-              board: resolvedBoard || 'CBSE',
-              chapterNumber: resolvedChapterNumber || undefined,
-              boardState,
-              struggleCount,
-            }),
-          })
-          if (!res.ok) {
-            return { result: 'fallback', status: res.status }
-          }
-          const plan = await res.json()
-          if (plan?.visualGraphSpec && isLegitimateGraphTopic(plan.visualGraphSpec.title || questionOrTopic, resolvedSubject, plan.visualGraphSpec)) {
-            setActiveGraph({
-              ...plan.visualGraphSpec,
-              title: plan.visualGraphSpec.title || questionOrTopic,
-            })
-            renderedVisualConceptsRef.current.add(currentConceptIndexRef.current)
-          }
-          return plan
-        } catch (err: any) {
-          return { result: 'fallback', error: err?.message || 'think_request_failed' }
         }
       },
       (spokenText) => {

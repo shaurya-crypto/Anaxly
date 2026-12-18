@@ -66,6 +66,8 @@ interface ToolWorkspaceClientProps {
   initialTokenBalance?: number | null
   chapterOptions: ToolChapterOption[]
   initialQuery?: Record<string, string | undefined>
+  mainUnlocked?: boolean
+  unlockComingSoon?: boolean
 }
 
 const btnPrimary =
@@ -159,6 +161,8 @@ export function ToolWorkspaceClient({
   initialTokenBalance = null,
   chapterOptions: rawChapterOptions,
   initialQuery = {},
+  mainUnlocked = false,
+  unlockComingSoon = false,
 }: ToolWorkspaceClientProps) {
   const router = useRouter()
   const prefersReducedMotion = useReducedMotion()
@@ -589,7 +593,7 @@ export function ToolWorkspaceClient({
 
   return (
     <div className="min-h-screen bg-canvas botanical-pattern text-ink-primary">
-      <AppSideNav userId={userId} activeId="tools" mobileOpen={navOpen} onMobileClose={() => setNavOpen(false)} />
+      <AppSideNav userId={userId} activeId="tools" mobileOpen={navOpen} onMobileClose={() => setNavOpen(false)} mainUnlocked={mainUnlocked} unlockComingSoon={unlockComingSoon} />
       <div className="md:pl-64">
       {/* Top Tool Bar */}
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas/92 backdrop-blur-md">
@@ -1169,24 +1173,49 @@ export function ToolWorkspaceClient({
           </DashCard>
         )}
 
-        {/* Mock Test Coming Soon State */}
+        {/* Mock Test State */}
         {toolSlug === 'mock-test' && (
           <DashCard size="lg" className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-canvas-soft px-3 py-1 text-xs font-semibold text-ink-secondary">
-              <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">schedule</span>
-              <span>Coming soon</span>
-            </div>
-            <h2 className="font-editorial text-2xl text-ink-primary">
-              3-hour full syllabus mock examination
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
-              Full 80-mark board mock examinations are being finalized and will unlock on schedule. Meanwhile, try chapter practice papers, flowcharts, flash cards, or rapid classroom revision.
-            </p>
-            <div>
-              <Link href={`/dashboard/${userId}/tools`} className={btnPrimary}>
-                <span>Explore available tools</span>
-              </Link>
-            </div>
+            {unlockComingSoon ? (
+              <>
+                <div className="inline-flex items-center gap-2 rounded-md border border-[var(--tone-sage-border)] bg-[var(--tone-sage-soft)] px-3 py-1 text-xs font-semibold text-[var(--tone-sage-ink)]">
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">verified</span>
+                  <span>Unlocked · Weekly &amp; 3-hr Mock Exams</span>
+                </div>
+                <h2 className="font-editorial text-2xl text-ink-primary">
+                  3-hour full syllabus &amp; weekly mock examinations
+                </h2>
+                <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                  All scheduled weekly combined tests and the 3-hour final mock examination are unlocked on your account in Practice.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link href={`/dashboard/${userId}/practice`} className={btnPrimary}>
+                    <span>Open 3-hr &amp; weekly mock exams</span>
+                  </Link>
+                  <Link href={`/dashboard/${userId}/tool/practice-paper`} className={btnGhost}>
+                    <span>Generate chapter practice paper</span>
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-canvas-soft px-3 py-1 text-xs font-semibold text-ink-secondary">
+                  <span aria-hidden="true" className="material-symbols-outlined text-base text-primary">schedule</span>
+                  <span>Coming soon</span>
+                </div>
+                <h2 className="font-editorial text-2xl text-ink-primary">
+                  3-hour full syllabus mock examination
+                </h2>
+                <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                  Full 80-mark board mock examinations are being finalized and will unlock on schedule. Meanwhile, try chapter practice papers, flowcharts, flash cards, or rapid classroom revision.
+                </p>
+                <div>
+                  <Link href={`/dashboard/${userId}/tools`} className={btnPrimary}>
+                    <span>Explore available tools</span>
+                  </Link>
+                </div>
+              </>
+            )}
           </DashCard>
         )}
 

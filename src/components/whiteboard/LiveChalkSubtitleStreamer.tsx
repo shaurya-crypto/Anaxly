@@ -40,7 +40,7 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
   const rawClean = stripSpeechControlArtifacts(
     stripBracketDirectives(latestTranscript)
       .replace(/\[[A-Z_]+(?::\s*[^\]]+)?\]/gi, '')
-      .replace(/(?:write_chalkboard|write_chalkboardd|write_board|highlight_text|highlight_word|highlight_sentence|plot_mathematical_graph|draw_shape|render_svg_diagram)\s*\([^)]*\)/gi, '')
+      .replace(/(?:write_chalkboard|write_board|highlight_text|highlight_word|highlight_sentence|plot_mathematical_graph|render_svg_diagram)\s*\([^)]*\)/gi, '')
   )
     .replace(/\s+/g, ' ')
     .trim()
@@ -127,6 +127,22 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
     return targetWords.includes(cleanWord) || (cleanWord.length > 3 && target.includes(cleanWord))
   }
 
+  const getHighlightClasses = (color?: string): string => {
+    switch ((color || 'amber').toLowerCase()) {
+      case 'yellow':
+        return 'inline rounded bg-yellow-400/25 px-1 font-semibold text-[#FDE047] ring-1 ring-yellow-300/40'
+      case 'cyan':
+        return 'inline rounded bg-cyan-400/25 px-1 font-semibold text-[#67E8F9] ring-1 ring-cyan-300/40'
+      case 'botanical':
+        return 'inline rounded bg-emerald-400/25 px-1 font-semibold text-[#6EE7B7] ring-1 ring-emerald-300/40'
+      case 'coral':
+        return 'inline rounded bg-rose-400/25 px-1 font-semibold text-[#FDA4AF] ring-1 ring-rose-300/40'
+      case 'amber':
+      default:
+        return 'inline rounded bg-amber-400/25 px-1 font-semibold text-[#FCD34D] ring-1 ring-amber-300/40'
+    }
+  }
+
   if (!captionsOn) return null
 
   const hasCaptionText = displayedWords.length > 0
@@ -157,7 +173,7 @@ export const LiveChalkSubtitleStreamer: React.FC<LiveChalkSubtitleStreamerProps>
                       <span
                         className={
                           isHighlighted
-                            ? 'inline rounded bg-yellow-400/20 px-1 font-semibold text-[#FDE047]'
+                            ? getHighlightClasses(activeHighlight?.color)
                             : 'inline'
                         }
                       >

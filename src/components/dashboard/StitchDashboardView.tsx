@@ -29,7 +29,6 @@ import { VOICE_OPTIONS } from '@/lib/voiceAndLanguageConfig'
 import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { UserMenu } from './UserMenu'
-import { HistoryPanel } from './HistoryPanel'
 import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 import { DailyActivityChart } from './DailyActivityChart'
 import { DashCard, StatTile, SectionHeader } from './primitives'
@@ -40,6 +39,7 @@ import {
   formatShortISTDate,
   evaluateModuleClassAccess,
   getCurriculumCourseMode,
+  hasUnlimitedCurriculumAccess,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
   todayIST,
@@ -138,6 +138,8 @@ interface Profile {
   completed_chapters_count?: number | null
   token_balance?: number | null
   focus_points?: number | null
+  limit_type?: string | null
+  max_requests?: number | null
 }
 
 interface StitchDashboardViewProps {
@@ -321,7 +323,7 @@ export function StitchDashboardView({
   const [selectedDiscipline, setSelectedDiscipline] = useState(availableDisciplines[0] || 'General Studies')
 
   // Preferences form state
-  const [selectedVoice, setSelectedVoice] = useState(profile.preferred_teacher_voice || 'Leda')
+  const [selectedVoice, setSelectedVoice] = useState(profile.preferred_teacher_voice || 'Sola')
   const [selectedStyle, setSelectedStyle] = useState(profile.learning_style || 'socratic')
   const [selectedPacing, setSelectedPacing] = useState(profile.preferred_pacing || 'standard')
   const [selectedClass, setSelectedClass] = useState(
@@ -345,9 +347,9 @@ export function StitchDashboardView({
 
   // Quick dates for 14-day chart
   const now = new Date()
-  const date7DaysAgo = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000))
-  const date14DaysAgo = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000))
-  const todayShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(now)
+  // const date7DaysAgo = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000))
+  // const date14DaysAgo = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000))
+  // const todayShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(now)
 
   // Live Progress Map
   const progressMap = new Map<string, ProgressRecord>()
@@ -366,7 +368,8 @@ export function StitchDashboardView({
     return p?.status === 'in_progress' && !p?.completed_at
   }
 
-  const mainLaunched = isMainCourseLaunched()
+  const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement, profile)
+  const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
 
   // Universe of curriculums available to the student (deduplicated by id)
   const allAvailableCurriculums = useMemo(() => {
@@ -872,7 +875,7 @@ export function StitchDashboardView({
     purchasedClassLevel: entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClassLevel,
     todayIso: todayIsoDate,
-    unlockAllCrashDays: false,
+    unlockAllCrashDays: Boolean(entitlement?.unlockAllCrashDays),
   })
 
   const itemsBeforeAndTools: NavItem[] = [
@@ -1522,6 +1525,7 @@ export function StitchDashboardView({
             <ToolsHubView
               userId={user.id}
               classLevel={effectiveClassLevel}
+              unlockComingSoon={hasUnlimitedAccess}
             />
           )}
           {(view === 'tokens') && (

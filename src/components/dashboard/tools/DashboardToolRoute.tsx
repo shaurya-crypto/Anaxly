@@ -13,7 +13,7 @@ import {
 } from '@/lib/cache/dataCache'
 import { getFastServerUser } from '@/lib/auth/serverAuth'
 import { resolveCanonicalToolSlug } from '@/lib/tools/toolsCatalog'
-import { getCurriculumCourseMode, isMainCourseLaunched } from '@/lib/programAccess'
+import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isMainCourseLaunched } from '@/lib/programAccess'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { ensureAndGetUserWallet } from '@/lib/tokens/serverTokenWallet'
 import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
@@ -49,9 +49,10 @@ export async function DashboardToolRoute({
     : null
   const entitlementPromise = getWaitlistEntitlementForEmail(user.email)
 
-  const [profile, progressData, wallet, prewarmedCurriculums, prewarmedModules] = await Promise.all([
+  const [profile, progressData, entitlement, wallet, prewarmedCurriculums, prewarmedModules] = await Promise.all([
     getCachedUserProfile(supabase, user.id),
     getCachedUserProgressList(supabase, user.id, { excludeVisualProgress: false }),
+    entitlementPromise,
     entitlementPromise.then((ent) => ensureAndGetUserWallet(user, ent)),
     scopeHint?.classLevel
       ? getCachedCurriculums(supabase, {
@@ -87,7 +88,8 @@ export async function DashboardToolRoute({
       ? inferStreamFromSubjects(profile?.strong_subjects)
       : null)
 
-  const mainLaunched = isMainCourseLaunched()
+  const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement, profile)
+  const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
   const streamFiltered = (rawCurriculums || []).filter((c: any) =>
     doesSubjectMatchStream(c?.category, studentStream, profile?.class_level)
   )
@@ -167,6 +169,8 @@ export async function DashboardToolRoute({
       initialTokenBalance={wallet.balance}
       chapterOptions={chapterOptions}
       initialQuery={normalizedQuery}
+      mainUnlocked={mainLaunched}
+      unlockComingSoon={hasUnlimitedAccess}
     />
   )
 }

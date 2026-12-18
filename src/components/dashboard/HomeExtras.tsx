@@ -21,7 +21,7 @@ import {
   getCrashCourseDayByDate,
 } from '@/lib/schedule/crashCourseSchedule'
 import { ToolsHubView } from './tools/ToolsHubView'
-import { evaluateCrashDayUnlock, isMainCourseLaunched, ProgramEntitlementSummary, todayIST } from '@/lib/programAccess'
+import { evaluateCrashDayUnlock, hasUnlimitedCurriculumAccess, isMainCourseLaunched, ProgramEntitlementSummary, todayIST } from '@/lib/programAccess'
 
 export interface HomeExtrasProps {
   userId: string
@@ -80,7 +80,7 @@ export function HomeExtras({
     purchasedClassLevel: entitlement?.lockedClassLevel,
     targetClassLevel: classLevel,
     todayIso: today,
-    unlockAllCrashDays: false,
+    unlockAllCrashDays: Boolean(entitlement?.unlockAllCrashDays),
   })
 
   const toggleTaskDone = (taskId: string) => {
@@ -105,7 +105,8 @@ export function HomeExtras({
     }
   }
 
-  const mainLaunched = isMainCourseLaunched()
+  const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement)
+  const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
 
   return (
     <>
@@ -141,7 +142,7 @@ export function HomeExtras({
                   purchasedClassLevel: entitlement?.lockedClassLevel,
                   targetClassLevel: classLevel,
                   todayIso: today,
-                  unlockAllCrashDays: false,
+                  unlockAllCrashDays: Boolean(entitlement?.unlockAllCrashDays),
                 })
                 const isLocked = !unlock.unlocked
                 return (
@@ -329,6 +330,7 @@ export function HomeExtras({
         compact
         maxCards={3}
         onOpenTools={onOpenTools}
+        unlockComingSoon={hasUnlimitedAccess}
       />
     </>
   )

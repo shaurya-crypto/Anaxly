@@ -21,6 +21,8 @@ export interface ProgramEntitlementSummary {
   crashCoursePlan?: string | null
   hasMainPaidPlan?: boolean
   mainPlan?: string | null
+  unlockAllCrashDays?: boolean
+  unlimitedAccess?: boolean
   testUnlockAll?: boolean
 }
 
@@ -32,6 +34,20 @@ export interface ModuleAccessResult {
   dayNumber?: number
   isFreeDay1?: boolean
   message: string
+}
+
+export function hasUnlimitedCurriculumAccess(
+  entitlement?: ProgramEntitlementSummary | null,
+  profile?: { limit_type?: string | null; max_requests?: number | null } | null
+): boolean {
+  if (entitlement?.unlimitedAccess || entitlement?.unlockAllCrashDays) {
+    return true
+  }
+  return (
+    String(profile?.limit_type || '').toLowerCase() === 'unlimited' &&
+    typeof profile?.max_requests === 'number' &&
+    profile.max_requests >= 999999
+  )
 }
 
 /**
@@ -227,7 +243,7 @@ export function evaluateModuleClassAccess(opts: {
   const mainLaunched =
     opts.mainLaunchedOverride !== undefined
       ? opts.mainLaunchedOverride
-      : isMainCourseLaunched()
+      : isMainCourseLaunched() || hasUnlimitedCurriculumAccess(opts.entitlement)
 
   const curr = opts.curriculum || (Array.isArray(opts.module?.curriculums) ? opts.module.curriculums[0] : opts.module?.curriculums)
   const courseMode = getCurriculumCourseMode(curr, opts.module)
@@ -270,7 +286,7 @@ export function evaluateModuleClassAccess(opts: {
     purchasedClassLevel: opts.entitlement?.lockedClassLevel,
     targetClassLevel: effectiveClass,
     todayIso,
-    unlockAllCrashDays: Boolean(opts.entitlement?.testUnlockAll),
+    unlockAllCrashDays: Boolean(opts.entitlement?.unlockAllCrashDays || opts.entitlement?.testUnlockAll),
   })
 
   return {

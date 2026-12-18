@@ -8,7 +8,7 @@ export const ONBOARDING_VALID_STUDY_MEDIUMS = ['English', 'Hindi', 'Other'] as c
 export const ONBOARDING_VALID_PACING = ['fast_and_curious', 'steady_and_balanced', 'slow_deep_intuitive'] as const
 // Must stay aligned with Postgres constraint `profiles_learning_style_check`
 export const ONBOARDING_VALID_STYLES = ['socratic', 'visual', 'auditory', 'direct', 'storytelling'] as const
-export const ONBOARDING_VALID_VOICES = ['Leda', 'Puck', 'Aoede', 'Charon', 'Kore', 'Fenrir'] as const
+export const ONBOARDING_VALID_VOICES = ['Sola', 'Leda', 'Puck', 'Aoede', 'Charon', 'Kore', 'Fenrir'] as const
 
 export interface Phase4OnboardingInput {
   fullName: string
@@ -105,7 +105,7 @@ export function buildOnboardingProfilePayload(args: {
   const preferredVoice =
     typeof data.preferredVoice === 'string' && (ONBOARDING_VALID_VOICES as readonly string[]).includes(data.preferredVoice)
       ? data.preferredVoice
-      : 'Charon'
+      : 'Sola'
 
   const payload: Record<string, any> = {
     id: userId,

@@ -15,7 +15,7 @@ import { evaluateMathExpression } from '@/lib/mathEvaluator'
 import { isLegitimateGraphTopic, isValidGraphPayload } from '@/lib/graphGating'
 import { BOARD_FONT_FAMILY, getTitleBottomY, getRightDockedBounds, computeImagePlacement } from './boardLayout'
 import { ChalkDustParticleSystem, ChalkSoundEngine } from './chalkEffects'
-import { renderMermaidToSvg } from '@/lib/mermaidRenderer'
+import { renderMermaidToSvg, isMermaidSyntax } from '@/lib/mermaidRenderer'
 import { cdnAssetUrl } from '@/lib/cdnUrl'
 
 // Serve lightweight Excalifont subsets (64 KB) same-origin first so canvas & DOM overlays never suffer CORS font fallback,
@@ -295,7 +295,7 @@ function extractConciseTitleHeading(rawTitle: string): string {
     const before = cleaned.slice(0, colonIdx).trim()
     const after = cleaned.slice(colonIdx + 1).trim()
     const isStructuralPrefix = /^(?:concept|case|step|part|exercise|ex|example|theorem|activity|q)\s*[\d\.]*$/i.test(before)
-    if (!isStructuralPrefix && (cleaned.length > 48 || after.length > 35)) {
+    if (!isStructuralPrefix && (cleaned.length > 76 || after.length > 54)) {
       return before
     }
   }
@@ -493,17 +493,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     // Usable text width inside the standard 740px callout boxes (16px padding each side), scaled for narrow screens
     const boardZoomRef = useRef(0.78)
     const wrapFactorRef = useRef(1)
-    const containerCanvasWidthRef = useRef(960)
+    const containerCanvasWidthRef = useRef(1280)
     const getAvailableContentWidthPx = (atY?: number, fullWidth = false, leftX = 60): number => {
-      const boardRightEdge = Math.max(820, Math.min(1360, containerCanvasWidthRef.current))
+      const boardRightEdge = Math.max(960, Math.min(1680, containerCanvasWidthRef.current))
       if (!fullWidth) {
         const rightBounds = getRightDockedBounds(boardElementsRef.current || [])
         const targetY = typeof atY === 'number' ? atY : getDynamicNextY(12)
         if (rightBounds && targetY <= rightBounds.bottom + 18 && wrapFactorRef.current >= 0.72) {
-          return Math.max(320, rightBounds.x - leftX - 24)
+          return Math.max(360, rightBounds.x - leftX - 24)
         }
       }
-      return Math.max(400, boardRightEdge - leftX - 24)
+      return Math.max(460, boardRightEdge - leftX - 24)
     }
     const cols = (n: number, atY?: number) => {
       const availW = getAvailableContentWidthPx(atY, false, 60)
@@ -524,7 +524,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       const update = () => {
         const w = el.clientWidth
         if (!w) return
-        const zoom = w < 480 ? 0.68 : w < 760 ? 0.78 : 0.86
+        const zoom = w < 480 ? 0.68 : w < 760 ? 0.78 : w < 1100 ? 0.84 : 0.88
         // Compute actual visible canvas width inside the pane so text uses all open space cleanly
         const visibleCanvasW = Math.max(640, Math.floor(w / zoom) - 48)
         const factor = Math.min(1, Math.max(0.35, (visibleCanvasW - 60) / 860))
@@ -2139,12 +2139,19 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
       if (!excalidrawAPI) return
       const raw = typeof title === 'string' ? title : (title?.content || title?.text || title?.title || (title ? JSON.stringify(title) : ''))
       if (!raw?.trim()) return
-      const rawClean = raw
+      let rawClean = raw
         .replace(/^focus:\s*/i, '')
         .replace(/^concept\s*\d*:\s*/i, '')
-        .replace(/^["'\[\(\{]+|["'\]\)\}]+$/g, '')
+        .replace(/^["']+|["']+$/g, '')
         .replace(/\s+/g, ' ')
         .trim()
+      // Unwrap only a balanced outer bracket/paren pair wrapping the whole title (preserve inner parens like "... (c = 0)")
+      if (
+        (rawClean.startsWith('(') && rawClean.endsWith(')') && !rawClean.slice(1, -1).includes('(')) ||
+        (rawClean.startsWith('[') && rawClean.endsWith(']') && !rawClean.slice(1, -1).includes('['))
+      ) {
+        rawClean = rawClean.slice(1, -1).trim()
+      }
       const clean = cleanChalkboardTypography(extractConciseTitleHeading(rawClean))
       if (!clean) return
 
@@ -2177,7 +2184,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
 
         const startX = 60
         const startY = getDynamicNextY(16)
-        const titleMaxWidth = Math.max(360, Math.min(760, containerCanvasWidthRef.current - 200))
+        const titleMaxWidth = Math.max(460, Math.min(1380, containerCanvasWidthRef.current - 120))
         const titleFontSize = 32
         const titleLines = wrapTextToWidth(clean, titleFontSize, titleMaxWidth, 3)
         const titleText = titleLines.join('\n') || clean
@@ -3882,10 +3889,20 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
     }
 
     // Universal Topic-Adaptive Flowchart & Structural Diagram Engine (Mermaid.js primary, Excalidraw fallback)
-    const drawFlowchart = async (flowText: string, color?: string) => {
-      if (!excalidrawAPI || !flowText?.trim()) return
-      if (shouldSkipDuplicate('draw_flowchart', flowText)) return
+    const drawFlowchart = async (flowText: string, color?: string): Promise<{ status: string; reason?: string; diagramKind?: string } | void> => {
+      if (!excalidrawAPI || !flowText?.trim()) return { status: 'ignored_empty' }
       const rawText = flowText.trim()
+      const hasMermaidOrArrowSyntax =
+        isMermaidSyntax(rawText) || /(?:-->|-.->|==>|->|=>|→|⇒|\|)/.test(rawText)
+      if (!hasMermaidOrArrowSyntax) {
+        console.warn('[drawFlowchart] Rejected non-Mermaid plain prose / plot description:', rawText.slice(0, 120))
+        return {
+          status: 'failed_invalid_mermaid',
+          reason:
+            'Do NOT send plain prose or Cartesian plot instructions to draw_flowchart. Use plot_mathematical_graph for plotting lines/curves/intercepts, OR supply valid Mermaid v11 syntax choosing the best diagram tool (mindmap, sequenceDiagram, stateDiagram-v2, timeline, erDiagram, classDiagram, quadrantChart, pie, xychart-beta, sankey-beta, block-beta, or flowchart LR/TD with edges).',
+        }
+      }
+      if (shouldSkipDuplicate('draw_flowchart', flowText)) return { status: 'skipped_duplicate' }
 
       try {
         const { svg, diagramKind } = await renderMermaidToSvg(rawText)
@@ -3909,7 +3926,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                           : 'Flowchart'
         await drawSvgDiagram(kindTitle, svg, `mermaid:${diagramKind}`, false)
         onNoteRecorded?.(`[Mermaid ${diagramKind}]: ${rawText.slice(0, 180)}`)
-        return
+        return { status: 'ok', diagramKind }
       } catch (mermaidErr) {
         console.warn('[drawFlowchart] Mermaid render failed, falling back to Excalidraw layout:', mermaidErr)
       }
@@ -4472,7 +4489,17 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
         })
 
         const { convertToExcalidrawElements } = await getExcalidrawModule()
-        const markerColor = resolveChalkColor(color, INK_AMBER)
+        const hlColorKey = (color || 'amber').trim().toLowerCase()
+        const highlighterPalette: Record<string, { stroke: string; bg: string }> = {
+          amber: { stroke: '#D97706', bg: '#FEF3C7' },
+          yellow: { stroke: '#CA8A04', bg: '#FEF9C3' },
+          cyan: { stroke: '#0891B2', bg: '#CFFAFE' },
+          botanical: { stroke: '#16A34A', bg: '#DCFCE7' },
+          coral: { stroke: '#E11D48', bg: '#FFE4E6' },
+        }
+        const markerPalette = highlighterPalette[hlColorKey]
+        const markerColor = markerPalette?.stroke || resolveChalkColor(color, '#D97706')
+        const markerBg = markerPalette?.bg || (markerColor.startsWith('#') && markerColor.length === 7 ? `${markerColor}38` : '#FEF3C7')
 
         if (matchingTextElements.length > 0) {
           const highlightGroupId = `hl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
@@ -4493,12 +4520,12 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                   width,
                   height,
                   strokeColor: markerColor,
-                  backgroundColor: markerColor === INK_AMBER ? '#FEF3C7' : `${markerColor}2E`,
+                  backgroundColor: markerBg,
                   fillStyle: 'solid',
-                  strokeWidth: 1.5,
+                  strokeWidth: 2,
                   strokeStyle: 'solid',
                   roughness: 0,
-                  opacity: 65,
+                  opacity: 85,
                   roundness: { type: 3 },
                   customData: { isHighlight: true, highlightGroupId, targetText: clean },
                 },
@@ -4514,7 +4541,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             ensureBoardYVisible(matchingTextElements[0].y + (matchingTextElements[0].height || 30) + 40)
           }
 
-          // Auto-clear transient highlight box after 6 seconds on the originating page without disrupting active typing
+          // Auto-clear transient glowing highlighter after 4.5s on the originating page without disrupting active typing
           const originPageIdx = currentPageIndexRef.current
           setTimeout(() => {
             try {
@@ -4534,7 +4561,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
                 }
               }
             } catch (_) { }
-          }, 6000)
+          }, 4500)
           return true
         } else {
           // If the term is not yet on the board, draw a clean key term focus badge (deduplicated, zero raw asterisks)
@@ -5592,9 +5619,9 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
           return
         }
 
-        // Determine dimensions from viewBox or width/height (keep exact aspect ratio; allow tall ultra-long Mermaid diagrams)
+        // Determine dimensions from viewBox or width/height (keep exact aspect ratio; allow wide crisp Mermaid layouts)
         const isMermaidDiagram = /^mermaid:/i.test(caption) || cleanSvg.includes('id="mmd_')
-        const maxSvgW = isMermaidDiagram ? 840 : 520
+        const maxSvgW = isMermaidDiagram ? 1040 : 520
         const maxSvgH = isMermaidDiagram ? 920 : 340
         let svgWidth = 500
         let svgHeight = 260
@@ -5605,7 +5632,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const vbW = parts[2]
             const vbH = parts[3]
             const aspect = vbH / vbW
-            svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(420, Math.round(vbW * 1.25))) : Math.min(maxSvgW, Math.max(300, vbW))
+            svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(520, Math.round(vbW * 1.25))) : Math.min(maxSvgW, Math.max(300, vbW))
             svgHeight = Math.round(svgWidth * aspect)
           }
         } else {
@@ -5616,7 +5643,7 @@ export const GreenChalkboard = forwardRef<GreenChalkboardRef, GreenChalkboardPro
             const parsedH = parseInt(hMatch[1], 10)
             if (parsedW > 0 && parsedH > 0) {
               const aspect = parsedH / parsedW
-              svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(420, Math.round(parsedW * 1.25))) : Math.min(maxSvgW, Math.max(300, parsedW))
+              svgWidth = isMermaidDiagram ? Math.min(maxSvgW, Math.max(520, Math.round(parsedW * 1.25))) : Math.min(maxSvgW, Math.max(300, parsedW))
               svgHeight = Math.round(svgWidth * aspect)
             }
           }

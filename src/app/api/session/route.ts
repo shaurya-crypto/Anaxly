@@ -39,16 +39,28 @@ export async function GET(req: Request) {
       )
     }
 
+    const profile = await getCachedUserProfile(supabase, user.id)
+    const entitlement = await getWaitlistEntitlementForEmail(user.email)
+    const hasUnlimitedGrant = Boolean(
+      entitlement.unlimitedAccess ||
+        entitlement.unlockAllCrashDays ||
+        (String(profile?.limit_type || '').toLowerCase() === 'unlimited' &&
+          typeof profile?.max_requests === 'number' &&
+          profile.max_requests >= 999999)
+    )
+
     // 3. Per-student persistent burst rate limiter (allows pause/resume & mobile network drops cleanly)
-    const userBlocked = await enforceApiRateLimit({
-      req,
-      routeKey: 'live_session_user',
-      userId: user.id,
-      userLimit: 12,
-      windowSeconds: 60,
-      errorMessage: 'Session start rate limit exceeded. Please wait a minute before reconnecting.',
-    })
-    if (userBlocked) return userBlocked
+    if (!hasUnlimitedGrant) {
+      const userBlocked = await enforceApiRateLimit({
+        req,
+        routeKey: 'live_session_user',
+        userId: user.id,
+        userLimit: 12,
+        windowSeconds: 60,
+        errorMessage: 'Session start rate limit exceeded. Please wait a minute before reconnecting.',
+      })
+      if (userBlocked) return userBlocked
+    }
 
     // 3b. Enforce Main Course lock, Crash Course day-by-day drip lock, abuse blocks,
     // and daily/hourly live session caps before minting an ephemeral Gemini Live token.
@@ -57,8 +69,6 @@ export async function GET(req: Request) {
     const toolSlug = url.searchParams.get('tool')?.trim() || null
     const isReconnect = url.searchParams.get('reconnect') === '1'
     let sessionLimits: any = null
-
-    const profile = await getCachedUserProfile(supabase, user.id)
 
     if (moduleId) {
       const access = await checkServerModuleAccess(supabase, user, moduleId, {
@@ -81,7 +91,6 @@ export async function GET(req: Request) {
         )
       }
     } else {
-      const entitlement = await getWaitlistEntitlementForEmail(user.email)
       const profileHasCrash =
         typeof profile?.subscription_tier === 'string' &&
         /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())
@@ -89,6 +98,7 @@ export async function GET(req: Request) {
         userId: user.id,
         hasCrashCourse: Boolean(entitlement.hasCrashCourse || profileHasCrash),
         isTestUser: false,
+        unlimitedAccess: hasUnlimitedGrant,
         isToolSession: Boolean(toolSlug),
         profile,
         isReconnect,
@@ -116,7 +126,7 @@ export async function GET(req: Request) {
     }
 
     // 4. Fetch student's preferred teacher voice, language & full onboarding dossier from cached profile
-    let voiceName = 'Leda'
+    let voiceName = 'Sola'
     let preferredLanguage = 'English'
 
     if (profile?.preferred_teacher_voice) {
@@ -146,8 +156,8 @@ export async function GET(req: Request) {
       Math.max(5 * 60 * 1000, (sessionLimits?.sessionMaxDurationSeconds || MAX_CLASS_DURATION_SECONDS) * 1000)
     )
 
-    // 5. Mint single-use ephemeral auth token for live classroom session (v1alpha required by @google/genai@2.27.0)
-    const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1alpha' } })
+    // 5. Mint single-use ephemeral auth token for live classroom session (v1beta required for gemini-live-1)
+    const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1beta' } })
     const token = await ai.authTokens.create({
       config: {
         uses: 1, // Single-use session token
@@ -160,9 +170,8 @@ export async function GET(req: Request) {
       throw new Error('Failed to mint valid ephemeral token name from Google API.')
     }
 
-    // Low latency invariant: Do NOT use gemini-3.8-live-extended; strictly keep gemini-3.8-live for instantaneous speech
-    const liveModel = 'gemini-3.8-live'
-    const thinkingLevel = undefined
+    const liveModel = 'gemini-live-1'
+    const thinkingLevel = 'MINIMAL'
 
     // ZERO API KEY EXPOSURE: Return only the temporary ephemeral token with student profile & session limits
     return NextResponse.json({

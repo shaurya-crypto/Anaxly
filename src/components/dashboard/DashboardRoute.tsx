@@ -21,7 +21,7 @@ import {
 } from "@/lib/cache/dataCache";
 import { getFastServerUser } from "@/lib/auth/serverAuth";
 import { getWaitlistEntitlementForEmail } from "@/lib/waitlistEntitlement";
-import { getCurriculumCourseMode, isMainCourseLaunched } from "@/lib/programAccess";
+import { getCurriculumCourseMode, hasUnlimitedCurriculumAccess, isMainCourseLaunched } from "@/lib/programAccess";
 import { ensureAndGetUserWallet } from "@/lib/tokens/serverTokenWallet";
 import { doesSubjectMatchStream, inferStreamFromSubjects, isSeniorSecondaryClass } from "@/lib/streams";
 
@@ -278,7 +278,30 @@ export async function DashboardRoute({
     profile = { ...profile, stream: studentStream };
   }
 
-  const mainLaunched = isMainCourseLaunched();
+  const profileHasCrash =
+    typeof profile?.subscription_tier === "string" &&
+    /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim());
+  const profileUnlimited =
+    String(profile?.limit_type || "").toLowerCase() === "unlimited" &&
+    typeof profile?.max_requests === "number" &&
+    profile.max_requests >= 999999;
+  const resolvedEntitlement = {
+    hasCrashCourse: waitlistEntitlement.hasCrashCourse || profileHasCrash,
+    lockedClassLevel: waitlistEntitlement.lockedClassLevel,
+    crashCoursePlan: waitlistEntitlement.crashCoursePlan,
+    hasMainPaidPlan: waitlistEntitlement.hasMainPaidPlan,
+    mainPlan: waitlistEntitlement.mainPlan,
+    unlockAllCrashDays: Boolean(
+      waitlistEntitlement.unlockAllCrashDays || waitlistEntitlement.unlimitedAccess || profileUnlimited
+    ),
+    unlimitedAccess: Boolean(
+      waitlistEntitlement.unlimitedAccess || waitlistEntitlement.unlockAllCrashDays || profileUnlimited
+    ),
+    testUnlockAll: false,
+  };
+
+  const mainLaunched =
+    isMainCourseLaunched() || hasUnlimitedCurriculumAccess(resolvedEntitlement, profile);
   const crashCategoriesSet = new Set(
     allCurriculums
       .filter((c: any) => getCurriculumCourseMode(c) === "crash_course")
@@ -368,17 +391,7 @@ export async function DashboardRoute({
       progressRecords={visibleProgress}
       memories={userMemories}
       studyPlan={studyPlan}
-      entitlement={{
-        hasCrashCourse:
-          waitlistEntitlement.hasCrashCourse ||
-          (typeof profile?.subscription_tier === 'string' &&
-            /^(crash_course|crash9|crash10|crash11|crash12)$/i.test(profile.subscription_tier.trim())),
-        lockedClassLevel: waitlistEntitlement.lockedClassLevel,
-        crashCoursePlan: waitlistEntitlement.crashCoursePlan,
-        hasMainPaidPlan: waitlistEntitlement.hasMainPaidPlan,
-        mainPlan: waitlistEntitlement.mainPlan,
-        testUnlockAll: false,
-      }}
+      entitlement={resolvedEntitlement}
       view={view}
     />
   );

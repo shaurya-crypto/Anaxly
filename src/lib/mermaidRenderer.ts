@@ -172,7 +172,9 @@ export function normalizeToMermaidSyntax(raw: string): { code: string; diagramKi
     .filter(Boolean)
 
   const nodeIds = new Map<string, string>()
-  const lines: string[] = ['flowchart TD']
+  const hasBranches = cleanText.includes('|')
+  const flowDirection = !isCycle && !hasBranches && statements.length <= 4 ? 'LR' : 'TD'
+  const lines: string[] = [`flowchart ${flowDirection}`]
   const declared = new Set<string>()
   let counter = 0
   let firstNodeId: string | null = null
@@ -396,9 +398,10 @@ export async function renderMermaidToSvg(rawInput: string): Promise<{
       flowchart: {
         useMaxWidth: false,
         curve: 'basis',
-        padding: 18,
-        nodeSpacing: 46,
-        rankSpacing: 56,
+        wrappingWidth: 360,
+        padding: 20,
+        nodeSpacing: 44,
+        rankSpacing: 52,
       },
       sequence: { useMaxWidth: false },
       class: { useMaxWidth: false },

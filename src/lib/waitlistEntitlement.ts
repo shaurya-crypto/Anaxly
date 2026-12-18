@@ -15,6 +15,8 @@ export interface WaitlistEntitlement {
   hasMainPaidPlan: boolean
   mainPlan: WaitlistMainPlan | null
   approvedFreeOrBeta: boolean
+  unlockAllCrashDays?: boolean
+  unlimitedAccess?: boolean
   source: 'waitlist_orders' | 'waitlist' | 'none'
   testUnlockAll?: boolean
 }
@@ -53,6 +55,8 @@ export function emptyEntitlement(email = ''): WaitlistEntitlement {
     hasMainPaidPlan: false,
     mainPlan: null,
     approvedFreeOrBeta: false,
+    unlockAllCrashDays: false,
+    unlimitedAccess: false,
     source: 'none',
   }
 }
@@ -89,7 +93,7 @@ export async function getWaitlistEntitlementForEmail(
           .order('paid_at', { ascending: false }),
         admin
           .from('waitlist')
-          .select('plan, payment_status, approved, subscription_ends_at')
+          .select('plan, payment_status, approved, subscription_ends_at, applied_code')
           .eq('email', email)
           .maybeSingle(),
       ])
@@ -125,6 +129,9 @@ export async function getWaitlistEntitlementForEmail(
       }
 
       const lockedClassLevel = crashCoursePlan ? CRASH_PLAN_TO_CLASS[crashCoursePlan] : null
+      const hasUnlimitedGrant =
+        Boolean(waitlistPaidOrApproved) &&
+        String(waitlistRow?.applied_code || '').trim().toUpperCase() === 'FREE_CRASH_ANYDAY_UNLIMITED'
 
       return {
         email,
@@ -134,6 +141,8 @@ export async function getWaitlistEntitlementForEmail(
         hasMainPaidPlan: Boolean(mainPlan),
         mainPlan,
         approvedFreeOrBeta: Boolean(waitlistRow?.approved),
+        unlockAllCrashDays: hasUnlimitedGrant,
+        unlimitedAccess: hasUnlimitedGrant,
         source,
       }
     } catch (err) {

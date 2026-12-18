@@ -47,6 +47,7 @@ import {
 } from '@/lib/schedule/crashCourseSchedule'
 import {
   evaluateCrashDayUnlock,
+  hasUnlimitedCurriculumAccess,
   isMainCourseLaunched,
   ProgramEntitlementSummary,
   todayIST,
@@ -109,7 +110,8 @@ export function ScheduleView({
 }: ScheduleViewProps) {
   const today = todayIST()
   const initialSelected = defaultCrashCourseSelectedDate(today)
-  const mainLaunched = isMainCourseLaunched()
+  const hasUnlimitedAccess = hasUnlimitedCurriculumAccess(entitlement)
+  const mainLaunched = isMainCourseLaunched() || hasUnlimitedAccess
 
   const [state, setState] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, planExamDate)
@@ -122,7 +124,7 @@ export function ScheduleView({
     const d = fromISODate(initialSelected)
     return new Date(d.getFullYear(), d.getMonth(), 1)
   })
-  const TIMETABLE_COMING_SOON = true
+  const TIMETABLE_COMING_SOON = !hasUnlimitedAccess
   const [editing, setEditing] = useState<ScheduleTask | null>(null)
   const [aiOpen, setAiOpen] = useState(false)
   const [examOpen, setExamOpen] = useState(false)
@@ -275,7 +277,7 @@ export function ScheduleView({
   const isDayCompletelyDone = dayTasks.length > 0 && dayDoneCount === dayTasks.length
 
   const hasCrashCourseAccess = Boolean(entitlement?.hasCrashCourse)
-  const unlockAllCrashDays = false
+  const unlockAllCrashDays = hasUnlimitedAccess
   // Crash course items on a day that has not unlocked yet cannot be ticked off: the class
   // has not happened. Same rule the "Start class" button uses.
   const selectedDayLocked =
