@@ -23,7 +23,7 @@ const INTRO_HTML = `
   #intro-splash button:focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px; }
 </style>
 <div id="intro-splash" role="presentation">
-  <video muted playsinline preload="auto" aria-hidden="true"></video>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
   <button type="button" aria-label="Skip intro video">Skip intro</button>
 </div>
 <script>

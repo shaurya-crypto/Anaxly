@@ -41,7 +41,11 @@ export interface ChapterPdfContextResult {
   candidate: ChapterPdfCandidate
 }
 
-const inFlightContexts = new Map<string, Promise<ChapterPdfContextResult>>()
+const gCache = globalThis as typeof globalThis & {
+  __anaxlyNcertInFlight?: Map<string, Promise<ChapterPdfContextResult>>
+  __anaxlyExplicitCacheBlockedUntil?: number
+}
+const inFlightContexts = (gCache.__anaxlyNcertInFlight ??= new Map<string, Promise<ChapterPdfContextResult>>())
 
 async function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -69,6 +73,7 @@ export async function getOrCreateChapterPdfContext(params: {
   ai: GoogleGenAI
   chapterRef: ChapterPdfReference
   onlyIfWarmCache?: boolean
+  skipExplicitCache?: boolean
 }): Promise<ChapterPdfContextResult> {
   const candidate = findChapterPdfCandidate({
     classLevel: params.chapterRef.classLevel,
@@ -78,7 +83,7 @@ export async function getOrCreateChapterPdfContext(params: {
     notesSourceFilename: params.chapterRef.notesSourceFilename,
   })
 
-  const flightKey = `${candidate.filename.toLowerCase()}::${params.onlyIfWarmCache ? 'warm' : 'full'}`
+  const flightKey = `${candidate.filename.toLowerCase()}::${params.onlyIfWarmCache ? 'warm' : params.skipExplicitCache ? 'file' : 'full'}`
   const existingFlight = inFlightContexts.get(flightKey)
   if (existingFlight) {
     return existingFlight
@@ -111,9 +116,9 @@ export async function getOrCreateChapterPdfContext(params: {
     const fileFresh = Boolean(fileUri && uploadedAtMs && now - uploadedAtMs < FILES_API_REFRESH_MS)
     const cacheFresh = Boolean(cacheName && cacheExpiresMs && cacheExpiresMs - now > CACHE_BUFFER_MS)
 
-    if (fileFresh && cacheFresh) {
+    if (fileFresh && (cacheFresh || params.skipExplicitCache)) {
       // Proactively slide TTL forward when < 30 minutes remain so active study groups stay warm
-      if (cacheName && cacheExpiresMs - now < CACHE_RENEW_THRESHOLD_MS) {
+      if (cacheFresh && cacheName && cacheExpiresMs - now < CACHE_RENEW_THRESHOLD_MS) {
         const nextExpireIso = new Date(now + CACHE_TTL_SECONDS * 1000).toISOString()
         void params.ai.caches
           .update({ name: cacheName, config: { ttl: `${CACHE_TTL_SECONDS}s` } })
@@ -190,7 +195,11 @@ export async function getOrCreateChapterPdfContext(params: {
       cacheExpiresMs = 0
     }
 
-    if (fileUri && !cacheFresh) {
+    const cacheBlocked =
+      typeof gCache.__anaxlyExplicitCacheBlockedUntil === 'number' &&
+      gCache.__anaxlyExplicitCacheBlockedUntil > Date.now()
+
+    if (fileUri && !cacheFresh && !params.skipExplicitCache && !cacheBlocked) {
       try {
         const pdfPart = createPartFromUri(fileUri, 'application/pdf')
         if (tokenCount == null) {
@@ -219,8 +228,16 @@ export async function getOrCreateChapterPdfContext(params: {
             )
           }
         }
-      } catch (cacheErr) {
-        console.warn(`[NcertPdfCache] Context Cache skipped for ${candidate.filename}:`, cacheErr)
+      } catch (cacheErr: any) {
+        const msg = String(cacheErr?.message || cacheErr || '')
+        if (msg.includes('FreeTier') || msg.includes('limit=0')) {
+          gCache.__anaxlyExplicitCacheBlockedUntil = Date.now() + 10 * 60 * 1000
+          console.warn(
+            `[NcertPdfCache] Explicit Context Cache quota unavailable (limit=0 on ${CONTEXT_CACHE_MODEL}); using Files API fileUri for 10m.`
+          )
+        } else {
+          console.warn(`[NcertPdfCache] Context Cache skipped for ${candidate.filename}:`, msg.slice(0, 220))
+        }
       }
     }
 
@@ -292,6 +309,7 @@ export async function generateWithCachedChapterPdf(params: {
   label?: string
   onlyIfWarmCache?: boolean
   preResolvedCtx?: ChapterPdfContextResult | null
+  extraPdfParts?: any[]
 }): Promise<{
   text: string
   modelUsed: string
@@ -314,12 +332,14 @@ export async function generateWithCachedChapterPdf(params: {
     : params.prompt
 
   // 1. Primary path: Explicit Gemini Context Cache (exact pinned model, no separate systemInstruction)
+  const extraParts = Array.isArray(params.extraPdfParts) ? params.extraPdfParts.filter(Boolean) : []
   if (ctx?.cacheName) {
     try {
+      const cacheContents = extraParts.length > 0 ? [...extraParts, { text: taskPrompt }] : taskPrompt
       const execCached = () =>
         params.ai.models.generateContent({
           model: CONTEXT_CACHE_MODEL,
-          contents: taskPrompt,
+          contents: cacheContents,
           config: {
             cachedContent: ctx.cacheName!,
             ...(params.config?.responseMimeType ? { responseMimeType: params.config.responseMimeType } : {}),
@@ -369,9 +389,11 @@ export async function generateWithCachedChapterPdf(params: {
   }
 
   // 2. Resilient fallback using Gemini Files API PDF part (benefits from implicit prefix caching) or text prompt
-  const contents: any[] = ctx?.fileUri
-    ? [createPartFromUri(ctx.fileUri, 'application/pdf'), { text: params.prompt }]
-    : [{ text: params.prompt }]
+  const contents: any[] = [
+    ...(ctx?.fileUri ? [createPartFromUri(ctx.fileUri, 'application/pdf')] : []),
+    ...extraParts,
+    { text: params.prompt },
+  ]
 
   const fallbackConfig: any = {
     ...(params.taskSystemInstruction ? { systemInstruction: params.taskSystemInstruction } : {}),

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto'
-import { GoogleGenAI, Type } from '@google/genai'
+import { createPartFromUri, GoogleGenAI, Type } from '@google/genai'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { resilientJsonParse } from '@/lib/geminiResilientGenerate'
 import { findChapterPdfCandidate } from '@/lib/localPdfFinder'
@@ -9,6 +9,7 @@ import {
   getOrCreateChapterPdfContext,
   type ChapterPdfContextResult,
 } from '@/lib/gemini/ncertPdfCache'
+import { getOrCreateSamplePaperPdfContexts } from '@/lib/exam/samplePaperAndPracticeLoader'
 
 export const PRACTICE_PAPER_MODEL_CASCADE = [
   CONTEXT_CACHE_MODEL,
@@ -143,6 +144,7 @@ async function generateChapterQuestionsBatch(params: {
   focusTopic?: string
   batchSeedLabel?: string
   pdfContext: ChapterPdfContextResult | null
+  samplePdfParts?: any[]
   fallbackContextText?: string
 }): Promise<GeneratedBankQuestion[]> {
   const {
@@ -158,6 +160,7 @@ async function generateChapterQuestionsBatch(params: {
     focusTopic,
     batchSeedLabel,
     pdfContext,
+    samplePdfParts,
     fallbackContextText,
   } = params
 
@@ -170,10 +173,16 @@ async function generateChapterQuestionsBatch(params: {
       ? 'Focus heavily on 4-mark Case-Based competency passages, 3-mark SA, and conceptual MCQs.'
       : 'Use balanced CBSE mix (~35% MCQ 1m, ~15% Assertion-Reason 1m, ~20% VSA 2m, ~15% SA 3m, ~10% LA 5m, ~5-10% Case-Based 4m).'
 
+  const sampleDirective =
+    samplePdfParts && samplePdfParts.length > 0
+      ? `STYLE MATCH: Mirror the attached Official Sample Paper PDF's Moderate-to-Hard question framing (multi-step reasoning, Assertion-Reason traps, observation tables, case studies).`
+      : `Match CBSE 2026-27 Moderate-to-Hard competency board framing.`
+
   const prompt = [
     `Generate EXACTLY ${batchSize} CBSE ${classLevel} ${subject} questions for "${chapterTitle}"${batchSeedLabel ? ` (${batchSeedLabel})` : ''}.`,
     `Difficulty: ${difficulty} | Types: ${questionTypes.join(', ')}${targetMarks ? ` | Scaled toward ~${targetMarks} total paper marks` : ''}`,
     `Mix: ${patternDirective}`,
+    sampleDirective,
     focusTopic ? `STUDENT CUSTOM FOCUS: ${focusTopic}` : '',
     `TOKEN EFFICIENCY: Keep question_text sharp, options=["A","B","C","D"] ONLY for MCQ/Assertion-Reason ([] for VSA/SA/LA/Case-Based), and concise topper steps in explanation.`,
     pdfContext?.fileUri
@@ -197,6 +206,7 @@ async function generateChapterQuestionsBatch(params: {
     ai,
     chapterRef: { classLevel, subject, chapterTitle },
     preResolvedCtx: pdfContext,
+    extraPdfParts: samplePdfParts,
     prompt,
     taskSystemInstruction: CBSE_PDF_SYSTEM_INSTRUCTION,
     preferredFallbackModels: PRACTICE_PAPER_MODEL_CASCADE,
@@ -390,16 +400,26 @@ export async function runChapterPracticePaperPipeline(
     servedFromBankCount = selectedRows.length
     cacheHit = true
   } else {
-    // Stage 1: Ensure chapter PDF is registered & cached in Gemini Files API / Context Cache
+    // Stage 1: Ensure chapter PDF + Official Sample Paper PDF are cached in Gemini Files API
     const ai = new GoogleGenAI({ apiKey })
-    const pdfCtx = await getOrCreateChapterPdfContext({
-      ai,
-      chapterRef: {
+    const [pdfCtx, samplePdfContexts] = await Promise.all([
+      getOrCreateChapterPdfContext({
+        ai,
+        chapterRef: {
+          classLevel: input.classLevel,
+          subject: input.subject,
+          chapterTitle: input.chapterTitle,
+        },
+      }),
+      getOrCreateSamplePaperPdfContexts({
+        ai,
         classLevel: input.classLevel,
-        subject: input.subject,
-        chapterTitle: input.chapterTitle,
-      },
-    })
+        subjects: [input.subject],
+      }),
+    ])
+    const samplePdfParts = samplePdfContexts.map((s) =>
+      createPartFromUri(s.fileUri, 'application/pdf')
+    )
     cacheHit = pdfCtx.cacheHit
     if (!pdfCtx.fileUri) {
       pdfSource = 'Syllabus & Crash Course Context'
@@ -433,6 +453,7 @@ export async function runChapterPracticePaperPipeline(
           focusTopic: input.focusTopic,
           batchSeedLabel: batchCounts.length > 1 ? `Part ${bIdx + 1} of ${batchCounts.length}` : undefined,
           pdfContext: pdfCtx,
+          samplePdfParts,
           fallbackContextText: input.fallbackContextText,
         })
       )

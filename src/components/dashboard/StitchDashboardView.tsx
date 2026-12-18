@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { useRouter, usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { STUDY_TOOLS_CATALOG, getToolHref } from '@/lib/tools/toolsCatalog'
@@ -16,12 +17,8 @@ import {
 import { Label } from '@/components/ui/label'
 import { signOutAction, updatePreferencesAction, enrollCurriculumAction } from '@/app/dashboard/actions'
 import { triggerCompanionGuidance } from '@/components/mascot/companionEvents'
-import { MasteryQuizModal } from '@/components/quiz/MasteryQuizModal'
 import { StudyPlanData } from './StudyPlannerCard'
-import { ScheduleView } from './schedule/ScheduleView'
 import { HomeExtras } from './HomeExtras'
-import { ToolsHubView } from './tools/ToolsHubView'
-import { CrashCoursePracticeView } from './practice/CrashCoursePracticeView'
 import { pyqCacheStore } from '@/lib/cache/dataCache'
 import { fetchClientCached, peekClientCache } from '@/lib/cache/clientApiCache'
 import { saveDashboardSnapshot } from '@/lib/cache/dashboardSnapshotCache'
@@ -30,10 +27,8 @@ import { isSeniorSecondaryClass, inferStreamFromSubjects } from '@/lib/streams'
 import { DashboardNav, NavItem } from './DashboardNav'
 import { UserMenu } from './UserMenu'
 import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
-import { DailyActivityChart } from './DailyActivityChart'
 import { DashCard, StatTile, SectionHeader } from './primitives'
 import { TokenBalancePill } from './tokens/TokenBalancePill'
-import { TokenStoreView } from './tokens/TokenStoreView'
 import {
   evaluateCrashDayUnlock,
   formatShortISTDate,
@@ -55,12 +50,34 @@ import {
   getCrashCourseDayByDate,
 } from '@/lib/schedule/crashCourseSchedule'
 import { FocusPointsPill } from '@/components/dashboard/focus/FocusPointsPill'
-import { LeaderboardView } from '@/components/dashboard/focus/LeaderboardView'
 import { RecoveryQuestCard } from '@/components/dashboard/focus/RecoveryQuestCard'
 import { StreakRewardsCard } from '@/components/dashboard/focus/StreakRewardsCard'
 import { Coins, Mail, MessageSquareQuote, TrendingDown } from 'lucide-react'
-import { NotificationsView } from '@/components/dashboard/notifications/NotificationsView'
 import type { NotificationsSummary } from '@/lib/notifications/notificationTypes'
+
+const ScheduleView = dynamic(() => import('./schedule/ScheduleView').then((m) => m.ScheduleView), { ssr: false })
+const ToolsHubView = dynamic(() => import('./tools/ToolsHubView').then((m) => m.ToolsHubView), { ssr: false })
+const CrashCoursePracticeView = dynamic(
+  () => import('./practice/CrashCoursePracticeView').then((m) => m.CrashCoursePracticeView),
+  { ssr: false }
+)
+const TokenStoreView = dynamic(() => import('./tokens/TokenStoreView').then((m) => m.TokenStoreView), { ssr: false })
+const LeaderboardView = dynamic(
+  () => import('@/components/dashboard/focus/LeaderboardView').then((m) => m.LeaderboardView),
+  { ssr: false }
+)
+const NotificationsView = dynamic(
+  () => import('@/components/dashboard/notifications/NotificationsView').then((m) => m.NotificationsView),
+  { ssr: false }
+)
+const DailyActivityChart = dynamic(
+  () => import('./DailyActivityChart').then((m) => m.DailyActivityChart),
+  { ssr: false }
+)
+const MasteryQuizModal = dynamic(
+  () => import('@/components/quiz/MasteryQuizModal').then((m) => m.MasteryQuizModal),
+  { ssr: false }
+)
 import {
   calculateStudentProgress,
   getCachedStudentProgress,
@@ -816,11 +833,23 @@ export function StitchDashboardView({
   const effectiveStream =
     profile.stream ||
     (isSeniorSecondaryClass(effectiveClassLevel) ? inferStreamFromSubjects(profile.strong_subjects) : null)
+  const enrolledSubjectNames = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          (enrolledCurriculums || [])
+            .map((c) => (c?.category || '').trim())
+            .filter(Boolean)
+        )
+      ),
+    [enrolledCurriculums]
+  )
   const [crashScheduleState, setCrashScheduleState] = useState(() => {
     const base = getInitialScheduleSnapshot(user.id, studyPlan, studyPlan?.target_exam_date || null)
     return ensureCrashCourseInSchedule(base, {
       classLevel: effectiveClassLevel,
       stream: effectiveStream,
+      enrolledSubjects: enrolledSubjectNames,
       candidates: crashScheduleCandidates,
     })
   })
@@ -830,6 +859,7 @@ export function StitchDashboardView({
       ensureCrashCourseInSchedule(reconciled, {
         classLevel: effectiveClassLevel,
         stream: effectiveStream,
+        enrolledSubjects: enrolledSubjectNames,
         candidates: crashScheduleCandidates,
       })
     )
@@ -838,11 +868,12 @@ export function StitchDashboardView({
         ensureCrashCourseInSchedule(next, {
           classLevel: effectiveClassLevel,
           stream: effectiveStream,
+          enrolledSubjects: enrolledSubjectNames,
           candidates: crashScheduleCandidates,
         })
       )
     )
-  }, [user.id, studyPlan, effectiveClassLevel, effectiveStream, crashScheduleCandidates])
+  }, [user.id, studyPlan, effectiveClassLevel, effectiveStream, enrolledSubjectNames, crashScheduleCandidates])
 
   const todayIsoDate = todayIST()
   const focusCrashDate = defaultCrashCourseSelectedDate(todayIsoDate)
@@ -1121,6 +1152,7 @@ export function StitchDashboardView({
                               : 'inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-white/35 bg-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/25 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
                           }
                           href={todayHeroHref}
+                          prefetch={todayHeroHref.includes('/exam/') ? false : undefined}
                           onClick={(e) => handleModuleClick(e, todayHeroModuleId || undefined)}
                         >
                           <span aria-hidden="true" className="material-symbols-outlined text-xl" style={{ fontVariationSettings: '"FILL" 1' }}>
@@ -1518,6 +1550,7 @@ export function StitchDashboardView({
               chapters={scheduleChapters}
               classLevel={entitlement?.lockedClassLevel || profile.class_level}
               stream={effectiveStream}
+              enrolledSubjects={enrolledSubjectNames}
               entitlement={entitlement}
             />
           )}
@@ -1545,6 +1578,7 @@ export function StitchDashboardView({
             activeModuleTitle={activeModule?.title || null}
             classLevel={effectiveClassLevel}
             stream={effectiveStream}
+            enrolledSubjects={enrolledSubjectNames}
             entitlement={entitlement}
             candidates={crashScheduleCandidates}
             onOpenQuiz={() => setQuizModalOpen(true)}
@@ -2488,7 +2522,7 @@ export function StitchDashboardView({
       </aside>
 
       {/* 10-Question Chapter quiz Modal */}
-      {activeModule && (
+      {activeModule && quizModalOpen && (
         <MasteryQuizModal
           isOpen={quizModalOpen}
           onClose={() => setQuizModalOpen(false)}

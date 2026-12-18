@@ -133,7 +133,7 @@ export async function buildAndSendDailyParentReport(params: {
       .or(`and(completed_at.gte.${startIso},completed_at.lte.${endIso}),and(started_at.gte.${startIso},started_at.lte.${endIso})`),
     admin
       .from('mock_exam_attempts')
-      .select('exam_title, subject, mode, status, score_percent, submitted_at')
+      .select('exam_title, subject, mode, status, score_percent, submitted_at, answers')
       .eq('user_id', params.userId)
       .eq('status', 'submitted')
       .gte('submitted_at', startIso)
@@ -347,8 +347,8 @@ export async function buildAndSendDailyParentReport(params: {
           .join('')
       : isAssessmentDay
         ? `<tr>
-            <td style="padding:8px 10px;font-size:13px;color:#1F3852">${esc(daySchedule?.type === 'mock' ? (daySchedule.mockScope || 'Full-syllabus Mock Exam') : 'Sunday Weekly Combined Practice Test')}</td>
-            <td style="padding:8px 10px;font-size:12px;color:#64748B;text-align:center">${daySchedule?.type === 'mock' ? '180 min' : 'Weekly test'}</td>
+            <td style="padding:8px 10px;font-size:13px;color:#1F3852">${esc(daySchedule?.type === 'mock' ? (daySchedule.mockScope || '80-Mark Subject Mock Exam') : 'Sunday Weekly Combined Test (Moderate–Hard)')}</td>
+            <td style="padding:8px 10px;font-size:12px;color:#64748B;text-align:center">${daySchedule?.type === 'mock' ? '180 min · 80m' : '60 min'}</td>
             <td style="padding:8px 10px;font-size:12px;font-weight:600;color:${assessmentDoneToday ? '#15803D' : isPreview ? '#475569' : '#B91C1C'};text-align:right">${assessmentDoneToday ? 'Done' : isPreview ? 'Pending' : 'Not Done'}</td>
           </tr>`
         : `<tr><td colspan="3" style="padding:10px;font-size:13px;color:#64748B">${esc(scheduleTaskDetail)} on ${esc(readableDate)}.</td></tr>`
@@ -387,10 +387,22 @@ export async function buildAndSendDailyParentReport(params: {
       const scoreText = typeof p.score === 'number' ? ` · Quiz: ${Math.round(p.score)}%` : ''
       return `<li style="margin:4px 0;font-size:13px;color:#334155">${esc(chap)}${esc(title)} (${p.status === 'completed' ? 'Completed' : 'In progress'}${scoreText})</li>`
     }),
-    ...exams.map(
-      (ex: any) =>
-        `<li style="margin:4px 0;font-size:13px;color:#334155">${esc(ex.exam_title)} (${ex.mode === 'exam' ? 'Mock Exam' : 'Practice Paper'}${typeof ex.score_percent === 'number' ? ` · ${ex.score_percent}%` : ''})</li>`
-    ),
+    ...exams.map((ex: any) => {
+      const p = ex?.answers?.__proctoring_telemetry
+      const flags = p
+        ? (Number(p.tabSwitches || 0) +
+            Number(p.focusLosses || 0) +
+            Number(p.fullscreenExits || 0) +
+            Number(p.extensionDetections || 0) +
+            Number(p.clipboardAttempts || 0))
+        : 0
+      const proctorLabel = p
+        ? flags === 0
+          ? ' · Clean proctored session'
+          : ` · Integrity: ${flags} alert${flags === 1 ? '' : 's'} (tabs: ${p.tabSwitches || 0}, focus-out: ${p.focusLosses || 0}, fullscreen exits: ${p.fullscreenExits || 0}, ext: ${p.extensionDetections || 0})`
+        : ''
+      return `<li style="margin:4px 0;font-size:13px;color:#334155">${esc(ex.exam_title)} (${ex.mode === 'exam' ? 'Mock Exam' : 'Practice Paper'}${typeof ex.score_percent === 'number' ? ` · ${ex.score_percent}%` : ''}${esc(proctorLabel)})</li>`
+    }),
   ]
 
   const focusEventsHtml =

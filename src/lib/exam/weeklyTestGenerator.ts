@@ -14,6 +14,11 @@ import {
 } from '@/lib/schedule/crashCourseSchedule'
 import type { ExamPaperData, ExamPaperQuestion } from '@/app/dashboard/[id]/exam/[examKey]/ExamPaperClient'
 import { buildCbseWeeklyExamFormatPrompt, type CbseFormatSpec } from '@/lib/exam/cbseWeeklyFormat'
+import {
+  formatAnaxlyPracticePoolForPrompt,
+  getOrCreateSamplePaperPdfContexts,
+  loadAnaxlyPracticeSetPool,
+} from '@/lib/exam/samplePaperAndPracticeLoader'
 
 export { buildCbseWeeklyExamFormatPrompt, type CbseFormatSpec }
 
@@ -185,16 +190,28 @@ function normalizePaper(
   }
 }
 
-const inFlightWeeklyGen = new Map<string, Promise<WeeklyCrashTestRecord | null>>()
+const gWeekly = globalThis as typeof globalThis & {
+  __anaxlyInFlightWeeklyGen?: Map<string, Promise<WeeklyCrashTestRecord | null>>
+}
+const inFlightWeeklyGen = (gWeekly.__anaxlyInFlightWeeklyGen ??= new Map<string, Promise<WeeklyCrashTestRecord | null>>())
 
 export async function ensureWeeklyTestPaper(params: {
   classLevel: string
   stream?: string | null
   dayNumber: number
+  enrolledSubjects?: string[] | null
 }): Promise<WeeklyCrashTestRecord | null> {
   const cohortStream = normalizeCohortStream(params.classLevel, params.stream)
-  const scheduleInfo = getWeekChaptersForTestDay(params.classLevel, cohortStream, params.dayNumber)
+  const scheduleInfo = getWeekChaptersForTestDay(
+    params.classLevel,
+    cohortStream,
+    params.dayNumber,
+    params.enrolledSubjects
+  )
   if (!scheduleInfo) return null
+
+  const running = inFlightWeeklyGen.get(scheduleInfo.examKey)
+  if (running) return running
 
   const admin = createAdminClient()
   const { data: existing } = await admin
@@ -207,8 +224,36 @@ export async function ensureWeeklyTestPaper(params: {
     return existing as WeeklyCrashTestRecord
   }
 
-  const running = inFlightWeeklyGen.get(scheduleInfo.examKey)
-  if (running) return running
+  // If another request/worker recently claimed generation (< 3.5 min ago), wait briefly for DB completion
+  if (existing?.status === 'generating' && existing?.updated_at) {
+    const ageMs = Date.now() - new Date(existing.updated_at).getTime()
+    if (Number.isFinite(ageMs) && ageMs >= 0 && ageMs < 210_000) {
+      const deadline = Date.now() + 36_000
+      while (Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 2000))
+        const { data: latest } = await admin
+          .from('weekly_crash_tests')
+          .select('*')
+          .eq('exam_key', scheduleInfo.examKey)
+          .maybeSingle()
+        if (latest?.status === 'ready' && Array.isArray(latest?.paper_payload?.sections) && latest.paper_payload.sections.length > 0) {
+          return latest as WeeklyCrashTestRecord
+        }
+        if (latest?.status === 'failed') break
+      }
+      const { data: afterWait } = await admin
+        .from('weekly_crash_tests')
+        .select('*')
+        .eq('exam_key', scheduleInfo.examKey)
+        .maybeSingle()
+      if (afterWait?.status === 'ready' && Array.isArray(afterWait?.paper_payload?.sections) && afterWait.paper_payload.sections.length > 0) {
+        return afterWait as WeeklyCrashTestRecord
+      }
+      if (afterWait?.status === 'generating') {
+        return null
+      }
+    }
+  }
 
   const task = (async (): Promise<WeeklyCrashTestRecord | null> => {
     try {
@@ -239,9 +284,63 @@ export async function ensureWeeklyTestPaper(params: {
         }
       }
 
+      const formatSpec = buildCbseWeeklyExamFormatPrompt({
+        classLevel: scheduleInfo.classLevel,
+        stream: cohortStream,
+        weekNumber: scheduleInfo.weekNumber,
+        isFinalMock: scheduleInfo.isFinalMock,
+        isSubjectMock: scheduleInfo.isSubjectMock,
+        targetSubject: scheduleInfo.targetSubject,
+        chapters: chaptersToCover,
+      })
+
+      // Claim generation lock in DB BEFORE uploading PDFs so concurrent navigations/prefetches wait instead of duplicating
+      await admin.from('weekly_crash_tests').upsert(
+        {
+          exam_key: scheduleInfo.examKey,
+          class_level: scheduleInfo.classLevel,
+          stream: cohortStream,
+          day_number: scheduleInfo.dayNumber,
+          week_number: scheduleInfo.weekNumber,
+          scheduled_date: scheduleInfo.scheduledDate,
+          title: scheduleInfo.isSubjectMock
+            ? `${scheduleInfo.classLevel} ${scheduleInfo.targetSubject || scheduleInfo.subjects[0]} — 80-Mark Full Mock Exam`
+            : `${scheduleInfo.classLevel} Sunday Combined Test — Week ${scheduleInfo.weekNumber}`,
+          subjects: scheduleInfo.subjects,
+          chapters: chaptersToCover,
+          pdf_filenames: [],
+          total_questions: formatSpec.questionCount,
+          total_marks: formatSpec.totalMarks,
+          duration_minutes: formatSpec.durationMinutes,
+          paper_payload: { sections: [] },
+          status: 'generating',
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'exam_key' }
+      )
+
       const ai = new GoogleGenAI({ apiKey })
 
-      // Gather NCERT chapter PDFs for every chapter taught during the week (bounded concurrency of 3)
+      // Gather Official Sample Paper PDF(s), Anaxly Practice Set Pool, and NCERT chapter PDFs in parallel
+      const [samplePdfContexts, anaxlyPracticePool] = await Promise.all([
+        getOrCreateSamplePaperPdfContexts({
+          ai,
+          classLevel: scheduleInfo.classLevel,
+          subjects: scheduleInfo.subjects,
+        }),
+        loadAnaxlyPracticeSetPool({
+          classLevel: scheduleInfo.classLevel,
+          chapters: chaptersToCover,
+          maxItems: scheduleInfo.isSubjectMock ? 34 : 26,
+        }),
+      ])
+
+      const samplePdfParts = samplePdfContexts.map((sp) =>
+        createPartFromUri(sp.fileUri, 'application/pdf')
+      )
+      const practicePoolBlock = formatAnaxlyPracticePoolForPrompt(anaxlyPracticePool)
+
+      // Gather NCERT chapter PDFs via Files API (skip redundant single-PDF explicit caches since multiple PDFs attach directly)
       const pdfParts: any[] = []
       const pdfFilenames: string[] = []
       const chaptersForPdf = chaptersToCover.slice(0, 8)
@@ -257,6 +356,7 @@ export async function ensureWeeklyTestPaper(params: {
                 chapterTitle: ch.chapterLabel,
                 chapterOrderIndex: ch.chapterNumber,
               },
+              skipExplicitCache: true,
             })
           )
         )
@@ -268,63 +368,61 @@ export async function ensureWeeklyTestPaper(params: {
         }
       }
 
-      const formatSpec = buildCbseWeeklyExamFormatPrompt({
-        classLevel: scheduleInfo.classLevel,
-        stream: cohortStream,
-        weekNumber: scheduleInfo.weekNumber,
-        isFinalMock: scheduleInfo.isFinalMock,
-        chapters: chaptersToCover,
-      })
+      const samplePdfDirective =
+        samplePdfContexts.length > 0
+          ? `ATTACHED OFFICIAL SAMPLE PAPER PDF(s) (${samplePdfContexts.map((s) => s.filename).join(', ')}):
+Inspect the attached Official Sample Paper PDF(s) FIRST and MIRROR their EXACT section layout, question craft (conceptual MCQs, Assertion-Reason traps, observation/data tables, peer-debate case studies, multi-step proofs/numericals), mark depth, and MODERATE-TO-HARD standard.`
+          : `Follow exact Official CBSE 2026-27 Board Sample Paper rigor (Moderate-to-Hard competency, data tables, Assertion-Reason traps, multi-step numericals/proofs).`
 
-      await admin.from('weekly_crash_tests').upsert(
-        {
-          exam_key: scheduleInfo.examKey,
-          class_level: scheduleInfo.classLevel,
-          stream: cohortStream,
-          day_number: scheduleInfo.dayNumber,
-          week_number: scheduleInfo.weekNumber,
-          scheduled_date: scheduleInfo.scheduledDate,
-          title: scheduleInfo.isFinalMock
-            ? `${scheduleInfo.classLevel} Final Weekly Mock Test (Week ${scheduleInfo.weekNumber})`
-            : `${scheduleInfo.classLevel} Weekly Combined Test — Week ${scheduleInfo.weekNumber}`,
-          subjects: scheduleInfo.subjects,
-          chapters: chaptersToCover,
-          pdf_filenames: pdfFilenames,
-          total_questions: formatSpec.questionCount,
-          total_marks: formatSpec.totalMarks,
-          duration_minutes: formatSpec.durationMinutes,
-          paper_payload: { sections: [] },
-          status: 'generating',
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: 'exam_key' }
-      )
+      const prompt = scheduleInfo.isSubjectMock
+        ? `You are a CBSE Board Paper Setter for ${scheduleInfo.classLevel} ${scheduleInfo.targetSubject || scheduleInfo.subjects[0]} (${cohortStream.toUpperCase()}).
+Using the attached Official Sample Paper PDF(s) + ALL ${pdfParts.length} attached NCERT chapter PDF(s), create ONE complete 3-hour, 80-mark full-syllabus board mock examination paper for ${scheduleInfo.targetSubject || scheduleInfo.subjects[0]}.
 
-      const prompt = `You are a CBSE Board Paper Setter for ${scheduleInfo.classLevel} (${cohortStream.toUpperCase()}).
-Using ALL ${pdfParts.length} attached NCERT chapter PDF(s) covered this week, create ONE combined Week ${scheduleInfo.weekNumber} examination paper.
+${samplePdfDirective}
 
 ${formatSpec.blueprintText}
 
+${practicePoolBlock}
+
+STRICT QUALITY & OUTPUT RULES:
+1. Every question MUST be grounded strictly in NCERT Class 9–12 curriculum for ${scheduleInfo.targetSubject || scheduleInfo.subjects[0]} (zero JEE/NEET/college out-of-syllabus questions).
+2. Difficulty MUST be MODERATE TO HARD matching the attached Sample Paper PDF: prioritize ANAXLY PRACTICE SET questions above so MOST (>=60–70%) items come from or directly adapt Anaxly's practice sets into full Sample-Paper board rigor.
+3. For MCQ and assertion_reason questions, provide exactly 4 distinct plausible options in "options". For assertion_reason, include both Assertion (A) and Reason (R) cleanly in "prompt".
+4. Every constructed/numerical question MUST include a concise step-by-step "solution" (Given -> Formula -> Key Steps -> Final Answer) AND compact CBSE "markingScheme" (2-3 steps summing to "marks") to keep JSON crisp.
+5. Use pure Unicode math and chemistry ONLY (x², x³, √, θ, Δ, π, →, ⇌, ×, ÷, ≤, ≥, ≠, ±, °, H₂O, CO₂, ₹). NEVER output raw *, **, ^, or $ LaTeX fences.
+6. Total question count MUST be ${formatSpec.questionCount} and total marks across all questions MUST sum strictly to 80.`
+        : `You are a CBSE Board Paper Setter for ${scheduleInfo.classLevel} (${cohortStream.toUpperCase()}).
+Using the attached Official Sample Paper PDF(s) + ALL ${pdfParts.length} attached NCERT chapter PDF(s) covered this week, create ONE combined Week ${scheduleInfo.weekNumber} 1-hour examination paper.
+
+${samplePdfDirective}
+
+${formatSpec.blueprintText}
+
+${practicePoolBlock}
+
 STRICT QUALITY & OUTPUT RULES:
 1. Every question MUST be grounded strictly in the attached NCERT chapters taught this week (Classes 9–12 CBSE scope only — zero JEE/NEET/CUET college questions).
-2. Mix questions across EVERY chapter and subject listed above so the student revises the entire week in one unified test.
-3. For MCQ and assertion_reason questions, provide exactly 4 distinct plausible options in "options". For assertion_reason, include both Assertion (A) and Reason (R) cleanly in "prompt".
-4. Every constructed/numerical question MUST include a complete step-by-step "solution" AND CBSE step-wise "markingScheme" breakdown adding up to "marks".
-5. Use pure Unicode math and chemistry ONLY (x², x³, √, θ, Δ, π, →, ⇌, ×, ÷, ≤, ≥, ≠, ±, °, H₂O, CO₂, ₹). NEVER output raw *, **, ^, or $ LaTeX fences.
-6. Total question count MUST be ${formatSpec.questionCount} (strictly between 20 and 30 questions).`
+2. Difficulty MUST be MODERATE TO HARD matching the attached Sample Paper PDF: prioritize ANAXLY PRACTICE SET questions above so MOST (>=60–70%) items come from or directly adapt Anaxly's practice sets into Sample-Paper board rigor.
+3. Mix questions across EVERY chapter and subject listed above so the student revises the entire week in one unified 60-minute test.
+4. For MCQ and assertion_reason questions, provide exactly 4 distinct plausible options in "options". For assertion_reason, include both Assertion (A) and Reason (R) cleanly in "prompt".
+5. Every constructed/numerical question MUST include a concise step-by-step "solution" AND compact 2-3 step CBSE "markingScheme" summing to "marks" to keep output tokens lean.
+6. Use pure Unicode math and chemistry ONLY (x², x³, √, θ, Δ, π, →, ⇌, ×, ÷, ≤, ≥, ≠, ±, °, H₂O, CO₂, ₹). NEVER output raw *, **, ^, or $ LaTeX fences.
+7. Total question count MUST be ${formatSpec.questionCount}.`
 
-      const contents = pdfParts.length > 0 ? [...pdfParts, prompt] : prompt
+      const allPdfParts = [...samplePdfParts, ...pdfParts]
+      const contents = allPdfParts.length > 0 ? [...allPdfParts, prompt] : prompt
 
       const genRes = await resilientGenerateContent(ai, {
         contents,
         preferredModels: ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'],
         maxRounds: 2,
-        timeoutMs: 140000,
+        timeoutMs: scheduleInfo.isSubjectMock ? 180000 : 140000,
         label: `WeeklyTestGen(${scheduleInfo.examKey})`,
         config: {
           responseMimeType: 'application/json',
           responseSchema: WEEKLY_TEST_RESPONSE_SCHEMA,
           temperature: 0.3,
+          ...(scheduleInfo.isSubjectMock ? { maxOutputTokens: 16384 } : {}),
         },
       })
 

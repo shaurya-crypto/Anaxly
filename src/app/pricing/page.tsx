@@ -1,5 +1,7 @@
 import React from 'react'
+import { cookies } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
+import { getFastServerUser } from '@/lib/auth/serverAuth'
 import { getCachedUserProfile } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { SiteShell } from '@/site/SiteShell'
@@ -12,10 +14,22 @@ export const dynamic = 'force-dynamic'
 export const metadata = metaFor('/pricing')
 
 export default async function PricingPage() {
+  const cookieStore = await cookies()
+  const hasAuthCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') || c.name.includes('-auth-token'))
+
+  if (!hasAuthCookie) {
+    return (
+      <SiteShell>
+        <JsonLd path="/pricing" />
+        <PricingPageClient />
+      </SiteShell>
+    )
+  }
+
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getFastServerUser(supabase)
 
   if (!user) {
     return (

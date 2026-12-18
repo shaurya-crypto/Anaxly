@@ -454,7 +454,7 @@ function LoginForm() {
 
         {/* Central Content Box */}
         <div className="mx-auto my-auto w-full max-w-[390px] py-8">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {step === 'email' && (
               <motion.div
                 key="email-step"

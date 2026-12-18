@@ -386,7 +386,7 @@ const RAW_CLASS_9_DAYS: CrashCourseDaySpec[] = [
   {
     dayNumber: 41,
     date: '2027-01-24',
-    type: 'mock',
+    type: 'sunday_practice',
     mockScope: 'Maths 11, 12, 13 | Science 10, 11, 12',
     sessions: [],
   },
@@ -896,7 +896,120 @@ function filterScienceDaysByStream(
   })
 }
 
-export function getCrashCourseDays(classLevel?: string | null, stream?: string | null): CrashCourseDaySpec[] {
+export function resolveEnrolledSubjectList(
+  classLevel?: string | null,
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
+): string[] {
+  const norm = (classLevel || '').toLowerCase()
+  const streamId = normalizeStreamId(stream)
+  let defaultSubjects: string[]
+  if (!isSeniorSecondaryClass(classLevel)) {
+    defaultSubjects = ['Maths', 'Science']
+  } else if (streamId === 'commerce_no_maths') {
+    defaultSubjects = ['Accountancy', 'Business Studies', 'Economics']
+  } else if (streamId === 'commerce_maths') {
+    defaultSubjects = ['Accountancy', 'Business Studies', 'Economics', 'Maths']
+  } else if (streamId === 'pcb') {
+    defaultSubjects = ['Physics', 'Chemistry', 'Biology']
+  } else if (streamId === 'pcm') {
+    defaultSubjects = ['Physics', 'Chemistry', 'Maths']
+  } else {
+    defaultSubjects = norm.includes('11') || norm.includes('12')
+      ? ['Physics', 'Chemistry', 'Maths']
+      : ['Maths', 'Science']
+  }
+
+  const rawEnrolled = Array.isArray(enrolledSubjects)
+    ? enrolledSubjects.map((s) => String(s || '').trim()).filter(Boolean)
+    : []
+  if (rawEnrolled.length === 0) return defaultSubjects
+
+  // Map canonical enrolled names in deterministic board order, plus any extra enrolled subjects
+  const canonicalEnrolledMap = new Map<string, string>()
+  for (const s of rawEnrolled) {
+    const k = canonicalScheduleSubject(s)
+    if (k && !canonicalEnrolledMap.has(k)) {
+      canonicalEnrolledMap.set(k, s)
+    }
+  }
+  const matchedDefaults = defaultSubjects.filter((s) => canonicalEnrolledMap.has(canonicalScheduleSubject(s)))
+  if (matchedDefaults.length > 0) {
+    // Keep any extra enrolled subjects not already in defaultSubjects
+    const seenKeys = new Set(matchedDefaults.map(canonicalScheduleSubject))
+    const extras: string[] = []
+    for (const [k, raw] of canonicalEnrolledMap.entries()) {
+      if (!seenKeys.has(k) && doesSubjectMatchStream(raw, streamId, classLevel)) {
+        seenKeys.add(k)
+        extras.push(raw)
+      }
+    }
+    return [...matchedDefaults, ...extras]
+  }
+  return Array.from(canonicalEnrolledMap.values())
+}
+
+function addIsoDays(isoDate: string, deltaDays: number): string {
+  const dt = new Date(`${isoDate}T00:00:00Z`)
+  dt.setUTCDate(dt.getUTCDate() + deltaDays)
+  return dt.toISOString().slice(0, 10)
+}
+
+function subjectSlug(subj: string): string {
+  return canonicalScheduleSubject(subj).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'subject'
+}
+
+export function buildSubjectMockExamKey(
+  classLevel?: string | null,
+  stream?: string | null,
+  subject?: string | null
+): string {
+  const clsNorm = (classLevel || 'Class 9').toLowerCase()
+  const classTag = clsNorm.includes('12')
+    ? 'c12'
+    : clsNorm.includes('11')
+      ? 'c11'
+      : clsNorm.includes('10')
+        ? 'c10'
+        : 'c9'
+  const cohortStream = normalizeCohortStream(classLevel, stream)
+  return `cc-${classTag}-${cohortStream}-mock-${subjectSlug(subject || 'general')}`
+}
+
+function buildSubjectMockDays(
+  baseDays: CrashCourseDaySpec[],
+  classLevel?: string | null,
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
+): CrashCourseDaySpec[] {
+  const subjects = resolveEnrolledSubjectList(classLevel, stream, enrolledSubjects)
+  const lastBaseDate = baseDays[baseDays.length - 1]?.date || '2027-01-29'
+  let offset = 1
+  const out: CrashCourseDaySpec[] = []
+  for (let i = 0; i < subjects.length; i++) {
+    const subj = subjects[i]
+    let dt = addIsoDays(lastBaseDate, offset)
+    while (HOLIDAY_BY_DATE.has(dt)) {
+      offset++
+      dt = addIsoDays(lastBaseDate, offset)
+    }
+    offset++
+    out.push({
+      dayNumber: baseDays.length + i + 1,
+      date: dt,
+      type: 'mock',
+      mockScope: `${subj} (Full Syllabus · 80 Marks)`,
+      sessions: [cs(subj, `${subj} Complete Syllabus`, 'Full 80-Mark 3-Hour Mock')],
+    })
+  }
+  return out
+}
+
+export function getCrashCourseDays(
+  classLevel?: string | null,
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
+): CrashCourseDaySpec[] {
   const norm = (classLevel || '').toLowerCase()
   const baseDays = norm.includes('12')
     ? CLASS_12_CRASH_COURSE_DAYS
@@ -906,22 +1019,33 @@ export function getCrashCourseDays(classLevel?: string | null, stream?: string |
         ? CLASS_10_CRASH_COURSE_DAYS
         : CLASS_9_CRASH_COURSE_DAYS
 
-  if (!isSeniorSecondaryClass(classLevel)) return baseDays
-  const streamId = normalizeStreamId(stream)
-  if (!streamId) return baseDays
+  let syllabusDays = baseDays
+  if (isSeniorSecondaryClass(classLevel)) {
+    const streamId = normalizeStreamId(stream)
+    if (streamId) {
+      const isClass12 = norm.includes('12')
+      if (streamId === 'commerce_maths') {
+        syllabusDays = isClass12 ? CLASS_12_COMMERCE_MATHS_DAYS : CLASS_11_COMMERCE_MATHS_DAYS
+      } else if (streamId === 'commerce_no_maths') {
+        syllabusDays = isClass12 ? CLASS_12_COMMERCE_NO_MATHS_DAYS : CLASS_11_COMMERCE_NO_MATHS_DAYS
+      } else {
+        syllabusDays = filterScienceDaysByStream(baseDays, streamId, classLevel)
+      }
+    }
+  }
 
-  const isClass12 = norm.includes('12')
-  if (streamId === 'commerce_maths') return isClass12 ? CLASS_12_COMMERCE_MATHS_DAYS : CLASS_11_COMMERCE_MATHS_DAYS
-  if (streamId === 'commerce_no_maths') return isClass12 ? CLASS_12_COMMERCE_NO_MATHS_DAYS : CLASS_11_COMMERCE_NO_MATHS_DAYS
-  return filterScienceDaysByStream(baseDays, streamId, classLevel)
+  // Append 1 dedicated 3-hour 80-mark Mock Exam day per enrolled subject (strictly 1 per day)
+  const mockDays = buildSubjectMockDays(syllabusDays, classLevel, stream, enrolledSubjects)
+  return [...syllabusDays, ...mockDays]
 }
 
 export function getCrashCourseDayByDate(
   dateIso: string,
   classLevel?: string | null,
-  stream?: string | null
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
 ): CrashCourseDaySpec | null {
-  return getCrashCourseDays(classLevel, stream).find((d) => d.date === dateIso) || null
+  return getCrashCourseDays(classLevel, stream, enrolledSubjects).find((d) => d.date === dateIso) || null
 }
 
 function normalizeWords(s: string): string[] {
@@ -1058,29 +1182,55 @@ export interface WeekTestScheduleInfo {
   weekNumber: number
   scheduledDate: string
   isFinalMock: boolean
+  isSubjectMock: boolean
+  targetSubject: string | null
   subjects: string[]
   chapters: WeekTestChapterSpec[]
 }
 
 export function getScheduledWeeklyTestDays(
   classLevel?: string | null,
-  stream?: string | null
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
 ): CrashCourseDaySpec[] {
-  return getCrashCourseDays(classLevel, stream).filter(
+  return getCrashCourseDays(classLevel, stream, enrolledSubjects).filter(
     (d) => d.type === 'sunday_practice' || d.type === 'mock'
   )
 }
 
+export function findCrashTestDayByExamKey(
+  examKey: string,
+  classLevel?: string | null,
+  stream?: string | null,
+  enrolledSubjects?: string[] | null
+): CrashCourseDaySpec | null {
+  const testDays = getScheduledWeeklyTestDays(classLevel, stream, enrolledSubjects)
+  for (const d of testDays) {
+    const key =
+      d.type === 'mock'
+        ? buildSubjectMockExamKey(classLevel, stream, d.sessions[0]?.subject)
+        : buildWeeklyTestExamKey(classLevel, stream, d.dayNumber)
+    if (key === examKey) return d
+  }
+  const dayMatch = examKey.match(/-d(\d{2})-/i)
+  if (dayMatch) {
+    const dayNum = Number(dayMatch[1])
+    return testDays.find((d) => d.dayNumber === dayNum) || null
+  }
+  return null
+}
+
 /**
- * Collects all distinct chapters taught strictly during the week leading up to a Sunday
- * Weekly Combined Test (or Final Mock), so the test mixes every chapter covered that week.
+ * Collects chapters either for a Sunday 1-hour Weekly Combined Test (week's chapters across subjects)
+ * OR for a dedicated 3-hour 80-mark Subject Mock Exam (full syllabus of that enrolled subject).
  */
 export function getWeekChaptersForTestDay(
   classLevel?: string | null,
   stream?: string | null,
-  testDayNumber?: number
+  testDayNumber?: number,
+  enrolledSubjects?: string[] | null
 ): WeekTestScheduleInfo | null {
-  const days = getCrashCourseDays(classLevel, stream)
+  const days = getCrashCourseDays(classLevel, stream, enrolledSubjects)
   const testDays = days.filter((d) => d.type === 'sunday_practice' || d.type === 'mock')
   const targetIdx =
     testDayNumber != null
@@ -1090,7 +1240,52 @@ export function getWeekChaptersForTestDay(
   const targetDay = testDays[resolvedIdx]
   if (!targetDay) return null
 
-  const prevTestDayNumber = resolvedIdx > 0 ? testDays[resolvedIdx - 1].dayNumber : 0
+  const cohortStream = normalizeCohortStream(classLevel, stream)
+
+  // Dedicated 3-hour 80-mark Subject Mock Exam (1 per enrolled subject, 1 per day)
+  if (targetDay.type === 'mock') {
+    const targetSubject = targetDay.sessions[0]?.subject || 'Mathematics'
+    const targetCanon = canonicalScheduleSubject(targetSubject)
+    const seen = new Set<string>()
+    const chapters: WeekTestChapterSpec[] = []
+
+    for (const d of days) {
+      if (d.type !== 'class') continue
+      for (const s of d.sessions) {
+        if (canonicalScheduleSubject(s.subject) !== targetCanon) continue
+        const key = `${s.subject}::${s.chapterLabel}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        const chMatch = s.chapterLabel.match(/ch\.?\s*(\d+)/i)
+        chapters.push({
+          subject: s.subject,
+          chapterLabel: s.chapterLabel,
+          chapterNumber: chMatch ? parseInt(chMatch[1], 10) : chapters.length + 1,
+        })
+      }
+    }
+
+    return {
+      examKey: buildSubjectMockExamKey(classLevel, stream, targetSubject),
+      classLevel: classLevel?.trim() || 'Class 9',
+      stream: cohortStream,
+      dayNumber: targetDay.dayNumber,
+      weekNumber: resolvedIdx + 1,
+      scheduledDate: targetDay.date,
+      isFinalMock: true,
+      isSubjectMock: true,
+      targetSubject,
+      subjects: [targetSubject],
+      chapters,
+    }
+  }
+
+  // Sunday 1-hour Combined Weekly Test (chapters taught during that week)
+  const prevSundayIdx = days
+    .slice(0, days.indexOf(targetDay))
+    .reverse()
+    .find((d) => d.type === 'sunday_practice')
+  const prevTestDayNumber = prevSundayIdx ? prevSundayIdx.dayNumber : 0
   const weekClassDays = days.filter(
     (d) => d.type === 'class' && d.dayNumber > prevTestDayNumber && d.dayNumber < targetDay.dayNumber
   )
@@ -1114,7 +1309,6 @@ export function getWeekChaptersForTestDay(
     }
   }
 
-  const cohortStream = normalizeCohortStream(classLevel, stream)
   return {
     examKey: buildWeeklyTestExamKey(classLevel, stream, targetDay.dayNumber),
     classLevel: classLevel?.trim() || 'Class 9',
@@ -1122,7 +1316,9 @@ export function getWeekChaptersForTestDay(
     dayNumber: targetDay.dayNumber,
     weekNumber: resolvedIdx + 1,
     scheduledDate: targetDay.date,
-    isFinalMock: targetDay.type === 'mock',
+    isFinalMock: false,
+    isSubjectMock: false,
+    targetSubject: null,
     subjects: Array.from(subjectSet),
     chapters,
   }
@@ -1137,10 +1333,21 @@ const SESSION_CLASS_TIMES = ['16:00', '17:00', '18:00', '19:00']
 export function buildCrashCourseTasks(opts: {
   classLevel?: string | null
   stream?: string | null
+  enrolledSubjects?: string[] | null
   candidates?: ModuleCandidate[]
   existingTasks?: ScheduleTask[]
 }): ScheduleTask[] {
-  const days = getCrashCourseDays(opts.classLevel, opts.stream)
+  const inferredSubjects =
+    opts.enrolledSubjects && opts.enrolledSubjects.length > 0
+      ? opts.enrolledSubjects
+      : Array.from(
+          new Set(
+            (opts.candidates || [])
+              .map((c) => (c.category || c.subject || '').trim())
+              .filter(Boolean)
+          )
+        )
+  const days = getCrashCourseDays(opts.classLevel, opts.stream, inferredSubjects)
   const candidates = opts.candidates || []
   const doneById = new Map<string, boolean>()
   for (const t of opts.existingTasks || []) {
@@ -1170,20 +1377,29 @@ export function buildCrashCourseTasks(opts: {
     const isFutureDay = day.date > todayIso
 
     if (day.type === 'sunday_practice' || day.type === 'mock') {
-      const weekInfo = getWeekChaptersForTestDay(opts.classLevel, opts.stream, day.dayNumber)
+      const weekInfo = getWeekChaptersForTestDay(
+        opts.classLevel,
+        opts.stream,
+        day.dayNumber,
+        inferredSubjects
+      )
+      const isSubjectMock = day.type === 'mock'
+      const mockSubject = weekInfo?.targetSubject || day.sessions[0]?.subject || 'All Subjects'
       const weeklyId =
-        weekInfo?.examKey || buildWeeklyTestExamKey(opts.classLevel, opts.stream, day.dayNumber)
+        weekInfo?.examKey ||
+        (isSubjectMock
+          ? buildSubjectMockExamKey(opts.classLevel, opts.stream, mockSubject)
+          : buildWeeklyTestExamKey(opts.classLevel, opts.stream, day.dayNumber))
       const weekNum = weekInfo?.weekNumber || 1
       generated.push({
         id: weeklyId,
         date: day.date,
         start: '10:00',
-        durationMin: day.type === 'mock' ? 180 : 90,
-        title:
-          day.type === 'mock'
-            ? `Final Weekly Mock Test: ${day.mockScope}`
-            : `Weekly Combined Test (Week ${weekNum}): ${day.mockScope}`,
-        subject: 'All Subjects',
+        durationMin: isSubjectMock ? 180 : 60,
+        title: isSubjectMock
+          ? `3-Hr Board Mock Exam · ${mockSubject} (80 Marks)`
+          : `Sunday Weekly Test (Week ${weekNum}, Moderate–Hard): ${day.mockScope}`,
+        subject: isSubjectMock ? mockSubject : 'All Subjects',
         kind: 'mock',
         moduleId: null,
         done: isFutureDay ? false : (doneById.get(weeklyId) ?? false),
@@ -1219,11 +1435,17 @@ export function buildCrashCourseTasks(opts: {
 
 export function ensureCrashCourseInSchedule(
   state: ScheduleState,
-  opts: { classLevel?: string | null; stream?: string | null; candidates?: ModuleCandidate[] }
+  opts: {
+    classLevel?: string | null
+    stream?: string | null
+    enrolledSubjects?: string[] | null
+    candidates?: ModuleCandidate[]
+  }
 ): ScheduleState {
   const mergedTasks = buildCrashCourseTasks({
     classLevel: opts.classLevel,
     stream: opts.stream,
+    enrolledSubjects: opts.enrolledSubjects,
     candidates: opts.candidates,
     existingTasks: state.tasks,
   })
@@ -1234,7 +1456,7 @@ export function ensureCrashCourseInSchedule(
 }
 
 export const CRASH_COURSE_START_ISO = '2026-12-16'
-export const CRASH_COURSE_END_ISO = '2027-01-29'
+export const CRASH_COURSE_END_ISO = '2027-02-02'
 
 export function defaultCrashCourseSelectedDate(todayIso: string): string {
   if (todayIso < CRASH_COURSE_START_ISO) return CRASH_COURSE_START_ISO

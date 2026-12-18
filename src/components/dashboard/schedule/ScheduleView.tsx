@@ -70,6 +70,7 @@ export interface ScheduleViewProps {
   planExamDate?: string | null
   classLevel?: string | null
   stream?: string | null
+  enrolledSubjects?: string[] | null
   entitlement?: ProgramEntitlementSummary | null
 }
 
@@ -106,6 +107,7 @@ export function ScheduleView({
   planExamDate,
   classLevel = 'Class 9',
   stream = null,
+  enrolledSubjects = null,
   entitlement = null,
 }: ScheduleViewProps) {
   const today = todayIST()
@@ -115,7 +117,7 @@ export function ScheduleView({
 
   const [state, setState] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, planExamDate)
-    return ensureCrashCourseInSchedule(base, { classLevel, stream, candidates: chapters })
+    return ensureCrashCourseInSchedule(base, { classLevel, stream, enrolledSubjects, candidates: chapters })
   })
 
   const [syncStatus, setSyncStatus] = useState<ScheduleSyncStatus>(() => getScheduleSyncStatus(userId))
@@ -131,7 +133,10 @@ export function ScheduleView({
   const detailRef = useRef<HTMLElement | null>(null)
   const [calendarMode, setCalendarMode] = useState<'month' | 'list'>('month')
 
-  const crashDays = useMemo(() => getCrashCourseDays(classLevel, stream), [classLevel, stream])
+  const crashDays = useMemo(
+    () => getCrashCourseDays(classLevel, stream, enrolledSubjects),
+    [classLevel, stream, enrolledSubjects]
+  )
   const crashDayByDate = useMemo(() => {
     const m = new Map<string, (typeof crashDays)[number]>()
     for (const d of crashDays) m.set(d.date, d)
@@ -153,6 +158,7 @@ export function ScheduleView({
     const withCrashCourse = ensureCrashCourseInSchedule(reconciled, {
       classLevel,
       stream,
+      enrolledSubjects,
       candidates: chapters,
     })
     const completedSet = new Set(completedModuleIdsKey ? completedModuleIdsKey.split(',') : [])
@@ -167,14 +173,14 @@ export function ScheduleView({
     }
 
     const unsub = subscribeSchedule(userId, (next) => {
-      setState(ensureCrashCourseInSchedule(next, { classLevel, stream, candidates: chapters }))
+      setState(ensureCrashCourseInSchedule(next, { classLevel, stream, enrolledSubjects, candidates: chapters }))
     })
     const unsubSync = subscribeScheduleSyncStatus(userId, (status) => setSyncStatus(status))
     return () => {
       unsub()
       unsubSync()
     }
-  }, [userId, studyPlan, planExamDate, classLevel, stream, chapters, completedModuleIdsKey, today])
+  }, [userId, studyPlan, planExamDate, classLevel, stream, enrolledSubjects, chapters, completedModuleIdsKey, today])
 
   const commit = (next: ScheduleState) => {
     const saved = saveSchedule(userId, next)
@@ -596,9 +602,9 @@ export function ScheduleView({
                     ) : isMockDay && ccDay ? (
                       <div className="space-y-0.5">
                         <span className="hidden truncate rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium text-white sm:block">
-                          3-hr final mock
+                          3-hr 80m mock
                         </span>
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-white sm:hidden" title="3-hr final mock"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">quiz</span></span>
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-white sm:hidden" title="3-hr 80-mark mock"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">quiz</span></span>
                         <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
                           {ccDay.mockScope}
                         </span>
@@ -606,7 +612,7 @@ export function ScheduleView({
                     ) : isSundayPractice && ccDay ? (
                       <div className="space-y-0.5">
                         <span className="hidden truncate rounded-md border border-secondary/30 bg-secondary/10 px-1.5 py-0.5 text-[11px] font-medium text-secondary sm:block">
-                          Sunday practice
+                          Sunday test · 1h
                         </span>
                         <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-secondary/15 text-secondary sm:hidden" title="Sunday practice"><span aria-hidden="true" className="material-symbols-outlined text-[14px] leading-none">edit_note</span></span>
                         <span className="hidden truncate text-[10px] text-ink-secondary sm:block">
@@ -889,8 +895,8 @@ export function ScheduleView({
                   <div className={`space-y-3 ${crashClassTasks.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
                     <h3 className="text-base font-semibold text-ink-primary">
                       {selectedCrashDay?.type === 'mock'
-                        ? `Sunday weekly mock test & review (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`
-                        : `Weekly combined test (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`}
+                        ? `80-Mark Full Board Mock Exam (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`
+                        : `Sunday Weekly Test · 1 Hr (${crashQuestionAndMockTasks.filter((t) => t.done).length}/${crashQuestionAndMockTasks.length} done)`}
                     </h3>
                     <ol className="space-y-3">
                       {crashQuestionAndMockTasks.map((t) => {
@@ -949,7 +955,7 @@ export function ScheduleView({
 
                               <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
                                 {dayUnlock.unlocked ? (
-                                  <Link href={targetHref} className={btnGhost}>
+                                  <Link href={targetHref} prefetch={false} className={btnGhost}>
                                     <span>{isMock ? 'Open 3-hr test' : 'Solve set'}</span>
                                     <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
                                   </Link>

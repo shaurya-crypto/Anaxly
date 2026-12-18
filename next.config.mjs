@@ -27,6 +27,7 @@ const cspHeader = `
 `.replace(/\s{2,}/g, ' ').trim()
 
 const nextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   output: 'standalone',
   productionBrowserSourceMaps: false,
   reactStrictMode: false, // Prevents duplicate WebSocket handshakes during local development mount cycles

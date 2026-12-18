@@ -101,6 +101,10 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse
   }
 
+  const authCookiesPresent = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') || c.name.includes('-auth-token'))
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -122,42 +126,62 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-    let user = null
-  try {
-    const { data, error } = await supabase.auth.getUser()
-    if (error) {
-      if (
-        error.code === 'refresh_token_not_found' ||
-        error.status === 400 ||
-        error.message?.includes('Refresh Token Not Found')
-      ) {
-        // Clear invalid / expired auth cookies so browser immediately drops the dead session
-        const authCookies = request.cookies.getAll().filter(
-          (c) => c.name.startsWith('sb-') || c.name.includes('-auth-token')
-        )
-        authCookies.forEach((c) => {
-          request.cookies.delete(c.name)
-          supabaseResponse.cookies.delete(c.name)
-        })
+  let user: { id: string } | null = null
+  if (authCookiesPresent) {
+    // Fast path: verify JWT locally (<1 ms, zero Supabase HTTPS hop) unless token is expiring within 90 s
+    let verifiedLocally = false
+    try {
+      if (typeof supabase.auth.getClaims === 'function') {
+        const { data: claimsData, error: claimsErr } = await supabase.auth.getClaims()
+        const claims = claimsData?.claims as Record<string, any> | undefined
+        const expMs = typeof claims?.exp === 'number' ? claims.exp * 1000 : 0
+        if (!claimsErr && typeof claims?.sub === 'string' && claims.sub && expMs > Date.now() + 90_000) {
+          user = { id: claims.sub }
+          verifiedLocally = true
+        }
       }
-    } else {
-      user = data.user
+    } catch {
+      // Fall through cleanly to auth.getUser() for token refresh / validation
     }
-  } catch (err: any) {
-    if (
-      err?.code === 'refresh_token_not_found' ||
-      err?.status === 400 ||
-      err?.message?.includes('Refresh Token Not Found')
-    ) {
-      const authCookies = request.cookies.getAll().filter(
-        (c) => c.name.startsWith('sb-') || c.name.includes('-auth-token')
-      )
-      authCookies.forEach((c) => {
-        request.cookies.delete(c.name)
-        supabaseResponse.cookies.delete(c.name)
-      })
+
+    if (!verifiedLocally) {
+      try {
+        const { data, error } = await supabase.auth.getUser()
+        if (error) {
+          if (
+            error.code === 'refresh_token_not_found' ||
+            error.status === 400 ||
+            error.message?.includes('Refresh Token Not Found')
+          ) {
+            // Clear invalid / expired auth cookies so browser immediately drops the dead session
+            const authCookies = request.cookies.getAll().filter(
+              (c) => c.name.startsWith('sb-') || c.name.includes('-auth-token')
+            )
+            authCookies.forEach((c) => {
+              request.cookies.delete(c.name)
+              supabaseResponse.cookies.delete(c.name)
+            })
+          }
+        } else {
+          user = data.user
+        }
+      } catch (err: any) {
+        if (
+          err?.code === 'refresh_token_not_found' ||
+          err?.status === 400 ||
+          err?.message?.includes('Refresh Token Not Found')
+        ) {
+          const authCookies = request.cookies.getAll().filter(
+            (c) => c.name.startsWith('sb-') || c.name.includes('-auth-token')
+          )
+          authCookies.forEach((c) => {
+            request.cookies.delete(c.name)
+            supabaseResponse.cookies.delete(c.name)
+          })
+        }
+        user = null
+      }
     }
-    user = null
   }
 
   // 4. Bypass Server Actions from navigation redirects.

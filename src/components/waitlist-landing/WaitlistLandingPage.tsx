@@ -169,16 +169,30 @@ export function WaitlistLandingPage() {
     if (!el) return
     el.muted = true
     let visible = false
+    let sourceAttached = false
+    const attachSource = () => {
+      if (sourceAttached) return
+      sourceAttached = true
+      if (!el.getAttribute('src')) {
+        el.src = cdnAssetUrl('/demo.mp4')
+        el.load()
+      }
+    }
     const sync = () => {
-      if (visible && !document.hidden) el.play().catch(() => {})
-      else el.pause()
+      if (visible && !document.hidden) {
+        attachSource()
+        el.play().catch(() => {})
+      } else {
+        el.pause()
+      }
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (entry.isIntersecting) attachSource()
         visible = entry.isIntersecting && entry.intersectionRatio >= 0.5
         sync()
       },
-      { threshold: [0, 0.5] },
+      { rootMargin: '320px 0px', threshold: [0, 0.5] },
     )
     observer.observe(el)
     document.addEventListener('visibilitychange', sync)
@@ -349,7 +363,6 @@ export function WaitlistLandingPage() {
           <div ref={videoFrameRef} className="wl-video-frame">
             <video
               ref={video}
-              src={cdnAssetUrl('/demo.mp4')}
               poster={cdnAssetUrl('/demo-poster.jpg')}
               muted={videoMuted}
               onPlaying={() => setVideoStarted(true)}
@@ -357,7 +370,8 @@ export function WaitlistLandingPage() {
               playsInline
               disablePictureInPicture
               controlsList="nodownload nofullscreen noremoteplayback"
-              preload="metadata"
+              preload="none"
+              {...({ loading: 'lazy' } as Record<string, string>)}
               width={1280}
               height={720}
               aria-label="Anaxly classroom walkthrough"

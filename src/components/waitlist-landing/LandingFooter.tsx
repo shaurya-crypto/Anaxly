@@ -103,6 +103,27 @@ export function LandingFooter() {
           ANAXLY
         </div>
       </div>
+      <script
+        type="speculationrules"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            prefetch: [
+              {
+                where: {
+                  and: [
+                    { href_matches: '/*' },
+                    { not: { href_matches: '/api/*' } },
+                    { not: { href_matches: '/auth/*' } },
+                    { not: { href_matches: '/dashboard/*' } },
+                    { not: { href_matches: '/logout' } },
+                  ],
+                },
+                eagerness: 'moderate',
+              },
+            ],
+          }),
+        }}
+      />
     </footer>
   )
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import { createClient } from "@/utils/supabase/server";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { StitchDashboardView, DashboardViewId } from "@/components/dashboard/StitchDashboardView";
 import {
@@ -171,7 +172,6 @@ export async function DashboardRoute({
     streakUpdated = true;
   }
 
-  let streakWrite: PromiseLike<unknown> = Promise.resolve();
   if (streakUpdated) {
     profile = {
       ...profile,
@@ -179,14 +179,19 @@ export async function DashboardRoute({
       last_active_date: todayStr,
     };
     profileCacheStore.set(`profile_${user.id}`, profile);
-    streakWrite = supabase
-      .from("profiles")
-      .update({
-        current_streak: currentStreak,
-        last_active_date: todayStr,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", user.id);
+    const userId = user.id;
+    after(async () => {
+      try {
+        await supabase
+          .from("profiles")
+          .update({
+            current_streak: currentStreak,
+            last_active_date: todayStr,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", userId);
+      } catch {}
+    });
   }
 
   // 3. Resolve curriculums (already fetched in Batch 1 if scope hint was warm)
@@ -223,31 +228,28 @@ export async function DashboardRoute({
     targetCurriculumIds.length > 0 &&
     targetCurriculumIds.every((id) => hintSet!.has(id));
 
-  const [allModules] = await Promise.all([
-    modulesAlreadyPrewarmed
-      ? Promise.resolve(prewarmedModules!)
-      : targetCurriculumIds.length > 0
-      ? getCachedCurriculumModules(supabase, targetCurriculumIds)
-      : curriculumModulesCacheStore.getOrSet(
-          `fallback_mods_${profile?.class_level || "all"}`,
-          async () => {
-            let fallbackModulesQuery = supabase
-              .from("syllabus_modules")
-              .select(
-                "id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes"
-              )
-              .order("order_index", { ascending: true });
-            if (profile?.class_level) {
-              fallbackModulesQuery = fallbackModulesQuery.or(
-                `class_level.eq.${profile.class_level},class_level.is.null`
-              );
-            }
-            const { data: modulesData } = await fallbackModulesQuery;
-            return modulesData || [];
+  const allModules = modulesAlreadyPrewarmed
+    ? prewarmedModules!
+    : targetCurriculumIds.length > 0
+    ? await getCachedCurriculumModules(supabase, targetCurriculumIds)
+    : await curriculumModulesCacheStore.getOrSet(
+        `fallback_mods_${profile?.class_level || "all"}`,
+        async () => {
+          let fallbackModulesQuery = supabase
+            .from("syllabus_modules")
+            .select(
+              "id, curriculum_id, order_index, title, description, estimated_minutes, key_concepts, success_criteria, class_level, board, subtopics, chapter_notes"
+            )
+            .order("order_index", { ascending: true });
+          if (profile?.class_level) {
+            fallbackModulesQuery = fallbackModulesQuery.or(
+              `class_level.eq.${profile.class_level},class_level.is.null`
+            );
           }
-        ),
-    streakWrite,
-  ]);
+          const { data: modulesData } = await fallbackModulesQuery;
+          return modulesData || [];
+        }
+      );
 
   const userProgress = progressData || [];
   const userMemories = (memoriesData || []).map((m: any) => ({
@@ -346,18 +348,24 @@ export async function DashboardRoute({
       const cMods = allModules.filter((m: any) => m.curriculum_id === curr.id);
       if (cMods.length > 0 && cMods.some((m: any) => !isModuleDone(m.id))) {
         primaryCurriculum = curr;
-        await supabase
-          .from("enrollments")
-          .upsert(
-            {
-              user_id: user.id,
-              curriculum_id: curr.id,
-              status: "active",
-              enrolled_at: new Date().toISOString(),
-            },
-            { onConflict: "user_id,curriculum_id" }
-          );
-        invalidateUserEnrollmentsCache(user.id);
+        const enrollUserId = user.id;
+        const enrollCurrId = curr.id;
+        after(async () => {
+          try {
+            await supabase
+              .from("enrollments")
+              .upsert(
+                {
+                  user_id: enrollUserId,
+                  curriculum_id: enrollCurrId,
+                  status: "active",
+                  enrolled_at: new Date().toISOString(),
+                },
+                { onConflict: "user_id,curriculum_id" }
+              );
+            invalidateUserEnrollmentsCache(enrollUserId);
+          } catch {}
+        });
         if (!enrolledCurriculums.some((c: any) => c.id === curr.id)) {
           enrolledCurriculums.push(curr);
         }

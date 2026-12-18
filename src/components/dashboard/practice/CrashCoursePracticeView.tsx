@@ -42,6 +42,8 @@ interface WeeklyTestItem {
   dayNumber: number
   scheduledDate: string
   isFinalMock: boolean
+  isSubjectMock?: boolean
+  targetSubject?: string | null
   title: string
   subjects: string[]
   chapters: Array<{ subject: string; chapterLabel: string; chapterNumber: number }>
@@ -63,6 +65,8 @@ interface UpcomingWeeklyTest {
   dayNumber: number
   scheduledDate: string
   isFinalMock: boolean
+  isSubjectMock?: boolean
+  targetSubject?: string | null
   subjects: string[]
   chapters: Array<{ subject: string; chapterLabel: string; chapterNumber: number }>
   totalQuestions: number
@@ -379,7 +383,7 @@ export function CrashCoursePracticeView({
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="rounded-md border border-[var(--tone-navy-border)] bg-[var(--tone-navy-soft)] px-2.5 py-0.5 font-semibold tabular-nums text-[var(--tone-navy-ink)]">
-                                  Week {t.weekNumber}
+                                  {t.isSubjectMock ? '80-Mark Mock · 3 Hr' : `Week ${t.weekNumber} · 1 Hr`}
                                 </span>
                                 <span className="rounded-md border border-border-subtle bg-canvas-soft px-2 py-0.5 tabular-nums text-ink-secondary">
                                   {shortDate(t.scheduledDate)}
@@ -452,6 +456,7 @@ export function CrashCoursePracticeView({
                             {t.ready ? (
                               <Link
                                 href={`/dashboard/${userId}/exam/${encodeURIComponent(t.examKey)}`}
+                                prefetch={false}
                                 className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm ${
                                   t.solved
                                     ? 'bg-[var(--tone-sage-ink)] hover:opacity-90'
@@ -498,9 +503,9 @@ export function CrashCoursePracticeView({
                       <div className="space-y-2.5">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           <span className="rounded-md border border-white/20 bg-white/10 px-2.5 py-0.5 font-medium tabular-nums">
-                            {upcomingWeekly.isFinalMock
-                              ? `Final Weekly Test`
-                              : `Week ${upcomingWeekly.weekNumber} Combined Test`}
+                            {upcomingWeekly.isSubjectMock
+                              ? `${upcomingWeekly.targetSubject || upcomingWeekly.subjects[0] || 'Subject'} · 80-Mark Board Mock`
+                              : `Week ${upcomingWeekly.weekNumber} Sunday Test · Moderate–Hard`}
                           </span>
                           <span className="rounded-md border border-white/15 bg-white/8 px-2.5 py-0.5 tabular-nums text-white/90">
                             Unlocks {shortDate(upcomingWeekly.scheduledDate)}

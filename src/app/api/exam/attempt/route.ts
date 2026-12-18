@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
-import { notifyParentOfScore } from '@/lib/parent/parentNotifications'
+import { notifyParentOfScore, type ExamProctoringTelemetry } from '@/lib/parent/parentNotifications'
 import { recordFocusEvent, toISTDateString } from '@/lib/focus/focusPointsEngine'
 import { enforceApiRateLimit } from '@/lib/rateLimit'
 import {
@@ -98,7 +98,28 @@ export async function POST(req: NextRequest) {
   const remainingSeconds = Math.max(0, Math.min(durationSeconds, Number(body.remainingSeconds ?? durationSeconds)))
   const now = new Date().toISOString()
 
-  const answersObj = body.answers && typeof body.answers === 'object' ? body.answers : {}
+  const answersObj = body.answers && typeof body.answers === 'object' ? { ...body.answers } : {}
+  const rawProctor = body.proctoring && typeof body.proctoring === 'object' ? body.proctoring : null
+  const proctoring: ExamProctoringTelemetry | null = rawProctor
+    ? {
+        tabSwitches: Math.max(0, Math.min(999, Number(rawProctor.tabSwitches ?? 0) || 0)),
+        focusLosses: Math.max(0, Math.min(999, Number(rawProctor.focusLosses ?? 0) || 0)),
+        fullscreenExits: Math.max(0, Math.min(999, Number(rawProctor.fullscreenExits ?? 0) || 0)),
+        extensionDetections: Math.max(0, Math.min(999, Number(rawProctor.extensionDetections ?? 0) || 0)),
+        clipboardAttempts: Math.max(0, Math.min(999, Number(rawProctor.clipboardAttempts ?? 0) || 0)),
+        integrityScore: Math.max(0, Math.min(100, Number(rawProctor.integrityScore ?? 100))),
+        events: Array.isArray(rawProctor.events)
+          ? rawProctor.events.slice(-40).map((e: any) => ({
+              type: String(e?.type || 'event').slice(0, 40),
+              at: String(e?.at || now).slice(0, 40),
+              detail: e?.detail ? String(e.detail).slice(0, 140) : undefined,
+            }))
+          : [],
+      }
+    : null
+  if (proctoring) {
+    answersObj.__proctoring_telemetry = proctoring
+  }
   let scorePercent: number | null =
     typeof body.scorePercent === 'number' ? Math.round(body.scorePercent) : null
   let earnedMarks: number | null =
@@ -178,6 +199,16 @@ export async function POST(req: NextRequest) {
     current_question_index: Math.max(0, Number(body.currentQuestionIndex ?? 0) || 0),
     ...(scorePercent !== null ? { score_percent: scorePercent } : {}),
     ...(earnedMarks !== null ? { earned_marks: earnedMarks } : {}),
+    ...(proctoring
+      ? {
+          proctoring_summary: proctoring,
+          tab_switches: proctoring.tabSwitches,
+          focus_losses: proctoring.focusLosses,
+          fullscreen_exits: proctoring.fullscreenExits,
+          extension_detections: proctoring.extensionDetections,
+          clipboard_attempts: proctoring.clipboardAttempts,
+        }
+      : {}),
     status,
     submitted_at: status === 'submitted' ? now : null,
     updated_at: now,
@@ -194,11 +225,29 @@ export async function POST(req: NextRequest) {
     wasAlreadySubmitted = existingAttempt?.status === 'submitted'
   }
 
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('mock_exam_attempts')
     .upsert(payload, { onConflict: 'user_id,exam_key' })
     .select('*')
     .single()
+
+  // Graceful fallback if proctoring columns are not yet present in Supabase schema cache
+  if (error && (error.code === 'PGRST204' || /proctoring|tab_switches|fullscreen_exits/i.test(error.message || ''))) {
+    const fallbackPayload = { ...payload }
+    delete fallbackPayload.proctoring_summary
+    delete fallbackPayload.tab_switches
+    delete fallbackPayload.focus_losses
+    delete fallbackPayload.fullscreen_exits
+    delete fallbackPayload.extension_detections
+    delete fallbackPayload.clipboard_attempts
+    const retryRes = await supabase
+      .from('mock_exam_attempts')
+      .upsert(fallbackPayload, { onConflict: 'user_id,exam_key' })
+      .select('*')
+      .single()
+    data = retryRes.data
+    error = retryRes.error
+  }
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
@@ -226,6 +275,28 @@ export async function POST(req: NextRequest) {
       focusAward = { delta: fpRes.delta, focusPoints: fpRes.focusPoints }
 
       const admin = createAdminClient()
+      const totalProctorFlags = proctoring
+        ? proctoring.tabSwitches +
+          proctoring.focusLosses +
+          proctoring.fullscreenExits +
+          proctoring.extensionDetections +
+          proctoring.clipboardAttempts
+        : 0
+
+      if (payload.mode === 'exam' && totalProctorFlags >= 3 && !wasAlreadySubmitted) {
+        const penalty = -Math.min(8, Math.max(3, Math.floor(totalProctorFlags / 2) + 2))
+        await recordFocusEvent({
+          userId: user.id,
+          delta: penalty,
+          category: 'conduct',
+          reasonCode: 'exam_proctoring_flags',
+          title: `Exam focus alert (${totalProctorFlags} proctoring flags on ${payload.exam_title})`,
+          metadata: { examKey, totalProctorFlags, proctoring },
+          idempotencyKey: `exam_conduct:${user.id}:${examKey}:${istDate}`,
+          istDate,
+        }).catch(() => {})
+      }
+
       const { data: prof } = await admin
         .from('profiles')
         .select('full_name, parent_name, parent_email, parent_alert_mode, parent_low_score_threshold')
@@ -244,6 +315,8 @@ export async function POST(req: NextRequest) {
           },
           moduleTitle: payload.exam_title,
           score: pct,
+          isProctoredExam: payload.mode === 'exam',
+          proctoring,
         })
       }
     } catch (fpErr) {

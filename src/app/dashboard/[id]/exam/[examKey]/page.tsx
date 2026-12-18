@@ -5,7 +5,11 @@ import { createAdminClient } from '@/utils/supabase/admin'
 import { getCachedUserProfile, getCachedUserEnrollments } from '@/lib/cache/dataCache'
 import { getWaitlistEntitlementForEmail } from '@/lib/waitlistEntitlement'
 import { evaluateCrashDayUnlock, hasUnlimitedCurriculumAccess, todayIST } from '@/lib/programAccess'
-import { getCrashCourseDays, normalizeCohortStream } from '@/lib/schedule/crashCourseSchedule'
+import {
+  findCrashTestDayByExamKey,
+  getCrashCourseDays,
+  normalizeCohortStream,
+} from '@/lib/schedule/crashCourseSchedule'
 import { inferStreamFromSubjects, isSeniorSecondaryClass } from '@/lib/streams'
 import { ensureWeeklyTestPaper } from '@/lib/exam/weeklyTestGenerator'
 import { ExamPaperClient, type ExamPaperData, type ExamPaperQuestion } from './ExamPaperClient'
@@ -123,9 +127,15 @@ export default async function ExamPaperPage({
     : 'general'
   const cohortStream = normalizeCohortStream(classLevel, stream)
 
-  const dayMatch = examKey.match(/-d(\d{2})-/i)
-  const dayNumber = dayMatch ? Number(dayMatch[1]) : 5
-  const crashDay = getCrashCourseDays(classLevel, cohortStream).find((d) => d.dayNumber === dayNumber)
+  const crashDay =
+    findCrashTestDayByExamKey(examKey, classLevel, cohortStream, enrolledSubjects) ||
+    getCrashCourseDays(classLevel, cohortStream, enrolledSubjects).find((d) =>
+      d.type === 'sunday_practice' || d.type === 'mock'
+    )
+  const dayNumber = crashDay?.dayNumber ?? (() => {
+    const m = examKey.match(/-d(\d{2})-/i)
+    return m ? Number(m[1]) : 5
+  })()
   const scheduledDate = crashDay?.date || '2026-12-20'
   const isPracticeMode = isChapterPracticeArtifact
 
@@ -173,6 +183,7 @@ export default async function ExamPaperPage({
         classLevel,
         stream: cohortStream,
         dayNumber,
+        enrolledSubjects,
       })
     }
   }

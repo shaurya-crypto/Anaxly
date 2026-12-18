@@ -30,6 +30,7 @@ export interface HomeExtrasProps {
   activeModuleTitle?: string | null
   classLevel?: string | null
   stream?: string | null
+  enrolledSubjects?: string[] | null
   entitlement?: ProgramEntitlementSummary | null
   candidates?: ModuleCandidate[]
   onOpenQuiz?: () => void
@@ -46,6 +47,7 @@ export function HomeExtras({
   activeModuleTitle,
   classLevel = 'Class 9',
   stream = null,
+  enrolledSubjects = null,
   entitlement,
   candidates = [],
   onOpenQuiz,
@@ -55,21 +57,21 @@ export function HomeExtras({
 }: HomeExtrasProps) {
   const [schedule, setSchedule] = useState<ScheduleState>(() => {
     const base = getInitialScheduleSnapshot(userId, studyPlan, studyPlan?.target_exam_date || null)
-    return ensureCrashCourseInSchedule(base, { classLevel, stream, candidates })
+    return ensureCrashCourseInSchedule(base, { classLevel, stream, enrolledSubjects, candidates })
   })
 
   useEffect(() => {
     const reconciled = hydrateAndReconcileSchedule(userId, studyPlan, studyPlan?.target_exam_date || null)
-    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, stream, candidates })
+    const enriched = ensureCrashCourseInSchedule(reconciled, { classLevel, stream, enrolledSubjects, candidates })
     setSchedule(enriched)
     return subscribeSchedule(userId, (next) =>
-      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, stream, candidates }))
+      setSchedule(ensureCrashCourseInSchedule(next, { classLevel, stream, enrolledSubjects, candidates }))
     )
-  }, [userId, studyPlan, classLevel, stream, candidates])
+  }, [userId, studyPlan, classLevel, stream, enrolledSubjects, candidates])
 
   const today = todayIST()
   const focusDate = defaultCrashCourseSelectedDate(today)
-  const ccDay = getCrashCourseDayByDate(focusDate, classLevel, stream)
+  const ccDay = getCrashCourseDayByDate(focusDate, classLevel, stream, enrolledSubjects)
   const focusTasks = sortTasks(schedule.tasks.filter((t) => t.date === focusDate && t.id.startsWith('cc-')))
   const focusDone = focusTasks.filter((t) => t.done).length
   const dayNum = ccDay?.dayNumber ?? 1
@@ -214,6 +216,7 @@ export function HomeExtras({
                       ) : (
                         <Link
                           href={`/dashboard/${userId}/exam/${encodeURIComponent(t.id)}`}
+                          prefetch={false}
                           className="shrink-0 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-canvas-soft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-warm"
                         >
                           Open mock

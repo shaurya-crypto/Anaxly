@@ -7,10 +7,10 @@ export function BlurFade({ children, delay = 0, className }: { children: ReactNo
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay, ease: 'easeOut' }}
+      transition={{ duration: 0.4, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -84,20 +84,18 @@ export function StaggerText({ text }: { text: string }) {
   return (
     <span ref={ref} aria-label={text} className="mg-stagger">
       {text.split(' ').map((word, wi, words) => (
-        <span key={wi} className="mg-word" aria-hidden="true">
-          {[...word].map((ch, ci) => (
-            <motion.span
-              key={ci}
-              style={{ display: 'inline-block' }}
-              initial={{ opacity: 0, y: '0.5em', rotateX: -60 }}
-              animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
-              transition={{ type: 'spring', stiffness: 260, damping: 22, delay: (wi * 4 + ci) * 0.025 }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-          {wi < words.length - 1 ? ' ' : ''}
-        </span>
+        <motion.span
+          key={wi}
+          className="mg-word"
+          aria-hidden="true"
+          style={{ display: 'inline-block' }}
+          initial={{ opacity: 0, y: '0.35em' }}
+          animate={inView ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.35, ease: 'easeOut', delay: wi * 0.045 }}
+        >
+          {word}
+          {wi < words.length - 1 ? '\u00A0' : ''}
+        </motion.span>
       ))}
     </span>
   )

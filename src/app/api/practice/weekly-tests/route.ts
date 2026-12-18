@@ -60,7 +60,7 @@ export async function GET(req: NextRequest) {
   const cohortStream = normalizeCohortStream(classLevel, inferredStream)
   const today = todayIST()
 
-  const scheduledDays = getScheduledWeeklyTestDays(classLevel, cohortStream)
+  const scheduledDays = getScheduledWeeklyTestDays(classLevel, cohortStream, enrolledSubjects)
   const unlockAllDays = hasUnlimitedCurriculumAccess(entitlement, profile)
   const unlockedDays = unlockAllDays ? scheduledDays : scheduledDays.filter((d) => d.date <= today)
   const upcomingDay = unlockAllDays ? null : scheduledDays.find((d) => d.date > today) || null
@@ -68,7 +68,7 @@ export async function GET(req: NextRequest) {
   const ensureKey = req.nextUrl.searchParams.get('ensureKey')?.trim() || ''
   if (ensureKey) {
     const matchDay = unlockedDays.find((d) => {
-      const info = getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber)
+      const info = getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber, enrolledSubjects)
       return info?.examKey === ensureKey
     })
     if (matchDay) {
@@ -76,6 +76,7 @@ export async function GET(req: NextRequest) {
         classLevel,
         stream: cohortStream,
         dayNumber: matchDay.dayNumber,
+        enrolledSubjects,
       })
       invalidateUserWeeklyTestsCache(user.id)
     }
@@ -83,7 +84,7 @@ export async function GET(req: NextRequest) {
 
   const buildResponsePayload = async () => {
     const unlockedInfos = unlockedDays
-      .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber))
+      .map((d) => getWeekChaptersForTestDay(classLevel, cohortStream, d.dayNumber, enrolledSubjects))
       .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
     const admin = createAdminClient()
@@ -124,16 +125,18 @@ export async function GET(req: NextRequest) {
           dayNumber: info.dayNumber,
           scheduledDate: info.scheduledDate,
           isFinalMock: info.isFinalMock,
+          isSubjectMock: info.isSubjectMock,
+          targetSubject: info.targetSubject,
           title:
             dbRow?.title ||
-            (info.isFinalMock
-              ? `Final Weekly Mock Test (Week ${info.weekNumber})`
-              : `Weekly Combined Test — Week ${info.weekNumber}`),
+            (info.isSubjectMock
+              ? `${info.targetSubject || info.subjects[0]} — 80-Mark Full Mock Exam`
+              : `Sunday Weekly Test — Week ${info.weekNumber}`),
           subjects: dbRow?.subjects?.length ? dbRow.subjects : info.subjects,
           chapters: dbRow?.chapters?.length ? dbRow.chapters : info.chapters,
-          totalQuestions: dbRow?.total_questions ?? (info.isFinalMock ? 30 : 25),
-          totalMarks: dbRow?.total_marks ?? (info.isFinalMock ? 80 : 55),
-          durationMinutes: dbRow?.duration_minutes ?? (info.isFinalMock ? 180 : 90),
+          totalQuestions: dbRow?.total_questions ?? (info.isSubjectMock ? 34 : 22),
+          totalMarks: dbRow?.total_marks ?? (info.isSubjectMock ? 80 : 50),
+          durationMinutes: dbRow?.duration_minutes ?? (info.isSubjectMock ? 180 : 60),
           ready: dbRow?.status === 'ready',
           status: dbRow?.status || 'pending',
           solved: attempt?.status === 'submitted',
@@ -146,7 +149,7 @@ export async function GET(req: NextRequest) {
       .sort((a, b) => b.scheduledDate.localeCompare(a.scheduledDate))
 
     const upcomingInfo = upcomingDay
-      ? getWeekChaptersForTestDay(classLevel, cohortStream, upcomingDay.dayNumber)
+      ? getWeekChaptersForTestDay(classLevel, cohortStream, upcomingDay.dayNumber, enrolledSubjects)
       : null
 
     return {
@@ -161,10 +164,12 @@ export async function GET(req: NextRequest) {
             dayNumber: upcomingInfo.dayNumber,
             scheduledDate: upcomingInfo.scheduledDate,
             isFinalMock: upcomingInfo.isFinalMock,
+            isSubjectMock: upcomingInfo.isSubjectMock,
+            targetSubject: upcomingInfo.targetSubject,
             subjects: upcomingInfo.subjects,
             chapters: upcomingInfo.chapters,
-            totalQuestions: upcomingInfo.isFinalMock ? 30 : 25,
-            durationMinutes: upcomingInfo.isFinalMock ? 180 : 90,
+            totalQuestions: upcomingInfo.isSubjectMock ? 38 : 22,
+            durationMinutes: upcomingInfo.isSubjectMock ? 180 : 60,
           }
         : null,
     }

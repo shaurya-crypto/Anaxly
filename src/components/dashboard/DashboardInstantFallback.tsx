@@ -1,19 +1,19 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { AnaxlyLogoMark } from '@/components/brand/AnaxlyLogoMark'
 import { StitchDashboardView } from '@/components/dashboard/StitchDashboardView'
 import {
+  type DashboardSnapshotPayload,
   peekMemoryDashboardSnapshot,
+  readSessionDashboardSnapshot,
   resolveDashboardShellViewFromPath,
 } from '@/lib/cache/dashboardSnapshotCache'
 
 /**
- * Zero-skeleton loading boundary:
- * - On dashboard view switches / returns from tools or settings in an active session,
- *   renders the cached StitchDashboardView immediately in 0 ms without flashing grey skeleton boxes.
- * - On an uncached cold visit, shows a quiet top progress hairline and minimal desk shell.
+ * Instant dashboard boundary:
+ * - Renders memory-cached or sessionStorage-cached StitchDashboardView immediately
+ *   with zero logo splash or "Opening your study desk" blocking screen.
  */
 export function DashboardInstantFallback() {
   const pathname = usePathname()
@@ -22,19 +22,28 @@ export function DashboardInstantFallback() {
   const targetView = resolveDashboardShellViewFromPath(pathname)
 
   const memorySnap = peekMemoryDashboardSnapshot(routeUserId)
-  if (memorySnap && targetView) {
+  const [sessionSnap, setSessionSnap] = useState<DashboardSnapshotPayload | null>(null)
+
+  useEffect(() => {
+    if (memorySnap || !targetView) return
+    const cached = readSessionDashboardSnapshot(routeUserId)
+    if (cached) setSessionSnap(cached)
+  }, [memorySnap, routeUserId, targetView])
+
+  const snap = memorySnap || sessionSnap
+  if (snap && targetView) {
     return (
       <StitchDashboardView
-        user={memorySnap.user}
-        profile={memorySnap.profile}
-        primaryCurriculum={memorySnap.primaryCurriculum}
-        enrolledCurriculums={memorySnap.enrolledCurriculums}
-        allCurriculums={memorySnap.allCurriculums}
-        modules={memorySnap.modules}
-        progressRecords={memorySnap.progressRecords}
-        memories={memorySnap.memories}
-        studyPlan={memorySnap.studyPlan}
-        entitlement={memorySnap.entitlement}
+        user={snap.user}
+        profile={snap.profile}
+        primaryCurriculum={snap.primaryCurriculum}
+        enrolledCurriculums={snap.enrolledCurriculums}
+        allCurriculums={snap.allCurriculums}
+        modules={snap.modules}
+        progressRecords={snap.progressRecords}
+        memories={snap.memories}
+        studyPlan={snap.studyPlan}
+        entitlement={snap.entitlement}
         view={targetView}
       />
     )
@@ -42,16 +51,11 @@ export function DashboardInstantFallback() {
 
   return (
     <div
-      className="relative flex min-h-[100dvh] w-full flex-col bg-canvas text-ink-primary antialiased"
+      className="relative min-h-[100dvh] w-full bg-canvas text-ink-primary antialiased"
       aria-busy="true"
-      aria-live="polite"
     >
       <div className="fixed left-0 right-0 top-0 z-50 h-0.5 overflow-hidden bg-border-subtle">
         <div className="h-full w-1/3 animate-pulse rounded-full bg-primary" />
-      </div>
-      <div className="m-auto flex flex-col items-center gap-3 px-6 py-12 text-center">
-        <AnaxlyLogoMark className="h-10 w-10" />
-        <p className="font-editorial text-lg text-ink-primary">Opening your study desk</p>
       </div>
     </div>
   )
