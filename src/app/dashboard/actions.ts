@@ -17,7 +17,6 @@ import { isSchemaError } from '@/lib/utils'
 import {
   isValidEmail,
   notifyParentOfScore,
-  sendMockParentReportEmail,
   type ParentAlertMode,
 } from '@/lib/parent/parentNotifications'
 import { sendEmail } from '@/lib/email/sendEmail'
@@ -1023,36 +1022,6 @@ export async function sendParentTestEmailAction() {
   })
   if (status !== 'sent') return { error: 'Email could not be sent. Check the mail provider settings on the server.' }
   return { success: true }
-}
-
-export async function sendParentMockEmailAction() {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return { error: 'Unauthorized' }
-
-  const { data: p, error } = await supabase
-    .from('profiles')
-    .select('full_name, parent_name, parent_email, class_level, target_board')
-    .eq('id', user.id)
-    .single()
-  if (error || !p?.parent_email) {
-    return { error: "Verify and save a parent's email first" }
-  }
-
-  const status = await sendMockParentReportEmail({
-    userId: user.id,
-    studentName: p.full_name?.trim()?.split(' ')[0] || 'Your child',
-    parentName: p.parent_name,
-    parentEmail: p.parent_email,
-    classLevel: p.class_level,
-    board: p.target_board,
-  })
-  if (status !== 'sent') {
-    return { error: 'Mock email could not be sent. Check the mail provider settings on the server.' }
-  }
-  return { success: true, email: p.parent_email }
 }
 
 export async function sendDailyParentReportPreviewAction() {
